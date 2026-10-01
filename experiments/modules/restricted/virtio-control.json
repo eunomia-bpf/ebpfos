@@ -1,10 +1,13 @@
 {
   "source": "drivers/char/virtio_console.c",
   "callback": "control_intr",
+  "registration_function": "init_vqs",
+  "remove_functions": ["remove_vqs"],
   "queue_type": "virtqueue",
   "queue_device_field": "vdev",
   "device_type": "virtio_device",
   "device_private_field": "priv",
   "owner_type": "ports_device",
+  "owner_queue_field": "c_ivq",
   "owner_work_field": "control_work"
 }

@@ -30,18 +30,28 @@ def main():
     offsets = {
         "VDEV": field_offset(queue, spec["queue_device_field"]),
         "DPRIV": field_offset(device, spec["device_private_field"]),
+        "OVQ": field_offset(owner, spec["owner_queue_field"]),
         "WORK": field_offset(owner, spec["owner_work_field"]),
     }
     (out / "layout.tsv").write_text("field\toffset\n" + "".join(
         f"{key}\t{value}\n" for key, value in offsets.items()))
     (out / "owner-bind.tsv").write_text(
         f"{callback}\t{offsets['VDEV']}\t{offsets['DPRIV']}\n")
+    (out / "route.tsv").write_text("\t".join(map(str, (
+        callback, identifier(spec["registration_function"]),
+        ",".join(identifier(name) for name in spec["remove_functions"]),
+        offsets["VDEV"], offsets["DPRIV"], offsets["OVQ"],
+        offsets["WORK"]))) + "\n")
     llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
                                     "--libs", "core", "passes"], text=True).split()
     run(["clang++", "-fPIC", "-shared",
          str(Path(__file__).with_name("vq_owner_bind_pass.cpp")),
          "-o", str(out / "vq-owner-bind.so"), *llvm, "-Wl,-z,defs"],
         out / "plugin.log")
+    run(["clang++", "-fPIC", "-shared",
+         str(Path(__file__).with_name("vq_work_route_pass.cpp")),
+         "-o", str(out / "vq-work-route.so"), *llvm, "-Wl,-z,defs"],
+        out / "route-plugin.log")
     run(["python3", str(ROOT / "tools/componentizer/package/x86_frontend.py"),
          "--source", spec["source"], "--build", str(args.build.resolve()),
          "--out", str(out / "x86")], out / "frontend.log")
