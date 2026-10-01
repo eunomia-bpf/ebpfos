@@ -131,6 +131,10 @@ non-atomic 64-bit bit reset, 32/64-bit lock AND/OR, and a compile-order-only
 barrier. The 64-bit `tzcnt` descriptor uses a branch-based eBPF proof for
 the zero input (result 64) and nonzero trailing-zero counts; its native emit
 requires BMI1 so zero does not silently take legacy `bsf` behavior.
+The 32-bit memory-load descriptor uses a verifier-checked `BPF_LDX_MEM` on
+the same pointer and a matching native `mov` load. It preserves the measured
+asm form's side effect and memory clobber; it does not make foreign pointers
+safe or accessible.
 Their descriptors consume the generated semantic digests and native bytes.
 Other atomic and full hardware-barrier forms, along with per-CPU and current
 access, remain explicit stops until their proof and native
@@ -148,7 +152,8 @@ It fixes BPF argument registers (`r1` pointer, `r2` value, `r3` expected value,
 `koperation_btf_id.c` reads them from that build's `vmlinux`; set
 `P_X86_KOP_XADD64_BTF_ID`, `P_X86_KOP_ATOMIC64_BTF_ID`,
 `P_X86_KOP_ATOMIC32_BTF_ID`, `P_X86_KOP_BIT64_BTF_ID`, and
-`P_X86_KOP_COMPILER_BARRIER_BTF_ID`, plus `P_X86_KOP_TZCNT64_BTF_ID`, for the pass. The compiler barrier keeps
+`P_X86_KOP_COMPILER_BARRIER_BTF_ID`, `P_X86_KOP_TZCNT64_BTF_ID`, and
+`P_X86_KOP_LOAD32_BTF_ID`, for the pass. The compiler barrier keeps
 LLVM's side effect and memory clobber; its eBPF proof and native emit both set
 the unused return register to zero. It does not claim hardware fence ordering.
 The strict table leaves every unsupported inline asm form unlowered and

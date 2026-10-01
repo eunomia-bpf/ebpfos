@@ -219,6 +219,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned tzcnt64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_TZCNT64_BTF_ID"))
       tzcnt64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned load32BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_LOAD32_BTF_ID"))
+      load32BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -252,6 +255,12 @@ struct Lower : PassInfoMixin<Lower> {
                      call->getArgOperand(0)->getType()->isIntegerTy(64)) {
             replacement = emitKoperation(builder, tzcnt64BtfId,
                 tzcnt64BtfId, {call->getArgOperand(0)}, 64);
+          } else if (rule == "kop_load32" && isa<CallInst>(call) &&
+                     load32BtfId && call->arg_size() == 1 &&
+                     call->getType()->isIntegerTy(32) &&
+                     call->getArgOperand(0)->getType()->isPointerTy()) {
+            replacement = emitKoperation(builder, load32BtfId,
+                load32BtfId, {call->getArgOperand(0)}, 32);
           } else if (rule == "kop_xadd64" && isa<CallInst>(call) && kopBtfId &&
               call->arg_size() == 3 && call->getType()->isIntegerTy(64) &&
               call->getArgOperand(0)->stripPointerCasts() ==

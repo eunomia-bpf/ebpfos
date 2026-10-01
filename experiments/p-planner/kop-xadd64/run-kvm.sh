@@ -26,6 +26,10 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
 	-o "$out/rootfs/bin/probe-tzcnt" \
 	"$root/experiments/p-planner/kop-xadd64/probe-tzcnt.c" \
 	-l:libbpf.so.1 -lelf -lz
+cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
+	-o "$out/rootfs/bin/probe-load32" \
+	"$root/experiments/p-planner/kop-xadd64/probe-load32.c" \
+	-l:libbpf.so.1 -lelf -lz
 cp /bin/busybox "$out/rootfs/bin/busybox"
 ldd "$out/rootfs/bin/probe" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
@@ -54,6 +58,9 @@ echo P_KOP_BARRIER_RC=$barrier_rc
 /bin/probe-tzcnt
 tzcnt_rc=$?
 echo P_KOP_TZCNT_RC=$tzcnt_rc
+/bin/probe-load32
+load32_rc=$?
+echo P_KOP_LOAD32_RC=$load32_rc
 echo P_KOP_GUEST_END
 /bin/busybox sync
 /bin/busybox devmem 0xf4 8 0 2>/dev/null || true
@@ -78,4 +85,5 @@ grep -q 'P_KOP_FAMILY_RC=0' "$out/guest.log"
 grep -q 'P_KOP_BIT_RC=0' "$out/guest.log"
 grep -q 'P_KOP_BARRIER_RC=0' "$out/guest.log"
 grep -q 'P_KOP_TZCNT_RC=0' "$out/guest.log"
+grep -q 'P_KOP_LOAD32_RC=0' "$out/guest.log"
 grep -q 'P_KOP_GUEST_END' "$out/guest.log"

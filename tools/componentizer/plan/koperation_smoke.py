@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--bit64-id", type=int)
     parser.add_argument("--barrier-id", type=int)
     parser.add_argument("--tzcnt64-id", type=int)
+    parser.add_argument("--load32-id", type=int)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -39,7 +40,8 @@ def main():
             raise ValueError(signature)
         result_type, params = match.groups()
         types = params.split(", ") if params else []
-        width = 32 if "atomic32" in row["lowering"] else 64
+        width = 32 if "atomic32" in row["lowering"] or \
+            row["lowering"] == "kop_load32" else 64
         name = f"kop_smoke_{row['id']}"
         asm = ir_string(base64.b64decode(row["asm_or_intrinsic_b64"]).decode())
         constraints = ir_string(base64.b64decode(row["constraints_b64"]).decode())
@@ -81,6 +83,8 @@ def main():
         env["P_X86_KOP_COMPILER_BARRIER_BTF_ID"] = str(args.barrier_id)
     if args.tzcnt64_id:
         env["P_X86_KOP_TZCNT64_BTF_ID"] = str(args.tzcnt64_id)
+    if args.load32_id:
+        env["P_X86_KOP_LOAD32_BTF_ID"] = str(args.load32_id)
     with (out / "lower.log").open("w") as log:
         subprocess.run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                         "-passes=p-x86-lower,verify", "-S", str(source),
@@ -100,6 +104,8 @@ def main():
         ids.append(args.barrier_id)
     if args.tzcnt64_id:
         ids.append(args.tzcnt64_id)
+    if args.load32_id:
+        ids.append(args.load32_id)
     expected = {id_: bytes((0x85, 0x40, 0, 0)) + id_.to_bytes(4, "little")
                 for id_ in ids}
     counts = {id_: obj.count(code) for id_, code in expected.items()}
@@ -110,6 +116,8 @@ def main():
           f"barrier_calls={counts.get(args.barrier_id, 0)}")
     if args.tzcnt64_id:
         print(f"tzcnt64_calls={counts[args.tzcnt64_id]}")
+    if args.load32_id:
+        print(f"load32_calls={counts[args.load32_id]}")
     if len(rows) != sum(counts.values()):
         raise SystemExit("KOperation call count differs from ready forms")
 
