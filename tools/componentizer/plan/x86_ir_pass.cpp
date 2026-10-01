@@ -205,6 +205,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned atomic32BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_ATOMIC32_BTF_ID"))
       atomic32BtfId = std::strtoul(id, nullptr, 10);
+    unsigned bit64BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_BIT64_BTF_ID"))
+      bit64BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -335,6 +338,24 @@ struct Lower : PassInfoMixin<Lower> {
                     builder.CreateSub(old, builder.getInt32(1)), zero),
                     builder.getInt8Ty());
               }
+            }
+          } else if (rule.starts_with("kop_bit64_") && isa<CallInst>(call) &&
+                     bit64BtfId && (call->arg_size() == 2 || call->arg_size() == 3) &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(64) &&
+                     (call->arg_size() == 2 ||
+                      call->getArgOperand(0)->stripPointerCasts() ==
+                          call->getArgOperand(2)->stripPointerCasts())) {
+            unsigned op = rule == "kop_bit64_test" ? 1 :
+                          rule == "kop_bit64_set" ? 2 :
+                          rule == "kop_bit64_reset" ? 3 : 0;
+            if (op) {
+              Value *old = emitKoperation(builder, bit64BtfId,
+                  (uint64_t(bit64BtfId) << 8) | op,
+                  {call->getArgOperand(0), call->getArgOperand(1)}, 64);
+              if (call->getType()->isVoidTy()) {
+                call->eraseFromParent(); ++changed; continue;
+              }
+              replacement = builder.CreateTrunc(old, builder.getInt8Ty());
             }
           } else if ((rule == "atomic_xadd32" || rule == "atomic_xadd64") &&
               isa<CallInst>(call) && call->arg_size() == 3 &&

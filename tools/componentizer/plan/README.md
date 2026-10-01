@@ -125,9 +125,10 @@ ELF `.text` lacks typed entry sections and many objects retain native externs.
 `koperation_generate.py` reads the measured `x86-asm-table.tsv` and emits
 `candidates.tsv`, a class summary, and a strict lowering table. Only a row
 marked `ready` can become a KOperation call. The generated kernel headers
-contain the 64-bit `lock xadd` proof and 32/64-bit families for exchange,
-compare-exchange, add, increment, and decrement. Their descriptors consume
-the generated semantic digests and native bytes. Other atomic, barrier,
+contain the 64-bit `lock xadd` proof, 32/64-bit families for exchange,
+compare-exchange, add, increment, and decrement, and 64-bit bit test/set/reset.
+Their descriptors consume the generated semantic digests and native bytes.
+Other atomic, barrier,
 per-CPU, and current forms remain explicit stops until their proof and native
 bindings exist.
 
@@ -136,8 +137,8 @@ inline assembly, so both instructions are present before BPF code generation.
 It fixes BPF argument registers (`r1` pointer, `r2` value, `r3` expected value,
 `r0` old value) and uses BTF function IDs from the **target** vmlinux.
 `koperation_btf_id.c` reads them from that build's `vmlinux`; set
-`P_X86_KOP_XADD64_BTF_ID`, `P_X86_KOP_ATOMIC64_BTF_ID`, and
-`P_X86_KOP_ATOMIC32_BTF_ID` for the pass.
+`P_X86_KOP_XADD64_BTF_ID`, `P_X86_KOP_ATOMIC64_BTF_ID`,
+`P_X86_KOP_ATOMIC32_BTF_ID`, and `P_X86_KOP_BIT64_BTF_ID` for the pass.
 The strict table leaves every unsupported inline asm form unlowered and
 visible to the backend. A BPF ELF emitted by the whole-tree round is still
 only codegen evidence until it has a typed entry, import bindings, verifier
