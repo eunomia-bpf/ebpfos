@@ -1,0 +1,5 @@
+scope	candidates	codegen	verifier	execution	takeover	evidence
+normal-x86-Kbuild common_timer_wait_running	1	1	1	1	0	fresh 4-vCPU KVM pinned image
+normal-x86-Kbuild stop_machine_yield	1	1	1	1	0	fresh 4-vCPU KVM pinned image
+source-entry pause probe cumulative	3	3	3	3	0	includes round-18 alarm_timer_wait_running
+fixed 139 candidates	139	35	0	0	0	carried round-16 baseline; not rerun
