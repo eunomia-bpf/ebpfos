@@ -120,6 +120,12 @@ every directive in that module is classified as export metadata by the table.
 This is a **codegen experiment**, not a loadable component package. Emitted
 ELF `.text` lacks typed entry sections and many objects retain native externs.
 
+After a round, `closure_frontier.py --coverage <round-coverage.tsv>
+--round <raw-round-dir> --out <report-dir>` scans every failed closure's saved
+IR and `llc` log. It ranks overlapping machine-operation and backend groups
+and lists closures with only one observed group. Compiler diagnostics can stop
+early, so this report does not predict which closures a new rule will compile.
+
 ## KOperation front end
 
 `koperation_generate.py` reads the measured `x86-asm-table.tsv` and emits

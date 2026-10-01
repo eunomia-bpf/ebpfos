@@ -1,0 +1,16 @@
+component	observed_group	sites_or_diagnostics
+fs/autofs/root.c:autofs_dir_operations	percpu_or_current	1
+fs/binfmt_misc.c:bm_entry_operations	atomic8	2
+fs/fsopen.c:fscontext_fops	bug_trap	1
+fs/libfs.c:empty_dir_operations	bpf_call_abi	1
+fs/libfs.c:simple_offset_dir_operations	bpf_call_abi	1
+fs/proc/base.c:proc_loginuid_operations	percpu_or_current	1
+fs/proc/base.c:proc_pid_attr_operations	percpu_or_current	1
+fs/proc/base.c:proc_pid_cmdline_ops	bug_trap	2
+fs/proc/base.c:proc_pid_set_comm_operations	percpu_or_current	1
+fs/proc/base.c:proc_pid_set_timerslack_ns_operations	percpu_or_current	2
+fs/proc/fd.c:proc_fd_operations	bpf_call_abi	1
+fs/proc/generic.c:proc_dir_operations	bpf_call_abi	1
+fs/proc/namespaces.c:proc_ns_dir_operations	bpf_call_abi	1
+fs/proc_namespace.c:proc_mountinfo_operations	full_barrier	1
+fs/proc_namespace.c:proc_mounts_operations	full_barrier	1
