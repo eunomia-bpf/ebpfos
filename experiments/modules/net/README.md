@@ -20,6 +20,14 @@ These diagnostics are before verifier load. The IR still has native pointers
 and unresolved imports, with no arena ownership rewrite or typed network L1
 services. Arena compat would provide isolation, not verification.
 
+The module boundary exposes calls, but it does not itself isolate data:
+`veth_priv` sits in `net_device` private storage and holds pointers to peer
+devices, receive queues and XDP programs; those queues contain NAPI, ring
+and page-pool state. Skbs arrive as foreign arguments. Dummy's counters
+also live in core `net_device` state. The current L1 effect kfuncs are
+registered for sleepable `BPF_PROG_TYPE_SYSCALL` programs, while network TX
+and NAPI paths include non-sleepable contexts; they cannot be reused as-is.
+
 The real four-vCPU KVM native baseline is
 `results/m2-net-20261001/native-kvm-4/guest.log`: dummy transmitted five
 packets, and veth passed 10/10 pings across namespaces. The guest uses
@@ -36,4 +44,4 @@ existing page-pool fallback for an unknown compile-time kernel base.
 Next: Z's ownership-to-arena and handle lowering must reach network object
 fields; typed skb/netdev/NAPI effects and a generic `net_device_ops` route
 must exist before a stock-verifier load and cutover can be tested. The current
-L1 service set is sleepable syscall effects and has no network route.
+L1 service set has no network route.
