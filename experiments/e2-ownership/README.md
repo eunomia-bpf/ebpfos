@@ -310,38 +310,108 @@ therefore the numbers are not actual `D_L` values. The eventfd, timerfd,
 epoll, and Unix measurements cover shared core fields in their owner modules;
 private fields local to the owner are not counted as boundary crossings.
 
-## Phase 4: synchronization and lifetime evidence
+## Phase 4: cutover and clean replacement synchronization
 
-The pass now emits a forward, CFG-intersection **must-held** lockset for each
+The compat tier continues using Linux locks through L1 lock-handle services.
+This phase therefore asks which locks and pins a **cutover** needs to export
+each live object consistently, and which synchronization a **clean
+replacement** must preserve. [`sync-cutover.yaml`](sync-cutover.yaml) is a
+review-required proposal alongside the unchanged `e2-draft-1`
+[`contract.yaml`](contract.yaml); it is not an executable migration plan.
+
+The LLVM pass emits a forward, CFG-intersection must-held lockset for each
 exact IR access. Direct-only local callees inherit the intersection of their
 known in-module callers' locksets; exported and address-taken functions start
-with an empty entry set. Lock keys include the lock kind and a typed IR field
-path when one survives lowering. `unknown` paths are retained rather than
-assigned to an object. [`sync-static.tsv`](sync-static.tsv) contains all 571
-crossing rows: every row matches an exact IR access, 92 have a nonempty
-must-held set, and only 48 identify an owner/core/RCU side.
+empty. It also pairs acquire/release scope candidates only when LLVM AA says
+the lock operands **must alias**. IR lowering often obscures that identity, so
+failed pairing is left unknown. [`sync-static.tsv`](sync-static.tsv) contains
+571 crossing rows from the broad sample: 92 have a nonempty must-held set,
+48 identify an owner/core/RCU side. The field-sensitive private-state
+inventory is [`sync/owned-state.tsv`](sync/owned-state.tsv).
 
-The same pinned kernel archive was rebuilt with `CONFIG_LOCKDEP=y`,
-`CONFIG_PROVE_LOCKING=y`, `CONFIG_LOCK_STAT=y`, `CONFIG_TMPFS=y`, and
-`CONFIG_UNIX=y`. A real four-vCPU, 2 GiB KVM guest ran the phase 3 workloads
-plus concurrent pipe readers/writers, splice producer/consumer, epoll
-waiter/signaler, and Unix socket senders/receivers. All four stress groups
-completed 96 operations each. Lockdep's acquire/acquired/release tracepoints
-and the exact IR-site trace share a global trace clock. The trace retained
-42,241/42,241 entries; raw console, per-execution locksets, config, and build
-log are under `results/e2-sync-kvm-20261001T084427Z/` and
-`results/e2-sync-20261001/`. It recorded 4,568 crossing executions at 145
-site IDs. [`sync-dynamic-sites.tsv`](sync-dynamic-sites.tsv) summarizes each
-observed site's lock classes, unique lock instances, RCU read count, and
-IRQ/preemption state; the raw per-execution addresses remain in `results/`.
+A second image was compiled inside ordinary Kbuild from pinned gitlink
+`b19450ad770d57c7da489c62ff2adb014d4801b2` with Clang/LLVM 18.1.3,
+`CONFIG_LOCKDEP/PROVE_LOCKING/LOCK_STAT=y`, `CONFIG_TMPFS=y`, `CONFIG_UNIX=y`,
+`nice -n 10`, and `-j6`. The pass's optional `E2_SYNC_INSTRUMENT=1` mode
+inserts trace calls at exact crossing accesses and private pipe/eventfd
+accesses, printing each field pointer and IR-derived byte offset. Lockdep
+acquire/acquired/release events and site events use the same global trace
+clock. A real four-vCPU, 2 GiB KVM guest completed the prior syscall workload
+and four concurrent stress groups (pipe, splice, epoll, Unix; 96 operations
+each). Image SHA-256:
+`f0153194e79bc906a8457dcad8351273220989e26c1dde519077c85e67d25536`.
+Raw output: `results/e2-sync-kvm-20261001T085900Z/`, Kbuild and config:
+`results/e2-sync-20261001/`. The trace retained **44,847/44,847** entries,
+including **6,977** instrumented accesses at 229 site IDs. Per-execution
+lock addresses, task, RCU, IRQ and preemption observations are in that run's
+`parsed/events.tsv`; committed site evidence is in
+[`sync/owned-sites.tsv`](sync/owned-sites.tsv) and
+[`sync/crossings.tsv`](sync/crossings.tsv).
 
-[`sync/crossings.tsv`](sync/crossings.tsv) compares static and dynamic lock
-*sides* per crossing row: 2 agree, 2 have both agreement and a dynamic-only
-side, 70 are dynamic-only, 72 have no classifiable lock evidence, and 425
-were not executed. This is a side-level comparison; matching lock class or
-side does not show that the held instance protects the accessed instance.
-The static analysis omits indirect callers and many outer VFS lock scopes.
-The ftrace lock acquire event precedes physical acquisition; site events
-cannot run while their task blocks on that lock, but unusual nested callbacks
-remain a limit of this reconstruction. RCU read sections are represented by
-lockdep's `rcu_read_lock` class, and ftrace flags give IRQ/preemption state.
+| Focus object | Boundary rows / observed | Private-state executions / sites | Owner lock class held | Lock embedded in accessed instance | RCU reads |
+|---|---:|---:|---:|---:|---:|
+| Pipe | 192 / 40 | 3,034 / 92 | 2,462 | 1,043 | 0 |
+| Eventfd | 25 / 12 | 456 / 14 | 395 | 395 | 0 |
+
+The instance result is conservative. `pipe_buffer` is separately allocated,
+so its 1,499 observed accesses cannot be linked to their parent pipe mutex by
+address containment alone. Of the 1,535 `pipe_inode_info` accesses, 1,043
+have `&pipe->mutex` **inside the same instance**. Of eventfd's 456 private
+accesses, 395 have `&ctx->wqh` inside the same `eventfd_ctx`, all with IRQ and
+preemption disabled. The remaining eventfd count reads include 51 under
+`&ep->mtx` during `eventfd_poll`, which reads count without the owner lock
+*after* `poll_wait` registration. This ordering is an explicit no-lost-wakeup
+requirement in the pinned `fs/eventfd.c`; an owner-lock-only inference would
+be wrong. Pipe also has 440 private accesses with no recorded lock, mostly
+setup/teardown or lockless predicates, and 132 with core locks only. These
+figures are executions in this workload, not proof that those accesses are
+safe or exhaustive.
+
+The broad [`sync/crossings.tsv`](sync/crossings.tsv) comparison has 2
+side-level agreements, 2 mixed, 77 dynamic-only, 66 with no classifiable lock
+evidence, and 424 unobserved crossing rows. In the **217 pipe/eventfd crossing
+rows**, 52 were observed and none had complete static/dynamic side agreement.
+For private state, 15/92 observed pipe site IDs and 2/14 observed eventfd IDs
+have a nonempty static must-held set, while 67/92 and 9/14 respectively have
+a nonempty dynamic must-held class. The direct eventfd `read` and `write`
+count sites agree on `ctx->wqh`; several pipe static paths remain `unknown`
+despite dynamic `&pipe->mutex`. The broad static and instrumented guest builds
+have different struct layouts under lockdep, so anonymous `@bit` field IDs
+cannot always be joined across them. The focused private-state TSV uses the
+same instrumented Kbuild IR and guest image, and includes inlined header
+accesses. Lock class or containment agreement is still not a lifetime proof.
+
+| Clean transaction group | Crossing rows | Candidate synchronization | Can be one atomic handle call? |
+|---|---:|---|---|
+| Pipe ring reserve/commit | 14 | Owner `pipe->mutex` | Metadata transition only; copying and waits split |
+| Pipe buffer transfer | 83 | Owner mutex plus page/ops lifetime | Unresolved callback and reference pairing |
+| Pipe liveness/wait | 36 | Owner mutex plus wait-queue registration | Unresolved across sleepers and wake callbacks |
+| Pipe file binding / inode mapping / task import | 36 / 20 / 3 | Core inode/file locks and references | Binding and mapping candidates; task authority unresolved |
+| Eventfd file binding / task import | 10 / 15 | Core file/epoll rules and task recursion guard | Unresolved as one call |
+| Eventfd counter add+wake / read+reset | Private (0 crossing rows) | Owner `ctx->wqh.lock`, IRQ off | Candidate if wake ordering and no-sleep context hold |
+| Eventfd poll registration+status | Private (0 crossing rows) | Register before lockless count read; epoll core lock may be held | Unresolved |
+
+Pipe cutover must gate new file and splice entries, drain active operations
+including sleepers that drop `pipe->mutex`, pin file/inode and buffer pages,
+and coordinate `pipe->mutex` with core `inode->i_lock` (which protects
+`pipe->files` and `inode->i_pipe`). Moving wait, fasync, watch-queue, or
+`pipe_buf_operations` callback state is not solved. Eventfd cutover must also
+gate external kernel users of `eventfd_signal_mask` and ctx refs, pin the
+`kref`, drain callbacks, snapshot count under `wqh.lock`, and preserve epoll
+wait registration and `poll_wait` ordering. The current IR slice cannot
+enumerate all holders or prove that drain and rebind are complete. Thus **0
+of 217 focused boundary rows have a complete synchronization plus lifetime
+contract**; the target of resolving well above 15.6% is not met. The table
+names candidate lock obligations for review, not generated correctness.
+
+[KSplit (OSDI '22)](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)
+shows that field-sensitive shared-state analysis can identify synchronization
+points for driver isolation, including matched lock scopes and RCU, and can
+generate state synchronization at calls or critical-section boundaries. We
+reuse its idea of pairing lock/unlock only when operands alias and of keeping
+field-level read/write evidence. KSplit synchronizes replicated shared state
+across a driver boundary; here the compat tier keeps Linux's authoritative
+locks, while cutover transfers ownership once and a clean replacement must
+honour typed transaction invariants. Its alias and scope methods help find
+candidate locks, but they do not by themselves prove pipe wait-queue rebinding,
+eventfd's poll ordering, or epoch-safe lifetime transfer.

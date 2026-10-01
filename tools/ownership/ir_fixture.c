@@ -18,6 +18,15 @@ unsigned e2_read(struct pipe_inode_info *pipe)
 const struct file_operations e2_fops = { .read = e2_read };
 const struct proto_ops e2_proto_ops = { .sendmsg = e2_read };
 
+unsigned e2_different_locks(struct pipe_inode_info *a,
+                            struct pipe_inode_info *b)
+{
+	mutex_lock(a);
+	unsigned head = a->head;
+	mutex_unlock(b);
+	return head;
+}
+
 unsigned *e2_saved;
 
 void e2_forward(struct pipe_inode_info *pipe)

@@ -403,6 +403,17 @@ public:
               for (const auto &[release, releaseKind] : releases) {
                 if (releaseKind != kind ||
                     !PDT.dominates(release->getParent(), I.getParent())) continue;
+                // As in KSplit's critical-section analysis, pair only calls
+                // whose lock operands must alias; a matching name is not enough.
+                if (kind != "rcu" &&
+                    (acquire->arg_empty() || release->arg_empty() ||
+                     !acquire->getArgOperand(0)->getType()->isPointerTy() ||
+                     !release->getArgOperand(0)->getType()->isPointerTy() ||
+                     AA.alias(acquire->getArgOperand(0),
+                              LocationSize::beforeOrAfterPointer(),
+                              release->getArgOperand(0),
+                              LocationSize::beforeOrAfterPointer()) != AliasResult::MustAlias))
+                  continue;
                 if (release->getParent() == I.getParent() && !DT.dominates(&I, release))
                   continue;
                 if (guarded != "-") guarded += ',';
@@ -439,13 +450,35 @@ public:
                     << lockset(mustHeld) << '\n';
               if (instrument && exact &&
                   (std::getenv("E2_INSTRUMENT_ALL") ||
-                   dynamicCrossing(M.getSourceFileName(), key.first, I))) {
+                   dynamicCrossing(M.getSourceFileName(), key.first, I) ||
+                   (std::getenv("E2_SYNC_INSTRUMENT") &&
+                    ((StringRef(M.getSourceFileName()).ends_with("/fs/pipe.c") &&
+                      (key.first == "pipe_inode_info" || key.first == "pipe_buffer")) ||
+                     (StringRef(M.getSourceFileName()).ends_with("/fs/eventfd.c") &&
+                      key.first == "eventfd_ctx"))))) {
                 std::string id = (Twine("E2SITE:") + sys::path::filename(M.getSourceFileName()) +
                                   ":" + F.getName() + ":" + key.first + ":" +
                                   key.second + ":" + direction + ":" +
-                                  Twine(I.getDebugLoc().getLine()) + "\n").str();
+                                  Twine(I.getDebugLoc().getLine())).str();
                 IRBuilder<> builder(I.getNextNode());
                 auto *ptrTy = builder.getPtrTy();
+                bool syncTrace = std::getenv("E2_SYNC_INSTRUMENT") != nullptr;
+                if (syncTrace) {
+                  uint64_t bits = tbaaClass == key.first ? tbaaBits : 0;
+                  if (tbaaClass != key.first)
+                    for (const Field &field : fields)
+                      if (field.cls == key.first && field.name == key.second &&
+                          (ptr->stripPointerCasts() == field.pointer ||
+                           std::find(forwarded[ptr->stripPointerCasts()].begin(),
+                                     forwarded[ptr->stripPointerCasts()].end(), &field) !=
+                               forwarded[ptr->stripPointerCasts()].end())) {
+                        bits = field.offset;
+                        break;
+                      }
+                  auto type = types.find(key.first);
+                  uint64_t bytes = type == types.end() ? 0 : type->second->getSizeInBits() / 8;
+                  id += (Twine(":") + Twine(bits / 8) + ":" + Twine(bytes) + ":%px\n").str();
+                } else id += "\n";
                 Value *format = builder.CreateGlobalStringPtr(id, "e2site");
                 auto *registered = new GlobalVariable(M, ptrTy, true,
                     GlobalValue::PrivateLinkage, cast<Constant>(format), "e2site_format");
@@ -453,9 +486,12 @@ public:
                 registered->setAlignment(Align(8));
                 appendToUsed(M, {registered});
                 FunctionType *FT = FunctionType::get(builder.getInt32Ty(),
-                                                      {builder.getInt64Ty(), ptrTy}, false);
-                FunctionCallee trace = M.getOrInsertFunction("__trace_bputs", FT);
-                builder.CreateCall(trace, {builder.getInt64(0), format});
+                                                      {builder.getInt64Ty(), ptrTy}, syncTrace);
+                FunctionCallee trace = M.getOrInsertFunction(
+                    syncTrace ? "__trace_printk" : "__trace_bputs", FT);
+                if (syncTrace) builder.CreateCall(trace, {builder.getInt64(0), format,
+                                                          const_cast<Value *>(ptr)});
+                else builder.CreateCall(trace, {builder.getInt64(0), format});
               }
             }
           }

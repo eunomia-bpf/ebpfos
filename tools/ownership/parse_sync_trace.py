@@ -14,23 +14,26 @@ MARK = re.compile(r"E2(?:OP|STRESS) (BEGIN|END) ([a-z0-9_]+)")
 LOCK = re.compile(r"^lock_(acquire|acquired|release):\s+([0-9a-f]+)\s+(.*)$")
 
 
-def side(module, name):
+def side(module, cls, name):
     if "rcu_read_lock" in name:
         return "rcu"
     owner = {
         "pipe.c": ("pipe->", "pipe_mutex"),
         "splice.c": ("pipe->", "pipe_mutex"),
+        "filemap.c": ("pipe->", "pipe_mutex"),
         "eventfd.c": ("ctx->",),
         "timerfd.c": ("ctx->",),
         "eventpoll.c": ("ep->", "epi->"),
         "af_unix.c": ("u->", "unix_sk", "unix_state_lock"),
-        "shmem.c": ("info->", "pipe->"),
+        "shmem.c": ("info->",),
     }
-    if any(token in name for token in owner.get(module, ())):
+    if (cls in {"pipe_inode_info", "pipe_buffer"} and "pipe->" in name) or \
+       any(token in name for token in owner.get(module, ())):
         return "owner"
     if any(token in name for token in ("inode->", "mapping->", "file->", "sk->",
                                         "sock->", "folio->", "page->", "i_pages",
-                                        "&f->", "&sb->", "sb_writers", "&mm->")):
+                                        "&f->", "&sb->", "sb_writers", "&mm->",
+                                        "&ep->", "&pipe->")):
         return "core"
     return "unknown"
 
@@ -93,46 +96,68 @@ def main():
         if not site:
             continue
         parts = site.group(1).split(":")
-        if len(parts) != 6:
+        if len(parts) not in {6, 9}:
             continue
-        module, function, cls, field, direction, line = parts
+        module, function, cls, field, direction, line = parts[:6]
+        field_pointer, offset, size, base = "-", 0, 0, "-"
+        if len(parts) == 9:
+            offset, size = int(parts[6]), int(parts[7])
+            field_pointer = parts[8]
+            if size:
+                try:
+                    base = hex(int(field_pointer, 16) - offset)
+                except ValueError:
+                    pass
         locks = [(classes[pid].get(address, "<missing-acquire>"), address)
                  for address in held[pid]]
         lock_names = sorted({name for name, _ in locks})
-        sides = sorted({side(module, name) for name in lock_names})
+        sides = sorted({side(module, cls, name) for name in lock_names})
+        same, other = [], []
+        for name, address in locks:
+            relation = same if base != "-" and int(base, 16) <= int(address, 16) < int(base, 16) + size else other
+            relation.append(f"{name}@{address}")
         events.append((phase, pid, cpu, timestamp, module, function, cls, field,
-                       direction, line, ",".join(lock_names) or "-",
+                       direction, line, field_pointer, offset, size, base,
+                       ",".join(sorted(same)) or "-", ",".join(sorted(other)) or "-",
+                       ",".join(lock_names) or "-",
                        ",".join(f"{name}@{address}" for name, address in sorted(locks)) or "-",
                        ",".join(sides) or "none", int("rcu" in sides),
                        int(flags[0] == "d"), flags[2], flags[3]))
     if not (seen_begin and seen_end and kept == written):
         raise RuntimeError(f"incomplete/lost trace: begin={seen_begin} end={seen_end} kept={kept} written={written}")
     header = ("phase", "pid", "cpu", "timestamp", "module", "function", "struct",
-              "field", "direction", "source_line", "lock_classes", "lock_instances",
-              "lock_sides", "rcu_read", "irq_disabled", "irq_context", "preempt_depth")
+              "field", "direction", "source_line", "field_pointer", "field_offset",
+              "struct_size", "object_base", "same_object_locks", "other_object_locks",
+              "lock_classes", "lock_instances", "lock_sides", "rcu_read",
+              "irq_disabled", "irq_context", "preempt_depth")
     write_tsv(args.output_dir / "events.tsv", header, events)
     groups = collections.defaultdict(list)
     for event in events:
         groups[event[4:10]].append(event)
     aggregates = []
     for key, observations in sorted(groups.items()):
-        locksets = [set() if e[10] == "-" else set(e[10].split(",")) for e in observations]
-        sidesets = [set() if e[12] == "none" else set(e[12].split(",")) for e in observations]
-        instances = {item for e in observations if e[11] != "-" for item in e[11].split(",")}
+        locksets = [set() if e[16] == "-" else set(e[16].split(",")) for e in observations]
+        sidesets = [set() if e[18] == "none" else set(e[18].split(",")) for e in observations]
+        instances = {item for e in observations if e[17] != "-" for item in e[17].split(",")}
+        same_sets = [set() if e[14] == "-" else {x.split("@", 1)[0] for x in e[14].split(",")}
+                     for e in observations]
         aggregates.append((*key, len(observations),
                            ",".join(sorted(set.intersection(*locksets))) or "-",
                            ",".join(sorted(set.union(*locksets))) or "-",
                            ",".join(sorted(set.intersection(*sidesets))) or "none",
                            ",".join(sorted(set.union(*sidesets))) or "none",
-                           len(instances), sum(e[13] for e in observations),
-                           sum(e[14] for e in observations),
-                           sum(e[16] != "0" and e[16] != "." for e in observations)))
+                           len(instances), sum(e[19] for e in observations),
+                           sum(e[20] for e in observations),
+                           sum(e[22] != "0" and e[22] != "." for e in observations),
+                           sum(bool(s) for s in same_sets),
+                           ",".join(sorted(set.intersection(*same_sets))) or "-"))
     write_tsv(args.output_dir / "sites.tsv",
               ("module", "function", "struct", "field", "direction", "source_line",
                "executions", "must_lock_classes", "observed_lock_classes",
                "must_lock_sides", "observed_lock_sides", "lock_instances",
                "rcu_read_executions", "irq_disabled_executions",
-               "preempt_disabled_executions"), aggregates)
+               "preempt_disabled_executions", "same_object_lock_executions",
+               "must_same_object_lock_classes"), aggregates)
     print(f"{kept}/{written} trace entries; {len(events)} crossing executions; {len(aggregates)} observed sites")
 
 

@@ -20,9 +20,9 @@ under `results/e2-scale-20261001/`.
 Each `<object>.tsv` row is an **exact IR memory operation** on a core struct
 inside its owner module or a private struct outside it. `may_alias_candidates`
 in `summary.tsv` are excluded from crossing counts. A candidate lock/RCU
-scope means acquire dominance and release postdominance were observed; lock
-identity, interprocedural scope, and the correctness of a future transaction
-are not established. File/dir variants may include the same helper and must
+scope means acquire dominance, release postdominance, and AA must-alias of
+their lock operands were observed. Interprocedural scope and the correctness
+of a future transaction are not established. File/dir variants may include the same helper and must
 not be summed as independent unique operations. A missing table means its
 initializer was in another object or was supplied as a pointer at runtime.
 `functions_with_indirect_calls` counts owner functions that still have an
@@ -61,3 +61,13 @@ from guest lockdep tracepoints and records RCU/IRQ/preemption observations.
 `compare_sync.py` joins those views at exact source/IR site IDs. Agreement is
 reported by owner/core/RCU side; instance-level protection and lifetime are
 separate obligations, so agreement is not a proof of a safe boundary call.
+
+`E2_SYNC_INSTRUMENT=1` adds each exact access's field pointer, byte offset,
+and struct size to the trace, including private pipe/eventfd fields in their
+owner files. `parse_sync_trace.py` uses lockdep addresses to test whether a
+held lock lies inside that same object instance. `focused_sync.py` writes
+private-state field and site TSVs; the site view includes inlined headers and
+must use IR from the **same Kbuild config** as the guest because lockdep can
+change struct offsets. The optional `sync-cutover.yaml` is a reviewed
+sync/lifetime proposal for pipe and eventfd, not a change to lane Z's stable
+`contract.yaml` (`e2-draft-1`) schema.

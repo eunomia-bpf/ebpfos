@@ -1,572 +1,572 @@
-object	module	function	struct	field	direction	location	transaction_family	static_must	static_sides	dynamic_executions	dynamic_must_classes	dynamic_must_sides	dynamic_lock_instances	rcu_executions	irq_off_executions	preempt_off_executions	agreement_sides	static_only_sides	dynamic_only_sides	comparison
-pipe	fs/pipe.c	alloc_pipe_info	task_struct	cred	R	source/fs/pipe.c:796	task_context	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:936	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:938	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:948	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:953	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	file	private_data	W	source/fs/pipe.c:953	file_binding	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	create_pipe_files	file	@bit640	W	source/fs/pipe.c:954	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:959	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:963	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	file	private_data	W	source/fs/pipe.c:963	file_binding	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	create_pipe_files	file	@bit640	W	source/fs/pipe.c:964	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	create_pipe_files	file	f_mode	R	source/fs/pipe.c:970	file_binding	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	create_pipe_files	file	f_mode	W	source/fs/pipe.c:970	file_binding	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	create_pipe_files	file	f_mode	R	source/fs/pipe.c:971	file_binding	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	create_pipe_files	file	f_mode	W	source/fs/pipe.c:971	file_binding	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	get_pipe_inode	inode	i_ino	W	source/fs/pipe.c:894	inode_mapping	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	get_pipe_inode	inode	@bit3712	W	source/fs/pipe.c:900	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	get_pipe_inode	inode	@bit2368	W	source/fs/pipe.c:903	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	get_pipe_inode	task_struct	cred	R	source/fs/pipe.c:913	task_context	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	get_pipe_inode	task_struct	cred	R	source/fs/pipe.c:914	task_context	-	none	5	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	put_pipe_info	inode	@bit3712	W	source/fs/pipe.c:715	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_pipe_write	inode	i_sb	R	source/fs/pipe.c:609	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_pipe_write	inode	i_sb	R	source/fs/pipe.c:613	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_poll	file	private_data	R	source/fs/pipe.c:663	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:675	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:677	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:688	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_poll	file	@bit640	R	source/fs/pipe.c:691	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:695	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_ioctl	file	private_data	R	source/fs/pipe.c:621	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	inode	@bit2368	R	source/fs/pipe.c:1123	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	file	@bit640	W	source/fs/pipe.c:1127	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1130	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1131	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1141	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1142	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1145	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	inode	@bit3712	W	source/fs/pipe.c:1147	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	file	private_data	W	source/fs/pipe.c:1151	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	file	f_mode	R	source/fs/pipe.c:1159	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	file	f_flags	R	source/fs/pipe.c:1171	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	file	@bit640	W	source/fs/pipe.c:1174	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	fifo_open	file	f_flags	R	source/fs/pipe.c:1189	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_release	file	private_data	R	source/fs/pipe.c:727	file_binding	-	none	10	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	pipe_release	file	f_mode	R	source/fs/pipe.c:730	file_binding	mutex:unknown	unknown	10	&pipe->mutex	owner	2	0	0	0	none	none	owner	dynamic-only
-pipe	fs/pipe.c	pipe_release	file	f_mode	R	source/fs/pipe.c:732	file_binding	mutex:unknown	unknown	10	&pipe->mutex	owner	2	0	0	0	none	none	owner	dynamic-only
-pipe	fs/pipe.c	pipe_fasync	file	private_data	R	source/fs/pipe.c:751	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_fasync	file	f_mode	R	source/fs/pipe.c:755	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_fasync	file	f_mode	R	source/fs/pipe.c:757	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	pipe_fasync	file	f_mode	R	source/fs/pipe.c:759	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	get_pipe_info	file	private_data	R	source/fs/pipe.c:1416	file_binding	-	none	393	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	get_pipe_info	file	f_op	R	source/fs/pipe.c:1420	file_binding	-	none	392	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	get_pipe_info	file	f_op	R	source/fs/pipe.c:1420	file_binding	-	none	392	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	anon_pipe_read	file	private_data	R	source/fs/pipe.c:273	file_binding	-	none	50	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	anon_pipe_read	file	f_flags	R	source/fs/pipe.c:374	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	anon_pipe_write	file	private_data	R	source/fs/pipe.c:434	file_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-pipe	fs/pipe.c	anon_pipe_write	file	f_flags	R	source/fs/pipe.c:551	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/pipe.c	is_packetized	file	f_flags	R	source/fs/pipe.c:417	file_binding	-	none	2	&pipe->mutex	owner	2	0	0	0	none	none	owner	dynamic-only
-pipe	fs/pipe.c	pipefs_dname	inode	i_ino	R	source/fs/pipe.c:877	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	page_cache_pipe_buf_release	pipe_buffer	flags	R	source/fs/splice.c:112	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	page_cache_pipe_buf_release	pipe_buffer	flags	W	source/fs/splice.c:112	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	page_cache_pipe_buf_try_steal	pipe_buffer	flags	R	source/fs/splice.c:94	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	page_cache_pipe_buf_try_steal	pipe_buffer	flags	W	source/fs/splice.c:94	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:202	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	readers	R	source/fs/splice.c:209	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:215	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:219	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_buffer	len	W	source/fs/splice.c:220	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_buffer	private	W	source/fs/splice.c:221	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_buffer	ops	W	source/fs/splice.c:222	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:223	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:226	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_pipe	pipe_buffer	len	R	source/fs/splice.c:228	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	add_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:247	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	add_to_pipe	pipe_inode_info	readers	R	source/fs/splice.c:251	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	add_to_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:254	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	add_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:258	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	add_to_pipe	pipe_buffer	len	R	source/fs/splice.c:259	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_grow_spd	pipe_inode_info	max_usage	R	source/fs/splice.c:272	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_inode_info	max_usage	R	source/fs/splice.c:332	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_buffer	offset	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_buffer	len	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_buffer	ops	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_buffer	flags	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_buffer	private	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_inode_info	@bit384	R	source/fs/splice.c:392	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	copy_splice_read	pipe_inode_info	@bit384	W	source/fs/splice.c:392	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_next	pipe_inode_info	writers	R	source/fs/splice.c:526	pipe_liveness	-	none	2	&pipe->mutex,sb_writers	core,owner	2	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_inode_info	@bit384	R	source/fs/splice.c:445	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	R	source/fs/splice.c:452	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	offset	R	source/fs/splice.c:467	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	offset	W	source/fs/splice.c:467	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	R	source/fs/splice.c:468	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	W	source/fs/splice.c:468	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	R	source/fs/splice.c:475	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_from_pipe_feed	pipe_inode_info	files	R	source/fs/splice.c:479	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	max_usage	R	source/fs/splice.c:671	pipe_ring	-	none	49	sb_writers	core	1	0	0	0	none	none	core	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	max_usage	R	source/fs/splice.c:696	pipe_ring	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	max_usage	R	source/fs/splice.c:698	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	@bit384	R	source/fs/splice.c:706	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:713	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	offset	R	source/fs/splice.c:728	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:752	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:753	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	W	source/fs/splice.c:754	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	files	R	source/fs/splice.c:758	pipe_liveness	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	offset	R	source/fs/splice.c:761	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	offset	W	source/fs/splice.c:761	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:762	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	W	source/fs/splice.c:762	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_inode_info	writers	R	source/fs/splice.c:821	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_inode_info	@bit384	R	source/fs/splice.c:843	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:850	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:855	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	offset	R	source/fs/splice.c:864	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_inode_info	@bit384	R	source/fs/splice.c:877	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:893	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	offset	R	source/fs/splice.c:895	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	offset	W	source/fs/splice.c:895	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:896	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	W	source/fs/splice.c:896	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:899	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_to_socket	pipe_inode_info	files	R	source/fs/splice.c:907	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	do_splice_read	pipe_inode_info	max_usage	R	source/fs/splice.c:966	pipe_ring	-	none	49	&pipe->mutex	owner	2	0	0	0	none	none	owner	dynamic-only
-pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	readers	W	source/fs/splice.c:1056	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	@bit384	W	source/fs/splice.c:1120	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	ring_size	R	source/fs/splice.c:1138	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	bufs	R	source/fs/splice.c:1139	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_direct_to_actor	pipe_buffer	ops	R	source/fs/splice.c:1141	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	wait_for_space	pipe_inode_info	readers	R	source/fs/splice.c:1262	pipe_liveness	mutex:unknown	unknown	51	&pipe->mutex	owner	2	0	0	0	none	none	owner	dynamic-only
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1744	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	readers	R	source/fs/splice.c:1749	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1756	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	writers	R	source/fs/splice.c:1759	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:1767	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	R	source/fs/splice.c:1790	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	ops	W	source/fs/splice.c:1795	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	R	source/fs/splice.c:1799	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:1801	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	R	source/fs/splice.c:1818	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:1818	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	R	source/fs/splice.c:1819	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:1819	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1821	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	offset	R	source/fs/splice.c:1822	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:1822	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	R	source/fs/splice.c:1823	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1823	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:1826	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	ipipe_prep	pipe_inode_info	writers	R	source/fs/splice.c:1661	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	opipe_prep	pipe_inode_info	readers	R	source/fs/splice.c:1693	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1867	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_inode_info	readers	R	source/fs/splice.c:1870	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1877	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:1885	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	flags	R	source/fs/splice.c:1907	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	flags	W	source/fs/splice.c:1907	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	flags	R	source/fs/splice.c:1908	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	flags	W	source/fs/splice.c:1908	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	len	R	source/fs/splice.c:1910	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	len	W	source/fs/splice.c:1911	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	len	R	source/fs/splice.c:1912	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_buffer	len	R	source/fs/splice.c:1913	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	link_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:1916	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	eat_empty_buffer	pipe_buffer	len	R	source/fs/splice.c:496	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	0	0	none	none	core,owner	dynamic-only
-pipe	fs/splice.c	iter_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_to_pipe	pipe_buffer	ops	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_to_pipe	pipe_buffer	private	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:1471	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	iter_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1472	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	user_page_pipe_buf_try_steal	pipe_buffer	flags	R	source/fs/splice.c:165	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	user_page_pipe_buf_try_steal	pipe_buffer	flags	R	source/fs/splice.c:168	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	user_page_pipe_buf_try_steal	pipe_buffer	flags	W	source/fs/splice.c:168	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	fs/splice.c	pipe_to_user	pipe_buffer	offset	R	source/fs/splice.c:1493	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	offset	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	unknown	2	0	0	0	none	none	none	no-lock-evidence
-pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	len	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	unknown	2	0	0	0	none	none	none	no-lock-evidence
-pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	ops	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	unknown	2	0	0	0	none	none	none	no-lock-evidence
-pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	flags	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	unknown	2	0	0	0	none	none	none	no-lock-evidence
-pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	private	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	unknown	2	0	0	0	none	none	none	no-lock-evidence
-pipe	mm/filemap.c	splice_folio_into_pipe	pipe_inode_info	@bit384	R	source/mm/filemap.c:3026	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/filemap.c	splice_folio_into_pipe	pipe_inode_info	@bit384	W	source/mm/filemap.c:3026	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/filemap.c	filemap_splice_read	pipe_inode_info	max_usage	R	source/mm/filemap.c:3073	pipe_ring	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/shmem.c	shmem_file_splice_read	pipe_inode_info	max_usage	R	source/mm/shmem.c:3541	pipe_ring	-	none	49	&pipe->mutex	owner	2	0	0	0	none	none	owner	dynamic-only
-pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	offset	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	len	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	ops	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	flags	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	private	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_inode_info	@bit384	R	source/mm/shmem.c:3522	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_inode_info	@bit384	W	source/mm/shmem.c:3522	pipe_liveness	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:68	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:72	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:72	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:77	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:77	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_fget	file	f_op	R	source/fs/eventfd.c:330	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_ctx_fileget	file	f_op	R	source/fs/eventfd.c:370	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_ctx_fileget	file	private_data	R	source/fs/eventfd.c:373	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_write	file	private_data	R	source/fs/eventfd.c:250	file_binding	-	none	50	-	none	0	0	0	0	none	none	none	no-lock-evidence
-eventfd	fs/eventfd.c	eventfd_write	file	f_flags	R	source/fs/eventfd.c:264	file_binding	spin:eventfd_ctx.wqh	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_write	task_struct	__state	W	source/fs/eventfd.c:265	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:272	task_context	-	none	50	&ctx->wqh	owner	1	0	50	50	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:272	task_context	-	none	50	&ctx->wqh	owner	1	0	50	50	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:275	task_context	-	none	50	&ctx->wqh	owner	1	0	50	50	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:275	task_context	-	none	50	&ctx->wqh	owner	1	0	50	50	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_read	file	private_data	R	source/fs/eventfd.c:217	file_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-eventfd	fs/eventfd.c	eventfd_read	file	f_flags	R	source/fs/eventfd.c:224	file_binding	spin:eventfd_ctx.wqh	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_read	task_struct	__state	W	source/fs/eventfd.c:230	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:236	task_context	-	none	49	&ctx->wqh	owner	1	0	49	49	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:236	task_context	-	none	49	&ctx->wqh	owner	1	0	49	49	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:239	task_context	-	none	49	&ctx->wqh	owner	1	0	49	49	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:239	task_context	-	none	49	&ctx->wqh	owner	1	0	49	49	none	none	owner	dynamic-only
-eventfd	fs/eventfd.c	eventfd_poll	file	private_data	R	source/fs/eventfd.c:120	file_binding	-	none	51	&ep->mtx	unknown	3	0	0	0	none	none	none	no-lock-evidence
-eventfd	fs/eventfd.c	eventfd_release	file	private_data	R	source/fs/eventfd.c:111	file_binding	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-eventfd	fs/eventfd.c	eventfd_show_fdinfo	file	private_data	R	source/fs/eventfd.c:285	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-timerfd	fs/timerfd.c	timerfd_read_iter	file	private_data	R	source/fs/timerfd.c:265	file_binding	-	none	1	-	none	0	0	0	0	none	none	none	no-lock-evidence
-timerfd	fs/timerfd.c	timerfd_read_iter	file	f_flags	R	source/fs/timerfd.c:273	file_binding	spin:timerfd_ctx.wqh	owner	1	&ctx->wqh	owner	1	0	1	1	owner	none	none	agreement
-timerfd	fs/timerfd.c	timerfd_read_iter	task_struct	__state	W	source/fs/timerfd.c:276	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-timerfd	fs/timerfd.c	timerfd_poll	file	private_data	R	source/fs/timerfd.c:248	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-timerfd	fs/timerfd.c	timerfd_release	file	private_data	R	source/fs/timerfd.c:234	file_binding	-	none	1	-	none	0	0	0	0	none	none	none	no-lock-evidence
-timerfd	fs/timerfd.c	timerfd_show	file	private_data	R	source/fs/timerfd.c:324	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-timerfd	fs/timerfd.c	do_timerfd_settime	file	f_op	R	source/fs/timerfd.c:458	file_binding	-	none	1	-	none	0	0	0	0	none	none	none	no-lock-evidence
-timerfd	fs/timerfd.c	do_timerfd_settime	file	private_data	R	source/fs/timerfd.c:461	file_binding	-	none	1	-	none	0	0	0	0	none	none	none	no-lock-evidence
-timerfd	fs/timerfd.c	do_timerfd_gettime	file	f_op	R	source/fs/timerfd.c:522	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-timerfd	fs/timerfd.c	do_timerfd_gettime	file	private_data	R	source/fs/timerfd.c:524	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	do_signalfd4	file	private_data	R	source/fs/signalfd.c:286	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	do_signalfd4	file	f_op	R	source/fs/signalfd.c:287	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	do_signalfd4	task_struct	sighand	R	source/fs/signalfd.c:289	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	do_signalfd4	task_struct	sighand	R	source/fs/signalfd.c:291	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	do_signalfd4	task_struct	sighand	R	source/fs/signalfd.c:293	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_read_iter	file	private_data	R	source/fs/signalfd.c:204	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_read_iter	file	f_flags	R	source/fs/signalfd.c:214	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_poll	file	private_data	R	source/fs/signalfd.c:53	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_poll	task_struct	sighand	R	source/fs/signalfd.c:56	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_poll	task_struct	sighand	R	source/fs/signalfd.c:58	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_poll	task_struct	signal	R	source/fs/signalfd.c:60	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_poll	task_struct	sighand	R	source/fs/signalfd.c:63	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_release	file	private_data	R	source/fs/signalfd.c:47	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_show_fdinfo	file	private_data	R	source/fs/signalfd.c:232	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:161	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:170	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:174	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	__state	W	source/fs/signalfd.c:176	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:184	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:186	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:188	task_context	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:190	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	__state	W	source/fs/signalfd.c:191	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	eventpoll_release_file	file	f_ep	R	source/fs/eventpoll.c:1298	file_binding	spin:unknown	unknown	6	&f->f_lock	core	2	0	0	6	none	none	core	dynamic-only
-epoll	fs/eventpoll.c	eventpoll_release_file	file	f_ep	R	source/fs/eventpoll.c:1298	file_binding	spin:unknown	unknown	6	&f->f_lock	core	2	0	0	6	none	none	core	dynamic-only
-epoll	fs/eventpoll.c	eventpoll_release_file	file	f_ep	R	source/fs/eventpoll.c:1299	file_binding	spin:unknown	unknown	2	&f->f_lock	core	2	0	0	2	none	none	core	dynamic-only
-epoll	fs/eventpoll.c	ep_remove_file	file	f_ep	R	source/fs/eventpoll.c:1034	file_binding	spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	4	0	0	2	none	none	core,owner	dynamic-only
-epoll	fs/eventpoll.c	ep_remove_file	file	f_ep	W	source/fs/eventpoll.c:1037	file_binding	spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	4	0	0	2	none	none	core,owner	dynamic-only
-epoll	fs/eventpoll.c	do_epoll_ctl	file	private_data	R	source/fs/eventpoll.c:2533	file_binding	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-epoll	fs/eventpoll.c	do_epoll_ctl	file	f_ep	R	source/fs/eventpoll.c:2554	file_binding	mutex:unknown	unknown	2	&ep->mtx	owner	2	0	0	0	none	none	owner	dynamic-only
-epoll	fs/eventpoll.c	do_epoll_ctl	file	private_data	R	source/fs/eventpoll.c:2563	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	is_file_epoll	file	f_op	R	source/fs/eventpoll.c:470	file_binding	-	none	110	-	none	5	0	0	2	none	none	none	no-lock-evidence
-epoll	fs/eventpoll.c	ep_insert	file	private_data	R	source/fs/eventpoll.c:1833	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	epoll_sendevents	file	private_data	R	source/fs/eventpoll.c:2671	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_alloc	task_struct	cred	R	source/fs/eventpoll.c:1339	task_context	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-epoll	fs/eventpoll.c	ep_eventpoll_release	file	private_data	R	source/fs/eventpoll.c:1164	file_binding	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-epoll	fs/eventpoll.c	ep_show_fdinfo	file	private_data	R	source/fs/eventpoll.c:1247	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_show_fdinfo	file	f_pos	R	source/fs/eventpoll.c:1259	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_show_fdinfo	inode	i_ino	R	source/fs/eventpoll.c:1260	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_show_fdinfo	inode	i_sb	R	source/fs/eventpoll.c:1260	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	__ep_eventpoll_poll	file	private_data	R	source/fs/eventpoll.c:1176	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_eventpoll_bp_ioctl	file	private_data	R	source/fs/eventpoll.c:669	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_loop_check_proc	file	private_data	R	source/fs/eventpoll.c:2327	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	list_file	file	f_ep	R	source/fs/eventpoll.c:417	file_binding	-	none	1	&ep->mtx,epnested_mutex	owner,unknown	2	0	0	0	none	none	owner	dynamic-only
-epoll	fs/eventpoll.c	ep_set_busy_poll_napi_id	socket	sk	R	source/fs/eventpoll.c:649	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_set_busy_poll_napi_id	sock	sk_napi_id	R	source/fs/eventpoll.c:653	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_attach_file	file	private_data	R	source/fs/eventpoll.c:1712	file_binding	mutex:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	R	source/fs/eventpoll.c:1716	file_binding	mutex:unknown	unknown	2	&ep->mtx	owner	3	0	0	0	none	none	owner	dynamic-only
-epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	R	source/fs/eventpoll.c:1724	file_binding	mutex:unknown,spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	5	0	0	2	none	none	core,owner	dynamic-only
-epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	W	source/fs/eventpoll.c:1730	file_binding	mutex:unknown,spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	5	0	0	2	none	none	core,owner	dynamic-only
-epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	R	source/fs/eventpoll.c:1733	file_binding	mutex:unknown,spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	5	0	0	2	none	none	core,owner	dynamic-only
-epoll	fs/eventpoll.c	do_epoll_wait	file	private_data	R	source/fs/eventpoll.c:2704	file_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-epoll	fs/eventpoll.c	ep_poll	task_struct	__state	W	source/fs/eventpoll.c:2256	task_context	spin:eventpoll.seq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-epoll	fs/eventpoll.c	ep_poll	task_struct	__state	W	source/fs/eventpoll.c:2275	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_flags	R	source/fs/anon_inodes.c:122	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_flags	W	source/fs/anon_inodes.c:122	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_op	W	source/fs/anon_inodes.c:123	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	__anon_inode_getfile	inode	i_mapping	R	source/fs/anon_inodes.c:171	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	__anon_inode_getfile	file	f_mapping	W	source/fs/anon_inodes.c:171	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	__anon_inode_getfile	file	private_data	W	source/fs/anon_inodes.c:173	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	anon_inode_getfile_fmode	file	f_mode	R	source/fs/anon_inodes.c:234	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	anon_inode_getfile_fmode	file	f_mode	W	source/fs/anon_inodes.c:234	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-anon_inode	fs/anon_inodes.c	anon_inode_init	inode	i_op	W	source/fs/anon_inodes.c:354	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_ino	W	source/fs/ramfs/inode.c:63	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:65	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	address_space	a_ops	W	source/fs/ramfs/inode.c:65	folio_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:66	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:67	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:74	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:75	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:78	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:79	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:85	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_symlink	inode	i_sb	R	source/fs/ramfs/inode.c:142	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_mknod	inode	i_sb	R	source/fs/ramfs/inode.c:101	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_regular	fs/ramfs/inode.c	ramfs_tmpfile	inode	i_sb	R	source/fs/ramfs/inode.c:172	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_ino	W	source/fs/ramfs/inode.c:63	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:65	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	address_space	a_ops	W	source/fs/ramfs/inode.c:65	folio_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:66	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:67	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:74	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:75	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:78	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:79	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:85	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_symlink	inode	i_sb	R	source/fs/ramfs/inode.c:142	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_mknod	inode	i_sb	R	source/fs/ramfs/inode.c:101	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-ramfs_dir	fs/ramfs/inode.c	ramfs_tmpfile	inode	i_sb	R	source/fs/ramfs/inode.c:172	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_inode_acct_blocks	inode	i_sb	R	source/mm/shmem.c:224	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	0	0	none	none	core	dynamic-only
-shmem_regular	mm/shmem.c	shmem_acct_blocks	task_struct	mm	R	source/mm/shmem.c:211	task_context	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	0	0	none	none	core	dynamic-only
-shmem_regular	mm/shmem.c	shmem_mapping	address_space	a_ops	R	source/mm/shmem.c:279	folio_mapping	-	none	141	-	none	14	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_recalc_inode	inode	i_mapping	R	source/mm/shmem.c:447	inode_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	0	0	4	none	none	core,owner	dynamic-only
-shmem_regular	mm/shmem.c	shmem_recalc_inode	address_space	nrpages	R	source/mm/shmem.c:447	folio_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	0	0	4	none	none	core,owner	dynamic-only
-shmem_regular	mm/shmem.c	shmem_inode_unacct_blocks	inode	i_sb	R	source/mm/shmem.c:257	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	R	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	0	4	4	none	none	core	dynamic-only
-shmem_regular	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	W	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	0	4	4	none	none	core	dynamic-only
-shmem_regular	mm/shmem.c	shmem_undo_range	inode	i_mapping	R	source/mm/shmem.c:1111	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_get_folio	inode	i_mapping	R	source/mm/shmem.c:2669	inode_mapping	-	none	109	-	none	11	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2473	inode_mapping	-	none	117	-	none	11	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2486	inode_mapping	-	none	117	-	none	11	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2508	inode_mapping	-	none	113	-	none	8	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_sb	R	source/mm/shmem.c:2576	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_get_unmapped_area	task_struct	personality	R	source/mm/shmem.c:2785	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_get_partial_folio	inode	i_mapping	R	source/mm/shmem.c:1084	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_get_partial_folio	inode	i_mapping	R	source/mm/shmem.c:1089	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_swapin_folio	inode	i_mapping	R	source/mm/shmem.c:2293	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_split_large_entry	inode	i_mapping	R	source/mm/shmem.c:2213	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_set_folio_swapin_error	inode	i_mapping	R	source/mm/shmem.c:2186	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_mapping	R	source/mm/shmem.c:1941	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	0	0	none	none	core	dynamic-only
-shmem_regular	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_sb	R	source/mm/shmem.c:2005	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_alloc_and_add_folio	address_space	nrpages	R	source/mm/shmem.c:2018	folio_mapping	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_write_begin	inode	i_size	R	source/mm/shmem.c:3294	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_write_begin	inode	i_size	R	source/mm/shmem.c:3298	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_write_end	inode	i_size	R	source/mm/shmem.c:3323	inode_mapping	-	none	51	&sb->s_type->i_mutex_key,sb_writers	core	7	0	0	0	none	none	core	dynamic-only
-shmem_regular	mm/shmem.c	shmem_getattr	inode	i_mapping	R	source/mm/shmem.c:1290	inode_mapping	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_getattr	address_space	nrpages	R	source/mm/shmem.c:1290	folio_mapping	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_setattr	inode	i_size	R	source/mm/shmem.c:1336	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_setattr	inode	i_mapping	R	source/mm/shmem.c:1359	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_setattr	inode	i_mapping	R	source/mm/shmem.c:1366	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_reacct_size	task_struct	mm	R	source/mm/shmem.c:192	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_file_llseek	file	f_mapping	R	source/mm/shmem.c:3642	file_binding	-	none	3	-	none	0	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_file_llseek	inode	i_size	R	source/mm/shmem.c:3653	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_file_read_iter	inode	i_mapping	R	source/mm/shmem.c:3345	inode_mapping	-	none	9	-	none	4	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_file_write_iter	file	f_mapping	R	source/mm/shmem.c:3464	file_binding	-	none	51	sb_writers	core	3	0	0	0	none	none	core	dynamic-only
-shmem_regular	mm/shmem.c	shmem_file_open	file	f_mode	R	source/mm/shmem.c:2970	file_binding	-	none	8	-	none	0	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_file_open	file	f_mode	W	source/mm/shmem.c:2970	file_binding	-	none	8	-	none	0	0	0	0	none	none	none	no-lock-evidence
-shmem_regular	mm/shmem.c	shmem_file_splice_read	inode	i_mapping	R	source/mm/shmem.c:3533	inode_mapping	-	none	49	&pipe->mutex	owner	2	0	0	0	none	none	owner	dynamic-only
-shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_sb	R	source/mm/shmem.c:3664	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_fallocate	file	f_mapping	R	source/mm/shmem.c:3681	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3696	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3706	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_size	R	source/mm/shmem.c:3719	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3738	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_size	R	source/mm/shmem.c:3809	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3813	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_regular	mm/shmem.c	shmem_mmap_prepare	inode	@bit384	R	source/mm/shmem.c:2961	inode_mapping	-	none	16	&mm->mmap_lock	core	3	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_inode_acct_blocks	inode	i_sb	R	source/mm/shmem.c:224	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_acct_blocks	task_struct	mm	R	source/mm/shmem.c:211	task_context	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_mapping	address_space	a_ops	R	source/mm/shmem.c:279	folio_mapping	-	none	141	-	none	14	0	0	0	none	none	none	no-lock-evidence
-shmem_dir	mm/shmem.c	shmem_recalc_inode	inode	i_mapping	R	source/mm/shmem.c:447	inode_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	0	0	4	none	none	core,owner	dynamic-only
-shmem_dir	mm/shmem.c	shmem_recalc_inode	address_space	nrpages	R	source/mm/shmem.c:447	folio_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	0	0	4	none	none	core,owner	dynamic-only
-shmem_dir	mm/shmem.c	shmem_inode_unacct_blocks	inode	i_sb	R	source/mm/shmem.c:257	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	R	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	0	4	4	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	W	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	0	4	4	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_get_folio	inode	i_mapping	R	source/mm/shmem.c:2669	inode_mapping	-	none	109	-	none	11	0	0	0	none	none	none	no-lock-evidence
-shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2473	inode_mapping	-	none	117	-	none	11	0	0	0	none	none	none	no-lock-evidence
-shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2486	inode_mapping	-	none	117	-	none	11	0	0	0	none	none	none	no-lock-evidence
-shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2508	inode_mapping	-	none	113	-	none	8	0	0	0	none	none	none	no-lock-evidence
-shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_sb	R	source/mm/shmem.c:2576	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_swapin_folio	inode	i_mapping	R	source/mm/shmem.c:2293	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_split_large_entry	inode	i_mapping	R	source/mm/shmem.c:2213	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_set_folio_swapin_error	inode	i_mapping	R	source/mm/shmem.c:2186	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_mapping	R	source/mm/shmem.c:1941	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_sb	R	source/mm/shmem.c:2005	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_alloc_and_add_folio	address_space	nrpages	R	source/mm/shmem.c:2018	folio_mapping	spin:unknown	unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_ino	W	source/mm/shmem.c:3080	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_blocks	W	source/mm/shmem.c:3082	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_generation	W	source/mm/shmem.c:3084	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_mapping	R	source/mm/shmem.c:3102	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_mapping	R	source/mm/shmem.c:3106	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_op	W	source/mm/shmem.c:3110	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_mapping	R	source/mm/shmem.c:3114	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	__shmem_get_inode	address_space	a_ops	W	source/mm/shmem.c:3114	folio_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_op	W	source/mm/shmem.c:3115	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	@bit2368	W	source/mm/shmem.c:3116	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_size	W	source/mm/shmem.c:3123	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_op	W	source/mm/shmem.c:3124	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	__shmem_get_inode	inode	@bit2368	W	source/mm/shmem.c:3125	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_getattr	inode	i_mapping	R	source/mm/shmem.c:1290	inode_mapping	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-shmem_dir	mm/shmem.c	shmem_getattr	address_space	nrpages	R	source/mm/shmem.c:1290	folio_mapping	-	none	2	-	none	0	0	0	0	none	none	none	no-lock-evidence
-shmem_dir	mm/shmem.c	shmem_link	inode	@bit384	R	source/mm/shmem.c:3951	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_link	inode	i_sb	R	source/mm/shmem.c:3952	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_link	inode	@bit384	R	source/mm/shmem.c:3959	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_link	inode	i_sb	R	source/mm/shmem.c:3960	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_link	inode	i_size	R	source/mm/shmem.c:3964	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_link	inode	i_size	W	source/mm/shmem.c:3964	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_unlink	inode	@bit384	R	source/mm/shmem.c:3973	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_unlink	inode	i_sb	R	source/mm/shmem.c:3974	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_unlink	inode	i_size	R	source/mm/shmem.c:3978	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_unlink	inode	i_size	W	source/mm/shmem.c:3978	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	inode	i_sb	R	source/mm/shmem.c:4092	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	inode	i_size	W	source/mm/shmem.c:4106	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	inode	i_op	W	source/mm/shmem.c:4113	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	inode	i_mapping	R	source/mm/shmem.c:4117	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	address_space	a_ops	W	source/mm/shmem.c:4117	folio_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	inode	i_op	W	source/mm/shmem.c:4121	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	inode	i_size	R	source/mm/shmem.c:4128	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_symlink	inode	i_size	W	source/mm/shmem.c:4128	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_mknod	inode	i_sb	R	source/mm/shmem.c:3859	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_mknod	inode	i_size	R	source/mm/shmem.c:3876	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_mknod	inode	i_size	W	source/mm/shmem.c:3876	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	0	0	none	none	core	dynamic-only
-shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	R	source/mm/shmem.c:4071	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	W	source/mm/shmem.c:4071	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	R	source/mm/shmem.c:4072	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	W	source/mm/shmem.c:4072	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-shmem_dir	mm/shmem.c	shmem_tmpfile	inode	i_sb	R	source/mm/shmem.c:3895	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_fault	file	f_mapping	R	source/mm/secretmem.c:52	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_file_create	inode	i_mapping	R	source/mm/secretmem.c:205	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_file_create	inode	i_mapping	R	source/mm/secretmem.c:206	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_file_create	inode	i_op	W	source/mm/secretmem.c:208	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_file_create	inode	i_mapping	R	source/mm/secretmem.c:209	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_file_create	address_space	a_ops	W	source/mm/secretmem.c:209	folio_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_file_create	inode	i_size	W	source/mm/secretmem.c:213	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_setattr	inode	i_mapping	R	source/mm/secretmem.c:168	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-secretmem	mm/secretmem.c	secretmem_setattr	inode	i_size	R	source/mm/secretmem.c:174	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	__unix_dgram_recvmsg	sock	sk_socket	R	source/net/unix/af_unix.c:2571	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	__unix_dgram_recvmsg	sock	sk_type	R	source/net/unix/af_unix.c:2606	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	__unix_dgram_recvmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2607	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	__unix_stream_recvmsg	sock	sk_socket	R	source/net/unix/af_unix.c:3137	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_read_generic	socket	sk	R	source/net/unix/af_unix.c:2918	socket_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_stream_read_generic	sock	sk_shutdown	R	source/net/unix/af_unix.c:2990	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_inq_len	sock	sk_type	R	source/net/unix/af_unix.c:3255	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_inq_len	sock	sk_type	R	source/net/unix/af_unix.c:3259	socket_binding	spin:sock.sk_receive_queue	core	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_inq_len	sock	sk_receive_queue	R	source/net/unix/af_unix.c:3260	socket_binding	spin:sock.sk_receive_queue	core	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_recv_urg	socket	sk	R	source/net/unix/af_unix.c:2766	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_data_wait	sock	sk_err	R	source/net/unix/af_unix.c:2728	socket_binding	spin:unix_sock.peer_wq,wait:unknown	owner,unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_data_wait	sock	sk_shutdown	R	source/net/unix/af_unix.c:2729	socket_binding	spin:unix_sock.peer_wq,wait:unknown	owner,unknown	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_may_passcred	sock	@bit4960	R	source/net/unix/af_unix.c:806	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_may_passcred	sock	@bit4960	R	source/net/unix/af_unix.c:806	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_create	socket	type	R	source/net/unix/af_unix.c:1148	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_create	socket	ops	W	source/net/unix/af_unix.c:1151	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_create	socket	type	W	source/net/unix/af_unix.c:1158	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_create	socket	ops	W	source/net/unix/af_unix.c:1161	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_create	socket	ops	W	source/net/unix/af_unix.c:1164	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_create	socket	type	R	source/net/unix/af_unix.c:1170	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_create1	sock	@bit4960	R	source/net/unix/af_unix.c:1107	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_create1	sock	@bit4960	W	source/net/unix/af_unix.c:1107	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_allocation	W	source/net/unix/af_unix.c:1109	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_write_space	W	source/net/unix/af_unix.c:1110	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_max_ack_backlog	W	source/net/unix/af_unix.c:1111	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_destruct	W	source/net/unix/af_unix.c:1112	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_release	socket	sk	R	source/net/unix/af_unix.c:1179	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	0	0	none	none	core	dynamic-only
-unix_socket	net/unix/af_unix.c	unix_release	socket	sk	W	source/net/unix/af_unix.c:1186	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	0	0	none	none	core	dynamic-only
-unix_socket	net/unix/af_unix.c	unix_bind	socket	sk	R	source/net/unix/af_unix.c:1467	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	socket	sk	R	source/net/unix/af_unix.c:1633	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	socket	type	R	source/net/unix/af_unix.c:1663	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_type	R	source/net/unix/af_unix.c:1678	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_shutdown	R	source/net/unix/af_unix.c:1694	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_type	R	source/net/unix/af_unix.c:1743	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_type	W	source/net/unix/af_unix.c:1743	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	@bit4960	R	source/net/unix/af_unix.c:1744	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	@bit4960	W	source/net/unix/af_unix.c:1744	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	@bit2048	W	source/net/unix/af_unix.c:1749	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_data_ready	R	source/net/unix/af_unix.c:1793	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_socketpair	socket	sk	R	source/net/unix/af_unix.c:1812	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_socketpair	socket	sk	R	source/net/unix/af_unix.c:1812	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_accept	socket	sk	R	source/net/unix/af_unix.c:1843	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_accept	socket	type	R	source/net/unix/af_unix.c:1848	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_accept	socket	type	R	source/net/unix/af_unix.c:1848	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_accept	sock	sk_type	R	source/net/unix/af_unix.c:1872	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_getname	socket	sk	R	source/net/unix/af_unix.c:1890	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_poll	socket	sk	R	source/net/unix/af_unix.c:3361	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_shutdown	R	source/net/unix/af_unix.c:3368	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_err	R	source/net/unix/af_unix.c:3372	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_type	R	source/net/unix/af_unix.c:3390	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_type	R	source/net/unix/af_unix.c:3390	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_ioctl	socket	sk	R	source/net/unix/af_unix.c:3295	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_ioctl	sock	sk_type	R	source/net/unix/af_unix.c:3321	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_listen	socket	sk	R	source/net/unix/af_unix.c:812	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_listen	socket	type	R	source/net/unix/af_unix.c:817	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_listen	socket	type	R	source/net/unix/af_unix.c:817	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_listen	sock	sk_max_ack_backlog	R	source/net/unix/af_unix.c:829	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_listen	sock	sk_max_ack_backlog	W	source/net/unix/af_unix.c:831	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	socket	sk	R	source/net/unix/af_unix.c:3200	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	R	source/net/unix/af_unix.c:3213	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	W	source/net/unix/af_unix.c:3213	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_state_change	R	source/net/unix/af_unix.c:3218	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_type	R	source/net/unix/af_unix.c:3221	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_type	R	source/net/unix/af_unix.c:3221	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	R	source/net/unix/af_unix.c:3233	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	W	source/net/unix/af_unix.c:3233	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_state_change	R	source/net/unix/af_unix.c:3235	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_setsockopt	socket	sk	R	source/net/unix/af_unix.c:934	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_setsockopt	socket	sk	R	source/net/unix/af_unix.c:935	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_setsockopt	sock	sk_type	R	source/net/unix/af_unix.c:952	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_show_fdinfo	socket	sk	R	source/net/unix/af_unix.c:896	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_show_fdinfo	socket	type	R	source/net/unix/af_unix.c:909	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	socket	sk	R	source/net/unix/af_unix.c:2385	socket_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2420	socket_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_sndbuf	R	source/net/unix/af_unix.c:2433	socket_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2480	socket_binding	spin:unix_sock.peer_wq	owner	49	&u->lock	owner	2	0	0	49	owner	none	none	agreement
-unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	@bit4960	R	source/net/unix/af_unix.c:2483	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_data_ready	R	source/net/unix/af_unix.c:2497	socket_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_stream_recvmsg	socket	sk	R	source/net/unix/af_unix.c:3158	socket_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_stream_splice_read	socket	file	R	source/net/unix/af_unix.c:3191	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_splice_read	file	f_flags	R	source/net/unix/af_unix.c:3191	file_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_shutdown	W	source/net/unix/af_unix.c:679	socket_binding	spin:unix_sock.peer_wq	owner	4	&sb->s_type->i_mutex_key,&u->lock	core,owner	6	0	0	4	owner	none	core	mixed
-unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_type	R	source/net/unix/af_unix.c:698	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	0	0	none	none	core	dynamic-only
-unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_type	R	source/net/unix/af_unix.c:698	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	0	0	none	none	core	dynamic-only
-unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_shutdown	W	source/net/unix/af_unix.c:707	socket_binding	spin:unix_sock.peer_wq	owner	4	&sb->s_type->i_mutex_key,&u->lock	core,owner	6	0	0	4	owner	none	core	mixed
-unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_err	W	source/net/unix/af_unix.c:709	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_state_change	R	source/net/unix/af_unix.c:711	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	0	0	none	none	core	dynamic-only
-unix_socket	net/unix/af_unix.c	unix_autobind	sock	sk_type	R	source/net/unix/af_unix.c:1322	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_bind_bsd	sock	sk_socket	R	source/net/unix/af_unix.c:1355	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_bind_abstract	sock	sk_type	R	source/net/unix/af_unix.c:1443	socket_binding	mutex:unix_sock.bindlock	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_bsd_hash	inode	i_ino	R	source/net/unix/af_unix.c:212	inode_mapping	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	prepare_peercred	task_struct	cred	R	source/net/unix/af_unix.c:753	task_context	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_recvq_full_lockless	sock	sk_max_ack_backlog	R	source/net/unix/af_unix.c:290	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_wait_for_peer	sock	sk_shutdown	R	source/net/unix/af_unix.c:1617	socket_binding	wait:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	init_peercred	sock	sk_peer_pid	W	source/net/unix/af_unix.c:775	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	init_peercred	sock	sk_peer_cred	W	source/net/unix/af_unix.c:776	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_pid	R	source/net/unix/af_unix.c:799	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_pid	W	source/net/unix/af_unix.c:799	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_cred	R	source/net/unix/af_unix.c:800	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_cred	W	source/net/unix/af_unix.c:800	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_find_bsd	sock	sk_type	R	source/net/unix/af_unix.c:1235	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_writable	sock	sk_sndbuf	R	source/net/unix/af_unix.c:594	socket_binding	-	none	49	&u->iolock,rcu_read_lock	owner,rcu	3	49	0	0	none	none	owner,rcu	dynamic-only
-unix_socket	net/unix/af_unix.c	unix_open_file	task_struct	cred	R	source/net/unix/af_unix.c:3290	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	update_peercred	sock	sk_peer_pid	R	source/net/unix/af_unix.c:785	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	update_peercred	sock	sk_peer_cred	R	source/net/unix/af_unix.c:786	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_maybe_add_creds	sock	sk_socket	R	source/net/unix/af_unix.c:2030	socket_binding	-	none	49	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_maybe_add_creds	task_struct	cred	R	source/net/unix/af_unix.c:2040	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	queue_oob	sock	sk_shutdown	R	source/net/unix/af_unix.c:2351	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	queue_oob	sock	@bit4960	R	source/net/unix/af_unix.c:2356	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	queue_oob	sock	sk_data_ready	R	source/net/unix/af_unix.c:2371	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	too_many_unix_fds	task_struct	cred	R	source/net/unix/af_unix.c:1934	task_context	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_stream_splice_actor	socket	sk	R	source/net/unix/af_unix.c:3171	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_connect	socket	sk	R	source/net/unix/af_unix.c:1514	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_connect	socket	type	R	source/net/unix/af_unix.c:1538	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_connect	sock	sk_socket	R	source/net/unix/af_unix.c:1557	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_connect	sock	sk_socket	R	source/net/unix/af_unix.c:1557	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_poll	socket	sk	R	source/net/unix/af_unix.c:3407	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_poll	sock	sk_shutdown	R	source/net/unix/af_unix.c:3415	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_poll	sock	sk_err	R	source/net/unix/af_unix.c:3419	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_poll	sock	sk_type	R	source/net/unix/af_unix.c:3436	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	socket	sk	R	source/net/unix/af_unix.c:2091	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_sndbuf	R	source/net/unix/af_unix.c:2128	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_type	R	source/net/unix/af_unix.c:2164	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_type	R	source/net/unix/af_unix.c:2202	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2238	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	@bit4960	R	source/net/unix/af_unix.c:2243	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_type	R	source/net/unix/af_unix.c:2248	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_socket	R	source/net/unix/af_unix.c:2249	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_socket	R	source/net/unix/af_unix.c:2249	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_data_ready	R	source/net/unix/af_unix.c:2298	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_recvmsg	socket	sk	R	source/net/unix/af_unix.c:2679	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_dgram_disconnected	sock	sk_err	W	source/net/unix/af_unix.c:629	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_seqpacket_sendmsg	socket	sk	R	source/net/unix/af_unix.c:2531	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_seqpacket_recvmsg	socket	sk	R	source/net/unix/af_unix.c:2549	socket_binding	-	none	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_unbound_hash	sock	sk_type	R	source/net/unix/af_unix.c:205	socket_binding	-	none	4	-	none	0	0	0	0	none	none	none	no-lock-evidence
-unix_socket	net/unix/af_unix.c	unix_write_space	sock	@bit2048	R	source/net/unix/af_unix.c:603	socket_binding	rcu:read	rcu	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_seq_show	sock	sk_type	R	source/net/unix/af_unix.c:3568	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
-unix_socket	net/unix/af_unix.c	unix_seq_show	sock	sk_socket	R	source/net/unix/af_unix.c:3569	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	0	0	none	none	none	unobserved
+object	module	function	struct	field	direction	location	transaction_family	static_must	static_sides	dynamic_executions	dynamic_must_classes	dynamic_must_sides	dynamic_lock_instances	same_object_lock_executions	must_same_object_lock_classes	rcu_executions	irq_off_executions	preempt_off_executions	agreement_sides	static_only_sides	dynamic_only_sides	comparison
+pipe	fs/pipe.c	alloc_pipe_info	task_struct	cred	R	source/fs/pipe.c:796	task_context	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:936	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:938	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:948	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:953	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	file	private_data	W	source/fs/pipe.c:953	file_binding	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	create_pipe_files	file	@bit640	W	source/fs/pipe.c:954	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:959	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	inode	@bit3712	R	source/fs/pipe.c:963	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	file	private_data	W	source/fs/pipe.c:963	file_binding	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	create_pipe_files	file	@bit640	W	source/fs/pipe.c:964	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	create_pipe_files	file	f_mode	R	source/fs/pipe.c:970	file_binding	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	create_pipe_files	file	f_mode	W	source/fs/pipe.c:970	file_binding	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	create_pipe_files	file	f_mode	R	source/fs/pipe.c:971	file_binding	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	create_pipe_files	file	f_mode	W	source/fs/pipe.c:971	file_binding	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	get_pipe_inode	inode	i_ino	W	source/fs/pipe.c:894	inode_mapping	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	get_pipe_inode	inode	@bit3712	W	source/fs/pipe.c:900	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	get_pipe_inode	inode	@bit2368	W	source/fs/pipe.c:903	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	get_pipe_inode	task_struct	cred	R	source/fs/pipe.c:913	task_context	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	get_pipe_inode	task_struct	cred	R	source/fs/pipe.c:914	task_context	-	none	5	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	put_pipe_info	inode	@bit3712	W	source/fs/pipe.c:715	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_pipe_write	inode	i_sb	R	source/fs/pipe.c:609	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_pipe_write	inode	i_sb	R	source/fs/pipe.c:613	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_poll	file	private_data	R	source/fs/pipe.c:663	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:675	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:677	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:688	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_poll	file	@bit640	R	source/fs/pipe.c:691	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_poll	file	f_mode	R	source/fs/pipe.c:695	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_ioctl	file	private_data	R	source/fs/pipe.c:621	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	inode	@bit2368	R	source/fs/pipe.c:1123	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	file	@bit640	W	source/fs/pipe.c:1127	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1130	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1131	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1141	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1142	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	inode	@bit3712	R	source/fs/pipe.c:1145	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	inode	@bit3712	W	source/fs/pipe.c:1147	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	file	private_data	W	source/fs/pipe.c:1151	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	file	f_mode	R	source/fs/pipe.c:1159	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	file	f_flags	R	source/fs/pipe.c:1171	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	file	@bit640	W	source/fs/pipe.c:1174	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	fifo_open	file	f_flags	R	source/fs/pipe.c:1189	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_release	file	private_data	R	source/fs/pipe.c:727	file_binding	-	none	10	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	pipe_release	file	f_mode	R	source/fs/pipe.c:730	file_binding	mutex:unknown	unknown	10	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	fs/pipe.c	pipe_release	file	f_mode	R	source/fs/pipe.c:732	file_binding	mutex:unknown	unknown	10	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	fs/pipe.c	pipe_fasync	file	private_data	R	source/fs/pipe.c:751	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_fasync	file	f_mode	R	source/fs/pipe.c:755	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_fasync	file	f_mode	R	source/fs/pipe.c:757	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	pipe_fasync	file	f_mode	R	source/fs/pipe.c:759	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	get_pipe_info	file	private_data	R	source/fs/pipe.c:1416	file_binding	-	none	393	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	get_pipe_info	file	f_op	R	source/fs/pipe.c:1420	file_binding	-	none	392	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	get_pipe_info	file	f_op	R	source/fs/pipe.c:1420	file_binding	-	none	392	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	anon_pipe_read	file	private_data	R	source/fs/pipe.c:273	file_binding	-	none	50	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	anon_pipe_read	file	f_flags	R	source/fs/pipe.c:374	file_binding	-	none	1	&pipe->mutex	owner	1	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	fs/pipe.c	anon_pipe_write	file	private_data	R	source/fs/pipe.c:434	file_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+pipe	fs/pipe.c	anon_pipe_write	file	f_flags	R	source/fs/pipe.c:551	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/pipe.c	is_packetized	file	f_flags	R	source/fs/pipe.c:417	file_binding	-	none	2	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	fs/pipe.c	pipefs_dname	inode	i_ino	R	source/fs/pipe.c:877	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	page_cache_pipe_buf_release	pipe_buffer	flags	R	source/fs/splice.c:112	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	page_cache_pipe_buf_release	pipe_buffer	flags	W	source/fs/splice.c:112	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	page_cache_pipe_buf_try_steal	pipe_buffer	flags	R	source/fs/splice.c:94	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	page_cache_pipe_buf_try_steal	pipe_buffer	flags	W	source/fs/splice.c:94	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:202	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	readers	R	source/fs/splice.c:209	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:215	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:219	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_buffer	len	W	source/fs/splice.c:220	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_buffer	private	W	source/fs/splice.c:221	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_buffer	ops	W	source/fs/splice.c:222	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:223	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:226	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_pipe	pipe_buffer	len	R	source/fs/splice.c:228	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	add_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:247	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	add_to_pipe	pipe_inode_info	readers	R	source/fs/splice.c:251	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	add_to_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:254	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	add_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:258	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	add_to_pipe	pipe_buffer	len	R	source/fs/splice.c:259	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_grow_spd	pipe_inode_info	max_usage	R	source/fs/splice.c:272	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_inode_info	max_usage	R	source/fs/splice.c:332	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_buffer	offset	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_buffer	len	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_buffer	ops	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_buffer	flags	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_buffer	private	W	source/fs/splice.c:386	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_inode_info	@bit384	R	source/fs/splice.c:392	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	copy_splice_read	pipe_inode_info	@bit384	W	source/fs/splice.c:392	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_next	pipe_inode_info	writers	R	source/fs/splice.c:526	pipe_liveness	-	none	2	&pipe->mutex,sb_writers	core,owner	2	2	&pipe->mutex	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_inode_info	@bit384	R	source/fs/splice.c:445	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	R	source/fs/splice.c:452	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	offset	R	source/fs/splice.c:467	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	offset	W	source/fs/splice.c:467	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	R	source/fs/splice.c:468	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	W	source/fs/splice.c:468	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_buffer	len	R	source/fs/splice.c:475	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_from_pipe_feed	pipe_inode_info	files	R	source/fs/splice.c:479	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	max_usage	R	source/fs/splice.c:671	pipe_ring	-	none	49	sb_writers	core	1	0	-	0	0	0	none	none	core	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	max_usage	R	source/fs/splice.c:696	pipe_ring	-	none	49	&pipe->mutex,sb_writers	core,owner	3	49	&pipe->mutex	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	max_usage	R	source/fs/splice.c:698	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	@bit384	R	source/fs/splice.c:706	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:713	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	offset	R	source/fs/splice.c:728	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:752	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:753	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	W	source/fs/splice.c:754	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_inode_info	files	R	source/fs/splice.c:758	pipe_liveness	-	none	49	&pipe->mutex,sb_writers	core,owner	3	49	&pipe->mutex	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	offset	R	source/fs/splice.c:761	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	offset	W	source/fs/splice.c:761	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	R	source/fs/splice.c:762	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_file_splice_write	pipe_buffer	len	W	source/fs/splice.c:762	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_inode_info	writers	R	source/fs/splice.c:821	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_inode_info	@bit384	R	source/fs/splice.c:843	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:850	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:855	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	offset	R	source/fs/splice.c:864	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_inode_info	@bit384	R	source/fs/splice.c:877	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:893	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	offset	R	source/fs/splice.c:895	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	offset	W	source/fs/splice.c:895	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:896	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	W	source/fs/splice.c:896	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_buffer	len	R	source/fs/splice.c:899	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_to_socket	pipe_inode_info	files	R	source/fs/splice.c:907	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	do_splice_read	pipe_inode_info	max_usage	R	source/fs/splice.c:966	pipe_ring	-	none	49	&pipe->mutex	owner	2	49	&pipe->mutex	0	0	0	none	none	owner	dynamic-only
+pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	readers	W	source/fs/splice.c:1056	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	@bit384	W	source/fs/splice.c:1120	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	ring_size	R	source/fs/splice.c:1138	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_direct_to_actor	pipe_inode_info	bufs	R	source/fs/splice.c:1139	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_direct_to_actor	pipe_buffer	ops	R	source/fs/splice.c:1141	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	wait_for_space	pipe_inode_info	readers	R	source/fs/splice.c:1262	pipe_liveness	mutex:unknown	unknown	51	&pipe->mutex	owner	2	51	&pipe->mutex	0	0	0	none	none	owner	dynamic-only
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1744	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	readers	R	source/fs/splice.c:1749	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1756	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	writers	R	source/fs/splice.c:1759	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:1767	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	R	source/fs/splice.c:1790	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	ops	W	source/fs/splice.c:1795	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	R	source/fs/splice.c:1799	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:1801	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	R	source/fs/splice.c:1818	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:1818	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	R	source/fs/splice.c:1819	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:1819	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1821	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	offset	R	source/fs/splice.c:1822	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:1822	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	R	source/fs/splice.c:1823	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1823	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	splice_pipe_to_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:1826	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	ipipe_prep	pipe_inode_info	writers	R	source/fs/splice.c:1661	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	opipe_prep	pipe_inode_info	readers	R	source/fs/splice.c:1693	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1867	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_inode_info	readers	R	source/fs/splice.c:1870	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_inode_info	@bit384	R	source/fs/splice.c:1877	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_inode_info	max_usage	R	source/fs/splice.c:1885	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	flags	R	source/fs/splice.c:1907	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	flags	W	source/fs/splice.c:1907	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	flags	R	source/fs/splice.c:1908	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	flags	W	source/fs/splice.c:1908	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	len	R	source/fs/splice.c:1910	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	len	W	source/fs/splice.c:1911	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	len	R	source/fs/splice.c:1912	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_buffer	len	R	source/fs/splice.c:1913	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	link_pipe	pipe_inode_info	@bit384	W	source/fs/splice.c:1916	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	eat_empty_buffer	pipe_buffer	len	R	source/fs/splice.c:496	pipe_buffer_transfer	-	none	49	&pipe->mutex,sb_writers	core,owner	3	0	-	0	0	0	none	none	core,owner	dynamic-only
+pipe	fs/splice.c	iter_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_to_pipe	pipe_buffer	ops	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_to_pipe	pipe_buffer	flags	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_to_pipe	pipe_buffer	private	W	source/fs/splice.c:1447	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_to_pipe	pipe_buffer	offset	W	source/fs/splice.c:1471	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	iter_to_pipe	pipe_buffer	len	W	source/fs/splice.c:1472	pipe_buffer_transfer	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	user_page_pipe_buf_try_steal	pipe_buffer	flags	R	source/fs/splice.c:165	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	user_page_pipe_buf_try_steal	pipe_buffer	flags	R	source/fs/splice.c:168	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	user_page_pipe_buf_try_steal	pipe_buffer	flags	W	source/fs/splice.c:168	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	fs/splice.c	pipe_to_user	pipe_buffer	offset	R	source/fs/splice.c:1493	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	offset	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	len	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	ops	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	flags	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	mm/filemap.c	splice_folio_into_pipe	pipe_buffer	private	W	source/mm/filemap.c:3019	pipe_buffer_transfer	-	none	49	&pipe->mutex	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+pipe	mm/filemap.c	splice_folio_into_pipe	pipe_inode_info	@bit384	R	source/mm/filemap.c:3026	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/filemap.c	splice_folio_into_pipe	pipe_inode_info	@bit384	W	source/mm/filemap.c:3026	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/filemap.c	filemap_splice_read	pipe_inode_info	max_usage	R	source/mm/filemap.c:3073	pipe_ring	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/shmem.c	shmem_file_splice_read	pipe_inode_info	max_usage	R	source/mm/shmem.c:3541	pipe_ring	-	none	49	&pipe->mutex	owner	2	49	&pipe->mutex	0	0	0	none	none	owner	dynamic-only
+pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	offset	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	len	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	ops	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	flags	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_buffer	private	W	source/mm/shmem.c:3516	pipe_buffer_transfer	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_inode_info	@bit384	R	source/mm/shmem.c:3522	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+pipe	mm/shmem.c	splice_zeropage_into_pipe	pipe_inode_info	@bit384	W	source/mm/shmem.c:3522	pipe_liveness	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:68	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:72	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:72	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:77	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_signal_mask	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:77	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_fget	file	f_op	R	source/fs/eventfd.c:330	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_ctx_fileget	file	f_op	R	source/fs/eventfd.c:370	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_ctx_fileget	file	private_data	R	source/fs/eventfd.c:373	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_write	file	private_data	R	source/fs/eventfd.c:250	file_binding	-	none	50	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+eventfd	fs/eventfd.c	eventfd_write	file	f_flags	R	source/fs/eventfd.c:264	file_binding	spin:eventfd_ctx.wqh	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_write	task_struct	__state	W	source/fs/eventfd.c:265	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:272	task_context	-	none	50	&ctx->wqh	owner	1	0	-	0	50	50	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:272	task_context	-	none	50	&ctx->wqh	owner	1	0	-	0	50	50	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:275	task_context	-	none	50	&ctx->wqh	owner	1	0	-	0	50	50	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_write	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:275	task_context	-	none	50	&ctx->wqh	owner	1	0	-	0	50	50	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_read	file	private_data	R	source/fs/eventfd.c:217	file_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+eventfd	fs/eventfd.c	eventfd_read	file	f_flags	R	source/fs/eventfd.c:224	file_binding	spin:eventfd_ctx.wqh	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_read	task_struct	__state	W	source/fs/eventfd.c:230	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:236	task_context	-	none	49	&ctx->wqh	owner	1	0	-	0	49	49	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:236	task_context	-	none	49	&ctx->wqh	owner	1	0	-	0	49	49	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	R	source/fs/eventfd.c:239	task_context	-	none	49	&ctx->wqh	owner	1	0	-	0	49	49	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_read	task_struct	sched_remote_wakeup	W	source/fs/eventfd.c:239	task_context	-	none	49	&ctx->wqh	owner	1	0	-	0	49	49	none	none	owner	dynamic-only
+eventfd	fs/eventfd.c	eventfd_poll	file	private_data	R	source/fs/eventfd.c:120	file_binding	-	none	51	&ep->mtx	core	3	0	-	0	0	0	none	none	core	dynamic-only
+eventfd	fs/eventfd.c	eventfd_release	file	private_data	R	source/fs/eventfd.c:111	file_binding	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+eventfd	fs/eventfd.c	eventfd_show_fdinfo	file	private_data	R	source/fs/eventfd.c:285	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+timerfd	fs/timerfd.c	timerfd_read_iter	file	private_data	R	source/fs/timerfd.c:265	file_binding	-	none	1	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+timerfd	fs/timerfd.c	timerfd_read_iter	file	f_flags	R	source/fs/timerfd.c:273	file_binding	spin:timerfd_ctx.wqh	owner	1	&ctx->wqh	owner	1	0	-	0	1	1	owner	none	none	agreement
+timerfd	fs/timerfd.c	timerfd_read_iter	task_struct	__state	W	source/fs/timerfd.c:276	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+timerfd	fs/timerfd.c	timerfd_poll	file	private_data	R	source/fs/timerfd.c:248	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+timerfd	fs/timerfd.c	timerfd_release	file	private_data	R	source/fs/timerfd.c:234	file_binding	-	none	1	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+timerfd	fs/timerfd.c	timerfd_show	file	private_data	R	source/fs/timerfd.c:324	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+timerfd	fs/timerfd.c	do_timerfd_settime	file	f_op	R	source/fs/timerfd.c:458	file_binding	-	none	1	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+timerfd	fs/timerfd.c	do_timerfd_settime	file	private_data	R	source/fs/timerfd.c:461	file_binding	-	none	1	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+timerfd	fs/timerfd.c	do_timerfd_gettime	file	f_op	R	source/fs/timerfd.c:522	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+timerfd	fs/timerfd.c	do_timerfd_gettime	file	private_data	R	source/fs/timerfd.c:524	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	do_signalfd4	file	private_data	R	source/fs/signalfd.c:286	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	do_signalfd4	file	f_op	R	source/fs/signalfd.c:287	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	do_signalfd4	task_struct	sighand	R	source/fs/signalfd.c:289	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	do_signalfd4	task_struct	sighand	R	source/fs/signalfd.c:291	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	do_signalfd4	task_struct	sighand	R	source/fs/signalfd.c:293	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_read_iter	file	private_data	R	source/fs/signalfd.c:204	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_read_iter	file	f_flags	R	source/fs/signalfd.c:214	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_poll	file	private_data	R	source/fs/signalfd.c:53	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_poll	task_struct	sighand	R	source/fs/signalfd.c:56	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_poll	task_struct	sighand	R	source/fs/signalfd.c:58	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_poll	task_struct	signal	R	source/fs/signalfd.c:60	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_poll	task_struct	sighand	R	source/fs/signalfd.c:63	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_release	file	private_data	R	source/fs/signalfd.c:47	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_show_fdinfo	file	private_data	R	source/fs/signalfd.c:232	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:161	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:170	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:174	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	__state	W	source/fs/signalfd.c:176	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:184	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:186	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:188	task_context	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	sighand	R	source/fs/signalfd.c:190	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+signalfd	fs/signalfd.c	signalfd_dequeue	task_struct	__state	W	source/fs/signalfd.c:191	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	eventpoll_release_file	file	f_ep	R	source/fs/eventpoll.c:1298	file_binding	spin:unknown	unknown	6	&f->f_lock	core	2	6	&f->f_lock	0	0	6	none	none	core	dynamic-only
+epoll	fs/eventpoll.c	eventpoll_release_file	file	f_ep	R	source/fs/eventpoll.c:1298	file_binding	spin:unknown	unknown	6	&f->f_lock	core	2	6	&f->f_lock	0	0	6	none	none	core	dynamic-only
+epoll	fs/eventpoll.c	eventpoll_release_file	file	f_ep	R	source/fs/eventpoll.c:1299	file_binding	spin:unknown	unknown	2	&f->f_lock	core	2	2	&f->f_lock	0	0	2	none	none	core	dynamic-only
+epoll	fs/eventpoll.c	ep_remove_file	file	f_ep	R	source/fs/eventpoll.c:1034	file_binding	spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	4	2	&f->f_lock	0	0	2	none	none	core,owner	dynamic-only
+epoll	fs/eventpoll.c	ep_remove_file	file	f_ep	W	source/fs/eventpoll.c:1037	file_binding	spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	4	2	&f->f_lock	0	0	2	none	none	core,owner	dynamic-only
+epoll	fs/eventpoll.c	do_epoll_ctl	file	private_data	R	source/fs/eventpoll.c:2533	file_binding	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+epoll	fs/eventpoll.c	do_epoll_ctl	file	f_ep	R	source/fs/eventpoll.c:2554	file_binding	mutex:unknown	unknown	2	&ep->mtx	owner	2	0	-	0	0	0	none	none	owner	dynamic-only
+epoll	fs/eventpoll.c	do_epoll_ctl	file	private_data	R	source/fs/eventpoll.c:2563	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	is_file_epoll	file	f_op	R	source/fs/eventpoll.c:470	file_binding	-	none	110	-	none	5	2	-	0	0	2	none	none	none	no-lock-evidence
+epoll	fs/eventpoll.c	ep_insert	file	private_data	R	source/fs/eventpoll.c:1833	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	epoll_sendevents	file	private_data	R	source/fs/eventpoll.c:2671	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_alloc	task_struct	cred	R	source/fs/eventpoll.c:1339	task_context	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+epoll	fs/eventpoll.c	ep_eventpoll_release	file	private_data	R	source/fs/eventpoll.c:1164	file_binding	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+epoll	fs/eventpoll.c	ep_show_fdinfo	file	private_data	R	source/fs/eventpoll.c:1247	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_show_fdinfo	file	f_pos	R	source/fs/eventpoll.c:1259	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_show_fdinfo	inode	i_ino	R	source/fs/eventpoll.c:1260	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_show_fdinfo	inode	i_sb	R	source/fs/eventpoll.c:1260	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	__ep_eventpoll_poll	file	private_data	R	source/fs/eventpoll.c:1176	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_eventpoll_bp_ioctl	file	private_data	R	source/fs/eventpoll.c:669	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_loop_check_proc	file	private_data	R	source/fs/eventpoll.c:2327	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	list_file	file	f_ep	R	source/fs/eventpoll.c:417	file_binding	-	none	1	&ep->mtx,epnested_mutex	owner,unknown	2	0	-	0	0	0	none	none	owner	dynamic-only
+epoll	fs/eventpoll.c	ep_set_busy_poll_napi_id	socket	sk	R	source/fs/eventpoll.c:649	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_set_busy_poll_napi_id	sock	sk_napi_id	R	source/fs/eventpoll.c:653	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_attach_file	file	private_data	R	source/fs/eventpoll.c:1712	file_binding	mutex:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	R	source/fs/eventpoll.c:1716	file_binding	mutex:unknown	unknown	2	&ep->mtx	owner	3	0	-	0	0	0	none	none	owner	dynamic-only
+epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	R	source/fs/eventpoll.c:1724	file_binding	mutex:unknown,spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	5	2	&f->f_lock	0	0	2	none	none	core,owner	dynamic-only
+epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	W	source/fs/eventpoll.c:1730	file_binding	mutex:unknown,spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	5	2	&f->f_lock	0	0	2	none	none	core,owner	dynamic-only
+epoll	fs/eventpoll.c	ep_attach_file	file	f_ep	R	source/fs/eventpoll.c:1733	file_binding	mutex:unknown,spin:unknown	unknown	2	&ep->mtx,&f->f_lock	core,owner	5	2	&f->f_lock	0	0	2	none	none	core,owner	dynamic-only
+epoll	fs/eventpoll.c	do_epoll_wait	file	private_data	R	source/fs/eventpoll.c:2704	file_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+epoll	fs/eventpoll.c	ep_poll	task_struct	__state	W	source/fs/eventpoll.c:2256	task_context	spin:eventpoll.seq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+epoll	fs/eventpoll.c	ep_poll	task_struct	__state	W	source/fs/eventpoll.c:2275	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_flags	R	source/fs/anon_inodes.c:122	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_flags	W	source/fs/anon_inodes.c:122	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	anon_inode_make_secure_inode	inode	i_op	W	source/fs/anon_inodes.c:123	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	__anon_inode_getfile	inode	i_mapping	R	source/fs/anon_inodes.c:171	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	__anon_inode_getfile	file	f_mapping	W	source/fs/anon_inodes.c:171	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	__anon_inode_getfile	file	private_data	W	source/fs/anon_inodes.c:173	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	anon_inode_getfile_fmode	file	f_mode	R	source/fs/anon_inodes.c:234	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	anon_inode_getfile_fmode	file	f_mode	W	source/fs/anon_inodes.c:234	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+anon_inode	fs/anon_inodes.c	anon_inode_init	inode	i_op	W	source/fs/anon_inodes.c:354	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_ino	W	source/fs/ramfs/inode.c:63	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:65	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	address_space	a_ops	W	source/fs/ramfs/inode.c:65	folio_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:66	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:67	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:74	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:75	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:78	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:79	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:85	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_symlink	inode	i_sb	R	source/fs/ramfs/inode.c:142	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_mknod	inode	i_sb	R	source/fs/ramfs/inode.c:101	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_regular	fs/ramfs/inode.c	ramfs_tmpfile	inode	i_sb	R	source/fs/ramfs/inode.c:172	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_ino	W	source/fs/ramfs/inode.c:63	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:65	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	address_space	a_ops	W	source/fs/ramfs/inode.c:65	folio_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:66	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_mapping	R	source/fs/ramfs/inode.c:67	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:74	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:75	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:78	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	@bit2368	W	source/fs/ramfs/inode.c:79	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_get_inode	inode	i_op	W	source/fs/ramfs/inode.c:85	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_symlink	inode	i_sb	R	source/fs/ramfs/inode.c:142	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_mknod	inode	i_sb	R	source/fs/ramfs/inode.c:101	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+ramfs_dir	fs/ramfs/inode.c	ramfs_tmpfile	inode	i_sb	R	source/fs/ramfs/inode.c:172	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_inode_acct_blocks	inode	i_sb	R	source/mm/shmem.c:224	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	4	&sb->s_type->i_mutex_key	0	0	0	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_acct_blocks	task_struct	mm	R	source/mm/shmem.c:211	task_context	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	-	0	0	0	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_mapping	address_space	a_ops	R	source/mm/shmem.c:279	folio_mapping	-	none	141	-	none	13	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_recalc_inode	inode	i_mapping	R	source/mm/shmem.c:447	inode_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	4	&sb->s_type->i_mutex_key	0	0	4	none	none	core,owner	dynamic-only
+shmem_regular	mm/shmem.c	shmem_recalc_inode	address_space	nrpages	R	source/mm/shmem.c:447	folio_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	0	-	0	0	4	none	none	core,owner	dynamic-only
+shmem_regular	mm/shmem.c	shmem_inode_unacct_blocks	inode	i_sb	R	source/mm/shmem.c:257	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	R	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	4	&xa->xa_lock	0	4	4	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	W	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	4	&xa->xa_lock	0	4	4	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_undo_range	inode	i_mapping	R	source/mm/shmem.c:1111	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_get_folio	inode	i_mapping	R	source/mm/shmem.c:2669	inode_mapping	-	none	109	-	none	11	51	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2473	inode_mapping	-	none	117	-	none	11	51	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2486	inode_mapping	-	none	117	-	none	11	51	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2508	inode_mapping	-	none	113	-	none	8	47	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_get_folio_gfp	inode	i_sb	R	source/mm/shmem.c:2576	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_get_unmapped_area	task_struct	personality	R	source/mm/shmem.c:2785	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_get_partial_folio	inode	i_mapping	R	source/mm/shmem.c:1084	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_get_partial_folio	inode	i_mapping	R	source/mm/shmem.c:1089	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_swapin_folio	inode	i_mapping	R	source/mm/shmem.c:2293	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_split_large_entry	inode	i_mapping	R	source/mm/shmem.c:2213	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_set_folio_swapin_error	inode	i_mapping	R	source/mm/shmem.c:2186	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_mapping	R	source/mm/shmem.c:1941	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	4	&sb->s_type->i_mutex_key	0	0	0	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_sb	R	source/mm/shmem.c:2005	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_alloc_and_add_folio	address_space	nrpages	R	source/mm/shmem.c:2018	folio_mapping	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_write_begin	inode	i_size	R	source/mm/shmem.c:3294	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_write_begin	inode	i_size	R	source/mm/shmem.c:3298	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_write_end	inode	i_size	R	source/mm/shmem.c:3323	inode_mapping	-	none	51	&sb->s_type->i_mutex_key,sb_writers	core	7	51	&sb->s_type->i_mutex_key	0	0	0	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_getattr	inode	i_mapping	R	source/mm/shmem.c:1290	inode_mapping	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_getattr	address_space	nrpages	R	source/mm/shmem.c:1290	folio_mapping	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_setattr	inode	i_size	R	source/mm/shmem.c:1336	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_setattr	inode	i_mapping	R	source/mm/shmem.c:1359	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_setattr	inode	i_mapping	R	source/mm/shmem.c:1366	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_reacct_size	task_struct	mm	R	source/mm/shmem.c:192	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_file_llseek	file	f_mapping	R	source/mm/shmem.c:3642	file_binding	-	none	3	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_file_llseek	inode	i_size	R	source/mm/shmem.c:3653	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_file_read_iter	inode	i_mapping	R	source/mm/shmem.c:3345	inode_mapping	-	none	9	-	none	4	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_file_write_iter	file	f_mapping	R	source/mm/shmem.c:3464	file_binding	-	none	51	sb_writers	core	3	0	-	0	0	0	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_file_open	file	f_mode	R	source/mm/shmem.c:2970	file_binding	-	none	8	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_file_open	file	f_mode	W	source/mm/shmem.c:2970	file_binding	-	none	8	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_regular	mm/shmem.c	shmem_file_splice_read	inode	i_mapping	R	source/mm/shmem.c:3533	inode_mapping	-	none	49	&pipe->mutex	core	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_sb	R	source/mm/shmem.c:3664	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_fallocate	file	f_mapping	R	source/mm/shmem.c:3681	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3696	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3706	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_size	R	source/mm/shmem.c:3719	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3738	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_size	R	source/mm/shmem.c:3809	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_fallocate	inode	i_private	W	source/mm/shmem.c:3813	inode_mapping	spin:inode.i_bytes	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_regular	mm/shmem.c	shmem_mmap_prepare	inode	@bit384	R	source/mm/shmem.c:2961	inode_mapping	-	none	16	&mm->mmap_lock	core	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_inode_acct_blocks	inode	i_sb	R	source/mm/shmem.c:224	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	4	&sb->s_type->i_mutex_key	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_acct_blocks	task_struct	mm	R	source/mm/shmem.c:211	task_context	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_mapping	address_space	a_ops	R	source/mm/shmem.c:279	folio_mapping	-	none	141	-	none	13	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_dir	mm/shmem.c	shmem_recalc_inode	inode	i_mapping	R	source/mm/shmem.c:447	inode_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	4	&sb->s_type->i_mutex_key	0	0	4	none	none	core,owner	dynamic-only
+shmem_dir	mm/shmem.c	shmem_recalc_inode	address_space	nrpages	R	source/mm/shmem.c:447	folio_mapping	spin:unknown	unknown	4	&info->lock,&sb->s_type->i_mutex_key,sb_writers	core,owner	11	0	-	0	0	4	none	none	core,owner	dynamic-only
+shmem_dir	mm/shmem.c	shmem_inode_unacct_blocks	inode	i_sb	R	source/mm/shmem.c:257	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	R	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	4	&xa->xa_lock	0	4	4	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_add_to_page_cache	address_space	nrpages	W	source/mm/shmem.c:926	folio_mapping	-	none	4	&sb->s_type->i_mutex_key,&xa->xa_lock,sb_writers	core,unknown	11	4	&xa->xa_lock	0	4	4	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_get_folio	inode	i_mapping	R	source/mm/shmem.c:2669	inode_mapping	-	none	109	-	none	11	51	-	0	0	0	none	none	none	no-lock-evidence
+shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2473	inode_mapping	-	none	117	-	none	11	51	-	0	0	0	none	none	none	no-lock-evidence
+shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2486	inode_mapping	-	none	117	-	none	11	51	-	0	0	0	none	none	none	no-lock-evidence
+shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_mapping	R	source/mm/shmem.c:2508	inode_mapping	-	none	113	-	none	8	47	-	0	0	0	none	none	none	no-lock-evidence
+shmem_dir	mm/shmem.c	shmem_get_folio_gfp	inode	i_sb	R	source/mm/shmem.c:2576	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_swapin_folio	inode	i_mapping	R	source/mm/shmem.c:2293	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_split_large_entry	inode	i_mapping	R	source/mm/shmem.c:2213	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_set_folio_swapin_error	inode	i_mapping	R	source/mm/shmem.c:2186	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_mapping	R	source/mm/shmem.c:1941	inode_mapping	-	none	4	&sb->s_type->i_mutex_key,sb_writers	core	7	4	&sb->s_type->i_mutex_key	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_alloc_and_add_folio	inode	i_sb	R	source/mm/shmem.c:2005	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_alloc_and_add_folio	address_space	nrpages	R	source/mm/shmem.c:2018	folio_mapping	spin:unknown	unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_ino	W	source/mm/shmem.c:3080	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_blocks	W	source/mm/shmem.c:3082	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_generation	W	source/mm/shmem.c:3084	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_mapping	R	source/mm/shmem.c:3102	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_mapping	R	source/mm/shmem.c:3106	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_op	W	source/mm/shmem.c:3110	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_mapping	R	source/mm/shmem.c:3114	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	__shmem_get_inode	address_space	a_ops	W	source/mm/shmem.c:3114	folio_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_op	W	source/mm/shmem.c:3115	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	0	-	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	@bit2368	W	source/mm/shmem.c:3116	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_size	W	source/mm/shmem.c:3123	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	i_op	W	source/mm/shmem.c:3124	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	__shmem_get_inode	inode	@bit2368	W	source/mm/shmem.c:3125	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_getattr	inode	i_mapping	R	source/mm/shmem.c:1290	inode_mapping	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_dir	mm/shmem.c	shmem_getattr	address_space	nrpages	R	source/mm/shmem.c:1290	folio_mapping	-	none	2	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+shmem_dir	mm/shmem.c	shmem_link	inode	@bit384	R	source/mm/shmem.c:3951	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_link	inode	i_sb	R	source/mm/shmem.c:3952	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_link	inode	@bit384	R	source/mm/shmem.c:3959	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_link	inode	i_sb	R	source/mm/shmem.c:3960	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_link	inode	i_size	R	source/mm/shmem.c:3964	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_link	inode	i_size	W	source/mm/shmem.c:3964	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_unlink	inode	@bit384	R	source/mm/shmem.c:3973	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_unlink	inode	i_sb	R	source/mm/shmem.c:3974	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_unlink	inode	i_size	R	source/mm/shmem.c:3978	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_unlink	inode	i_size	W	source/mm/shmem.c:3978	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	inode	i_sb	R	source/mm/shmem.c:4092	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	inode	i_size	W	source/mm/shmem.c:4106	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	inode	i_op	W	source/mm/shmem.c:4113	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	inode	i_mapping	R	source/mm/shmem.c:4117	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	address_space	a_ops	W	source/mm/shmem.c:4117	folio_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	inode	i_op	W	source/mm/shmem.c:4121	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	inode	i_size	R	source/mm/shmem.c:4128	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_symlink	inode	i_size	W	source/mm/shmem.c:4128	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_mknod	inode	i_sb	R	source/mm/shmem.c:3859	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	4	&type->i_mutex_dir_key	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_mknod	inode	i_size	R	source/mm/shmem.c:3876	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	4	&type->i_mutex_dir_key	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_mknod	inode	i_size	W	source/mm/shmem.c:3876	inode_mapping	-	none	4	&type->i_mutex_dir_key,sb_writers	core,unknown	2	4	&type->i_mutex_dir_key	0	0	0	none	none	core	dynamic-only
+shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	R	source/mm/shmem.c:4071	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	W	source/mm/shmem.c:4071	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	R	source/mm/shmem.c:4072	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_rename2	inode	i_size	W	source/mm/shmem.c:4072	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+shmem_dir	mm/shmem.c	shmem_tmpfile	inode	i_sb	R	source/mm/shmem.c:3895	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_fault	file	f_mapping	R	source/mm/secretmem.c:52	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_file_create	inode	i_mapping	R	source/mm/secretmem.c:205	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_file_create	inode	i_mapping	R	source/mm/secretmem.c:206	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_file_create	inode	i_op	W	source/mm/secretmem.c:208	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_file_create	inode	i_mapping	R	source/mm/secretmem.c:209	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_file_create	address_space	a_ops	W	source/mm/secretmem.c:209	folio_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_file_create	inode	i_size	W	source/mm/secretmem.c:213	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_setattr	inode	i_mapping	R	source/mm/secretmem.c:168	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+secretmem	mm/secretmem.c	secretmem_setattr	inode	i_size	R	source/mm/secretmem.c:174	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	__unix_dgram_recvmsg	sock	sk_socket	R	source/net/unix/af_unix.c:2571	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	__unix_dgram_recvmsg	sock	sk_type	R	source/net/unix/af_unix.c:2606	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	__unix_dgram_recvmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2607	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	__unix_stream_recvmsg	sock	sk_socket	R	source/net/unix/af_unix.c:3137	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_read_generic	socket	sk	R	source/net/unix/af_unix.c:2918	socket_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_stream_read_generic	sock	sk_shutdown	R	source/net/unix/af_unix.c:2990	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_inq_len	sock	sk_type	R	source/net/unix/af_unix.c:3255	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_inq_len	sock	sk_type	R	source/net/unix/af_unix.c:3259	socket_binding	spin:sock.sk_receive_queue	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_inq_len	sock	sk_receive_queue	R	source/net/unix/af_unix.c:3260	socket_binding	spin:sock.sk_receive_queue	core	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_recv_urg	socket	sk	R	source/net/unix/af_unix.c:2766	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_data_wait	sock	sk_err	R	source/net/unix/af_unix.c:2728	socket_binding	spin:unix_sock.peer_wq,wait:unknown	owner,unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_data_wait	sock	sk_shutdown	R	source/net/unix/af_unix.c:2729	socket_binding	spin:unix_sock.peer_wq,wait:unknown	owner,unknown	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_may_passcred	sock	@bit4960	R	source/net/unix/af_unix.c:806	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_may_passcred	sock	@bit4960	R	source/net/unix/af_unix.c:806	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_create	socket	type	R	source/net/unix/af_unix.c:1148	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_create	socket	ops	W	source/net/unix/af_unix.c:1151	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_create	socket	type	W	source/net/unix/af_unix.c:1158	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_create	socket	ops	W	source/net/unix/af_unix.c:1161	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_create	socket	ops	W	source/net/unix/af_unix.c:1164	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_create	socket	type	R	source/net/unix/af_unix.c:1170	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_create1	sock	@bit4960	R	source/net/unix/af_unix.c:1107	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_create1	sock	@bit4960	W	source/net/unix/af_unix.c:1107	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_allocation	W	source/net/unix/af_unix.c:1109	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_write_space	W	source/net/unix/af_unix.c:1110	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_max_ack_backlog	W	source/net/unix/af_unix.c:1111	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_create1	sock	sk_destruct	W	source/net/unix/af_unix.c:1112	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_release	socket	sk	R	source/net/unix/af_unix.c:1179	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	-	0	0	0	none	none	core	dynamic-only
+unix_socket	net/unix/af_unix.c	unix_release	socket	sk	W	source/net/unix/af_unix.c:1186	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	-	0	0	0	none	none	core	dynamic-only
+unix_socket	net/unix/af_unix.c	unix_bind	socket	sk	R	source/net/unix/af_unix.c:1467	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	socket	sk	R	source/net/unix/af_unix.c:1633	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	socket	type	R	source/net/unix/af_unix.c:1663	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_type	R	source/net/unix/af_unix.c:1678	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_shutdown	R	source/net/unix/af_unix.c:1694	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_type	R	source/net/unix/af_unix.c:1743	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_type	W	source/net/unix/af_unix.c:1743	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	@bit4960	R	source/net/unix/af_unix.c:1744	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	@bit4960	W	source/net/unix/af_unix.c:1744	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	@bit2048	W	source/net/unix/af_unix.c:1749	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_connect	sock	sk_data_ready	R	source/net/unix/af_unix.c:1793	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_socketpair	socket	sk	R	source/net/unix/af_unix.c:1812	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_socketpair	socket	sk	R	source/net/unix/af_unix.c:1812	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_accept	socket	sk	R	source/net/unix/af_unix.c:1843	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_accept	socket	type	R	source/net/unix/af_unix.c:1848	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_accept	socket	type	R	source/net/unix/af_unix.c:1848	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_accept	sock	sk_type	R	source/net/unix/af_unix.c:1872	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_getname	socket	sk	R	source/net/unix/af_unix.c:1890	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_poll	socket	sk	R	source/net/unix/af_unix.c:3361	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_shutdown	R	source/net/unix/af_unix.c:3368	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_err	R	source/net/unix/af_unix.c:3372	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_type	R	source/net/unix/af_unix.c:3390	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_poll	sock	sk_type	R	source/net/unix/af_unix.c:3390	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_ioctl	socket	sk	R	source/net/unix/af_unix.c:3295	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_ioctl	sock	sk_type	R	source/net/unix/af_unix.c:3321	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_listen	socket	sk	R	source/net/unix/af_unix.c:812	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_listen	socket	type	R	source/net/unix/af_unix.c:817	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_listen	socket	type	R	source/net/unix/af_unix.c:817	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_listen	sock	sk_max_ack_backlog	R	source/net/unix/af_unix.c:829	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_listen	sock	sk_max_ack_backlog	W	source/net/unix/af_unix.c:831	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	socket	sk	R	source/net/unix/af_unix.c:3200	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	R	source/net/unix/af_unix.c:3213	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	W	source/net/unix/af_unix.c:3213	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_state_change	R	source/net/unix/af_unix.c:3218	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_type	R	source/net/unix/af_unix.c:3221	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_type	R	source/net/unix/af_unix.c:3221	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	R	source/net/unix/af_unix.c:3233	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_shutdown	W	source/net/unix/af_unix.c:3233	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_shutdown	sock	sk_state_change	R	source/net/unix/af_unix.c:3235	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_setsockopt	socket	sk	R	source/net/unix/af_unix.c:934	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_setsockopt	socket	sk	R	source/net/unix/af_unix.c:935	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_setsockopt	sock	sk_type	R	source/net/unix/af_unix.c:952	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_show_fdinfo	socket	sk	R	source/net/unix/af_unix.c:896	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_show_fdinfo	socket	type	R	source/net/unix/af_unix.c:909	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	socket	sk	R	source/net/unix/af_unix.c:2385	socket_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2420	socket_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_sndbuf	R	source/net/unix/af_unix.c:2433	socket_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2480	socket_binding	spin:unix_sock.peer_wq	owner	49	&u->lock	owner	2	0	-	0	0	49	owner	none	none	agreement
+unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	@bit4960	R	source/net/unix/af_unix.c:2483	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_sendmsg	sock	sk_data_ready	R	source/net/unix/af_unix.c:2497	socket_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_stream_recvmsg	socket	sk	R	source/net/unix/af_unix.c:3158	socket_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_stream_splice_read	socket	file	R	source/net/unix/af_unix.c:3191	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_splice_read	file	f_flags	R	source/net/unix/af_unix.c:3191	file_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_shutdown	W	source/net/unix/af_unix.c:679	socket_binding	spin:unix_sock.peer_wq	owner	4	&sb->s_type->i_mutex_key,&u->lock	core,owner	6	0	-	0	0	4	owner	none	core	mixed
+unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_type	R	source/net/unix/af_unix.c:698	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	-	0	0	0	none	none	core	dynamic-only
+unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_type	R	source/net/unix/af_unix.c:698	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	-	0	0	0	none	none	core	dynamic-only
+unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_shutdown	W	source/net/unix/af_unix.c:707	socket_binding	spin:unix_sock.peer_wq	owner	4	&sb->s_type->i_mutex_key,&u->lock	core,owner	6	0	-	0	0	4	owner	none	core	mixed
+unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_err	W	source/net/unix/af_unix.c:709	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_release_sock	sock	sk_state_change	R	source/net/unix/af_unix.c:711	socket_binding	-	none	4	&sb->s_type->i_mutex_key	core	4	0	-	0	0	0	none	none	core	dynamic-only
+unix_socket	net/unix/af_unix.c	unix_autobind	sock	sk_type	R	source/net/unix/af_unix.c:1322	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_bind_bsd	sock	sk_socket	R	source/net/unix/af_unix.c:1355	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_bind_abstract	sock	sk_type	R	source/net/unix/af_unix.c:1443	socket_binding	mutex:unix_sock.bindlock	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_bsd_hash	inode	i_ino	R	source/net/unix/af_unix.c:212	inode_mapping	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	prepare_peercred	task_struct	cred	R	source/net/unix/af_unix.c:753	task_context	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_recvq_full_lockless	sock	sk_max_ack_backlog	R	source/net/unix/af_unix.c:290	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_wait_for_peer	sock	sk_shutdown	R	source/net/unix/af_unix.c:1617	socket_binding	wait:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	init_peercred	sock	sk_peer_pid	W	source/net/unix/af_unix.c:775	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	init_peercred	sock	sk_peer_cred	W	source/net/unix/af_unix.c:776	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_pid	R	source/net/unix/af_unix.c:799	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_pid	W	source/net/unix/af_unix.c:799	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_cred	R	source/net/unix/af_unix.c:800	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	copy_peercred	sock	sk_peer_cred	W	source/net/unix/af_unix.c:800	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_find_bsd	sock	sk_type	R	source/net/unix/af_unix.c:1235	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_writable	sock	sk_sndbuf	R	source/net/unix/af_unix.c:594	socket_binding	-	none	49	&u->iolock,rcu_read_lock	owner,rcu	3	0	-	49	0	0	none	none	owner,rcu	dynamic-only
+unix_socket	net/unix/af_unix.c	unix_open_file	task_struct	cred	R	source/net/unix/af_unix.c:3290	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	update_peercred	sock	sk_peer_pid	R	source/net/unix/af_unix.c:785	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	update_peercred	sock	sk_peer_cred	R	source/net/unix/af_unix.c:786	socket_binding	spin:sock.sk_bind_phc,spin:unix_sock.peer_wq	core,owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_maybe_add_creds	sock	sk_socket	R	source/net/unix/af_unix.c:2030	socket_binding	-	none	49	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_maybe_add_creds	task_struct	cred	R	source/net/unix/af_unix.c:2040	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	queue_oob	sock	sk_shutdown	R	source/net/unix/af_unix.c:2351	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	queue_oob	sock	@bit4960	R	source/net/unix/af_unix.c:2356	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	queue_oob	sock	sk_data_ready	R	source/net/unix/af_unix.c:2371	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	too_many_unix_fds	task_struct	cred	R	source/net/unix/af_unix.c:1934	task_context	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_stream_splice_actor	socket	sk	R	source/net/unix/af_unix.c:3171	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_connect	socket	sk	R	source/net/unix/af_unix.c:1514	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_connect	socket	type	R	source/net/unix/af_unix.c:1538	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_connect	sock	sk_socket	R	source/net/unix/af_unix.c:1557	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_connect	sock	sk_socket	R	source/net/unix/af_unix.c:1557	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_poll	socket	sk	R	source/net/unix/af_unix.c:3407	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_poll	sock	sk_shutdown	R	source/net/unix/af_unix.c:3415	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_poll	sock	sk_err	R	source/net/unix/af_unix.c:3419	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_poll	sock	sk_type	R	source/net/unix/af_unix.c:3436	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	socket	sk	R	source/net/unix/af_unix.c:2091	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_sndbuf	R	source/net/unix/af_unix.c:2128	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_type	R	source/net/unix/af_unix.c:2164	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_type	R	source/net/unix/af_unix.c:2202	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_shutdown	R	source/net/unix/af_unix.c:2238	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	@bit4960	R	source/net/unix/af_unix.c:2243	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_type	R	source/net/unix/af_unix.c:2248	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_socket	R	source/net/unix/af_unix.c:2249	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_socket	R	source/net/unix/af_unix.c:2249	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_sendmsg	sock	sk_data_ready	R	source/net/unix/af_unix.c:2298	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_recvmsg	socket	sk	R	source/net/unix/af_unix.c:2679	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_dgram_disconnected	sock	sk_err	W	source/net/unix/af_unix.c:629	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_seqpacket_sendmsg	socket	sk	R	source/net/unix/af_unix.c:2531	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_seqpacket_recvmsg	socket	sk	R	source/net/unix/af_unix.c:2549	socket_binding	-	none	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_unbound_hash	sock	sk_type	R	source/net/unix/af_unix.c:205	socket_binding	-	none	4	-	none	0	0	-	0	0	0	none	none	none	no-lock-evidence
+unix_socket	net/unix/af_unix.c	unix_write_space	sock	@bit2048	R	source/net/unix/af_unix.c:603	socket_binding	rcu:read	rcu	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_seq_show	sock	sk_type	R	source/net/unix/af_unix.c:3568	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved
+unix_socket	net/unix/af_unix.c	unix_seq_show	sock	sk_socket	R	source/net/unix/af_unix.c:3569	socket_binding	spin:unix_sock.peer_wq	owner	0	-	none	0	0	-	0	0	0	none	none	none	unobserved

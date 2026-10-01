@@ -1,0 +1,113 @@
+# Focused, review-required synchronization proposal. The e2-draft-1
+# contract.yaml consumed by lane Z is unchanged.
+version: e2-sync-draft-1
+base_contract: contract.yaml
+status: candidate; cutover safety is unresolved
+evidence:
+  kernel_gitlink_at_build: b19450ad770d57c7da489c62ff2adb014d4801b2
+  static: results/e2-sync-20261001/address-ir/
+  dynamic: results/e2-sync-kvm-20261001T085900Z/console.log
+  sites: sync/owned-sites.tsv
+compat_rule: Linux lock and wait semantics remain behind L1 lock-handle services.
+objects:
+  pipe:
+    owned_structs: [pipe_inode_info, pipe_buffer]
+    quiesce_set:
+      gate: Block new pipe file operations, splice callbacks, poll registration, fasync changes, and release before draining the old epoch.
+      drain: Active read/write/splice, sleepers that drop pipe->mutex, pipe_buf_operations callbacks, and wake/poll/fasync callbacks.
+      pins: Keep file and inode references; retain each ring buffer's page and ops-specific references until import or rollback completes.
+      locks: ["pipe->mutex for ring and live counters", "inode->i_lock for files and inode->i_pipe", "rd_wait.lock and wr_wait.lock when moving wait registrations"]
+      snapshot: Capture head/tail, bufs, limits, readers/writers, wait and fasync registrations, and buffer ownership only after the admission gate and drain.
+      unresolved: No proof yet that all external waiters, fasync users, watch-queue users, and pipe_buf_operations callbacks are enumerated or safely rebound.
+  eventfd:
+    owned_structs: [eventfd_ctx]
+    quiesce_set:
+      gate: Block new fd operations and external eventfd_signal_mask, eventfd_ctx_do_read, and wait-queue users before draining the old epoch.
+      drain: Active read/write/signal/poll/release calls and epoll wake callbacks.
+      pins: Hold a valid ctx kref and file reference; retain the old ctx until all external refs and callbacks have left the old epoch.
+      locks: ["ctx->wqh.lock for count and wait-list mutation", "epoll registration locks when rebinding waiters"]
+      snapshot: Capture count, flags, id, wait registrations, and reference ownership after the gate and drain while ctx->wqh.lock protects mutable state.
+      unresolved: External ctx holders and epoll wait registrations are not completely enumerated; preserving poll_wait-before-count-read ordering across cutover is unproved.
+transaction_families:
+  pipe_ring:
+    object: pipe
+    crossing_rows: 14
+    classification: atomic-under-owner-lock
+    required_lock: pipe->mutex; owner-side
+    lifetime: file/inode pin and ring-buffer page references span the call
+    single_atomic_handle_call: candidate for ring metadata reserve/commit only; data copying and sleeps are separate
+  pipe_buffer_transfer:
+    object: pipe
+    crossing_rows: 83
+    classification: unresolved
+    required_lock: pipe->mutex; owner-side, plus buffer ops and page/folio lifetime from the core
+    lifetime: ops-specific get/release/try_steal and page references must pair across epochs
+    single_atomic_handle_call: unproved because callbacks and page ownership cross providers
+  pipe_liveness:
+    object: pipe
+    crossing_rows: 36
+    classification: unresolved
+    required_lock: pipe->mutex for counters; wait-queue locks for registration and wake
+    lifetime: sleepers and poll/fasync registrations must survive or be drained at cutover
+    single_atomic_handle_call: unproved across wait and wake callbacks
+  pipe_file_binding:
+    object: pipe
+    original_family: file_binding
+    crossing_rows: 36
+    classification: needs-core-lock
+    required_lock: inode->i_lock for files/i_pipe; core-side, with file reference pin
+    lifetime: f_op/private_data publication and final release must be epoch-ordered
+    single_atomic_handle_call: candidate for binding update only after core lock and admission gate
+  pipe_inode_mapping:
+    object: pipe
+    original_family: inode_mapping
+    crossing_rows: 20
+    classification: needs-core-lock
+    required_lock: inode lock and VFS lifetime rules; core-side
+    lifetime: inode reference spans the call
+    single_atomic_handle_call: candidate for a typed inode transaction; lock identity is not proven for every row
+  pipe_task_context:
+    object: pipe
+    original_family: task_context
+    crossing_rows: 3
+    classification: unresolved
+    required_lock: task/current context is a core import; no common owner lock inferred
+    lifetime: task context is valid for the synchronous call only
+    single_atomic_handle_call: candidate for a typed task-context import; authority review remains
+  eventfd_file_binding:
+    object: eventfd
+    original_family: file_binding
+    crossing_rows: 10
+    classification: needs-core-lock
+    required_lock: core file publication and epoll registration rules; ctx->wqh.lock only covers wait-list changes
+    lifetime: file reference and ctx kref span the call
+    single_atomic_handle_call: unproved for poll registration and f_op/private_data publication together
+  eventfd_task_context:
+    object: eventfd
+    original_family: task_context
+    crossing_rows: 15
+    classification: unresolved
+    required_lock: current->in_eventfd recursion guard and no-sleep signal context; core-side execution constraint
+    lifetime: current task context is valid for the synchronous call only
+    single_atomic_handle_call: unproved for external signal callers
+  eventfd_counter_add_wake:
+    object: eventfd
+    crossing_rows: 0
+    classification: atomic-under-owner-lock
+    required_lock: ctx->wqh.lock with IRQ disabled; owner-side
+    lifetime: ctx kref or file reference spans the call
+    single_atomic_handle_call: candidate if wake callback ordering and non-sleeping context are preserved
+  eventfd_counter_read_reset:
+    object: eventfd
+    crossing_rows: 0
+    classification: atomic-under-owner-lock
+    required_lock: ctx->wqh.lock with IRQ disabled; owner-side
+    lifetime: ctx kref or file reference spans the call
+    single_atomic_handle_call: candidate for count transition and wake intent
+  eventfd_poll_status:
+    object: eventfd
+    crossing_rows: 0
+    classification: unresolved
+    required_lock: poll_wait registration ordering before lockless READ_ONCE(count); epoll may hold ep->mtx
+    lifetime: wait entry and ctx remain valid across registration and wake
+    single_atomic_handle_call: unproved until wait registration and count observation share an ordered protocol

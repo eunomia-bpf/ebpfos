@@ -49,6 +49,8 @@ def main():
                          dynamic["must_lock_classes"] if dynamic else "-",
                          dynamic["must_lock_sides"] if dynamic else "none",
                          dynamic["lock_instances"] if dynamic else 0,
+                         dynamic.get("same_object_lock_executions", 0) if dynamic else 0,
+                         dynamic.get("must_same_object_lock_classes", "-") if dynamic else "-",
                          dynamic["rcu_read_executions"] if dynamic else 0,
                          dynamic["irq_disabled_executions"] if dynamic else 0,
                          dynamic["preempt_disabled_executions"] if dynamic else 0,
@@ -58,7 +60,8 @@ def main():
     header = ("object", "module", "function", "struct", "field", "direction",
               "location", "transaction_family", "static_must", "static_sides",
               "dynamic_executions", "dynamic_must_classes", "dynamic_must_sides",
-              "dynamic_lock_instances", "rcu_executions", "irq_off_executions",
+              "dynamic_lock_instances", "same_object_lock_executions",
+              "must_same_object_lock_classes", "rcu_executions", "irq_off_executions",
               "preempt_off_executions", "agreement_sides", "static_only_sides",
               "dynamic_only_sides", "comparison")
     write_tsv(args.output_dir / "crossings.tsv", header, rows)
