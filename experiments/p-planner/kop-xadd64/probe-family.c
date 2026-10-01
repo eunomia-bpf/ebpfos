@@ -31,13 +31,13 @@ static int bpf_cmd(enum bpf_cmd cmd, union bpf_attr *attr)
 	return syscall(__NR_bpf, cmd, attr, sizeof(*attr));
 }
 
-static int run_case(int map, int id, const struct case_spec *test)
+static int run_case(int map, int id, const struct case_spec *test, int bits)
 {
 	struct bpf_insn insns[17];
 	union bpf_attr attr = {};
 	struct bpf_prog_info info = {};
 	uint32_t key = 0, info_len = sizeof(info), jit_len;
-	uint64_t after, payload = ((uint64_t)id << 8) | test->op;
+	uint64_t after = 0, payload = ((uint64_t)id << 8) | test->op;
 	uint8_t *jited;
 	char log[1 << 18] = {};
 	int prog, n = 0, i, hits = 0;
@@ -68,7 +68,7 @@ static int run_case(int map, int id, const struct case_spec *test)
 	attr.log_size = sizeof(log);
 	attr.log_level = 2;
 	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
-	printf("CASE %s load=%d errno=%d\n", test->name, prog, errno);
+	printf("CASE%d %s load=%d errno=%d\n", bits, test->name, prog, errno);
 	if (prog < 0) { printf("VERIFIER_LOG\n%s\n", log); return 1; }
 	if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) return 1;
 	jit_len = info.jited_prog_len;
@@ -86,8 +86,8 @@ static int run_case(int map, int id, const struct case_spec *test)
 	attr.test.prog_fd = prog;
 	if (bpf_cmd(BPF_PROG_TEST_RUN, &attr)) return 1;
 	if (bpf_map_lookup_elem(map, &key, &after)) return 1;
-	printf("CASE %s proof=accepted native_bytes=%d old=%u after=%llu\n",
-	       test->name, hits, attr.test.retval, (unsigned long long)after);
+	printf("CASE%d %s proof=accepted native_bytes=%d old=%u after=%llu\n",
+	       bits, test->name, hits, attr.test.retval, (unsigned long long)after);
 	close(prog);
 	return !(hits == 1 && attr.test.retval == test->old && after == test->after);
 }
@@ -97,7 +97,7 @@ int main(void)
 	struct btf *btf = btf__load_vmlinux_btf();
 	uint32_t key = 0;
 	uint64_t zero = 0;
-	int id, map, failures = 0;
+	int id, id32, map, map32, failures = 0;
 	static const struct case_spec cases[] = {
 		{ "xchg", 1, 10, 20, 0, 10, 20,
 		  { 0x48, 0x89, 0xf0, 0x48, 0x87, 0x07 }, 6 },
@@ -112,6 +112,20 @@ int main(void)
 		{ "dec", 5, 36, 0, 0, 36, 35,
 		  { 0x48, 0xc7, 0xc0, 0xff, 0xff, 0xff, 0xff, 0xf0, 0x48, 0x0f, 0xc1, 0x07 }, 12 },
 	};
+	static const struct case_spec cases32[] = {
+		{ "xchg", 1, 10, 20, 0, 10, 20,
+		  { 0x89, 0xf0, 0x87, 0x07 }, 4 },
+		{ "cmpxchg_success", 2, 20, 30, 20, 20, 30,
+		  { 0x89, 0xd0, 0xf0, 0x0f, 0xb1, 0x37 }, 6 },
+		{ "cmpxchg_fail", 2, 30, 40, 99, 30, 30,
+		  { 0x89, 0xd0, 0xf0, 0x0f, 0xb1, 0x37 }, 6 },
+		{ "add", 3, 30, 5, 0, 30, 35,
+		  { 0x89, 0xf0, 0xf0, 0x0f, 0xc1, 0x07 }, 6 },
+		{ "inc", 4, 35, 0, 0, 35, 36,
+		  { 0xb8, 1, 0, 0, 0, 0xf0, 0x0f, 0xc1, 0x07 }, 9 },
+		{ "dec", 5, 36, 0, 0, 36, 35,
+		  { 0xb8, 0xff, 0xff, 0xff, 0xff, 0xf0, 0x0f, 0xc1, 0x07 }, 9 },
+	};
 	size_t i;
 
 	if (!btf) return 1;
@@ -122,9 +136,20 @@ int main(void)
 			     sizeof(zero), 1, NULL);
 	if (map < 0) return 1;
 	for (i = 0; i < sizeof(cases)/sizeof(cases[0]); i++)
-		failures += run_case(map, id, &cases[i]);
+		failures += run_case(map, id, &cases[i], 64);
 	printf("ATOMIC64_CASES pass=%zu total=%zu\n",
 	       sizeof(cases)/sizeof(cases[0]) - failures,
 	       sizeof(cases)/sizeof(cases[0]));
+	id32 = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_atomic32", BTF_KIND_FUNC);
+	printf("ATOMIC32_BTF_ID %d\n", id32);
+	if (id32 <= 0) return 1;
+	map32 = bpf_map_create(BPF_MAP_TYPE_ARRAY, "kop_family32", sizeof(key),
+			       sizeof(uint32_t), 1, NULL);
+	if (map32 < 0) return 1;
+	for (i = 0; i < sizeof(cases32)/sizeof(cases32[0]); i++)
+		failures += run_case(map32, id32, &cases32[i], 32);
+	printf("ATOMIC32_CASES pass=%zu total=%zu\n",
+	       sizeof(cases32)/sizeof(cases32[0]) - failures,
+	       sizeof(cases32)/sizeof(cases32[0]));
 	return !!failures;
 }

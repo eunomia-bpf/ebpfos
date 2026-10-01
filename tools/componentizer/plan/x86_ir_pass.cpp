@@ -113,7 +113,7 @@ bool stackRegister(CallInst *call) {
 }
 
 static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
-                             ArrayRef<Value *> arguments) {
+                             ArrayRef<Value *> arguments, unsigned bits) {
   unsigned char bytes[] = {
       0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
       static_cast<unsigned char>((payload >> 4) & 255),
@@ -139,7 +139,7 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   if (arguments.size() == 3) body += " $3";
   SmallVector<Type *> types;
   for (Value *argument : arguments) types.push_back(argument->getType());
-  FunctionType *type = FunctionType::get(builder.getInt64Ty(), types, false);
+  FunctionType *type = FunctionType::get(builder.getIntNTy(bits), types, false);
   InlineAsm *operation = InlineAsm::get(type, body,
       arguments.size() == 3 ? "={r0},{r1},{r2},{r3},~{memory}" :
                               "={r0},{r1},{r2},~{memory}", true);
@@ -202,6 +202,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned atomic64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_ATOMIC64_BTF_ID"))
       atomic64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned atomic32BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_ATOMIC32_BTF_ID"))
+      atomic32BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -230,7 +233,7 @@ struct Lower : PassInfoMixin<Lower> {
               call->getArgOperand(0)->stripPointerCasts() ==
                   call->getArgOperand(2)->stripPointerCasts()) {
             replacement = emitKoperation(builder, kopBtfId, kopBtfId,
-                {call->getArgOperand(0), call->getArgOperand(1)});
+                {call->getArgOperand(0), call->getArgOperand(1)}, 64);
           } else if (rule.starts_with("kop_atomic64_") && isa<CallInst>(call) &&
                      atomic64BtfId) {
             Value *memory = call->getArgOperand(0);
@@ -263,7 +266,7 @@ struct Lower : PassInfoMixin<Lower> {
             if (op) {
               Value *old = emitKoperation(builder, atomic64BtfId,
                   (uint64_t(atomic64BtfId) << 8) | op,
-                  {memory, value, expected});
+                  {memory, value, expected}, 64);
               if (call->getType()->isVoidTy()) {
                 call->eraseFromParent(); ++changed; continue;
               }
@@ -278,6 +281,59 @@ struct Lower : PassInfoMixin<Lower> {
               } else if (op == 3 && call->getType()->isIntegerTy(8)) {
                 replacement = builder.CreateZExt(builder.CreateICmpEQ(
                     builder.CreateAdd(old, value), zero), builder.getInt8Ty());
+              }
+            }
+          } else if (rule.starts_with("kop_atomic32_") && isa<CallInst>(call) &&
+                     atomic32BtfId) {
+            Value *memory = call->getArgOperand(0);
+            Value *zero = builder.getInt32(0);
+            unsigned op = 0;
+            Value *value = zero, *expected = zero;
+            bool flagged = false;
+            if (rule == "kop_atomic32_xchg" && call->arg_size() == 3 &&
+                call->getType()->isIntegerTy(32) &&
+                memory->stripPointerCasts() ==
+                    call->getArgOperand(2)->stripPointerCasts()) {
+              op = 1; value = call->getArgOperand(1);
+            } else if ((rule == "kop_atomic32_cmpxchg_old" ||
+                        rule == "kop_atomic32_cmpxchg_flag") &&
+                       call->arg_size() == 4) {
+              flagged = rule == "kop_atomic32_cmpxchg_flag";
+              Value *duplicate = call->getArgOperand(flagged ? 2 : 3);
+              if (memory->stripPointerCasts() == duplicate->stripPointerCasts()) {
+                op = 2; value = call->getArgOperand(1);
+                expected = call->getArgOperand(flagged ? 3 : 2);
+              }
+            } else if (rule == "kop_atomic32_add" && call->arg_size() == 3 &&
+                       memory->stripPointerCasts() ==
+                           call->getArgOperand(2)->stripPointerCasts()) {
+              op = 3; value = call->getArgOperand(1);
+            } else if ((rule == "kop_atomic32_inc" ||
+                        rule == "kop_atomic32_dec") && call->arg_size() == 2 &&
+                       memory->stripPointerCasts() ==
+                           call->getArgOperand(1)->stripPointerCasts()) {
+              op = rule == "kop_atomic32_inc" ? 4 : 5;
+            }
+            if (op) {
+              Value *old = emitKoperation(builder, atomic32BtfId,
+                  (uint64_t(atomic32BtfId) << 8) | op,
+                  {memory, value, expected}, 32);
+              if (call->getType()->isVoidTy()) {
+                call->eraseFromParent(); ++changed; continue;
+              }
+              if (op == 1 || (op == 2 && !flagged) ||
+                  (op == 3 && call->getType()->isIntegerTy(32))) {
+                replacement = old;
+              } else if (op == 2 && flagged) {
+                Value *success = builder.CreateZExt(builder.CreateICmpEQ(old, expected),
+                                                    builder.getInt8Ty());
+                Value *pair = PoisonValue::get(call->getType());
+                pair = builder.CreateInsertValue(pair, success, 0);
+                replacement = builder.CreateInsertValue(pair, old, 1);
+              } else if (op == 5 && call->getType()->isIntegerTy(8)) {
+                replacement = builder.CreateZExt(builder.CreateICmpEQ(
+                    builder.CreateSub(old, builder.getInt32(1)), zero),
+                    builder.getInt8Ty());
               }
             }
           } else if ((rule == "atomic_xadd32" || rule == "atomic_xadd64") &&

@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--plugin", type=pathlib.Path, required=True)
     parser.add_argument("--xadd-id", type=int, required=True)
     parser.add_argument("--atomic-id", type=int, required=True)
+    parser.add_argument("--atomic32-id", type=int)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -35,12 +36,13 @@ def main():
             raise ValueError(signature)
         result_type, params = match.groups()
         types = params.split(", ") if params else []
+        width = 32 if "atomic32" in row["lowering"] else 64
         name = f"kop_smoke_{row['id']}"
         asm = ir_string(base64.b64decode(row["asm_or_intrinsic_b64"]).decode())
         constraints = ir_string(base64.b64decode(row["constraints_b64"]).decode())
         arguments = ", ".join(f"{type_} %a{index}" for index, type_ in enumerate(types))
         call_arguments = ", ".join(
-            "ptr elementtype(i64) %a0" if type_ == "ptr" else
+            f"ptr elementtype(i{width}) %a0" if type_ == "ptr" else
             f"{type_} %a{index}" for index, type_ in enumerate(types))
         call = (f"  %result = call {result_type} asm sideeffect \"{asm}\", "
                 f"\"{constraints}\"({call_arguments})") if result_type != "void" else (
@@ -49,9 +51,14 @@ def main():
             ret = "  ret i64 0"
         elif result_type == "i8":
             ret = "  %wide = zext i8 %result to i64\n  ret i64 %wide"
+        elif result_type == "i32":
+            ret = "  %wide = zext i32 %result to i64\n  ret i64 %wide"
         elif result_type.startswith("{"):
-            ret = (f"  %old = extractvalue {result_type} %result, 1\n"
-                   "  ret i64 %old")
+            ret = f"  %old = extractvalue {result_type} %result, 1\n"
+            if width == 32:
+                ret += "  %wide = zext i32 %old to i64\n  ret i64 %wide"
+            else:
+                ret += "  ret i64 %old"
         else:
             ret = "  ret i64 %result"
         functions.append(f"define i64 @{name}({arguments}) {{\nentry:\n{call}\n{ret}\n}}")
@@ -62,6 +69,8 @@ def main():
     env.update(P_X86_TABLE=str(args.table.resolve()),
                P_X86_KOP_XADD64_BTF_ID=str(args.xadd_id),
                P_X86_KOP_ATOMIC64_BTF_ID=str(args.atomic_id))
+    if args.atomic32_id:
+        env["P_X86_KOP_ATOMIC32_BTF_ID"] = str(args.atomic32_id)
     with (out / "lower.log").open("w") as log:
         subprocess.run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                         "-passes=p-x86-lower,verify", "-S", str(source),
@@ -72,11 +81,15 @@ def main():
                         str(out / "lowered.ll"), "-o", str(out / "ready-forms.o")],
                        stdout=log, stderr=subprocess.STDOUT, check=True)
     obj = (out / "ready-forms.o").read_bytes()
+    ids = [args.xadd_id, args.atomic_id]
+    if args.atomic32_id:
+        ids.append(args.atomic32_id)
     expected = {id_: bytes((0x85, 0x40, 0, 0)) + id_.to_bytes(4, "little")
-                for id_ in (args.xadd_id, args.atomic_id)}
+                for id_ in ids}
     counts = {id_: obj.count(code) for id_, code in expected.items()}
     print(f"ready_forms={len(rows)} xadd_calls={counts[args.xadd_id]} "
-          f"atomic64_calls={counts[args.atomic_id]}")
+          f"atomic64_calls={counts[args.atomic_id]} "
+          f"atomic32_calls={counts.get(args.atomic32_id, 0)}")
     if len(rows) != sum(counts.values()):
         raise SystemExit("KOperation call count differs from ready forms")
 
