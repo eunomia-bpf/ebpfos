@@ -12,15 +12,17 @@
   kernel-side crossings.
   `cond_resched` appears in teardown; there is no explicit IRQ, DMA, or timer.
 - Unmodified `brd.c` compiles to BPF LLVM IR via the arch port with Clang
-  18.1.3 (`results/m1-20261001/brd-bpf/`). Normal BPF object compilation
-  fails on dynamic `memcpy`/`memset` in the page path. With builtins left as
-  external diagnostic calls, an ELF emits, but has no arena-owned state or
-  BPF program entry and retains raw Linux pointer imports.
+  18.1.3 (`results/m1-20261001/brd-bpf/`). Shared `asm/string.h` now emits
+  constant-size chunks and a byte tail: the normal BPF ELF build passes with
+  no `memcpy`/`memset` imports (`results/m1-20261001/brd-arch-string/`). The
+  ELF still has no arena-owned state or BPF program entry and retains raw
+  Linux pointer imports.
 - Real 4-vCPU KVM loader diagnostic: libbpf rejects the ELF at
   `__register_blkdev` missing BTF (`OPEN_FAIL -2`); the stock verifier was
   not reached. Raw log: `results/m1-bpf-load-20261001/guest.log`.
-- Per-subsystem additions so far: 0 arch headers (0 bytes), 0 L1 services
-  (0 bytes). The lane-local compiler and native runner are diagnostics.
+- Shared arch addition: `asm/string.h`, 47 lines / 1,066 bytes. M1-only arch
+  additions: 0; L1 services: 0. The lane-local compiler and runner are
+  diagnostics.
 - Next: cut the `submit_bio` closure into arena-owned `brd_device` state,
   convert page/bio/xarray and lock crossings to typed effects/handles, then
   build a loadable package. A generated `block_device_operations` route and
