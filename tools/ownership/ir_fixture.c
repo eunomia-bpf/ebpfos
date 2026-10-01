@@ -15,3 +15,12 @@ unsigned e2_read(struct pipe_inode_info *pipe)
 }
 
 const struct file_operations e2_fops = { .read = e2_read };
+
+unsigned *e2_saved;
+
+void e2_forward(struct pipe_inode_info *pipe)
+{
+	e2_saved = &pipe->tail;
+	unsigned *loaded = e2_saved;
+	*loaded = 7;
+}

@@ -13,10 +13,23 @@ with tempfile.TemporaryDirectory() as directory:
     subprocess.run(["clang", "-O2", "-g", f"-fpass-plugin={plugin}", "-c",
                     str(fixture), "-o", str(pathlib.Path(directory) / "fixture.o")],
                    check=True, env=env)
-    lines = (pathlib.Path(directory) / "ir_fixture.c.tsv").read_text().splitlines()
+    lines = next(pathlib.Path(directory).glob("*_ir_fixture.c.tsv")).read_text().splitlines()
     assert any("\taccess\t" in s and "\thead\tR\texact\t" in s for s in lines)
     assert any("\taccess\t" in s and "\ttail\tW\texact\t" in s for s in lines)
     assert any("\tescape\t" in s and "\ttail\tconsume\t" in s for s in lines)
+    assert any("\thelper\t" in s and "\ttail\t" in s and "\tconsume\t" in s for s in lines)
     assert any("\ttable\t" in s and "\te2_fops\t0\te2_read" in s for s in lines)
     assert any("\taccess\t" in s and "candidate:mutex" in s for s in lines)
+    assert any("\taccess\t" in s and "\te2_forward\tpipe_inode_info\ttail\tW\texact\t" in s for s in lines)
 print("IR field, escape, table and lock candidate: OK")
+with tempfile.TemporaryDirectory() as directory:
+    env = dict(os.environ, E2_OWNERSHIP_DIR=directory, E2_INSTRUMENT="1",
+               E2_INSTRUMENT_ALL="1")
+    obj = pathlib.Path(directory) / "fixture.o"
+    subprocess.run(["clang", "-O2", "-g", f"-fpass-plugin={plugin}", "-c",
+                    str(fixture), "-o", str(obj)], check=True, env=env)
+    symbols = subprocess.check_output(["llvm-nm", "-u", str(obj)], text=True)
+    assert "__trace_bputs" in symbols, symbols
+    sections = subprocess.check_output(["llvm-objdump", "-h", str(obj)], text=True)
+    assert "__trace_printk_fmt" in sections, sections
+print("IR counting mode emits trace calls: OK")

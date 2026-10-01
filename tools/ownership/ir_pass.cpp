@@ -6,7 +6,9 @@
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/DebugLoc.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
@@ -141,14 +143,35 @@ std::pair<std::string, uint64_t> tbaaField(const Instruction &I) {
   return {className(name->getString()), number->getZExtValue() * 8};
 }
 
+bool dynamicCrossing(StringRef module, StringRef cls, const Instruction &I) {
+  const DebugLoc &D = I.getDebugLoc();
+  if (!D) return false;
+  StringRef file = D->getFilename();
+  if (module.ends_with("/fs/pipe.c") && file.ends_with("/fs/pipe.c"))
+    return cls == "file" || cls == "inode" || cls == "task_struct" ||
+           cls == "folio" || cls == "page" || cls == "address_space";
+  if (module.ends_with("/mm/shmem.c") && file.ends_with("/mm/shmem.c"))
+    return cls == "file" || cls == "inode" || cls == "task_struct" ||
+           cls == "folio" || cls == "page" || cls == "address_space" ||
+           cls == "pipe_inode_info" || cls == "pipe_buffer";
+  if ((module.ends_with("/fs/splice.c") && file.ends_with("/fs/splice.c")) ||
+      (module.ends_with("/mm/filemap.c") && file.ends_with("/mm/filemap.c")))
+    return cls == "pipe_inode_info" || cls == "pipe_buffer";
+  return false;
+}
+
 class OwnershipPass : public PassInfoMixin<OwnershipPass> {
 public:
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
+    bool instrument = std::getenv("E2_INSTRUMENT") != nullptr;
     std::unique_ptr<raw_fd_ostream> file;
     raw_ostream *output = &errs();
     if (const char *dir = std::getenv("E2_OWNERSHIP_DIR")) {
       SmallString<256> path(dir);
-      sys::path::append(path, sys::path::filename(M.getSourceFileName()) + ".tsv");
+      StringRef source = M.getSourceFileName();
+      std::string outputName = (Twine(sys::path::filename(sys::path::parent_path(source))) +
+                                "_" + sys::path::filename(source) + ".tsv").str();
+      sys::path::append(path, outputName);
       std::error_code error;
       file = std::make_unique<raw_fd_ostream>(path, error, sys::fs::OF_None);
       if (!error) output = file.get();
@@ -206,6 +229,50 @@ public:
             fields.push_back({G, cls, fieldName(types, cls, bits), bits,
                               LocationSize::precise(DL.getTypeStoreSize(G->getResultElementType()))});
           }
+      std::map<const Value *, std::vector<const Field *>> forwarded;
+      for (BasicBlock &B : F)
+        for (Instruction &I : B)
+          if (auto *L = dyn_cast<LoadInst>(&I)) {
+            if (!L->getType()->isPointerTy()) continue;
+            auto *clobber = MSSA.getWalker()->getClobberingMemoryAccess(L);
+            auto *def = dyn_cast_or_null<MemoryDef>(clobber);
+            if (!def)
+              if (auto *use = dyn_cast_or_null<MemoryUse>(MSSA.getMemoryAccess(L)))
+                def = dyn_cast<MemoryDef>(use->getDefiningAccess());
+            auto *store = def ? dyn_cast_or_null<StoreInst>(def->getMemoryInst()) : nullptr;
+            if (!store) continue;
+            if (AA.alias(L->getPointerOperand(), LocationSize::precise(DL.getPointerSize()),
+                         store->getPointerOperand(), LocationSize::precise(DL.getPointerSize())) ==
+                AliasResult::NoAlias) continue;
+            for (const Field &field : fields)
+              if (store->getValueOperand()->stripPointerCasts() == field.pointer)
+                forwarded[L].push_back(&field);
+          }
+      // MemorySSA can stop at a phi or a non-store clobber. Resolve straight-line
+      // pointer store/reload chains locally, stopping at a possible write.
+      for (unsigned round = 0; round < 4; ++round)
+        for (BasicBlock &B : F)
+          for (Instruction &I : B)
+            if (auto *L = dyn_cast<LoadInst>(&I)) {
+              if (!L->getType()->isPointerTy()) continue;
+              MemoryLocation slot(L->getPointerOperand(),
+                                  LocationSize::precise(DL.getPointerSize()));
+              for (Instruction *prev = L->getPrevNode(); prev; prev = prev->getPrevNode()) {
+                if (auto *S = dyn_cast<StoreInst>(prev)) {
+                  if (AA.alias(slot.Ptr, slot.Size, S->getPointerOperand(),
+                               LocationSize::precise(DL.getPointerSize())) == AliasResult::NoAlias)
+                    continue;
+                  const Value *value = S->getValueOperand()->stripPointerCasts();
+                  for (const Field &field : fields)
+                    if (value == field.pointer) forwarded[L].push_back(&field);
+                  for (const Field *field : forwarded[value])
+                    forwarded[L].push_back(field);
+                  break;
+                }
+                if (auto *C = dyn_cast<CallBase>(prev))
+                  if (isModSet(AA.getModRefInfo(C, slot))) break;
+              }
+            }
       for (BasicBlock &B : F) {
         std::vector<std::string> active;
         for (Instruction &I : B) {
@@ -250,6 +317,8 @@ public:
             } else {
               for (const Field &field : fields) {
                 bool exact = ptr->stripPointerCasts() == field.pointer;
+                for (const Field *flow : forwarded[ptr->stripPointerCasts()])
+                  if (flow == &field) exact = true;
                 AliasResult alias = AA.alias(ptr, size, field.pointer, field.size);
                 if (!exact && alias == AliasResult::NoAlias) continue;
                 auto key = std::make_pair(field.cls, field.name);
@@ -262,18 +331,60 @@ public:
                      << clean(F.getName()) << '\t' << key.first << '\t' << key.second
                      << '\t' << direction << '\t' << (exact ? "exact" : "may-alias")
                      << '\t' << location(I) << '\t' << guarded << '\t' << mssa << '\n';
+              if (instrument && exact &&
+                  (std::getenv("E2_INSTRUMENT_ALL") ||
+                   dynamicCrossing(M.getSourceFileName(), key.first, I))) {
+                std::string id = (Twine("E2SITE:") + sys::path::filename(M.getSourceFileName()) +
+                                  ":" + F.getName() + ":" + key.first + ":" +
+                                  key.second + ":" + direction + ":" +
+                                  Twine(I.getDebugLoc().getLine()) + "\n").str();
+                IRBuilder<> builder(I.getNextNode());
+                auto *ptrTy = builder.getPtrTy();
+                Value *format = builder.CreateGlobalStringPtr(id, "e2site");
+                auto *registered = new GlobalVariable(M, ptrTy, true,
+                    GlobalValue::PrivateLinkage, cast<Constant>(format), "e2site_format");
+                registered->setSection("__trace_printk_fmt");
+                registered->setAlignment(Align(8));
+                appendToUsed(M, {registered});
+                FunctionType *FT = FunctionType::get(builder.getInt32Ty(),
+                                                      {builder.getInt64Ty(), ptrTy}, false);
+                FunctionCallee trace = M.getOrInsertFunction("__trace_bputs", FT);
+                builder.CreateCall(trace, {builder.getInt64(0), format});
+              }
             }
           }
+          if (auto *S = dyn_cast<StoreInst>(&I))
+            for (const Field &field : fields)
+              if (S->getValueOperand()->stripPointerCasts() == field.pointer)
+                out << "E2IR\tescape\t" << clean(M.getSourceFileName()) << '\t'
+                    << clean(F.getName()) << '\t' << field.cls << '\t' << field.name
+                    << "\t<stored-pointer>\t" << location(I) << '\t' << scope(active) << '\n';
           if (auto *C = dyn_cast<CallBase>(&I)) {
             std::string name = calleeName(*C);
             for (const Field &field : fields) {
+              bool related = false;
               for (const Use &arg : C->args()) {
+                if (arg.get()->getType()->isPointerTy() &&
+                    AA.alias(arg.get(), LocationSize::beforeOrAfterPointer(),
+                             field.pointer, field.size) != AliasResult::NoAlias)
+                  related = true;
                 if (arg.get()->stripPointerCasts() == field.pointer) {
                   out << "E2IR\tescape\t" << clean(M.getSourceFileName()) << '\t'
                          << clean(F.getName()) << '\t' << field.cls << '\t' << field.name
                          << '\t' << clean(name) << '\t' << location(I) << '\t'
                          << scope(active) << '\n';
                   break;
+                }
+              }
+              if (related) {
+                ModRefInfo effect = AA.getModRefInfo(C, MemoryLocation(field.pointer, field.size));
+                if (isModOrRefSet(effect)) {
+                  StringRef direction = isModSet(effect) ?
+                      (isRefSet(effect) ? "RW" : "W") : "R";
+                  out << "E2IR\thelper\t" << clean(M.getSourceFileName()) << '\t'
+                      << clean(F.getName()) << '\t' << field.cls << '\t' << field.name
+                      << '\t' << direction << "\tmay-modref\t" << clean(name)
+                      << '\t' << location(I) << '\t' << scope(active) << '\n';
                 }
               }
             }

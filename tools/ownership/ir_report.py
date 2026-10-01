@@ -34,17 +34,29 @@ def main():
     a.out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     tables = []
-    for path in sorted(a.raw_dir.glob("*.c.tsv")):
-        source = path.name.removesuffix(".tsv")
+    effects = collections.Counter()
+    selected = (("fs_pipe.c.tsv", "pipe.c.tsv"),
+                ("fs_splice.c.tsv", "splice.c.tsv"),
+                ("mm_shmem.c.tsv", "shmem.c.tsv"),
+                ("mm_filemap.c.tsv", "filemap.c.tsv"),
+                ("fs_open.c.tsv", "open.c.tsv"),
+                ("fs_file_table.c.tsv", "file_table.c.tsv"),
+                ("fs_read_write.c.tsv", "read_write.c.tsv"))
+    paths = [a.raw_dir / (new if (a.raw_dir / new).exists() else old)
+             for new, old in selected]
+    for path in paths:
         for line in path.read_text().splitlines():
             parts = line.split("\t")
             if len(parts) < 3 or parts[0] != "E2IR":
                 continue
             if parts[1] == "table" and len(parts) == 6:
-                tables.append((source, parts[3], parts[4], parts[5]))
+                tables.append((pathlib.Path(parts[2]).name, parts[3], parts[4], parts[5]))
+            if parts[1] in {"escape", "helper", "sync"}:
+                effects[(pathlib.Path(parts[2]).name, parts[1])] += 1
             if parts[1] != "access" or len(parts) != 11:
                 continue
             _, _, module, func, cls, field, mode, confidence, loc, scope, mssa = parts
+            source = pathlib.Path(module).name
             origin = loc.split(":")[0]
             source_suffix = "/" + pathlib.Path(module).parent.name + "/" + source
             if not origin.endswith(source_suffix):
@@ -76,6 +88,10 @@ def main():
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(("boundary", "kind", "confidence", "transaction", "ir_operations"))
         w.writerows((*key, count) for key, count in sorted(counts.items()))
+    with (a.out_dir / "ir-effects-counts.tsv").open("w", newline="") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(("module", "record_kind", "records"))
+        w.writerows((*key, count) for key, count in sorted(effects.items()))
     print(f"{len(rows)} classified IR memory operations; {len(tables)} operation-table entries")
 
 

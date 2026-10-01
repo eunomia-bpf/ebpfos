@@ -149,7 +149,9 @@ operations in the owner source files; [`ir-counts.tsv`](ir-counts.tsv) separates
 TBAA/direct-pointer `exact` records from AA `may-alias` candidates. The exact
 counts are **IR memory operations**, not unique C sites or runtime calls.
 Header inline operations are excluded from these boundary counts because
-their ownership and source provenance need separate treatment.
+their ownership and source provenance need separate treatment. Anonymous or
+nested DWARF fields that cannot be named retain an `@bit` offset; the owning
+struct and byte offset remain known, but the contract field name needs review.
 
 | Boundary crossing kind | Exact IR operations | May-alias candidates |
 |---|---:|---:|
@@ -170,6 +172,61 @@ indirect helpers are not completely resolved, so 322 is not a complete
 crossing count.
 
 The IR fixture test checks field zero, an address passed to a helper, an
-operation-table initializer, and a mutex scope candidate. Raw compiler
-outputs are in `results/e2-ir-20261001/pinned-ir/` and
-`pinned-kbuild.log`. Guest execution and dynamic frequency are pending.
+operation-table initializer, a mutex scope candidate, and the optional trace
+instrumentation section. Raw final compiler outputs are in
+`results/e2-ir-20261001/final-ir/` and `final-kbuild.log`. The pass also emits
+260 explicit pointer escape records, 520 synchronization call records, and
+16,764 **may-modref helper candidates** in this slice; the last count is
+deliberately conservative and includes false positives. These counts are in
+[`ir-effects-counts.tsv`](ir-effects-counts.tsv). Only 33 of 330 boundary-view
+exact records have a lock scope candidate; 297 have unknown scope. RCU calls
+are recorded, but no RCU crossing scope is established by this pass. The
+MemorySSA check identifies memory uses and defs and traces a pointer load
+when its clobber is an explicit store of a known field address; general
+interprocedural pointer flow remains unresolved.
+
+## Measured crossing executions in KVM
+
+The optional `E2_INSTRUMENT=1` mode inserts `__trace_bputs` at **exact IR
+crossing operations only**, with format pointers in the kernel's
+`__trace_printk_fmt` section. The guest image was built from the pinned source
+archive with `CONFIG_TMPFS=y`, `CONFIG_DEBUG_INFO=y`, tracing and serial
+console enabled. `CONFIG_EBPFOS` was disabled in this **guest build only**:
+the pinned commit's substrate otherwise fails vmlinux link on undefined
+`asm_ebpfos_runtime_irq_vector`. The instrumented image SHA-256 is
+`c05039a656b6c441f91f75d103db8be556ac215d4a7ab493d9460e8b2d0e5743`.
+
+The real KVM run used four vCPUs and 2 GiB RAM. Raw console and provenance:
+`results/e2-kvm-20261001T081017Z/`. Every six single-syscall workload
+operation returned 4096 bytes as expected; the BusyBox `dd | cat` pipeline
+also completed. The trace held 300/300 entries, including 14 operation
+markers, with no reported ring-buffer loss. Of 286 `E2SITE` events, 173 fell
+between workload markers; 113 occurred during setup or teardown.
+[`dynamic-counts.tsv`](dynamic-counts.tsv) has the transaction breakdown and
+[`dynamic-sites.tsv`](dynamic-sites.tsv) has function/field/site counts.
+Every one of the 98 unique dynamic site IDs matches an exact static IR record.
+
+| Operation | Measured crossing executions |
+|---|---:|
+| `write(pipe, 4096)` | 2 |
+| `read(pipe, 4096)` | 1 |
+| `write(tmpfs, 4096)` | 11 |
+| `read(tmpfs, 4096)` | 6 |
+| `splice(tmpfs → pipe, 4096)` | 24 |
+| `splice(pipe → tmpfs, 4096)` | 33 |
+| BusyBox `dd | cat`, one 4096 byte block | 96 across the full pipeline |
+
+These are observed execution counts for the selected exact crossing
+instructions in one guest run. They are a measured precursor to `D_L`, **not
+`D_L` itself**: no Linux provider was retired and no handle calls were
+installed. The instrumentation observes memory operations, including repeated
+loop iterations and setup paths; it does not prove that one operation maps to
+one future handle call. The guest is otherwise idle, but trace markers do not
+exclude unrelated guest work if the experiment is repeated with more activity.
+
+The raw blocker sequence was: (1) initial full image link failed on the
+unrelated eBPFOS IRQ symbol; (2) the first KVM run had no serial console;
+(3) the second KVM run had markers but no site records because the format
+section was missing. The third KVM run produced the counts above. This
+sequence is recorded for coordinator review; no further guest workaround is
+being pursued in this lane.
