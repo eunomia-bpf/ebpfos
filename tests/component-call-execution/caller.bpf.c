@@ -9,6 +9,12 @@ typedef unsigned long long u64;
 #ifndef COMPONENT_ROLE
 #define COMPONENT_ROLE 0x43414c4c524f4c45ULL
 #endif
+#ifndef COMPONENT_OBJECT
+#define COMPONENT_OBJECT 0x43414c4c54455354ULL
+#endif
+#ifndef COMPONENT_CALL_EDGES
+#define COMPONENT_CALL_EDGES 100
+#endif
 struct frame {
 	u32 version, flags; u64 method_id, object_id, epoch;
 	u32 input_size, output_capacity; u8 input[128];
@@ -50,7 +56,7 @@ int component_caller(struct frame *frame)
 	if (!manifest || manifest->version != 1)
 		return -71;
 	if (frame->version != 1 || frame->flags || frame->method_id != 9 ||
-	    frame->object_id != 0x43414c4c54455354ULL ||
+	    frame->object_id != COMPONENT_OBJECT ||
 	    frame->input_size != sizeof(input) || frame->output_capacity < 8)
 		return -22;
 	call.version = 1;
@@ -67,14 +73,14 @@ int component_caller(struct frame *frame)
 	/* A source call chain is dispatched as sequential admitted edges. This
 	 * keeps kernel/BPF stack depth constant; it is not recursive bpf_prog_run.
 	 */
-	for (u32 edge = 0; edge < 100; edge++) {
+	for (u32 edge = 0; edge < COMPONENT_CALL_EDGES; edge++) {
 		error = bpf_ebpfos_executor_root_call(&call, sizeof(call));
 		if (error)
 			return error;
 		if (call.provider_status != 0x2a || call.context.status ||
 		    call.context.output_size != 8)
 			return -71;
-		if (edge != 99) {
+		if (edge != COMPONENT_CALL_EDGES - 1) {
 			__builtin_memcpy(call.context.input, call.context.output, 8);
 			call.context.output_size = 0;
 		}

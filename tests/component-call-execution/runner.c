@@ -4,6 +4,7 @@
 #include <fcntl.h>
 #include <linux/bpf.h>
 #include <linux/ebpfos.h>
+#include <linux/ebpfos_root.h>
 #include <linux/unistd.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -34,9 +35,6 @@
 struct frame { uint32_t version, flags; uint64_t method_id, object_id, epoch;
 	uint32_t input_size, output_capacity; uint8_t input[128]; int32_t status;
 	uint32_t output_size; uint8_t output[128]; };
-struct publish_role { int32_t admission_fd; uint32_t reserved; uint64_t role_type; };
-struct publish_request { uint32_t version, flags; uint64_t object_id, expected_epoch,
-	target_epoch; uint32_t role_count, reserved; struct publish_role roles[1]; };
 
 static int bpf_call(enum bpf_cmd cmd, union bpf_attr *attr)
 { return syscall(__NR_bpf, cmd, attr, sizeof(*attr)); }
@@ -93,11 +91,11 @@ static int test_run(int fd, void *context, uint32_t size, int32_t expected)
 }
 
 struct package_admission_context {
-	int control, map_fd, publisher_fd, admission_fd;
+	int control, map_fd, admission_fd;
 	const char *name;
 	uint32_t prog_id;
 	struct ebpfos_component_desc_v1 descriptor;
-	struct publish_request publish;
+	struct ebpfos_ioc_root_publish publish;
 };
 
 static int package_info(struct package_admission_context *context,
@@ -186,8 +184,7 @@ static int publish_epoch(const struct ebpfos_prepared_program_set *prepared,
 	context->publish.expected_epoch=expected_epoch;
 	context->publish.target_epoch=target_epoch;
 	context->publish.roles[0].admission_fd=context->admission_fd;
-	return test_run(context->publisher_fd,&context->publish,
-			sizeof(context->publish),0);
+	return ioctl(context->control,EBPFOS_IOC_ROOT_PUBLISH,&context->publish);
 }
 
 int main(int argc, char **argv)
@@ -200,9 +197,8 @@ int main(int argc, char **argv)
 	const int noop = argc > 1 && !strcmp(argv[1], "noop");
 	const char *provider_object = noop ? "provider-noop.bpf.o" : "provider.bpf.o";
 	const char *provider_name = noop ? "provider-noop" : "provider";
-	const char *publisher_name = noop ? "publisher-noop" : "publisher";
-	int control=-1,publisher=-1,caller=-1,invalid=-1,state_map=-1,pubmap=-1,callmap=-1,badmap=-1;
-	int provider_adm=-1,publisher_adm=-1,caller_adm=-1,invalid_adm=-1; uint32_t provider_id=0,id;
+	int control=-1,caller=-1,invalid=-1,state_map=-1,callmap=-1,badmap=-1;
+	int provider_adm=-1,caller_adm=-1,invalid_adm=-1; uint32_t provider_id=0,id;
 	struct frame frame={.version=1,.method_id=9,.object_id=OBJECT,.input_size=8,.output_capacity=8};
 	struct ebpfos_prepared_program_set provider_set={};
 	struct package_admission_context package={.admission_fd=-1};
@@ -218,17 +214,13 @@ int main(int argc, char **argv)
 		char path[256]; snprintf(path,sizeof(path),ROOT "/%s",provider_object);
 		if(ebpfos_prepare_program_set(path,&member,1,&provider_set)) goto out;
 	}
-	pubmap=load_map(publisher_name,6200); if(pubmap<0) goto out;
-	publisher=load_program("publisher.bpf.o","syscall/ebpfos_executor_root_publish","ebpfos_executor_root_manifest",pubmap,
-		"bpf_ebpfos_executor_root_publish",PUBLISH_BTF_ID,EBPFOS_BPF_F_META);
-	if(publisher<0||seal(control,publisher_name,publisher,pubmap,&id,&publisher_adm)) goto out;
 	{
 		char path[256]; size_t n; void *p;
 		snprintf(path,sizeof(path),ROOT "/%s.descriptor.bin",provider_name);
 		p=read_file(path,sizeof(package.descriptor),&n); if(!p) goto out;
 		memcpy(&package.descriptor,p,sizeof(package.descriptor)); free(p);
 	}
-	package.control=control; package.map_fd=state_map; package.publisher_fd=publisher;
+	package.control=control; package.map_fd=state_map;
 	package.name=provider_name; package.publish.version=1; package.publish.object_id=OBJECT;
 	package.publish.role_count=1; package.publish.roles[0].role_type=ROLE;
 	{
@@ -239,6 +231,16 @@ int main(int argc, char **argv)
 		}
 	}
 	provider_adm=package.admission_fd; provider_id=package.prog_id;
+	{
+		struct ebpfos_ioc_root_quiesce request={.object_id=OBJECT,
+			.expected_epoch=1};
+		int gate=open("/dev/ebpfos",O_RDWR|O_CLOEXEC);
+		if(gate<0||ioctl(gate,EBPFOS_IOC_ROOT_QUIESCE,&request)) {
+			perror("root quiesce"); if(gate>=0) close(gate); goto out;
+		}
+		/* Closing the controlling FD must reopen calls after an abort. */
+		close(gate);
+	}
 	callmap=load_map("caller",10304); if(callmap<0) goto out;
 	caller=load_program("caller.bpf.o","syscall/ebpfos_component_import_call","ebpfos_executor_import_manifest",callmap,
 		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,EBPFOS_BPF_F_META);
@@ -374,15 +376,12 @@ out:
 		close(package.admission_fd);
 	if(invalid_adm>=0) close(invalid_adm);
 	if(caller_adm>=0) close(caller_adm);
-	if(publisher_adm>=0) close(publisher_adm);
 	if(provider_adm>=0) close(provider_adm);
 	if(invalid>=0) close(invalid);
 	if(caller>=0) close(caller);
-	if(publisher>=0) close(publisher);
 	ebpfos_discard_prepared_program_set(&provider_set);
 	if(badmap>=0) close(badmap);
 	if(callmap>=0) close(callmap);
-	if(pubmap>=0) close(pubmap);
 	if(state_map>=0) close(state_map);
 	if(control>=0) close(control);
 	return result;

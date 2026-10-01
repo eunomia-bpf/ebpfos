@@ -51,12 +51,14 @@ def resource(value_size):
 
 def descriptor(name, pol_digest, image_digest, insns, *, domain, use, provider_type,
                abi, context, schema, initial, value_size=0, component_id=None,
-               capability=0, effect=0, contract=None, interface=None, elf_digest=None):
+               capability=0, effect=0, contract=None, interface=None, elf_digest=None,
+               predecessor_content=None, predecessor_policy=None, component_version=1):
     b=bytearray(1024); b[:8]=b"EBPFDES1"; p16(b,8,1); p16(b,10,1024); p32(b,12,1024)
     p32(b,16,1); p32(b,20,domain); p32(b,24,use); p32(b,28,1); p32(b,32,2 if domain==2 else 3)
     b[40:56]=REALM; p64(b,56,1); b[64:96]=pol_digest; b[96:128]=h("component-call-host-policy")
-    b[128:144]=component_id or h(name)[:16]; p64(b,144,1); p64(b,152,provider_type); p64(b,160,1)
-    p64(b,168,1); b[176:208]=h("predecessor-policy"); b[208:240]=h("predecessor-content")
+    b[128:144]=component_id or h(name)[:16]; p64(b,144,component_version); p64(b,152,provider_type); p64(b,160,1)
+    p64(b,168,1); b[176:208]=predecessor_policy or h("predecessor-policy")
+    b[208:240]=predecessor_content or h("predecessor-content")
     b[240:272]=contract or h("component-call-contract"); b[272:304]=interface or h("component-call-prototype")
     b[304:336]=h("component-call-authority"); b[336:368]=h(name+"-abstract")
     b[368:400]=h(name+"-concrete"); b[400:432]=elf_digest; b[432:464]=image_digest
@@ -67,9 +69,12 @@ def descriptor(name, pol_digest, image_digest, insns, *, domain, use, provider_t
     return bytes(b)
 
 def main():
+    global OBJECT
     ap=argparse.ArgumentParser(); ap.add_argument("--objects",type=pathlib.Path,required=True)
     ap.add_argument("--output",type=pathlib.Path,required=True); ap.add_argument("--call-btf-id",type=int,required=True)
-    ap.add_argument("--publish-btf-id",type=int,required=True); a=ap.parse_args(); a.output.mkdir()
+    ap.add_argument("--publish-btf-id",type=int,required=True)
+    ap.add_argument("--object-id",type=lambda value:int(value,0),default=OBJECT)
+    a=ap.parse_args(); a.output.mkdir(); OBJECT=a.object_id
     pol=policy(); pd=hashlib.sha256(b"eBPFOS-policy-v1\0"+pol).digest(); (a.output/"policy.bin").write_bytes(pol)
     prov_img,prov_n=load_image(a.objects/"provider.bpf.o","syscall/ebpfos_component_call",
         {"component_state":("map",0)})
@@ -88,6 +93,18 @@ def main():
         contract=contract,interface=proto,
         elf_digest=hashlib.sha256((a.objects/"provider.bpf.o").read_bytes()).digest())
     provider_content=hashlib.sha256(b"eBPFOS-content-v1\0"+provider).digest()
+    provider_v2=descriptor("provider",pd,prov_img,prov_n,domain=3,use=12,provider_type=PROVIDER_TYPE,
+        abi=CALL_ABI,context=304,schema=SCHEMA,initial=hashlib.sha256(state).digest(),value_size=8,
+        contract=contract,interface=proto,component_id=h("provider")[:16],component_version=2,
+        predecessor_policy=pd,predecessor_content=provider_content,
+        elf_digest=hashlib.sha256((a.objects/"provider.bpf.o").read_bytes()).digest())
+    provider_v2_content=hashlib.sha256(b"eBPFOS-content-v1\0"+provider_v2).digest()
+    provider_v3=descriptor("provider",pd,prov_img,prov_n,domain=3,use=12,provider_type=PROVIDER_TYPE,
+        abi=CALL_ABI,context=304,schema=SCHEMA,initial=hashlib.sha256(state).digest(),value_size=8,
+        contract=contract,interface=proto,component_id=h("provider")[:16],component_version=3,
+        predecessor_policy=pd,predecessor_content=provider_v2_content,
+        elf_digest=hashlib.sha256((a.objects/"provider.bpf.o").read_bytes()).digest())
+    provider_v3_content=hashlib.sha256(b"eBPFOS-content-v1\0"+provider_v3).digest()
     # A provider that is admitted, sealed, published and entered, and produces
     # no effect. Same contract and prototype digests as the real one, so it is
     # a legitimate binding for the role: only its behaviour differs.
@@ -116,6 +133,7 @@ def main():
         b[56:88]=content; b[88:120]=contract; b[6168:6200]=h("component-call-platform")
         return b
     root=root_manifest(provider_content); noop_root=root_manifest(noop_content)
+    root_v2=root_manifest(provider_v2_content); root_v3=root_manifest(provider_v3_content)
     root_id=bytes.fromhex("01000000544f4f520000000000000000")
     publisher=descriptor("publisher",pd,pub_img,pub_n,domain=2,use=10,provider_type=PUBLISHER_TYPE,
         abi=ROOT_ABI,context=56,schema=ROOT_SCHEMA,initial=hashlib.sha256(root).digest(),value_size=len(root),
@@ -125,14 +143,26 @@ def main():
         abi=ROOT_ABI,context=56,schema=ROOT_SCHEMA,initial=hashlib.sha256(noop_root).digest(),
         value_size=len(noop_root),component_id=root_id,capability=1<<63,effect=1<<63,
         elf_digest=hashlib.sha256((a.objects/"publisher.bpf.o").read_bytes()).digest())
+    def publisher_for(root_value):
+        return descriptor("publisher",pd,pub_img,pub_n,domain=2,use=10,provider_type=PUBLISHER_TYPE,
+            abi=ROOT_ABI,context=56,schema=ROOT_SCHEMA,initial=hashlib.sha256(root_value).digest(),
+            value_size=len(root_value),component_id=root_id,capability=1<<63,effect=1<<63,
+            elf_digest=hashlib.sha256((a.objects/"publisher.bpf.o").read_bytes()).digest())
     for name,value in (("provider",provider),("caller",caller),("caller-invalid",invalid),
                        ("publisher",publisher),("provider-noop",noop),
-                       ("publisher-noop",noop_publisher)):
+                       ("publisher-noop",noop_publisher),
+                       ("provider-v2",provider_v2),("provider-v3",provider_v3),
+                       ("publisher-v2",publisher_for(root_v2)),
+                       ("publisher-v3",publisher_for(root_v3))):
         (a.output/(name+".descriptor.bin")).write_bytes(value)
     (a.output/"caller.manifest.bin").write_bytes(imp)
     (a.output/"caller-invalid.manifest.bin").write_bytes(bad_imp)
     (a.output/"publisher.manifest.bin").write_bytes(root)
     (a.output/"publisher-noop.manifest.bin").write_bytes(noop_root)
+    (a.output/"publisher-v2.manifest.bin").write_bytes(root_v2)
+    (a.output/"publisher-v3.manifest.bin").write_bytes(root_v3)
+    (a.output/"provider-v2.manifest.bin").write_bytes(state)
+    (a.output/"provider-v3.manifest.bin").write_bytes(state)
     (a.output/"provider.manifest.bin").write_bytes(state)
     print("COMPONENT_CALL_PACKAGE_PASS provider_insns=%d caller_insns=%d publisher_insns=%d "
           "noop_provider_insns=%d"%(prov_n,call_n,pub_n,noop_n))
