@@ -266,10 +266,14 @@ struct Lower : PassInfoMixin<Lower> {
                        call->getArgOperand(3)->getType()->isIntegerTy(64)) {
               op = 2; value = call->getArgOperand(1);
               expected = call->getArgOperand(3);
-            } else if (rule == "kop_atomic64_add" && call->arg_size() == 3 &&
+            } else if ((rule == "kop_atomic64_add" ||
+                        rule == "kop_atomic64_sub") && call->arg_size() == 3 &&
+                       call->getArgOperand(1)->getType()->isIntegerTy(64) &&
                        memory->stripPointerCasts() ==
                            call->getArgOperand(2)->stripPointerCasts()) {
-              op = 3; value = call->getArgOperand(1);
+              op = 3;
+              value = rule == "kop_atomic64_sub" ?
+                  builder.CreateNeg(call->getArgOperand(1)) : call->getArgOperand(1);
             } else if ((rule == "kop_atomic64_inc" ||
                         rule == "kop_atomic64_dec") && call->arg_size() == 2 &&
                        memory->stripPointerCasts() ==
@@ -317,10 +321,14 @@ struct Lower : PassInfoMixin<Lower> {
                 op = 2; value = call->getArgOperand(1);
                 expected = call->getArgOperand(flagged ? 3 : 2);
               }
-            } else if (rule == "kop_atomic32_add" && call->arg_size() == 3 &&
+            } else if ((rule == "kop_atomic32_add" ||
+                        rule == "kop_atomic32_sub") && call->arg_size() == 3 &&
+                       call->getArgOperand(1)->getType()->isIntegerTy(32) &&
                        memory->stripPointerCasts() ==
                            call->getArgOperand(2)->stripPointerCasts()) {
-              op = 3; value = call->getArgOperand(1);
+              op = 3;
+              value = rule == "kop_atomic32_sub" ?
+                  builder.CreateNeg(call->getArgOperand(1)) : call->getArgOperand(1);
             } else if ((rule == "kop_atomic32_inc" ||
                         rule == "kop_atomic32_dec") && call->arg_size() == 2 &&
                        memory->stripPointerCasts() ==
@@ -343,6 +351,9 @@ struct Lower : PassInfoMixin<Lower> {
                 Value *pair = PoisonValue::get(call->getType());
                 pair = builder.CreateInsertValue(pair, success, 0);
                 replacement = builder.CreateInsertValue(pair, old, 1);
+              } else if (op == 3 && call->getType()->isIntegerTy(8)) {
+                replacement = builder.CreateZExt(builder.CreateICmpEQ(
+                    builder.CreateAdd(old, value), zero), builder.getInt8Ty());
               } else if (op == 5 && call->getType()->isIntegerTy(8)) {
                 replacement = builder.CreateZExt(builder.CreateICmpEQ(
                     builder.CreateSub(old, builder.getInt32(1)), zero),

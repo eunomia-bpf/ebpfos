@@ -67,7 +67,7 @@ def operation(row):
             return "bit64_reset", "ready"
     if row["lowering"] == "atomic_xadd64" and signature == "i64 (ptr, i64, ptr)":
         return "atomic_fetch_add64", "ready"
-    match = re.search(r"\b(?:lock\s+)?(cmpxchg|xchg|xadd|add|inc|dec)([lq])\b", text)
+    match = re.search(r"\b(?:lock\s+)?(cmpxchg|xchg|xadd|add|sub|inc|dec)([lq])\b", text)
     if match and ("lock" in text or match.group(1) == "xchg"):
         name, suffix = match.groups()
         semantic = f"atomic_{name}{'32' if suffix == 'l' else '64'}"
@@ -75,6 +75,8 @@ def operation(row):
             "atomic_xchg64": signature == "i64 (ptr, i64, ptr)",
             "atomic_cmpxchg64": signature == "{ i8, i64 } (ptr, i64, ptr, i64)",
             "atomic_add64": signature in ("void (ptr, i64, ptr)",
+                                           "i8 (ptr, i64, ptr)"),
+            "atomic_sub64": signature in ("void (ptr, i64, ptr)",
                                            "i8 (ptr, i64, ptr)"),
             "atomic_inc64": signature == "void (ptr, ptr)",
             "atomic_dec64": signature == "void (ptr, ptr)",
@@ -85,6 +87,8 @@ def operation(row):
                                                "{ i8, i32 } (ptr, i32, ptr, i32)"),
             "atomic_xadd32": signature == "i32 (ptr, i32, ptr)",
             "atomic_add32": signature == "void (ptr, i32, ptr)",
+            "atomic_sub32": signature in ("void (ptr, i32, ptr)",
+                                           "i8 (ptr, i32, ptr)"),
             "atomic_inc32": signature == "void (ptr, ptr)",
             "atomic_dec32": signature in ("void (ptr, ptr)", "i8 (ptr, ptr)"),
         }
@@ -223,6 +227,7 @@ def main():
                     "atomic_xchg64": "kop_atomic64_xchg",
                     "atomic_cmpxchg64": "kop_atomic64_cmpxchg_flag",
                     "atomic_add64": "kop_atomic64_add",
+                    "atomic_sub64": "kop_atomic64_sub",
                     "atomic_inc64": "kop_atomic64_inc",
                     "atomic_dec64": "kop_atomic64_dec",
                     "atomic_xchg32": "kop_atomic32_xchg",
@@ -231,6 +236,7 @@ def main():
                                          else "kop_atomic32_cmpxchg_old"),
                     "atomic_xadd32": "kop_atomic32_add",
                     "atomic_add32": "kop_atomic32_add",
+                    "atomic_sub32": "kop_atomic32_sub",
                     "atomic_inc32": "kop_atomic32_inc",
                     "atomic_dec32": "kop_atomic32_dec",
                     "bit64_test": "kop_bit64_test",

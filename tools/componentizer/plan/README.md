@@ -132,6 +132,8 @@ Their descriptors consume the generated semantic digests and native bytes.
 Other atomic and full hardware-barrier forms, along with per-CPU and current
 access, remain explicit stops until their proof and native
 bindings exist.
+The `lock subl/subq` forms reuse atomic add with a negated operand; the IR
+pass reconstructs a requested zero flag from the returned old value.
 
 The x86 IR pass emits the ready operation's BPF sidecar and call through LLVM
 inline assembly, so both instructions are present before BPF code generation.
