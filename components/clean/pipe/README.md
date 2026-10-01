@@ -8,6 +8,7 @@ mutex and wait/wake L1 services. It does not retain a userspace pointer.
 
 Compile once for V1 and once with `-DEBPFOS_PIPE_LAYOUT_V2` for V2. The
 layouts in `state.h` hold the same abstract stream but put the bytes and
-counters in different positions and widths. Linux state is imported into a
-frozen map by an import program before publication. Host Clang compilation
-of both layouts passed; KVM verifier load and live publication remain to run.
+counters in different positions and widths. `import.bpf.c` writes bounded
+chunks to a frozen map before publication. Host Clang compilation of both
+layouts and both import programs passed; KVM verifier load and live
+publication remain to run.
