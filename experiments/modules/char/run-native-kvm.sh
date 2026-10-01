@@ -17,8 +17,7 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     if [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
         cp "$M3_GENERATED_PACKAGE_DIR/provider.bpf.o" \
             "$RUN/objects/char-provider.bpf.o"
-        cp "$M3_GENERATED_PACKAGE_DIR/policy.bin" \
-            "$M3_GENERATED_PACKAGE_DIR/effect-ids.bin" \
+        cp "$M3_GENERATED_PACKAGE_DIR/effect-ids.bin" \
             "$M3_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
         SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -DM3_GENERATED_PACKAGE -I$M3_GENERATED_PACKAGE_DIR"
     else
