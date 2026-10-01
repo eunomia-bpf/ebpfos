@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--barrier-id", type=int)
     parser.add_argument("--tzcnt64-id", type=int)
     parser.add_argument("--load32-id", type=int)
+    parser.add_argument("--current-task-id", type=int)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -50,6 +51,8 @@ def main():
         call_arguments = ", ".join(
             f"ptr elementtype(i{width}) %a0" if type_ == "ptr" else
             f"{type_} %a{index}" for index, type_ in enumerate(types))
+        if row["lowering"] == "kop_current_task":
+            call_arguments = "ptr @current_task"
         call = (f"  %result = call {result_type} asm {qualifier}\"{asm}\", "
                 f"\"{constraints}\"({call_arguments})") if result_type != "void" else (
                 f"  call void asm {qualifier}\"{asm}\", \"{constraints}\"({call_arguments})")
@@ -69,7 +72,8 @@ def main():
             ret = "  ret i64 %result"
         functions.append(f"define i64 @{name}({arguments}) {{\nentry:\n{call}\n{ret}\n}}")
     source = out / "ready-forms.ll"
-    source.write_text('target triple = "x86_64-pc-linux-gnu"\n\n' +
+    source.write_text('target triple = "x86_64-pc-linux-gnu"\n'
+                      '@current_task = external global ptr\n\n' +
                       "\n\n".join(functions) + "\n")
     env = os.environ.copy()
     env.update(P_X86_TABLE=str(args.table.resolve()),
@@ -85,6 +89,8 @@ def main():
         env["P_X86_KOP_TZCNT64_BTF_ID"] = str(args.tzcnt64_id)
     if args.load32_id:
         env["P_X86_KOP_LOAD32_BTF_ID"] = str(args.load32_id)
+    if args.current_task_id:
+        env["P_X86_KOP_CURRENT_TASK_BTF_ID"] = str(args.current_task_id)
     with (out / "lower.log").open("w") as log:
         subprocess.run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                         "-passes=p-x86-lower,verify", "-S", str(source),
@@ -106,6 +112,8 @@ def main():
         ids.append(args.tzcnt64_id)
     if args.load32_id:
         ids.append(args.load32_id)
+    if args.current_task_id:
+        ids.append(args.current_task_id)
     expected = {id_: bytes((0x85, 0x40, 0, 0)) + id_.to_bytes(4, "little")
                 for id_ in ids}
     counts = {id_: obj.count(code) for id_, code in expected.items()}
@@ -118,6 +126,8 @@ def main():
         print(f"tzcnt64_calls={counts[args.tzcnt64_id]}")
     if args.load32_id:
         print(f"load32_calls={counts[args.load32_id]}")
+    if args.current_task_id:
+        print(f"current_task_calls={counts[args.current_task_id]}")
     if len(rows) != sum(counts.values()):
         raise SystemExit("KOperation call count differs from ready forms")
 

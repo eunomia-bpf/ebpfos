@@ -222,6 +222,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned load32BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_LOAD32_BTF_ID"))
       load32BtfId = std::strtoul(id, nullptr, 10);
+    unsigned currentTaskBtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_CURRENT_TASK_BTF_ID"))
+      currentTaskBtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -261,6 +264,14 @@ struct Lower : PassInfoMixin<Lower> {
                      call->getArgOperand(0)->getType()->isPointerTy()) {
             replacement = emitKoperation(builder, load32BtfId,
                 load32BtfId, {call->getArgOperand(0)}, 32);
+          } else if (rule == "kop_current_task" && isa<CallInst>(call) &&
+                     currentTaskBtfId && call->arg_size() == 1 &&
+                     call->getType()->isIntegerTy(64)) {
+            auto *symbol = dyn_cast<GlobalVariable>(
+                call->getArgOperand(0)->stripPointerCasts());
+            if (symbol && symbol->getName() == "current_task")
+              replacement = emitKoperation(builder, currentTaskBtfId,
+                  currentTaskBtfId, {}, 64);
           } else if (rule == "kop_xadd64" && isa<CallInst>(call) && kopBtfId &&
               call->arg_size() == 3 && call->getType()->isIntegerTy(64) &&
               call->getArgOperand(0)->stripPointerCasts() ==

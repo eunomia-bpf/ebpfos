@@ -159,7 +159,10 @@ It fixes BPF argument registers (`r1` pointer, `r2` value, `r3` expected value,
 `P_X86_KOP_XADD64_BTF_ID`, `P_X86_KOP_ATOMIC64_BTF_ID`,
 `P_X86_KOP_ATOMIC32_BTF_ID`, `P_X86_KOP_BIT64_BTF_ID`, and
 `P_X86_KOP_COMPILER_BARRIER_BTF_ID`, `P_X86_KOP_TZCNT64_BTF_ID`, and
-`P_X86_KOP_LOAD32_BTF_ID`, for the pass. The compiler barrier keeps
+`P_X86_KOP_LOAD32_BTF_ID`, and `P_X86_KOP_CURRENT_TASK_BTF_ID`, for the pass.
+The current-task form requires the exact `current_task` symbol operand; its
+KOperation proof uses the stock typed current-task helper, and its native
+emit reads the same per-CPU symbol. The compiler barrier keeps
 LLVM's side effect and memory clobber; its eBPF proof and native emit both set
 the unused return register to zero. It does not claim hardware fence ordering.
 The strict table leaves every unsupported inline asm form unlowered and

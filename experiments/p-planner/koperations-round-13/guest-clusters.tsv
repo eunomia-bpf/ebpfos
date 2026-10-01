@@ -1,0 +1,5 @@
+guest_loader_status	components
+missing_extern_btf	30
+unsupported_extern_section	2
+missing_program_type	1
+no_program	1
