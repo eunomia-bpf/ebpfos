@@ -26,10 +26,10 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 | R | assistant | L1 runtime; removal of self-added restrictions (`runtime/RESTRICTIONS.md`) | `make kvm-test` passes with only the kept rules |
 | D | contributor | `tools/difftest` for eventfd and brd | Linux vs compiled component, zero divergences |
 | H | assistant | Phase-by-phase record of the June–September history (`docs/history/`) | Every phase with goal, real evidence, reason it ended |
-| X | assistant | Paper draft of the current design (`docs/paper/`) | Builds; only measured results, pending evaluation marked TODO |
+| M3 | assistant | Module track, char devices (`drivers/char/mem.c`) then `fs/ramfs` | Live fd / mounted ramfs taken over with fault fallback and return to native |
 
 Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
-`experiments/e2-ownership/`). Stopped: C, E3, T (hand-written components).
+`experiments/e2-ownership/`). Paused: X (paper draft `d439246`; experiments first). Stopped: C, E3, T (hand-written components).
 
 ## Key results so far
 
