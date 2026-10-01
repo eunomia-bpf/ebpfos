@@ -1,22 +1,30 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inventory one LTO module and clone a direct-call closure for each definition.
 #include "llvm/ADT/DenseSet.h"
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/GlobalAlias.h"
+#include "llvm/IR/GlobalIFunc.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/Metadata.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/Signals.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
 
 #include <algorithm>
+#include <chrono>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <vector>
@@ -27,6 +35,7 @@ static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Out("out", cl::Required);
 static cl::opt<unsigned> Start("start", cl::init(0));
 static cl::opt<unsigned> Count("count", cl::init(0));
+static cl::opt<std::string> SelectionFile("selection-file", cl::init(""));
 
 struct Closure {
   DenseSet<const GlobalValue *> globals;
@@ -59,12 +68,157 @@ struct Closure {
   }
 };
 
+static void collectReferences(const Value *value,
+                              DenseSet<const GlobalValue *> &references) {
+  if (!value) return;
+  value = value->stripPointerCasts();
+  if (auto *global = dyn_cast<GlobalValue>(value)) {
+    if (!references.insert(global).second) return;
+    if (auto *alias = dyn_cast<GlobalAlias>(global))
+      collectReferences(alias->getAliasee(), references);
+    return;
+  }
+  if (auto *constant = dyn_cast<Constant>(value))
+    for (const Value *operand : constant->operands())
+      collectReferences(operand, references);
+}
+
+static void collectMetadataReferences(
+    const Metadata *metadata, DenseSet<const GlobalValue *> &references,
+    DenseSet<const Metadata *> &seen) {
+  if (!metadata || !seen.insert(metadata).second || isa<DINode>(metadata)) return;
+  if (auto *value = dyn_cast<ValueAsMetadata>(metadata)) {
+    collectReferences(value->getValue(), references);
+  } else if (auto *node = dyn_cast<MDNode>(metadata)) {
+    for (const MDOperand &operand : node->operands())
+      collectMetadataReferences(operand.get(), references, seen);
+  }
+}
+
+static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
+  DenseSet<const GlobalValue *> references = closure.globals;
+  DenseSet<const Metadata *> metadataSeen;
+  SmallVector<std::pair<unsigned, MDNode *>, 8> attachments;
+  for (const Function *function : closure.functions) {
+    if (function->isDeclaration()) continue;
+    attachments.clear();
+    function->getAllMetadata(attachments);
+    for (auto [kind, node] : attachments)
+      collectMetadataReferences(node, references, metadataSeen);
+    for (const Instruction &instruction : instructions(function))
+    {
+      for (const Value *operand : instruction.operands())
+        if (auto *metadata = dyn_cast<MetadataAsValue>(operand))
+          collectMetadataReferences(metadata->getMetadata(), references,
+                                    metadataSeen);
+        else
+          collectReferences(operand, references);
+      attachments.clear();
+      instruction.getAllMetadata(attachments);
+      for (auto [kind, node] : attachments)
+        collectMetadataReferences(node, references, metadataSeen);
+    }
+  }
+  for (const GlobalValue *global : closure.globals)
+    if (auto *variable = dyn_cast<GlobalVariable>(global))
+    {
+      if (variable->hasInitializer())
+        collectReferences(variable->getInitializer(), references);
+      attachments.clear();
+      variable->getAllMetadata(attachments);
+      for (auto [kind, node] : attachments)
+        collectMetadataReferences(node, references, metadataSeen);
+    }
+
+  auto result = std::make_unique<Module>(source.getModuleIdentifier() + ".unit",
+                                         source.getContext());
+  result->setSourceFileName(source.getSourceFileName());
+  result->setTargetTriple(source.getTargetTriple());
+  result->setDataLayout(source.getDataLayout());
+  for (const NamedMDNode &named : source.named_metadata()) {
+    if (named.getName() != "llvm.module.flags" && named.getName() != "llvm.ident")
+      continue;
+    NamedMDNode *copy = result->getOrInsertNamedMetadata(named.getName());
+    for (const MDNode *operand : named.operands())
+      copy->addOperand(const_cast<MDNode *>(operand));
+  }
+  NamedMDNode *debugCUs = result->getOrInsertNamedMetadata("llvm.dbg.cu");
+  SmallPtrSet<const DICompileUnit *, 8> units;
+  for (const Function *function : closure.functions)
+    if (const DISubprogram *debug = function->getSubprogram())
+      if (const DICompileUnit *cu = debug->getUnit())
+        if (units.insert(cu).second)
+          debugCUs->addOperand(const_cast<DICompileUnit *>(cu));
+
+  ValueToValueMapTy map;
+  for (const GlobalValue *global : references) {
+    if (auto *function = dyn_cast<Function>(global)) {
+      Function *copy = Function::Create(function->getFunctionType(),
+                                       function->getLinkage(), function->getName(),
+                                       result.get());
+      copy->copyAttributesFrom(function);
+      if (function->hasComdat())
+        copy->setComdat(result->getOrInsertComdat(
+            function->getComdat()->getName()));
+      if (!closure.globals.contains(function))
+        copy->setLinkage(GlobalValue::ExternalLinkage);
+      map[function] = copy;
+    } else if (auto *variable = dyn_cast<GlobalVariable>(global)) {
+      auto *copy = new GlobalVariable(
+          *result, variable->getValueType(), variable->isConstant(),
+          variable->getLinkage(), nullptr, variable->getName(), nullptr,
+          variable->getThreadLocalMode(), variable->getAddressSpace());
+      copy->copyAttributesFrom(variable);
+      copy->copyMetadata(variable, 0);
+      if (variable->hasComdat())
+        copy->setComdat(result->getOrInsertComdat(
+            variable->getComdat()->getName()));
+      if (!closure.globals.contains(variable))
+        copy->setLinkage(GlobalValue::ExternalLinkage);
+      map[variable] = copy;
+    } else if (isa<GlobalIFunc>(global)) {
+      errs() << "unsupported ifunc " << global->getName() << '\n';
+      return nullptr;
+    }
+  }
+  for (const GlobalValue *global : references)
+    if (auto *alias = dyn_cast<GlobalAlias>(global)) {
+      auto *target = dyn_cast<GlobalValue>(alias->getAliasee()->stripPointerCasts());
+      if (!target || !map.count(target)) {
+        errs() << "unsupported alias " << alias->getName() << '\n';
+        return nullptr;
+      }
+      map[alias] = map[target];
+    }
+  for (const GlobalValue *global : closure.globals) {
+    if (auto *variable = dyn_cast<GlobalVariable>(global)) {
+      if (variable->hasInitializer())
+        cast<GlobalVariable>(map[variable])->setInitializer(
+            cast<Constant>(MapValue(variable->getInitializer(), map)));
+    } else if (auto *function = dyn_cast<Function>(global)) {
+      if (function->isDeclaration()) continue;
+      Function *copy = cast<Function>(map[function]);
+      auto target = copy->arg_begin();
+      for (const Argument &argument : function->args())
+        map[&argument] = &*target++;
+      SmallVector<ReturnInst *, 8> returns;
+      CloneFunctionInto(copy, function, map,
+                        CloneFunctionChangeType::DifferentModule, returns);
+    }
+  }
+  return result;
+}
+
 int main(int argc, char **argv) {
+  sys::PrintStackTraceOnErrorSignal(argv[0]);
   cl::ParseCommandLineOptions(argc, argv);
+  auto startTime = std::chrono::steady_clock::now();
   LLVMContext context;
   SMDiagnostic error;
   std::unique_ptr<Module> source = parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
+  errs() << "parse_seconds=" << std::chrono::duration<double>(
+      std::chrono::steady_clock::now() - startTime).count() << '\n';
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
     if (GlobalVariable *used = source->getGlobalVariable(name, true))
       used->eraseFromParent();
@@ -75,49 +229,60 @@ int main(int argc, char **argv) {
   for (Function &function : *source)
     if (!function.isDeclaration() && !function.isIntrinsic())
       functions.push_back(&function);
+  DenseMap<const Function *, unsigned> indices;
+  for (unsigned index = 0; index < functions.size(); ++index)
+    indices[functions[index]] = index;
+  DenseSet<unsigned> requested;
+  if (!SelectionFile.empty()) {
+    std::ifstream selections(SelectionFile);
+    if (!selections) { errs() << "cannot read selection file\n"; return 1; }
+    unsigned index;
+    while (selections >> index) requested.insert(index);
+  }
   sys::fs::create_directories(Out + "/units");
   std::error_code ec;
   raw_fd_ostream manifest(Out + "/functions.tsv", ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }
-  manifest << "id\tfunction\tsource\tinternal_calls\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tunit\n";
+  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tunit\n";
   for (unsigned index = 0; index < functions.size(); ++index) {
     Function *function = functions[index];
     unsigned internalCalls = 0, donorCalls = 0, indirectCalls = 0, asmSites = 0;
+    std::vector<unsigned> calleeIds;
     for (Instruction &instruction : instructions(function))
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
         if (Function *callee = call->getCalledFunction()) {
-          if (!callee->isIntrinsic())
-            (callee->isDeclaration() ? donorCalls : internalCalls)++;
+          if (!callee->isIntrinsic()) {
+            if (callee->isDeclaration()) ++donorCalls;
+            else { ++internalCalls; calleeIds.push_back(indices.lookup(callee)); }
+          }
         } else if (isa<InlineAsm>(call->getCalledOperand())) {
           asmSites++;
         } else {
           indirectCalls++;
         }
       }
+    std::sort(calleeIds.begin(), calleeIds.end());
+    calleeIds.erase(std::unique(calleeIds.begin(), calleeIds.end()),
+                    calleeIds.end());
+    std::string edges;
+    for (unsigned callee : calleeIds) {
+      if (!edges.empty()) edges += ',';
+      edges += std::to_string(callee);
+    }
     Closure closure;
-    bool selected = Count && index >= Start && index - Start < Count;
+    bool selected = SelectionFile.empty()
+                        ? (Count && index >= Start && index - Start < Count)
+                        : requested.contains(index);
     if (selected) closure.visitFunction(function);
     std::string file = "";
     if (DISubprogram *debug = function->getSubprogram())
       file = debug->getFilename().str();
     std::string unit = "";
     if (selected) {
+      auto unitStart = std::chrono::steady_clock::now();
       unit = Out + "/units/" + std::to_string(index) + ".bc";
-      ValueToValueMapTy map;
-      auto clone = CloneModule(*source, map, [&](const GlobalValue *global) {
-        return closure.globals.contains(global);
-      });
-      for (auto it = clone->begin(); it != clone->end();) {
-        Function &candidate = *it++;
-        if (candidate.isDeclaration() && candidate.use_empty())
-          candidate.eraseFromParent();
-      }
-      for (auto it = clone->global_begin(); it != clone->global_end();) {
-        GlobalVariable &candidate = *it++;
-        if (candidate.isDeclaration() && candidate.use_empty())
-          candidate.eraseFromParent();
-      }
-      if (verifyModule(*clone, &errs())) {
+      auto clone = slice(*source, closure);
+      if (!clone || verifyModule(*clone, &errs())) {
         errs() << "invalid unit " << index << ' ' << function->getName() << '\n';
         unit.clear();
       } else {
@@ -125,16 +290,22 @@ int main(int argc, char **argv) {
         if (ec) { errs() << ec.message() << '\n'; return 1; }
         WriteBitcodeToFile(*clone, output);
       }
+      errs() << "unit " << index << " seconds=" << std::chrono::duration<double>(
+          std::chrono::steady_clock::now() - unitStart).count() << '\n';
     }
     manifest << index << '\t' << function->getName() << '\t' << file << '\t'
-             << internalCalls << '\t' << donorCalls << '\t'
+             << internalCalls << '\t' << edges << '\t' << donorCalls << '\t'
              << indirectCalls << '\t' << asmSites << '\t'
              << closure.globals.size() << '\t'
              << unit << '\n';
+    if (selected) {
+      manifest.flush();
+      outs() << "READY\t" << index << '\t' << unit << '\n';
+      outs().flush();
+    }
     if (index % 1000 == 0)
       errs() << "inventory " << index << '/' << functions.size() << '\n';
   }
-  outs() << "functions=" << functions.size() << " units="
-         << std::min<unsigned>(static_cast<unsigned>(Count), functions.size() - std::min<unsigned>(static_cast<unsigned>(Start),
-              static_cast<unsigned>(functions.size()))) << '\n';
+  outs() << "functions=" << functions.size() << " requested="
+         << (SelectionFile.empty() ? Count : requested.size()) << '\n';
 }

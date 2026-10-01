@@ -10,11 +10,12 @@ import runpy
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
+from preflight import blocked_functions
 
 ROOT = Path(__file__).resolve().parents[3]
 FIELDS = ("link_unit", "id", "function", "source", "internal_calls",
+          "internal_callees",
           "donor_calls", "indirect_calls", "asm_sites", "closure_defs",
           "bpf_codegen", "guest_load", "verified", "first_failure",
           "koperation_classes", "evidence")
@@ -240,10 +241,13 @@ def main():
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
                         help="zero means all remaining functions")
-    parser.add_argument("--chunk", type=int, default=100)
+    parser.add_argument("--chunk", type=int, default=500,
+                        help="completed function rows per checkpoint")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--guest-batch", type=int, default=200)
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--preflight", action="store_true",
+                        help="propagate unmapped P operation stops through direct calls")
     parser.add_argument("--resume", action="store_true",
                         help="continue completed compilation and guest batches")
     args = parser.parse_args()
@@ -301,38 +305,108 @@ def main():
         rows = list(csv.DictReader((out / "coverage.tsv").open(),
                                    delimiter="\t"))
     completed = {row["id"] for row in rows}
-    for start in range(args.start, end, args.chunk):
-        count = min(args.chunk, end - start)
-        if all(str(index) in completed for index in range(start, start + count)):
-            continue
-        chunk = out / "chunks" / str(start)
-        chunk.mkdir(parents=True, exist_ok=True)
-        if command([splitter, "--input", args.ir.resolve(), "--out", chunk,
-                    "--start", start, "--count", count],
-                   chunk / "split.log", timeout=900):
-            raise RuntimeError(f"split failed at {start}")
-        selected = [row for row in csv.DictReader((chunk / "functions.tsv").open(),
-                                                  delimiter="\t")
-                    if start <= int(row["id"]) < start + count
-                    and row["id"] not in completed]
-        valid = [row for row in selected if row["unit"]]
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            batch = list(pool.map(lambda row: compile_unit(
-                row, out, plugins, args.bound_pairs.resolve(),
-                args.p_table.resolve(), runtime, form_rules, classify), valid))
-        batch.extend(dict(row, bpf_codegen="fail", guest_load="not_run",
-                          verified="not_run", first_failure="split_invalid_ir",
-                          koperation_classes="", evidence=str(chunk / "split.log"))
-                     for row in selected if not row["unit"])
-        for row in batch:
-            row["link_unit"] = args.link_unit
+    if args.preflight:
+        forms = out / "whole-forms.tsv"
+        if command(["opt", "-load-pass-plugin=" + str(plugins["p"]),
+                    "-passes=p-x86-inventory", "-disable-output",
+                    args.ir.resolve()], out / "preflight.log",
+                   {**os.environ, "P_X86_RECORD": str(forms)}, timeout=900):
+            raise RuntimeError("P x86 inventory failed")
+        with forms.open() as form_stream, args.p_table.open() as table_stream:
+            blocked, direct = blocked_functions(
+                all_rows, form_stream, table_stream, classify)
+        with (out / "preflight.tsv").open("w") as stream:
+            stream.write("id\treason_id\treason_function\tkoperation_class\n")
+            for ident, (reason, operation) in sorted(blocked.items()):
+                stream.write(f"{ident}\t{reason}\t"
+                             f"{all_rows[reason]['function']}\t{operation}\n")
+        for ident, (reason, operation) in sorted(blocked.items()):
+            if not args.start <= ident < end or str(ident) in completed:
+                continue
+            row = dict(all_rows[ident], link_unit=args.link_unit,
+                       bpf_codegen="fail", guest_load="not_run",
+                       verified="not_run",
+                       first_failure="unmapped_x86_operation",
+                       koperation_classes=operation,
+                       evidence=str(out / "preflight.tsv"))
             row.pop("unit", None)
-        rows.extend(batch)
-        completed.update(row["id"] for row in batch)
+            rows.append(row)
+            completed.add(str(ident))
         save_coverage(rows, out)
-        shutil.rmtree(chunk / "units")
-        print(f"functions={len(rows)}/{end - args.start} "
-              f"bpf={sum(row['bpf_codegen'] == 'pass' for row in rows)}", flush=True)
+        print(f"preflight direct_unmapped={direct} "
+              f"closure_unmapped={len(blocked)}", flush=True)
+
+    selected = [index for index in range(args.start, end)
+                if str(index) not in completed]
+    selection = out / "selection.txt"
+    selection.write_text("".join(f"{index}\n" for index in selected))
+    stream_dir = out / "stream"
+    stream_dir.mkdir(exist_ok=True)
+    if selected:
+        with (out / "split.log").open("w") as split_log:
+            process = subprocess.Popen(
+                [str(splitter), "--input", str(args.ir.resolve()),
+                 "--out", str(stream_dir), "--selection-file", str(selection)],
+                cwd=ROOT, stdout=subprocess.PIPE, stderr=split_log,
+                text=True, bufsize=1)
+            pending = []
+            received = 0
+
+            def append_result(row, unit=""):
+                row["link_unit"] = args.link_unit
+                row.pop("unit", None)
+                rows.append(row)
+                completed.add(row["id"])
+                if unit:
+                    Path(unit).unlink(missing_ok=True)
+                if len(rows) % args.chunk == 0:
+                    save_coverage(rows, out)
+                    print(f"functions={len(rows)}/{end - args.start} "
+                          f"bpf={sum(item['bpf_codegen'] == 'pass' for item in rows)}",
+                          flush=True)
+
+            def finish_one():
+                row, future, unit = pending.pop(0)
+                try:
+                    result = future.result()
+                except Exception as exc:
+                    folder = out / "work" / row["id"]
+                    folder.mkdir(parents=True, exist_ok=True)
+                    (folder / "driver-error.log").write_text(repr(exc) + "\n")
+                    result = dict(row, bpf_codegen="fail", guest_load="not_run",
+                                  verified="not_run", first_failure="driver_exception",
+                                  koperation_classes="", evidence=str(folder))
+                append_result(result, unit)
+
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                for line in process.stdout:
+                    if not line.startswith("READY\t"):
+                        continue
+                    _, ident, unit = line.rstrip("\n").split("\t", 2)
+                    received += 1
+                    row = dict(all_rows[int(ident)], unit=unit)
+                    if not unit:
+                        append_result(dict(row, bpf_codegen="fail",
+                                           guest_load="not_run", verified="not_run",
+                                           first_failure="split_invalid_ir",
+                                           koperation_classes="",
+                                           evidence=str(out / "split.log")))
+                        continue
+                    future = pool.submit(
+                        compile_unit, row, out, plugins,
+                        args.bound_pairs.resolve(), args.p_table.resolve(),
+                        runtime, form_rules, classify)
+                    pending.append((row, future, unit))
+                    if len(pending) >= args.workers * 2:
+                        finish_one()
+                while pending:
+                    finish_one()
+            rc = process.wait()
+        save_coverage(rows, out)
+        if rc or received != len(selected):
+            raise RuntimeError(f"split stopped: rc={rc} "
+                               f"received={received}/{len(selected)}; "
+                               "resume from coverage.tsv")
     if not args.compile_only:
         compiled = [row for row in rows if row["bpf_codegen"] == "pass"
                     and row["verified"] == "not_run"]

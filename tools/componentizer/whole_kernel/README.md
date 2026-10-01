@@ -13,10 +13,10 @@ python3 tools/componentizer/whole_kernel/prepare.py \
 python3 tools/componentizer/whole_kernel/modules.py \
   --build /tmp/ebpfos-m2-lto/build --out /tmp/ebpfos-m2-lto/modules
 python3 tools/componentizer/whole_kernel/run.py \
-  --ir /tmp/ebpfos-m2-lto/build/vmlinux.o.0.4.opt.bc \
+  --ir /tmp/ebpfos-m2-lto/lto-vmlinux.o.0.4.opt.bc \
   --image /tmp/ebpfos-m2-lto/build/arch/x86/boot/bzImage \
   --bound-pairs results/u-imports-final-20261001/pairs.tsv \
-  --link-unit vmlinux --out results/<run>/vmlinux
+  --link-unit vmlinux --out results/<run>/vmlinux --preflight
 ```
 
 `modules.py` reads every entry in the configured build's `modules.order`.
@@ -27,10 +27,20 @@ names each separate module link unit. Pass the same `--pass-revision` to every
 `run.py` invocation so the aggregate uses one committed F/P/U pass set.
 
 `split.cpp` inventories every defined function and emits a separate LLVM
-bitcode unit for each direct-call closure. A direct callee defined in the
-same LTO link unit is included; external declarations and indirect calls are
-counted as donor edges. Module-level x86 assembly is excluded from a
+bitcode unit for each direct-call closure. It builds each unit from referenced
+globals, without cloning the entire linked module. A direct callee defined in
+the same LTO link unit is included; external declarations and indirect calls
+are counted as donor edges. Module-level x86 assembly is excluded from a
 function slice; calls into assembly-defined symbols remain donor edges.
+`run.py` streams selected units into a bounded compiler queue and checkpoints
+coverage. `--resume` continues a partial run.
+
+`--preflight` runs P's exact x86 operation inventory on the linked IR once.
+An operation with no P lowering rule is a deterministic front-end stop for its
+function and every direct caller whose unit includes it. Those rows count as
+BPF compilation failures, without emitting an object or attempting a guest
+load. The module build cross-check found no false stops among 299 module
+functions, including 222 that compiled to BPF without this shortcut.
 `run.py` uses F's synthetic entry, P's x86 lowering and KOperation class
 inventory, U's bound-import pass, and the generic arena ABI pass before
 LLVM BPF codegen. Successful BPF objects are loaded in batches by F's loader

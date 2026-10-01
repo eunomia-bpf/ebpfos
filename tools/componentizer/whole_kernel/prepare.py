@@ -70,9 +70,11 @@ def main():
     line = saved.read_text().splitlines()[0].split(" ; ", 1)[0]
     command = shlex.split(line.split(":=", 1)[1])
     command.insert(1, "--save-temps")
+    linked = out / "lto-vmlinux.o"
+    command[command.index("-o") + 1] = str(linked)
     (out / "lto-link-command.txt").write_text(shlex.join(command) + "\n")
     run(command, out / "lto-link.log", cwd=build)
-    optimized = sorted(build.glob("vmlinux.o.*.opt.bc"))
+    optimized = sorted(out.glob("lto-vmlinux.o.*.opt.bc"))
     if not optimized:
         raise RuntimeError("ld.lld did not save optimized whole-program IR")
     ir = optimized[-1]
