@@ -18,4 +18,6 @@ The eventfd package pass also runs in normal pinned x86 Kbuild: `results/z-event
 
 The package pass now traces each retained `eventfd_ctx` GEP back to its IR pointer origin (`eventfd-roots.tsv`). On the BPF arch all 11 such GEPs in the four selected operations come from a native `file.private_data` load; normal x86 Kbuild reports nine with the same origin (`results/z-eventfd-roots-20261001/`). This is the precise arena seed that must change: the call frame's `object_id` needs a typed mapping to an arena offset. A native pointer cast would bypass the ownership boundary.
 
+The next arch step maps Linux's inline user-copy wrapper to new scoped L1 `access_ok`, `copy_from_user`, and `copy_to_user` kfuncs, each bounded to 256 bytes. The pinned L1 services object builds (`results/z-usercopy-kbuild-20261001/build.log`), and the eventfd BPF object at `results/z-eventfd-usercopy-20261001/eventfd.o` no longer refers to `_copy_from_user`. This is symbol lowering only; it has not been admitted in a rebuilt KVM guest. Kernel commit `e0a0c8728` also contains concurrent E1 iterator-revert and tty-emit edits to the same shared `services.c` file.
+
 Earlier pipe experiments and the separate pinned x86 Kbuild pass run remain in git history and `results/z-*20261001/`. Pipe is now the second target.
