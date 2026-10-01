@@ -22,6 +22,9 @@ run_test component-call "$root/tests/component-call-execution/run-kvm.sh" \
 	"$kernel_out"
 run_test component-call-noop "$root/tests/component-call-execution/run-kvm.sh" \
 	"$kernel_out" noop
+run_test component-two-role \
+	"$root/tests/component-closure-entrypoints/run-dispatch-kvm.sh" \
+	"$kernel_out" "$result/component-two-role"
 run_test component-replace "$root/tests/component-runtime-replace/run-kvm.sh" \
 	"$kernel_out" "$result/component-replace"
 run_test component-multimap-lease "$root/tests/component-multimap-lease/run-kvm.sh" \

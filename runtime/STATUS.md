@@ -10,9 +10,9 @@
   A 4-vCPU KVM hrtimer saw V1, `-EAGAIN` while quiesced, V2 after publish,
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
-- Real 4-vCPU `make kvm-test`: 6/6 PASS at
-  `results/kvm-test-20261001T225859Z/`; build log at
-  `results/r-direct-dispatch-20261001/make-kvm-test.log`.
+- Real 4-vCPU `make kvm-test`: 7/7 PASS at
+  `results/kvm-test-20261001T230139Z/`; build log at
+  `results/r-seven-oracles-20261001/make-kvm-test.log`.
 - Active call package generation now emits only the typed ABI descriptor and
   initial state. Targeted call, noop and stateful replace guests passed at
   `results/r-minimal-descriptor-20261001/` on the last built KVM image.
@@ -23,5 +23,6 @@
   KVM comparison is in `runtime/structops-eval/README.md`.
 - `docs/component-model.md` and `docs/design.md` now describe direct
   publication, the state lease, stock verification and kernel-side routing.
-- Next: add the two-role direct publication oracle to `make kvm-test`, then
-  retire legacy manifest identity tooling from the closure tests.
+- The seven-test suite now includes two-role direct publication and refused
+  replacement. Next: retire legacy manifest identity tooling from the closure
+  host tests while preserving reachable-subprogram and KVM coverage.
