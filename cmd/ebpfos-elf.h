@@ -19,6 +19,11 @@ struct ebpfos_kfunc_relocation {
 	uint32_t call_type;
 };
 
+struct ebpfos_map_relocation {
+	const char *symbol;
+	int fd;
+};
+
 #define EBPFOS_BPF_RELOC_KFUNC 0U
 #define EBPFOS_BPF_RELOC_KOP 1U
 
@@ -42,6 +47,8 @@ struct ebpfos_program_load_opts {
 	uint32_t prog_flags;
 	const char *map_symbol;
 	int map_fd;
+	const struct ebpfos_map_relocation *maps;
+	size_t map_count;
 	const struct ebpfos_kfunc_relocation *kfuncs;
 	size_t kfunc_count;
 	/* Optional admission identity of the exact BPF_PROG_LOAD image. */

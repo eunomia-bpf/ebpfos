@@ -24,4 +24,6 @@ run_test component-call-noop "$root/tests/component-call-execution/run-kvm.sh" \
 	"$kernel_out" noop
 run_test component-replace "$root/tests/component-runtime-replace/run-kvm.sh" \
 	"$kernel_out" "$result/component-replace"
+run_test component-multimap-lease "$root/tests/component-multimap-lease/run-kvm.sh" \
+	"$kernel_out" "$result/component-multimap-lease"
 exit "$failed"

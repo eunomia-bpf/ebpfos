@@ -826,6 +826,7 @@ static int patch_relocations(const void *data, size_t size,
 			size_t instruction_index;
 			size_t flat_index;
 			size_t kfunc_index;
+			int map_fd = -1;
 
 			if (symbol_index >= symbol_count ||
 			    relocation->r_offset % sizeof(struct bpf_insn))
@@ -836,11 +837,20 @@ static int patch_relocations(const void *data, size_t size,
 				return -1;
 			instruction_index = relocation->r_offset /
 					    sizeof(struct bpf_insn);
-			if (type == R_BPF_64_64 && opts->map_symbol &&
-			    opts->map_fd >= 0 && !strcmp(name, opts->map_symbol)) {
+			if (type == R_BPF_64_64) {
 				struct bpf_insn *map_insn;
+				size_t map_index;
 
-				if (ELF64_ST_TYPE(symbol->st_info) !=
+				if (opts->map_symbol && opts->map_fd >= 0 &&
+				    !strcmp(name, opts->map_symbol))
+					map_fd = opts->map_fd;
+				for (map_index = 0; map_fd < 0 && opts->maps &&
+				     map_index < opts->map_count; map_index++)
+					if (opts->maps[map_index].symbol &&
+					    !strcmp(name, opts->maps[map_index].symbol))
+						map_fd = opts->maps[map_index].fd;
+
+				if (map_fd < 0 || ELF64_ST_TYPE(symbol->st_info) !=
 					STT_OBJECT ||
 				    symbol->st_shndx == SHN_UNDEF ||
 				    symbol->st_shndx >= header->e_shnum)
@@ -861,7 +871,7 @@ static int patch_relocations(const void *data, size_t size,
 				    map_insn[1].imm != 0)
 					return -1;
 				map_insn[0].src_reg = BPF_PSEUDO_MAP_FD;
-				map_insn[0].imm = opts->map_fd;
+				map_insn[0].imm = map_fd;
 				map_insn[1].imm = 0;
 				map_patched++;
 			} else if (type == R_BPF_64_32 && opts->kfuncs &&
@@ -951,7 +961,7 @@ static int patch_relocations(const void *data, size_t size,
 			}
 		}
 	}
-	return (opts->map_symbol ? !map_patched : map_patched) ||
+	return ((opts->map_symbol || opts->map_count) ? !map_patched : map_patched) ||
 	       (opts->kfunc_count ? !kfunc_patched ||
 				      kfunc_seen != kfunc_required :
 				     kfunc_patched) ? -1 : 0;
