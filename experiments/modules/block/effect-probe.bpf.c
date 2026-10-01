@@ -18,6 +18,8 @@ struct segment {
 extern int bpf_ebpfos_effect_bio_peek(u64, void *, u32) __ksym;
 extern s64 bpf_ebpfos_effect_bio_read(u64, void *, u32) __ksym;
 extern s64 bpf_ebpfos_effect_bio_write(u64, const void *, u32) __ksym;
+extern s64 bpf_ebpfos_effect_block_read(u64, u64, void *, u32) __ksym;
+extern s64 bpf_ebpfos_effect_block_write(u64, u64, const void *, u32) __ksym;
 
 SEC("syscall")
 int m1_block_effect_probe(struct frame *frame)
@@ -31,11 +33,20 @@ int m1_block_effect_probe(struct frame *frame)
 		return available < 0 ? 1 : 0;
 	if (segment.bytes < sizeof(word))
 		return 1;
-	if (frame->flags & 1)
-		return bpf_ebpfos_effect_bio_write(frame->object_id,
-						     word, sizeof(word)) != sizeof(word);
-	return bpf_ebpfos_effect_bio_read(frame->object_id,
-						word, sizeof(word)) != sizeof(word);
+	if (frame->flags & 1) {
+		if (bpf_ebpfos_effect_bio_read(frame->object_id, word,
+						       sizeof(word)) != sizeof(word))
+			return 1;
+		return bpf_ebpfos_effect_block_write(frame->object_id,
+				segment.byte_offset, word, sizeof(word)) !=
+				sizeof(word);
+	}
+	if (bpf_ebpfos_effect_block_read(frame->object_id,
+				segment.byte_offset, word, sizeof(word)) !=
+				sizeof(word))
+		return 1;
+	return bpf_ebpfos_effect_bio_write(frame->object_id, word,
+						     sizeof(word)) != sizeof(word);
 }
 
 char LICENSE[] SEC("license") = "GPL";
