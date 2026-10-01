@@ -7,7 +7,7 @@
 
 /* Stable application object identity; a package may contain 1..N programs. */
 struct ebpfos_runtime;
-struct ebpfos_package {
+struct ebpfos_runtime_package {
 	const char *name;
 	const int *program_fds;
 	size_t program_count;
@@ -23,18 +23,25 @@ struct ebpfos_state_chunk {
 
 struct ebpfos_contract_ops {
 	/* Check all members, contract, delegated authority and schema as a unit. */
-	int (*admit)(const struct ebpfos_package *package, void *context);
-	int (*export_state)(const struct ebpfos_package *old_package,
+	int (*admit)(const struct ebpfos_runtime_package *package, void *context);
+	/* Close the kernel object's call gate and wait for its old epoch to drain. */
+	int (*quiesce)(uint64_t handle, uint64_t expected_epoch, void *context);
+	/* Reopen the kernel call gate after commit or rollback. */
+	void (*resume)(uint64_t handle, void *context);
+	int (*export_state)(const struct ebpfos_runtime_package *old_package,
 			    struct ebpfos_state_chunk *chunk, void *context);
-	int (*import_state)(const struct ebpfos_package *new_package,
+	int (*import_state)(const struct ebpfos_runtime_package *new_package,
 			    const struct ebpfos_state_chunk *chunk, void *context);
+	/* Undo a partial or completed import if import/publication fails. */
+	void (*abort_import)(const struct ebpfos_runtime_package *new_package,
+			     void *context);
 	void (*release_state)(struct ebpfos_state_chunk *chunk, void *context);
 	/* Invoke the kernel's compare-and-publish for the complete package. */
 	int (*publish)(uint64_t handle, uint64_t expected_epoch,
-		       uint64_t next_epoch, const struct ebpfos_package *package,
+		       uint64_t next_epoch, const struct ebpfos_runtime_package *package,
 		       void *context);
-	/* One call must execute wholly in the selected package and epoch. */
-	int (*call)(const struct ebpfos_package *package, uint64_t epoch,
+	/* Diagnostic calls only. Kernel object dispatch uses the kernel root. */
+	int (*call)(const struct ebpfos_runtime_package *package, uint64_t epoch,
 		    uint64_t method, const void *input, size_t input_size,
 		    void *output, size_t *output_size, void *context);
 	void *context;
@@ -44,7 +51,7 @@ struct ebpfos_handle_info {
 	uint64_t handle;
 	uint64_t contract_id;
 	uint64_t epoch;
-	const struct ebpfos_package *package;
+	const struct ebpfos_runtime_package *package;
 };
 
 struct ebpfos_runtime *ebpfos_runtime_create(void);
@@ -55,7 +62,8 @@ int ebpfos_runtime_register(struct ebpfos_runtime *runtime, uint64_t handle,
 int ebpfos_runtime_lookup(struct ebpfos_runtime *runtime, uint64_t handle,
 	struct ebpfos_handle_info *info);
 int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
-	uint64_t expected_epoch, const struct ebpfos_package *package);
+	uint64_t expected_epoch, const struct ebpfos_runtime_package *package);
+/* Test/diagnostic entry. Live OS calls must never route through this API. */
 int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
 	uint64_t method, const void *input, size_t input_size,
 	void *output, size_t *output_size);
