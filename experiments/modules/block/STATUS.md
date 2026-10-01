@@ -23,8 +23,11 @@
   `results/m1-effect-20261001T093612Z/guest.log`.
 - Generated `block_device_operations.submit_bio` route leaves the native
   module's control plane intact. In 4-vCPU KVM, direct I/O continued across
-  native-to-native quiesce/switch/resume; 512 pages matched and 1,024 native
-  entries counted: `results/m1-native-20261001T092749Z/guest.log`.
+  native-to-native quiesce/switch/resume: `results/m1-native-20261001T092749Z/`.
+  A later 512-page run switched to an unpublished provider, faulted once,
+  retried natively, and compared all bytes: `results/m1-native-20261001T095815Z/`.
+  That image also contained concurrent uncommitted L1 admission changes;
+  rerun against their committed kernel before treating it as a stable build.
 - `llvm-extract` isolated unchanged `submit_bio` closure: 3 definitions,
   19 declarations in `results/m1-20261001/brd-arch-string/brd-submit.ll`.
   It still directly accesses Linux `bio`, page, xarray, and `brd_device`.

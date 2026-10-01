@@ -66,11 +66,12 @@ int main(void)
 	while (atomic_load(&progress) < 32)
 		usleep(1000);
 	at_switch = atomic_load(&progress);
+	req.flags = EBPFOS_BOPS_ROUTE_F_COMPONENT;
 	if (at_switch >= PAGES ||
 	    ioctl(control, EBPFOS_BOPS_ROUTE_IOC_QUIESCE, &req) ||
 	    ioctl(control, EBPFOS_BOPS_ROUTE_IOC_SWITCH, &req) ||
 	    ioctl(control, EBPFOS_BOPS_ROUTE_IOC_RESUME, &req)) {
-		perror("native route switch");
+		perror("route switch");
 		return 1;
 	}
 	pthread_join(worker, &thread_result);
@@ -89,12 +90,13 @@ int main(void)
 	}
 	free(page);
 	if (ioctl(control, EBPFOS_BOPS_ROUTE_IOC_STATS, &req) ||
-	    !req.linux_entries ||
+	    !req.linux_entries || !req.faults || req.component_entries ||
 	    ioctl(control, EBPFOS_BOPS_ROUTE_IOC_DETACH, &req)) {
 		perror("route stats/detach");
 		return 1;
 	}
-	printf("M1_ROUTE_NATIVE_OK switch_page=%d linux_entries=%llu\n",
-	       at_switch, (unsigned long long)req.linux_entries);
+	printf("M1_ROUTE_FAULT_ROLLBACK_OK switch_page=%d linux_entries=%llu faults=%llu\n",
+	       at_switch, (unsigned long long)req.linux_entries,
+	       (unsigned long long)req.faults);
 	return 0;
 }
