@@ -13,6 +13,9 @@ mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/irq" "$work/module"
 clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 	-c "$root/tests/component-irq-admission/provider.bpf.c" \
 	-o "$work/root/opt/irq/provider.bpf.o"
+clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
+	-c "$root/tests/component-irq-admission/import-fault.bpf.c" \
+	-o "$work/root/opt/irq/import-fault.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-irq-admission/runner.c" \
@@ -25,11 +28,11 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
 	"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \
 	-o "$work/root/bin/ebpfosctl"
-for name in irq_test irq_gate irq_resume; do
+for name in irq_test irq_gate irq_resume irq_rollback; do
 	cp "$root/tests/component-irq-admission/irq-test-module.c" \
 		"$work/module/$name.c"
 done
-printf 'obj-m += irq_test.o irq_gate.o irq_resume.o\n' > "$work/module/Makefile"
+printf 'obj-m += irq_test.o irq_gate.o irq_resume.o irq_rollback.o\n' > "$work/module/Makefile"
 # The bzImage-only build emits vmlinux.symvers, not Module.symvers.
 cp "$kernel_out/vmlinux.symvers" "$kernel_out/Module.symvers"
 nice -n 10 make -C "$root/kernel" O="$kernel_out" M="$work/module" -j4 \
@@ -72,6 +75,19 @@ if [ "$status" -eq 0 ]; then
 		status=$?
 	fi
 fi
+if [ "$status" -eq 0 ]; then
+	/bin/ebpfosctl gate-run 0x49525141444d4954 2 /bin/runner fault
+	status=$?
+fi
+if [ "$status" -eq 0 ]; then
+	/bin/busybox insmod /opt/irq/irq_rollback.ko \
+		expected_epoch=2 expected_status=9
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9'
+		status=$?
+	fi
+fi
 sync
 /bin/guest-debug-exit "$status"
 /bin/busybox poweroff -f
@@ -92,6 +108,7 @@ if [ "$qemu_status" -ne 1 ] ||
    ! grep -Fq 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8' "$result/console.log" ||
    ! grep -Fq 'COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11' "$result/console.log" ||
    ! grep -Fq 'COMPONENT_IRQ_REPLACE_PASS epoch=2' "$result/console.log" ||
+   ! grep -Fq 'COMPONENT_IRQ_IMPORT_FAULT_PASS epoch=2 candidate=V3' "$result/console.log" ||
    ! grep -Fq 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9' "$result/console.log"; then
 	tail -80 "$result/console.log"
 	printf 'COMPONENT_IRQ_ADMISSION_KVM_FAIL qemu_status=%s\n' "$qemu_status"

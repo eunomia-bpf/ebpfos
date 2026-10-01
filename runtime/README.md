@@ -62,8 +62,9 @@ publish this ABI. A native boundary calls `ebpfos_irq_route_call(handle, role,
 &frame, &epoch, &provider_id, &status)` and handles `-EAGAIN` if the gate is
 closed. A KVM hrtimer test confirms hard-IRQ entry, `-EAGAIN` during
 quiesce, the old epoch working again after resume, and epoch 2 after a
-quiesced provider replacement. A live boundary must preserve events across
-the closed gate. Live object migration and a
+quiesced provider replacement. A V3 candidate import hook returns `-EFAULT`;
+resume still routes to V2. A live boundary must preserve events across the
+closed gate. Live object migration and a
 context-safe effect set still need testing.
 
 The per-handle gate blocks new leases and drains old calls before export.
