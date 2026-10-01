@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Inventory target-dependent calls in normal x86 Kbuild IR.
+#include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/Module.h"
+#include "llvm/IR/DataLayout.h"
+#include "llvm/ADT/SmallVector.h"
+#include "llvm/ADT/STLExtras.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/Base64.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/ErrorHandling.h"
+#include "llvm/Support/MemoryBuffer.h"
+#include "llvm/Support/raw_ostream.h"
+#include <cstdlib>
+#include <map>
+#include <set>
+
+using namespace llvm;
+
+namespace {
+struct Inventory : PassInfoMixin<Inventory> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    const char *path = std::getenv("P_X86_RECORD");
+    if (!path) { errs() << "P_X86_RECORD is required\n"; return PreservedAnalyses::all(); }
+    std::error_code error;
+    raw_fd_ostream out(path, error, sys::fs::OF_None);
+    if (error) { errs() << error.message() << '\n'; return PreservedAnalyses::all(); }
+    SmallVector<StringRef> moduleLines;
+    StringRef(M.getModuleInlineAsm()).split(moduleLines, '\n');
+    for (StringRef line : moduleLines)
+      if (!line.empty())
+        out << "module_asm\t" << encodeBase64(line) << "\t\t\t<module>\t1\tmodule\n";
+    for (Function &F : M)
+      for (BasicBlock &B : F)
+        for (Instruction &I : B) {
+          auto *call = dyn_cast<CallBase>(&I);
+          if (!call) continue;
+          std::string signature;
+          raw_string_ostream sig(signature);
+          call->getFunctionType()->print(sig);
+          if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) {
+            out << "asm\t" << encodeBase64(assembly->getAsmString()) << '\t'
+                << encodeBase64(assembly->getConstraintString()) << '\t'
+                << encodeBase64(sig.str()) << '\t' << F.getName() << '\t'
+                << (assembly->hasSideEffects() ? 1 : 0) << '\t'
+                << (isa<CallBrInst>(call) ? "callbr" : "call") << '\n';
+          } else if (Function *callee = call->getCalledFunction()) {
+            StringRef name = callee->getName();
+            if (name.starts_with("llvm.x86.") || name.starts_with("llvm.read_register") ||
+                name.starts_with("llvm.write_register") || name.starts_with("llvm.thread.pointer"))
+              out << "intrinsic\t" << encodeBase64(name) << "\t\t"
+                  << encodeBase64(sig.str()) << '\t' << F.getName() << "\t0\tcall\n";
+          }
+        }
+    return PreservedAnalyses::all();
+  }
+};
+
+struct Closure : PassInfoMixin<Closure> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    const char *text = std::getenv("P_X86_ROOTS");
+    if (!text) { errs() << "P_X86_ROOTS is required\n"; return PreservedAnalyses::all(); }
+    SmallVector<StringRef> names;
+    StringRef(text).split(names, ',', -1, false);
+    std::set<std::string> roots;
+    for (StringRef name : names) roots.insert(name.str());
+    unsigned found = 0;
+    for (Function &F : M) {
+      if (F.isDeclaration()) continue;
+      if (roots.count(F.getName().str())) {
+        F.setLinkage(GlobalValue::ExternalLinkage);
+        ++found;
+      } else if (!F.hasLocalLinkage()) {
+        F.setLinkage(GlobalValue::InternalLinkage);
+      }
+    }
+    for (GlobalVariable &G : M.globals())
+      if (!G.isDeclaration() && !G.hasLocalLinkage() &&
+          !G.getName().starts_with("llvm."))
+        G.setLinkage(GlobalValue::InternalLinkage);
+    for (StringRef name : {"llvm.used", "llvm.compiler.used"})
+      if (GlobalVariable *G = M.getGlobalVariable(name, true))
+        G->eraseFromParent();
+    errs() << "P_X86_ROOTS matched=" << found << " requested=" << roots.size() << '\n';
+    return PreservedAnalyses::none();
+  }
+};
+
+std::string formKey(StringRef kind, StringRef form, StringRef constraints,
+                    StringRef signature, StringRef sideEffect, StringRef callKind) {
+  return (kind + "\t" + form + "\t" + constraints + "\t" + signature + "\t" +
+          sideEffect + "\t" + callKind).str();
+}
+
+struct Lower : PassInfoMixin<Lower> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    const char *path = std::getenv("P_X86_TABLE");
+    if (!path) report_fatal_error("P_X86_TABLE is required");
+    auto buffer = MemoryBuffer::getFile(path);
+    if (!buffer) report_fatal_error(Twine("cannot read table ") + path);
+    std::map<std::string, std::string> rules;
+    SmallVector<StringRef> lines;
+    buffer.get()->getBuffer().split(lines, '\n');
+    for (StringRef line : lines) {
+      if (line.empty() || line.starts_with("id\t")) continue;
+      SmallVector<StringRef> cells;
+      line.split(cells, '\t');
+      if (cells.size() != 12) report_fatal_error("malformed x86 asm table row");
+      rules[formKey(cells[1], cells[3], cells[4], cells[5], cells[6], cells[7])] =
+          cells[11].str();
+    }
+    SmallVector<StringRef> moduleLines;
+    StringRef(M.getModuleInlineAsm()).split(moduleLines, '\n');
+    bool metadataOnly = true;
+    for (StringRef line : moduleLines)
+      if (!line.empty() && rules[formKey("module_asm", encodeBase64(line), "", "",
+                                         "1", "module")] != "module_export_metadata")
+        metadataOnly = false;
+    if (metadataOnly) M.setModuleInlineAsm("");
+    const DataLayout before = M.getDataLayout();
+    DataLayout bpf("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
+    for (StructType *type : M.getIdentifiedStructTypes()) {
+      if (type->isOpaque() || !type->isSized()) continue;
+      const StructLayout *old = before.getStructLayout(type);
+      const StructLayout *next = bpf.getStructLayout(type);
+      if (old->getSizeInBytes() != next->getSizeInBytes()) {
+        report_fatal_error(Twine("layout mismatch ") + type->getName());
+      }
+      for (unsigned i = 0; i < type->getNumElements(); ++i)
+        if (old->getElementOffset(i) != next->getElementOffset(i)) {
+          report_fatal_error(Twine("layout mismatch ") + type->getName() + " field " + Twine(i));
+        }
+    }
+    M.setDataLayout(bpf);
+    M.setTargetTriple("bpf");
+    for (Function &F : M) {
+      F.removeFnAttr(Attribute::StackProtect);
+      F.removeFnAttr(Attribute::StackProtectStrong);
+      F.removeFnAttr(Attribute::StackProtectReq);
+      for (StringRef name : {"target-cpu", "target-features", "tune-cpu",
+                             "patchable-function-entry", "patchable-function-prefix"})
+        F.removeFnAttr(name);
+    }
+    unsigned changed = 0, unmapped = 0;
+    for (Function &F : M)
+      for (BasicBlock &B : F)
+        for (Instruction &I : make_early_inc_range(B)) {
+          auto *call = dyn_cast<CallBase>(&I);
+          if (!call) continue;
+          auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
+          if (!assembly) continue;
+          std::string signature;
+          raw_string_ostream sig(signature);
+          call->getFunctionType()->print(sig);
+          std::string key = formKey("asm", encodeBase64(assembly->getAsmString()),
+                                    encodeBase64(assembly->getConstraintString()),
+                                    encodeBase64(sig.str()),
+                                    assembly->hasSideEffects() ? "1" : "0",
+                                    isa<CallBrInst>(call) ? "callbr" : "call");
+          StringRef rule = rules[key];
+          IRBuilder<> builder(call);
+          Value *replacement = nullptr;
+          if (rule == "annotation_nop" && isa<CallInst>(call) && call->use_empty() &&
+              all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
+            call->eraseFromParent(); ++changed; continue;
+          }
+          if ((rule == "atomic_xadd32" || rule == "atomic_xadd64") &&
+              isa<CallInst>(call) && call->arg_size() == 3 &&
+              call->getArgOperand(0)->stripPointerCasts() ==
+                  call->getArgOperand(2)->stripPointerCasts() &&
+              call->getArgOperand(1)->getType() == call->getType()) {
+            replacement = builder.CreateAtomicRMW(
+                AtomicRMWInst::Add, call->getArgOperand(0), call->getArgOperand(1),
+                MaybeAlign(rule == "atomic_xadd32" ? 4 : 8), AtomicOrdering::SequentiallyConsistent);
+          } else if (rule == "current_task" && isa<CallInst>(call) && call->arg_size() == 1) {
+            auto *G = dyn_cast<GlobalValue>(call->getArgOperand(0)->stripPointerCasts());
+            if (G && G->getName() == "current_task") {
+              FunctionType *helper = FunctionType::get(builder.getPtrTy(), false);
+              Value *number = ConstantExpr::getIntToPtr(
+                  ConstantInt::get(builder.getInt64Ty(), 158), builder.getPtrTy());
+              replacement = builder.CreatePtrToInt(builder.CreateCall(helper, number),
+                                                    builder.getInt64Ty());
+            }
+          } else if (rule == "static_key_import" && isa<CallBrInst>(call) &&
+                     call->arg_size() == 2) {
+            auto *branch = cast<CallBrInst>(call);
+            if (branch->getNumIndirectDests() == 1) {
+              FunctionCallee effect = M.getOrInsertFunction(
+                  "bpf_ebpfos_effect_static_key_enabled",
+                  FunctionType::get(builder.getInt1Ty(), {builder.getPtrTy()}, false));
+              Value *enabled = builder.CreateCall(effect, {call->getArgOperand(0)});
+              Value *take = builder.CreateXor(enabled, call->getArgOperand(1));
+              builder.CreateCondBr(take, branch->getIndirectDest(0), branch->getDefaultDest());
+              branch->eraseFromParent(); ++changed; continue;
+            }
+          } else if (rule == "full_barrier_import" && isa<CallInst>(call) &&
+                     call->arg_empty()) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_memory_barrier", FunctionType::get(builder.getVoidTy(), false));
+            builder.CreateCall(effect);
+            call->eraseFromParent(); ++changed; continue;
+          } else if (rule.starts_with("import:") && isa<CallInst>(call)) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                rule.drop_front(sizeof("import:") - 1), call->getFunctionType());
+            SmallVector<Value *> args;
+            for (Use &arg : call->args()) args.push_back(arg.get());
+            replacement = builder.CreateCall(effect, args);
+          }
+          if (replacement) {
+            call->replaceAllUsesWith(replacement);
+            call->eraseFromParent(); ++changed;
+          } else if (rule != "empty_compiler_asm") {
+            ++unmapped;
+          }
+        }
+    errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';
+    return PreservedAnalyses::none();
+  }
+};
+}
+
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "p-x86-ir", LLVM_VERSION_STRING,
+          [](PassBuilder &PB) { PB.registerPipelineParsingCallback(
+              [](StringRef name, ModulePassManager &MPM, ArrayRef<PassBuilder::PipelineElement>) {
+                if (name == "p-x86-inventory") { MPM.addPass(Inventory()); return true; }
+                if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }
+                if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }
+                return false;
+              }); }};
+}

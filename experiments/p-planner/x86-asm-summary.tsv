@@ -1,0 +1,4 @@
+kind	distinct_forms	mapped_by_table	call_sites_or_directives
+asm	302	223	2709
+module_asm	384	284	486
+intrinsic	2	0	232
