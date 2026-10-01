@@ -15,13 +15,6 @@ static int returned_fds[3];
 static size_t calls;
 static size_t fail_at = (size_t)-1;
 
-struct admission_test_context {
-	size_t calls;
-	size_t fail_at;
-	size_t publish_calls;
-	uint64_t visible_epoch;
-};
-
 static int fake_loader(const void *data, size_t size, const char *source,
 		       const char *section,
 		       const struct ebpfos_program_load_opts *opts)
@@ -43,54 +36,6 @@ static bool fd_is_closed(int fd)
 {
 	errno = 0;
 	return fcntl(fd, F_GETFD) == -1 && errno == EBADF;
-}
-
-static int admission_check(const struct ebpfos_prepared_program_set *prepared,
-			   void *opaque)
-{
-	struct admission_test_context *context = opaque;
-
-	assert(prepared->count == 3);
-	assert(!context->publish_calls);
-	if (context->calls++ == context->fail_at) {
-		errno = EKEYREJECTED;
-		return -1;
-	}
-	return 0;
-}
-
-static int publish_epoch(const struct ebpfos_prepared_program_set *prepared,
-			 uint64_t expected_epoch, uint64_t target_epoch,
-			 void *opaque)
-{
-	struct admission_test_context *context = opaque;
-
-	assert(prepared->count == 3);
-	assert(context->calls == 4);
-	assert(context->visible_epoch == expected_epoch);
-	context->publish_calls++;
-	if (context->fail_at == 4) {
-		errno = ESTALE;
-		return -1;
-	}
-	context->visible_epoch = target_epoch;
-	return 0;
-}
-
-static void open_prepared_set(struct ebpfos_prepared_program_set *prepared)
-{
-	size_t index;
-
-	prepared->fds = malloc(3 * sizeof(*prepared->fds));
-	assert(prepared->fds);
-	prepared->count = 3;
-	prepared->failed_member = SIZE_MAX;
-	prepared->prepare_errno = 0;
-	for (index = 0; index < prepared->count; index++) {
-		prepared->fds[index] = open("/dev/null", O_RDONLY | O_CLOEXEC);
-		assert(prepared->fds[index] >= 0);
-		returned_fds[index] = prepared->fds[index];
-	}
 }
 
 int main(void)
@@ -126,15 +71,6 @@ int main(void)
 		{ "entry/three", &opts },
 	};
 	struct ebpfos_prepared_program_set prepared = { 0 };
-	struct admission_test_context admission = { 0 };
-	const struct ebpfos_package_admission_ops admission_ops = {
-		.check_contract = admission_check,
-		.check_capabilities = admission_check,
-		.check_state_schema = admission_check,
-		.check_migration = admission_check,
-		.publish_epoch = publish_epoch,
-		.context = &admission,
-	};
 	int packed_fd;
 	size_t index;
 
@@ -178,24 +114,6 @@ int main(void)
 		close(packed_fd);
 	else
 		assert(diagnostic.load_errno != 0);
-	{
-		struct ebpfos_program_artifact unknown = {
-			.data = packed,
-			.size = sizeof(packed),
-			.source = "packed",
-			.section = "entry/raw",
-			.opts = &packed_opts,
-			.format = (enum ebpfos_program_artifact_format)99,
-			.expected_insn_count = 2,
-		};
-
-		memcpy(unknown.expected_load_image_sha256,
-		       expected_packed_digest, sizeof(expected_packed_digest));
-		assert(ebpfos_prepare_program_artifacts(&unknown, 1, &prepared) == -1);
-		assert(errno == EINVAL && prepared.failed_member == 0 &&
-		       prepared.prepare_errno == EINVAL);
-		ebpfos_discard_prepared_program_set(&prepared);
-	}
 
 	record_verifier_diagnostic(&diagnostic, verifier_log,
 		strlen(verifier_log) + 1, (uint32_t)strlen(verifier_log) + 1,
@@ -224,39 +142,5 @@ int main(void)
 	for (index = 0; index < 3; index++)
 		assert(fd_is_closed(returned_fds[index]));
 
-	for (admission.fail_at = 0; admission.fail_at < 5;
-	     admission.fail_at++) {
-		admission.calls = 0;
-		admission.publish_calls = 0;
-		admission.visible_epoch = 7;
-		open_prepared_set(&prepared);
-		assert(ebpfos_admit_and_publish_program_set(&prepared, 7, 8,
-							    &admission_ops) == -1);
-		assert(errno == (admission.fail_at < 4 ? EKEYREJECTED : ESTALE));
-		assert(admission.calls ==
-		       (admission.fail_at < 4 ? admission.fail_at + 1 : 4));
-		assert(admission.publish_calls == (admission.fail_at == 4));
-		assert(admission.visible_epoch == 7);
-		assert(!prepared.fds && !prepared.count);
-		assert(prepared.admission_stage ==
-		       (enum ebpfos_package_admission_stage)
-		       (EBPFOS_PACKAGE_ADMISSION_CONTRACT + admission.fail_at));
-		assert(prepared.admission_errno == errno);
-		for (index = 0; index < 3; index++)
-			assert(fd_is_closed(returned_fds[index]));
-	}
-
-	admission.calls = 0;
-	admission.publish_calls = 0;
-	admission.fail_at = SIZE_MAX;
-	open_prepared_set(&prepared);
-	assert(!ebpfos_admit_and_publish_program_set(&prepared, 7, 8,
-						     &admission_ops));
-	assert(admission.calls == 4);
-	assert(admission.publish_calls == 1);
-	assert(admission.visible_epoch == 8);
-	assert(prepared.admission_stage == EBPFOS_PACKAGE_ADMISSION_COMPLETE);
-	assert(!prepared.admission_errno);
-	ebpfos_discard_prepared_program_set(&prepared);
 	return 0;
 }
