@@ -8,16 +8,16 @@
 - Admission leases every state map actually used by a provider. Legacy policy
   activation/status ioctls and UAPI are gone.
 - Real 4-vCPU KVM `make kvm-test`: 6/6 PASS at
-  `results/kvm-test-20261001T215949Z/`; raw build log at
-  `results/r-irq-gate-20261001/full/make-kvm-test.log`.
+  `results/kvm-test-20261001T221101Z/`; raw build log at
+  `results/r-irq-v2-20261001/full/make-kvm-test.log`.
 - Seal now ignores inert descriptor flags, code-format/profile declarations
   and reserved metadata; the guest proved this while enforcing both map leases.
 - Removed unused graph/admission transaction helpers, identity snapshot and
   duplicated binding metadata; root stage/consume/burn remains.
 - The IRQ call entry uses the per-handle try-lease and holds RCU until exit;
   a guest hrtimer called it in hard IRQ and observed epoch 1, status 8.
-- The same guest returned `-EAGAIN` during quiesce and routed to epoch 1
-  again after resume; raw console is in the KVM result above.
+- The same guest returned `-EAGAIN` during quiesce, resumed epoch 1,
+  then published V2 while quiesced and routed epoch 2/status 9.
 - A raw-tracepoint component can load, seal and publish with a read-only
   96-byte IRQ frame; the guest rejected a context write and wrong ABI ID.
 - Control-only registrations no longer need a userspace diagnostic `call`
@@ -35,5 +35,5 @@
 - Recommendation: keep L1 for mem and dummy. No struct_ops target timing is
   available because neither candidate loads. The component times include
   provider and effect-service work; see `structops-eval/README.md`.
-- Next: test IRQ gate closure, V1→V2 publication and fault rollback under
-  live calls; a boundary must handle `-EAGAIN` without losing an event.
+- Next: test faulting V3 migration rollback and live IRQ calls during
+  replacement; a boundary must retain an event on `-EAGAIN`.

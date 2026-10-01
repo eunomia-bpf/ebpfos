@@ -60,10 +60,15 @@ if [ "$status" -eq 0 ]; then
 	fi
 fi
 if [ "$status" -eq 0 ]; then
-	/bin/busybox insmod /opt/irq/irq_resume.ko
+	/bin/ebpfosctl gate-run 0x49525141444d4954 1 /bin/runner replace
+	status=$?
+fi
+if [ "$status" -eq 0 ]; then
+	/bin/busybox insmod /opt/irq/irq_resume.ko \
+		expected_epoch=2 expected_status=9
 	status=$?
 	if [ "$status" -eq 0 ]; then
-		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8'
+		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9'
 		status=$?
 	fi
 fi
@@ -85,7 +90,9 @@ set -e
 if [ "$qemu_status" -ne 1 ] ||
    ! grep -Fq 'COMPONENT_IRQ_ADMISSION_PASS' "$result/console.log" ||
    ! grep -Fq 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8' "$result/console.log" ||
-   ! grep -Fq 'COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11' "$result/console.log"; then
+   ! grep -Fq 'COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11' "$result/console.log" ||
+   ! grep -Fq 'COMPONENT_IRQ_REPLACE_PASS epoch=2' "$result/console.log" ||
+   ! grep -Fq 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9' "$result/console.log"; then
 	tail -80 "$result/console.log"
 	printf 'COMPONENT_IRQ_ADMISSION_KVM_FAIL qemu_status=%s\n' "$qemu_status"
 	exit 1

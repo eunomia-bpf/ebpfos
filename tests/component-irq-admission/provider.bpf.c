@@ -10,6 +10,12 @@ int provider(const struct irq_frame *frame)
 	return frame->args[0] + frame->args[1];
 }
 
+SEC("raw_tracepoint/irq_provider_v2")
+int provider_v2(const struct irq_frame *frame)
+{
+	return frame->args[0] + frame->args[1] + 1;
+}
+
 SEC("raw_tracepoint/irq_bad")
 int bad_provider(struct irq_frame *frame)
 {
