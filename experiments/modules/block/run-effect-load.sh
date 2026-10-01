@@ -32,14 +32,8 @@ else
 fi
 cc -O2 -Wall -I"$root/kernel/tools/lib" \
   -o "$run/root/e1-load" "$loader" "$@"
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-  -I"$root/kernel/include/uapi" -o "$run/root/e1-activate" \
-  "$root/experiments/e1-carrier/activate.c"
 cc -O2 -static -o "$run/root/guest-debug-exit" \
   "$root/tests/component-call-execution/guest-debug-exit.c"
-PYTHONPATH="$root/tests/component-call-execution" python3 -c \
-  'import package,sys; open(sys.argv[1],"wb").write(package.policy())' \
-  "$run/root/policy.bin"
 cp /usr/bin/busybox "$run/root/bin/busybox"
 if [ "${M1_COMPONENT:-1}" = 1 ]; then
   touch "$run/root/component"
@@ -55,7 +49,6 @@ cat >"$run/root/init" <<'INIT'
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 echo M1_EFFECT_GUEST_BEGIN
-/e1-activate
 if [ -e /component ]; then
   if [ -e /test-run ]; then
     E1_COMPONENT=1 M1_TEST_RUN=1 /e1-load /effect-probe.o

@@ -37,12 +37,6 @@ else
     "$LANE/load.c" -l:libbpf.so.1 -lelf -lz
 fi
 if [ "${E1_COMPONENT:-0}" = 1 ]; then
-  gcc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-    -I "$ROOT/kernel/include/uapi" \
-    -o "$RUN/rootfs/e1-activate" "$LANE/activate.c"
-  PYTHONPATH="$ROOT/tests/component-call-execution" python3 -c \
-    'import package,sys; open(sys.argv[1],"wb").write(package.policy())' \
-    "$RUN/rootfs/policy.bin"
   : > "$RUN/rootfs/component_mode"
 fi
 if [ "${E1_EXECUTE:-0}" = 1 ]; then
@@ -80,7 +74,6 @@ printf 'E1_GUEST_BEGIN\n'
 /bin/busybox uname -a
 if [ -f /component_mode ]; then
   export E1_COMPONENT=1
-  /e1-activate || { printf 'POLICY_FAIL\n'; /e1-exit; }
 fi
 for name in $(/bin/busybox cat /cases); do
   printf 'E1_CASE_BEGIN %s\n' "$name"

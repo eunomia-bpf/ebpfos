@@ -35,10 +35,7 @@ static int route(int control, int fd, unsigned long command, uint32_t flags)
 	return ioctl(control, command, &request);
 }
 
-static void descriptor_init(struct ebpfos_component_desc_v1 *d,
-			    const struct ebpfos_ioc_policy_status *policy,
-			    const struct ebpfos_policy_record_v1 *record,
-			    uint32_t insns)
+static void descriptor_init(struct ebpfos_component_desc_v1 *d)
 {
 	memset(d, 0, sizeof(*d));
 	memcpy(d->magic, EBPFOS_COMPONENT_DESC_V1_MAGIC, 8);
@@ -50,39 +47,10 @@ static void descriptor_init(struct ebpfos_component_desc_v1 *d,
 	d->use = 12; /* EBPFOS_COMPONENT_USE_CALL_PROVIDER */
 	d->code_format = EBPFOS_COMPONENT_CODE_BPF_ELF;
 	d->verifier_profile = EBPFOS_VERIFIER_PROFILE_COMPONENT_CALL;
-	memcpy(d->realm_id, policy->realm_id, sizeof(d->realm_id));
-	d->policy_generation = policy->generation;
-	memcpy(d->policy_record_digest, policy->policy_record_digest, 32);
-	memcpy(d->host_policy_sha256, record->host_policy_sha256, 32);
-	d->component_id[0] = 0xe1;
-	d->component_version = 1;
-	d->provider_type_id = E1_ROLE;
-	d->transition_id = 1;
-	d->predecessor_policy_generation = 1;
-	d->predecessor_policy_digest[0] = 1;
-	d->predecessor_content_digest[0] = 1;
-	d->contract_sha256[0] = 1;
-	d->interface_sha256[0] = 1;
-	d->authority_sha256[0] = 1;
-	d->abstract_schema_sha256[0] = 1;
-	d->concrete_schema_sha256[0] = 1;
 	d->abi_id = 0x454243414c4c0001ULL;
 	d->abi_version = 1;
 	d->context_size = 304;
-	d->runtime_schema_u64 = E1_ROLE;
 	d->prog_type = BPF_PROG_TYPE_SYSCALL;
-	d->semantic_prog_flags = BPF_F_SLEEPABLE | (1U << 10);
-	d->exact_insn_count = insns;
-	d->max_verified_insns = 1000000;
-	d->max_stack_depth = 512;
-	d->max_ctx_offset = 304;
-	d->resource_count = 1;
-	d->max_call_bytes = 304;
-	d->resource.kind = EBPFOS_RESOURCE_MAP;
-	d->resource.map_type = E1_ARENA_TYPE;
-	d->resource.max_entries = 64;
-	d->resource.map_flags = BPF_F_MMAPABLE;
-	d->resource.map_extra = E1_BASE;
 }
 
 int e1_start(int ends[2])
@@ -98,20 +66,14 @@ int e1_start(int ends[2])
 		.version = 1, .object_id = E1_HANDLE,
 		.target_epoch = 1, .role_count = 1,
 	};
-	struct ebpfos_ioc_policy_status policy = {};
-	struct ebpfos_policy_record_v1 record;
 	struct bpf_object *object;
 	struct bpf_program *program;
 	struct bpf_map *map;
-	int control, route_fd, policy_fd, arena_fd;
+	int control, route_fd, arena_fd;
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
-	if (control < 0 || ioctl(control, EBPFOS_IOC_POLICY_STATUS, &policy))
-		return fail("policy status");
-	policy_fd = open("/policy.bin", O_RDONLY | O_CLOEXEC);
-	if (policy_fd < 0 || read(policy_fd, &record, sizeof(record)) != sizeof(record))
-		return fail("policy record");
-	close(policy_fd);
+	if (control < 0)
+		return fail("control open");
 	object = bpf_object__open_file("/component.o", NULL);
 	if (libbpf_get_error(object))
 		return fail("object open");
@@ -132,8 +94,7 @@ int e1_start(int ends[2])
 		return fail("instruction count");
 	admission.prog_fd = bpf_program__fd(program);
 	admission.map_fd = bpf_map__fd(map);
-	descriptor_init(&admission.descriptor, &policy, &record,
-			(uint32_t)bpf_program__insn_cnt(program));
+	descriptor_init(&admission.descriptor);
 	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &admission))
 		return fail("seal");
 	fprintf(stderr, "E1_SEAL_PASS admission=%d\n", admission.admission_fd);

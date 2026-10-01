@@ -36,11 +36,6 @@ else
 fi
 "$out/root/bin/replay" --kind pipe --adapter linux \
   < "$out/root/bin/trace.txt" > "$out/root/bin/linux-host.log"
-PYTHONPATH="$root/tests/component-call-execution" python3 -c \
-  'import package,sys; open(sys.argv[1],"wb").write(package.policy())' \
-  "$out/root/policy.bin"
-cc -O2 -static -D__EXPORTED_HEADERS__ -I "$root/kernel/include/uapi" \
-  -o "$out/root/bin/activate" "$lane/activate.c"
 cp /bin/busybox "$out/root/bin/busybox"
 ldd "$out/root/bin/replay" | awk \
   '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
@@ -54,7 +49,6 @@ cat > "$out/root/init" <<'INIT'
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys 2>/dev/null || true
 /bin/busybox dmesg -n 1 2>/dev/null || true
-/bin/activate || /bin/busybox poweroff -f
 /bin/replay --kind pipe --adapter linux \
   < /bin/trace.txt > /tmp/linux-guest.log
 echo "E1_LINUX_RC=$?"

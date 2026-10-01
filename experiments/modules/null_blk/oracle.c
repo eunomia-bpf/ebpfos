@@ -31,7 +31,6 @@ static int read_exact(const char *path, void *buffer, size_t size)
 
 static int load_and_publish(int control, uint64_t handle, uint64_t role)
 {
-    struct ebpfos_ioc_policy_activate policy = {};
     struct ebpfos_ioc_admission_seal seal = {
         .map_fd = -1, .admission_fd = -1,
     };
@@ -49,12 +48,6 @@ static int load_and_publish(int control, uint64_t handle, uint64_t role)
         .roles = {{.role_type = role}},
     };
 
-    if (read_exact("/opt/m3/policy.bin", &policy.record,
-                   sizeof(policy.record)) ||
-        ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy)) {
-        perror("M3_NULL_POLICY_ACTIVATE");
-        return -1;
-    }
     seal.prog_fd = ebpfos_load_program("/opt/m3/null-provider.bpf.o",
         "syscall/ebpfos_component_call", &options);
     if (seal.prog_fd < 0) {

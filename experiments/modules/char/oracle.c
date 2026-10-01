@@ -41,23 +41,6 @@ static int read_exact(const char *path, void *buffer, size_t size)
     return got == (ssize_t)size ? 0 : -1;
 }
 
-static int activate_policy(int control)
-{
-    struct ebpfos_ioc_policy_activate policy = {};
-    int rc;
-
-    if (read_exact("/opt/m3/policy.bin", &policy.record,
-                   sizeof(policy.record))) {
-        printf("M3_POLICY_READ_FAIL errno=%d\n", errno);
-        return -1;
-    }
-    errno = 0;
-    rc = ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy);
-    printf("M3_POLICY_ACTIVATE rc=%d errno=%d flags=%u\n", rc, errno,
-           (unsigned)policy.record.flags);
-    return rc;
-}
-
 static int load_and_publish(int control, uint64_t handle, uint64_t role)
 {
     uint32_t ids[EFFECT_COUNT];
@@ -193,7 +176,7 @@ int main(void)
     int route = open("/dev/ebpfos-route", O_RDWR | O_CLOEXEC);
 #ifdef M3_SOURCE_PROVIDER
     int control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
-    if (control < 0 || activate_policy(control)) {
+    if (control < 0) {
         perror("M3_POLICY");
         return 1;
     }

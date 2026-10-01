@@ -177,7 +177,6 @@ static int exercise_dummy_ops(void)
 
 int main(void)
 {
-	struct ebpfos_ioc_policy_activate activation = {};
 	struct ebpfos_program_load_opts options = {};
 	struct ebpfos_verifier_diagnostic diagnostic = {
 		.log = verifier_log, .log_capacity = sizeof(verifier_log),
@@ -199,11 +198,8 @@ int main(void)
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
 	route = open("/dev/ebpfos-netdev-route", O_RDWR | O_CLOEXEC);
-	if (control < 0 || route < 0 ||
-	    read_exact(ROOT "/policy.bin", &activation.record,
-		       sizeof(activation.record)) ||
-	    ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &activation))
-		return fail("policy");
+	if (control < 0 || route < 0)
+		return fail("control or route open");
 	net.ifindex = if_nametoindex(
 #ifdef M2_VETH
 		"ve0"
