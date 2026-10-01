@@ -54,3 +54,53 @@ verification. Raw output: `results/u-imports-p-live-20261001/`,
 `results/u-imports-auto-kvm-20261001/guest.log`.
 The guest image was built after P's Clang IR snapshot; full layout parity
 between them was not re-established in this trial.
+
+## Global-subprogram and state-safe retry
+
+U now promotes surviving C definitions to global BPF subprograms after P's
+closure/DCE pass and removes inherited kernel text sections from those
+subprograms. Recursive discovery continues along C edges even when another
+path has inline assembly. Each intermediate IR is released before the next
+link. A retained native writable global stops object emission unless it has
+an admitted arena/map root; no such root was supplied for this P batch.
+
+The 37-object bounded first pass at `results/u-imports-state-20261001/`
+still defines 324/346 starting import occurrences. Six more are removed by
+DCE; 16 stay external. Its reachable frontier has 5,034 unit-symbol rows:
+
+| Frontier class | Rows | Distinct names |
+| --- | ---: | ---: |
+| Same-build C function, pending further compile-in | 4,008 | 1,173 |
+| C state, pending arena root | 909 | 137 |
+| Assembly-provided symbol | 14 | 2 |
+| Generated operation | 70 | 7 |
+| Linker-defined symbol without a leaf owner | 33 | 3 |
+
+There are 10,294 reachable inline-asm call sites in 32 objects, in addition
+to the symbol frontier. Thirty closures have retained writable globals
+(2,198 unit-global rows, 1,266 distinct names) and stop before BPF emission.
+Two fail BPF codegen on unlowered x86 assembly/register operations. Five
+emit BPF objects; the ramfs object still has two unresolved C callees, so
+its codegen success is not a closed component. Zero compiled-component
+exports and zero native donor calls were bound. The 4,008 pending C rows are
+**not** counted as donor bindings or as measured `D_L`.
+
+A focused unrestricted recursion for `generic_ro_fops` compiled both
+`kernel/locking/qspinlock.c` and `kernel/locking/mutex.c`, then stopped on
+five unadmitted writable globals; its 10 retained functions are global
+subprograms. Raw: `results/u-imports-cache-smoke-20261001/` and
+`results/u-imports-subprogram-readwrite-20261001/`. The unrestricted AIO
+expansion reached 118 further provider translation units in two rounds;
+the trial was interrupted before closure because its intermediate IR and
+provider set exhausted the shared build-space headroom. It is not included
+in the 37-object counts.
+
+The five emitted objects were retried in a real four-vCPU KVM guest at
+`results/u-imports-state-kvm-20261001/guest.log` (Linux
+`7.1.8-00178-gdbabc2008c7d-dirty`, image SHA-256
+`4b0b1d9b058fac9af2d80e864feac0ce2fd8bfdeeb1a976dc666c11dbb3b641a`).
+Three stop at missing external BTF, one at an untyped `.text` entry, and
+one loads an object with no recognized program. **Zero programs reached
+the stock verifier or executed.** This image is newer than P's IR build;
+layout parity with that build was not established. Arena compat provides
+isolation, not verification.

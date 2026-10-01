@@ -1,24 +1,28 @@
 # U status (2026-10-01)
 
-- P's 37 x86-IR codegen objects have 346 live unresolved occurrences,
-  175 distinct names, after excluding module-asm metadata and prebound
-  `.ksyms` imports. Raw `results/u-imports-p-live-20261001/`.
-- Same-build C compile-in: 60 direct provider units from P's saved Clang
-  Kbuild commands. Recursive linking defines 324/346 original imports
-  (164 names); global DCE removes six more. Sixteen remain external. Raw
-  `results/u-imports-live-providers-20261001/` and
-  `results/u-imports-auto-20261001/`.
-- First expansion exposes machine-asm sites in 32 closures. Ramfs reaches
-  `arch_get_unmapped_area{,_topdown}` in a second C expansion, then hits
-  eight more asm sites and six-argument ABI codegen. Final: 33 KOperation
-  candidate closures, 294 distinct asm forms, four BPF ELFs. Candidate
-  table: `P-KOPERATIONS.tsv`; methods and counts: `P-COMPILE-IN.md`.
-- Four-vCPU KVM on those four: zero verifier programs. Two fail extern BTF,
-  one lacks a typed program section, one has no recognized program. Raw
-  `results/u-imports-auto-kvm-20261001/guest.log`. No takeover/execution.
-- Transitive frontier includes 138 distinct C state symbols whose writable
-  instances lack admitted arena roots. No new donor or compiled-export
-  bindings were made. Native wrappers remain a counted transition.
-- Next: P supplies generic KOperation lowerings and entry packaging; U
-  continues compile-in once those frontiers pass codegen. Arena compat
-  supplies isolation, not verification.
+- Input: P's 37 x86-IR codegen objects, 346 live import occurrences and
+  175 names. Exact P Clang Kbuild: `results/p-planner-20261001/build/`.
+- Same-build C compile-in defines 324/346 original occurrences (164 names);
+  DCE removes six, 16 remain external. Retained C functions are emitted as
+  global BPF subprograms. Source: `tools/componentizer/imports/`.
+- Recursive discovery now continues past independent assembly sites and
+  releases old IR each hop. `generic_ro_fops` expanded through qspinlock
+  and mutex C, then stopped at five unadmitted native writable globals.
+  Raw `results/u-imports-cache-smoke-20261001/`.
+- The 37-object state-safe pass stops 30 closures on unadmitted writable
+  state, fails codegen for two, and emits five BPF ELFs. Frontier: 4,008
+  same-build C function rows still pending compile-in, 909 C state rows,
+  14 assembly-symbol rows, 70 generated-operation rows, 33 linker-symbol
+  rows, plus 10,294 inline-asm sites. Raw
+  `results/u-imports-state-20261001/` and
+  `results/u-imports-state-frontier-20261001/`.
+- Four-vCPU KVM retried the five ELFs: three missing external BTF, one
+  untyped entry, one no recognized program. Zero stock-verifier programs;
+  no execution or takeover. Raw
+  `results/u-imports-state-kvm-20261001/guest.log`.
+- No compiled-component export or native donor call was bound; pending C
+  rows are not measured `D_L`. `P-COMPILE-IN.md` has detailed counts.
+- Blocked on admitted writable state roots, generic KOperation lowerings
+  and typed entry packaging. Unrestricted AIO expansion reached 118 further
+  provider units before shared disk headroom stopped the trial. Arena
+  compat provides isolation, not verification.
