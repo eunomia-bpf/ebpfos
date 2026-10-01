@@ -34,8 +34,8 @@ libbpf: check-submodule
 
 # Component runtime diagnostics and real component calls in 4-vCPU KVM guests.
 kvm-test:
-	@nice -n 10 $(MAKE) JOBS=4 kernel-image
-	@./runtime/kvm-test.sh "$(KERNEL_OUT)" "$(RESULTS)/kvm-test-$(shell date -u +%Y%m%dT%H%M%SZ)"
+	@nice -n 10 $(MAKE) JOBS=4 KERNEL_OUT="$(ROOT)/.build/kvm-test-kernel-x86_64" kernel-image
+	@./runtime/kvm-test.sh "$(ROOT)/.build/kvm-test-kernel-x86_64" "$(RESULTS)/kvm-test-$(shell date -u +%Y%m%dT%H%M%SZ)"
 
 elf-program-set-check:
 	@./tests/elf-program-set/check.sh

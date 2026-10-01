@@ -1,33 +1,31 @@
 # Lane R status
 
-- API header `runtime/include/ebpfos_runtime.h` committed as `b7449f1`.
-- Userspace control library is in progress; it is a mirror, not the live data path.
-- Kernel substrate inspected: `bpf_ebpfos_executor_root_call` pins a binding
-  under RCU, and publication atomically swaps the bundle and retires old
-  bindings. The root currently has one global active slot keyed by one
-  `object_id`; its call kfunc is restricted to admitted BPF meta callers.
-- Kernel route requirement (E3 owns its new route files; coordinate with K):
-  expose a policy-free native kernel dispatch function for a
-  kernel object boundary, taking `(handle, role, method, typed frame)` and
-  reusing root lookup, import/contract checks where applicable, binding
-  invocation enter/exit, and retry after retirement. Route multiple stable
-  handles to separate immutable bundles with per-handle compare-and-publish.
-  Reuse `component_graph.c`'s gate/engage/wait-drained/abort primitives to
-  quiesce live calls before export and migration; userspace diagnostic locks
-  do not quiesce kernel calls. Preserve the verifier and add no per-subsystem
-  hooks. E3's pipe `file_operations` must call this generic entry with its
-  stored handle.
-- Host diagnostic: `tests/component-runtime/check.sh` passes 100,000 calls,
-  V1→V2 state migration and V3 import-fault rollback; this is not KVM evidence.
-- 4-vCPU KVM diagnostics pass on `kernel-K-substrate` image:
-  `results/kvm-test-20261001T0810Z/` (runtime control, real component call,
-  no-op rejection; Linux 7.1.8-00108-gdea06cf1fbbe-dirty). This does not
-  prove live kernel object replacement.
-- Next: run real KVM V1/V2/faulting V3 oracle after the kernel route/gate lands.
-- Current KVM blocker (`results/kvm-test-20261001T083549Z/`): reduced kernel
-  rejects publisher kfunc at verifier load. `services.c` is concurrently
-  uncommitted by E3; its `ebpfos_effect_kfunc_filter` rejects all non-provider
-  syscall programs without first checking whether `id` is in its own effect
-  kfunc set. BTF applies hook filters to the entire syscall hook, including
-  executor-root publisher kfuncs. Filter must return 0 for IDs outside its
-  effect set. Do not relax verifier admission.
+- Kernel dispatch uses stable handles, independent immutable role bundles and
+  per-call epoch leases; E3's native boundary is `ebpfos_fops_route_call`.
+- Root-only `EBPFOS_IOC_ROOT_PUBLISH` publishes 1..N admitted roles atomically.
+  The per-handle gate drains calls before migration and reopens on abort.
+- Admission uses the stock verifier and an exclusive state-map lease. Policy
+  freshness, self-declared provenance, meta publishers, special BTF and
+  TEST_RUN refusals, effect ceilings and descriptor budgets no longer gate it.
+- Kernel commits `f6dee114c`, `c5e93dbe0`, `3b78781ef` were pushed and
+  pinned by parent commits `10d6d47`, `bdeeebb`, `7635138`.
+- Clean pinned-kernel 4-vCPU KVM: all `make kvm-test` cases passed at
+  `results/kvm-test-20261001T112857Z/`; raw build log at
+  `results/r-restriction-cleanup-20261001/make-kvm-test.log`.
+- Isolated-output `make kvm-test` also passed all four 4-vCPU cases at
+  `results/kvm-test-20261001T120937Z/`; raw build log at
+  `results/r-restriction-cleanup-20261001/make-kvm-test-isolated-retry.log`.
+  That build included other lanes' kernel commits and an uncommitted E1
+  `services.c` change. The pinned clean-kernel run above is the R pin oracle.
+- The provider frame oracle passed at
+  `results/r-restriction-cleanup-20261001/provider-oracle-fixed/`.
+- Host runtime and closure checks passed at
+  `results/r-restriction-cleanup-20261001/{runtime-host-check,closure-host-check}.log`.
+- Two shared-output rebuilds raced another lane and lost object files; the
+  first isolated build hit E1's transient `services.c` compile error. Raw
+  failures remain under `results/r-restriction-cleanup-20261001/`.
+- Current limit: a provider seal request names one map FD, so its lease covers
+  one state map. Legacy policy ioctls remain for active experiment callers but
+  have no effect on admission or publication.
+- Next: retire optional policy ioctls once their experiment callers migrate;
+  widen the lease API if a provider needs more than one state map.
