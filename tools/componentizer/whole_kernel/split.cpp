@@ -170,6 +170,12 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
           variable->getThreadLocalMode(), variable->getAddressSpace());
       copy->copyAttributesFrom(variable);
       copy->copyMetadata(variable, 0);
+      if (closure.globals.contains(variable) && variable->hasSection() &&
+          (variable->getSection().starts_with(".init.") ||
+           variable->getSection().starts_with(".exit.") ||
+           variable->getSection().starts_with(".ref.")))
+        // Native lifetime sections do not exist in a BPF object's maps.
+        copy->setSection(variable->isConstant() ? ".rodata" : ".data");
       if (variable->hasComdat())
         copy->setComdat(result->getOrInsertComdat(
             variable->getComdat()->getName()));
