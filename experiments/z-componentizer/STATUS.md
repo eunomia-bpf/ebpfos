@@ -9,3 +9,5 @@
 - Arch size: 50 reused generic headers, 16 local overrides (297 lines), six config choices; three generated headers are still borrowed from E2's x86 build. Full list: `arch-headers.txt`.
 - Whole-TU BPF CPU v3 object build fails on three `memcpy` sites in `pipe_resize_ring`. Package pass selects ten functions plus anonymous buffer-ops table and emits an eBPF ELF from unchanged source: `results/z-package-clean-20261001/`.
 - That ELF has no program entry section or KVM admission and has 22 distinct unresolved external calls. Core pointer, lock-handle, migration, and import lowering remain missing.
+- Package pass reports 52 external and 11 indirect IR call sites (`results/z-package-clean-20261001/pipe-package.tsv`), including buffer ops and poll dispatch that require typed imports.
+- Real 4-vCPU KVM diagnostic: `results/z-kvm-20261001T084625Z/guest.log`, upstream 7.1.8. libbpf `OPEN_FAIL -2` on unresolved `free_uid` BTF before verifier; no admission claim.

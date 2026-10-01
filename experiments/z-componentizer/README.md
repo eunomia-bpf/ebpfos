@@ -79,8 +79,10 @@ has ten functions and the anonymous buffer-ops table. This is a diagnostic
 object, not a loadable component: it has only `.text`, no BPF program entry
 section, native pointers in the four entry signatures, and 22 distinct
 unresolved external calls in `.rel.text` (including page, mutex, wait, copy,
-signal, and task services). Buffer-ops callbacks from other providers remain
-an indirect-call boundary. The removed `pipe_resize_ring` `memcpy` is outside
+signal, and task services). The package pass also reports 52 external call
+sites and 11 indirect call sites in `pipe-package.tsv`; the latter include
+buffer ops, poll, and spinlock calls. Buffer-ops callbacks from other
+providers remain an indirect-call boundary. The removed `pipe_resize_ring` `memcpy` is outside
 the selected entry closure; its source code is unchanged.
 
 The arch port is a **front-end scaffold**, not a valid component ABI yet.
@@ -90,5 +92,15 @@ lowering or implementation. Spinlock lock/unlock declarations use E1's
 `bpf_ebpfos_effect_lock/unlock`, but assigning each lock a stable handle is
 still missing. The selected config also changes foreign `file`/`inode`
 layouts, so all such accesses must become typed imports before admission.
-The IR still carries five kernel export module-asm records. These facts are
+The full translation-unit IR carries five kernel export module-asm records;
+the package pass drops them with the unrelated definitions. These facts are
 manual inputs and blockers, not evidence of correct pipe execution.
+
+## Stock-kernel guest diagnostic
+
+`run-kvm.sh` boots the upstream Linux 7.1.8 image with four vCPUs and feeds
+the packaged object to libbpf. The real guest run at
+`results/z-kvm-20261001T084625Z/guest.log` stopped during object opening:
+`failed to find BTF for extern 'free_uid'`, `OPEN_FAIL -2`. The verifier was
+not reached. This is the first concrete native service import that needs
+lowering, not a verifier rejection or a component load.

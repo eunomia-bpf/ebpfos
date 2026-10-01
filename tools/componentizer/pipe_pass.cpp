@@ -129,6 +129,34 @@ public:
       }
       visit(entry);
     }
+    if (const char *dir = std::getenv("Z_COMPONENTIZER_DIR")) {
+      SmallString<256> path(dir);
+      sys::path::append(path, "pipe-package.tsv");
+      std::error_code error;
+      raw_fd_ostream report(path, error, sys::fs::OF_None);
+      if (!error) {
+        report << "kind\tfunction\ttarget\tlocation\n";
+        for (GlobalValue *global : selected) {
+          auto *function = dyn_cast<Function>(global);
+          if (!function) continue;
+          report << "definition\t" << function->getName() << "\t-\t-\n";
+          for (Instruction &instruction : instructions(function)) {
+            auto *call = dyn_cast<CallBase>(&instruction);
+            if (!call) continue;
+            Function *callee = call->getCalledFunction();
+            if (callee && (!callee->isDeclaration() || callee->isIntrinsic()))
+              continue;
+            report << (callee ? "external" : "indirect") << '\t'
+                   << function->getName() << '\t'
+                   << (callee ? callee->getName() : StringRef("<unknown>")) << '\t';
+            if (DebugLoc loc = instruction.getDebugLoc())
+              report << loc->getFilename() << ':' << loc.getLine();
+            else report << "<no-debug>";
+            report << '\n';
+          }
+        }
+      }
+    }
     errs() << "componentizer: package retains " << selected.size()
            << " definitions from " << module.getSourceFileName() << '\n';
     ExtractGVPass extract(selected, false, false);
