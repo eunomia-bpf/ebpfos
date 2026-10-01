@@ -1,0 +1,10 @@
+{
+  "source": "drivers/block/null_blk/main.c",
+  "module": "null_blk",
+  "header": "null_blk.h",
+  "command_type": "nullb_cmd",
+  "status_member": "error",
+  "timer_member": "timer",
+  "timer_callback": "null_cmd_timer_expired",
+  "softirq_callback": "null_complete_rq"
+}

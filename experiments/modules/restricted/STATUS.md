@@ -8,6 +8,13 @@
   empty admitted capability table. A mixed table confirms sleepable and
   wrong-context imports are rejected. Raw reports:
   `results/m3-restricted-20261001/import-filter/`.
-- Next: lower pure request/PDU pointer operations, provide a non-sleepable
-  request-completion effect, then load and take over both callbacks in KVM
-  with fault fallback and return to native. No execution claim yet.
+- Recursive extraction at `-O2` preserves both unchanged callback bodies and
+  inlines the pure request/PDU pointer conversions. The generated block
+  completion adapter stages `blk_mq_end_request` in a private request image;
+  the final bitcode has no unresolved imports. Both 5-instruction
+  `BPF_PROG_TYPE_RAW_TRACEPOINT` programs load on the stock verifier in a
+  4-vCPU KVM guest: `results/m3-restricted-20261001/kvm-load/guest-generated.log`.
+  This is a verifier load only; no callback was routed live yet.
+- Next: generated registration routes for `hrtimer_setup` and
+  `blk_mq_ops.complete`, atomic-safe dispatch, fault fallback and native
+  return in KVM.
