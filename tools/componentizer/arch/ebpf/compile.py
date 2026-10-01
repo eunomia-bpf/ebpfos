@@ -41,14 +41,19 @@ def generate_headers(source, out, base_command):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=pathlib.Path, required=True)
-    parser.add_argument("--unit", choices=("eventfd", "pipe"), default="eventfd")
+    parser.add_argument("--unit", choices=("eventfd", "pipe", "brd"), default="eventfd")
     parser.add_argument("--generated", type=pathlib.Path,
                         help="optional Kbuild tree for generated UAPI headers")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--plugin", type=pathlib.Path)
     parser.add_argument("--object", action="store_true", help="diagnostic backend attempt")
     parser.add_argument("--package", action="store_true", help="select unit entry closure in LLVM")
+    parser.add_argument("--f-mode", choices=("closure", "function"),
+                        help="F lane: select one source function for a verifier probe")
+    parser.add_argument("--f-function", help="F lane: source function to probe")
     parser.add_argument("--arena", action="store_true", help="move E2-owned scalar field accesses to arena AS1")
+    parser.add_argument("--link-roots", action="store_true",
+                        help="link the generic handle-to-arena-offset map and emit BPF ELF")
     parser.add_argument("--anchor", default="file.private_data",
                         help="typed native anchor for the owned object")
     parser.add_argument("--owned-fields", type=pathlib.Path,
@@ -57,8 +62,14 @@ def main():
     args = parser.parse_args()
     if (args.package or args.arena) and not args.plugin:
         parser.error("--package and --arena require --plugin")
+    if bool(args.f_mode) != bool(args.f_function):
+        parser.error("--f-mode and --f-function must be used together")
+    if args.f_mode and (not args.plugin or args.package or args.arena):
+        parser.error("--f-mode requires --plugin and excludes --package/--arena")
     if args.arena and "." not in args.anchor:
         parser.error("--anchor must be struct.field")
+    if args.link_roots and (not args.arena or not args.package or args.object):
+        parser.error("--link-roots requires --arena --package and LLVM IR output")
     root = pathlib.Path(__file__).resolve().parents[4]
     source = args.source.resolve()
     generated = args.generated.resolve() if args.generated else None
@@ -84,6 +95,8 @@ def main():
         "#define CONFIG_THREAD_INFO_IN_TASK 1\n"
         "#define CONFIG_TINY_RCU 1\n#define CONFIG_TINY_SRCU 1\n"
         "#define CONFIG_HZ_250 1\n#define CONFIG_HZ 250\n"
+        "#define CONFIG_BLK_DEV_RAM 1\n#define CONFIG_BLK_DEV_RAM_COUNT 1\n"
+        "#define CONFIG_BLK_DEV_RAM_SIZE 32768\n"
     )
     command = [
         "clang", "--target=bpf", "-mcpu=" + args.cpu, "-O2", "-g",
@@ -95,6 +108,8 @@ def main():
         "-include", str(source / "include/linux/compiler-version.h"),
         "-include", str(source / "include/linux/kconfig.h"),
     ]
+    if args.unit == "brd":
+        command.append("-DMODULE")
     if generated:
         command[command.index("-include"):command.index("-include")] = [
             "-I", str(generated / "include/generated/uapi")]
@@ -105,7 +120,9 @@ def main():
     command += ["-c" if args.object else "-S"]
     if not args.object:
         command.append("-emit-llvm")
-    command += [str(source / "fs" / (args.unit + ".c")), "-o",
+    source_file = (source / "drivers/block/brd.c" if args.unit == "brd"
+                   else source / "fs" / (args.unit + ".c"))
+    command += [str(source_file), "-o",
                 str(out / (args.unit + (".o" if args.object else ".ll")))]
     (out / ("object-command.txt" if args.object else "ir-command.txt")).write_text(
         shlex.join(command) + "\n"
@@ -114,6 +131,9 @@ def main():
     env["Z_COMPONENTIZER_DIR"] = str(out)
     if args.package:
         env["Z_COMPONENT_PACKAGE"] = "1"
+    if args.f_mode:
+        env["F_COMPONENT_MODE"] = args.f_mode
+        env["F_COMPONENT_FUNCTION"] = args.f_function
     if args.arena:
         anchor_class, anchor_field = args.anchor.split(".", 1)
         env["Z_COMPONENT_ARENA"] = "1"
@@ -138,6 +158,28 @@ def main():
             elif path.startswith(str(overlay / "asm")):
                 provided.append("generic " + pathlib.Path(path).name)
         (out / "arch-headers.txt").write_text("\n".join(sorted(set(provided))) + "\n")
+    if result.returncode == 0 and args.link_roots:
+        roots_ir = out / "arena_roots.ll"
+        linked_ir = out / "component.ll"
+        commands = [
+            ["clang", "--target=bpf", "-mcpu=" + args.cpu, "-O2", "-g",
+             "-S", "-emit-llvm", str(root / "tools/componentizer/arena_roots.bpf.c"),
+             "-o", str(roots_ir)],
+            ["llvm-link", str(out / (args.unit + ".ll")), str(roots_ir),
+             "-S", "-o", str(linked_ir)],
+            ["opt", "-passes=verify", "-disable-output", str(linked_ir)],
+            ["clang", "--target=bpf", "-mcpu=" + args.cpu, "-O2", "-g",
+             "-c", str(linked_ir), "-o", str(out / "component.o")],
+        ]
+        (out / "link-command.txt").write_text(
+            "\n".join(shlex.join(step) for step in commands) + "\n")
+        with (out / "link.log").open("w") as log:
+            for step in commands:
+                linked = subprocess.run(step, capture_output=True, text=True)
+                log.write(linked.stdout + linked.stderr)
+                if linked.returncode:
+                    print(f"link_exit={linked.returncode}")
+                    return linked.returncode
     print(f"compile_exit={result.returncode}")
     return result.returncode
 

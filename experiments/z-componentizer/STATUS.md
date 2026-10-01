@@ -11,5 +11,6 @@
 - KVM: prior `results/z-eventfd-arch-kvm-20261001/guest.log`, real Linux 7.1.8, four vCPUs; libbpf stopped on `_copy_from_user` before verifier. New object has not been guest-loaded yet.
 - L1 gaps: IRQ spin locking, typed wait/wake/iter-copy imports, and migration still need lowering. E2 task bitfield label aliases `in_eventfd` to its storage word.
 - IR root report: `results/z-eventfd-roots-20261001/`; all 11 BPF entry GEPs (nine under x86 Kbuild) for owned state start at native `file.private_data`. No arena offset/handle origin exists yet.
-- Arena pass: `results/z-arena-pass-20261001/` builds and verifies IR plus BPF ELF; five E2-selected scalar-field accesses rooted at `file.private_data` moved to address space 1, without native-pointer casts. Root lookup is still unresolved and remaining native uses need imports.
+- Arena pass: `results/z-arena-roots-20261001/` builds linked BPF ELF: five E2-selected scalar-field accesses moved to AS1; a component hash map holds handle→arena offset, and missing roots return an error. No native-pointer cast. Other native uses need imports.
+- Root-map probe: `results/z-arena-root-kvm-20261001/guest2/guest.log` loads on stock Linux 7.1.8 verifier in four-vCPU KVM. It tests admission, not eventfd execution.
 - Next: component-owned handle-to-arena-offset table, typed imports, IRQ lock service, loop/entry lowering, then stock-verifier load. Arena compat gives isolation, not verification.

@@ -3,6 +3,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -125,8 +126,18 @@ public:
         FunctionType::get(i64, {}, false));
     cast<Function>(current.getCallee())->setSection(".ksyms");
     FunctionCallee lookup = module.getOrInsertFunction(
-        "z_component_arena_root",
-        FunctionType::get(arenaPointer, {i64}, false));
+        "z_component_arena_root_offset",
+        FunctionType::get(i64, {i64}, false));
+    // LLVM 18's BPF backend does not lower addrspacecast. This is the
+    // upstream arena address-space cast instruction, emitted at IR codegen.
+    std::string castBytes = ".byte 0xbf; ";
+    for (unsigned reg = 0; reg < 10; ++reg)
+      castBytes += ".ifc $0, r" + std::to_string(reg) + "; .byte 0x" +
+                   (reg ? std::to_string(reg) + std::to_string(reg) : "00") +
+                   "; .endif; ";
+    castBytes += ".short 1; .long 1";
+    FunctionType *castType = FunctionType::get(arenaPointer, {arenaPointer}, false);
+    InlineAsm *castArena = InlineAsm::get(castType, castBytes, "=r,0", true);
     std::unique_ptr<raw_fd_ostream> file;
     if (const char *dir = std::getenv("Z_COMPONENTIZER_DIR")) {
       SmallString<256> path(dir);
@@ -162,6 +173,10 @@ public:
           cast<ConstantInt>(anchor->getOperand(2))->getZExtValue() ==
               *anchorIndex;
       bool memoryOnly = validAnchor;
+      Type *resultType = gep->getFunction()->getReturnType();
+      if (!resultType->isVoidTy() && !resultType->isIntegerTy() &&
+          !resultType->isPointerTy())
+        memoryOnly = false;
       for (User *user : gep->users())
         if ((!isa<LoadInst>(user) ||
              cast<LoadInst>(user)->getPointerOperand() != gep) &&
@@ -176,10 +191,28 @@ public:
       } else {
         IRBuilder<> builder(gep);
         Value *handle = builder.CreateCall(current);
-        Value *arena = builder.CreateCall(lookup, {handle});
+        Value *offset = builder.CreateCall(lookup, {handle});
+        BasicBlock *start = gep->getParent();
+        BasicBlock *ready = start->splitBasicBlock(gep, "z.arena.ready");
+        BasicBlock *missing = BasicBlock::Create(ctx, "z.arena.missing",
+                                                 gep->getFunction(), ready);
+        start->getTerminator()->eraseFromParent();
+        IRBuilder<> check(start);
+        check.CreateCondBr(check.CreateICmpNE(offset, ConstantInt::get(i64, 0)),
+                           ready, missing);
+        IRBuilder<> fail(missing);
+        if (resultType->isVoidTy())
+          fail.CreateRetVoid();
+        else if (resultType->isIntegerTy())
+          fail.CreateRet(ConstantInt::getSigned(resultType, -2));
+        else
+          fail.CreateRet(Constant::getNullValue(resultType));
+        IRBuilder<> after(gep);
+        Value *arena = after.CreateCall(
+            castArena, {after.CreateIntToPtr(offset, arenaPointer)});
         SmallVector<Value *, 4> indices(gep->idx_begin(), gep->idx_end());
-        Value *arenaField = builder.CreateGEP(gep->getSourceElementType(),
-                                              arena, indices);
+        Value *arenaField = after.CreateGEP(gep->getSourceElementType(),
+                                            arena, indices);
         SmallVector<Instruction *, 8> uses;
         for (User *user : gep->users())
           uses.push_back(cast<Instruction>(user));
