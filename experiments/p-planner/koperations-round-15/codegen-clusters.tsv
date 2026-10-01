@@ -1,0 +1,10 @@
+stop_reason	components
+x86_register_constraint	53
+missing_extern_btf	31
+bpf_call_abi	26
+unmapped_inline_asm	21
+builtin_memcpy	3
+unsupported_extern_section	2
+missing_program_type	1
+no_program	1
+bpf_return_abi	1

@@ -133,7 +133,7 @@ early, so this report does not predict which closures a new rule will compile.
 marked `ready` can become a KOperation call. The generated kernel headers
 contain the 64-bit `lock xadd` proof, 32/64-bit families for exchange,
 compare-exchange, add, increment, and decrement, 64-bit bit test/set/reset,
-non-atomic 64-bit bit reset, 32/64-bit lock AND/OR, and a compile-order-only
+non-atomic 64-bit bit reset/set, 32/64-bit lock AND/OR, and a compile-order-only
 barrier. The 64-bit `tzcnt` descriptor uses a branch-based eBPF proof for
 the zero input (result 64) and nonzero trailing-zero counts; its native emit
 requires BMI1 so zero does not silently take legacy `bsf` behavior.
@@ -163,6 +163,9 @@ It fixes BPF argument registers (`r1` pointer, `r2` value, `r3` expected value,
 `P_X86_KOP_CMP_MASK_BTF_ID`, for the pass. The compare-mask form maps an
 unsigned x86 `cmp;sbb` to a width-selected eBPF branch proof and matching
 native instructions.
+`koperation_image_ids.sh <bzImage>` extracts those IDs from the exact image
+that will boot; a concurrent module build can change the build tree's
+`vmlinux` BTF IDs without changing a previously copied `bzImage`.
 The current-task form requires the exact `current_task` symbol operand; its
 KOperation proof uses the stock typed current-task helper, and its native
 emit reads the same per-CPU symbol. The compiler barrier keeps

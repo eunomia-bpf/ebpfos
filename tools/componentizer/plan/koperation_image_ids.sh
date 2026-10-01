@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Read KOperation BTF IDs from the image that will actually boot in KVM.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+image=${1:?kernel bzImage required}
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT HUP INT TERM
+"$root/kernel/scripts/extract-vmlinux" "$image" > "$scratch/vmlinux"
+cc -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
+  -o "$scratch/btf-id" "$root/tools/componentizer/plan/koperation_btf_id.c" \
+  -l:libbpf.so.1 -lelf -lz
+for operation in xadd64 atomic64 atomic32 bit64 compiler_barrier tzcnt64 \
+                 load32 current_task cmp_mask; do
+  id=$("$scratch/btf-id" "$scratch/vmlinux" "bpf_ebpfos_kop_$operation")
+  printf '%s\t%s\n' "$operation" "$id"
+done
