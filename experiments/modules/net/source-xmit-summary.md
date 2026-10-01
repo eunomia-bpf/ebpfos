@@ -13,9 +13,10 @@
   native, absent-provider fault rollback, component, and native return.
   Component xmit entries: 5 per run. Native handle entries: 0/5/5 for
   plain/GRO/XDP. Each recorded one fault and no failed ping phase.
-- The snapshot kernel reported `7.1.8-00156-gdffaffb6e134-dirty` because
-  concurrent E1 mutex-effect work in `services.c` was present during this
-  build. The skb effects landed at `716cc3f15` and the plain forwarding
-  effects at `6ecf1860f`; a clean committed
-  image rerun will remove this evidence limitation.
+- The initial snapshot kernel reported `7.1.8-00156-gdffaffb6e134-dirty`
+  because concurrent E1 mutex-effect work in `services.c` was present during
+  that build. The skb effects landed at `716cc3f15` and the plain forwarding
+  effects at `6ecf1860f`. A separate build from the parent gitlink
+  `dffaffb6e134` passed all three veth modes on a clean KVM image; see
+  `clean-kvm-summary.md`.
 - Arena compatibility provides isolation, not verification.
