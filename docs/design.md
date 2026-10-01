@@ -206,11 +206,22 @@ with BTF-typed trusted arguments; generating one `struct_ops` registration per
 ops-table type is the candidate route mechanism to evaluate against the L1
 route.
 
-Scope limit: code that runs where BPF programs cannot (early boot, exception
-and interrupt entry, NMI, context switch, the BPF runtime itself) and
-subsystems whose state is a shared core object (page cache, VFS core, MM core)
-are outside this algorithm; reaching them needs the non-C substrate of
-`zero-c-architecture.md`.
+### Whole-kernel coverage layers
+
+The design covers the whole kernel; each part reaches eBPF through one of five
+layers, and only layers 4-5 remain a minimal trusted base.
+
+| Layer | Kernel parts | Mechanism |
+|---|---|---|
+| 1 Ops-table components | drivers, modules, fs object classes | compilation + uniform imports + generated routes + live replacement |
+| 2 Core-object components | MM, VFS core, page cache, tasks | core state in a core component's arena (verifier-confined; an arena map can be shared by several programs); others reach it through imports or the shared arena |
+| 3 Restricted-context components | IRQ handlers, softirq, timer callbacks, NMI | non-sleepable BPF program types; imports filtered by execution context at compile time |
+| 4 Machine primitives | exception/interrupt entry, context switch, page tables, MSRs | a small typed primitive set generated from the inline-asm and `.S` semantic table |
+| 5 Runtime | verifier, JIT, L1 dispatch | last trusted base; native first, later replaced by verified checking and generation |
+
+The arena confines every access to the arena, so pointer-rich data structures
+can be operated on by verified code; it does not type-check arena contents, so
+correctness inside an arena rests on differential testing.
 
 ### Self-improving compilation loop
 
