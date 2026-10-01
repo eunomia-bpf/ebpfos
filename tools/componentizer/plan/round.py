@@ -5,6 +5,7 @@ import collections
 import concurrent.futures
 import csv
 import pathlib
+import re
 import shlex
 import subprocess
 
@@ -43,7 +44,8 @@ def pattern(log):
         elif "asm/sparsemem.h" in message:
             found.add("arch_sparsemem_header")
         elif "file not found" in message or "No such file" in message:
-            found.add("missing_header")
+            header = re.match(r"'([^']+)' file not found", message)
+            found.add("missing_header:" + header.group(1) if header else "missing_header")
         elif "unknown type name" in message or "incomplete type" in message:
             found.add("unknown_type")
         elif "undeclared" in message or "implicit function" in message:
