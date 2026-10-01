@@ -17,7 +17,7 @@ for required in CONFIG_X86_IOPL_IOPERM=y CONFIG_DEVPORT=y; do
 		exit 2
 	}
 done
-for name in provider provider-noop caller publisher; do
+for name in provider provider-noop caller; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/$name.bpf.c" -o "$work/$name.bpf.o"
 done
@@ -65,12 +65,11 @@ if [ "$mode" != nontail ] && [ "$mode" != canonical-nsecs ]; then
 fi
 btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
-publish_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_publish\047"{gsub(/[][]/,"",$1);print $1}')
 python3 "$root/tests/component-call-execution/package.py" --objects "$work" \
 	--output "$work/package" \
-	--call-btf-id "$call_id" --publish-btf-id "$publish_id"
+	--call-btf-id "$call_id"
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-DCOMPONENT_CALL_BTF_ID="$call_id" -DCOMPONENT_PUBLISH_BTF_ID="$publish_id" \
+	-DCOMPONENT_CALL_BTF_ID="$call_id" \
 	$(test "$mode" != nontail && test "$mode" != canonical-nsecs || printf '%s' '-DEBPFOS_NONTAIL_CONTINUATION') \
 	$(test "$mode" != canonical-nsecs || printf '%s' '-DEBPFOS_CANONICAL_NSECS') \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \

@@ -19,7 +19,6 @@
 #define OBJECT UINT64_C(0x43414c4c54455354)
 #define ROLE UINT64_C(0x43414c4c524f4c45)
 #define CALL_BTF_ID COMPONENT_CALL_BTF_ID
-#define PUBLISH_BTF_ID COMPONENT_PUBLISH_BTF_ID
 #ifdef EBPFOS_CANONICAL_NSECS
 #define FIRST_INPUT UINT64_C(8000000)
 #define SECOND_INPUT UINT64_C(40000000)
@@ -197,8 +196,8 @@ int main(int argc, char **argv)
 	const int noop = argc > 1 && !strcmp(argv[1], "noop");
 	const char *provider_object = noop ? "provider-noop.bpf.o" : "provider.bpf.o";
 	const char *provider_name = noop ? "provider-noop" : "provider";
-	int control=-1,caller=-1,invalid=-1,state_map=-1,callmap=-1,badmap=-1;
-	int provider_adm=-1,caller_adm=-1,invalid_adm=-1; uint32_t provider_id=0,id;
+	int control=-1,caller=-1,invalid=-1,state_map=-1;
+	int provider_adm=-1; uint32_t provider_id=0;
 	struct frame frame={.version=1,.method_id=9,.object_id=OBJECT,.input_size=8,.output_capacity=8};
 	struct ebpfos_prepared_program_set provider_set={};
 	struct package_admission_context package={.admission_fd=-1};
@@ -241,10 +240,9 @@ int main(int argc, char **argv)
 		/* Closing the controlling FD must reopen calls after an abort. */
 		close(gate);
 	}
-	callmap=load_map("caller",10304); if(callmap<0) goto out;
-	caller=load_program("caller.bpf.o","syscall/ebpfos_component_import_call","ebpfos_executor_import_manifest",callmap,
-		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,EBPFOS_BPF_F_META);
-	if(caller<0||seal(control,"caller",caller,callmap,&id,&caller_adm)) goto out;
+	caller=load_program("caller.bpf.o","syscall/ebpfos_component_import_call",NULL,-1,
+		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,0);
+	if(caller<0) goto out;
 	memcpy(frame.input,&input,8);
 	if(noop) {
 		/* The provider returns the status the caller expects and writes
@@ -330,10 +328,9 @@ int main(int argc, char **argv)
 	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)) goto out;
 	entries_before=runtime.invocation_entries;
-	badmap=load_map("caller-invalid",10304); if(badmap<0) goto out;
-	invalid=load_program("caller-invalid.bpf.o","syscall/ebpfos_component_import_call","ebpfos_executor_import_manifest",badmap,
-		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,EBPFOS_BPF_F_META);
-	if(invalid<0||seal(control,"caller-invalid",invalid,badmap,&id,&invalid_adm)) goto out;
+	invalid=load_program("caller-invalid.bpf.o","syscall/ebpfos_component_import_call",NULL,-1,
+		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,0);
+	if(invalid<0) goto out;
 	memset(frame.output,0,sizeof(frame.output)); frame.output_size=0;
 	if(test_run(invalid,&frame,sizeof(frame),-ENOENT)) goto out;
 #ifdef EBPFOS_NONTAIL_CONTINUATION
@@ -374,14 +371,10 @@ out:
 	if(result) fprintf(stderr,"COMPONENT_CALL_EXECUTION_FAIL errno=%d %s\n",errno,strerror(errno));
 	if(package.admission_fd>=0&&package.admission_fd!=provider_adm)
 		close(package.admission_fd);
-	if(invalid_adm>=0) close(invalid_adm);
-	if(caller_adm>=0) close(caller_adm);
 	if(provider_adm>=0) close(provider_adm);
 	if(invalid>=0) close(invalid);
 	if(caller>=0) close(caller);
 	ebpfos_discard_prepared_program_set(&provider_set);
-	if(badmap>=0) close(badmap);
-	if(callmap>=0) close(callmap);
 	if(state_map>=0) close(state_map);
 	if(control>=0) close(control);
 	return result;

@@ -40,7 +40,7 @@ struct object {
 	const char *directory;
 	uint64_t handle;
 	struct version versions[2];
-	int caller_map, caller_fd, caller_admission;
+	int caller_fd;
 	atomic_uint calls, failures, stopped;
 };
 
@@ -227,15 +227,10 @@ static void publish(struct object *object, unsigned int number)
 
 static void prepare_caller(struct object *object)
 {
-	uint32_t caller_id;
-	object->caller_map = map(object, "caller.manifest.bin", 10304);
 	object->caller_fd = program(object, "caller.bpf.o",
-		"syscall/ebpfos_component_import_call",
-		"ebpfos_executor_import_manifest", object->caller_map,
+		"syscall/ebpfos_component_import_call", NULL, -1,
 		"bpf_ebpfos_executor_root_call", CALL_BTF_ID,
-		EBPFOS_BPF_F_META);
-	object->caller_admission = seal(object, "caller", object->caller_fd,
-		object->caller_map, &caller_id, NULL, NULL);
+		0);
 }
 
 static uint64_t state(int map_fd)

@@ -9,8 +9,7 @@ KERNEL_ABI = bytes.fromhex("30fc0136de419c62cf4a21257c2188d382af4b02a1506865889a
 OBJECT, ROLE, PROVIDER_TYPE, SCHEMA = (0x43414C4C54455354, 0x43414C4C524F4C45,
                                       0x43414C4C50524F56, 0x43414C4C5343484D)
 CALL_ABI, IMPORT_ABI = 0x454243414C4C0001, 0x4558494D504F0001
-ROOT_ABI, ROOT_SCHEMA = 0x4558524F4F540001, 0x4558524D414E0001
-IMPORT_SCHEMA, PUBLISHER_TYPE = 0x4558494D414E0001, 0x4558525055420001
+IMPORT_SCHEMA = 0x4558494D414E0001
 EMPTY = hashlib.sha256(b"").digest()
 
 def h(label): return hashlib.sha256(label.encode()).digest()
@@ -72,7 +71,6 @@ def main():
     global OBJECT
     ap=argparse.ArgumentParser(); ap.add_argument("--objects",type=pathlib.Path,required=True)
     ap.add_argument("--output",type=pathlib.Path,required=True); ap.add_argument("--call-btf-id",type=int,required=True)
-    ap.add_argument("--publish-btf-id",type=int,required=True)
     ap.add_argument("--object-id",type=lambda value:int(value,0),default=OBJECT)
     a=ap.parse_args(); a.output.mkdir(); OBJECT=a.object_id
     pol=policy(); pd=hashlib.sha256(b"eBPFOS-policy-v1\0"+pol).digest(); (a.output/"policy.bin").write_bytes(pol)
@@ -83,9 +81,6 @@ def main():
         {"ebpfos_executor_import_manifest":("map",0),"bpf_ebpfos_executor_root_call":("kfunc",a.call_btf_id)})
     bad_img,bad_n=load_image(a.objects/"caller-invalid.bpf.o","syscall/ebpfos_component_import_call",
         {"ebpfos_executor_import_manifest":("map",0),"bpf_ebpfos_executor_root_call":("kfunc",a.call_btf_id)})
-    pub_img,pub_n=load_image(a.objects/"publisher.bpf.o","syscall/ebpfos_executor_root_publish",
-        {"ebpfos_executor_root_manifest":("map",0),
-         "bpf_ebpfos_executor_root_publish":("kfunc",a.publish_btf_id)})
     contract=h("component-call-contract"); proto=h("component-call-prototype")
     state=struct.pack("<Q",7)
     provider=descriptor("provider",pd,prov_img,prov_n,domain=3,use=12,provider_type=PROVIDER_TYPE,
@@ -112,7 +107,6 @@ def main():
         abi=CALL_ABI,context=304,schema=SCHEMA,initial=EMPTY,contract=contract,interface=proto,
         component_id=h("provider")[:16],
         elf_digest=hashlib.sha256((a.objects/"provider-noop.bpf.o").read_bytes()).digest())
-    noop_content=hashlib.sha256(b"eBPFOS-content-v1\0"+noop).digest()
     def import_manifest(role):
         imp=bytearray(10304); p32(imp,0,1); p32(imp,4,1); imp[32:64]=h("component-call-provenance")
         o=64; p64(imp,o,OBJECT); p64(imp,o+8,role); p64(imp,o+16,PROVIDER_TYPE); p64(imp,o+24,SCHEMA)
@@ -127,43 +121,15 @@ def main():
     invalid=descriptor("caller-invalid",pd,bad_img,bad_n,domain=2,use=11,provider_type=0x43414c4c45520002,
         abi=IMPORT_ABI,context=304,schema=IMPORT_SCHEMA,initial=hashlib.sha256(bad_imp).digest(),value_size=len(bad_imp),
         elf_digest=hashlib.sha256((a.objects/"caller-invalid.bpf.o").read_bytes()).digest())
-    def root_manifest(content):
-        b=bytearray(6200); p32(b,0,1); p32(b,4,1); p64(b,8,OBJECT)
-        p64(b,24,ROLE); p64(b,32,PROVIDER_TYPE); p64(b,40,SCHEMA)
-        b[56:88]=content; b[88:120]=contract; b[6168:6200]=h("component-call-platform")
-        return b
-    root=root_manifest(provider_content); noop_root=root_manifest(noop_content)
-    root_v2=root_manifest(provider_v2_content); root_v3=root_manifest(provider_v3_content)
-    root_id=bytes.fromhex("01000000544f4f520000000000000000")
-    publisher=descriptor("publisher",pd,pub_img,pub_n,domain=2,use=10,provider_type=PUBLISHER_TYPE,
-        abi=ROOT_ABI,context=56,schema=ROOT_SCHEMA,initial=hashlib.sha256(root).digest(),value_size=len(root),
-        component_id=root_id,capability=1<<63,effect=1<<63,
-        elf_digest=hashlib.sha256((a.objects/"publisher.bpf.o").read_bytes()).digest())
-    noop_publisher=descriptor("publisher",pd,pub_img,pub_n,domain=2,use=10,provider_type=PUBLISHER_TYPE,
-        abi=ROOT_ABI,context=56,schema=ROOT_SCHEMA,initial=hashlib.sha256(noop_root).digest(),
-        value_size=len(noop_root),component_id=root_id,capability=1<<63,effect=1<<63,
-        elf_digest=hashlib.sha256((a.objects/"publisher.bpf.o").read_bytes()).digest())
-    def publisher_for(root_value):
-        return descriptor("publisher",pd,pub_img,pub_n,domain=2,use=10,provider_type=PUBLISHER_TYPE,
-            abi=ROOT_ABI,context=56,schema=ROOT_SCHEMA,initial=hashlib.sha256(root_value).digest(),
-            value_size=len(root_value),component_id=root_id,capability=1<<63,effect=1<<63,
-            elf_digest=hashlib.sha256((a.objects/"publisher.bpf.o").read_bytes()).digest())
     for name,value in (("provider",provider),("caller",caller),("caller-invalid",invalid),
-                       ("publisher",publisher),("provider-noop",noop),
-                       ("publisher-noop",noop_publisher),
-                       ("provider-v2",provider_v2),("provider-v3",provider_v3),
-                       ("publisher-v2",publisher_for(root_v2)),
-                       ("publisher-v3",publisher_for(root_v3))):
+                       ("provider-noop",noop),("provider-v2",provider_v2),
+                       ("provider-v3",provider_v3)):
         (a.output/(name+".descriptor.bin")).write_bytes(value)
     (a.output/"caller.manifest.bin").write_bytes(imp)
     (a.output/"caller-invalid.manifest.bin").write_bytes(bad_imp)
-    (a.output/"publisher.manifest.bin").write_bytes(root)
-    (a.output/"publisher-noop.manifest.bin").write_bytes(noop_root)
-    (a.output/"publisher-v2.manifest.bin").write_bytes(root_v2)
-    (a.output/"publisher-v3.manifest.bin").write_bytes(root_v3)
     (a.output/"provider-v2.manifest.bin").write_bytes(state)
     (a.output/"provider-v3.manifest.bin").write_bytes(state)
     (a.output/"provider.manifest.bin").write_bytes(state)
-    print("COMPONENT_CALL_PACKAGE_PASS provider_insns=%d caller_insns=%d publisher_insns=%d "
-          "noop_provider_insns=%d"%(prov_n,call_n,pub_n,noop_n))
+    print("COMPONENT_CALL_PACKAGE_PASS provider_insns=%d caller_insns=%d "
+          "noop_provider_insns=%d"%(prov_n,call_n,noop_n))
 if __name__ == "__main__": main()

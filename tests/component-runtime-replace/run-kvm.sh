@@ -25,7 +25,7 @@ for handle in a b; do
 		-Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/caller.bpf.c" \
 		-o "$work/$handle/caller-invalid.bpf.o"
-	for name in provider provider-noop publisher; do
+	for name in provider provider-noop; do
 		clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
 			-Wall -Wextra -Werror \
 			-c "$root/tests/component-call-execution/$name.bpf.c" \
@@ -38,19 +38,18 @@ for handle in a b; do
 done
 btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
-publish_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_publish\047"{gsub(/[][]/,"",$1);print $1}')
-test -n "$call_id" && test -n "$publish_id"
+test -n "$call_id"
 python3 "$root/tests/component-call-execution/package.py" \
 	--objects "$work/a" --output "$work/package-a" \
 	--object-id 0x43414c4c54455354 \
-	--call-btf-id "$call_id" --publish-btf-id "$publish_id"
+	--call-btf-id "$call_id"
 python3 "$root/tests/component-call-execution/package.py" \
 	--objects "$work/b" --output "$work/package-b" \
 	--object-id 0x43414c4c54455355 \
-	--call-btf-id "$call_id" --publish-btf-id "$publish_id"
+	--call-btf-id "$call_id"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -pthread \
 	-D__EXPORTED_HEADERS__ -DCALL_BTF_ID="$call_id" \
-	-DPUBLISH_BTF_ID="$publish_id" -I"$root/cmd" \
+	-I"$root/cmd" \
 	-I"$root/kernel/include/uapi" \
 	"$root/tests/component-runtime-replace/runner.c" \
 	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
