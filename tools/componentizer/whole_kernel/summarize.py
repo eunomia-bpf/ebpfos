@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     run = args.run.resolve()
+    metadata = dict(line.strip().split("=", 1) for line in args.inputs.read_text().splitlines()
+                    if "=" in line)
     units = [("vmlinux", run / "vmlinux")]
     for row in read_rows(args.modules):
         name = Path(row["optimized_ir"]).parent.name
@@ -39,6 +41,9 @@ def main():
                    and row["verified"] == "not_run"]
         if pending:
             raise RuntimeError(f"guest load pending for {len(pending)} {name} functions")
+        for batch in (folder / "guests").glob("*/kernel-image.sha256"):
+            if batch.read_text().split()[0] != metadata["image_sha256"]:
+                raise RuntimeError(f"guest image mismatch in {batch}")
         used = json.loads((folder / "inputs.json").read_text())["revision"]
         if revision and used != revision:
             raise RuntimeError(f"pass revision mismatch in {name}")
@@ -54,8 +59,6 @@ def main():
     for row in all_rows:
         operations.update(set(filter(None,
                                      row["koperation_classes"].split(","))))
-    metadata = dict(line.strip().split("=", 1) for line in args.inputs.read_text().splitlines()
-                    if "=" in line)
     total = sum(record[1] for record in records)
     bpf = sum(record[2] for record in records)
     verified = sum(record[3] for record in records)
