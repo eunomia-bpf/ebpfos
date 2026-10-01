@@ -26,7 +26,7 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 | R | assistant | L1 runtime; removal of self-added restrictions (`runtime/RESTRICTIONS.md`) | `make kvm-test` passes with only the kept rules |
 | D | contributor | `tools/difftest` for eventfd and brd | Linux vs compiled component, zero divergences |
 | H | assistant | Phase-by-phase record of the June–September history (`docs/history/`) | Every phase with goal, real evidence, reason it ended |
-| M3 | assistant | Module track, char devices (`drivers/char/mem.c`) then `fs/ramfs` | Live fd / mounted ramfs taken over with fault fallback and return to native |
+| M3 | assistant | Char devices complete; ramfs page-cache boundary blocked; `null_blk` no-storage completion complete | Live fd and request queue cutovers, fault fallback and return to native in KVM |
 
 Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 `experiments/e2-ownership/`). Paused: X (paper draft `d439246`; experiments first). Stopped: C, E3, T (hand-written components).
@@ -49,3 +49,5 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
 - F (`e7401d8`): closure vs per-function both verify 4/64 — size is not the bottleneck; imports (mutex 12, spinlock 7, folio 4) and cross-function pointer types are.
 - Shared blockers now assigned: spinlock sections (Z + E1), mutex (W), foreign-object handles (M1, used by M2/F), arch-port gaps for the whole-tree loop (P), arena VMA lease bug (M1).
+- Algorithm change: per-effect-kind service design is frozen. Lane U builds one uniform import mechanism generated from BTF (kfunc wrapper per unresolved symbol, BTF-typed foreign pointers, acquire/release pairs, imports rebound to components or native wrappers). Z and E1 pause until U lands (last results: spin-region audit `7b9bcf3`, IRQ-save scalar transaction kernel `716cc3f15`).
+- P rounds 1-4: separate arch port stays at 0/139 reaching codegen (header surface keeps growing; layouts must match vmlinux for BTF-typed pointers). P now tries x86 Kbuild IR + one generic inline-asm replacement table, retargeted to the BPF backend.
