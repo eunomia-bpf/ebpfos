@@ -27,14 +27,14 @@
 - **Live virtio-net config IRQ:** unchanged `virtnet_config_changed` reused
   the work effect; four QMP link changes passed all phases on an open socket.
   Raw: `results/m3-vnet-config-live-20261001/`; see `virtio-net-config-summary.md`.
-- Remaining virtqueue IRQ inventory: 10/12 compile, six remain live-untested;
-  NAPI one, drain four, console one. See `restricted-next-summary.md`.
+- Remaining virtqueue IRQ inventory: 10/12 compile, five remain live-untested;
+  drain four, console input one. See `restricted-next-summary.md`.
 - **Live virtio-net RX hard IRQ:** unchanged `skb_recv_done` used a new
   generic NAPI effect. Three ping replies per phase passed native, fault,
   source hard IRQ and rollback on an open socket; the earlier config route
   also passed. Raw: `results/m3-vnet-rx-live-20261001/`; see
   `virtio-net-rx-live-summary.md`.
-- `skb_xmit_done` passed four stock-verifier KVM cases; zero-weight intent
-  falls back to native. Raw: `results/m3-vnet-tx-provider-load-20261001/guest.log`;
-  see `virtio-net-tx-provider-summary.md`.
-- Next: generic NAPI suppression and route, live TX, then block/SCSI drain.
+- **Live virtio-net TX hard IRQ:** unchanged `skb_xmit_done` reused NAPI;
+  pings passed all phases, zero-weight stayed native, RX/config regressed.
+  Raw: `results/m3-vnet-tx-live-20261001/`; see `virtio-net-tx-live-summary.md`.
+- Next: shared virtqueue drain effect for block/SCSI completions.

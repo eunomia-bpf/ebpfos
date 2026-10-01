@@ -68,7 +68,9 @@ def main():
         identifier(spec["element_type"]), offsets["VDEV"],
         offsets["DPRIV"], offsets["INDEX"], offsets["ARRAY"],
         structure_size(element), offsets["EQUEUE"], offsets["NAPI"],
-        offsets.get("CALLS", 4294967295), divisor))) + "\n")
+        offsets.get("CALLS", 4294967295), divisor,
+        int(spec.get("queue_index_bias", 0)),
+        3 if mode == "tx" else 0))) + "\n")
     llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
                                     "--libs", "core", "passes"], text=True).split()
     run(["clang++", "-fPIC", "-shared",

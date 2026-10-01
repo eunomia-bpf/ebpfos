@@ -7,9 +7,11 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include <cstdint>
 #include <cstdlib>
 #include <fstream>
 #include <sstream>
+#include <vector>
 
 using namespace llvm;
 
@@ -18,20 +20,29 @@ struct Rule {
   std::string callback, registration, removals, elementType;
   unsigned queueDevice, devicePrivate, queueIndex, ownerArray;
   unsigned elementSize, elementQueue, elementNapi, elementCalls, divisor;
+  unsigned indexBias, flags;
 };
 
-static Rule readRule() {
+static std::vector<Rule> readRules() {
   const char *path = std::getenv("EBPFOS_VQ_NAPI_ROUTE_CONFIG");
   if (!path) report_fatal_error("missing virtqueue NAPI route config");
   std::ifstream input(path);
-  Rule rule;
-  if (!(input >> rule.callback >> rule.registration >> rule.removals >>
-        rule.elementType >> rule.queueDevice >> rule.devicePrivate >>
-        rule.queueIndex >> rule.ownerArray >> rule.elementSize >>
-        rule.elementQueue >> rule.elementNapi >> rule.elementCalls >>
-        rule.divisor) || !rule.divisor)
-    report_fatal_error("invalid virtqueue NAPI route config");
-  return rule;
+  std::vector<Rule> rules;
+  std::string line;
+  while (std::getline(input, line)) {
+    if (line.empty()) continue;
+    std::istringstream fields(line);
+    Rule rule;
+    if (!(fields >> rule.callback >> rule.registration >> rule.removals >>
+          rule.elementType >> rule.queueDevice >> rule.devicePrivate >>
+          rule.queueIndex >> rule.ownerArray >> rule.elementSize >>
+          rule.elementQueue >> rule.elementNapi >> rule.elementCalls >>
+          rule.divisor >> rule.indexBias >> rule.flags) || !rule.divisor)
+      report_fatal_error("invalid virtqueue NAPI route config");
+    rules.push_back(rule);
+  }
+  if (rules.empty()) report_fatal_error("empty virtqueue NAPI route config");
+  return rules;
 }
 
 static bool queueStore(StoreInst *store, const Rule &rule) {
@@ -49,11 +60,10 @@ static bool queueStore(StoreInst *store, const Rule &rule) {
 }
 
 struct Route : PassInfoMixin<Route> {
-  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    Rule rule = readRule();
+  bool routeOne(Module &module, const Rule &rule) {
     Function *native = module.getFunction(rule.callback);
     if (!native || native->isDeclaration())
-      return PreservedAnalyses::all();
+      return false;
     Function *registration = module.getFunction(rule.registration);
     if (!registration || registration->isDeclaration() ||
         registration->arg_empty())
@@ -66,7 +76,8 @@ struct Route : PassInfoMixin<Route> {
     Type *voidType = Type::getVoidTy(context);
     IRBuilder<> builder(context);
     Function *trampoline = Function::Create(native->getFunctionType(),
-        GlobalValue::InternalLinkage, "ebpfos_generated_vq_napi_route", module);
+        GlobalValue::InternalLinkage,
+        "ebpfos_generated_vq_napi_route_" + rule.callback, module);
     trampoline->setAttributes(native->getAttributes());
     trampoline->setCallingConv(native->getCallingConv());
     builder.SetInsertPoint(BasicBlock::Create(context, "entry", trampoline));
@@ -80,16 +91,21 @@ struct Route : PassInfoMixin<Route> {
     Value *index = builder.CreateZExt(builder.CreateLoad(i32,
         builder.CreateConstGEP1_64(i8, vq, rule.queueIndex)), i64);
     Value *offset = builder.CreateMul(
-        builder.CreateUDiv(index, ConstantInt::get(i64, rule.divisor)),
+        builder.CreateUDiv(
+            builder.CreateSub(index, ConstantInt::get(i64, rule.indexBias)),
+            ConstantInt::get(i64, rule.divisor)),
         ConstantInt::get(i64, rule.elementSize));
     Value *element = builder.CreateGEP(i8, array, offset);
     Value *napi = builder.CreateConstGEP1_64(i8, element, rule.elementNapi);
-    Value *calls = builder.CreateConstGEP1_64(i8, element, rule.elementCalls);
+    Value *calls = rule.elementCalls == UINT32_MAX ?
+        ConstantPointerNull::get(cast<PointerType>(pointer)) :
+        builder.CreateConstGEP1_64(i8, element, rule.elementCalls);
     FunctionCallee dispatch = module.getOrInsertFunction(
         "ebpfos_restricted_napi", FunctionType::get(voidType,
-            {pointer, pointer, pointer, pointer}, false));
+            {pointer, pointer, pointer, pointer, i32}, false));
     cast<Function>(dispatch.getCallee())->setDSOLocal(true);
-    builder.CreateCall(dispatch, {vq, native, napi, calls});
+    builder.CreateCall(dispatch, {vq, native, napi, calls,
+                                  ConstantInt::get(i32, rule.flags)});
     builder.CreateRetVoid();
 
     unsigned callbackStores = 0;
@@ -153,7 +169,14 @@ struct Route : PassInfoMixin<Route> {
     errs() << "ebpfos virtqueue NAPI route: " << rule.callback
            << " callback_stores=" << callbackStores
            << " queue_stores=1 teardown=" << removalCount << "\n";
-    return PreservedAnalyses::none();
+    return true;
+  }
+
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    bool changed = false;
+    for (const Rule &rule : readRules())
+      changed |= routeOne(module, rule);
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }
