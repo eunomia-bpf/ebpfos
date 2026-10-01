@@ -1,0 +1,39 @@
+\section{Limitations and Open Questions}
+The central outcome is pending. The current eventfd BPF ELF is a compiler
+diagnostic with unresolved lock, wait, lifetime, and core-object imports; it
+has not loaded as a component or taken over a live eventfd. The reduced E1
+pipe entries pass the stock verifier only with synthetic state and diagnostic
+stubs. A persistent pipe prototype compiled, but the reported L1 image
+rejected its arena map before instruction analysis because package admission
+expected an ordinary array state map
+(\url{experiments/e1-carrier/README.md},
+\url{results/e1-persistent-local-libbpf-kvm-20261001/guest.log}).
+That is an integration blocker, not evidence of semantic pipe execution.
+
+Arena memory permits untyped in-component pointers and silent faults, so
+compat components have isolation rather than verified memory safety.
+Differential testing can find divergence on tested workloads but cannot
+prove equivalence for every state, schedule, or fault. Ownership inference is
+incomplete for shared VFS and device objects; only a minority of measured
+crossings have a candidate static synchronization scope. A generated state
+migration must preserve abstract state across different BPF and native
+layouts, and a cutover must handle concurrent locks, waits, callbacks, and
+references. These obligations have not been discharged for a live object.
+
+The stock verifier still imposes stack, call-depth, helper, program-type, and
+complexity restrictions. Generic L1 effect services may close individual
+semantic gaps, but each added service expands the kernel substrate and must
+be justified by coverage across objects. A future negative E1 result may
+show that eBPF is not a viable carrier for enough existing C; the architecture
+must follow that measurement rather than alter verifier semantics. The
+current finite guest oracles and KVM smoke tests do not establish an
+unbounded replacement theorem or full-system donor retirement.
+
+\section{Conclusion}
+\system{} makes automatic componentization and live object replacement one
+contract: compiled Linux implementations are admitted as packages, then
+published behind stable handles while applications keep their object state.
+The prototype establishes useful compiler, ownership, and runtime building
+blocks. The decisive evidence remains automatic stock-verifier admission of
+an unchanged object class, differential equivalence, and rollback-safe
+handoff of a live object in KVM.
