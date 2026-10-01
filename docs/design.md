@@ -199,6 +199,19 @@ package of all entries of a class, published and rolled back atomically. The
 planner starts at class/module level, splits by entry when verifier limits are
 exceeded, and merges classes that share heavily mutated state.
 
+Package glue (call-frame wrappers, packaging, route method masks) must be
+generated from the ops-table BTF and the planner contract, never written per
+target. Upstream `struct_ops` already lets BPF implement kernel ops tables
+with BTF-typed trusted arguments; generating one `struct_ops` registration per
+ops-table type is the candidate route mechanism to evaluate against the L1
+route.
+
+Scope limit: code that runs where BPF programs cannot (early boot, exception
+and interrupt entry, NMI, context switch, the BPF runtime itself) and
+subsystems whose state is a shared core object (page cache, VFS core, MM core)
+are outside this algorithm; reaching them needs the non-C substrate of
+`zero-c-architecture.md`.
+
 ### Self-improving compilation loop
 
 Each round compiles the whole target tree, records where every component

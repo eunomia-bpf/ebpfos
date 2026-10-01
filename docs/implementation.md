@@ -57,3 +57,7 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 - U round 1 (`12078e0`, `13848cf`): 117 distinct imports across eventfd/pipe/brd/dummy, BTF prototypes for most, wrappers generated, but 0 bound automatically — BTF lacks ownership, lifetime, sleepability and lock semantics. Round 2 derives them from kernel annotations (`__acquires`/`__releases`, might_sleep reachability, `DEFINE_FREE`/get-put) with a guard-token acquire/release protocol.
 - M2: unchanged `veth_xmit` compiled through the foreign-handle pass; plain/GRO/XDP traffic across takeover and rollback in KVM (clean-image rerun pending).
 - F rerun (`21dc55c`): still 4/64 in both modes; waiting on U's bound imports.
+- Automation status (honest): discovery, granularity, route generation and method compilation from unchanged source are automatic; per-target package glue (wrappers, packaging, path selection) is still lane-written. M2 now builds a package generator from ops-table BTF + planner contract; batch must be rerun with generated packages only.
+- P x86-IR front end (`c481125`, `9fbb2db`): 24/139 reach BPF codegen; 0 reach the verifier yet (20 missing external BTF = U's imports).
+- M3 batch (`477b97d`): 5/18 take over live instances with no new effects (reusing existing packages).
+- Per-kind lock work (W mutex) stops after its current step.
