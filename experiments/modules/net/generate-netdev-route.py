@@ -37,6 +37,7 @@ METHODS = (
     ("set_mac_address", 4, ("net_device*", "void*"), "int"),
     ("get_stats64", 5, ("net_device*", "rtnl_link_stats64*"), "void"),
     ("change_carrier", 6, ("net_device*", "bool"), "int"),
+    ("get_iflink", 7, ("const net_device*",), "int"),
 )
 
 
@@ -44,6 +45,8 @@ def type_name(types, type_id):
     if not type_id:
         return "void"
     kind = types[type_id][0]
+    if kind.startswith("CONST "):
+        return "const " + type_name(types, int(re.search(r"type_id=(\d+)", kind).group(1)))
     if kind.startswith("PTR "):
         return type_name(types, pointee(types, type_id)) + "*"
     match = re.match(r"(?:STRUCT|TYPEDEF|INT) '([^']+)' ", kind)

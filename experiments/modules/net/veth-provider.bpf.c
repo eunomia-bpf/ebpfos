@@ -17,14 +17,27 @@ struct net_frame {
 extern int bpf_ebpfos_effect_net_peer_forward(u64 handle) __ksym;
 extern long long bpf_ebpfos_effect_net_peer_rx_mode(u64 handle) __ksym;
 extern int bpf_ebpfos_effect_net_native_xmit(u64 handle) __ksym;
+#ifdef M2_VETH_SOURCE
+extern int veth_get_iflink(void *dev_handle);
+#endif
 
 SEC("syscall/ebpfos_component_call")
 int veth_provider(struct net_frame *frame)
 {
 	long long mode;
 
-	if (frame->version != 1 || !frame->object_id ||
-	    frame->method_id != 1 || frame->input_size != sizeof(u64))
+	if (frame->version != 1 || !frame->object_id)
+		return 22;
+#ifdef M2_VETH_SOURCE
+	if (frame->method_id == 7) {
+		if (frame->input_size) return 22;
+		frame->status = veth_get_iflink(
+			(void *)(unsigned long)frame->object_id);
+		frame->output_size = 0;
+		return 0;
+	}
+#endif
+	if (frame->method_id != 1 || frame->input_size != sizeof(u64))
 		return 22;
 	mode = bpf_ebpfos_effect_net_peer_rx_mode(frame->object_id);
 	frame->status = mode < 0 ? (int)mode : mode ?

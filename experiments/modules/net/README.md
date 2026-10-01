@@ -104,7 +104,19 @@ generic handle for private NAPI/XDP/page-pool state. They are not a
 source-derived `veth_xmit` takeover or a component implementation of those
 private paths. Arena compat provides isolation, not verification.
 
+The next source step compiles unchanged `veth_get_iflink` through the BPF arch
+port at O0, extracts that callback, and lowers its private peer pointer,
+RCU and peer `ifindex` read to a typed peer-ifindex effect. The original
+conditional callback compiles to an effect call because the effect already
+returns zero when no peer exists. The generated `ndo_get_iflink` route carries
+method 7 alongside the xmit control provider. In the real four-vCPU run
+`results/m2-net-20261001/veth-iflink-source-final-kvm/guest.log`, the stock verifier
+admitted the 30-instruction mixed provider; the source callback returned
+peer ifindex 2 once during component mode, while five namespace pings
+succeeded in each phase and fault rollback worked. This does not make the
+transmit path source-derived.
+
 | Driver | New effect kinds in this step | Arch headers added | Kernel route/service cost | Provider and oracle cost |
 |---|---:|---:|---:|---:|
 | dummy, six-method expansion | 4 | 0 | 151 route lines, 63 service lines, 1 UAPI line | 81 BPF instructions; source wrapper and lowering pass changes in `bee4065` |
-| veth, plain and advanced control | 3: peer-forward, peer-mode, native-op handle | 0 | 21 route lines, 90 service lines, 2 UAPI lines | 36-line/1,200-byte provider, 31-line/842-byte GRO helper, 10-line XDP fixture, 103-line KVM script |
+| veth, control and source iflink | 4: peer-forward, peer-mode, native-op handle, peer-ifindex | 0 | 49 route lines, 107 service lines, 2 UAPI lines | 28-line source build script; 131-line/6,069-byte shared lowering pass; 30-instruction mixed provider |

@@ -16,25 +16,37 @@ nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
 "$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$VMLINUX" \
     format raw > "$RUN/btf.raw"
 BPF_INCLUDE="-I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
-clang -target bpf -O2 -g -D__TARGET_ARCH_x86 $BPF_INCLUDE \
-    -I"$ROOT/kernel/tools/lib" -I/usr/include/x86_64-linux-gnu \
-    -Wall -Wextra -Werror -c \
-    "$ROOT/experiments/modules/net/veth-provider.bpf.c" \
-    -o "$RUN/objects/veth-provider.bpf.o"
+if [ "${M2_VETH_SOURCE:-0}" = 1 ]; then
+    sh "$ROOT/experiments/modules/net/build-veth-source-provider.sh" \
+        "$RUN/source-provider" > "$RUN/source-provider.log"
+    cp "$RUN/source-provider/veth-provider.bpf.o" \
+        "$RUN/objects/veth-provider.bpf.o"
+    PACKAGE_FLAG=--veth-source
+    SOURCE_DEFINE=-DM2_VETH_SOURCE
+else
+    clang -target bpf -O2 -g -D__TARGET_ARCH_x86 $BPF_INCLUDE \
+        -I"$ROOT/kernel/tools/lib" -I/usr/include/x86_64-linux-gnu \
+        -Wall -Wextra -Werror -c \
+        "$ROOT/experiments/modules/net/veth-provider.bpf.c" \
+        -o "$RUN/objects/veth-provider.bpf.o"
+    PACKAGE_FLAG=--veth
+    SOURCE_DEFINE=
+fi
 if [ "${M2_XDP_ON:-0}" = 1 ]; then
     clang -target bpf -O2 -g -Wall -Wextra -Werror -c \
         "$ROOT/experiments/modules/net/xdp-pass.bpf.c" \
         -o "$RUN/overlay/opt/m2/xdp-pass.bpf.o"
 fi
 python3 "$ROOT/experiments/modules/net/package.py" \
-    --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" --veth \
+    --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
+    "$PACKAGE_FLAG" \
     > "$RUN/package.log"
 GRO_DEFINE=
 if [ "${M2_GRO_ON:-0}" = 1 ] || [ "${M2_XDP_ON:-0}" = 1 ]; then
     GRO_DEFINE=-DM2_VETH_NATIVE_HANDLE
 fi
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -DM2_VETH \
-    $GRO_DEFINE \
+    $GRO_DEFINE $SOURCE_DEFINE \
     -I"$ROOT/cmd" -I"$RUN/headers/include" \
     -I"$ROOT/kernel/tools/lib" $BPF_INCLUDE \
     "$ROOT/experiments/modules/net/oracle.c" \

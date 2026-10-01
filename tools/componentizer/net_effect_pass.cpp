@@ -35,8 +35,10 @@ public:
         "bpf_ebpfos_effect_net_lstats_read", i32, i64);
     FunctionCallee carrierSet = module.getOrInsertFunction(
         "bpf_ebpfos_effect_net_carrier_set", i32, i64, i32);
+    FunctionCallee peerIfindex = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_net_peer_ifindex", i64, i64);
     for (FunctionCallee effect : {length, stats, timestamp, consume,
-                                  statsRead, carrierSet})
+                                  statsRead, carrierSet, peerIfindex})
       cast<Function>(effect.getCallee())->setSection(".ksyms");
 
     for (StringRef name : selected) {
@@ -57,21 +59,35 @@ public:
         auto *gep = dyn_cast<GetElementPtrInst>(load->getPointerOperand());
         if (!gep) continue;
         auto *record = dyn_cast<StructType>(gep->getSourceElementType());
-        if (!record || !record->hasName() ||
-            record->getName() != "struct.sk_buff" ||
-            gep->getNumIndices() != 2 ||
-            !isa<ConstantInt>(gep->getOperand(2)) ||
-            cast<ConstantInt>(gep->getOperand(2))->getZExtValue() != 5)
+        if (!record || !record->hasName() || gep->getNumIndices() != 2 ||
+            !isa<ConstantInt>(gep->getOperand(2)))
           continue;
-        Value *value = builder.CreateCall(length, {handle});
-        load->replaceAllUsesWith(builder.CreateTrunc(value, load->getType()));
-        erase.push_back(load);
+        unsigned field = cast<ConstantInt>(gep->getOperand(2))->getZExtValue();
+        if (record->getName() == "struct.sk_buff" && field == 5) {
+          Value *value = builder.CreateCall(length, {handle});
+          load->replaceAllUsesWith(builder.CreateTrunc(value, load->getType()));
+          erase.push_back(load);
+        } else if (record->getName() == "struct.veth_priv" && field == 0) {
+          Value *value = builder.CreateCall(peerIfindex, {handle});
+          load->replaceAllUsesWith(builder.CreateIntToPtr(value, load->getType()));
+          erase.push_back(load);
+        } else if (record->getName() == "struct.net_device" && field == 27) {
+          Value *value = builder.CreatePtrToInt(gep->getPointerOperand(), i64);
+          load->replaceAllUsesWith(builder.CreateTrunc(value, load->getType()));
+          erase.push_back(load);
+        }
       } else if (auto *call = dyn_cast<CallInst>(&instruction)) {
         Function *target = call->getCalledFunction();
         if (!target) continue;
         if (target->isIntrinsic()) continue;
         StringRef api = target->getName();
-        if (api == "dev_lstats_add" && call->arg_size() == 2) {
+        if (api == "netdev_priv" && call->arg_size() == 1) {
+          call->replaceAllUsesWith(entry->getArg(0));
+          erase.push_back(call);
+        } else if (api == "__rcu_read_lock" ||
+                   api == "rcu_read_unlock") {
+          erase.push_back(call);
+        } else if (api == "dev_lstats_add" && call->arg_size() == 2) {
           builder.CreateCall(stats, {handle, call->getArgOperand(1)});
           erase.push_back(call);
         } else if (api == "skb_tx_timestamp" && call->arg_size() == 1) {

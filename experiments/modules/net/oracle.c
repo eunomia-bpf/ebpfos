@@ -19,12 +19,20 @@
 #define ROOT "/opt/m2"
 #define HANDLE UINT64_C(0xe3000001)
 #define ROLE UINT64_C(0xe3000002)
+#ifdef M2_VETH_SOURCE
+#define VETH_METHOD_MASK ((1ULL << 1) | (1ULL << 7))
+#else
+#define VETH_METHOD_MASK (1ULL << 1)
+#endif
 
 #ifdef M2_VETH
 static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_net_peer_forward",
 	"bpf_ebpfos_effect_net_peer_rx_mode",
 	"bpf_ebpfos_effect_net_native_xmit",
+#ifdef M2_VETH_SOURCE
+	"bpf_ebpfos_effect_net_peer_ifindex",
+#endif
 };
 #elif defined(M2_SOURCE_PROVIDER)
 static const char *const effect_names[] = {
@@ -156,7 +164,7 @@ int main(void)
 	struct ebpfos_netdev_route_request net = {
 		.handle = HANDLE, .role = ROLE,
 #ifdef M2_VETH
-		.method_mask = 1ULL << 1,
+		.method_mask = VETH_METHOD_MASK,
 #endif
 	};
 	struct ebpfos_ioc_root_publish publication = {
@@ -260,9 +268,25 @@ int main(void)
 	    net.component_entries < 5)
 		return fail("component counters");
 #ifdef M2_VETH
-	if (net.method_mask != (1ULL << 1) ||
+	if (net.method_mask != VETH_METHOD_MASK ||
 	    net.method_entries[1] < 5 || net.faults != 1)
 		return fail("veth route counters");
+#ifdef M2_VETH_SOURCE
+	{
+		char text[32] = {};
+		int fd = open("/sys/class/net/ve0/iflink", O_RDONLY | O_CLOEXEC);
+		ssize_t count = fd < 0 ? -1 : read(fd, text, sizeof(text) - 1);
+		if (fd >= 0) close(fd);
+		int peer_ifindex = count > 0 ? atoi(text) : 0;
+		if (peer_ifindex <= 0)
+			return fail("veth iflink read");
+		if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_STATS, &net) ||
+		    !net.method_entries[7])
+			return fail("veth source iflink entry");
+		printf("M2_VETH_SOURCE_IFLINK entries=%llu peer_ifindex=%d\n",
+		       (unsigned long long)net.method_entries[7], peer_ifindex);
+	}
+#endif
 	printf("M2_DELEGATED entries=%llu\n",
 	       (unsigned long long)net.delegated_entries);
 #ifdef M2_VETH_NATIVE_HANDLE

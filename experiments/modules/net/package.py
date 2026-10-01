@@ -32,6 +32,7 @@ EFFECTS_SOURCE = ("bpf_ebpfos_effect_net_skb_len",
 EFFECTS_VETH = ("bpf_ebpfos_effect_net_peer_forward",
                 "bpf_ebpfos_effect_net_peer_rx_mode",
                 "bpf_ebpfos_effect_net_native_xmit")
+EFFECTS_VETH_SOURCE = EFFECTS_VETH + ("bpf_ebpfos_effect_net_peer_ifindex",)
 
 
 def btf_id(raw, symbol):
@@ -48,18 +49,19 @@ def main():
     parser.add_argument("--btf", type=pathlib.Path, required=True)
     parser.add_argument("--source", action="store_true")
     parser.add_argument("--veth", action="store_true")
+    parser.add_argument("--veth-source", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     raw = args.btf.read_text()
-    effects = EFFECTS_VETH if args.veth else (
-        EFFECTS_SOURCE if args.source else EFFECTS_CLEAN)
+    effects = (EFFECTS_VETH_SOURCE if args.veth_source else EFFECTS_VETH
+               if args.veth else EFFECTS_SOURCE if args.source else EFFECTS_CLEAN)
     ids = {name: btf_id(raw, name) for name in effects}
     (args.output / "effect-ids.bin").write_bytes(struct.pack(
         "<" + str(len(ids)) + "I", *ids.values()))
     pol = policy()
     digest = hashlib.sha256(b"eBPFOS-policy-v1\0" + pol).digest()
     (args.output / "policy.bin").write_bytes(pol)
-    driver = "veth" if args.veth else "dummy"
+    driver = "veth" if args.veth or args.veth_source else "dummy"
     object_path = args.objects / (driver + "-provider.bpf.o")
     image, insns = load_image(object_path,
         "syscall/ebpfos_component_call", {name: ("kfunc", ident)
