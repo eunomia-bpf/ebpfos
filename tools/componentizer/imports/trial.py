@@ -47,6 +47,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
     target = out / "components" / unit
     key = unit.name
     target.mkdir(parents=True, exist_ok=True)
+    if depth == 0:
+        (target / "recursion.tsv").unlink(missing_ok=True)
     lower_command = shlex.split((original / "lower-command.txt").read_text())
     source = lower_command[lower_command.index("-S") + 1]
     own_source = str(source).split("/sources/", 1)[-1].removesuffix("/source.ll") + ".c"
