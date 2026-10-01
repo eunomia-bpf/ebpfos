@@ -19,6 +19,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     spec = json.loads(args.contract.read_text())
+    mode = spec.get("effect_mode", "rx")
+    if mode not in ("rx", "tx"):
+        raise ValueError(f"unknown NAPI effect mode: {mode}")
     callback = identifier(spec["callback"])
     source = spec["source"]
     out = args.out.resolve()
@@ -35,8 +38,22 @@ def main():
         "ARRAY": field_offset(owner, spec["owner_array_field"]),
         "EQUEUE": field_offset(element, spec["element_queue_field"]),
         "NAPI": field_offset(element, spec["element_napi_field"]),
-        "CALLS": field_offset(element, spec["element_calls_field"]),
     }
+    if mode == "rx":
+        offsets["CALLS"] = field_offset(element, spec["element_calls_field"])
+    else:
+        netdev = pahole(spec["net_device_type"], native)
+        txqueue = pahole(spec["netdev_queue_type"], native)
+        napi = pahole(spec["napi_type"], native)
+        stats = pahole(spec["stats_type"], native)
+        offsets.update({
+            "DEV": field_offset(owner, spec["owner_device_field"]),
+            "TXQ": field_offset(netdev, spec["net_device_tx_field"]),
+            "TXSTATE": field_offset(txqueue, spec["netdev_queue_state_field"]),
+            "WEIGHT": field_offset(napi, spec["napi_weight_field"]),
+            "WAKE": field_offset(element, spec["element_stats_field"]) +
+                    field_offset(stats, spec["stats_wake_field"]),
+        })
     divisor = int(spec["queue_index_divisor"])
     if divisor < 1:
         raise ValueError("queue index divisor must be positive")
@@ -51,7 +68,7 @@ def main():
         identifier(spec["element_type"]), offsets["VDEV"],
         offsets["DPRIV"], offsets["INDEX"], offsets["ARRAY"],
         structure_size(element), offsets["EQUEUE"], offsets["NAPI"],
-        offsets["CALLS"], divisor))) + "\n")
+        offsets.get("CALLS", 4294967295), divisor))) + "\n")
     llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
                                     "--libs", "core", "passes"], text=True).split()
     run(["clang++", "-fPIC", "-shared",
@@ -87,7 +104,7 @@ void *ebpfos_private_owner(void *vq)
 _Bool napi_schedule_prep(void *napi)
 { return *(volatile u64 *)napi != 0; }
 void virtqueue_disable_cb(void *vq)
-{ *(volatile u32 *)((char *)vq + MARKER) = 1; }
+{ ++*(volatile u32 *)((char *)vq + MARKER); }
 void __napi_schedule(void *napi)
 { *(volatile u32 *)((char *)napi + 8) = 1; }
 SEC("raw_tracepoint/ebpfos_vq_napi")
@@ -110,19 +127,93 @@ u32 ebpfos_vq_napi_provider(struct bpf_raw_tracepoint_args *ctx)
 }
 char LICENSE[] SEC("license") = "GPL";
 '''
+    if mode == "tx":
+        wrapper = '''/* Private NAPI and queue-wake image; source C is unchanged. */
+typedef unsigned long long u64;
+typedef unsigned int u32;
+struct bpf_raw_tracepoint_args { u64 args[0]; };
+#define SEC(name) __attribute__((section(name), used))
+#define __uint(name, value) int (*name)[value]
+struct stage {
+    unsigned char vq[QSIZE], owner[OSIZE], element[ESIZE];
+    unsigned char netdev[DSIZE], txq[TSIZE];
+};
+struct {
+    __uint(type, 6); /* BPF_MAP_TYPE_PERCPU_ARRAY */
+    __uint(max_entries, 1);
+    __uint(key_size, sizeof(u32));
+    __uint(value_size, sizeof(struct stage));
+} stage SEC(".maps");
+static void *(*bpf_map_lookup_elem)(void *, const void *) = (void *)1;
+extern void CALLBACK(void *);
+void *ebpfos_private_owner(void *vq)
+{ return *(void **)((char *)vq + VQ_OWNER); }
+_Bool napi_schedule_prep(void *napi)
+{ return *(volatile u64 *)napi != 0; }
+void virtqueue_disable_cb(void *vq)
+{ ++*(volatile u32 *)((char *)vq + MARKER); }
+void __napi_schedule(void *napi)
+{ *(volatile u32 *)((char *)napi + 8) = 1; }
+void netif_tx_wake_queue(void *txq)
+{ *(volatile u32 *)((char *)txq + 8) = 1; }
+SEC("raw_tracepoint/ebpfos_vq_napi")
+u32 ebpfos_vq_napi_provider(struct bpf_raw_tracepoint_args *ctx)
+{
+    u32 key = 0;
+    struct stage *image = bpf_map_lookup_elem(&stage, &key);
+    if (!image)
+        return 0xffffffffU;
+    unsigned char *vq = image->vq, *owner = image->owner;
+    unsigned char *element = image->element;
+    unsigned char *netdev = image->netdev, *txq = image->txq;
+    u32 eligible = !!ctx->args[0];
+    u32 weight = !!ctx->args[1];
+    u32 stopped = !!ctx->args[2];
+    *(u32 *)(vq + MARKER) = 0;
+    *(u32 *)(element + NAPI + 8) = 0;
+    *(u64 *)(element + WAKE) = 0;
+    *(u32 *)(txq + 8) = 0;
+    *(void **)(vq + VQ_OWNER) = owner;
+    *(u32 *)(vq + INDEX) = BIAS;
+    *(void **)(owner + ARRAY) = element;
+    *(void **)(owner + DEV) = netdev;
+    *(void **)(element + EQUEUE) = vq;
+    *(u64 *)(element + NAPI) = eligible;
+    *(u32 *)(element + NAPI + WEIGHT) = weight;
+    *(void **)(netdev + TXQ) = txq;
+    *(u64 *)(txq + TXSTATE) = stopped;
+    CALLBACK(vq);
+    u32 disabled = *(volatile u32 *)(vq + MARKER);
+    u32 scheduled = *(volatile u32 *)(element + NAPI + 8);
+    u64 wakes = *(volatile u64 *)(element + WAKE);
+    u32 woke = *(volatile u32 *)(txq + 8);
+    if (!weight)
+        return disabled == 1 && !scheduled && wakes == stopped &&
+               woke == stopped ? 0xffffffffU : 0xfffffffeU;
+    return disabled == 1 + eligible && scheduled == eligible &&
+           !wakes && !woke ? 1 : 0xffffffffU;
+}
+char LICENSE[] SEC("license") = "GPL";
+'''
     # The selected closure reads only the owner array pointer. Preserve its
     # native offset without allocating unrelated owner fields on BPF stack.
     marker = offsets["INDEX"] + 8
     if marker + 4 > structure_size(queue):
         raise ValueError("no private virtqueue marker space")
     values = {"CALLBACK": callback, "QSIZE": structure_size(queue),
-              "OSIZE": offsets["ARRAY"] + 8,
+              "OSIZE": max(offsets["ARRAY"] + 8,
+                           offsets.get("DEV", 0) + (8 if mode == "tx" else 0)),
               "ESIZE": structure_size(element), "MARKER": marker,
               "VQ_OWNER": 0, **offsets}
+    if mode == "tx":
+        values.update(DSIZE=offsets["TXQ"] + 8,
+                      TSIZE=offsets["TXSTATE"] + 8,
+                      BIAS=int(spec["queue_index_bias"]))
     for token, value in values.items():
         wrapper = re.sub(r"\b" + token + r"\b", str(value), wrapper)
     (out / "wrapper.c").write_text(wrapper)
-    run(["clang", "-target", "x86_64-unknown-linux-gnu", "-O2", "-g0",
+    run(["clang", "-target", "x86_64-unknown-linux-gnu", "-O2",
+         "-g" if mode == "tx" else "-g0",
          "-fshort-wchar", "-emit-llvm", "-c", str(out / "wrapper.c"),
          "-o", str(out / "wrapper.bc")], out / "wrapper.log")
     run(["llvm-link", str(out / "callback.bc"), str(out / "wrapper.bc"),
@@ -132,7 +223,8 @@ char LICENSE[] SEC("license") = "GPL";
          str(out / "linked.bc"), "-o", str(out / "optimized.bc")],
         out / "opt.log")
     run(["llvm-extract", "-recursive", "-func=ebpfos_vq_napi_provider",
-         "-glob=LICENSE", str(out / "optimized.bc"),
+         "-glob=LICENSE", *(["-glob=stage"] if mode == "tx" else []),
+         str(out / "optimized.bc"),
          "-o", str(out / "entry.bc")])
     env = dict(os.environ, P_X86_TABLE=str(
         ROOT / "experiments/p-planner/x86-asm-table-round7.tsv"))
