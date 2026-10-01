@@ -8,6 +8,7 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
+#include "llvm/Transforms/Utils/Local.h"
 
 #include <cstdlib>
 #include <functional>
@@ -17,6 +18,104 @@
 using namespace llvm;
 
 namespace {
+std::optional<unsigned> waitSlot(Value *queue) {
+  auto *gep = dyn_cast<GetElementPtrInst>(queue->stripPointerCasts());
+  if (!gep || gep->getNumIndices() != 2) return std::nullopt;
+  auto *record = dyn_cast<StructType>(gep->getSourceElementType());
+  auto *head = dyn_cast<StructType>(gep->getResultElementType());
+  auto *field = dyn_cast<ConstantInt>(gep->getOperand(2));
+  if (!record || !head || !head->hasName() ||
+      head->getName() != "struct.wait_queue_head" || !field ||
+      !isa<ConstantInt>(gep->getOperand(1)) ||
+      !cast<ConstantInt>(gep->getOperand(1))->isZero() ||
+      field->getZExtValue() >= record->getNumElements())
+    return std::nullopt;
+  unsigned slot = 0;
+  for (unsigned i = 0; i < field->getZExtValue(); ++i)
+    if (record->getElementType(i) == head) ++slot;
+  return slot;
+}
+
+void routePollCallbacks(Module &module) {
+  LLVMContext &ctx = module.getContext();
+  Type *i32 = Type::getInt32Ty(ctx);
+  Type *i64 = Type::getInt64Ty(ctx);
+  SmallVector<std::pair<CallInst *, unsigned>, 8> sites;
+  for (Function &function : module) {
+    if (function.isDeclaration() || function.arg_size() < 2) continue;
+    for (Instruction &instruction : instructions(function)) {
+      auto *call = dyn_cast<CallInst>(&instruction);
+      if (!call || call->getCalledFunction() || call->arg_size() != 3 ||
+          !call->getType()->isVoidTy() ||
+          call->getArgOperand(0) != function.getArg(0) ||
+          call->getArgOperand(2) != function.getArg(1))
+        continue;
+      auto *callback = dyn_cast<LoadInst>(call->getCalledOperand());
+      if (!callback || callback->getPointerOperand()->stripPointerCasts() !=
+                           call->getArgOperand(2)->stripPointerCasts())
+        continue;
+      if (auto slot = waitSlot(call->getArgOperand(1)))
+        sites.emplace_back(call, *slot);
+    }
+  }
+  if (sites.empty()) return;
+  FunctionCallee current = module.getOrInsertFunction(
+      "bpf_ebpfos_effect_current_handle", i64);
+  FunctionCallee poll = module.getOrInsertFunction(
+      "bpf_ebpfos_effect_poll", i32, i64, i32);
+  cast<Function>(current.getCallee())->setSection(".ksyms");
+  Function *pollFunction = cast<Function>(poll.getCallee());
+  pollFunction->setSection(".ksyms");
+  if (!pollFunction->getSubprogram()) {
+    auto *source = sites.front().first->getFunction()->getSubprogram();
+    if (source) {
+      auto *file = source->getFile();
+      auto *integer = DIBasicType::get(ctx, dwarf::DW_TAG_base_type,
+                                      "int", 32, 32, dwarf::DW_ATE_signed,
+                                      DINode::FlagZero);
+      auto *handle = DIBasicType::get(ctx, dwarf::DW_TAG_base_type,
+                                     "unsigned long", 64, 64,
+                                     dwarf::DW_ATE_unsigned, DINode::FlagZero);
+      auto *slot = DIBasicType::get(ctx, dwarf::DW_TAG_base_type,
+                                   "unsigned int", 32, 32,
+                                   dwarf::DW_ATE_unsigned, DINode::FlagZero);
+      auto *signature = DISubroutineType::get(
+          ctx, DINode::FlagPrototyped, 0,
+          MDTuple::get(ctx, {integer, handle, slot}));
+      pollFunction->setSubprogram(DISubprogram::get(
+          ctx, file, pollFunction->getName(), pollFunction->getName(), file,
+          0, signature, 0, nullptr, 0, 0, DINode::FlagPrototyped,
+          DISubprogram::SPFlagOptimized, nullptr));
+    }
+  }
+  for (auto [call, slot] : sites) {
+    auto *callback = cast<LoadInst>(call->getCalledOperand());
+    IRBuilder<> builder(call);
+    Value *handle = builder.CreateCall(current);
+    CallInst *routed = builder.CreateCall(
+        poll, {handle, ConstantInt::get(i32, slot)});
+    routed->setDebugLoc(call->getDebugLoc());
+    call->eraseFromParent();
+    // The L1 effect calls poll_wait with the original scoped table, which
+    // checks _qproc itself. Keep the table-null guard, but discard its now
+    // redundant callback-null guard and callback load.
+    SmallVector<Instruction *, 4> guards;
+    for (User *user : callback->users()) {
+      auto *cmp = dyn_cast<ICmpInst>(user);
+      if (!cmp || !cmp->isEquality() ||
+          !(isa<ConstantPointerNull>(cmp->getOperand(0)) ||
+            isa<ConstantPointerNull>(cmp->getOperand(1))))
+        continue;
+      cmp->replaceAllUsesWith(ConstantInt::get(
+          cmp->getType(), cmp->getPredicate() == CmpInst::ICMP_NE));
+      guards.push_back(cmp);
+    }
+    for (Instruction *guard : guards) guard->eraseFromParent();
+    RecursivelyDeleteTriviallyDeadInstructions(callback);
+  }
+  errs() << "F: routed " << sites.size() << " typed poll callbacks\n";
+}
+
 bool hasParameterTag(const DILocalVariable *variable, StringRef tag) {
   auto *list = dyn_cast_or_null<MDTuple>(variable->getRawAnnotations());
   if (!list) return false;
@@ -91,6 +190,7 @@ public:
       errs() << "F: missing definition " << name << '\n';
       return PreservedAnalyses::all();
     }
+    if (std::getenv("F_ROUTE_POLL")) routePollCallbacks(module);
     tagArenaParameters(*target);
 
     // Preserve the original body behind one global BPF subprogram. The

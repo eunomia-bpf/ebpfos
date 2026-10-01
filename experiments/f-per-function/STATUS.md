@@ -25,6 +25,11 @@
   `per-function.tsv`, `aggregate.json` (four-vCPU KVM): unchanged 4/64
   verified, 7/64 verifier rejected, 53/64 libbpf open errors per mode.
   First import failures: mutex lock/unlock 12, spinlock section 7, folio put 4.
+- Typed poll callback route: `results/f-poll-smoke2-20261001/guest.log`;
+  two indirect `callx` sites become L1 poll effect calls (one eventfd, two
+  pipe queue registrations). Both reach verifier and reject on the synthetic
+  null native file pointer after 4/5 processed instructions. Live queue/wake
+  semantics require the owned-state cut and were not executed.
 - Blocked: source still passes native owned/foreign pointers; no complete
   arena-root, handle, lock/IRQ, page-lifetime contract to carry their types
   soundly across units. Adding `__arg_arena` to AS0 native pointers would

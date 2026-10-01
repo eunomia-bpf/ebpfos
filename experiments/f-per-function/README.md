@@ -66,3 +66,14 @@ verifier rejections rank as pointer/argument type (5) and indirect `callx`
 observed. The unresolved imports need an ownership and handle cut before
 they can use the available L1 lock, wait, page and block effects; M1's block
 effects do not yet have the `brd` anchor/page lowering.
+
+`--poll-route` is an experimental typed lowering for indirect `poll_wait`
+callbacks. It recognizes a callback loaded from the poll table and a
+`wait_queue_head` field passed to it, derives the queue slot by the field's
+order in its containing struct, and calls the existing L1 poll effect with
+the current handle. The L1 effect uses the scoped file and poll table and
+performs the callback and queue registration. It requires a matching owned
+queue and wake mapping before live execution. The two affected probes emit
+no `callx`; in `results/f-poll-smoke2-20261001/guest.log`, both reach the
+stock verifier and then reject on the synthetic null native file pointer
+(4 and 5 instructions processed). This is no component execution claim.

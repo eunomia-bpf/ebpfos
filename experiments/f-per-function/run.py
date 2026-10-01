@@ -47,6 +47,8 @@ def main():
                         help="apply Z's generic typed import pass before unit extraction")
     parser.add_argument("--l1", action="store_true",
                         help="load as admitted sleepable syscall components")
+    parser.add_argument("--poll-route", action="store_true",
+                        help="route typed poll-table callbacks through the L1 poll effect")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -97,7 +99,10 @@ def main():
                     command += ["--f-entry-section", "syscall"]
                 case_dir.mkdir(parents=True, exist_ok=True)
                 (case_dir / "run-command.txt").write_text(shlex.join(command) + "\n")
-                rc = run(command, case_dir / "driver.log", cwd=ROOT)
+                env = os.environ.copy()
+                if args.poll_route:
+                    env["F_ROUTE_POLL"] = "1"
+                rc = run(command, case_dir / "driver.log", cwd=ROOT, env=env)
                 obj = case_dir / f"{unit}.o"
                 row = {"unit": unit, "function": name, "mode": mode,
                        "compile_rc": rc, "object": str(obj) if obj.exists() else None}
