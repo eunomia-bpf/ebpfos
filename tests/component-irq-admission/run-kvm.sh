@@ -28,17 +28,24 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
 	"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \
 	-o "$work/root/bin/ebpfosctl"
-for name in irq_test irq_gate irq_resume irq_rollback; do
+for name in irq_test irq_gate irq_resume irq_rollback irq_stream; do
 	cp "$root/tests/component-irq-admission/irq-test-module.c" \
 		"$work/module/$name.c"
 done
-printf 'obj-m += irq_test.o irq_gate.o irq_resume.o irq_rollback.o\n' > "$work/module/Makefile"
+printf 'obj-m += irq_test.o irq_gate.o irq_resume.o irq_rollback.o irq_stream.o\n' > "$work/module/Makefile"
 # The bzImage-only build emits vmlinux.symvers, not Module.symvers.
 cp "$kernel_out/vmlinux.symvers" "$kernel_out/Module.symvers"
 nice -n 10 make -C "$root/kernel" O="$kernel_out" M="$work/module" -j4 \
 	modules > "$result/module-build.log" 2>&1
 cp "$work/module/"*.ko "$work/root/opt/irq/"
 cp /bin/busybox "$work/root/bin/busybox"
+cat > "$work/root/opt/irq/gate-check.sh" <<'GATE'
+#!/bin/busybox sh
+set -e
+/bin/busybox insmod /opt/irq/irq_gate.ko expect_closed=1
+/bin/busybox usleep 50000
+GATE
+chmod +x "$work/root/opt/irq/gate-check.sh"
 cat > "$work/root/init" <<'INIT'
 #!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -54,8 +61,13 @@ if [ "$status" -eq 0 ]; then
 	fi
 fi
 if [ "$status" -eq 0 ]; then
+	/bin/busybox insmod /opt/irq/irq_stream.ko stream=1
+	status=$?
+fi
+if [ "$status" -eq 0 ]; then
+	/bin/busybox usleep 50000
 	/bin/ebpfosctl gate-run 0x49525141444d4954 1 \
-		/bin/busybox insmod /opt/irq/irq_gate.ko expect_closed=1
+		/opt/irq/gate-check.sh
 	status=$?
 	if [ "$status" -eq 0 ]; then
 		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11'
@@ -76,6 +88,7 @@ if [ "$status" -eq 0 ]; then
 	fi
 fi
 if [ "$status" -eq 0 ]; then
+	/bin/busybox usleep 50000
 	/bin/ebpfosctl gate-run 0x49525141444d4954 2 /bin/runner fault
 	status=$?
 fi
@@ -85,6 +98,15 @@ if [ "$status" -eq 0 ]; then
 	status=$?
 	if [ "$status" -eq 0 ]; then
 		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9'
+		status=$?
+	fi
+fi
+if [ "$status" -eq 0 ]; then
+	/bin/busybox usleep 200000
+	/bin/busybox rmmod irq_stream
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_STREAM_PASS'
 		status=$?
 	fi
 fi
@@ -109,6 +131,7 @@ if [ "$qemu_status" -ne 1 ] ||
    ! grep -Fq 'COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11' "$result/console.log" ||
    ! grep -Fq 'COMPONENT_IRQ_REPLACE_PASS epoch=2' "$result/console.log" ||
    ! grep -Fq 'COMPONENT_IRQ_IMPORT_FAULT_PASS epoch=2 candidate=V3' "$result/console.log" ||
+   ! grep -Fq 'COMPONENT_IRQ_STREAM_PASS' "$result/console.log" ||
    ! grep -Fq 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9' "$result/console.log"; then
 	tail -80 "$result/console.log"
 	printf 'COMPONENT_IRQ_ADMISSION_KVM_FAIL qemu_status=%s\n' "$qemu_status"

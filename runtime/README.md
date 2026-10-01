@@ -64,8 +64,11 @@ closed. A KVM hrtimer test confirms hard-IRQ entry, `-EAGAIN` during
 quiesce, the old epoch working again after resume, and epoch 2 after a
 quiesced provider replacement. A V3 candidate import hook returns `-EFAULT`;
 resume still routes to V2. A live boundary must preserve events across the
-closed gate. Live object migration and a
-context-safe effect set still need testing.
+closed gate. The continuous hrtimer oracle queues events on `-EAGAIN` and
+drains them after resume: generated and delivered counts match, and both
+epochs use their expected provider. This IRQ provider is stateless; the
+separate component replacement oracle tests state export/import. A live
+object boundary and a context-safe effect set still need testing.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old
