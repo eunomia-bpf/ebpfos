@@ -43,6 +43,12 @@ def pattern(log):
             found.add("arch_preempt_lazy")
         elif "asm/sparsemem.h" in message:
             found.add("arch_sparsemem_header")
+        elif "struct mod_arch_specific" in message:
+            found.add("module_arch_type")
+        elif any(name in message for name in ("p4d_", "pud_", "pmd_", "pte_", "pgd_",
+                                               "PTRS_PER_P", "PMD_SHIFT", "PUD_SHIFT",
+                                               "PGDIR_SHIFT", "PFN_PTE_SHIFT", "set_pte")):
+            found.add("page_table_arch")
         elif "file not found" in message or "No such file" in message:
             header = re.match(r"'([^']+)' file not found", message)
             found.add("missing_header:" + header.group(1) if header else "missing_header")

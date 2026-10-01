@@ -1,0 +1,8 @@
+pattern	components
+other_compiler_error	128
+page_table_arch	125
+module_arch_type	70
+missing_header:asm/syscall_wrapper.h	6
+missing_header:asm/static_call.h	5
+missing_declaration	2
+missing_header:asm/cpu_device_id.h	1
