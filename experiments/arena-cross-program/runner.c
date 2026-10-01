@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <sys/mman.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 
@@ -176,9 +177,65 @@ static int run_handoff(void)
 		(reader >= 0 && read_result != 0);
 }
 
+static int run_mmap_lease(void)
+{
+	struct ebpfos_kfunc_relocation alloc = {
+		"bpf_arena_alloc_pages", ARENA_ALLOC_BTF_ID,
+		EBPFOS_BPF_RELOC_KFUNC,
+	};
+	struct ebpfos_program_load_opts opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+		.map_symbol = "arena",
+		.kfuncs = &alloc,
+		.kfunc_count = 1,
+	};
+	void *mapping, *after;
+	int map, denied, writer, denied_errno, after_errno = 0;
+	int write_result = -2;
+
+	map = make_arena();
+	if (map < 0) {
+		printf("ARENA_MMAP_MAP_FAIL errno=%d\n", errno);
+		return 1;
+	}
+	mapping = mmap((void *)ARENA_BASE, 4096, PROT_READ | PROT_WRITE,
+		MAP_SHARED | MAP_FIXED_NOREPLACE, map, 0);
+	if (mapping == MAP_FAILED) {
+		printf("ARENA_MMAP_BEFORE_FAIL errno=%d\n", errno);
+		close(map);
+		return 1;
+	}
+	opts.map_fd = map;
+	denied = ebpfos_load_program("/opt/arena/provider.bpf.o",
+		"syscall/arena_writer", &opts);
+	denied_errno = denied < 0 ? errno : 0;
+	if (denied >= 0)
+		close(denied);
+	munmap(mapping, 4096);
+	writer = ebpfos_load_program("/opt/arena/provider.bpf.o",
+		"syscall/arena_writer", &opts);
+	if (writer >= 0)
+		write_result = run_program(writer, NULL);
+	after = mmap((void *)ARENA_BASE, 4096, PROT_READ,
+		MAP_SHARED | MAP_FIXED_NOREPLACE, map, 0);
+	if (after == MAP_FAILED)
+		after_errno = errno;
+	else
+		munmap(after, 4096);
+	printf("ARENA_MMAP_RESULT before=ok load_with_mapping_errno=%d writer_after_unmap=%d mmap_with_component_errno=%d\n",
+		denied_errno, write_result, after_errno);
+	if (writer >= 0)
+		close(writer);
+	close(map);
+	return denied_errno != EBUSY || write_result != 0 ||
+		after_errno != EBUSY;
+}
+
 int main(void)
 {
-	if (run_pair(0) || run_pair(1) || run_multiplexed() || run_handoff())
+	if (run_pair(0) || run_pair(1) || run_multiplexed() ||
+	    run_handoff() || run_mmap_lease())
 		return 1;
 	puts("ARENA_CROSS_PROGRAM_PASS");
 	return 0;

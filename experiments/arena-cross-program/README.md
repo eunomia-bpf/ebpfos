@@ -64,3 +64,18 @@ before resolving the kfunc ID. This keeps the BTF ID paired with the actual
 guest kernel while other agents may rebuild the shared output directory.
 `identity.txt`, `console.log`, `summary.txt`, and `extract-vmlinux.log` are
 kept under the untracked result directory.
+
+## Userspace mapping exclusion
+
+The four-vCPU KVM run in `results/arena-cross-program-mmap-20261001/`
+tested both directions of the map lease. A writable userspace arena mapping
+was established first; while it existed, loading the component writer failed
+with `EBUSY` (16). After `munmap`, the component writer loaded and ran. A
+read-only userspace `mmap` attempt while that component held the map also
+failed with `EBUSY` (16). The raw line is
+`before=ok load_with_mapping_errno=16 writer_after_unmap=0
+mmap_with_component_errno=16`.
+
+This establishes mapping exclusion for the tested arena map and kernel image.
+It does not verify the in-arena pointer types or Linux object semantics:
+arena compat safety is isolation, not verification.
