@@ -160,6 +160,8 @@ def guest_results(log):
 
 
 def guest_failure(detail):
+    if re.search(r"F_CASE_RC \S+ (?:124|137)(?:\n|$)", detail):
+        return "verifier_timeout"
     if "VERIFIER_LOG_BEGIN" in detail:
         verifier = detail.split("VERIFIER_LOG_BEGIN", 1)[1].split(
             "VERIFIER_LOG_END", 1)[0]
@@ -188,16 +190,18 @@ def guest_failure(detail):
     return "libbpf_load_failed"
 
 
-def load_batch(rows, out, image, number):
+def load_batch(rows, out, image, number, case_timeout):
     folder = out / "guests" / str(number)
     folder.mkdir(parents=True, exist_ok=True)
     cases = [{"unit": row["id"], "function": "unit", "mode": "closure",
               "object": str(out / "objects" / (row["id"] + ".o"))}
              for row in rows]
     (folder / "cases.json").write_text(json.dumps(cases) + "\n")
+    env = {**os.environ, "F_USE_L1": "1"}
+    if case_timeout:
+        env["F_CASE_TIMEOUT"] = str(case_timeout)
     rc = command(["sh", ROOT / "experiments/f-per-function/run-kvm.sh",
-                  folder, image], folder / "kvm-driver.log",
-                 {**os.environ, "F_USE_L1": "1"}, timeout=1200)
+                  folder, image], folder / "kvm-driver.log", env, timeout=1200)
     raw = (folder / "guest.log").read_text(errors="replace") if (
         folder / "guest.log").exists() else ""
     parsed = guest_results(raw)
@@ -245,6 +249,8 @@ def main():
                         help="completed function rows per checkpoint")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--guest-batch", type=int, default=200)
+    parser.add_argument("--case-timeout", type=int, default=60,
+                        help="seconds per guest load; zero disables the watchdog")
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--preflight", action="store_true",
                         help="propagate unmapped P operation stops through direct calls")
@@ -260,6 +266,7 @@ def main():
     (out / "inputs.json").write_text(json.dumps({
         "revision": revision, "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
+        "case_timeout": args.case_timeout,
         "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
         "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
     }, indent=2) + "\n")
@@ -417,7 +424,7 @@ def main():
         for offset, start in enumerate(range(0, len(compiled), args.guest_batch)):
             number = next_batch + offset
             load_batch(compiled[start:start + args.guest_batch], out,
-                       args.image.resolve(), number)
+                       args.image.resolve(), number, args.case_timeout)
             save_coverage(rows, out)
             print(f"guest={number + 1} verified="
                   f"{sum(row['verified'] == 'pass' for row in compiled)}", flush=True)

@@ -29,8 +29,8 @@ names each separate module link unit. Pass the same `--pass-revision` to every
 `split.cpp` inventories every defined function and emits a separate LLVM
 bitcode unit for each direct-call closure. It builds each unit from referenced
 globals, without cloning the entire linked module. A direct callee defined in
-the same LTO link unit is included; external declarations and indirect calls
-are counted as donor edges. Module-level x86 assembly is excluded from a
+the same LTO link unit is included; external declarations are donor edges and
+indirect calls are counted separately. Module-level x86 assembly is excluded from a
 function slice; calls into assembly-defined symbols remain donor edges.
 Native lifetime sections on selected definitions are mapped to BPF `.text`,
 `.data` or `.rodata`. This only changes object placement: the instructions,
@@ -52,6 +52,9 @@ LLVM BPF codegen. Successful BPF objects are loaded in batches by F's loader
 inside a real four-vCPU KVM guest. Codegen, loader admission and verifier
 acceptance are separate columns. No function executes as a live component in
 this census. Arena compat isolation is not verification.
+The optional F guest runner watchdog is set to 60 seconds per load by default
+(`--case-timeout 0` disables it). A timed-out verifier attempt is recorded as
+`verifier_timeout`, never as a verifier rejection or acceptance.
 
 The `--start`/`--count` and `--chunk` arguments allow a large census to be
 resumed in measured ranges. A zero `--count` means all remaining functions.

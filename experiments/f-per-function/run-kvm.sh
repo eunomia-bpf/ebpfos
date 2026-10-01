@@ -10,6 +10,9 @@ gcc -O2 -static -o "$run/rootfs/f-exit" "$root/experiments/e1-carrier/exit.c"
 if [ "${F_USE_L1:-0}" = 1 ]; then
   : > "$run/rootfs/component_mode"
 fi
+if [ -n "${F_CASE_TIMEOUT:-}" ]; then
+  printf '%s\n' "$F_CASE_TIMEOUT" > "$run/rootfs/case_timeout"
+fi
 cp /usr/bin/busybox "$run/rootfs/bin/busybox"
 ln -sf busybox "$run/rootfs/bin/sh"
 ldd "$run/rootfs/f-load" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
@@ -45,7 +48,11 @@ if [ -f /component_mode ]; then
 fi
 for key in $(/bin/busybox cat /cases); do
   printf 'F_CASE_BEGIN %s\n' "$key"
-  /f-load "/objects/$key.o"
+  if [ -f /case_timeout ]; then
+    /bin/busybox timeout -s KILL "$(/bin/busybox cat /case_timeout)" /f-load "/objects/$key.o"
+  else
+    /f-load "/objects/$key.o"
+  fi
   printf 'F_CASE_RC %s %s\n' "$key" "$?"
   printf 'F_CASE_END %s\n' "$key"
 done
