@@ -83,6 +83,7 @@ def koperation_classes(entry, folder, plugin, table, classify):
                                     ("mfence", "sfence", "lfence")) else "others")
         semantic, status = classify({
             "kind": kind, "asm_or_intrinsic_b64": form,
+            "constraints_b64": constraints,
             "signature_b64": signature, "family": family,
             "lowering": table.get(key, "unmapped")})
         if semantic != "outside":
@@ -250,6 +251,8 @@ def main():
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
                         help="zero means all remaining functions")
+    parser.add_argument("--function-file", type=Path,
+                        help="one exact defined function name per line")
     parser.add_argument("--chunk", type=int, default=500,
                         help="completed function rows per checkpoint")
     parser.add_argument("--workers", type=int, default=3)
@@ -270,13 +273,20 @@ def main():
     revision = subprocess.check_output(
         ["git", "rev-parse", args.pass_revision or "HEAD"], cwd=ROOT,
         text=True).strip()
-    (out / "inputs.json").write_text(json.dumps({
+    inputs = {
         "revision": revision, "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
         "case_timeout": args.case_timeout,
         "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
         "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
-    }, indent=2) + "\n")
+    }
+    input_path = out / "inputs.json"
+    if args.resume and input_path.exists():
+        previous = json.loads(input_path.read_text())
+        if any(previous.get(name) != inputs[name] for name in
+               ("revision", "ir", "image", "link_unit")):
+            raise ValueError("resume inputs differ from the saved run")
+    input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
     if command(["sh", ROOT / "tools/componentizer/whole_kernel/build.sh", splitter],
                out / "split-build.log", timeout=180):
@@ -288,6 +298,19 @@ def main():
     all_rows = list(csv.DictReader((inventory / "functions.tsv").open(),
                                    delimiter="\t"))
     end = min(len(all_rows), args.start + args.count) if args.count else len(all_rows)
+    chosen = set(range(args.start, end))
+    if args.function_file:
+        requested = {line.strip() for line in args.function_file.read_text().splitlines()
+                     if line.strip()}
+        by_name = {}
+        for row in all_rows:
+            by_name.setdefault(row["function"], []).append(int(row["id"]))
+        missing = sorted(name for name in requested if len(by_name.get(name, ())) != 1)
+        if missing:
+            raise ValueError(f"function names missing or ambiguous in linked IR: {missing[:10]}")
+        chosen &= {by_name[name][0] for name in requested}
+        if len(chosen) != len(requested):
+            raise ValueError("function-file names fall outside --start/--count")
     plugins = {key: out / (key + ".so") for key in ("f", "p", "u", "abi")}
     for key, source in (("f", "experiments/f-per-function/unit_pass.cpp"),
                         ("p", "tools/componentizer/plan/x86_ir_pass.cpp"),
@@ -319,6 +342,7 @@ def main():
         rows = list(csv.DictReader((out / "coverage.tsv").open(),
                                    delimiter="\t"))
         if args.retry_incomplete:
+            rows = [row for row in rows if row["first_failure"] != "driver_exception"]
             for row in rows:
                 if row["first_failure"] in ("guest_run_failed", "guest_case_missing"):
                     row.update(guest_load="not_run", verified="not_run",
@@ -340,7 +364,7 @@ def main():
                 stream.write(f"{ident}\t{reason}\t"
                              f"{all_rows[reason]['function']}\t{operation}\n")
         for ident, (reason, operation) in sorted(blocked.items()):
-            if not args.start <= ident < end or str(ident) in completed:
+            if ident not in chosen or str(ident) in completed:
                 continue
             row = dict(all_rows[ident], link_unit=args.link_unit,
                        bpf_codegen="fail", guest_load="not_run",
@@ -355,7 +379,7 @@ def main():
         print(f"preflight direct_unmapped={direct} "
               f"closure_unmapped={len(blocked)}", flush=True)
 
-    selected = [index for index in range(args.start, end)
+    selected = [index for index in sorted(chosen)
                 if str(index) not in completed]
     selection = out / "selection.txt"
     selection.write_text("".join(f"{index}\n" for index in selected))
@@ -380,7 +404,7 @@ def main():
                     Path(unit).unlink(missing_ok=True)
                 if len(rows) % args.chunk == 0:
                     save_coverage(rows, out)
-                    print(f"functions={len(rows)}/{end - args.start} "
+                    print(f"functions={len(rows)}/{len(chosen)} "
                           f"bpf={sum(item['bpf_codegen'] == 'pass' for item in rows)}",
                           flush=True)
 

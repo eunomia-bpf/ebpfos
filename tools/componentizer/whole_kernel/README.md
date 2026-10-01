@@ -59,5 +59,8 @@ The optional F guest runner watchdog is set to 60 seconds per load by default
 
 The `--start`/`--count` and `--chunk` arguments allow a large census to be
 resumed in measured ranges. A zero `--count` means all remaining functions.
+`--function-file` selects exact defined function names, one per line, and can
+be combined with a range. Missing or ambiguous names stop the run instead of
+silently changing the measured set.
 Raw IR, per-function logs, guest logs and coverage are retained under the
 specified output path; commit only an aggregate table and short summary.

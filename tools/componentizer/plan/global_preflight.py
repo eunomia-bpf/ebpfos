@@ -102,12 +102,13 @@ def main():
                          "strict_only_closures", "family", "semantic_class", "status",
                          "signature", "asm_excerpt"))
         for key, counts in sorted(ranked.items(), key=lambda item: -item[1][1])[:40]:
-            kind, asm_b64, _, signature_b64, _, _ = key
+            kind, asm_b64, constraints_b64, signature_b64, _, _ = key
             asm = base64.b64decode(asm_b64).decode(errors="replace")
             signature = base64.b64decode(signature_b64).decode(errors="replace")
             category = family(kind, asm)
             semantic, status = classify({"kind": kind, "family": category,
                                          "asm_or_intrinsic_b64": asm_b64,
+                                         "constraints_b64": constraints_b64,
                                          "signature_b64": signature_b64,
                                          "lowering": "unmapped"})
             digest = hashlib.sha256("\t".join(key).encode()).hexdigest()[:16]

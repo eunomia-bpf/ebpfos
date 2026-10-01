@@ -46,3 +46,28 @@ functions affected and by closures with only one distinct unmapped form.
 Raw per-function, per-form, catalog and generated-table rows go under
 `results/m2-busybox-frontier-20261001/`. This is preflight analysis;
 compiler and verifier counts remain those in `joined.md`.
+
+The selected compiler rerun uses the saved LTO IR and matching guest image:
+
+```sh
+sh experiments/m2-busybox-set/run-current.sh \
+  results/m2-whole-kernel-20261001/vmlinux-ir.bc \
+  /tmp/ebpfos-m2-lto-20261001/build/arch/x86/boot/bzImage \
+  results/u-imports-final-20261001/pairs.tsv \
+  results/m2-busybox-frontier-20261001/generator/lowering-table.tsv \
+  /tmp/ebpfos-m2-busybox-current-20261001
+test -e results/m2-busybox-current-20261001 || \
+  ln -s /tmp/ebpfos-m2-busybox-current-20261001 results/m2-busybox-current-20261001
+python3 experiments/m2-busybox-set/analyze-current.py \
+  --executed results/m2-busybox-set-20261001/executed-functions.tsv \
+  --rerun results/m2-busybox-current-20261001 \
+  --table results/m2-busybox-frontier-20261001/generator/lowering-table.tsv \
+  --report experiments/m2-busybox-set/current.md
+```
+
+`run-current.sh` writes the exact-joined names into a function file and pins
+the current committed pass revision. On resume it reuses the saved revision
+and retries incomplete compiler cases. `analyze-current.py` checks all selected
+rows and four-vCPU guest completion before comparing subsystem counts and
+first failures. The rerun uses the saved IR/image, not the traced BusyBox
+image; `current.md` describes the comparison and its limits.
