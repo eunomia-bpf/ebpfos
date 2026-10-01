@@ -1,0 +1,9 @@
+unit	functions	legacy_direct	legacy_closure	strict_direct	strict_closure	strict_only	legacy_only
+drivers__block__brd	8	2	2	2	2	0	0
+drivers__block__null_blk__null_blk	101	8	19	10	20	1	0
+drivers__net__dummy	10	1	1	1	1	0	0
+drivers__net__veth	47	8	9	7	9	0	0
+drivers__thermal__intel__x86_pkg_temp_thermal	10	5	5	5	5	0	0
+fs__configfs__configfs	77	25	33	25	33	0	0
+fs__efivarfs__efivarfs	46	0	0	0	0	0	0
+vmlinux	50286	18562	38997	23278	39798	839	38

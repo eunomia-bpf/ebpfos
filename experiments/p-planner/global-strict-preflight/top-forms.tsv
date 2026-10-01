@@ -1,0 +1,41 @@
+form_sha256	direct_functions	affected_closures	strict_only_closures	family	semantic_class	status	signature	asm_excerpt
+1f8b2bf23e03ac3e	6153	9750	222	current	current_task	typed_pointer_proof_needed	i64 (ptr)	movq %gs:${1:a}, $0
+5fb7531b70dda0da	1883	3899	265	others	outside	other_assembly	void (ptr, i1)	"1: jmp ${2:l} # objtool NOPs this .pushsection __jump_table, ""aw"" .balign 8 912: .pushsection .disca"
+64fbca0130006276	2345	3164	0	percpu	percpu_access	typed_pointer_proof_needed	void (ptr, ptr)	incl %gs:$0
+5cc7e6f1887b45b1	1450	2972	0	others	outside	other_assembly	ptr (ptr, ptr, i32, i32, i64)	"lea (2f)(%rip), $0 1: .pushsection __bug_table,""aw"" 912: .pushsection .discard.annotate_data, ""M"", @"
+fa039d6a6158904e	1455	2886	0	others	outside	other_assembly	void (ptr, ptr, i32, i32, i64)	"1: ud2 .pushsection __bug_table,""aw"" 912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .l"
+2ca13bd906364fdc	112	1226	0	percpu	percpu_access	typed_pointer_proof_needed	i32 (ptr)	movl %gs:$1, $0
+9841715b45892ef1	7	1042	0	percpu	percpu_access	typed_pointer_proof_needed	i8 (ptr, ptr)	decl %gs:$0
+690e08d2a0b0f82c	20	930	0	others	outside	other_assembly	void ()	sti
+6ce5221d8201b3e8	570	832	0	others	outside	other_assembly	i64 (i64, i64)	"mov $1,$0 1: .pushsection runtime_ptr_USER_PTR_MAX,""a"" .long 1b - ${2:c} - . .popsection"
+e954382fd9dd0f27	501	822	0	percpu	percpu_access	typed_pointer_proof_needed	i32 (ptr)	movl %gs:$1, $0
+596abbd9f6b33d05	636	812	213	others	outside	other_assembly	i64 (i64)	tzcnt $1,$0
+68dda4f306d4baea	483	779	0	others	outside	other_assembly	void (ptr, ptr, i32, i32, i64)	"1: ud2 .pushsection __bug_table,""aw"" 912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .l"
+1bf6a17a613ae0fa	725	725	0	others	outside	other_assembly	void (i32)	"773: nop .pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 773b - ., 3; .popsection"
+cc28eda3ce0cfc36	409	711	0	others	outside	other_assembly	i64 ()	# __raw_save_flags pushf ; pop $0
+0b58944aae738a32	462	689	0	others	outside	other_assembly	void (i16, i32, ptr)	# ALT: oldinstr 771: # ALT: oldinstr 771: jmp 6f 772: # ALT: padding .skip -(((775f-774f)-(772b-771b
+9f9bd0a58dfa8801	430	470	0	percpu	percpu_access	typed_pointer_proof_needed	i64 (ptr)	movq %gs:$1, $0
+9910adeadfa5e442	145	408	0	others	outside	other_assembly	i32 (i64, i32)	bsrq $1,${0:q}
+7f73427712313e13	338	406	48	atomics	atomic_or8	descriptor_needed	void (ptr, i32, ptr)	".pushsection .smp_locks,""a"" .balign 4 .long 671f - . .popsection 671: lock orb ${1:b},$0"
+7a945048d9b11e5f	226	273	28	atomics	atomic_and8	descriptor_needed	void (ptr, i32, ptr)	".pushsection .smp_locks,""a"" .balign 4 .long 671f - . .popsection 671: lock andb ${1:b},$0"
+76ee071764bbb8eb	196	258	0	others	outside	not_inline_asm	i64 (metadata)	llvm.read_register.i64
+546b668ca60baa9f	159	224	0	others	outside	other_assembly	void ()	pause
+edb8bea978ca0f27	151	222	45	barriers	memory_barrier	memory_order_proof_needed	void ()	lock addl $$0,-4(%rsp)
+22d6f3d7ad6617e2	176	213	0	others	outside	other_assembly	i32 (ptr)	movl $1,$0
+b6049562db39eca1	132	176	0	percpu	percpu_access	typed_pointer_proof_needed	void (ptr, ptr)	incq %gs:$0
+012c460b833f4cc9	130	170	0	others	outside	other_assembly	void (ptr, i64)	btsq $1,$0
+2ba4ec2a6a406dbc	91	162	0	others	outside	other_assembly	void (ptr, i1)	"1:jmp ${2:l} .pushsection __jump_table, ""aw"" .balign 8 912: .pushsection .discard.annotate_data, ""M"""
+31144d5be5bcc0c8	53	161	0	others	outside	other_assembly	i8 (ptr)	movb $1,$0
+e0916701d0eea7c4	85	144	0	barriers	memory_barrier	memory_order_proof_needed	void (ptr)	
+322779b3f47e244a	120	140	0	cpu_features	outside	other_assembly	{ i64, i64 } (i32)	"1: rdmsr 2: .pushsection __ex_table, ""aM"", @progbits, 12 .balign 4 .long (1b) - . .long (2b) - . .lo"
+9949b175e2ca00d7	103	117	0	others	outside	other_assembly	void (i32, ptr)	movl $0,$1
+b03b8579f3d8114d	64	106	0	others	outside	other_assembly	i32 (i32, i32)	bsrl $1,$0
+da3926dec618c969	80	106	0	others	outside	other_assembly	void (i32)	"1442: nop .pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1442b - ., 3; .popsection"
+0b55d5e8f58abd16	86	105	0	others	outside	other_assembly	void (i8, i16)	outb ${0:b}, ${1:w}
+2892751f1f53ff8b	81	94	0	atomics	atomic_xchg64	descriptor_needed	ptr (ptr, ptr, ptr)	xchgq ${0:q}, $1
+863c3a36181032e7	72	90	0	cpu_features	outside	other_assembly	{ i32, i32, i32, i32 } (i32, i32)	cpuid
+71fcf8f4a4554636	76	89	0	percpu	percpu_access	typed_pointer_proof_needed	void (ptr, ptr)	incl %gs:$0
+40d329ce318faf08	86	88	0	others	outside	other_assembly	void (i32, i32, i32)	"1: wrmsr 2: .pushsection __ex_table, ""aM"", @progbits, 12 .balign 4 .long (1b) - . .long (2b) - . .lo"
+71320c2c7f0b645d	45	83	0	others	outside	other_assembly	void ()	cli
+53ed1145014a0779	38	71	0	others	outside	other_assembly	void (i32)	"450: nop .pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 450b - ., 3; .popsection"
+31e6d30b31b28a4a	45	66	0	others	outside	other_assembly	i8 (i16)	inb ${1:w}, ${0:b}
