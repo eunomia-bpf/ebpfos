@@ -1,0 +1,10 @@
+{
+  "source": "drivers/char/virtio_console.c",
+  "callback": "control_intr",
+  "queue_type": "virtqueue",
+  "queue_device_field": "vdev",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "owner_type": "ports_device",
+  "owner_work_field": "control_work"
+}

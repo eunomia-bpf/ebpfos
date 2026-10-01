@@ -28,6 +28,11 @@
 - The native-BTF owner binder matched all nine shared compiled callbacks;
   raw: `results/m3-vq-owner-scan-20261001/`. See
   `virtqueue-owner-scan-summary.md` for the remaining effect boundary.
+- **Virtio console control IRQ provider loaded:** unchanged `control_intr`
+  compiled with owner binding and zero IRQ imports; its unconditional work
+  intent loaded on the stock verifier in KVM. Raw:
+  `results/m3-vq-control-load-20261001b/guest.log`; see
+  `virtio-control-provider-summary.md`.
 - Restricted providers use the stock verifier. Arena isolation is not used;
   verifier semantics, limits and bytecode structure were not changed.
 - Next: generic non-sleepable work scheduling for `control_intr`, then a
