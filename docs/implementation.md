@@ -6,9 +6,18 @@ Architecture: [`design.md`](design.md).
 
 ## Priority
 
-Demo 1 first: BusyBox keeps its pipe fds while the pipe goes Linux → clean
-V1 → V2 → faulting V3 rolled back (E3 + R, no compat tier). Then the first
-compat component is `fs/eventfd.c` (Z), not pipe (25 vs 192 crossings).
+1. Demo 1: BusyBox keeps its pipe fds while the pipe goes Linux → clean V1 →
+   V2 → faulting V3 rolled back (E3 + R).
+2. BusyBox object closure (main target): `busybox sh -c 'echo EBPFOS | cat;
+   cat /hello'` runs while every pipe, tmpfs regular file and console/tty write
+   path it touches is served by an eBPF component behind the generic
+   `file_operations` route; measured `D_L = 0` for those classes; one live hot
+   swap and one faulting rollback during the run. Lower crossings (page
+   allocation, UART driver) stay Linux and are reported. Owners: E3 (pipe +
+   integration + `D_L` counting), E2 (tmpfs file), T (tty).
+3. First automatically componentized compat components taking over live:
+   `fs/eventfd.c` (Z, hot-swapped to C's clean eventfd), `brd` (M1), `dummy`
+   (M2).
 
 Modules are a second componentization track: their imports are exported
 kernel symbols (`nm -u`) and their exports are registered ops tables, so the
@@ -22,13 +31,14 @@ boundary is explicit. Shared kernel build: `.build/kernel-x86_64`
 | K (done) | assistant | `kernel/`, `configs/` | Kernel delta reduced to the L1 substrate; detour verifier changes reverted forward | Kernel builds; component-call/package/epoch KVM tests pass on the reduced kernel; detour list empty |
 | R | assistant | `runtime/`, `cmd/`, `contracts/`, kernel per-handle routing + quiesce (`kernel/kernel/ebpfos/`, incl. `fops_route_dispatch.c`) | L1 runtime API: handle registry, package admission, epoch publish, export/import, drain, rollback | KVM test: publish V1→V2 of a provider package, rollback on injected failure, no mixed-epoch call |
 | E1 | assistant | `experiments/e1-carrier/` | Linux `fs/pipe.c` object class compiled to arena BPF with `may_goto`, loaded on the stock verifier | Complete blocker list with raw verifier logs; per-function pass/fail table |
-| E2 | assistant | `experiments/e2-ownership/`, `tools/ownership/` | Cross-subsystem access graph for pipe and tmpfs regular files | Table of struct fields × accessing functions × subsystems; count of crossings that must become handles |
+| E2 | assistant | `components/clean/tmpfs-file/` (now); ownership analysis in `experiments/e2-ownership/`, `tools/ownership/` (paused) | Cross-subsystem access graph for pipe and tmpfs regular files | Table of struct fields × accessing functions × subsystems; count of crossings that must become handles |
 | E3 | assistant | `experiments/e3-replace/`, generic `file_operations` interposition (generated route table, f_op swap); uses R's per-handle dispatch | BusyBox keeps open fds while the object implementation goes Linux → eBPF V1 → V2, faulting V3 rolls back | KVM run: same PID/FD/OFD/inode, no lost/duplicated op, zero post-cutover entries into retired code |
 | C | contributor | `components/clean/eventfd/` | Verifier-strict clean eventfd component (E3 owns the clean pipe component) | Loads on the stock verifier; differential test vs Linux on the same operation traces |
 | Z | assistant | `tools/componentizer/`, `experiments/z-componentizer/` | Componentizer prototype: in-Kbuild LLVM passes turn unmodified `fs/pipe.c` into an arena compat component using E2's boundary and E1's idioms | Generated pipe component loads on the stock verifier in KVM with no hand-written per-function shim |
 | D | contributor | `tools/difftest/` | Reusable pipe differential tester (trace generator, Linux runner, component adapter, comparator) | Linux-vs-Linux zero divergence; a buggy adapter is caught |
 | M1 | assistant | `experiments/modules/block/` | Module track: unmodified `brd`, then `null_blk`, through the arch port to a compat component; live takeover of its ops | dd/fs workload on /dev/ram0 keeps consistent data across component takeover and rollback |
 | M2 | assistant | `experiments/modules/net/` | Module track: unmodified `dummy`, then `veth` | Traffic continues across takeover of `net_device_ops` and rollback |
+| T | assistant | `components/clean/tty/` | Clean console/tty write-path component for the closure | `busybox echo` output via the component, Linux tty entries 0 after cutover, lossless V1→V2 swap |
 
 Top-level `Makefile`, `README.md`, `AGENTS.md` and `docs/` belong to the
 coordinator.
