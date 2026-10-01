@@ -7,6 +7,8 @@ BUILD=${M2_BUILD:-"$ROOT/.build/kernel-x86_64"}
 VMLINUX=${M2_VMLINUX:-"$BUILD/vmlinux"}
 RUN=${M2_RUN:-"$ROOT/results/m2-takeover-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$RUN/objects" "$RUN/records" "$RUN/overlay/bin" "$RUN/overlay/opt/m2"
+if [ "${M2_GRO_ON:-0}" = 1 ]; then touch "$RUN/overlay/opt/m2/gro-on"; fi
+if [ "${M2_XDP_ON:-0}" = 1 ]; then touch "$RUN/overlay/opt/m2/xdp-on"; fi
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 test -r /dev/kvm
 nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
@@ -19,10 +21,20 @@ clang -target bpf -O2 -g -D__TARGET_ARCH_x86 $BPF_INCLUDE \
     -Wall -Wextra -Werror -c \
     "$ROOT/experiments/modules/net/veth-provider.bpf.c" \
     -o "$RUN/objects/veth-provider.bpf.o"
+if [ "${M2_XDP_ON:-0}" = 1 ]; then
+    clang -target bpf -O2 -g -Wall -Wextra -Werror -c \
+        "$ROOT/experiments/modules/net/xdp-pass.bpf.c" \
+        -o "$RUN/overlay/opt/m2/xdp-pass.bpf.o"
+fi
 python3 "$ROOT/experiments/modules/net/package.py" \
     --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" --veth \
     > "$RUN/package.log"
+GRO_DEFINE=
+if [ "${M2_GRO_ON:-0}" = 1 ] || [ "${M2_XDP_ON:-0}" = 1 ]; then
+    GRO_DEFINE=-DM2_VETH_NATIVE_HANDLE
+fi
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -DM2_VETH \
+    $GRO_DEFINE \
     -I"$ROOT/cmd" -I"$RUN/headers/include" \
     -I"$ROOT/kernel/tools/lib" $BPF_INCLUDE \
     "$ROOT/experiments/modules/net/oracle.c" \
@@ -56,8 +68,17 @@ printf 'VETH_INSMOD_RC=%s\n' "$?"
 /sbin/ip -n right link set lo up
 /sbin/ip -n left link set ve0 up
 /sbin/ip -n right link set ve1 up
-/sbin/ip netns exec right /bin/set-gro ve1
-printf 'VETH_GRO_OFF_RC=%s\n' "$?"
+if [ -f /opt/m2/gro-on ]; then
+    /sbin/ip netns exec right /bin/set-gro ve1 on
+    printf 'VETH_GRO_ON_RC=%s\n' "$?"
+else
+    /sbin/ip netns exec right /bin/set-gro ve1 off
+    printf 'VETH_GRO_OFF_RC=%s\n' "$?"
+fi
+if [ -f /opt/m2/xdp-on ]; then
+    /sbin/ip netns exec right /sbin/ip link set dev ve1 xdp obj /opt/m2/xdp-pass.bpf.o sec xdp
+    printf 'VETH_XDP_ON_RC=%s\n' "$?"
+fi
 /sbin/ip netns exec left busybox ping -I ve0 -c 1 -W 1 10.18.0.2 >/dev/null 2>&1
 /sbin/ip netns exec left /bin/m2-oracle
 status=$?
@@ -70,6 +91,13 @@ M2_RUN="$RUN" M2_BUILD="$BUILD" M2_EXTRA_TREE="$RUN/overlay" \
     M2_INIT_SCRIPT="$RUN/init" M2_ASSERT_NATIVE=0 \
     sh "$ROOT/experiments/modules/net/run-native-kvm.sh"
 grep -q '^M2_STOCK_VERIFIER_PASS' "$RUN/guest.log"
-grep -q '^VETH_GRO_OFF_RC=0' "$RUN/guest.log"
+if [ "${M2_GRO_ON:-0}" = 1 ]; then
+    grep -q '^VETH_GRO_ON_RC=0' "$RUN/guest.log"
+else
+    grep -q '^VETH_GRO_OFF_RC=0' "$RUN/guest.log"
+fi
+if [ "${M2_XDP_ON:-0}" = 1 ]; then
+    grep -q '^VETH_XDP_ON_RC=0' "$RUN/guest.log"
+fi
 grep -q '^M2_ORACLE_PASS' "$RUN/guest.log"
 grep -q '^M2_ORACLE_RC=0' "$RUN/guest.log"

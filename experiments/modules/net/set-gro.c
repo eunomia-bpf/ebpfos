@@ -11,12 +11,14 @@
 
 int main(int argc, char **argv)
 {
-	struct ethtool_value setting = { .cmd = ETHTOOL_SGRO, .data = 0 };
+	struct ethtool_value setting = { .cmd = ETHTOOL_SGRO };
 	struct ifreq request = { .ifr_data = (char *)&setting };
 	int sock, result;
 
-	if (argc != 2 || strlen(argv[1]) >= IFNAMSIZ)
+	if (argc != 3 || strlen(argv[1]) >= IFNAMSIZ ||
+	    (strcmp(argv[2], "on") && strcmp(argv[2], "off")))
 		return 2;
+	setting.data = !strcmp(argv[2], "on");
 	strcpy(request.ifr_name, argv[1]);
 	sock = socket(AF_INET, SOCK_DGRAM, 0);
 	if (sock < 0)

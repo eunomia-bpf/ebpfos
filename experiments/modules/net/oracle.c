@@ -23,6 +23,8 @@
 #ifdef M2_VETH
 static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_net_peer_forward",
+	"bpf_ebpfos_effect_net_peer_rx_mode",
+	"bpf_ebpfos_effect_net_native_xmit",
 };
 #elif defined(M2_SOURCE_PROVIDER)
 static const char *const effect_names[] = {
@@ -261,6 +263,15 @@ int main(void)
 	if (net.method_mask != (1ULL << 1) ||
 	    net.method_entries[1] < 5 || net.faults != 1)
 		return fail("veth route counters");
+	printf("M2_DELEGATED entries=%llu\n",
+	       (unsigned long long)net.delegated_entries);
+#ifdef M2_VETH_NATIVE_HANDLE
+	if (net.delegated_entries < 5)
+		return fail("veth NAPI handle calls");
+#else
+	if (net.delegated_entries)
+		return fail("veth plain peer forwarding");
+#endif
 #endif
 #if defined(M2_SOURCE_PROVIDER) && !defined(M2_VETH)
 	if (exercise_dummy_ops() ||

@@ -77,12 +77,13 @@ compile-time kernel base.
 Veth's whole-source BPF object remains diagnostic: packed imports and foreign
 skb/netdev, NAPI, XDP, page-pool, and peer state need typed effects and
 ownership lowering. A separate hand-written L3 control provider now exercises
-one generic peer-forward effect. The effect resolves the peer through the
-registered `ndo_get_peer_dev` callback under RCU, checks that the peer's
-GRO/NAPI and XDP paths are inactive, then transfers the skb with the core
-forwarding API and updates software TX stats. If those paths are active, the
-effect leaves the skb pending and the route faults back to the native method.
-The page pool remains entirely in kernel-owned NAPI/XDP state.
+three generic typed effects. Peer-forward resolves the peer through registered
+`ndo_get_peer_dev` under RCU, transfers the skb with the core forwarding API,
+and updates software TX stats when GRO/NAPI and XDP are inactive. A peer-mode
+effect reports whether private receive paths are active. In that case, a
+registered native-op handle invokes the original xmit method inside its
+kernel-owned context; the route counts this delegation separately. NAPI, XDP
+and page-pool objects remain private to the native driver.
 
 `run-veth-takeover-kvm.sh` disables GRO on the receiving peer and routes only
 `ndo_start_xmit` using the generated method mask; other veth ops remain native.
@@ -93,11 +94,17 @@ in each of the native, absent-provider fault rollback, component and native
 return phases; five xmit calls entered the component and one fault was counted.
 TX counters rose from 2 to 23, allowing one additional ARP frame during the
 fault transition. The run demonstrates bounded ordinary-path traffic across
-replacement. It is not a source-derived `veth_xmit` takeover or active
-NAPI/XDP/page-pool replacement. Arena compat provides isolation, not
-verification.
+replacement. Additional four-vCPU runs of the same four phases passed with
+GRO enabled (`veth-advanced-gro-kvm/guest.log`) and with an attached XDP_PASS
+program (`veth-advanced-xdp-kvm-2/guest.log`). Both recorded five delegated
+native-op handle calls during component mode; the plain run
+(`veth-advanced-plain-kvm/guest.log`) recorded zero. The stock verifier
+admitted the expanded 23-instruction provider in each run. These runs exercise a
+generic handle for private NAPI/XDP/page-pool state. They are not a
+source-derived `veth_xmit` takeover or a component implementation of those
+private paths. Arena compat provides isolation, not verification.
 
 | Driver | New effect kinds in this step | Arch headers added | Kernel route/service cost | Provider and oracle cost |
 |---|---:|---:|---:|---:|
 | dummy, six-method expansion | 4 | 0 | 151 route lines, 63 service lines, 1 UAPI line | 81 BPF instructions; source wrapper and lowering pass changes in `bee4065` |
-| veth, ordinary-path control | 1 peer-forward | 0 | 13 route lines, 37 service lines, 1 UAPI line | 29-line/895-byte provider, 29-line/755-byte GRO helper, 75-line KVM script |
+| veth, plain and advanced control | 3: peer-forward, peer-mode, native-op handle | 0 | 21 route lines, 90 service lines, 2 UAPI lines | 36-line/1,200-byte provider, 31-line/842-byte GRO helper, 10-line XDP fixture, 103-line KVM script |

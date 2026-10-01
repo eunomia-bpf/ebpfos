@@ -29,7 +29,9 @@ EFFECTS_SOURCE = ("bpf_ebpfos_effect_net_skb_len",
                   "bpf_ebpfos_effect_net_carrier_set",
                   "bpf_ebpfos_effect_net_validate_addr",
                   "bpf_ebpfos_effect_net_set_mac_addr")
-EFFECTS_VETH = ("bpf_ebpfos_effect_net_peer_forward",)
+EFFECTS_VETH = ("bpf_ebpfos_effect_net_peer_forward",
+                "bpf_ebpfos_effect_net_peer_rx_mode",
+                "bpf_ebpfos_effect_net_native_xmit")
 
 
 def btf_id(raw, symbol):
