@@ -28,6 +28,7 @@ struct ebpfos_contract_ops {
 	int (*quiesce)(uint64_t handle, uint64_t expected_epoch, void *context);
 	/* Reopen the kernel call gate after commit or rollback. */
 	void (*resume)(uint64_t handle, void *context);
+	/* old_package is NULL for the first Linux-to-component migration. */
 	int (*export_state)(const struct ebpfos_runtime_package *old_package,
 			    struct ebpfos_state_chunk *chunk, void *context);
 	int (*import_state)(const struct ebpfos_runtime_package *new_package,

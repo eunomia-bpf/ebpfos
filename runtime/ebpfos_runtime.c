@@ -206,20 +206,18 @@ int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 
 	if (ops.admit(package, ops.context))
 		goto finish;
-	if (old) {
-		if (ops.quiesce(handle, expected_epoch, ops.context))
-			goto finish;
-		quiesced = 1;
-		if (ops.export_state(old, &chunk, ops.context))
-			goto finish;
-		if (memcmp(chunk.schema_hash, schema_hash, 32)) {
-			errno = EPROTO;
-			goto finish;
-		}
-		imported = 1;
-		if (ops.import_state(package, &chunk, ops.context))
-			goto finish;
+	if (ops.quiesce(handle, expected_epoch, ops.context))
+		goto finish;
+	quiesced = 1;
+	if (ops.export_state(old, &chunk, ops.context))
+		goto finish;
+	if (memcmp(chunk.schema_hash, schema_hash, 32)) {
+		errno = EPROTO;
+		goto finish;
 	}
+	imported = 1;
+	if (ops.import_state(package, &chunk, ops.context))
+		goto finish;
 	if (ops.publish(handle, expected_epoch, expected_epoch + 1,
 			package, ops.context))
 		goto finish;

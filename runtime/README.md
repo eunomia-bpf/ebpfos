@@ -54,3 +54,7 @@ gate. The retained `component_graph.c` transaction already provides engage,
 wait-drained, refresh, commit and abort primitives; E3 should reuse that
 gate around its state snapshot and import. The userspace diagnostic gate in
 this library cannot quiesce file operations in the kernel.
+
+The initial Linux-to-component replacement also quiesces the object before
+publication. Its `export_state` hook receives a null old package and must
+export the donor Linux object's state through the kernel gate.

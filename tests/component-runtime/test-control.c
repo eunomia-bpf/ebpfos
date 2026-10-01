@@ -45,14 +45,14 @@ static void resume(uint64_t handle, void *unused)
 static int export_state(const struct ebpfos_runtime_package *old,
 	struct ebpfos_state_chunk *chunk, void *unused)
 {
-	struct provider *p = old->context;
+	uint64_t counter = old ? ((struct provider *)old->context)->counter : 0;
 	(void)unused;
 	assert(gate_closed);
-	chunk->data = malloc(sizeof(p->counter));
+	chunk->data = malloc(sizeof(counter));
 	if (!chunk->data)
 		return -1;
-	chunk->size = sizeof(p->counter);
-	memcpy(chunk->data, &p->counter, chunk->size);
+	chunk->size = sizeof(counter);
+	memcpy(chunk->data, &counter, chunk->size);
 	memcpy(chunk->schema_hash, schema, sizeof(schema));
 	return 0;
 }
