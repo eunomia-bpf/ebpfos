@@ -66,11 +66,21 @@ def provider_slices(target, provider_roots, provider_files):
             roots_id = hashlib.sha256("\0".join(sorted(names)).encode()).hexdigest()[:16]
             sliced = target / f"provider-{object_id}-{roots_id}.ll"
             if not sliced.exists():
+                extracted = target / f"provider-{object_id}-{roots_id}.bc"
                 command = ["llvm-extract", *[f"--func={name}" for name in sorted(names)],
-                           "--recursive", "-S", str(provider_files[obj]),
-                           "-o", str(sliced)]
-                if not run(command, target / f"provider-{object_id}-{roots_id}.log"):
+                           "--recursive", str(provider_files[obj]), "-o", str(extracted)]
+                log = target / f"provider-{object_id}-{roots_id}.log"
+                if not run(command, log):
                     return None
+                # llvm-extract promotes local helpers to hidden definitions.
+                # Restore local linkage so identical static helpers from two
+                # translation units can coexist after llvm-link.
+                command = ["opt", "-passes=internalize,verify",
+                           "-internalize-public-api-list=" + ",".join(sorted(names)),
+                           "-S", str(extracted), "-o", str(sliced)]
+                if not run(command, log):
+                    return None
+                extracted.unlink()
                 for old in target.glob(f"provider-{object_id}-*.ll"):
                     if old != sliced:
                         old.unlink()
