@@ -279,6 +279,14 @@ struct Lower : PassInfoMixin<Lower> {
                        memory->stripPointerCasts() ==
                            call->getArgOperand(1)->stripPointerCasts()) {
               op = rule == "kop_atomic64_inc" ? 4 : 5;
+            } else if ((rule == "kop_atomic64_and" ||
+                        rule == "kop_atomic64_or") && call->arg_size() == 3 &&
+                       call->getType()->isVoidTy() &&
+                       call->getArgOperand(1)->getType()->isIntegerTy(64) &&
+                       memory->stripPointerCasts() ==
+                           call->getArgOperand(2)->stripPointerCasts()) {
+              op = rule == "kop_atomic64_and" ? 6 : 7;
+              value = call->getArgOperand(1);
             }
             if (op) {
               Value *old = emitKoperation(builder, atomic64BtfId,
@@ -334,6 +342,14 @@ struct Lower : PassInfoMixin<Lower> {
                        memory->stripPointerCasts() ==
                            call->getArgOperand(1)->stripPointerCasts()) {
               op = rule == "kop_atomic32_inc" ? 4 : 5;
+            } else if ((rule == "kop_atomic32_and" ||
+                        rule == "kop_atomic32_or") && call->arg_size() == 3 &&
+                       call->getType()->isVoidTy() &&
+                       call->getArgOperand(1)->getType()->isIntegerTy(32) &&
+                       memory->stripPointerCasts() ==
+                           call->getArgOperand(2)->stripPointerCasts()) {
+              op = rule == "kop_atomic32_and" ? 6 : 7;
+              value = call->getArgOperand(1);
             }
             if (op) {
               Value *old = emitKoperation(builder, atomic32BtfId,

@@ -127,14 +127,17 @@ ELF `.text` lacks typed entry sections and many objects retain native externs.
 marked `ready` can become a KOperation call. The generated kernel headers
 contain the 64-bit `lock xadd` proof, 32/64-bit families for exchange,
 compare-exchange, add, increment, and decrement, 64-bit bit test/set/reset,
-non-atomic 64-bit bit reset,
-and a compile-order-only barrier.
+non-atomic 64-bit bit reset, 32/64-bit lock AND/OR, and a compile-order-only
+barrier.
 Their descriptors consume the generated semantic digests and native bytes.
 Other atomic and full hardware-barrier forms, along with per-CPU and current
 access, remain explicit stops until their proof and native
 bindings exist.
 The `lock subl/subq` forms reuse atomic add with a negated operand; the IR
 pass reconstructs a requested zero flag from the returned old value.
+Lock AND/OR proof sequences use eBPF word/doubleword atomic operations and
+return zero after the update. Their native emits use the matching x86 lock
+operation and clear the otherwise unused return register.
 
 The x86 IR pass emits the ready operation's BPF sidecar and call through LLVM
 inline assembly, so both instructions are present before BPF code generation.

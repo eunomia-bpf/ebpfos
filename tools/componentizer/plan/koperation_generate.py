@@ -24,6 +24,8 @@ ATOMIC64 = (
      "48 c7 c0 01 00 00 00 f0 48 0f c1 07"),
     ("dec", 5, "old=atomic_fetch_add_u64(ptr,-1)",
      "48 c7 c0 ff ff ff ff f0 48 0f c1 07"),
+    ("and", 6, "atomic_and_u64(ptr,value);return=0", "f0 48 21 37 31 c0"),
+    ("or", 7, "atomic_or_u64(ptr,value);return=0", "f0 48 09 37 31 c0"),
 )
 ATOMIC32 = (
     ("xchg", 1, "old=atomic_exchange_u32(ptr,value)", "89 f0 87 07"),
@@ -34,6 +36,8 @@ ATOMIC32 = (
      "b8 01 00 00 00 f0 0f c1 07"),
     ("dec", 5, "old=atomic_fetch_add_u32(ptr,-1)",
      "b8 ff ff ff ff f0 0f c1 07"),
+    ("and", 6, "atomic_and_u32(ptr,value);return=0", "f0 21 37 31 c0"),
+    ("or", 7, "atomic_or_u32(ptr,value);return=0", "f0 09 37 31 c0"),
 )
 BIT64 = (
     ("test", 1, "old=bit_load_u64(base,index)",
@@ -83,6 +87,8 @@ def operation(row):
                                            "i8 (ptr, i64, ptr)"),
             "atomic_sub64": signature in ("void (ptr, i64, ptr)",
                                            "i8 (ptr, i64, ptr)"),
+            "atomic_and64": signature == "void (ptr, i64, ptr)",
+            "atomic_or64": signature == "void (ptr, i64, ptr)",
             "atomic_inc64": signature == "void (ptr, ptr)",
             "atomic_dec64": signature == "void (ptr, ptr)",
         }
@@ -94,6 +100,8 @@ def operation(row):
             "atomic_add32": signature == "void (ptr, i32, ptr)",
             "atomic_sub32": signature in ("void (ptr, i32, ptr)",
                                            "i8 (ptr, i32, ptr)"),
+            "atomic_and32": signature == "void (ptr, i32, ptr)",
+            "atomic_or32": signature == "void (ptr, i32, ptr)",
             "atomic_inc32": signature == "void (ptr, ptr)",
             "atomic_dec32": signature in ("void (ptr, ptr)", "i8 (ptr, ptr)"),
         }
@@ -233,6 +241,8 @@ def main():
                     "atomic_cmpxchg64": "kop_atomic64_cmpxchg_flag",
                     "atomic_add64": "kop_atomic64_add",
                     "atomic_sub64": "kop_atomic64_sub",
+                    "atomic_and64": "kop_atomic64_and",
+                    "atomic_or64": "kop_atomic64_or",
                     "atomic_inc64": "kop_atomic64_inc",
                     "atomic_dec64": "kop_atomic64_dec",
                     "atomic_xchg32": "kop_atomic32_xchg",
@@ -242,6 +252,8 @@ def main():
                     "atomic_xadd32": "kop_atomic32_add",
                     "atomic_add32": "kop_atomic32_add",
                     "atomic_sub32": "kop_atomic32_sub",
+                    "atomic_and32": "kop_atomic32_and",
+                    "atomic_or32": "kop_atomic32_or",
                     "atomic_inc32": "kop_atomic32_inc",
                     "atomic_dec32": "kop_atomic32_dec",
                     "bit64_test": "kop_bit64_test",

@@ -2,7 +2,7 @@ semantic_class	status	baseline	distinct_forms	sites	provider_units
 atomic_add32	descriptor_needed	no	1	2	1
 atomic_add32	ready	yes	1	12	3
 atomic_add64	ready	yes	2	28	9
-atomic_and64	descriptor_needed	no	1	10	4
+atomic_and64	ready	no	1	10	4
 atomic_and8	descriptor_needed	yes	1	111	10
 atomic_cmpxchg32	ready	yes	2	64	17
 atomic_cmpxchg64	descriptor_needed	no	1	1	1
@@ -13,8 +13,8 @@ atomic_dec64	ready	yes	1	7	2
 atomic_fetch_add64	ready	yes	1	31	10
 atomic_inc32	ready	yes	1	78	21
 atomic_inc64	ready	yes	1	6	2
-atomic_or32	descriptor_needed	no	1	8	1
-atomic_or64	descriptor_needed	no	1	5	2
+atomic_or32	ready	no	1	8	1
+atomic_or64	ready	no	1	5	2
 atomic_or8	descriptor_needed	yes	1	120	19
 atomic_sub32	ready	yes	2	12	6
 atomic_sub64	ready	no	1	8	2
