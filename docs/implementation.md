@@ -54,3 +54,13 @@ coordinator.
   crossings per 4 KiB syscall in KVM: pipe write/read 2/1, tmpfs 11/6, splice
   24/33. Phase 3 scales the analysis to more object classes.
 - 2026-10-01: R pinned per-handle executor-root routing (`f32927d`).
+- 2026-10-01: E2 phase 3 (`7f18a72`, `c8d99c8`): 12 object classes (pipe,
+  eventfd, timerfd, signalfd, epoll, anon inode, ramfs, shmem, secretmem, unix
+  socket): 571 exact crossings → 36 transaction families, ops tables resolve,
+  but only 15.6% of crossings have a candidate lock/RCU scope — synchronization
+  and lifetime ownership, not structural boundaries, are the hard part of
+  automatic componentization.
+- 2026-10-01: kernel route source restored (`7dfec6199`) and per-handle
+  executor routing landed (`b19450ad7`, pinned by R).
+- 2026-10-01: Z: in-Kbuild inventory works; BPF codegen of x86 Kbuild IR is
+  blocked by x86 inline asm/flags — moving to an `ebpf` arch port.
