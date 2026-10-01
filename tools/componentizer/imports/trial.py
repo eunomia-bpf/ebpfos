@@ -94,7 +94,8 @@ def in_compiled_subtree(source, source_root, subtrees):
 def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
               extra_ir, subprogram_plugin, build=None, commands=None,
               definitions=None, depth=0, provider_roots=None,
-              provider_files=None, source_root=None, subtrees=()):
+              provider_files=None, source_root=None, subtrees=(),
+              include_root_directory=False):
     original = p_round / "components" / unit
     target = out / "components" / unit
     key = unit.name
@@ -106,6 +107,9 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
     lower_command = shlex.split((original / "lower-command.txt").read_text())
     source = lower_command[lower_command.index("-S") + 1]
     own_source = str(source).split("/sources/", 1)[-1].removesuffix("/source.ll") + ".c"
+    active_subtrees = subtrees
+    if include_root_directory:
+        active_subtrees = (*subtrees, pathlib.Path(own_source).parent.parts)
     if not pathlib.Path(source).exists():
         substitute = target / "source.ll"
         substitute.write_text(read_ir(pathlib.Path(source)))
@@ -118,7 +122,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             if (row["resolution"] != "same_build_c" or
                     compiled[row["object"]]["status"] != "compiled" or
                     row["source"].endswith("/" + own_source) or
-                    not in_compiled_subtree(row["source"], source_root, subtrees)):
+                    not in_compiled_subtree(row["source"], source_root, active_subtrees)):
                 continue
             obj = pathlib.Path(row["object"])
             provider_roots[obj].add(name)
@@ -208,7 +212,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                         continue
                     obj = next(iter(definitions[name]))
                     source_path = commands[obj][0]
-                    if not in_compiled_subtree(source_path, source_root, subtrees):
+                    if not in_compiled_subtree(source_path, source_root, active_subtrees):
                         stream.write(f"{name}\t{source_path}\t{obj}\tunbound\n")
         if build and names:
             fresh = collections.defaultdict(set)
@@ -217,7 +221,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                     continue
                 obj = next(iter(definitions[name]))
                 if (commands[obj][0].endswith("/" + own_source) or
-                        not in_compiled_subtree(commands[obj][0], source_root, subtrees) or
+                        not in_compiled_subtree(commands[obj][0], source_root, active_subtrees) or
                         name in provider_roots.get(obj, ())):
                     continue
                 fresh[obj].add(name)
@@ -249,7 +253,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                                  table, arena, extra_ir,
                                  subprogram_plugin, build, commands, definitions,
                                  depth + 1, provider_roots, provider_files,
-                                 source_root, subtrees)
+                                 source_root, subtrees, include_root_directory)
     state = writable_definitions(text)
     with (target / "state.tsv").open("w") as stream:
         stream.write("global\troot\n")
@@ -294,11 +298,13 @@ def main():
                         help="source tree used for --compiled-subtree boundaries")
     parser.add_argument("--compiled-subtree", action="append", default=[],
                         help="source path prefix to compile in; outside C calls become unbound donor edges")
+    parser.add_argument("--include-root-directory", action="store_true",
+                        help="compile C from each root source directory")
     parser.add_argument("--compact", action="store_true",
                         help="remove regenerated intermediate IR after recording outcomes")
     args = parser.parse_args()
-    if args.compiled_subtree and (not args.source_root or not args.build):
-        parser.error("--compiled-subtree requires --source-root and --build")
+    if (args.compiled_subtree or args.include_root_directory) and (not args.source_root or not args.build):
+        parser.error("source boundaries require --source-root and --build")
     source_root = args.source_root.resolve() if args.source_root else None
     subtrees = tuple(pathlib.Path(value).parts for value in args.compiled_subtree)
     subprogram_plugin = args.out.resolve() / "u-global-subprograms.so"
@@ -334,7 +340,8 @@ def main():
         return build_one(unit, args.p_round, imports, providers, compiled,
                          args.out, args.table, args.arena, args.extra_ir,
                          subprogram_plugin, build_path, commands, definitions,
-                         source_root=source_root, subtrees=subtrees)
+                         source_root=source_root, subtrees=subtrees,
+                         include_root_directory=args.include_root_directory)
     if args.compact:
         results = []
         for unit in units:
