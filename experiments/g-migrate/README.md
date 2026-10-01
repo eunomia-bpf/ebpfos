@@ -25,10 +25,16 @@ also exercises `brd_device`'s generated xarray representation on a synthetic
 device with two real pages. The brd schema comes from BTF generated from the
 module's DWARF; no live brd device takeover is claimed.
 
-The passing raw round trip is `results/g-migrate-20261001T095626Z/`.
+The graph writer takes an absolute BPF arena origin; owned pointers and
+xarray links are relocated to that origin. An origin of zero preserves the
+detached format. The passing relocated round trip is
+`results/g-migrate-20261001T115427Z/`: eventfd root offset 4104, pipe root
+offset 8200 and brd root offset 12296. Import resolves all three back to
+equal abstract state. The raw run uses an isolated kernel output directory
+to avoid concurrent build races (`G_BUILD=/workspaces/repository/.build/g-migrate-kernel`).
 `G_QUIESCE=1 sh experiments/g-migrate/run-kvm.sh` additionally exercises
 the per-handle route gate in a four-vCPU KVM guest. The passing run is
-`results/g-migrate-20261001T102425Z/`: an eventfd reader sleeps at zero;
+`results/g-migrate-20261001T115427Z/`: an eventfd reader sleeps at zero;
 a pipe writer sleeps behind 65,536 buffered bytes. The route converts each
 blocking iterator call to a nonblocking attempt, parks it on W's persistent
 kernel wait object outside the gate, and bridges native poll-queue wakes into

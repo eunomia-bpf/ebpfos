@@ -2,14 +2,15 @@
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 run=${G_RUN:-"$root/results/g-migrate-$(date -u +%Y%m%dT%H%M%SZ)"}
-image=${G_IMAGE:-"$root/.build/kernel-x86_64/arch/x86/boot/bzImage"}
+build=${G_BUILD:-"$root/.build/kernel-x86_64"}
+image=${G_IMAGE:-"$build/arch/x86/boot/bzImage"}
 eventfd_arch=${G_EVENTFD_ARCH_OBJ:-"$root/results/z-eventfd-arch-final-20261001/eventfd.o"}
 pipe_arch=${G_PIPE_ARCH_OBJ:-"$root/results/z-arch-20261001/pipe.o"}
 mkdir -p "$run/module" "$run/root/bin" "$run/root/dev" "$run/root/proc" "$run/root/sys"
 run=$(CDPATH='' cd -- "$run" && pwd)
 cp "$image" "$run/kernel.bzImage"
-cp "$root/.build/kernel-x86_64/vmlinux" "$run/vmlinux"
-cp "$root/.build/kernel-x86_64/drivers/block/brd.ko" "$run/brd.ko"
+cp "$build/vmlinux" "$run/vmlinux"
+cp "$build/drivers/block/brd.ko" "$run/brd.ko"
 cp "$eventfd_arch" "$run/eventfd-arch.o"
 cp "$pipe_arch" "$run/pipe-arch.o"
 pahole --btf_encode_detached="$run/eventfd-arena.btf" "$run/eventfd-arch.o"
@@ -35,7 +36,7 @@ cat >"$run/module/Makefile" <<'EOF'
 obj-m := g_oracle.o
 g_oracle-y := oracle.o brd-oracle.o graph.o
 EOF
-make -s -C "$root/.build/kernel-x86_64" M="$run/module" modules \
+make -s -C "$build" M="$run/module" modules \
   >"$run/module-build.log" 2>&1
 cc -O2 -static -Wall -Wextra -Werror \
   "$root/experiments/g-migrate/workload.c" -o "$run/root/bin/g-workload"

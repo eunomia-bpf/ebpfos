@@ -6,6 +6,7 @@
 struct gm_arena {
 	unsigned char *base;
 	unsigned int capacity, used;
+	unsigned int origin; /* absolute offset of base in the BPF arena */
 };
 
 struct gm_ops {

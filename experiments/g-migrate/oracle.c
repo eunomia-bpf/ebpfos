@@ -111,6 +111,7 @@ static int round_trip(unsigned int type_id, const void *native, bool fault)
 	arena.base = kzalloc(ARENA_BYTES, GFP_KERNEL);
 	if (!handles || !arena.base) { rc = -ENOMEM; goto out; }
 	arena.capacity = ARENA_BYTES;
+	arena.origin = type_id ? 8192 : 4096;
 	ops.opaque = handles;
 	if (type_id == 0) {
 		unsigned long flags;
@@ -138,8 +139,9 @@ static int round_trip(unsigned int type_id, const void *native, bool fault)
 	}
 	if (rc) goto out;
 	rc = equal(&gm_types[type_id], native, clone);
-	pr_info("G_MIGRATE type=%s arena_bytes=%u foreign_handles=%u equal=%d\n",
-		gm_types[type_id].name, arena.used, handles->count, !rc);
+	pr_info("G_MIGRATE type=%s arena_bytes=%u origin=%u root=%u foreign_handles=%u equal=%d\n",
+		gm_types[type_id].name, arena.used, arena.origin,
+		root_offset, handles->count, !rc);
 out:
 	gm_free_import(gm_types, GM_NTYPES, type_id, clone, &ops);
 	kfree(arena.base);

@@ -49,6 +49,17 @@ static int reserve(struct gm_arena *a, unsigned int size, unsigned int *offset)
 	return 0;
 }
 
+static int relative(const struct gm_arena *arena, unsigned long long absolute,
+		    unsigned int size, unsigned int *offset)
+{
+	if (arena->used > arena->capacity || absolute < arena->origin ||
+	    absolute - arena->origin > arena->used ||
+	    size > arena->used - (absolute - arena->origin))
+		return -EINVAL;
+	*offset = absolute - arena->origin;
+	return 0;
+}
+
 static int remember(struct gm_walk *w, const void *native, void *clone,
 		    unsigned int arena_offset, unsigned int type_id,
 		    unsigned int count)
@@ -157,9 +168,9 @@ static int walk(struct gm_walk *w, const struct gm_type *type,
 				count = (unsigned int)read_slot(s + 8, 8);
 				if (read_slot(s, 8) != offset ||
 				    read_slot(s + 8, 8) != count || count > 4096 ||
-				    (count && (!offset || offset > w->arena->used ||
-				      count > (w->arena->used - offset) /
-				      sizeof(*entries)))) return -EINVAL;
+				    (count && relative(w->arena, offset,
+					 count * sizeof(*entries), &offset)))
+					return -EINVAL;
 				xa_init(xa);
 				entries = (const void *)(w->arena->base + offset);
 				for (k = 0; k < count; k++) {
@@ -183,7 +194,7 @@ static int walk(struct gm_walk *w, const struct gm_type *type,
 				expected = count;
 				rc = reserve(w->arena, count * sizeof(*entries), &offset);
 				if (rc) return rc;
-				write_slot(d, 8, offset);
+				write_slot(d, 8, w->arena->origin + offset);
 				write_slot(d + 8, 8, count);
 				entries = (void *)(w->arena->base + offset);
 				count = 0;
@@ -230,9 +241,7 @@ static int walk(struct gm_walk *w, const struct gm_type *type,
 			if (j < w->nseen) break;
 			bytes = child->arena_size * count;
 			if (importing) {
-				offset = (unsigned int)v;
-				if (v != offset || !offset || offset > w->arena->used ||
-				    bytes > w->arena->used - offset)
+				if (relative(w->arena, v, bytes, &offset))
 					return -EINVAL;
 				array_src = w->arena->base + offset;
 				array_dst = w->ops->alloc(child->size * count,
@@ -245,10 +254,11 @@ static int walk(struct gm_walk *w, const struct gm_type *type,
 				rc = reserve(w->arena, bytes, &offset);
 				if (rc) return rc;
 				array_dst = w->arena->base + offset;
-				write_slot(d, dst_size, offset);
+				write_slot(d, dst_size, w->arena->origin + offset);
 			}
 			rc = remember(w, importing ? NULL : array_src,
-				      importing ? array_dst : NULL, offset,
+				      importing ? array_dst : NULL,
+				      importing ? v : w->arena->origin + offset,
 				      f->child, count);
 			if (rc) return rc;
 			for (j = 0; j < count; j++) {
@@ -270,16 +280,19 @@ int gm_export(const struct gm_type *types, unsigned int ntypes,
 		      unsigned int *root_offset)
 {
 	struct gm_walk w = {types, ntypes, arena, ops};
+	unsigned int local;
 	int rc;
 	if (!types || root_type >= ntypes || !root || !arena || !arena->base ||
-	    !ops || !ops->to_handle || !root_offset) return -EINVAL;
+	    !ops || !ops->to_handle || !root_offset ||
+	    arena->origin > ~0u - arena->capacity) return -EINVAL;
 	if (!arena->used) arena->used = 8; /* zero is a null owned pointer */
-	rc = reserve(arena, types[root_type].arena_size, root_offset);
+	rc = reserve(arena, types[root_type].arena_size, &local);
 	if (rc) return rc;
+	*root_offset = arena->origin + local;
 	rc = remember(&w, root, NULL, *root_offset, root_type, 1);
 	if (rc) return rc;
 	return walk(&w, &types[root_type], root,
-		    arena->base + *root_offset, 0, 0);
+		    arena->base + local, 0, 0);
 }
 
 int gm_import(const struct gm_type *types, unsigned int ntypes,
@@ -288,17 +301,19 @@ int gm_import(const struct gm_type *types, unsigned int ntypes,
 		      void **root)
 {
 	struct gm_walk w = {types, ntypes, (struct gm_arena *)arena, ops};
+	unsigned int local;
 	int rc;
 	if (!types || root_type >= ntypes || !arena || !arena->base ||
 	    !root_offset || !ops || !ops->alloc || !ops->release ||
-	    !ops->from_handle || !root || root_offset > arena->used ||
-	    types[root_type].arena_size > arena->used - root_offset) return -EINVAL;
+	    !ops->from_handle || !root ||
+	    relative(arena, root_offset, types[root_type].arena_size, &local))
+		return -EINVAL;
 	*root = ops->alloc(types[root_type].size, ops->opaque);
 	if (!*root) return -ENOMEM;
 	memset(*root, 0, types[root_type].size);
 	rc = remember(&w, NULL, *root, root_offset, root_type, 1);
 	if (rc) { ops->release(*root, ops->opaque); *root = NULL; return rc; }
-	rc = walk(&w, &types[root_type], arena->base + root_offset,
+	rc = walk(&w, &types[root_type], arena->base + local,
 		  *root, 1, 0);
 	if (!rc) return 0;
 	gm_free_import(types, ntypes, root_type, *root, ops);

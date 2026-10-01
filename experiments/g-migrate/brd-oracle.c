@@ -48,7 +48,7 @@ int g_test_brd(void)
 	struct gm_ops ops = {.to_handle = brd_to_handle,
 		.from_handle = brd_from_handle, .alloc = brd_alloc,
 		.release = brd_release, .opaque = &h};
-	struct gm_arena arena = {.capacity = 65536};
+	struct gm_arena arena = {.capacity = 65536, .origin = 12288};
 	unsigned char *native = NULL, *clone = NULL;
 	struct xarray *xa, *copy;
 	struct page *p1 = NULL, *p2 = NULL;
@@ -77,8 +77,8 @@ int g_test_brd(void)
 	    *(u64 *)(clone + nr_off) != 2 ||
 	    xa_load(copy, 2) != p1 || xa_load(copy, 9) != p2 ||
 	    xa_load(copy, 3)) rc = -EINVAL;
-	pr_info("G_MIGRATE type=brd_device synthetic=1 pages=2 arena_bytes=%u equal=%d\n",
-		arena.used, !rc);
+	pr_info("G_MIGRATE type=brd_device synthetic=1 pages=2 arena_bytes=%u origin=%u root=%u equal=%d\n",
+		arena.used, arena.origin, root, !rc);
 out:
 	gm_free_import(gm_types, GM_NTYPES, 0, clone, &ops);
 	if (native) {
