@@ -49,3 +49,33 @@ become a handle import, no loop has been outlined, and no generated BPF object
 or KVM verifier admission exists. The full read/write/poll/release oracle is
 unmet. E1's reduced handwritten harness remains separate. Arena compat
 components provide isolation, not verification.
+
+## Out-of-tree BPF arch port (next step)
+
+`tools/componentizer/arch/ebpf/compile.py` now compiles the same unmodified
+`fs/pipe.c` to **BPF-target LLVM IR**, including the ownership pass. It builds
+an overlay from upstream `asm-generic` headers plus the local arch headers,
+and generates an `autoconf.h` with six selected settings: 64-bit, SMP,
+thread-info-in-task, tiny RCU/SRCU, and HZ=250. This compilation uses the
+pinned kernel archive and three generated headers (`bounds.h`, `rq-offsets.h`,
+`timeconst.h`) from E2's x86 build. Those three are an explicit portability
+dependency; their values have not been regenerated for the BPF arch.
+
+The dependency file names every arch header reached by this translation
+unit. The committed [`arch-headers.txt`](arch-headers.txt) records 50 generic
+headers and 16 local overrides (297 lines of local headers). The IR passes
+`opt -passes=verify`; it contains the same 210 owned and 89 candidate
+foreign GEPs as the x86 inventory. `results/z-arch-20261001/` holds the
+commands, IR, dependency list, inventory and compiler logs. Ubuntu Clang
+18.1.3 with BPF CPU v3 rejects three `memcpy` sites in `pipe_resize_ring`
+at backend codegen. No BPF object is emitted.
+
+The arch port is a **front-end scaffold**, not a valid component ABI yet.
+Its task/pt_regs types are opaque placeholders, and direct core-object
+pointers and several declared `ebpfos_arch_*` imports have no L1 handle
+lowering or implementation. Spinlock lock/unlock declarations use E1's
+`bpf_ebpfos_effect_lock/unlock`, but assigning each lock a stable handle is
+still missing. The selected config also changes foreign `file`/`inode`
+layouts, so all such accesses must become typed imports before admission.
+The IR still carries five kernel export module-asm records. These facts are
+manual inputs and blockers, not evidence of correct pipe execution.

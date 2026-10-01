@@ -4,4 +4,7 @@
 - Raw evidence: `results/z-componentizer-20261001/` (`kbuild-pipe.log`, `pipe-inventory.tsv`, `pipe.ll`, BPF target and `llc` failure logs).
 - Blocker: x86 Kbuild flags and headers reject direct BPF compilation; forcing the x86 word-size macro exposes unsupported x86 asm constraints. x86 IR has architecture assembly and `llc -march=bpf` crashes at `pipe_lock`.
 - Oracle: no arena rewrite, handle imports, BPF object, or KVM admission yet. E1's stubbed loads are not this outcome; arena-SFI is isolation, not verification.
-- Next: make an architecture-neutral Kbuild IR path, then trace allocation and stable-handle origins before rewriting pointers or generating typed imports.
+- Next: regenerate BPF arch-specific headers, package only the pipe entry closure, then trace allocation and stable-handle origins before pointer/import rewriting.
+- BPF arch progress: `tools/componentizer/arch/ebpf/compile.py` builds unmodified pipe to BPF-target IR with the plugin; `opt -passes=verify` passes. Raw: `results/z-arch-20261001/`.
+- Arch size: 50 reused generic headers, 16 local overrides (297 lines), six config choices; three generated headers are still borrowed from E2's x86 build. Full list: `arch-headers.txt`.
+- BPF CPU v3 object build fails on three `memcpy` sites in `pipe_resize_ring`; no generated object or KVM admission. Core pointer, lock-handle, and import lowering remain missing.
