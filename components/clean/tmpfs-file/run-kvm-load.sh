@@ -75,8 +75,9 @@ nice -n 10 timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 \
 status=$?
 set -e
 printf '%s\n' "$status" >"$run/qemu.exit"
-grep -E 'TMPFS_VERIFIER_LOAD_|invalid access|processed [0-9]+ insns' \
+grep -E 'TMPFS_VERIFIER_LOAD_|TMPFS_ROUTE_LINUX_|invalid access|processed [0-9]+ insns' \
 	"$run/console.log" | tail -n 12 || true
 printf 'result_dir=%s qemu_status=%s\n' "$run" "$status"
 test "$status" -eq 1
 grep -q 'TMPFS_VERIFIER_LOAD_PASS' "$run/console.log"
+grep -q 'TMPFS_ROUTE_LINUX_PASS entries=2' "$run/console.log"

@@ -7,6 +7,7 @@
 #include <fcntl.h>
 #include <linux/bpf.h>
 #include <linux/ebpfos.h>
+#include <linux/ebpfos_fops_route.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,6 +23,7 @@ static const char *const effects[] = {
 };
 
 static struct ebpfos_tmpfs_state snapshot;
+static struct ebpfos_tmpfs_state imported;
 static char log_buffer[256 * 1024];
 
 int main(int argc, char **argv)
@@ -34,7 +36,12 @@ int main(int argc, char **argv)
 	struct ebpfos_program_load_opts options = {};
 	struct ebpfos_kfunc_relocation relocations[4] = {};
 	const char contents[] = "EBPFOS\n";
-	int control, policy, file, map, program;
+	struct ebpfos_fops_route_request route = {
+		.handle = 0x544d504653303031ULL,
+		.role = 0x544d504653524f4cULL,
+	};
+	char readback[sizeof(contents)] = {};
+	int control, policy, file, map, program, route_control;
 	uint32_t key = 0;
 	ssize_t got;
 
@@ -90,8 +97,33 @@ int main(int argc, char **argv)
 		       errno, diagnostic.log_size, log_buffer);
 		return 1;
 	}
+	if (ebpfos_tmpfs_export_map(map, &imported) ||
+	    imported.size != snapshot.size ||
+	    memcmp(imported.bytes, snapshot.bytes, imported.size)) {
+		perror("export imported component map");
+		return 1;
+	}
 	printf("TMPFS_VERIFIER_LOAD_PASS program_fd=%d state_bytes=%zu "
-	       "file_size=%u offset=3\n", program, sizeof(snapshot), snapshot.size);
+	       "file_size=%u offset=3 map_roundtrip=1\n", program,
+	       sizeof(snapshot), snapshot.size);
+	route_control = open("/dev/ebpfos-route", O_RDWR | O_CLOEXEC);
+	route.fd = file;
+	if (route_control < 0 ||
+	    ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_ATTACH, &route) ||
+	    pread(file, readback, sizeof(contents) - 1, 0) !=
+						 sizeof(contents) - 1 ||
+	    memcmp(readback, contents, sizeof(contents) - 1) ||
+	    fcntl(file, F_SETFL, O_APPEND) ||
+	    write(file, "!", 1) != 1 ||
+	    ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_STATS, &route) ||
+	    route.linux_entries != 2 ||
+	    ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_DETACH, &route)) {
+		perror("routed Linux tmpfs diagnostic");
+		return 1;
+	}
+	printf("TMPFS_ROUTE_LINUX_PASS entries=%llu\n",
+	       (unsigned long long)route.linux_entries);
+	close(route_control);
 	close(program);
 	close(map);
 	close(file);

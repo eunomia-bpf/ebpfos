@@ -74,7 +74,16 @@ no verifier rule or budget was changed. The shared kernel checkout was dirty
 while other lanes built it, so the recorded image hash and guest version are
 the reliable identity for this diagnostic run.
 
-Routed BusyBox read, append, retired-entry counter, and live replacement
-remain unexecuted. The component uses the stock verifier; its map-backed
-state is verifier checked, unlike arena compat components whose safety is
-isolation rather than verification.
+A later real KVM run, `results/tmpfs-clean-kvm-20261001T092049Z/`, also
+attached the generic route to the tmpfs file in **Linux mode**. A routed
+seven-byte `pread` and one-byte append succeeded, and its counter read
+`linux_entries=2`, exactly the two native iterations expected. The map
+export matched its imported bytes. The console records both
+`TMPFS_VERIFIER_LOAD_PASS` and `TMPFS_ROUTE_LINUX_PASS`; image and BPF hashes
+are in `provenance.txt`. A diagnostic attempt at
+`results/tmpfs-clean-kvm-20261001T091934Z/` stopped before boot when a
+concurrent kernel build replaced `vmlinux` during BTF extraction; the next
+run used a complete image. Component-mode BusyBox read, append, zero retired
+entries, and live replacement remain unexecuted. The component uses the stock
+verifier; its map-backed state is verifier checked, unlike arena compat
+components whose safety is isolation rather than verification.
