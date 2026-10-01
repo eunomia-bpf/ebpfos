@@ -12,6 +12,7 @@ def main():
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--object", action="store_true")
     parser.add_argument("--abi-plugin", type=pathlib.Path)
+    parser.add_argument("--opt", choices=("0", "1", "2"), default="2")
     args = parser.parse_args()
 
     root = pathlib.Path(__file__).resolve().parents[3]
@@ -37,6 +38,7 @@ def main():
 
     kind = "object" if args.object else "ir"
     command = shlex.split((arch / (kind + "-command.txt")).read_text())
+    command[command.index("-O2")] = "-O" + args.opt
     command[command.index("-D__KERNEL__") + 1:command.index("-D__KERNEL__") + 1] = [
         "-DMODULE", f'-DKBUILD_MODNAME="{args.driver}"']
     if args.driver == "veth":
