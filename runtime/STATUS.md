@@ -1,22 +1,27 @@
 # Lane R status
 
 - Stable handles route to independent immutable role bundles; native object
-  boundaries use `ebpfos_fops_route_call`, with per-call epoch leases.
+  boundaries use `ebpfos_fops_route_call` with per-call epoch leases.
 - Root-only `EBPFOS_IOC_ROOT_PUBLISH` atomically publishes 1..N admitted roles
   per handle. Quiesce drains old calls before migration; abort resumes the old
-  epoch. The userspace runtime drives export/import and compare-and-publish.
-- A seal leases every state map actually used by its provider. The FD-array
-  ABI permits several maps, and the old `map_fd` form remains for one map.
-- Legacy policy activation/status ioctls, handlers, state and UAPI are gone.
-  Experiment callers now seal and publish directly.
-- Kernel commits `d9e388f0a`, `f0e56412e`, `df1612176` were pushed and
-  pinned. Generated import filter fix `77f43346b` is also pinned.
-- Real 4-vCPU KVM `make kvm-test`: 5/5 PASS with pinned kernel at
+  epoch. Userspace drives export/import and compare-and-publish.
+- Admission leases every state map actually used by a provider. Legacy policy
+  activation/status ioctls and UAPI are gone.
+- Real 4-vCPU KVM `make kvm-test`: 5/5 PASS at
   `results/kvm-test-20261001T135321Z/`; raw build log at
   `results/r-final-20261001/make-kvm-test-pinned.log`.
-- The new two-map case rejected missing and duplicate map lists, published a
-  provider using both maps, rejected external writes to both, and verified
-  provider output and both map values after a call.
-- Previous run at `results/kvm-test-20261001T132140Z/` exposed a generated
-  import filter that denied unrelated kfuncs; fixed in `77f43346b`.
-- Next: E3 may use the multi-map seal and per-handle route API for live objects.
+- BTF-generated `.struct_ops.link` candidates for `file_operations` and
+  `net_device_ops` compile, but both fail guest admission: no registered
+  struct_ops value type, direct load `ENOTSUPP`. Raw 4-vCPU KVM probe:
+  `results/r-structops-20261001/probe-kvm-2/`.
+- `net_device_ops` has 86 BTF members; stock struct_ops supports at most 64.
+  Both target types lack subsystem registration/update callbacks.
+- KVM median ns/call, direct / L1-native / L1-component: mem `/dev/null`
+  write 127 / 190 / 6073; dummy AF_PACKET transmit 506 / 546 / 6767.
+  Raw logs: `results/r-structops-20261001/{char-bench,net-bench-3}/guest.log`.
+  Dummy timed component phase counted 15,100 component entries, zero Linux.
+- Recommendation: keep L1 for mem and dummy. No struct_ops target timing is
+  available because neither candidate loads. The component times include
+  provider and effect-service work; see `structops-eval/README.md`.
+- Next: revisit struct_ops only if upstream registers these types with
+  live-object lifetime and update support.

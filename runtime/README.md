@@ -48,3 +48,7 @@ Publication atomically swaps just that handle's bundle; abort resumes its old
 bundle. Other handles continue independently. Initial Linux-to-component
 replacement also quiesces the handle, and `export_state` receives a null old
 package to identify the native donor.
+
+A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
+including real KVM feasibility probes and per-call timing, is in
+`structops-eval/README.md`.
