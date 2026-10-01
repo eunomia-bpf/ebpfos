@@ -1,20 +1,29 @@
 # M3 restricted callbacks (2026-10-01)
 
-- Unchanged `drivers/block/null_blk/main.c` compiled to LLVM bitcode; extracted
-  `null_cmd_timer_expired` and `null_complete_rq` under
-  `results/m3-restricted-20261001/restricted.bc`.
-- The context import filter rejects all three unresolved callback imports
-  (`blk_mq_end_request`, `blk_mq_rq_from_pdu`, `blk_mq_rq_to_pdu`) with an
-  empty admitted capability table. A mixed table confirms sleepable and
-  wrong-context imports are rejected. Raw reports:
-  `results/m3-restricted-20261001/import-filter/`.
-- Recursive extraction at `-O2` preserves both unchanged callback bodies and
-  inlines the pure request/PDU pointer conversions. The generated block
-  completion adapter stages `blk_mq_end_request` in a private request image;
-  the final bitcode has no unresolved imports. Both 5-instruction
-  `BPF_PROG_TYPE_RAW_TRACEPOINT` programs load on the stock verifier in a
-  4-vCPU KVM guest: `results/m3-restricted-20261001/kvm-load/guest-generated.log`.
-  This is a verifier load only; no callback was routed live yet.
-- Next: generated registration routes for `hrtimer_setup` and
-  `blk_mq_ops.complete`, atomic-safe dispatch, fault fallback and native
-  return in KVM.
+- **Live KVM pass:** `results/m3-restricted-live-20261001g/` has raw 4-vCPU
+  guest logs for null_blk `irqmode=1` (softirq) and `irqmode=2` (hrtimer).
+  Each mode kept `/dev/nullb0` open while direct 4 KiB read/write and `dd`
+  passed native, fault fallback, component, and return-to-native phases.
+- Fault injection used an active route with no provider: one fault disabled
+  the route, and five requests completed natively in each mode. After stock
+  verifier load, component mode completed five requests with zero new native
+  entries and zero faults. Five were observed in serving-softirq context for
+  mode 1; five in hardirq context for mode 2. Native count rose from 5 to 10
+  after switching back. Both guest oracles exited 0.
+- The two 5-instruction `BPF_PROG_TYPE_RAW_TRACEPOINT` entries come from
+  unchanged `drivers/block/null_blk/main.c` callbacks. Recursive extraction
+  includes their pure request/PDU helpers. A generated block-completion
+  adapter stages terminal completion until BPF returns; the compile-time
+  context filter admits zero unresolved imports. Arena isolation is not used.
+- Native BTF generates request size 248, timer offset 16, status offset 0,
+  and the `blk_mq_ops.complete` route header. An in-Kbuild LLVM pass replaces
+  the selected `hrtimer_setup` callback operand with a generated trampoline.
+  The generic L1 block route executes in original context and commits once
+  or calls the native callback on fault. No verifier semantics or limits changed.
+- Incremental cost: one generic block-completion effect kind (no kfunc),
+  0 arch headers, 0 driver-source edits; 275 L1 route lines, 25 UAPI lines,
+  11 L1 declaration lines, 6 generated route-header lines, 88 LLVM route-pass
+  lines, 57 native-BTF generator lines. The KVM image carries a dirty suffix
+  because other lanes edited the shared kernel during the run.
+- Next: extend the generated restricted-context contract to other callback
+  signatures and effect kinds.
