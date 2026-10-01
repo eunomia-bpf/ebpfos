@@ -1,0 +1,56 @@
+\section{Evaluation}
+We separate compiler output, verifier admission, and actual guest execution.
+Table~\ref{tab:measured} summarizes the current oracles. Every guest result
+below used real four-vCPU KVM; host compilation is labeled separately.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{p{0.20\textwidth}p{0.46\textwidth}p{0.24\textwidth}}
+\toprule
+Question & Measured observation & Scope and evidence \\
+\midrule
+Can Linux control flow load? & Reduced pipe poll/release/read/write entries
+pass the stock upstream 7.1.8 verifier; read/write process 584/4,159
+instructions. & KVM load only; E1 README and raw guest log. \\
+Can boundaries be found? & Twelve object-class slices yield 571 exact
+crossing rows in 36 families; 89 rows have candidate lock/RCU scope.
+& LLVM 18.1.3, kernel gitlink \texttt{b19450ad7}; E2 README and raw tables. \\
+What is the dynamic boundary cost? & Selected exact sites execute 2/1
+times for a 4\,KiB pipe write/read and 12/6 for tmpfs write/read.
+& Native Linux KVM; E2 README and raw guest trace. \\
+Does L1 execute? & Component-call and two-role package routing run in KVM.
+& Kernel build \texttt{94afd875d}; kernel-delta report and KVM logs. \\
+\bottomrule
+\end{tabular}
+\caption{Measured prototype results. Arena compat memory provides isolation,
+not verification. A load result is not an application result.}
+\label{tab:measured}
+\end{table*}
+
+The underlying raw directories are \url{results/e1-phase2-final2-20261001/},
+\url{results/e2-scale-20261001/},
+\url{results/e2-kvm-20261001T083144Z/}, and
+\url{results/K-2026-10-01/}. They are untracked run artifacts, with
+methods and identities recorded in the corresponding E1, E2, and kernel-delta
+reports.
+
+For a workload distribution $W$, the host-dependency metric is
+\begin{equation}
+D_L(K,W)=\mathbb{E}_{\tau\sim W}[\text{retired-provider calls per operation}].
+\end{equation}
+The instrumented native crossings above identify prospective handle costs;
+none is a measured $D_L$ because no provider had been retired. The target
+experiment holds a stock BusyBox process and its descriptors open while an
+object moves Linux $\rightarrow$ compat $\rightarrow$ clean, then injects a
+faulting migration. The oracle checks unchanged PID, FD, open-file
+description and inode, operation ordering, rollback, and zero post-cutover
+entries to the retired provider. \todo{Run E3 in KVM and report raw continuity,
+rollback, and $D_L$ traces with kernel and compiler commit IDs.}
+
+\todo{Measure whole-tree module and object-class coverage by compiler round;
+rank codegen, verifier, and differential-test rejections for eventfd, pipe,
+brd, dummy, and veth. Report each added generic rule or service's incremental
+coverage and code cost.}
+\todo{After semantic takeover exists, measure throughput, tail latency,
+cutover pause, migration and rollback time, memory, and host dependency
+against native Linux under identical KVM configurations.}
