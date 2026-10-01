@@ -133,8 +133,9 @@ early, so this report does not predict which closures a new rule will compile.
 marked `ready` can become a KOperation call. The generated kernel headers
 contain the 64-bit `lock xadd` proof, 32/64-bit families for exchange,
 compare-exchange, add, increment, and decrement, 64-bit bit test/set/reset,
-non-atomic 64-bit bit reset/set, 32/64-bit lock AND/OR, and a compile-order-only
-barrier. The 64-bit `tzcnt` descriptor uses a branch-based eBPF proof for
+non-atomic 64-bit bit reset/set, 32/64-bit lock AND/OR, a compile-order-only
+barrier, and the x86 `pause` spin-wait hint. The 64-bit `tzcnt` descriptor
+uses a branch-based eBPF proof for
 the zero input (result 64) and nonzero trailing-zero counts; its native emit
 requires BMI1 so zero does not silently take legacy `bsf` behavior.
 The 32-bit memory-load descriptor uses a verifier-checked `BPF_LDX_MEM` on

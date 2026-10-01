@@ -251,9 +251,12 @@ struct Lower : PassInfoMixin<Lower> {
               all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
             call->eraseFromParent(); ++changed; continue;
           }
-          if (rule == "kop_compiler_barrier" && isa<CallInst>(call) &&
+          if ((rule == "kop_compiler_barrier" || rule == "kop_pause") &&
+              isa<CallInst>(call) &&
               barrierBtfId && call->arg_empty() && call->getType()->isVoidTy()) {
-            emitKoperation(builder, barrierBtfId, barrierBtfId, {}, 64);
+            uint64_t payload = rule == "kop_pause" ?
+                (uint64_t(barrierBtfId) << 8) | 2 : barrierBtfId;
+            emitKoperation(builder, barrierBtfId, payload, {}, 64);
             call->eraseFromParent(); ++changed; continue;
           } else if (rule == "kop_tzcnt64" && isa<CallInst>(call) &&
                      tzcnt64BtfId && call->arg_size() == 1 &&
