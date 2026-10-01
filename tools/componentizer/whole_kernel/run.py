@@ -149,8 +149,13 @@ def guest_results(log):
     current = None
     for line in log.splitlines():
         begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
+        obj = re.search(r"^OBJECT /objects/(\d+)__unit__closure\.o", line)
         if begin:
             current = begin.group(1)
+            cases[current] = []
+        elif obj and obj.group(1) != current:
+            # Kernel printk can split a serial-console F_CASE_BEGIN line.
+            current = obj.group(1)
             cases[current] = []
         elif current:
             cases[current].append(line)
