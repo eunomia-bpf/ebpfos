@@ -71,8 +71,17 @@ both staged map FDs, publish its admitted roles, switch the gated route, and
 resume. On an import or publication failure, it should retain native routing,
 discard the candidate maps and release the export session.
 
-This run tests quiesce, abort and wakeup on a native route; it does not publish
-a compiled provider or import into its live arena map. Z's latest committed
+`sh experiments/g-migrate/run-char-smoke.sh` reuses M3's source-derived
+`drivers/char/mem.c` provider as the stateless publication oracle. In
+`results/g-migrate-m3-cutover-20261001T120431Z/m3/guest.log`, all three
+character devices pass M3's admission, publish, gated switch and return to
+native. A second live `/dev/null` FD holds its route gate while a deliberately
+invalid replacement publication fails with `EINVAL`; the already published
+component still serves read/write with zero native entries, then the route
+returns to native. This is a failed-candidate rollback smoke test.
+
+The stateful eventfd/pipe runs test quiesce, abort, wakeup and live arena
+visibility; they do not publish a compiled provider. Z's latest committed
 status records `OPEN_FAIL -95` on the generated eventfd ELF, so the provider
 cutover oracle remains open. The bridge shares W's kernel-side wait object,
 but W's generated component wait path has not executed in this scenario.

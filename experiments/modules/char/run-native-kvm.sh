@@ -34,6 +34,9 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/rootfs/exit"
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
 ln -s busybox "$RUN/rootfs/bin/sh"
+if [ -n "${M3_POST_BIN:-}" ]; then
+    cp "$M3_POST_BIN" "$RUN/rootfs/bin/m3-post"
+fi
 cat > "$RUN/rootfs/init" <<'INIT'
 #!/bin/sh
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin
@@ -45,6 +48,11 @@ uname -a
 /bin/m3-char-oracle
 status=$?
 printf 'M3_CHAR_ORACLE_RC=%s\n' "$status"
+if [ "$status" -eq 0 ] && [ -x /bin/m3-post ]; then
+    /bin/m3-post
+    status=$?
+    printf 'M3_POST_RC=%s\n' "$status"
+fi
 busybox sleep 1
 /exit "$status"
 INIT

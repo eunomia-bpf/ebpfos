@@ -22,6 +22,10 @@
 - Raw: `results/g-migrate-20261001T120059Z/` — real 4-vCPU KVM, live
   eventfd/pipe arena roots 4104/69640, BPF/export digest 3765760256,
   native state still intact after resume.
+- Raw: `results/g-migrate-m3-cutover-20261001T120431Z/m3/` — M3's unchanged
+  `mem.c` provider takes over null/zero/full; a failed replacement publish
+  leaves a gated null FD on the compiled provider, then it returns to native.
+  Four-vCPU KVM, stock verifier.
 - Limit: this is native-route quiesce/abort, not a compiled-provider cutover.
   Z's committed status has eventfd ELF `OPEN_FAIL -95`; W's generated wait
   path is untested here. Foreign handles remain in the export control session
