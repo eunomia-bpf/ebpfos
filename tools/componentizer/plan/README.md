@@ -159,7 +159,10 @@ It fixes BPF argument registers (`r1` pointer, `r2` value, `r3` expected value,
 `P_X86_KOP_XADD64_BTF_ID`, `P_X86_KOP_ATOMIC64_BTF_ID`,
 `P_X86_KOP_ATOMIC32_BTF_ID`, `P_X86_KOP_BIT64_BTF_ID`, and
 `P_X86_KOP_COMPILER_BARRIER_BTF_ID`, `P_X86_KOP_TZCNT64_BTF_ID`, and
-`P_X86_KOP_LOAD32_BTF_ID`, and `P_X86_KOP_CURRENT_TASK_BTF_ID`, for the pass.
+`P_X86_KOP_LOAD32_BTF_ID`, `P_X86_KOP_CURRENT_TASK_BTF_ID`, and
+`P_X86_KOP_CMP_MASK_BTF_ID`, for the pass. The compare-mask form maps an
+unsigned x86 `cmp;sbb` to a width-selected eBPF branch proof and matching
+native instructions.
 The current-task form requires the exact `current_task` symbol operand; its
 KOperation proof uses the stock typed current-task helper, and its native
 emit reads the same per-CPU symbol. The compiler barrier keeps

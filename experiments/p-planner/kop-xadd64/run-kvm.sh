@@ -34,6 +34,10 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
 	-o "$out/rootfs/bin/probe-current" \
 	"$root/experiments/p-planner/kop-xadd64/probe-current.c" \
 	-l:libbpf.so.1 -lelf -lz
+cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
+	-o "$out/rootfs/bin/probe-cmp-mask" \
+	"$root/experiments/p-planner/kop-xadd64/probe-cmp-mask.c" \
+	-l:libbpf.so.1 -lelf -lz
 cp /bin/busybox "$out/rootfs/bin/busybox"
 ldd "$out/rootfs/bin/probe" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
@@ -68,6 +72,9 @@ echo P_KOP_LOAD32_RC=$load32_rc
 /bin/probe-current
 current_rc=$?
 echo P_KOP_CURRENT_RC=$current_rc
+/bin/probe-cmp-mask
+cmp_mask_rc=$?
+echo P_KOP_CMP_MASK_RC=$cmp_mask_rc
 echo P_KOP_GUEST_END
 /bin/busybox sync
 /bin/busybox devmem 0xf4 8 0 2>/dev/null || true
@@ -94,4 +101,5 @@ grep -q 'P_KOP_BARRIER_RC=0' "$out/guest.log"
 grep -q 'P_KOP_TZCNT_RC=0' "$out/guest.log"
 grep -q 'P_KOP_LOAD32_RC=0' "$out/guest.log"
 grep -q 'P_KOP_CURRENT_RC=0' "$out/guest.log"
+grep -q 'P_KOP_CMP_MASK_RC=0' "$out/guest.log"
 grep -q 'P_KOP_GUEST_END' "$out/guest.log"

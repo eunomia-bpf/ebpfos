@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--tzcnt64-id", type=int)
     parser.add_argument("--load32-id", type=int)
     parser.add_argument("--current-task-id", type=int)
+    parser.add_argument("--cmp-mask-id", type=int)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -91,6 +92,8 @@ def main():
         env["P_X86_KOP_LOAD32_BTF_ID"] = str(args.load32_id)
     if args.current_task_id:
         env["P_X86_KOP_CURRENT_TASK_BTF_ID"] = str(args.current_task_id)
+    if args.cmp_mask_id:
+        env["P_X86_KOP_CMP_MASK_BTF_ID"] = str(args.cmp_mask_id)
     with (out / "lower.log").open("w") as log:
         subprocess.run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                         "-passes=p-x86-lower,verify", "-S", str(source),
@@ -114,6 +117,8 @@ def main():
         ids.append(args.load32_id)
     if args.current_task_id:
         ids.append(args.current_task_id)
+    if args.cmp_mask_id:
+        ids.append(args.cmp_mask_id)
     expected = {id_: bytes((0x85, 0x40, 0, 0)) + id_.to_bytes(4, "little")
                 for id_ in ids}
     counts = {id_: obj.count(code) for id_, code in expected.items()}
@@ -128,6 +133,8 @@ def main():
         print(f"load32_calls={counts[args.load32_id]}")
     if args.current_task_id:
         print(f"current_task_calls={counts[args.current_task_id]}")
+    if args.cmp_mask_id:
+        print(f"cmp_mask_calls={counts[args.cmp_mask_id]}")
     if len(rows) != sum(counts.values()):
         raise SystemExit("KOperation call count differs from ready forms")
 
