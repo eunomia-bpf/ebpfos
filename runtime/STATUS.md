@@ -19,5 +19,7 @@
 - BTF-generated struct_ops candidates for `file_operations` and
   `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
   KVM comparison is in `runtime/structops-eval/README.md`.
-- Next: align `docs/component-model.md` with direct publication, the state
-  lease and stock verifier; remove obsolete manifest identity prose.
+- `docs/component-model.md` and `docs/design.md` now describe direct
+  publication, the state lease, stock verification and kernel-side routing.
+- Next: retire legacy manifest identity tooling used only by the closure
+  tests while preserving their reachable-subprogram KVM oracle.

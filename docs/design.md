@@ -109,14 +109,15 @@ is the progress measure; counting hooks, programs or verifier frontiers is not.
 
 ### L1 — component runtime
 
-The kernel delta is the smallest policy-free substrate: component call entry
-(`bpf_ebpfos_executor_root_call` and the component call frame), transactional
-package admission, atomic epoch publication, generic terminal-effect calls.
-Everything else — routing tables, manifests, migration orchestration — is
-parent-repo code or generated artifacts. Replacement proceeds through load,
-authority/type check, optional shadow execution, state export plus
-concurrent-delta capture, invariant check, atomic routing cutover, old-epoch
-drain, commit or rollback.
+The kernel delta is the smallest policy-free substrate: typed component call
+entries, an exclusive lease of each provider's state maps, a per-handle routing
+table and call gate, transactional package admission, atomic epoch publication,
+and generic effect services. The live route and per-call epoch lease are
+kernel-side because native OS objects invoke them in kernel context. Userspace
+loads and admits providers, quiesces the handle, exports and imports state,
+then requests compare-and-publish or abort. The stock verifier checks every
+program; root controls publication. Application behavior and migration
+invariants are checked by contract oracles, not by declared image identity.
 
 ### L2 — compat components and the arena trade-off
 
