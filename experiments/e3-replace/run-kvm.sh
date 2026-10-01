@@ -34,6 +34,7 @@ elif [ "$mode" = export ]; then
 		-I"$root/kernel/tools/lib" \
 		-I"$root/.build/kernel-K-substrate/tools/bpf/resolve_btfids/libbpf/include" \
 		"$root/experiments/e3-replace/export-load.c" \
+		"$root/experiments/e3-replace/linux-pipe-export.c" \
 		"$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
 		-lelf -lz -lzstd -o "$run/root/bin/export-load"
 	guest_command=/bin/export-load
@@ -79,6 +80,7 @@ cat "$run/console.log"
 printf 'result_dir=%s qemu_status=%s\n' "$run" "$status"
 if [ "$mode" = export ]; then
 	grep -q 'E3_EXPORT_TRACE valid=1' "$run/console.log"
+	grep -q 'E3_EXPORT_BYTES_PASS length=1 source_unchanged=1' "$run/console.log"
 else
 	grep -q 'STREAM mode=.*result=PASS' "$run/console.log"
 fi

@@ -8,6 +8,10 @@
 - BTF read-only pipe ring metadata probe passed in the same 4-vCPU KVM guest:
   `results/e3-20261001T075939Z/`; stock verifier admitted it and kprobe
   observed one occupied buffer. This does not export buffer payload bytes.
+- Quiesced Linux pipe byte snapshot via `tee` passed in 4-vCPU KVM without
+  consuming the source: `results/e3-20261001T080547Z/`. BPF supplies ring
+  metadata; `tee` supplies ordered payload bytes. Live export still needs a
+  kernel call gate to make both views one state.
 - Raw KVM diagnostics: `results/e3-20261001T074022Z/` (old image lacked
   `/proc` and futex), `results/e3-20261001T074221Z/` (revised fixture reached
   identity check; old image lacks procfs).
@@ -24,6 +28,10 @@
   one `file_operations` function type. A plain `file->f_op` swap cannot by
   itself exclude a caller that cached the old table before publication; a
   generic VFS call gate is needed for zero post-cutover retired entries.
+- Native provider dispatch source compiled as a kernel object:
+  `results/e3-kernel-20261001/route-compile.log`; kernel commit `dea06cf1f`
+  and parent gitlink commit `ec62f3c` are pushed. It is not linked into
+  the kernel image or attached to `file_operations` yet.
 - Next: finish generated route, BPF state export, V1/V2/V3 package driver,
   then measure retired entries in a real 4-vCPU KVM run.
 - No Linux-to-BPF cutover or rollback has been executed yet.

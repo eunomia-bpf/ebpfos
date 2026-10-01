@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
+#include "linux-pipe-export.h"
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
@@ -18,6 +19,7 @@ int main(void)
 	struct bpf_link *link;
 	struct bpf_map *map;
 	struct pipe_ring_snapshot snapshot = {};
+	static struct ebpfos_e3_pipe_state state;
 	char byte;
 	unsigned key = 0;
 	int pipefd[2], error;
@@ -41,7 +43,7 @@ int main(void)
 		fprintf(stderr, "export attach failed: %ld\n", libbpf_get_error(link));
 		return 1;
 	}
-	if (pipe(pipefd) || write(pipefd[1], "x", 1) != 1 ||
+	if (pipe(pipefd) || write(pipefd[1], "xy", 2) != 2 ||
 	    read(pipefd[0], &byte, 1) != 1 || byte != 'x') {
 		perror("fixture pipe");
 		return 1;
@@ -56,7 +58,16 @@ int main(void)
 	       snapshot.ring_size, snapshot.readers, snapshot.writers,
 	       snapshot.first_len, snapshot.first_offset);
 	if (!snapshot.valid || !snapshot.ring_size || !snapshot.readers ||
-	    !snapshot.writers || snapshot.first_len != 1) return 1;
+	    !snapshot.writers || snapshot.first_len != 2) return 1;
+	if (e3_export_linux_pipe(pipefd[0], snapshot.readers,
+				 snapshot.writers, &state) ||
+	    state.length != 1 || state.bytes[0] != 'y' ||
+	    read(pipefd[0], &byte, 1) != 1 || byte != 'y') {
+		perror("ordered pipe bytes export");
+		return 1;
+	}
+	printf("E3_EXPORT_BYTES_PASS length=%u source_unchanged=1\n",
+	       state.length);
 	close(pipefd[0]); close(pipefd[1]);
 	bpf_link__destroy(link);
 	bpf_object__close(object);

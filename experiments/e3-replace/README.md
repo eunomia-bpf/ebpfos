@@ -40,6 +40,10 @@ state migration and retired implementation entry counters for each stage.
   guest's stock verifier: `results/e3-20261001T075939Z/`. It observed
   `head=1 tail=0 ring=16 readers=1 writers=1 first_len=1`. It exports only
   metadata; payload bytes and a quiesced snapshot remain to implement.
+- A quiesced one-byte fixture now combines BTF ring metadata with a `tee`
+  snapshot of ordered bytes without consuming the Linux pipe:
+  `results/e3-20261001T080547Z/`. `tee` copies bytes; the BPF probe does not
+  dereference pipe pages. A live cutover still requires a kernel call gate.
 
 The remaining E3 integration needs a generic `file_operations` boundary route
 and export of Linux pipe state to the clean component schema. The current
