@@ -6,6 +6,7 @@
 - E2 boundary: `eventfd_ctx`, 25 exact crossings, two families. IR inventory: 49 owned GEPs, 18 foreign candidates, 13 sync candidates, seven allocation candidates.
 - Normal x86 Kbuild: `results/z-eventfd-kbuild-20261001/` built unmodified `fs/eventfd.o` with the pass (five retained definitions). Owned struct is 40 B there versus 48 B on BPF arch.
 - User-copy step: kernel `e0a0c8728` adds scoped bounded copy/access kfuncs; BPF arch now maps Linux inline user copy to them. `results/z-usercopy-kbuild-20261001/build.log` builds L1 services; `results/z-eventfd-usercopy-20261001/eventfd.o` has no `_copy_from_user` undefined symbol.
+- Route generator now validates `read_iter`, `write_iter`, `write`, `poll`, and `release` against pinned `file_operations` BTF and emits signature groups; kernel `446ee6034` builds with the generated header. Dispatch for the new groups is next.
 - KVM: prior `results/z-eventfd-arch-kvm-20261001/guest.log`, real Linux 7.1.8, four vCPUs; libbpf stopped on `_copy_from_user` before verifier. New object has not been guest-loaded yet.
 - L1 gaps: route handles only iter methods, while eventfd also needs `.write`, poll, release; current effect lock is a mutex but source uses IRQ spin locking. E2 task bitfield label aliases `in_eventfd` to its storage word.
 - IR root report: `results/z-eventfd-roots-20261001/`; all 11 BPF entry GEPs (nine under x86 Kbuild) for owned state start at native `file.private_data`. No arena offset/handle origin exists yet.

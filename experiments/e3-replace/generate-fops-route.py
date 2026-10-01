@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the routed file_operations method set from kernel BTF.
-
-The component contract currently calls read_iter and write_iter. Refuse to
-generate unless the kernel's BTF says both members have the same function type.
-This keeps the native shim independent of pipe.c and catches ABI drift.
-"""
+"""Generate generic routed file_operations method groups from kernel BTF."""
 
 import argparse
 import re
@@ -37,22 +32,32 @@ def generate(types: dict[int, tuple[str, list[str]]]) -> str:
         found = re.match(r"\s*'([^']+)' type_id=(\d+) bits_offset=(\d+)", line)
         if found:
             members[found.group(1)] = int(found.group(2))
-    methods = ("read_iter", "write_iter")
+    methods = ("read_iter", "write_iter", "write", "poll", "release")
     if any(method not in members for method in methods):
         raise ValueError("file_operations lacks the component contract methods")
-    if members[methods[0]] != members[methods[1]]:
+    if members["read_iter"] != members["write_iter"]:
         raise ValueError("read_iter and write_iter no longer share one BTF prototype")
-    pointer = types[members[methods[0]]][0]
-    found = re.match(r"PTR .* type_id=(\d+)", pointer)
-    if not found or not types[int(found.group(1))][0].startswith("FUNC_PROTO "):
-        raise ValueError("contract methods are not function pointers")
+    for method, argument_count in (("read_iter", 2), ("write_iter", 2),
+                                   ("write", 4), ("poll", 2), ("release", 2)):
+        pointer = types[members[method]][0]
+        found = re.match(r"PTR .* type_id=(\d+)", pointer)
+        if not found:
+            raise ValueError(f"{method} is not a function pointer")
+        prototype, arguments = types[int(found.group(1))]
+        if not prototype.startswith("FUNC_PROTO ") or len(arguments) != argument_count:
+            raise ValueError(f"{method} has an unexpected BTF prototype")
     return """/* SPDX-License-Identifier: GPL-2.0-only */
 /* Generated from file_operations BTF by generate-fops-route.py. */
 #ifndef _EBPFOS_FOPS_ROUTE_GENERATED_H
 #define _EBPFOS_FOPS_ROUTE_GENERATED_H
-#define EBPFOS_FOPS_ROUTE_METHODS(X) \\
+#define EBPFOS_FOPS_ROUTE_ITER_METHODS(X) \\
 \tX(read_iter, 1) \\
 \tX(write_iter, 2)
+#define EBPFOS_FOPS_ROUTE_WRITE_METHODS(X) X(write, 3)
+#define EBPFOS_FOPS_ROUTE_POLL_METHODS(X) X(poll, 4)
+#define EBPFOS_FOPS_ROUTE_RELEASE_METHODS(X) X(release, 5)
+/* Keep the original iterator-only route source compatible. */
+#define EBPFOS_FOPS_ROUTE_METHODS(X) EBPFOS_FOPS_ROUTE_ITER_METHODS(X)
 #endif
 """
 
