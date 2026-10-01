@@ -27,6 +27,8 @@ not be summed as independent unique operations. A missing table means its
 initializer was in another object or was supplied as a pointer at runtime.
 `functions_with_indirect_calls` counts owner functions that still have an
 unresolved indirect call, separate from constant ops-table slot resolution.
+`candidate_scope_share` is the fraction of exact crossings with any
+candidate lock or RCU scope; it is not a synchronization proof.
 
 ## Contract consumed by lane Z
 

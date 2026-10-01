@@ -243,20 +243,20 @@ machine-readable summary. The original [`contract.yaml`](contract.yaml)
 retains its `e2-draft-1` format for lane Z, documented in
 [`tools/ownership/README.md`](../../tools/ownership/README.md).
 
-| Object | Owned private struct(s) | Exact crossings | Families | Scope candidates | Ops slots resolved / unresolved / table missing |
+| Object | Owned private struct(s) | Exact crossings | Families | Candidate scoped share | Ops slots resolved / unresolved / table missing |
 |---|---|---:|---:|---:|---:|
-| Pipe | `pipe_inode_info`, `pipe_buffer` | 192 | 6 | 15 | 16 / 0 / 0 |
-| Eventfd | `eventfd_ctx` | 25 | 2 | 10 | 6 / 0 / 0 |
-| Timerfd | `timerfd_ctx` | 10 | 2 | 2 | 5 / 0 / 0 |
-| Signalfd | `signalfd_ctx` | 23 | 2 | 9 | 5 / 0 / 0 |
-| Epoll | `eventpoll`, `epitem` | 31 | 4 | 9 | 5 / 0 / 0 |
-| Anonymous inode | shared VFS state | 9 | 2 | 0 | 3 / 0 / 0 |
-| Ramfs regular | shared VFS state | 13 | 2 | 0 | 10 / 0 / 0 |
-| Ramfs directory | shared VFS state | 13 | 2 | 0 | 10 / 0 / 0 |
-| Shmem regular | `shmem_inode_info` | 48 | 4 | 10 | 18 / 0 / 0 |
-| Shmem directory | `shmem_inode_info` | 60 | 3 | 5 | 12 / 0 / 1 |
-| Secretmem | shared VFS/MM state | 9 | 3 | 0 | 7 / 0 / 0 |
-| Unix socket | `unix_sock` | 138 | 4 | 29 | 49 / 0 / 0 |
+| Pipe | `pipe_inode_info`, `pipe_buffer` | 192 | 6 | 15/192 (7.8%) | 16 / 0 / 0 |
+| Eventfd | `eventfd_ctx` | 25 | 2 | 10/25 (40.0%) | 6 / 0 / 0 |
+| Timerfd | `timerfd_ctx` | 10 | 2 | 2/10 (20.0%) | 5 / 0 / 0 |
+| Signalfd | `signalfd_ctx` | 23 | 2 | 9/23 (39.1%) | 5 / 0 / 0 |
+| Epoll | `eventpoll`, `epitem` | 31 | 4 | 9/31 (29.0%) | 5 / 0 / 0 |
+| Anonymous inode | shared VFS state | 9 | 2 | 0/9 (0%) | 3 / 0 / 0 |
+| Ramfs regular | shared VFS state | 13 | 2 | 0/13 (0%) | 10 / 0 / 0 |
+| Ramfs directory | shared VFS state | 13 | 2 | 0/13 (0%) | 10 / 0 / 0 |
+| Shmem regular | `shmem_inode_info` | 48 | 4 | 10/48 (20.8%) | 18 / 0 / 0 |
+| Shmem directory | `shmem_inode_info` | 60 | 3 | 5/60 (8.3%) | 12 / 0 / 1 |
+| Secretmem | shared VFS/MM state | 9 | 3 | 0/9 (0%) | 7 / 0 / 0 |
+| Unix socket | `unix_sock` | 138 | 4 | 29/138 (21.0%) | 49 / 0 / 0 |
 
 These 12 slices contain 571 exact crossing rows grouped into 36 per-object
 transaction-family instances (526 unique IR sites after removing overlap).

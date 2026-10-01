@@ -144,12 +144,13 @@ def main():
                                  for targets in calls[module].values())
         families = {r[-1] for r in rows}
         guarded = sum(r[9] != "-" for r in rows)
+        scoped_share = f"{guarded / len(rows):.3f}" if rows else "0.000"
         summary.append((obj, ",".join(sorted(private)) or "shared-only", len(rows),
-                        len(families), guarded, resolved, unresolved, missing,
+                        len(families), guarded, scoped_share, resolved, unresolved, missing,
                         indirect_functions, candidates))
     write_tsv(args.out_dir / "summary.tsv",
               ("object", "owned_structs", "exact_crossings", "transaction_families",
-               "candidate_lock_rcu_scoped", "ops_slots_resolved", "ops_slots_unresolved",
+               "candidate_lock_rcu_scoped", "candidate_scope_share", "ops_slots_resolved", "ops_slots_unresolved",
                "ops_tables_missing", "functions_with_indirect_calls",
                "may_alias_candidates"), summary)
     print(f"{len(summary)} objects; {sum(r[2] for r in summary)} exact crossing rows")

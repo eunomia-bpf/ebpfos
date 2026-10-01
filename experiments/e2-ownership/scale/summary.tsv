@@ -1,13 +1,13 @@
-object	owned_structs	exact_crossings	transaction_families	candidate_lock_rcu_scoped	ops_slots_resolved	ops_slots_unresolved	ops_tables_missing	functions_with_indirect_calls	may_alias_candidates
-pipe	pipe_buffer,pipe_inode_info	192	6	15	16	0	0	30	1652
-eventfd	eventfd_ctx	25	2	10	6	0	0	17	99
-timerfd	timerfd_ctx	10	2	2	5	0	0	19	91
-signalfd	signalfd_ctx	23	2	9	5	0	0	12	68
-epoll	epitem,eventpoll	31	4	9	5	0	0	44	117
-anon_inode	shared-only	9	2	0	3	0	0	0	24
-ramfs_regular	shared-only	13	2	0	10	0	0	3	40
-ramfs_dir	shared-only	13	2	0	10	0	0	3	40
-shmem_regular	shmem_inode_info	48	4	10	18	0	0	50	425
-shmem_dir	shmem_inode_info	60	3	5	12	0	1	50	414
-secretmem	shared-only	9	3	0	7	0	0	9	74
-unix_socket	unix_sock	138	4	29	49	0	0	51	1665
+object	owned_structs	exact_crossings	transaction_families	candidate_lock_rcu_scoped	candidate_scope_share	ops_slots_resolved	ops_slots_unresolved	ops_tables_missing	functions_with_indirect_calls	may_alias_candidates
+pipe	pipe_buffer,pipe_inode_info	192	6	15	0.078	16	0	0	30	1652
+eventfd	eventfd_ctx	25	2	10	0.400	6	0	0	17	99
+timerfd	timerfd_ctx	10	2	2	0.200	5	0	0	19	91
+signalfd	signalfd_ctx	23	2	9	0.391	5	0	0	12	68
+epoll	epitem,eventpoll	31	4	9	0.290	5	0	0	44	117
+anon_inode	shared-only	9	2	0	0.000	3	0	0	0	24
+ramfs_regular	shared-only	13	2	0	0.000	10	0	0	3	40
+ramfs_dir	shared-only	13	2	0	0.000	10	0	0	3	40
+shmem_regular	shmem_inode_info	48	4	10	0.208	18	0	0	50	425
+shmem_dir	shmem_inode_info	60	3	5	0.083	12	0	1	50	414
+secretmem	shared-only	9	3	0	0.000	7	0	0	9	74
+unix_socket	unix_sock	138	4	29	0.210	49	0	0	51	1665
