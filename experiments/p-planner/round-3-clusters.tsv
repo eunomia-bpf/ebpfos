@@ -1,0 +1,4 @@
+pattern	components
+missing_declaration	139
+missing_header:asm/sync_core.h	139
+other_compiler_error	139
