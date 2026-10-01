@@ -1,7 +1,10 @@
 # Coordination runbook
 
-The in-Workspace assistant coordinator runs every 10 minutes (cluster duty
-`ebpfos-supervisor`). It plans and reviews; implementation lanes do the work.
+The coordinator (the operator's desktop assistant session) plans and reviews;
+assistant implementation lanes do the work. The cluster duty `ebpfos-supervisor`
+is a separate contributor-only worker for the items assigned to the contributor duty in
+`implementation.md`; it may use contributor local-small subagents, never assistant, and
+does not touch the lanes below.
 Rules are in `AGENTS.md`; architecture in `design.md`; the lane table and
 results in `implementation.md` (the coordinator keeps it current).
 
