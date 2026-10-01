@@ -1,0 +1,141 @@
+# Inline assembly inventory — kernel/arch/x86 C/H sources
+
+Layer-4 (machine primitives) inline-asm surface, C sources only.
+Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives.tsv` (AsmFiles).
+
+## Method
+
+* Scan root: `kernel/arch/x86`, extensions `.c` and `.h`, excluding `include/generated` and build output.
+* `asm` / `__asm__` / `asm_inline` / `asm goto` statements are tokenized (comments stripped); the template is taken before the first top-level `:` so C operand constraints are removed.
+* The template is split on `;`/newline; assembler prefixes (`lock`, `rep`, `rep*`, segment overrides, ...) are stripped and the leading mnemonic of each instruction is classified.
+* One **site** = one classified instruction. `form_b64` is the base64 of the normalized instruction text (whitespace collapsed, trailing `;`/labels stripped), so an instruction spread over several C string literals is one key. `occurrences_of_form` counts sites sharing that form.
+
+## Totals
+
+* classified instruction sites: **1440**
+* distinct instruction forms: **936**
+* classes with at least one site: 13
+
+## Per-class totals
+
+| class | sites | files | distinct forms | top mnemonics |
+|---|---:|---:|---:|---|
+| entry | 0 | 0 | 0 | — |
+| interrupt | 26 | 18 | 9 | `int3` (8), `hlt` (7), `int` (4), `sti` (3), `cli` (2) |
+| context_switch | 90 | 17 | 46 | `pop` (17), `push` (15), `pushl` (13), `pushq` (11), `pushfl` (9) |
+| page_table | 4 | 3 | 4 | `mov` (2), `invpcid` (1), `invlpg` (1) |
+| msr | 11 | 6 | 2 | `wrmsr` (6), `rdmsr` (5) |
+| atomics | 53 | 16 | 46 | `addl` (6), `cmpxchgl` (4), `cmpxchg8b` (4), `cmpxchg` (4), `xchgl` (4) |
+| barriers | 68 | 34 | 35 | `` (53), `mfence` (4), `pause` (3), `lfence` (3), `sfence` (3) |
+| percpu | 12 | 1 | 12 | `movb` (4), `movw` (4), `movl` (4) |
+| fpu_simd | 106 | 10 | 96 | `vmovdqa` (32), `movdqa` (32), `movnti` (22), `fninit` (7), `fnstcw` (3) |
+| io_port | 11 | 6 | 11 | `outb` (4), `outs` (1), `ins` (1), `outsb` (1), `insb` (1) |
+| string_ops | 64 | 12 | 20 | `movsl` (12), `movsb` (11), `stosb` (9), `scasb` (8), `lodsb` (7) |
+| syscall | 14 | 5 | 3 | `int` (7), `syscall` (6), `swapgs` (1) |
+| time | 2 | 2 | 2 | `rdpmc` (1), `rdtsc` (1) |
+| crypto | 0 | 0 | 0 | — |
+| misc | 979 | 135 | 650 | `movl` (148), `mov` (78), `adcl` (54), `movq` (45), `call` (29) |
+| **total** | **1440** | **162** | **936** | |
+
+## Top files per class
+
+### interrupt (26 sites, 18 files)
+
+* `kernel/arch/x86/include/asm/irqflags.h` — 5
+* `kernel/arch/x86/kernel/cpu/mce/inject.c` — 3
+* `kernel/arch/x86/include/asm/sync_core.h` — 2
+* `kernel/arch/x86/kernel/uprobes.c` — 2
+* `kernel/arch/x86/boot/compressed/error.c` — 1
+
+### context_switch (90 sites, 17 files)
+
+* `kernel/arch/x86/kernel/uprobes.c` — 11
+* `kernel/arch/x86/kernel/rethook.c` — 10
+* `kernel/arch/x86/boot/cpuflags.c` — 8
+* `kernel/arch/x86/include/asm/apm.h` — 8
+* `kernel/arch/x86/include/asm/sync_core.h` — 8
+
+### page_table (4 sites, 3 files)
+
+* `kernel/arch/x86/include/asm/special_insns.h` — 2
+* `kernel/arch/x86/include/asm/invpcid.h` — 1
+* `kernel/arch/x86/include/asm/tlb.h` — 1
+
+### msr (11 sites, 6 files)
+
+* `kernel/arch/x86/include/asm/msr.h` — 4
+* `kernel/arch/x86/include/asm/shared/msr.h` — 2
+* `kernel/arch/x86/kernel/cpu/mce/core.c` — 2
+* `kernel/arch/x86/boot/startup/sev-shared.c` — 1
+* `kernel/arch/x86/hyperv/hv_crash.c` — 1
+
+### atomics (53 sites, 16 files)
+
+* `kernel/arch/x86/include/asm/cmpxchg.h` — 8
+* `kernel/arch/x86/include/asm/atomic.h` — 7
+* `kernel/arch/x86/include/asm/atomic64_64.h` — 7
+* `kernel/arch/x86/include/asm/barrier.h` — 4
+* `kernel/arch/x86/include/asm/bitops.h` — 4
+
+### barriers (68 sites, 34 files)
+
+* `kernel/arch/x86/include/asm/bitops.h` — 10
+* `kernel/arch/x86/include/asm/local.h` — 5
+* `kernel/arch/x86/kernel/uprobes.c` — 4
+* `kernel/arch/x86/include/asm/barrier.h` — 3
+* `kernel/arch/x86/include/asm/jump_label.h` — 3
+
+### percpu (12 sites, 1 files)
+
+* `kernel/arch/x86/boot/boot.h` — 12
+
+### fpu_simd (106 sites, 10 files)
+
+* `kernel/arch/x86/kvm/fpu.h` — 64
+* `kernel/arch/x86/lib/usercopy_32.c` — 16
+* `kernel/arch/x86/lib/usercopy_64.c` — 6
+* `kernel/arch/x86/kernel/fpu/core.c` — 5
+* `kernel/arch/x86/kernel/fpu/init.c` — 4
+
+### io_port (11 sites, 6 files)
+
+* `kernel/arch/x86/include/asm/io.h` — 2
+* `kernel/arch/x86/include/asm/shared/io.h` — 2
+* `kernel/arch/x86/include/asm/vmware.h` — 2
+* `kernel/arch/x86/kernel/io_delay.c` — 2
+* `kernel/arch/x86/platform/olpc/olpc-xo1-pm.c` — 2
+
+### string_ops (64 sites, 12 files)
+
+* `kernel/arch/x86/lib/string_32.c` — 20
+* `kernel/arch/x86/include/asm/string_32.h` — 14
+* `kernel/arch/x86/lib/usercopy_32.c` — 9
+* `kernel/arch/x86/boot/compressed/string.c` — 4
+* `kernel/arch/x86/lib/iomem.c` — 4
+
+### syscall (14 sites, 5 files)
+
+* `kernel/arch/x86/um/shared/sysdep/stub_32.h` — 7
+* `kernel/arch/x86/um/vdso/um_vdso.c` — 3
+* `kernel/arch/x86/kernel/uprobes.c` — 2
+* `kernel/arch/x86/include/asm/processor.h` — 1
+* `kernel/arch/x86/include/asm/vdso/getrandom.h` — 1
+
+### time (2 sites, 2 files)
+
+* `kernel/arch/x86/include/asm/msr.h` — 1
+* `kernel/arch/x86/include/asm/tsc.h` — 1
+
+### misc (979 sites, 135 files)
+
+* `kernel/arch/x86/lib/usercopy_32.c` — 92
+* `kernel/arch/x86/lib/string_32.c` — 54
+* `kernel/arch/x86/kernel/alternative.c` — 50
+* `kernel/arch/x86/math-emu/poly.h` — 38
+* `kernel/arch/x86/include/asm/checksum_32.h` — 33
+
+## Reconciliation
+
+Sum of per-class sites = 1440 = classified instruction sites printed by `scan-inline-asm.py` = 1440. Distinct forms = 936.
+
+Command: `python3 experiments/a-asm/scan-inline-asm.py`
