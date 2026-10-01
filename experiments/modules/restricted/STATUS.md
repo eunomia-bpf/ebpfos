@@ -34,5 +34,7 @@
   `virtio-console-summary.md`. Zero new effects or arch headers.
 - All restricted providers used the stock verifier. Arena isolation was not
   used. No verifier semantics, limits or bytecode structure changed.
-- Next: automate callback selection across simple virtqueue drivers, then
-  expand effect coverage only where source and live effects match.
+- Virtqueue scan: 12 callbacks; nine compile with IR registration stores,
+  three lack Kbuild commands. Eight need import binding and live validation.
+  Raw: `results/m3-vq-inventory-20261001/automated/`; summary:
+  `virtqueue-inventory-summary.md`. Next: source-matched effect and live route.
