@@ -51,3 +51,6 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 - Shared blockers now assigned: spinlock sections (Z + E1), mutex (W), foreign-object handles (M1, used by M2/F), arch-port gaps for the whole-tree loop (P), arena VMA lease bug (M1).
 - Algorithm change: per-effect-kind service design is frozen. Lane U builds one uniform import mechanism generated from BTF (kfunc wrapper per unresolved symbol, BTF-typed foreign pointers, acquire/release pairs, imports rebound to components or native wrappers). Z and E1 pause until U lands (last results: spin-region audit `7b9bcf3`, IRQ-save scalar transaction kernel `716cc3f15`).
 - P rounds 1-4: separate arch port stays at 0/139 reaching codegen (header surface keeps growing; layouts must match vmlinux for BTF-typed pointers). P now tries x86 Kbuild IR + one generic inline-asm replacement table, retargeted to the BPF backend.
+- `null_blk` no-storage takeover from unchanged source in KVM with zero new effects and zero arch headers (M3, `results/m3-nullblk-native-20261001T121028Z`).
+- G: live eventfd/pipe state exported into Z's arena roots; compiled `mem.c` provider publish, failed-publication rollback and return to native (`b680bc3`).
+- M1: arena lease close-path fix (kernel `7c786b7f4`) and foreign-object handle pass; brd waits for U (30 unresolved crossing kinds).
