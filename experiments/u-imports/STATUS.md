@@ -7,9 +7,10 @@
   8 aggregate/variadic args, 9 aggregate returns, 19 missing FUNC BTF,
   5 without global symbols. Candidate status is not an admitted binding.
 - P's round-9 KVM retry with U's fget/fput binder still has 33 missing
-  external BTF loader stops and zero verifier entries. Remaining work:
-  guard-token lowering with pointer provenance and IRQ state, effect-safe
-  registration, entry packaging, and KVM admission retry.
+  external BTF loader stops and zero verifier entries. U reproduced this in
+  `results/u-imports-p-kvm-20261001/` on a real four-vCPU KVM guest.
+- Current work: resolve those imports by transitive same-build C compile-in;
+  count KOperation and donor-dependent stops. Native wrappers are transitional.
 - Generator: four unchanged Linux translation units emit BPF ELF, including
   dummy via M2's generic six-argument packing pass. Run
   `experiments/u-imports/run.sh`; latest raw inventory:
@@ -34,9 +35,4 @@
   Eventfd reaches `.spinlock.text`, pipe `mutex_lock`, brd `xas_load`;
   dummy source provider fails on net effect BTF, full unit lacks an entry.
   None of the four components loaded or executed.
-- Remaining blockers: annotated locks need guard-token transformation and
-  native pointer provenance. The arch mutex is an 8-byte handle, while the
-  native BTF mutex is 24 bytes; direct pointer relabeling would be unsound.
-  Three pairs are identified in `lock-pairs.tsv`; IRQ-save needs flag state.
-  Other imports need ownership/effect contracts.
-  Arena compat provides isolation, not verification.
+- Arena compat provides isolation, not verification.
