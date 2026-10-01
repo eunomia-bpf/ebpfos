@@ -278,3 +278,34 @@ componentization at scale: shared VFS/MM structures, indirect operation
 tables, pointer escape, and mostly unknown synchronization still require
 semantic ownership decisions. The family collapse is a proposed API surface,
 not a proof that each family can be atomic or lifetime-safe.
+
+### Measured subset
+
+An instrumented image from the same pinned source ran in a real KVM guest
+with four vCPUs and 2 GiB RAM. Its SHA-256 is
+`aa31349f470a75abf99c150556dfa00f6ec26973ef0c2b11e942b71f2ff76f37`.
+The guest completed all 14 individual syscall checks and the BusyBox
+`dd | cat` pipeline. The ftrace ring contained 419/419 entries. Raw console,
+image build log, and parsed counts are under
+`results/e2-kvm-20261001T083144Z/` and `results/e2-scale-20261001/`.
+All 137 measured operation/site pairs matched an exact IR record from the
+counting build; 221 crossing executions occurred inside the markers.
+
+| Single syscall or operation | Exact crossing executions |
+|---|---:|
+| `write(pipe, 4096)` / `read(pipe, 4096)` | 2 / 1 |
+| `write(tmpfs, 4096)` / `read(tmpfs, 4096)` | 12 / 6 |
+| `splice(tmpfs → pipe, 4096)` / `splice(pipe → tmpfs, 4096)` | 24 / 33 |
+| `write(eventfd, 8)` / `read(eventfd, 8)` | 5 / 5 |
+| `timerfd_settime` / `read(timerfd, 8)` | 2 / 2 |
+| `epoll_ctl(ADD)` / `epoll_wait(1)` | 13 / 4 |
+| `write(unix stream, 8)` / `read(unix stream, 8)` | 9 / 6 |
+
+[`scale-dynamic-counts.tsv`](scale-dynamic-counts.tsv) has the transaction
+breakdown; [`scale-dynamic-sites.tsv`](scale-dynamic-sites.tsv) has site-level
+counts. The BusyBox pipeline contributed 97 events across multiple syscalls.
+These are per-operation executions of selected exact IR sites, a measured
+precursor to `D_L`. No provider was retired and no handle call executed;
+therefore the numbers are not actual `D_L` values. The eventfd, timerfd,
+epoll, and Unix measurements cover shared core fields in their owner modules;
+private fields local to the owner are not counted as boundary crossings.

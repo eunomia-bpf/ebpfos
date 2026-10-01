@@ -6,7 +6,7 @@ import csv
 import pathlib
 import re
 
-from ir_report import transaction
+from scale_report import family
 
 
 def main():
@@ -41,8 +41,8 @@ def main():
             if len(parts) != 6:
                 continue
             module, function, cls, field, mode, source_line = parts
-            family = transaction(cls, field)
-            counts[(active, family)] += 1
+            transaction = family(cls, field)
+            counts[(active, transaction)] += 1
             sites[(active, module, function, cls, field, mode, source_line)] += 1
     assert active is None
     assert sites, "no instrumented crossing events"
@@ -50,8 +50,8 @@ def main():
     with a.output.open("w", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(("operation", "transaction_family", "executions"))
-        for (op, family), count in sorted(counts.items()):
-            w.writerow((op, family, count))
+        for (op, transaction_name), count in sorted(counts.items()):
+            w.writerow((op, transaction_name, count))
         for op in sorted(completed):
             w.writerow((op, "TOTAL", sum(v for (name, _), v in counts.items() if name == op)))
     detail = a.output.with_name("dynamic-sites.tsv")

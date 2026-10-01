@@ -2,7 +2,16 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
+#ifdef E2_SCALE
+#include <stdint.h>
+#endif
 #include <string.h>
+#ifdef E2_SCALE
+#include <sys/epoll.h>
+#include <sys/eventfd.h>
+#include <sys/socket.h>
+#include <sys/timerfd.h>
+#endif
 #include <sys/types.h>
 #include <unistd.h>
 
@@ -60,6 +69,52 @@ int main(void)
 	count = splice(q[0], NULL, output, NULL, sizeof(data), 0);
 	mark("END", "splice_pipe_file");
 	failures += result("splice_pipe_file", count, sizeof(data));
+#ifdef E2_SCALE
+	int efd = eventfd(0, EFD_CLOEXEC);
+	int tfd = timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC);
+	int epfd = epoll_create1(EPOLL_CLOEXEC);
+	int pair[2];
+	if (efd < 0 || tfd < 0 || epfd < 0 || socketpair(AF_UNIX, SOCK_STREAM, 0, pair))
+		return 4;
+	uint64_t value = 1;
+	mark("BEGIN", "eventfd_write");
+	count = write(efd, &value, sizeof(value));
+	mark("END", "eventfd_write");
+	failures += result("eventfd_write", count, sizeof(value));
+	mark("BEGIN", "eventfd_read");
+	count = read(efd, &value, sizeof(value));
+	mark("END", "eventfd_read");
+	failures += result("eventfd_read", count, sizeof(value));
+	struct itimerspec timer = {.it_value = {.tv_nsec = 1000000}};
+	mark("BEGIN", "timerfd_settime");
+	int rc = timerfd_settime(tfd, 0, &timer, NULL);
+	mark("END", "timerfd_settime");
+	failures += result("timerfd_settime", rc, 0);
+	mark("BEGIN", "timerfd_read");
+	count = read(tfd, &value, sizeof(value));
+	mark("END", "timerfd_read");
+	failures += result("timerfd_read", count, sizeof(value));
+	struct epoll_event event = {.events = EPOLLIN, .data.fd = efd};
+	mark("BEGIN", "epoll_ctl");
+	rc = epoll_ctl(epfd, EPOLL_CTL_ADD, efd, &event);
+	mark("END", "epoll_ctl");
+	failures += result("epoll_ctl", rc, 0);
+	value = 1;
+	if (write(efd, &value, sizeof(value)) != sizeof(value)) return 5;
+	mark("BEGIN", "epoll_wait");
+	rc = epoll_wait(epfd, &event, 1, 100);
+	mark("END", "epoll_wait");
+	failures += result("epoll_wait", rc, 1);
+	mark("BEGIN", "unix_write");
+	count = write(pair[0], &value, sizeof(value));
+	mark("END", "unix_write");
+	failures += result("unix_write", count, sizeof(value));
+	mark("BEGIN", "unix_read");
+	count = read(pair[1], &value, sizeof(value));
+	mark("END", "unix_read");
+	failures += result("unix_read", count, sizeof(value));
+	close(efd); close(tfd); close(epfd); close(pair[0]); close(pair[1]);
+#endif
 	close(file); close(output);
 	close(p[0]); close(p[1]); close(q[0]); close(q[1]);
 	close(marker);

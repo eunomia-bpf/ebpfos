@@ -46,3 +46,8 @@ Consumers should treat this as a proposal, not generated component code.
 Phase 3 retains the existing file and version unchanged; its per-object TSVs
 use `transaction_family` names for exploratory grouping. A future contract
 extension should add families without changing the meaning of existing keys.
+
+The optional `E2_INSTRUMENT=1` environment setting inserts ftrace counting
+calls at selected exact crossing IR operations. `run-kvm.sh` boots the image
+with four vCPUs and parses the guest trace via `parse_trace.py`; phase 3's
+raw run and committed count tables are named in the experiment README.

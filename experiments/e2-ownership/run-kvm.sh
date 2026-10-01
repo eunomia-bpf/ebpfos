@@ -3,9 +3,16 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 image=${1:?usage: run-kvm.sh PATH-TO-bzImage PINNED-SOURCE-COMMIT}
 source_commit=${2:?pinned source commit required for provenance}
+config=${3:-$root/results/e2-ir-20261001/pinned-build/.config}
+scale=0
+if [ "$#" -ge 3 ]; then scale=1; fi
 run="$root/results/e2-kvm-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$run/root/bin" "$run/root/dev" "$run/root/proc" "$run/root/sys" "$run/root/mnt"
-cc -O2 -static -Wall -Wextra -Werror "$root/experiments/e2-ownership/workload.c" -o "$run/root/bin/e2-workload"
+if [ "$scale" -eq 1 ]; then
+  cc -O2 -static -Wall -Wextra -Werror -DE2_SCALE "$root/experiments/e2-ownership/workload.c" -o "$run/root/bin/e2-workload"
+else
+  cc -O2 -static -Wall -Wextra -Werror "$root/experiments/e2-ownership/workload.c" -o "$run/root/bin/e2-workload"
+fi
 cc -O2 -static -Wall -Wextra -Werror "$root/experiments/e2-ownership/guest-exit.c" -o "$run/root/bin/e2-exit"
 cp /usr/bin/busybox "$run/root/bin/busybox"
 cat >"$run/root/init" <<'EOF'
@@ -37,7 +44,7 @@ mknod "$run/root/dev/null" c 1 3
 {
   git -C "$root" rev-parse HEAD
   printf 'kernel_source_commit=%s\n' "$source_commit"
-  sha256sum "$root/results/e2-ir-20261001/pinned-build/.config"
+  sha256sum "$config"
   sha256sum "$image" "$run/initramfs.gz"
   printf 'cpus=4\nram_mib=2048\n'
 } >"$run/provenance.txt"
@@ -54,7 +61,17 @@ printf '%s\n' "$run"
 test "$status" -eq 1
 grep -q '^E2_TRACE_END' "$run/console.log"
 grep -q '^E2_GUEST_EXIT status=0' "$run/console.log"
-for operation in pipe_write pipe_read tmpfs_write tmpfs_read splice_file_pipe splice_pipe_file; do
-  grep -q "^E2_RESULT $operation got=4096 expected=4096" "$run/console.log"
+operations='pipe_write pipe_read tmpfs_write tmpfs_read splice_file_pipe splice_pipe_file'
+if [ "$scale" -eq 1 ]; then
+  operations="$operations eventfd_write eventfd_read timerfd_settime timerfd_read epoll_ctl epoll_wait unix_write unix_read"
+fi
+for operation in $operations; do
+  expected=4096
+  case "$operation" in
+    eventfd_write|eventfd_read|timerfd_read|unix_write|unix_read) expected=8 ;;
+    timerfd_settime|epoll_ctl) expected=0 ;;
+    epoll_wait) expected=1 ;;
+  esac
+  grep -q "^E2_RESULT $operation got=$expected expected=$expected" "$run/console.log"
 done
 python3 "$root/tools/ownership/parse_trace.py" "$run/console.log" "$run/dynamic-counts.tsv"
