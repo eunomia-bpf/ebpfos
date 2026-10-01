@@ -41,6 +41,21 @@ def read_ir(path):
         return stream.read()
 
 
+def writable_definitions(ir):
+    """Native IR globals with storage, excluding declarations and constants."""
+    result = []
+    for line in ir.splitlines():
+        match = re.match(r'^@((?:"(?:\\.|[^"])*"|[^\s=]+))\s*=\s*(.*)$', line)
+        if not match:
+            continue
+        body = match.group(2)
+        if re.search(r'\bexternal\b', body.split('global', 1)[0]):
+            continue
+        if re.search(r'\b(?:global|common)\b', body) and not re.search(r'\bconstant\b', body):
+            result.append(match.group(1))
+    return sorted(result)
+
+
 def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
               extra_ir, build=None, depth=0):
     original = p_round / "components" / unit
@@ -130,7 +145,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             stream.write("import\n")
             for name in sorted(names):
                 stream.write(name + "\n")
-        if build and names and not inline_asm and not intrinsics:
+        if build and names:
             commands = compile_commands(build)
             found = symbol_index(commands, names)
             selected = {providers[name]["object"] for name in imports[key]
@@ -144,12 +159,23 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                 compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
                 if compiled_obj[-1] == "compiled" and str(compiled_obj[2]) not in provider_ir:
                     next_ir.append(compiled_obj[2])
-            if next_ir and depth < 100:
+            if next_ir:
+                if depth >= 100:
+                    (target / "recursion-limit.txt").write_text(
+                        "100 provider expansion rounds reached; closure incomplete\n")
+                    return unit, "recursion_limit", resolved, inline_asm, intrinsics
                 with (target / "recursion.tsv").open("a") as stream:
                     for obj in fresh:
                         stream.write(f"{depth + 1}\t{commands[obj][0]}\n")
                 return build_one(unit, p_round, imports, providers, compiled, out,
                                  table, arena, [*extra_ir, *next_ir], build, depth + 1)
+    state = writable_definitions(text)
+    with (target / "state.tsv").open("w") as stream:
+        stream.write("global\troot\n")
+        for name in state:
+            stream.write(f"{name}\tunadmitted\n")
+    if state:
+        return unit, "unadmitted_state", resolved, inline_asm, intrinsics
     abi_linked = target / "abi-linked.ll"
     if not run(["llvm-link", str(native), str(arena), "-S", "-o", str(abi_linked)],
                target / "abi-link.log"):
