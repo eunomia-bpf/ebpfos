@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--atomic32-id", type=int)
     parser.add_argument("--bit64-id", type=int)
     parser.add_argument("--barrier-id", type=int)
+    parser.add_argument("--tzcnt64-id", type=int)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -42,13 +43,14 @@ def main():
         name = f"kop_smoke_{row['id']}"
         asm = ir_string(base64.b64decode(row["asm_or_intrinsic_b64"]).decode())
         constraints = ir_string(base64.b64decode(row["constraints_b64"]).decode())
+        qualifier = "sideeffect " if row["side_effect"] == "1" else ""
         arguments = ", ".join(f"{type_} %a{index}" for index, type_ in enumerate(types))
         call_arguments = ", ".join(
             f"ptr elementtype(i{width}) %a0" if type_ == "ptr" else
             f"{type_} %a{index}" for index, type_ in enumerate(types))
-        call = (f"  %result = call {result_type} asm sideeffect \"{asm}\", "
+        call = (f"  %result = call {result_type} asm {qualifier}\"{asm}\", "
                 f"\"{constraints}\"({call_arguments})") if result_type != "void" else (
-                f"  call void asm sideeffect \"{asm}\", \"{constraints}\"({call_arguments})")
+                f"  call void asm {qualifier}\"{asm}\", \"{constraints}\"({call_arguments})")
         if result_type == "void":
             ret = "  ret i64 0"
         elif result_type == "i8":
@@ -77,6 +79,8 @@ def main():
         env["P_X86_KOP_BIT64_BTF_ID"] = str(args.bit64_id)
     if args.barrier_id:
         env["P_X86_KOP_COMPILER_BARRIER_BTF_ID"] = str(args.barrier_id)
+    if args.tzcnt64_id:
+        env["P_X86_KOP_TZCNT64_BTF_ID"] = str(args.tzcnt64_id)
     with (out / "lower.log").open("w") as log:
         subprocess.run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                         "-passes=p-x86-lower,verify", "-S", str(source),
@@ -94,6 +98,8 @@ def main():
         ids.append(args.bit64_id)
     if args.barrier_id:
         ids.append(args.barrier_id)
+    if args.tzcnt64_id:
+        ids.append(args.tzcnt64_id)
     expected = {id_: bytes((0x85, 0x40, 0, 0)) + id_.to_bytes(4, "little")
                 for id_ in ids}
     counts = {id_: obj.count(code) for id_, code in expected.items()}
@@ -102,6 +108,8 @@ def main():
           f"atomic32_calls={counts.get(args.atomic32_id, 0)} "
           f"bit64_calls={counts.get(args.bit64_id, 0)} "
           f"barrier_calls={counts.get(args.barrier_id, 0)}")
+    if args.tzcnt64_id:
+        print(f"tzcnt64_calls={counts[args.tzcnt64_id]}")
     if len(rows) != sum(counts.values()):
         raise SystemExit("KOperation call count differs from ready forms")
 

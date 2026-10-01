@@ -971,7 +971,7 @@ asm	cGF1c2U=	fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAoKQ==	1
 asm	cmR0c2M=	PXtheH0sPXtkeH0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9	eyBpNjQsIGk2NCB9ICgp	1	call	cpu_features	unmapped	outside	other_assembly	no	2	1
 asm	cmRwa3J1	PXtheH0sPXtkeH0se2N4fSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	eyBpMzIsIGkzMiB9IChpMzIp	1	call	others	unmapped	outside	other_assembly	no	1	1
 asm	dGVzdGIgJDIsJDE=	PXtAY2Nuen0sKm0saSx+e21lbW9yeX0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9	aTggKHB0ciwgaTMyKQ==	1	call	others	unmapped	outside	other_assembly	yes	37	2
-asm	dHpjbnQgJDEsJDA=	PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	aTY0IChpNjQp	0	call	others	count_trailing_zeros	outside	other_assembly	yes	209	17
+asm	dHpjbnQgJDEsJDA=	PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	aTY0IChpNjQp	0	call	others	count_trailing_zeros	tzcnt64	ready	yes	209	17
 asm	eGFkZGwgJDAsICVnczokMQ==	PXIsPSptLDAsKm0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	aTMyIChwdHIsIGkzMiwgcHRyKQ==	0	call	percpu	unmapped	percpu_access	typed_pointer_proof_needed	no	11	2
 asm	eGNoZ2wgJDAsICQx	PXIsPSptLDAsKm0sfnttZW1vcnl9LH57Y2N9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	aTMyIChwdHIsIGkzMiwgcHRyKQ==	1	call	atomics	atomic_xchg	atomic_xchg32	ready	yes	33	9
 asm	eGNoZ3EgJHswOnF9LCAkMQ==	PXIsPSptLDAsKm0sfnttZW1vcnl9LH57Y2N9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	aTY0IChwdHIsIGk2NCwgcHRyKQ==	1	call	atomics	atomic_xchg	atomic_xchg64	ready	yes	7	2

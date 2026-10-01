@@ -34,6 +34,7 @@ memory_barrier	memory_order_proof_needed	no	3	8	4
 memory_barrier	memory_order_proof_needed	yes	1	157	15
 outside	not_inline_asm	yes	2	829	31
 outside	other_assembly	no	752	1335	40
-outside	other_assembly	yes	154	3523	54
+outside	other_assembly	yes	153	3314	54
 percpu_access	typed_pointer_proof_needed	no	17	131	9
 percpu_access	typed_pointer_proof_needed	yes	11	1931	27
+tzcnt64	ready	yes	1	209	17

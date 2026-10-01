@@ -136,7 +136,8 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
     if (i == 7) body += "\n";
   }
   if (!arguments.empty()) {
-    body += "\n# $1 $2";
+    body += "\n# $1";
+    if (arguments.size() >= 2) body += " $2";
     if (arguments.size() == 3) body += " $3";
   }
   SmallVector<Type *> types;
@@ -145,7 +146,8 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   InlineAsm *operation = InlineAsm::get(type, body,
       arguments.empty() ? "={r0},~{memory}" :
       arguments.size() == 3 ? "={r0},{r1},{r2},{r3},~{memory}" :
-                              "={r0},{r1},{r2},~{memory}", true);
+      arguments.size() == 2 ? "={r0},{r1},{r2},~{memory}" :
+                              "={r0},{r1},~{memory}", true);
   return builder.CreateCall(operation, arguments);
 }
 
@@ -214,6 +216,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned barrierBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_COMPILER_BARRIER_BTF_ID"))
       barrierBtfId = std::strtoul(id, nullptr, 10);
+    unsigned tzcnt64BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_TZCNT64_BTF_ID"))
+      tzcnt64BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -241,6 +246,12 @@ struct Lower : PassInfoMixin<Lower> {
               barrierBtfId && call->arg_empty() && call->getType()->isVoidTy()) {
             emitKoperation(builder, barrierBtfId, barrierBtfId, {}, 64);
             call->eraseFromParent(); ++changed; continue;
+          } else if (rule == "kop_tzcnt64" && isa<CallInst>(call) &&
+                     tzcnt64BtfId && call->arg_size() == 1 &&
+                     call->getType()->isIntegerTy(64) &&
+                     call->getArgOperand(0)->getType()->isIntegerTy(64)) {
+            replacement = emitKoperation(builder, tzcnt64BtfId,
+                tzcnt64BtfId, {call->getArgOperand(0)}, 64);
           } else if (rule == "kop_xadd64" && isa<CallInst>(call) && kopBtfId &&
               call->arg_size() == 3 && call->getType()->isIntegerTy(64) &&
               call->getArgOperand(0)->stripPointerCasts() ==
