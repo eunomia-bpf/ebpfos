@@ -19,7 +19,8 @@
   Linux pointer imports.
 - Full-source ELF still stops in libbpf before verifier on native
   `__register_blkdev` (`results/m1-bpf-load-20261001/guest.log`).
-- Shared arch addition: `asm/string.h`, 47 lines / 1,066 bytes. M1-only arch
+- Shared arch addition: `asm/string.h`, 109 lines / 2,533 bytes, including
+  arena-to-stack, stack-to-arena, and arena fill routines. M1-only arch
   additions: 0. Block L1 additions: 3 bio kfuncs plus scope; the effect block
   is 62 lines / 1,898 bytes, UAPI segment type 13 lines / 266 bytes.
 - Generated `block_device_operations.submit_bio` route runs with the native
