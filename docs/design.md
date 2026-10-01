@@ -163,6 +163,20 @@ preemption, IRQ flags, locks and waits to typed L1 service imports. Unmodified
 subsystem C is then compiled with `-target bpf` against that arch. The size
 of this arch layer is the fixed cost of componentizing new subsystems.
 
+### Automatic within a defined subset
+
+Full automation for arbitrary kernel code is not claimed: ownership inference
+is undecidable in general, shared core objects belong to no subsystem, and
+synchronization is only partly inferable. The componentizer is fully automatic
+within a measured subset. An object class or module is in the subset when its
+private state is reachable from one anchor (ops table or `private_data`), all
+its imports fall in the L1 service catalog or existing handle interfaces, it
+has no inline assembly of its own, its locks guard only owned state or go
+through lock services, and it blocks only through wait-queue patterns. The
+coverage of this subset over all modules and object classes of a kernel build,
+and the per-subsystem cost of every service added to grow it, are the
+headline measurements of problem 2.
+
 ## Prior systems we build on
 
 - **KSplit** (OSDI'22) automates shared-state and synchronization analysis to
