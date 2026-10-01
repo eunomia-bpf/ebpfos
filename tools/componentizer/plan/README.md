@@ -168,3 +168,13 @@ unrecognized native extern sections, one lacks program type, and one has no
 recognized program. Verifier and takeover remain zero. Atomic bit offsets
 are lowered as word offset plus bit within the word; no alignment or foreign
 pointer provenance is inferred from that arithmetic.
+
+Round 6 recognizes the x86 `__put_user` inline-asm family and lowers it to
+one unresolved `bpf_ebpfos_effect_put_user(ptr, u64, u32)` import returning
+the Linux error code. The pass removes the paired x86 `rsp` read/write
+intrinsics only when their use chain is exactly the asm's stack-preservation
+output; unrecognized register uses remain. The effect still needs U's typed
+binding and fault/ownership contract. Four additional forms raise table
+coverage to 247/302; `ns_file_operations` raises codegen to 35/139. KVM
+attempted all 35, with 31 missing external BTF, two native extern-section
+stops, one missing program type, one no program, and zero verifier/takeover.

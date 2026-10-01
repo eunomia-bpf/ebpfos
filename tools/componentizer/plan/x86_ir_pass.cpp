@@ -4,6 +4,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Intrinsics.h"
+#include "llvm/IR/Metadata.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DataLayout.h"
 #include "llvm/ADT/SmallVector.h"
@@ -96,6 +97,18 @@ std::string formKey(StringRef kind, StringRef form, StringRef constraints,
           sideEffect + "\t" + callKind).str();
 }
 
+bool stackRegister(CallInst *call) {
+  if (!call || !call->getCalledFunction() || call->arg_empty()) return false;
+  StringRef name = call->getCalledFunction()->getName();
+  if (!name.starts_with("llvm.read_register") &&
+      !name.starts_with("llvm.write_register")) return false;
+  auto *metadata = dyn_cast<MetadataAsValue>(call->getArgOperand(0));
+  auto *node = metadata ? dyn_cast<MDNode>(metadata->getMetadata()) : nullptr;
+  auto *label = node && node->getNumOperands() == 1 ?
+                dyn_cast<MDString>(node->getOperand(0)) : nullptr;
+  return label && label->getString() == "rsp";
+}
+
 struct Lower : PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     const char *path = std::getenv("P_X86_TABLE");
@@ -146,6 +159,7 @@ struct Lower : PassInfoMixin<Lower> {
         F.removeFnAttr(name);
     }
     unsigned changed = 0, unmapped = 0;
+    SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
         for (Instruction &I : make_early_inc_range(B)) {
@@ -273,6 +287,45 @@ struct Lower : PassInfoMixin<Lower> {
                                                        {call->getType()});
             replacement = builder.CreateCall(cttz,
                                               {call->getArgOperand(0), builder.getFalse()});
+          } else if (rule == "user_put_import" && isa<CallInst>(call) &&
+                     call->arg_size() == 4 &&
+                     call->getArgOperand(2)->getType()->isIntegerTy(64)) {
+            auto *read = dyn_cast<CallInst>(call->getArgOperand(3));
+            SmallVector<CallInst *> writes;
+            bool matched = stackRegister(read) && read->hasOneUse();
+            for (User *use : call->users()) {
+              auto *extract = dyn_cast<ExtractValueInst>(use);
+              if (!extract || extract->getNumIndices() != 1) { matched = false; break; }
+              if (extract->getIndices()[0] != 1) continue;
+              for (User *writeUse : extract->users()) {
+                auto *write = dyn_cast<CallInst>(writeUse);
+                if (!stackRegister(write) || write->arg_size() != 2 ||
+                    write->getArgOperand(1) != extract || !write->use_empty()) {
+                  matched = false; break;
+                }
+                writes.push_back(write);
+              }
+            }
+            if (matched) {
+              Value *value = call->getArgOperand(1);
+              if (value->getType()->getIntegerBitWidth() < 64)
+                value = builder.CreateZExt(value, builder.getInt64Ty());
+              Value *bytes = builder.CreateTrunc(call->getArgOperand(2), builder.getInt32Ty());
+              FunctionCallee effect = M.getOrInsertFunction(
+                  "bpf_ebpfos_effect_put_user",
+                  FunctionType::get(builder.getInt32Ty(),
+                                    {builder.getPtrTy(), builder.getInt64Ty(), builder.getInt32Ty()},
+                                    false));
+              Value *error = builder.CreateCall(effect,
+                  {call->getArgOperand(0), value, bytes});
+              Value *errorPointer = builder.CreateIntToPtr(
+                  builder.CreateSExt(error, builder.getInt64Ty()), builder.getPtrTy());
+              Value *result = PoisonValue::get(call->getType());
+              result = builder.CreateInsertValue(result, errorPointer, 0);
+              replacement = builder.CreateInsertValue(result, builder.getInt64(0), 1);
+              deadRegisterOps.push_back(read);
+              for (CallInst *write : writes) deadRegisterOps.push_back(write);
+            }
           } else if (rule == "current_task" && isa<CallInst>(call) && call->arg_size() == 1) {
             auto *G = dyn_cast<GlobalValue>(call->getArgOperand(0)->stripPointerCasts());
             if (G && G->getName() == "current_task") {
@@ -314,6 +367,8 @@ struct Lower : PassInfoMixin<Lower> {
             ++unmapped;
           }
         }
+    for (Instruction *operation : deadRegisterOps)
+      if (operation->use_empty()) operation->eraseFromParent();
     errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';
     return PreservedAnalyses::none();
   }
