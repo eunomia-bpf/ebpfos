@@ -81,10 +81,20 @@ def provider_slices(target, provider_roots, provider_files, plugin):
     return paths
 
 
+def in_compiled_subtree(source, source_root, subtrees):
+    if not subtrees:
+        return True
+    try:
+        parts = pathlib.Path(source).resolve().relative_to(source_root).parts
+    except ValueError:
+        return False
+    return any(parts[:len(tree)] == tree for tree in subtrees)
+
+
 def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
               extra_ir, subprogram_plugin, build=None, commands=None,
               definitions=None, depth=0, provider_roots=None,
-              provider_files=None):
+              provider_files=None, source_root=None, subtrees=()):
     original = p_round / "components" / unit
     target = out / "components" / unit
     key = unit.name
@@ -107,7 +117,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             row = providers[name]
             if (row["resolution"] != "same_build_c" or
                     compiled[row["object"]]["status"] != "compiled" or
-                    row["source"].endswith("/" + own_source)):
+                    row["source"].endswith("/" + own_source) or
+                    not in_compiled_subtree(row["source"], source_root, subtrees)):
                 continue
             obj = pathlib.Path(row["object"])
             provider_roots[obj].add(name)
@@ -189,6 +200,16 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             stream.write("import\n")
             for name in sorted(names):
                 stream.write(name + "\n")
+        with (target / "donor-edges.tsv").open("w") as stream:
+            stream.write("import\tsource\tobject\tbinding\n")
+            if commands:
+                for name in sorted(names):
+                    if len(definitions[name]) != 1:
+                        continue
+                    obj = next(iter(definitions[name]))
+                    source_path = commands[obj][0]
+                    if not in_compiled_subtree(source_path, source_root, subtrees):
+                        stream.write(f"{name}\t{source_path}\t{obj}\tunbound\n")
         if build and names:
             fresh = collections.defaultdict(set)
             for name in names:
@@ -196,6 +217,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                     continue
                 obj = next(iter(definitions[name]))
                 if (commands[obj][0].endswith("/" + own_source) or
+                        not in_compiled_subtree(commands[obj][0], source_root, subtrees) or
                         name in provider_roots.get(obj, ())):
                     continue
                 fresh[obj].add(name)
@@ -226,7 +248,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                 return build_one(unit, p_round, imports, providers, compiled, out,
                                  table, arena, extra_ir,
                                  subprogram_plugin, build, commands, definitions,
-                                 depth + 1, provider_roots, provider_files)
+                                 depth + 1, provider_roots, provider_files,
+                                 source_root, subtrees)
     state = writable_definitions(text)
     with (target / "state.tsv").open("w") as stream:
         stream.write("global\troot\n")
@@ -267,9 +290,17 @@ def main():
                         help="IR provider reached by the next recursive frontier")
     parser.add_argument("--build", type=pathlib.Path,
                         help="same-build Kbuild tree for recursive provider discovery")
+    parser.add_argument("--source-root", type=pathlib.Path,
+                        help="source tree used for --compiled-subtree boundaries")
+    parser.add_argument("--compiled-subtree", action="append", default=[],
+                        help="source path prefix to compile in; outside C calls become unbound donor edges")
     parser.add_argument("--compact", action="store_true",
                         help="remove regenerated intermediate IR after recording outcomes")
     args = parser.parse_args()
+    if args.compiled_subtree and (not args.source_root or not args.build):
+        parser.error("--compiled-subtree requires --source-root and --build")
+    source_root = args.source_root.resolve() if args.source_root else None
+    subtrees = tuple(pathlib.Path(value).parts for value in args.compiled_subtree)
     subprogram_plugin = args.out.resolve() / "u-global-subprograms.so"
     subprogram_plugin.parent.mkdir(parents=True, exist_ok=True)
     llvm_flags = subprocess.check_output(
@@ -302,7 +333,8 @@ def main():
     def build(unit):
         return build_one(unit, args.p_round, imports, providers, compiled,
                          args.out, args.table, args.arena, args.extra_ir,
-                         subprogram_plugin, build_path, commands, definitions)
+                         subprogram_plugin, build_path, commands, definitions,
+                         source_root=source_root, subtrees=subtrees)
     if args.compact:
         results = []
         for unit in units:
@@ -317,10 +349,12 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(build, units))
     with (args.out / "coverage.tsv").open("w") as stream:
-        stream.write("unit\tstatus\tresolved_original_imports\tremaining_original_imports\tinline_asm_calls\tx86_intrinsics\n")
+        stream.write("unit\tstatus\tresolved_original_imports\tremaining_original_imports\tinline_asm_calls\tx86_intrinsics\tunbound_donor_edges\n")
         for unit, status, resolved, assembly, intrinsics in results:
+            donor_path = args.out / "components" / unit / "donor-edges.tsv"
+            donor_count = sum(1 for _ in donor_path.open()) - 1 if donor_path.exists() else 0
             stream.write(f"{unit}\t{status}\t{resolved}\t{len(imports[unit.name]) - resolved}"
-                         f"\t{assembly}\t{intrinsics}\n")
+                         f"\t{assembly}\t{intrinsics}\t{donor_count}\n")
     counts = collections.Counter(row[1] for row in results)
     print(f"objects={len(results)} resolved occurrences={sum(row[2] for row in results)} "
           + " ".join(f"{key}={value}" for key, value in sorted(counts.items())))
