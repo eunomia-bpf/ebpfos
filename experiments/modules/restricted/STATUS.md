@@ -22,12 +22,9 @@
   one executed fault, 16 source IRQs with no new native entry, and rollback.
   Raw: `results/m3-vq-rng-live-20261001/guest.log`; see
   `virtio-rng-live-summary.md`.
-- Virtqueue inventory: 12 callbacks across six sources; nine have IR stores
-  in the shared Kbuild config. Isolated Kbuild added virtio-rng. See
-  `virtqueue-inventory-summary.md` and `virtio-rng-selection.md`.
-- The native-BTF owner binder matched all nine shared compiled callbacks;
-  raw: `results/m3-vq-owner-scan-20261001/`. See
-  `virtqueue-owner-scan-summary.md` for the remaining effect boundary.
+- Virtqueue inventory: 12 callbacks; nine shared IR stores, all matched by
+  the native-BTF owner binder. Raw: `results/m3-vq-owner-scan-20261001/`;
+  see `virtqueue-inventory-summary.md` and `virtqueue-owner-scan-summary.md`.
 - **Live virtio console control IRQ:** unchanged `control_intr` used one
   generic work effect and a generated queue route. Four QMP port hotplugs
   passed native, fault fallback, source hard IRQ, and native return while
@@ -35,6 +32,9 @@
   `results/m3-vq-control-live-20261001/`; see `virtio-control-live-summary.md`.
 - Restricted providers use the stock verifier. Arena isolation is not used;
   verifier semantics, limits and bytecode structure were not changed.
-- **Config IRQ provider:** unchanged `config_intr` loaded on the stock verifier in
-  KVM; bits 0/2 yielded work/no-work, zero imports. Raw: `results/m3-config-cases-20261001/`; see `virtio-config-provider-summary.md`.
-- Next: accept valid no-work intent, route a live config IRQ, and test fallback/rollback.
+- **Live virtio config IRQ:** unchanged `config_intr` used the generated
+  driver-table route and existing work effect. Four QMP hotplugs passed
+  native, fault fallback, source no-work hard IRQ, and native return. Raw:
+  `results/m3-config-live-attempt-20261001/`; see `virtio-config-live-summary.md`.
+- Next: pass the actual workqueue through the generic effect for a live
+  `virtio_blk` resize callback, which uses a driver-owned queue.

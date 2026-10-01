@@ -8,6 +8,12 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
+#ifdef M3_CONFIG_ROUTE
+#define SOURCE_NAME "ebpfos_device_work_provider"
+#else
+#define SOURCE_NAME "ebpfos_vq_work_provider"
+#endif
+
 static struct bpf_object *load(const char *path)
 {
 	struct bpf_object *object = bpf_object__open_file(path, NULL);
@@ -79,6 +85,9 @@ int main(void)
 	printf("M3_CONTROL_OPEN port=%d control=%d\n", port, control);
 	if (port < 0 || control < 0 ||
 	    command(control, EBPFOS_RESTRICTED_WORK_NEXT, &request) ||
+#ifdef M3_CONFIG_ROUTE
+	    command(control, EBPFOS_RESTRICTED_WORK_NEXT, &request) ||
+#endif
 	    command(control, EBPFOS_RESTRICTED_WORK_STATS, &request))
 		return 1;
 	printf("M3_CONTROL_ROUTE id=%llu\n", request.id);
@@ -99,8 +108,7 @@ int main(void)
 	    phase(control, &request, 1, "fault", 1) ||
 	    command(control, EBPFOS_RESTRICTED_WORK_DETACH, &request))
 		return 1;
-	program = bpf_object__find_program_by_name(source,
-				"ebpfos_vq_work_provider");
+	program = bpf_object__find_program_by_name(source, SOURCE_NAME);
 	if (!program)
 		return 1;
 	request.prog_fd = bpf_program__fd(program);

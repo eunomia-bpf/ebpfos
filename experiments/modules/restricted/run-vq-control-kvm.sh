@@ -5,6 +5,10 @@ ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 BUILD=${M3_BUILD:-"$ROOT/.build/m3-vq-rng-x86_64"}
 RUN=${M3_RUN:-"$ROOT/results/m3-vq-control-live-$(date -u +%Y%m%dT%H%M%SZ)"}
 PROVIDER=${M3_PROVIDER:-"$ROOT/results/m3-vq-control-20261001/provider/restricted.bpf.o"}
+ORACLE_FLAG=
+if [ "${M3_CONFIG_ROUTE:-0}" = 1 ]; then
+    ORACLE_FLAG=-DM3_CONFIG_ROUTE
+fi
 mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/dev" "$RUN/rootfs/proc" "$RUN/rootfs/sys"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 test -r /dev/kvm
@@ -12,7 +16,7 @@ test -r "$BUILD/arch/x86/boot/bzImage"
 clang --target=bpf -O2 -g0 -c \
     "$ROOT/experiments/modules/restricted/hpet-fault.bpf.c" \
     -o "$RUN/fault.bpf.o"
-cc -O2 -static -Wall -Wextra -D__EXPORTED_HEADERS__ \
+cc -O2 -static -Wall -Wextra -D__EXPORTED_HEADERS__ $ORACLE_FLAG \
     -idirafter "$ROOT/kernel/include/uapi" \
     -I"$BUILD/tools/bpf/resolve_btfids/libbpf/include" \
     "$ROOT/experiments/modules/restricted/virtio-control-oracle.c" \

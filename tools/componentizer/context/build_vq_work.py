@@ -48,6 +48,12 @@ def main():
             ",".join(identifier(name) for name in spec["remove_functions"]),
             offsets["VDEV"], offsets["DPRIV"], offsets["OVQ"],
             offsets["WORK"]))) + "\n")
+    else:
+        (out / "route.tsv").write_text("\t".join(map(str, (
+            callback, identifier(spec["driver_table"]),
+            identifier(spec["registration_function"]),
+            identifier(spec["remove_function"]), offsets["FEATURES"],
+            offsets["DPRIV"], offsets["WORK"]))) + "\n")
     llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
                                     "--libs", "core", "passes"], text=True).split()
     run(["clang++", "-fPIC", "-shared",
@@ -58,6 +64,11 @@ def main():
         run(["clang++", "-fPIC", "-shared",
              str(Path(__file__).with_name("vq_work_route_pass.cpp")),
              "-o", str(out / "vq-work-route.so"), *llvm, "-Wl,-z,defs"],
+            out / "route-plugin.log")
+    else:
+        run(["clang++", "-fPIC", "-shared",
+             str(Path(__file__).with_name("device_work_route_pass.cpp")),
+             "-o", str(out / "device-work-route.so"), *llvm, "-Wl,-z,defs"],
             out / "route-plugin.log")
     run(["python3", str(ROOT / "tools/componentizer/package/x86_frontend.py"),
          "--source", spec["source"], "--build", str(args.build.resolve()),

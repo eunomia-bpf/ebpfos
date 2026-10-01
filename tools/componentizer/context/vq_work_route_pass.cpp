@@ -49,6 +49,7 @@ struct Route : PassInfoMixin<Route> {
     LLVMContext &context = module.getContext();
     Type *pointer = PointerType::getUnqual(context);
     Type *i8 = Type::getInt8Ty(context);
+    Type *i64 = Type::getInt64Ty(context);
     Type *voidType = Type::getVoidTy(context);
     Function *trampoline = Function::Create(native->getFunctionType(),
         GlobalValue::InternalLinkage, "ebpfos_generated_vq_work_route", module);
@@ -63,9 +64,10 @@ struct Route : PassInfoMixin<Route> {
     Value *work = builder.CreateConstGEP1_64(i8, owner, rule.ownerWork);
     FunctionCallee dispatch = module.getOrInsertFunction(
         "ebpfos_restricted_work", FunctionType::get(voidType,
-            {pointer, pointer, pointer}, false));
+            {pointer, pointer, pointer, i64}, false));
     cast<Function>(dispatch.getCallee())->setDSOLocal(true);
-    builder.CreateCall(dispatch, {vq, native, work});
+    builder.CreateCall(dispatch, {vq, native, work,
+                                  ConstantInt::get(i64, 0)});
     builder.CreateRetVoid();
 
     unsigned stores = 0;

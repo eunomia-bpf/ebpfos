@@ -37,6 +37,8 @@ with socket.socket(socket.AF_UNIX) as connection:
             lines = log.readlines()
             position = log.tell()
         for line in lines:
+            if "M3_CONTROL_GUEST_RC=" in line and len(seen) < 4:
+                raise RuntimeError(f"guest stopped after phases {sorted(seen)}")
             if "M3_CONTROL_TRIGGER phase=" not in line:
                 continue
             number = int(line.split("M3_CONTROL_TRIGGER phase=", 1)[1].split()[0])
