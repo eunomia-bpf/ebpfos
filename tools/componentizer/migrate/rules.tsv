@@ -1,0 +1,6 @@
+# Owned array cardinality is a semantic ownership fact, not encoded in BTF.
+# owner_type pointer_field scalar_count_field
+pipe_inode_info bufs ring_size
+# BTF calls private an integer, but pipe_buf_operations can use it as an
+# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+zero pipe_buffer private

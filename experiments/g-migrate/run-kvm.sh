@@ -1,0 +1,78 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+run=${G_RUN:-"$root/results/g-migrate-$(date -u +%Y%m%dT%H%M%SZ)"}
+image=${G_IMAGE:-"$root/.build/kernel-x86_64/arch/x86/boot/bzImage"}
+eventfd_arch=${G_EVENTFD_ARCH_OBJ:-"$root/results/z-eventfd-arch-final-20261001/eventfd.o"}
+pipe_arch=${G_PIPE_ARCH_OBJ:-"$root/results/z-arch-20261001/pipe.o"}
+mkdir -p "$run/module" "$run/root/bin" "$run/root/dev" "$run/root/proc" "$run/root/sys"
+run=$(CDPATH='' cd -- "$run" && pwd)
+cp "$image" "$run/kernel.bzImage"
+cp "$root/.build/kernel-x86_64/vmlinux" "$run/vmlinux"
+cp "$root/.build/kernel-x86_64/drivers/block/brd.ko" "$run/brd.ko"
+cp "$eventfd_arch" "$run/eventfd-arch.o"
+cp "$pipe_arch" "$run/pipe-arch.o"
+pahole --btf_encode_detached="$run/eventfd-arena.btf" "$run/eventfd-arch.o"
+pahole --btf_encode_detached="$run/pipe-arena.btf" "$run/pipe-arch.o"
+pahole --btf_encode_detached="$run/brd.btf" "$run/brd.ko"
+sh "$root/tools/componentizer/migrate/build.sh" "$run/gm-gen"
+G_ARENA_BTF="$run/eventfd-arena.btf:$run/pipe-arena.btf" \
+"$run/gm-gen" "$run/vmlinux" \
+  "$root/tools/componentizer/migrate/rules.tsv" \
+  "$root/experiments/e2-ownership/sync-cutover.yaml" \
+  "$run/module/generated.h" "$run/quiesce.txt" \
+  eventfd_ctx pipe_inode_info pipe_buffer
+"$run/gm-gen" "$run/brd.btf" \
+  "$root/tools/componentizer/migrate/rules.tsv" \
+  "$root/experiments/e2-ownership/sync-cutover.yaml" \
+  "$run/module/brd-generated.h" "$run/brd-quiesce.txt" brd_device
+cp "$root/experiments/g-migrate/oracle.c" "$run/module/oracle.c"
+cp "$root/experiments/g-migrate/brd-oracle.c" "$run/module/brd-oracle.c"
+cp "$root/tools/componentizer/migrate/graph.c" "$run/module/graph.c"
+cp "$root/tools/componentizer/migrate/graph.h" "$run/module/graph.h"
+cp "$root/tools/componentizer/migrate/schema.h" "$run/module/schema.h"
+cat >"$run/module/Makefile" <<'EOF'
+obj-m := g_oracle.o
+g_oracle-y := oracle.o brd-oracle.o graph.o
+EOF
+make -s -C "$root/.build/kernel-x86_64" M="$run/module" modules \
+  >"$run/module-build.log" 2>&1
+cc -O2 -static -Wall -Wextra -Werror \
+  "$root/experiments/g-migrate/workload.c" -o "$run/root/bin/g-workload"
+cc -O2 -static -Wall -Wextra -Werror \
+  "$root/experiments/g-migrate/guest-exit.c" -o "$run/root/bin/g-exit"
+cp /usr/bin/busybox "$run/root/bin/busybox"
+cp "$run/module/g_oracle.ko" "$run/root/g_oracle.ko"
+cat >"$run/root/init" <<'EOF'
+#!/bin/busybox sh
+export PATH=/bin
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+echo G_GUEST_BEGIN
+/bin/busybox uname -a
+/bin/busybox insmod /g_oracle.ko
+if [ "$?" -ne 0 ]; then echo G_MODULE_FAIL; /bin/g-exit 1; fi
+/bin/g-workload
+rc=$?
+echo "G_WORKLOAD_RC $rc"
+/bin/g-exit "$rc"
+EOF
+chmod +x "$run/root/init"
+mknod "$run/root/dev/console" c 5 1
+(cd "$run/root" && find . -print | cpio -o -H newc) 2>"$run/cpio.log" | gzip -1 >"$run/initramfs.gz"
+set +e
+timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
+  -device isa-debug-exit,iobase=0xf4,iosize=0x04 -kernel "$run/kernel.bzImage" \
+  -initrd "$run/initramfs.gz" -append 'console=ttyS0 init=/init panic=-1' \
+  -nographic -no-reboot >"$run/guest.log" 2>&1
+rc=$?
+set -e
+printf '%s\n' "$rc" >"$run/qemu-exit-code.txt"
+printf 'G_RUN=%s QEMU_RC=%s\n' "$run" "$rc"
+test "$rc" -eq 1
+grep -q '^G_GUEST_EXIT status=0' "$run/guest.log"
+grep -q 'G_ORACLE_OK eventfd_count=12 pipe_bytes=13' "$run/guest.log"
+grep -q 'G_MIGRATE type=eventfd_ctx.* equal=1' "$run/guest.log"
+grep -q 'G_MIGRATE type=pipe_inode_info.* equal=1' "$run/guest.log"
+grep -q 'G_MIGRATE type=brd_device synthetic=1.* equal=1' "$run/guest.log"
