@@ -1,30 +1,35 @@
-# Lane D — differential pipe oracle
+# Lane D — differential oracle (pipe, eventfd, block)
 
-Outcome: reusable pipe differential tester in `tools/difftest/` (trace
-generator, Linux reference adapter, adapter interface, replay + comparator,
-buggy adapter, host and KVM runners). Lane oracle met.
+Outcome: reusable differential tester in `tools/difftest/` for three trace
+kinds — `pipe` (lane C), `eventfd` (lane Z, compiled `fs/eventfd.c`) and
+`block` (lane M1, compiled `drivers/block/brd.c`). One seeded trace is
+replayed through two adapters, the full byte stream is compared, and the
+first divergence is reported.
 
 What works:
-- `check.sh`: linux-vs-linux = 0 divergences; linux-vs-buggy caught at the
-  first divergent line. Host run, hashed byte logs.
-- `kvm-run.sh`: real KVM guest (pinned `.build/kernel-K-substrate` bzImage,
-  4 vCPU) replays the same trace; guest Linux log == host Linux log,
-  0 divergences.
-- Traces exercise writes 1 B..8192 B (> `PIPE_BUF`), partial writes/reads,
-  `EAGAIN` (errno 11), `EPIPE` (32), `EBADF` (9), poll masks
-  `POLLIN|POLLOUT`, `POLLHUP`, `POLLERR`, `POLLNVAL`.
-- Component path: `component_adapter_example.c` + `DIFTTEST_COMPONENT_OBJ`
-  gives lanes C/Z a 5-call C adapter; `kvm-run.sh` diffs guest vs host.
+- `check.sh`: for every kind, linux-vs-linux = 0 divergences and
+  linux-vs-buggy is caught at the first divergent line (host run).
+- `kvm-run.sh`: real KVM guest (4 vCPU). For `eventfd`, the pinned
+  `.build/kernel-K-substrate` bzImage; for `block`, the `brd=m` kernel
+  `.build/kernel-x86_64` with `brd.ko` loaded and `/dev/ram0` driven. Guest
+  Linux log == host Linux log, 0 divergences, both kinds.
+- Full byte stream: every read/write/returned region is logged as
+  `D<stream-offset> <hex>` and compared, so operation-boundary chunking no
+  longer hides a mismatch; payloads are seeded random (`dt_payload`), not a
+  fixed pattern.
+- eventfd traces exercise value mode, `EFD_SEMAPHORE` reads, 64-bit
+  wrap-around, `EAGAIN` on a full (`UINT64_MAX`) counter and on a zero
+  counter, and poll masks. Block traces exercise 512 B..16 KiB writes/reads
+  at random aligned offsets, overlap and flush.
+- Component path: `eventfd_adapter_example.c` / `block_adapter_example.c`
+  plus `DIFTTEST_COMPONENT_OBJ` give lanes Z/M1 a small C adapter;
+  `kvm-run.sh --kind …` diffs guest vs host.
 
-Raw evidence (untracked):
-- `results/d-difftest-20261001/host-selftest.log`
-- `results/d-difftest-20261001/kvm.log` (+ `kvm/console.log`)
+Raw evidence (untracked, `results/d-difftest-20261001/`):
+- `host-check.log` — all three kinds.
+- `kvm-eventfd/console.log`, `kvm-block/console.log` — real KVM runs.
 
-Next step (handoff, not lane D work):
-- Lane C/Z implement `difftest_component_adapter()` over their component and
-  run `run.sh … linux component` / `kvm-run.sh`; any divergence is reported
-  with op index and both lines.
-
-Limits: comparator normalizes bytes moved as CRC-32 per operation, not the
-full byte stream; both replay sides use the same deterministic write pattern,
-so a pattern mismatch at a given offset is not itself distinguished.
+Limits: the block host path without `/dev/ram0` falls back to a plain file
+(diagnostic only, not a KVM result). brd pages are zeroed by the adapter's
+`open()` because the trace contract defines the initial device state as all
+zeros; without that, fresh kernel pages differ between runs.

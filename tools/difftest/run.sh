@@ -1,21 +1,24 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# run.sh [seed] [nops] [adapter-a] [adapter-b]
+# run.sh [kind] [seed] [nops] [adapter-a] [adapter-b]
 #
 # Generate a deterministic trace, replay it through both adapters, and report
 # the first divergence. Exits 0 when the logs are identical, 1 on divergence.
 #
-# Env:
+#
+# kind is pipe (default), eventfd or block.
+#   DIFTTEST_KIND          trace kind when the positional kind is omitted
 #   DIFTTEST_OUT           output dir (default: a fresh mktemp -d, printed)
-#   DIFTTEST_COMPONENT_OBJ host objects to link in that provide
-#                          difftest_component_adapter() (lane C/Z)
+#   DIFTTEST_COMPONENT_OBJ host object(s) providing the lane's
+#                          difftest_component_<kind>_adapter() symbol
 #   CC                     compiler (default: cc)
 set -eu
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-seed=${1:-1}
-nops=${2:-400}
-a=${3:-linux}
-b=${4:-buggy}
+kind=${1:-${DIFTTEST_KIND:-pipe}}
+seed=${2:-7}
+nops=${3:-400}
+a=${4:-linux}
+b=${5:-buggy}
 out=${DIFTTEST_OUT:-$(mktemp -d "${TMPDIR:-/tmp}/difftest.XXXXXX")}
 cc=${CC:-cc}
 mkdir -p "$out"
@@ -23,18 +26,22 @@ mkdir -p "$out"
 $cc -std=c11 -O2 -Wall -Wextra -Werror -o "$out/difftest-trace" "$here/trace.c"
 # shellcheck disable=SC2086
 $cc -std=c11 -O2 -Wall -Wextra -Werror -o "$out/difftest-replay" \
-	"$here/replay.c" "$here/linux_adapter.c" "$here/buggy_adapter.c" \
-	${DIFTTEST_COMPONENT_OBJ:-}
+	"$here/replay.c" "$here/common.c" "$here/linux_adapter.c" \
+	"$here/buggy_adapter.c" "$here/linux_eventfd_adapter.c" \
+	"$here/buggy_eventfd_adapter.c" "$here/linux_block_adapter.c" \
+	"$here/buggy_block_adapter.c" ${DIFTTEST_COMPONENT_OBJ:-}
 
-"$out/difftest-trace" "$seed" "$nops" > "$out/trace.txt"
-"$out/difftest-replay" --adapter "$a" < "$out/trace.txt" > "$out/$a.log"
+"$out/difftest-trace" "$kind" "$seed" "$nops" > "$out/trace.txt"
+"$out/difftest-replay" --kind "$kind" --adapter "$a" \
+	< "$out/trace.txt" > "$out/$a.log"
 
-if "$out/difftest-replay" --adapter "$b" --compare-other "$out/$a.log" \
-		< "$out/trace.txt" > "$out/divergence.txt"; then
-	printf 'DIFTTEST_PASS %s vs %s: 0 divergences ops=%s seed=%s out=%s\n' \
-		"$a" "$b" "$nops" "$seed" "$out"
+if "$out/difftest-replay" --kind "$kind" --adapter "$b" \
+	--compare-other "$out/$a.log" < "$out/trace.txt" \
+		> "$out/divergence.txt"; then
+	printf 'DIFTTEST_PASS %s %s vs %s: 0 divergences ops=%s seed=%s out=%s\n' \
+		"$kind" "$a" "$b" "$nops" "$seed" "$out"
 else
-	printf 'DIFTTEST_DIVERGENCE %s vs %s seed=%s\n' "$a" "$b" "$seed"
+	printf 'DIFTTEST_DIVERGENCE %s %s vs %s seed=%s\n' "$kind" "$a" "$b" "$seed"
 	cat "$out/divergence.txt"
 	exit 1
 fi

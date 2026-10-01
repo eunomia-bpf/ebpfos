@@ -1,94 +1,91 @@
-/* tools/difftest/trace.c - seeded deterministic pipe-operation trace.
+/* tools/difftest/trace.c - seeded deterministic operation traces.
  * SPDX-License-Identifier: MIT
  *
- * Usage: difftest-trace [seed] [nops] > trace.txt
+ * Usage: difftest-trace [kind] [seed] [nops] > trace.txt
  *
- * One operation per line:
- *   W <len>        blocking write of len bytes
- *   R <len> [nb]   read of up to len bytes; `nb` = O_NONBLOCK
- *   P              poll readiness of both ends
- *   CR             close the read end
- *   CW             close the write end
+ * kind: pipe (default) | eventfd | block.  The header line is
+ * `# difftest <kind> trace v1 seed=<seed> ops=<nops>`; replay reads the seed
+ * back from it to regenerate identical payloads.
  *
- * The trace is built so that no blocking operation can ever wait: a blocking
- * write is only emitted when len fits the modeled free space (<= 8192, well
- * under the 64 KiB default pipe capacity) or when the read end is closed
- * (EPIPE, immediate); a blocking read is only emitted when len bytes are
- * already available or the write end is closed (partial read / EOF). */
+ * pipe ops:    W <len> | R <len> [nb] | P | CR | CW
+ * eventfd ops: O <sem> | W <value> [nb] | R [nb] | P | X
+ *   <value> is the 64-bit little-endian value the operation writes; the
+ *   trace carries it explicitly so the trace documents the exercise of the
+ *   64-bit wrap-around.
+ * block ops:   W <off> <len> | R <off> <len> | F | X
+ *   offsets are 512-byte aligned within the modeled device.
+ *
+ * Trace semantics (see README): no operation may block. */
 #define _GNU_SOURCE
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 static uint64_t rng_state;
+
 static uint64_t rnd(void)
 {
 	rng_state = rng_state * 6364136223846793005ULL + 1442695040888963407ULL;
 	return rng_state >> 17;
 }
 
+/* ---- pipe (lane C, phase 1) -------------------------------------------- */
+
 static const unsigned wlen_tab[] = { 1, 17, 100, 1024, 3000, 4096, 5000, 8192 };
 static const unsigned rlen_tab[] = { 1, 100, 512, 1024, 4096, 8192 };
 #define NTAB(t) (sizeof(t) / sizeof((t)[0]))
 
-/* Returns 1 if a line was emitted. */
 static unsigned emit_write(unsigned *unread, int ropen, int wopen)
 {
 	unsigned len;
 
-	if (!wopen) {			/* write on a closed fd -> EBADF */
+	if (!wopen) {
 		printf("W 100\n");
 		return 1;
 	}
 	len = wlen_tab[rnd() % NTAB(wlen_tab)];
-	if (ropen && *unread + len > 8192)	/* would block; retry small */
+	if (ropen && *unread + len > 8192)
 		len = 1 + (unsigned)(rnd() % 100);
 	if (ropen && *unread + len > 8192)
-		return 0;			/* still full; caller emits P */
+		return 0;
 	printf("W %u\n", len);
 	if (ropen)
-		*unread += len;			/* reader open: bytes are buffered */
+		*unread += len;
 	else
-		*unread = 0;			/* EPIPE: nothing buffered */
+		*unread = 0;
 	return 1;
 }
 
-static unsigned emit_read(unsigned *unread, int ropen, int wopen)
+static void emit_pipe_read(unsigned *unread, int ropen, int wopen)
 {
 	unsigned len = rlen_tab[rnd() % NTAB(rlen_tab)];
 	unsigned got;
 	int nb = (int)(rnd() % 2);
 
-	if (!ropen) {				/* read on a closed fd -> EBADF */
+	if (!ropen) {
 		printf("R %u%s\n", len, nb ? " nb" : "");
-		return 1;
+		return;
 	}
 	if (!nb && wopen && *unread < len)
-		nb = 1;				/* blocking read would wait */
+		nb = 1;
 	printf("R %u%s\n", len, nb ? " nb" : "");
 	got = *unread < len ? *unread : len;
 	*unread -= got;
-	return 1;
 }
 
-int main(int argc, char **argv)
+static void gen_pipe(unsigned nops, uint64_t seed)
 {
-	uint64_t seed = argc > 1 ? strtoull(argv[1], NULL, 0) : 1;
-	unsigned nops = argc > 2 ? (unsigned)strtoul(argv[2], NULL, 0) : 300;
 	unsigned unread = 0, i;
 	unsigned cr_at = nops * 88 / 100, cw_at = nops * 95 / 100;
 	int ropen = 1, wopen = 1;
 
 	rng_state = seed;
-	printf("# difftest trace v1 seed=%llu ops=%u\n",
+	printf("# difftest pipe trace v1 seed=%llu ops=%u\n",
 	       (unsigned long long)seed, nops);
 	for (i = 0; i < nops; i++) {
 		unsigned r = (unsigned)(rnd() % 100);
 
-		/* Close events are scheduled late so the middle of the trace
-		 * exercises live-pipe semantics (EAGAIN, partial reads,
-		 * partial writes), and both ends stay open long enough for
-		 * EPIPE and EBADF to be reachable at the end. */
 		if (i == cr_at) {
 			printf("CR\n");
 			ropen = 0;
@@ -100,31 +97,131 @@ int main(int argc, char **argv)
 			continue;
 		}
 		if (ropen && wopen && unread > 4096) {
-			/* Pin writes block when the buffer is full; drain it
-			 * with a nonblocking read first. */
 			unsigned len = rlen_tab[rnd() % NTAB(rlen_tab)] | 1;
+
 			printf("R %u nb\n", len);
 			unread -= unread < len ? unread : len;
 		} else if (r < 40) {
 			if (!emit_write(&unread, ropen, wopen))
 				printf("P\n");
 		} else if (r < 70) {
-			emit_read(&unread, ropen, wopen);
+			emit_pipe_read(&unread, ropen, wopen);
 		} else if (r < 82) {
 			printf("P\n");
 		} else if (!ropen && wopen) {
-			/* Write with the read end gone: EPIPE (SIGPIPE must
-			 * be ignored by the harness). */
 			printf("W 100\n");
 			unread = 0;
 		} else if (ropen && wopen) {
-			/* Fill towards capacity so the next blocking write or
-			 * the drain branch above has work to do. */
 			printf("W 4096\n");
 			unread += 4096;
 		} else {
 			printf("P\n");
 		}
 	}
+}
+
+/* ---- eventfd ----------------------------------------------------------- */
+
+static const unsigned long long ef_val_tab[] = {
+	0, 1, 2, 0xfffffffffffffffeULL, 0xffffffffffffffffULL,
+	0x8000000000000000ULL, 12345, 0x0000000100000000ULL
+};
+
+static void gen_eventfd(unsigned nops, uint64_t seed)
+{
+	unsigned long long cnt = 0;	/* modeled 64-bit counter */
+	int sem = 1;			/* exercise EFD_SEMAPHORE reads */
+	unsigned i;
+
+	rng_state = seed;
+	printf("# difftest eventfd trace v1 seed=%llu ops=%u\n",
+	       (unsigned long long)seed, nops);
+	for (i = 0; i < nops; i++) {
+		unsigned r = (unsigned)(rnd() % 100);
+
+		if (i == 0) {
+			printf("O 1\n");
+			continue;
+		}
+		/* Writes: a nonblocking write succeeds with the full 64-bit
+		 * value unless the counter is UINT64_MAX (EAGAIN); a
+		 * blocking write wraps. Reads: semaphore mode consumes 1
+		 * (EAGAIN when empty), value mode drains the whole counter.
+		 * Blocking reads happen only when data is present. */
+		if (r < 40) {
+			unsigned long long v =
+				ef_val_tab[rnd() % NTAB(ef_val_tab)];
+
+			/* All eventfd writes carry O_NONBLOCK: a blocking
+			 * write of a large value waits until the counter can
+			 * absorb it, and a blocking read waits until data. */
+			printf("W %llu nb\n", v);
+			if (cnt == ~0ULL)
+				continue;	/* EAGAIN */
+			cnt += v;		/* 64-bit wrap */
+		} else if (r < 70) {
+			/* Reads are always O_NONBLOCK, for the same reason:
+			 * once the two sides' counters diverge a blocking
+			 * read can wait forever on an empty eventfd. */
+			printf("R nb\n");
+			if (cnt == 0)
+				continue;	/* EAGAIN */
+			cnt = sem ? cnt - 1 : 0;
+		} else if (r < 90) {
+			printf("P\n");
+		} else {
+			printf("W 1 nb\n");	/* nonblocking add */
+			if (cnt != ~0ULL)
+				cnt += 1;
+		}
+	}
+}
+
+/* ---- block device ------------------------------------------------------ */
+
+#define BLK_TAIL (4L * 1024 * 1024)	/* modeled window inside the 32 MiB brd */
+#define BLK_SEC  512L
+
+static const unsigned blk_len_tab[] = { 512, 1024, 4096, 8192, 16384 };
+
+static void gen_block(unsigned nops, uint64_t seed)
+{
+	unsigned i;
+
+	rng_state = seed;
+	printf("# difftest block trace v1 seed=%llu ops=%u size=%ld\n",
+	       (unsigned long long)seed, nops, BLK_TAIL);
+	for (i = 0; i < nops; i++) {
+		unsigned r = (unsigned)(rnd() % 100);
+		unsigned len = blk_len_tab[rnd() % NTAB(blk_len_tab)];
+		long off = (long)(rnd() % (unsigned)((BLK_TAIL - 16384)
+						     / BLK_SEC)) * BLK_SEC;
+
+		if (r < 55) {
+			printf("W %ld %u\n", off, len);
+		} else if (r < 90) {
+			printf("R %ld %u\n", off, len);
+		} else if (r < 95) {
+			printf("F\n");
+		} else {
+			printf("R %ld 512\n", (long)(rnd() % 8) * BLK_SEC);
+		}
+	}
+}
+
+int main(int argc, char **argv)
+{
+	const char *kind = argc > 1 ? argv[1] : "pipe";
+	uint64_t seed = argc > 2 ? strtoull(argv[2], NULL, 0) : 1;
+	unsigned nops = argc > 3 ? (unsigned)strtoul(argv[3], NULL, 0) : 300;
+
+	if (!strcmp(kind, "pipe"))
+		gen_pipe(nops, seed);
+	else if (!strcmp(kind, "eventfd"))
+		gen_eventfd(nops, seed);
+	else if (!strcmp(kind, "block"))
+		gen_block(nops, seed);
+	else
+		fprintf(stderr, "unknown trace kind '%s'\n", kind);
 	return 0;
 }

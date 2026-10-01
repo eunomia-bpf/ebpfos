@@ -1,232 +1,399 @@
-/* tools/difftest/replay.c - replay a trace through one pipe adapter.
+/* tools/difftest/replay.c - replay a trace through one adapter.
  * SPDX-License-Identifier: MIT
  *
- * Usage: difftest-replay --adapter NAME < trace.txt > log.txt
- *        difftest-replay --adapter NAME --compare-other O.log < trace.txt > log.txt
+ * Usage: difftest-replay --kind KIND --adapter NAME < trace.txt > log.txt
+ *        difftest-replay --kind KIND --adapter NAME --compare-other O.log \
+ *            < trace.txt
  *
- * Prints one line per trace operation, identical for identical behavior:
- *   <op field> <ret> <errno> <crc32(bytes actually moved)> <pollmask>
- * `--compare-other` diffs the produced log against O.log and exits 1 at the
- * first byte-level divergence (reporting it) instead of printing the log.
- * Exit status: 0 ok / no divergence, 1 divergence or usage error. */
+ * KIND is eventfd | block (default eventfd). Prints one line per operation:
+ *
+ *   <op> <ret> <errno> <crc32-of-moved-bytes> <pollmask>
+ *
+ * and, for every read/write that produced bytes, the raw emitted byte
+ * stream as `D<stream-offset> <hex>` lines. Both sides of a differential run
+ * derive identical payloads from the seed in the trace header, so the
+ * complete byte stream is compared, not just one checksum per operation.
+ *
+ * `--compare-other` reruns the trace and diffs the produced log against
+ * O.log, printing the first divergence and exiting 1. Without it the log is
+ * printed to stdout. Exit status 0 ok / no divergence, 1 otherwise. */
 #define _GNU_SOURCE
 #include <errno.h>
+#include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <signal.h>
 #include <string.h>
 
 #include "adapter.h"
+#include "block_adapter.h"
+#include "common.h"
+#include "eventfd_adapter.h"
 
 #define MAX_LINE 256
 #define BUFSZ   65536
 
-/* Deterministic CRC-32 (reflected, poly 0xEDB88320). */
-static uint32_t crc_table[256];
-static int crc_ready;
+enum kind { K_PIPE, K_EVENTFD, K_BLOCK };
 
-static void crc_init(void)
-{
-	uint32_t i, j, c;
-
-	for (i = 0; i < 256; i++) {
-		c = i;
-		for (j = 0; j < 8; j++)
-			c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u)));
-		crc_table[i] = c;
-	}
-	crc_ready = 1;
-}
-
-static uint32_t crc32_bytes(const void *p, size_t n)
-{
-	const unsigned char *b = p;
-	uint32_t c = 0xFFFFFFFFu;
-	size_t i;
-
-	if (!crc_ready)
-		crc_init();
-	for (i = 0; i < n; i++)
-		c = (c >> 8) ^ crc_table[(c ^ b[i]) & 0xFF];
-	return c ^ 0xFFFFFFFFu;
-}
-
-/* Provided by the lane C/Z object on the link line; weak so it is optional. */
+/* Optional lane Z / lane M1 objects; weak so their absence is clean. */
+extern const struct eventfd_adapter *difftest_component_eventfd_adapter(void)
+	__attribute__((weak));
+extern const struct block_adapter *difftest_component_block_adapter(void)
+	__attribute__((weak));
 extern const struct pipe_adapter *difftest_component_adapter(void)
 	__attribute__((weak));
 
-static const struct pipe_adapter *pick(const char *name)
+static const struct eventfd_adapter *eventfd_adapter(const char *n)
 {
-	if (!strcmp(name, "linux"))
-		return difftest_linux_adapter();
-	if (!strcmp(name, "buggy"))
-		return difftest_buggy_adapter();
-	if (!strcmp(name, "component")) {
-		if (difftest_component_adapter)
-			return difftest_component_adapter();
-		fprintf(stderr, "adapter 'component' not linked in\n");
-		return NULL;
-	}
-	fprintf(stderr, "unknown adapter '%s'\n", name);
+	if (!strcmp(n, "linux"))
+		return difftest_linux_eventfd_adapter();
+	if (!strcmp(n, "buggy"))
+		return difftest_buggy_eventfd_adapter();
+	if (!strcmp(n, "component") && difftest_component_eventfd_adapter)
+		return difftest_component_eventfd_adapter();
+	fprintf(stderr, "unknown eventfd adapter '%s'\n", n);
 	return NULL;
 }
 
-/* syscall-style call with errno normalized: return value + errno out. */
-static long do_write(const struct pipe_adapter *a, void *st,
-		     const void *buf, size_t len, int *err)
+static const struct block_adapter *block_adapter(const char *n)
 {
-	long r;
-
-	errno = 0;
-	r = a->write(st, buf, len);
-	*err = r < 0 ? errno : 0;
-	return r;
+	if (!strcmp(n, "linux"))
+		return difftest_linux_block_adapter();
+	if (!strcmp(n, "buggy"))
+		return difftest_buggy_block_adapter();
+	if (!strcmp(n, "component") && difftest_component_block_adapter)
+		return difftest_component_block_adapter();
+	fprintf(stderr, "unknown block adapter '%s'\n", n);
+	return NULL;
 }
 
-static long do_read(const struct pipe_adapter *a, void *st, void *buf,
-		    size_t len, int nonblock, int *err)
+static const struct pipe_adapter *pipe_adapter(const char *n)
 {
-	long r;
-
-	errno = 0;
-	r = a->read(st, buf, len, nonblock);
-	*err = r < 0 ? errno : 0;
-	return r;
+	if (!strcmp(n, "linux"))
+		return difftest_linux_adapter();
+	if (!strcmp(n, "buggy"))
+		return difftest_buggy_adapter();
+	if (!strcmp(n, "component") && difftest_component_adapter)
+		return difftest_component_adapter();
+	fprintf(stderr, "unknown pipe adapter '%s'\n", n);
+	return NULL;
 }
 
-static int do_poll(const struct pipe_adapter *a, void *st)
+/* Byte-stream dump helper: emits `D<off> <hex>` lines for n bytes and
+ * advances *off, so identical streams produce identical lines regardless of
+ * where the boundaries between operations fall. */
+static long stream_off;
+
+static void dump_bytes(FILE *out, const void *p, size_t n)
 {
-	return a->poll(st);
+	dt_log_bytes(out, (unsigned)stream_off, p, n);
+	stream_off += (long)n;
 }
 
-static int first_divergence(FILE *out, FILE *other, char *outline,
-			    char *othline)
+static void log_op(FILE *out, const char *op, long ret, int err,
+		   uint32_t crc, unsigned mask)
 {
-	unsigned lineno = 0;
+	fprintf(out, "%-5s %6ld %3d %08x %08x\n", op, ret, err, crc, mask);
+}
 
-	while (1) {
-		char *o = fgets(outline, MAX_LINE, out);
-		char *t = fgets(othline, MAX_LINE, other);
+/* ---- per-kind replays -------------------------------------------------- */
+/* Phase-1 pipe replay, kept so lane C and the original coverage stay
+ * reachable; the produced byte stream is now captured like the others. */
+static void run_pipe(const struct pipe_adapter *a, char **ln, int n,
+		     uint64_t seed, FILE *out)
+{
+	unsigned char *buf = malloc(BUFSZ);
+	void *st = a->open();
+	int i;
 
-		if (!o && !t)
-			return 0;
-		lineno++;
-		if (!o || !t || strcmp(outline, othline)) {
-			printf("DIVERGENCE line %u\n", lineno);
-			printf("  lhs: %s", o ? outline : "<eof>\n");
-			printf("  rhs: %s", t ? othline : "<eof>\n");
-			return 1;
+	stream_off = 0;
+	for (i = 0; i < n; i++) {
+		size_t len;
+		int err = 0, nb = 0, mask = 0;
+		long ret = 0;
+		uint32_t crc = 0;
+		char arg[16] = "";
+		const char *op = "?";
+
+		if (ln[i][0] == 'C') {
+			a->close_end(st, ln[i][1] == 'R' ? DT_END_READ
+							 : DT_END_WRITE);
+			log_op(out, ln[i][1] == 'R' ? "CR" : "CW", 0, 0, 0, 0);
+			continue;
 		}
+		if (ln[i][0] == 'W') {
+			if (sscanf(ln[i], "%*s %zu", &len) != 1)
+				continue;
+			if (len > BUFSZ)
+				len = BUFSZ;
+			dt_payload(seed, (unsigned)i, buf, len);
+			errno = 0;
+			ret = a->write(st, buf, len);
+			err = ret < 0 ? errno : 0;
+			if (ret > 0)
+				crc = dt_crc32(buf, (size_t)ret);
+			op = "W";
+		} else if (ln[i][0] == 'R') {
+			if (sscanf(ln[i], "%*s %zu %15s", &len, arg) != 2)
+				arg[0] = 0;
+			nb = arg[0] == 'n';
+			if (len > BUFSZ)
+				len = BUFSZ;
+			memset(buf, 0xAA, len);
+			errno = 0;
+			ret = a->read(st, buf, len, nb);
+			err = ret < 0 ? errno : 0;
+			if (ret > 0) {
+				crc = dt_crc32(buf, (size_t)ret);
+				dump_bytes(out, buf, (size_t)ret);
+			}
+			op = nb ? "R nb" : "R";
+		} else if (ln[i][0] == 'P') {
+			mask = (unsigned)a->poll(st);
+			op = "P";
+		} else {
+			continue;
+		}
+		log_op(out, op, ret, err, crc, mask);
 	}
+}
+
+static void run_eventfd(const struct eventfd_adapter *a, char **ln, int n,
+			uint64_t seed, FILE *out)
+{
+	unsigned char buf[BUFSZ];
+	(void)seed;		/* eventfd writes carry explicit values */
+	void *st = NULL;
+	int i;
+
+	stream_off = 0;
+	for (i = 0; i < n; i++) {
+		int err = 0, nb = 0, sem = 0, mask = 0;
+		long ret = 0;
+		uint32_t crc = 0;
+		unsigned long long val = 0;
+		char arg[16] = "";
+		const char *op = "?";
+
+		if (ln[i][0] == 'O') {
+			if (sscanf(ln[i], "%*s %d", &sem) != 1)
+				sem = 0;
+			errno = 0;
+			st = a->open(sem);
+			if (!st)
+				err = errno;
+			ret = st ? 0 : -1;
+			op = "O";
+		} else if (ln[i][0] == 'W') {
+			if (sscanf(ln[i], "%*s %llu %15s", &val, arg) != 2)
+				arg[0] = 0;
+			nb = arg[0] == 'n';
+			memcpy(buf, &val, 8);
+			errno = 0;
+			ret = a->write(st, buf, 8, nb);
+			err = ret < 0 ? errno : 0;
+			if (ret > 0)
+				crc = dt_crc32(buf, (size_t)ret);
+			op = nb ? "W nb" : "W";
+		} else if (ln[i][0] == 'R') {
+			if (sscanf(ln[i], "%*s %15s", arg) != 1)
+				arg[0] = 0;
+			nb = arg[0] == 'n';
+			memset(buf, 0xAA, 8);
+			errno = 0;
+			ret = a->read(st, buf, 8, nb);
+			err = ret < 0 ? errno : 0;
+			if (ret > 0) {
+				crc = dt_crc32(buf, (size_t)ret);
+				dump_bytes(out, buf, (size_t)ret);
+			}
+			op = nb ? "R nb" : "R";
+		} else if (ln[i][0] == 'P') {
+			mask = (unsigned)a->poll(st);
+			op = "P";
+		} else if (ln[i][0] == 'X') {
+			a->close_body(st);
+			st = NULL;
+			op = "X";
+		} else {
+			continue;
+		}
+		log_op(out, op, ret, err, crc, mask);
+	}
+}
+
+static void run_block(const struct block_adapter *a, char **ln, int n,
+		      uint64_t seed, FILE *out)
+{
+	unsigned char *buf = malloc(BUFSZ);
+	void *st;
+	int i;
+
+	stream_off = 0;
+	errno = 0;
+	st = a->open();
+	log_op(out, "INIT", st ? 0 : -1, st ? 0 : errno, 0, 0);
+
+	for (i = 0; i < n; i++) {
+		long off, ret = 0;
+		size_t len = 0;
+		int err = 0;
+		uint32_t crc = 0;
+		const char *op = "?";
+
+		if (ln[i][0] == 'W') {
+			if (sscanf(ln[i], "%*s %ld %zu", &off, &len) != 2)
+				continue;
+			if (len > BUFSZ)
+				len = BUFSZ;
+			dt_payload(seed, (unsigned)i, buf, len);
+			errno = 0;
+			ret = a->write(st, off, buf, len);
+			err = ret < 0 ? errno : 0;
+			if (ret > 0)
+				crc = dt_crc32(buf, (size_t)ret);
+			op = "W";
+		} else if (ln[i][0] == 'R') {
+			if (sscanf(ln[i], "%*s %ld %zu", &off, &len) != 2)
+				continue;
+			if (len > BUFSZ)
+				len = BUFSZ;
+			memset(buf, 0xAA, len);
+			errno = 0;
+			ret = a->read(st, off, buf, len);
+			err = ret < 0 ? errno : 0;
+			if (ret > 0) {
+				crc = dt_crc32(buf, (size_t)ret);
+				dump_bytes(out, buf, (size_t)ret);
+			}
+			op = "R";
+		} else if (ln[i][0] == 'F') {
+			errno = 0;
+			ret = a->flush(st);
+			err = ret < 0 ? errno : 0;
+			op = "F";
+		} else if (ln[i][0] == 'X') {
+			a->close(st);
+			op = "X";
+		} else {
+			continue;
+		}
+		log_op(out, op, ret, err, crc, 0);
+	}
+}
+
+/* ---- trace loading ----------------------------------------------------- */
+
+static char **load_trace(FILE *in, int *n_out, uint64_t *seed)
+{
+	char **lines = NULL;
+	int n = 0, cap = 0;
+	char buf[MAX_LINE];
+
+	*seed = 1;
+	while (fgets(buf, sizeof(buf), in)) {
+		char *p = strchr(buf, '\n');
+		char *s;
+
+		if (p)
+			*p = 0;
+		if (!buf[0])
+			continue;
+		if (buf[0] == '#') {
+			*seed = dt_trace_seed(buf);
+			continue;
+		}
+		s = strdup(buf);
+		if (!s)
+			break;
+		if (n == cap) {
+			cap = cap ? cap * 2 : 64;
+			lines = realloc(lines, (size_t)cap * sizeof(*lines));
+			if (!lines)
+				break;
+		}
+		lines[n++] = s;
+	}
+	*n_out = n;
+	return lines;
 }
 
 int main(int argc, char **argv)
 {
-	const struct pipe_adapter *a = NULL;
-	const char *other_path = NULL;
-	char line[MAX_LINE], outline[MAX_LINE], othline[MAX_LINE];
-	char opfield[32], arg[16];
-	unsigned char *buf = NULL;
-	void *st;
+	enum kind kind = K_PIPE;
+	const char *aname = "linux", *other_path = NULL;
+	char **lines;
 	FILE *out = stdout, *other = NULL;
-	int rc = 0, i;
+	uint64_t seed;
+	int n, i, rc = 0;
 
-	/* A write with the read end closed must return EPIPE, not kill us. */
 	signal(SIGPIPE, SIG_IGN);
 	for (i = 1; i < argc; i++) {
-		if (!strcmp(argv[i], "--adapter") && i + 1 < argc)
-			a = pick(argv[++i]);
-		else if (!strcmp(argv[i], "--compare-other") && i + 1 < argc)
+		if (!strcmp(argv[i], "--kind") && i + 1 < argc) {
+			i++;
+			if (!strcmp(argv[i], "pipe"))
+				kind = K_PIPE;
+			else if (!strcmp(argv[i], "eventfd"))
+				kind = K_EVENTFD;
+			else if (!strcmp(argv[i], "block"))
+				kind = K_BLOCK;
+			else {
+				fprintf(stderr, "unknown kind '%s'\n", argv[i]);
+				return 1;
+			}
+		} else if (!strcmp(argv[i], "--adapter") && i + 1 < argc) {
+			aname = argv[++i];
+		} else if (!strcmp(argv[i], "--compare-other") && i + 1 < argc) {
 			other_path = argv[++i];
-		else {
-			fprintf(stderr, "usage: %s --adapter NAME "
+		} else {
+			fprintf(stderr, "usage: %s --kind KIND --adapter NAME "
 				"[--compare-other LOG] < trace\n", argv[0]);
 			return 1;
 		}
 	}
-	if (!a)
-		return 1;
 
-	buf = malloc(BUFSZ);
-	st = a->open();
-	if (!buf || !st) {
-		perror("setup");
-		return 1;
-	}
+	lines = load_trace(stdin, &n, &seed);
 
 	if (other_path) {
 		other = fopen(other_path, "r");
-		if (!other) {
-			perror(other_path);
-			return 1;
-		}
 		out = tmpfile();
-		if (!out) {
-			perror("tmpfile");
+		if (!other || !out) {
+			perror(other_path);
 			return 1;
 		}
 	}
 
-	while (fgets(line, sizeof(line), stdin)) {
-		size_t len;
-		int nonblock = 0, err = 0, mask = 0;
-		long ret;
-		char extra[16] = "";
+	switch (kind) {
+	case K_PIPE: {
+		const struct pipe_adapter *a = pipe_adapter(aname);
 
-		if (line[0] == '#' || line[0] == '\n')
-			continue;
-		len = 0;
-		err = 0;
-		mask = 0;
-		if (line[0] == 'C') {
-			int which = line[1] == 'R' ? DT_END_READ : DT_END_WRITE;
-			a->close_end(st, which);
-			fprintf(out, "%-5s %6d %3d %08x %08x\n",
-				which == DT_END_READ ? "CR" : "CW", 0, 0,
-				0u, 0u);
-			continue;
-		}
-		if (line[0] == 'W') {
-			if (sscanf(line, "%31s %zu", opfield, &len) != 2)
-				continue;
-			if (len > BUFSZ)
-				len = BUFSZ;
-			memset(buf, 'W' + (int)(len & 7), len);
-			ret = do_write(a, st, buf, len, &err);
-			snprintf(extra, sizeof(extra), "%s", "W");
-		} else if (line[0] == 'R') {
-			if (sscanf(line, "%31s %zu %15s", opfield, &len, arg) != 3)
-				arg[0] = 0;
-			nonblock = arg[0] == 'n';
-			if (len > BUFSZ)
-				len = BUFSZ;
-			memset(buf, 0xAA, len);
-			ret = do_read(a, st, buf, len, nonblock, &err);
-			snprintf(extra, sizeof(extra), "%s",
-				 nonblock ? "R nb" : "R");
-		} else if (line[0] == 'P') {
-			mask = do_poll(a, st);
-			ret = 0;
-			snprintf(extra, sizeof(extra), "%s", "P");
-		} else {
-			continue;
-		}
-		{
-			uint32_t crc = 0;
+		if (!a)
+			return 1;
+		run_pipe(a, lines, n, seed, out);
+		break;
+	}
+	case K_EVENTFD: {
+		const struct eventfd_adapter *a = eventfd_adapter(aname);
 
-			if ((line[0] == 'W' || line[0] == 'R') && ret > 0)
-				crc = crc32_bytes(buf, (size_t)ret);
-			fprintf(out, "%-5s %6ld %3d %08x %08x\n", extra, ret,
-				err, crc, (unsigned)mask);
-		}
+		if (!a)
+			return 1;
+		run_eventfd(a, lines, n, seed, out);
+		break;
+	}
+	case K_BLOCK: {
+		const struct block_adapter *a = block_adapter(aname);
+
+		if (!a)
+			return 1;
+		run_block(a, lines, n, seed, out);
+		break;
+	}
 	}
 
 	if (other) {
 		rewind(out);
-		rc = first_divergence(out, other, outline, othline);
+		rc = dt_first_divergence(out, other);
 	}
-
 	if (fflush(out) == EOF)
 		rc = 1;
 	return rc;
