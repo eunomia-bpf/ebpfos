@@ -108,6 +108,8 @@ static __always_inline int run_iter(struct tmpfs_frame *frame, int write)
 				break;
 			if (index >= EBPFOS_TMPFS_CAPACITY)
 				break;
+			/* Keep the checked sum intact for the stock verifier. */
+			barrier_var(index);
 			buffer[i] = state->bytes[index];
 		}
 		copied = bpf_ebpfos_effect_copy_to_iter(frame->object_id,
@@ -124,6 +126,8 @@ static __always_inline int run_iter(struct tmpfs_frame *frame, int write)
 					break;
 				if (index >= EBPFOS_TMPFS_CAPACITY)
 					break;
+				/* Keep the checked sum intact for the stock verifier. */
+				barrier_var(index);
 				state->bytes[index] = buffer[i];
 			}
 			if (position + copied > state->size)

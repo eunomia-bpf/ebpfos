@@ -58,8 +58,23 @@ cc -O2 -Wall -Wextra -Werror components/clean/tmpfs-file/export_import.c \
 results/tmpfs-clean-20261001/test_export
 ```
 
-These checks establish compilation and non-consuming Linux export only. A
-real KVM verifier load, routed BusyBox read, append, retired-entry counter,
-and live replacement remain unexecuted at this step. The component uses the
-stock verifier; its map-backed state is verifier checked, unlike arena compat
-components whose safety is isolation rather than verification.
+`run-kvm-load.sh` builds a guest payload and boots a real four-vCPU, 1 GiB
+KVM guest. In `results/tmpfs-clean-kvm-20261001T091727Z/`, Linux
+`7.1.8-00118-g7cdde962e973-dirty` (GCC 13.3.0) accepted the Clang 18.1.3
+BPF object on its stock verifier. The guest exported `/tmp/hello` (a tmpfs
+regular file) with `pread`, confirmed its live FD offset stayed at 3, imported
+the seven bytes into a frozen 65,552-byte map, and loaded the provider.
+`TMPFS_VERIFIER_LOAD_PASS` and guest exit status zero are in `console.log`;
+the image, BPF object, initramfs hashes and full verifier failure from the
+preceding attempt are under `results/tmpfs-clean-kvm-20261001T091727Z/` and
+`results/tmpfs-clean-kvm-20261001T091627Z/`. The first load failed a real map
+bound check because Clang split the checked index into two additions. The
+source now keeps the checked combined index intact for the stock verifier;
+no verifier rule or budget was changed. The shared kernel checkout was dirty
+while other lanes built it, so the recorded image hash and guest version are
+the reliable identity for this diagnostic run.
+
+Routed BusyBox read, append, retired-entry counter, and live replacement
+remain unexecuted. The component uses the stock verifier; its map-backed
+state is verifier checked, unlike arena compat components whose safety is
+isolation rather than verification.
