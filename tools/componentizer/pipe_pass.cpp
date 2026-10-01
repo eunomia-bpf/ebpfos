@@ -15,6 +15,7 @@
 #include <fstream>
 #include <functional>
 #include <memory>
+#include <map>
 #include <optional>
 #include <set>
 #include <sstream>
@@ -156,6 +157,7 @@ public:
             if (owned(unit, objectClass(gep->getSourceElementType())))
               sites.push_back(gep);
     unsigned converted = 0;
+    std::map<Function *, Value *> roots;
     for (GetElementPtrInst *gep : sites) {
       StringRef cls = objectClass(gep->getSourceElementType());
       auto *field = gep->getNumIndices() == 2 ?
@@ -189,27 +191,37 @@ public:
       if (!memoryOnly) {
         report << "needs_import";
       } else {
-        IRBuilder<> builder(gep);
-        Value *handle = builder.CreateCall(current);
-        Value *offset = builder.CreateCall(lookup, {handle});
-        BasicBlock *start = gep->getParent();
-        BasicBlock *ready = start->splitBasicBlock(gep, "z.arena.ready");
-        BasicBlock *missing = BasicBlock::Create(ctx, "z.arena.missing",
-                                                 gep->getFunction(), ready);
-        start->getTerminator()->eraseFromParent();
-        IRBuilder<> check(start);
-        check.CreateCondBr(check.CreateICmpNE(offset, ConstantInt::get(i64, 0)),
-                           ready, missing);
-        IRBuilder<> fail(missing);
-        if (resultType->isVoidTy())
-          fail.CreateRetVoid();
-        else if (resultType->isIntegerTy())
-          fail.CreateRet(ConstantInt::getSigned(resultType, -2));
-        else
-          fail.CreateRet(Constant::getNullValue(resultType));
+        Value *arena = roots[gep->getFunction()];
+        if (!arena) {
+          Function *function = gep->getFunction();
+          Instruction *first = &*function->getEntryBlock().getFirstInsertionPt();
+          while (isa<AllocaInst>(first) || first->isDebugOrPseudoInst())
+            first = first->getNextNode();
+          IRBuilder<> entry(first);
+          Value *handle = entry.CreateCall(current);
+          Value *offset = entry.CreateCall(lookup, {handle});
+          BasicBlock *start = first->getParent();
+          BasicBlock *ready = start->splitBasicBlock(first, "z.arena.ready");
+          BasicBlock *missing = BasicBlock::Create(ctx, "z.arena.missing",
+                                                   function, ready);
+          start->getTerminator()->eraseFromParent();
+          IRBuilder<> check(start);
+          check.CreateCondBr(check.CreateICmpNE(offset,
+                                                ConstantInt::get(i64, 0)),
+                             ready, missing);
+          IRBuilder<> fail(missing);
+          if (resultType->isVoidTy())
+            fail.CreateRetVoid();
+          else if (resultType->isIntegerTy())
+            fail.CreateRet(ConstantInt::getSigned(resultType, -2));
+          else
+            fail.CreateRet(Constant::getNullValue(resultType));
+          IRBuilder<> inReady(&*ready->getFirstInsertionPt());
+          arena = inReady.CreateCall(
+              castArena, {inReady.CreateIntToPtr(offset, arenaPointer)});
+          roots[function] = arena;
+        }
         IRBuilder<> after(gep);
-        Value *arena = after.CreateCall(
-            castArena, {after.CreateIntToPtr(offset, arenaPointer)});
         SmallVector<Value *, 4> indices(gep->idx_begin(), gep->idx_end());
         Value *arenaField = after.CreateGEP(gep->getSourceElementType(),
                                             arena, indices);

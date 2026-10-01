@@ -52,6 +52,14 @@ __attribute__((noinline)) int z_component_arena_create(u64 handle)
 	if (!page)
 		return -12;
 	offset = (u32)(u64)page;
+	/* Offset zero is a valid first arena page. Keep it as the component's
+	 * guard page so zero can mean "no root" in the handle table. */
+	if (!offset) {
+		page = bpf_arena_alloc_pages(&arena, (void __arena *)0, 1, -1, 0);
+		if (!page)
+			return -12;
+		offset = (u32)(u64)page;
+	}
 	error = map_update(&z_component_roots, &handle, &offset, 1);
 	if (error)
 		bpf_arena_free_pages(&arena, page, 1);

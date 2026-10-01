@@ -9,10 +9,11 @@ mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/proc" "$RUN/rootfs/sys" "$RUN/rootfs/dev
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 cp "$OBJECT" "$RUN/rootfs/component.o"
 gcc -O2 -Wall -I "$ROOT/kernel/tools/lib" -o "$RUN/rootfs/z-load" \
-  "$ROOT/experiments/e1-carrier/load.c" -l:libbpf.so.1 -lelf -lz
+  "$ROOT/experiments/z-componentizer/load.c" -l:libbpf.so.1 -lelf -lz
 gcc -O2 -static -o "$RUN/rootfs/z-exit" "$ROOT/experiments/e1-carrier/exit.c"
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
 ln -s busybox "$RUN/rootfs/bin/sh"
+if [ "${Z_RUN_TEST:-0}" = 1 ]; then touch "$RUN/rootfs/run-test"; fi
 ldd "$RUN/rootfs/z-load" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
   mkdir -p "$RUN/rootfs$(dirname "$lib")"
@@ -25,9 +26,10 @@ export PATH=/bin:/usr/bin
 /bin/busybox mount -t sysfs sysfs /sys
 printf 'Z_GUEST_BEGIN\n'
 /bin/busybox uname -a
-/z-load /component.o
+if [ -f /run-test ]; then /z-load /component.o --run; else /z-load /component.o; fi
 printf 'Z_LOAD_RC %s\n' "$?"
 printf 'Z_GUEST_END\n'
+/bin/busybox sleep 1
 /z-exit
 INIT
 chmod +x "$RUN/rootfs/init"
