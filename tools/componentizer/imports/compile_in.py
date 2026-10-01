@@ -31,12 +31,22 @@ def compile_commands(build):
 
 
 def linked_objects(build):
-    """Leaf objects selected by Kbuild for this vmlinux link."""
+    """Leaf objects selected by Kbuild for vmlinux and built modules."""
     archive = build / "vmlinux.a"
-    if not archive.is_file():
+    order = build / "modules.order"
+    if not archive.is_file() and not order.is_file():
         return None
-    members = subprocess.check_output(["llvm-ar", "t", str(archive)], text=True)
-    return {pathlib.Path(name).resolve() for name in members.splitlines()}
+    members = set()
+    if archive.is_file():
+        listed = subprocess.check_output(["llvm-ar", "t", str(archive)], text=True)
+        members.update(pathlib.Path(name).resolve() for name in listed.splitlines())
+    if order.is_file():
+        for name in order.read_text().splitlines():
+            module = build / pathlib.Path(name).with_suffix(".mod")
+            if module.is_file():
+                members.update((build / obj).resolve()
+                               for obj in module.read_text().splitlines())
+    return members
 
 
 def symbol_index(commands, imports=None, members=None):
