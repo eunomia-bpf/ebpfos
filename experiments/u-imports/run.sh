@@ -10,15 +10,15 @@ for unit in eventfd pipe brd; do
     --source "$root/kernel" --unit "$unit" --out "$out/$unit" --object \
     > "$out/$unit-driver.log" 2>&1
 done
+sh "$root/experiments/modules/net/build-abi-pass.sh" "$out/arena_abi.so"
 python3 "$root/tools/componentizer/arch/ebpf/compile-source.py" \
-  drivers/net/dummy.c --module-name dummy --out "$out/dummy" \
+  drivers/net/dummy.c --module-name dummy --out "$out/dummy" --object \
+  --arena-abi "$out/arena_abi.so" \
   > "$out/dummy-driver.log" 2>&1
-llvm-as "$out/dummy/source.ll" -o "$out/dummy/source.bc"
-llvm-nm -u "$out/dummy/source.bc" | awk '{print $NF}' | sort -u > "$out/dummy.imports"
 sh "$root/tools/componentizer/imports/build.sh" "$out/generate"
 "$out/generate" "$vmlinux" "$out/bindings.tsv" "$out/candidates.c" \
   eventfd "$out/eventfd/eventfd.o" pipe "$out/pipe/pipe.o" \
-  brd "$out/brd/brd.o" dummy "$out/dummy.imports"
+  brd "$out/brd/brd.o" dummy "$out/dummy/source.o"
 clang --version > "$out/compiler.txt"
 sha256sum "$vmlinux" > "$out/vmlinux.sha256"
 printf 'Import inventory: %s\n' "$out/bindings.tsv"

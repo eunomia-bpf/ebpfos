@@ -2,9 +2,9 @@
 
 Run `sh experiments/u-imports/run.sh results/u-imports-<run> [vmlinux]`.
 The tool reads undefined ELF symbols from the unmodified eventfd, pipe and
-brd translation units. Dummy currently reaches LLVM IR but fails BPF codegen
-at `alloc_netdev_mqs` (six arguments), so its undefined symbols come from
-`llvm-nm -u` on the assembled IR. The C generator looks up each symbol in
+brd translation units. Dummy's six-argument `alloc_netdev_mqs` call is packed
+by M2's generic arena ABI pass, allowing its complete BPF ELF to emit. The C
+generator looks up each symbol in
 kernel BTF, checks its global ELF symbol, and renders a typed native wrapper
 candidate. `bindings.tsv` keeps every translation-unit import. `candidates.c`
 is diagnostic output; it is not built or registered as a kfunc.
