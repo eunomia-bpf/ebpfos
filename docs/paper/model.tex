@@ -1,0 +1,37 @@
+\section{Component Model and L1 Runtime}
+A logical component has a contract
+$C=(I,O,A,\rightarrow,Inv,Cap)$: typed inputs and outputs, abstract state,
+allowed transitions, invariants, and authority. An implementation
+$M=(X,\delta,\alpha)$ maps concrete state to abstract state through
+$\alpha:X\rightarrow A$. For migration $\mu:X\rightarrow X'$, cutover
+requires $\alpha_M(x)=\alpha_{M'}(\mu(x))$, compatible imports and exports,
+no authority amplification, and application-visible trace refinement.
+Each call linearizes wholly in an old or new epoch. The old implementation
+remains available until the new epoch commits.
+
+The runtime state is $K=(G,H,Q,\rho,e)$: a typed component graph, stable
+handle routing, uniquely sequenced in-flight calls, capability ownership,
+and epoch. A logical component is implemented by a package of one or more
+independently verified BPF programs. One entry and its reachable subprogram
+closure form a verifier unit; every package member must be admitted before
+the package can be published in one atomic routing change. That distinction
+avoids treating an entire subsystem call graph as one verifier program.
+
+L1 supplies the component call frame and executor-root call, package
+admission, expected-epoch publication, old-call draining, and generic
+terminal-effect imports. The intended transaction is: load and verify all
+entries, check delegated authority and type compatibility, optionally shadow
+calls, export state while capturing concurrent changes, validate the
+invariant, publish one new epoch, drain old calls, and commit or roll back.
+State transfer and effect services are generic to an effect kind; there are
+no per-subsystem manual replacement hooks in this contract. Native Linux
+initially owns each object and serves as the oracle for the compiled copy.
+
+Compat state is held in a private BPF arena. Cross-component references become
+typed handles; Linux locks stay behind L1 lock handles, and hardware-facing
+work goes through typed effect services. The arena confines memory effects
+but does not verify internal pointer safety or data-structure invariants.
+Clean components can later replace compat packages through the same route
+with verifier-visible typed state. The current project generates components
+from existing Linux C; clean replacements are an architectural tier, not a
+measured generated output.
