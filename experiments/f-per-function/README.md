@@ -77,3 +77,8 @@ queue and wake mapping before live execution. The two affected probes emit
 no `callx`; in `results/f-poll-smoke2-20261001/guest.log`, both reach the
 stock verifier and then reject on the synthetic null native file pointer
 (4 and 5 instructions processed). This is no component execution claim.
+
+The full callback-route paired run is `results/f-poll-matrix-20261001/`.
+Each mode remains 4/64 verified, 7/64 verifier-rejected, and 53/64 blocked
+at libbpf open. All seven per-function verifier rejections now first report
+pointer/argument types; the two former `callx` cases account for two of them.

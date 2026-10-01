@@ -30,6 +30,8 @@
   pipe queue registrations). Both reach verifier and reject on the synthetic
   null native file pointer after 4/5 processed instructions. Live queue/wake
   semantics require the owned-state cut and were not executed.
+- Full route matrix: `results/f-poll-matrix-20261001/` (four-vCPU KVM):
+  both modes 4/64 verified, 7/64 rejected (all pointer/argument), 53/64 open.
 - Blocked: source still passes native owned/foreign pointers; no complete
   arena-root, handle, lock/IRQ, page-lifetime contract to carry their types
   soundly across units. Adding `__arg_arena` to AS0 native pointers would
