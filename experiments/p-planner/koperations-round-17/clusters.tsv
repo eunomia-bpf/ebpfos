@@ -1,0 +1,9 @@
+before	after	components
+invalid_line_info	invalid_mem_access	12
+missing_extern_btf	missing_extern_btf	6
+invalid_line_info	infinite_loop	3
+invalid_line_info	pass	3
+pass	pass	3
+invalid_func_info	invalid_func_info	1
+invalid_line_info	unknown_opcode	1
+invalid_mem_access	invalid_mem_access	1

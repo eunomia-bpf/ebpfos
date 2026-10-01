@@ -3,6 +3,8 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Intrinsics.h"
 #include "llvm/IR/Metadata.h"
 #include "llvm/IR/Module.h"
@@ -811,6 +813,32 @@ struct VariadicImports : PassInfoMixin<VariadicImports> {
     return PreservedAnalyses::none();
   }
 };
+
+// A diagnostic for BTF.ext line records rejected after libbpf joins a
+// synthetic entry with its .text closure. Keep function/type metadata and
+// instruction bytes, but emit one source location per function.
+struct CoalesceLineLocations : PassInfoMixin<CoalesceLineLocations> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    unsigned changed = 0;
+    for (Function &F : M) {
+      DebugLoc first;
+      for (Instruction &I : instructions(F)) {
+        if (!isa<DbgInfoIntrinsic>(I) && I.getDebugLoc()) {
+          first = I.getDebugLoc();
+          break;
+        }
+      }
+      if (!first) continue;
+      for (Instruction &I : instructions(F)) {
+        if (isa<DbgInfoIntrinsic>(I) || I.getDebugLoc() == first) continue;
+        I.setDebugLoc(first);
+        ++changed;
+      }
+    }
+    errs() << "P_X86_LINE_LOCATIONS coalesced=" << changed << '\n';
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 }
 
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
@@ -822,6 +850,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }
                 if (name == "p-x86-aggregate-imports") { MPM.addPass(AggregateImports()); return true; }
                 if (name == "p-x86-variadic-imports") { MPM.addPass(VariadicImports()); return true; }
+                if (name == "p-x86-coalesce-line-locations") { MPM.addPass(CoalesceLineLocations()); return true; }
                 return false;
               }); }};
 }

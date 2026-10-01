@@ -183,6 +183,11 @@ by zero and signed overflow retain their source-level undefined status.
 `koperation_smoke.py` compiles every ready measured asm form through this pass
 and checks the emitted BPF pseudo-call encodings; it is a compiler diagnostic,
 not a verifier run.
+`p-x86-coalesce-line-locations` is an optional LLVM pass after arena ABI
+lowering and before `llc`. It keeps BTF types, function records, and the BPF
+instructions while using one line location per function. Round 17 measured
+this against `Invalid line_info` load failures from joined synthetic entries;
+the original line precision is lost, so the pass is not enabled by default.
 `koperation_frontier.py` applies the same inventory pass to U's transitive
 same-build provider IR, deduplicates callsite asm/intrinsic forms, and emits a
 merged table for the strict generator. It counts provider units rather than
