@@ -46,3 +46,23 @@ each mode. The per-function verifier reasons rank as pointer/argument type
 transactions, and page handles. The current E2/Z/M1 outputs do not yet
 provide a sound pointer-to-handle or pointer-to-arena conversion for every
 boundary, so adding BTF tags alone would misdescribe native pointers.
+
+The typed-argument follow-up (`06255bf`) forwards an existing `arg:ctx`
+parameter from the BPF context and emits `arg:arena` only when LLVM has
+already assigned address space 1. A four-vCPU guest accepted the context
+fixture reading `ctx->len` and the arena-tag fixture; raw output is in
+`results/f-typed-ctx-field-20261001/`. The arena fixture receives null and
+does not demonstrate a usable arena root. Native Linux pointers remain
+address space 0, so this rule does not relabel them as arena memory.
+
+The paired rerun with this rule and scoped imports is
+`results/f-typed-full-20261001/`: `per-function.tsv` records each of the 128
+mode/function results and its first failure plus processed verifier insns;
+`guest.log` is the raw four-vCPU KVM output. Each mode remains 4/64 verified,
+7/64 verifier-rejected, and 53/64 blocked at libbpf open. Per-function
+verifier rejections rank as pointer/argument type (5) and indirect `callx`
+(2). The leading first import failures are `mutex_lock`/`mutex_unlock` (12),
+`.spinlock.text` (7), and `__folio_put` (4). No closure-size rejection was
+observed. The unresolved imports need an ownership and handle cut before
+they can use the available L1 lock, wait, page and block effects; M1's block
+effects do not yet have the `brd` anchor/page lowering.

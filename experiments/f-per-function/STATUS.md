@@ -18,7 +18,15 @@
   `per-function.tsv`, `aggregate.json` (Linux 7.1.8+, four vCPUs).
   Each mode: 4/64 verified, 7/64 verifier rejected, 53/64 libbpf open errors.
   Per-function verifier reasons: 5 pointer/argument, 2 indirect `callx`.
+- Typed boundary probe: `results/f-typed-ctx-field-20261001/guest.log`;
+  existing `arg:ctx` survives a real context field read, and AS1 arguments
+  receive `arg:arena` BTF tags. The arena fixture only passes null.
+- Paired typed rerun: `results/f-typed-full-20261001/guest.log`,
+  `per-function.tsv`, `aggregate.json` (four-vCPU KVM): unchanged 4/64
+  verified, 7/64 verifier rejected, 53/64 libbpf open errors per mode.
+  First import failures: mutex lock/unlock 12, spinlock section 7, folio put 4.
 - Blocked: source still passes native owned/foreign pointers; no complete
   arena-root, handle, lock/IRQ, page-lifetime contract to carry their types
   soundly across units. Adding `__arg_arena` to AS0 native pointers would
-  misstate their provenance. Z/M1 own the needed boundary lowering.
+  misstate their provenance. Next: rerun after Z/M1 land the needed boundary
+  lowering; source-derived arena/handle pointers can then cross typed units.
