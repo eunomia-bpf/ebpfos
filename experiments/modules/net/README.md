@@ -63,7 +63,9 @@ with all six component method counters nonzero (22 entries total), and 15→20
 after native rollback. One read-only stats call used native fallback because
 its caller was not in sleepable context. Ping reports loss because dummy
 discards packets; the oracle uses exact TX packet counts. A separate clean
-L3 control provider passed the earlier `takeover-clean/guest.log` run.
+L3 control provider passed the earlier `takeover-clean/guest.log` run. The
+updated route and UAPI passed the all-six-op source oracle again in
+`results/m2-net-20261001/dummy-all-final-regression-kvm/guest.log`.
 
 Dummy cost to date: one arch `asm/vmalloc.h`, 5 lines/182 bytes; 18 local
 and 50 generic arch headers reused. This six-method expansion added four
@@ -115,6 +117,14 @@ admitted the 30-instruction mixed provider; the source callback returned
 peer ifindex 2 once during component mode, while five namespace pings
 succeeded in each phase and fault rollback worked. This does not make the
 transmit path source-derived.
+
+The current `veth_xmit` extraction stops before BPF load. Its O0 IR body has
+416 lines, 26 distinct call targets and direct accesses to `veth_priv`,
+`veth_rq`, and `netdev_queue`; the effect pass first rejects the inlined
+`pskb_may_pull` path at `skb_might_realloc`. Raw diagnostic:
+`results/m2-net-20261001/veth-xmit-lowering.log`. The original method needs
+typed skb preparation, queue and NAPI operations and ownership lowering
+before a source-derived xmit program can be submitted to the stock verifier.
 
 | Driver | New effect kinds in this step | Arch headers added | Kernel route/service cost | Provider and oracle cost |
 |---|---:|---:|---:|---:|
