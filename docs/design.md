@@ -164,13 +164,13 @@ generation, no matching of specific IR or instruction shapes, no regex over C
 source on the product path; Python is limited to orchestration, reports and
 tests. Experiment harnesses may cut corners but must say so.
 
-Architecture-neutral input comes from an arch port, not from lowering x86
-inline assembly: a small `ebpf` arch layer (in the spirit of LKL's
-`arch/lkl` or `ARCH=um`) reuses `asm-generic`, maps atomics and barriers to
-compiler builtins the BPF backend supports, and maps `current`, per-CPU data,
-preemption, IRQ flags, locks and waits to typed L1 service imports. Unmodified
-subsystem C is then compiled with `-target bpf` against that arch. The size
-of this arch layer is the fixed cost of componentizing new subsystems.
+Two front ends are measured on the same candidates: a separate `ebpf` arch
+layer, and normal x86 Kbuild IR (layouts identical to the running kernel)
+with machine operations lowered through the KOperation table before the BPF
+backend. On 139 candidates the arch layer reached BPF codegen for 0 after four
+rounds of generic headers, the x86 IR for 37; neither has an object admitted
+by the verifier yet. The front end is chosen by verified and differentially
+tested coverage, not codegen reach (analysis in `algorithm.md`).
 
 ### Automatic within a defined subset
 
