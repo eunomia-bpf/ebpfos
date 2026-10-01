@@ -8,13 +8,15 @@
 #include "llvm/Support/ErrorHandling.h"
 #include <cstdlib>
 #include <fstream>
+#include <string>
 
 using namespace llvm;
 
 namespace {
 struct Rule {
   std::string callback;
-  uint64_t queueDevice, devicePrivate;
+  std::string queueDevice;
+  uint64_t devicePrivate;
 };
 
 static Rule readRule() {
@@ -22,7 +24,7 @@ static Rule readRule() {
   if (!path) report_fatal_error("missing virtqueue owner binding config");
   std::ifstream input(path);
   Rule rule;
-  if (!(input >> rule.callback >> rule.queueDevice >> rule.devicePrivate))
+    if (!(input >> rule.callback >> rule.queueDevice >> rule.devicePrivate))
     report_fatal_error("invalid virtqueue owner binding config");
   return rule;
 }
@@ -49,15 +51,19 @@ struct BindOwner : PassInfoMixin<BindOwner> {
           owner->getPointerOperand()->stripPointerCasts());
       if (!privateField ||
           !offsetIs(layout, privateField, rule.devicePrivate)) continue;
-      auto *device = dyn_cast<LoadInst>(
-          privateField->getPointerOperand()->stripPointerCasts());
-      if (!device) continue;
-      auto *deviceField = dyn_cast<GEPOperator>(
-          device->getPointerOperand()->stripPointerCasts());
-      if (!deviceField ||
-          !offsetIs(layout, deviceField, rule.queueDevice) ||
-          deviceField->getPointerOperand()->stripPointerCasts() !=
-              callback->getArg(0)) continue;
+      Value *device = privateField->getPointerOperand()->stripPointerCasts();
+      if (rule.queueDevice == "direct") {
+        if (device != callback->getArg(0)) continue;
+      } else {
+        auto *deviceLoad = dyn_cast<LoadInst>(device);
+        if (!deviceLoad) continue;
+        auto *deviceField = dyn_cast<GEPOperator>(
+            deviceLoad->getPointerOperand()->stripPointerCasts());
+        if (!deviceField ||
+            !offsetIs(layout, deviceField, std::stoull(rule.queueDevice)) ||
+            deviceField->getPointerOperand()->stripPointerCasts() !=
+                callback->getArg(0)) continue;
+      }
       uses.push_back(owner);
     }
     if (uses.size() != 1)

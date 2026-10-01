@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an IRQ-context virtqueue work-scheduling provider from Linux C."""
+"""Build an IRQ-context work-scheduling provider from Linux C."""
 import argparse
 import json
 import os
@@ -24,34 +24,41 @@ def main():
     callback = identifier(spec["callback"])
     native = args.build.resolve() / spec["source"].removesuffix(".c")
     native = native.with_suffix(".o")
-    queue = pahole(spec["queue_type"], native)
+    direct = spec.get("owner_path") == "device"
+    queue = None if direct else pahole(spec["queue_type"], native)
     device = pahole(spec["device_type"], native)
     owner = pahole(spec["owner_type"], native)
     offsets = {
-        "VDEV": field_offset(queue, spec["queue_device_field"]),
         "DPRIV": field_offset(device, spec["device_private_field"]),
-        "OVQ": field_offset(owner, spec["owner_queue_field"]),
         "WORK": field_offset(owner, spec["owner_work_field"]),
     }
+    if direct:
+        offsets["FEATURES"] = field_offset(device, spec["device_features_field"])
+        offsets["OVDEV"] = field_offset(owner, spec["owner_device_field"])
+    else:
+        offsets["VDEV"] = field_offset(queue, spec["queue_device_field"])
+        offsets["OVQ"] = field_offset(owner, spec["owner_queue_field"])
     (out / "layout.tsv").write_text("field\toffset\n" + "".join(
         f"{key}\t{value}\n" for key, value in offsets.items()))
     (out / "owner-bind.tsv").write_text(
-        f"{callback}\t{offsets['VDEV']}\t{offsets['DPRIV']}\n")
-    (out / "route.tsv").write_text("\t".join(map(str, (
-        callback, identifier(spec["registration_function"]),
-        ",".join(identifier(name) for name in spec["remove_functions"]),
-        offsets["VDEV"], offsets["DPRIV"], offsets["OVQ"],
-        offsets["WORK"]))) + "\n")
+        f"{callback}\t{offsets.get('VDEV', 'direct')}\t{offsets['DPRIV']}\n")
+    if not direct:
+        (out / "route.tsv").write_text("\t".join(map(str, (
+            callback, identifier(spec["registration_function"]),
+            ",".join(identifier(name) for name in spec["remove_functions"]),
+            offsets["VDEV"], offsets["DPRIV"], offsets["OVQ"],
+            offsets["WORK"]))) + "\n")
     llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
                                     "--libs", "core", "passes"], text=True).split()
     run(["clang++", "-fPIC", "-shared",
          str(Path(__file__).with_name("vq_owner_bind_pass.cpp")),
          "-o", str(out / "vq-owner-bind.so"), *llvm, "-Wl,-z,defs"],
         out / "plugin.log")
-    run(["clang++", "-fPIC", "-shared",
-         str(Path(__file__).with_name("vq_work_route_pass.cpp")),
-         "-o", str(out / "vq-work-route.so"), *llvm, "-Wl,-z,defs"],
-        out / "route-plugin.log")
+    if not direct:
+        run(["clang++", "-fPIC", "-shared",
+             str(Path(__file__).with_name("vq_work_route_pass.cpp")),
+             "-o", str(out / "vq-work-route.so"), *llvm, "-Wl,-z,defs"],
+            out / "route-plugin.log")
     run(["python3", str(ROOT / "tools/componentizer/package/x86_frontend.py"),
          "--source", spec["source"], "--build", str(args.build.resolve()),
          "--out", str(out / "x86")], out / "frontend.log")
@@ -65,19 +72,38 @@ def main():
                        env={**os.environ, "EBPFOS_VQ_OWNER_BIND_CONFIG":
                             str(out / "owner-bind.tsv")},
                        stdout=log, stderr=subprocess.STDOUT, check=True)
-    wrapper = '''/* Generated private-image work intent; driver C is unchanged. */
+    prefix = '''/* Generated private-image work intent; driver C is unchanged. */
 typedef unsigned long long u64;
 typedef unsigned int u32;
 struct bpf_raw_tracepoint_args { u64 args[0]; };
 #define SEC(name) __attribute__((section(name), used))
 extern void CALLBACK(void *);
 void *system_percpu_wq;
-void *ebpfos_private_owner(void *vq) { return *(void **)vq; }
 _Bool queue_work_on(int cpu, void *wq, void *work)
 {
     *(volatile u32 *)work = 1;
     return 1;
 }
+'''
+    if direct:
+        wrapper = prefix + '''void *ebpfos_private_owner(void *device)
+{ return *(void **)((char *)device + DPRIV); }
+SEC("raw_tracepoint/ebpfos_device_work")
+u32 ebpfos_device_work_provider(struct bpf_raw_tracepoint_args *ctx)
+{
+    unsigned char device[DSIZE] = {};
+    unsigned char owner[OSIZE] = {};
+    *(void **)(device + DPRIV) = owner;
+    *(void **)(owner + OVDEV) = device;
+    *(u64 *)(device + FEATURES) = ctx->args[0];
+    CALLBACK(device);
+    return *(volatile u32 *)(owner + WORK) == 1 ? 1 : 0;
+}
+char LICENSE[] SEC("license") = "GPL";
+'''
+    else:
+        wrapper = prefix + '''void *ebpfos_private_owner(void *vq)
+{ return *(void **)vq; }
 SEC("raw_tracepoint/ebpfos_vq_work")
 u32 ebpfos_vq_work_provider(struct bpf_raw_tracepoint_args *ctx)
 {
@@ -89,9 +115,10 @@ u32 ebpfos_vq_work_provider(struct bpf_raw_tracepoint_args *ctx)
 }
 char LICENSE[] SEC("license") = "GPL";
 '''
-    for token, value in {"CALLBACK": callback,
-                         "QSIZE": structure_size(queue),
-                         "OSIZE": structure_size(owner), **offsets}.items():
+    sizes = {"DSIZE": structure_size(device)} if direct else {
+        "QSIZE": structure_size(queue)}
+    for token, value in {"CALLBACK": callback, "OSIZE": structure_size(owner),
+                         **sizes, **offsets}.items():
         wrapper = re.sub(r"\b" + token + r"\b", str(value), wrapper)
     (out / "wrapper.c").write_text(wrapper)
     run(["clang", "-target", "x86_64-unknown-linux-gnu", "-O2", "-g0",
@@ -102,7 +129,8 @@ char LICENSE[] SEC("license") = "GPL";
     run(["opt", "-force-attribute=" + callback + ":alwaysinline",
          "-passes=forceattrs,always-inline,default<O2>,verify",
          str(out / "linked.bc"), "-o", str(out / "optimized.bc")], out / "opt.log")
-    run(["llvm-extract", "-recursive", "-func=ebpfos_vq_work_provider",
+    entry = "ebpfos_device_work_provider" if direct else "ebpfos_vq_work_provider"
+    run(["llvm-extract", "-recursive", "-func=" + entry,
          "-glob=LICENSE", str(out / "optimized.bc"), "-o", str(out / "entry.bc")])
     env = dict(os.environ, P_X86_TABLE=str(
         ROOT / "experiments/p-planner/x86-asm-table-round7.tsv"))

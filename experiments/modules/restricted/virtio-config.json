@@ -1,0 +1,11 @@
+{
+  "source": "drivers/char/virtio_console.c",
+  "callback": "config_intr",
+  "owner_path": "device",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "device_features_field": "features",
+  "owner_type": "ports_device",
+  "owner_device_field": "vdev",
+  "owner_work_field": "config_work"
+}

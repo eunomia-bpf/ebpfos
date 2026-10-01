@@ -35,5 +35,6 @@
   `results/m3-vq-control-live-20261001/`; see `virtio-control-live-summary.md`.
 - Restricted providers use the stock verifier. Arena isolation is not used;
   verifier semantics, limits and bytecode structure were not changed.
-- Next: reuse the work effect for another unchanged callback with a
-  different owner path, starting with virtio console `config_intr`.
+- **Config IRQ provider:** unchanged `config_intr` loaded on the stock verifier in
+  KVM; bits 0/2 yielded work/no-work, zero imports. Raw: `results/m3-config-cases-20261001/`; see `virtio-config-provider-summary.md`.
+- Next: accept valid no-work intent, route a live config IRQ, and test fallback/rollback.

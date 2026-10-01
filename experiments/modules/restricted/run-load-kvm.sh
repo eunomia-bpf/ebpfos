@@ -3,6 +3,7 @@
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 BUILD=${M3_BUILD:-"$ROOT/.build/m3-nullblk-x86_64"}
+LOADER=${M3_LOADER_SOURCE:-"$ROOT/experiments/modules/restricted/load.c"}
 CONTRACT=${M3_CONTRACT:-"$ROOT/experiments/modules/restricted/nbd.json"}
 RUN=${M3_RUN:-"$ROOT/results/m3-restricted-load-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/dev"
@@ -21,7 +22,7 @@ fi
 cc -O2 -static -Wall -Wextra -D__EXPORTED_HEADERS__ \
     -I"$ROOT/kernel/include/uapi" \
     -I"$BUILD/tools/bpf/resolve_btfids/libbpf/include" \
-    "$ROOT/experiments/modules/restricted/load.c" \
+    "$LOADER" \
     "$ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a" -lelf -lz -lzstd \
     -o "$RUN/load"
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/exit"
@@ -52,5 +53,5 @@ result=$?
 set -e
 printf 'qemu_rc=%s raw=%s\n' "$result" "$RUN/guest.log"
 test "$result" -eq 1
-grep -q "^M3_RESTRICTED_LOAD_PASS programs=$EXPECTED" "$RUN/guest.log"
+grep -q "^${M3_EXPECT_MARKER:-M3_RESTRICTED_LOAD_PASS programs=$EXPECTED}" "$RUN/guest.log"
 grep -q '^M3_RESTRICTED_GUEST_RC=0' "$RUN/guest.log"
