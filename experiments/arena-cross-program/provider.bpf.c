@@ -63,4 +63,33 @@ int arena_reader(void *ctx)
 	return *ptr == 13 ? 0 : 3;
 }
 
+struct method_request {
+	u32 method;
+};
+
+SEC("syscall/arena_multiplexed")
+int arena_multiplexed(struct method_request *request)
+{
+	u64 __arena *ptr;
+
+	if (request->method == 1) {
+		ptr = bpf_arena_alloc_pages(&arena,
+			(void __arena *)ARENA_BASE, 1, -1, 0);
+		if (!ptr)
+			return 1;
+		ptr = arena_word(ptr);
+		*ptr = 11;
+		return 0;
+	}
+	if (request->method == 2) {
+		asm volatile("" : : "r"(&arena) : "memory");
+		ptr = arena_word((void __arena *)ARENA_BASE);
+		if (*ptr != 11)
+			return 2;
+		*ptr += 2;
+		return *ptr == 13 ? 0 : 3;
+	}
+	return 4;
+}
+
 char LICENSE[] SEC("license") = "GPL";

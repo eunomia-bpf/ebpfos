@@ -57,3 +57,4 @@ printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -q '^ARENA_CROSS_PROGRAM_PASS' "$result/console.log"
+grep -q '^ARENA_MUX_RESULT first=0 second=0' "$result/console.log"
