@@ -18,6 +18,12 @@ the verifier. In total 24 objects stop at missing external BTF, one lacks
 a program type, one has an unsupported extern section, and one has no
 recognized program. Remaining codegen stops are 53 x86 register constraints,
 29 unmapped asm, 26 call ABI, three memcpy builtin, and one return ABI.
+Forty of the 53 register-constraint stops first fail on `{ax}`; all forty
+contain the same pointer-valued `lock cmpxchgq` asm form. Another stop
+contains that form but first fails elsewhere. Its pointer storage needs a
+typed handle or admitted state representation before a scalar atomic proof
+can preserve verifier semantics. The source form and its 50 affected
+components remain in the strict table as an explicit stop.
 
 The transformed LLVM IR contains unsigned division/remainder in place of
 all four 32/64-bit signed operations. A host comparison of pass-transformed
