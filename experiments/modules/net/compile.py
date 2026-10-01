@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Try unchanged network driver C with Z's BPF arch port (front-end diagnostic)."""
+import argparse
+import pathlib
+import shlex
+import subprocess
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("driver", choices=("dummy", "veth"))
+    parser.add_argument("--out", type=pathlib.Path, required=True)
+    parser.add_argument("--object", action="store_true")
+    args = parser.parse_args()
+
+    root = pathlib.Path(__file__).resolve().parents[3]
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    arch = out / "arch"
+    # Z's front end creates the asm-generic overlay and target-generated headers.
+    scaffold = ["python3", str(root / "tools/componentizer/arch/ebpf/compile.py"),
+                "--source", str(root / "kernel"), "--unit", "eventfd",
+                "--out", str(arch)]
+    if args.object:
+        scaffold.append("--object")
+    with (out / "arch-scaffold.log").open("w") as log:
+        subprocess.run(scaffold, stdout=log, stderr=subprocess.STDOUT)
+
+    config = arch / "overlay/generated/autoconf.h"
+    with config.open("a") as file:
+        file.write("#define CONFIG_NET 1\n#define CONFIG_INET 1\n"
+                   "#define CONFIG_NETDEVICES 1\n"
+                   f"#define CONFIG_{args.driver.upper()} 1\n")
+        if args.driver == "veth":
+            file.write("#define CONFIG_PAGE_POOL 1\n")
+
+    kind = "object" if args.object else "ir"
+    command = shlex.split((arch / (kind + "-command.txt")).read_text())
+    command[command.index("-D__KERNEL__") + 1:command.index("-D__KERNEL__") + 1] = [
+        "-DMODULE", f'-DKBUILD_MODNAME="{args.driver}"']
+    if args.driver == "veth":
+        # page-pool uses zero when PAGE_OFFSET has no compile-time address.
+        command.insert(command.index("-DMODULE"), "-DPAGE_OFFSET=0UL")
+    command[command.index("-MF") + 1] = str(out / (args.driver + ".d"))
+    command[-3] = str(root / "kernel/drivers/net" / (args.driver + ".c"))
+    command[-1] = str(out / (args.driver + (".o" if args.object else ".ll")))
+    (out / "command.txt").write_text(shlex.join(command) + "\n")
+    with (out / "compile.log").open("w") as log:
+        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+    print(f"{args.driver} {kind} compile_exit={result.returncode} out={out}")
+    return result.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
