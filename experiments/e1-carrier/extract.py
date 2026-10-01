@@ -27,6 +27,53 @@ def extract(name):
                 return src[start:end + 1]
     raise SystemExit(f'unclosed function: {name}')
 
+def outline_read(body):
+    marker = 'for (;;) { E1_COND_BREAK();'
+    start = body.index(marker)
+    opening = body.index('{', start)
+    depth = 0
+    for end in range(opening, len(body)):
+        if body[end] == '{': depth += 1
+        elif body[end] == '}':
+            depth -= 1
+            if depth == 0: break
+    else:
+        raise SystemExit('unclosed read loop')
+    iteration = body[opening + 1:end].replace('E1_COND_BREAK();', '', 1)
+    for name in ('total_len', 'ret', 'wake_writer', 'wake_next_reader'):
+        iteration = re.sub(r'\b' + name + r'\b', 'st->' + name, iteration)
+    iteration = iteration.replace('return -ERESTARTSYS;', 'return -1;')
+    iteration = iteration.replace('break;', 'return 0;')
+    iteration = iteration.replace('continue;', 'return 1;')
+    state = '''struct e1_read_state {
+    size_t total_len;
+    ssize_t ret;
+    bool wake_writer, wake_next_reader;
+};
+noinline int e1_read_step(
+    struct kiocb __arena __arg_arena *iocb,
+    struct iov_iter __arena __arg_arena *to,
+    struct file __arena __arg_arena *filp,
+    struct pipe_inode_info __arena __arg_arena *pipe,
+    struct e1_read_state *st)
+{
+'''
+    state += ' E1_CAST_KERN(iocb); E1_CAST_KERN(to); E1_CAST_KERN(filp); E1_CAST_KERN(pipe); if (!st) return 0;\n'
+    state += iteration + '\nreturn 1;\n}\n'
+    call = '''struct e1_read_state st = {
+        .total_len = total_len, .ret = ret,
+        .wake_writer = wake_writer, .wake_next_reader = wake_next_reader,
+    };
+    for (;;) { E1_COND_BREAK();
+        int action = e1_read_step(iocb, to, filp, pipe, &st);
+        if (action < 0) return -ERESTARTSYS;
+        if (!action) break;
+    }
+    ret = st.ret;
+    wake_writer = st.wake_writer;
+    wake_next_reader = st.wake_next_reader;'''
+    return state + '\n' + body[:start] + call + body[end + 1:]
+
 parts = ['#include "pipe_shim.h"\n']
 for name in names:
     body = extract(name)
@@ -38,5 +85,13 @@ for name in names:
     body = body.replace('copy_page_to_iter(buf->page,', 'copy_page_to_iter(E1_LOAD_ARENA(buf->page),')
     body = body.replace('copy_page_from_iter(buf->page,', 'copy_page_from_iter(E1_LOAD_ARENA(buf->page),')
     body = re.sub(r'(struct (?:pipe_inode_info|pipe_buffer|file|kiocb|iov_iter|inode|page) __arena \*([A-Za-z_]\w*)\s*=\s*[^;]*->[^;]*;)', r'\1 E1_CAST_KERN(\2);', body)
+    if name == 'anon_pipe_read':
+        body = outline_read(body)
+    if name in ('pipe_readable', 'pipe_update_tail'):
+        body = body.replace('static inline ', 'noinline ', 1)
+        body = body.replace('__arena *', '__arena __arg_arena *')
+        casts = 'E1_CAST_KERN(pipe);'
+        if name == 'pipe_update_tail': casts += ' E1_CAST_KERN(buf);'
+        body = body.replace('{', '{ ' + casts, 1)
     parts.append(f'/* From kernel/fs/pipe.c: {name} */\n{body}\n')
 out.write_text('\n'.join(parts))

@@ -12,7 +12,7 @@ The authoritative run is `results/e1-upstream-tags2-20261001/guest.log` (untrack
 |---|---|---|
 | `pipe_poll` | **Pass**, 122 processed insns | `guest.log:203–213` |
 | `pipe_release`, `put_pipe_info` | **Pass**, 145 processed insns | `guest.log:214–224` |
-| `anon_pipe_read`, `pipe_readable`, `pipe_update_tail`, anonymous page get/put/release | **Fail**, jump sequence complexity | `guest.log:225–34591` |
+| `anon_pipe_read`, `pipe_readable`, `pipe_update_tail`, anonymous page get/put/release | **Pass** after outlining the loop step into tagged global functions, 537 processed insns | `results/e1-phase2-read-outline-tags-20261001/guest.log:203–214` |
 | `anon_pipe_write`, `pipe_writable`, anonymous page get/put, packet check | **Pass** after making arena allocator helper static, 3730 processed insns | `results/e1-phase2-write-static-20261001/guest.log:203–214` |
 
 The pass results establish verifier admission of these reduced, stubbed bodies only. They are not evidence of pipe behavior. Arena-SFI provides **isolation, not verification**: arena contents and pointers remain untyped to the verifier, and silent fault behavior can mask errors.
@@ -58,7 +58,7 @@ The source adaptation names **18 service operations**: mutex lock/unlock (2), po
 
 ## Verdict and next decision
 
-**A whole pipe compat component is not yet demonstrated viable on stock eBPF 7.1.8.** The reduced poll, release, and write bodies load; read still fails, and semantic services remain diagnostic stubs. The phase 1 global arena-return blocker was a harness codegen choice: a static helper allowed write to load. There is no measured basis for a single minimal upstreamable kernel change: read has a jump-sequence limit, write has arena return typing, and real lock, copy, page, and wake semantics remain untested. Raising verifier limits or rewriting bytecode to conceal structure is excluded. Phase 2 will measure read after source-level outlining and then replace available service stubs.
+**A whole pipe compat component is not yet demonstrated viable on stock eBPF 7.1.8.** The reduced poll, release, and write bodies load; read and write now load after source-level outlining and a static allocator helper, respectively. Semantic services remain diagnostic stubs. Both phase 1 blockers were harness codegen choices. There is no measured basis for a single minimal upstreamable kernel change: the earlier jump-sequence and arena-return failures were resolved in the harness, while real lock, copy, page, and wake semantics remain untested. Raising verifier limits or rewriting bytecode to conceal structure is excluded. Phase 2 will replace available service stubs and measure the full read/write load metrics.
 
 ## Reproduction
 
