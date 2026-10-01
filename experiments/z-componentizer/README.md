@@ -20,4 +20,6 @@ The package pass now traces each retained `eventfd_ctx` GEP back to its IR point
 
 The next arch step maps Linux's inline user-copy wrapper to new scoped L1 `access_ok`, `copy_from_user`, and `copy_to_user` kfuncs, each bounded to 256 bytes. The pinned L1 services object builds (`results/z-usercopy-kbuild-20261001/build.log`), and the eventfd BPF object at `results/z-eventfd-usercopy-20261001/eventfd.o` no longer refers to `_copy_from_user`. This is symbol lowering only; it has not been admitted in a rebuilt KVM guest. Kernel commit `e0a0c8728` also contains concurrent E1 iterator-revert and tty-emit edits to the same shared `services.c` file.
 
+The BTF route generator now emits signature groups for iter, direct write, poll, and release methods. Kernel `39affdc71` implements the latter three behind the opt-in `EBPFOS_FOPS_ROUTE_F_EXTENDED` attach flag, preserving existing iter-only attachments. The kernel object builds (`results/z-usercopy-kbuild-20261001/fops-extended-build.log`). The component release path does not call the retired native release; native state must be retired during generated migration or it will leak. No live eventfd takeover is claimed from this build.
+
 Earlier pipe experiments and the separate pinned x86 Kbuild pass run remain in git history and `results/z-*20261001/`. Pipe is now the second target.
