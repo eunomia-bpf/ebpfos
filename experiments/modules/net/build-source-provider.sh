@@ -11,11 +11,13 @@ python3 "$ROOT/experiments/modules/net/compile.py" dummy --opt 0 \
 clang++ -fPIC -shared "$ROOT/tools/componentizer/net_effect_pass.cpp" \
     -o "$OUT/net_effect_pass.so" \
     $(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs
-EBPFOS_NET_ENTRY=dummy_xmit opt \
+EBPFOS_NET_ENTRIES=dummy_xmit,dummy_get_stats64,dummy_change_carrier,set_multicast_list opt \
     -load-pass-plugin="$OUT/net_effect_pass.so" \
     -passes='ebpfos-net-effects,verify' -S \
     "$OUT/source/dummy.ll" -o "$OUT/effects.ll"
-llvm-extract -func=dummy_xmit -S "$OUT/effects.ll" \
+llvm-extract -func=dummy_xmit -func=dummy_get_stats64 \
+    -func=dummy_change_carrier -func=set_multicast_list \
+    -S "$OUT/effects.ll" \
     -o "$OUT/xmit-only.ll"
 clang -target bpf -O2 -g -emit-llvm -c \
     "$ROOT/experiments/modules/net/dummy-source-wrapper.c" \

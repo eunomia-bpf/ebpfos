@@ -6,6 +6,7 @@
 #include <fcntl.h>
 #include <linux/bpf.h>
 #include <linux/ebpfos.h>
+#include <linux/ebpfos_root.h>
 #include <linux/ebpfos_netdev_route.h>
 #include <net/if.h>
 #include <stdint.h>
@@ -13,31 +14,31 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
-#include <sys/syscall.h>
 #include <unistd.h>
 
 #define ROOT "/opt/m2"
 #define HANDLE UINT64_C(0xe3000001)
 #define ROLE UINT64_C(0xe3000002)
 
-struct publish_role { int32_t fd; uint32_t reserved; uint64_t role; };
-struct publish_request {
-	uint32_t version, flags;
-	uint64_t handle, expected_epoch, next_epoch;
-	uint32_t role_count, reserved;
-	struct publish_role roles[1];
-};
 #ifdef M2_SOURCE_PROVIDER
 static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_net_skb_len",
 	"bpf_ebpfos_effect_net_lstats_add",
 	"bpf_ebpfos_effect_net_tx_timestamp",
 	"bpf_ebpfos_effect_net_consume_skb",
+	"bpf_ebpfos_effect_net_lstats_read",
+	"bpf_ebpfos_effect_net_carrier_set",
+	"bpf_ebpfos_effect_net_validate_addr",
+	"bpf_ebpfos_effect_net_set_mac_addr",
 };
 #else
 static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_net_skb_len",
 	"bpf_ebpfos_effect_net_tx_complete",
+	"bpf_ebpfos_effect_net_validate_addr",
+	"bpf_ebpfos_effect_net_set_mac_addr",
+	"bpf_ebpfos_effect_net_lstats_read",
+	"bpf_ebpfos_effect_net_carrier_set",
 };
 #endif
 #define EFFECT_COUNT (sizeof(effect_names) / sizeof(effect_names[0]))
@@ -99,6 +100,29 @@ static int send_five(const char *phase)
 	return before < 0 || after != before + 5 ? -1 : 0;
 }
 
+#ifdef M2_SOURCE_PROVIDER
+static int exercise_dummy_ops(void)
+{
+	const char *const commands[] = {
+		"/sbin/ip link set dummy0 address 02:11:22:33:44:55",
+		"/sbin/ip link set dummy0 promisc on",
+		"/sbin/ip link set dummy0 carrier off",
+		"/sbin/ip link set dummy0 carrier on",
+		"/sbin/ip link set dummy0 down",
+		"/sbin/ip link set dummy0 up",
+		"/sbin/ip -s link show dummy0 >/dev/null",
+	};
+
+	for (size_t i = 0; i < sizeof(commands) / sizeof(commands[0]); i++)
+		if (system(commands[i])) {
+			printf("M2_OP_FAIL index=%zu command=%s\n", i, commands[i]);
+			return -1;
+		}
+	usleep(250000); /* ndo_set_rx_mode_async runs on the kernel workqueue. */
+	return 0;
+}
+#endif
+
 int main(void)
 {
 	struct ebpfos_ioc_policy_activate activation = {};
@@ -107,21 +131,16 @@ int main(void)
 		.log = verifier_log, .log_capacity = sizeof(verifier_log),
 	};
 	struct ebpfos_kfunc_relocation effects[EFFECT_COUNT] = {};
-	struct ebpfos_kfunc_relocation publisher_kfunc = {
-		.symbol = "bpf_ebpfos_executor_root_publish",
-	};
 	struct ebpfos_netdev_route_request net = {
 		.handle = HANDLE, .role = ROLE,
 	};
-	struct publish_request publication = {
-		.version = 1, .handle = HANDLE, .next_epoch = 1,
-		.role_count = 1, .roles = {{ .role = ROLE }},
+	struct ebpfos_ioc_root_publish publication = {
+		.version = 1, .object_id = HANDLE, .target_epoch = 1,
+		.role_count = 1, .roles = {{ .role_type = ROLE }},
 	};
-	uint32_t ids[EFFECT_COUNT], pub_id, key = 0;
-	uint8_t manifest[6200], content[32];
-	int control, route, provider, provider_admission, publisher;
-	int publisher_admission, map, baseline, after_fault, after_component;
-	union bpf_attr run = {};
+	uint32_t ids[EFFECT_COUNT];
+	int control, route, provider, provider_admission;
+	int baseline, after_fault, after_component;
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
 	route = open("/dev/ebpfos-netdev-route", O_RDWR | O_CLOEXEC);
@@ -150,8 +169,7 @@ int main(void)
 	       (unsigned long long)net.faults);
 	if (after_fault != baseline + 5 || !net.faults)
 		return fail("fault counters");
-	if (read_exact(ROOT "/effect-ids.bin", ids, sizeof(ids)) ||
-	    read_exact(ROOT "/publisher-id.bin", &pub_id, sizeof(pub_id)))
+	if (read_exact(ROOT "/effect-ids.bin", ids, sizeof(ids)))
 		return fail("BTF IDs");
 	for (size_t i = 0; i < EFFECT_COUNT; i++) {
 		effects[i].symbol = effect_names[i];
@@ -172,33 +190,11 @@ int main(void)
 	}
 	printf("M2_STOCK_VERIFIER_PASS provider_fd=%d\n", provider);
 	provider_admission = seal(control, ROOT "/provider.descriptor.bin",
-				  provider, -1, content);
+				  provider, -1, NULL);
 	if (provider_admission < 0) return fail("provider admission");
-	if (read_exact(ROOT "/publisher.manifest.bin", manifest,
-		       sizeof(manifest))) return fail("manifest");
-	memcpy(manifest + 56, content, 32);
-	map = ebpfos_create_array_map(4, sizeof(manifest), 1, 0);
-	if (map < 0 || ebpfos_map_update(map, &key, manifest, BPF_ANY) ||
-	    ebpfos_map_freeze(map)) return fail("publisher map");
-	publisher_kfunc.btf_id = pub_id;
-	options.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_META;
-	options.map_symbol = "ebpfos_executor_root_manifest";
-	options.map_fd = map;
-	options.kfuncs = &publisher_kfunc;
-	options.kfunc_count = 1;
-	options.diagnostic = &diagnostic;
-	publisher = ebpfos_load_program(ROOT "/publisher.bpf.o",
-		"syscall/ebpfos_executor_root_publish", &options);
-	if (publisher < 0) return fail("publisher load");
-	publisher_admission = seal(control, ROOT "/publisher.descriptor.bin",
-				   publisher, map, NULL);
-	if (publisher_admission < 0) return fail("publisher admission");
-	publication.roles[0].fd = provider_admission;
-	run.test.prog_fd = publisher;
-	run.test.ctx_in = (uintptr_t)&publication;
-	run.test.ctx_size_in = sizeof(publication);
-	if (syscall(SYS_bpf, BPF_PROG_TEST_RUN, &run, sizeof(run)) ||
-	    (int32_t)run.test.retval) return fail("publish");
+	publication.roles[0].admission_fd = provider_admission;
+	if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publication))
+		return fail("publish");
 	printf("M2_PUBLISHED handle=%llu role=%llu\n",
 	       (unsigned long long)HANDLE, (unsigned long long)ROLE);
 	if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_QUIESCE, &net) ||
@@ -214,6 +210,23 @@ int main(void)
 	       (unsigned long long)net.faults);
 	if (after_component != after_fault + 5 || net.component_entries < 5)
 		return fail("component counters");
+#ifdef M2_SOURCE_PROVIDER
+	if (exercise_dummy_ops() ||
+	    route_op(route, EBPFOS_NETDEV_ROUTE_IOC_STATS, &net))
+		return fail("dummy ops");
+	printf("M2_ALL_OPS xmit=%llu validate=%llu rx_mode=%llu mac=%llu "
+	       "stats=%llu carrier=%llu faults=%llu\n",
+	       (unsigned long long)net.method_entries[1],
+	       (unsigned long long)net.method_entries[2],
+	       (unsigned long long)net.method_entries[3],
+	       (unsigned long long)net.method_entries[4],
+	       (unsigned long long)net.method_entries[5],
+	       (unsigned long long)net.method_entries[6],
+	       (unsigned long long)net.faults);
+	for (int method = 1; method <= 6; method++)
+		if (!net.method_entries[method] || net.faults != 1)
+			return fail("component method coverage");
+#endif
 	net.flags = 0;
 	if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_QUIESCE, &net) ||
 	    route_op(route, EBPFOS_NETDEV_ROUTE_IOC_SWITCH, &net) ||

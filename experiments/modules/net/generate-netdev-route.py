@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the routed net_device_ops method after checking pinned kernel BTF."""
+"""Generate supported net_device_ops methods after checking pinned kernel BTF."""
 import argparse
 import re
 import subprocess
@@ -29,34 +29,64 @@ def pointee(types, type_id):
     return int(match.group(1))
 
 
+METHODS = (
+    ("start_xmit", 1, ("sk_buff*", "net_device*"), "netdev_tx_t"),
+    ("validate_addr", 2, ("net_device*",), "int"),
+    ("set_rx_mode_async", 3, ("net_device*", "netdev_hw_addr_list*",
+                               "netdev_hw_addr_list*"), "void"),
+    ("set_mac_address", 4, ("net_device*", "void*"), "int"),
+    ("get_stats64", 5, ("net_device*", "rtnl_link_stats64*"), "void"),
+    ("change_carrier", 6, ("net_device*", "bool"), "int"),
+)
+
+
+def type_name(types, type_id):
+    if not type_id:
+        return "void"
+    kind = types[type_id][0]
+    if kind.startswith("PTR "):
+        return type_name(types, pointee(types, type_id)) + "*"
+    match = re.match(r"(?:STRUCT|TYPEDEF|INT) '([^']+)' ", kind)
+    if not match:
+        raise ValueError(f"unexpected BTF type: {kind}")
+    return match.group(1)
+
+
 def generate(types):
     matches = [value for value in types.values()
                if value[0].startswith("STRUCT 'net_device_ops' ")]
     if len(matches) != 1:
         raise ValueError("expected one net_device_ops BTF struct")
-    member = next((re.match(r"\s*'ndo_start_xmit' type_id=(\d+) bits_offset=(\d+)", line)
-                   for line in matches[0][1] if "'ndo_start_xmit'" in line), None)
-    if not member or int(member.group(2)) % 8:
-        raise ValueError("missing or misaligned ndo_start_xmit")
-    prototype = types[pointee(types, int(member.group(1)))]
-    if not prototype[0].startswith("FUNC_PROTO ") or len(prototype[1]) != 2:
-        raise ValueError("ndo_start_xmit must have two arguments")
-    args = [int(re.search(r"type_id=(\d+)", line).group(1))
-            for line in prototype[1]]
-    if not types[pointee(types, args[0])][0].startswith("STRUCT 'sk_buff' ") or \
-       not types[pointee(types, args[1])][0].startswith("STRUCT 'net_device' "):
-        raise ValueError("ndo_start_xmit pointer types changed")
-    ret = int(re.search(r"ret_type_id=(\d+)", prototype[0]).group(1))
-    if not types[ret][0].startswith("TYPEDEF 'netdev_tx_t' "):
-        raise ValueError("ndo_start_xmit return type changed")
-    return """/* SPDX-License-Identifier: GPL-2.0-only */
-/* Generated from net_device_ops BTF by generate-netdev-route.py. */
-#ifndef _EBPFOS_NETDEV_ROUTE_GENERATED_H
-#define _EBPFOS_NETDEV_ROUTE_GENERATED_H
-#define EBPFOS_NETDEV_ROUTE_METHODS(X) \\
-\tX(start_xmit, 1)
-#endif
-"""
+    members = {}
+    for line in matches[0][1]:
+        found = re.match(r"\s*'([^']+)' type_id=(\d+) bits_offset=(\d+)", line)
+        if found:
+            members[found.group(1)] = (int(found.group(2)), int(found.group(3)))
+    for method, _, expected_args, expected_return in METHODS:
+        member = members.get("ndo_" + method)
+        if not member or member[1] % 8:
+            raise ValueError(f"missing or misaligned ndo_{method}")
+        prototype = types[pointee(types, member[0])]
+        if not prototype[0].startswith("FUNC_PROTO "):
+            raise ValueError(f"ndo_{method} is not a function pointer")
+        args = tuple(type_name(types, int(re.search(r"type_id=(\d+)", line).group(1)))
+                     for line in prototype[1])
+        result = type_name(types, int(re.search(r"ret_type_id=(\d+)",
+                                               prototype[0]).group(1)))
+        if args != expected_args or result != expected_return:
+            raise ValueError(f"ndo_{method} ABI changed: {args} -> {result}")
+    lines = ["/* SPDX-License-Identifier: GPL-2.0-only */",
+             "/* Generated from net_device_ops BTF by generate-netdev-route.py. */",
+             "#ifndef _EBPFOS_NETDEV_ROUTE_GENERATED_H",
+             "#define _EBPFOS_NETDEV_ROUTE_GENERATED_H",
+             "#define EBPFOS_NETDEV_ROUTE_METHODS(X) \\"]
+    for index, (method, number, _, _) in enumerate(METHODS):
+        line = f"\tX({method}, {number})"
+        if index + 1 < len(METHODS):
+            line += " \\"
+        lines.append(line)
+    lines.append("#endif")
+    return "\n".join(lines) + "\n"
 
 
 def main():

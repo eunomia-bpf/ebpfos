@@ -29,9 +29,6 @@ else
     SOURCE_FLAG=
     SOURCE_DEFINE=
 fi
-clang -target bpf -O2 -g -c \
-    "$ROOT/tests/component-call-execution/publisher.bpf.c" \
-    -o "$RUN/objects/publisher.bpf.o"
 python3 "$ROOT/experiments/modules/net/package.py" \
     --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
     $SOURCE_FLAG \

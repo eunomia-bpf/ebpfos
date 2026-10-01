@@ -46,27 +46,31 @@ and 10 dummy TX packets. The same native-side route on `ve0` passed 10/10
 namespace pings with 12 Linux entries.
 
 `build-source-provider.sh` compiles unchanged `drivers/net/dummy.c` through
-Z's BPF arch port at O0, extracts `dummy_xmit`, and lowers its `skb->len`,
-`dev_lstats_add`, `skb_tx_timestamp`, and `consume_skb` operations to four
-typed L1 effects. The original method body is inlined into the component
-entry. Dummy's transmit method has no module-private state; the kernel-owned
-netdev counter remains behind a typed effect. Module init and the other ops
-slots remain native. This is method-level takeover, not complete module
-isolation.
+Z's BPF arch port at O0, extracts the six post-init `net_device_ops` methods,
+and lowers their kernel API calls to typed L1 effects. The BTF-generated
+route covers `ndo_start_xmit`, `ndo_validate_addr`, `ndo_set_rx_mode`,
+`ndo_set_mac_address`, `ndo_get_stats64`, and `ndo_change_carrier`; `ndo_init`
+stays native. Dummy has no module-private state in these methods. The
+kernel-owned netdev counters, skb and address remain behind typed effects.
+The experimental wrapper still maps method numbers to source functions.
 
-The real four-vCPU KVM source-component oracle is
-`results/m2-net-20261001/takeover-source-busy/guest.log`: the stock verifier
-accepted the 22-instruction provider; dummy TX went 0→5 native, 5→10 after
-an absent-provider fault and automatic fallback, 10→15 with five component
-entries, and 15→20 after native rollback. A clean L3 control provider passed
-separately in `takeover-clean/guest.log`. Ping reports loss because dummy
-discards packets; the oracle uses exact TX packet counts.
+The first source-component oracle is in
+`results/m2-net-20261001/takeover-source-busy/guest.log`. The expanded
+four-vCPU KVM oracle is `results/m2-net-20261001/dummy-all-kvm-2/guest.log`:
+the stock verifier accepted the 81-instruction provider; dummy TX went 0→5
+native, 5→10 after one absent-provider fault and automatic fallback, 10→15
+with all six component method counters nonzero (22 entries total), and 15→20
+after native rollback. One read-only stats call used native fallback because
+its caller was not in sleepable context. Ping reports loss because dummy
+discards packets; the oracle uses exact TX packet counts. A separate clean
+L3 control provider passed the earlier `takeover-clean/guest.log` run.
 
-Incremental network cost: one arch `asm/vmalloc.h`, 5 lines/182 bytes;
-network effect service extension, 45 added/3 removed lines; BTF-generated
-ops list, 7 lines/261 bytes; generic route, 352 lines/9,500 bytes;
-network effect lowering pass, 103 lines/4,473 bytes. The compilation reused
-18 local and 50 generic arch headers. Veth's front-end diagnostic uses
+Dummy cost to date: one arch `asm/vmalloc.h`, 5 lines/182 bytes; 18 local
+and 50 generic arch headers reused. This six-method expansion added four
+generic network effects and 63 lines to the shared service implementation.
+The BTF-generated ops list is 12 lines/381 bytes; generic route 502
+lines/14,012 bytes; network effect lowering pass 115 lines/5,099 bytes.
+Veth's front-end diagnostic uses
 `PAGE_OFFSET=0` to select the existing page-pool fallback for an unknown
 compile-time kernel base.
 

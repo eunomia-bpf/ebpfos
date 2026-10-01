@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Admission records for the netdev provider and per-handle publisher."""
+"""Admission record for the netdev provider."""
 import argparse
 import hashlib
 import pathlib
@@ -9,21 +9,26 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tests/component-call-execution"))
-from package import (CALL_ABI, PROVIDER_TYPE, PUBLISHER_TYPE, ROOT_ABI,
-                     ROOT_SCHEMA, descriptor, h, load_image, p32, p64, policy)
+from package import (CALL_ABI, PROVIDER_TYPE, descriptor, h, load_image,
+                     policy)
 
-HANDLE = 0xe3000001
-ROLE = 0xe3000002
 SCHEMA = 0x4e45544445560001
-CONTRACT = h("net-device-ops-start-xmit")
+CONTRACT = h("net-device-ops-contract")
 INTERFACE = h("net-device-ops-canonical-frame")
-ROOT_ID = bytes.fromhex("01000000544f4f520000000000000000")
 EFFECTS_CLEAN = ("bpf_ebpfos_effect_net_skb_len",
-                 "bpf_ebpfos_effect_net_tx_complete")
+                 "bpf_ebpfos_effect_net_tx_complete",
+                 "bpf_ebpfos_effect_net_validate_addr",
+                 "bpf_ebpfos_effect_net_set_mac_addr",
+                 "bpf_ebpfos_effect_net_lstats_read",
+                 "bpf_ebpfos_effect_net_carrier_set")
 EFFECTS_SOURCE = ("bpf_ebpfos_effect_net_skb_len",
                   "bpf_ebpfos_effect_net_lstats_add",
                   "bpf_ebpfos_effect_net_tx_timestamp",
-                  "bpf_ebpfos_effect_net_consume_skb")
+                  "bpf_ebpfos_effect_net_consume_skb",
+                  "bpf_ebpfos_effect_net_lstats_read",
+                  "bpf_ebpfos_effect_net_carrier_set",
+                  "bpf_ebpfos_effect_net_validate_addr",
+                  "bpf_ebpfos_effect_net_set_mac_addr")
 
 
 def btf_id(raw, symbol):
@@ -44,10 +49,8 @@ def main():
     raw = args.btf.read_text()
     effects = EFFECTS_SOURCE if args.source else EFFECTS_CLEAN
     ids = {name: btf_id(raw, name) for name in effects}
-    publish_id = btf_id(raw, "bpf_ebpfos_executor_root_publish")
     (args.output / "effect-ids.bin").write_bytes(struct.pack(
         "<" + str(len(ids)) + "I", *ids.values()))
-    (args.output / "publisher-id.bin").write_bytes(struct.pack("<I", publish_id))
     pol = policy()
     digest = hashlib.sha256(b"eBPFOS-policy-v1\0" + pol).digest()
     (args.output / "policy.bin").write_bytes(pol)
@@ -61,32 +64,8 @@ def main():
         initial=hashlib.sha256(b"").digest(), contract=CONTRACT,
         interface=INTERFACE, component_id=h("m2-dummy")[:16],
         elf_digest=hashlib.sha256(object_path.read_bytes()).digest())
-    content = hashlib.sha256(b"eBPFOS-content-v1\0" + provider).digest()
-    manifest = bytearray(6200)
-    p32(manifest, 0, 1)
-    p32(manifest, 4, 1)
-    p64(manifest, 8, HANDLE)
-    p64(manifest, 24, ROLE)
-    p64(manifest, 32, PROVIDER_TYPE)
-    p64(manifest, 40, SCHEMA)
-    manifest[56:88] = content
-    manifest[88:120] = CONTRACT
-    manifest[6168:6200] = h("component-call-platform")
-    publisher_obj = args.objects / "publisher.bpf.o"
-    pub_image, pub_insns = load_image(publisher_obj,
-        "syscall/ebpfos_executor_root_publish",
-        {"ebpfos_executor_root_manifest": ("map", 0),
-         "bpf_ebpfos_executor_root_publish": ("kfunc", publish_id)})
-    publisher = descriptor("m2-publisher", digest, pub_image, pub_insns,
-        domain=2, use=10, provider_type=PUBLISHER_TYPE,
-        abi=ROOT_ABI, context=56, schema=ROOT_SCHEMA,
-        initial=hashlib.sha256(manifest).digest(), value_size=len(manifest),
-        component_id=ROOT_ID, capability=1 << 63, effect=1 << 63,
-        elf_digest=hashlib.sha256(publisher_obj.read_bytes()).digest())
     (args.output / "provider.descriptor.bin").write_bytes(provider)
-    (args.output / "publisher.descriptor.bin").write_bytes(publisher)
-    (args.output / "publisher.manifest.bin").write_bytes(manifest)
-    print(f"M2_PACKAGE provider_insns={insns} publisher_insns={pub_insns}")
+    print(f"M2_PACKAGE provider_insns={insns}")
 
 
 if __name__ == "__main__":

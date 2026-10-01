@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Lower network API calls in a selected ops method to typed L1 effects. */
+/* Lower network API calls in selected ops methods to typed L1 effects. */
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
@@ -16,15 +16,10 @@ namespace {
 class NetEffects : public PassInfoMixin<NetEffects> {
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    const char *name = std::getenv("EBPFOS_NET_ENTRY");
-    if (!name) report_fatal_error("EBPFOS_NET_ENTRY is required");
-    Function *entry = module.getFunction(name);
-    if (!entry || entry->isDeclaration() || entry->arg_size() != 2)
-      report_fatal_error("selected net_device_ops method is missing");
-    entry->setLinkage(GlobalValue::ExternalLinkage);
-    entry->removeFnAttr(Attribute::OptimizeNone);
-    entry->removeFnAttr(Attribute::NoInline);
-    entry->addFnAttr(Attribute::AlwaysInline);
+    const char *names = std::getenv("EBPFOS_NET_ENTRIES");
+    if (!names) report_fatal_error("EBPFOS_NET_ENTRIES is required");
+    SmallVector<StringRef, 8> selected;
+    StringRef(names).split(selected, ',');
     LLVMContext &context = module.getContext();
     Type *i32 = Type::getInt32Ty(context);
     Type *i64 = Type::getInt64Ty(context);
@@ -36,12 +31,23 @@ public:
         "bpf_ebpfos_effect_net_tx_timestamp", i32, i64);
     FunctionCallee consume = module.getOrInsertFunction(
         "bpf_ebpfos_effect_net_consume_skb", i32, i64);
-    for (FunctionCallee effect : {length, stats, timestamp, consume})
+    FunctionCallee statsRead = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_net_lstats_read", i32, i64);
+    FunctionCallee carrierSet = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_net_carrier_set", i32, i64, i32);
+    for (FunctionCallee effect : {length, stats, timestamp, consume,
+                                  statsRead, carrierSet})
       cast<Function>(effect.getCallee())->setSection(".ksyms");
 
+    for (StringRef name : selected) {
+    Function *entry = module.getFunction(name);
+    if (!entry || entry->isDeclaration() || !entry->arg_size())
+      report_fatal_error("selected net_device_ops method is missing");
+    entry->setLinkage(GlobalValue::ExternalLinkage);
+    entry->removeFnAttr(Attribute::OptimizeNone);
+    entry->removeFnAttr(Attribute::NoInline);
+    entry->addFnAttr(Attribute::AlwaysInline);
     std::vector<Instruction *> erase;
-    unsigned loweredLength = 0, loweredStats = 0;
-    unsigned loweredTimestamp = 0, loweredConsume = 0;
     Value *handle = nullptr;
     for (Instruction &instruction : instructions(*entry)) {
       IRBuilder<> builder(&instruction);
@@ -60,30 +66,36 @@ public:
         Value *value = builder.CreateCall(length, {handle});
         load->replaceAllUsesWith(builder.CreateTrunc(value, load->getType()));
         erase.push_back(load);
-        ++loweredLength;
       } else if (auto *call = dyn_cast<CallInst>(&instruction)) {
         Function *target = call->getCalledFunction();
         if (!target) continue;
+        if (target->isIntrinsic()) continue;
         StringRef api = target->getName();
         if (api == "dev_lstats_add" && call->arg_size() == 2) {
           builder.CreateCall(stats, {handle, call->getArgOperand(1)});
           erase.push_back(call);
-          ++loweredStats;
         } else if (api == "skb_tx_timestamp" && call->arg_size() == 1) {
           builder.CreateCall(timestamp, {handle});
           erase.push_back(call);
-          ++loweredTimestamp;
         } else if (api == "consume_skb" && call->arg_size() == 1) {
           builder.CreateCall(consume, {handle});
           erase.push_back(call);
-          ++loweredConsume;
+        } else if (api == "dev_lstats_read" && call->arg_size() == 3) {
+          builder.CreateCall(statsRead, {handle});
+          erase.push_back(call);
+        } else if ((api == "netif_carrier_on" ||
+                    api == "netif_carrier_off") && call->arg_size() == 1) {
+          builder.CreateCall(carrierSet,
+              {handle, ConstantInt::get(i32, api == "netif_carrier_on")});
+          erase.push_back(call);
+        } else {
+          report_fatal_error("unlowered kernel call in selected net method: " +
+                             api);
         }
       }
     }
-    if (loweredLength != 1 || loweredStats != 1 ||
-        loweredTimestamp != 1 || loweredConsume != 1)
-      report_fatal_error("unsupported network effect pattern in selected method");
     for (Instruction *instruction : erase) instruction->eraseFromParent();
+    }
     return PreservedAnalyses::none();
   }
 };
