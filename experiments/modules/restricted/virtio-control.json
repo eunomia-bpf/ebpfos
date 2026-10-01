@@ -9,5 +9,6 @@
   "device_private_field": "priv",
   "owner_type": "ports_device",
   "owner_queue_field": "c_ivq",
-  "owner_work_field": "control_work"
+  "owner_work_field": "control_work",
+  "workqueue_symbol": "system_percpu_wq"
 }

@@ -58,7 +58,7 @@ timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host \
     -append 'console=ttyS0 init=/init panic=-1' -nographic -no-reboot \
     > "$RUN/guest.log" 2>&1 &
 qemu=$!
-python3 "$ROOT/experiments/modules/restricted/control-hotplug.py" \
+python3 "$ROOT/experiments/modules/restricted/qmp-phases.py" \
     "$RUN/qmp.sock" "$RUN/guest.log" > "$RUN/hotplug.log" 2>&1
 hotplug=$?
 wait "$qemu"

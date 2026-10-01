@@ -15,6 +15,7 @@ using namespace llvm;
 namespace {
 struct Rule {
   std::string callback, registration, removals;
+  std::string workqueue;
   unsigned queueDevice, devicePrivate, ownerQueue, ownerWork;
 };
 
@@ -25,7 +26,7 @@ static Rule readRule() {
   Rule rule;
   if (!(input >> rule.callback >> rule.registration >> rule.removals >>
         rule.queueDevice >> rule.devicePrivate >> rule.ownerQueue >>
-        rule.ownerWork))
+        rule.ownerWork >> rule.workqueue))
     report_fatal_error("invalid virtqueue work route config");
   return rule;
 }
@@ -62,11 +63,15 @@ struct Route : PassInfoMixin<Route> {
     Value *owner = builder.CreateLoad(pointer,
         builder.CreateConstGEP1_64(i8, device, rule.devicePrivate));
     Value *work = builder.CreateConstGEP1_64(i8, owner, rule.ownerWork);
+    GlobalVariable *workqueue = module.getNamedGlobal(rule.workqueue);
+    if (!workqueue)
+      report_fatal_error("selected workqueue symbol missing");
+    Value *wq = builder.CreateLoad(pointer, workqueue);
     FunctionCallee dispatch = module.getOrInsertFunction(
         "ebpfos_restricted_work", FunctionType::get(voidType,
-            {pointer, pointer, pointer, i64}, false));
+            {pointer, pointer, pointer, pointer, i64}, false));
     cast<Function>(dispatch.getCallee())->setDSOLocal(true);
-    builder.CreateCall(dispatch, {vq, native, work,
+    builder.CreateCall(dispatch, {vq, native, work, wq,
                                   ConstantInt::get(i64, 0)});
     builder.CreateRetVoid();
 

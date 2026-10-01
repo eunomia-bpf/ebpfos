@@ -22,9 +22,6 @@
   one executed fault, 16 source IRQs with no new native entry, and rollback.
   Raw: `results/m3-vq-rng-live-20261001/guest.log`; see
   `virtio-rng-live-summary.md`.
-- Virtqueue inventory: 12 callbacks; nine shared IR stores, all matched by
-  the native-BTF owner binder. Raw: `results/m3-vq-owner-scan-20261001/`;
-  see `virtqueue-inventory-summary.md` and `virtqueue-owner-scan-summary.md`.
 - **Live virtio console control IRQ:** unchanged `control_intr` used one
   generic work effect and a generated queue route. Four QMP port hotplugs
   passed native, fault fallback, source hard IRQ, and native return while
@@ -36,5 +33,8 @@
   driver-table route and existing work effect. Four QMP hotplugs passed
   native, fault fallback, source no-work hard IRQ, and native return. Raw:
   `results/m3-config-live-attempt-20261001/`; see `virtio-config-live-summary.md`.
-- Next: pass the actual workqueue through the generic effect for a live
-  `virtio_blk` resize callback, which uses a driver-owned queue.
+- **Live virtio block config IRQ:** unchanged `virtblk_config_changed` used
+  the same work effect with its original `virtblk_wq`. Four QMP resizes,
+  direct I/O at each new device end, fault fallback and rollback passed.
+  Raw: `results/m3-vblk-config-live-20261001/`; see `virtio-blk-config-summary.md`.
+- Next: reuse the same device work route on virtio-net link-status changes.

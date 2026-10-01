@@ -10,5 +10,6 @@
   "device_features_field": "features",
   "owner_type": "ports_device",
   "owner_device_field": "vdev",
-  "owner_work_field": "config_work"
+  "owner_work_field": "config_work",
+  "workqueue_symbol": "system_percpu_wq"
 }

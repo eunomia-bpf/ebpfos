@@ -33,7 +33,9 @@ def main():
         "WORK": field_offset(owner, spec["owner_work_field"]),
     }
     if direct:
-        offsets["FEATURES"] = field_offset(device, spec["device_features_field"])
+        if "device_features_field" in spec:
+            offsets["FEATURES"] = field_offset(
+                device, spec["device_features_field"])
         offsets["OVDEV"] = field_offset(owner, spec["owner_device_field"])
     else:
         offsets["VDEV"] = field_offset(queue, spec["queue_device_field"])
@@ -47,13 +49,14 @@ def main():
             callback, identifier(spec["registration_function"]),
             ",".join(identifier(name) for name in spec["remove_functions"]),
             offsets["VDEV"], offsets["DPRIV"], offsets["OVQ"],
-            offsets["WORK"]))) + "\n")
+            offsets["WORK"], identifier(spec["workqueue_symbol"])))) + "\n")
     else:
         (out / "route.tsv").write_text("\t".join(map(str, (
             callback, identifier(spec["driver_table"]),
             identifier(spec["registration_function"]),
-            identifier(spec["remove_function"]), offsets["FEATURES"],
-            offsets["DPRIV"], offsets["WORK"]))) + "\n")
+            identifier(spec["remove_function"]),
+            offsets.get("FEATURES", "none"), offsets["DPRIV"],
+            offsets["WORK"], identifier(spec["workqueue_symbol"])))) + "\n")
     llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
                                     "--libs", "core", "passes"], text=True).split()
     run(["clang++", "-fPIC", "-shared",
@@ -89,7 +92,7 @@ typedef unsigned int u32;
 struct bpf_raw_tracepoint_args { u64 args[0]; };
 #define SEC(name) __attribute__((section(name), used))
 extern void CALLBACK(void *);
-void *system_percpu_wq;
+void *WORKQUEUE;
 _Bool queue_work_on(int cpu, void *wq, void *work)
 {
     *(volatile u32 *)work = 1;
@@ -106,12 +109,15 @@ u32 ebpfos_device_work_provider(struct bpf_raw_tracepoint_args *ctx)
     unsigned char owner[OSIZE] = {};
     *(void **)(device + DPRIV) = owner;
     *(void **)(owner + OVDEV) = device;
-    *(u64 *)(device + FEATURES) = ctx->args[0];
+    FEATURES_INIT
     CALLBACK(device);
     return *(volatile u32 *)(owner + WORK) == 1 ? 1 : 0;
 }
 char LICENSE[] SEC("license") = "GPL";
 '''
+        wrapper = wrapper.replace("FEATURES_INIT",
+            "*(u64 *)(device + FEATURES) = ctx->args[0];"
+            if "FEATURES" in offsets else "")
     else:
         wrapper = prefix + '''void *ebpfos_private_owner(void *vq)
 { return *(void **)vq; }
@@ -128,7 +134,9 @@ char LICENSE[] SEC("license") = "GPL";
 '''
     sizes = {"DSIZE": structure_size(device)} if direct else {
         "QSIZE": structure_size(queue)}
-    for token, value in {"CALLBACK": callback, "OSIZE": structure_size(owner),
+    for token, value in {"CALLBACK": callback,
+                         "WORKQUEUE": identifier(spec["workqueue_symbol"]),
+                         "OSIZE": structure_size(owner),
                          **sizes, **offsets}.items():
         wrapper = re.sub(r"\b" + token + r"\b", str(value), wrapper)
     (out / "wrapper.c").write_text(wrapper)

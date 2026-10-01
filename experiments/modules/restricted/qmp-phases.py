@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Add one virtio-serial port at each guest control-phase marker via QMP."""
+"""Drive one QMP device event at each guest phase marker."""
 import json
 from pathlib import Path
 import socket
 import sys
 import time
 
-socket_path, log_path = sys.argv[1:]
+socket_path, log_path = sys.argv[1:3]
+mode = sys.argv[3] if len(sys.argv) > 3 else "port"
+if mode not in ("port", "block"):
+    raise ValueError(mode)
+marker = "M3_CONTROL_TRIGGER phase=" if mode == "port" else "M3_BLK_TRIGGER phase="
+done = "M3_CONTROL_GUEST_RC=" if mode == "port" else "M3_BLK_GUEST_RC="
 deadline = time.monotonic() + 100
 while not Path(socket_path).exists():
     if time.monotonic() > deadline:
@@ -37,16 +42,20 @@ with socket.socket(socket.AF_UNIX) as connection:
             lines = log.readlines()
             position = log.tell()
         for line in lines:
-            if "M3_CONTROL_GUEST_RC=" in line and len(seen) < 4:
+            if done in line and len(seen) < 4:
                 raise RuntimeError(f"guest stopped after phases {sorted(seen)}")
-            if "M3_CONTROL_TRIGGER phase=" not in line:
+            if marker not in line:
                 continue
-            number = int(line.split("M3_CONTROL_TRIGGER phase=", 1)[1].split()[0])
+            number = int(line.split(marker, 1)[1].split()[0])
             if number in seen:
                 continue
-            execute({"execute": "device_add", "arguments": {
-                "driver": "virtserialport", "id": f"hot{number}",
-                "chardev": f"hot{number}", "name": f"m3-hot{number}"}})
-            print(f"M3_CONTROL_HOTPLUG phase={number}", flush=True)
+            if mode == "port":
+                execute({"execute": "device_add", "arguments": {
+                    "driver": "virtserialport", "id": f"hot{number}",
+                    "chardev": f"hot{number}", "name": f"m3-hot{number}"}})
+            else:
+                execute({"execute": "block_resize", "arguments": {
+                    "device": "drive0", "size": (20 + number * 4) << 20}})
+            print(f"M3_QMP_EVENT mode={mode} phase={number}", flush=True)
             seen.add(number)
         time.sleep(0.05)
