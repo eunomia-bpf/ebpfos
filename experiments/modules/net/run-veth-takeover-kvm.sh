@@ -20,8 +20,7 @@ BPF_INCLUDE="-I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
 if [ -n "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
     cp "$M2_GENERATED_PACKAGE_DIR/provider.bpf.o" \
         "$RUN/objects/veth-provider.bpf.o"
-    cp "$M2_GENERATED_PACKAGE_DIR/policy.bin" \
-        "$M2_GENERATED_PACKAGE_DIR/effect-ids.bin" \
+    cp "$M2_GENERATED_PACKAGE_DIR/effect-ids.bin" \
         "$M2_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
     SOURCE_DEFINE="-DM2_VETH_SOURCE -DM2_GENERATED_PACKAGE -I$M2_GENERATED_PACKAGE_DIR"
 elif [ "${M2_VETH_SOURCE:-0}" = 1 ]; then

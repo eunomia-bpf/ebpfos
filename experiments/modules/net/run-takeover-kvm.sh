@@ -18,8 +18,7 @@ BPF_INCLUDE="-I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
 if [ -n "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
     cp "$M2_GENERATED_PACKAGE_DIR/provider.bpf.o" \
         "$RUN/objects/dummy-provider.bpf.o"
-    cp "$M2_GENERATED_PACKAGE_DIR/policy.bin" \
-        "$M2_GENERATED_PACKAGE_DIR/effect-ids.bin" \
+    cp "$M2_GENERATED_PACKAGE_DIR/effect-ids.bin" \
         "$M2_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
     SOURCE_DEFINE="-DM2_SOURCE_PROVIDER -DM2_GENERATED_PACKAGE -I$M2_GENERATED_PACKAGE_DIR"
 elif [ "${M2_SOURCE_PROVIDER:-0}" = 1 ]; then

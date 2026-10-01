@@ -9,8 +9,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tests/component-call-execution"))
-from package import (CALL_ABI, PROVIDER_TYPE, descriptor, h, load_image,
-                     policy)
+from package import (CALL_ABI, PROVIDER_TYPE, descriptor, h, load_image)
 
 SCHEMA = 0x4e45544445560001
 CONTRACT = h("net-device-ops-contract")
@@ -72,15 +71,12 @@ def main():
     ids = {name: btf_id(raw, name) for name in effects}
     (args.output / "effect-ids.bin").write_bytes(struct.pack(
         "<" + str(len(ids)) + "I", *ids.values()))
-    pol = policy()
-    digest = hashlib.sha256(b"eBPFOS-policy-v1\0" + pol).digest()
-    (args.output / "policy.bin").write_bytes(pol)
     driver = "veth" if args.veth or args.veth_source else "dummy"
     object_path = args.objects / (driver + "-provider.bpf.o")
     image, insns = load_image(object_path,
         "syscall/ebpfos_component_call", {name: ("kfunc", ident)
                                         for name, ident in ids.items()})
-    provider = descriptor("m2-" + driver, digest, image, insns,
+    provider = descriptor("m2-" + driver, bytes(32), image, insns,
         domain=3, use=12, provider_type=PROVIDER_TYPE,
         abi=CALL_ABI, context=304, schema=SCHEMA,
         initial=hashlib.sha256(b"").digest(), contract=CONTRACT,
