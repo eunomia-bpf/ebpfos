@@ -75,8 +75,12 @@ int main(void)
 	seal.descriptor.total_size = sizeof(seal.descriptor);
 	seal.descriptor.domain = EBPFOS_COMPONENT_DOMAIN_COMPONENT;
 	seal.descriptor.use = 12;
-	seal.descriptor.code_format = EBPFOS_COMPONENT_CODE_BPF_ELF;
-	seal.descriptor.verifier_profile = EBPFOS_VERIFIER_PROFILE_COMPONENT_CALL;
+	/* These declarations are metadata, not a second admission policy. */
+	seal.descriptor.flags = UINT32_MAX;
+	seal.descriptor.code_format = 0;
+	seal.descriptor.verifier_profile = 0;
+	seal.descriptor.reserved0 = 1;
+	seal.descriptor.reserved[0] = 1;
 	seal.descriptor.abi_id = COMPONENT_CALL_ABI_ID;
 	seal.descriptor.abi_version = 1;
 	seal.descriptor.context_size = sizeof(frame);
@@ -109,7 +113,7 @@ int main(void)
 	    ebpfos_map_lookup(map_a, &key, &a) ||
 	    ebpfos_map_lookup(map_b, &key, &b) || a != 4 || b != 6)
 		return fail("state and output");
-	printf("COMPONENT_MULTIMAP_LEASE_PASS maps=2 sum=%llu state=%llu,%llu missing_rejected=1 duplicate_rejected=1\n",
+	printf("COMPONENT_MULTIMAP_LEASE_PASS maps=2 sum=%llu state=%llu,%llu missing_rejected=1 duplicate_rejected=1 metadata_ignored=1\n",
 	       (unsigned long long)sum, (unsigned long long)a,
 	       (unsigned long long)b);
 	result = 0;

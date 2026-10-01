@@ -8,6 +8,7 @@ no longer an admission or verifier restriction.
 | Restriction | Where | Property or result |
 | --- | --- | --- |
 | Root-only admission and publish | `ebpfos/admission.c`, `executor_root.c` | **Keep — privilege.** Only root may hand a live object to BPF or replace its bundle. |
+| Component call ABI, role use and actual program type | `ebpfos/admission.c` | **Keep — typed dispatch.** The root invokes a verified sleepable syscall provider with the 304-byte frame it expects. |
 | Typed component frame bounds and input/output permissions | `bpf/syscall.c`, `bpf/verifier.c` | **Keep — memory safety.** The verifier limits component context reads and writes to the 304-byte frame. |
 | Exclusive lease of every state map referenced by a provider | `bpf/syscall.c`, `ebpfos/admission.c` | **Keep — state exclusivity.** Foreign programs, userspace writers/mappings and indirect map aliases cannot mutate leased state. A seal can name every map FD used by the provider. |
 | Per-handle quiesce, drain, compare-and-publish, retirement and abort | `ebpfos/component_graph.c`, `executor_root.c` | **Keep — epoch atomicity.** Calls pin one bundle; migration waits for old calls; abort reopens the old epoch. |
@@ -18,7 +19,7 @@ no longer an admission or verifier restriction.
 | Meta publisher type, frozen manifest maps, publisher/import digests and special helper/subprogram bans | Former load/admission/verifier/root path | **Removed — none.** Root publishes a bounded role bundle directly by ioctl. |
 | Policy activation, record generation and digest freshness as admission prerequisites | Former admission seal/stage checks and policy ioctls | **Removed — none.** Root seals and publishes directly; the unused policy ioctl handlers and UAPI were deleted. |
 | Self-declared component, predecessor, contract, schema and authority digest requirements | Former descriptor validation | **Removed — none.** These fields are not kernel authentication. Migration may still check its own schema. |
-| Exact component flags, attachment fields, descriptor instruction/stack/profile limits | Former load/admission rules | **Removed — none.** The stock verifier handles load options and resources; the component bit still selects the typed ABI. |
+| Exact component flags, attachment fields, descriptor instruction/stack/profile limits | Former load/admission rules | **Removed — none.** The stock verifier handles load options and resources; the component bit still selects the typed ABI. Seal also ignores self-declared flags, code format, verifier profile and reserved metadata. |
 | Exact ARRAY/frozen map shape and map measurements | Former admission rules | **Removed — none.** The lease follows the actual map object rather than its declared hash or shape. |
 | Separate attach/bind-map bans | Former BPF hooks | **Removed as separate rules.** Reachability of a leased state map is checked by the lease. |
 | One global active slot and same role set on replacement | Former root path | **Removed — none.** Each stable handle owns an independent bundle; a replacement may change roles. |
