@@ -1,0 +1,12 @@
+{
+  "source": "drivers/char/virtio_console.c",
+  "callback": "out_intr",
+  "lookup": "find_port_by_vq",
+  "queue_type": "virtqueue",
+  "queue_device_field": "vdev",
+  "queue_private_field": "priv",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "owner_type": "port",
+  "wait_field": "waitqueue"
+}

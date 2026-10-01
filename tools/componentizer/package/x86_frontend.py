@@ -19,7 +19,7 @@ def build_plugin(output):
                     "-o", str(output), *flags, "-Wl,-z,defs"], check=True)
 
 
-def source_ir(source, build, out, plugin):
+def source_ir(source, build, out, plugin, extra_cflags=()):
     path = out / "sources" / source.removesuffix(".c") / "source.ll"
     path.parent.mkdir(parents=True, exist_ok=True)
     src = Path(source)
@@ -32,6 +32,7 @@ def source_ir(source, build, out, plugin):
     command = [arg for arg in command
                if not arg.startswith(("-Wp,-MMD", "-fpass-plugin="))]
     command[0] = "clang"
+    command[1:1] = extra_cflags
     command.remove("-c")
     command += ["-S", "-emit-llvm"]
     command[command.index("-o") + 1] = str(path.resolve())
@@ -81,12 +82,14 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--plugin", type=Path)
+    parser.add_argument("--extra-cflag", action="append", default=[])
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     plugin = args.plugin or args.out / "x86-ir-pass.so"
     if not plugin.exists():
         build_plugin(plugin)
-    path = source_ir(args.source, args.build.resolve(), args.out.resolve(), plugin.resolve())
+    path = source_ir(args.source, args.build.resolve(), args.out.resolve(),
+                     plugin.resolve(), args.extra_cflag)
     if path is None:
         print("X86_IR_FAIL", args.source)
         return 1

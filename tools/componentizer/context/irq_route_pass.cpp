@@ -75,10 +75,10 @@ struct Route : PassInfoMixin<Route> {
     FunctionCallee dispatch = module.getOrInsertFunction(
         "ebpfos_restricted_irq_event", FunctionType::get(i32,
             {i32, pointer, pointer, pointer, pointer, pointer, pointer,
-             pointer, i32, i32, i32, i32, i32}, false));
+             pointer, pointer, i32, i32, i32, i32, i32}, false));
     cast<Function>(dispatch.getCallee())->setDSOLocal(true);
     Value *result = builder.CreateCall(dispatch,
-        {irq, data, native, lock, address(rule.counter), address(rule.waitqueue),
+        {irq, data, data, native, lock, address(rule.counter), address(rule.waitqueue),
          address(rule.async), status, mask, flags,
          ConstantInt::get(i32, rule.sharedMask),
          ConstantInt::get(i32, rule.modeMask),

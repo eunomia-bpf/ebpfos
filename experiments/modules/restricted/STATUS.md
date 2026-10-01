@@ -25,7 +25,14 @@
 - With the route still active, a live change to nonperiodic HPET ran 63
   interrupts natively. Restoring periodic mode ran 64 more in the component;
   native entries stayed fixed. The final rollback reached 191 native entries.
+- **Live virtio console hard IRQ pass:** unchanged `out_intr` callback, two
+  generated callback-store routes, zero unresolved imports. One open
+  `/dev/vport0p1` fd passed executed-fault fallback (one fault, 16 native
+  completions), source takeover (16 hard IRQ completions, zero new native
+  entries) and return to native (native count 32). The same image reran HPET.
+  Raw: `results/m3-vconsole-live-20261001T211758Z/`; cost and boundary:
+  `virtio-console-summary.md`. Zero new effects or arch headers.
 - All restricted providers used the stock verifier. Arena isolation was not
   used. No verifier semantics, limits or bytecode structure changed.
-- Next generic step: exercise the IRQ event effect on a second callback,
-  then expand its mode coverage only where source and live effects match.
+- Next: automate callback selection across simple virtqueue drivers, then
+  expand effect coverage only where source and live effects match.
