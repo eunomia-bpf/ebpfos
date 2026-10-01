@@ -96,6 +96,14 @@ The full translation-unit IR carries five kernel export module-asm records;
 the package pass drops them with the unrelated definitions. These facts are
 manual inputs and blockers, not evidence of correct pipe execution.
 
+The pass also emits `pipe-layout.tsv` from LLVM's `DataLayout`. Under the
+E2 x86 configuration versus this BPF arch configuration, `pipe_inode_info`
+is 144 versus 168 bytes; `pipe_buffer` is 40 in both; core `file` is 160
+versus 168 and `inode` 496 versus 528. Raw reports are in
+`results/z-layout-{x86,bpf}-20261001/`. The owned pipe needs field-aware
+migration rather than a byte copy. Foreign core layouts cannot be used as
+an ABI; their field accesses need handles and typed imports.
+
 ## Stock-kernel guest diagnostic
 
 `run-kvm.sh` boots the upstream Linux 7.1.8 image with four vCPUs and feeds

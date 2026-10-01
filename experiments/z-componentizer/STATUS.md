@@ -11,3 +11,4 @@
 - That ELF has no program entry section or KVM admission and has 22 distinct unresolved external calls. Core pointer, lock-handle, migration, and import lowering remain missing.
 - Package pass reports 52 external and 11 indirect IR call sites (`results/z-package-clean-20261001/pipe-package.tsv`), including buffer ops and poll dispatch that require typed imports.
 - Real 4-vCPU KVM diagnostic: `results/z-kvm-20261001T084625Z/guest.log`, upstream 7.1.8. libbpf `OPEN_FAIL -2` on unresolved `free_uid` BTF before verifier; no admission claim.
+- IR layout reports: `results/z-layout-{x86,bpf}-20261001/`: owned pipe struct 144→168 B, pipe buffer 40→40 B; foreign file 160→168 B, inode 496→528 B. Migration must be field-aware; foreign fields need imports.

@@ -57,6 +57,21 @@ public:
         return PreservedAnalyses::all();
       }
       out = file.get();
+      SmallString<256> layoutPath(dir);
+      sys::path::append(layoutPath, "pipe-layout.tsv");
+      std::error_code layoutError;
+      raw_fd_ostream layouts(layoutPath, layoutError, sys::fs::OF_None);
+      if (!layoutError) {
+        layouts << "llvm_type\tclass\tbytes\talign\n";
+        const DataLayout &data = module.getDataLayout();
+        for (StructType *type : module.getIdentifiedStructTypes()) {
+          StringRef cls = objectClass(type);
+          if (cls.empty() || type->isOpaque()) continue;
+          layouts << type->getName() << '\t' << cls << '\t'
+                  << data.getTypeAllocSize(type).getFixedValue() << '\t'
+                  << data.getABITypeAlign(type).value() << '\n';
+        }
+      }
     }
     *out << "kind\tfunction\tclass\taddress_space\tlocation\n";
     for (Function &function : module) {
