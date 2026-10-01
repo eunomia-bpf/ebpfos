@@ -11,7 +11,8 @@
 - First expansion exposes machine-asm sites in 32 closures. Ramfs reaches
   `arch_get_unmapped_area{,_topdown}` in a second C expansion, then hits
   eight more asm sites and six-argument ABI codegen. Final: 33 KOperation
-  candidate closures, four BPF ELFs. See `P-COMPILE-IN.md`.
+  candidate closures, 294 distinct asm forms, four BPF ELFs. Candidate
+  table: `P-KOPERATIONS.tsv`; methods and counts: `P-COMPILE-IN.md`.
 - Four-vCPU KVM on those four: zero verifier programs. Two fail extern BTF,
   one lacks a typed program section, one has no recognized program. Raw
   `results/u-imports-auto-kvm-20261001/guest.log`. No takeover/execution.

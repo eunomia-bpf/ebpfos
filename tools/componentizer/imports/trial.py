@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Link same-build C providers into P closures and retry BPF codegen."""
 import argparse
+import base64
 import collections
 import concurrent.futures
 import csv
 import gzip
+import hashlib
 import os
 import pathlib
 import re
@@ -79,7 +81,27 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
         for name in sorted(imports[key]):
             stream.write(f"{name}\t{'compiled' if defined(text, name) else 'remaining'}\n")
     # Unlowered inline assembly and x86 intrinsics are KOperation candidates.
-    inline_asm = len(re.findall(r"\b(?:call|callbr)\b[^\n]*\basm\b", text))
+    asm_rows = []
+    current = ""
+    pattern = re.compile(r'\basm(?: sideeffect)?(?: alignstack)?(?: inteldialect)? '
+                         r'"([^"]*)", "([^"]*)"')
+    for line in text.splitlines():
+        function = re.match(r"^define [^\n]*@([^\s(]+)\(", line)
+        if function:
+            current = function.group(1)
+        if not re.search(r"\b(?:call|callbr)\b[^\n]*\basm\b", line):
+            continue
+        form = pattern.search(line)
+        assembly, constraints = form.groups() if form else (line, "")
+        form_id = hashlib.sha256((assembly + "\0" + constraints).encode()).hexdigest()[:16]
+        asm_rows.append((current, form_id, assembly, constraints, line.strip()))
+    with (target / "koperations.tsv").open("w") as stream:
+        stream.write("function\tform_id\tasm_b64\tconstraints_b64\tcall_b64\n")
+        for function, form_id, assembly, constraints, call in asm_rows:
+            encode = lambda value: base64.b64encode(value.encode()).decode()
+            stream.write(f"{function}\t{form_id}\t{encode(assembly)}\t"
+                         f"{encode(constraints)}\t{encode(call)}\n")
+    inline_asm = len(asm_rows)
     intrinsics = len(set(re.findall(r"@llvm\.(?:x86|read_register|write_register)[^\s(]*", text)))
     bitcode = target / "native-closure.bc"
     # Module asm export/initcall records can name symbols that code never calls.

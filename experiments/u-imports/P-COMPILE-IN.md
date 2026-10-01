@@ -25,7 +25,10 @@ ramfs compiled `arch_get_unmapped_area` and its top-down variant from
 `arch/x86/kernel/sys_x86_64.c`; it exposed eight more inline-asm sites and a
 six-argument local ABI failure. Thus 33/37 closures end at a KOperation or
 ABI codegen frontier. These call-site totals include repeated C copied into
-different components, not 10,302 distinct machine operations.
+different components, not 10,302 distinct machine operations. The remaining
+inline asm has 294 distinct text/constraint forms (292 with nonempty asm),
+recorded in `P-KOPERATIONS.tsv` with site and component counts. Raw per-call
+IR and containing function are under `results/u-imports-auto-20261001/` for P.
 
 At the recursive frontier, there are 5,046 unresolved symbol
 occurrences (1,332 names): 4,015 C function references (1,182 names), 913 C
