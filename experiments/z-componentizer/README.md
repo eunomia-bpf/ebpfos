@@ -73,6 +73,9 @@ when compiling the entire translation unit.
 The plugin's `Z_COMPONENT_PACKAGE=1` mode now selects the four requested
 entries, follows direct calls and referenced global initializers, and asks
 LLVM's `ExtractGVPass` to discard the other definitions before BPF codegen.
+The same inventory and package passes ran inside normal pinned-kernel x86
+Kbuild via `-fpass-plugin`, producing `fs/pipe.o` in
+`results/z-kbuild-package-20261001/` (12 definitions under that config).
 `compile.py --package --object` emits an eBPF ELF from the unmodified source;
 the clean run is `results/z-package-clean-20261001/`. The selected closure
 has ten functions and the anonymous buffer-ops table. This is a diagnostic
