@@ -1,0 +1,165 @@
+// SPDX-License-Identifier: GPL-2.0
+// Generic IR lowering for BPF's five-argument ABI and bounded stack.
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/MathExtras.h"
+
+#include <algorithm>
+#include <cstdlib>
+#include <vector>
+
+using namespace llvm;
+
+namespace {
+struct PackedCall {
+  CallInst *call;
+  StructType *args;
+  uint64_t offset;
+};
+
+struct MovedLocal {
+  AllocaInst *alloca;
+  uint64_t offset;
+};
+
+class ArenaABI : public PassInfoMixin<ArenaABI> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    LLVMContext &context = module.getContext();
+    const DataLayout &layout = module.getDataLayout();
+    auto *arena = module.getGlobalVariable("ebpfos_component_arena");
+    if (!arena) return PreservedAnalyses::all();
+
+    Type *i8 = Type::getInt8Ty(context);
+    Type *i32 = Type::getInt32Ty(context);
+    Type *i64 = Type::getInt64Ty(context);
+    PointerType *arenaPtr = PointerType::get(context, 1);
+    PointerType *kernelPtr = PointerType::get(context, 0);
+    FunctionCallee alloc = module.getOrInsertFunction(
+        "bpf_arena_alloc_pages", arenaPtr, kernelPtr, arenaPtr, i32, i32, i64);
+    FunctionCallee free = module.getOrInsertFunction(
+        "bpf_arena_free_pages", Type::getVoidTy(context), kernelPtr,
+        arenaPtr, i32);
+    cast<Function>(alloc.getCallee())->setSection(".ksyms");
+    cast<Function>(free.getCallee())->setSection(".ksyms");
+    for (Function &function : module) {
+      if (function.isDeclaration()) continue;
+      std::vector<AllocaInst *> locals;
+      std::vector<CallInst *> calls;
+      uint64_t stack = 0;
+      for (Instruction &instruction : instructions(function)) {
+        if (auto *local = dyn_cast<AllocaInst>(&instruction)) {
+          if (!local->isStaticAlloca() ||
+              layout.getTypeAllocSize(local->getAllocatedType()).isScalable())
+            continue;
+          uint64_t bytes = layout.getTypeAllocSize(local->getAllocatedType())
+                               .getFixedValue();
+          stack += bytes;
+          locals.push_back(local);
+        } else if (auto *call = dyn_cast<CallInst>(&instruction)) {
+          Function *target = call->getCalledFunction();
+          if (target && target->isDeclaration() && !target->isIntrinsic() &&
+              !target->isVarArg() && call->arg_size() > 5)
+            calls.push_back(call);
+        }
+      }
+      if (calls.empty() && stack <= 384) continue;
+
+      uint64_t frameSize = 0;
+      std::vector<MovedLocal> moved;
+      std::sort(locals.begin(), locals.end(), [&](AllocaInst *left,
+                                                  AllocaInst *right) {
+        return layout.getTypeAllocSize(left->getAllocatedType()).getFixedValue() >
+               layout.getTypeAllocSize(right->getAllocatedType()).getFixedValue();
+      });
+      for (AllocaInst *local : locals) {
+        uint64_t bytes = layout.getTypeAllocSize(local->getAllocatedType())
+                             .getFixedValue();
+        if (stack <= 384) break;
+        frameSize = alignTo(frameSize, local->getAlign().value());
+        moved.push_back({local, frameSize});
+        frameSize += bytes;
+        stack -= bytes;
+      }
+      std::vector<PackedCall> packed;
+      for (CallInst *call : calls) {
+        SmallVector<Type *, 8> fields;
+        for (Value *argument : call->args()) fields.push_back(argument->getType());
+        StructType *args = StructType::get(context, fields);
+        const StructLayout *shape = layout.getStructLayout(args);
+        frameSize = alignTo(frameSize, shape->getAlignment().value());
+        packed.push_back({call, args, frameSize});
+        frameSize += shape->getSizeInBytes();
+      }
+      if (!frameSize) continue;
+      uint64_t pages = (frameSize + 4095) / 4096;
+      if (pages > UINT32_MAX) continue;
+
+      IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+      Value *frame = entry.CreateCall(alloc,
+          {arena, ConstantPointerNull::get(arenaPtr),
+           ConstantInt::get(i32, pages), ConstantInt::getSigned(i32, -1),
+           ConstantInt::get(i64, 0)}, "ebpfos.frame");
+      for (const MovedLocal &local : moved) {
+        Value *slot = entry.CreateInBoundsGEP(i8, frame,
+            ConstantInt::get(i64, local.offset));
+        // Arena pointers are 32-bit offsets. Materialize the offset before
+        // using the LLVM 18 BPF backend's ordinary kernel pointer address.
+        Value *offset = entry.CreateTrunc(entry.CreatePtrToInt(slot, i64), i32);
+        Value *pointer = entry.CreateIntToPtr(entry.CreateZExt(offset, i64),
+                                             kernelPtr);
+        local.alloca->replaceAllUsesWith(pointer);
+      }
+      for (const PackedCall &pack : packed) {
+        CallInst *old = pack.call;
+        IRBuilder<> builder(old);
+        Value *slot = builder.CreateInBoundsGEP(i8, frame,
+            ConstantInt::get(i64, pack.offset));
+        const StructLayout *shape = layout.getStructLayout(pack.args);
+        for (unsigned i = 0; i < old->arg_size(); ++i) {
+          Value *field = builder.CreateInBoundsGEP(i8, slot,
+              ConstantInt::get(i64, shape->getElementOffset(i)));
+          builder.CreateStore(old->getArgOperand(i), field);
+        }
+        Function *target = old->getCalledFunction();
+        FunctionCallee service = module.getOrInsertFunction(
+            ("__ebpfos_packed_" + target->getName()).str(),
+            FunctionType::get(old->getType(), {arenaPtr}, false));
+        cast<Function>(service.getCallee())->setSection(".ksyms");
+        CallInst *replacement = builder.CreateCall(service, {slot});
+        replacement->setDebugLoc(old->getDebugLoc());
+        old->replaceAllUsesWith(replacement);
+        old->eraseFromParent();
+      }
+      for (BasicBlock &block : function)
+        if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator())) {
+          IRBuilder<> builder(ret);
+          builder.CreateCall(free, {arena, frame, ConstantInt::get(i32, pages)});
+        }
+      for (const MovedLocal &local : moved)
+        local.alloca->eraseFromParent();
+    }
+    return PreservedAnalyses::none();
+  }
+};
+} // namespace
+
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "ebpfos-arena-abi", LLVM_VERSION_STRING,
+          [](PassBuilder &builder) {
+            builder.registerOptimizerLastEPCallback(
+                [](ModulePassManager &passes, OptimizationLevel) {
+                  if (std::getenv("EBPFOS_ARENA_ABI")) passes.addPass(ArenaABI());
+                });
+            builder.registerPipelineParsingCallback(
+                [](StringRef name, ModulePassManager &passes,
+                   ArrayRef<PassBuilder::PipelineElement>) {
+                  if (name != "ebpfos-arena-abi") return false;
+                  passes.addPass(ArenaABI());
+                  return true;
+                });
+          }};
+}

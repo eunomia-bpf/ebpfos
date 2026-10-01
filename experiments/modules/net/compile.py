@@ -11,6 +11,7 @@ def main():
     parser.add_argument("driver", choices=("dummy", "veth"))
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--object", action="store_true")
+    parser.add_argument("--abi-plugin", type=pathlib.Path)
     args = parser.parse_args()
 
     root = pathlib.Path(__file__).resolve().parents[3]
@@ -41,12 +42,21 @@ def main():
     if args.driver == "veth":
         # page-pool uses zero when PAGE_OFFSET has no compile-time address.
         command.insert(command.index("-DMODULE"), "-DPAGE_OFFSET=0UL")
+    if args.abi_plugin:
+        command[command.index("-MD"):command.index("-MD")] = [
+            "-include", str(root / "experiments/modules/net/arena-runtime.h"),
+            "-fpass-plugin=" + str(args.abi_plugin.resolve())]
     command[command.index("-MF") + 1] = str(out / (args.driver + ".d"))
     command[-3] = str(root / "kernel/drivers/net" / (args.driver + ".c"))
     command[-1] = str(out / (args.driver + (".o" if args.object else ".ll")))
     (out / "command.txt").write_text(shlex.join(command) + "\n")
+    env = None
+    if args.abi_plugin:
+        import os
+        env = dict(os.environ, EBPFOS_ARENA_ABI="1")
     with (out / "compile.log").open("w") as log:
-        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                                env=env)
     print(f"{args.driver} {kind} compile_exit={result.returncode} out={out}")
     return result.returncode
 
