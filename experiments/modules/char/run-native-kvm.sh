@@ -17,8 +17,11 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
         "$RUN/source-provider" > "$RUN/source-provider.log"
     mkdir -p "$RUN/objects" "$RUN/records"
     cp "$RUN/source-provider/char-provider.bpf.o" "$RUN/objects/"
+    "$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$BUILD/vmlinux" \
+        format raw > "$RUN/btf.raw"
     python3 "$ROOT/experiments/modules/char/package.py" \
-        --objects "$RUN/objects" --output "$RUN/records" > "$RUN/package.log"
+        --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
+        > "$RUN/package.log"
     cp "$RUN/objects/char-provider.bpf.o" "$RUN/records/"* \
         "$RUN/rootfs/opt/m3/"
     SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
@@ -65,6 +68,7 @@ grep -q '^M3_CHAR_ORACLE_RC=0' "$RUN/guest.log"
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
     grep -q '^M3_STOCK_VERIFIER_PASS' "$RUN/guest.log"
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=null' "$RUN/guest.log"
+    grep -q '^M3_SOURCE_TAKEOVER_PASS name=zero' "$RUN/guest.log"
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=full' "$RUN/guest.log"
     grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
 fi

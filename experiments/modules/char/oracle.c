@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/uio.h>
 #include <unistd.h>
 #ifdef M3_SOURCE_PROVIDER
 #include "ebpfos-elf.h"
@@ -17,6 +18,16 @@
 
 #ifdef M3_SOURCE_PROVIDER
 static char verifier_log[256 * 1024];
+static const char *const effect_names[] = {
+    "bpf_ebpfos_effect_current_handle",
+    "bpf_ebpfos_effect_iter_advance",
+    "bpf_ebpfos_effect_iter_zero",
+    "bpf_ebpfos_effect_clear_user",
+    "bpf_ebpfos_effect_signal_pending",
+    "bpf_ebpfos_effect_task_flags",
+    "bpf_ebpfos_effect_cond_resched",
+};
+#define EFFECT_COUNT (sizeof(effect_names) / sizeof(effect_names[0]))
 
 static int read_exact(const char *path, void *buffer, size_t size)
 {
@@ -29,14 +40,24 @@ static int read_exact(const char *path, void *buffer, size_t size)
 static int activate_policy(int control)
 {
     struct ebpfos_ioc_policy_activate policy = {};
+    int rc;
 
-    return read_exact("/opt/m3/policy.bin", &policy.record,
-                      sizeof(policy.record)) ||
-           ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy);
+    if (read_exact("/opt/m3/policy.bin", &policy.record,
+                   sizeof(policy.record))) {
+        printf("M3_POLICY_READ_FAIL errno=%d\n", errno);
+        return -1;
+    }
+    errno = 0;
+    rc = ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy);
+    printf("M3_POLICY_ACTIVATE rc=%d errno=%d flags=%u\n", rc, errno,
+           (unsigned)policy.record.flags);
+    return rc;
 }
 
 static int load_and_publish(int control, uint64_t handle, uint64_t role)
 {
+    uint32_t ids[EFFECT_COUNT];
+    struct ebpfos_kfunc_relocation effects[EFFECT_COUNT] = {};
     struct ebpfos_ioc_admission_seal seal = {
         .map_fd = -1, .admission_fd = -1,
     };
@@ -47,6 +68,7 @@ static int load_and_publish(int control, uint64_t handle, uint64_t role)
         .prog_type = BPF_PROG_TYPE_SYSCALL,
         .prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
         .map_fd = -1, .diagnostic = &diagnostic,
+        .kfuncs = effects, .kfunc_count = EFFECT_COUNT,
     };
     struct ebpfos_ioc_root_publish publish = {
         .version = 1, .object_id = handle,
@@ -54,6 +76,12 @@ static int load_and_publish(int control, uint64_t handle, uint64_t role)
         .roles = {{.role_type = role}},
     };
 
+    if (read_exact("/opt/m3/effect-ids.bin", ids, sizeof(ids)))
+        return -1;
+    for (size_t i = 0; i < EFFECT_COUNT; i++) {
+        effects[i].symbol = effect_names[i];
+        effects[i].btf_id = ids[i];
+    }
     seal.prog_fd = ebpfos_load_program("/opt/m3/char-provider.bpf.o",
         "syscall/ebpfos_component_call", &options);
     if (seal.prog_fd < 0) {
@@ -116,6 +144,30 @@ static int exercise(const char *name, int fd)
     return pos == 0 ? 0 : -1;
 }
 
+#ifdef M3_SOURCE_PROVIDER
+static int vectored_exercise(const char *name, int fd)
+{
+    char first[32], second[32];
+    struct iovec iov[2] = {
+        {.iov_base = first, .iov_len = sizeof(first)},
+        {.iov_base = second, .iov_len = sizeof(second)},
+    };
+    memset(first, 0x5a, sizeof(first));
+    memset(second, 0x5a, sizeof(second));
+    ssize_t received = readv(fd, iov, 2);
+    ssize_t sent = writev(fd, iov, 2);
+    printf("M3_VECTOR name=%s read=%zd write=%zd\n", name,
+           received, sent);
+    if ((!strcmp(name, "null") ? received != 0 : received != 64) ||
+        sent != 64)
+        return -1;
+    if (strcmp(name, "null"))
+        for (size_t i = 0; i < sizeof(first); i++)
+            if (first[i] || second[i]) return -1;
+    return 0;
+}
+#endif
+
 int main(void)
 {
     static const char *const names[] = {"null", "zero", "full"};
@@ -155,7 +207,6 @@ int main(void)
 #ifdef M3_SOURCE_PROVIDER
         {
             uint64_t native_before = request.linux_entries;
-            char payload[8] = {};
 
             if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
                            &request) ||
@@ -171,7 +222,7 @@ int main(void)
             }
             printf("M3_FAULT_FALLBACK_PASS name=%s linux_entries=%llu\n",
                    names[i], (unsigned long long)request.linux_entries);
-            if (i != 1) {
+            {
                 native_before = request.linux_entries;
                 if (load_and_publish(control, request.handle, request.role) ||
                     route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
@@ -183,18 +234,8 @@ int main(void)
                     perror("M3_PUBLISH_OR_SWITCH");
                     return 1;
                 }
-                if (i == 0) {
-                    if (exercise(names[i], fd)) return 1;
-                } else {
-                    errno = 0;
-                    ssize_t result = write(fd, payload, sizeof(payload));
-                    int error = errno;
-                    off_t position = lseek(fd, 123, SEEK_SET);
-                    printf("M3_COMPONENT_FULL count=%zd errno=%d pos=%lld\n",
-                           result, error, (long long)position);
-                    if (result != -1 || error != ENOSPC || position != 0)
-                        return 1;
-                }
+                if (exercise(names[i], fd) ||
+                    (i != 2 && vectored_exercise(names[i], fd))) return 1;
                 if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
                                &request) ||
                     request.linux_entries != native_before)
