@@ -3,11 +3,11 @@
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 RUN=${Z_RUN:-"$ROOT/results/z-kvm-$(date -u +%Y%m%dT%H%M%SZ)"}
-OBJECT=${Z_OBJECT:-"$ROOT/results/z-package-clean-20261001/pipe.o"}
+OBJECT=${Z_OBJECT:?set Z_OBJECT to the component object to test}
 IMAGE=${Z_IMAGE:-"$ROOT/.build/e1-upstream/build/arch/x86/boot/bzImage"}
 mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/proc" "$RUN/rootfs/sys" "$RUN/rootfs/dev"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
-cp "$OBJECT" "$RUN/rootfs/pipe.o"
+cp "$OBJECT" "$RUN/rootfs/component.o"
 gcc -O2 -Wall -I "$ROOT/kernel/tools/lib" -o "$RUN/rootfs/z-load" \
   "$ROOT/experiments/e1-carrier/load.c" -l:libbpf.so.1 -lelf -lz
 gcc -O2 -static -o "$RUN/rootfs/z-exit" "$ROOT/experiments/e1-carrier/exit.c"
@@ -25,7 +25,7 @@ export PATH=/bin:/usr/bin
 /bin/busybox mount -t sysfs sysfs /sys
 printf 'Z_GUEST_BEGIN\n'
 /bin/busybox uname -a
-/z-load /pipe.o
+/z-load /component.o
 printf 'Z_LOAD_RC %s\n' "$?"
 printf 'Z_GUEST_END\n'
 /z-exit

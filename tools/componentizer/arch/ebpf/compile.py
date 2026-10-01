@@ -10,11 +10,12 @@ import subprocess
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=pathlib.Path, required=True)
+    parser.add_argument("--unit", choices=("eventfd", "pipe"), default="eventfd")
     parser.add_argument("--generated", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--plugin", type=pathlib.Path)
     parser.add_argument("--object", action="store_true", help="diagnostic backend attempt")
-    parser.add_argument("--package", action="store_true", help="select pipe entry closure in LLVM")
+    parser.add_argument("--package", action="store_true", help="select unit entry closure in LLVM")
     parser.add_argument("--cpu", default="v3", help="LLVM BPF CPU (default: v3)")
     args = parser.parse_args()
     if args.package and not args.plugin:
@@ -39,6 +40,8 @@ def main():
                 link.symlink_to(header)
     (overlay / "generated/autoconf.h").write_text(
         "#define CONFIG_64BIT 1\n#define CONFIG_SMP 1\n"
+        "#define CONFIG_NR_CPUS 4\n"
+        "#define CONFIG_EVENTFD 1\n"
         "#define CONFIG_THREAD_INFO_IN_TASK 1\n"
         "#define CONFIG_TINY_RCU 1\n#define CONFIG_TINY_SRCU 1\n"
         "#define CONFIG_HZ_250 1\n#define CONFIG_HZ 250\n"
@@ -53,15 +56,15 @@ def main():
         "-I", str(generated / "include/generated/uapi"),
         "-include", str(source / "include/linux/compiler-version.h"),
         "-include", str(source / "include/linux/kconfig.h"),
-        "-MD", "-MF", str(out / "pipe.d"),
+        "-MD", "-MF", str(out / (args.unit + ".d")),
     ]
     if args.plugin:
         command.append("-fpass-plugin=" + str(args.plugin.resolve()))
     command += ["-c" if args.object else "-S"]
     if not args.object:
         command.append("-emit-llvm")
-    command += [str(source / "fs/pipe.c"), "-o",
-                str(out / ("pipe.o" if args.object else "pipe.ll"))]
+    command += [str(source / "fs" / (args.unit + ".c")), "-o",
+                str(out / (args.unit + (".o" if args.object else ".ll")))]
     (out / ("object-command.txt" if args.object else "ir-command.txt")).write_text(
         shlex.join(command) + "\n"
     )
@@ -73,8 +76,8 @@ def main():
     (out / ("object.log" if args.object else "ir.log")).write_text(
         result.stdout + result.stderr
     )
-    if (out / "pipe.d").exists():
-        dependencies = (out / "pipe.d").read_text().replace("\\\n", " ").split()
+    if (out / (args.unit + ".d")).exists():
+        dependencies = (out / (args.unit + ".d")).read_text().replace("\\\n", " ").split()
         provided = []
         for path in dependencies:
             if path.startswith(str(root / "tools/componentizer/arch/ebpf/include/asm")):

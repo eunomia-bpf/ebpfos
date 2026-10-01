@@ -16,6 +16,13 @@
 using namespace llvm;
 
 namespace {
+StringRef unitName(const Module &module) {
+  StringRef source = module.getSourceFileName();
+  if (source.ends_with("/fs/eventfd.c")) return "eventfd";
+  if (source.ends_with("/fs/pipe.c")) return "pipe";
+  return {};
+}
+
 StringRef objectClass(Type *type) {
   auto *record = dyn_cast<StructType>(type);
   if (!record || !record->hasName()) return {};
@@ -27,6 +34,8 @@ StringRef objectClass(Type *type) {
     return "pipe_buffer";
   if (name == "pipe_buf_operations" || name.starts_with("pipe_buf_operations."))
     return "pipe_buf_operations";
+  if (name == "eventfd_ctx" || name.starts_with("eventfd_ctx."))
+    return "eventfd_ctx";
   if (name == "file" || name.starts_with("file.")) return "file";
   if (name == "inode" || name.starts_with("inode.")) return "inode";
   if (name == "task_struct" || name.starts_with("task_struct.")) return "task_struct";
@@ -35,7 +44,8 @@ StringRef objectClass(Type *type) {
   return {};
 }
 
-bool owned(StringRef name) {
+bool owned(StringRef unit, StringRef name) {
+  if (unit == "eventfd") return name == "eventfd_ctx";
   return name == "pipe_inode_info" || name == "pipe_buffer" ||
          name == "pipe_buf_operations";
 }
@@ -43,13 +53,13 @@ bool owned(StringRef name) {
 class PipeInventory : public PassInfoMixin<PipeInventory> {
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    if (!StringRef(module.getSourceFileName()).ends_with("/fs/pipe.c"))
-      return PreservedAnalyses::all();
+    StringRef unit = unitName(module);
+    if (unit.empty()) return PreservedAnalyses::all();
     std::unique_ptr<raw_fd_ostream> file;
     raw_ostream *out = &errs();
     if (const char *dir = std::getenv("Z_COMPONENTIZER_DIR")) {
       SmallString<256> path(dir);
-      sys::path::append(path, "pipe-inventory.tsv");
+      sys::path::append(path, (unit + "-inventory.tsv").str());
       std::error_code error;
       file = std::make_unique<raw_fd_ostream>(path, error, sys::fs::OF_None);
       if (error) {
@@ -58,7 +68,7 @@ public:
       }
       out = file.get();
       SmallString<256> layoutPath(dir);
-      sys::path::append(layoutPath, "pipe-layout.tsv");
+      sys::path::append(layoutPath, (unit + "-layout.tsv").str());
       std::error_code layoutError;
       raw_fd_ostream layouts(layoutPath, layoutError, sys::fs::OF_None);
       if (!layoutError) {
@@ -82,7 +92,7 @@ public:
         if (auto *gep = dyn_cast<GetElementPtrInst>(&instruction)) {
           cls = objectClass(gep->getSourceElementType());
           if (cls.empty()) continue;
-          kind = owned(cls) ? "owned_gep" : "import_candidate_gep";
+          kind = owned(unit, cls) ? "owned_gep" : "import_candidate_gep";
           addressSpace = gep->getPointerAddressSpace();
         } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
           Function *callee = call->getCalledFunction();
@@ -112,8 +122,8 @@ public:
 class PipePackage : public PassInfoMixin<PipePackage> {
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &analyses) {
-    if (!StringRef(module.getSourceFileName()).ends_with("/fs/pipe.c"))
-      return PreservedAnalyses::all();
+    StringRef unit = unitName(module);
+    if (unit.empty()) return PreservedAnalyses::all();
     SmallPtrSet<GlobalValue *, 32> seen;
     std::vector<GlobalValue *> selected;
     std::function<void(Value *)> visit = [&](Value *value) {
@@ -135,18 +145,22 @@ public:
         for (Value *operand : constant->operands()) visit(operand);
       }
     };
-    for (const char *name : {"anon_pipe_read", "anon_pipe_write", "pipe_poll",
-                             "pipe_release"}) {
+    SmallVector<StringRef, 4> entries;
+    if (unit == "eventfd")
+      entries = {"eventfd_read", "eventfd_write", "eventfd_poll", "eventfd_release"};
+    else
+      entries = {"anon_pipe_read", "anon_pipe_write", "pipe_poll", "pipe_release"};
+    for (StringRef name : entries) {
       Function *entry = module.getFunction(name);
       if (!entry || entry->isDeclaration()) {
-        errs() << "componentizer: missing pipe entry " << name << '\n';
+        errs() << "componentizer: missing " << unit << " entry " << name << '\n';
         return PreservedAnalyses::all();
       }
       visit(entry);
     }
     if (const char *dir = std::getenv("Z_COMPONENTIZER_DIR")) {
       SmallString<256> path(dir);
-      sys::path::append(path, "pipe-package.tsv");
+      sys::path::append(path, (unit + "-package.tsv").str());
       std::error_code error;
       raw_fd_ostream report(path, error, sys::fs::OF_None);
       if (!error) {
