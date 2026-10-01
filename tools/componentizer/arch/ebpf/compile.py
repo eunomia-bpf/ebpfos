@@ -48,10 +48,17 @@ def main():
     parser.add_argument("--plugin", type=pathlib.Path)
     parser.add_argument("--object", action="store_true", help="diagnostic backend attempt")
     parser.add_argument("--package", action="store_true", help="select unit entry closure in LLVM")
+    parser.add_argument("--arena", action="store_true", help="move E2-owned scalar field accesses to arena AS1")
+    parser.add_argument("--anchor", default="file.private_data",
+                        help="typed native anchor for the owned object")
+    parser.add_argument("--owned-fields", type=pathlib.Path,
+                        help="E2 owned-state TSV (default: repository result)")
     parser.add_argument("--cpu", default="v3", help="LLVM BPF CPU (default: v3)")
     args = parser.parse_args()
-    if args.package and not args.plugin:
-        parser.error("--package requires --plugin")
+    if (args.package or args.arena) and not args.plugin:
+        parser.error("--package and --arena require --plugin")
+    if args.arena and "." not in args.anchor:
+        parser.error("--anchor must be struct.field")
     root = pathlib.Path(__file__).resolve().parents[4]
     source = args.source.resolve()
     generated = args.generated.resolve() if args.generated else None
@@ -107,6 +114,13 @@ def main():
     env["Z_COMPONENTIZER_DIR"] = str(out)
     if args.package:
         env["Z_COMPONENT_PACKAGE"] = "1"
+    if args.arena:
+        anchor_class, anchor_field = args.anchor.split(".", 1)
+        env["Z_COMPONENT_ARENA"] = "1"
+        env["Z_ANCHOR_CLASS"] = anchor_class
+        env["Z_ANCHOR_FIELD"] = anchor_field
+        owned_fields = args.owned_fields or root / "experiments/e2-ownership/sync/owned-state.tsv"
+        env["Z_OWNED_FIELDS"] = str(owned_fields.resolve())
     result = subprocess.run(command, cwd=out, capture_output=True, text=True, env=env)
     (out / ("object.log" if args.object else "ir.log")).write_text(
         result.stdout + result.stderr

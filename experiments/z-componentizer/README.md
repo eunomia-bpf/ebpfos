@@ -22,4 +22,6 @@ The next arch step maps Linux's inline user-copy wrapper to new scoped L1 `acces
 
 The BTF route generator now emits signature groups for iter, direct write, poll, and release methods. Kernel `39affdc71` implements the latter three behind the opt-in `EBPFOS_FOPS_ROUTE_F_EXTENDED` attach flag, preserving existing iter-only attachments. The kernel object builds (`results/z-usercopy-kbuild-20261001/fops-extended-build.log`). The component release path does not call the retired native release; native state must be retired during generated migration or it will leak. No live eventfd takeover is claimed from this build.
 
+The E2-driven arena pass resolves field indices from DWARF offsets and the BPF module layout, then rewrites direct loads and stores of selected owned fields rooted at the typed `file.private_data` anchor into address-space-1 GEPs. `results/z-arena-pass-20261001/` records five converted eventfd sites, verified LLVM IR, and a BPF ELF emitted by the normal backend. Other owned sites need typed imports or pointer propagation. `z_component_arena_root` is presently an unresolved handle lookup; the ELF still cannot load. No native pointer is cast into the arena.
+
 Earlier pipe experiments and the separate pinned x86 Kbuild pass run remain in git history and `results/z-*20261001/`. Pipe is now the second target.

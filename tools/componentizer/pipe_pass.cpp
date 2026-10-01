@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/DebugInfo.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -9,8 +11,12 @@
 #include "llvm/Transforms/IPO/ExtractGV.h"
 
 #include <cstdlib>
+#include <fstream>
 #include <functional>
 #include <memory>
+#include <optional>
+#include <set>
+#include <sstream>
 #include <vector>
 
 using namespace llvm;
@@ -49,6 +55,165 @@ bool owned(StringRef unit, StringRef name) {
   return name == "pipe_inode_info" || name == "pipe_buffer" ||
          name == "pipe_buf_operations";
 }
+
+std::optional<unsigned> fieldIndex(Module &module, StringRef cls,
+                                   StringRef field) {
+  DebugInfoFinder finder;
+  finder.processModule(module);
+  std::optional<uint64_t> bitOffset;
+  for (DIType *type : finder.types()) {
+    auto *record = dyn_cast<DICompositeType>(type);
+    if (!record || record->getName() != cls) continue;
+    for (DINode *element : record->getElements()) {
+      auto *member = dyn_cast<DIDerivedType>(element);
+      if (member && member->getName() == field) {
+        bitOffset = member->getOffsetInBits();
+        break;
+      }
+    }
+    if (bitOffset) break;
+  }
+  if (!bitOffset || *bitOffset % 8) return std::nullopt;
+  for (StructType *type : module.getIdentifiedStructTypes()) {
+    if (objectClass(type) != cls || type->isOpaque()) continue;
+    const StructLayout *layout = module.getDataLayout().getStructLayout(type);
+    for (unsigned index = 0; index < type->getNumElements(); ++index)
+      if (layout->getElementOffset(index) == *bitOffset / 8)
+        return index;
+  }
+  return std::nullopt;
+}
+
+class OwnedArenaPass : public PassInfoMixin<OwnedArenaPass> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    StringRef unit = unitName(module);
+    const char *fieldsPath = std::getenv("Z_OWNED_FIELDS");
+    const char *anchorClass = std::getenv("Z_ANCHOR_CLASS");
+    const char *anchorField = std::getenv("Z_ANCHOR_FIELD");
+    if (unit.empty() || !fieldsPath || !anchorClass || !anchorField)
+      return PreservedAnalyses::all();
+    std::optional<unsigned> anchorIndex =
+        fieldIndex(module, anchorClass, anchorField);
+    if (!anchorIndex) {
+      errs() << "componentizer: missing typed anchor " << anchorClass << '.'
+             << anchorField << '\n';
+      return PreservedAnalyses::all();
+    }
+    std::set<std::pair<std::string, unsigned>> selectedFields;
+    std::ifstream input(fieldsPath);
+    for (std::string line; std::getline(input, line); ) {
+      std::stringstream cells(line);
+      std::string object, cls, field;
+      std::getline(cells, object, '\t');
+      std::getline(cells, cls, '\t');
+      std::getline(cells, field, '\t');
+      if (object != unit || !owned(unit, cls)) continue;
+      if (auto index = fieldIndex(module, cls, field))
+        selectedFields.emplace(cls, *index);
+    }
+    if (selectedFields.empty()) {
+      errs() << "componentizer: no owned fields mapped from " << fieldsPath
+             << '\n';
+      return PreservedAnalyses::all();
+    }
+    LLVMContext &ctx = module.getContext();
+    Type *i64 = Type::getInt64Ty(ctx);
+    PointerType *arenaPointer = PointerType::get(ctx, 1);
+    FunctionCallee current = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_current_handle",
+        FunctionType::get(i64, {}, false));
+    cast<Function>(current.getCallee())->setSection(".ksyms");
+    FunctionCallee lookup = module.getOrInsertFunction(
+        "z_component_arena_root",
+        FunctionType::get(arenaPointer, {i64}, false));
+    std::unique_ptr<raw_fd_ostream> file;
+    if (const char *dir = std::getenv("Z_COMPONENTIZER_DIR")) {
+      SmallString<256> path(dir);
+      sys::path::append(path, (unit + "-arena.tsv").str());
+      std::error_code error;
+      file = std::make_unique<raw_fd_ostream>(path, error, sys::fs::OF_None);
+      if (error) file.reset();
+    }
+    raw_ostream &report = file ? *file : errs();
+    report << "function\tclass\tfield_index\tresult\tlocation\n";
+    SmallVector<GetElementPtrInst *, 64> sites;
+    for (Function &function : module)
+      if (!function.isDeclaration())
+        for (Instruction &instruction : instructions(function))
+          if (auto *gep = dyn_cast<GetElementPtrInst>(&instruction))
+            if (owned(unit, objectClass(gep->getSourceElementType())))
+              sites.push_back(gep);
+    unsigned converted = 0;
+    for (GetElementPtrInst *gep : sites) {
+      StringRef cls = objectClass(gep->getSourceElementType());
+      auto *field = gep->getNumIndices() == 2 ?
+          dyn_cast<ConstantInt>(gep->getOperand(2)) : nullptr;
+      if (!field || !selectedFields.count({cls.str(),
+                                            (unsigned)field->getZExtValue()}))
+        continue;
+      auto *root = dyn_cast<LoadInst>(gep->getPointerOperand());
+      auto *anchor = root ? dyn_cast<GetElementPtrInst>(
+          root->getPointerOperand()->stripPointerCasts()) : nullptr;
+      bool validAnchor = anchor &&
+          objectClass(anchor->getSourceElementType()) == anchorClass &&
+          anchor->getNumIndices() == 2 &&
+          isa<ConstantInt>(anchor->getOperand(2)) &&
+          cast<ConstantInt>(anchor->getOperand(2))->getZExtValue() ==
+              *anchorIndex;
+      bool memoryOnly = validAnchor;
+      for (User *user : gep->users())
+        if ((!isa<LoadInst>(user) ||
+             cast<LoadInst>(user)->getPointerOperand() != gep) &&
+            (!isa<StoreInst>(user) ||
+             cast<StoreInst>(user)->getPointerOperand() != gep))
+          memoryOnly = false;
+      DebugLoc location = gep->getDebugLoc();
+      report << gep->getFunction()->getName() << '\t' << cls << '\t'
+             << field->getZExtValue() << '\t';
+      if (!memoryOnly) {
+        report << "needs_import";
+      } else {
+        IRBuilder<> builder(gep);
+        Value *handle = builder.CreateCall(current);
+        Value *arena = builder.CreateCall(lookup, {handle});
+        SmallVector<Value *, 4> indices(gep->idx_begin(), gep->idx_end());
+        Value *arenaField = builder.CreateGEP(gep->getSourceElementType(),
+                                              arena, indices);
+        SmallVector<Instruction *, 8> uses;
+        for (User *user : gep->users())
+          uses.push_back(cast<Instruction>(user));
+        for (Instruction *use : uses) {
+          IRBuilder<> at(use);
+          if (auto *load = dyn_cast<LoadInst>(use)) {
+            LoadInst *replacement = at.CreateLoad(load->getType(), arenaField);
+            replacement->setVolatile(load->isVolatile());
+            replacement->setAlignment(load->getAlign());
+            replacement->setDebugLoc(load->getDebugLoc());
+            load->replaceAllUsesWith(replacement);
+          } else if (auto *store = dyn_cast<StoreInst>(use)) {
+            StoreInst *replacement = at.CreateStore(store->getValueOperand(),
+                                                     arenaField);
+            replacement->setVolatile(store->isVolatile());
+            replacement->setAlignment(store->getAlign());
+            replacement->setDebugLoc(store->getDebugLoc());
+          }
+          use->eraseFromParent();
+        }
+        gep->eraseFromParent();
+        ++converted;
+        report << "arena_as1";
+      }
+      report << '\t';
+      if (location)
+        report << location->getFilename() << ':' << location.getLine();
+      else report << "<no-debug>";
+      report << '\n';
+    }
+    errs() << "componentizer: moved " << converted << " owned field GEPs to arena AS1\n";
+    return converted ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 
 class PipeInventory : public PassInfoMixin<PipeInventory> {
 public:
@@ -243,6 +408,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 });
             builder.registerOptimizerLastEPCallback(
                 [](ModulePassManager &passes, OptimizationLevel) {
+                  if (std::getenv("Z_COMPONENT_ARENA"))
+                    passes.addPass(OwnedArenaPass());
                   if (std::getenv("Z_COMPONENT_PACKAGE"))
                     passes.addPass(PipePackage());
                 });
@@ -250,6 +417,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 [](StringRef name, ModulePassManager &passes,
                    ArrayRef<PassBuilder::PipelineElement>) {
                   if (name == "z-componentizer") passes.addPass(PipeInventory());
+                  else if (name == "z-arena") passes.addPass(OwnedArenaPass());
                   else if (name == "z-package") passes.addPass(PipePackage());
                   else return false;
                   return true;
