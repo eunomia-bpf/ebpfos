@@ -33,6 +33,7 @@ def main():
         "INDEX": field_offset(queue, spec["queue_index_field"]),
         "DPRIV": field_offset(device, spec["device_private_field"]),
         "ARRAY": field_offset(owner, spec["owner_array_field"]),
+        "EQUEUE": field_offset(element, spec["element_queue_field"]),
         "NAPI": field_offset(element, spec["element_napi_field"]),
         "CALLS": field_offset(element, spec["element_calls_field"]),
     }
@@ -44,12 +45,23 @@ def main():
                                   for key, value in offsets.items()))
     (out / "owner-bind.tsv").write_text(
         f"{callback}\t{offsets['VDEV']}\t{offsets['DPRIV']}\n")
+    (out / "route.tsv").write_text("\t".join(map(str, (
+        callback, identifier(spec["registration_function"]),
+        ",".join(identifier(name) for name in spec["remove_functions"]),
+        identifier(spec["element_type"]), offsets["VDEV"],
+        offsets["DPRIV"], offsets["INDEX"], offsets["ARRAY"],
+        structure_size(element), offsets["EQUEUE"], offsets["NAPI"],
+        offsets["CALLS"], divisor))) + "\n")
     llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
                                     "--libs", "core", "passes"], text=True).split()
     run(["clang++", "-fPIC", "-shared",
          str(Path(__file__).with_name("vq_owner_bind_pass.cpp")),
          "-o", str(out / "vq-owner-bind.so"), *llvm, "-Wl,-z,defs"],
         out / "plugin.log")
+    run(["clang++", "-fPIC", "-shared",
+         str(Path(__file__).with_name("vq_napi_route_pass.cpp")),
+         "-o", str(out / "vq-napi-route.so"), *llvm, "-Wl,-z,defs"],
+        out / "route-plugin.log")
     run(["python3", str(ROOT / "tools/componentizer/package/x86_frontend.py"),
          "--source", source, "--build", str(args.build.resolve()),
          "--out", str(out / "x86")], out / "frontend.log")

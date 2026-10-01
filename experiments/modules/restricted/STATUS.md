@@ -29,12 +29,12 @@
   the work effect; four QMP link changes passed all phases on an open socket.
   Raw: `results/m3-vnet-config-live-20261001/`; see `virtio-net-config-summary.md`.
 - Remaining virtqueue IRQ inventory: 10/12 compile and have registration
-  stores; seven remain live-untested. NAPI covers two, drain four, console
+  stores; six remain live-untested. NAPI covers one, drain four, console
   input one. Raw: `results/m3-restricted-next-20261001/inventory/`;
   see `restricted-next-summary.md`.
-- `skb_recv_done` source provider loads on the stock verifier in KVM; both
-  NAPI private-image branches pass. Raw:
-  `results/m3-vnet-rx-provider-load-20261001/guest.log`; see
-  `virtio-net-rx-provider-summary.md`.
-- Next: implement the generic NAPI effect and generated live route, then
-  exercise virtio-net RX with fault fallback and native return.
+- **Live virtio-net RX hard IRQ:** unchanged `skb_recv_done` used a new
+  generic NAPI effect. Three ping replies per phase passed native, fault,
+  source hard IRQ and rollback on an open socket; the earlier config route
+  also passed. Raw: `results/m3-vnet-rx-live-20261001/`; see
+  `virtio-net-rx-live-summary.md`.
+- Next: reuse NAPI for `skb_xmit_done`; then shared block/SCSI drain.
