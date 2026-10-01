@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
 #include <errno.h>
+#include <fcntl.h>
+#include <linux/ebpfos_fops_route.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/ioctl.h>
 #include <sys/syscall.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -99,18 +102,35 @@ static int read_record(int fd, char *record)
 int main(int argc, char **argv)
 {
 	const char *driver = NULL;
+	int routed_linux = 0, route_control = -1;
 	if (argc == 2 && !strcmp(argv[1], "--baseline")) {
 		/* Fixture only: no cutover, no E3 claim. */
+	} else if (argc == 2 && !strcmp(argv[1], "--routed-linux")) {
+		routed_linux = 1;
 	} else if (argc == 3 && !strcmp(argv[1], "--driver")) {
 		driver = argv[2];
 	} else {
-		fprintf(stderr, "usage: %s --baseline | --driver PATH\n", argv[0]);
+		fprintf(stderr, "usage: %s --baseline | --routed-linux | --driver PATH\n", argv[0]);
 		return 2;
 	}
 	int data[2], command[2];
 	if (pipe(data) || pipe(command)) { perror("pipe"); return 1; }
 	struct stat st;
 	if (fstat(data[1], &st)) { perror("fstat"); return 1; }
+	if (routed_linux) {
+		struct ebpfos_fops_route_request request = {
+			.handle = 0xe3000001U, .role = 0xe3000002U,
+		};
+
+		route_control = open("/dev/ebpfos-route", O_RDWR | O_CLOEXEC);
+		if (route_control < 0) { perror("open route device"); return 1; }
+		request.fd = data[0];
+		if (ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_ATTACH,
+			  &request)) { perror("attach read route"); return 1; }
+		request.fd = data[1];
+		if (ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_ATTACH,
+			  &request)) { perror("attach write route"); return 1; }
+	}
 	pid_t child = fork();
 	if (child < 0) { perror("fork"); return 1; }
 	if (!child) {
@@ -155,19 +175,41 @@ int main(int argc, char **argv)
 				failed = 1; break;
 			}
 			printf("STAGE stage=%s count=%u mode=%s\n", stages[i], count,
-				driver ? "driver" : "baseline");
+				driver ? "driver" : routed_linux ? "routed-linux" : "baseline");
 			fflush(stdout);
 		}
 		if (failed) break;
 	}
 	if (failed) kill(child, SIGKILL);
-	close(data[1]); close(data[0]);
+	/* Keep the parent's references open for route statistics and detach. */
 	int status;
 	if (waitpid(child, &status, 0) != child || !WIFEXITED(status) ||
 	    WEXITSTATUS(status)) failed = 1;
 	if (count != TOTAL || ~actual_crc != EXPECTED_CRC32) failed = 1;
+	if (routed_linux) {
+		struct ebpfos_fops_route_request request = {};
+		request.fd = data[0];
+		if (ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_STATS,
+			  &request) || request.linux_entries < TOTAL)
+			failed = 1;
+		printf("LINUX_ROUTE read_entries=%lu\n",
+		       (unsigned long)request.linux_entries);
+		if (ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_DETACH,
+			  &request)) failed = 1;
+		request.fd = data[1];
+		if (ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_STATS,
+			  &request) || request.linux_entries < TOTAL)
+			failed = 1;
+		printf("LINUX_ROUTE write_entries=%lu\n",
+		       (unsigned long)request.linux_entries);
+		if (ioctl(route_control, EBPFOS_FOPS_ROUTE_IOC_DETACH,
+			  &request)) failed = 1;
+		close(route_control);
+	}
+	close(data[1]); close(data[0]);
 	printf("STREAM mode=%s records=%u crc32=%08x expected=%08x result=%s\n",
-		driver ? "driver" : "baseline", count, ~actual_crc,
+		driver ? "driver" : routed_linux ? "routed-linux" : "baseline",
+		count, ~actual_crc,
 		EXPECTED_CRC32, failed ? "FAIL" : "PASS");
 	return failed ? 1 : 0;
 }

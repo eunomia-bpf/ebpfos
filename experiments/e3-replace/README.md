@@ -13,6 +13,16 @@ Run the **baseline fixture** with
 experiments/e3-replace/run-kvm.sh /path/to/bzImage baseline
 ```
 
+Run the generated `file_operations` route in Linux mode with
+
+```sh
+experiments/e3-replace/run-kvm.sh /path/to/bzImage routed-linux
+```
+
+The route is attached to both pipe ends before BusyBox is forked. This mode
+checks the same stream and object identity, queries the route's Linux entry
+counters, then detaches after BusyBox exits. It does not publish a BPF provider.
+
 The script boots four KVM vCPUs with 1 GiB of RAM and stores its initramfs,
 console, exit code and hashes under `results/e3-<timestamp>/`. `--driver` in the
 oracle invokes an external cutover executable at each checkpoint with arguments
@@ -50,14 +60,19 @@ state migration and retired implementation entry counters for each stage.
   snapshot of ordered bytes without consuming the Linux pipe:
   `results/e3-20261001T080547Z/`. `tee` copies bytes; the BPF probe does not
   dereference pipe pages. A live cutover still requires a kernel call gate.
+- The repaired and extended kernel built with `scripts/build-kernel-image.sh`
+  (`results/e3-repair-20261001/routed-build.log`). Its real 4-vCPU KVM routed
+  Linux run, `results/e3-20261001T083759Z/`, transferred 30,000 ordered
+  BusyBox records with CRC32 `f8225997`, stable PID/FD/OFD/inode, and 30,000
+  routed Linux entries for each pipe end. The build occurred while lane R had
+  uncommitted effect-service changes in the shared checkout, so the image
+  hash in the raw provenance is more precise than the gitlink alone.
 
-The remaining E3 integration needs a generic `file_operations` boundary route
-and export of Linux pipe state to the clean component schema. The current
-`runtime/include/ebpfos_runtime.h` is a userspace package API with callback
-hooks; it does not yet route BusyBox pipe operations. No clean pipe schema has
-appeared under `components/clean/pipe/`. Those are required before the first
-real cutover, the V2 layout migration, rollback, or retired-entry count can be
-claimed.
+The remaining E3 integration is BPF provider publication, live Linux pipe
+state import, V2 layout migration and rollback. The generated route and
+read-only BTF export have separate KVM evidence; no clean pipe package has
+appeared under `components/clean/pipe/` yet. Neither a live cutover nor a
+retired-provider entry count has executed.
 
 ## Expanded lane contract (coordinator update)
 

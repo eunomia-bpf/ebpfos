@@ -4,7 +4,7 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 kernel_image=${1:?usage: run-kvm.sh KERNEL_BZIMAGE [baseline|driver|export] [DRIVER|VMLINUX]}
 mode=${2:-baseline}
-case "$mode" in baseline|driver|export) ;; *) exit 2 ;; esac
+case "$mode" in baseline|routed-linux|driver|export) ;; *) exit 2 ;; esac
 if [ "$mode" = driver ]; then test -x "${3:?driver executable required}"; fi
 if [ "$mode" = export ]; then test -s "${3:?vmlinux with BTF required}"; fi
 test -r /dev/kvm
@@ -12,7 +12,9 @@ test -s "$kernel_image"
 for tool in cc cpio gzip qemu-system-x86_64 timeout; do command -v "$tool" >/dev/null; done
 run="$root/results/e3-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$run/root/bin" "$run/root/dev" "$run/root/proc" "$run/root/sys" "$run/root/opt"
-cc -O2 -static -Wall -Wextra -Werror \
+nice -n 10 make -C "$root/kernel" O="$root/.build/kernel-K-substrate" headers_install \
+	INSTALL_HDR_PATH="$run/headers" >"$run/headers-install.log" 2>&1
+cc -O2 -static -Wall -Wextra -Werror -I"$run/headers/include" \
 	"$root/experiments/e3-replace/oracle.c" -o "$run/root/bin/oracle"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \
@@ -39,7 +41,7 @@ elif [ "$mode" = export ]; then
 		-lelf -lz -lzstd -o "$run/root/bin/export-load"
 	guest_command=/bin/export-load
 else
-	arguments=--baseline
+	arguments="--$mode"
 fi
 if [ "$mode" != export ]; then guest_command="/bin/oracle $arguments"; fi
 cat >"$run/root/init" <<EOF
