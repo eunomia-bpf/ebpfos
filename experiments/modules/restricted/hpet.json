@@ -1,0 +1,19 @@
+{
+  "source": "drivers/char/hpet.c",
+  "callback": "hpet_interrupt",
+  "owner_type": "hpets",
+  "array_field": "hp_dev",
+  "device_type": "hpet_dev",
+  "owner_field": "hd_hpets",
+  "mmio_field": "hd_hpet",
+  "mmio_type": "hpet",
+  "status_field": "hpet_isr",
+  "counter_field": "hd_irqdata",
+  "wait_field": "hd_waitqueue",
+  "async_field": "hd_async_queue",
+  "flags_field": "hd_flags",
+  "lock": "hpet_lock",
+  "shared_mask": 8,
+  "mode_mask": 14,
+  "mode_value": 14
+}
