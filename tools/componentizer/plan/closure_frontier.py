@@ -5,6 +5,7 @@ The compiler may stop before reporting every error. This reports residual asm
 in the saved IR and all diagnostics emitted by llc; it is not a pass forecast.
 """
 import argparse
+import base64
 import collections
 import csv
 import gzip
@@ -57,16 +58,18 @@ def observed(row, root):
     if not ir.exists() and not pathlib.Path(str(ir) + ".gz").exists():
         ir = unit / "lowered.ll"
     if not ir.exists() and not pathlib.Path(str(ir) + ".gz").exists():
-        return collections.Counter({"pre_codegen_" + row["stop_reason"]: 1})
+        return collections.Counter({"pre_codegen_" + row["stop_reason"]: 1}), []
     text = read_ir(ir)
     groups = collections.Counter()
+    forms = []
     for match in ASM.finditer(text):
         kind = asm_class(match.group(1))
         if kind:
             groups[kind] += 1
+            forms.append((kind, match.group(1)))
     codegen_log = unit / "codegen.log"
     if not codegen_log.exists():
-        return groups or collections.Counter({"pre_codegen_" + row["stop_reason"]: 1})
+        return groups or collections.Counter({"pre_codegen_" + row["stop_reason"]: 1}), forms
     log = codegen_log.read_text(errors="replace")
     for name in BUILTIN.findall(log):
         groups["unsupported_builtin_" + name] += 1
@@ -77,7 +80,7 @@ def observed(row, root):
     ):
         if needle in log:
             groups[kind] += 1
-    return groups
+    return groups, forms
 
 
 def main():
@@ -94,14 +97,19 @@ def main():
     sources = collections.defaultdict(set)
     by_component = {}
     classified = set()
+    form_users = collections.defaultdict(set)
+    form_sites = collections.Counter()
     with (args.out / "closure-frontier.tsv").open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("component", "first_stop", "observed_group", "sites_or_diagnostics"))
         for row in rows:
             if row["codegen"] == "pass":
                 continue
-            groups = observed(row, args.round)
+            groups, forms = observed(row, args.round)
             by_component[row["component"]] = groups
+            for form in forms:
+                form_users[form].add(row["component"])
+                form_sites[form] += 1
             if groups:
                 classified.add(row["component"])
             for kind, count in sorted(groups.items()):
@@ -121,6 +129,13 @@ def main():
             if len(groups) == 1:
                 kind, count = next(iter(groups.items()))
                 writer.writerow((component, kind, count))
+    with (args.out / "residual-forms.tsv").open("w") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("observed_group", "asm_b64", "components", "sites", "example_component"))
+        for (kind, body), users in sorted(form_users.items(),
+                                          key=lambda item: (-len(item[1]), item[0])):
+            writer.writerow((kind, base64.b64encode(body.encode()).decode(), len(users),
+                             form_sites[(kind, body)], min(users)))
     print(f"failed_components={sum(row['codegen'] != 'pass' for row in rows)} "
           f"classified_components={len(classified)} groups={len(components)}")
 

@@ -24,6 +24,11 @@ def guest_result(log):
     return "guest_unknown", "unknown"
 
 
+def first_missing_extern(log):
+    match = re.search(r"failed to find BTF for extern '([^']+)'", log)
+    return match.group(1) if match else None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--round", type=pathlib.Path, required=True)
@@ -33,6 +38,7 @@ def main():
     log = args.guest.joinpath("guest.log").read_text(errors="replace")
     cases = json.loads(args.guest.joinpath("cases.json").read_text())
     status = {}
+    missing_externs = {}
     cursor = log.index("F_GUEST_BEGIN")
     for case in cases:
         key = "__".join((case["unit"], case["function"], case["mode"]))
@@ -44,6 +50,8 @@ def main():
         component = pathlib.Path(case["object"]).parent.relative_to(
             args.round.joinpath("components").resolve()).as_posix()
         status[component] = guest_result(segment)
+        if symbol := first_missing_extern(segment):
+            missing_externs[component] = symbol
     with args.round.joinpath("coverage.tsv").open() as file:
         rows = list(csv.DictReader(file, delimiter="\t"))
     args.out.mkdir(parents=True, exist_ok=True)
@@ -71,6 +79,14 @@ def main():
             writer.writerow(("stop_reason" if name.startswith("codegen") else "guest_loader_status",
                              "components"))
             writer.writerows(counter.most_common())
+    with args.out.joinpath("extern-frontier.tsv").open("w") as file:
+        writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+        writer.writerow(("component", "first_missing_extern"))
+        writer.writerows(sorted(missing_externs.items()))
+    with args.out.joinpath("extern-symbols.tsv").open("w") as file:
+        writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+        writer.writerow(("first_missing_extern", "components"))
+        writer.writerows(collections.Counter(missing_externs.values()).most_common())
     print(f"components={len(rows)} codegen={sum(r['codegen'] == 'pass' for r in rows)} "
           f"verifier={sum(v == 'pass' for _, v in status.values())} takeover=0")
 
