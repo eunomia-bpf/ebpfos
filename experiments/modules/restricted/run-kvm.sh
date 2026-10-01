@@ -7,27 +7,35 @@ RUN=${M3_RUN:-"$ROOT/results/m3-restricted-live-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$RUN"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 test -r /dev/kvm
+clang --target=bpf -O2 -g0 -c \
+    "$ROOT/experiments/modules/restricted/fault.bpf.c" \
+    -o "$RUN/fault.bpf.o"
 python3 "$ROOT/tools/componentizer/context/build_block_completion.py" \
     "$ROOT/experiments/modules/restricted/nullblk.json" \
     --out "$RUN/provider" > "$RUN/provider-build.log"
-make -C "$ROOT/kernel" O="$BUILD" LLVM=1 -j6 bzImage \
-    > "$RUN/image-build.log" 2>&1
+if [ "${M3_REUSE_KERNEL:-0}" != 1 ]; then
+    make -C "$ROOT/kernel" O="$BUILD" LLVM=1 -j6 bzImage \
+        > "$RUN/image-build.log" 2>&1
+fi
 python3 "$ROOT/tools/componentizer/context/build_route.py" \
     "$ROOT/experiments/modules/restricted/nullblk.json" \
     --build "$BUILD" --out "$RUN/route" > "$RUN/route-build.log"
 if ! cmp -s "$RUN/route/restricted-block-route-generated.h" \
     "$ROOT/kernel/kernel/ebpfos/restricted-block-route-generated.h"; then
+    test "${M3_REUSE_KERNEL:-0}" != 1
     cp "$RUN/route/restricted-block-route-generated.h" \
         "$ROOT/kernel/kernel/ebpfos/restricted-block-route-generated.h"
     make -C "$ROOT/kernel" O="$BUILD" LLVM=1 -j6 bzImage \
         > "$RUN/image-refresh.log" 2>&1
 fi
 STATUS_OFFSET=$(awk -F '\t' '{print $4}' "$RUN/route/route.tsv")
-EBPFOS_RESTRICTED_ROUTE_CONFIG="$RUN/route/route.tsv" \
-    make -C "$ROOT/kernel" O="$BUILD" LLVM=1 -j4 \
-    KCFLAGS="-fpass-plugin=$RUN/route/route-pass.so" \
-    fs/configfs/configfs.ko drivers/block/null_blk/null_blk.ko \
-    > "$RUN/module-build.log" 2>&1
+if [ "${M3_REUSE_KERNEL:-0}" != 1 ]; then
+    EBPFOS_RESTRICTED_ROUTE_CONFIG="$RUN/route/route.tsv" \
+        make -C "$ROOT/kernel" O="$BUILD" LLVM=1 -j4 \
+        KCFLAGS="-fpass-plugin=$RUN/route/route-pass.so" \
+        fs/configfs/configfs.ko drivers/block/null_blk/null_blk.ko \
+        > "$RUN/module-build.log" 2>&1
+fi
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/exit"
 cc -O2 -static -Wall -Wextra -Wno-unused-parameter -D__EXPORTED_HEADERS__ \
     -I"$ROOT/kernel/include/uapi" \
@@ -44,6 +52,7 @@ for MODE in 1 2; do
     cp "$RUN/oracle" "$GUEST/rootfs/bin/oracle"
     cp "$RUN/exit" "$GUEST/rootfs/exit"
     cp "$RUN/provider/restricted.bpf.o" "$GUEST/rootfs/"
+    cp "$RUN/fault.bpf.o" "$GUEST/rootfs/"
     cp "$BUILD/fs/configfs/configfs.ko" "$GUEST/rootfs/"
     cp "$BUILD/drivers/block/null_blk/null_blk.ko" "$GUEST/rootfs/"
     cat > "$GUEST/rootfs/init" <<INIT

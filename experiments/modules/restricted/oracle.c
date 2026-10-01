@@ -49,7 +49,7 @@ int main(int argc, char **argv)
 	struct ebpfos_restricted_block_request request = {
 		.softirq_prog_fd = -1, .timer_prog_fd = -1,
 	};
-	struct bpf_object *object;
+	struct bpf_object *object, *fault_object;
 	struct bpf_program *softirq, *timer;
 	uint64_t native_before;
 	int mode, route, fd;
@@ -81,6 +81,33 @@ int main(int argc, char **argv)
 		return 1;
 
 	libbpf_set_print(quiet);
+	fault_object = bpf_object__open_file("/fault.bpf.o", NULL);
+	if (libbpf_get_error(fault_object) || bpf_object__load(fault_object)) {
+		printf("M3_RESTRICTED_FAULT_VERIFIER_FAIL errno=%d\n", errno);
+		return 1;
+	}
+	softirq = bpf_object__find_program_by_name(fault_object, "fault_softirq");
+	timer = bpf_object__find_program_by_name(fault_object, "fault_timer");
+	if (!softirq || !timer)
+		return 1;
+	request.softirq_prog_fd = bpf_program__fd(softirq);
+	request.timer_prog_fd = bpf_program__fd(timer);
+	if (command(route, EBPFOS_RESTRICTED_BLOCK_ATTACH, &request))
+		return 1;
+	request.active = 1;
+	if (command(route, EBPFOS_RESTRICTED_BLOCK_SWITCH, &request) ||
+	    workload(fd, "provider_fault") ||
+	    command(route, EBPFOS_RESTRICTED_BLOCK_STATS, &request))
+		return 1;
+	printf("M3_RESTRICTED_PROVIDER_FAULT mode=%d faults=%llu active=%u native=%llu softirq=%llu timer=%llu\n",
+	       mode, request.faults, request.active, request.native_entries,
+	       request.softirq_entries, request.timer_entries);
+	if (request.faults != 1 || request.active || !request.native_entries ||
+	    request.softirq_entries || request.timer_entries ||
+	    command(route, EBPFOS_RESTRICTED_BLOCK_DETACH, &request))
+		return 1;
+	bpf_object__close(fault_object);
+
 	object = bpf_object__open_file("/restricted.bpf.o", NULL);
 	if (libbpf_get_error(object) || bpf_object__load(object)) {
 		printf("M3_RESTRICTED_VERIFIER_FAIL errno=%d\n", errno);

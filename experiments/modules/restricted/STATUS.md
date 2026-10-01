@@ -10,6 +10,11 @@
   entries and zero faults. Five were observed in serving-softirq context for
   mode 1; five in hardirq context for mode 2. Native count rose from 5 to 10
   after switching back. Both guest oracles exited 0.
+- Executed-fault fallback also passes: a separately verified non-sleepable
+  fixture returns an invalid completion result in each context. Each mode
+  records one fault, five native completions, zero component completions and
+  an inactive route, then passes source-derived takeover and native return.
+  Raw: `results/m3-restricted-fault-20261001/mode-{1,2}/guest.log`.
 - The two 5-instruction `BPF_PROG_TYPE_RAW_TRACEPOINT` entries come from
   unchanged `drivers/block/null_blk/main.c` callbacks. Recursive extraction
   includes their pure request/PDU helpers. A generated block-completion
