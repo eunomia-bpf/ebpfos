@@ -1,39 +1,31 @@
 # eBPFOS
 
-eBPFOS explores a deliberately radical systems question: can a running Linux
-machine replace the operating system beneath unmodified applications, one live
-object at a time, until Linux is only the bootstrap implementation?
-
-The project is organized around one principle:
+eBPFOS asks whether a running Linux machine can replace the operating system
+beneath unmodified applications, one live object at a time, until Linux is
+only the bootstrap implementation.
 
 > Object identity and abstract state persist; implementations may die.
 
-Every file, socket, task, address space, and device queue should be represented
-by a stable capability whose implementation can change after a checked state
-migration. eBPF supplies safe, loadable implementations.
+Every file, pipe, socket, task policy and device queue is reached through a
+stable handle and a typed contract. Its implementation can be swapped at run
+time with checked state migration, atomic cutover and rollback. Linux boots
+the machine, supplies the first implementation of every object, and serves as
+the semantic oracle for its successors.
 
-The terminal condition is deliberately stronger than "Linux leaves the hot
-path": all original Linux C code and data become unreachable and reclaimable.
-A retired Linux provider must have no control-flow entry, authoritative state,
-allocation ownership, or hardware/capability authority. The native C runtime
-in this prototype is migration scaffolding, not the permanent trusted core.
-The eventual bootstrap, exception, MMU, verifier, and epoch-switch substrate
-must itself be emitted as machine-generated or machine-verified low-level code;
-all OS policy and object semantics above that substrate are eBPF components.
-The normal implementation path remains ordinary C or Rust compiled by LLVM's
-BPF backend. ReverseSim/NativeBPF-style machinery is reserved for bounded
-assembly leaves that the eBPF ISA cannot express; it must prove and bind the
-leaf's semantics without bypassing the component contract or its authority.
-The exact terminal certificate and staged handoff are specified in
-[`docs/zero-c-architecture.md`](docs/zero-c-architecture.md).
+Two problems are solved together:
 
-This repository is an early research prototype. It currently contains a Linux
-7.1.8 migration runtime with transactional eBPF dispatch and real syscall, VFS,
-memory, block, network, driver, scheduler, security, and TCP integration points.
-Those points are bootstrap scaffolding, not evidence that the corresponding
-Linux subsystems have already been replaced.
+1. **Replaceable components** — the runtime that admits, publishes, migrates
+   and rolls back component packages (L1).
+2. **Automatic componentization** — turning Linux code into isolated compat
+   components by discovering object ownership and replacing cross-boundary
+   pointers with handles (L2), which verifier-strict clean components then
+   replace (L3).
 
-## Build and boot in KVM
+See [`docs/design.md`](docs/design.md) for the architecture and the arena
+trade-off, and [`docs/implementation.md`](docs/implementation.md) for the
+current lanes and experiments. This is an early research prototype.
+
+## Build and test in KVM
 
 ```sh
 git clone --recurse-submodules https://github.com/eunomia-bpf/ebpfos.git
@@ -41,21 +33,9 @@ cd ebpfos
 make kvm-test
 ```
 
-`make kvm-test` is the canonical first milestone. It builds the pinned
-[`eunomia-bpf/ebpfos-linux`](https://github.com/eunomia-bpf/ebpfos-linux)
-kernel, eBPF components, and initramfs, then boots the result with `/dev/kvm`.
-Host-only compilation and TCG emulation do not count as the KVM result.
-
-Research state and the theory-to-system contract live under `docs/`. Raw runs
-are written under `results/`.
-
-The bounded protocol model can be checked independently with:
+Execution results count only from a real 4-vCPU KVM guest; raw runs are
+written under `results/`. The bounded admission protocol model is checked with:
 
 ```sh
 make formal-setup formal-check formal-mutants
 ```
-
-The current custom CELL object is only a dependency test for the nucleus. The
-first claim-bearing slice is an already-open tmpfs inode whose covered
-read/append implementation and provider-owned state migrate to eBPF while a
-stock BusyBox process keeps the same live file description.

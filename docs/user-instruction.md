@@ -202,3 +202,19 @@ The owning coordination task relayed the user’s exact request:
 “ebpf os 这个让它尽快去推进和去跑”
 
 Continue the existing implementation into the actual BusyBox/KVM execution path now; preserve active work, diagnose real failures, implement repairs and rerun. Fixtures and generated requests are not completed BusyBox execution.
+
+---
+
+“我们整体的方案是什么? 整体的从头到尾说一遍? 现在的代码和 repo 是不是先要整理一下? 实现方案是什么? 从头说一下, 并且整理一下? 暂停所有实现”
+
+---
+
+“看看 ebpfos 这个应该怎么做? 是不是都在做无用功, 代码也很混乱? 路径和完整的技术方案和设计是什么?”
+
+“实际上也就是路径并不正确? 之前只是在尝试暴力破解 verifier?”
+
+“并没有解决根本问题?”
+
+“arena 会带来什么问题? "可替换的 OS 组件"（我上一轮的方案），还是"任意内核代码自动组件化"（正面解决根本问题）这两个我觉得都得解决?”
+
+“先去把仓库整理一下, 清理掉所有弯路, 然后按照你说的去做, 你可以用 assistant (4-5 个) / contributor local large (1-2 个) 当作subagent 五六路并行, 不需要 assistant 的 subagent, 你负责高层统筹, 它们负责实现?”

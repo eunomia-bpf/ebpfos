@@ -3,8 +3,26 @@
 ## Principle
 
 Object identity and application-visible abstract state persist;
-implementations may die. Subsystem hooks are temporary Linux adapters, not the
-component model.
+implementations may die. Linux is the bootloader, the first implementation of
+every object, and the semantic oracle — not source text to be forced through
+the BPF verifier.
+
+## The two problems eBPFOS must solve
+
+1. **Replaceable OS components.** Every live OS object (file, pipe, socket,
+   task policy, block queue, ...) sits behind a stable handle and a typed
+   contract; its implementation can be swapped at run time with checked state
+   migration, atomic cutover and rollback while unmodified applications keep
+   running.
+2. **Automatic componentization of arbitrary kernel code.** Linux has no
+   component boundaries: subsystems share one heap and pass raw pointers
+   everywhere. Turning Linux code into components therefore means discovering
+   object ownership, cutting boundaries, replacing cross-boundary pointers
+   with handles, and mapping locks/RCU onto runtime primitives — automatically,
+   not by hand-writing subsystems.
+
+Both are required, and they meet at one interface: the component contract.
+The componentizer's output format is the runtime's input format.
 
 ## Replacement model
 
@@ -24,9 +42,7 @@ M = (X, \delta, \alpha), \qquad \alpha : X \rightarrow A,
 \]
 
 where `X` is concrete state, `\delta` executes calls, and `\alpha` maps concrete
-state to the contract state.
-
-The running OS is
+state to the contract state. The running OS is
 
 \[
 K = (G, H, Q, \rho, e),
@@ -45,69 +61,122 @@ only if:
 5. the new implementation refines the contract's application-visible traces;
 6. the old implementation remains rollback-safe until the new epoch commits.
 
-Typed open transition systems compose by connection, parallel composition, and
-feedback. The target theorem is that local replacement preserves global
-application traces when component guarantees satisfy neighboring assumptions
-and shared-object invariants name every required coordination edge.
+A component is a package of 1..N independently loaded BPF programs; admission,
+publication and rollback are atomic over the package
+([`component-model.md`](component-model.md)).
 
-The unit each cutover condition is stated at, and how a logical component
-relates to the independently loaded BPF programs that implement it, is in
-[`component-model.md`](component-model.md): a component is a 1..N program
-package, not one program; publication and rollback are atomic epoch switches
-over that package.
+## Architecture
 
-## Host-dependency objective
+```
+┌──────────────────────────────────────────────────────────────┐
+│ L1  Component runtime                                         │
+│     handle registry · typed contracts · package admission ·  │
+│     atomic epoch publication · state export/import/migrate · │
+│     drain · rollback                                          │
+├──────────────────────────────┬───────────────────────────────┤
+│ L2  Compat components         │ L3  Clean components          │
+│     generated from Linux C    │     verifier-strict restricted│
+│     arena-SFI BPF             │     C / Rust → canonical BPF  │
+│     safety = isolation        │     safety = verification     │
+│     correctness = diff tests  │     correctness = diff tests  │
+│                               │     (+ proofs where cheap)    │
+└──────────────────────────────┴───────────────────────────────┘
+        ▲ componentizer: Linux source + runtime state →
+          ownership graph → boundaries → handles → contracts +
+          migration functions → compat component packages
+```
 
-For workload distribution `W`, define
+Run-time story: Linux boots and supplies every object. The componentizer's
+compat components take ownership of objects one class at a time behind L1.
+Clean components then hot-replace compat components through the same
+replacement path. The host-dependency metric
 
 \[
-D_L(K,W) = E_{\tau \sim W}[\text{calls into retired Linux providers per operation}].
+D_L(K,W) = E_{\tau \sim W}[\text{calls into retired Linux providers per operation}]
 \]
 
-The system evolves a verified graph under semantic and SLO constraints while
-driving `D_L` toward zero. Counting hooks or loaded programs is not a proxy for
-this quantity.
+is the progress measure; counting hooks, programs or verifier frontiers is not.
 
-## Runtime direction
+### L1 — component runtime
 
-Each live object is addressed by a stable handle containing a contract,
-implementation epoch, capability rights, and a reference to versioned state.
-Replacement proceeds through load, authority/type check, shadow execution,
-state copy plus concurrent-delta capture, invariant check, atomic routing
-cutover, old-epoch drain, and commit or rollback. Cross-object invariants add
-only the coordination edges they actually require.
+The kernel delta is the smallest policy-free substrate: component call entry
+(`bpf_ebpfos_executor_root_call` and the component call frame), transactional
+package admission, atomic epoch publication, generic terminal-effect calls.
+Everything else — routing tables, manifests, migration orchestration — is
+parent-repo code or generated artifacts. Replacement proceeds through load,
+authority/type check, optional shadow execution, state export plus
+concurrent-delta capture, invariant check, atomic routing cutover, old-epoch
+drain, commit or rollback.
 
-Linux initially supplies every implementation and the unmodified application
-ABI. Adapters progressively register Linux objects in the stable registry. eBPF
-components then take ownership of real operations. Linux C also initially
-implements machine control, verification, capabilities, and epoch switching,
-but those facilities are self-eliminating migration scaffolding. The terminal
-machine substrate is generated or verified non-C code and exposes only the
-minimal hardware and component-execution primitives described in
-[`zero-c-architecture.md`](zero-c-architecture.md).
+### L2 — compat components and the arena trade-off
 
-## First vertical slice
+Compat components keep Linux semantics by compiling the Linux code of one
+object class to BPF whose private heap is one BPF arena. The arena is the
+isolation boundary, so the trade-off must be stated honestly:
 
-A stock BusyBox parent keeps an already-open `O_APPEND` tmpfs regular-file
-descriptor while three workers retain independent open-file descriptions for
-the same inode. A stable SRCU route binding wraps the tmpfs
-`read_iter`/`write_iter` entries, initially delegating to split native bodies.
-It then transfers canonical bytes and future transitions to a map-backed eBPF
-provider, changes to a physically different eBPF state layout, and survives a
-provider that mutates its own map before reporting failure.
+| Arena property | Consequence | Mitigation |
+|---|---|---|
+| Untyped pointers, any ALU, accesses confined to the arena | Safety is isolation (SFI), not verification; in-component UAF/type confusion is undetected | Differential testing against Linux; clean components replace compat ones |
+| Faulting access to an unpopulated page loads 0 / drops the store | Bugs become silent wrong values | Populate eagerly; enable arena fault reporting; diff tests compare full results |
+| 32-bit offsets, objects outside the arena not addressable | Linux objects owned elsewhere must be handles | This is exactly the componentizer's boundary cut |
+| One arena per program, ≤ 4 GiB | No shared heap across components | Matches component isolation; shared core objects stay in a substrate component behind handles |
+| Arena is designed to be user-mappable | Private kernel state could be exposed | Never map a component arena into user space |
+| No `bpf_spin_lock`/RCU inside the arena | Linux locking must be re-provided | Runtime supplies arena locks and an epoch-based RCU replacement |
+| vmalloc pages, not DMA-able | Drivers/MMU cannot hand arena memory to hardware | Hardware-facing effects go through typed KOperation primitives |
+| 512 B stack, 8 call frames | Not solved by the arena | Measure in E1; upstreamable substrate change (arena stack) or componentizer splitting |
 
-The nucleus may route calls, enforce immutable rights, assign epochs, move
-opaque export/import chunks, and audit commits. It may not execute file append
-semantics or encode a provider's concrete layout on the claim-bearing
-post-cutover path. Success requires stable PID and parent FD/OFD, stable worker
-file cookies, inode and rights; calls completed during copy; a bijection between
-nucleus-independent ptrace history and commits; independently reconstructed
-final bytes; a fresh rollback epoch; and zero post-cutover entries into the
-instrumented tmpfs bodies. The
-earlier custom CELL object remains a bounded dependency test for these nucleus
-mechanics.
+Whether eBPF is the right carrier for compat code is an open question decided
+by experiment E1, not assumed.
 
-The current single-object TLA+ model covers only the pure-transition CELL
-protocol. The file slice requires an explicit correspondence map for opaque
-chunk transfer and fault-after-private-mutation recovery before its runtime
-trace can be treated as evidence for the same refinement theorem.
+### L3 — clean components
+
+Clean components are written for verifiability: typed pointers (kptr/BTF),
+BPF collections (lists, rbtrees), `bpf_loop`/`may_goto` loops, bounded state.
+They may be produced by agents using the Linux implementation as the semantic
+reference, but every one is accepted only by the unmodified-semantics upstream
+verifier plus a differential test against the donor Linux implementation.
+
+### Componentizer
+
+Input: Linux source (via clang/LLVM) plus a snapshot of live kernel state.
+Output: a compat component package plus its contract. Steps: object
+inventory → ownership/access graph (which code reads/writes which struct
+fields) → boundary selection minimizing cross-boundary accesses → rewrite of
+cross-boundary pointers into handle calls → lock/RCU mapping → state schema,
+export/import and migration functions → arena-SFI BPF build. The share of
+cross-boundary accesses converted to handles is the measurable progress of
+problem 2.
+
+## Experiments that decide the design
+
+Each runs in a real 4-vCPU KVM guest where execution matters.
+
+- **E1 carrier feasibility.** Compile one whole Linux object class (pipe, then
+  tmpfs regular file) to arena BPF with `may_goto` loops on the stock
+  verifier. Output: the complete blocker list. If only stack/call-depth
+  remain, propose the upstreamable substrate change; if many classes of
+  blocker remain, eBPF is the wrong carrier for compat code and the design
+  changes.
+- **E2 ownership analysis.** For the same object class, compute the
+  cross-subsystem access graph (struct fields × functions × subsystems).
+  Output: number and kind of boundary crossings that must become handles;
+  whether automatic boundary cutting is realistic.
+- **E3 replacement loop.** A stock BusyBox process holds open descriptors
+  while the object's implementation goes Linux → compat → clean, with an
+  injected faulting migration that rolls back. Success: same PID/FD/OFD and
+  inode, no lost or duplicated operation, zero post-cutover entries into the
+  retired implementation.
+
+## Terminal goal (long term)
+
+The zero-native-C end state in [`zero-c-architecture.md`](zero-c-architecture.md)
+remains the direction: every OS object owned by components, then CPU, IRQ,
+MMU and device roots switched, then donor Linux unmapped. It is not the
+current acceptance bar; L1–L3 and E1–E3 are.
+
+## Abandoned route
+
+The 2026-06 → 2026-10 "successor" route compiled the Linux execve closure to
+one BPF unit and fought the upstream verifier instruction by instruction. Why
+it could not converge, and the verifier-blocker taxonomy it produced, are in
+[`history/successor-retrospective.md`](history/successor-retrospective.md).
