@@ -56,7 +56,7 @@ def writable_definitions(ir):
     return sorted(result)
 
 
-def provider_slices(target, provider_roots, provider_files):
+def provider_slices(target, provider_roots, provider_files, plugin):
     """Keep only each import and its same-translation-unit call closure."""
     paths = []
     with (target / "provider-slices.tsv").open("w") as stream:
@@ -66,21 +66,13 @@ def provider_slices(target, provider_roots, provider_files):
             roots_id = hashlib.sha256("\0".join(sorted(names)).encode()).hexdigest()[:16]
             sliced = target / f"provider-{object_id}-{roots_id}.ll"
             if not sliced.exists():
-                extracted = target / f"provider-{object_id}-{roots_id}.bc"
-                command = ["llvm-extract", *[f"--func={name}" for name in sorted(names)],
-                           "--recursive", str(provider_files[obj]), "-o", str(extracted)]
+                command = ["opt", "-load-pass-plugin=" + str(plugin),
+                           "-passes=u-provider-closure,globaldce,verify",
+                           "-S", str(provider_files[obj]), "-o", str(sliced)]
                 log = target / f"provider-{object_id}-{roots_id}.log"
-                if not run(command, log):
+                env = {**os.environ, "U_PROVIDER_ROOTS": ",".join(sorted(names))}
+                if not run(command, log, env):
                     return None
-                # llvm-extract promotes local helpers to hidden definitions.
-                # Restore local linkage so identical static helpers from two
-                # translation units can coexist after llvm-link.
-                command = ["opt", "-passes=internalize,verify",
-                           "-internalize-public-api-list=" + ",".join(sorted(names)),
-                           "-S", str(extracted), "-o", str(sliced)]
-                if not run(command, log):
-                    return None
-                extracted.unlink()
                 for old in target.glob(f"provider-{object_id}-*.ll"):
                     if old != sliced:
                         old.unlink()
@@ -120,7 +112,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             obj = pathlib.Path(row["object"])
             provider_roots[obj].add(name)
             provider_files[obj] = pathlib.Path(compiled[row["object"]]["ir"])
-    sliced = provider_slices(target, provider_roots, provider_files)
+    sliced = provider_slices(target, provider_roots, provider_files, subprogram_plugin)
     if sliced is None:
         return unit, "provider_slice_failed", 0, 0, 0
     provider_ir = sorted(set(sliced) | set(map(str, extra_ir)))
