@@ -1,0 +1,8 @@
+# W: blocking wait lowering
+
+- Works: the BPF arch port expresses nonexclusive `wait_event_interruptible_locked[_irq]` as a typed wait marker. The LLVM pass lowers that marker to the handle keyed L1 `bpf_ebpfos_effect_wait_locked` import, without naming eventfd functions.
+- Choice: the sleepable L1 service snapshots a wait sequence while the handle lock is held, drops the lock for `wait_event_interruptible`, and reacquires it before returning. A signal returns `-ERESTARTSYS` with the lock held. A writer must update state and call the L1 wake effect under the same handle lock.
+- Scope: the arch marker currently uses wait slot 0. Other wait variants, explicit `prepare_to_wait` loops, multiple independent queues per handle, and IRQ or atomic callers still need semantic lowering. The current L1 lock is a mutex, so this does not establish equivalence for eventfd's kernel-side atomic signal path.
+- Raw host evidence: `results/w-blocking-20261001/combined/` has pinned `fs/eventfd.c` IR, package report, BPF ELF, commands, compiler identity, and logs. Both retained read/write sites call the lowered import; `do_wait_intr_irq` and the wait-entry list code are absent from those functions. The L1 services object built in `.build/kernel-x86_64/`.
+- KVM oracle: pending. Z's eventfd compat output still lacks arena state mapping, typed foreign-field imports, wake/lock lowering, and a runnable provider package. No blocking-read or signal execution is claimed. Arena compat would provide isolation, not verification.
+- Next: connect Z's handle/queue mapping and wake lowering, then run a four-vCPU KVM read/write/signal oracle with raw guest output here.

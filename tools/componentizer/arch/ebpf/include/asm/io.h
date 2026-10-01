@@ -9,4 +9,7 @@ extern unsigned int ebpfos_readl(const volatile void *)
   __attribute__((section(".ksyms")));
 #define writel(value, addr) ebpfos_writel((value), (addr))
 #define readl(addr) ebpfos_readl(addr)
+/* Physical memory is a foreign resource; preserve the native import type. */
+extern void *xlate_dev_mem_ptr(phys_addr_t);
+extern void unxlate_dev_mem_ptr(phys_addr_t, void *);
 #endif
