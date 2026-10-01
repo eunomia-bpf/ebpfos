@@ -25,6 +25,15 @@ IR against native C passed 400,200 deterministic edge and generated input
 pairs (`results/p-kop-20261001/signed-div-check/`). This host check is
 semantic diagnostic evidence, not KVM execution of the thermal function.
 
+A separate unmodified C socket filter was compiled through this same IR pass
+and BPF backend. In a real 4-vCPU KVM guest, the stock verifier accepted it,
+and test runs at input lengths 64, 70, 100 and 127 returned the native signed
+division/remainder results (`results/p-kop-20261001/signed-div-kvm-end-to-end-fixed/`).
+The socket-filter test-run removes the 14-byte Ethernet header before the
+program reads `skb->len`; the first trial exposed that harness expectation
+error and is retained at `signed-div-kvm-end-to-end/`. This verifies the
+arithmetic probe, not any of the 139 whole-tree closures.
+
 Raw codegen, guest logs, image hash, and kernel commit:
 `results/p-kop-20261001/{whole-tree-sdiv-trial,whole-tree-sdiv-trial-kvm}/`.
 Arena compat isolation is not verification.
