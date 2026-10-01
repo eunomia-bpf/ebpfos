@@ -4,7 +4,7 @@
   one 32 MiB disk. `brd.ko` registers `block_device_operations.submit_bio`.
 - Real 4-vCPU, 1 GiB KVM run loaded `brd.ko`; 1 MiB random write/read on
   `/dev/ram0` matched SHA-256 and `cmp`. Raw console and provenance:
-  `results/m1-native-20261001T090857Z/`.
+  `results/m1-native-20261001T091122Z/`.
 - Inventory: source 443 lines / 10,152 bytes; 39 undefined module symbols
   (`results/m1-20261001/brd-undefined.txt`); ELF text/data/BSS
   5,340/1,388/40 bytes. State to migrate includes disk contents and page

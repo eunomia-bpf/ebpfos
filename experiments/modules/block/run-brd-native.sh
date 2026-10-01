@@ -22,12 +22,15 @@ echo M1_GUEST_BEGIN
 status=$?
 if [ "$status" -eq 0 ]; then
   [ -b /dev/ram0 ] || /bin/busybox mknod /dev/ram0 b 1 0
-  /bin/busybox dd if=/dev/urandom of=/tmp/input bs=4096 count=256 2>/dev/null
-  /bin/busybox dd if=/tmp/input of=/dev/ram0 bs=4096 conv=fsync 2>/dev/null
-  /bin/busybox dd if=/dev/ram0 of=/tmp/output bs=4096 count=256 2>/dev/null
-  /bin/busybox sha256sum /tmp/input /tmp/output
-  /bin/busybox cmp /tmp/input /tmp/output
-  status=$?
+  if /bin/busybox dd if=/dev/urandom of=/tmp/input bs=4096 count=256 2>/dev/null &&
+     /bin/busybox dd if=/tmp/input of=/dev/ram0 bs=4096 conv=fsync 2>/dev/null &&
+     /bin/busybox dd if=/dev/ram0 of=/tmp/output bs=4096 count=256 2>/dev/null; then
+    /bin/busybox sha256sum /tmp/input /tmp/output
+    /bin/busybox cmp /tmp/input /tmp/output
+    status=$?
+  else
+    status=1
+  fi
 fi
 echo "M1_NATIVE_RC $status"
 echo M1_GUEST_END
