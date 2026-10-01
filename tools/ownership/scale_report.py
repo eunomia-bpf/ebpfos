@@ -140,14 +140,18 @@ def main():
         resolved = sum(t[4] == "table" for t in selected)
         unresolved = sum(t[4] == "table_unresolved" for t in selected)
         missing = len(set(table_names) - {t[1] for t in selected})
+        indirect_functions = sum("<indirect>" in targets for module in modules
+                                 for targets in calls[module].values())
         families = {r[-1] for r in rows}
         guarded = sum(r[9] != "-" for r in rows)
         summary.append((obj, ",".join(sorted(private)) or "shared-only", len(rows),
-                        len(families), guarded, resolved, unresolved, missing, candidates))
+                        len(families), guarded, resolved, unresolved, missing,
+                        indirect_functions, candidates))
     write_tsv(args.out_dir / "summary.tsv",
               ("object", "owned_structs", "exact_crossings", "transaction_families",
                "candidate_lock_rcu_scoped", "ops_slots_resolved", "ops_slots_unresolved",
-               "ops_tables_missing", "may_alias_candidates"), summary)
+               "ops_tables_missing", "functions_with_indirect_calls",
+               "may_alias_candidates"), summary)
     print(f"{len(summary)} objects; {sum(r[2] for r in summary)} exact crossing rows")
 
 

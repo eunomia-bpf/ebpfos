@@ -25,6 +25,8 @@ identity, interprocedural scope, and the correctness of a future transaction
 are not established. File/dir variants may include the same helper and must
 not be summed as independent unique operations. A missing table means its
 initializer was in another object or was supplied as a pointer at runtime.
+`functions_with_indirect_calls` counts owner functions that still have an
+unresolved indirect call, separate from constant ops-table slot resolution.
 
 ## Contract consumed by lane Z
 

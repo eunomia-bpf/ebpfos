@@ -262,6 +262,9 @@ These 12 slices contain 571 exact crossing rows grouped into 36 per-object
 transaction-family instances (526 unique IR sites after removing overlap).
 Only 89/571 rows (15.6%) have a candidate lock/RCU scope. The pass also
 emits 4,709 AA may-alias candidates, which are excluded from exact counts.
+The sampled owner modules also contain 288 per-object function instances with
+an indirect call; resolving a table initializer does not resolve the runtime
+target of those calls.
 The missing shmem-directory table is `shmem_dir_operations`, supplied by
 shared VFS code rather than defined in `mm/shmem.c`; anonymous inode file
 operations are passed to its factory at runtime. Ramfs has no private inode
