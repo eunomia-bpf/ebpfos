@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MIT
 /* Keep one null_blk FD open while dd exercises the routed request queue. */
+#define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_mqops_route.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/wait.h>
@@ -112,6 +114,21 @@ static int workload(const char *phase)
     return 0;
 }
 
+static int live_fd_io(int fd, const char *phase)
+{
+    void *page;
+    ssize_t written, received;
+
+    if (posix_memalign(&page, 4096, 4096)) return -1;
+    memset(page, 0x5a, 4096);
+    written = pwrite(fd, page, 4096, 0);
+    received = pread(fd, page, 4096, 0);
+    free(page);
+    printf("M3_NULL_LIVE_FD phase=%s write=%zd read=%zd\n",
+           phase, written, received);
+    return written == 4096 && received == 4096 ? 0 : -1;
+}
+
 static int route_call(int route, unsigned long command,
                       struct ebpfos_mqops_route_request *request)
 {
@@ -138,7 +155,7 @@ int main(void)
     struct ebpfos_mqops_route_request request = {
         .handle = UINT64_C(0xe4000201), .role = UINT64_C(0xe4000202),
     };
-    int fd = open("/dev/nullb0", O_RDWR | O_CLOEXEC);
+    int fd = open("/dev/nullb0", O_RDWR | O_DIRECT | O_CLOEXEC);
     int route = open("/dev/ebpfos-mq-route", O_RDWR | O_CLOEXEC);
     uint64_t native_before;
 #ifdef M3_SOURCE_PROVIDER
@@ -151,7 +168,7 @@ int main(void)
     }
     request.fd = fd;
     if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_ATTACH, &request) ||
-        workload("native") ||
+        live_fd_io(fd, "native") || workload("native") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
         !request.linux_entries)
         return 1;
@@ -159,7 +176,7 @@ int main(void)
            (unsigned long long)request.linux_entries);
     native_before = request.linux_entries;
     if (switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
-        workload("fault_fallback") ||
+        live_fd_io(fd, "fault_fallback") || workload("fault_fallback") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
         !request.faults || request.linux_entries <= native_before ||
         request.component_entries)
@@ -172,6 +189,7 @@ int main(void)
     if (control < 0 || load_and_publish(control, request.handle,
                                         request.role) ||
         switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
+        live_fd_io(fd, "source_component") ||
         workload("source_component") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
         !request.component_entries || request.linux_entries != native_before)
@@ -180,9 +198,10 @@ int main(void)
            (unsigned long long)request.component_entries,
            (unsigned long long)request.linux_entries);
 #endif
-    if (switch_route(route, &request, 0) || workload("return_native") ||
+    if (switch_route(route, &request, 0) ||
+        live_fd_io(fd, "return_native") || workload("return_native") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_DETACH, &request) ||
-        workload("detached"))
+        live_fd_io(fd, "detached") || workload("detached"))
         return 1;
     close(route);
     close(fd);

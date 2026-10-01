@@ -82,7 +82,7 @@ test "$rc" -eq 1
 grep -q '^M3_NULL_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_NULL_ORACLE_RC=0' "$RUN/guest.log"
 if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
-    grep -q '^M3_NULL_ROUTE_NATIVE_PASS' "$RUN/guest.log"
+    grep -q '^M3_MQ_FAULT_FALLBACK_PASS' "$RUN/guest.log"
 fi
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
     grep -q '^M3_NULL_STOCK_VERIFIER_PASS' "$RUN/guest.log"
