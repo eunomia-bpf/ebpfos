@@ -39,6 +39,12 @@ make -s -C "$root/.build/kernel-x86_64" M="$run/module" modules \
   >"$run/module-build.log" 2>&1
 cc -O2 -static -Wall -Wextra -Werror \
   "$root/experiments/g-migrate/workload.c" -o "$run/root/bin/g-workload"
+if [ "${G_QUIESCE:-0}" = 1 ]; then
+  cc -O2 -static -Wall -Wextra -Werror -Wno-error=cpp -pthread \
+    -I"$root/kernel/include/uapi" \
+    "$root/experiments/g-migrate/quiesce-workload.c" \
+    -o "$run/root/bin/g-quiesce"
+fi
 cc -O2 -static -Wall -Wextra -Werror \
   "$root/experiments/g-migrate/guest-exit.c" -o "$run/root/bin/g-exit"
 cp /usr/bin/busybox "$run/root/bin/busybox"
@@ -56,6 +62,11 @@ if [ "$?" -ne 0 ]; then echo G_MODULE_FAIL; /bin/g-exit 1; fi
 /bin/g-workload
 rc=$?
 echo "G_WORKLOAD_RC $rc"
+if [ "$rc" -eq 0 ] && [ -x /bin/g-quiesce ]; then
+  /bin/g-quiesce
+  rc=$?
+  echo "G_QUIESCE_RC $rc"
+fi
 /bin/g-exit "$rc"
 EOF
 chmod +x "$run/root/init"
@@ -76,3 +87,8 @@ grep -q 'G_ORACLE_OK eventfd_count=12 pipe_bytes=13' "$run/guest.log"
 grep -q 'G_MIGRATE type=eventfd_ctx.* equal=1' "$run/guest.log"
 grep -q 'G_MIGRATE type=pipe_inode_info.* equal=1' "$run/guest.log"
 grep -q 'G_MIGRATE type=brd_device synthetic=1.* equal=1' "$run/guest.log"
+if [ "${G_QUIESCE:-0}" = 1 ]; then
+  grep -q '^G_QUIESCE_ORACLE_OK' "$run/guest.log"
+  grep -q 'G_QUIESCE eventfd blocked_reader=1 drained=1' "$run/guest.log"
+  grep -q 'G_QUIESCE pipe blocked_writer=1 drained=1' "$run/guest.log"
+fi

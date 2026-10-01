@@ -25,19 +25,26 @@ also exercises `brd_device`'s generated xarray representation on a synthetic
 device with two real pages. The brd schema comes from BTF generated from the
 module's DWARF; no live brd device takeover is claimed.
 
-The latest passing raw run is
-`results/g-migrate-20261001T095626Z/`: eventfd count 12, pipe payload 13
-bytes, equal abstract state for both, and a synthetic two-page brd xarray
-round trip. The raw directory includes both BTF inputs, generated schemas,
-quiesce output, module build log, and full guest log. The guest
-booted Linux 7.1.8+ on four vCPUs; `G_GUEST_EXIT status=0` and QEMU exit 1
-are the success markers.
+The passing raw round trip is `results/g-migrate-20261001T095626Z/`.
+`G_QUIESCE=1 sh experiments/g-migrate/run-kvm.sh` additionally exercises
+the per-handle route gate in a four-vCPU KVM guest. The passing run is
+`results/g-migrate-20261001T101850Z/`: an eventfd reader sleeps at zero;
+a pipe writer sleeps behind 65,536 buffered bytes. The route converts each
+blocking iterator call to a nonblocking attempt, parks it on W's persistent
+kernel wait object outside the gate, and bridges native poll-queue wakes into
+that wait object. Quiesce drains the gate, then the generator round-trips
+each live state. An injected `gm_import` allocation fault leaves the native
+object in place; resume wakes the parked calls. The reader gets count one,
+and the writer's byte follows all 65,536 original bytes. `G_GUEST_EXIT
+status=0` and QEMU exit 1 are the success markers.
 
-This is an isolated snapshot oracle, not a live routing cutover. E2's
-eventfd/pipe quiesce proposal still lacks complete external-reference and
-waiter/callback lifetime evidence. The generated brd quiesce output explicitly
-blocks cutover because E2 has no brd evidence. The test handle table borrows
-foreign references while the source is pinned; a real L1 handle service must
-hold the referenced page, ops, file, and lock lifetimes across export/import.
-Wait registrations are not rebound. Arena compat safety is isolation, not
-verification.
+This run tests quiesce, abort and wakeup on a native route; it does not publish
+a compiled provider or import into its live arena map. Z's latest committed
+status records `OPEN_FAIL -95` on the generated eventfd ELF, so the provider
+cutover oracle remains open. The bridge shares W's kernel-side wait object,
+but W's generated component wait path has not executed in this scenario.
+External file/inode references stay native; the test handle table borrows
+other foreign references while the source is pinned. A live provider must pin
+those referenced page, ops and lock lifetimes across export/import. The brd
+quiesce output blocks cutover because E2 has no brd evidence. Arena compat
+safety is isolation, not verification.

@@ -17,12 +17,15 @@
 
 #define G_EVENTFD _IO('g', 1)
 #define G_PIPE _IO('g', 2)
+#define G_EVENTFD_FAULT _IO('g', 3)
+#define G_PIPE_FAULT _IO('g', 4)
 #define ARENA_BYTES 65536
 extern int g_test_brd(void);
 
 struct handles {
 	void *values[128];
 	unsigned int count;
+	unsigned int allocations, fail_at;
 };
 
 static unsigned long long to_handle(const void *p, void *opaque)
@@ -44,6 +47,10 @@ static void *from_handle(unsigned long long id, void *opaque)
 
 static void *g_alloc(unsigned int size, void *opaque)
 {
+	struct handles *h = opaque;
+
+	if (++h->allocations == h->fail_at)
+		return NULL;
 	return kzalloc(size, GFP_KERNEL);
 }
 
@@ -88,7 +95,7 @@ static int equal(const struct gm_type *type, const void *native,
 	return 0;
 }
 
-static int round_trip(unsigned int type_id, const void *native)
+static int round_trip(unsigned int type_id, const void *native, bool fault)
 {
 	struct handles *handles;
 	struct gm_arena arena = {};
@@ -118,8 +125,17 @@ static int round_trip(unsigned int type_id, const void *native)
 			       &arena, &ops, &root_offset);
 	}
 	if (rc) goto out;
+	if (fault)
+		handles->fail_at = type_id ? 2 : 1;
 	rc = gm_import(gm_types, GM_NTYPES, type_id, &arena,
 		       root_offset, &ops, &clone);
+	if (fault) {
+		pr_info("G_IMPORT_FAULT type=%s arena_bytes=%u error=%d allocations=%u\n",
+			gm_types[type_id].name, arena.used, rc,
+			handles->allocations);
+		rc = rc == -ENOMEM ? -EIO : -EPROTO;
+		goto out;
+	}
 	if (rc) goto out;
 	rc = equal(&gm_types[type_id], native, clone);
 	pr_info("G_MIGRATE type=%s arena_bytes=%u foreign_handles=%u equal=%d\n",
@@ -136,17 +152,21 @@ static long g_ioctl(struct file *control, unsigned int cmd, unsigned long arg)
 	struct file *file;
 	void *native;
 	int rc;
-	if (cmd == G_EVENTFD) {
-		file = eventfd_fget((int)arg);
-		if (IS_ERR(file)) return PTR_ERR(file);
+	if (cmd == G_EVENTFD || cmd == G_EVENTFD_FAULT) {
+		file = fget((int)arg);
+		if (!file) return -EBADF;
+		if (strcmp(file->f_path.dentry->d_name.name, "[eventfd]")) {
+			fput(file);
+			return -EINVAL;
+		}
 		native = file->private_data;
 		/* Generated BTF offset of wqh.lock is checked by the schema. */
 		if (gm_types[0].fields[1].offset != 8) { fput(file); return -EINVAL; }
-		rc = round_trip(0, native);
+		rc = round_trip(0, native, cmd == G_EVENTFD_FAULT);
 		fput(file);
 		return rc;
 	}
-	if (cmd != G_PIPE) return -ENOTTY;
+	if (cmd != G_PIPE && cmd != G_PIPE_FAULT) return -ENOTTY;
 	file = fget((int)arg);
 	if (!file) return -EBADF;
 	if (!S_ISFIFO(file_inode(file)->i_mode) || !file->private_data) {
@@ -155,7 +175,7 @@ static long g_ioctl(struct file *control, unsigned int cmd, unsigned long arg)
 	}
 	native = file->private_data;
 	mutex_lock(&((struct pipe_inode_info *)native)->mutex);
-	rc = round_trip(1, native);
+	rc = round_trip(1, native, cmd == G_PIPE_FAULT);
 	mutex_unlock(&((struct pipe_inode_info *)native)->mutex);
 	fput(file);
 	return rc;
