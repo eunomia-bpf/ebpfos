@@ -164,6 +164,26 @@ without a valid state identity. This is an L1 integration blocker, separate
 from the stock-verifier carrier result; no semantic pipe differential run has
 occurred.
 
+The next E1 entry, `entry_component.c`, combines the extracted Linux
+`anon_pipe_read` and `anon_pipe_write` bodies. It initializes a ring once
+for one object handle, keeps the pipe root and owner in the arena global
+section, and allocates per-call wrappers inside that arena. This is a
+single-handle feasibility prototype, not a general componentizer output;
+poll, release, object migration and Linux pipe construction remain outside
+it. Clang 18.1.3 compiled the combined object
+(`results/e1-persistent-20261001/component.o`).
+
+The host libbpf 1.3 loader could not relocate `.addr_space.1` globals
+(`results/e1-persistent-kvm-20261001/guest.log`). Rebuilding libbpf from
+the pinned kernel source and linking `e1-load` with
+`E1_LIBBPF_A=.build/e1-libbpf/libbpf.a` resolved that loader limitation.
+The 4-vCPU, 3072 MiB KVM retry reached the verifier and rejected the arena
+map with the same exact ARRAY-map message
+(`results/e1-persistent-local-libbpf-kvm-20261001/guest.log`). Thus the
+persistent object has **compiled but has not loaded or executed**. Lane D's
+Linux-vs-compat trace cannot yet run against it; no divergence result is
+claimed.
+
 ## Reproduction
 
 From repo root, download upstream `linux-7.1.8.tar.xz` into `.build/e1-upstream/`, extract it as `.build/e1-upstream/linux-7.1.8/`, and verify the SHA-256 above. Build an x86_64 config with `CONFIG_BPF=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_BPF_JIT=y`, `CONFIG_DEBUG_INFO_BTF=y`, `CONFIG_PROC_FS=y`, `CONFIG_SYSFS=y`, serial console and initrd in `.build/e1-upstream/build/`, using `nice make -j6 bzImage vmlinux`. The measured config is in the result directory. Then run `experiments/e1-carrier/run.sh`; it compiles the BPF objects, packages the loader, boots KVM, and writes raw output to `results/e1-<timestamp>/`.
