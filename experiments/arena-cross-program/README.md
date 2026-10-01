@@ -44,3 +44,23 @@ still applies to this later image. A package of independently loaded methods
 cannot share one component arena under the tested L1 lease, even though the
 same map works with ordinary BPF programs. The experiment does not decide
 whether a future L1 lease redesign can admit that package safely.
+
+## Sequential handoff
+
+The runner now also loads a component writer, writes 11, closes the writer FD
+while keeping the arena map FD open, and attempts to load a component reader
+on that map. On the four-vCPU KVM image used in
+`results/arena-cross-program-handoff-extracted-20261001/`, the immediate
+reader load failed with `EBUSY` (16); a retry one second later loaded and ran,
+read 11, and wrote 13. The record reports
+`immediate_errno=16 delayed_errno=0 reader=0`. This demonstrates an eventual
+sequential handoff with preserved arena state in this run, while also showing
+that closing the program FD does not make its lease immediately reusable. It
+does not provide a concurrently loaded multi-method package, an atomic live
+cutover, or a bound on lease release latency.
+
+The runner extracts vmlinux and its BTF directly from the copied boot image
+before resolving the kfunc ID. This keeps the BTF ID paired with the actual
+guest kernel while other agents may rebuild the shared output directory.
+`identity.txt`, `console.log`, `summary.txt`, and `extract-vmlinux.log` are
+kept under the untracked result directory.

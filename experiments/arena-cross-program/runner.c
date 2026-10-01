@@ -122,9 +122,63 @@ static int run_multiplexed(void)
 	return first || second;
 }
 
+static int run_handoff(void)
+{
+	struct ebpfos_kfunc_relocation alloc = {
+		"bpf_arena_alloc_pages", ARENA_ALLOC_BTF_ID,
+		EBPFOS_BPF_RELOC_KFUNC,
+	};
+	struct ebpfos_program_load_opts opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+		.map_symbol = "arena",
+		.kfuncs = &alloc,
+		.kfunc_count = 1,
+	};
+	int map, writer, reader, write_result, read_result = -2;
+	int immediate_errno = 0, delayed_errno = 0;
+
+	map = make_arena();
+	if (map < 0) {
+		printf("ARENA_HANDOFF_MAP_FAIL errno=%d\n", errno);
+		return 1;
+	}
+	opts.map_fd = map;
+	writer = ebpfos_load_program("/opt/arena/provider.bpf.o",
+		"syscall/arena_writer", &opts);
+	if (writer < 0) {
+		printf("ARENA_HANDOFF_WRITER_LOAD_FAIL errno=%d\n", errno);
+		close(map);
+		return 1;
+	}
+	write_result = run_program(writer, NULL);
+	close(writer);
+	opts.kfuncs = NULL;
+	opts.kfunc_count = 0;
+	reader = ebpfos_load_program("/opt/arena/provider.bpf.o",
+		"syscall/arena_reader", &opts);
+	if (reader < 0) {
+		immediate_errno = errno;
+		sleep(1);
+		reader = ebpfos_load_program("/opt/arena/provider.bpf.o",
+			"syscall/arena_reader", &opts);
+		if (reader < 0)
+			delayed_errno = errno;
+	}
+	if (reader >= 0) {
+		read_result = run_program(reader, NULL);
+		close(reader);
+	}
+	printf("ARENA_HANDOFF_RESULT writer=%d immediate_errno=%d delayed_errno=%d reader=%d\n",
+		write_result, immediate_errno, delayed_errno, read_result);
+	close(map);
+	return write_result != 0 || (reader < 0 && delayed_errno != EBUSY) ||
+		(reader >= 0 && read_result != 0);
+}
+
 int main(void)
 {
-	if (run_pair(0) || run_pair(1) || run_multiplexed())
+	if (run_pair(0) || run_pair(1) || run_multiplexed() || run_handoff())
 		return 1;
 	puts("ARENA_CROSS_PROGRAM_PASS");
 	return 0;

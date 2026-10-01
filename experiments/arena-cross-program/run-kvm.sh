@@ -7,9 +7,12 @@ result=${2:?result directory required}
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
-mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/arena"
+mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/arena" "$work/kernel"
+cp "$kernel_out/arch/x86/boot/bzImage" "$work/kernel/bzImage"
+"$root/kernel/scripts/extract-vmlinux" "$work/kernel/bzImage" \
+	> "$work/kernel/vmlinux" 2> "$result/extract-vmlinux.log"
 bpftool="$root/kernel/tools/bpf/bpftool/bpftool"
-alloc_id=$($bpftool btf dump file "$kernel_out/vmlinux" format raw |
+alloc_id=$($bpftool btf dump file "$work/kernel/vmlinux" format raw |
 	awk '$2=="FUNC" && $3=="\047bpf_arena_alloc_pages\047" {
 		gsub(/[][]/, "", $1); print $1; exit
 	}')
@@ -42,13 +45,13 @@ chmod +x "$work/root/init"
 	| gzip -9 > "$work/initramfs.gz"
 cp "$work/root/opt/arena/provider.bpf.o" "$result/provider.bpf.o"
 cp "$work/root/bin/runner" "$result/runner"
-sha256sum "$kernel_out/arch/x86/boot/bzImage" "$kernel_out/vmlinux" \
+sha256sum "$work/kernel/bzImage" "$work/kernel/vmlinux" \
 	"$result/provider.bpf.o" "$result/runner" > "$result/identity.txt"
 set +e
 timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
-	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
-	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \
+	-kernel "$work/kernel/bzImage" -initrd "$work/initramfs.gz" \
+	-append 'console=ttyS0 loglevel=0 panic=-1 kunit.enable=0' -nographic -no-reboot \
 	> "$result/console.log" 2>&1
 qemu_status=$?
 set -e
@@ -58,3 +61,4 @@ cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -q '^ARENA_CROSS_PROGRAM_PASS' "$result/console.log"
 grep -q '^ARENA_MUX_RESULT first=0 second=0' "$result/console.log"
+grep -q '^ARENA_HANDOFF_RESULT ' "$result/console.log"
