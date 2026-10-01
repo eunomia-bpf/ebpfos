@@ -163,6 +163,28 @@ preemption, IRQ flags, locks and waits to typed L1 service imports. Unmodified
 subsystem C is then compiled with `-target bpf` against that arch. The size
 of this arch layer is the fixed cost of componentizing new subsystems.
 
+## Prior systems we build on
+
+- **KSplit** (OSDI'22) automates shared-state and synchronization analysis to
+  isolate Linux drivers and generates the interface; the ownership analysis
+  follows its field-level approach.
+- **KFlex** (SOSP'24) pairs eBPF verification with a runtime-enforced heap;
+  the arena compat tier is the same carrier idea on upstream BPF arena.
+- **PROTEOS** (ASPLOS'13) and **Theseus** (OSDI'20) show live update with state
+  transfer in OSes built for it; eBPF-OS applies object-level live replacement
+  inside a running monolithic Linux.
+
+What is new is the combination: automatic decomposition of existing kernel
+code into components plus live, rollback-safe replacement of individual
+objects under unmodified applications, with Linux as the semantic oracle for
+verifier-strict replacements.
+
+Compat components keep Linux's own synchronization: locks stay kernel-side and
+are reached through L1 lock-handle services, never as lock structs in arena
+memory. Synchronization contracts are inferred only where they are needed —
+the quiesce set for state transfer at cutover and the contract a clean
+replacement must honour.
+
 ## Experiments that decide the design
 
 Each runs in a real 4-vCPU KVM guest where execution matters.

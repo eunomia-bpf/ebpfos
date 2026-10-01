@@ -4,6 +4,12 @@ The one current TODO. Keep it short: outcome, oracle, owner, status. Evidence
 goes under `results/<run>/` (not tracked) and is summarized here in one line.
 Architecture: [`design.md`](design.md).
 
+## Priority
+
+Demo 1 first: BusyBox keeps its pipe fds while the pipe goes Linux → clean
+V1 → V2 → faulting V3 rolled back (E3 + R, no compat tier). Then the first
+compat component is `fs/eventfd.c` (Z), not pipe (25 vs 192 crossings).
+
 ## Lanes (2026-10-01)
 
 | Lane | Owner | Paths owned | Outcome | Oracle |
@@ -13,7 +19,7 @@ Architecture: [`design.md`](design.md).
 | E1 | assistant | `experiments/e1-carrier/` | Linux `fs/pipe.c` object class compiled to arena BPF with `may_goto`, loaded on the stock verifier | Complete blocker list with raw verifier logs; per-function pass/fail table |
 | E2 | assistant | `experiments/e2-ownership/`, `tools/ownership/` | Cross-subsystem access graph for pipe and tmpfs regular files | Table of struct fields × accessing functions × subsystems; count of crossings that must become handles |
 | E3 | assistant | `experiments/e3-replace/`, generic `file_operations` interposition (generated route table, f_op swap); uses R's per-handle dispatch | BusyBox keeps open fds while the object implementation goes Linux → eBPF V1 → V2, faulting V3 rolls back | KVM run: same PID/FD/OFD/inode, no lost/duplicated op, zero post-cutover entries into retired code |
-| C | contributor | `components/clean/` | Verifier-strict clean implementation of the pipe buffer / tmpfs file object used by E3 | Loads on the stock verifier; differential test vs Linux on the same operation traces |
+| C | contributor | `components/clean/eventfd/` | Verifier-strict clean eventfd component (E3 owns the clean pipe component) | Loads on the stock verifier; differential test vs Linux on the same operation traces |
 | Z | assistant | `tools/componentizer/`, `experiments/z-componentizer/` | Componentizer prototype: in-Kbuild LLVM passes turn unmodified `fs/pipe.c` into an arena compat component using E2's boundary and E1's idioms | Generated pipe component loads on the stock verifier in KVM with no hand-written per-function shim |
 | D | contributor | `tools/difftest/` | Reusable pipe differential tester (trace generator, Linux runner, component adapter, comparator) | Linux-vs-Linux zero divergence; a buggy adapter is caught |
 
