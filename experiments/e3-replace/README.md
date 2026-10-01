@@ -71,8 +71,34 @@ state migration and retired implementation entry counters for each stage.
 The remaining E3 integration is BPF provider publication, live Linux pipe
 state import, V2 layout migration and rollback. The generated route and
 read-only BTF export have separate KVM evidence; no clean pipe package has
-appeared under `components/clean/pipe/` yet. Neither a live cutover nor a
+yet been published under `components/clean/pipe/`. Neither a live cutover nor a
 retired-provider entry count has executed.
+
+The first effect-backed provider probe was rejected by the pinned kernel's
+verifier before any instruction ran: `eBPFOS provider programs cannot call
+kernel functions` (`results/e3-provider-20261001T084437Z/`). The verifier is
+unchanged. The native route now uses the canonical 304-byte
+`ebpfos_component_call_frame` required by that verifier, with a bounded byte
+payload in its existing 128-byte input and output fields. A provider package
+must target this frame; the clean component's standalone 4 KiB test context
+requires an adapter at the component contract boundary.
+
+`pipe-route-v1.bpf.c` is that adapter for the in-progress clean pipe source.
+Its frozen 65,696-byte state map and canonical frame loaded on the stock
+verifier in a 4-vCPU KVM guest (`results/e3-provider-20261001T085302Z/`).
+The script reported failure because console output split the pass token with
+a kernel message; the raw console records the successful program FD. The
+three provider-load attempts hit distinct blockers, so this lane stopped
+under its explicit three-blocker rule. The adapter has not been admitted or
+published as a package, and no live object has used it.
+
+The route frame uses method 1 for `read_iter` and 2 for `write_iter`. The first
+eight input bytes hold the requested byte count. A write carries up to 120
+following bytes and returns an eight-byte consumed count. A read returns up to
+128 bytes in the canonical output region. `status` is zero or a negative
+errno; the provider's program return value must be zero. These are bounded
+chunks of the same pipe state schema, so larger user operations require
+repeated calls through the existing VFS path.
 
 ## Expanded lane contract (coordinator update)
 

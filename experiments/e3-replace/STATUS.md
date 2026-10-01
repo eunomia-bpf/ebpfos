@@ -1,26 +1,23 @@
 # E3 status (2026-10-01)
 
-- Repaired kernel route source deleted by K cleanup: `7dfec6199`; parent
-  currently pins R's later `b19450ad7`, which contains that repair.
-- `scripts/build-kernel-image.sh kernel 4` with E3 config fragment passed;
-  repaired source compile appears in `results/e3-repair-20261001/build.log`.
-- Generated route and f_op swap pushed as kernel `ae5b98dad`, pinned by
-  parent `f456aa7`. The later routed build log is
-  `results/e3-repair-20261001/routed-build.log` (shared checkout also held
-  lane R's uncommitted effect-service work at build time).
-- Routed Linux 4-vCPU KVM run `results/e3-20261001T083759Z/`: 30,000 ordered
-  BusyBox records, CRC32 `f8225997`, stable PID/FD/OFD/inode, with 30,000
-  counted Linux route entries on both pipe ends. No BPF cutover yet.
-- Repaired image passed 4-vCPU KVM baseline: 30,000 BusyBox records,
-  CRC32 `f8225997`, same PID/FD/OFD/inode for both pipe ends;
-  `results/e3-20261001T082602Z/`.
-- BTF read-only ring probe and `tee` byte snapshot passed a 4-vCPU KVM
-  quiesced fixture: `results/e3-20261001T080547Z/`. It is not a live export.
-- `generate-fops-route.py` validates the shared `file_operations` BTF
-  read/write prototype. The generated method set is linked and activated.
-- Lane R now owns per-handle executor dispatch, quiesce and effects;
-  E3 owns the generated ops table, `file->f_op` swap, and live oracle.
-- Next: integrate lane R's effect scope and lane C's provider; gate and drain
-  Linux calls at the V1 cutover, then publish
-  V1/V2 and fault V3; verify retired-entry counters and stream in KVM.
-- No live replacement or rollback has executed yet.
+- Kernel route repair `7dfec6199`; generated `file_operations` interposition
+  `ae5b98dad`; canonical 304-byte provider frame fix `cedc5b87c`, pinned by
+  parent `c2b5237`. Build: `results/e3-repair-20261001/canonical-build.log`.
+- Real 4-vCPU KVM routed Linux run `results/e3-20261001T084930Z/` passed:
+  30,000 ordered BusyBox records, CRC32 `f8225997`, same PID/FD/OFD/inode,
+  30,000 counted Linux entries on each pipe end. No eBPF cutover executed.
+- Read-only BTF ring probe plus non-consuming `tee` byte snapshot passed a
+  quiesced KVM fixture: `results/e3-20261001T080547Z/`. This is not live
+  migration. `components/clean/pipe/` now has an in-progress state schema.
+- Provider-load oracle blocker sequence (three attempts, distinct blockers):
+  1. Effect-backed provider rejected before instruction 1: `eBPFOS provider
+     programs cannot call kernel functions`; `results/e3-provider-20261001T084437Z/`.
+  2. Clean-state adapter rejected: `eBPFOS component state map must be frozen
+     before program load`; `results/e3-provider-20261001T085235Z/`.
+  3. Frozen clean-state adapter **loaded on the stock verifier** and printed
+     `E3_PROVIDER_LOAD_PASS`, but concurrent kernel printk split that token,
+     so the shell oracle exited 1; `results/e3-provider-20261001T085302Z/`.
+- Stopped under the lane's three-distinct-blocker rule. Do not add another
+  workaround in this run. The clean adapter and diagnostic loader are present
+  for review; their final package admission, state transfer, V2 migration,
+  V3 rollback, and retired-entry counters remain unexecuted.
