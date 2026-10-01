@@ -1,0 +1,194 @@
+// SPDX-License-Identifier: MIT
+/* Keep one null_blk FD open while dd exercises the routed request queue. */
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/ebpfos_mqops_route.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#ifdef M3_SOURCE_PROVIDER
+#include "ebpfos-elf.h"
+#include <linux/bpf.h>
+#include <linux/ebpfos.h>
+#include <linux/ebpfos_root.h>
+#endif
+
+#ifdef M3_SOURCE_PROVIDER
+static char verifier_log[256 * 1024];
+
+static int read_exact(const char *path, void *buffer, size_t size)
+{
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    ssize_t got = fd < 0 ? -1 : read(fd, buffer, size);
+    if (fd >= 0) close(fd);
+    return got == (ssize_t)size ? 0 : -1;
+}
+
+static int load_and_publish(int control, uint64_t handle, uint64_t role)
+{
+    struct ebpfos_ioc_policy_activate policy = {};
+    struct ebpfos_ioc_admission_seal seal = {
+        .map_fd = -1, .admission_fd = -1,
+    };
+    struct ebpfos_verifier_diagnostic diagnostic = {
+        .log = verifier_log, .log_capacity = sizeof(verifier_log),
+    };
+    struct ebpfos_program_load_opts options = {
+        .prog_type = BPF_PROG_TYPE_SYSCALL,
+        .prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+        .map_fd = -1, .diagnostic = &diagnostic,
+    };
+    struct ebpfos_ioc_root_publish publish = {
+        .version = 1, .object_id = handle,
+        .target_epoch = 1, .role_count = 1,
+        .roles = {{.role_type = role}},
+    };
+
+    if (read_exact("/opt/m3/policy.bin", &policy.record,
+                   sizeof(policy.record)) ||
+        ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy)) {
+        perror("M3_NULL_POLICY_ACTIVATE");
+        return -1;
+    }
+    seal.prog_fd = ebpfos_load_program("/opt/m3/null-provider.bpf.o",
+        "syscall/ebpfos_component_call", &options);
+    if (seal.prog_fd < 0) {
+        printf("M3_NULL_STOCK_VERIFIER_FAIL size=%zu errno=%d\n%s\n",
+               diagnostic.log_size, errno, verifier_log);
+        return -1;
+    }
+    printf("M3_NULL_STOCK_VERIFIER_PASS provider_fd=%d\n", seal.prog_fd);
+    if (read_exact("/opt/m3/provider.descriptor.bin", &seal.descriptor,
+                   sizeof(seal.descriptor)) ||
+        ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &seal)) {
+        perror("M3_NULL_ADMISSION");
+        return -1;
+    }
+    publish.roles[0].admission_fd = seal.admission_fd;
+    if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publish)) {
+        perror("M3_NULL_PUBLISH");
+        return -1;
+    }
+    printf("M3_NULL_PUBLISHED handle=%llu role=%llu\n",
+           (unsigned long long)handle, (unsigned long long)role);
+    return 0;
+}
+#endif
+
+static int dd(const char *source, const char *target)
+{
+    pid_t child = fork();
+    int status;
+
+    if (child == 0) {
+        char in[128], out[128];
+        snprintf(in, sizeof(in), "if=%s", source);
+        snprintf(out, sizeof(out), "of=%s", target);
+        if (!strcmp(target, "/dev/null"))
+            execl("/bin/busybox", "busybox", "dd", in, out, "bs=4096",
+                  "count=256", (char *)0);
+        else
+            execl("/bin/busybox", "busybox", "dd", in, out, "bs=4096",
+                  "count=256", "conv=fsync", (char *)0);
+        _exit(127);
+    }
+    if (child < 0 || waitpid(child, &status, 0) != child ||
+        !WIFEXITED(status) || WEXITSTATUS(status))
+        return -1;
+    return 0;
+}
+
+static int workload(const char *phase)
+{
+    if (dd("/dev/zero", "/dev/nullb0") ||
+        dd("/dev/nullb0", "/dev/null")) {
+        printf("M3_NULL_DD_FAIL phase=%s errno=%d\n", phase, errno);
+        return -1;
+    }
+    printf("M3_NULL_DD_PASS phase=%s bytes=1048576_each_direction\n", phase);
+    return 0;
+}
+
+static int route_call(int route, unsigned long command,
+                      struct ebpfos_mqops_route_request *request)
+{
+    if (ioctl(route, command, request)) {
+        printf("M3_MQ_ROUTE_FAIL command=%lu errno=%d\n", command, errno);
+        return -1;
+    }
+    return 0;
+}
+
+static int switch_route(int route, struct ebpfos_mqops_route_request *request,
+                        uint32_t flags)
+{
+    if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_QUIESCE, request))
+        return -1;
+    request->flags = flags;
+    if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_SWITCH, request))
+        return -1;
+    return route_call(route, EBPFOS_MQOPS_ROUTE_IOC_RESUME, request);
+}
+
+int main(void)
+{
+    struct ebpfos_mqops_route_request request = {
+        .handle = UINT64_C(0xe4000201), .role = UINT64_C(0xe4000202),
+    };
+    int fd = open("/dev/nullb0", O_RDWR | O_CLOEXEC);
+    int route = open("/dev/ebpfos-mq-route", O_RDWR | O_CLOEXEC);
+    uint64_t native_before;
+#ifdef M3_SOURCE_PROVIDER
+    int control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+#endif
+
+    if (fd < 0 || route < 0) {
+        perror("M3_NULL_OPEN");
+        return 1;
+    }
+    request.fd = fd;
+    if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_ATTACH, &request) ||
+        workload("native") ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
+        !request.linux_entries)
+        return 1;
+    printf("M3_MQ_NATIVE_ROUTE linux_entries=%llu\n",
+           (unsigned long long)request.linux_entries);
+    native_before = request.linux_entries;
+    if (switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
+        workload("fault_fallback") ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
+        !request.faults || request.linux_entries <= native_before ||
+        request.component_entries)
+        return 1;
+    printf("M3_MQ_FAULT_FALLBACK_PASS faults=%llu linux_entries=%llu\n",
+           (unsigned long long)request.faults,
+           (unsigned long long)request.linux_entries);
+#ifdef M3_SOURCE_PROVIDER
+    native_before = request.linux_entries;
+    if (control < 0 || load_and_publish(control, request.handle,
+                                        request.role) ||
+        switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
+        workload("source_component") ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
+        !request.component_entries || request.linux_entries != native_before)
+        return 1;
+    printf("M3_NULL_SOURCE_TAKEOVER_PASS component_entries=%llu linux_entries=%llu\n",
+           (unsigned long long)request.component_entries,
+           (unsigned long long)request.linux_entries);
+#endif
+    if (switch_route(route, &request, 0) || workload("return_native") ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_DETACH, &request) ||
+        workload("detached"))
+        return 1;
+    close(route);
+    close(fd);
+#ifdef M3_SOURCE_PROVIDER
+    close(control);
+#endif
+    puts("M3_NULL_ROUTE_NATIVE_PASS");
+    return 0;
+}
