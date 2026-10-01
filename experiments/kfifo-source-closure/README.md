@@ -81,6 +81,17 @@ two-case cross-target check of one source method. The x86 copy ran in guest
 **user space**, not as a live Linux kernel method, and the test does not
 establish full stateful-object takeover.
 
+`differential_probe.bpf.c` and `differential_runner.c` extend this check to
+512 deterministic valid FIFO states. The guest runner calls the x86 method
+and the loaded BPF component method for each state, then compares the count
+and tail. FIFO sizes range from 2 to 1024; the cases include empty and full
+states, variable read limits, and explicit unsigned counter wraparound.
+`results/kfifo-source-differential-20261001/console.log` records
+`KFIFO_DIFF_PASS cases=512 seed=0x6b666966` from a four-vCPU KVM run. Both
+copies still come from the same source closure, so agreement checks this
+compiler path across two targets; it does not independently prove the Linux
+method correct or solve pointer-bearing methods.
+
 ## Pointer-bearing source method
 
 `run-pointer-kvm.sh` uses the unchanged `__kfifo_skip_r` method, whose source
