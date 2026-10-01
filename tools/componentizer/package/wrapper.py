@@ -142,10 +142,10 @@ def file_wrapper(plans, handle_base):
         if name.endswith("_iter"):
             body = f'''if (frame->input_size != 8) return 22;
         unsigned char iocb_storage[64] = {{}};
-        struct iter_state iter = {{.steps = {4 if name == "read_iter" else 1}}};
+        struct iter_state iter = {{.steps = {16 if name == "read_iter" else 1}}};
         u32 flags = frame->flags ? 8 : 0;
         __builtin_memcpy(&iter.remaining, frame->input, 8);
-        if (iter.remaining > 16384) iter.remaining = 16384;
+        if (iter.remaining > 65536) iter.remaining = 65536;
         __builtin_memcpy(iocb_storage + 32, &flags, 4);
         s64 result;
         {dispatch}
@@ -159,7 +159,7 @@ def file_wrapper(plans, handle_base):
         __builtin_memcpy(&count, frame->input, 8);
         __builtin_memcpy(&address, frame->input + 8, 8);
         __builtin_memcpy(&position, frame->input + 16, 8);
-        if (count > 16384) count = 16384;
+        if (count > 65536) count = 65536;
         s64 result;
         {dispatch}
         if (result < 0) {{ frame->status = (s32)result; frame->output_size = 0; }}

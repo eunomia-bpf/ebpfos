@@ -32,6 +32,17 @@ One divergence found (readv total > 16384 B on `/dev/full` returned only
 read budget was `steps = 4` pages with a 16384-byte clamp. Raised to 16 pages
 / 65536 B; `mem.c` fills whole requests, so it now matches.
 
+Generated-package differential (lane M3, same driver): the char package
+emitted by `tools/componentizer/package/build.py` from `drivers/char/mem.c`
+(`null_fops+zero_fops+full_fops`, mask `0xce`) reproduces the same defect —
+its `wrapper.py` still carried the pre-fix `steps = 4` / 16384-byte clamp, so
+seed 7/300 ops diverged at `V 24576` (component returned 16384). Raising the
+generated wrapper to 16 pages / 65536 B (`tools/componentizer/package/
+wrapper.py`) and rescaling gives 0 divergences at seed 7/300 and seed 99/500
+(`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`):
+`results/omp-char-generated-20261001T192509Z/{run2,run3}/difftest/console.log`.
+Run 1 (pre-fix, divergence) is kept as raw evidence at `.../difftest/`.
+
 Raw evidence (untracked, `results/`): `d-difftest-20261001/` (host-check,
 kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
