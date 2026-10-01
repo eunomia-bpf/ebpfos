@@ -236,6 +236,7 @@ def main():
     parser.add_argument("--bound-pairs", type=Path, required=True)
     parser.add_argument("--p-table", type=Path, default=ROOT /
                         "experiments/p-planner/x86-asm-table-round7.tsv")
+    parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
                         help="zero means all remaining functions")
@@ -249,8 +250,9 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "objects").mkdir(exist_ok=True)
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
-                                       text=True).strip()
+    revision = subprocess.check_output(
+        ["git", "rev-parse", args.pass_revision or "HEAD"], cwd=ROOT,
+        text=True).strip()
     (out / "inputs.json").write_text(json.dumps({
         "revision": revision, "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,

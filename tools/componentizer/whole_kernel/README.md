@@ -10,12 +10,21 @@ image. Keep the build outside the shared checkout when other lanes are active.
 ```sh
 python3 tools/componentizer/whole_kernel/prepare.py \
   --out /tmp/ebpfos-m2-lto --config .build/kernel-x86_64/.config
+python3 tools/componentizer/whole_kernel/modules.py \
+  --build /tmp/ebpfos-m2-lto/build --out /tmp/ebpfos-m2-lto/modules
 python3 tools/componentizer/whole_kernel/run.py \
   --ir /tmp/ebpfos-m2-lto/build/vmlinux.o.0.4.opt.bc \
   --image /tmp/ebpfos-m2-lto/build/arch/x86/boot/bzImage \
   --bound-pairs results/u-imports-final-20261001/pairs.tsv \
   --link-unit vmlinux --out results/<run>/vmlinux
 ```
+
+`modules.py` reads every entry in the configured build's `modules.order`.
+For modules whose Kbuild link has already replaced source bitcode with native
+ELF, it replays the saved Clang command with `-emit-llvm` and the same config,
+then runs the module's LLD optimization with `--save-temps`. Its manifest
+names each separate module link unit. Pass the same `--pass-revision` to every
+`run.py` invocation so the aggregate uses one committed F/P/U pass set.
 
 `split.cpp` inventories every defined function and emits a separate LLVM
 bitcode unit for each direct-call closure. A direct callee defined in the
