@@ -39,7 +39,7 @@ int char_source_provider(struct frame *frame)
         u32 iocb_flags = frame->flags ? 8 : 0; /* IOCB_NOWAIT */
         __builtin_memcpy(&iter.remaining, frame->input,
                          sizeof(iter.remaining));
-        if (iter.remaining > 4096) iter.remaining = 4096;
+        if (iter.remaining > 16384) iter.remaining = 16384;
         __builtin_memcpy(iocb_storage + 32, &iocb_flags, sizeof(iocb_flags));
         result = frame->object_id == 0xe4000001ULL ?
             read_iter_null((void *)0, (void *)0) :
@@ -97,7 +97,7 @@ int char_source_provider(struct frame *frame)
         frame->object_id != 0xe4000003ULL) {
         u64 position, address;
         __builtin_memcpy(&count, frame->input, sizeof(count));
-        if (count > 4096) count = 4096;
+        if (count > 16384) count = 16384;
         __builtin_memcpy(&address, frame->input + sizeof(count),
                          sizeof(address));
         __builtin_memcpy(&position, frame->input + 2 * sizeof(count),

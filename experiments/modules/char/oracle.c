@@ -166,6 +166,20 @@ static int vectored_exercise(const char *name, int fd)
             if (first[i] || second[i]) return -1;
     return 0;
 }
+
+static int large_zero_exercise(int fd)
+{
+    static unsigned char bytes[16384];
+    ssize_t received;
+
+    memset(bytes, 0x5a, sizeof(bytes));
+    received = read(fd, bytes, sizeof(bytes));
+    printf("M3_LARGE_ZERO_READ count=%zd\n", received);
+    if (received != sizeof(bytes)) return -1;
+    for (size_t i = 0; i < sizeof(bytes); i++)
+        if (bytes[i]) return -1;
+    return 0;
+}
 #endif
 
 int main(void)
@@ -235,7 +249,8 @@ int main(void)
                     return 1;
                 }
                 if (exercise(names[i], fd) ||
-                    (i != 2 && vectored_exercise(names[i], fd))) return 1;
+                    (i != 2 && vectored_exercise(names[i], fd)) ||
+                    (i == 1 && large_zero_exercise(fd))) return 1;
                 if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
                                &request) ||
                     request.linux_entries != native_before)

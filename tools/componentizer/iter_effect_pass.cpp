@@ -78,12 +78,13 @@ public:
           if (!budget) {
             IRBuilder<> entry(&*function->getEntryBlock().getFirstInsertionPt());
             budget = entry.CreateAlloca(i64, nullptr, "user.clear.budget");
-            entry.CreateStore(ConstantInt::get(i64, 1), budget);
+            entry.CreateStore(ConstantInt::get(i64, 4), budget);
             clearBudgets[function] = budget;
           }
           Value *left = builder.CreateLoad(i64, budget);
           Value *active = builder.CreateICmpNE(left, ConstantInt::get(i64, 0));
-          builder.CreateStore(ConstantInt::get(i64, 0), budget);
+          builder.CreateStore(builder.CreateSelect(active,
+              builder.CreateSub(left, ConstantInt::get(i64, 1)), left), budget);
           Value *requested = call->getArgOperand(1);
           Value *length = builder.CreateSelect(active, requested,
                                                 ConstantInt::get(i64, 0));
