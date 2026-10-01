@@ -21,6 +21,9 @@ saved Kbuild command (`kbuild-ir-command.txt`, `pipe.ll`). Direct BPF target
 compilation with x86 Kbuild flags fails on `-mcmodel=kernel`, fentry and stack
 protector options (`kbuild-bpf.log`). Removing those options reaches x86
 headers and fails their word-size assertion (`kbuild-bpf-filtered.log`). A
+diagnostic compile that forces the x86 word-size macro passes that assertion
+but fails on x86 inline-assembly constraints such as `=@ccz` and `+a`
+(`kbuild-bpf-x86defs.log`). A
 plain `llc -march=bpf` on the x86 IR crashes in the BPF assembly printer at
 `pipe_lock` (`llc.log`); the IR also contains x86 module and inline assembly.
 This route therefore needs a semantic, architecture-independent lowering for
