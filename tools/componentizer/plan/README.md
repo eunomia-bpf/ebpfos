@@ -188,3 +188,16 @@ KVM attempted all 37: 33 miss external BTF, two have native extern sections,
 one lacks program type, and one has no program. Verifier and takeover remain
 zero. The effect needs a typed U binding and a checked user-pointer/fault
 contract before it can run.
+
+Round 8 trial mapped generic per-CPU increment/decrement imports and atomic
+add/sub flag forms. It stayed at 37/139 codegen; KVM tried all 37 and reached
+zero verifier/takeover entries. Those mappings are archived in
+`x86-asm-table-round8-trial.tsv` and are absent from the active table under
+the design's coverage-improvement rule. A separate private-function ABI
+packing trial changed some 6+ argument definitions and reduced the call-ABI
+first-stop cluster from 30 to 27, but also left codegen at 37/139, so that
+pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping
+finds 13 indirect foreign-ops calls, nine locally defined functions with
+more than five arguments, and eight variadic native imports. The indirect
+and variadic calls need typed boundary/import contracts; register packing
+alone cannot make them callable or verifier-safe.

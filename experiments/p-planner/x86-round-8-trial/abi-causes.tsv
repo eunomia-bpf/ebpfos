@@ -1,0 +1,4 @@
+diagnostic_class	components
+indirect_call_through_foreign_ops	13
+locally_defined_function_over_five_args	9
+variadic_native_import	8
