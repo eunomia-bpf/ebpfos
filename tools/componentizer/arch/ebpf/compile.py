@@ -3,15 +3,47 @@
 import argparse
 import os
 import pathlib
+import re
 import shlex
 import subprocess
+
+
+def generate_headers(source, out, base_command):
+    generated = out / "overlay/generated"
+    timeconst = subprocess.run(["bc", "-q", str(source / "kernel/time/timeconst.bc")],
+        input="250\n", capture_output=True, text=True, check=True)
+    (generated / "timeconst.h").write_text(timeconst.stdout)
+    for name, relative, guard, required in (
+        ("bounds", "kernel/bounds.c", "__LINUX_BOUNDS_H__",
+         {"NR_PAGEFLAGS", "MAX_NR_ZONES", "NR_CPUS_BITS", "SPINLOCK_SIZE"}),
+        ("rq-offsets", "kernel/sched/rq-offsets.c", "__RQ_OFFSETS_H__",
+         {"RQ_nr_pinned"}),
+    ):
+        assembly = out / (name + ".s")
+        command = base_command + ["-MD", "-MF", str(out / (name + ".d")),
+                                  "-S", str(source / relative), "-o", str(assembly)]
+        (out / (name + "-command.txt")).write_text(shlex.join(command) + "\n")
+        result = subprocess.run(command, capture_output=True, text=True)
+        (out / (name + ".log")).write_text(result.stdout + result.stderr)
+        result.check_returncode()
+        definitions = re.findall(r'\.ascii\s+"->([A-Za-z_0-9]+) ([0-9]+) ',
+                                 assembly.read_text())
+        if not required <= {key for key, _ in definitions}:
+            raise RuntimeError(f"BPF {name} assembly is missing required definitions")
+        (generated / (name + ".h")).write_text(
+            f"#ifndef {guard}\n#define {guard}\n"
+            f"/* Generated from BPF-target {relative}. */\n" +
+            "".join(f"#define {key} {value}\n" for key, value in definitions) +
+            "#endif\n"
+        )
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=pathlib.Path, required=True)
     parser.add_argument("--unit", choices=("eventfd", "pipe"), default="eventfd")
-    parser.add_argument("--generated", type=pathlib.Path, required=True)
+    parser.add_argument("--generated", type=pathlib.Path,
+                        help="optional Kbuild tree for generated UAPI headers")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--plugin", type=pathlib.Path)
     parser.add_argument("--object", action="store_true", help="diagnostic backend attempt")
@@ -22,7 +54,7 @@ def main():
         parser.error("--package requires --plugin")
     root = pathlib.Path(__file__).resolve().parents[4]
     source = args.source.resolve()
-    generated = args.generated.resolve()
+    generated = args.generated.resolve() if args.generated else None
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "clang-version.txt").write_text(
@@ -51,13 +83,16 @@ def main():
         "-nostdinc", "-D__KERNEL__",
         "-std=gnu11", "-fms-extensions", "-fno-strict-aliasing",
         "-I", str(root / "tools/componentizer/arch/ebpf/include"),
-        "-I", str(overlay), "-I", str(generated / "include"),
+        "-I", str(overlay),
         "-I", str(source / "include"), "-I", str(source / "include/uapi"),
-        "-I", str(generated / "include/generated/uapi"),
         "-include", str(source / "include/linux/compiler-version.h"),
         "-include", str(source / "include/linux/kconfig.h"),
-        "-MD", "-MF", str(out / (args.unit + ".d")),
     ]
+    if generated:
+        command[command.index("-include"):command.index("-include")] = [
+            "-I", str(generated / "include/generated/uapi")]
+    generate_headers(source, out, command)
+    command += ["-MD", "-MF", str(out / (args.unit + ".d"))]
     if args.plugin:
         command.append("-fpass-plugin=" + str(args.plugin.resolve()))
     command += ["-c" if args.object else "-S"]
@@ -76,8 +111,12 @@ def main():
     (out / ("object.log" if args.object else "ir.log")).write_text(
         result.stdout + result.stderr
     )
-    if (out / (args.unit + ".d")).exists():
-        dependencies = (out / (args.unit + ".d")).read_text().replace("\\\n", " ").split()
+    dependencies = []
+    for name in (args.unit, "bounds", "rq-offsets"):
+        dependency_file = out / (name + ".d")
+        if dependency_file.exists():
+            dependencies += dependency_file.read_text().replace("\\\n", " ").split()
+    if dependencies:
         provided = []
         for path in dependencies:
             if path.startswith(str(root / "tools/componentizer/arch/ebpf/include/asm")):
