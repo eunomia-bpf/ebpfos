@@ -1,0 +1,63 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef EBPFOS_RUNTIME_H
+#define EBPFOS_RUNTIME_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+/* Stable application object identity; a package may contain 1..N programs. */
+struct ebpfos_runtime;
+struct ebpfos_package {
+	const char *name;
+	const int *program_fds;
+	size_t program_count;
+	void *context;
+};
+
+/* Export owns data until release_state; import must copy any data it keeps. */
+struct ebpfos_state_chunk {
+	void *data;
+	size_t size;
+	uint8_t schema_hash[32];
+};
+
+struct ebpfos_contract_ops {
+	/* Check all members, contract, delegated authority and schema as a unit. */
+	int (*admit)(const struct ebpfos_package *package, void *context);
+	int (*export_state)(const struct ebpfos_package *old_package,
+			    struct ebpfos_state_chunk *chunk, void *context);
+	int (*import_state)(const struct ebpfos_package *new_package,
+			    const struct ebpfos_state_chunk *chunk, void *context);
+	void (*release_state)(struct ebpfos_state_chunk *chunk, void *context);
+	/* Invoke the kernel's compare-and-publish for the complete package. */
+	int (*publish)(uint64_t handle, uint64_t expected_epoch,
+		       uint64_t next_epoch, const struct ebpfos_package *package,
+		       void *context);
+	/* One call must execute wholly in the selected package and epoch. */
+	int (*call)(const struct ebpfos_package *package, uint64_t epoch,
+		    uint64_t method, const void *input, size_t input_size,
+		    void *output, size_t *output_size, void *context);
+	void *context;
+};
+
+struct ebpfos_handle_info {
+	uint64_t handle;
+	uint64_t contract_id;
+	uint64_t epoch;
+	const struct ebpfos_package *package;
+};
+
+struct ebpfos_runtime *ebpfos_runtime_create(void);
+void ebpfos_runtime_destroy(struct ebpfos_runtime *runtime);
+int ebpfos_runtime_register(struct ebpfos_runtime *runtime, uint64_t handle,
+	uint64_t contract_id, const uint8_t schema_hash[32],
+	const struct ebpfos_contract_ops *ops);
+int ebpfos_runtime_lookup(struct ebpfos_runtime *runtime, uint64_t handle,
+	struct ebpfos_handle_info *info);
+int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
+	uint64_t expected_epoch, const struct ebpfos_package *package);
+int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
+	uint64_t method, const void *input, size_t input_size,
+	void *output, size_t *output_size);
+
+#endif
