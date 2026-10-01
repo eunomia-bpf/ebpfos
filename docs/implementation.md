@@ -24,7 +24,7 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 | F | assistant | Per-function vs closure compilation experiment | Pass rates and ranked rejection reasons for eventfd, pipe, brd |
 | E1 | assistant | L1 effect services; state lease replacing measurement | Persistent-arena provider loads; difftest against Linux in KVM |
 | R | assistant | L1 runtime; removal of self-added restrictions (`runtime/RESTRICTIONS.md`) | `make kvm-test` passes with only the kept rules |
-| D | contributor | `tools/difftest` for eventfd and brd | Linux vs compiled component, zero divergences |
+| D | contributor | `tools/difftest` for eventfd, brd and char (`mem.c`) | Linux vs compiled component, zero divergences |
 | H | assistant | Phase-by-phase record of the June–September history (`docs/history/`) | Every phase with goal, real evidence, reason it ended |
 | M3 | assistant | Char devices complete; ramfs page-cache boundary blocked; `null_blk` no-storage completion complete | Live fd and request queue cutovers, fault fallback and return to native in KVM |
 
@@ -40,10 +40,17 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 - E2: 12 object classes, 571 crossings → 36 transaction families; only 15.6% have a static lock/RCU scope; measured crossings per 4 KiB syscall: pipe 2/1, tmpfs 11/6.
 - First source-derived component takeover (M2, `e75d6a7`, `e10ac9f`): a component compiled from the unmodified `dummy_xmit` source passed the stock verifier and took over a live device's transmit path in KVM, with fault fallback and return to native.
 - G (`e3a8a97`): BTF-generated state migration round-trips a live eventfd and pipe in KVM.
-- D (`86a05f5`): `tools/difftest` now replays seeded `pipe`, `eventfd` and
-  block (`/dev/ram0`) traces through two adapters and diffs the full emitted
-  byte stream. Host `check.sh` passes all kinds with the buggy adapter
-  caught; real 4-vCPU KVM runs of all three kinds show 0 divergences.
+- D (`86a05f5`, char kind uncommitted): `tools/difftest` replays seeded
+  `pipe`, `eventfd`, block (`/dev/ram0`) and char (`/dev/{null,zero,full}`)
+  traces through two adapters and diffs the full emitted byte stream. Host
+  `check.sh` passes all kinds with the buggy adapter caught; real 4-vCPU KVM
+  runs of every kind show 0 divergences. The char kind drives lane M3's
+  source-derived `mem.c` provider through the live-fd route in KVM
+  (`experiments/modules/char/run-difftest-kvm.sh`): seeds 7/300 and 99/500
+  match native `mem.c` exactly. It found one real divergence — a readv whose
+  total exceeded 16384 B returned only the first 16384 B because the
+  provider's read budget was `steps = 4` pages with a 16384-byte clamp
+  (raised to 16 pages / 65536 B; `results/m3-char-difftest-{fix2,seed99}/`).
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
