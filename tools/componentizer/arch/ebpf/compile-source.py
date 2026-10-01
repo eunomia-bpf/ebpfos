@@ -15,6 +15,7 @@ def main():
                         help="additional CONFIG_* name, without CONFIG_ prefix")
     parser.add_argument("--object", action="store_true")
     parser.add_argument("--opt", choices=("0", "1", "2"), default="2")
+    parser.add_argument("--module-name", help="Kbuild module name for a modular translation unit")
     parser.add_argument("--plugin", type=pathlib.Path, action="append", default=[])
     parser.add_argument("--arena-abi", type=pathlib.Path,
                         help="generic arena ABI pass shared with module lanes")
@@ -39,6 +40,11 @@ def main():
             file.write(f"#define CONFIG_{name} 1\n")
     command = shlex.split((out / "arch/ir-command.txt").read_text())
     command[command.index("-O2")] = "-O" + args.opt
+    if args.module_name:
+        if not args.module_name.isidentifier():
+            parser.error("--module-name must be a C identifier")
+        command[command.index("-MD"):command.index("-MD")] = [
+            "-DMODULE", f'-DKBUILD_MODNAME="{args.module_name}"']
     for plugin in args.plugin:
         command.insert(command.index("-MD"), "-fpass-plugin=" +
                        str(plugin.resolve()))
