@@ -9,6 +9,9 @@
 #include <sys/ioctl.h>
 #include <sys/uio.h>
 #include <unistd.h>
+#ifdef EBPFOS_STRUCTOPS_BENCH
+#include "bench.h"
+#endif
 #ifdef M3_SOURCE_PROVIDER
 #include "ebpfos-elf.h"
 #include <linux/bpf.h>
@@ -191,6 +194,10 @@ int main(void)
         int fd;
         snprintf(path, sizeof(path), "/dev/%s", names[i]);
         fd = open(path, O_RDWR | O_CLOEXEC);
+#ifdef EBPFOS_STRUCTOPS_BENCH
+        if (i == 0 && (fd < 0 || bench_null_write(fd, "direct-native")))
+            return 1;
+#endif
         request.handle = UINT64_C(0xe4000001) + i;
         request.role = UINT64_C(0xe4000101) + i;
         if (fd < 0 || route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_ATTACH,
@@ -205,6 +212,9 @@ int main(void)
             return 1;
         printf("M3_NATIVE_ROUTE name=%s linux_entries=%llu\n", names[i],
                (unsigned long long)request.linux_entries);
+#ifdef EBPFOS_STRUCTOPS_BENCH
+        if (i == 0 && bench_null_write(fd, "l1-native")) return 1;
+#endif
 #ifdef M3_SOURCE_PROVIDER
         {
             uint64_t native_before = request.linux_entries;
@@ -238,6 +248,9 @@ int main(void)
                 if (exercise(names[i], fd) ||
                     (i != 2 && vectored_exercise(names[i], fd)) ||
                     (i == 1 && large_zero_exercise(fd))) return 1;
+#ifdef EBPFOS_STRUCTOPS_BENCH
+                if (i == 0 && bench_null_write(fd, "l1-component")) return 1;
+#endif
                 if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
                                &request) ||
                     request.linux_entries != native_before)

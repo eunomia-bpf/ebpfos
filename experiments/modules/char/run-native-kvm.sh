@@ -12,6 +12,9 @@ nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
     INSTALL_HDR_PATH="$RUN/headers" > "$RUN/headers.log" 2>&1
 SOURCE_FLAGS=
 SOURCE_LINK=
+if [ "${M3_STRUCTOPS_BENCH:-0}" = 1 ]; then
+    SOURCE_FLAGS="-DEBPFOS_STRUCTOPS_BENCH -I$ROOT/runtime/structops-eval"
+fi
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     mkdir -p "$RUN/objects" "$RUN/records"
     if [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
@@ -19,7 +22,7 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
             "$RUN/objects/char-provider.bpf.o"
         cp "$M3_GENERATED_PACKAGE_DIR/effect-ids.bin" \
             "$M3_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
-        SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -DM3_GENERATED_PACKAGE -I$M3_GENERATED_PACKAGE_DIR"
+        SOURCE_FLAGS="$SOURCE_FLAGS -DM3_SOURCE_PROVIDER -DM3_GENERATED_PACKAGE -I$M3_GENERATED_PACKAGE_DIR"
     else
         sh "$ROOT/experiments/modules/char/build-source-provider.sh" \
             "$RUN/source-provider" > "$RUN/source-provider.log"
@@ -29,7 +32,7 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
         python3 "$ROOT/experiments/modules/char/package.py" \
             --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
             > "$RUN/package.log"
-        SOURCE_FLAGS=-DM3_SOURCE_PROVIDER
+        SOURCE_FLAGS="$SOURCE_FLAGS -DM3_SOURCE_PROVIDER"
     fi
     cp "$RUN/objects/char-provider.bpf.o" "$RUN/records/"* \
         "$RUN/rootfs/opt/m3/"

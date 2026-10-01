@@ -42,6 +42,9 @@ if [ -z "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
         --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
         $SOURCE_FLAG > "$RUN/package.log"
 fi
+if [ "${M2_STRUCTOPS_BENCH:-0}" = 1 ]; then
+    SOURCE_DEFINE="$SOURCE_DEFINE -DEBPFOS_STRUCTOPS_BENCH -I$ROOT/runtime/structops-eval"
+fi
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
     $SOURCE_DEFINE \
     -I"$ROOT/cmd" -I"$RUN/headers/include" \

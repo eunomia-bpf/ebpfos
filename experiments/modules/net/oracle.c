@@ -15,6 +15,9 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
+#ifdef EBPFOS_STRUCTOPS_BENCH
+#include "net-bench.h"
+#endif
 
 #define ROOT "/opt/m2"
 #define HANDLE UINT64_C(0xe3000001)
@@ -207,8 +210,18 @@ int main(void)
 		"dummy0"
 #endif
 	);
-	if (!net.ifindex || route_op(route, EBPFOS_NETDEV_ROUTE_IOC_ATTACH, &net))
+	if (!net.ifindex)
+		return fail("ifindex");
+#ifdef EBPFOS_STRUCTOPS_BENCH
+	if (bench_dummy_xmit(net.ifindex, "direct-native"))
+		return fail("direct native benchmark");
+#endif
+	if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_ATTACH, &net))
 		return fail("attach");
+#ifdef EBPFOS_STRUCTOPS_BENCH
+	if (bench_dummy_xmit(net.ifindex, "l1-native"))
+		return fail("routed native benchmark");
+#endif
 	if (send_five("native")) return fail("native traffic");
 	baseline = packets();
 	if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_QUIESCE, &net))
@@ -333,6 +346,24 @@ int main(void)
 			return fail("component method coverage");
 #endif
 	net.flags = 0;
+#ifdef EBPFOS_STRUCTOPS_BENCH
+	if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_STATS, &net))
+		return fail("benchmark starting stats");
+	{
+		uint64_t before_component = net.component_entries;
+		uint64_t before_linux = net.linux_entries;
+		if (bench_dummy_xmit(net.ifindex, "l1-component"))
+			return fail("component benchmark");
+		if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_STATS, &net) ||
+		    net.component_entries < before_component + 15000 ||
+		    net.linux_entries != before_linux)
+			return fail("component benchmark route counters");
+		printf("L1_BENCH_ROUTE component_delta=%llu linux_delta=%llu\n",
+		       (unsigned long long)(net.component_entries - before_component),
+		       (unsigned long long)(net.linux_entries - before_linux));
+	}
+	after_component = packets();
+#endif
 	if (route_op(route, EBPFOS_NETDEV_ROUTE_IOC_QUIESCE, &net) ||
 	    route_op(route, EBPFOS_NETDEV_ROUTE_IOC_SWITCH, &net) ||
 	    route_op(route, EBPFOS_NETDEV_ROUTE_IOC_RESUME, &net) ||
