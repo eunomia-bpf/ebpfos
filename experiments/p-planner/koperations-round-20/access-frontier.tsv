@@ -1,0 +1,15 @@
+source	case	first_bad_address	observed_origin
+round-17 cross-image	choose_mountpoint_rcu	R1 scalar	null synthetic argument
+round-17 cross-image	nfs4_copy_open_stateid	R2 scalar	null synthetic argument
+round-17 cross-image	apic_mem_wait_icr_idle	R1 scalar	absolute machine address
+round-17 cross-image	tasklet_unlock_spin_wait	R1 scalar	null synthetic argument
+round-17 cross-image	ns_tree_lookup_rcu	R0 scalar	pointer loaded from global data map
+round-17 cross-image	mm_get_cid	R3 scalar	null synthetic argument
+round-17 cross-image	hrtimer_active	R1 scalar	null synthetic argument
+round-17 cross-image	ktime_get_coarse_real_ts64	R1 scalar	null synthetic argument
+round-17 cross-image	ktime_expiry_to_cycles	R1 scalar	null synthetic argument
+round-17 cross-image	timekeeping_valid_for_hres	R1 scalar	pointer loaded from global data map
+round-17 cross-image	timekeeping_max_deferment	R1 scalar	pointer loaded from global data map
+round-17 cross-image	ktime_get_coarse_real_ts64_mg	R1 scalar	null synthetic argument
+round-17 cross-image	posix_get_realtime_coarse	R2 scalar	null synthetic argument
+matching-image	hrtimer_active	R1 mem_or_null	null synthetic argument after arena ABI
