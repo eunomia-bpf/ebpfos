@@ -15,7 +15,14 @@ nice -n 10 make -C "$KERNEL_SOURCE" O="$BUILD" headers_install \
 "$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$VMLINUX" \
     format raw > "$RUN/btf.raw"
 BPF_INCLUDE="-I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
-if [ "${M2_SOURCE_PROVIDER:-0}" = 1 ]; then
+if [ -n "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
+    cp "$M2_GENERATED_PACKAGE_DIR/provider.bpf.o" \
+        "$RUN/objects/dummy-provider.bpf.o"
+    cp "$M2_GENERATED_PACKAGE_DIR/policy.bin" \
+        "$M2_GENERATED_PACKAGE_DIR/effect-ids.bin" \
+        "$M2_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
+    SOURCE_DEFINE="-DM2_SOURCE_PROVIDER -DM2_GENERATED_PACKAGE -I$M2_GENERATED_PACKAGE_DIR"
+elif [ "${M2_SOURCE_PROVIDER:-0}" = 1 ]; then
     sh "$ROOT/experiments/modules/net/build-source-provider.sh" \
         "$RUN/source-provider" > "$RUN/source-provider.log"
     cp "$RUN/source-provider/dummy-provider.bpf.o" \
@@ -31,10 +38,11 @@ else
     SOURCE_FLAG=
     SOURCE_DEFINE=
 fi
-python3 "$ROOT/experiments/modules/net/package.py" \
-    --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
-    $SOURCE_FLAG \
-    > "$RUN/package.log"
+if [ -z "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
+    python3 "$ROOT/experiments/modules/net/package.py" \
+        --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
+        $SOURCE_FLAG > "$RUN/package.log"
+fi
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
     $SOURCE_DEFINE \
     -I"$ROOT/cmd" -I"$RUN/headers/include" \

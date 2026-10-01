@@ -18,6 +18,9 @@
 
 #ifdef M3_SOURCE_PROVIDER
 static char verifier_log[256 * 1024];
+#ifdef M3_GENERATED_PACKAGE
+#include "effect-names.h"
+#else
 static const char *const effect_names[] = {
     "bpf_ebpfos_effect_current_handle",
     "bpf_ebpfos_effect_iter_advance",
@@ -27,6 +30,7 @@ static const char *const effect_names[] = {
     "bpf_ebpfos_effect_task_flags",
     "bpf_ebpfos_effect_cond_resched",
 };
+#endif
 #define EFFECT_COUNT (sizeof(effect_names) / sizeof(effect_names[0]))
 
 static int read_exact(const char *path, void *buffer, size_t size)

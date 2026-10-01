@@ -12,19 +12,29 @@ nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
     INSTALL_HDR_PATH="$RUN/headers" > "$RUN/headers.log" 2>&1
 SOURCE_FLAGS=
 SOURCE_LINK=
-if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
-    sh "$ROOT/experiments/modules/char/build-source-provider.sh" \
-        "$RUN/source-provider" > "$RUN/source-provider.log"
+if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     mkdir -p "$RUN/objects" "$RUN/records"
-    cp "$RUN/source-provider/char-provider.bpf.o" "$RUN/objects/"
-    "$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$BUILD/vmlinux" \
-        format raw > "$RUN/btf.raw"
-    python3 "$ROOT/experiments/modules/char/package.py" \
-        --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
-        > "$RUN/package.log"
+    if [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
+        cp "$M3_GENERATED_PACKAGE_DIR/provider.bpf.o" \
+            "$RUN/objects/char-provider.bpf.o"
+        cp "$M3_GENERATED_PACKAGE_DIR/policy.bin" \
+            "$M3_GENERATED_PACKAGE_DIR/effect-ids.bin" \
+            "$M3_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
+        SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -DM3_GENERATED_PACKAGE -I$M3_GENERATED_PACKAGE_DIR"
+    else
+        sh "$ROOT/experiments/modules/char/build-source-provider.sh" \
+            "$RUN/source-provider" > "$RUN/source-provider.log"
+        cp "$RUN/source-provider/char-provider.bpf.o" "$RUN/objects/"
+        "$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$BUILD/vmlinux" \
+            format raw > "$RUN/btf.raw"
+        python3 "$ROOT/experiments/modules/char/package.py" \
+            --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
+            > "$RUN/package.log"
+        SOURCE_FLAGS=-DM3_SOURCE_PROVIDER
+    fi
     cp "$RUN/objects/char-provider.bpf.o" "$RUN/records/"* \
         "$RUN/rootfs/opt/m3/"
-    SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
+    SOURCE_FLAGS="$SOURCE_FLAGS -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
     SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
 fi
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
@@ -73,7 +83,7 @@ printf 'M3_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
 grep -q '^M3_CHAR_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_CHAR_ORACLE_RC=0' "$RUN/guest.log"
-if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
+if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     grep -q '^M3_STOCK_VERIFIER_PASS' "$RUN/guest.log"
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=null' "$RUN/guest.log"
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=zero' "$RUN/guest.log"

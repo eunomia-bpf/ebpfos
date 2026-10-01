@@ -19,12 +19,20 @@
 #define ROOT "/opt/m2"
 #define HANDLE UINT64_C(0xe3000001)
 #define ROLE UINT64_C(0xe3000002)
+#ifdef M2_GENERATED_PACKAGE
+#include "method-mask.h"
+#define VETH_METHOD_MASK EBPFOS_PACKAGE_METHOD_MASK
+#else
 #ifdef M2_VETH_SOURCE
 #define VETH_METHOD_MASK ((1ULL << 1) | (1ULL << 7))
 #else
 #define VETH_METHOD_MASK (1ULL << 1)
 #endif
+#endif
 
+#ifdef M2_GENERATED_PACKAGE
+#include "effect-names.h"
+#else
 #ifdef M2_VETH
 static const char *const effect_names[] = {
 #ifdef M2_VETH_SOURCE
@@ -67,6 +75,7 @@ static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_net_lstats_read",
 	"bpf_ebpfos_effect_net_carrier_set",
 };
+#endif
 #endif
 #define EFFECT_COUNT (sizeof(effect_names) / sizeof(effect_names[0]))
 static char verifier_log[256 * 1024];
@@ -176,7 +185,7 @@ int main(void)
 	struct ebpfos_kfunc_relocation effects[EFFECT_COUNT] = {};
 	struct ebpfos_netdev_route_request net = {
 		.handle = HANDLE, .role = ROLE,
-#ifdef M2_VETH
+#if defined(M2_VETH) || defined(M2_GENERATED_PACKAGE)
 		.method_mask = VETH_METHOD_MASK,
 #endif
 	};

@@ -18,27 +18,56 @@ def planner_table(contract, table):
         raise ValueError("unsupported planner contract version")
     found = [item for item in data["objects"].values() if item.get("table") == table]
     if len(found) != 1:
-        raise ValueError(f"planner contract needs exactly one {table} table")
+        raise LookupError(f"planner contract needs exactly one {table} table")
     return found[0]
 
 
-def resolve(btf, contract, table, route_header):
-    plan = planner_table(contract, table)
-    slots = {int(entry["slot"]): entry for entry in plan["entry_slots"]}
-    struct_names = {entry["type"].removeprefix("struct.") for entry in slots.values()}
-    if len(struct_names) != 1:
-        raise ValueError(f"{table} has mixed ops types: {sorted(struct_names)}")
-    struct_name = struct_names.pop()
+def source_table(source, table):
+    """Discover a table omitted from P's selected four-object cut."""
+    text = Path(source).read_text()
+    match = re.search(r"\bstruct\s+(\w+)\s+" + re.escape(table) +
+                      r"\s*=\s*\{(.*?)\n\};", text, re.S)
+    if not match:
+        raise ValueError(f"cannot find initializer for {table} in {source}")
+    ops_type, initializer = match.groups()
+    aliases = dict(re.findall(r"^#define\s+(\w+)\s+(\w+)\s*$", text, re.M))
+    targets = {}
+    for member, target in re.findall(r"\.([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)", initializer):
+        while target in aliases:
+            target = aliases[target]
+        targets[member] = target
+    return ops_type, targets
+
+
+def resolve(btf, contract, table, route_header, source=None):
+    try:
+        plan = planner_table(contract, table)
+    except LookupError:
+        if source is None:
+            raise
+        struct_name, targets = source_table(source, table)
+        source_name = str(source)
+        origin = "source_initializer"
+        slots = None
+    else:
+        slots = {int(entry["slot"]): entry for entry in plan["entry_slots"]}
+        struct_names = {entry["type"].removeprefix("struct.") for entry in slots.values()}
+        if len(struct_names) != 1:
+            raise ValueError(f"{table} has mixed ops types: {sorted(struct_names)}")
+        struct_name = struct_names.pop()
+        source_name = plan["source"]
+        origin = "planner"
     methods = route_methods(route_header)
     resolved = []
     for member in btf.ops(struct_name):
-        entry = slots.get(member["slot"])
-        if not entry:
+        target = slots.get(member["slot"], {}).get("target") if slots is not None else targets.get(member["name"])
+        if not target:
             continue
         if member["name"] not in methods and member["name"].removeprefix("ndo_") not in methods:
             continue
-        member["target"] = entry["target"]
+        member["target"] = target
         member["method_id"] = methods[member["name"].removeprefix("ndo_")]
         resolved.append(member)
-    return dict(source=plan["source"], table=table, ops_type=struct_name,
+    return dict(source=source_name, table=table, ops_type=struct_name,
+                origin=origin,
                 methods=resolved, method_mask=sum(1 << item["method_id"] for item in resolved))

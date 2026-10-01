@@ -1,5 +1,5 @@
 # Ops-table package generator, 2026-10-01
 
-- BTF/plan stage works: `generate.py` resolves lane P's exact table slots against the pinned kernel's ops-table BTF and published route methods. It writes a JSON package plan and route method mask.
-- Raw evidence: `results/package-generator-20261001/dummy-plan/` and `eventfd-plan/`. Dummy resolves six post-init methods to mask `0x7e`; eventfd resolves five route methods to `0xba`.
-- Next: emit call-frame wrappers and ELF/admission records from this plan, integrate the batch runner, then run all fixtures on KVM. No execution claim yet.
+- `generate.py` resolves planner slots (or source initializers omitted from P's selected cut) against pinned-kernel BTF and route IDs. It emits frame wrappers and method masks; `seal.py` emits the ELF, effect IDs/names, policy and admission record.
+- Real 4-vCPU KVM, stock verifier: `results/package-generator-20261001/{char,dummy}-kvm-fresh/guest.log` and `veth-kvm/guest.log`. Null, zero, full, dummy and veth pass live takeover, fault rollback and native return. Arena compat provides isolation, not verification.
+- These runs still linked method IR emitted by the older source build scripts. Next: make source compilation/lowering/extraction part of the generator, then rerun M3's batch using that path exclusively.
