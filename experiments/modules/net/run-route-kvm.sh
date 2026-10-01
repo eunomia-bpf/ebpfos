@@ -15,6 +15,8 @@ export PATH=/bin:/sbin:/usr/bin:/usr/sbin
 busybox mount -t proc proc /proc
 busybox mount -t sysfs sysfs /sys
 busybox mount -t devtmpfs devtmpfs /dev
+busybox mount -t tmpfs tmpfs /run
+mkdir -p /run/netns
 printf 'M2_ROUTE_BEGIN\n'
 uname -a
 busybox insmod /dummy.ko
@@ -36,6 +38,23 @@ printf 'DUMMY_PING_AFTER_SWITCH_RC=%s\n' "$?"
 /bin/route-control dummy0 detach
 printf 'DETACH_RC=%s\n' "$?"
 printf 'DUMMY_TX_PACKETS=%s\n' "$(cat /sys/class/net/dummy0/statistics/tx_packets)"
+busybox insmod /veth.ko
+/sbin/ip netns add left
+/sbin/ip netns add right
+/sbin/ip link add ve0 type veth peer name ve1
+/sbin/ip link set ve0 netns left
+/sbin/ip link set ve1 netns right
+/sbin/ip -n left addr add 10.18.0.1/24 dev ve0
+/sbin/ip -n right addr add 10.18.0.2/24 dev ve1
+/sbin/ip -n left link set lo up
+/sbin/ip -n right link set lo up
+/sbin/ip -n left link set ve0 up
+/sbin/ip -n right link set ve1 up
+/sbin/ip netns exec left /bin/route-control ve0 attach
+/sbin/ip netns exec left busybox ping -c 10 -W 1 10.18.0.2
+printf 'VETH_ROUTED_PING_RC=%s\n' "$?"
+/sbin/ip netns exec left /bin/route-control ve0 stats
+/sbin/ip netns exec left /bin/route-control ve0 detach
 printf 'M2_ROUTE_END\n'
 /exit
 INIT
@@ -46,3 +65,4 @@ grep -q '^M2_ROUTE_END' "$RUN/guest.log"
 grep -q '^ATTACH_RC=0' "$RUN/guest.log"
 grep -q '^DETACH_RC=0' "$RUN/guest.log"
 grep -q '^DUMMY_TX_PACKETS=10' "$RUN/guest.log"
+grep -q '^VETH_ROUTED_PING_RC=0' "$RUN/guest.log"

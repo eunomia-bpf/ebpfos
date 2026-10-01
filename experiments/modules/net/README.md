@@ -18,19 +18,21 @@ six-argument `alloc_netdev_mqs` import; veth hits that ABI at
 `rtnl_create_link` and the 512-byte BPF stack limit in `veth_newlink`.
 The separate `tools/componentizer/arena_abi_pass.cpp` packs such calls into
 arena argument structs and moves large locals into per-invocation arena
-frames. With that pass, both full-source BPF ELFs emit; a 600-byte fixture
-also passes the LLVM verifier and BPF backend. This is still before a kernel
-verifier load. The objects contain unresolved packed service imports and
-native pointers, with no owned-state migration or typed network L1 effects.
-Arena compat would provide isolation, not verification.
+frames. Allocation failure returns from the affected function. With that
+pass, both full-source BPF ELFs emit; a 600-byte fixture passes the LLVM
+verifier and BPF backend. Those whole-module objects still contain unresolved
+packed imports and native pointers. Arena compat provides isolation, not
+verification.
 
 The module boundary exposes calls, but it does not itself isolate data:
 `veth_priv` sits in `net_device` private storage and holds pointers to peer
 devices, receive queues and XDP programs; those queues contain NAPI, ring
 and page-pool state. Skbs arrive as foreign arguments. Dummy's counters
-also live in core `net_device` state. The current L1 effect kfuncs are
-registered for sleepable `BPF_PROG_TYPE_SYSCALL` programs, while network TX
-and NAPI paths include non-sleepable contexts; they cannot be reused as-is.
+also live in core `net_device` state. Network L1 effects are available to
+sleepable `BPF_PROG_TYPE_SYSCALL` providers. The generated `net_device_ops`
+route defers `ndo_start_xmit` to a worker in component mode and preserves
+native fallback. This route is validated for dummy, not NAPI or hardware
+drivers.
 
 The real four-vCPU KVM native baseline is
 `results/m2-net-20261001/native-btf-stable/guest.log`: unmodified modules
@@ -38,17 +40,36 @@ with BTF loaded, dummy transmitted five packets, and veth passed 10/10 pings
 across namespaces. The first module BTF failure (`native-kvm-2/guest.log`)
 occurred with modules older than the shared `vmlinux`. Rebuilding the image
 and modules together with `CONFIG_LOCALVERSION_AUTO=n` removed both BTF and
-version-magic failures. This is a native workload baseline, not a component
-load or live-replacement result.
+version-magic failures. The generated route's native side passed in
+`results/m2-net-20261001/route-native-veth/guest.log` with 10 Linux entries
+and 10 dummy TX packets. The same native-side route on `ve0` passed 10/10
+namespace pings with 12 Linux entries.
 
-Incremental arch cost: one new `asm/vmalloc.h`, 5 lines/182 bytes, with no
-new L1 service yet. The compilation reused 18 local and 50 generic arch
-headers. Veth's front-end diagnostic uses `PAGE_OFFSET=0` to select the
-existing page-pool fallback for an unknown compile-time kernel base.
+`build-source-provider.sh` compiles unchanged `drivers/net/dummy.c` through
+Z's BPF arch port at O0, extracts `dummy_xmit`, and lowers its `skb->len`,
+`dev_lstats_add`, `skb_tx_timestamp`, and `consume_skb` operations to four
+typed L1 effects. The original method body is inlined into the component
+entry. Dummy's transmit method has no module-private state; the kernel-owned
+netdev counter remains behind a typed effect. Module init and the other ops
+slots remain native. This is method-level takeover, not complete module
+isolation.
 
-The current BPF objects are diagnostic: the pass-generated packed imports
-have no implementations, and frame allocation failure and network-context
-admission still need contract-specific handling. Next: Z's ownership-to-arena
-and handle lowering must reach network object fields; typed skb/netdev/NAPI
-effects and a generic `net_device_ops` route must exist before a
-stock-verifier load and cutover can be tested.
+The real four-vCPU KVM source-component oracle is
+`results/m2-net-20261001/takeover-source-busy/guest.log`: the stock verifier
+accepted the 22-instruction provider; dummy TX went 0→5 native, 5→10 after
+an absent-provider fault and automatic fallback, 10→15 with five component
+entries, and 15→20 after native rollback. A clean L3 control provider passed
+separately in `takeover-clean/guest.log`. Ping reports loss because dummy
+discards packets; the oracle uses exact TX packet counts.
+
+Incremental network cost: one arch `asm/vmalloc.h`, 5 lines/182 bytes;
+network effect service extension, 45 added/3 removed lines; BTF-generated
+ops list, 7 lines/261 bytes; generic route, 352 lines/9,500 bytes;
+network effect lowering pass, 103 lines/4,473 bytes. The compilation reused
+18 local and 50 generic arch headers. Veth's front-end diagnostic uses
+`PAGE_OFFSET=0` to select the existing page-pool fallback for an unknown
+compile-time kernel base.
+
+Veth's whole-source BPF object remains diagnostic: packed imports and foreign
+skb/netdev, NAPI, XDP, page-pool, and peer state need typed effects and
+ownership lowering. No veth component was loaded or switched in KVM.
