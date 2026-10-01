@@ -31,47 +31,11 @@ cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
 	"$root/cmd/ebpfos-sha256.c" -o "$tmp/test-closure"
 "$tmp/test-closure" "$out/clokvm.bpf.o"
 
-cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
-	"$root/tests/component-closure-entrypoints/test-package.c" \
-	"$root/cmd/ebpfos-package.c" "$root/cmd/ebpfos-json.c" \
-	-o "$tmp/test-package"
-"$tmp/test-package"
-
+# The direct two-role guest runner must still link against the current UAPI.
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-I"$root/cmd" -I"$root/kernel/include/uapi" \
-	"$root/tests/component-closure-entrypoints/runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
-	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" -o "$tmp/runner"
-
-printf '%s\n' 'COMPONENT_CLOSURE_ENTRYPOINTS_CHECK_PASS entries=2 helpers=2 object=ONE'
-
-# The package transaction runner is built here too, so a link or prototype
-# break in the manifest API fails without needing a kernel.
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-I"$root/cmd" -I"$root/kernel/include/uapi" \
-	"$root/tests/component-closure-entrypoints/runner-package.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
-	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" \
-	-o "$tmp/runner-package"
-
-# The package-to-dispatcher ABI bridge is host-checkable: the serializers must
-# satisfy every condition the kernel's validators enforce, byte for byte.
-cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
-	"$root/tests/component-closure-entrypoints/test-dispatch-abi.c" \
-	"$root/cmd/ebpfos-package.c" "$root/cmd/ebpfos-json.c" \
-	-o "$tmp/test-dispatch-abi"
-"$tmp/test-dispatch-abi"
-
-python3 "$root/tests/component-closure-entrypoints/build-continuation-manifest.py" \
-	"$out/clokvm.bpf.o" "$tmp/continuation.bin"
-test "$(wc -c <"$tmp/continuation.bin")" = 12336
-
-# And the production dispatch runner must build, so a manifest/dispatcher
-# prototype break fails without needing a kernel.
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-DDISPATCH_CALL_BTF_ID=1 -DDISPATCH_PUBLISH_BTF_ID=2 \
+	-DDISPATCH_CALL_BTF_ID=1 \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-closure-entrypoints/runner-dispatch.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-package.c" \
-	"$root/cmd/ebpfos-json.c" "$root/cmd/ebpfos-sha256.c" \
+	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
 	-o "$tmp/runner-dispatch"
+printf '%s\n' 'COMPONENT_CLOSURE_ENTRYPOINTS_CHECK_PASS entries=2 helpers=2 object=ONE'

@@ -18,11 +18,13 @@
   `results/r-minimal-descriptor-20261001/` on the last built KVM image.
 - Two roles from one ELF now publish and route with the same minimal descriptor
   in KVM; raw guest output is `results/r-direct-dispatch-20261001/guest2/`.
+- Closure host extraction and the retained `run-kvm.sh package` entry pass
+  with direct publication; raw logs: `results/r-closure-retained-20261001/`.
 - BTF-generated struct_ops candidates for `file_operations` and
   `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
   KVM comparison is in `runtime/structops-eval/README.md`.
 - `docs/component-model.md` and `docs/design.md` now describe direct
   publication, the state lease, stock verification and kernel-side routing.
-- The seven-test suite now includes two-role direct publication and refused
-  replacement. Next: retire legacy manifest identity tooling from the closure
-  host tests while preserving reachable-subprogram and KVM coverage.
+- The seven-test suite includes two-role direct publication and refused
+  replacement. Next: delete the now unreferenced manifest identity and JSON
+  helpers from `cmd/` and old closure fixtures.
