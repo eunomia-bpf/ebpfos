@@ -32,8 +32,7 @@
   semantics require the owned-state cut and were not executed.
 - Full route matrix: `results/f-poll-matrix-20261001/` (four-vCPU KVM):
   both modes 4/64 verified, 7/64 rejected (all pointer/argument), 53/64 open.
-- Blocked: source still passes native owned/foreign pointers; no complete
-  arena-root, handle, lock/IRQ, page-lifetime contract to carry their types
-  soundly across units. Adding `__arg_arena` to AS0 native pointers would
-  misstate their provenance. Next: rerun after Z/M1 land the needed boundary
-  lowering; source-derived arena/handle pointers can then cross typed units.
+- Awaiting applicable Z spin, W mutex, and M1 foreign-object lowerings for
+  this matrix. M1's generic contract pass (`76e6705`) has landed, but no
+  brd contract or anchor/page lowering; rerun each paired matrix when its
+  matching source lowering lands. Native AS0 pointers cannot be tagged arena.
