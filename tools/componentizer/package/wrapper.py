@@ -86,8 +86,9 @@ def file_wrapper(plans, handle_base):
     by_id = {}
     for index, plan in enumerate(plans):
         for item in plan["methods"]:
-            if item["name"] in ("read_iter", "write_iter", "read", "write", "llseek"):
-                by_id.setdefault(item["method_id"], []).append((index, item))
+            if item["name"] not in ("read_iter", "write_iter", "read", "write", "llseek"):
+                raise ValueError(f"no canonical file frame mapping for {item['name']}")
+            by_id.setdefault(item["method_id"], []).append((index, item))
     declarations = []
     cases = []
     for method_id, entries in sorted(by_id.items()):

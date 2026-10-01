@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Compile unchanged ops callbacks and emit a frame wrapper plus package."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from btf import BTF
+from plan import resolve
+from seal import seal
+from wrapper import file_wrapper, net_wrapper
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def run(argv, log, env=None):
+    with log.open("w") as output:
+        subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,
+                       stdout=output, stderr=subprocess.STDOUT, check=True)
+
+
+def plugin(source, output, log):
+    flags = subprocess.check_output(
+        ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes"],
+        text=True).split()
+    run(["clang++", "-fPIC", "-shared", ROOT / source, "-o", output,
+         *flags, "-Wl,-z,defs"], log)
+
+
+def foreign_contract(target):
+    """Find an existing foreign-object effect contract by its root symbol."""
+    matches = []
+    for path in sorted((ROOT / "experiments/modules").glob("**/*-foreign-handles.tsv")):
+        if re.search(r"^root\t" + re.escape(target) + r"\t", path.read_text(), re.M):
+            matches.append(path)
+    if len(matches) > 1:
+        raise ValueError(f"multiple foreign-object contracts for {target}: {matches}")
+    return matches[0] if matches else None
+
+
+def link_object(methods, wrapper, output, folder):
+    run(["clang", "-target", "bpf", "-O2", "-g", "-emit-llvm", "-c",
+         wrapper, "-o", folder / "wrapper.bc"], folder / "wrapper.log")
+    run(["llvm-link", *methods, folder / "wrapper.bc", "-o",
+         folder / "linked.bc"], folder / "link.log")
+    run(["opt", "-passes=default<O2>,verify", folder / "linked.bc",
+         "-o", folder / "optimized.bc"], folder / "opt.log")
+    run(["llc", "-march=bpf", "-filetype=obj", folder / "optimized.bc",
+         "-o", output], folder / "llc.log")
+    imports = subprocess.check_output(["llvm-nm", "-u", str(output)], text=True)
+    unknown = [line.split()[-1] for line in imports.splitlines()
+               if not line.split()[-1].startswith("bpf_ebpfos_effect_")]
+    if unknown:
+        raise ValueError(f"unresolved non-effect imports: {unknown}")
+
+
+def make_plan(plans, out, handle_base=None, advanced=False):
+    result = dict(plans[0])
+    if len(plans) > 1:
+        result["tables"] = [plan["table"] for plan in plans]
+        result["table"] = "+".join(result["tables"])
+        result["methods"] = [item for plan in plans for item in plan["methods"]]
+    result["method_mask"] = 0
+    for plan in plans:
+        result["method_mask"] |= sum(1 << item["method_id"]
+                                     for item in plan["methods"])
+    if result["ops_type"] == "net_device_ops" and len(plans) == 1:
+        wrapper = net_wrapper(plans[0], advanced)
+    elif result["ops_type"] == "file_operations" and handle_base is not None:
+        wrapper = file_wrapper(plans, handle_base)
+        result["handle_base"] = handle_base
+    else:
+        raise ValueError(f"no canonical call-frame ABI for {result['ops_type']}")
+    (out / "package-plan.json").write_text(json.dumps(result, indent=2) + "\n")
+    (out / "wrapper.c").write_text(wrapper)
+    return result
+
+
+def build(args):
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    btf = BTF(args.btf.read_text())
+    source = args.source.removeprefix("kernel/")
+    plans = [resolve(btf, args.contract, table, args.route_header,
+                     ROOT / "kernel" / source) for table in args.table]
+    if len({plan["ops_type"] for plan in plans}) != 1:
+        raise ValueError("grouped tables must share an ops type")
+    if len({plan["source"] for plan in plans}) != 1:
+        raise ValueError("grouped tables must share a source translation unit")
+    source_dir = out / "source"
+    compiler = [sys.executable,
+                ROOT / "tools/componentizer/arch/ebpf/compile-source.py",
+                source, "--opt", "0", "--out", source_dir]
+    saved = (args.build / Path(source).parent /
+             ("." + Path(source).stem + ".o.cmd"))
+    if saved.exists():
+        compiler += ["--kbuild-build", args.build]
+    run(compiler, out / "source-compile.log")
+    source_ir = source_dir / "source.ll"
+    target_names = sorted({item["target"] for plan in plans
+                           for item in plan["methods"]
+                           if not item["target"].startswith("eth_")})
+    plugin_source = ("tools/componentizer/iter_effect_pass.cpp"
+                     if plans[0]["ops_type"] == "file_operations" else
+                     "tools/componentizer/net_effect_pass.cpp")
+    effect_plugin = out / "effect-pass.so"
+    plugin(plugin_source, effect_plugin, out / "effect-pass-build.log")
+    method_ir = []
+    advanced = False
+    if plans[0]["ops_type"] == "file_operations":
+        effects = out / "effects.ll"
+        env = dict(os.environ, EBPFOS_EFFECT_ENTRIES=",".join(target_names))
+        run(["opt", "-load-pass-plugin=" + str(effect_plugin),
+             "-passes=ebpfos-iterator-effects,verify", "-S", source_ir,
+             "-o", effects], out / "effect-lowering.log", env)
+        methods = out / "methods.ll"
+        run(["llvm-extract", *("-func=" + name for name in target_names),
+             "-S", effects, "-o", methods], out / "extract.log")
+        method_ir.append(methods)
+    elif plans[0]["ops_type"] == "net_device_ops":
+        contract_plugin = None
+        for target in target_names:
+            folder = out / "methods" / target
+            folder.mkdir(parents=True, exist_ok=True)
+            isolated = folder / "isolated.ll"
+            try:
+                run(["llvm-extract", "-func=" + target, "-S", source_ir,
+                     "-o", isolated], folder / "extract.log")
+                foreign = foreign_contract(target)
+                if foreign:
+                    if contract_plugin is None:
+                        contract_plugin = out / "foreign-pass.so"
+                        plugin("tools/componentizer/foreign_handle_pass.cpp",
+                               contract_plugin, out / "foreign-pass-build.log")
+                    lowered = folder / "foreign.ll"
+                    env = dict(os.environ, EBPFOS_FOREIGN_CONTRACT=str(foreign))
+                    run(["opt", "-load-pass-plugin=" + str(contract_plugin),
+                         "-passes=ebpfos-foreign-handles,verify", "-S", isolated,
+                         "-o", lowered], folder / "foreign.log", env)
+                    isolated = lowered
+                    if any(item["target"] == target and
+                           item["name"] == "ndo_start_xmit"
+                           for item in plans[0]["methods"]):
+                        advanced = True
+                lowered = folder / "effects.ll"
+                env = dict(os.environ, EBPFOS_NET_ENTRIES=target)
+                run(["opt", "-load-pass-plugin=" + str(effect_plugin),
+                     "-passes=ebpfos-net-effects,verify", "-S", isolated,
+                     "-o", lowered], folder / "effects.log", env)
+                method_ir.append(lowered)
+            except (subprocess.CalledProcessError, ValueError) as error:
+                (folder / "unsupported.txt").write_text(str(error) + "\n")
+                for plan in plans:
+                    plan["methods"] = [item for item in plan["methods"]
+                                       if item["target"] != target]
+        # Probe each remaining method in isolation. Unknown imports or BPF
+        # codegen failures mean that method cannot enter this package.
+        good = []
+        for item in list(plans[0]["methods"]):
+            folder = out / "probes" / item["name"]
+            folder.mkdir(parents=True, exist_ok=True)
+            one = dict(plans[0], methods=[item])
+            (folder / "wrapper.c").write_text(net_wrapper(one, advanced))
+            target_ir = [ir for ir in method_ir
+                         if ir.parent.name == item["target"]]
+            try:
+                link_object(target_ir, folder / "wrapper.c", folder / "probe.bpf.o", folder)
+                good.append(item)
+            except (subprocess.CalledProcessError, ValueError) as error:
+                (folder / "unsupported.txt").write_text(str(error) + "\n")
+        plans[0]["methods"] = good
+        target_names = {item["target"] for item in good}
+        method_ir = [ir for ir in method_ir if ir.parent.name in target_names]
+    if not any(plan["methods"] for plan in plans):
+        raise ValueError("no route method can be packaged")
+    result = make_plan(plans, out, args.handle_base, advanced)
+    object_path = out / "generated.bpf.o"
+    link_object(method_ir, out / "wrapper.c", object_path, out)
+    seal(object_path, args.btf, out / "package-plan.json", out / "package")
+    print(f"PACKAGE_BUILD tables={result['table']} methods={len(result['methods'])} "
+          f"mask=0x{result['method_mask']:x} package={out / 'package'}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--btf", type=Path, required=True)
+    parser.add_argument("--contract", type=Path, required=True)
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--table", action="append", required=True)
+    parser.add_argument("--route-header", type=Path, required=True)
+    parser.add_argument("--handle-base", type=lambda value: int(value, 0))
+    parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    build(parser.parse_args())
+
+
+if __name__ == "__main__":
+    main()

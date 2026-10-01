@@ -29,3 +29,19 @@ for the loader. The route mask is emitted alongside them. The KVM oracles can
 consume the package directory through `M2_GENERATED_PACKAGE_DIR` or
 `M3_GENERATED_PACKAGE_DIR`. Arena compat execution provides isolation, not
 verification; admission requires the stock kernel verifier.
+
+`build.py` runs the source compiler, effect lowering, method extraction,
+wrapper generation, BPF link and sealing in one command. It probes each
+network route method separately; methods whose lowering or BPF codegen fails
+are omitted with a raw `unsupported.txt` and compiler log. A foreign-object
+contract is located by its root symbol, so a package build does not name a
+driver-specific lowering script. For example:
+
+```sh
+python3 tools/componentizer/package/build.py \
+  --btf results/<run>/btf.raw \
+  --contract experiments/p-planner/contract.yaml \
+  --source drivers/net/dummy.c --table dummy_netdev_ops \
+  --route-header kernel/kernel/ebpfos/netdev-route-generated.h \
+  --build .build/kernel-x86_64 --out results/<run>/dummy
+```
