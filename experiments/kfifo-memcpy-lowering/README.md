@@ -118,3 +118,28 @@ files were being changed concurrently. The copied sources and their hashes
 are in the result. This is a two-method, one-entry, **stack-local** FIFO;
 it does not persist state across calls, migrate a live FIFO, or establish
 complete object ownership. Arena compat isolation is not involved.
+
+## Persistent map-state probe
+
+`run-persistent-kvm.sh` gives the two source-derived methods a 16-byte FIFO
+backed by one ARRAY map value. The map stores the counters, data and observed
+output bytes across calls. Each program invocation reconstructs a temporary
+`struct __kfifo` on the stack with `data` pointing into that map value; no
+pointer is stored in the map. The entry checks the real FIFO occupancy
+invariant (`in - out <= 16`) and the request length. Its runner attempts two
+write/read scenarios, including unsigned counter wraparound, and reads the
+map after each operation to compare counters and individual output bytes.
+
+```sh
+sh experiments/kfifo-memcpy-lowering/run-persistent-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-persistent-<run>
+```
+
+In `results/kfifo-memcpy-persistent-20261001/`, the four-vCPU KVM stock
+verifier rejected the program with `invalid read from stack R8 off=0
+size=1`. The log shows a byte index of 18 on a 16-byte stack source buffer
+in the expanded source-method copy. The verifier sees the map-value data
+pointer, but cannot establish the copy's stack-source bound from the
+runtime counters and request checks in this compilation. **No persistent
+FIFO operation executed.** This probes map-backed owned state without
+touching arena pointer storage; it does not establish full state ownership
+or justify loosening verifier rules.
