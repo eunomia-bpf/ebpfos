@@ -26,7 +26,7 @@ python3 "$LANE/extract.py" "$RUN/generated_component.c" anon_pipe_get_page anon_
 E1_EFFECT_FLAG=
 if [ "${E1_USE_L1_EFFECTS:-0}" = 1 ]; then E1_EFFECT_FLAG=-DE1_USE_L1_EFFECTS; fi
 for name in ${E1_CASES:-poll release read write}; do
-  "$CLANG" -target bpf -O2 -g $E1_EFFECT_FLAG -I "$LANE" -I "$RUN" -c "$LANE/entry_$name.c" -o "$RUN/$name.o" > "$RUN/$name.clang.log" 2>&1 || true
+  "$CLANG" -target bpf -O2 -g $E1_EFFECT_FLAG -I /usr/include/x86_64-linux-gnu -I "$LANE" -I "$RUN" -c "$LANE/entry_$name.c" -o "$RUN/$name.o" > "$RUN/$name.clang.log" 2>&1 || true
   if [ -s "$RUN/$name.o" ]; then cp "$RUN/$name.o" "$RUN/rootfs/$name.o"; fi
 done
 if [ -n "${E1_LIBBPF_A:-}" ]; then

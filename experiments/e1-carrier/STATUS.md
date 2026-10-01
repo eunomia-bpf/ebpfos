@@ -20,3 +20,6 @@
 - Final extended smoke passes: `results/e1-lease-20261001/smoke-extended/guest.log`. Earlier native-poll divergence is preserved at `results/e1-lease-20261001/diff-short2/guest.log`.
 - Outcome: stock verifier admits the reduced source bodies; typed L1 services and an exclusive arena lease support a single-handle routed pipe differential pass. Arena-SFI is isolation, not verification. The regex harness is not the automatic componentizer.
 - Next: live Linux-pipe state import, multiple handles, FIFO/watch/packet modes and concurrency require componentizer/route work; no general equivalence claim.
+- L1 locked scalar effect for Z: kernel `716cc3f15` adds a handle-and-slot IRQ-save CAS service and `include/uapi/linux/ebpfos_locked_section.h`; contract and scope limits in `LOCKED_SECTION.md`.
+- Real KVM evidence: `results/e1-locked-20261001/kvm-probe-final/guest.log` has 4/4 service KUnit pass and an admitted BPF import load (22 processed insns). The older pointer import rejects an arena pointer at `results/e1-locked-20261001/arena-probe/guest.log`.
+- Z still needs automatic critical-section lowering and live-state import; this scalar transaction cannot execute arbitrary BPF or sleepable calls under its IRQ lock.
