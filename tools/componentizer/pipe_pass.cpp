@@ -6,9 +6,12 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/Path.h"
+#include "llvm/Transforms/IPO/ExtractGV.h"
 
 #include <cstdlib>
+#include <functional>
 #include <memory>
+#include <vector>
 
 using namespace llvm;
 
@@ -90,6 +93,48 @@ public:
     return PreservedAnalyses::all();
   }
 };
+
+class PipePackage : public PassInfoMixin<PipePackage> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &analyses) {
+    if (!StringRef(module.getSourceFileName()).ends_with("/fs/pipe.c"))
+      return PreservedAnalyses::all();
+    SmallPtrSet<GlobalValue *, 32> seen;
+    std::vector<GlobalValue *> selected;
+    std::function<void(Value *)> visit = [&](Value *value) {
+      value = value->stripPointerCasts();
+      if (auto *global = dyn_cast<GlobalValue>(value)) {
+        if (!seen.insert(global).second) return;
+        if (auto *function = dyn_cast<Function>(global)) {
+          if (function->isDeclaration()) return;
+          selected.push_back(function);
+          for (Instruction &instruction : instructions(function))
+            for (Value *operand : instruction.operands())
+              if (isa<GlobalValue>(operand) || isa<Constant>(operand)) visit(operand);
+        } else if (auto *variable = dyn_cast<GlobalVariable>(global)) {
+          if (!variable->hasInitializer()) return;
+          selected.push_back(variable);
+          visit(variable->getInitializer());
+        }
+      } else if (auto *constant = dyn_cast<Constant>(value)) {
+        for (Value *operand : constant->operands()) visit(operand);
+      }
+    };
+    for (const char *name : {"anon_pipe_read", "anon_pipe_write", "pipe_poll",
+                             "pipe_release"}) {
+      Function *entry = module.getFunction(name);
+      if (!entry || entry->isDeclaration()) {
+        errs() << "componentizer: missing pipe entry " << name << '\n';
+        return PreservedAnalyses::all();
+      }
+      visit(entry);
+    }
+    errs() << "componentizer: package retains " << selected.size()
+           << " definitions from " << module.getSourceFileName() << '\n';
+    ExtractGVPass extract(selected, false, false);
+    return extract.run(module, analyses);
+  }
+};
 } // namespace
 
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
@@ -99,11 +144,17 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 [](ModulePassManager &passes, OptimizationLevel) {
                   passes.addPass(PipeInventory());
                 });
+            builder.registerOptimizerLastEPCallback(
+                [](ModulePassManager &passes, OptimizationLevel) {
+                  if (std::getenv("Z_COMPONENT_PACKAGE"))
+                    passes.addPass(PipePackage());
+                });
             builder.registerPipelineParsingCallback(
                 [](StringRef name, ModulePassManager &passes,
                    ArrayRef<PassBuilder::PipelineElement>) {
-                  if (name != "z-componentizer") return false;
-                  passes.addPass(PipeInventory());
+                  if (name == "z-componentizer") passes.addPass(PipeInventory());
+                  else if (name == "z-package") passes.addPass(PipePackage());
+                  else return false;
                   return true;
                 });
           }};

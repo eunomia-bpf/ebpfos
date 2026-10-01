@@ -14,8 +14,11 @@ def main():
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--plugin", type=pathlib.Path)
     parser.add_argument("--object", action="store_true", help="diagnostic backend attempt")
+    parser.add_argument("--package", action="store_true", help="select pipe entry closure in LLVM")
     parser.add_argument("--cpu", default="v3", help="LLVM BPF CPU (default: v3)")
     args = parser.parse_args()
+    if args.package and not args.plugin:
+        parser.error("--package requires --plugin")
     root = pathlib.Path(__file__).resolve().parents[4]
     source = args.source.resolve()
     generated = args.generated.resolve()
@@ -64,6 +67,8 @@ def main():
     )
     env = os.environ.copy()
     env["Z_COMPONENTIZER_DIR"] = str(out)
+    if args.package:
+        env["Z_COMPONENT_PACKAGE"] = "1"
     result = subprocess.run(command, cwd=out, capture_output=True, text=True, env=env)
     (out / ("object.log" if args.object else "ir.log")).write_text(
         result.stdout + result.stderr

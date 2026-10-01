@@ -7,4 +7,5 @@
 - Next: regenerate BPF arch-specific headers, package only the pipe entry closure, then trace allocation and stable-handle origins before pointer/import rewriting.
 - BPF arch progress: `tools/componentizer/arch/ebpf/compile.py` builds unmodified pipe to BPF-target IR with the plugin; `opt -passes=verify` passes. Raw: `results/z-arch-20261001/`.
 - Arch size: 50 reused generic headers, 16 local overrides (297 lines), six config choices; three generated headers are still borrowed from E2's x86 build. Full list: `arch-headers.txt`.
-- BPF CPU v3 object build fails on three `memcpy` sites in `pipe_resize_ring`; no generated object or KVM admission. Core pointer, lock-handle, and import lowering remain missing.
+- Whole-TU BPF CPU v3 object build fails on three `memcpy` sites in `pipe_resize_ring`. Package pass selects ten functions plus anonymous buffer-ops table and emits an eBPF ELF from unchanged source: `results/z-package-clean-20261001/`.
+- That ELF has no program entry section or KVM admission and has 22 distinct unresolved external calls. Core pointer, lock-handle, migration, and import lowering remain missing.

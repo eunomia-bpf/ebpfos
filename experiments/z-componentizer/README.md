@@ -45,8 +45,8 @@ Ubuntu Clang/LLVM 18.1.3. The plugin can also run on `pipe.ll` using
 `opt -load-pass-plugin <plugin.so> -passes=z-componentizer -disable-output`.
 
 No owned object has been moved into arena address space, no E2 crossing has
-become a handle import, no loop has been outlined, and no generated BPF object
-or KVM verifier admission exists. The full read/write/poll/release oracle is
+become a handle import, no loop has been outlined, and no KVM verifier
+admission exists. The full read/write/poll/release oracle is
 unmet. E1's reduced handwritten harness remains separate. Arena compat
 components provide isolation, not verification.
 
@@ -68,7 +68,20 @@ headers and 16 local overrides (297 lines of local headers). The IR passes
 foreign GEPs as the x86 inventory. `results/z-arch-20261001/` holds the
 commands, IR, dependency list, inventory and compiler logs. Ubuntu Clang
 18.1.3 with BPF CPU v3 rejects three `memcpy` sites in `pipe_resize_ring`
-at backend codegen. No BPF object is emitted.
+when compiling the entire translation unit.
+
+The plugin's `Z_COMPONENT_PACKAGE=1` mode now selects the four requested
+entries, follows direct calls and referenced global initializers, and asks
+LLVM's `ExtractGVPass` to discard the other definitions before BPF codegen.
+`compile.py --package --object` emits an eBPF ELF from the unmodified source;
+the clean run is `results/z-package-clean-20261001/`. The selected closure
+has ten functions and the anonymous buffer-ops table. This is a diagnostic
+object, not a loadable component: it has only `.text`, no BPF program entry
+section, native pointers in the four entry signatures, and 22 distinct
+unresolved external calls in `.rel.text` (including page, mutex, wait, copy,
+signal, and task services). Buffer-ops callbacks from other providers remain
+an indirect-call boundary. The removed `pipe_resize_ring` `memcpy` is outside
+the selected entry closure; its source code is unchanged.
 
 The arch port is a **front-end scaffold**, not a valid component ABI yet.
 Its task/pt_regs types are opaque placeholders, and direct core-object
