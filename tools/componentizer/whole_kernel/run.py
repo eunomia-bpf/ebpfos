@@ -204,6 +204,17 @@ def load_batch(rows, out, image, number):
             row["first_failure"] = guest_failure(detail)
 
 
+def save_coverage(rows, out):
+    path = out / "coverage.tsv"
+    temporary = out / "coverage.tsv.tmp"
+    with temporary.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter="\t",
+                                lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(sorted(rows, key=lambda row: int(row["id"])))
+    temporary.replace(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ir", type=Path, required=True)
@@ -220,6 +231,8 @@ def main():
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--guest-batch", type=int, default=200)
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--resume", action="store_true",
+                        help="continue completed compilation and guest batches")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -270,8 +283,14 @@ def main():
                out / "arena-build.log"):
         raise RuntimeError("arena map IR failed")
     rows = []
+    if args.resume and (out / "coverage.tsv").exists():
+        rows = list(csv.DictReader((out / "coverage.tsv").open(),
+                                   delimiter="\t"))
+    completed = {row["id"] for row in rows}
     for start in range(args.start, end, args.chunk):
         count = min(args.chunk, end - start)
+        if all(str(index) in completed for index in range(start, start + count)):
+            continue
         chunk = out / "chunks" / str(start)
         chunk.mkdir(parents=True, exist_ok=True)
         if command([splitter, "--input", args.ir.resolve(), "--out", chunk,
@@ -280,7 +299,7 @@ def main():
             raise RuntimeError(f"split failed at {start}")
         selected = [row for row in csv.DictReader((chunk / "functions.tsv").open(),
                                                   delimiter="\t")
-                    if row["unit"]]
+                    if row["unit"] and row["id"] not in completed]
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             batch = list(pool.map(lambda row: compile_unit(
                 row, out, plugins, args.bound_pairs.resolve(),
@@ -289,21 +308,26 @@ def main():
             row["link_unit"] = args.link_unit
             row.pop("unit", None)
         rows.extend(batch)
+        completed.update(row["id"] for row in batch)
+        save_coverage(rows, out)
         shutil.rmtree(chunk / "units")
         print(f"functions={len(rows)}/{end - args.start} "
               f"bpf={sum(row['bpf_codegen'] == 'pass' for row in rows)}", flush=True)
     if not args.compile_only:
-        compiled = [row for row in rows if row["bpf_codegen"] == "pass"]
-        for number, start in enumerate(range(0, len(compiled), args.guest_batch)):
+        compiled = [row for row in rows if row["bpf_codegen"] == "pass"
+                    and row["verified"] == "not_run"]
+        guests = out / "guests"
+        next_batch = 1 + max((int(path.name) for path in guests.iterdir()
+                              if path.is_dir() and path.name.isdigit()),
+                             default=-1) if guests.exists() else 0
+        for offset, start in enumerate(range(0, len(compiled), args.guest_batch)):
+            number = next_batch + offset
             load_batch(compiled[start:start + args.guest_batch], out,
                        args.image.resolve(), number)
+            save_coverage(rows, out)
             print(f"guest={number + 1} verified="
                   f"{sum(row['verified'] == 'pass' for row in compiled)}", flush=True)
-    with (out / "coverage.tsv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter="\t",
-                                lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    save_coverage(rows, out)
     from collections import Counter
     failures = Counter(row["first_failure"] for row in rows if row["first_failure"])
     for row in rows:

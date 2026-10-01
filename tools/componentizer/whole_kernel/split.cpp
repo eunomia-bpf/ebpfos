@@ -30,24 +30,31 @@ static cl::opt<unsigned> Count("count", cl::init(0));
 
 struct Closure {
   DenseSet<const GlobalValue *> globals;
+  DenseSet<const Function *> functions;
 
-  void visit(Value *value) {
+  void visitData(Value *value) {
     if (!value) return;
     value = value->stripPointerCasts();
     if (auto *global = dyn_cast<GlobalValue>(value)) {
-      if (!globals.insert(global).second) return;
-      if (auto *function = dyn_cast<Function>(global)) {
-        if (function->isDeclaration()) return;
-        for (Instruction &instruction : instructions(function)) {
-          for (Value *operand : instruction.operands()) visit(operand);
-        }
-      } else if (auto *variable = dyn_cast<GlobalVariable>(global)) {
-        if (variable->hasInitializer()) visit(variable->getInitializer());
+      if (isa<Function>(global) || !globals.insert(global).second) return;
+      if (auto *variable = dyn_cast<GlobalVariable>(global)) {
+        if (variable->hasInitializer()) visitData(variable->getInitializer());
       } else if (auto *alias = dyn_cast<GlobalAlias>(global)) {
-        visit(alias->getAliasee());
+        visitData(alias->getAliasee());
       }
     } else if (auto *constant = dyn_cast<Constant>(value)) {
-      for (Value *operand : constant->operands()) visit(operand);
+      for (Value *operand : constant->operands()) visitData(operand);
+    }
+  }
+
+  void visitFunction(Function *function) {
+    if (!functions.insert(function).second || function->isDeclaration()) return;
+    globals.insert(function);
+    for (Instruction &instruction : instructions(function)) {
+      if (auto *call = dyn_cast<CallBase>(&instruction))
+        if (Function *callee = call->getCalledFunction())
+          visitFunction(callee);
+      for (Value *operand : instruction.operands()) visitData(operand);
     }
   }
 };
@@ -89,7 +96,7 @@ int main(int argc, char **argv) {
       }
     Closure closure;
     bool selected = Count && index >= Start && index - Start < Count;
-    if (selected) closure.visit(function);
+    if (selected) closure.visitFunction(function);
     std::string file = "";
     if (DISubprogram *debug = function->getSubprogram())
       file = debug->getFilename().str();
