@@ -10,7 +10,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf kvm-test elf-program-set-check component-closure-entrypoints-check
+.PHONY: all build check-submodule kernel-image bpftool libbpf kvm-test busybox-kernel busybox-kvm elf-program-set-check component-closure-entrypoints-check
 
 all: build
 
@@ -42,3 +42,11 @@ elf-program-set-check:
 
 component-closure-entrypoints-check:
 	@./tests/component-closure-entrypoints/check.sh
+
+# Minimal kernel (tinyconfig + configs/busybox-minimal.config) that boots a
+# static BusyBox in a 4-vCPU KVM guest and runs `echo EBPFOS | cat; cat /hello`.
+busybox-kernel: check-submodule
+	@KERNEL_OUT="$(ROOT)/.build/kernel-busybox-min" ./scripts/build-busybox-kernel.sh "$(KERNEL)" "$(JOBS)"
+
+busybox-kvm: busybox-kernel
+	@./scripts/run-busybox-kvm.sh "$(ROOT)/.build/kernel-busybox-min/arch/x86/boot/bzImage" "$(RESULTS)/busybox-$(shell date -u +%Y%m%dT%H%M%SZ)"
