@@ -8,7 +8,7 @@ no longer an admission or verifier restriction.
 | Restriction | Where | Property or result |
 | --- | --- | --- |
 | Root-only admission and publish | `ebpfos/admission.c`, `executor_root.c` | **Keep — privilege.** Only root may hand a live object to BPF or replace its bundle. |
-| Component call ABI, role use and actual program type | `ebpfos/admission.c` | **Keep — typed dispatch.** The root invokes a verified sleepable syscall provider with the 304-byte frame it expects. |
+| Component call ABI, role use and actual program type | `ebpfos/admission.c` | **Keep — typed dispatch.** The root admits either a sleepable syscall provider with a 304-byte frame or a non-sleepable raw-tracepoint provider with a read-only 96-byte frame. |
 | Typed component frame bounds and input/output permissions | `bpf/syscall.c`, `bpf/verifier.c` | **Keep — memory safety.** The verifier limits component context reads and writes to the 304-byte frame. |
 | Exclusive lease of every state map referenced by a provider | `bpf/syscall.c`, `ebpfos/admission.c` | **Keep — state exclusivity.** Foreign programs, userspace writers/mappings and indirect map aliases cannot mutate leased state. A seal can name every map FD used by the provider. |
 | Per-handle quiesce, drain, compare-and-publish, retirement and abort | `ebpfos/component_graph.c`, `executor_root.c` | **Keep — epoch atomicity.** Calls pin one bundle; migration waits for old calls; abort reopens the old epoch. |
@@ -25,7 +25,8 @@ no longer an admission or verifier restriction.
 | One global active slot and same role set on replacement | Former root path | **Removed — none.** Each stable handle owns an independent bundle; a replacement may change roles. |
 | Legacy graph transaction's digest, authority and exact-identity checks | Former `ebpfos/component_graph.c` and admission transaction APIs | **Removed — none.** No callers remained after per-handle root publication; only its generic gate and active root stage/consume/burn path are retained. |
 
-The component program must be a verified sleepable syscall program because the
-root invokes it in a sleepable context. This is a call ABI requirement, not a
-second verifier policy. The service kfunc set uses the stock verifier's kfunc
-registration; ordinary safe helpers remain available.
+The process call entry uses a verified sleepable syscall program; the IRQ ABI
+uses a verified non-sleepable raw-tracepoint program. These are call-context
+requirements, not a second verifier policy. The current service kfunc set is
+sleepable and registered only for syscall providers; ordinary safe helpers
+remain available to either program type.

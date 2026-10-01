@@ -26,4 +26,6 @@ run_test component-replace "$root/tests/component-runtime-replace/run-kvm.sh" \
 	"$kernel_out" "$result/component-replace"
 run_test component-multimap-lease "$root/tests/component-multimap-lease/run-kvm.sh" \
 	"$kernel_out" "$result/component-multimap-lease"
+run_test component-irq-admission "$root/tests/component-irq-admission/run-kvm.sh" \
+	"$kernel_out" "$result/component-irq-admission"
 exit "$failed"

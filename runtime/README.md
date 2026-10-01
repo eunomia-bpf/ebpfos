@@ -55,7 +55,11 @@ wired to this gate yet.
 `ebpfos_executor_root_lease_try_begin` pairs that gate with the per-handle
 bundle lookup and holds RCU until `ebpfos_executor_root_lease_end`, keeping a
 retired bundle alive through a non-sleepable call. It must be ended in the
-same context; a raw-tracepoint provider ABI and call entry are still needed.
+same context. A non-sleepable provider uses `BPF_PROG_TYPE_RAW_TRACEPOINT`
+with the component flag and a separate 96-byte frame of twelve read-only
+`u64` arguments; its `u32` return value is the status. Root can seal and
+publish this ABI. A native IRQ call entry and context-safe effect set remain
+to be wired and tested.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old
