@@ -49,3 +49,11 @@ python3 tools/componentizer/package/build.py \
   --route-header kernel/kernel/ebpfos/netdev-route-generated.h \
   --build .build/kernel-x86_64 --out results/<run>/dummy
 ```
+
+`--frontend x86` consumes normal Clang x86 Kbuild IR (`--source-ir` or
+`--x86-build`) and applies P's closure/asm lowering and U's bound-import
+pass (`--x86-plugin`, `--import-plugin`, `--bound-pairs`). The generic arena
+ABI pass can be supplied as `--abi-plugin`. The 19-row driver uses
+`--generated-packages --x86-ir` and records the chosen package front end and
+both method masks. It keeps the generated package with broader route
+coverage; an x86 source compile alone is not a verifier or takeover pass.

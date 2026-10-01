@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[3]
 PREFIXES = ("drivers/char/", "drivers/block/", "drivers/net/")
 EXTRA_MODULES = ("drivers/block/null_blk",)
 FIELDS = ("kind", "candidate", "source", "shared_build", "tu_compile",
-          "package_compile", "load", "takeover", "first_failure", "evidence")
+          "package_compile", "package_frontend", "load", "takeover",
+          "first_failure", "evidence")
 # Existing source-provider KVM fixtures; the batch adds no driver implementation.
 FIXTURES = (
     {"name": "char", "targets": {
@@ -82,6 +83,12 @@ def module_object_path(target):
                (ROOT / "kernel" / path).is_dir() else path.with_suffix(".o"))
 
 
+def x86_build_for(source, builds):
+    path = Path(source)
+    command = path.parent / ("." + path.stem + ".o.cmd")
+    return next((build for build in builds if (build / command).exists()), builds[-1])
+
+
 def prepare_build(candidates, build, run):
     order_path = build / "modules.order"
     order = set(order_path.read_text().splitlines())
@@ -105,6 +112,8 @@ def prepare_build(candidates, build, run):
 
 
 def first_compile_error(log):
+    if "missing Kbuild saved command" in log:
+        return "missing_x86_kbuild_command"
     first = re.search(r"^.*(?:fatal )?error:.*$", log, re.M)
     if not first:
         return "compile_process"
@@ -167,12 +176,20 @@ def rebinds_fops_on_open(source, table):
     return bool(re.search(r"->f_op\s*=", text[function.end():end]))
 
 
-def class_compile(row, source, base, build, plugin, config, run):
+def class_compile(row, source, base, build, plugin, config, run, x86_ir=False):
     table = row["object"].split(":", 1)[1]
-    obj = base / "source.o"
-    symbols = subprocess.check_output(["llvm-nm", str(obj)], text=True)
-    if table in {line.split()[-1] for line in symbols.splitlines() if line.split()}:
+    if x86_ir:
+        present = bool(re.search(r"@" + re.escape(table) + r"\s*=",
+                                 (base / "source.ll").read_text()))
+    else:
+        obj = base / "source.o"
+        symbols = subprocess.check_output(["llvm-nm", str(obj)], text=True)
+        present = table in {line.split()[-1] for line in symbols.splitlines()
+                            if line.split()}
+    if present:
         return True, "open_rebinds_fops" if rebinds_fops_on_open(source, table) else "", base
+    if x86_ir:
+        return False, "table_elided", base
     guards = table_guards(source, table, config)
     if not guards:
         return False, "table_elided", base
@@ -217,7 +234,9 @@ def probe_package(row, source, build, plugin, config, run):
     return reason, folder
 
 
-def fixture_package(fixture, candidates, run, build, btf):
+def fixture_package(fixture, candidates, run, build, btf, frontend="arch",
+                    source_ir=None, x86_plugin=None, import_plugin=None,
+                    bound_pairs=None, abi_plugin=None):
     """Build from the table slots associated with a workload fixture."""
     by_object = {row["object"]: row for row in candidates}
     targets = [by_object[name] for name in fixture["targets"] if name in by_object]
@@ -246,7 +265,7 @@ def fixture_package(fixture, candidates, run, build, btf):
             raise ValueError(f"expected one {ops_type} table in {source}: {tables}")
     route = {"file_operations": "fops", "net_device_ops": "netdev",
              "block_device_operations": "bops", "blk_mq_ops": "mqops"}[ops_type]
-    folder = run / "packages" / fixture["name"]
+    folder = run / ("packages-x86" if frontend == "x86" else "packages") / fixture["name"]
     folder.mkdir(parents=True, exist_ok=True)
     command = [sys.executable,
                str(ROOT / "tools/componentizer/package/build.py"),
@@ -260,6 +279,11 @@ def fixture_package(fixture, candidates, run, build, btf):
         command += ["--table", table]
     if "handle_base" in fixture:
         command += ["--handle-base", fixture["handle_base"]]
+    if frontend == "x86":
+        command += ["--frontend", "x86", "--source-ir", str(source_ir),
+                    "--x86-plugin", str(x86_plugin), "--import-plugin",
+                    str(import_plugin), "--bound-pairs", str(bound_pairs),
+                    "--abi-plugin", str(abi_plugin)]
     (folder / "batch-command.json").write_text(json.dumps(command, indent=2) + "\n")
     with (folder / "batch-runner.log").open("w") as log:
         code = subprocess.run(command, cwd=ROOT, stdout=log,
@@ -284,7 +308,9 @@ def check_module_versions(candidates, build):
                                f"boot image expects {release}")
 
 
-def candidate_package(row, source, run, build, btf):
+def candidate_package(row, source, run, build, btf, frontend="arch",
+                      source_ir=None, x86_plugin=None, import_plugin=None,
+                      bound_pairs=None, abi_plugin=None):
     """Probe a non-fixture candidate with the same generated package path."""
     if row["kind"] == "file_class":
         ops_type = "file_operations"
@@ -302,8 +328,35 @@ def candidate_package(row, source, run, build, btf):
                "targets": {row["object"]: ""}, "ops_type": ops_type}
     if ops_type == "file_operations":
         fixture["handle_base"] = "0xe4000001"
-    package = fixture_package(fixture, [row], run, build, btf)
-    return package, run / "packages" / fixture["name"]
+    package = fixture_package(fixture, [row], run, build, btf, frontend,
+                              source_ir, x86_plugin, import_plugin,
+                              bound_pairs, abi_plugin)
+    return package, run / ("packages-x86" if frontend == "x86" else "packages") / fixture["name"]
+
+
+def package_mask(package):
+    return json.loads((package / "package-plan.json").read_text())["method_mask"]
+
+
+def generated_package(fixture, targets, run, build, btf, x86_inputs):
+    """Try P/U first; retain the larger generated route if P cannot cover it."""
+    x86 = None
+    if x86_inputs:
+        x86 = fixture_package(fixture, targets, run, build, btf, "x86",
+                              *x86_inputs)
+    arch = fixture_package(fixture, targets, run, build, btf)
+    if x86 and (not arch or package_mask(x86) | package_mask(arch) == package_mask(x86)):
+        chosen, frontend = x86, "x86"
+    else:
+        chosen, frontend = arch, "arch" if arch else "none"
+    choice = run / "package-choice" / (fixture["name"] + ".json")
+    choice.parent.mkdir(parents=True, exist_ok=True)
+    choice.write_text(json.dumps({
+        "x86_mask": hex(package_mask(x86)) if x86 else None,
+        "arch_mask": hex(package_mask(arch)) if arch else None,
+        "chosen": frontend,
+    }, indent=2) + "\n")
+    return chosen, frontend
 
 
 def run_fixture(fixture, run, build, package=None):
@@ -343,7 +396,17 @@ def main():
                         help="enable missing listed modules in the shared build")
     parser.add_argument("--generated-packages", action="store_true",
                         help="build all workload packages with the generic ops generator")
+    parser.add_argument("--x86-ir", action="store_true",
+                        help="use P's x86 IR source front end and U's bound imports")
+    parser.add_argument("--x86-build", type=Path,
+                        default=ROOT / "results/p-planner-20261001/build")
+    parser.add_argument("--x86-build-extra", type=Path,
+                        help="additional Clang Kbuild commands, e.g. enabled modules")
+    parser.add_argument("--bound-pairs", type=Path,
+                        default=ROOT / "results/u-imports-final-20261001/pairs.tsv")
     args = parser.parse_args()
+    if args.x86_ir and not args.generated_packages:
+        parser.error("--x86-ir requires --generated-packages")
     run, build = args.run.resolve(), args.build.resolve()
     if run.exists() and any(run.iterdir()):
         parser.error(f"run directory is not empty: {run}")
@@ -370,18 +433,43 @@ def main():
         subprocess.run(["sh", str(ROOT / "experiments/modules/net/build-abi-pass.sh"),
                         str(plugin)], cwd=ROOT, stdout=log,
                        stderr=subprocess.STDOUT, check=True)
+    x86_plugin = import_plugin = bound_pairs = None
+    if args.x86_ir:
+        x86_plugin = run / "x86-ir-pass.so"
+        import_plugin = run / "u-bound-imports.so"
+        bound_pairs = args.bound_pairs.resolve()
+        if not bound_pairs.exists():
+            raise FileNotFoundError(f"U bound-pairs input missing: {bound_pairs}")
+        with (run / "x86-plugin-build.log").open("w") as log:
+            subprocess.run([sys.executable, str(ROOT /
+                "tools/componentizer/package/x86_frontend.py"), "--source",
+                "drivers/net/dummy.c", "--build", str(args.x86_build.resolve()),
+                "--out", str(run / "x86-prime"), "--plugin", str(x86_plugin)],
+                stdout=log, stderr=subprocess.STDOUT, check=True)
+        with (run / "import-plugin-build.log").open("w") as log:
+            subprocess.run(["sh", str(ROOT /
+                "tools/componentizer/imports/build-lower.sh"), str(import_plugin)],
+                cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
     compiled = {}
     for row in candidates:
         source = source_of(row)
         if source in compiled:
             continue
-        folder = run / "source" / source.removesuffix(".c")
+        folder = (run / "x86-sources" / "sources" / source.removesuffix(".c")
+                  if args.x86_ir else run / "source" / source.removesuffix(".c"))
         folder.mkdir(parents=True, exist_ok=True)
-        command = [sys.executable,
-                   str(ROOT / "tools/componentizer/arch/ebpf/compile-source.py"),
-                   source, "--object", "--opt", "2", "--arena-abi", str(plugin),
-                   "--kbuild-build", str(build),
-                   "--out", str(folder)]
+        if args.x86_ir:
+            x86_build = x86_build_for(source, [path.resolve() for path in
+                (args.x86_build_extra, args.x86_build) if path])
+            command = [sys.executable, str(ROOT /
+                       "tools/componentizer/package/x86_frontend.py"),
+                       "--source", source, "--build", str(x86_build),
+                       "--out", str(run / "x86-sources"), "--plugin", str(x86_plugin)]
+        else:
+            command = [sys.executable,
+                       str(ROOT / "tools/componentizer/arch/ebpf/compile-source.py"),
+                       source, "--object", "--opt", "2", "--arena-abi", str(plugin),
+                       "--kbuild-build", str(build), "--out", str(folder)]
         (folder / "batch-command.json").write_text(json.dumps(command, indent=2) + "\n")
         with (folder / "batch-runner.log").open("w") as log:
             try:
@@ -390,14 +478,17 @@ def main():
                 code = result.returncode
             except subprocess.TimeoutExpired:
                 code = 124
-        obj = folder / "source.o"
-        ok = code == 0 and obj.exists() and obj.read_bytes()[:4] == b"\x7fELF"
+        obj = folder / ("source.ll" if args.x86_ir else "source.o")
+        ok = code == 0 and obj.exists() and (obj.read_text().startswith("; ModuleID")
+              if args.x86_ir else obj.read_bytes()[:4] == b"\x7fELF")
         logs = "\n".join(p.read_text(errors="replace") for p in (
             folder / "batch-runner.log", folder / "compile.log",
             folder / "scaffold.log", folder / "arch/rq-offsets.log") if p.exists())
         compiled[source] = (ok, "" if ok else first_compile_error(logs), folder)
         print(f"compile {source}: {'pass' if ok else compiled[source][1]}", flush=True)
     fixture_results = {}
+    fixture_folders = {}
+    package_frontends = {}
     packages = {}
     if not args.compile_only:
         if args.generated_packages:
@@ -408,13 +499,36 @@ def main():
                                 "btf", "dump", "file", str(build / "vmlinux"),
                                 "format", "raw"], stdout=output, check=True)
         for fixture in FIXTURES:
-            package = (fixture_package(fixture, candidates, run, build, btf)
-                       if args.generated_packages else None)
+            source = source_of(next(row for row in candidates
+                                    if row["object"] in fixture["targets"]))
+            x86_inputs = ((compiled[source][2] / "source.ll", x86_plugin,
+                           import_plugin, bound_pairs, plugin)
+                          if args.x86_ir and compiled[source][0] else None)
+            if args.x86_ir:
+                package, frontend = generated_package(
+                    fixture, candidates, run, build, btf, x86_inputs)
+            else:
+                package = (fixture_package(fixture, candidates, run, build, btf)
+                           if args.generated_packages else None)
+                frontend = "arch" if package else "none"
             packages[fixture["name"]] = package
+            package_frontends[fixture["name"]] = frontend
             if args.generated_packages and package is None:
                 print(f"package {fixture['name']}: unsupported", flush=True)
                 continue
-            fixture_results[fixture["name"]] = run_fixture(fixture, run, build, package)
+            kvm_run = run / frontend if args.x86_ir else run
+            result = run_fixture(fixture, kvm_run, build, package)
+            if args.x86_ir and frontend == "x86" and (
+                result[0] or fixture["verifier"] not in result[1] or
+                not all(marker in result[1] for marker in fixture["targets"].values())):
+                fallback = run / "packages" / fixture["name"] / "package"
+                if fallback.exists():
+                    result = run_fixture(fixture, run / "arch", build, fallback)
+                    packages[fixture["name"]] = fallback
+                    package_frontends[fixture["name"]] = "arch"
+                    kvm_run = run / "arch"
+            fixture_results[fixture["name"]] = result
+            fixture_folders[fixture["name"]] = kvm_run / (fixture["name"] + "-kvm")
             print(f"kvm {fixture['name']}: rc={fixture_results[fixture['name']][0]}",
                   flush=True)
     rows = []
@@ -430,21 +544,37 @@ def main():
                   else "absent_from_vmlinux")
         result = dict(kind=row["kind"], candidate=row["object"], source=source,
                       shared_build=shared, tu_compile="pass" if ok else "fail",
-                      package_compile="not_run",
+                      package_compile="not_run", package_frontend="none",
                       load="not_run", takeover="not_run", first_failure="",
                       evidence=str(folder.relative_to(ROOT)))
         fixture = next((item for item in FIXTURES if row["object"] in item["targets"]), None)
         if not fixture and row["kind"] == "file_class" and ok:
             class_results[row["object"]] = class_compile(
-                row, source, folder, build, plugin, config, run)
+                row, source, folder, build, plugin, config, run, args.x86_ir)
             class_ok, class_problem, class_folder = class_results[row["object"]]
             result["tu_compile"] = "pass" if class_ok else "fail"
             if class_folder != folder:
                 result["evidence"] += ";" + str(class_folder.relative_to(ROOT))
             result["first_failure"] = class_problem
         if not fixture and result["tu_compile"] == "pass":
-            if args.generated_packages:
-                package, package_folder = candidate_package(row, source, run, build, btf)
+            if args.generated_packages and not args.compile_only:
+                x86_package = None
+                if args.x86_ir:
+                    x86_package, x86_folder = candidate_package(
+                        row, source, run, build, btf, "x86", folder / "source.ll",
+                        x86_plugin, import_plugin, bound_pairs, plugin)
+                    if x86_folder:
+                        result["evidence"] += ";" + str(x86_folder.relative_to(ROOT))
+                arch_package, package_folder = candidate_package(
+                    row, source, run, build, btf)
+                if x86_package and (not arch_package or
+                        package_mask(x86_package) | package_mask(arch_package) ==
+                        package_mask(x86_package)):
+                    package = x86_package
+                    result["package_frontend"] = "x86"
+                else:
+                    package = arch_package
+                    result["package_frontend"] = "arch" if package else "none"
                 if package_folder:
                     result["evidence"] += ";" + str(package_folder.relative_to(ROOT))
                 result["package_compile"] = "pass" if package else "fail"
@@ -458,8 +588,9 @@ def main():
                 result["evidence"] += ";" + str(probe_folder.relative_to(ROOT))
         if fixture and fixture["name"] in fixture_results:
             code, guest, runner = fixture_results[fixture["name"]]
-            fixture_folder = run / (fixture["name"] + "-kvm")
+            fixture_folder = fixture_folders[fixture["name"]]
             result["evidence"] += ";" + str(fixture_folder.relative_to(ROOT))
+            result["package_frontend"] = package_frontends[fixture["name"]]
             package = (packages[fixture["name"]] / "provider.bpf.o"
                        if args.generated_packages else
                        fixture_folder / "source-provider" / fixture["object"])
@@ -475,10 +606,14 @@ def main():
                     else "fixture_build_or_boot")
             elif result["takeover"] == "fail":
                 result["first_failure"] = "kvm_oracle"
-        elif args.generated_packages and fixture and packages.get(fixture["name"]) is None:
+        elif args.generated_packages and not args.compile_only and fixture and packages.get(fixture["name"]) is None:
+            result["package_compile"] = "fail"
             result["first_failure"] = "generated_package_unsupported"
             result["evidence"] += ";" + str((run / "packages" /
                 fixture["name"]).relative_to(ROOT))
+            if args.x86_ir:
+                result["evidence"] += ";" + str((run / "packages-x86" /
+                    fixture["name"]).relative_to(ROOT))
         elif not args.compile_only and not result["first_failure"]:
             result["first_failure"] = "no_component_package"
         if shared in ("excluded", "absent_from_vmlinux"):
