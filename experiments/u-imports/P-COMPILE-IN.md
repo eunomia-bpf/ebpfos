@@ -104,3 +104,39 @@ one loads an object with no recognized program. **Zero programs reached
 the stock verifier or executed.** This image is newer than P's IR build;
 layout parity with that build was not established. Arena compat provides
 isolation, not verification.
+
+## Reachability-preserving provider closure
+
+Whole translation-unit linking retained unrelated source code and globals.
+U now internalizes every provider definition except the imported function
+roots, drops `llvm.used` export metadata, and runs LLVM global DCE before
+linking. This keeps referenced constant and writable global definitions.
+The earlier `llvm-extract` trial omitted those global definitions; its raw
+directories carry `INVALID.txt` and none of its apparent state reductions
+are counted here. A same-name static printk helper from two provider units
+links as two local definitions under the corrected pass.
+
+The corrected 37-object run at `results/u-imports-closure-37-20261001/`
+still defines 324/346 starting import occurrences. Thirty objects stop on
+unadmitted writable state, two fail BPF codegen, and five emit ELFs. The
+retained closures have 6,946 inline-asm sites (230 forms), versus 10,294
+before provider slicing. Writable state has 1,827 unit-global rows (1,196
+names), versus 2,198 before slicing. These remain real blockers.
+
+| Unresolved frontier | Unit-symbol rows | Distinct names |
+| --- | ---: | ---: |
+| Same-build C function, pending further compile-in | 3,727 | 1,166 |
+| C state, pending admitted arena root | 761 | 125 |
+| Assembly-provided symbol | 12 | 2 |
+| Generated operation | 73 | 10 |
+| Linker-defined symbol without leaf owner | 29 | 3 |
+
+No compiled export or native donor call was bound. These pending rows are
+static import candidates, not measured `D_L`. A real four-vCPU KVM guest
+retried the five ELFs: three failed external BTF lookup, one had no typed
+program entry, and one loaded with no recognized program. Zero programs
+reached the stock verifier or executed. Raw:
+`results/u-imports-closure-37-kvm-20261001/guest.log` (Linux image SHA-256
+`8a71103569afcec2639c293ce5e5b4d0b1b700bfcbc091abba52045c9b1e70dd`).
+This guest image is newer than the P IR snapshot; layout parity was not
+established. Arena compat supplies isolation, not verification.
