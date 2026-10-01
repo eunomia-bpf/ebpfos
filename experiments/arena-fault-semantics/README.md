@@ -61,3 +61,16 @@ that every converted pointer fails or establish a universal release-latency
 bound. Automatic lowering must preserve the kfunc's expected arena address
 representation across allocation, dereference, and free; a successful void
 free call alone is not evidence that memory was released.
+
+## Freeing the allocator's raw return
+
+The offset-mode probe also exercises the pointer returned directly by
+`bpf_arena_alloc_pages`. After clearing the prior page, it allocates at the
+same address, passes that **uncast** return value to
+`bpf_arena_free_pages`, and allocates once more. In the four-vCPU KVM run
+`results/arena-fault-free-raw-return-final-20261001/`, the guest reported
+`ARENA_RAW_RETURN_RESULT value=0`: both allocations succeeded around the
+free. Disassembly shows the kfunc's returned `r0` moved directly into the
+free argument register, without an address-space cast. This gives a working
+single-page lifecycle pattern for the tested carrier. It does not establish
+general memory safety or a complete object-lifetime translation.

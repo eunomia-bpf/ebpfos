@@ -73,12 +73,13 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	> "$result/console.log" 2>&1
 qemu_status=$?
 set -e
-grep -E 'ARENA_(FAULT|FREE)_' "$result/console.log" > "$result/summary.txt" || true
+grep -E 'ARENA_(FAULT|FREE|RAW_RETURN)_' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 if test "$mode" = offset; then
 	grep -q '^ARENA_FAULT_SEMANTICS_PASS' "$result/console.log"
+	grep -q '^ARENA_RAW_RETURN_RESULT value=0' "$result/console.log"
 else
 	grep -q '^ARENA_CASTED_FREE_OBSERVED' "$result/console.log"
 fi

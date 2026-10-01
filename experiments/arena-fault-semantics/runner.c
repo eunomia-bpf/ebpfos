@@ -46,7 +46,7 @@ int main(void)
 	union bpf_attr attr = {};
 	int map, program, read_empty, write_empty, after_alloc, after_write;
 	int free_result, read_immediate, write_immediate;
-	int read_delayed, after_realloc;
+	int read_delayed, after_realloc, raw_return = -2;
 
 	attr.map_type = BPF_MAP_TYPE_ARENA;
 	attr.max_entries = 1;
@@ -75,18 +75,25 @@ int main(void)
 	sleep(1);
 	read_delayed = run_method(program, 6);
 	after_realloc = run_method(program, 8);
+#ifndef EXPECT_CASTED_FREE
+	raw_return = run_method(program, 9);
+#endif
 	printf("ARENA_FAULT_RESULT read_empty=%d write_then_read_empty=%d after_alloc=%d after_write=%d\n",
 		read_empty, write_empty, after_alloc, after_write);
 	printf("ARENA_FREE_RESULT free=%d read_immediate=%d write_then_read_immediate=%d read_after_1s=%d after_realloc=%d\n",
 		free_result, read_immediate, write_immediate, read_delayed,
 		after_realloc);
+#ifndef EXPECT_CASTED_FREE
+	printf("ARENA_RAW_RETURN_RESULT value=%d\n", raw_return);
+#endif
 	close(program);
 	close(map);
 	if (read_empty || write_empty || after_alloc || after_write != 41 ||
 	    free_result)
 		return 1;
 #ifndef EXPECT_CASTED_FREE
-	if (read_immediate || write_immediate || read_delayed || after_realloc)
+	if (read_immediate || write_immediate || read_delayed || after_realloc ||
+	    raw_return)
 		return 1;
 #endif
 #ifdef EXPECT_CASTED_FREE

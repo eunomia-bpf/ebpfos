@@ -52,6 +52,20 @@ int arena_fault_probe(struct request *request)
 		word = arena_word((void __arena *)word);
 		return (int)*word;
 	}
+	if (request->method == 9) {
+		void __arena *page;
+
+		/* Retire the page left by method 8, then test the raw return. */
+		bpf_arena_free_pages(&arena, (void __arena *)ARENA_BASE, 1);
+		page = bpf_arena_alloc_pages(&arena,
+			(void __arena *)ARENA_BASE, 1, -1, 0);
+		if (!page)
+			return 1;
+		bpf_arena_free_pages(&arena, page, 1);
+		page = bpf_arena_alloc_pages(&arena,
+			(void __arena *)ARENA_BASE, 1, -1, 0);
+		return page ? 0 : 2;
+	}
 	asm volatile("" : : "r"(&arena) : "memory");
 	word = arena_word((void __arena *)ARENA_BASE);
 	if (request->method == 1)
