@@ -1,0 +1,13 @@
+{
+  "source": "drivers/char/hw_random/virtio-rng.c",
+  "callback": "random_recv_done",
+  "queue_type": "virtqueue",
+  "queue_device_field": "vdev",
+  "queue_private_field": "priv",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "owner_type": "virtrng_info",
+  "owner_queue_field": "vq",
+  "owner_data_field": "data_avail",
+  "owner_completion_field": "have_data"
+}

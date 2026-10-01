@@ -33,8 +33,8 @@
   Raw: `results/m3-vconsole-live-20261001T211758Z/`; cost and boundary:
   `virtio-console-summary.md`. Zero new effects or arch headers.
 - Stock verifier throughout; no arena isolation, verifier changes or bytecode hiding.
-- Virtqueue scan: nine callbacks have IR stores in the shared config; three
-  lack Kbuild commands. Isolated Kbuild adds virtio-rng's callback store.
-  Raw: `results/m3-vq-rng-20261001/inventory/`; see
-  `virtqueue-inventory-summary.md` and `virtio-rng-selection.md`. Next:
-  generic completion effect and live owner route for virtio-rng.
+- Virtqueue scan: nine callbacks in shared Kbuild; isolated Kbuild adds
+  virtio-rng. Its unchanged callback now compiles as non-sleepable BPF and
+  loads on the stock verifier in KVM (optional BTF metadata rejected).
+  Raw: `results/m3-vq-rng-provider-load-20261001/guest.log`; details:
+  `virtio-rng-provider-summary.md`. Next: generic effect and live owner route.
