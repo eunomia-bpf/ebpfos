@@ -159,20 +159,32 @@ def guest_results(log):
 
 
 def guest_failure(detail):
+    if "VERIFIER_LOG_BEGIN" in detail:
+        verifier = detail.split("VERIFIER_LOG_BEGIN", 1)[1].split(
+            "VERIFIER_LOG_END", 1)[0]
+    else:
+        verifier = ""
     patterns = (
-        ("unresolved_external_btf", r"failed to find (?:kernel )?BTF|extern.*BTF|BTF type ID.*not found"),
-        ("unsupported_extern_section", r"unrecognized data section|unsupported.*extern"),
         ("missing_program_type", r"program type.*not specified|failed to guess program type"),
         ("verifier_invalid_access", r"invalid mem access|invalid access to map value|invalid indirect read"),
-        ("verifier_pointer_type", r"R\d+ type=|expected=|pointer type"),
+        ("verifier_pointer_type", r"reference type.*cannot be determined|R\d+ type=.*expected|pointer type"),
         ("verifier_stack", r"stack depth|stack limit|stack size"),
         ("verifier_reference", r"Unreleased reference|reference leak"),
-        ("verifier_complexity", r"too many instructions|processed .* insns|complexity limit"),
+        ("verifier_complexity", r"too many instructions|complexity limit|program is too large"),
+        ("verifier_unknown_call", r"unknown func|unknown helper|invalid func"),
+        ("verifier_unknown_opcode", r"unknown opcode|invalid BPF instruction"),
     )
     for name, pattern in patterns:
-        if re.search(pattern, detail, re.I):
+        if re.search(pattern, verifier, re.I):
             return name
-    return "verifier_reject" if "VERIFIER_LOG_BEGIN" in detail else "loader_or_import_reject"
+    if re.search(r"failed to find (?:kernel )?BTF|extern.*BTF|BTF type ID.*not found",
+                 detail, re.I):
+        return "unresolved_external_btf"
+    if "OPEN_FAIL" in detail:
+        return "libbpf_open_failed"
+    if verifier.strip():
+        return "verifier_reject"
+    return "libbpf_load_failed"
 
 
 def load_batch(rows, out, image, number):
