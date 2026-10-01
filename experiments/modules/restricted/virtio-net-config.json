@@ -1,0 +1,14 @@
+{
+  "source": "drivers/net/virtio_net.c",
+  "callback": "virtnet_config_changed",
+  "driver_table": "virtio_net_driver",
+  "registration_function": "virtnet_probe",
+  "remove_function": "virtnet_remove",
+  "owner_path": "device",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "owner_type": "virtnet_info",
+  "owner_device_field": "vdev",
+  "owner_work_field": "config_work",
+  "workqueue_symbol": "system_percpu_wq"
+}

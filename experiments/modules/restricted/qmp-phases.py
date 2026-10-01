@@ -8,10 +8,14 @@ import time
 
 socket_path, log_path = sys.argv[1:3]
 mode = sys.argv[3] if len(sys.argv) > 3 else "port"
-if mode not in ("port", "block"):
+if mode not in ("port", "block", "net"):
     raise ValueError(mode)
-marker = "M3_CONTROL_TRIGGER phase=" if mode == "port" else "M3_BLK_TRIGGER phase="
-done = "M3_CONTROL_GUEST_RC=" if mode == "port" else "M3_BLK_GUEST_RC="
+marker = {"port": "M3_CONTROL_TRIGGER phase=",
+          "block": "M3_BLK_TRIGGER phase=",
+          "net": "M3_NET_TRIGGER phase="}[mode]
+done = {"port": "M3_CONTROL_GUEST_RC=",
+        "block": "M3_BLK_GUEST_RC=",
+        "net": "M3_NET_GUEST_RC="}[mode]
 deadline = time.monotonic() + 100
 while not Path(socket_path).exists():
     if time.monotonic() > deadline:
@@ -53,9 +57,12 @@ with socket.socket(socket.AF_UNIX) as connection:
                 execute({"execute": "device_add", "arguments": {
                     "driver": "virtserialport", "id": f"hot{number}",
                     "chardev": f"hot{number}", "name": f"m3-hot{number}"}})
-            else:
+            elif mode == "block":
                 execute({"execute": "block_resize", "arguments": {
                     "device": "drive0", "size": (20 + number * 4) << 20}})
+            else:
+                execute({"execute": "set_link", "arguments": {
+                    "name": "net0", "up": bool(number % 2)}})
             print(f"M3_QMP_EVENT mode={mode} phase={number}", flush=True)
             seen.add(number)
         time.sleep(0.05)

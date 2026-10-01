@@ -1,13 +1,8 @@
 # M3 restricted callbacks (2026-10-01)
 
-- **Live null_blk softirq and hrtimer:** unchanged `main.c`, generated
-  registration route and one generic block-completion effect. Native,
-  executed-fault fallback, component and rollback passed in KVM. Raw:
-  `results/m3-restricted-fault-20261001/mode-{1,2}/guest.log`.
-- **Live NBD softirq:** unchanged callback took over `/dev/nbd0` read/write,
-  including fault fallback and native return. See `nbd-summary.md`.
-- **Live null_blk bandwidth hrtimer:** source callback took over a throttled
-  queue with fallback and rollback. See `bandwidth-summary.md`.
+- **Live block callbacks:** unchanged null_blk softirq/hrtimer and bandwidth
+  timer, plus NBD softirq, passed native, fault, source and rollback in KVM.
+  Raw: `results/m3-restricted-fault-20261001/`; see `nbd-summary.md` and `bandwidth-summary.md`.
 - **Live HPET hard IRQ:** unchanged callback, generated IRQ route and generic
   shared-status effect. A live `/dev/hpet` fd passed source takeover, fault
   fallback and rollback; mode change to nonperiodic returned to native.
@@ -37,4 +32,8 @@
   the same work effect with its original `virtblk_wq`. Four QMP resizes,
   direct I/O at each new device end, fault fallback and rollback passed.
   Raw: `results/m3-vblk-config-live-20261001/`; see `virtio-blk-config-summary.md`.
-- Next: reuse the same device work route on virtio-net link-status changes.
+- **Live virtio-net config IRQ:** unchanged `virtnet_config_changed` reused
+  the work effect and device-table route with zero new effects. Four QMP
+  link changes passed native, fault, source and rollback on an open socket.
+  Raw: `results/m3-vnet-config-live-20261001/`; see `virtio-net-config-summary.md`.
+- Next: inventory the remaining restricted callbacks for reusable effect boundaries.
