@@ -5460,16 +5460,23 @@ bool unique_block_predecessor(LLVMValueRef function,
 }
 
 // An array GEP's static extent does not bound its index, even with `inbounds`:
-// LLVM allows one-past pointers and indexes into larger allocations. Restrict
-// this transform to a complete global array allocation whose derived pointer
-// is used only by direct loads. Such a load outside the allocation is
-// undefined; all defined loads already have an index in [0, extent).
+// LLVM allows one-past pointers and indexes into larger allocations. Every
+// defined dereference through a `[N x T]` array has an index in [0, N); the
+// only defined exception is the one-past address `arr[N]`, which is not
+// dereferenced. Masking the index with `N - 1` (N a power of two) leaves every
+// defined dereference unchanged and makes the bound visible to the BPF
+// verifier as arithmetic on the index.
 //
-// A power-of-two mask leaves every defined index unchanged and makes the
-// bound visible to the BPF verifier after a map-backed global-state reload.
+// A derived pointer is transformed only when every use of it is a direct load
+// or store, so a masked index can never escape as a bounded-looking address.
+// The four-operand form indexes a struct field; it is accepted only when that
+// field is a power-of-two-length array at the struct's tail, which is the
+// `array[count]` shape of a counted batch and the only shape whose one-past
+// index stays within the enclosing object.
 size_t bound_fixed_extent_array_indexes(LLVMContextRef context,
                                         LLVMModuleRef module) {
   LLVMBuilderRef builder = LLVMCreateBuilderInContext(context);
+  LLVMTargetDataRef layout = LLVMGetModuleDataLayout(module);
   size_t bounded = 0;
   for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
        function = LLVMGetNextFunction(function)) {
@@ -5482,48 +5489,74 @@ size_t bound_fixed_extent_array_indexes(LLVMContextRef context,
         if (!LLVMIsAGetElementPtrInst(current))
           continue;
         LLVMTypeRef source = LLVMGetGEPSourceElementType(current);
-        // 11 is LLVMArrayTypeKind.
-        if (!source || LLVMGetTypeKind(source) != 11)
+        if (!source)
           continue;
-        LLVMValueRef base = LLVMGetOperand(current, 0);
-        if (!base || !LLVMIsAGlobalVariable(base))
-          continue;
-        unsigned long long extent = LLVMGetArrayLength2(source);
-        if (extent < 2 || (extent & (extent - 1)))
-          continue;
-        // `[N x T]` is indexed as (pointer, 0, element): anything else is a
-        // different shape and is left alone rather than guessed at.
-        if (LLVMGetNumOperands(current) != 3)
-          continue;
+        unsigned index_operand = 0;
+        LLVMTypeRef extent_type = nullptr;
         LLVMValueRef outer = LLVMGetOperand(current, 1);
-        LLVMValueRef element = LLVMGetOperand(current, 2);
-        if (!outer || !element || !LLVMIsAConstantInt(outer) ||
+        if (!outer || !LLVMIsAConstantInt(outer) ||
             LLVMConstIntGetZExtValue(outer) != 0)
           continue;
+        // 11 is LLVMArrayTypeKind, 10 is LLVMStructTypeKind.
+        if (LLVMGetTypeKind(source) == 11) {
+          // `[N x T]` is indexed as (pointer, 0, element): anything else is a
+          // different shape and is left alone rather than guessed at.
+          if (LLVMGetNumOperands(current) != 3)
+            continue;
+          index_operand = 2;
+          extent_type = source;
+        } else if (LLVMGetTypeKind(source) == 10) {
+          if (LLVMGetNumOperands(current) != 4)
+            continue;
+          LLVMValueRef field = LLVMGetOperand(current, 2);
+          if (!field || !LLVMIsAConstantInt(field))
+            continue;
+          unsigned field_index = (unsigned)LLVMConstIntGetZExtValue(field);
+          if (field_index >= LLVMCountStructElementTypes(source))
+            continue;
+          LLVMTypeRef field_type =
+              LLVMStructGetTypeAtIndex(source, field_index);
+          if (!field_type || LLVMGetTypeKind(field_type) != 11)
+            continue;
+          if (LLVMOffsetOfElement(layout, source, field_index) +
+                  LLVMABISizeOfType(layout, field_type) !=
+              LLVMABISizeOfType(layout, source))
+            continue;
+          index_operand = 3;
+          extent_type = field_type;
+        } else {
+          continue;
+        }
+        unsigned long long extent = LLVMGetArrayLength2(extent_type);
+        if (extent < 2 || (extent & (extent - 1)))
+          continue;
+        LLVMValueRef element = LLVMGetOperand(current, index_operand);
         // A constant index already carries its own bound.
-        if (LLVMIsAConstant(element))
+        if (!element || LLVMIsAConstant(element))
           continue;
         LLVMTypeRef element_type = LLVMTypeOf(element);
         if (!element_type || LLVMGetTypeKind(element_type) != 8)
           continue;
-        bool only_direct_loads = false;
+        bool only_direct_access = false;
         for (LLVMUseRef use = LLVMGetFirstUse(current); use;
              use = LLVMGetNextUse(use)) {
           LLVMValueRef user = LLVMGetUser(use);
-          if (!LLVMIsALoadInst(user) || LLVMGetOperand(user, 0) != current) {
-            only_direct_loads = false;
+          bool load = LLVMIsALoadInst(user) && LLVMGetOperand(user, 0) == current;
+          bool store =
+              LLVMIsAStoreInst(user) && LLVMGetOperand(user, 1) == current;
+          if (!load && !store) {
+            only_direct_access = false;
             break;
           }
-          only_direct_loads = true;
+          only_direct_access = true;
         }
-        if (!only_direct_loads)
+        if (!only_direct_access)
           continue;
         LLVMPositionBuilderBefore(builder, current);
-        LLVMValueRef mask =
-            LLVMConstInt(element_type, extent - 1, 0);
+        LLVMValueRef mask = LLVMConstInt(element_type, extent - 1, 0);
         LLVMValueRef masked =
             LLVMBuildAnd(builder, element, mask, "ebpfos.extent.index");
-        LLVMSetOperand(current, 2, masked);
+        LLVMSetOperand(current, index_operand, masked);
         ++bounded;
       }
     }

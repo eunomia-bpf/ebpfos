@@ -68,6 +68,15 @@ BPF_AND64_IMM = 0x57
 # type except PTR_TO_ARENA (verifier.c adjust_reg_min_max_vals), so it needs
 # the same addr_space_cast normalization the pointer-word dereferences get.
 BPF_BITWISE_ALU_OPS = (0x40, 0x50, 0xa0)
+# The shift op group (BPF_LSH/BPF_RSH/BPF_ARSH, the 64-bit shift classes
+# `code & 0xf0` in `0x60`/`0x70`/`0x80`).  A pointer-class destination of a
+# shift is verifier-illegal for every pointer type but PTR_TO_ARENA: all three
+# reduce to ``adjust_ptr_min_max_vals`` ``default:`` (EACCES, "pointer
+# arithmetic with <<= operator prohibited").  It needs the same addr_space_cast
+# normalization the bitwise and pointer-add destinations get.  MUL
+# (class `0x20`) is deliberately excluded: an arbitrary pointer*scalar is not
+# a valid arena offset, whereas a power-of-two shift is.
+BPF_SHIFT_ALU_OPS = (0x60, 0x70, 0x80)
 BPF_ST_MEM_W = 0x62
 BPF_STX_W = 0x63
 BPF_STX_B = 0x73
@@ -2125,6 +2134,71 @@ def arena_pointer_load_casts(
         return ops & 0xf, ops >> 4
 
 
+    def add_destination(index: int) -> tuple[int, int] | None:
+        # A ``dst += src`` whose destination is a slot-1/slot-2 map value,
+        # arena word, or mixed pointer held as such, and whose source is an
+        # unbounded-min scalar.  The verifier's pointer arithmetic admits the
+        # source only when its minimum is bounded (``check_reg_sane_offset_scalar``
+        # rejects ``smin == S64_MIN`` with "math between map_value pointer and
+        # register with unbounded min value is not allowed"); the packed
+        # memcpy byte-copy loop hits exactly this on its counter add,
+        # ``r0 = src(MPV); r0 += counter``, on the loop's second iteration.
+        # The existing LDX-side cast sits *after* the add and so cannot
+        # rescue it -- the add needs its own cast.  Casting the destination
+        # before the add turns it into ``PTR_TO_ARENA``, whose class admits any
+        # ALU operation with no bound check (``adjust_reg_min_max_vals``).  The
+        # pinned x86 JIT leaves the ``imm == 1`` cast a no-op: the MOV falls
+        # through to ``emit_movsx_reg(num_bits=1)``, which emits nothing, so
+        # the executed value is the destination's own arithmetic.
+        code, ops, _off, _immediate = instructions[index]
+        if code != BPF_ADD64_REG:
+            return None
+        return ops & 0xf, ops >> 4
+
+    def alu_pointer_source(index: int) -> tuple[int, int] | None:
+        # A ``dst += src`` / ``dst -= src`` whose destination is an ordinary
+        # scalar and whose source is a slot-1/slot-2 map value, arena word, or
+        # mixed pointer.  The verifier's ``pointer op scalar`` / ``scalar op
+        # pointer`` paths reduce to a bound check on the *scalar* operand
+        # (``check_reg_sane_offset_scalar`` rejects ``smin == S64_MIN`` with
+        # "math between map_value pointer and register with unbounded min
+        # value is not allowed"), and a scalar reloaded through the stack
+        # carries no provable minimum.  The destination's class cannot rescue
+        # it: casting it would join two pointer classes, which the pinned
+        # verifier rejects outright.  Instead the *source* is cast to
+        # ``PTR_TO_ARENA`` before the ALU op; either operand being arena is
+        # the early exit that admits any ALU with no bound check
+        # (``adjust_reg_min_max_vals``, verifier.c:15774-15791).  The pinned
+        # x86 JIT leaves the ``imm == 1`` self-cast a no-op
+        # (``fixups.c`` ``emit_movsx_reg(num_bits=1)`` emits nothing), so the
+        # executed value is the source's own address.
+        code, ops, _off, _immediate = instructions[index]
+        if code not in (BPF_ADD64_REG, BPF_SUB64_REG):
+            return None
+        return ops & 0xf, ops >> 4
+
+
+    def shift_destination(index: int) -> int | None:
+        # A pointer-class destination of BPF_LSH/BPF_RSH/BPF_ARSH is rejected
+        # by the verifier (``adjust_ptr_min_max_vals`` ``default:``, EACCES,
+        # "R%d pointer arithmetic with <<= operator prohibited") for every
+        # pointer type but PTR_TO_ARENA, whose class admits any ALU op
+        # (verifier.c:15774-15791).  The packed busybox-echo launcher strides
+        # a slot-1/slot-2 map value (MPV) by a power of two as an arena
+        # offset; the addr_space_cast widens the destination's class so the
+        # shift stays executed.  MUL (class 0x20) is deliberately excluded:
+        # an arbitrary pointer*scalar is not a valid arena offset, whereas a
+        # power-of-two shift is.  The ``code & 0x07 in (0x04, 0x07)`` guard
+        # keeps ordinary stores (BPF_ST_W=0x62, BPF_ST_DW=0x7c) out of the
+        # shift op-field match.
+        code, ops, _off, _immediate = instructions[index]
+        if code & 0x07 not in (0x04, 0x07):
+            return None
+        if code & 0xf0 not in BPF_SHIFT_ALU_OPS:
+            return None
+        return ops & 0xf
+
+
     def transfer(index: int, state):
         code, ops, off, immediate = instructions[index]
         destination = ops & 0xf
@@ -2328,6 +2402,23 @@ def arena_pointer_load_casts(
                     and (index, subtracted[0]) not in seen):
                 seen.add((index, subtracted[0]))
                 found.append((index, subtracted[0]))
+            added = add_destination(index)
+            if (added is not None and state[0][added[0]] in (MPV, WORD, MIXED)
+                    and (index, added[0]) not in seen):
+                seen.add((index, added[0]))
+                found.append((index, added[0]))
+            source_cast = alu_pointer_source(index)
+            if (source_cast is not None
+                    and state[0][source_cast[0]] in (PLAIN, WORD)
+                    and state[0][source_cast[1]] in (MPV, MIXED)
+                    and (index, source_cast[1]) not in seen):
+                seen.add((index, source_cast[1]))
+                found.append((index, source_cast[1]))
+            shifted = shift_destination(index)
+            if (shifted is not None and state[0][shifted] in (MPV, MIXED)
+                    and (index, shifted) not in seen):
+                seen.add((index, shifted))
+                found.append((index, shifted))
             outgoing = transfer(index, state)
             # A pseudo-call edge hands the callee the caller's live registers
             # as its arguments and a fresh stack frame (verifier.c
@@ -2467,6 +2558,17 @@ def arena_pointer_load_casts(
         if (subtracted is not None and state[0][subtracted[0]] == MPV
                 and state[0][subtracted[1]] in (WORD, MIXED)):
             contextual_found.add((index, subtracted[0]))
+        added = add_destination(index)
+        if (added is not None and state[0][added[0]] in (MPV, WORD, MIXED)):
+            contextual_found.add((index, added[0]))
+        source_cast = alu_pointer_source(index)
+        if (source_cast is not None
+                and state[0][source_cast[0]] in (PLAIN, WORD)
+                and state[0][source_cast[1]] in (MPV, MIXED)):
+            contextual_found.add((index, source_cast[1]))
+        shifted = shift_destination(index)
+        if shifted is not None and state[0][shifted] in (MPV, MIXED):
+            contextual_found.add((index, shifted))
 
         if instructions[index][0] == BPF_EXIT and context:
             call_site = context[-1]

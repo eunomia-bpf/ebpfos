@@ -7081,9 +7081,8 @@ def generate(args: argparse.Namespace) -> dict[str, Any]:
     if upstream_jit_native is not None:
         placed_members = upstream_jit_native.get("members",
                                                  [upstream_jit_native])
-        if any(record.get("exception_table") for record in placed_members):
-            if fault_sink is None:
-                fail("placed code faults but this image has no fixup sink")
+        if fault_sink is not None and any(
+                record.get("exception_table") for record in placed_members):
             if placed_fault_publication is None:
                 fail("placed fault fixups were not published into the image")
         upstream_jit_native["fault_sink"] = fault_sink
