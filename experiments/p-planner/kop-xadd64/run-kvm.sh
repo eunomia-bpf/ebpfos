@@ -10,6 +10,10 @@ mkdir -p "$out/rootfs/bin" "$out/rootfs/dev" "$out/rootfs/proc" "$out/rootfs/sys
 cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
 	-o "$out/rootfs/bin/probe" "$root/experiments/p-planner/kop-xadd64/probe.c" \
 	-l:libbpf.so.1 -lelf -lz -pthread
+cc -std=c11 -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
+	-o "$out/rootfs/bin/probe-family" \
+	"$root/experiments/p-planner/kop-xadd64/probe-family.c" \
+	-l:libbpf.so.1 -lelf -lz
 cp /bin/busybox "$out/rootfs/bin/busybox"
 ldd "$out/rootfs/bin/probe" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
@@ -26,6 +30,9 @@ echo P_KOP_GUEST_BEGIN
 /bin/probe
 rc=$?
 echo P_KOP_PROBE_RC=$rc
+/bin/probe-family
+family_rc=$?
+echo P_KOP_FAMILY_RC=$family_rc
 echo P_KOP_GUEST_END
 /bin/busybox sync
 /bin/busybox devmem 0xf4 8 0 2>/dev/null || true
@@ -46,4 +53,5 @@ qemu_rc=$?
 set -e
 echo "$qemu_rc" > "$out/qemu-exit-code.txt"
 grep -q 'P_KOP_PROBE_RC=0' "$out/guest.log"
+grep -q 'P_KOP_FAMILY_RC=0' "$out/guest.log"
 grep -q 'P_KOP_GUEST_END' "$out/guest.log"
