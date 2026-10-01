@@ -1,0 +1,8 @@
+# Each row authorizes one scalar observation or operation on a scoped skb.
+field struct.sk_buff 5 bpf_ebpfos_effect_net_skb_len
+field struct.sk_buff 6 bpf_ebpfos_effect_net_skb_data_len
+field struct.sk_buff 9 bpf_ebpfos_effect_net_skb_queue_mapping
+call skb_might_realloc bpf_ebpfos_effect_net_skb_might_realloc
+call skb_headlen bpf_ebpfos_effect_net_skb_headlen
+call __pskb_pull_tail bpf_ebpfos_effect_net_skb_pull_tail
+call skb_get_queue_mapping bpf_ebpfos_effect_net_skb_queue_mapping
