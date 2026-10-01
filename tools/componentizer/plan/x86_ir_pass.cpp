@@ -499,6 +499,24 @@ struct Lower : PassInfoMixin<Lower> {
                                       builder.CreateAdd(old, one);
             replacement = builder.CreateZExt(builder.CreateICmpEQ(
                 next, ConstantInt::get(integer, 0)), builder.getInt8Ty());
+          } else if (rule == "plain_incdec" && isa<CallInst>(call) &&
+                     call->getType()->isVoidTy() && call->arg_size() == 2 &&
+                     call->getArgOperand(0)->stripPointerCasts() ==
+                         call->getArgOperand(1)->stripPointerCasts()) {
+            StringRef asmText = assembly->getAsmString();
+            bool decrement = asmText.contains("decl") || asmText.contains("decq");
+            bool wide = asmText.contains("incq") || asmText.contains("decq");
+            Type *integer = wide ? builder.getInt64Ty() : builder.getInt32Ty();
+            Align alignment(wide ? 8 : 4);
+            Value *address = call->getArgOperand(0);
+            LoadInst *old = builder.CreateAlignedLoad(integer, address, alignment);
+            old->setVolatile(true);
+            StoreInst *next = builder.CreateAlignedStore(
+                decrement ? builder.CreateSub(old, ConstantInt::get(integer, 1)) :
+                            builder.CreateAdd(old, ConstantInt::get(integer, 1)),
+                address, alignment);
+            next->setVolatile(true);
+            call->eraseFromParent(); ++changed; continue;
           } else if ((rule == "atomic_bit_update" || rule == "bit_test") &&
                      isa<CallInst>(call) && call->arg_size() >= 2 &&
                      call->getArgOperand(1)->getType()->isIntegerTy(64) &&
