@@ -31,7 +31,7 @@
   lines, 57 native-BTF generator lines. The KVM image carries a dirty suffix
   because other lanes edited the shared kernel during the run.
 - Softirq-only extension: unchanged `drivers/block/nbd.c` callback compiled
-  with zero imports and stock-verifier loaded in KVM; rebuilt null_blk passed
-  both live KVM modes. Evidence and cost: `nbd-summary.md`.
-- Next: generate the NBD `.complete` route and exercise live NBD I/O with
-  fallback and return to native; then broaden callback signatures/effects.
+  with zero imports, stock-verifier loaded, and took over live `/dev/nbd0`
+  read/write in KVM, including executed-fault fallback and native return.
+  Rebuilt null_blk passed both live modes. Raw and cost: `nbd-summary.md`.
+- Next: broaden the contract to another restricted callback signature/effect.

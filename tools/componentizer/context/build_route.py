@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate timer registration offsets from native BTF and build the Kbuild pass."""
+"""Generate restricted block route offsets from native BTF."""
 import argparse
 import json
 from pathlib import Path
@@ -33,23 +33,28 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     build = args.build.resolve()
     request = pahole("request", build / "vmlinux")
-    command = pahole(spec["command_type"], build / "drivers/block/null_blk/null_blk.ko")
+    modules = list(build.rglob(f"{spec['module']}.ko"))
+    if len(modules) != 1:
+        raise ValueError(f"expected one native {spec['module']}.ko, found {len(modules)}")
+    command = pahole(spec["command_type"], modules[0])
     sizes = re.findall(r"^\t/\* size: (\d+),", request, re.M)
     if len(sizes) != 1:
         raise ValueError("top-level request size missing from native BTF")
+    timer = spec.get("timer_callback")
     (out / "route.tsv").write_text("\t".join((
-        spec["timer_callback"], sizes[0],
-        str(field_offset(command, spec["timer_member"])),
+        timer or "none", sizes[0],
+        str(field_offset(command, spec["timer_member"])) if timer else "0",
         str(field_offset(command, spec["status_member"])))) + "\n")
     subprocess.run(["python3", str(ROOT / "experiments/modules/null_blk/generate-mqops-route.py"),
                     "--bpftool", str(ROOT / "kernel/tools/bpf/bpftool/bpftool"),
                     "--vmlinux", str(build / "vmlinux"), "--method", "complete",
                     "--output", str(out / "restricted-block-route-generated.h")],
                    check=True)
-    llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
-                                    "--libs", "core", "passes"], text=True).split()
-    subprocess.run(["clang++", "-fPIC", "-shared", str(Path(__file__).with_name("route_pass.cpp")),
-                    "-o", str(out / "route-pass.so"), *llvm, "-Wl,-z,defs"], check=True)
+    if timer:
+        llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
+                                        "--libs", "core", "passes"], text=True).split()
+        subprocess.run(["clang++", "-fPIC", "-shared", str(Path(__file__).with_name("route_pass.cpp")),
+                        "-o", str(out / "route-pass.so"), *llvm, "-Wl,-z,defs"], check=True)
     print(out / "route.tsv")
 
 
