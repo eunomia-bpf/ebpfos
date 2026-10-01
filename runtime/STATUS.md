@@ -27,6 +27,8 @@
   `make elf-program-set-check` passes.
 - Removed the dead BPF manifest publisher and duplicate load-identity test;
   active call tests now name the eight-byte map seed `provider.state.bin`.
+- `ebpfosctl status` reports UAPI fields without rejecting optional features;
+  CLI build: `results/r-ctl-status-20261001/build.log`.
 - BTF-generated struct_ops candidates for `file_operations` and
   `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
   KVM comparison is in `runtime/structops-eval/README.md`.

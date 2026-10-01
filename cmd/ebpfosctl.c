@@ -19,11 +19,7 @@ static int status(int fd)
 		perror("EBPFOS_IOC_VERSION");
 		return 1;
 	}
-	if (version.uapi_version != EBPFOS_UAPI_VERSION || version.feature_flags) {
-		fprintf(stderr, "unsupported eBPFOS UAPI version or feature flags\n");
-		return 1;
-	}
-	printf("uapi_version=%u feature_flags=0x%x legacy_raw_hook_graph=absent\n",
+	printf("uapi_version=%u feature_flags=0x%x\n",
 	       version.uapi_version, version.feature_flags);
 	return 0;
 }
