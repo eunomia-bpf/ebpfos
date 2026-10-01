@@ -6,6 +6,7 @@
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/DebugLoc.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/CFG.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
@@ -15,9 +16,12 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/Path.h"
 
+#include <algorithm>
 #include <cstdlib>
+#include <iterator>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -106,6 +110,60 @@ std::pair<std::string, bool> syncKind(StringRef name) {
   if (name.contains("prepare_to_wait")) return {"wait", true};
   if (name.contains("finish_wait")) return {"wait", false};
   return {};
+}
+
+std::string lockPath(const Value *V, const std::map<std::string, DICompositeType *> &types,
+                     const DataLayout &DL) {
+  V = V->stripPointerCasts();
+  if (const auto *G = dyn_cast<GetElementPtrInst>(V)) {
+    std::string cls = className(G->getSourceElementType());
+    APInt offset(DL.getIndexTypeSizeInBits(G->getType()), 0);
+    if (!cls.empty() && G->accumulateConstantOffset(DL, offset))
+      return cls + "." + fieldName(types, cls, offset.getZExtValue() * 8);
+    return lockPath(G->getPointerOperand(), types, DL);
+  }
+  if (const auto *A = dyn_cast<Argument>(V))
+    return "arg" + std::to_string(A->getArgNo());
+  return "unknown";
+}
+
+std::string lockKey(const CallBase &C,
+                    const std::map<std::string, DICompositeType *> &types,
+                    const DataLayout &DL) {
+  auto [kind, acquire] = syncKind(calleeName(C));
+  if (kind.empty()) return {};
+  if (kind == "rcu") return "rcu:read";
+  if (C.arg_empty() || !C.getArgOperand(0)->getType()->isPointerTy())
+    return kind + ":unknown";
+  return kind + ":" + lockPath(C.getArgOperand(0), types, DL);
+}
+
+std::set<std::string> intersect(const std::set<std::string> &A,
+                                const std::set<std::string> &B) {
+  std::set<std::string> result;
+  std::set_intersection(A.begin(), A.end(), B.begin(), B.end(),
+                        std::inserter(result, result.begin()));
+  return result;
+}
+
+void applyLock(std::set<std::string> &held, const CallBase &C,
+               const std::map<std::string, DICompositeType *> &types,
+               const DataLayout &DL) {
+  auto [kind, acquire] = syncKind(calleeName(C));
+  if (kind.empty()) return;
+  std::string key = lockKey(C, types, DL);
+  if (acquire) held.insert(key);
+  else held.erase(key);
+}
+
+std::string lockset(const std::set<std::string> &held) {
+  if (held.empty()) return "-";
+  std::string result;
+  for (const auto &key : held) {
+    if (!result.empty()) result += ',';
+    result += key;
+  }
+  return result;
 }
 
 void transition(std::vector<std::string> &active, StringRef name) {
@@ -221,6 +279,9 @@ public:
     const DataLayout &DL = M.getDataLayout();
     for (Function &F : M) {
       if (F.isDeclaration()) continue;
+      out << "E2IR\tfunction\t" << clean(M.getSourceFileName()) << '\t'
+          << clean(F.getName()) << '\t' << (F.hasLocalLinkage() ? "local" : "external")
+          << '\t' << (F.hasAddressTaken() ? "address-taken" : "direct-only") << '\n';
       auto &AA = FAM.getResult<AAManager>(F);
       auto &MSSA = FAM.getResult<MemorySSAAnalysis>(F).getMSSA();
       auto &DT = FAM.getResult<DominatorTreeAnalysis>(F);
@@ -288,8 +349,33 @@ public:
                   if (isModSet(AA.getModRefInfo(C, slot))) break;
               }
             }
+      // Forward must analysis. Entry starts empty; a merge intersects all
+      // predecessors, so a path that skips an acquire cannot create a lock.
+      std::map<const BasicBlock *, std::set<std::string>> blockIn, blockOut;
+      bool changed = true;
+      while (changed) {
+        changed = false;
+        for (BasicBlock &B : F) {
+          std::set<std::string> incoming;
+          bool first = true;
+          for (BasicBlock *P : predecessors(&B)) {
+            if (first) { incoming = blockOut[P]; first = false; }
+            else incoming = intersect(incoming, blockOut[P]);
+          }
+          if (&B == &F.getEntryBlock()) incoming.clear();
+          std::set<std::string> ending = incoming;
+          for (Instruction &I : B)
+            if (auto *C = dyn_cast<CallBase>(&I)) applyLock(ending, *C, types, DL);
+          if (blockIn[&B] != incoming || blockOut[&B] != ending) {
+            blockIn[&B] = std::move(incoming);
+            blockOut[&B] = std::move(ending);
+            changed = true;
+          }
+        }
+      }
       for (BasicBlock &B : F) {
         std::vector<std::string> active;
+        std::set<std::string> mustHeld = blockIn[&B];
         for (Instruction &I : B) {
           const Value *ptr = nullptr;
           StringRef direction;
@@ -346,6 +432,11 @@ public:
                      << clean(F.getName()) << '\t' << key.first << '\t' << key.second
                      << '\t' << direction << '\t' << (exact ? "exact" : "may-alias")
                      << '\t' << location(I) << '\t' << guarded << '\t' << mssa << '\n';
+              if (exact)
+                out << "E2IR\tmustlock\t" << clean(M.getSourceFileName()) << '\t'
+                    << clean(F.getName()) << '\t' << key.first << '\t' << key.second
+                    << '\t' << direction << '\t' << location(I) << '\t'
+                    << lockset(mustHeld) << '\n';
               if (instrument && exact &&
                   (std::getenv("E2_INSTRUMENT_ALL") ||
                    dynamicCrossing(M.getSourceFileName(), key.first, I))) {
@@ -376,6 +467,9 @@ public:
                     << "\t<stored-pointer>\t" << location(I) << '\t' << scope(active) << '\n';
           if (auto *C = dyn_cast<CallBase>(&I)) {
             std::string name = calleeName(*C);
+            out << "E2IR\tcallmust\t" << clean(M.getSourceFileName()) << '\t'
+                << clean(F.getName()) << '\t' << clean(name) << '\t'
+                << location(I) << '\t' << lockset(mustHeld) << '\n';
             out << "E2IR\tcall\t" << clean(M.getSourceFileName()) << '\t'
                 << clean(F.getName()) << '\t' << clean(name) << '\n';
             for (const Field &field : fields) {
@@ -411,6 +505,7 @@ public:
                      << clean(F.getName()) << '\t' << clean(name) << '\t'
                      << location(I) << '\t' << scope(active) << '\n';
             transition(active, name);
+            applyLock(mustHeld, *C, types, DL);
           }
         }
       }

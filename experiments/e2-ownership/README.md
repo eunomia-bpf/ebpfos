@@ -309,3 +309,39 @@ precursor to `D_L`. No provider was retired and no handle call executed;
 therefore the numbers are not actual `D_L` values. The eventfd, timerfd,
 epoll, and Unix measurements cover shared core fields in their owner modules;
 private fields local to the owner are not counted as boundary crossings.
+
+## Phase 4: synchronization and lifetime evidence
+
+The pass now emits a forward, CFG-intersection **must-held** lockset for each
+exact IR access. Direct-only local callees inherit the intersection of their
+known in-module callers' locksets; exported and address-taken functions start
+with an empty entry set. Lock keys include the lock kind and a typed IR field
+path when one survives lowering. `unknown` paths are retained rather than
+assigned to an object. [`sync-static.tsv`](sync-static.tsv) contains all 571
+crossing rows: every row matches an exact IR access, 92 have a nonempty
+must-held set, and only 48 identify an owner/core/RCU side.
+
+The same pinned kernel archive was rebuilt with `CONFIG_LOCKDEP=y`,
+`CONFIG_PROVE_LOCKING=y`, `CONFIG_LOCK_STAT=y`, `CONFIG_TMPFS=y`, and
+`CONFIG_UNIX=y`. A real four-vCPU, 2 GiB KVM guest ran the phase 3 workloads
+plus concurrent pipe readers/writers, splice producer/consumer, epoll
+waiter/signaler, and Unix socket senders/receivers. All four stress groups
+completed 96 operations each. Lockdep's acquire/acquired/release tracepoints
+and the exact IR-site trace share a global trace clock. The trace retained
+42,241/42,241 entries; raw console, per-execution locksets, config, and build
+log are under `results/e2-sync-kvm-20261001T084427Z/` and
+`results/e2-sync-20261001/`. It recorded 4,568 crossing executions at 145
+site IDs. [`sync-dynamic-sites.tsv`](sync-dynamic-sites.tsv) summarizes each
+observed site's lock classes, unique lock instances, RCU read count, and
+IRQ/preemption state; the raw per-execution addresses remain in `results/`.
+
+[`sync/crossings.tsv`](sync/crossings.tsv) compares static and dynamic lock
+*sides* per crossing row: 2 agree, 2 have both agreement and a dynamic-only
+side, 70 are dynamic-only, 72 have no classifiable lock evidence, and 425
+were not executed. This is a side-level comparison; matching lock class or
+side does not show that the held instance protects the accessed instance.
+The static analysis omits indirect callers and many outer VFS lock scopes.
+The ftrace lock acquire event precedes physical acquisition; site events
+cannot run while their task blocks on that lock, but unusual nested callbacks
+remain a limit of this reconstruction. RCU read sections are represented by
+lockdep's `rcu_read_lock` class, and ftrace flags give IRQ/preemption state.

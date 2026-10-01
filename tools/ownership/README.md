@@ -53,3 +53,11 @@ The optional `E2_INSTRUMENT=1` environment setting inserts ftrace counting
 calls at selected exact crossing IR operations. `run-kvm.sh` boots the image
 with four vCPUs and parses the guest trace via `parse_trace.py`; phase 3's
 raw run and committed count tables are named in the experiment README.
+
+`sync_static.py` reads the pass's `mustlock`, `callmust`, and `function`
+records. Its must analysis intersects predecessor locksets and known direct
+caller contexts. `parse_sync_trace.py` reconstructs per-task lock instances
+from guest lockdep tracepoints and records RCU/IRQ/preemption observations.
+`compare_sync.py` joins those views at exact source/IR site IDs. Agreement is
+reported by owner/core/RCU side; instance-level protection and lifetime are
+separate obligations, so agreement is not a proof of a safe boundary call.
