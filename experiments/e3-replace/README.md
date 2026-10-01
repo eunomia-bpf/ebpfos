@@ -1,7 +1,8 @@
 # E3 live replacement
 
 `oracle.c` supplies the application side of the E3 test. It forks a stock
-BusyBox `sh`, which keeps pipe FD 3 open while writing 30,000 numbered records.
+BusyBox `sh`, which keeps the data pipe's write FD 3 and read FD 7 open while
+writing 30,000 numbered records.
 The parent reads every byte, checks sequence and CRC32, and at three checkpoints
 checks the BusyBox PID, FD number, inode and open file description (`kcmp`). The
 writer continues trying to write while the parent is stopped for each cutover.
@@ -15,7 +16,9 @@ experiments/e3-replace/run-kvm.sh /path/to/bzImage baseline
 The script boots four KVM vCPUs with 1 GiB of RAM and stores its initramfs,
 console, exit code and hashes under `results/e3-<timestamp>/`. `--driver` in the
 oracle invokes an external cutover executable at each checkpoint with arguments
-`STAGE BUSYBOX_PID FD INODE`. The KVM script accepts `driver PATH` and copies
+`STAGE BUSYBOX_PID WRITE_FD READ_FD PARENT_READ_FD PARENT_WRITE_FD INODE`.
+The parent FDs are inherited by the driver and share the BusyBox OFDs. The KVM
+script accepts `driver PATH` and copies
 that executable into the guest. A stream pass with a driver alone does **not**
 prove replacement: the driver must report real provider identities, epoch,
 state migration and retired implementation entry counters for each stage.
@@ -36,6 +39,9 @@ state migration and retired implementation entry counters for each stage.
 - Lane K's direct substrate image passes the 4-vCPU KVM baseline fixture:
   `results/e3-20261001T075311Z/` contains 30,000 ordered records, CRC32
   `f8225997`, and unchanged PID/FD/OFD/inode. This still has no cutover.
+- The two-ended BusyBox fixture also passes on K's image:
+  `results/e3-20261001T080714Z/` verifies both data FDs' OFD and inode
+  identity through the full 30,000-record stream.
 - The BTF read-only pipe ring probe loads and attaches as a kprobe on that
   guest's stock verifier: `results/e3-20261001T075939Z/`. It observed
   `head=1 tail=0 ring=16 readers=1 writers=1 first_len=1`. It exports only

@@ -25,39 +25,51 @@ static uint32_t crc_byte(uint32_t crc, unsigned char byte)
 	return crc;
 }
 
-static int identity(pid_t child, int parent_fd, ino_t inode, const char *stage)
+static int identity(pid_t child, int parent_write, int parent_read,
+		    ino_t inode, const char *stage)
 {
 	char path[64];
 	struct stat st;
-	snprintf(path, sizeof(path), "/proc/%ld/fd/3", (long)child);
-	if (stat(path, &st) || st.st_ino != inode) {
-		fprintf(stderr, "identity failure stage=%s inode errno=%d\n", stage, errno);
-		return -1;
+	for (int fd = 3; fd <= 7; fd += 4) {
+		snprintf(path, sizeof(path), "/proc/%ld/fd/%d", (long)child, fd);
+		if (stat(path, &st) || st.st_ino != inode) {
+			fprintf(stderr, "identity failure stage=%s fd=%d inode errno=%d\n",
+				stage, fd, errno);
+			return -1;
+		}
 	}
 	errno = 0;
-	long same = syscall(SYS_kcmp, getpid(), child, KCMP_FILE,
-		(unsigned long)parent_fd, 3UL);
-	if (same) {
-		fprintf(stderr, "identity failure stage=%s kcmp=%ld errno=%d\n",
-			stage, same, errno);
+	long write_same = syscall(SYS_kcmp, getpid(), child, KCMP_FILE,
+		(unsigned long)parent_write, 3UL);
+	long read_same = syscall(SYS_kcmp, getpid(), child, KCMP_FILE,
+		(unsigned long)parent_read, 7UL);
+	if (write_same || read_same) {
+		fprintf(stderr, "identity failure stage=%s write_kcmp=%ld "
+			"read_kcmp=%ld errno=%d\n", stage, write_same,
+			read_same, errno);
 		return -1;
 	}
-	printf("IDENTITY stage=%s pid=%ld fd=3 ofd=kcmp_equal inode=%lu\n",
+	printf("IDENTITY stage=%s pid=%ld write_fd=3 read_fd=7 "
+	       "ofd=kcmp_equal inode=%lu\n",
 		stage, (long)child, (unsigned long)inode);
 	fflush(stdout);
 	return 0;
 }
 
-static int cutover(const char *driver, const char *stage, pid_t child, ino_t inode)
+static int cutover(const char *driver, const char *stage, pid_t child,
+		   int parent_read, int parent_write, ino_t inode)
 {
 	if (!driver) return 0;
-	char pid_text[32], inode_text[32];
+	char pid_text[32], inode_text[32], read_text[32], write_text[32];
 	snprintf(pid_text, sizeof(pid_text), "%ld", (long)child);
 	snprintf(inode_text, sizeof(inode_text), "%lu", (unsigned long)inode);
+	snprintf(read_text, sizeof(read_text), "%d", parent_read);
+	snprintf(write_text, sizeof(write_text), "%d", parent_write);
 	pid_t worker = fork();
 	if (worker < 0) return -1;
 	if (!worker) {
-		execl(driver, driver, stage, pid_text, "3", inode_text, (char *)NULL);
+		execl(driver, driver, stage, pid_text, "3", "7", read_text,
+		      write_text, inode_text, (char *)NULL);
 		perror("exec cutover driver");
 		_exit(127);
 	}
@@ -102,7 +114,8 @@ int main(int argc, char **argv)
 	pid_t child = fork();
 	if (child < 0) { perror("fork"); return 1; }
 	if (!child) {
-		close(data[0]); close(command[1]);
+		close(command[1]);
+		if (dup2(data[0], 7) < 0) _exit(127);
 		if (dup2(data[1], 3) < 0 || dup2(command[0], 4) < 0) _exit(127);
 		if (data[1] != 3 && data[1] != 4) close(data[1]);
 		if (command[0] != 3 && command[0] != 4) close(command[0]);
@@ -135,9 +148,10 @@ int main(int argc, char **argv)
 		count = n + 1;
 		for (unsigned i = 0; i < 3; ++i) {
 			if (count != (i + 1) * (TOTAL / 4)) continue;
-			if (identity(child, data[1], st.st_ino, stages[i]) ||
-			    cutover(driver, stages[i], child, st.st_ino) ||
-			    identity(child, data[1], st.st_ino, stages[i])) {
+			if (identity(child, data[1], data[0], st.st_ino, stages[i]) ||
+			    cutover(driver, stages[i], child, data[0], data[1],
+				    st.st_ino) ||
+			    identity(child, data[1], data[0], st.st_ino, stages[i])) {
 				failed = 1; break;
 			}
 			printf("STAGE stage=%s count=%u mode=%s\n", stages[i], count,

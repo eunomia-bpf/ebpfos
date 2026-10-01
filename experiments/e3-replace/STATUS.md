@@ -5,6 +5,8 @@
 - Real 4-vCPU KVM baseline passes on K's direct image:
   `results/e3-20261001T075311Z/` (30,000 records, CRC32 `f8225997`,
   PID/FD/OFD/inode unchanged). Baseline has no cutover.
+- BusyBox holds both data pipe ends (write FD 3, read FD 7); refreshed KVM
+  baseline passes at `results/e3-20261001T080714Z/`.
 - BTF read-only pipe ring metadata probe passed in the same 4-vCPU KVM guest:
   `results/e3-20261001T075939Z/`; stock verifier admitted it and kprobe
   observed one occupied buffer. This does not export buffer payload bytes.
