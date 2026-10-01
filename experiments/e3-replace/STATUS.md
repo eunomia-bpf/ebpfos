@@ -1,39 +1,20 @@
 # E3 status (2026-10-01)
 
-- Works: host BusyBox pipe stream fixture, 30,000 ordered records, CRC32
-  `f8225997`, PID/FD/OFD/inode identity at three checkpoints.
-- Real 4-vCPU KVM baseline passes on K's direct image:
-  `results/e3-20261001T075311Z/` (30,000 records, CRC32 `f8225997`,
-  PID/FD/OFD/inode unchanged). Baseline has no cutover.
-- BusyBox holds both data pipe ends (write FD 3, read FD 7); refreshed KVM
-  baseline passes at `results/e3-20261001T080714Z/`.
-- BTF read-only pipe ring metadata probe passed in the same 4-vCPU KVM guest:
-  `results/e3-20261001T075939Z/`; stock verifier admitted it and kprobe
-  observed one occupied buffer. This does not export buffer payload bytes.
-- Quiesced Linux pipe byte snapshot via `tee` passed in 4-vCPU KVM without
-  consuming the source: `results/e3-20261001T080547Z/`. BPF supplies ring
-  metadata; `tee` supplies ordered payload bytes. Live export still needs a
-  kernel call gate to make both views one state.
-- Raw KVM diagnostics: `results/e3-20261001T074022Z/` (old image lacked
-  `/proc` and futex), `results/e3-20261001T074221Z/` (revised fixture reached
-  identity check; old image lacks procfs).
-- Lane K is building `.build/kernel-K-substrate` directly; its `.config` has
-  `PROC_FS`, `FUTEX`, `KCMP`, `DEVTMPFS`. E3's required fragment is
-  `experiments/e3-replace/kernel.config`; K should merge it on rebuilds.
-- Admission wrapper still rejects its existing credential provenance, but
-  E3 will use K's direct image. No credentials were changed.
-- Runtime API is appearing in `runtime/include/ebpfos_runtime.h`, but has no
-  BusyBox pipe `file_operations` route; clean pipe schema is still absent.
-- E3 now owns the generic ops-table route under `kernel/kernel/ebpfos/` and
-  defined an abstract pipe byte-stream schema in `pipe-state.h` for C to adopt.
-- BTF generation passes on K's `vmlinux`: `read_iter` and `write_iter` share
-  one `file_operations` function type. A plain `file->f_op` swap cannot by
-  itself exclude a caller that cached the old table before publication; a
-  generic VFS call gate is needed for zero post-cutover retired entries.
-- Native provider dispatch source compiled as a kernel object:
-  `results/e3-kernel-20261001/route-compile.log`; kernel commit `dea06cf1f`
-  and parent gitlink commit `ec62f3c` are pushed. It is not linked into
-  the kernel image or attached to `file_operations` yet.
-- Next: finish generated route, BPF state export, V1/V2/V3 package driver,
-  then measure retired entries in a real 4-vCPU KVM run.
-- No Linux-to-BPF cutover or rollback has been executed yet.
+- Repaired kernel route source deleted by K cleanup: `7dfec6199`; parent
+  currently pins R's later `b19450ad7`, which contains that repair.
+- `scripts/build-kernel-image.sh kernel 4` with E3 config fragment passed;
+  source compile appears in `results/e3-repair-20261001/build.log`.
+- Repaired image passed 4-vCPU KVM baseline: 30,000 BusyBox records,
+  CRC32 `f8225997`, same PID/FD/OFD/inode for both pipe ends;
+  `results/e3-20261001T082602Z/`.
+- BTF read-only ring probe and `tee` byte snapshot passed a 4-vCPU KVM
+  quiesced fixture: `results/e3-20261001T080547Z/`. It is not a live export.
+- `generate-fops-route.py` validates the shared `file_operations` BTF
+  read/write prototype. Draft `kernel/kernel/ebpfos/fops_route.c` compiles as
+  a standalone object but is not linked or activated.
+- Lane R now owns per-handle executor dispatch, quiesce and effects;
+  E3 owns the generated ops table, `file->f_op` swap, and live oracle.
+- Next: install generated routed table before BusyBox starts, serve Linux
+  through it, gate and drain Linux calls at the V1 cutover, then publish
+  V1/V2 and fault V3; verify retired-entry counters and stream in KVM.
+- No live replacement or rollback has executed yet.
