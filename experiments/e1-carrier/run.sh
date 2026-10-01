@@ -1,0 +1,67 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+set -eu
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+LANE="$ROOT/experiments/e1-carrier"
+RUN=${E1_RUN:-"$ROOT/results/e1-$(date -u +%Y%m%dT%H%M%SZ)"}
+IMAGE=${E1_KERNEL_IMAGE:-"$ROOT/.build/e1-upstream/build/arch/x86/boot/bzImage"}
+mkdir -p "$RUN" "$RUN/rootfs/bin" "$RUN/rootfs/proc" "$RUN/rootfs/sys" "$RUN/rootfs/dev" "$RUN/rootfs/tmp"
+RUN=$(CDPATH='' cd -- "$RUN" && pwd)
+CLANG=${E1_CLANG:-clang}
+"$CLANG" --version > "$RUN/clang-version.txt"
+git -C "$ROOT/kernel" rev-parse HEAD > "$RUN/kernel-head.txt"
+sha256sum "$IMAGE" > "$RUN/kernel-image.sha256"
+sha256sum "$ROOT/.build/e1-upstream/linux-7.1.8.tar.xz" > "$RUN/upstream-tarball.sha256"
+sha256sum "$ROOT/.build/e1-upstream/linux-7.1.8/fs/pipe.c" > "$RUN/upstream-pipe.sha256"
+cp "$ROOT/.build/e1-upstream/build/.config" "$RUN/kernel.config"
+if ! cmp -s "$ROOT/kernel/fs/pipe.c" "$ROOT/.build/e1-upstream/linux-7.1.8/fs/pipe.c"; then
+  echo "pinned and upstream fs/pipe.c differ" >&2; exit 1
+fi
+python3 "$LANE/extract.py" "$RUN/generated_poll.c" pipe_poll
+python3 "$LANE/extract.py" "$RUN/generated_release.c" put_pipe_info pipe_release
+python3 "$LANE/extract.py" "$RUN/generated_read.c" anon_pipe_get_page anon_pipe_put_page anon_pipe_buf_release pipe_readable pipe_update_tail anon_pipe_read
+python3 "$LANE/extract.py" "$RUN/generated_write.c" anon_pipe_get_page anon_pipe_put_page is_packetized pipe_writable anon_pipe_write
+for name in poll release read write; do
+  "$CLANG" -target bpf -O2 -g -I "$LANE" -I "$RUN" -c "$LANE/entry_$name.c" -o "$RUN/$name.o" > "$RUN/$name.clang.log" 2>&1 || true
+  if [ -s "$RUN/$name.o" ]; then cp "$RUN/$name.o" "$RUN/rootfs/$name.o"; fi
+done
+gcc -O2 -Wall -I "$ROOT/kernel/tools/lib" -o "$RUN/rootfs/e1-load" "$LANE/load.c" -l:libbpf.so.1 -lelf -lz
+gcc -O2 -static -o "$RUN/rootfs/e1-exit" "$LANE/exit.c"
+cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
+ln -s busybox "$RUN/rootfs/bin/sh"
+ldd "$RUN/rootfs/e1-load" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' | while read -r lib; do
+  mkdir -p "$RUN/rootfs$(dirname "$lib")"
+  cp -L "$lib" "$RUN/rootfs$lib"
+done
+cat > "$RUN/rootfs/init" <<'INIT'
+#!/bin/sh
+export PATH=/bin:/usr/bin
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+printf 'E1_GUEST_BEGIN\n'
+/bin/busybox uname -a
+for name in poll release read write; do
+  printf 'E1_CASE_BEGIN %s\n' "$name"
+  if [ -s "/$name.o" ]; then /e1-load "/$name.o"; else printf 'COMPILE_FAIL %s\n' "$name"; fi
+  printf 'E1_CASE_END %s\n' "$name"
+done
+printf 'E1_GUEST_END\n'
+/e1-exit
+/bin/busybox poweroff -f
+INIT
+chmod +x "$RUN/rootfs/init"
+mknod "$RUN/rootfs/dev/console" c 5 1
+mknod "$RUN/rootfs/dev/null" c 1 3
+(cd "$RUN/rootfs" && find . -print | cpio -o -H newc 2> "$RUN/cpio.log" | gzip -1 > "$RUN/initramfs.cpio.gz")
+set +e
+timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3072 \
+  -device isa-debug-exit,iobase=0xf4,iosize=0x04 -kernel "$IMAGE" -initrd "$RUN/initramfs.cpio.gz" \
+  -append 'console=ttyS0 init=/init panic=-1' -nographic -no-reboot \
+  > "$RUN/guest.log" 2>&1
+rc=$?
+set -e
+printf '%s\n' "$rc" > "$RUN/qemu-exit-code.txt"
+printf 'E1_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
+if [ "$rc" -ne 1 ] || ! grep -q '^E1_GUEST_END' "$RUN/guest.log" || grep -q '^COMPILE_FAIL' "$RUN/guest.log"; then
+  exit 1
+fi
