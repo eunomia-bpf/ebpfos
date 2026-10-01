@@ -1,0 +1,29 @@
+# One arena page across independently loaded BPF methods
+
+This KVM feasibility probe distinguishes stock arena sharing from the L1
+component map lease. It uses one arena map, two separately loaded syscall
+programs, and no userspace `mmap`. The writer allocates a page at a fixed
+arena address and stores 11. The reader reads that page and stores 13. A
+second run creates a fresh arena and gives the programs component flags.
+
+Run without rebuilding the shared kernel:
+
+```sh
+sh experiments/arena-cross-program/run-kvm.sh .build/kernel-x86_64 results/<new-run>
+```
+
+The final four-vCPU KVM run is
+`results/arena-cross-program-fixed-20261001/`. The guest reports Linux
+`7.1.8-00168-g8d3607b8e544-dirty`; `identity.txt` records the exact
+`bzImage`, vmlinux, BPF object and runner hashes. Clang was Ubuntu 18.1.3.
+The ordinary pair loaded independently and both returned zero, so the reader
+observed the writer's arena page. In component mode the writer loaded and ran,
+but the second program's load failed with `EBUSY` (16). `console.log` has raw
+guest output; `summary.txt` has the result lines.
+
+This confirms that the current multi-method blocker is the L1 exclusive map
+lease rather than arena sharing in ordinary BPF. The inline address-space cast
+is the same diagnostic idiom used by the repository's existing arena probes;
+the experiment is not source-derived Linux componentization. Arena compat
+provides isolation, not verification of values or object lifetimes. No
+admission, package publication, or live Linux object takeover was attempted.
