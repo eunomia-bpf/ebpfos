@@ -48,3 +48,23 @@ reported `KFIFO_MEMCPY_NATIVE_DIFF_PASS cases=512 methods=2`. This checks
 the experimental IR pass against the original x86 methods for those cases.
 It is not a proof for all inputs and does not imply that the expanded BPF
 methods can pass the stock verifier or execute as components.
+
+## BPF stack-state load probe
+
+`run-stack-kvm.sh` links the expanded, source-derived `__kfifo_in` method to
+an experiment entry with a 16-byte FIFO and source buffer on the BPF stack.
+The entry checks its request length before the call. The script verifies
+that the source method's `.text` bytes survive export-metadata cleanup and
+keeps the complete KVM verifier log.
+
+```sh
+sh experiments/kfifo-memcpy-lowering/run-stack-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-stack-<run>
+```
+
+In `results/kfifo-memcpy-stack-20261001/`, the four-vCPU KVM guest reached
+the stock verifier but load failed with `invalid unbounded variable-offset
+read from stack R7` in the second source-method copy loop. The verifier log
+shows that the `esize` field read through the cross-function FIFO pointer is
+not bounded, so its derived offset is not safe for stack access. The method
+did **not** execute. This is a compiler/provenance and bound-propagation
+problem, not a reason to raise verifier limits or hide the access.
