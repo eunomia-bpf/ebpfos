@@ -16,6 +16,8 @@ struct {
 extern void __arena *bpf_arena_alloc_pages(void *map, void __arena *addr,
 					   u32 count, int node, u64 flags)
 	__attribute__((section(".ksyms")));
+extern void bpf_arena_free_pages(void *map, void __arena *ptr, u32 count)
+	__attribute__((section(".ksyms")));
 
 static __attribute__((always_inline)) volatile u64 __arena *arena_word(void __arena *ptr)
 {
@@ -42,7 +44,7 @@ int arena_fault_probe(struct request *request)
 {
 	volatile u64 __arena *word;
 
-	if (request->method == 3) {
+	if (request->method == 3 || request->method == 8) {
 		word = bpf_arena_alloc_pages(&arena,
 			(void __arena *)ARENA_BASE, 1, -1, 0);
 		if (!word)
@@ -60,6 +62,20 @@ int arena_fault_probe(struct request *request)
 	}
 	if (request->method == 4) {
 		*word = 41;
+		return (int)*word;
+	}
+	if (request->method == 5) {
+#ifdef FREE_CASTED
+		bpf_arena_free_pages(&arena, (void __arena *)word, 1);
+#else
+		bpf_arena_free_pages(&arena, (void __arena *)ARENA_BASE, 1);
+#endif
+		return 0;
+	}
+	if (request->method == 6)
+		return (int)*word;
+	if (request->method == 7) {
+		*word = 59;
 		return (int)*word;
 	}
 	return 98;
