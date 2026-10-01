@@ -256,6 +256,8 @@ def main():
                         help="propagate unmapped P operation stops through direct calls")
     parser.add_argument("--resume", action="store_true",
                         help="continue completed compilation and guest batches")
+    parser.add_argument("--retry-incomplete", action="store_true",
+                        help="on resume, retry cases from a failed guest batch")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -311,6 +313,11 @@ def main():
     if args.resume and (out / "coverage.tsv").exists():
         rows = list(csv.DictReader((out / "coverage.tsv").open(),
                                    delimiter="\t"))
+        if args.retry_incomplete:
+            for row in rows:
+                if row["first_failure"] in ("guest_run_failed", "guest_case_missing"):
+                    row.update(guest_load="not_run", verified="not_run",
+                               first_failure="")
     completed = {row["id"] for row in rows}
     if args.preflight:
         forms = out / "whole-forms.tsv"

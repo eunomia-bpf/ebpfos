@@ -38,7 +38,8 @@ initializers and direct-call structure are preserved. Other Linux data
 sections, including per-CPU and tracepoint state, remain visible to the
 normal compiler and loader failure path.
 `run.py` streams selected units into a bounded compiler queue and checkpoints
-coverage. `--resume` continues a partial run.
+coverage. `--resume` continues a partial run; `--retry-incomplete` retries
+cases from an interrupted guest batch while keeping the first raw guest log.
 
 `--preflight` runs P's exact x86 operation inventory on the linked IR once.
 An operation with no P lowering rule is a deterministic front-end stop for its
