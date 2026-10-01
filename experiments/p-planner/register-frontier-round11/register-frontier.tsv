@@ -1,0 +1,54 @@
+component	constraint	semantic_class	asm_excerpt
+fs/autofs/root.c:autofs_root_operations	{cx}	user_access_put	call __put_user_${4:c}
+fs/debugfs/file.c:debugfs_full_proxy_file_operations	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:debugfs_full_short_proxy_file_operations	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:debugfs_open_proxy_file_operations	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_atomic_t	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_atomic_t_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_atomic_t_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_blob	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_bool	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_bool_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_bool_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_size_t	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_size_t_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_size_t_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_str_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u16	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u16_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u16_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u32	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u32_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u32_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u64	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u64_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u64_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u8	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u8_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_u8_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_ulong	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_ulong_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_ulong_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x16	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x16_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x16_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x32	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x32_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x32_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x64	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x64_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x64_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x8	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x8_ro	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/debugfs/file.c:fops_x8_wo	{ax}	atomic_cmpxchg64_pointer	.pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1
+fs/ext4/file.c:ext4_file_operations	{@cce}	percpu_decrement_flag	decl %gs:$0
+fs/fat/file.c:fat_file_operations	{cx}	user_access_put	call __put_user_${4:c}
+fs/nfs/file.c:nfs_file_operations	{@cce}	percpu_decrement_flag	decl %gs:$0
+fs/notify/inotify/inotify_user.c:inotify_fops	{cx}	memory_set_cpu_feature	1:\0A\09# ALT: oldinstr\0A771:\0A\09rep stosb\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-
+fs/nsfs.c:ns_file_operations	{cx}	user_access_put	call __put_user_${4:c}
+fs/pidfs.c:pidfs_file_operations	{cx}	user_access_put	call __put_user_${4:c}
+fs/pipe.c:pipeanon_fops	{cx}	user_access_put	call __put_user_${4:c}
+fs/pipe.c:pipefifo_fops	{@cce}	percpu_decrement_flag	decl %gs:$0
+fs/userfaultfd.c:userfaultfd_dev_fops	{cx}	user_access_put	call __put_user_${4:c}
+fs/userfaultfd.c:userfaultfd_fops	{cx}	user_access_put	call __put_user_${4:c}
+drivers/net/veth	q	atomic_exchange8	xchgb ${0:b}, $1

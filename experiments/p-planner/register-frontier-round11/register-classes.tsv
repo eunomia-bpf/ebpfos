@@ -1,0 +1,6 @@
+semantic_class	components	source_units
+atomic_cmpxchg64_pointer	41	1
+user_access_put	7	6
+percpu_decrement_flag	3	3
+memory_set_cpu_feature	1	1
+atomic_exchange8	1	1

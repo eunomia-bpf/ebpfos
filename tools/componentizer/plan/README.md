@@ -166,6 +166,10 @@ not a verifier run.
 same-build provider IR, deduplicates callsite asm/intrinsic forms, and emits a
 merged table for the strict generator. It counts provider units rather than
 duplicated component copies; inventory is not execution evidence.
+`register_frontier.py` joins a whole-tree round's saved llc register errors
+to the retargeted LLVM IR via `!srcloc`, then ranks the first failing asm
+forms by semantic class. It counts candidate classes and source units
+separately; this is a diagnostic report, not a lowering or verifier result.
 The real KVM guest loader reached no verifier program in round 1: 20 objects
 could not resolve external BTF, two used unsupported extern sections, one
 lacked a BPF program type, and one contained no recognized program. A
