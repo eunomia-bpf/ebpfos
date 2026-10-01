@@ -27,20 +27,23 @@
 
 #include "adapter.h"
 #include "block_adapter.h"
+#include "char_adapter.h"
 #include "common.h"
 #include "eventfd_adapter.h"
 
 #define MAX_LINE 256
 #define BUFSZ   65536
 
-enum kind { K_PIPE, K_EVENTFD, K_BLOCK };
+enum kind { K_PIPE, K_EVENTFD, K_BLOCK, K_CHAR };
 
-/* Optional lane Z / lane M1 objects; weak so their absence is clean. */
+/* Optional lane Z / M1 / M3 objects; weak so their absence is clean. */
 extern const struct eventfd_adapter *difftest_component_eventfd_adapter(void)
 	__attribute__((weak));
 extern const struct block_adapter *difftest_component_block_adapter(void)
 	__attribute__((weak));
 extern const struct pipe_adapter *difftest_component_adapter(void)
+	__attribute__((weak));
+extern const struct char_adapter *difftest_component_char_adapter(void)
 	__attribute__((weak));
 
 static const struct eventfd_adapter *eventfd_adapter(const char *n)
@@ -76,6 +79,18 @@ static const struct pipe_adapter *pipe_adapter(const char *n)
 	if (!strcmp(n, "component") && difftest_component_adapter)
 		return difftest_component_adapter();
 	fprintf(stderr, "unknown pipe adapter '%s'\n", n);
+	return NULL;
+}
+
+static const struct char_adapter *char_adapter(const char *n)
+{
+	if (!strcmp(n, "linux"))
+		return difftest_linux_char_adapter();
+	if (!strcmp(n, "buggy"))
+		return difftest_buggy_char_adapter();
+	if (!strcmp(n, "component") && difftest_component_char_adapter)
+		return difftest_component_char_adapter();
+	fprintf(stderr, "unknown char adapter '%s'\n", n);
 	return NULL;
 }
 
@@ -281,6 +296,115 @@ static void run_block(const struct block_adapter *a, char **ln, int n,
 		log_op(out, op, ret, err, crc, 0);
 	}
 }
+static void run_char(const struct char_adapter *a, char **ln, int n,
+		     uint64_t seed, FILE *out)
+{
+	unsigned char *buf = malloc(BUFSZ);
+	void *st;
+	int i;
+
+	stream_off = 0;
+	errno = 0;
+	st = a->open(DT_DEV_NULL, DT_FL_RDWR);
+	log_op(out, "INIT", st ? 0 : -1, st ? 0 : errno, 0, 0);
+
+	for (i = 0; i < n; i++) {
+		size_t len = 0, len2 = 0;
+		long off = 0, ret = 0;
+		int flags = 0, whence = 0, nb = 0, err = 0;
+		uint32_t crc = 0;
+		char arg[16] = "";
+		const char *op = "?";
+
+		if (ln[i][0] == 'O') {
+			int dev = 0;
+
+			if (sscanf(ln[i], "%*s %d %d", &dev, &flags) != 2)
+				continue;
+			errno = 0;
+			st = a->open(dev, flags);
+			err = st ? 0 : errno;
+			ret = st ? 0 : -1;
+			op = "O";
+		} else if (ln[i][0] == 'W' || ln[i][0] == 'R') {
+			if (sscanf(ln[i], "%*s %d %zu %15s", &flags, &len,
+				   arg) < 2)
+				continue;
+			nb = arg[0] == 'n';
+			if (len > BUFSZ)
+				len = BUFSZ;
+			if (ln[i][0] == 'W') {
+				dt_payload(seed, (unsigned)i, buf, len);
+				errno = 0;
+				ret = a->write(st, buf, len, nb);
+				err = ret < 0 ? errno : 0;
+				if (ret > 0)
+					crc = dt_crc32(buf, (size_t)ret);
+				op = nb ? "W nb" : "W";
+			} else {
+				memset(buf, 0xAA, len);
+				errno = 0;
+				ret = a->read(st, buf, len, nb);
+				err = ret < 0 ? errno : 0;
+				if (ret > 0) {
+					crc = dt_crc32(buf, (size_t)ret);
+					dump_bytes(out, buf, (size_t)ret);
+				}
+				op = nb ? "R nb" : "R";
+			}
+		} else if (ln[i][0] == 'V' || ln[i][0] == 'U') {
+			size_t lens[2];
+			int is_r = ln[i][0] == 'V';
+
+			if (sscanf(ln[i], "%*s %d %zu %zu", &flags, &len,
+				   &len2) != 3)
+				continue;
+			if (!(is_r ? a->readv : a->writev)) {
+				log_op(out, is_r ? "V" : "U", -1, EINVAL, 0, 0);
+				continue;
+			}
+			if (len > BUFSZ)
+				len = BUFSZ;
+			if (len2 > BUFSZ - len)
+				len2 = BUFSZ - len;
+			lens[0] = len;
+			lens[1] = len2;
+			if (is_r) {
+				memset(buf, 0xAA, len + len2);
+				errno = 0;
+				ret = a->readv(st, (char *)buf, lens, 2, 0);
+				err = ret < 0 ? errno : 0;
+				if (ret > 0) {
+					crc = dt_crc32(buf, (size_t)ret);
+					dump_bytes(out, buf, (size_t)ret);
+				}
+				op = "V";
+			} else {
+				dt_payload(seed, (unsigned)i, buf, len + len2);
+				errno = 0;
+				ret = a->writev(st, (char *)buf, lens, 2, 0);
+				err = ret < 0 ? errno : 0;
+				if (ret > 0)
+					crc = dt_crc32(buf, (size_t)ret);
+				op = "U";
+			}
+		} else if (ln[i][0] == 'S') {
+			if (sscanf(ln[i], "%*s %ld %d", &off, &whence) != 2)
+				continue;
+			errno = 0;
+			ret = a->lseek(st, off, whence);
+			err = ret < 0 ? errno : 0;
+			op = "S";
+		} else if (ln[i][0] == 'X') {
+			a->close(st);
+			st = NULL;
+			op = "X";
+		} else {
+			continue;
+		}
+		log_op(out, op, ret, err, crc, 0);
+	}
+}
 
 /* ---- trace loading ----------------------------------------------------- */
 
@@ -321,9 +445,9 @@ static char **load_trace(FILE *in, int *n_out, uint64_t *seed)
 int main(int argc, char **argv)
 {
 	enum kind kind = K_PIPE;
-	const char *aname = "linux", *other_path = NULL;
+	const char *aname = "linux", *other_path = NULL, *log_path = NULL;
 	char **lines;
-	FILE *out = stdout, *other = NULL;
+	FILE *out = stdout, *other = NULL, *log = NULL;
 	uint64_t seed;
 	int n, i, rc = 0;
 
@@ -337,6 +461,8 @@ int main(int argc, char **argv)
 				kind = K_EVENTFD;
 			else if (!strcmp(argv[i], "block"))
 				kind = K_BLOCK;
+			else if (!strcmp(argv[i], "char"))
+				kind = K_CHAR;
 			else {
 				fprintf(stderr, "unknown kind '%s'\n", argv[i]);
 				return 1;
@@ -345,15 +471,25 @@ int main(int argc, char **argv)
 			aname = argv[++i];
 		} else if (!strcmp(argv[i], "--compare-other") && i + 1 < argc) {
 			other_path = argv[++i];
+		} else if (!strcmp(argv[i], "--log") && i + 1 < argc) {
+			log_path = argv[++i];
 		} else {
 			fprintf(stderr, "usage: %s --kind KIND --adapter NAME "
-				"[--compare-other LOG] < trace\n", argv[0]);
+				"[--compare-other LOG] [--log FILE] < trace\n",
+				argv[0]);
 			return 1;
 		}
 	}
 
 	lines = load_trace(stdin, &n, &seed);
 
+	if (log_path) {
+		log = fopen(log_path, "w");
+		if (!log) {
+			perror(log_path);
+			return 1;
+		}
+	}
 	if (other_path) {
 		other = fopen(other_path, "r");
 		out = tmpfile();
@@ -388,8 +524,25 @@ int main(int argc, char **argv)
 		run_block(a, lines, n, seed, out);
 		break;
 	}
-	}
+	case K_CHAR: {
+		const struct char_adapter *a = char_adapter(aname);
 
+		if (!a)
+			return 1;
+		run_char(a, lines, n, seed, out);
+		break;
+	}
+	}
+	if (log) {
+		rewind(out);
+		{
+			char line[512];
+
+			while (fgets(line, sizeof(line), out))
+				fputs(line, log);
+		}
+		fclose(log);
+	}
 	if (other) {
 		rewind(out);
 		rc = dt_first_divergence(out, other);

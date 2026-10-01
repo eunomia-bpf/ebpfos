@@ -3,7 +3,7 @@
  *
  * Usage: difftest-trace [kind] [seed] [nops] > trace.txt
  *
- * kind: pipe (default) | eventfd | block.  The header line is
+ * kind: pipe (default) | eventfd | block | char.  The header line is
  * `# difftest <kind> trace v1 seed=<seed> ops=<nops>`; replay reads the seed
  * back from it to regenerate identical payloads.
  *
@@ -14,6 +14,9 @@
  *   64-bit wrap-around.
  * block ops:   W <off> <len> | R <off> <len> | F | X
  *   offsets are 512-byte aligned within the modeled device.
+ * char ops:    O <dev> <flags> | W <flags> <len> [nb] | R <flags> <len> [nb]
+ *              V/U <flags> <l1> <l2> (readv/writev) | S <off> <whence>
+ *   <dev> selects null/zero/full and <flags> the open mode.
  *
  * Trace semantics (see README): no operation may block. */
 #define _GNU_SOURCE
@@ -21,6 +24,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "char_adapter.h"
 
 static uint64_t rng_state;
 
@@ -209,6 +214,47 @@ static void gen_block(unsigned nops, uint64_t seed)
 	}
 }
 
+/* ---- character devices (lane M3) --------------------------------------- */
+
+static const unsigned ch_len_tab[] = { 1, 3, 64, 255, 4095, 4096, 4097, 16384 };
+
+static void gen_char(unsigned nops, uint64_t seed)
+{
+	unsigned i;
+	int dev = 0, flags = DT_FL_RDWR;
+
+	rng_state = seed;
+	printf("# difftest char trace v1 seed=%llu ops=%u\n",
+	       (unsigned long long)seed, nops);
+	printf("O %d %d\n", dev, flags);
+	for (i = 0; i < nops; i++) {
+		unsigned r = (unsigned)(rnd() % 100);
+		unsigned len = ch_len_tab[rnd() % NTAB(ch_len_tab)];
+
+		if (r < 6) {		/* reopen on another device/flag set */
+			printf("X\n");
+			dev = (int)(rnd() % 3);
+			flags = (int)(rnd() % 3);
+			printf("O %d %d\n", dev, flags);
+		} else if (r < 36) {
+			printf("W %d %u%s\n", flags, len, rnd() % 2 ? " nb" : "");
+		} else if (r < 66) {
+			printf("R %d %u%s\n", flags, len, rnd() % 2 ? " nb" : "");
+		} else if (r < 78) {
+			printf("V %d %u %u\n", flags, len, len > 1 ? len / 2 : 1);
+		} else if (r < 90) {
+			printf("U %d %u %u\n", flags, len, len > 1 ? len / 2 : 1);
+		} else if (r < 97) {
+			static const long offs[] = { 0, 1, 123, -1 };
+			long off = offs[rnd() % NTAB(offs)];
+
+			printf("S %ld %d\n", off, (int)(rnd() % 3));
+		} else {
+			printf("S 77 %d\n", (int)(rnd() % 3));
+		}
+	}
+}
+
 int main(int argc, char **argv)
 {
 	const char *kind = argc > 1 ? argv[1] : "pipe";
@@ -221,6 +267,8 @@ int main(int argc, char **argv)
 		gen_eventfd(nops, seed);
 	else if (!strcmp(kind, "block"))
 		gen_block(nops, seed);
+	else if (!strcmp(kind, "char"))
+		gen_char(nops, seed);
 	else
 		fprintf(stderr, "unknown trace kind '%s'\n", kind);
 	return 0;

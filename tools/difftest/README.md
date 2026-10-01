@@ -1,9 +1,10 @@
-# tools/difftest — differential oracle (eventfd, block)
+# tools/difftest — differential oracle (eventfd, block, char)
 
 Reusable differential tester for replaceable-component semantics, shared by
-lane Z (`fs/eventfd.c`) and lane M1 (`drivers/block/brd.c`). One deterministic
-trace is replayed through two implementations; the two line-oriented logs are
-compared byte for byte and the first divergence is reported.
+lane Z (`fs/eventfd.c`), lane M1 (`drivers/block/brd.c`) and lane M3
+(`drivers/char/mem.c`). One deterministic trace is replayed through two
+implementations; the two line-oriented logs are compared byte for byte and
+the first divergence is reported.
 
 Linux is the semantic oracle. A component is correct on a trace when its log
 is identical to the Linux log for the same trace.
@@ -15,6 +16,7 @@ is identical to the Linux log for the same trace.
 | `pipe` | lane C's clean component (adapter: `adapter.h`) |
 | `eventfd` | lane Z's compiled `fs/eventfd.c` (adapter: `eventfd_adapter.h`) |
 | `block` | lane M1's compiled `drivers/block/brd.c` (adapter: `block_adapter.h`) |
+| `char` | lane M3's source-derived `drivers/char/mem.c` devices (adapter: `char_adapter.h`) |
 
 Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 
@@ -25,13 +27,16 @@ Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 | `common.{h,c}` | seeded payload (`dt_payload`), CRC-32, byte-stream log/diff |
 | `eventfd_adapter.h` | `struct eventfd_adapter` contract |
 | `block_adapter.h` | `struct block_adapter` contract |
+| `char_adapter.h` | `struct char_adapter` contract (`/dev/null`, `/dev/zero`, `/dev/full`) |
 | `trace.c` | seeded trace generator (`difftest-trace [kind] [seed] [nops]`) |
 | `replay.c` | replays a trace through one adapter (`difftest-replay --kind …`) |
 | `linux_eventfd_adapter.c` | reference `eventfd(2)` adapter |
 | `linux_block_adapter.c` | reference adapter over `/dev/ram0` (in-kernel brd) |
+| `linux_char_adapter.c` | reference adapter over `/dev/{null,zero,full}` |
 | `buggy_eventfd_adapter.c` | deliberately wrong: ignores `EFD_SEMAPHORE` |
 | `buggy_block_adapter.c` | deliberately wrong: corrupts every 4th page write |
-| `{eventfd,block}_adapter_example.c` | templates for lanes Z / M1 |
+| `buggy_char_adapter.c` | deliberately wrong: swallows `ENOSPC`, moving lseek, tail fill |
+| `{eventfd,block,char}_adapter_example.c` | templates for lanes Z / M1 / M3 |
 | `run.sh` | generate + replay + diff on the host |
 | `check.sh` | comparator self-test (linux-vs-linux passes, buggy fails) |
 | `kvm-run.sh` | same diff across host and a real KVM guest |
@@ -71,6 +76,23 @@ R <off> <len>  read len bytes at byte offset off (captured in the byte stream)
 F              flush (fsync)
 X              close
 ```
+`char` (`/dev/null`, `/dev/zero`, `/dev/full`; `dev` 0/1/2, `flags` 0=RDONLY,
+1=WRONLY, 2=RDWR):
+
+```
+O <dev> <flags>       open a device node
+W <flags> <len> [nb]  write len bytes; "nb" = O_NONBLOCK
+R <flags> <len> [nb]  read up to len bytes (captured in the byte stream)
+V <flags> <l1> <l2>   readv of two segments
+U <flags> <l1> <l2>   writev of two segments
+S <off> <whence>      lseek (whence 0/1/2)
+X                     close (reopen follows with a new O)
+```
+
+Char traces mix devices, flag sets and reopens. They exercise `/dev/full`'s
+`ENOSPC` write, `/dev/zero` zero-fill reads, `EBADF` on a write through
+`O_RDONLY` / read through `O_WRONLY`, and lseek on all three; `lseek` returns
+0 on all three native devices (`null_lseek`).
 
 Modeled buffer/device sizes: eventfd counter truncates to 64 bits and wraps;
 block trace stays inside a 4 MiB window of the 32 MiB device.
@@ -109,6 +131,19 @@ struct block_adapter {
     long (*flush)(void *st);
     void (*close)(void *st);
 };
+
+struct char_adapter {
+    const char *name;
+    void *(*open)(int dev, int flags);
+    long (*read)(void *st, void *buf, size_t len, int nonblock);
+    long (*write)(void *st, const void *buf, size_t len, int nonblock);
+    long (*lseek)(void *st, long off, int whence);
+    long (*readv)(void *st, const char *buf, const size_t *lens,
+                  unsigned n, int nonblock);
+    long (*writev)(void *st, const char *buf, const size_t *lens,
+                   unsigned n, int nonblock);
+    void (*close)(void *st);
+};
 ```
 
 Each call returns -1 and sets `errno` like the corresponding syscall.
@@ -136,11 +171,13 @@ tools/difftest/check.sh                       # all kinds: 0 divergences + buggy
 tools/difftest/run.sh pipe    7 400 linux buggy
 tools/difftest/run.sh eventfd 7 400 linux buggy
 tools/difftest/run.sh block   7 400 linux linux
+tools/difftest/run.sh char    7 400 linux buggy
 ```
 
 Lane component (`--adapter component`): link an object defining
 `difftest_component_eventfd_adapter()` / `difftest_component_block_adapter()`
-(copy the matching `*_adapter_example.c`):
+/ `difftest_component_char_adapter()` (copy the matching
+`*_adapter_example.c`):
 
 ```sh
 DIFTTEST_COMPONENT_OBJ=my-eventfd-adapter.o \
@@ -151,22 +188,30 @@ For a verifier-loaded component that only runs in a guest:
 
 ```sh
 DIFTTEST_GUEST_STATIC=1 DIFTTEST_COMPONENT_OBJ=my-obj.o \
-  tools/difftest/kvm-run.sh eventfd 7 400        # or: block
+  tools/difftest/kvm-run.sh eventfd 7 400        # or: block, char
 ```
 
 `kvm-run.sh` boots a real KVM guest, replays the trace there, and diffs the
-guest log against the host `linux` log. For `block` it loads `brd.ko`
-(`DIFTTEST_BRD_KO`, default `.build/kernel-x86_64/drivers/block/brd.ko`) and
-drives `/dev/ram0`; the host fallback when `/dev/ram0` is absent is a plain
-file and is a diagnostic, not a KVM result. `DIFTTEST_KERNEL` overrides the
-bzImage (default `.build/kernel-K-substrate`). Exit status 0 = zero
-divergences.
+guest log against the host `linux` log. `DIFTTEST_TRACE_FILE` replays a
+hand-written trace instead of a generated one; `DIFTTEST_GUEST_ADAPTER`,
+`DIFTTEST_COMPONENT_{SRC,CFLAGS,LDFLAGS,STD}`, `DIFTTEST_GUEST_FILES`
+(`host:guest` pairs), `DIFTTEST_INIT_PRE` and `DIFTTEST_TIMEOUT` let a lane
+supply its own component and guest files (lane M3's
+`experiments/modules/char/run-difftest-kvm.sh` does exactly this). For
+`block` it loads `brd.ko` (`DIFTTEST_BRD_KO`, default
+`.build/kernel-x86_64/drivers/block/brd.ko`) and drives `/dev/ram0`; the host
+fallback when `/dev/ram0` is absent is a plain file and is a diagnostic, not
+a KVM result. `DIFTTEST_KERNEL` overrides the bzImage (default
+`.build/kernel-K-substrate`). Exit status 0 = zero divergences.
 
 ## Evidence
 
-- `results/d-difftest-20261001/host-check.log` — both kinds: linux vs linux
+- `results/d-difftest-20261001/host-check.log` — all kinds: linux vs linux
   0 divergences; linux vs buggy caught.
 - `results/d-difftest-20261001/kvm-eventfd/console.log` — real KVM guest,
   eventfd, 0 divergences.
 - `results/d-difftest-20261001/kvm-block/console.log` — real KVM guest with
   `brd.ko` on `/dev/ram0`, 0 divergences.
+- `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
+  kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
+  `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
