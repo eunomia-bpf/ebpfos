@@ -7,6 +7,8 @@ import pathlib
 import shlex
 import subprocess
 
+from compile_in import linked_objects
+
 
 def object_sources(build):
     sources = {}
@@ -38,7 +40,8 @@ def main():
     names = {row["import"] for row in rows}
     sources = object_sources(args.build.resolve())
     definitions = collections.defaultdict(set)
-    objects = sorted(sources)
+    members = linked_objects(args.build.resolve())
+    objects = sorted(obj for obj in sources if members is None or obj in members)
     for start in range(0, len(objects), 128):
         result = subprocess.run(["llvm-nm", "-A", "--defined-only",
                                  *map(str, objects[start:start + 128])],
