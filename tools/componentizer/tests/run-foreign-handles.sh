@@ -31,4 +31,12 @@ if EBPFOS_FOREIGN_CONTRACT="$out/missing.tsv" \
   exit 1
 fi
 grep -q 'unmapped field packet.bytes read' "$out/reject.log"
+clang -target bpf -mcpu=v4 -O0 -g -S -emit-llvm \
+  "$root/tools/componentizer/tests/foreign_handles.c" \
+  -o "$out/bpf-source.ll"
+EBPFOS_FOREIGN_CONTRACT="$root/tools/componentizer/tests/foreign_handles.tsv" \
+  opt -load-pass-plugin="$out/foreign.so" \
+  -passes='ebpfos-foreign-handles,verify' \
+  "$out/bpf-source.ll" -o "$out/bpf-lowered.bc" 2>"$out/bpf.log"
+llc -march=bpf -filetype=obj "$out/bpf-lowered.bc" -o "$out/bpf-lowered.o"
 printf 'foreign_handles PASS raw=%s\n' "$out"

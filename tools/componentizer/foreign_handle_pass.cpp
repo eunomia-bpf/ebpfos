@@ -86,6 +86,7 @@ fieldNames(Module &module) {
     for (DINode *element : record->getElements()) {
       auto *member = dyn_cast<DIDerivedType>(element);
       if (!member || member->getTag() != dwarf::DW_TAG_member ||
+          member->isBitField() ||
           member->getOffsetInBits() % 8 || member->getName().empty())
         continue;
       for (unsigned index = 0; index < irType->getNumElements(); ++index)
@@ -196,7 +197,13 @@ public:
               missing.insert("subobject " + cls.str() + "." +
                              (name == names.end() ? std::to_string(index) :
                                                     name->second));
+          } else {
+            missing.insert("gep " + cls.str());
           }
+        } else if (auto *asCast = dyn_cast<CastInst>(&instruction)) {
+          if (foreign.count(asCast->getOperand(0)) &&
+              (isa<PtrToIntInst>(asCast) || isa<AddrSpaceCastInst>(asCast)))
+            missing.insert("pointer cast " + function.getName().str());
         } else if (auto *load = dyn_cast<LoadInst>(&instruction)) {
           Value *ptr = load->getPointerOperand();
           if (!foreign.count(ptr)) continue;

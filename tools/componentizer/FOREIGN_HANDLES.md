@@ -29,7 +29,12 @@ An effect contract must agree with its kernel BTF signature before loading.
 `sh tools/componentizer/tests/run-foreign-handles.sh results/<run>` checks
 pointer chains, embedded records, indexed objects, call effects, and
 fail-closed rejection when a field rule is absent. The brd boundary audit
-in `results/m1-20261001/brd-foreign-audit.log` lists the unresolved kinds
+in `results/m1-20261001/brd-foreign-audit2.log` lists the unresolved kinds
 from the unchanged `brd.c` IR. This is a lowering rule, not a verifier bypass:
 compat components still require stock verifier admission, and their arena
 provides isolation rather than verification.
+
+The unchanged `veth_xmit` plain path also compiles through this pass and M2's
+typed network effects (`experiments/modules/net/build-veth-source-provider.sh`;
+M1 regression raw: `results/m1-20261001/veth-regression/`). Brd's initial
+contract audit reports 30 unresolved kinds; no brd provider is admitted yet.
