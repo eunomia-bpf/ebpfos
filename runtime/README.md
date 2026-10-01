@@ -50,8 +50,8 @@ The shared gate now offers `ebpfos_component_gate_try_enter`: it saves IRQ
 state and returns immediately when migration has closed the gate. An IRQ
 boundary must handle that result as part of its contract, for example by
 quiescing the source or retaining an event for replay; silently falling back
-to native code could mutate state after export. No current L1 provider uses
-the IRQ entry yet.
+to native code could mutate state after export. No IRQ provider route is
+wired to this gate yet.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old
