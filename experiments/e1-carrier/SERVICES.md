@@ -41,23 +41,20 @@ present; do not claim differential execution until those paths run.
 
 The verifier-facing declaration is
 `include/linux/ebpfos_services.h:ebpfos_effect_kfunc_allowed(u32 btf_id)`.
-It checks the same BTF ID set registered for the 13 effect kfuncs. Lane R can
-use it in the component-provider kfunc allowlist; E1 does not edit the
-verifier. Registration still filters for admitted, sleepable syscall
-components, and every invocation additionally requires a matching effect
-scope.
+It checks the same BTF ID set registered for the 13 effect kfuncs.
+Registration filters for admitted, sleepable syscall components, and every
+invocation additionally requires a matching effect scope.
 
 R named the registered set `ebpfos_l1_services` in kernel `e5f1ed9f6`.
-The E1 read/write objects also invoke upstream arena page allocation and
-free; those two BTF IDs are not in the 13-effect set. The first admitted-load
-KVM probe stops earlier: L1 rejects the BTF metadata needed for E1's global
-`arg:arena` helpers, returning `-EINVAL` with no verifier log. Both
-allowances are prerequisites to exercising the actual pipe body under L1;
-they are separate from the upstream stock-verifier result.
+Kernel `4943fb9f8` admits ordinary component BTF and delegates upstream
+kfunc decisions to the stock program-type registry; the L1 set still limits
+its own effect imports. The next KVM attempt stopped on L1's exact frozen
+ARRAY-map rule before instruction analysis. An arena map cannot satisfy
+that rule, and package admission currently measures exactly one frozen
+ordinary map. A safe arena resource model is needed before a provider can
+own persistent arena pipe state.
 
-As of R's `cedc5b87c`, `fops_route_iter` pre-copies write data into the
-canonical 128-byte frame and post-copies read output. A provider using the
-iterator kfuncs would consume or produce bytes twice. The route must choose
-either live iterator scope with those kfuncs or bounded frame transfer. The
-E1 effects-mode entry mirrors the older route frame and is a compile/load
-probe only until this contract is settled.
+R's `3edb90a78` route uses the caller's live iterator within the effect
+scope. E1's read/write entries now mirror the canonical call frame, but
+still allocate fresh synthetic pipe state per call. They remain
+admission probes until persistent state and the route package are wired.

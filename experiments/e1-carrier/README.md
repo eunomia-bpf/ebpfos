@@ -84,21 +84,20 @@ The L1 kernel now has a generic, handle-keyed service object in `kernel/kernel/e
 
 `l1_effects.h` is a **harness-only** adapter. It maps the former lock, wait, wake, poll, fasync, signal and iterator-copy stand-ins to those imports. Copy stages eight bytes at a time through an initialized BPF stack word; it never passes an arena offset to a kernel copy routine. The source's void lock/wake/fasync/signal calls have no way to report a service error; the adapter assumes the native route established a valid scope and still needs a generated error path for semantic equivalence. It also creates synthetic pipe state in each entrypoint. It is not a componentizer output and cannot yet implement a persistent Linux pipe object.
 
-The baseline harness still passes unchanged on stock upstream 7.1.8 (`results/e1-phase3-baseline-final-20261001/guest.log`) and on a 7.1.8-based L1 KVM image (`results/e1-services-kvm-20261001/baseline/guest.log`). The effects-mode objects compile, and the ordinary loader on that L1 image rejects all four at the admitted-component kfunc filter (`results/e1-services-kvm-20261001/effects-diagnostic-final2/guest.log`); this confirms symbol resolution and isolation of the service API, **not** execution of a pipe component. Native route scope integration, persistent arena state, and lane D's component adapter/KVM runner are still required for the requested Linux-pipe differential run. Lane D has started `tools/difftest`, but those paths are not present yet; no divergence result is claimed.
+The baseline harness still passes unchanged on stock upstream 7.1.8 (`results/e1-phase3-baseline-final-20261001/guest.log`) and on a 7.1.8-based L1 KVM image (`results/e1-services-kvm-20261001/baseline/guest.log`). The effects-mode objects compile, and the ordinary loader on that L1 image rejects all four at the admitted-component kfunc filter (`results/e1-services-kvm-20261001/effects-diagnostic-final2/guest.log`); this confirms symbol resolution and isolation of the service API, **not** execution of a pipe component. Persistent arena state and an E1 guest adapter for lane D's `tools/difftest` are still required for the Linux-pipe differential run; no divergence result is claimed.
 
-The service KUnit suite ran in a real four-vCPU, 3072 MiB KVM guest: two tests passed with zero failures (`results/e1-services-kvm-20261001/kunit-guest/guest.log:416–423`). They exercise exact-handle scope checks, lock/unlock and leaked-lock cleanup, wait sequence/wake, logical refcount underflow, and iterator copy through a kernel-vector iterator. They do not execute a pipe component or user-buffer copy. The current R route also pre-copies writes into its 128-byte canonical frame and post-copies reads. That conflicts with direct iterator-copy kfuncs: using both would advance or copy the iterator twice. The native route contract must choose one path before E1 can run a valid differential comparison.
+The service KUnit suite ran in a real four-vCPU, 3072 MiB KVM guest: two tests passed with zero failures (`results/e1-services-kvm-20261001/kunit-guest/guest.log:416–423`). They exercise exact-handle scope checks, lock/unlock and leaked-lock cleanup, wait sequence/wake, logical refcount underflow, and iterator copy through a kernel-vector iterator. They do not execute a pipe component or user-buffer copy. R's newer route (`3edb90a78`) uses the live iterator scope and resolves the earlier frame-copy conflict.
 
 Kernel `7cdde962e` exposes `ebpfos_effect_kfunc_allowed(u32 btf_id)`
 through `include/linux/ebpfos_services.h`. It checks membership in the
-13-service BTF ID set and returns false when eBPFOS is disabled. R can call it
-from the component-provider kfunc allowlist; E1 leaves the verifier rule to R.
+13-service BTF ID set and returns false when eBPFOS is disabled. The service
+registration filter still restricts these imports to admitted, sleepable
+syscall components.
 The production and KUnit service objects compile with this interface
 (`results/e1-service-allowlist-20261001/{build,kunit-object-final}.log`).
 The membership KUnit assertion passed in a real KVM guest after R renamed
 the set `ebpfos_l1_services` (`results/e1-admitted-l1-20261001/guest.log`,
-2/2 service tests). R's current uncommitted route work switches to live
-iterator scope; the prior frame-copy conflict will be rechecked after that
-route is committed.
+2/2 service tests).
 
 The effects-mode read/write entries now use the canonical 304-byte
 `ebpfos_component_call_frame` layout: they validate the method and lengths,
@@ -140,13 +139,30 @@ records and related metadata for component programs
 (`kernel/kernel/bpf/syscall.c:2942–2952`). The E1 objects contain BTF and
 global `arg:arena` tags, required by the upstream verifier for their
 outlined arena helpers. This source-level match explains the pre-verifier
-`-EINVAL`; the raw syscall trace does not identify which field triggered
+`-EINVAL`; the raw load log does not identify which field triggered
 the predicate. The allowed L1 effect IDs therefore have not yet been tested
 with the pipe object. The object also calls upstream
 `bpf_arena_alloc_pages`/`bpf_arena_free_pages`, which are absent from R's
-13-ID provider allowlist and would need an explicit L1 carrier allowance.
-Neither issue changes the stock-verifier feasibility result, and no semantic
-pipe differential run has occurred.
+13-ID provider allowlist in that historical build. Kernel `4943fb9f8`
+accepts ordinary component BTF and delegates upstream kfunc decisions to
+the stock program-type registry. In a second real KVM run (4 vCPUs, 3072 MiB,
+`7.1.8-00120-g3edb90a787f8-dirty`, image SHA-256
+`ab18ef05b34ac25342a08affb3f66455c4a23f0353a86d0fb0e8be054bc8381b`),
+all four objects reached the verifier and stopped before instruction analysis:
+
+```text
+eBPFOS component state requires one exact ordinary ARRAY map
+processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+```
+
+The raw log and build config are in
+`results/e1-admission-fix-kvm-20261001/`. This L1 resource rule protects
+the one frozen map whose contents package admission measures
+(`kernel/kernel/ebpfos/admission.c:1126`). An arena map is outside that
+resource model. Deleting the check alone would leave package measurement
+without a valid state identity. This is an L1 integration blocker, separate
+from the stock-verifier carrier result; no semantic pipe differential run has
+occurred.
 
 ## Reproduction
 

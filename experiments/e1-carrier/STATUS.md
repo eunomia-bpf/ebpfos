@@ -10,7 +10,8 @@
 - Phase 3: 13 generic L1 effect kfuncs and native scope API in `kernel/kernel/ebpfos/services.c`; base implementation 529 C lines plus 28 header lines, non-KUnit `.text` 3,998 B. Contract in `SERVICES.md`.
 - Kernel `7cdde962e` publishes `ebpfos_effect_kfunc_allowed(u32)` in `include/linux/ebpfos_services.h`; R's `e5f1ed9f6` provider rule uses it. Membership KUnit passed in KVM.
 - Effects-mode read/write entries now match the canonical 304-byte call frame and compile; four baseline loads still pass in stock KVM: `results/e1-canonical-frame-stock-20261001/guest.log`.
-- Admitted-load KVM: `results/e1-admitted-l1-20261001/guest.log`; policy and 2/2 service KUnit pass, four pipe objects fail `-EINVAL` before verifier logging. L1 program-load precheck rejects BTF metadata required by E1's global `arg:arena` helpers. Upstream arena alloc/free IDs are also outside the current provider allowlist (untested next blocker).
+- Admitted-load KVM: `results/e1-admitted-l1-20261001/guest.log`; policy and 2/2 service KUnit pass, four objects fail `-EINVAL` before verifier logging due to L1's BTF metadata precheck.
+- Kernel `4943fb9f8` permits ordinary component BTF and upstream program-type kfuncs. KVM retest `results/e1-admission-fix-kvm-20261001/guest.log` reaches verifier, then all four reject the arena map at 0 processed insns: L1 requires one frozen ordinary ARRAY map.
 - Real KVM service KUnit: `results/e1-services-kvm-20261001/kunit-guest/guest.log`, 2 pass/0 fail. E1 effects-mode objects compile but ordinary BPF loading is correctly denied by component admission filter.
-- R has a live iterator scope route change in progress in the shared checkout; E1 still lacks a canonical-frame provider with persistent arena pipe state. D's host differential adapter exists, but no E1 guest adapter or pipe differential result yet.
-- Next: R must admit safe component BTF metadata and upstream arena alloc/free calls; then retest E1 provider admission, build persistent arena state, and run D's Linux-vs-compat trace in KVM.
+- R's live iterator scope route is committed. E1 still lacks a persistent arena state provider and guest adapter for D; no pipe differential result yet.
+- Next: design a measurable arena resource for L1 package admission, then build persistent pipe state and run D's Linux-vs-compat trace in KVM.
