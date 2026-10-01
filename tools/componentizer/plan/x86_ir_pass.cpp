@@ -621,6 +621,35 @@ struct Lower : PassInfoMixin<Lower> {
             ++unmapped;
           }
         }
+    // The BPF backend has unsigned division, but no signed division. Express
+    // the signed result with unsigned magnitudes so the generated arithmetic
+    // remains visible to the ordinary verifier.
+    for (Function &F : M)
+      for (BasicBlock &B : F)
+        for (Instruction &I : make_early_inc_range(B)) {
+          auto *operation = dyn_cast<BinaryOperator>(&I);
+          if (!operation || (operation->getOpcode() != Instruction::SDiv &&
+                             operation->getOpcode() != Instruction::SRem))
+            continue;
+          auto *type = dyn_cast<IntegerType>(operation->getType());
+          if (!type || type->getBitWidth() > 64 || type->getBitWidth() < 2)
+            continue;
+          IRBuilder<> builder(operation);
+          Value *lhs = operation->getOperand(0);
+          Value *rhs = operation->getOperand(1);
+          Value *lhsSign = builder.CreateAShr(lhs, type->getBitWidth() - 1);
+          Value *rhsSign = builder.CreateAShr(rhs, type->getBitWidth() - 1);
+          Value *lhsMagnitude = builder.CreateSub(builder.CreateXor(lhs, lhsSign), lhsSign);
+          Value *rhsMagnitude = builder.CreateSub(builder.CreateXor(rhs, rhsSign), rhsSign);
+          Value *magnitude = operation->getOpcode() == Instruction::SDiv ?
+              builder.CreateUDiv(lhsMagnitude, rhsMagnitude) :
+              builder.CreateURem(lhsMagnitude, rhsMagnitude);
+          Value *sign = operation->getOpcode() == Instruction::SDiv ?
+              builder.CreateXor(lhsSign, rhsSign) : lhsSign;
+          operation->replaceAllUsesWith(builder.CreateSub(builder.CreateXor(magnitude, sign), sign));
+          operation->eraseFromParent();
+          ++changed;
+        }
     for (Instruction *operation : deadRegisterOps)
       if (operation->use_empty()) operation->eraseFromParent();
     errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';

@@ -153,6 +153,10 @@ The strict table leaves every unsupported inline asm form unlowered and
 visible to the backend. A BPF ELF emitted by the whole-tree round is still
 only codegen evidence until it has a typed entry, import bindings, verifier
 acceptance, and a live takeover.
+The IR pass also expresses signed integer division and remainder through
+unsigned magnitudes and sign correction. This preserves defined signed
+results and uses the BPF backend's supported unsigned operations; division
+by zero and signed overflow retain their source-level undefined status.
 `koperation_smoke.py` compiles every ready measured asm form through this pass
 and checks the emitted BPF pseudo-call encodings; it is a compiler diagnostic,
 not a verifier run.
