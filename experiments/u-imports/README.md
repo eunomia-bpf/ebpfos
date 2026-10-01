@@ -4,10 +4,18 @@ Run `sh experiments/u-imports/run.sh results/u-imports-<run> [vmlinux]`.
 The tool reads undefined ELF symbols from the unmodified eventfd, pipe and
 brd translation units. Dummy's six-argument `alloc_netdev_mqs` call is packed
 by M2's generic arena ABI pass, allowing its complete BPF ELF to emit. The C
-generator looks up each symbol in
-kernel BTF, checks its global ELF symbol, and renders a typed native wrapper
-candidate. `bindings.tsv` keeps every translation-unit import. `candidates.c`
-is diagnostic output; it is not built or registered as a kfunc.
+generator looks up each symbol in kernel BTF, checks its global ELF symbol,
+and renders a typed native wrapper candidate. `bindings.tsv` keeps every
+translation-unit import. `discover.py` asks Clang 19 for filtered x86 Kbuild
+AST nodes and `semantics.cpp` extracts capability annotations and cleanup
+functions. `bind.c` matches cleanup-backed get/put names against BTF types and
+emits `imports-generated.c`. The latter is registered in the pinned kernel;
+`candidates.c` remains diagnostic output.
+
+`sleep.cpp` reads the linked vmlinux disassembly and records direct
+reachability to `might_sleep`, `might_resched` or scheduling roots. Indirect
+calls remain unknown. Absence of an observed path is not a sleep-safety proof;
+the generated reference wrappers are conservatively `KF_SLEEPABLE`.
 
 BTF alone does not say whether a pointer refers to owned arena memory or a
 foreign kernel object, whether the caller holds a lock, whether an import may
@@ -19,16 +27,26 @@ that preserve the `void mutex_lock()` and `void mutex_unlock()` signatures;
 a generated guard object and call-site transformation would be needed.
 Linux spinlocks also require critical sections
 across instructions, which the generated call prototypes do not express.
-The typed candidates require an ownership and effect contract before they can
-be registered or bound. Arena compat components provide isolation, not
-verification.
+The generated `fget`/`fput` pair has a cleanup-backed contract, matching
+`struct file *` BTF types, and uses `KF_ACQUIRE | KF_RET_NULL` and
+`KF_RELEASE`. Its wrappers are conservatively `KF_SLEEPABLE` and restricted
+to admitted sleepable component programs. Other typed candidates still need
+ownership and effect contracts. Arena compat components provide isolation,
+not verification.
 
-The latest inventory is `results/u-imports-repro-20261001/`. A concurrent
-arch-port edit changed pipe's mutex initializer import between two runs;
-the raw guest probe used the earlier objects in `results/u-imports-20261001/`.
-It loaded five
-source-derived objects in a four-vCPU KVM guest using the F loader. One
-pointer-free pipe control verified; eventfd, pipe, brd and dummy probes
-failed to open because of unresolved sections or imports. This is an
-admission probe, not execution or takeover of those components. See
-`STATUS.md` for the counts and next step.
+The current inventory is `results/u-imports-final-20261001/`. Its import set
+differs from the 117-name baseline because the arch port and dummy argument
+packing changed concurrently. The four-unit admission retry is in
+`results/u-imports-admission-20261001/guest.log`; it uses source-derived
+programs and fails before verifier admission on remaining imports or sections.
+This is an admission probe, not execution or takeover of those components.
+
+`results/u-imports-ref-filter-kvm-20261001/guest.log` is the four-vCPU stock
+verifier check of the generated reference wrappers. A balanced `fget`/`fput`
+program loaded; a program that omitted `fput` failed with `Unreleased
+reference id=2`. Neither probe was attached or executed.
+
+Run `sh experiments/u-imports/check-lower.sh results/u-lower-<run>
+results/u-imports-<run>/pairs.tsv` to check the LLVM import rename and its
+BTF extern name. The 2026-10-01 check is in
+`results/u-imports-lower-check-20261001/`.

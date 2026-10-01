@@ -19,6 +19,16 @@ sh "$root/tools/componentizer/imports/build.sh" "$out/generate"
 "$out/generate" "$vmlinux" "$out/bindings.tsv" "$out/candidates.c" \
   eventfd "$out/eventfd/eventfd.o" pipe "$out/pipe/pipe.o" \
   brd "$out/brd/brd.o" dummy "$out/dummy/source.o"
+python3 "$root/experiments/u-imports/discover.py" \
+  --inventory "$out/bindings.tsv" --out "$out/semantics" \
+  > "$out/discover.log"
+sh "$root/tools/componentizer/imports/build-bind.sh" "$out/bind"
+"$out/bind" "$vmlinux" "$out/bindings.tsv" \
+  "$out/semantics/semantics.tsv" "$out/imports-generated.c" "$out/pairs.tsv"
+sh "$root/tools/componentizer/imports/build-sleep.sh" "$out/sleep"
+llvm-objdump -d --no-show-raw-insn "$vmlinux" | \
+  "$out/sleep" "$out/bindings.tsv" > "$out/sleep.tsv"
 clang --version > "$out/compiler.txt"
 sha256sum "$vmlinux" > "$out/vmlinux.sha256"
 printf 'Import inventory: %s\n' "$out/bindings.tsv"
+printf 'Bound wrappers: %s\n' "$out/imports-generated.c"

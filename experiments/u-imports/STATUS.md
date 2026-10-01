@@ -1,28 +1,31 @@
 # U status
 
-- Works: ELF/LLVM undefined-symbol inventory and BTF-rendered native wrapper
-  candidates from four unchanged Linux translation units. C generator builds
-  with `-Werror`; LLVM/BPF compiler is Ubuntu clang 18.1.3.
-- M2's generic arena ABI pass now emits the complete dummy BPF ELF after
-  packing the six-argument call; raw `results/u-imports-round2-20261001/`.
-  Its 25 effective imports include the packed call and arena kfuncs.
-- Raw evidence: `results/u-imports-repro-20261001/` (`bindings.tsv`,
-  `candidates.c`, compile logs); guest probe in `results/u-imports-20261001/`
-  (`guest.log`, `qemu-exit-code.txt`). Guest:
-  Linux 7.1.8-00156-gdffaffb6e134-dirty, four vCPUs, stock verifier logic.
-- Counts: eventfd 28 imports/25 BTF function prototypes; pipe 65/58;
-  brd 33/26; dummy 23/19. Total 149 occurrences, 117 distinct names.
-  No new native import is safely bound automatically yet; 10 occurrences
-  already name existing L1 effects and need no generated wrapper.
-- Guest: source-derived `round_pipe_size` verified. `eventfd_read` failed
-  libbpf open on `.spinlock.text`; `anon_pipe_read` on `mutex_lock`;
-  `brd_submit_bio` on `xas_load`; dummy provider on an L1 net effect.
-  No newly generated candidate was loaded or executed.
-- Blocked: BTF prototypes lack ownership, lifetime, sleepability and lock
-  semantics. `KF_ACQUIRE`/`KF_RELEASE` cannot annotate the unchanged void
-  lock/unlock signatures; a generated guard protocol is required.
-- The packed dummy ELF still has unresolved native imports and pointer
-  provenance; it is a diagnostic object, not a verified component.
-- Next: obtain machine-readable ownership/effect contracts from the planner
-  and arch port, then register only candidates with validated contracts;
-  regenerate the four bindings and retry guest admission.
+- Generator: four unchanged Linux translation units emit BPF ELF, including
+  dummy via M2's generic six-argument packing pass. Run
+  `experiments/u-imports/run.sh`; latest raw inventory:
+  `results/u-imports-final-20261001/` (172 import occurrences, 123 names).
+- Baseline before concurrent arch-port changes: 149 occurrences, 117 names
+  (`results/u-imports-repro-20261001/`). Two of those 117 are now bound.
+- Clang 19 x86 AST extraction found four acquire, three release annotations
+  and cleanup classes for `fput` and `kfree`. All 127 filtered native-source
+  parses completed without errors; raw `results/u-imports-final-20261001/`.
+- Linked-vmlinux direct call graph: 92/123 imports reach a sleep root;
+  22 encounter unknown edges; 18 have no observed sleep path. These are
+  observations, not a proof of non-sleepability. Registered wrappers use
+  conservative `KF_SLEEPABLE`.
+- Automatically bound: `fget`/`fput` (2/117 baseline names), from
+  `DEFINE_FREE(fput)` plus get/put naming and matching BTF types. Generated
+  kernel wrappers (`b61e18ebf`, filter fix `77f43346b`) use KF_ACQUIRE,
+  KF_RELEASE and KF_RET_NULL. LLVM import lowering preserves their BTF names.
+- Four-vCPU KVM verifier: balanced reference probe loads; leaked reference
+  fails `Unreleased reference id=2`. Raw
+  `results/u-imports-ref-filter-kvm-20261001/guest.log`. Probe not attached.
+- Four-unit admission retry: `results/u-imports-admission-20261001/guest.log`.
+  Eventfd reaches `.spinlock.text`, pipe `mutex_lock`, brd `xas_load`;
+  dummy source provider fails on net effect BTF, full unit lacks an entry.
+  None of the four components loaded or executed.
+- Remaining blockers: annotated locks need guard-token transformation and
+  native pointer provenance. The arch mutex is an 8-byte handle, while the
+  native BTF mutex is 24 bytes; direct pointer relabeling would be unsound.
+  Other imports need ownership/effect contracts.
+  Arena compat provides isolation, not verification.
