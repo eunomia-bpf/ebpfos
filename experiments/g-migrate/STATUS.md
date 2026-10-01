@@ -29,10 +29,11 @@
 - Optional Z loader path stages both maps, publishes under the gate, then
   switches and checks component I/O; loader failure aborts to native in KVM:
   `results/g-migrate-20261001T120910Z/` (eventfd), `...T120928Z/` (pipe).
-- Limit: this is native-route quiesce/abort, not a compiled-provider cutover.
+- Limit: eventfd/pipe still have native-route quiesce/abort, not provider cutover.
   Z's committed status has eventfd ELF `OPEN_FAIL -95`; W's generated wait
   path is untested here. Foreign handles remain in the export control session
-  and need typed L1 resolution across provider retirement.
+  and need typed L1 resolution across provider retirement. External eventfd
+  signalers and pipe callbacks can still mutate native state outside the route.
   Arena compat safety is isolation, not verification.
 - Next: connect Z's loadable provider to the optional loader command and run
   the success path; retain donor sessions through provider retirement.
