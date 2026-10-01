@@ -87,3 +87,9 @@ coordinator.
   executor routing landed (`b19450ad7`, pinned by R).
 - 2026-10-01: Z: in-Kbuild inventory works; BPF codegen of x86 Kbuild IR is
   blocked by x86 inline asm/flags — moving to an `ebpf` arch port.
+- 2026-10-01: D done (`5ac4556`): `tools/difftest/` pipe differential oracle
+  (seeded trace generator, Linux reference adapter, C adapter table,
+  byte-level comparator). Host: linux-vs-linux 0 divergences, buggy adapter
+  caught at line 1; real KVM guest: guest-vs-host Linux logs 0 divergences.
+  Traces reach EAGAIN/EPIPE/EBADF, partial reads/writes, POLLHUP/ERR/NVAL,
+  writes 1..8192 B (> PIPE_BUF). Ready for lanes C/Z adapters.
