@@ -368,7 +368,8 @@ struct Lower : PassInfoMixin<Lower> {
                           call->getArgOperand(2)->stripPointerCasts())) {
             unsigned op = rule == "kop_bit64_test" ? 1 :
                           rule == "kop_bit64_set" ? 2 :
-                          rule == "kop_bit64_reset" ? 3 : 0;
+                          rule == "kop_bit64_reset" ? 3 :
+                          rule == "kop_bit64_reset_nolock" ? 4 : 0;
             if (op) {
               Value *old = emitKoperation(builder, bit64BtfId,
                   (uint64_t(bit64BtfId) << 8) | op,

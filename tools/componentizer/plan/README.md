@@ -127,6 +127,7 @@ ELF `.text` lacks typed entry sections and many objects retain native externs.
 marked `ready` can become a KOperation call. The generated kernel headers
 contain the 64-bit `lock xadd` proof, 32/64-bit families for exchange,
 compare-exchange, add, increment, and decrement, 64-bit bit test/set/reset,
+non-atomic 64-bit bit reset,
 and a compile-order-only barrier.
 Their descriptors consume the generated semantic digests and native bytes.
 Other atomic and full hardware-barrier forms, along with per-CPU and current

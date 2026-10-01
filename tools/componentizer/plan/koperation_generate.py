@@ -42,6 +42,8 @@ BIT64 = (
      "f0 48 0f ab 37 0f 92 c0 0f b6 c0 31 d2 31 c9"),
     ("reset", 3, "old=atomic_bit_reset_u64(base,index)",
      "f0 48 0f b3 37 0f 92 c0 0f b6 c0 31 d2 31 c9"),
+    ("reset_nolock", 4, "non_atomic_bit_reset_u64(base,index)",
+     "48 0f b3 37 31 c0 31 d2 31 c9"),
 )
 COMPILER_BARRIER_SEMANTIC = "kop-compiler-barrier-v1:compile-order-only"
 COMPILER_BARRIER_NATIVE = bytes.fromhex("31 c0")
@@ -57,7 +59,7 @@ def operation(row):
         return ("compiler_barrier", "ready") if not asm and signature == "void ()" else \
             ("memory_barrier", "memory_order_proof_needed")
     if re.fullmatch(r"\s*btrq\s+\$1,\s*\$0", text) and signature == "void (ptr, i64)":
-        return "bit64_reset_nolock", "descriptor_needed"
+        return "bit64_reset_nolock", "ready"
     if row["lowering"] in ("bit_test", "atomic_bit_update"):
         if "btq" in text and signature == "i8 (ptr, i64)":
             return "bit64_test", "ready"
@@ -245,6 +247,7 @@ def main():
                     "bit64_test": "kop_bit64_test",
                     "bit64_set": "kop_bit64_set",
                     "bit64_reset": "kop_bit64_reset",
+                    "bit64_reset_nolock": "kop_bit64_reset_nolock",
                     "compiler_barrier": "kop_compiler_barrier",
                 }
                 row["lowering"] = ready_rules[semantic] if status == "ready" else "unmapped"

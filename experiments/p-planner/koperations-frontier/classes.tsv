@@ -25,7 +25,7 @@ atomic_xchg64	descriptor_needed	yes	1	9	7
 atomic_xchg64	ready	yes	1	7	2
 atomic_xor8	descriptor_needed	no	1	17	1
 bit64_reset	ready	yes	2	39	6
-bit64_reset_nolock	descriptor_needed	no	1	33	7
+bit64_reset_nolock	ready	no	1	33	7
 bit64_set	ready	yes	2	103	12
 bit64_test	ready	yes	1	385	21
 compiler_barrier	ready	yes	2	1884	45

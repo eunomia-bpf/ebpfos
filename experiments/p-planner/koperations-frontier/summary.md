@@ -13,7 +13,7 @@ Of the 780 new forms, 727 are numeric annotation `nop` variants (1,173
 sites) that the existing metadata lowering recognizes. The remaining 53
 forms occur at 385 sites. The largest new machine-operation clusters are
 17 per-CPU forms (131 sites, typed-pointer proof needed), one non-atomic
-64-bit bit reset (33 sites, descriptor needed), six lock mask/other atomic
+64-bit bit reset (33 sites, descriptor-backed in round 7), six lock mask/other atomic
 forms (43 sites, descriptor needed), three hardware-barrier forms (eight
 sites, memory-order proof needed), and one 64-bit lock subtraction form
 (eight sites, already descriptor-backed). Other forms include alternative
@@ -23,7 +23,7 @@ they retain their exact asm and constraints in `frontier-forms.tsv`.
 `merged-asm-table.tsv` preserves the 688 original forms and appends the
 780 new forms for the same strict generator and LLVM pass. The committed
 `classes.tsv` ranks classes; per-provider inventory logs are under
-`results/p-kop-20261001/transitive-frontier/raw/`. Inputs are U's
+`results/p-kop-20261001/transitive-frontier-round7/raw/`. Inputs are U's
 `results/u-imports-live-providers-20261001/provider-compile.tsv` and P's
 `experiments/p-planner/x86-asm-table-round7.tsv`. U's handoff is a current
 shared-checkout snapshot, not a committed provider contract yet.
