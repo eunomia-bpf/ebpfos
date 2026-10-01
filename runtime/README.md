@@ -60,8 +60,10 @@ with the component flag and a separate 96-byte frame of twelve read-only
 `u64` arguments; its `u32` return value is the status. Root can seal and
 publish this ABI. A native boundary calls `ebpfos_irq_route_call(handle, role,
 &frame, &epoch, &provider_id, &status)` and handles `-EAGAIN` if the gate is
-closed. The call entry was exercised from a hard-IRQ hrtimer in KVM. Live
-object migration and a context-safe effect set still need testing.
+closed. A KVM hrtimer test confirms hard-IRQ entry, `-EAGAIN` during
+quiesce, and the old epoch working again after resume. A live boundary must
+preserve events across the closed gate. Live object migration and a
+context-safe effect set still need testing.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old

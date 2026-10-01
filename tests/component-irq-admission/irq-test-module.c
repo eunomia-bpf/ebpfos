@@ -18,6 +18,8 @@ static u64 observed_epoch;
 static u32 provider_id, provider_status;
 static int route_error;
 static bool hardirq_seen;
+static bool expect_closed;
+module_param(expect_closed, bool, 0444);
 
 static enum hrtimer_restart run_route(struct hrtimer *unused)
 {
@@ -42,6 +44,18 @@ static int __init irq_route_test_init(void)
 	hrtimer_cancel(&timer);
 	if (!finished)
 		return -ETIMEDOUT;
+	if (expect_closed) {
+		if (!hardirq_seen || route_error != -EAGAIN ||
+		    observed_epoch || provider_id || provider_status) {
+			pr_err("COMPONENT_IRQ_GATE_FAIL hardirq=%d error=%d epoch=%llu provider=%u status=%u\n",
+			       hardirq_seen, route_error, observed_epoch,
+			       provider_id, provider_status);
+			return -EINVAL;
+		}
+		pr_info("COMPONENT_IRQ_GATE_PASS hardirq=1 error=%d\n",
+			route_error);
+		return 0;
+	}
 	if (!hardirq_seen || route_error || observed_epoch != 1 ||
 	    !provider_id || provider_status != 8) {
 		pr_err("COMPONENT_IRQ_ROUTE_FAIL hardirq=%d error=%d epoch=%llu provider=%u status=%u\n",

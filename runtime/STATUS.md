@@ -7,15 +7,17 @@
   epoch. Userspace drives export/import and compare-and-publish.
 - Admission leases every state map actually used by a provider. Legacy policy
   activation/status ioctls and UAPI are gone.
-- Real 4-vCPU KVM `make kvm-test`: 6/6 PASS with IRQ route change
-  `c09889e94` at `results/kvm-test-20261001T215316Z/`; raw build log at
-  `results/r-irq-route-20261001/final/make-kvm-test.log`.
+- Real 4-vCPU KVM `make kvm-test`: 6/6 PASS at
+  `results/kvm-test-20261001T215949Z/`; raw build log at
+  `results/r-irq-gate-20261001/full/make-kvm-test.log`.
 - Seal now ignores inert descriptor flags, code-format/profile declarations
   and reserved metadata; the guest proved this while enforcing both map leases.
 - Removed unused graph/admission transaction helpers, identity snapshot and
   duplicated binding metadata; root stage/consume/burn remains.
 - The IRQ call entry uses the per-handle try-lease and holds RCU until exit;
   a guest hrtimer called it in hard IRQ and observed epoch 1, status 8.
+- The same guest returned `-EAGAIN` during quiesce and routed to epoch 1
+  again after resume; raw console is in the KVM result above.
 - A raw-tracepoint component can load, seal and publish with a read-only
   96-byte IRQ frame; the guest rejected a context write and wrong ABI ID.
 - Control-only registrations no longer need a userspace diagnostic `call`

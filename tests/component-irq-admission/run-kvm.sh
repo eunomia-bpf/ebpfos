@@ -6,6 +6,7 @@ kernel_out=${1:?kernel output directory required}
 kernel_out=$(CDPATH='' cd -- "$kernel_out" && pwd)
 result=${2:?result directory required}
 mkdir -p "$result"
+result=$(CDPATH='' cd -- "$result" && pwd)
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/irq" "$work/module"
@@ -20,14 +21,20 @@ cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \
 	-o "$work/root/bin/guest-debug-exit"
-cp "$root/tests/component-irq-admission/irq-test-module.c" \
-	"$work/module/irq_test.c"
-printf 'obj-m += irq_test.o\n' > "$work/module/Makefile"
+cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
+	"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \
+	-o "$work/root/bin/ebpfosctl"
+for name in irq_test irq_gate irq_resume; do
+	cp "$root/tests/component-irq-admission/irq-test-module.c" \
+		"$work/module/$name.c"
+done
+printf 'obj-m += irq_test.o irq_gate.o irq_resume.o\n' > "$work/module/Makefile"
 # The bzImage-only build emits vmlinux.symvers, not Module.symvers.
 cp "$kernel_out/vmlinux.symvers" "$kernel_out/Module.symvers"
 nice -n 10 make -C "$root/kernel" O="$kernel_out" M="$work/module" -j4 \
 	modules > "$result/module-build.log" 2>&1
-cp "$work/module/irq_test.ko" "$work/root/opt/irq/irq_test.ko"
+cp "$work/module/"*.ko "$work/root/opt/irq/"
 cp /bin/busybox "$work/root/bin/busybox"
 cat > "$work/root/init" <<'INIT'
 #!/bin/busybox sh
@@ -37,6 +44,23 @@ cat > "$work/root/init" <<'INIT'
 status=$?
 if [ "$status" -eq 0 ]; then
 	/bin/busybox insmod /opt/irq/irq_test.ko
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8'
+		status=$?
+	fi
+fi
+if [ "$status" -eq 0 ]; then
+	/bin/ebpfosctl gate-run 0x49525141444d4954 1 \
+		/bin/busybox insmod /opt/irq/irq_gate.ko expect_closed=1
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11'
+		status=$?
+	fi
+fi
+if [ "$status" -eq 0 ]; then
+	/bin/busybox insmod /opt/irq/irq_resume.ko
 	status=$?
 	if [ "$status" -eq 0 ]; then
 		/bin/busybox dmesg | /bin/busybox grep -F 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8'
@@ -60,7 +84,8 @@ qemu_status=$?
 set -e
 if [ "$qemu_status" -ne 1 ] ||
    ! grep -Fq 'COMPONENT_IRQ_ADMISSION_PASS' "$result/console.log" ||
-   ! grep -Fq 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8' "$result/console.log"; then
+   ! grep -Fq 'COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=1 status=8' "$result/console.log" ||
+   ! grep -Fq 'COMPONENT_IRQ_GATE_PASS hardirq=1 error=-11' "$result/console.log"; then
 	tail -80 "$result/console.log"
 	printf 'COMPONENT_IRQ_ADMISSION_KVM_FAIL qemu_status=%s\n' "$qemu_status"
 	exit 1
