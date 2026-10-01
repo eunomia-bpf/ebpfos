@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+"""Report a weighted ownership cut from in-Kbuild IR records."""
+import argparse
+import collections
+import csv
+import pathlib
+import subprocess
+
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+PRIVATE = {"eventfd": {"eventfd_ctx"}, "pipe": {"pipe_inode_info", "pipe_buffer"},
+           "brd": {"brd_device"}, "dummy": set()}
+TARGET = {"eventfd": ("fs/eventfd.c", "eventfd_fops"),
+          "pipe": ("fs/pipe.c", "pipeanon_fops"),
+          "brd": ("drivers/block/brd.c", "brd_fops"),
+          "dummy": ("drivers/net/dummy.c", "dummy_netdev_ops")}
+FAMILY = {"file": "file_binding", "inode": "inode_mapping",
+          "address_space": "folio_mapping", "page": "folio_mapping",
+          "folio": "folio_mapping", "task_struct": "task_context",
+          "bio": "bio_transaction", "bio_vec": "bio_transaction",
+          "block_device": "block_binding", "gendisk": "block_binding",
+          "net_device": "net_device_state", "sk_buff": "packet_transfer",
+          "pipe_buffer": "pipe_buffer_transfer", "pipe_inode_info": "pipe_ring",
+          "eventfd_ctx": "eventfd_counter",
+          "socket": "socket_binding", "sock": "socket_binding"}
+SERVICE = (
+    ("lock", ("mutex_lock", "mutex_unlock", "spin_lock", "spin_unlock", "_raw_spin_", "xa_lock", "xa_unlock")),
+    ("wait", ("wait_event", "prepare_to_wait", "finish_wait")),
+    ("wake", ("wake_up", "__wake_up")),
+    ("poll", ("poll_wait",)),
+    ("user_copy", ("copy_from_user", "copy_to_user", "copy_from_iter", "copy_to_iter", "access_ok")),
+    ("net", ("dev_kfree_skb", "consume_skb")),
+    ("current", ("get_current",)),
+    ("signal", ("signal_pending", "send_sig")),
+    ("fasync", ("kill_fasync",)),
+    ("ref", ("get_page", "put_page", "get_file", "fput")),
+)
+IGNORE = ("llvm.", "__asan", "__tsan", "__ubsan", "__builtin")
+
+
+def module_name(path):
+    if path.startswith(("source/", "kernel/")):
+        return path.split("/", 1)[1]
+    for marker in ("/kernel/", "/source/"):
+        if marker in path:
+            return path.split(marker, 1)[1]
+    return path
+
+
+def records(directory, tag):
+    for path in sorted(directory.glob("*.tsv")):
+        with path.open(errors="replace") as source:
+            for line in source:
+                p = line.rstrip("\n").split("\t")
+                if p[0] == tag and len(p) >= 3:
+                    yield p[1], module_name(p[2]), p[3:]
+
+
+def read_ir(directory, inventory):
+    data = collections.defaultdict(lambda: {"functions": set(), "calls": collections.defaultdict(set),
+                                     "call_sites": [], "sites": [], "tables": collections.defaultdict(list),
+                                     "asm": set(), "exports": set(), "signatures": {},
+                                     "callbacks": [], "module_entries": []})
+    for kind, module, p in records(directory, "E2IR"):
+        item = data[module]
+        if kind == "function" and len(p) == 3:
+            item["functions"].add(p[0])
+        elif kind == "call" and len(p) == 2:
+            item["calls"][p[0]].add(p[1])
+        elif kind == "callmust" and len(p) == 4:
+            fn, callee, loc, must = p
+            if module_name(loc.split(":")[0]) == module:
+                item["call_sites"].append((fn, callee, loc, must))
+        elif kind == "access" and len(p) == 8 and p[4] == "exact":
+            fn, cls, field, mode, _, loc, scope, mssa = p
+            if module_name(loc.split(":")[0]) == module:
+                item["sites"].append((fn, cls, field, mode, loc, scope, mssa))
+    for kind, module, p in records(inventory, "PPLAN"):
+        item = data[module]
+        if kind == "table" and len(p) == 4:
+            table, typ, slot, fn = p
+            item["tables"][table].append((typ, slot, fn))
+        elif kind == "asm" and len(p) == 1:
+            item["asm"].add(p[0])
+        elif kind == "signature" and len(p) == 3:
+            item["signatures"][p[0]] = p[1]
+        elif kind in {"callback", "callback_unresolved"} and len(p) == 3:
+            item["callbacks"].append((kind, *p))
+    return data
+
+
+def exported_providers(data):
+    providers = collections.defaultdict(list)
+    for module, item in data.items():
+        if not item["tables"]:
+            continue
+        for name in item["exports"]:
+            if name in item["functions"]:
+                providers[name].append((module, item["signatures"].get(name)))
+    return providers
+
+
+def native_symbols(data, modules_order):
+    build = modules_order.parent
+    exports = []
+    imports = []
+    function_sources = collections.defaultdict(list)
+    for module, item in data.items():
+        for name in item["functions"]:
+            function_sources[name].append(module)
+    objects = [("vmlinux", build / "vmlinux")]
+    objects += [(name.removesuffix(".o"), build / (name.removesuffix(".o") + ".ko"))
+                for name in modules_order.read_text().splitlines()]
+    for label, path in objects:
+        if not path.exists():
+            continue
+        if label != "vmlinux":
+            symbols = collections.defaultdict(set)
+            table = subprocess.run(["readelf", "-Ws", str(path)], capture_output=True,
+                                   text=True, check=True).stdout
+            for line in table.splitlines():
+                fields = line.split()
+                if len(fields) >= 8 and fields[3] == "FUNC" and fields[6].isdigit():
+                    symbols[(fields[1], fields[6])].add(fields[7])
+            for names in symbols.values():
+                for alias in names & {"init_module", "cleanup_module"}:
+                    targets = [name for name in names - {alias}
+                               if name in function_sources and not name.startswith("__pfx_")]
+                    if len(targets) == 1:
+                        for source in function_sources[targets[0]]:
+                            data[source]["module_entries"].append((alias, targets[0]))
+        result = subprocess.run(["nm", "-a", str(path)], capture_output=True, text=True,
+                                check=True)
+        for line in result.stdout.splitlines():
+            parts = line.split()
+            if not parts:
+                continue
+            symbol = parts[-1]
+            if symbol.startswith("__ksymtab_"):
+                name = symbol.removeprefix("__ksymtab_")
+                sources = function_sources.get(name, ())
+                source = sources[0] if len(sources) == 1 else label
+                if len(sources) == 1:
+                    data[source]["exports"].add(name)
+                exports.append((source, name, label))
+            elif len(parts) >= 2 and parts[-2] in {"U", "w"} and label != "vmlinux":
+                imports.append((label, symbol))
+    return exports, imports
+
+
+def discovery(data, syscall_table, native_exports, native_imports):
+    rows = []
+    for module, item in sorted(data.items()):
+        for table, slots in sorted(item["tables"].items()):
+            rows.append(("ops_table", module, table, slots[0][0] if slots else "", len(slots)))
+        for kind, caller, registrar, target in item["callbacks"]:
+            rows.append((kind, module, target, registrar + " from " + caller, 1))
+        for alias, target in item["module_entries"]:
+            rows.append(("module_entry", module, target, alias, 1))
+    with syscall_table.open() as source:
+        for line in source:
+            p = line.split()
+            if not p or p[0].startswith("#") or len(p) < 4 or p[1] not in {"64", "common"}:
+                continue
+            rows.append(("syscall_table", "arch/x86/entry/syscalls/syscall_64.tbl",
+                         p[3], p[0] + ":" + p[1] + ":" + p[2], 1))
+    rows += [("exported_symbol", source, name, origin, 1)
+             for source, name, origin in native_exports]
+    rows += [("module_import", module, symbol, "undefined ELF symbol", 1)
+             for module, symbol in native_imports]
+    return rows
+
+
+def composition(data, providers):
+    rows = []
+    for module, item in sorted(data.items()):
+        if not item["tables"]:
+            continue
+        for caller, callees in item["calls"].items():
+            if caller not in item["functions"]:
+                continue
+            for callee in callees:
+                matches = [(source, signature) for source, signature in providers.get(callee, ())
+                           if source != module and signature and
+                           signature == item["signatures"].get(callee)]
+                if matches:
+                    for source, signature in matches:
+                        rows.append((module, caller, callee, source, signature,
+                                     "LLVM_type_match_BTF_unchecked"))
+    return rows
+
+
+def dynamics(path):
+    counts = collections.Counter()
+    with path.open() as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            key = (row["module"], row["function"], row["struct"], row["field"],
+                   row["mode"], row["source_line"])
+            counts[key] += int(row["executions"])
+    return counts
+
+
+def family(cls, field):
+    if cls == "pipe_inode_info" and field not in {"head", "tail", "ring_size", "max_usage", "bufs"}:
+        return "pipe_liveness"
+    return FAMILY.get(cls, cls + "_state")
+
+
+def service(name):
+    if name == "<indirect>":
+        return "unresolved_indirect"
+    if name.startswith(IGNORE):
+        return "compiler"
+    for effect, names in SERVICE:
+        if any(name.startswith(prefix) for prefix in names):
+            return effect
+    return None
+
+
+def cut(module, table, data, private, dynamic, solver, providers=None, module_mode=False):
+    item = data[module]
+    providers = providers or {}
+    entries = {fn for _, _, fn in item["tables"].get(table, [])
+               if fn in item["functions"]}
+    if module_mode:
+        entries |= {fn for slots in item["tables"].values() for _, _, fn in slots
+                    if fn in item["functions"]}
+        entries |= item["exports"] & item["functions"]
+        entries |= {fn for _, fn in item["module_entries"] if fn in item["functions"]}
+    entries = sorted(entries)
+    callbacks_by_caller = collections.defaultdict(set)
+    for kind, caller, _, target in item["callbacks"]:
+        if kind == "callback" and target in item["functions"]:
+            callbacks_by_caller[caller].add(target)
+    closure = set(entries)
+    queue = list(entries)
+    for fn in queue:
+        for callee in item["calls"].get(fn, set()) | callbacks_by_caller[fn]:
+            if callee in item["functions"] and callee not in closure:
+                closure.add(callee); queue.append(callee)
+    callback_entries = {target for fn in closure for target in callbacks_by_caller[fn]}
+    verification_units = []
+    for entry in entries:
+        visited = {entry}
+        visit_queue = [entry]
+        for fn in visit_queue:
+            for callee in item["calls"].get(fn, set()) | callbacks_by_caller[fn]:
+                if callee in item["functions"] and callee not in visited:
+                    visited.add(callee); visit_queue.append(callee)
+        verification_units.append({"entry": entry, "closure_functions": len(visited)})
+    nodes = {name: index + 2 for index, name in enumerate(sorted(closure))}
+    types = {cls for fn, cls, *_ in item["sites"] if fn in closure}
+    types.update(private)
+    type_nodes = {name: index + 2 + len(nodes) for index, name in enumerate(sorted(types))}
+    edges = []
+    inf = 10**12
+    for fn in set(entries) | callback_entries:
+        edges.append((0, nodes[fn], inf))
+    for cls, vertex in type_nodes.items():
+        edges.append((0, vertex, inf) if cls in private else (vertex, 1, inf))
+    for fn, callee, _, _ in item["call_sites"]:
+        if fn in closure and callee in closure:
+            edges.extend(((nodes[fn], nodes[callee], 1), (nodes[callee], nodes[fn], 1)))
+    sites = []
+    repeated = collections.Counter((pathlib.Path(module).name, fn, cls, field, mode,
+                                    loc.rsplit(":", 1)[-1])
+                                   for fn, cls, field, mode, loc, *_ in item["sites"]
+                                   if fn in closure)
+    allocated = collections.Counter()
+    for fn, cls, field, mode, loc, scope, mssa in item["sites"]:
+        if fn not in closure:
+            continue
+        line = loc.rsplit(":", 1)[-1]
+        key = (pathlib.Path(module).name, fn, cls, field, mode, line)
+        observed = dynamic[key] // repeated[key] + (allocated[key] < dynamic[key] % repeated[key])
+        allocated[key] += 1
+        edges.extend(((nodes[fn], type_nodes[cls], 1 + observed),
+                      (type_nodes[cls], nodes[fn], 1 + observed)))
+        sites.append({"function": fn, "struct": cls, "field": field, "direction": mode,
+                      "location": loc, "dynamic_executions": observed,
+                      "scope_candidate": scope, "memory_ssa": mssa})
+    graph = f"{2 + len(nodes) + len(type_nodes)} {len(edges)}\n" + "".join(
+        f"{a} {b} {weight}\n" for a, b, weight in edges)
+    result = subprocess.run([str(solver)], input=graph, text=True, capture_output=True, check=True)
+    inside = {int(line.split("\t")[0]) for line in result.stdout.splitlines()
+              if line.endswith("\t1")}
+    decisions = []
+    for site in sites:
+        fn, cls = site["function"], site["struct"]
+        if (nodes[fn] in inside) == (type_nodes[cls] in inside):
+            continue
+        site["classification"] = "handle_call"
+        site["transaction_family"] = family(cls, site["field"])
+        decisions.append(site)
+    imports = []
+    inline = []
+    unresolved = set()
+    for fn, callee, loc, must in item["call_sites"]:
+        if fn not in closure or nodes[fn] not in inside:
+            continue
+        if callee in closure:
+            if nodes[callee] in inside:
+                inline.append({"caller": fn, "helper": callee, "location": loc})
+            else:
+                unresolved.add(callee)
+                decisions.append({"caller": fn, "callee": callee, "location": loc,
+                                  "classification": "unmapped_import",
+                                  "reason": "local helper placed across cut"})
+            continue
+        effect = service(callee)
+        if effect == "compiler":
+            continue
+        matches = [(source, signature) for source, signature in providers.get(callee, ())
+                   if source != module and signature and signature == item["signatures"].get(callee)]
+        entry = {"caller": fn, "callee": callee, "location": loc,
+                 "must_lock": must,
+                 "classification": "handle_call" if len(matches) == 1 else
+                 "L1_service" if effect and effect != "unresolved_indirect" else
+                 "unmapped_import"}
+        if len(matches) == 1: entry["provider"] = matches[0][0]
+        elif effect and effect != "unresolved_indirect": entry["effect_kind"] = effect
+        else: unresolved.add(callee)
+        imports.append(entry)
+    foreign = []
+    if private:
+        for other, view in data.items():
+            if other == module: continue
+            for fn, cls, field, mode, loc, scope, mssa in view["sites"]:
+                if cls in private:
+                    foreign.append({"module": other, "function": fn, "struct": cls,
+                                    "field": field, "direction": mode, "location": loc,
+                                    "classification": "handle_call",
+                                    "transaction_family": family(cls, field)})
+    decisions += foreign
+    baseline_fields = sum(cls not in private for fn, cls, *_ in item["sites"] if fn in closure) + len(foreign)
+    baseline_imports = sum(service(callee) != "compiler"
+                           for fn, callee, _, _ in item["call_sites"]
+                           if fn in closure and callee not in closure)
+    split = collections.Counter(row["classification"] for row in decisions + imports)
+    split["inlined_helper"] = len(inline)
+    families = collections.defaultdict(lambda: {"fields": set(), "directions": set(), "sites": 0})
+    for row in decisions:
+        if row["classification"] != "handle_call": continue
+        group = families[row["transaction_family"]]
+        group["fields"].add(row["struct"] + "." + row["field"])
+        group["directions"].add(row["direction"])
+        group["sites"] += 1
+    mutated = collections.Counter(cls for fn, cls, _, mode, *_ in item["sites"]
+                                  if fn in closure and cls in private and "W" in mode)
+    owned_exact_sites = sum(fn in closure and cls in private
+                            for fn, cls, *_ in item["sites"])
+    merge_with = []
+    if any(count >= 4 for count in mutated.values()):
+        for other, slots in item["tables"].items():
+            if other == table: continue
+            other_closure = {fn for _, _, fn in slots if fn in item["functions"]}
+            other_queue = list(other_closure)
+            for fn in other_queue:
+                for callee in item["calls"].get(fn, ()):
+                    if callee in item["functions"] and callee not in other_closure:
+                        other_closure.add(callee); other_queue.append(callee)
+            other_mutated = collections.Counter(cls for fn, cls, _, mode, *_ in item["sites"]
+                                                if fn in other_closure and cls in private and "W" in mode)
+            if any(mutated[cls] >= 4 and other_mutated[cls] >= 4 for cls in private):
+                merge_with.append(other)
+    return {"source": module, "table": table, "entries": entries,
+            "granularity": {"replacement_unit": "module" if module_mode else "object_class",
+                            "verification_units": verification_units,
+                            "publication_unit": "atomic_package",
+                            "merge_with": sorted(merge_with),
+                            "merge_rule": "each table closure writes the same owned struct at >=4 exact IR sites"},
+            "callback_entries": sorted(callback_entries),
+            "callbacks": [{"kind": kind, "caller": caller, "registrar": registrar,
+                           "target": target} for kind, caller, registrar, target in item["callbacks"]
+                          if caller in closure],
+            "entry_slots": [{"slot": slot, "target": fn, "type": typ}
+                            for typ, slot, fn in item["tables"].get(table, [])],
+            "closure_functions": len(closure), "inside_functions": sorted(
+                fn for fn in closure if nodes[fn] in inside),
+            "outside_functions": sorted(fn for fn in closure if nodes[fn] not in inside),
+            "crossings_before": baseline_fields + baseline_imports,
+            "crossings_after": len(decisions) + len(imports),
+            "field_crossings_before": baseline_fields,
+            "external_imports_before": baseline_imports,
+            "split": dict(sorted(split.items())),
+            "transaction_families": {name: {"handle_call": "handle_" + name,
+                                             "fields": sorted(value["fields"]),
+                                             "directions": sorted(value["directions"]),
+                                             "sites": value["sites"]}
+                                     for name, value in sorted(families.items())},
+            "crossings": decisions, "imports": imports, "inlined_helpers": inline,
+            "unmapped_imports": sorted(unresolved),
+            "inline_assembly_functions": sorted(item["asm"] & closure),
+            "private_structs": sorted(private),
+            "owned_exact_sites": owned_exact_sites,
+            "evidence_gap": "owned struct has no exact IR access in entry closure"
+                            if private and not owned_exact_sites else None,
+            "outside_structs": sorted(types - private)}
+
+
+def coverage(data, modules_order, dynamic, solver, providers):
+    rows = []
+    build = modules_order.parent
+    for object_path in modules_order.read_text().splitlines():
+        name = object_path.removesuffix(".o")
+        mod = build / (name + ".mod")
+        sources = ([line.removesuffix(".o") + ".c" for line in mod.read_text().splitlines()]
+                   if mod.exists() else [name + ".c"])
+        options = [(module, table) for module in sources
+                   for table, slots in data[module]["tables"].items()
+                   if any("operations" in typ or "ops" in typ for typ, _, _ in slots)]
+        module, chosen = next(iter(sorted(options)), (sources[0], ""))
+        reason = "multi_tu_closure_unresolved" if len(sources) > 1 else ""
+        rows.append(("module", name, module, chosen,
+                     reason or ("no_ops_anchor" if not chosen else ""), 0))
+    for module, item in sorted(data.items()):
+        for table, slots in sorted(item["tables"].items()):
+            if not any("file_operations" in typ for typ, _, _ in slots):
+                continue
+            name = module + ":" + table
+            rows.append(("file_class", name, module, table, "", 0))
+    report = []
+    gaps = collections.defaultdict(set)
+    for kind, name, module, table, reason, _ in rows:
+        if not table or module not in data:
+            report.append((kind, name, "outside", reason or "missing_ir", "")); continue
+        private = next((PRIVATE[key] for key, value in TARGET.items()
+                        if value[0] == module), set())
+        plan = cut(module, table, data, private, dynamic, solver, providers,
+                   module_mode=kind == "module")
+        for callee in plan["unmapped_imports"]:
+            gaps[callee].add(name)
+        reasons = [reason] if reason else []
+        if not plan["entries"]: reasons.append("missing_entry_IR")
+        if kind == "file_class" and not private: reasons.append("unknown_private_ownership")
+        if private: reasons.append("unproved_anchor")
+        if private and not plan["owned_exact_sites"]: reasons.append("owned_struct_unobserved")
+        if plan["unmapped_imports"]: reasons.append("unmapped_import")
+        if any("provider" in imp for imp in plan["imports"]):
+            reasons.append("btf_type_unverified")
+        if plan["inline_assembly_functions"]: reasons.append("assembly_origin_unresolved")
+        if plan["outside_functions"]: reasons.append("split_local_closure")
+        calls = {callee for fn in plan["inside_functions"] for callee in data[module]["calls"].get(fn, ())}
+        if any("lock" in callee or "rcu" in callee or "wait" in callee for callee in calls):
+            reasons.append("unproved_lock_lifetime")
+        if any(callee.startswith(("msleep", "ssleep", "io_schedule")) for callee in calls):
+            reasons.append("non_wait_blocking")
+        if not reasons: reasons.append("uncertified_pointer_provenance")
+        report.append((kind, name, "outside", ",".join(reasons),
+                       str(len(plan["unmapped_imports"]))))
+    return report, gaps
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ir", type=pathlib.Path, required=True)
+    parser.add_argument("--inventory", type=pathlib.Path, required=True)
+    parser.add_argument("--modules-order", type=pathlib.Path, required=True)
+    parser.add_argument("--dynamic", type=pathlib.Path, required=True)
+    parser.add_argument("--solver", type=pathlib.Path, required=True)
+    parser.add_argument("--out", type=pathlib.Path, required=True)
+    parser.add_argument("--raw-out", type=pathlib.Path, required=True)
+    parser.add_argument("--syscall-table", type=pathlib.Path,
+                        default=ROOT / "kernel/arch/x86/entry/syscalls/syscall_64.tbl")
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    args.raw_out.mkdir(parents=True, exist_ok=True)
+    data = read_ir(args.ir, args.inventory)
+    dynamic = dynamics(args.dynamic)
+    native_exports, native_imports = native_symbols(data, args.modules_order)
+    providers = exported_providers(data)
+    contracts = {"version": "p-plan-1", "weight": "1 static exact IR site + observed E2 executions",
+                 "dynamic_evidence": str(args.dynamic.resolve().relative_to(ROOT)),
+                 "dynamic_scope": "earlier E2 KVM workloads; unmatched current sites get static weight only",
+                 "type_validation": "LLVM opaque-pointer signature prefilter only; BTF compatibility unchecked",
+                 "objects": {}}
+    for name, (module, table) in TARGET.items():
+        contracts["objects"][name] = cut(module, table, data, PRIVATE[name], dynamic,
+                                          args.solver, providers,
+                                          module_mode=name in {"brd", "dummy"})
+    with (args.out / "contract.yaml").open("w") as out:
+        yaml.safe_dump(contracts, out, sort_keys=False, width=100)
+    rows, gaps = coverage(data, args.modules_order, dynamic, args.solver, providers)
+    with (args.out / "coverage.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("kind", "object", "subset", "reasons", "unmapped_imports"))
+        writer.writerows(rows)
+    counts = collections.Counter(reason for row in rows for reason in row[3].split(",") if reason)
+    with (args.out / "taxonomy.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("reason", "objects"))
+        writer.writerows(counts.most_common())
+    with (args.out / "service-gaps.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("unmapped_import", "candidate_objects"))
+        writer.writerows((name, len(objects))
+                         for name, objects in sorted(gaps.items(), key=lambda entry: (-len(entry[1]), entry[0])))
+    with (args.raw_out / "service-gap-objects.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("unmapped_import", "candidate_objects", "objects"))
+        writer.writerows((name, len(objects), ",".join(sorted(objects)))
+                         for name, objects in sorted(gaps.items(), key=lambda entry: (-len(entry[1]), entry[0])))
+    found = discovery(data, args.syscall_table, native_exports, native_imports)
+    with (args.raw_out / "discovery.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("kind", "source", "symbol", "detail", "slots"))
+        writer.writerows(found)
+    with (args.out / "discovery-summary.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("kind", "records"))
+        writer.writerows(collections.Counter(row[0] for row in found).most_common())
+    composed = composition(data, providers)
+    with (args.raw_out / "composition-edges.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("consumer", "caller", "import", "provider", "LLVM_signature", "status"))
+        writer.writerows(composed)
+    counts = collections.Counter(row[0] for row in composed)
+    with (args.out / "composition.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("consumer", "proposed_edges", "type_status"))
+        writer.writerows((module, count, "LLVM_match_BTF_unchecked")
+                         for module, count in counts.most_common())
+    print(f"planned {len(contracts['objects'])} targets; screened {len(rows)} candidates; "
+          f"certified subset 0; taxonomy={dict(counts)}")
+
+
+if __name__ == "__main__":
+    main()

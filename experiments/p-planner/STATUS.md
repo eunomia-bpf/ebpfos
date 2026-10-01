@@ -1,0 +1,9 @@
+# P planner status (2026-10-01)
+
+- Works: in-Kbuild typed ops/callback inventory, native ELF export/module-entry inventory, x86 syscall-table discovery, direct-call entry closure, weighted min-cut, transaction-family proposals, and module/class/entry granularity report. `contract.yaml` is the proposed handoff to Z, M1 and M2; it is not a loadable package.
+- Four targets: eventfd, pipe, brd, dummy. Exact access sites use E2's IR pass; edge weights add earlier E2 KVM execution counts where a site matches. This lane ran no new KVM workload.
+- Static screen: 5 modules and 332 constant file-ops tables. No candidate is certified inside the design's automatic subset. `coverage.tsv`, `taxonomy.tsv`, and `service-gaps.tsv` record overlapping reasons; full discovery and affected-object lists are under `results/p-planner-20261001/plan/`.
+- Round 0: 135 `fs/` file tables plus all 4 `=m` drivers in the shared build. BPF codegen 0/139; verifier 0 run; difftest 0 run. Shared arch-port errors: missing `asm/sparsemem.h` (139), inconsistent `PREEMPT_LAZY` (138). Per-component results are in `round-0-coverage.tsv`.
+- Raw: `results/p-planner-20261001/` (Clang 18.1.3, shared `.build/kernel-x86_64` config; completed isolated Kbuild of `vmlinux` plus five BTF modules, then BPF object attempts). Kernel workspace had concurrent uncommitted L1 files; this is a snapshot, not a clean pinned source revision. Earlier E2 dynamic counts came from its documented KVM run.
+- Limits: BTF type compatibility, anchor pointer provenance, lock/lifetime proofs and dynamically allocated ops tables remain unverified; `brd_device` has no exact owned IR access. Arena compat isolation is not verification.
+- Next: add generic arch-port support for shared config, obtain complete typed ownership/registration evidence, then run round 1 and attempt real verifier/difftest stages on generated packages.

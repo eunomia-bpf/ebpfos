@@ -1,0 +1,89 @@
+# Boundary planner (experimental IR report)
+
+`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+constant ops slots, direct callback registrations, LLVM function signatures,
+and functions containing inline
+assembly. The current asm record does not distinguish source code from header
+expansions, so coverage calls its origin unresolved. `plan.py` reads ELF
+export and module-entry symbols and x86's `syscall_64.tbl`. It
+reads both passes' records, builds the function closure from local registered
+ops targets, and invokes `mincut.cpp` for a weighted source/sink cut. The cut
+pins declared private structs and entry functions inside; other structs are
+outside. Each exact IR access edge costs one static site plus executions
+observed by E2's KVM trace. Repeated IR rows sharing a trace site divide that
+site's observed count. Direct call edges cost one per IR call site. A local
+helper left inside is an `inlined_helper`; a cut helper is an unresolved import.
+
+This is a **planning report**, not a generated component or a proof of safe
+state ownership. It uses exact IR sites in source translation units; may-alias
+sites, header-origin accesses, dynamic callback registration, indirect call
+targets, and pointer/lifetime proofs are not silently promoted to facts. The
+module denominator is every entry in the build's `modules.order`. The file
+class denominator is every constant `file_operations` table found by the IR
+pass in the build. This is an inventory of statically discoverable table-backed
+classes, not a complete census of dynamically allocated operation tables.
+
+Build the plugins with:
+
+```sh
+sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+sh tools/componentizer/plan/build.sh results/p-planner-20261001/inventory.so
+```
+
+Run Kbuild with `LLVM=1`, both `-fpass-plugin` paths in `KCFLAGS`,
+`E2_OWNERSHIP_DIR` and `P_PLAN_DIR` pointing to separate raw directories.
+Use the shared kernel config in an isolated `O=` output directory. The
+instrumented build used for the committed report is recorded in
+`experiments/p-planner/STATUS.md`. To regenerate the reports after Kbuild:
+
+```sh
+c++ -std=c++17 -O2 tools/componentizer/plan/mincut.cpp -o results/p-planner-20261001/mincut
+python3 tools/componentizer/plan/plan.py \
+  --ir results/p-planner-20261001/ir \
+  --inventory results/p-planner-20261001/inventory \
+  --modules-order results/p-planner-20261001/build/modules.order \
+  --dynamic experiments/e2-ownership/scale-dynamic-sites.tsv \
+  --solver results/p-planner-20261001/mincut \
+  --out experiments/p-planner \
+  --raw-out results/p-planner-20261001/plan
+```
+
+`contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
+typed table slots, entry closure, inside/outside functions and structs, a
+before/after count, a `split`, callback entries, and granularity choices.
+The replacement unit is a class or module; entry closures are verification
+units; publication is one atomic package. Tables whose entry closures each
+write one owned struct at at least four exact IR sites are merge candidates.
+Actual verifier-limit splitting requires a real verifier log. `crossings` lists exact field sites and cut
+calls; `imports` lists external call sites. Each has `classification`:
+`handle_call`, `L1_service`, or `unmapped_import`. `inlined_helpers` lists local
+call sites kept inside. A `transaction_family` groups handle sites; its
+`handle_call` name is a proposed API name, with observed fields and directions,
+not a typed runtime signature or atomicity proof. Consumers Z, M1, and M2 must
+resolve unmapped imports and validate transaction invariants before compiling
+or admitting a compat component. Arena compat safety is isolation, not
+verification.
+
+`coverage.tsv` has one row for each module and discovered file table; multiple
+reasons may apply. `taxonomy.tsv` ranks reasons by candidate count.
+`service-gaps.tsv` ranks unhandled imported symbols and lists affected
+candidates, making the cost of adding a service visible. The full per-object
+service-gap listing, `discovery.tsv`, and full `composition-edges.tsv` stay under
+`--raw-out`; `discovery-summary.tsv` counts each discovery kind.
+`composition.tsv` counts proposed edges per consumer. BTF type agreement is
+**not yet checked**, so these
+edges are proposals and cannot certify subset membership. A status of `outside`
+means the available evidence cannot certify every condition in
+`docs/design.md`'s defined subset. A zero certified count must not be read as
+proof that no object could be componentized.
+
+`round.py` starts the whole-tree loop with every `fs/` file table and every
+`=m` driver in the shared build. It compiles each source unit with the generic
+BPF arch port and the shared config, saves its command and raw log in the
+untracked round directory, and writes `coverage.tsv`, `clusters.tsv`, and
+`summary.txt`. A successful object emission is only a codegen pass. Until a
+generic package loader and differential adapter exist for a class, verifier
+and difftest are `not_run`, with `verifier` as the next stop. `--previous`
+compares a preceding coverage table and recommends retaining a generic rule
+only when stage pass counts rise without a differential regression. The driver
+does not modify lowering rules automatically.

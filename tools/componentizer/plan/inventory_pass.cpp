@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Record typed callback tables and inline assembly beside E2's in-Kbuild IR.
+#include "llvm/IR/Constants.h"
+#include "llvm/IR/Function.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/Path.h"
+#include "llvm/Support/raw_ostream.h"
+#include <cstdlib>
+#include <string>
+
+using namespace llvm;
+
+namespace {
+struct InventoryPass : PassInfoMixin<InventoryPass> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    const char *dir = std::getenv("P_PLAN_DIR");
+    if (!dir) return PreservedAnalyses::all();
+    SmallString<256> path(dir);
+    StringRef source = M.getSourceFileName();
+    std::string name = (Twine(sys::path::filename(sys::path::parent_path(source))) +
+                        "_" + sys::path::filename(source) + ".tsv").str();
+    sys::path::append(path, name);
+    std::error_code error;
+    raw_fd_ostream out(path, error, sys::fs::OF_None);
+    if (error) { errs() << "PPLAN error " << path << ' ' << error.message() << '\n';
+                 return PreservedAnalyses::all(); }
+    for (GlobalVariable &G : M.globals()) {
+      if (!G.hasInitializer()) continue;
+      auto *init = dyn_cast_or_null<ConstantStruct>(G.getInitializer());
+      if (!init) continue;
+      StructType *type = init->getType();
+      if (!type->hasName()) continue;
+      for (unsigned i = 0; i < init->getNumOperands(); ++i) {
+        const Value *value = init->getOperand(i)->stripPointerCasts();
+        if (const auto *F = dyn_cast<Function>(value))
+          out << "PPLAN\ttable\t" << source << '\t' << G.getName() << '\t'
+              << type->getName() << '\t' << i << '\t' << F->getName() << '\n';
+      }
+    }
+    for (Function &F : M) {
+      std::string signature;
+      raw_string_ostream sig(signature);
+      F.getFunctionType()->print(sig);
+      out << "PPLAN\tsignature\t" << source << '\t' << F.getName() << '\t'
+          << sig.str() << '\t' << (F.isDeclaration() ? "import" : "definition") << '\n';
+      if (!F.isDeclaration())
+        for (BasicBlock &B : F)
+          for (Instruction &I : B)
+            if (auto *C = dyn_cast<CallBase>(&I)) {
+              if (isa<InlineAsm>(C->getCalledOperand()))
+                out << "PPLAN\tasm\t" << source << '\t' << F.getName() << '\n';
+              const auto *callee = C->getCalledFunction();
+              if (!callee) continue;
+              StringRef name = callee->getName();
+              if (!name.contains("register") && !name.contains("setup") &&
+                  !name.contains("request_irq") && !name.contains("init_timer") &&
+                  !name.contains("init_work") && !name.contains("notifier"))
+                continue;
+              bool found = false;
+              for (const Use &arg : C->args())
+                if (const auto *target = dyn_cast<Function>(arg.get()->stripPointerCasts())) {
+                  out << "PPLAN\tcallback\t" << source << '\t' << F.getName()
+                      << '\t' << name << '\t' << target->getName() << '\n';
+                  found = true;
+                }
+              if (!found)
+                out << "PPLAN\tcallback_unresolved\t" << source << '\t'
+                    << F.getName() << '\t' << name << "\t<runtime>\n";
+            }
+    }
+    return PreservedAnalyses::all();
+  }
+};
+} // namespace
+
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "component-plan-inventory", LLVM_VERSION_STRING,
+          [](PassBuilder &PB) { PB.registerPipelineStartEPCallback(
+              [](ModulePassManager &MPM, OptimizationLevel) {
+                MPM.addPass(InventoryPass());
+              }); }};
+}

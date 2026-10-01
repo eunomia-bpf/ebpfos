@@ -1,0 +1,11 @@
+reason	objects
+unknown_private_ownership	329
+unmapped_import	304
+assembly_origin_unresolved	248
+btf_type_unverified	244
+split_local_closure	242
+unproved_lock_lifetime	213
+non_wait_blocking	5
+unproved_anchor	4
+multi_tu_closure_unresolved	1
+owned_struct_unobserved	1
