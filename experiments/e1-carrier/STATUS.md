@@ -14,5 +14,6 @@
 - Kernel `4943fb9f8` permits ordinary component BTF and upstream program-type kfuncs. KVM retest `results/e1-admission-fix-kvm-20261001/guest.log` reaches verifier, then all four reject the arena map at 0 processed insns: L1 requires one frozen ordinary ARRAY map.
 - Combined single-handle read/write entry with persistent arena globals compiles (`results/e1-persistent-20261001/component.o`). Pinned libbpf resolves arena globals; real KVM `results/e1-persistent-local-libbpf-kvm-20261001/guest.log` still rejects the arena map before instruction analysis. It has not executed.
 - Real KVM service KUnit: `results/e1-services-kvm-20261001/kunit-guest/guest.log`, 2 pass/0 fail. E1 effects-mode objects compile but ordinary BPF loading is correctly denied by component admission filter.
-- R's live iterator scope route is committed. E1 still lacks a persistent arena state provider and guest adapter for D; no pipe differential result yet.
+- R's live iterator scope route is committed. E1 has a compiled persistent entry, but no admitted provider or guest adapter for D; no pipe differential result yet.
+- Blocked on L1's measured-state contract: its provider accepts one frozen ordinary ARRAY map, while the arena map needed for compat has no `map_get_hash`. Removing the check alone would bypass package state measurement.
 - Next: design a measurable arena resource for L1 package admission, then wire the route and D's guest adapter and run a Linux-vs-compat trace in KVM.
