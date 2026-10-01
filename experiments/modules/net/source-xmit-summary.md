@@ -15,6 +15,7 @@
   plain/GRO/XDP. Each recorded one fault and no failed ping phase.
 - The snapshot kernel reported `7.1.8-00156-gdffaffb6e134-dirty` because
   concurrent E1 mutex-effect work in `services.c` was present during this
-  build. Network effects are committed at `6ecf1860f`; a clean committed
+  build. The skb effects landed at `716cc3f15` and the plain forwarding
+  effects at `6ecf1860f`; a clean committed
   image rerun will remove this evidence limitation.
 - Arena compatibility provides isolation, not verification.
