@@ -19,7 +19,13 @@ in KVM with fault fallback.
 `generate.py` reads `bpftool`'s raw and C BTF dumps and emits one
 `.struct_ops.link` registration candidate per table, with its selected
 callback's exact BTF signature. `probe.c` checks the guest's BTF and attempts
-both a libbpf object load and direct `BPF_PROG_LOAD`. Run it with:
+both a libbpf object load and direct `BPF_PROG_LOAD`.
+
+These are BPF-side registration candidates. The kernel-side
+`register_bpf_struct_ops` call also needs subsystem `.reg`, `.unreg`,
+optional `.update`, and CFI stubs. BTF describes callback types but does not
+define how a live mem file or dummy device adopts and releases an ops table.
+Run the guest probe with:
 
 ```sh
 runtime/structops-eval/run-kvm.sh .build/kvm-test-kernel-x86_64 results/structops-probe
