@@ -25,7 +25,10 @@
 - Virtqueue inventory: 12 callbacks across six sources; nine have IR stores
   in the shared Kbuild config. Isolated Kbuild added virtio-rng. See
   `virtqueue-inventory-summary.md` and `virtio-rng-selection.md`.
+- The native-BTF owner binder matched all nine shared compiled callbacks;
+  raw: `results/m3-vq-owner-scan-20261001/`. See
+  `virtqueue-owner-scan-summary.md` for the remaining effect boundary.
 - Restricted providers use the stock verifier. Arena isolation is not used;
   verifier semantics, limits and bytecode structure were not changed.
-- Next: generalize generated owner selection beyond the two tested virtqueue
-  callbacks, then test another source-matched effect on a live queue.
+- Next: generic non-sleepable work scheduling for `control_intr`, then a
+  live control-queue cutover with fault fallback and native return.
