@@ -58,3 +58,20 @@ evidence that all arena atomic reads are impossible. Fetch-add with zero has
 read/modify/write semantics and stronger ordering than a relaxed atomic
 load; this experiment does not establish it as a drop-in replacement for
 Linux refcount reads or prove concurrent correctness.
+
+## Four-thread contention check
+
+Pass `stress` as the fourth script argument. Four guest threads start together
+and each executes 100 test-run calls against the same component program and
+arena word, using the runtime delta path with delta 1. Starting from 12, the
+runner checks that the 400 returned old values contain every integer from 12
+through 411 exactly once and that the final value is 412. The 4-vCPU KVM
+runs with Clang 18 and 19 both reported zero duplicate/out-of-range values,
+zero missing values, and `ATOMIC_CONCURRENCY_PASS`:
+
+- `results/arena-atomic-stress-clang18-20261001/`
+- `results/arena-atomic-stress-clang19-20261001/`
+
+This catches lost updates in the tested run. `BPF_PROG_TEST_RUN` and guest
+scheduling may serialize some calls, so this does not prove all possible
+interleavings, memory ordering, or Linux refcount behavior.

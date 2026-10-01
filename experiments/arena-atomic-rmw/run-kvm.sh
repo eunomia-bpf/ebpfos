@@ -9,6 +9,7 @@ mode=${4:-dynamic}
 case "$mode" in
 	dynamic) extra_define= ;;
 	constant) extra_define=-DZERO_CONST ;;
+	stress) extra_define= ;;
 	*) echo "unknown mode: $mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -44,7 +45,13 @@ printf 'bpf_arena_alloc_pages_btf_id=%s\n' "$alloc_id" >> "$result/build.txt"
 	-c "$root/experiments/arena-atomic-rmw/provider.bpf.c" \
 	-o "$work/root/opt/atomic/provider.bpf.o" \
 	> "$result/provider.compiler.log" 2>&1
-cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+if test "$mode" = stress; then
+	stress_define=-DCONCURRENT_STRESS
+else
+	stress_define=
+fi
+cc -std=gnu11 -O2 -static -pthread -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	$stress_define \
 	-DARENA_ALLOC_BTF_ID="$alloc_id" -I"$root/cmd" \
 	-I"$root/kernel/include/uapi" \
 	"$root/experiments/arena-atomic-rmw/runner.c" \
@@ -88,4 +95,7 @@ if test "$mode" = constant; then
 else
 	test "$qemu_status" -eq 1
 	grep -q '^ATOMIC_RMW_PASS' "$result/console.log"
+	if test "$mode" = stress; then
+		grep -q '^ATOMIC_CONCURRENCY_PASS' "$result/console.log"
+	fi
 fi
