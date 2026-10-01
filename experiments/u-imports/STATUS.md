@@ -16,7 +16,8 @@
   `brd_submit_bio` on `xas_load`; dummy provider on an L1 net effect.
   No newly generated candidate was loaded or executed.
 - Blocked: BTF prototypes lack ownership, lifetime, sleepability and lock
-  semantics. `KF_ACQUIRE`/`KF_RELEASE` cannot model void lock/unlock pairs.
+  semantics. `KF_ACQUIRE`/`KF_RELEASE` cannot annotate the unchanged void
+  lock/unlock signatures; a generated guard protocol is required.
   Dummy whole-unit BPF codegen also fails at six-argument `alloc_netdev_mqs`.
 - Next: obtain machine-readable ownership/effect contracts from the planner
   and arch port, then register only candidates with validated contracts;

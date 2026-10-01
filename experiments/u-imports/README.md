@@ -14,8 +14,10 @@ foreign kernel object, whether the caller holds a lock, whether an import may
 sleep, or which get/put pair owns a reference. A blanket kfunc registration
 would therefore grant unchecked authority. In particular, the stock verifier
 requires `KF_ACQUIRE` to return a BTF struct pointer and `KF_RELEASE` to
-consume a tracked reference; these flags cannot represent `void mutex_lock()`
-and `void mutex_unlock()`. Linux spinlocks also require critical sections
+consume a tracked reference. They cannot be attached directly to wrappers
+that preserve the `void mutex_lock()` and `void mutex_unlock()` signatures;
+a generated guard object and call-site transformation would be needed.
+Linux spinlocks also require critical sections
 across instructions, which the generated call prototypes do not express.
 The typed candidates require an ownership and effect contract before they can
 be registered or bound. Arena compat components provide isolation, not
