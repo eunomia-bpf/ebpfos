@@ -9,6 +9,7 @@
 
 struct request {
 	uint32_t n;
+	uint32_t base;
 };
 
 int main(void)

@@ -68,3 +68,31 @@ shows that the `esize` field read through the cross-function FIFO pointer is
 not bounded, so its derived offset is not safe for stack access. The method
 did **not** execute. This is a compiler/provenance and bound-propagation
 problem, not a reason to raise verifier limits or hide the access.
+
+## Standard interprocedural optimization probe
+
+`run-inline-kvm.sh` builds the same unchanged source method and experiment
+entry as one LLVM module. It gives the entry the Kbuild-compatible
+`-fshort-wchar`, `-fno-delete-null-pointer-checks`, and
+`-fno-builtin-wcslen` options: without the last option, LLVM reports
+`conflicting attributes` and refuses to inline the method. A high inlining
+threshold tests whether ordinary interprocedural constant propagation can
+recover the bounds lost by the separate subprogram call. After `-O2`, the
+generic dynamic-memcpy pass runs again because loop-idiom optimization
+reintroduces a dynamic `llvm.memcpy` call. No bytecode or verifier change is
+made.
+
+```sh
+sh experiments/kfifo-memcpy-lowering/run-inline-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-inline-<run>
+```
+
+On the **same kernel image** and source-derived method IR, the
+separate-call run in `results/kfifo-memcpy-stack-comparable-20261001/` again
+failed the stock verifier with `invalid unbounded variable-offset read from
+stack R7`. The inline run in `results/kfifo-memcpy-inline-20261001/` loaded
+and executed eight lengths (`0, 1, 2, 7, 15, 16, 17, 32`) in four-vCPU KVM,
+with expected byte sums and counts. This establishes one bounded stack-FIFO
+method case, not a persistent or automatically owned object. A global high
+inline threshold is only an experimental lever; a production algorithm
+would have to choose specialization sites from ownership and range facts
+and measure its code-size cost across many methods.
