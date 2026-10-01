@@ -236,6 +236,17 @@ Every running kernel part ends as eBPF; no native base is retained.
   compiled or KOperation; anything unknown fails the build, and
   classification is never counted as execution.
 
+### Whole-program build
+
+The toolchain works like whole-program compilation for a new target rather
+than per-driver porting: the upstream Clang LTO build yields whole-kernel IR
+with layouts identical to the running kernel; symbols resolve inside the whole
+program first; every function is lowered and verified as its own unit; the
+main metric is the share of all kernel functions that compile to eBPF and pass
+the stock verifier; failures are clustered by pattern and fixed once in the
+compiler; components are cut along existing interfaces only after their
+functions verify, then differentially tested and replaced at run time.
+
 ### Import resolution order
 
 For each call the componentizer resolves, in order:

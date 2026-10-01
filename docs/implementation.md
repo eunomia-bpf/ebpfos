@@ -17,7 +17,7 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 |---|---|---|---|
 | Z | assistant | Componentizer on the `ebpf` arch port; first target `fs/eventfd.c` | Unmodified eventfd compiles, loads on the stock verifier in KVM, takes over a live eventfd |
 | M1 | assistant | Module track, block: `brd`, then `null_blk` | Checksum workload on `/dev/ram0` continues across takeover and rollback |
-| M2 | assistant | Module track, network: `dummy`, then `veth` | Traffic continues across `net_device_ops` takeover and rollback |
+| M2 | assistant | Whole-kernel baseline: upstream Clang LTO IR, every function lowered and verified as its own unit (main coverage metric) | Global table: functions compiled / verified, failure patterns by functions affected |
 | P | assistant | x86-IR front end, whole-tree loop, and the KOperation generator (proof/simulation sequence + bound native emit) for assembly and machine-level operations | One atomic KOperation verified and executed in KVM; codegen/verifier counts per round |
 | U | assistant | Import resolution per design.md: transitive compile-in of callee C, binding to compiled exports, KOperation candidates, counted donor edges | Imports removed by compile-in and verifier admission of P's objects in KVM |
 | G | assistant | State-migration generator from BTF | Round-trip export/import of a live eventfd and pipe in KVM |
