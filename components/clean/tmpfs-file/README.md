@@ -45,6 +45,14 @@ writes, or report the core inode metadata crossing. These are E3/R interface
 requirements; no kernel or E3 files are changed here. The component cannot
 make the existing eight-byte route correct by guessing an offset.
 
+Running E3's BTF route generator against the KVM image emitted method IDs 1
+and 2 for `read_iter`/`write_iter`, matching this component. Its output is at
+`results/tmpfs-clean-20261001/ebpfos_fops_route_generated.h`. The present
+route also unconditionally calls the original `release` and counts only
+native read/write entries. A complete `D_L = 0` oracle must route release
+and count original llseek/fsync/release entries too; the existing route counter
+alone cannot establish the milestone.
+
 Host checks:
 
 ```sh
