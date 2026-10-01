@@ -47,6 +47,14 @@ verifier. Registration still filters for admitted, sleepable syscall
 components, and every invocation additionally requires a matching effect
 scope.
 
+R named the registered set `ebpfos_l1_services` in kernel `e5f1ed9f6`.
+The E1 read/write objects also invoke upstream arena page allocation and
+free; those two BTF IDs are not in the 13-effect set. The first admitted-load
+KVM probe stops earlier: L1 rejects the BTF metadata needed for E1's global
+`arg:arena` helpers, returning `-EINVAL` with no verifier log. Both
+allowances are prerequisites to exercising the actual pipe body under L1;
+they are separate from the upstream stock-verifier result.
+
 As of R's `cedc5b87c`, `fops_route_iter` pre-copies write data into the
 canonical 128-byte frame and post-copies read output. A provider using the
 iterator kfuncs would consume or produce bytes twice. The route must choose

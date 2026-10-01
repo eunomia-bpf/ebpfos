@@ -94,9 +94,11 @@ through `include/linux/ebpfos_services.h`. It checks membership in the
 from the component-provider kfunc allowlist; E1 leaves the verifier rule to R.
 The production and KUnit service objects compile with this interface
 (`results/e1-service-allowlist-20261001/{build,kunit-object-final}.log`).
-The new membership KUnit assertion has not yet run in a guest. R's current
-uncommitted route work switches to live iterator scope; the prior frame-copy
-conflict will be rechecked after that route is committed.
+The membership KUnit assertion passed in a real KVM guest after R renamed
+the set `ebpfos_l1_services` (`results/e1-admitted-l1-20261001/guest.log`,
+2/2 service tests). R's current uncommitted route work switches to live
+iterator scope; the prior frame-copy conflict will be rechecked after that
+route is committed.
 
 The effects-mode read/write entries now use the canonical 304-byte
 `ebpfos_component_call_frame` layout: they validate the method and lengths,
@@ -116,6 +118,35 @@ the existing component-call test policy once in the guest and sets the
 sleepable component load flags for each object. This tests verifier admission;
 it does not publish a provider package or invoke the pipe route. The selected
 kernel config is copied beside the raw guest log.
+
+The first such diagnostic used the L1 kernel
+`7.1.8-00119-ge5f1ed9f621a-dirty`, image SHA-256
+`6117d66a38c6a2567f8b88ba5b9f3cde7168f016a6a73322b95a1732e5a5f002`,
+4 vCPUs and 3072 MiB. Raw output, config and the unrelated dirty route diff
+are in `results/e1-admitted-l1-20261001/`. Policy activation passed, but
+all four effects-mode objects returned `-EINVAL` **before** a verifier log:
+
+```text
+POLICY_ACTIVATE_PASS
+PROGRAM e1_pipe_read FAIL fd=-2
+LOAD_RESULT -22
+VERIFIER_LOG_BEGIN
+
+VERIFIER_LOG_END
+```
+
+The L1 `bpf_prog_load` precheck rejects `prog_btf_fd`, function/line BTF
+records and related metadata for component programs
+(`kernel/kernel/bpf/syscall.c:2942–2952`). The E1 objects contain BTF and
+global `arg:arena` tags, required by the upstream verifier for their
+outlined arena helpers. This source-level match explains the pre-verifier
+`-EINVAL`; the raw syscall trace does not identify which field triggered
+the predicate. The allowed L1 effect IDs therefore have not yet been tested
+with the pipe object. The object also calls upstream
+`bpf_arena_alloc_pages`/`bpf_arena_free_pages`, which are absent from R's
+13-ID provider allowlist and would need an explicit L1 carrier allowance.
+Neither issue changes the stock-verifier feasibility result, and no semantic
+pipe differential run has occurred.
 
 ## Reproduction
 
