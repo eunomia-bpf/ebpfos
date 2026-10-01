@@ -1,5 +1,15 @@
 # U status
 
+- P x86-IR switch: `p-inventory.py` inventories the 37 round-8 codegen
+  objects against the running vmlinux BTF. Raw
+  `results/u-imports-p-20261001/`: 431 unresolved occurrences, 259 names;
+  204 distinct pointer-prototype candidates, 14 scalar candidates,
+  8 aggregate/variadic args, 9 aggregate returns, 19 missing FUNC BTF,
+  5 without global symbols. Candidate status is not an admitted binding.
+- P's round-9 KVM retry with U's fget/fput binder still has 33 missing
+  external BTF loader stops and zero verifier entries. Remaining work:
+  guard-token lowering with pointer provenance and IRQ state, effect-safe
+  registration, entry packaging, and KVM admission retry.
 - Generator: four unchanged Linux translation units emit BPF ELF, including
   dummy via M2's generic six-argument packing pass. Run
   `experiments/u-imports/run.sh`; latest raw inventory:
