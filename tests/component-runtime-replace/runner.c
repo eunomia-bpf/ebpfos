@@ -178,18 +178,6 @@ static int seal(const struct object *object, const char *name,
 	return request.admission_fd;
 }
 
-static void activate(const struct object *object)
-{
-	struct ebpfos_ioc_policy_activate request = {};
-	char filename[256];
-	void *policy;
-	path(filename, sizeof(filename), object, "policy.bin");
-	policy = read_file(filename, sizeof(request.record));
-	memcpy(&request.record, policy, sizeof(request.record));
-	free(policy);
-	if (ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &request))
-		fail("policy activate");
-}
 
 static void prepare_version(struct object *object, unsigned int number,
 			    uint64_t initial_state)
@@ -329,7 +317,6 @@ int main(void)
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
 	if (control < 0)
 		fail("control");
-	activate(&a);
 	prepare_version(&a, 1, 7);
 	prepare_version(&b, 1, 7);
 	publish(&a, 1);

@@ -6,8 +6,8 @@
 #   default   each entrypoint is loaded as its own independently admitted
 #             program that retains its own BPF-to-BPF subprogram closure, and
 #             typed calls route by method id to the entrypoint serving them;
-#   package   every entrypoint of the package is prepared together, bound to
-#             the manifest, published with one atomic epoch switch, and a
+#   package   every entrypoint of the package is prepared together and
+#             published with one atomic epoch switch; a
 #             failing stage retains the old epoch and closes every prepared FD.
 #
 # Both modes use the pinned kernel's real verifier and x86_64 JIT.

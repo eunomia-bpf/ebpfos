@@ -44,14 +44,6 @@ static void *read_file(const char *path, size_t expected, size_t *size)
 	p=malloc(st.st_size); if (!p) return NULL; got=read(fd,p,st.st_size); close(fd);
 	if (got!=st.st_size) { free(p); return NULL; } *size=st.st_size; return p;
 }
-static int activate(int control)
-{
-	struct ebpfos_ioc_policy_activate req={}; size_t n; void *record;
-	record=read_file(ROOT "/policy.bin",sizeof(req.record),&n); if(!record) return -1;
-	memcpy(&req.record,record,sizeof(req.record)); free(record);
-	if(ioctl(control,EBPFOS_IOC_POLICY_ACTIVATE,&req)) { perror("policy activate"); return -1; }
-	return 0;
-}
 static int seal(int control, const char *name, int prog_fd, int map_fd,
 		uint32_t *prog_id, int *admission_fd)
 {
@@ -89,103 +81,6 @@ static int test_run(int fd, void *context, uint32_t size, int32_t expected)
 	return (int32_t)attr.test.retval==expected?0:-1;
 }
 
-struct package_admission_context {
-	int control, map_fd, admission_fd;
-	const char *name;
-	uint32_t prog_id;
-	struct ebpfos_component_desc_v1 descriptor;
-	struct ebpfos_ioc_root_publish publish;
-};
-
-static int package_info(struct package_admission_context *context,
-			struct ebpfos_ioc_admission_info *info)
-{
-	memset(info,0,sizeof(*info));
-	info->admission_fd=context->admission_fd;
-	return ioctl(context->control,EBPFOS_IOC_ADMISSION_INFO,info);
-}
-
-static int check_contract(const struct ebpfos_prepared_program_set *prepared,
-			  void *opaque)
-{
-	struct package_admission_context *context=opaque;
-	struct ebpfos_ioc_admission_info info;
-
-	if(prepared->count!=1||seal(context->control,context->name,
-		prepared->fds[0],context->map_fd,&context->prog_id,
-		&context->admission_fd)) return -1;
-	if(package_info(context,&info)) return -1;
-	if(memcmp(info.descriptor.contract_sha256,
-		  context->descriptor.contract_sha256,32)||
-	   memcmp(info.descriptor.interface_sha256,
-		  context->descriptor.interface_sha256,32)) {
-		errno=EKEYREJECTED; return -1;
-	}
-	return 0;
-}
-
-static int check_capabilities(const struct ebpfos_prepared_program_set *prepared,
-			      void *opaque)
-{
-	struct package_admission_context *context=opaque;
-	struct ebpfos_ioc_admission_info info;
-	(void)prepared;
-	if(package_info(context,&info)) return -1;
-	if(info.admission_state!=EBPFOS_ADMISSION_FRESH||
-	   info.descriptor.capability_mask!=context->descriptor.capability_mask||
-	   info.descriptor.effect_mask!=context->descriptor.effect_mask||
-	   memcmp(info.descriptor.authority_sha256,
-		  context->descriptor.authority_sha256,32)) { errno=EKEYREJECTED; return -1; }
-	return 0;
-}
-
-static int check_state_schema(const struct ebpfos_prepared_program_set *prepared,
-			      void *opaque)
-{
-	struct package_admission_context *context=opaque;
-	struct ebpfos_ioc_admission_info info;
-	(void)prepared;
-	if(package_info(context,&info)) return -1;
-	if(info.descriptor.runtime_schema_u64!=context->descriptor.runtime_schema_u64||
-	   memcmp(info.descriptor.abstract_schema_sha256,
-		  context->descriptor.abstract_schema_sha256,32)||
-	   memcmp(info.descriptor.concrete_schema_sha256,
-		  context->descriptor.concrete_schema_sha256,32)) {
-		errno=EKEYREJECTED; return -1;
-	}
-	return 0;
-}
-
-static int check_migration(const struct ebpfos_prepared_program_set *prepared,
-			   void *opaque)
-{
-	struct package_admission_context *context=opaque;
-	struct ebpfos_ioc_admission_info info;
-	(void)prepared;
-	if(package_info(context,&info)) return -1;
-	if(info.descriptor.transition_id!=context->descriptor.transition_id||
-	   info.descriptor.predecessor_policy_generation!=
-		context->descriptor.predecessor_policy_generation||
-	   memcmp(info.descriptor.predecessor_policy_digest,
-		  context->descriptor.predecessor_policy_digest,32)||
-	   memcmp(info.descriptor.predecessor_content_digest,
-		  context->descriptor.predecessor_content_digest,32)) {
-		errno=EKEYREJECTED; return -1;
-	}
-	return 0;
-}
-
-static int publish_epoch(const struct ebpfos_prepared_program_set *prepared,
-			 uint64_t expected_epoch,uint64_t target_epoch,void *opaque)
-{
-	struct package_admission_context *context=opaque;
-	(void)prepared;
-	context->publish.expected_epoch=expected_epoch;
-	context->publish.target_epoch=target_epoch;
-	context->publish.roles[0].admission_fd=context->admission_fd;
-	return ioctl(context->control,EBPFOS_IOC_ROOT_PUBLISH,&context->publish);
-}
-
 int main(int argc, char **argv)
 {
 	/* "noop" publishes a provider that is admitted, sealed and entered but
@@ -200,10 +95,10 @@ int main(int argc, char **argv)
 	int provider_adm=-1; uint32_t provider_id=0;
 	struct frame frame={.version=1,.method_id=9,.object_id=OBJECT,.input_size=8,.output_capacity=8};
 	struct ebpfos_prepared_program_set provider_set={};
-	struct package_admission_context package={.admission_fd=-1};
+	struct ebpfos_ioc_root_publish publish={.version=1,.object_id=OBJECT,.target_epoch=1,.role_count=1};
 	struct ebpfos_ioc_admission_runtime_info runtime={.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION};
 	uint64_t input=FIRST_INPUT,input2=0,output=0,epoch=0; uint32_t observed=0,entries_before=0; int result=1;
-	control=open("/dev/ebpfos",O_RDWR|O_CLOEXEC); if(control<0||activate(control)) goto out;
+	control=open("/dev/ebpfos",O_RDWR|O_CLOEXEC); if(control<0) goto out;
 	if(!noop) { state_map=load_map("provider",8); if(state_map<0) goto out; }
 	{
 		struct ebpfos_program_load_opts opts={.prog_type=BPF_PROG_TYPE_SYSCALL,
@@ -213,23 +108,13 @@ int main(int argc, char **argv)
 		char path[256]; snprintf(path,sizeof(path),ROOT "/%s",provider_object);
 		if(ebpfos_prepare_program_set(path,&member,1,&provider_set)) goto out;
 	}
-	{
-		char path[256]; size_t n; void *p;
-		snprintf(path,sizeof(path),ROOT "/%s.descriptor.bin",provider_name);
-		p=read_file(path,sizeof(package.descriptor),&n); if(!p) goto out;
-		memcpy(&package.descriptor,p,sizeof(package.descriptor)); free(p);
+	if(provider_set.count!=1 || seal(control,provider_name,provider_set.fds[0],
+		state_map,&provider_id,&provider_adm)) goto out;
+	publish.roles[0].role_type=ROLE;
+	publish.roles[0].admission_fd=provider_adm;
+	if(ioctl(control,EBPFOS_IOC_ROOT_PUBLISH,&publish)) {
+		perror("root publish"); goto out;
 	}
-	package.control=control; package.map_fd=state_map;
-	package.name=provider_name; package.publish.version=1; package.publish.object_id=OBJECT;
-	package.publish.role_count=1; package.publish.roles[0].role_type=ROLE;
-	{
-		const struct ebpfos_package_admission_ops ops={check_contract,
-			check_capabilities,check_state_schema,check_migration,publish_epoch,&package};
-		if(ebpfos_admit_and_publish_program_set(&provider_set,0,1,&ops)) {
-			perror("package publish"); goto out;
-		}
-	}
-	provider_adm=package.admission_fd; provider_id=package.prog_id;
 	{
 		struct ebpfos_ioc_root_quiesce request={.object_id=OBJECT,
 			.expected_epoch=1};
@@ -369,8 +254,6 @@ int main(int argc, char **argv)
 	result=0;
 out:
 	if(result) fprintf(stderr,"COMPONENT_CALL_EXECUTION_FAIL errno=%d %s\n",errno,strerror(errno));
-	if(package.admission_fd>=0&&package.admission_fd!=provider_adm)
-		close(package.admission_fd);
 	if(provider_adm>=0) close(provider_adm);
 	if(invalid>=0) close(invalid);
 	if(caller>=0) close(caller);

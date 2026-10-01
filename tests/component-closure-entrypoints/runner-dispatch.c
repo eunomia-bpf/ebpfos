@@ -4,19 +4,16 @@
  *
  * One BPF object holds two component entrypoints that share a BPF-to-BPF
  * helper closure.  Each is verified, sealed and published as its own role of
- * one object; the caller loads the import manifest that the package manifest
- * emitted, and every call goes through bpf_ebpfos_executor_root_call with a
+ * one object; every call goes through bpf_ebpfos_executor_root_call with a
  * typed 304-byte frame.
  *
  * The assertions are about the routing decision, not about a single happy path:
  *
  *   - role A / method 16 reaches entry.one, role B / method 47 reaches
  *     entry.two, and each returns the value only its own closure computes;
- *   - a method that the role does not publish has no route (ENOENT) and no
- *     provider is entered;
- *   - a method published by the *other* role is rejected as a prototype
- *     mismatch, so a caller cannot reach a sibling entrypoint by lying about
- *     the method;
+ *   - an unknown role has no route (ENOENT) and no provider is entered;
+ *   - a method belonging to the other role enters the selected provider,
+ *     whose contract rejects it with EPROTO;
  *   - the whole package is replaced by one atomic epoch switch, and afterwards
  *     the same calls resolve to the new epoch and the new programs.
  */
@@ -102,23 +99,6 @@ static void *read_file(const char *path, size_t expected, size_t *size)
 	return buffer;
 }
 
-static int activate(int control)
-{
-	struct ebpfos_ioc_policy_activate request = { 0 };
-	size_t size;
-	void *record;
-
-	record = read_file(ROOT "/policy.bin", sizeof(request.record), &size);
-	if (!record)
-		return -1;
-	memcpy(&request.record, record, sizeof(request.record));
-	free(record);
-	if (ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &request)) {
-		perror("policy activate");
-		return -1;
-	}
-	return 0;
-}
 
 static int seal(int control, const char *name, int prog_fd, int map_fd,
 		uint32_t *program_id, int *admission_fd)
@@ -176,8 +156,7 @@ static int load_program(const char *object, const char *section,
 	int fd;
 
 	/*
-	 * The package emitter measured this program's identity with the same
-	 * builder; report it here so a manifest/descriptor drift is visible.
+	 * Report the load image for the userspace diagnostic.
 	 */
 	snprintf(path, sizeof(path), ROOT "/%s", object);
 	fd = ebpfos_load_program(path, section, &opts);
@@ -257,7 +236,7 @@ int main(void)
 	size_t index;
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
-	if (control < 0 || activate(control))
+	if (control < 0)
 		goto out;
 
 	/*

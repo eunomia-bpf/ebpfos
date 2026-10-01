@@ -1,30 +1,8 @@
 // SPDX-License-Identifier: MIT
-/* The call-semantics oracle, applied to the real component provider ABI.
- *
- * `bpf_ebpfos_executor_root_call` runs a provider as
- * `bpf_prog_run(provider, context)` where `context` is a 304-byte
- * `struct ebpfos_component_call_frame`, and returns the provider's value as
- * `call->provider_status` (kernel/ebpfos/executor_root.c). The provider itself
- * must be a component-marked sleepable SYSCALL program
- * (`ebpfos_executor_provider_supported`). All of that is loadable and runnable
- * from userspace today, so the callee half of a true generated call can be
- * tested for real rather than with a test double.
- *
- * Measured here, and it shapes everything below: `bpf_prog_test_run` refuses a
- * component-marked program outright with -EPERM (kernel/bpf/syscall.c). A
- * component provider is therefore invocable ONLY through the executor, so its
- * execution cannot be shown by a TEST_RUN shortcut or stood in for by a test
- * double. This probe consequently reports two distinct halves: the component
- * providers are load-only by kernel policy, and an identical non-component twin
- * carries the execution-backed frame-contract claims.
- *
- * What this probe does NOT cover, and does not claim: publishing a binding
- * needs an admitted publisher meta program
- * (`ebpfos_admission_root_publisher_program`), so the executor's lookup, epoch
- * pin, import validation and discriminator check are not exercised here. Those
- * belong to the integration lane. The provider is invoked the same way the
- * executor invokes it, with the same frame, so the argument/return/effect
- * claims transfer; the binding claims do not.
+/* The call-semantics oracle over the real 304-byte component frame.
+ * A component-marked sleepable syscall program runs through privileged
+ * BPF_PROG_TEST_RUN. Published handle routing is covered separately by
+ * tests/component-call-execution and tests/component-runtime-replace.
  */
 #include <linux/bpf.h>
 #define I(c,d,s,o,i) ((struct bpf_insn){.code=(c),.dst_reg=(d),.src_reg=(s),.off=(o),.imm=(i)})
@@ -54,7 +32,6 @@ static char log_buffer[1 << 16];
 static unsigned char frame[F_SIZE];
 static int failures;
 static int executed_groups;
-static int load_only_groups;
 
 static int bpf(int command, union bpf_attr *attr)
 {
@@ -118,8 +95,7 @@ static void frame_init(unsigned long method)
 	*(unsigned long *)(frame + F_INPUT + 8) = OPERAND_2;
 }
 
-/* Runs the provider exactly as the executor does: the frame is the context.
- * Returns 1 if it ran, 0 if this kernel cannot execute programs. */
+/* Run the verified provider with the frame as its context. */
 static int run_provider(const char *name, int fd, unsigned int *retval)
 {
 	union bpf_attr attr = {0};
@@ -130,18 +106,6 @@ static int run_provider(const char *name, int fd, unsigned int *retval)
 	if (!bpf(BPF_PROG_TEST_RUN, &attr)) {
 		*retval = attr.test.retval;
 		return 1;
-	}
-	if (errno == 1) {
-		printf("%s: EXECUTION REFUSED BY POLICY (-EPERM): a component program "
-		       "is invocable only through bpf_ebpfos_executor_root_call\n", name);
-		load_only_groups++;
-		return 0;
-	}
-	if (errno == 524 || errno == 95) {
-		printf("%s: NOT EXECUTED (errno=%d); semantic claims not established\n",
-		       name, errno);
-		load_only_groups++;
-		return 0;
 	}
 	printf("PROVIDER_ORACLE_FAIL: %s execution failed errno=%d\n", name, errno);
 	failures++;
@@ -287,7 +251,7 @@ int main(void)
 	map_fd = bpf(BPF_MAP_CREATE, &attr);
 	printf("component_call_frame_size=%d map_fd=%d\n", F_SIZE, map_fd);
 
-	/* ---- half 1: the real component ABI, load-only by kernel policy ---- */
+	/* ---- half 1: the real component ABI ---- */
 	n = build_provider(code, WITNESS_A, 0);
 	fd = load_provider("COMPONENT_PROVIDER", code, n,
 			   BPF_F_EBPFOS_COMPONENT | BPF_F_SLEEPABLE, 1);
@@ -312,7 +276,7 @@ int main(void)
 		      BPF_F_EBPFOS_COMPONENT | BPF_F_SLEEPABLE, 0);
 	n = build_map_using(code, map_fd);
 	load_provider("PROVIDER_USES_MAP", code, n,
-		      BPF_F_EBPFOS_COMPONENT | BPF_F_SLEEPABLE, 0);
+		      BPF_F_EBPFOS_COMPONENT | BPF_F_SLEEPABLE, 1);
 
 	/* ---- half 2: an identical non-component twin, execution-backed ----
 	 * The twin runs the same instructions over the same 304-byte frame and
@@ -374,17 +338,15 @@ int main(void)
 				failures++;
 	}
 
-	printf("executed_claim_groups=%d load_only_claim_groups=%d\n",
-	       executed_groups, load_only_groups);
+	printf("executed_claim_groups=%d\n", executed_groups);
 	if (failures) {
 		printf("PROVIDER_ORACLE_FAIL failures=%d\n", failures);
 		return 1;
 	}
-	if (!executed_groups) {
-		puts("PROVIDER_ORACLE_LOAD_ONLY: verified only, semantics NOT established");
+	if (executed_groups < 4) {
+		puts("PROVIDER_ORACLE_FAIL: expected four executed groups");
 		return 1;
 	}
-	puts("PROVIDER_ORACLE_PASS: frame contract execution-backed on the twin; "
-	     "the component provider itself is load-only by kernel policy");
+	puts("PROVIDER_ORACLE_PASS: component frame contract executed; twin negatives checked");
 	return 0;
 }

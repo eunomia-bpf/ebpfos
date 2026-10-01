@@ -1154,11 +1154,7 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 		errno = EINVAL;
 		return -1;
 	}
-	/*
-	 * Build the load image exactly once, through the shared builder, so a
-	 * package manifest that measures the same entrypoint is measuring the
-	 * bytes this load will hand to BPF_PROG_LOAD.
-	 */
+	/* Build the BPF_PROG_LOAD image once through the shared builder. */
 	if (ebpfos_build_program_image(data, size, source, section, opts,
 				       &instructions, &instruction_count))
 		goto out;
@@ -1168,8 +1164,7 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	if (opts->exact_insn_count)
 		*opts->exact_insn_count = (uint32_t)instruction_count;
 
-	log_size = opts->prog_flags &
-		(EBPFOS_BPF_F_PROVIDER | EBPFOS_BPF_F_META) ?
+	log_size = opts->prog_flags & EBPFOS_BPF_F_PROVIDER ?
 		EBPFOS_PROVIDER_VERIFIER_LOG_SIZE :
 		EBPFOS_DEFAULT_VERIFIER_LOG_SIZE;
 	log = calloc(1, log_size);
@@ -1273,8 +1268,7 @@ int ebpfos_load_packed_program_snapshot(
 	if (opts->exact_insn_count)
 		*opts->exact_insn_count = (uint32_t)instruction_count;
 
-	log_size = opts->prog_flags &
-		(EBPFOS_BPF_F_PROVIDER | EBPFOS_BPF_F_META) ?
+	log_size = opts->prog_flags & EBPFOS_BPF_F_PROVIDER ?
 		EBPFOS_PROVIDER_VERIFIER_LOG_SIZE :
 		EBPFOS_DEFAULT_VERIFIER_LOG_SIZE;
 	log = calloc(1, log_size);

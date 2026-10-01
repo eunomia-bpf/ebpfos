@@ -22,7 +22,7 @@ struct ebpfos_state_chunk {
 };
 
 struct ebpfos_contract_ops {
-	/* Check all members, contract, delegated authority and schema as a unit. */
+	/* Prepare all package members and their migration schema as a unit. */
 	int (*admit)(const struct ebpfos_runtime_package *package, void *context);
 	/* Close the kernel object's call gate and wait for its old epoch to drain. */
 	int (*quiesce)(uint64_t handle, uint64_t expected_epoch, void *context);
