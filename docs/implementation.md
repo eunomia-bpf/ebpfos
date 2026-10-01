@@ -52,6 +52,14 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
   total exceeded 16384 B returned only the first 16384 B because the
   provider's read budget was `steps = 4` pages with a 16384-byte clamp
   (raised to 16 pages / 65536 B; `results/m3-char-difftest-{fix2,seed99}/`).
+- Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
+  package (`tools/componentizer/package/build.py` from unchanged
+  `drivers/char/mem.c`, `null+zero+full` fops, mask `0xce`) takes over
+  `/dev/{null,zero,full}` and matches native KVM `mem.c` with 0 divergences at
+  seeds 7/300 and 99/500. It reproduced the same read-budget defect through
+  the *generator* path — `wrapper.py` still emitted `steps = 4` / 16384-byte
+  clamps — so the clamp was raised to 16 pages / 65536 B there too
+  (`results/omp-char-generated-20261001T192509Z/{run2,run3}/`).
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
