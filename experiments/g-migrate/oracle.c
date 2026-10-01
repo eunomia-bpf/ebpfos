@@ -12,8 +12,10 @@
 #include <linux/pipe_fs_i.h>
 #include <linux/slab.h>
 #include <linux/spinlock.h>
+#include <linux/uaccess.h>
 #include "graph.h"
 #include "generated.h"
+#include "live.h"
 
 #define G_EVENTFD _IO('g', 1)
 #define G_PIPE _IO('g', 2)
@@ -27,6 +29,18 @@ struct handles {
 	unsigned int count;
 	unsigned int allocations, fail_at;
 };
+
+struct g_session {
+	struct file *donor;
+	struct handles handles;
+};
+
+static void g_session_release(struct g_session *session)
+{
+	if (!session) return;
+	if (session->donor) fput(session->donor);
+	kfree(session);
+}
 
 static unsigned long long to_handle(const void *p, void *opaque)
 {
@@ -149,11 +163,86 @@ out:
 	return rc;
 }
 
+static long g_export_live(struct file *control, unsigned long argument)
+{
+	struct g_export_request request;
+	struct g_session *session = NULL;
+	struct gm_arena arena = {};
+	struct gm_ops ops = {.to_handle = to_handle};
+	void *native;
+	int rc;
+
+	if (control->private_data) return -EBUSY;
+	if (copy_from_user(&request, (void __user *)argument, sizeof(request)))
+		return -EFAULT;
+	if (request.type > 1 || !request.data || !request.capacity ||
+	    request.capacity > ARENA_BYTES ||
+	    request.origin > ~0u - request.capacity)
+		return -EINVAL;
+	session = kzalloc(sizeof(*session), GFP_KERNEL);
+	arena.base = kzalloc(request.capacity, GFP_KERNEL);
+	if (!session || !arena.base) { rc = -ENOMEM; goto out; }
+	session->donor = fget(request.fd);
+	if (!session->donor) { rc = -EBADF; goto out; }
+	if (request.type == 0) {
+		if (strcmp(session->donor->f_path.dentry->d_name.name,
+			   "[eventfd]")) { rc = -EINVAL; goto out; }
+	} else if (!S_ISFIFO(file_inode(session->donor)->i_mode)) {
+		rc = -EINVAL;
+		goto out;
+	}
+	native = session->donor->private_data;
+	if (!native) { rc = -EINVAL; goto out; }
+	arena.origin = request.origin;
+	arena.capacity = request.capacity;
+	ops.opaque = &session->handles;
+	if (request.type == 0) {
+		unsigned long flags;
+		spinlock_t *lock;
+
+		if (gm_types[0].fields[1].offset != 8) {
+			rc = -EINVAL;
+			goto out;
+		}
+		lock = native + gm_types[0].fields[1].offset;
+		spin_lock_irqsave(lock, flags);
+		rc = gm_export(gm_types, GM_NTYPES, 0, native, &arena,
+			       &ops, &request.root_offset);
+		spin_unlock_irqrestore(lock, flags);
+	} else {
+		mutex_lock(&((struct pipe_inode_info *)native)->mutex);
+		rc = gm_export(gm_types, GM_NTYPES, 1, native, &arena,
+			       &ops, &request.root_offset);
+		mutex_unlock(&((struct pipe_inode_info *)native)->mutex);
+	}
+	if (rc) goto out;
+	request.used = arena.used;
+	request.foreign_handles = session->handles.count;
+	if (copy_to_user((void __user *)(unsigned long)request.data,
+			 arena.base, arena.used) ||
+	    copy_to_user((void __user *)argument, &request, sizeof(request))) {
+		rc = -EFAULT;
+		goto out;
+	}
+	control->private_data = session;
+	session = NULL;
+	out:
+	kfree(arena.base);
+	g_session_release(session);
+	return rc;
+}
+
 static long g_ioctl(struct file *control, unsigned int cmd, unsigned long arg)
 {
 	struct file *file;
 	void *native;
 	int rc;
+	if (cmd == G_EXPORT) return g_export_live(control, arg);
+	if (cmd == G_RELEASE) {
+		g_session_release(control->private_data);
+		control->private_data = NULL;
+		return 0;
+	}
 	if (cmd == G_EVENTFD || cmd == G_EVENTFD_FAULT) {
 		file = fget((int)arg);
 		if (!file) return -EBADF;
@@ -183,9 +272,23 @@ static long g_ioctl(struct file *control, unsigned int cmd, unsigned long arg)
 	return rc;
 }
 
+static int g_control_release(struct inode *inode, struct file *control)
+{
+	g_session_release(control->private_data);
+	return 0;
+}
+
+static int g_open(struct inode *inode, struct file *control)
+{
+	control->private_data = NULL;
+	return 0;
+}
+
 static const struct file_operations g_fops = {
 	.owner = THIS_MODULE,
+	.open = g_open,
 	.unlocked_ioctl = g_ioctl,
+	.release = g_control_release,
 };
 static struct miscdevice g_device = {
 	.minor = MISC_DYNAMIC_MINOR, .name = "g-migrate", .fops = &g_fops,

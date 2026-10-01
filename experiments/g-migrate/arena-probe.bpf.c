@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Diagnostic: read two generated roots through Z's arena/root-map ABI. */
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+#define SEC(name) __attribute__((section(name), used))
+#define __arena __attribute__((address_space(1)))
+#define __uint(name, value) int (*name)[value]
+#define __type(name, value) value *name
+
+struct {
+	__uint(type, 33);
+	__uint(map_flags, 1 << 10);
+	__uint(max_entries, 1024);
+} arena SEC(".maps");
+
+struct {
+	__uint(type, 1);
+	__uint(max_entries, 1024);
+	__type(key, u64);
+	__type(value, u32);
+} z_component_roots SEC(".maps");
+
+static void *(*const map_lookup)(void *, const void *) = (void *)1;
+
+static __attribute__((always_inline)) u8 __arena *arena_address(u64 offset)
+{
+	u8 __arena *address = (void __arena *)offset;
+
+	/* Upstream arena address-space cast emitted by Z's LLVM pass. */
+	asm volatile(".byte 0xbf; .ifc %[r], r0; .byte 0x00; .endif; "
+		     ".ifc %[r], r1; .byte 0x11; .endif; "
+		     ".ifc %[r], r2; .byte 0x22; .endif; "
+		     ".ifc %[r], r3; .byte 0x33; .endif; "
+		     ".ifc %[r], r4; .byte 0x44; .endif; "
+		     ".ifc %[r], r5; .byte 0x55; .endif; "
+		     ".ifc %[r], r6; .byte 0x66; .endif; "
+		     ".ifc %[r], r7; .byte 0x77; .endif; "
+		     ".ifc %[r], r8; .byte 0x88; .endif; "
+		     ".ifc %[r], r9; .byte 0x99; .endif; "
+		     ".short 1; .long 1" : [r] "+r"(address));
+	return address;
+}
+
+static __attribute__((noinline)) u32 digest(u64 handle)
+{
+	u32 *offset = map_lookup(&z_component_roots, &handle);
+	u8 __arena *root;
+	u32 sum = 0;
+
+	if (!offset || !*offset)
+		return 0;
+	root = arena_address(*offset);
+#pragma unroll
+	for (int i = 0; i < 16; i++)
+		sum = sum * 33 + root[i];
+	return sum;
+}
+
+SEC("syscall") int g_arena_probe(void *ctx)
+{
+	/* Bind the arena map before the upstream address-space cast. */
+	asm volatile("" : : "r"(&arena) : "memory");
+	return digest(1001) ^ digest(1002);
+}
+
+char g_arena_license[] SEC("license") = "GPL";

@@ -32,6 +32,7 @@ cp "$root/experiments/g-migrate/brd-oracle.c" "$run/module/brd-oracle.c"
 cp "$root/tools/componentizer/migrate/graph.c" "$run/module/graph.c"
 cp "$root/tools/componentizer/migrate/graph.h" "$run/module/graph.h"
 cp "$root/tools/componentizer/migrate/schema.h" "$run/module/schema.h"
+cp "$root/experiments/g-migrate/live.h" "$run/module/live.h"
 cat >"$run/module/Makefile" <<'EOF'
 obj-m := g_oracle.o
 g_oracle-y := oracle.o brd-oracle.o graph.o
@@ -45,6 +46,20 @@ if [ "${G_QUIESCE:-0}" = 1 ]; then
     -I"$root/kernel/include/uapi" \
     "$root/experiments/g-migrate/quiesce-workload.c" \
     -o "$run/root/bin/g-quiesce"
+fi
+if [ "${G_ARENA:-0}" = 1 ]; then
+  make -s -C "$root/kernel" O="$build" headers_install \
+    INSTALL_HDR_PATH="$run/headers" > "$run/headers.log" 2>&1
+  clang -target bpf -O2 -g -c \
+    "$root/experiments/g-migrate/arena-probe.bpf.c" \
+    -o "$run/root/arena-probe.bpf.o"
+  cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+    -I"$run/headers/include" -I"$root/kernel/tools/lib" \
+    -I"$build/tools/bpf/resolve_btfids/libbpf/include" \
+    "$root/experiments/g-migrate/arena-workload.c" \
+    "$root/tools/componentizer/migrate/live_arena.c" \
+    "$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
+    -lelf -lz -lzstd -o "$run/root/bin/g-arena"
 fi
 cc -O2 -static -Wall -Wextra -Werror \
   "$root/experiments/g-migrate/guest-exit.c" -o "$run/root/bin/g-exit"
@@ -67,6 +82,11 @@ if [ "$rc" -eq 0 ] && [ -x /bin/g-quiesce ]; then
   /bin/g-quiesce
   rc=$?
   echo "G_QUIESCE_RC $rc"
+fi
+if [ "$rc" -eq 0 ] && [ -x /bin/g-arena ]; then
+  /bin/g-arena
+  rc=$?
+  echo "G_ARENA_RC $rc"
 fi
 /bin/g-exit "$rc"
 EOF
@@ -92,4 +112,7 @@ if [ "${G_QUIESCE:-0}" = 1 ]; then
   grep -q '^G_QUIESCE_ORACLE_OK' "$run/guest.log"
   grep -q 'G_QUIESCE eventfd blocked_reader=1 drained=1' "$run/guest.log"
   grep -q 'G_QUIESCE pipe blocked_writer=1 drained=1' "$run/guest.log"
+fi
+if [ "${G_ARENA:-0}" = 1 ]; then
+  grep -q '^G_LIVE_ARENA_PASS native_retained=1' "$run/guest.log"
 fi
