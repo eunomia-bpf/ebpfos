@@ -36,6 +36,25 @@ bool maySleep(StringRef name) {
          name.contains("copy_") || name.contains("resched");
 }
 
+void reportMemory(raw_ostream &out, const Function &function,
+                  const Instruction &instruction, StringRef kind,
+                  const Value *pointer) {
+  unsigned line = instruction.getDebugLoc() ?
+      instruction.getDebugLoc().getLine() : 0;
+  auto *type = cast<PointerType>(pointer->getType());
+  out << function.getName() << '\t' << line << '\t' << kind << "\tas"
+      << type->getAddressSpace();
+  if (auto *gep = dyn_cast<GetElementPtrInst>(pointer->stripPointerCasts())) {
+    if (auto *record = dyn_cast<StructType>(gep->getSourceElementType())) {
+      if (record->hasName()) out << ':' << record->getName();
+      if (gep->getNumIndices() == 2)
+        if (auto *field = dyn_cast<ConstantInt>(gep->getOperand(2)))
+          out << '.' << field->getZExtValue();
+    }
+  }
+  out << '\n';
+}
+
 struct State {
   const Value *lock = nullptr;
   bool operator==(const State &other) const { return lock == other.lock; }
@@ -65,6 +84,14 @@ public:
         const BasicBlock *block = queue[index];
         State state = incoming.at(block);
         for (const Instruction &instruction : *block) {
+          if (state.lock) {
+            if (auto *load = dyn_cast<LoadInst>(&instruction))
+              reportMemory(out, function, instruction, "load",
+                           load->getPointerOperand());
+            else if (auto *store = dyn_cast<StoreInst>(&instruction))
+              reportMemory(out, function, instruction, "store",
+                           store->getPointerOperand());
+          }
           auto *call = dyn_cast<CallBase>(&instruction);
           if (!call) continue;
           const Function *callee = call->getCalledFunction();
@@ -100,7 +127,9 @@ public:
             out << function.getName() << '\t' << line << '\t'
                 << (sleeping ? "sleeping_call" : "external_call")
                 << '\t' << name << '\n';
-            if (sleeping) failed = true;
+            // An unresolved external call might sleep or invoke callbacks.
+            // The outliner must prove its effect before moving this region.
+            failed = true;
           }
         }
         if (isa<ReturnInst>(block->getTerminator()) && state.lock) {
@@ -118,7 +147,7 @@ public:
       }
     }
     if (strict && failed)
-      report_fatal_error("spin region has a sleeping call or unbalanced lock");
+      report_fatal_error("spin region has an unclassified effect or unbalanced lock");
     return PreservedAnalyses::all();
   }
 };
