@@ -18,6 +18,13 @@ or publication failure. The `resume` callback reopens the live call gate on
 either outcome. A successful kernel publication is the cutover point;
 the kernel retains old binding references until old-epoch calls finish.
 
+`ebpfos_runtime_kernel_quiesce` and `ebpfos_runtime_kernel_resume` are the
+default ioctl adapters for a published executor-root handle. The control FD
+owns one quiesced handle; closing it aborts the gate and reopens old-epoch
+calls. `ebpfosctl gate-run <handle> <expected-epoch> <command> [args...]`
+holds that gate while a migration command runs, then resumes calls. A failed
+command leaves the old epoch published if it did not itself publish a package.
+
 The callbacks are adapters to existing substrate, not alternative security
 checks. `admit` must check every FD's actual verifier/admission identity and
 authority. `publish` must submit all admitted members as one kernel root

@@ -24,3 +24,10 @@
   no-op rejection; Linux 7.1.8-00108-gdea06cf1fbbe-dirty). This does not
   prove live kernel object replacement.
 - Next: run real KVM V1/V2/faulting V3 oracle after the kernel route/gate lands.
+- Current KVM blocker (`results/kvm-test-20261001T083549Z/`): reduced kernel
+  rejects publisher kfunc at verifier load. `services.c` is concurrently
+  uncommitted by E3; its `ebpfos_effect_kfunc_filter` rejects all non-provider
+  syscall programs without first checking whether `id` is in its own effect
+  kfunc set. BTF applies hook filters to the entire syscall hook, including
+  executor-root publisher kfuncs. Filter must return 0 for IDs outside its
+  effect set. Do not relax verifier admission.

@@ -69,4 +69,9 @@ int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
 	uint64_t method, const void *input, size_t input_size,
 	void *output, size_t *output_size);
 
+/* Thin adapters for the kernel migration gate on /dev/ebpfos. */
+int ebpfos_runtime_kernel_quiesce(int control_fd, uint64_t handle,
+	uint64_t expected_epoch);
+int ebpfos_runtime_kernel_resume(int control_fd);
+
 #endif
