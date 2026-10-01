@@ -65,35 +65,12 @@ A component is a package of 1..N independently loaded BPF programs; admission,
 publication and rollback are atomic over the package
 ([`component-model.md`](component-model.md)).
 
-## Revised algorithm: rebind, don't relocate (2026-10-01)
+## Non-negotiable direction
 
-The first compat design compiled Linux C into arena BPF. That stacked three
-hard problems: finding boundaries, changing the execution environment
-(native to BPF: arch port, inline assembly, verifier shaping, blocking), and
-changing memory ownership (objects into arenas: ownership, synchronization,
-pointer rewriting). The experiments show the boundary step works (routes are
-generated from ops-table BTF) while almost every blocker comes from the other
-two. They are separated:
-
-1. **Componentization is rebinding.** Existing typed interfaces (ops tables,
-   exported symbols) are the component boundaries. Objects stay where they
-   are; the native Linux implementation becomes a hot-swappable component
-   behind a generated route, with L1 epoch drain and rollback. This is fully
-   automatic because neither execution environment nor memory changes.
-2. **State migration is defined by the contract.** Only when old and new
-   implementations use different layouts is state migrated, through the
-   contract's abstract state (`α`), written once per interface type, not
-   inferred from Linux internals.
-3. **eBPF implementations come from an automated translation loop.** An agent
-   rewrites a component into verifier-strict BPF from the Linux source and
-   the contract; the stock verifier checks safety and a differential test
-   against the native component checks semantics; failures feed back until
-   both pass. No arena or ownership inference is needed. The automation limit
-   becomes oracle coverage, which is measurable.
-
-Native compat components are transition scaffolding; zero native C is reached
-by replacing them with translated components. The arena compat carrier
-remains a measured baseline, not the main path.
+Componentization is fully automatic compilation of existing kernel code; no
+component is rewritten by hand or by an AI agent. Every kernel component that
+runs after handoff is eBPF accepted by the stock verifier. Native Linux is
+only the bootloader and the semantic oracle.
 
 ## Architecture
 
