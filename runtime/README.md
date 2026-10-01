@@ -50,16 +50,18 @@ The shared gate now offers `ebpfos_component_gate_try_enter`: it saves IRQ
 state and returns immediately when migration has closed the gate. An IRQ
 boundary must handle that result as part of its contract, for example by
 quiescing the source or retaining an event for replay; silently falling back
-to native code could mutate state after export. No IRQ provider route is
-wired to this gate yet.
+to native code could mutate state after export. The generic IRQ call entry
+uses this gate; no live object boundary uses it yet.
 `ebpfos_executor_root_lease_try_begin` pairs that gate with the per-handle
 bundle lookup and holds RCU until `ebpfos_executor_root_lease_end`, keeping a
 retired bundle alive through a non-sleepable call. It must be ended in the
 same context. A non-sleepable provider uses `BPF_PROG_TYPE_RAW_TRACEPOINT`
 with the component flag and a separate 96-byte frame of twelve read-only
 `u64` arguments; its `u32` return value is the status. Root can seal and
-publish this ABI. A native IRQ call entry and context-safe effect set remain
-to be wired and tested.
+publish this ABI. A native boundary calls `ebpfos_irq_route_call(handle, role,
+&frame, &epoch, &provider_id, &status)` and handles `-EAGAIN` if the gate is
+closed. The call entry was exercised from a hard-IRQ hrtimer in KVM. Live
+object migration and a context-safe effect set still need testing.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old
