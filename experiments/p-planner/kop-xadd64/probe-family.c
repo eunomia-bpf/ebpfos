@@ -92,6 +92,56 @@ static int run_case(int map, int id, const struct case_spec *test, int bits)
 	return !(hits == 1 && attr.test.retval == test->old && after == test->after);
 }
 
+static int run_stack_barrier(int id)
+{
+	const uint8_t native[] = { 0x89, 0xf0, 0xf0, 0x0f, 0xc1, 0x07 };
+	uint64_t payload = ((uint64_t)id << 8) | 3;
+	struct bpf_insn insns[] = {
+		INSN(BPF_ST|BPF_MEM|BPF_W,10,0,-4,0),
+		MOV(1,10), ADDI(1,-4), MOVI(2,0), MOVI(3,0),
+		INSN(BPF_ALU64|BPF_MOV|BPF_K,payload&15,3,
+		     (payload>>4)&65535,payload>>20),
+		CALL(id,4), EXIT,
+	};
+	union bpf_attr attr = {};
+	struct bpf_prog_info info = {};
+	uint32_t info_len = sizeof(info), jit_len;
+	char log[1 << 18] = {};
+	uint8_t *jited;
+	int prog, i, hits = 0;
+
+	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.insns = (uintptr_t)insns;
+	attr.insn_cnt = sizeof(insns) / sizeof(insns[0]);
+	attr.license = (uintptr_t)"GPL";
+	attr.log_buf = (uintptr_t)log;
+	attr.log_size = sizeof(log);
+	attr.log_level = 2;
+	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
+	printf("STACK_BARRIER load=%d errno=%d\n", prog, errno);
+	if (prog < 0) { printf("VERIFIER_LOG\n%s\n", log); return 1; }
+	if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) return 1;
+	jit_len = info.jited_prog_len;
+	if (!jit_len) return 1;
+	jited = calloc(jit_len, 1);
+	if (!jited) return 1;
+	memset(&info, 0, sizeof(info));
+	info.jited_prog_len = jit_len;
+	info.jited_prog_insns = (uintptr_t)jited;
+	if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) return 1;
+	for (i = 0; i + (int)sizeof(native) <= (int)jit_len; i++)
+		if (!memcmp(jited + i, native, sizeof(native))) hits++;
+	free(jited);
+	attr = (union bpf_attr){};
+	attr.test.prog_fd = prog;
+	if (bpf_cmd(BPF_PROG_TEST_RUN, &attr)) return 1;
+	printf("STACK_BARRIER proof=accepted native_bytes=%d old=%u\n",
+	       hits, attr.test.retval);
+	close(prog);
+	return !(hits == 1 && attr.test.retval == 0);
+}
+
 int main(void)
 {
 	struct btf *btf = btf__load_vmlinux_btf();
@@ -163,5 +213,6 @@ int main(void)
 	printf("ATOMIC32_CASES pass=%zu total=%zu\n",
 	       sizeof(cases32)/sizeof(cases32[0]) - failures,
 	       sizeof(cases32)/sizeof(cases32[0]));
+	failures += run_stack_barrier(id32);
 	return !!failures;
 }
