@@ -30,5 +30,8 @@
   11 L1 declaration lines, 6 generated route-header lines, 88 LLVM route-pass
   lines, 57 native-BTF generator lines. The KVM image carries a dirty suffix
   because other lanes edited the shared kernel during the run.
-- Next: extend the generated restricted-context contract to other callback
-  signatures and effect kinds.
+- Softirq-only extension: unchanged `drivers/block/nbd.c` callback compiled
+  with zero imports and stock-verifier loaded in KVM; rebuilt null_blk passed
+  both live KVM modes. Evidence and cost: `nbd-summary.md`.
+- Next: generate the NBD `.complete` route and exercise live NBD I/O with
+  fallback and return to native; then broaden callback signatures/effects.

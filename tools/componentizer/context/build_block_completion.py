@@ -25,21 +25,47 @@ def identifier(value):
     return value
 
 
-def wrapper(spec):
-    header = spec["header"]
-    if not re.fullmatch(r"[A-Za-z_0-9/.-]+", header):
-        raise ValueError("invalid header path")
+def layout(spec, object_file):
     command = identifier(spec["command_type"])
-    status = identifier(spec["status_member"])
-    timer_member = identifier(spec["timer_member"])
-    timer = identifier(spec["timer_callback"])
+    output = subprocess.check_output(["pahole", "-C", command, str(object_file)], text=True)
+    size = re.search(r"^\s*/\* size: (\d+),", output, re.MULTILINE)
+    if not size:
+        raise ValueError(f"no size in DWARF for {command}")
+    offsets = {}
+    for member in ("status_member", "timer_member"):
+        if member not in spec:
+            continue
+        name = identifier(spec[member])
+        match = re.search(rf"\b{name};\s*/\*\s*(\d+)\s+\d+\s*\*/", output)
+        if not match:
+            raise ValueError(f"no DWARF offset for {command}.{name}")
+        offsets[member] = int(match.group(1))
+    return int(size.group(1)), offsets
+
+
+def wrapper(spec, size, offsets):
     softirq = identifier(spec["softirq_callback"])
+    timer = identifier(spec["timer_callback"]) if "timer_callback" in spec else None
+    timer_declaration = (f"extern enum hrtimer_restart {timer}(struct hrtimer *);"
+                         if timer else "")
+    timer_entry = f'''
+SEC("raw_tracepoint/ebpfos_timer")
+int ebpfos_timer_provider(struct bpf_raw_tracepoint_args *ctx)
+{{
+    struct {{ struct request rq; unsigned char pdu[{size}]; }} image = {{}};
+    enum hrtimer_restart restart;
+    image.pdu[{offsets["status_member"]}] = ctx->args[0];
+    restart = {timer}((struct hrtimer *)&image.pdu[{offsets["timer_member"]}]);
+    return (*(volatile u8 *)&image.rq) | (restart << 8);
+}}
+''' if timer else ""
     return f'''/* Generated block-completion effect adapter; driver source is unchanged. */
-#include "{header}"
+#include <linux/blk-mq.h>
+#include <linux/hrtimer.h>
 #include <linux/bpf.h>
 #define SEC(name) __attribute__((section(name), used))
 extern void {softirq}(struct request *);
-extern enum hrtimer_restart {timer}(struct hrtimer *);
+{timer_declaration}
 
 /* Stage the terminal effect in the private request image. */
 void blk_mq_end_request(struct request *rq, blk_status_t error)
@@ -50,21 +76,12 @@ void blk_mq_end_request(struct request *rq, blk_status_t error)
 SEC("raw_tracepoint/ebpfos_softirq")
 int ebpfos_softirq_provider(struct bpf_raw_tracepoint_args *ctx)
 {{
-    struct {{ struct request rq; struct {command} cmd; }} image = {{}};
-    image.cmd.{status} = ctx->args[0];
+    struct {{ struct request rq; unsigned char pdu[{size}]; }} image = {{}};
+    image.pdu[{offsets["status_member"]}] = ctx->args[0];
     {softirq}(&image.rq);
     return *(volatile u8 *)&image.rq;
 }}
-
-SEC("raw_tracepoint/ebpfos_timer")
-int ebpfos_timer_provider(struct bpf_raw_tracepoint_args *ctx)
-{{
-    struct {{ struct request rq; struct {command} cmd; }} image = {{}};
-    enum hrtimer_restart restart;
-    image.cmd.{status} = ctx->args[0];
-    restart = {timer}(&image.cmd.{timer_member});
-    return (*(volatile u8 *)&image.rq) | (restart << 8);
-}}
+{timer_entry}
 char LICENSE[] SEC("license") = "GPL";
 '''
 
@@ -80,10 +97,19 @@ def main():
     run(["python3", str(ROOT / "tools/componentizer/arch/ebpf/compile-source.py"),
          spec["source"], "--opt", "2", "--module-name", spec["module"],
          "--out", str(out / "source")], out / "frontend.log")
-    run(["llvm-extract", "-recursive", f"-func={identifier(spec['timer_callback'])}",
-         f"-func={identifier(spec['softirq_callback'])}",
+    callbacks = [identifier(spec["softirq_callback"])]
+    if "timer_callback" in spec:
+        callbacks.append(identifier(spec["timer_callback"]))
+    run(["llvm-extract", "-recursive", *[f"-func={name}" for name in callbacks],
          str(out / "source/source.ll"), "-o", str(out / "callbacks.bc")])
-    (out / "wrapper.c").write_text(wrapper(spec))
+    run(["llc", "-march=bpf", "-filetype=obj", str(out / "callbacks.bc"),
+         "-o", str(out / "callbacks.bpf.o")])
+    size, offsets = layout(spec, out / "callbacks.bpf.o")
+    (out / "layout.tsv").write_text(
+        "command\tsize\tstatus_offset\ttimer_offset\n"
+        f"{spec['command_type']}\t{size}\t{offsets['status_member']}\t"
+        f"{offsets.get('timer_member', '')}\n")
+    (out / "wrapper.c").write_text(wrapper(spec, size, offsets))
     include = ["-I" + str(ROOT / "tools/componentizer/arch/ebpf/include"),
                "-I" + str(out / "source/arch/overlay"),
                "-I" + str(ROOT / "kernel/include"),
@@ -100,12 +126,15 @@ def main():
          "-o", str(out / "linked.bc")])
     run(["opt", "-passes=default<O2>,verify", str(out / "linked.bc"),
          "-o", str(out / "optimized.bc")])
-    run(["llvm-extract", "-recursive", "-func=ebpfos_timer_provider",
-         "-func=ebpfos_softirq_provider", "-glob=LICENSE", str(out / "optimized.bc"),
+    entries = ["ebpfos_softirq_provider"]
+    if "timer_callback" in spec:
+        entries.append("ebpfos_timer_provider")
+    run(["llvm-extract", "-recursive", *[f"-func={name}" for name in entries],
+         "-glob=LICENSE", str(out / "optimized.bc"),
          "-o", str(out / "entries.bc")])
     capabilities = out / "capabilities.tsv"
     capabilities.write_text("import\tcontexts\tmay_sleep\n")
-    for context in ("timer", "softirq"):
+    for context in (["softirq", "timer"] if "timer_callback" in spec else ["softirq"]):
         run(["python3", str(Path(__file__).with_name("filter.py")),
              str(out / "entries.bc"), "--context", context,
              "--capabilities", str(capabilities), "--report",

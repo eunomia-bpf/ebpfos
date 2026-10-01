@@ -1,0 +1,7 @@
+{
+  "source": "drivers/block/nbd.c",
+  "module": "nbd",
+  "command_type": "nbd_cmd",
+  "status_member": "status",
+  "softirq_callback": "nbd_complete_rq"
+}
