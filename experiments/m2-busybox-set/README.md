@@ -36,3 +36,13 @@ configurations and revisions, not verdicts for this traced image.
 
 Raw console, decoded trace, per-function join and image hash are under
 `results/m2-busybox-set-20261001/`; the tracked aggregate is `joined.md`.
+
+To rank x86 operations in the executed set, run
+`sh experiments/m2-busybox-set/run-frontier.sh`. The script extends P's
+measured form table with every exact form in the saved LTO inventory, invokes
+the current KOperation generator, and traverses each traced function's
+same-IR direct-call closure. `frontier.md` ranks forms by exact-joined
+functions affected and by closures with only one distinct unmapped form.
+Raw per-function, per-form, catalog and generated-table rows go under
+`results/m2-busybox-frontier-20261001/`. This is preflight analysis;
+compiler and verifier counts remain those in `joined.md`.
