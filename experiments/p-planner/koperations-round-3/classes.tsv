@@ -1,5 +1,4 @@
 semantic_class	status	distinct_forms
-atomic_add32	descriptor_needed	1
 atomic_add32	ready	1
 atomic_add64	ready	2
 atomic_cmpxchg32	ready	2
@@ -14,6 +13,7 @@ atomic_xadd32	ready	1
 atomic_xchg32	ready	1
 atomic_xchg64	descriptor_needed	1
 atomic_xchg64	ready	1
+compiler_barrier	compile_order_proof_needed	2
 current_task	typed_pointer_proof_needed	1
-memory_barrier	memory_order_proof_needed	2
+memory_barrier	memory_order_proof_needed	1
 percpu_access	typed_pointer_proof_needed	11

@@ -1,6 +1,6 @@
 form_id	semantic_class	status	sites	components
-1	memory_barrier	memory_order_proof_needed	31	67
-2	memory_barrier	memory_order_proof_needed	539	118
+1	compiler_barrier	compile_order_proof_needed	31	67
+2	compiler_barrier	compile_order_proof_needed	539	118
 20	atomic_add32	ready	5	2
 21	atomic_add64	ready	3	2
 22	atomic_add64	ready	5	1
@@ -24,7 +24,7 @@ form_id	semantic_class	status	sites	components
 283	percpu_access	typed_pointer_proof_needed	42	10
 284	percpu_access	typed_pointer_proof_needed	11	8
 285	percpu_access	typed_pointer_proof_needed	154	28
-286	atomic_add32	descriptor_needed	45	27
+286	memory_barrier	memory_order_proof_needed	45	27
 291	percpu_access	typed_pointer_proof_needed	4	2
 292	percpu_access	typed_pointer_proof_needed	66	26
 293	percpu_access	typed_pointer_proof_needed	20	9

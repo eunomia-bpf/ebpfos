@@ -43,6 +43,9 @@ def operation(row):
     asm = base64.b64decode(row["asm_or_intrinsic_b64"]).decode(errors="replace")
     signature = base64.b64decode(row["signature_b64"]).decode(errors="replace")
     text = asm.lower()
+    if row["family"] == "barriers":
+        return ("compiler_barrier", "compile_order_proof_needed") if not asm else \
+            ("memory_barrier", "memory_order_proof_needed")
     if row["lowering"] == "atomic_xadd64" and signature == "i64 (ptr, i64, ptr)":
         return "atomic_fetch_add64", "ready"
     match = re.search(r"\b(?:lock\s+)?(cmpxchg|xchg|xadd|add|inc|dec)([lq])\b", text)
@@ -68,7 +71,7 @@ def operation(row):
         }
         return semantic, "ready" if ready64.get(semantic, False) or \
             ready32.get(semantic, False) else "descriptor_needed"
-    if row["family"] == "barriers" or re.search(r"\b(?:mfence|sfence|lfence)\b", text):
+    if re.search(r"\b(?:mfence|sfence|lfence)\b", text):
         return "memory_barrier", "memory_order_proof_needed"
     if row["family"] == "current" or text == "movq %gs:${1:a}, $0":
         return "current_task", "typed_pointer_proof_needed"
