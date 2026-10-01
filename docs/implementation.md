@@ -69,3 +69,6 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 - P x86-IR front end (`c481125`, `9fbb2db`): 24/139 reach BPF codegen; 0 reach the verifier yet (20 missing external BTF = U's imports).
 - M3 batch (`477b97d`): 5/18 take over live instances with no new effects (reusing existing packages).
 - Per-kind lock work (W mutex) stops after its current step.
+- First KOperation (P, `95f9ecd`, kernel `596e8f0f5`): the verifier accepted the eBPF semantics sequence for 64-bit atomic xadd, the bound native instruction executed, and 4,000 concurrent calls matched a native atomic counter in 4-vCPU KVM.
+- Algorithm comparison with measured evidence and the recommended build algorithm: `docs/algorithm.md` (`90b0e7c`). Front ends are chosen by verified coverage, not codegen reach.
+- Lanes self-continue via `lane-loop.sh` (see `coordination.md`).
