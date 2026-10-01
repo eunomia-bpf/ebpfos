@@ -1,1 +1,0 @@
-qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel .build/kernel-x86_64-selfhost-compiler-kvm/arch/x86/boot/bzImage -initrd initramfs.cpio -append console=ttyS0\ panic=-1\ rdinit=/init -nographic -no-reboot

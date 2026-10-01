@@ -1,3 +1,0 @@
-commit=55181b287b650821189584d464a61a010bfec6c2
-runtime_sha256 25b71f027cbb5be229ec21f4fd3beac6d52aeb367a5d7c199cf2bc386dde226b  .build/selfhost-successor-runtime-signed32-24ebda2/successor-runtime.bin
-kernel 2192fb956fadee7991c34808f37d8dcc2b9906bd7576fbc0892bf1d919b37301  .build/kernel-x86_64-selfhost-donor-signed32-24ebda2/arch/x86/boot/bzImage

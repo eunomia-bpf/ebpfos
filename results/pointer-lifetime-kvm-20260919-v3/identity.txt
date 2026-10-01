@@ -1,5 +1,0 @@
-c3fdc77cf68bad4688d99eabca414db023ee053efbe8b46fa568d4455d5285d1  tests/pointer-lifetime-invariant/probe_pointer_lifetime.c
-c09c6239f15ae3bf08467c358cc9bf180ad6ed42c92f60592637cda6fdf375f6  /tmp/tmp.NYm32BT3eI/root/bin/probe
-30f8d96e34924b4a53ede1d5a782b271faa7eab0fa3ff6902a404ece1efb3033  /tmp/tmp.NYm32BT3eI/initramfs.cpio
-e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
-1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config

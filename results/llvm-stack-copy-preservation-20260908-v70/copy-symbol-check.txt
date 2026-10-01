@@ -1,1 +1,0 @@
-No undefined memcpy or llvm.memcpy symbol in full v70 successor.resolved.bpf.o

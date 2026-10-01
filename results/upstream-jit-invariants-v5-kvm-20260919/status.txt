@@ -1,1 +1,0 @@
-status=failed phase=guest-or-qemu exit=1 qemu_exit=0

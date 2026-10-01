@@ -1,1 +1,0 @@
-COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 caller_status=-71 provider_prog_id=1 verifier=ADMITTED jit=EXECUTED

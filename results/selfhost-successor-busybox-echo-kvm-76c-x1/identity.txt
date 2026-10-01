@@ -1,4 +1,0 @@
-parent_source_commit=1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5
-runtime_sha256=a4e6c283bb75b186b7d9dec0a97a89820be0a1ba02b09c13fde0838a095855e8
-monitor_exit=1
-qemu_exit=0

@@ -1,9 +1,0 @@
-parent_before_result=26ca2009102db94f35dac1efafcceef99924db50
-kernel_commit=f0b1527827eea1159ca329f4eafbec0dd9fd9323
-bzimage_sha256=a902c6a09a1f4e704d1f28b280d6ebe53bc25b34173a56d839977a6b0371caf4
-vmlinux_sha256=30e15b21ace910aa65e121f4699662b5d32b2e736c8f3549be00ff404ce4b524
-architecture=x86_64
-cpus=4
-accelerator=KVM
-timestamp_utc=2026-09-19T12:51:00Z
-scope=focused-exact-elf-component-call-not-busybox

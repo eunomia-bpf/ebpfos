@@ -1,1 +1,0 @@
-{"status": "PASS", "objects": 11624, "folios": 768, "pools": 39, "constructor_objects": 140, "compound_tail_pages": 32, "bytes": 24617792, "pool_pages": 800, "generator_sha256": "sha256:27af878cf22f85f0609acc3caf1e764e6de8a1f432b386476da1a5389bd3415f", "runtime_sha256": "sha256:d73d71dd099206926d3ca1b54dd48cad1fa62f1275e23c621d4a7d0c7a4d51ee", "busybox_executed": false}

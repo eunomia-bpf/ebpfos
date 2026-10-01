@@ -1,6 +1,0 @@
-kernel_commit=f0b152782
-parent_before_result=0ae0c01eda15ffb53af9400fd79f912528f9f33c
-bzimage_sha256=678d053417a80236c48cdd7b1857d8cb0b84c9adda2f135cdd1a4990348a7577
-architecture=x86_64
-accelerator=KVM
-timestamp_utc=2026-09-19T12:15:12Z

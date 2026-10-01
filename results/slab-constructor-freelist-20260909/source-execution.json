@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "constructed_objects_round_tripped": 144,
-  "kernel_revision": "b9f21ad136a09594ec22f255f2c35e7c81fd9ba2",
-  "source_helpers_sha256": "sha256:51313f37d252d56732337b3a0983753e22cf0dc1bfaae1b0184c03e4a4a748fc",
-  "runtime_sha256": "sha256:79412c41e0fcb309df17bb3c7a1788cfc81680d37d2db843b2549c90dab674c7",
-  "execution": "host compiled source freelist helpers only",
-  "busybox_executed": false
-}

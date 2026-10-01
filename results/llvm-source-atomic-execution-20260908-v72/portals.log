@@ -1,1 +1,0 @@
-TARGET_SUCCESSOR_PORTALS_PASS portals=1123 bpf_to_native=949 native_to_bpf=174 native_direct=50 unknown=0 native_fallback=0 publication_ready=0 execution_ready=0

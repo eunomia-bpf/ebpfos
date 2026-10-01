@@ -1,4 +1,0 @@
-make -C kernel O=../.build/kernel-x86_64-jitplace-20f282c95 olddefconfig bzImage
-tests/jit-placement-execution/run-kvm.sh .build/kernel-x86_64-jitplace-20f282c95 <result> tests/jit-placement-execution/probe_place_concurrent.c
-tests/jit-placement-execution/run-kvm.sh .build/kernel-x86_64-jitplace-20f282c95 <result>
-tests/jit-placement-execution/run-publish-kvm.sh .build/kernel-x86_64-jitplace-20f282c95 <compiler> <request> <result> <retval>

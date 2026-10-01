@@ -1,2 +1,0 @@
-v1.7.4
-https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar

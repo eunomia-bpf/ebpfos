@@ -20,6 +20,7 @@ coordinator.
 
 ## Status
 
-- 2026-10-01: successor route being removed (see
+- 2026-10-01: successor route removed (see
   [`history/successor-retrospective.md`](history/successor-retrospective.md)).
+  Old results archived outside the repo at /workspaces/ebpfos-archive/2026-10-01/.
   Lanes starting.

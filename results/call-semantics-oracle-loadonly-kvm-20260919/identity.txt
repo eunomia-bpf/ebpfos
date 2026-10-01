@@ -1,5 +1,0 @@
-f53f76becc8afbb156655089c0c79efc133b23906a626172d7371c92de339b73  tests/call-semantics-oracle/probe_call_oracle.c
-19b242ee6bbe247b7242553ab23c5ea1d8ca8cf97a47109882f1f692c650a855  /tmp/tmp.tJxnfrp1Oj/root/bin/probe
-dfd90f928008458a74f1a14e9052386381a442989ce2324eb039086c072a4d4e  /tmp/tmp.tJxnfrp1Oj/initramfs.cpio
-5da06a400cc4016276ab5efcd05192e6fb51d33ec97397a00880cf7ce352b174  .build/kernel-x86_64-selfhost-compiler-kvm/arch/x86/boot/bzImage
-9b7e1d5a4abf9308cfd9f93b5d56475ac165380550256977bd7ab47fac75a05c  .build/kernel-x86_64-selfhost-compiler-kvm/.config

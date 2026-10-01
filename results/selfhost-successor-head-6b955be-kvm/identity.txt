@@ -1,4 +1,0 @@
-commit=a448468246521d66c7474038e86524da65c53b30
-037728fec196f56b6e249dac9665baf4af1dc297183fea91d17da4335267887c  .build/selfhost-successor-runtime/successor-runtime.bin
-aacba87c1da760db59aa95b7a128c1e97fc81cf09b281dd9007c5f61fda3042d  .build/selfhost-successor-donor-loader
-2da90d5a36852fb193e7d73a5af2696b757c9ff988454eb3e65776f6d46d72b5  .build/kernel-x86_64-selfhost-donor/arch/x86/boot/bzImage

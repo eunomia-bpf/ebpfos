@@ -34,8 +34,5 @@ make kvm-test
 ```
 
 Execution results count only from a real 4-vCPU KVM guest; raw runs are
-written under `results/`. The bounded admission protocol model is checked with:
-
-```sh
-make formal-setup formal-check formal-mutants
-```
+written under `results/`. The bounded admission
+protocol model is checked with the TLC runners in [`formal/`](formal/README.md).

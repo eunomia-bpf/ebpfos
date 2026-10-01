@@ -1,5 +1,0 @@
-{
-  "tools/component-gen/percpu_read_lowering.py": "e97c5f8e3909f99baa7f9964a3e7180de90e543a10348a12f0b4daf9768c50c3",
-  "tools/component-gen/target_upstream_jit_request.py": "eedccbea46b62c1bd2fa01679e3603fd698fadf9adba17d34c7fa44daecd967a",
-  "/tmp/opencode/v61-canonical-percpu-reads/program.bpf.bin": "a3ecd2536e5d6569571039f3428f8bcf317bddf7c660ad3c95cf0c4d6315c6b7"
-}

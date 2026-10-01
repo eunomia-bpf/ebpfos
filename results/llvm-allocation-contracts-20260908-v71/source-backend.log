@@ -1,1 +1,0 @@
-TARGET_SOURCE_CLOSURE_PASS wide_inline_asm=typed-frame named_register=verified-koperation native_fallback=0 bpf_backend=PASS

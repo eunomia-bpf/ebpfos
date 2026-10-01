@@ -1,1 +1,0 @@
-EBPFOS_UPSTREAM_JIT_BINDING call_sites=7112 real=476 kfunc=0 helper=0 projected=6309 without_obligation=6149 components_upstream_executable=63 components_projection_divergent=1012 artifact=ABSENT claim_allowed=False

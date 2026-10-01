@@ -1,3 +1,0 @@
-#!/bin/busybox sh
-set -eu
-echo EBPFOS_INIT_OK

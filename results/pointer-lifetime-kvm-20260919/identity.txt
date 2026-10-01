@@ -1,5 +1,0 @@
-4eff6e83ff9f9cb7672aac385441b5e9933e5fd37cb19930558599698a01df50  tests/pointer-lifetime-invariant/probe_pointer_lifetime.c
-e2ed341d3b04afee7be961b8c9a3ba9c36aaeecaae078be290a650b01abefa77  /tmp/tmp.xSQivfMoqg/root/bin/probe
-74b9b7679e608bb63f92537a0accbb938c2f02854f5a308bb10952bc42a5ca23  /tmp/tmp.xSQivfMoqg/initramfs.cpio
-e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
-1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config

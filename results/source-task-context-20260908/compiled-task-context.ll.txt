@@ -1,5 +1,0 @@
-define dso_local void @__ebpfos_successor_set_task_context(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 !dbg !10 {
-  store i32 %0, ptr @__preempt_count, align 4, !dbg !19
-  store i32 %1, ptr getelementptr inbounds (%struct.task_struct, ptr @init_task, i64 0, i32 5), align 4, !dbg !20
-  ret void, !dbg !21
-}

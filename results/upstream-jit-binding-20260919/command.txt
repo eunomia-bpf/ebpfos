@@ -1,1 +1,0 @@
-python3 tools/component-gen/upstream_jit_binding.py --request-manifest .build/tujr-bounded-memory-v6-auth7/upstream-jit-request.manifest.json --program .build/tujr-bounded-memory-v6-auth7/program.bpf.bin --output results/upstream-jit-binding-20260919/upstream-jit-binding.json

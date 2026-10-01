@@ -1,6 +1,0 @@
-a3d4c0af68d730579549ea2b1222132d3e0ad36876ffb436d0173612631f8684  /tmp/source-pointer-storage-kvm-v2/operation.bin
-217259b3ece717b5e740a80c4e2536ca7846b8585e9f1c602a4ddb9980de51c5  /workspaces/repository/tests/source-pointer-storage/guest.c
-b9f8307837182e4cfea03f1599d951561604828b5fa439791e5fd21b62a54c29  /tmp/tmp.WOztUlZmpQ/root/bin/probe
-05c5122b1cf41a3da52c3abb0c8d1e2b83d0d6a64d0ffc1ed632965d0c5ec71a  /tmp/tmp.WOztUlZmpQ/initramfs.cpio
-e8d41ec09216d5f5293a55187ef9dba5127fa6c6cb7613ba3a44f00f892f9418  .build/kernel-x86_64-arena-storage/arch/x86/boot/bzImage
-1a8efcb166c0226cdfcf4327958c9ef4b0ad9f287e4b375178def1e3a670a445  .build/kernel-x86_64-arena-storage/.config

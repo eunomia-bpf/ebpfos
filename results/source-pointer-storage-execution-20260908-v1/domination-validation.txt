@@ -1,4 +1,0 @@
-python3 tests/test_source_pointer_storage.py: 21 tests PASS
-python3 tests/source-pointer-storage/generate.py /tmp/source-pointer-storage-kvm-dominance
-Dominating-store production output is byte-identical to actual KVM operation: sha256:a3d4c0af68d730579549ea2b1222132d3e0ad36876ffb436d0173612631f8684
-No additional KVM execution: operation input unchanged. This fixture does not establish BusyBox progress.
