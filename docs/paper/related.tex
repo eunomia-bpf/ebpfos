@@ -1,0 +1,28 @@
+\section{Related Work}
+\href{https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe}{KSplit}
+uses analysis of unmodified Linux driver and kernel source to identify
+shared state and its synchronization needs for driver isolation. Our field
+ownership and boundary planning build on that insight, while the target is a
+stateful package that takes over a live object's implementation.
+\href{https://rs3lab.github.io/assets/papers/2024/dwivedi:kflex.pdf}{KFlex}
+combines eBPF checks with a guarded heap and runtime checks for kernel
+extensions. It motivates separating interface admission from memory-safety
+claims in our arena compat tier. Our arena remains an isolation mechanism;
+we do not infer in-component type safety from verifier admission.
+
+\href{https://download.vusec.net/papers/asplos-2013.pdf}{PROTEOS}
+provides live update in an OS designed for it, and
+\href{https://www.usenix.org/conference/osdi20/presentation/boos}{Theseus}
+uses fine-grained components and explicit state management to support live
+evolution. \system{} instead starts from an existing Linux kernel and must
+automatically recover boundaries and migration state absent from its source.
+
+Linux \href{https://docs.kernel.org/scheduler/sched-ext.html}{sched\_ext}
+uses BPF \texttt{struct\_ops} to replace scheduler policy callbacks. It is a
+concrete model for an ops-table entry boundary but does not by itself transfer
+ownership of arbitrary live kernel objects. The upstream
+\href{https://github.com/torvalds/linux/blob/master/include/uapi/linux/bpf.h}{BPF
+arena} map makes shared-address-space allocation available to BPF programs.
+\system{} uses arena confinement as a compatibility carrier and adds typed
+object handles, state migration, package publication, and differential
+oracles around it.
