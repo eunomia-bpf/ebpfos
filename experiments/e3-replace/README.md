@@ -1,0 +1,45 @@
+# E3 live replacement
+
+`oracle.c` supplies the application side of the E3 test. It forks a stock
+BusyBox `sh`, which keeps pipe FD 3 open while writing 30,000 numbered records.
+The parent reads every byte, checks sequence and CRC32, and at three checkpoints
+checks the BusyBox PID, FD number, inode and open file description (`kcmp`). The
+writer continues trying to write while the parent is stopped for each cutover.
+
+Run the **baseline fixture** with
+
+```sh
+experiments/e3-replace/run-kvm.sh /path/to/bzImage baseline
+```
+
+The script boots four KVM vCPUs with 1 GiB of RAM and stores its initramfs,
+console, exit code and hashes under `results/e3-<timestamp>/`. `--driver` in the
+oracle invokes an external cutover executable at each checkpoint with arguments
+`STAGE BUSYBOX_PID FD INODE`. The KVM script accepts `driver PATH` and copies
+that executable into the guest. A stream pass with a driver alone does **not**
+prove replacement: the driver must report real provider identities, epoch,
+state migration and retired implementation entry counters for each stage.
+
+## Current evidence
+
+- Host fixture: 30,000 records, CRC32 `f8225997`, all three identity checks
+  pass. This checks the fixture only.
+- Real 4-vCPU KVM diagnostic on an older image: `results/e3-20261001T074022Z/`
+  failed before the oracle (`/proc` absent and futex unavailable). The revised
+  unthreaded fixture reached its first checkpoint in
+  `results/e3-20261001T074221Z/`, but that image lacks procfs; this is not an
+  E3 result.
+- Building the current pinned kernel through `scripts/build-kernel-image.sh`
+  stopped at `admission provenance does not cover the exact public file set`;
+  raw output: `results/e3-kernel-20261001/build.log`. The admission profile
+  directory is outside this lane's owned paths and contains credential files.
+
+The remaining E3 integration needs a kernel pipe `file_operations` boundary
+route and export of Linux pipe state to the clean component schema. The current
+`runtime/include/ebpfos_runtime.h` is a userspace package API with callback
+hooks; it does not yet route BusyBox pipe operations. No clean pipe schema has
+appeared under `components/clean/pipe/`. Those are required before the first
+real cutover, the V2 layout migration, rollback, or retired-entry count can be
+claimed. The route must be generated from the component contract as one generic
+file-operation boundary, with kernel integration coordinated with lane K/R;
+this lane cannot edit `kernel/` or `runtime/`.
