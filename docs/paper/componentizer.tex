@@ -1,0 +1,41 @@
+\section{Automatic Componentizer}
+The compiler's input is unmodified Linux C in a normal Kbuild context plus
+the relevant live-state schema. An \texttt{ebpf} arch port supplies
+architecture-neutral headers and maps architecture operations such as
+atomics, barriers, per-CPU access, locks, and waits to supported BPF builtins
+or typed L1 services. LLVM passes run within Kbuild, as instrumentation
+passes do, and the LLVM BPF backend emits bytecode. There is no product-path
+regex rewriting of C, post-codegen bytecode rewriting, or special-case
+verifier. Python orchestrates builds and reports results.
+
+\paragraph{Discovery and boundaries.} Registered ops tables, module exports,
+callback registrations, and the syscall table nominate entries. IR and BTF
+analysis connects functions to the fields they read and write and identifies
+an owner anchor, such as \texttt{file.private\_data}. A boundary planner
+clusters owned fields and methods while accounting for cross-boundary access.
+It replaces foreign pointers with typed handle calls, maps owned fields to
+arena storage, and lowers lock, RCU, wait, copy, and device effects to L1
+imports. A state schema and export/import functions must preserve the
+contract's abstract state across layout changes. Imports are matched by
+symbol and BTF type to component exports or L1 services.
+
+\paragraph{Granularity.} The planner starts with an object class or module as
+the replacement unit. Each ops entry and its reachable subprograms become
+one independently loaded verifier unit. All entries for that class form one
+publication package. It may split an entry closure when verifier limits are
+reached or merge classes whose mutable state cannot safely be separated.
+A raw ops-table count is therefore neither ownership coverage nor replacement
+coverage.
+
+\paragraph{Measured subset and feedback loop.} Complete inference for
+arbitrary C is not claimed: aliases, shared core objects, and synchronization
+can defeat local analysis. The first supported subset has private state
+reachable from one anchor, no subsystem inline assembly, imports covered by
+L1 or handles, owned-state locks or lock services, and recognizable wait-queue
+blocking. Each whole-tree round records codegen, stock-verifier, and
+differential-test outcomes per object class. Failures are clustered by
+pattern; a new lowering rule or service is retained only when it covers a
+general pattern and raises coverage without semantic regression. The paper's
+primary compiler metric is the fraction of a kernel build that reaches
+semantic pass, alongside the incremental cost of each generic rule or
+service. \todo{Report whole-tree coverage by round and per-subsystem costs.}
