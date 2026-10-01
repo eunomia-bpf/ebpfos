@@ -28,7 +28,7 @@ module's DWARF; no live brd device takeover is claimed.
 The passing raw round trip is `results/g-migrate-20261001T095626Z/`.
 `G_QUIESCE=1 sh experiments/g-migrate/run-kvm.sh` additionally exercises
 the per-handle route gate in a four-vCPU KVM guest. The passing run is
-`results/g-migrate-20261001T101850Z/`: an eventfd reader sleeps at zero;
+`results/g-migrate-20261001T102425Z/`: an eventfd reader sleeps at zero;
 a pipe writer sleeps behind 65,536 buffered bytes. The route converts each
 blocking iterator call to a nonblocking attempt, parks it on W's persistent
 kernel wait object outside the gate, and bridges native poll-queue wakes into
@@ -37,6 +37,12 @@ each live state. An injected `gm_import` allocation fault leaves the native
 object in place; resume wakes the parked calls. The reader gets count one,
 and the writer's byte follows all 65,536 original bytes. `G_GUEST_EXIT
 status=0` and QEMU exit 1 are the success markers.
+
+Kernel `cc4d44200` also makes W's wait imports return `-EAGAIN` in a routed
+component iterator's nonblocking attempt. The route can then release its
+gate and park on the same wait object. This path built in
+`results/g-migrate-kernel-nowait-build-20261001.log`; the KVM run above
+exercises the native route, so compiled-provider wait execution is pending.
 
 This run tests quiesce, abort and wakeup on a native route; it does not publish
 a compiled provider or import into its live arena map. Z's latest committed

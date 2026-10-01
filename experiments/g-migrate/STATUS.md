@@ -6,7 +6,10 @@
 - Kernel `7b2ad1908` adds an opt-in per-handle wait bridge to routed iterators.
   Native eventfd/pipe waits park on W's persistent kernel wait object outside
   R's gate, allowing quiesce to drain before export. File/inode refs stay native.
-- Raw: `results/g-migrate-20261001T101850Z/` — real 4-vCPU KVM, blocked
+- Kernel `cc4d44200` returns `-EAGAIN` from W waits in routed component
+  nonblocking attempts, so a compiled call can release the gate before sleep.
+  This path builds; compiled-provider execution remains pending.
+- Raw: `results/g-migrate-20261001T102425Z/` — real 4-vCPU KVM, blocked
   eventfd reader and blocked pipe writer; gate drain, equal detached state,
   injected `gm_import` allocation failure, native abort and successful wake.
   Pipe's 65,536 buffered bytes precede the blocked writer's byte.

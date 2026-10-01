@@ -82,10 +82,9 @@ static int eventfd_case(int route, int migrate)
 	if (call.done) goto wake;
 	if (route_ioctl(route, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, fd, 1001))
 		goto resume;
-	printf("G_QUIESCE eventfd blocked_reader=1 drained=1\n");
-	fflush(stdout);
 	if (migration(migrate, G_EVENTFD, fd) ||
 	    fault(migrate, G_EVENTFD_FAULT, fd)) goto resume;
+	printf("G_QUIESCE eventfd blocked_reader=1 drained=1\n");
 	printf("G_ROLLBACK eventfd import_fault=EIO native_retained=1\n");
 	rc = 0;
 resume:
@@ -136,11 +135,10 @@ static int pipe_case(int route, int migrate)
 			fds[1], 1002) ||
 	    route_ioctl(route, EBPFOS_FOPS_ROUTE_IOC_QUIESCE,
 			fds[0], 1002)) goto resume;
-	printf("G_QUIESCE pipe blocked_writer=1 drained=1 buffered=%zu\n",
-	       filled);
-	fflush(stdout);
 	if (migration(migrate, G_PIPE, fds[0]) ||
 	    fault(migrate, G_PIPE_FAULT, fds[0])) goto resume;
+	printf("G_QUIESCE pipe blocked_writer=1 drained=1 buffered=%zu\n",
+	       filled);
 	printf("G_ROLLBACK pipe import_fault=EIO native_retained=1\n");
 	rc = 0;
 resume:
