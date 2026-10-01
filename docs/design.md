@@ -147,6 +147,14 @@ export/import and migration functions → arena-SFI BPF build. The share of
 cross-boundary accesses converted to handles is the measurable progress of
 problem 2.
 
+Toolchain form: the componentizer is a set of LLVM passes run inside the
+normal Kbuild, the way KASAN/KCSAN/KCFI instrument the whole kernel today. It
+works on types, address spaces and ownership at the IR level and leaves code
+generation to the LLVM BPF backend. No bytecode rewriting after code
+generation, no matching of specific IR or instruction shapes, no regex over C
+source on the product path; Python is limited to orchestration, reports and
+tests. Experiment harnesses may cut corners but must say so.
+
 ## Experiments that decide the design
 
 Each runs in a real 4-vCPU KVM guest where execution matters.
