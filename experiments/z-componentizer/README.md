@@ -121,3 +121,16 @@ the packaged object to libbpf. The real guest run at
 `failed to find BTF for extern 'free_uid'`, `OPEN_FAIL -2`. The verifier was
 not reached. This is the first concrete native service import that needs
 lowering, not a verifier rejection or a component load.
+
+## Remaining manual input
+
+- The route must define how its `object_id` maps to migrated arena state.
+  The current call frame carries no native pipe pointer or arena offset;
+  `alloc_pipe_info` is outside the selected entry closure.
+- E2's seven transaction families need implemented typed handle imports for
+  core file/inode/task/page state. E1's effect kfuncs cover lock, wait, copy,
+  signal and fasync operations, but not `free_uid` or page ownership.
+- Buffer-ops and poll indirect targets need a contract and dispatch rule;
+  the 11 indirect IR calls cannot be assumed to use anonymous pipe callbacks.
+- `bounds.h`, `rq-offsets.h`, and `timeconst.h` need BPF-arch generation.
+  Borrowed x86 values and opaque core task types cannot define a loadable ABI.
