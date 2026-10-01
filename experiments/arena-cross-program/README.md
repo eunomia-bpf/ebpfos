@@ -33,3 +33,14 @@ is the same diagnostic idiom used by the repository's existing arena probes;
 the experiment is not source-derived Linux componentization. Arena compat
 provides isolation, not verification of values or object lifetimes. No
 admission, package publication, or live Linux object takeover was attempted.
+
+The same probe was rerun against the newer four-vCPU KVM image
+`7.1.8-00173-gc96ad6a5acc2` in
+`results/arena-cross-program-current-20261001/`. The ordinary pair again
+loaded and ran; the second component program again failed to load with
+`EBUSY` (16); the one-program dispatcher again ran both methods. The raw
+console and hashes are in that result. Thus the shared-map lease limitation
+still applies to this later image. A package of independently loaded methods
+cannot share one component arena under the tested L1 lease, even though the
+same map works with ordinary BPF programs. The experiment does not decide
+whether a future L1 lease redesign can admit that package safely.
