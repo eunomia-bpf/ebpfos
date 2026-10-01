@@ -5,7 +5,6 @@
 # Generate a deterministic trace, replay it through both adapters, and report
 # the first divergence. Exits 0 when the logs are identical, 1 on divergence.
 #
-#
 # kind is pipe (default), eventfd or block.
 #   DIFTTEST_KIND          trace kind when the positional kind is omitted
 #   DIFTTEST_OUT           output dir (default: a fresh mktemp -d, printed)
