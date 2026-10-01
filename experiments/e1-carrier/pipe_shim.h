@@ -32,6 +32,11 @@ typedef _Bool bool;
 #define WRITE_ONCE(x,v) ((x) = (v))
 #define unlikely(x) (x)
 #define PAGE_SIZE 4096
+#ifdef E1_USE_L1_EFFECTS
+#define E1_PAGE_ALLOC_PAGES 2
+#else
+#define E1_PAGE_ALLOC_PAGES 1
+#endif
 #define EAGAIN 11
 #define EFAULT 14
 #define EPIPE 32
@@ -58,8 +63,16 @@ typedef _Bool bool;
 #define PIPE_BUF_FLAG_PACKET 0x08
 #define PIPE_BUF_FLAG_CAN_MERGE 0x10
 #define PIPE_BUF_FLAG_WHOLE 0x20
-struct page { unsigned int refs; };
-struct e1_wait { unsigned long lock; };
+struct page { unsigned int refs;
+#ifdef E1_USE_L1_EFFECTS
+  unsigned char data[PAGE_SIZE];
+#endif
+};
+struct e1_wait { unsigned long lock;
+#ifdef E1_USE_L1_EFFECTS
+  unsigned int slot;
+#endif
+};
 struct pipe_inode_info;
 struct pipe_buffer;
 struct pipe_buf_operations {
@@ -90,9 +103,44 @@ struct pipe_inode_info {
 };
 struct file { struct pipe_inode_info __arena __arg_arena *private_data; unsigned int f_mode, f_flags, f_pipe; };
 struct kiocb { struct file __arena __arg_arena *ki_filp; unsigned int ki_flags; };
-struct iov_iter { size_t count; };
+struct iov_iter { size_t count;
+#ifdef E1_USE_L1_EFFECTS
+  unsigned long handle;
+#endif
+};
 struct inode { struct pipe_inode_info __arena __arg_arena *i_pipe; unsigned long i_lock; };
 typedef unsigned long poll_table;
+#ifdef E1_USE_L1_EFFECTS
+/* Mirrors the native route frame; the harness still builds synthetic state. */
+struct e1_route_frame {
+  unsigned int version, method;
+  unsigned long handle, epoch, requested;
+  long result;
+  unsigned long effect_token;
+};
+#define E1_SECTION "syscall"
+#define E1_HANDLE(ctx) (((struct e1_route_frame *)(ctx))->handle)
+#define E1_REQUESTED(ctx) (((struct e1_route_frame *)(ctx))->requested)
+#define E1_RETURN(ctx, e1_r) ({                                              \
+  ((struct e1_route_frame *)(ctx))->result = (e1_r); 0;                     \
+})
+#define E1_INIT_EFFECTS(e1_p, e1_i, e1_ino, e1_h) do {                      \
+  struct iov_iter __arena *e1_iter = (struct iov_iter __arena *)(e1_i);     \
+  struct inode __arena *e1_inode = (struct inode __arena *)(e1_ino);        \
+  (e1_p)->mutex = (e1_h);                                                   \
+  (e1_p)->rd_wait.lock = (e1_h); (e1_p)->rd_wait.slot = 0;                  \
+  (e1_p)->wr_wait.lock = (e1_h); (e1_p)->wr_wait.slot = 1;                  \
+  (e1_p)->fasync_readers = (e1_h); (e1_p)->fasync_writers = (e1_h);        \
+  if (e1_iter) e1_iter->handle = (e1_h);                                     \
+  if (e1_inode) e1_inode->i_lock = (e1_h);                                   \
+} while (0)
+#else
+#define E1_SECTION "socket"
+#define E1_HANDLE(ctx) 0UL
+#define E1_REQUESTED(ctx) 16UL
+#define E1_RETURN(ctx, e1_r) (e1_r)
+#define E1_INIT_EFFECTS(e1_p, e1_i, e1_ino, e1_h) do { } while (0)
+#endif
 static __attribute__((always_inline)) inline bool pipe_empty(unsigned int h, unsigned int t) { return h == t; }
 static __attribute__((always_inline)) inline bool pipe_full(unsigned int h, unsigned int t, unsigned int n) { return h - t >= n; }
 static __attribute__((always_inline)) inline bool pipe_is_empty(struct pipe_inode_info __arena __arg_arena *p) { return pipe_empty(p->head, p->tail); }
@@ -100,6 +148,7 @@ static __attribute__((always_inline)) inline bool pipe_is_full(struct pipe_inode
 static __attribute__((always_inline)) inline struct pipe_buffer __arena __arg_arena *pipe_buf(struct pipe_inode_info __arena __arg_arena *p, unsigned int i) { struct pipe_buffer __arena *bufs = p->bufs; E1_CAST_KERN(bufs); return bufs + (i & (p->ring_size - 1)); }
 static __attribute__((always_inline)) inline bool pipe_has_watch_queue(struct pipe_inode_info __arena __arg_arena *p) { return false; }
 /* These local stand-ins are boundary crossings, not working Linux services. */
+#ifndef E1_USE_L1_EFFECTS
 noinline void e1_mutex_lock(unsigned long __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
 noinline void e1_mutex_unlock(unsigned long __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
 noinline void e1_poll_wait(struct file __arena __arg_arena *f, unsigned long __arena __arg_arena *w, poll_table *t) { asm volatile("" : : "r"(f), "r"(w), "r"(t) : "memory"); }
@@ -107,6 +156,7 @@ noinline void e1_wake(unsigned long __arena __arg_arena *w, unsigned int mask) {
 noinline void e1_fasync(unsigned long __arena __arg_arena *f, int sig, int reason) { asm volatile("" : : "r"(f), "r"(sig), "r"(reason) : "memory"); }
 noinline void e1_spin_lock(unsigned long __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
 noinline void e1_spin_unlock(unsigned long __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
+#endif
 noinline void e1_free_pipe(struct pipe_inode_info __arena __arg_arena *p);
 #define mutex_lock e1_mutex_lock
 #define mutex_unlock e1_mutex_unlock
@@ -123,17 +173,23 @@ noinline void e1_free_pipe(struct pipe_inode_info __arena __arg_arena *p);
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
 #define GFP_HIGHUSER 0x1
 #define __GFP_ACCOUNT 0x2
+#ifdef E1_USE_L1_EFFECTS
+#define current (pipe->mutex)
+#else
 #define current 0
+#endif
 static noinline struct page __arena __arg_arena *e1_alloc_page(unsigned int flags);
 noinline int e1_page_count(struct page __arena __arg_arena *p);
 noinline void e1_put_page(struct page __arena __arg_arena *p);
 noinline void e1_pipe_buf_release(struct pipe_inode_info __arena __arg_arena *p, struct pipe_buffer __arena __arg_arena *b) { asm volatile("" : : "r"(p),"r"(b) : "memory"); }
 noinline int e1_pipe_buf_confirm(struct pipe_inode_info __arena __arg_arena *p, struct pipe_buffer __arena __arg_arena *b) { int n=0; asm volatile("" : "+r"(n) : "r"(p),"r"(b)); return n; }
+#ifndef E1_USE_L1_EFFECTS
 noinline int e1_copy_to_iter(struct page __arena __arg_arena *p, unsigned int off, size_t len, struct iov_iter __arena __arg_arena *it) { int n=0; asm volatile("" : "+r"(n) : "r"(p),"r"(off),"r"(len),"r"(it)); return n; }
 noinline int e1_copy_from_iter(struct page __arena __arg_arena *p, unsigned int off, size_t len, struct iov_iter __arena __arg_arena *it) { int n=0; asm volatile("" : "+r"(n) : "r"(p),"r"(off),"r"(len),"r"(it)); return n; }
 noinline int e1_wait(unsigned long __arena __arg_arena *w, int condition) { int n=0; asm volatile("" : "+r"(n) : "r"(w),"r"(condition)); return n; }
 noinline int e1_signal_pending(unsigned long task) { int n=0; asm volatile("" : "+r"(n) : "r"(task)); return n; }
 noinline void e1_send_sig(int sig, unsigned long task, int priv) { asm volatile("" : : "r"(sig),"r"(task),"r"(priv) : "memory"); }
+#endif
 #define alloc_page e1_alloc_page
 #define page_count e1_page_count
 #define put_page e1_put_page
@@ -149,5 +205,8 @@ noinline void e1_send_sig(int sig, unsigned long task, int priv) { asm volatile(
 #define smp_load_acquire(p) (*(p))
 #define iov_iter_count(p) ((p)->count)
 
+#ifdef E1_USE_L1_EFFECTS
+#include "l1_effects.h"
+#endif
 
 #endif /* E1_PIPE_SHIM_H */

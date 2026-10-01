@@ -21,8 +21,10 @@ python3 "$LANE/extract.py" "$RUN/generated_poll.c" pipe_poll
 python3 "$LANE/extract.py" "$RUN/generated_release.c" put_pipe_info pipe_release
 python3 "$LANE/extract.py" "$RUN/generated_read.c" anon_pipe_get_page anon_pipe_put_page anon_pipe_buf_release pipe_readable pipe_update_tail anon_pipe_read
 python3 "$LANE/extract.py" "$RUN/generated_write.c" anon_pipe_get_page anon_pipe_put_page is_packetized pipe_writable anon_pipe_write
+E1_EFFECT_FLAG=
+if [ "${E1_USE_L1_EFFECTS:-0}" = 1 ]; then E1_EFFECT_FLAG=-DE1_USE_L1_EFFECTS; fi
 for name in ${E1_CASES:-poll release read write}; do
-  "$CLANG" -target bpf -O2 -g -I "$LANE" -I "$RUN" -c "$LANE/entry_$name.c" -o "$RUN/$name.o" > "$RUN/$name.clang.log" 2>&1 || true
+  "$CLANG" -target bpf -O2 -g $E1_EFFECT_FLAG -I "$LANE" -I "$RUN" -c "$LANE/entry_$name.c" -o "$RUN/$name.o" > "$RUN/$name.clang.log" 2>&1 || true
   if [ -s "$RUN/$name.o" ]; then cp "$RUN/$name.o" "$RUN/rootfs/$name.o"; fi
 done
 gcc -O2 -Wall -I "$ROOT/kernel/tools/lib" -o "$RUN/rootfs/e1-load" "$LANE/load.c" -l:libbpf.so.1 -lelf -lz
