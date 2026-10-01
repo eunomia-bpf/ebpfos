@@ -6,7 +6,7 @@
 - Inventory: unchanged `brd.c` 443 lines / 10,152 bytes, `brd.ko` has 39
   undefined symbols and text/data/BSS 5,340/1,388/40 bytes. No explicit
   IRQ, DMA, or timer; `cond_resched` occurs in teardown. Page contents,
-  xarray, its lock, `bio`, and `gendisk` cross the proposed boundary.
+  xarray/lock, `bio`, and `gendisk` cross the boundary.
 - Unmodified `brd.c` builds to BPF ELF via the shared arch port with Clang
   18.1.3 and 19.1.1 (`results/m1-20261001/brd-arch-string/`,
   `results/m1-20261001/brd-clang19-nog/`). Clang 19 crashes with `-g` on
@@ -29,12 +29,12 @@
   faulted once, retried natively, and compared all bytes:
   `results/m1-native-20261001T095815Z/`. That image included concurrent
   uncommitted L1 edits; a committed-kernel rerun remains necessary.
-- `llvm-extract` isolated unchanged `submit_bio` closure: 3 definitions,
-  19 declarations in `results/m1-20261001/brd-arch-string/brd-submit.ll`.
-  It still directly accesses Linux `bio`, page, xarray, and `brd_device`.
+- Extracted `submit_bio` closure retains native pointers; see `boundary.md`.
 - A fixed arena root verifier-loads as a component in 4-vCPU KVM
   (`results/m1-effect-20261001T101733Z/`); unflagged execution preserves its
   value across two calls (`results/m1-effect-20261001T101725Z/`). The L1
   image has uncommitted admission edits; component dispatch is untested.
-- Outstanding: lower native accesses, migrate state, and run checksummed
-  component takeover/rollback. Arena compat isolates; it does not verify.
+- Blocked: source-derived lowering lacks brd anchor/page handling, and L1's
+  arena global initializer leaves a writable-map count after `munmap`.
+  Next: fix those boundaries, migrate pages, then run checksummed takeover.
+  Arena compat isolates; it does not verify.
