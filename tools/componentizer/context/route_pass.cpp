@@ -20,6 +20,30 @@ struct Rule {
   unsigned statusOffset;
 };
 
+struct QueueRule {
+  bool enabled = false;
+  std::string callback;
+  unsigned timerOffset;
+  unsigned queueOffset;
+  unsigned counterOffset;
+  unsigned deviceOffset;
+  unsigned rateOffset;
+  uint64_t interval;
+};
+
+static QueueRule readQueueRule() {
+  QueueRule rule;
+  const char *path = std::getenv("EBPFOS_RESTRICTED_QUEUE_TIMER_CONFIG");
+  if (!path) return rule;
+  std::ifstream input(path);
+  if (!(input >> rule.callback >> rule.timerOffset >> rule.queueOffset >>
+        rule.counterOffset >> rule.deviceOffset >> rule.rateOffset >>
+        rule.interval))
+    report_fatal_error("invalid queue timer route config");
+  rule.enabled = true;
+  return rule;
+}
+
 static Rule readRule() {
   const char *path = std::getenv("EBPFOS_RESTRICTED_ROUTE_CONFIG");
   if (!path) report_fatal_error("EBPFOS_RESTRICTED_ROUTE_CONFIG is required");
@@ -72,6 +96,53 @@ struct Route : PassInfoMixin<Route> {
       call->setArgOperand(1, trampoline);
     errs() << "ebpfos restricted timer route: " << rule.callback << " registrations="
            << registrations.size() << "\n";
+
+    QueueRule queueRule = readQueueRule();
+    if (queueRule.enabled) {
+      Function *queueNative = module.getFunction(queueRule.callback);
+      if (queueNative && !queueNative->isDeclaration()) {
+        SmallVector<CallBase *> queueRegistrations;
+        for (Function &function : module)
+          for (Instruction &instruction : instructions(function)) {
+            auto *call = dyn_cast<CallBase>(&instruction);
+            if (call && call->getCalledFunction() &&
+                call->getCalledFunction()->getName() == "hrtimer_setup" &&
+                call->arg_size() == 4 && call->getArgOperand(1) == queueNative)
+              queueRegistrations.push_back(call);
+          }
+        if (queueRegistrations.empty())
+          report_fatal_error("selected queue timer has no hrtimer_setup registration");
+        Function *queueTrampoline = Function::Create(queueNative->getFunctionType(),
+            GlobalValue::ExternalLinkage, "ebpfos_generated_queue_timer_route", module);
+        queueTrampoline->setDSOLocal(true);
+        BasicBlock *queueEntry = BasicBlock::Create(context, "entry", queueTrampoline);
+        IRBuilder<> queueBuilder(queueEntry);
+        Value *queueTimer = queueTrampoline->getArg(0);
+        Value *owner = queueBuilder.CreateConstGEP1_64(
+            u8, queueTimer, -(int64_t)queueRule.timerOffset);
+        Value *q = queueBuilder.CreateLoad(pointer, queueBuilder.CreateConstGEP1_64(
+            u8, owner, queueRule.queueOffset));
+        Value *counter = queueBuilder.CreateConstGEP1_64(
+            u8, owner, queueRule.counterOffset);
+        Value *device = queueBuilder.CreateLoad(pointer,
+            queueBuilder.CreateConstGEP1_64(u8, owner, queueRule.deviceOffset));
+        Value *rate = queueBuilder.CreateLoad(i32,
+            queueBuilder.CreateConstGEP1_64(u8, device, queueRule.rateOffset));
+        FunctionCallee queueDispatch = module.getOrInsertFunction(
+            "ebpfos_restricted_block_queue_timer", FunctionType::get(i32,
+                {pointer, pointer, pointer, pointer, i32, Type::getInt64Ty(context)},
+                false));
+        cast<Function>(queueDispatch.getCallee())->setDSOLocal(true);
+        Value *queueResult = queueBuilder.CreateCall(queueDispatch,
+            {q, queueTimer, queueNative, counter, rate,
+             ConstantInt::get(Type::getInt64Ty(context), queueRule.interval)});
+        queueBuilder.CreateRet(queueResult);
+        for (CallBase *call : queueRegistrations)
+          call->setArgOperand(1, queueTrampoline);
+        errs() << "ebpfos restricted queue timer route: " << queueRule.callback
+               << " registrations=" << queueRegistrations.size() << "\n";
+      }
+    }
     return PreservedAnalyses::none();
   }
 };

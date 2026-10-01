@@ -34,7 +34,7 @@
   with zero imports, stock-verifier loaded, and took over live `/dev/nbd0`
   read/write in KVM, including executed-fault fallback and native return.
   Rebuilt null_blk passed both live modes. Raw and cost: `nbd-summary.md`.
-- Queue-wake hrtimer `nullb_bwtimer_fn` builds with zero imports and loads in
-  KVM; no live route yet. Raw and cost: `bandwidth-summary.md`.
-- Next: generic L1 queue-timer effect and generated route; live throttled
-  null_blk takeover with fault fallback and native return.
+- Queue-wake hrtimer `nullb_bwtimer_fn` runs from unchanged source on live
+  throttled null_blk in KVM, with executed-fault fallback and native return.
+  Raw and cost: `bandwidth-summary.md`.
+- Next: an IRQ callback with a distinct generic effect kind.
