@@ -17,6 +17,7 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include <cstdlib>
+#include <cstdio>
 #include <fstream>
 #include <map>
 #include <set>
@@ -161,6 +162,9 @@ struct Lower : PassInfoMixin<Lower> {
         F.removeFnAttr(name);
     }
     unsigned changed = 0, unmapped = 0;
+    unsigned kopBtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_XADD64_BTF_ID"))
+      kopBtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -184,7 +188,38 @@ struct Lower : PassInfoMixin<Lower> {
               all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
             call->eraseFromParent(); ++changed; continue;
           }
-          if ((rule == "atomic_xadd32" || rule == "atomic_xadd64") &&
+          if (rule == "kop_xadd64" && isa<CallInst>(call) && kopBtfId &&
+              call->arg_size() == 3 && call->getType()->isIntegerTy(64) &&
+              call->getArgOperand(0)->stripPointerCasts() ==
+                  call->getArgOperand(2)->stripPointerCasts()) {
+            unsigned char bytes[] = {
+                0xb7, static_cast<unsigned char>(0x30 | (kopBtfId & 15)),
+                static_cast<unsigned char>((kopBtfId >> 4) & 255),
+                static_cast<unsigned char>((kopBtfId >> 12) & 255),
+                static_cast<unsigned char>((kopBtfId >> 20) & 255),
+                static_cast<unsigned char>((kopBtfId >> 28) & 255), 0, 0,
+                0x85, 0x40, 0, 0,
+                static_cast<unsigned char>(kopBtfId & 255),
+                static_cast<unsigned char>((kopBtfId >> 8) & 255),
+                static_cast<unsigned char>((kopBtfId >> 16) & 255),
+                static_cast<unsigned char>((kopBtfId >> 24) & 255),
+            };
+            std::string body;
+            char byte[16];
+            for (unsigned i = 0; i < sizeof(bytes); ++i) {
+              std::snprintf(byte, sizeof(byte), "%s0x%02x", i % 8 ? "," : ".byte ",
+                            bytes[i]);
+              body += byte;
+              if (i == 7) body += "\n";
+            }
+            body += "\n# $1 $2";
+            FunctionType *type = FunctionType::get(builder.getInt64Ty(),
+                {builder.getPtrTy(), builder.getInt64Ty()}, false);
+            InlineAsm *operation = InlineAsm::get(type, body,
+                "={r0},{r1},{r2},~{memory}", true);
+            replacement = builder.CreateCall(operation,
+                {call->getArgOperand(0), call->getArgOperand(1)});
+          } else if ((rule == "atomic_xadd32" || rule == "atomic_xadd64") &&
               isa<CallInst>(call) && call->arg_size() == 3 &&
               call->getArgOperand(0)->stripPointerCasts() ==
                   call->getArgOperand(2)->stripPointerCasts() &&

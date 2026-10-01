@@ -119,6 +119,26 @@ every directive in that module is classified as export metadata by the table.
 
 This is a **codegen experiment**, not a loadable component package. Emitted
 ELF `.text` lacks typed entry sections and many objects retain native externs.
+
+## KOperation front end
+
+`koperation_generate.py` reads the measured `x86-asm-table.tsv` and emits
+`candidates.tsv`, a class summary, and a strict lowering table. Only a row
+marked `ready` can become a KOperation call. The first ready class is the
+64-bit `lock xadd` form: the generator also emits the kernel header containing
+its vanilla eBPF proof sequence, native bytes, and semantic digest. The kernel
+descriptor consumes that header. Other atomic, barrier, per-CPU, and current
+forms remain explicit stops until their proof and native bindings exist.
+
+The x86 IR pass emits the ready operation's BPF sidecar and call through LLVM
+inline assembly, so both instructions are present before BPF code generation.
+It fixes BPF argument registers (`r1` pointer, `r2` delta, `r0` old value) and
+uses the BTF function ID of the **target** vmlinux. `koperation_btf_id.c` reads
+that ID from the exact build's `vmlinux`; set `P_X86_KOP_XADD64_BTF_ID` for
+the pass. The strict table leaves every other inline asm form unlowered and
+visible to the backend. A BPF ELF emitted by the whole-tree round is still
+only codegen evidence until it has a typed entry, import bindings, verifier
+acceptance, and a live takeover.
 The real KVM guest loader reached no verifier program in round 1: 20 objects
 could not resolve external BTF, two used unsupported extern sections, one
 lacked a BPF program type, and one contained no recognized program. A
