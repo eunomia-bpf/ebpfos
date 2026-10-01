@@ -36,3 +36,13 @@ remaining barrier import in two poll functions; the four-case KVM diagnostic
 at `results/f-barrier-smoke-20261001/` reached the stock verifier, which
 rejected their indirect callback instruction (`unknown opcode 8d`). No poll
 verification or component execution is claimed.
+
+The full post-barrier paired run is `results/f-l1-barrier-full-20261001/`:
+4/64 verified, 7/64 verifier-rejected, and 53/64 blocked at libbpf open in
+each mode. The per-function verifier reasons rank as pointer/argument type
+(5), then indirect `callx` (2). The leading pre-verifier imports are
+`mutex_lock`/`mutex_unlock` (12 first failures), `.spinlock.text` (7), and
+`__folio_put` (4). These require owned-state lock mapping, IRQ-safe wait/wake
+transactions, and page handles. The current E2/Z/M1 outputs do not yet
+provide a sound pointer-to-handle or pointer-to-arena conversion for every
+boundary, so adding BTF tags alone would misdescribe native pointers.

@@ -14,6 +14,11 @@
 - Generic barrier effect: kernel `30939ab4c`, arch mapping; four poll probes
   in `results/f-barrier-smoke-20261001/` reach stock verifier and reject
   indirect `callx` (`unknown opcode 8d`, 0 processed).
-- Next: rerun full matrix with barrier image; carry owned arena pointers and
-  foreign handles across calls only after a typed contract exists. Native
-  locks and object allocation still lack equivalent L1 imports.
+- Full post-barrier raw: `results/f-l1-barrier-full-20261001/guest.log`,
+  `per-function.tsv`, `aggregate.json` (Linux 7.1.8+, four vCPUs).
+  Each mode: 4/64 verified, 7/64 verifier rejected, 53/64 libbpf open errors.
+  Per-function verifier reasons: 5 pointer/argument, 2 indirect `callx`.
+- Blocked: source still passes native owned/foreign pointers; no complete
+  arena-root, handle, lock/IRQ, page-lifetime contract to carry their types
+  soundly across units. Adding `__arg_arena` to AS0 native pointers would
+  misstate their provenance. Z/M1 own the needed boundary lowering.
