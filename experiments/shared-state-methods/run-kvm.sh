@@ -1,0 +1,53 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+kernel_out=${1:?kernel output directory required}
+result=${2:?result directory required}
+mkdir -p "$result"
+work=$(mktemp -d "$result/work.XXXXXX")
+trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
+mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/shared"
+clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
+	-c "$root/experiments/shared-state-methods/provider.bpf.c" \
+	-o "$work/root/opt/shared/provider.bpf.o"
+cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-I"$root/cmd" -I"$root/kernel/include/uapi" \
+	"$root/experiments/shared-state-methods/runner.c" \
+	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
+	-o "$work/root/bin/runner"
+cc -O2 -static -Wall -Wextra -Werror \
+	"$root/tests/component-call-execution/guest-debug-exit.c" \
+	-o "$work/root/bin/guest-debug-exit"
+cp /bin/busybox "$work/root/bin/busybox"
+cat > "$work/root/init" <<'INIT'
+#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/runner
+status=$?
+sync
+/bin/guest-debug-exit "$status"
+/bin/busybox poweroff -f
+INIT
+chmod +x "$work/root/init"
+(cd "$work/root" && find . -print0 | cpio --null -o --format=newc --quiet) \
+	| gzip -9 > "$work/initramfs.gz"
+cp "$work/root/opt/shared/provider.bpf.o" "$result/provider.bpf.o"
+cp "$work/root/bin/runner" "$result/runner"
+sha256sum "$kernel_out/arch/x86/boot/bzImage" "$kernel_out/.config" \
+	"$result/provider.bpf.o" "$result/runner" \
+	> "$result/identity.txt"
+set +e
+timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
+	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
+	-kernel "$kernel_out/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
+	-append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \
+	> "$result/console.log" 2>&1
+qemu_status=$?
+set -e
+grep 'SHARED_STATE_' "$result/console.log" > "$result/summary.txt" || true
+printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
+cat "$result/summary.txt"
+test "$qemu_status" -eq 1
+grep -q 'SHARED_STATE_RESULT first_load=pass first_run_value=11' "$result/console.log"
+grep -q 'SHARED_STATE_CONTROL ordinary_programs=2 shared_value=13' "$result/console.log"
