@@ -4,13 +4,29 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 RUN=${M3_RUN:-"$ROOT/results/m3-char-native-$(date -u +%Y%m%dT%H%M%SZ)"}
 BUILD=${M3_BUILD:-"$ROOT/.build/kernel-x86_64"}
-mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/dev" "$RUN/rootfs/proc" "$RUN/rootfs/sys"
+mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/dev" "$RUN/rootfs/proc" \
+    "$RUN/rootfs/sys" "$RUN/rootfs/opt/m3"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 test -r /dev/kvm
 nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
     INSTALL_HDR_PATH="$RUN/headers" > "$RUN/headers.log" 2>&1
+SOURCE_FLAGS=
+SOURCE_LINK=
+if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
+    sh "$ROOT/experiments/modules/char/build-source-provider.sh" \
+        "$RUN/source-provider" > "$RUN/source-provider.log"
+    mkdir -p "$RUN/objects" "$RUN/records"
+    cp "$RUN/source-provider/char-provider.bpf.o" "$RUN/objects/"
+    python3 "$ROOT/experiments/modules/char/package.py" \
+        --objects "$RUN/objects" --output "$RUN/records" > "$RUN/package.log"
+    cp "$RUN/objects/char-provider.bpf.o" "$RUN/records/"* \
+        "$RUN/rootfs/opt/m3/"
+    SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
+    SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
+fi
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-    -I"$RUN/headers/include" "$ROOT/experiments/modules/char/oracle.c" \
+    $SOURCE_FLAGS -I"$RUN/headers/include" \
+    "$ROOT/experiments/modules/char/oracle.c" $SOURCE_LINK \
     -o "$RUN/rootfs/bin/m3-char-oracle"
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/rootfs/exit"
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
@@ -46,3 +62,7 @@ printf 'M3_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
 grep -q '^M3_CHAR_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_CHAR_ORACLE_RC=0' "$RUN/guest.log"
+if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
+    grep -q '^M3_STOCK_VERIFIER_PASS' "$RUN/guest.log"
+    grep -q '^M3_FULL_SOURCE_TAKEOVER_PASS' "$RUN/guest.log"
+fi

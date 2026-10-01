@@ -8,6 +8,69 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
+#ifdef M3_SOURCE_PROVIDER
+#include "ebpfos-elf.h"
+#include <linux/bpf.h>
+#include <linux/ebpfos.h>
+#include <linux/ebpfos_root.h>
+#endif
+
+#ifdef M3_SOURCE_PROVIDER
+static char verifier_log[256 * 1024];
+
+static int read_exact(const char *path, void *buffer, size_t size)
+{
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    ssize_t got = fd < 0 ? -1 : read(fd, buffer, size);
+    if (fd >= 0) close(fd);
+    return got == (ssize_t)size ? 0 : -1;
+}
+
+static int load_and_publish(int control)
+{
+    struct ebpfos_ioc_policy_activate policy = {};
+    struct ebpfos_ioc_admission_seal seal = {
+        .map_fd = -1, .admission_fd = -1,
+    };
+    struct ebpfos_verifier_diagnostic diagnostic = {
+        .log = verifier_log, .log_capacity = sizeof(verifier_log),
+    };
+    struct ebpfos_program_load_opts options = {
+        .prog_type = BPF_PROG_TYPE_SYSCALL,
+        .prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+        .map_fd = -1, .diagnostic = &diagnostic,
+    };
+    struct ebpfos_ioc_root_publish publish = {
+        .version = 1, .object_id = UINT64_C(0xe4000003),
+        .target_epoch = 1, .role_count = 1,
+        .roles = {{.role_type = UINT64_C(0xe4000103)}},
+    };
+
+    if (read_exact("/opt/m3/policy.bin", &policy.record,
+                   sizeof(policy.record)) ||
+        ioctl(control, EBPFOS_IOC_POLICY_ACTIVATE, &policy))
+        return -1;
+    seal.prog_fd = ebpfos_load_program("/opt/m3/char-provider.bpf.o",
+        "syscall/ebpfos_component_call", &options);
+    if (seal.prog_fd < 0) {
+        printf("M3_STOCK_VERIFIER_FAIL size=%zu errno=%d\n%s\n",
+               diagnostic.log_size, errno, verifier_log);
+        return -1;
+    }
+    printf("M3_STOCK_VERIFIER_PASS provider_fd=%d\n", seal.prog_fd);
+    if (read_exact("/opt/m3/provider.descriptor.bin", &seal.descriptor,
+                   sizeof(seal.descriptor)) ||
+        ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &seal))
+        return -1;
+    publish.roles[0].admission_fd = seal.admission_fd;
+    if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publish))
+        return -1;
+    printf("M3_PUBLISHED handle=%llu role=%llu\n",
+           (unsigned long long)publish.object_id,
+           (unsigned long long)publish.roles[0].role_type);
+    return 0;
+}
+#endif
 
 static int route_call(int route, int fd, unsigned long command, uint32_t flags,
                       struct ebpfos_fops_route_request *request)
@@ -54,6 +117,10 @@ int main(void)
     static const char *const names[] = {"null", "zero", "full"};
     struct ebpfos_fops_route_request request = {};
     int route = open("/dev/ebpfos-route", O_RDWR | O_CLOEXEC);
+#ifdef M3_SOURCE_PROVIDER
+    int control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+    if (control < 0) { perror("M3_CONTROL_OPEN"); return 1; }
+#endif
 
     if (route < 0) {
         perror("M3_ROUTE_OPEN");
@@ -78,6 +145,45 @@ int main(void)
             return 1;
         printf("M3_NATIVE_ROUTE name=%s linux_entries=%llu\n", names[i],
                (unsigned long long)request.linux_entries);
+#ifdef M3_SOURCE_PROVIDER
+        if (i == 2) {
+            uint64_t native_before = request.linux_entries;
+            char payload[8] = {};
+
+            if (load_and_publish(control) ||
+                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
+                           &request) ||
+                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH,
+                           EBPFOS_FOPS_ROUTE_F_COMPONENT, &request) ||
+                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0,
+                           &request)) {
+                perror("M3_PUBLISH_OR_SWITCH");
+                return 1;
+            }
+            errno = 0;
+            ssize_t result = write(fd, payload, sizeof(payload));
+            int error = errno;
+            printf("M3_COMPONENT_WRITE name=full count=%zd errno=%d\n",
+                   result, error);
+            if (result != -1 || error != ENOSPC ||
+                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
+                           &request) ||
+                request.linux_entries != native_before) {
+                perror("M3_COMPONENT_RESULT");
+                return 1;
+            }
+            if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
+                           &request) ||
+                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH, 0,
+                           &request) ||
+                route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0,
+                           &request)) {
+                perror("M3_RETURN_NATIVE");
+                return 1;
+            }
+            puts("M3_FULL_SOURCE_TAKEOVER_PASS");
+        }
+#endif
         if (!request.linux_entries ||
             route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_DETACH, 0, &request) ||
             exercise(names[i], fd))
