@@ -69,6 +69,18 @@ complete object. The metadata cleanup is diagnostic build plumbing, not a
 product componentizer step. Arena compat isolation is not involved in this
 ARRAY-map run.
 
+The same `run-kvm.sh` also emits an x86 object from the **same lowered LLVM
+IR** for `__kfifo_out_linear` and links it to a small static native oracle.
+The unchanged Kbuild IR calls `__x86_return_thunk`, so the oracle supplies a
+user-space return stub; it also drops unrelated export metadata before
+linking. In `results/kfifo-source-cross-target-20261001/`, both the native
+guest process and the BPF component program returned `(2, 2)` for a 2-byte
+limit and `(4, 2)` for a 10-byte limit on the same initial FIFO fields. The
+raw guest output, binaries, hashes, and compiler IR are retained. This is a
+two-case cross-target check of one source method. The x86 copy ran in guest
+**user space**, not as a live Linux kernel method, and the test does not
+establish full stateful-object takeover.
+
 ## Pointer-bearing source method
 
 `run-pointer-kvm.sh` uses the unchanged `__kfifo_skip_r` method, whose source

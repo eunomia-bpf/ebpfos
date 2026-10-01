@@ -30,6 +30,18 @@ clang-18 -target bpf -O2 -g -Wall -Wextra -Werror \
 	"$work/root/opt/kfifo/linear.bpf.o" \
 	"$work/linear-probe.o" "$work/linear-method.o"
 
+llc -march=x86-64 -filetype=obj \
+	"$result/compiler/__kfifo_out_linear/lowered.ll" \
+	-o "$work/linear-native-raw.o"
+llvm-objcopy-18 --remove-section=.export_symbol \
+	--remove-section=.rela.export_symbol \
+	"$work/linear-native-raw.o" "$work/linear-native-no-export.o"
+llvm-objcopy-18 --strip-unneeded "$work/linear-native-no-export.o" \
+	"$work/linear-native.o"
+cc -std=gnu11 -O2 -static -Wall -Wextra -Werror \
+	"$root/experiments/kfifo-source-closure/native_oracle.c" \
+	"$work/linear-native.o" -o "$work/root/bin/native-oracle"
+
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-source-closure/linear_runner.c" \
@@ -42,8 +54,11 @@ cp /bin/busybox "$work/root/bin/busybox"
 cat > "$work/root/init" <<'INIT'
 #!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/native-oracle
+native_status=$?
 /bin/runner
 status=$?
+if [ "$native_status" -ne 0 ]; then status=1; fi
 sync
 /bin/guest-debug-exit "$status"
 /bin/busybox poweroff -f
@@ -55,9 +70,13 @@ cp "$kernel_out/arch/x86/boot/bzImage" "$work/kernel/bzImage"
 file "$work/kernel/bzImage" > "$result/kernel.txt"
 cp "$work/root/opt/kfifo/linear.bpf.o" "$result/linear.bpf.o"
 cp "$work/root/bin/runner" "$result/runner"
+cp "$work/linear-native.o" "$result/source-method.native.o"
+cp "$work/root/bin/native-oracle" "$result/native-oracle"
 sha256sum "$work/kernel/bzImage" "$raw" "$result/source-method.bpf.o" \
 	"$result/raw-text.bin" "$result/linked-text.bin" \
-	"$result/linear.bpf.o" "$result/runner" > "$result/identity.txt"
+	"$result/linear.bpf.o" "$result/runner" \
+	"$result/source-method.native.o" "$result/native-oracle" \
+	> "$result/identity.txt"
 set +e
 timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
@@ -71,3 +90,5 @@ printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -q '^KFIFO_SOURCE_METHOD_PASS' "$result/console.log"
+grep -q 'KFIFO_NATIVE_RESULT short=131074 long=262146' \
+	"$result/console.log"
