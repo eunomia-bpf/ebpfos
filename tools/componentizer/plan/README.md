@@ -188,6 +188,11 @@ lowering and before `llc`. It keeps BTF types, function records, and the BPF
 instructions while using one line location per function. Round 17 measured
 this against `Invalid line_info` load failures from joined synthetic entries;
 the original line precision is lost, so the pass is not enabled by default.
+`experiments/p-planner/matching-image/run-kvm.sh <out> <bzImage> <object.o>`
+loads a generated syscall entry in a four-vCPU guest, checks for one native
+`pause` emission, and executes the entry with `BPF_PROG_TEST_RUN`. Round 18
+uses it on normal x86 Kbuild IR for `alarm_timer_wait_running`; the evidence
+covers that source function only.
 `koperation_frontier.py` applies the same inventory pass to U's transitive
 same-build provider IR, deduplicates callsite asm/intrinsic forms, and emits a
 merged table for the strict generator. It counts provider units rather than

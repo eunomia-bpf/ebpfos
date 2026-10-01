@@ -1,0 +1,3 @@
+scope	candidates	codegen	verifier	execution	takeover	evidence
+normal-x86-Kbuild alarm_timer_wait_running	1	1	1	1	0	fresh KVM, exact pinned image
+fixed 139 candidates	139	35	0	0	0	carried round-16 baseline; not rerun

@@ -1,0 +1,4 @@
+type	IR_size_bytes	image_BTF_size_bytes	member	IR_offset_bytes	image_BTF_offset_bytes
+k_itimer	384	384	it	224	224
+alarm	136	136	timer	32	32
+hrtimer	80	80	-	-	-
