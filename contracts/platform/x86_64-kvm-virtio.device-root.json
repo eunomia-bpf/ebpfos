@@ -1,1 +1,0 @@
-{"artifact_kind":"ebpfos-generated-device-root","component_id":"device.console-uart8250","device":{"dma":"not-required","io_port":1016,"transport":"pio","width_bits":8},"format_version":1,"interface":{"context":"ebpfos-component-call-v1","section":"syscall/ebpfos_device_console_uart8250"},"operation":{"id":1,"name":"emit-byte","semantic":"device.emit-uart8250-byte"}}

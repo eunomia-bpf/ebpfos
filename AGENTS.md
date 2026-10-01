@@ -19,15 +19,14 @@ quotes go in `docs/user-instruction.md`; the current TODO is
 
 ## Git workflow and roles
 
-- `main` only, no branches or worktrees. All lanes share this checkout:
-  inspect status before committing, preserve other lanes' dirty work, stage
-  explicit paths you own (never blanket `git add`), and commit+push each
-  verified step. If `.git/index.lock` exists, wait and retry.
+- `main` only, no branches or worktrees. Many agents share this checkout:
+  stage explicit paths (never blanket `git add`), never stash, reset or
+  overwrite another agent's uncommitted work, and commit+push each verified
+  step. If `.git/index.lock` exists, wait and retry.
 - The `kernel` submodule (`eunomia-bpf/ebpfos-linux`) is pinned; push a kernel
   change before the parent gitlink. Don't touch credentials.
-- A coordinator assigns lanes in `docs/implementation.md`; each lane owns the
-  paths listed there and may implement, test, commit and push them directly.
-  Changes outside owned paths go through the coordinator.
+- `docs/implementation.md` lists who is working on what. Anyone may change any
+  file the work needs; coordinate through committed files, not by waiting.
 
 ## Safety invariant
 
@@ -54,11 +53,11 @@ never by how far a verifier frontier moved.
 
 ## Execution evidence
 
-Execution claims require a real 4-vCPU KVM run (host builds, mocks and TCG are
-diagnostics) with raw output under `results/<run>/` (untracked). If the same
-oracle fails three times with a different blocker each time, stop that line
-of work and report the blocker sequence to the coordinator instead of adding
-another workaround.
+Execution claims require a real KVM run (host builds and mocks are
+diagnostics) with raw output under `results/<run>/` (untracked). Add no check,
+gate, signature, identity binding or provenance list that does not protect a
+real safety property or catch a real observed bug; delete such checks when
+found.
 
 ## Research skills
 

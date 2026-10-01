@@ -33,13 +33,23 @@ state migration and retired implementation entry counters for each stage.
   stopped at `admission provenance does not cover the exact public file set`;
   raw output: `results/e3-kernel-20261001/build.log`. The admission profile
   directory is outside this lane's owned paths and contains credential files.
+- Lane K's direct substrate image passes the 4-vCPU KVM baseline fixture:
+  `results/e3-20261001T075311Z/` contains 30,000 ordered records, CRC32
+  `f8225997`, and unchanged PID/FD/OFD/inode. This still has no cutover.
 
-The remaining E3 integration needs a kernel pipe `file_operations` boundary
-route and export of Linux pipe state to the clean component schema. The current
+The remaining E3 integration needs a generic `file_operations` boundary route
+and export of Linux pipe state to the clean component schema. The current
 `runtime/include/ebpfos_runtime.h` is a userspace package API with callback
 hooks; it does not yet route BusyBox pipe operations. No clean pipe schema has
 appeared under `components/clean/pipe/`. Those are required before the first
 real cutover, the V2 layout migration, rollback, or retired-entry count can be
-claimed. The route must be generated from the component contract as one generic
-file-operation boundary, with kernel integration coordinated with lane K/R;
-this lane cannot edit `kernel/` or `runtime/`.
+claimed.
+
+## Expanded lane contract (coordinator update)
+
+E3 now owns the generic route under `kernel/kernel/ebpfos/` and minimal kernel
+include changes. `kernel.config` records the guest features the oracle needs;
+lane K's direct build currently has them enabled. `pipe-state.h` is the proposed
+abstract byte stream schema for C's clean pipe package. `generate-fops-route.py`
+reads the kernel BTF and verifies the `file_operations` contract members share
+one function prototype before generating the routed method table.

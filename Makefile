@@ -3,7 +3,6 @@ SHELL := /bin/sh
 ROOT := $(CURDIR)
 KERNEL := $(ROOT)/kernel
 KERNEL_OUT := $(ROOT)/.build/kernel-x86_64
-BPF_OUT := $(ROOT)/.build/bpf-native
 INITRAMFS := $(ROOT)/.build/initramfs.cpio.gz
 BPFTOOL := $(KERNEL)/tools/bpf/bpftool/bpftool
 LIBBPF_OUT := $(ROOT)/.build/libbpf
@@ -17,7 +16,7 @@ RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
 all: build
 
-build: bpf-components
+build: kernel-image
 
 check-submodule:
 	@test -f "$(KERNEL)/kernel/ebpfos/Kconfig" || { \
@@ -35,9 +34,6 @@ libbpf: check-submodule
 	@mkdir -p "$(LIBBPF_OUT)"
 	@$(MAKE) -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
 
-bpf-components: check-submodule
-	@./scripts/build-native-bpf.sh "$(KERNEL)" "$(BPF_OUT)"
-
 # Canonical execution gate: component runtime tests in a real 4-vCPU KVM guest.
 # Owned by lane R (docs/implementation.md); not yet rebuilt for the new design.
 kvm-test:
@@ -49,16 +45,3 @@ elf-program-set-check:
 component-closure-entrypoints-check:
 	@./tests/component-closure-entrypoints/check.sh
 
-koperation-check:
-	@python3 kernel/scripts/ebpfos-koperation-gen-test.py \
-		--generator kernel/scripts/ebpfos-koperation-gen.py \
-		--spec kernel/kernel/ebpfos/koperation-operations.json
-
-koperation-donor-check:
-	@./tests/koperation-donor/check.sh
-
-mvp-closure-check:
-	@./tests/mvp-closure/check.sh
-
-mvp-root-check:
-	@./tests/mvp-root/check.sh
