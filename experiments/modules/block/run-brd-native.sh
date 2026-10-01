@@ -8,6 +8,11 @@ run=${M1_RUN:-"$root/results/m1-native-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$run/root/bin" "$run/root/dev" "$run/root/proc" "$run/root/sys" "$run/root/tmp"
 cp /usr/bin/busybox "$run/root/bin/busybox"
 cp "$out/drivers/block/brd.ko" "$run/root/brd.ko"
+if [ "${M1_TEST:-native}" = route ]; then
+  cc -O2 -static -pthread -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+    -I"$root/kernel/include/uapi" \
+    -o "$run/root/route-test" "$root/experiments/modules/block/route-native-test.c"
+fi
 cc -O2 -static -o "$run/root/guest-debug-exit" \
   "$root/tests/component-call-execution/guest-debug-exit.c"
 cat >"$run/root/init" <<'INIT'
@@ -22,7 +27,10 @@ echo M1_GUEST_BEGIN
 status=$?
 if [ "$status" -eq 0 ]; then
   [ -b /dev/ram0 ] || /bin/busybox mknod /dev/ram0 b 1 0
-  if /bin/busybox dd if=/dev/urandom of=/tmp/input bs=4096 count=256 2>/dev/null &&
+  if [ -x /route-test ]; then
+    /route-test
+    status=$?
+  elif /bin/busybox dd if=/dev/urandom of=/tmp/input bs=4096 count=256 2>/dev/null &&
      /bin/busybox dd if=/tmp/input of=/dev/ram0 bs=4096 conv=fsync 2>/dev/null &&
      /bin/busybox dd if=/dev/ram0 of=/tmp/output bs=4096 count=256 2>/dev/null; then
     /bin/busybox sha256sum /tmp/input /tmp/output

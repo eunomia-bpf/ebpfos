@@ -23,8 +23,14 @@
 - Shared arch addition: `asm/string.h`, 47 lines / 1,066 bytes. M1-only arch
   additions: 0; L1 services: 0. The lane-local compiler and runner are
   diagnostics.
-- Next: cut the `submit_bio` closure into arena-owned `brd_device` state,
-  convert page/bio/xarray and lock crossings to typed effects/handles, then
-  build a loadable package. A generated `block_device_operations` route and
-  state migration are required before a live checksum-preserving takeover.
-  The compat arena will provide isolation, not verification.
+- Generated `block_device_operations.submit_bio` route runs with the native
+  module's control plane. Real 4-vCPU KVM direct I/O stayed active across a
+  native-to-native quiesce/switch/resume; 512 pages compared and 1,024 routed
+  native entries counted: `results/m1-native-20261001T092749Z/guest.log`.
+- `llvm-extract` isolated the unchanged `submit_bio` closure (3 definitions,
+  19 declarations) at `results/m1-20261001/brd-arch-string/brd-submit.ll`.
+  Bio/page/xarray accesses are still direct Linux pointer operations.
+- Next: cut the closure into arena-owned `brd_device` state and typed block
+  effects for bio iteration, backing pages/xarray, and lock handles. Then
+  admit a provider on the stock verifier and switch the route to it with
+  checksum-preserving rollback. Arena compat gives isolation, not verification.
