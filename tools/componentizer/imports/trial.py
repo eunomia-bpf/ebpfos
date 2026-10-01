@@ -12,6 +12,8 @@ import resource
 import shlex
 import subprocess
 
+from compile_in import compile_commands, compile_ir, symbol_index
+
 
 def run(command, log, env=None):
     with log.open("w") as stream:
@@ -37,7 +39,8 @@ def read_ir(path):
         return stream.read()
 
 
-def build_one(unit, p_round, imports, providers, compiled, out, table, arena, extra_ir):
+def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
+              extra_ir, build=None, depth=0):
     original = p_round / "components" / unit
     target = out / "components" / unit
     key = unit.name
@@ -75,6 +78,9 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena, ex
         stream.write("import\tstatus\n")
         for name in sorted(imports[key]):
             stream.write(f"{name}\t{'compiled' if defined(text, name) else 'remaining'}\n")
+    # Unlowered inline assembly and x86 intrinsics are KOperation candidates.
+    inline_asm = len(re.findall(r"\b(?:call|callbr)\b[^\n]*\basm\b", text))
+    intrinsics = len(set(re.findall(r"@llvm\.(?:x86|read_register|write_register)[^\s(]*", text)))
     bitcode = target / "native-closure.bc"
     # Module asm export/initcall records can name symbols that code never calls.
     # Strip those lines only from this inventory copy, never from codegen IR.
@@ -100,9 +106,26 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena, ex
             stream.write("import\n")
             for name in sorted(names):
                 stream.write(name + "\n")
-    # Unlowered inline assembly and x86 intrinsics are KOperation candidates.
-    inline_asm = len(re.findall(r"\b(?:call|callbr)\b[^\n]*\basm\b", text))
-    intrinsics = len(set(re.findall(r"@llvm\.(?:x86|read_register|write_register)[^\s(]*", text)))
+        if build and names and not inline_asm and not intrinsics:
+            commands = compile_commands(build)
+            found = symbol_index(commands, names)
+            selected = {providers[name]["object"] for name in imports[key]
+                        if name in providers and providers[name]["resolution"] == "same_build_c"}
+            fresh = sorted({next(iter(found[name])) for name in names
+                            if len(found[name]) == 1 and
+                            str(next(iter(found[name]))) not in selected and
+                            not commands[next(iter(found[name]))][0].endswith("/" + own_source)})
+            next_ir = []
+            for obj in fresh:
+                compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
+                if compiled_obj[-1] == "compiled" and str(compiled_obj[2]) not in provider_ir:
+                    next_ir.append(compiled_obj[2])
+            if next_ir and depth < 100:
+                with (target / "recursion.tsv").open("a") as stream:
+                    for obj in fresh:
+                        stream.write(f"{depth + 1}\t{commands[obj][0]}\n")
+                return build_one(unit, p_round, imports, providers, compiled, out,
+                                 table, arena, [*extra_ir, *next_ir], build, depth + 1)
     abi_linked = target / "abi-linked.ll"
     if not run(["llvm-link", str(native), str(arena), "-S", "-o", str(abi_linked)],
                target / "abi-link.log"):
@@ -134,6 +157,8 @@ def main():
     parser.add_argument("--unit", help="retry one component path relative to components/")
     parser.add_argument("--extra-ir", type=pathlib.Path, action="append", default=[],
                         help="IR provider reached by the next recursive frontier")
+    parser.add_argument("--build", type=pathlib.Path,
+                        help="same-build Kbuild tree for recursive provider discovery")
     parser.add_argument("--compact", action="store_true",
                         help="remove regenerated intermediate IR after recording outcomes")
     args = parser.parse_args()
@@ -155,7 +180,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     def build(unit):
         return build_one(unit, args.p_round, imports, providers, compiled,
-                         args.out, args.table, args.arena, args.extra_ir)
+                         args.out, args.table, args.arena, args.extra_ir,
+                         args.build.resolve() if args.build else None)
     if args.compact:
         results = []
         for unit in units:

@@ -27,10 +27,10 @@ six-argument local ABI failure. Thus 33/37 closures end at a KOperation or
 ABI codegen frontier. These call-site totals include repeated C copied into
 different components, not 10,302 distinct machine operations.
 
-At the first transitive frontier, there are 5,034 unresolved symbol
-occurrences (1,322 names): 4,008 C function references (1,173 names), 909 C
-state references (137 names), 14 references to two assembly-provided symbols,
-70 generated-operation references (seven names), and 33 references to three
+At the recursive frontier, there are 5,046 unresolved symbol
+occurrences (1,332 names): 4,015 C function references (1,182 names), 913 C
+state references (138 names), 14 references to two assembly-provided symbols,
+71 generated-operation references (seven names), and 33 references to three
 linker-defined symbols without a leaf C/assembly owner. The C functions are
 pending further compile-in after the KOperation stops. The state references
 need admitted arena roots. No native donor binding was installed, so the
@@ -46,9 +46,8 @@ with no recognized program. **Zero programs reached the stock verifier; no
 component ran or took over.** Arena compat would provide isolation, not
 verification. Raw output: `results/u-imports-p-live-20261001/`,
 `results/u-imports-live-providers-20261001/`,
-`results/u-imports-live-trial-20261001/`,
-`results/u-imports-live-frontier-20261001/`,
-`results/u-imports-ramfs-next-trial-20261001/`, and
-`results/u-imports-final-kvm-20261001/guest.log`.
+`results/u-imports-auto-20261001/`,
+`results/u-imports-auto-frontier-20261001/`, and
+`results/u-imports-auto-kvm-20261001/guest.log`.
 The guest image was built after P's Clang IR snapshot; full layout parity
 between them was not re-established in this trial.
