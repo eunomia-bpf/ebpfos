@@ -38,3 +38,6 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 - Generated `file_operations` route carried 30,000 BusyBox pipe records in KVM; per-handle routing in kernel `b19450ad7`.
 - E1: reduced pipe read/write/poll/release load on the stock upstream 7.1.8 verifier (≤112 B stack, ≤4 frames).
 - E2: 12 object classes, 571 crossings → 36 transaction families; only 15.6% have a static lock/RCU scope; measured crossings per 4 KiB syscall: pipe 2/1, tmpfs 11/6.
+- First source-derived component takeover (M2, `e75d6a7`, `e10ac9f`): a component compiled from the unmodified `dummy_xmit` source passed the stock verifier and took over a live device's transmit path in KVM, with fault fallback and return to native.
+- G (`e3a8a97`): BTF-generated state migration round-trips a live eventfd and pipe in KVM.
+- Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
