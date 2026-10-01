@@ -5,6 +5,13 @@
 
 /* The arch port expresses the locked wait before the LLVM lowering pass. */
 extern int ebpfos_arch_wait_locked(unsigned long handle, unsigned int slot);
+extern int bpf_ebpfos_effect_wait_locked(u64 handle, u32 slot)
+  __attribute__((section(".ksyms")));
+static __attribute__((used, __always_inline__)) inline int
+ebpfos_arch_wait_effect(unsigned long handle, unsigned int slot)
+{
+	return bpf_ebpfos_effect_wait_locked(handle, slot);
+}
 
 #undef wait_event_interruptible_locked_irq
 #define wait_event_interruptible_locked_irq(wq, condition) ({             \

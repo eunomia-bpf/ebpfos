@@ -19,10 +19,10 @@ public:
       if (!call || call->getCalledFunction() != marker)
         report_fatal_error("arch wait marker must be called directly");
     }
-    FunctionCallee import = module.getOrInsertFunction(
-        "bpf_ebpfos_effect_wait_locked", marker->getFunctionType());
-    auto *effect = cast<Function>(import.getCallee());
-    effect->setSection(".ksyms");
+    Function *effect = module.getFunction("ebpfos_arch_wait_effect");
+    if (!effect || effect->isDeclaration() ||
+        effect->getFunctionType() != marker->getFunctionType())
+      report_fatal_error("arch wait effect is missing");
     marker->replaceAllUsesWith(effect);
     marker->eraseFromParent();
     return PreservedAnalyses::none();
