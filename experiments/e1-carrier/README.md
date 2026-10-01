@@ -98,6 +98,17 @@ The new membership KUnit assertion has not yet run in a guest. R's current
 uncommitted route work switches to live iterator scope; the prior frame-copy
 conflict will be rechecked after that route is committed.
 
+The effects-mode read/write entries now use the canonical 304-byte
+`ebpfos_component_call_frame` layout: they validate the method and lengths,
+read the requested byte count from the eight-byte input, translate the route's
+nonblocking flag, and return the operation status plus an eight-byte moved
+count. Static size/offset assertions match the native ABI. These entries
+still construct fresh synthetic pipe state on every call, so the change is
+ABI wiring rather than a semantic pipe implementation. Both effects-mode
+objects compile (`results/e1-canonical-frame-20261001/`), and the four
+diagnostic baseline objects still load on stock 7.1.8 in KVM
+(`results/e1-canonical-frame-stock-20261001/guest.log`).
+
 ## Reproduction
 
 From repo root, download upstream `linux-7.1.8.tar.xz` into `.build/e1-upstream/`, extract it as `.build/e1-upstream/linux-7.1.8/`, and verify the SHA-256 above. Build an x86_64 config with `CONFIG_BPF=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_BPF_JIT=y`, `CONFIG_DEBUG_INFO_BTF=y`, `CONFIG_PROC_FS=y`, `CONFIG_SYSFS=y`, serial console and initrd in `.build/e1-upstream/build/`, using `nice make -j6 bzImage vmlinux`. The measured config is in the result directory. Then run `experiments/e1-carrier/run.sh`; it compiles the BPF objects, packages the loader, boots KVM, and writes raw output to `results/e1-<timestamp>/`.

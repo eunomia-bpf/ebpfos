@@ -9,6 +9,7 @@
 - Verdict: this regex-based feasibility harness is not the componentizer or a semantic pipe implementation. Arena-SFI is isolation, not verification. Stock BPF admits reduced control flow; full compat needs typed L1 effects for lock/wait, copy, wake/poll/fasync, signal, and lifecycle accounting.
 - Phase 3: 13 generic L1 effect kfuncs and native scope API in `kernel/kernel/ebpfos/services.c`; base implementation 529 C lines plus 28 header lines, non-KUnit `.text` 3,998 B. Contract in `SERVICES.md`.
 - Kernel `7cdde962e` publishes `ebpfos_effect_kfunc_allowed(u32)` in `include/linux/ebpfos_services.h` for R's provider allowlist. Production and KUnit objects compile: `results/e1-service-allowlist-20261001/{build,kunit-object-final}.log`; new membership assertion awaits KVM.
+- Effects-mode read/write entries now match the canonical 304-byte call frame and compile; four baseline loads still pass in stock KVM: `results/e1-canonical-frame-stock-20261001/guest.log`.
 - Real KVM service KUnit: `results/e1-services-kvm-20261001/kunit-guest/guest.log`, 2 pass/0 fail. E1 effects-mode objects compile but ordinary BPF loading is correctly denied by component admission filter.
 - R has a live iterator scope route change in progress in the shared checkout; E1 still lacks a canonical-frame provider with persistent arena pipe state. D's host differential adapter exists, but no E1 guest adapter or pipe differential result yet.
 - Next: boot the new KUnit image, verify R's allowlist admission, then build persistent arena state and run D's Linux-vs-compat trace in KVM.

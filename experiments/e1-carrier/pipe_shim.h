@@ -111,18 +111,41 @@ struct iov_iter { size_t count;
 struct inode { struct pipe_inode_info __arena __arg_arena *i_pipe; unsigned long i_lock; };
 typedef unsigned long poll_table;
 #ifdef E1_USE_L1_EFFECTS
-/* Mirrors the native route frame; the harness still builds synthetic state. */
+/* Canonical component-call ABI; the harness still builds synthetic state. */
 struct e1_route_frame {
-  unsigned int version, method;
-  unsigned long handle, epoch, requested;
-  long result;
-  unsigned long effect_token;
+  unsigned int version, flags;
+  unsigned long method_id, object_id, epoch;
+  unsigned int input_size, output_capacity;
+  unsigned char input[128];
+  int status;
+  unsigned int output_size;
+  unsigned char output[128];
 };
+_Static_assert(sizeof(struct e1_route_frame) == 304, "component frame size");
+_Static_assert(__builtin_offsetof(struct e1_route_frame, input) == 40,
+               "component input offset");
+_Static_assert(__builtin_offsetof(struct e1_route_frame, status) == 168,
+               "component status offset");
+_Static_assert(__builtin_offsetof(struct e1_route_frame, output) == 176,
+               "component output offset");
 #define E1_SECTION "syscall"
-#define E1_HANDLE(ctx) (((struct e1_route_frame *)(ctx))->handle)
-#define E1_REQUESTED(ctx) (((struct e1_route_frame *)(ctx))->requested)
+#define E1_HANDLE(ctx) (((struct e1_route_frame *)(ctx))->object_id)
+#define E1_REQUESTED(ctx) (*(unsigned long *)((struct e1_route_frame *)(ctx))->input)
+#define E1_NONBLOCK(ctx) (((struct e1_route_frame *)(ctx))->flags & 1)
+#define E1_FRAME_OK(ctx, method) ({                                           \
+  struct e1_route_frame *e1_frame = (ctx);                                   \
+  e1_frame->version == 1 && e1_frame->method_id == (method) &&              \
+  e1_frame->object_id && e1_frame->input_size >= 8 &&                       \
+  e1_frame->output_capacity >= 8;                                           \
+})
 #define E1_RETURN(ctx, e1_r) ({                                              \
-  ((struct e1_route_frame *)(ctx))->result = (e1_r); 0;                     \
+  struct e1_route_frame *e1_frame = (ctx);                                   \
+  long e1_result = (e1_r);                                                   \
+  unsigned long e1_moved = e1_result < 0 ? 0 : e1_result;                   \
+  e1_frame->status = e1_result < 0 ? (int)e1_result : 0;                    \
+  __builtin_memcpy(e1_frame->output, &e1_moved, sizeof(e1_moved));         \
+  e1_frame->output_size = sizeof(e1_moved);                                 \
+  0;                                                                         \
 })
 #define E1_INIT_EFFECTS(e1_p, e1_i, e1_ino, e1_h) do {                      \
   struct iov_iter __arena *e1_iter = (struct iov_iter __arena *)(e1_i);     \
@@ -138,6 +161,8 @@ struct e1_route_frame {
 #define E1_SECTION "socket"
 #define E1_HANDLE(ctx) 0UL
 #define E1_REQUESTED(ctx) 16UL
+#define E1_NONBLOCK(ctx) 0
+#define E1_FRAME_OK(ctx, method) 1
 #define E1_RETURN(ctx, e1_r) (e1_r)
 #define E1_INIT_EFFECTS(e1_p, e1_i, e1_ino, e1_h) do { } while (0)
 #endif
