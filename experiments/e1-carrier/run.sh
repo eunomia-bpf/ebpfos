@@ -5,6 +5,7 @@ ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 LANE="$ROOT/experiments/e1-carrier"
 RUN=${E1_RUN:-"$ROOT/results/e1-$(date -u +%Y%m%dT%H%M%SZ)"}
 IMAGE=${E1_KERNEL_IMAGE:-"$ROOT/.build/e1-upstream/build/arch/x86/boot/bzImage"}
+CONFIG=${E1_KERNEL_CONFIG:-"$ROOT/.build/e1-upstream/build/.config"}
 mkdir -p "$RUN" "$RUN/rootfs/bin" "$RUN/rootfs/proc" "$RUN/rootfs/sys" "$RUN/rootfs/dev" "$RUN/rootfs/tmp"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 CLANG=${E1_CLANG:-clang}
@@ -13,7 +14,7 @@ git -C "$ROOT/kernel" rev-parse HEAD > "$RUN/kernel-head.txt"
 sha256sum "$IMAGE" > "$RUN/kernel-image.sha256"
 sha256sum "$ROOT/.build/e1-upstream/linux-7.1.8.tar.xz" > "$RUN/upstream-tarball.sha256"
 sha256sum "$ROOT/.build/e1-upstream/linux-7.1.8/fs/pipe.c" > "$RUN/upstream-pipe.sha256"
-cp "$ROOT/.build/e1-upstream/build/.config" "$RUN/kernel.config"
+cp "$CONFIG" "$RUN/kernel.config"
 if ! cmp -s "$ROOT/kernel/fs/pipe.c" "$ROOT/.build/e1-upstream/linux-7.1.8/fs/pipe.c"; then
   echo "pinned and upstream fs/pipe.c differ" >&2; exit 1
 fi
@@ -28,6 +29,15 @@ for name in ${E1_CASES:-poll release read write}; do
   if [ -s "$RUN/$name.o" ]; then cp "$RUN/$name.o" "$RUN/rootfs/$name.o"; fi
 done
 gcc -O2 -Wall -I "$ROOT/kernel/tools/lib" -o "$RUN/rootfs/e1-load" "$LANE/load.c" -l:libbpf.so.1 -lelf -lz
+if [ "${E1_COMPONENT:-0}" = 1 ]; then
+  gcc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+    -I "$ROOT/kernel/include/uapi" \
+    -o "$RUN/rootfs/e1-activate" "$LANE/activate.c"
+  PYTHONPATH="$ROOT/tests/component-call-execution" python3 -c \
+    'import package,sys; open(sys.argv[1],"wb").write(package.policy())' \
+    "$RUN/rootfs/policy.bin"
+  : > "$RUN/rootfs/component_mode"
+fi
 gcc -O2 -static -o "$RUN/rootfs/e1-exit" "$LANE/exit.c"
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
 ln -s busybox "$RUN/rootfs/bin/sh"
@@ -43,8 +53,13 @@ export PATH=/bin:/usr/bin
 export E1_LOG_LEVEL=$(/bin/busybox cat /log_level)
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
 printf 'E1_GUEST_BEGIN\n'
 /bin/busybox uname -a
+if [ -f /component_mode ]; then
+  export E1_COMPONENT=1
+  /e1-activate || { printf 'POLICY_FAIL\n'; /e1-exit; }
+fi
 for name in $(/bin/busybox cat /cases); do
   printf 'E1_CASE_BEGIN %s\n' "$name"
   if [ -s "/$name.o" ]; then /e1-load "/$name.o"; else printf 'COMPILE_FAIL %s\n' "$name"; fi

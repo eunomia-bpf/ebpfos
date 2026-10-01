@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 #include <bpf/libbpf.h>
+#include <linux/bpf.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -46,6 +47,15 @@ int main(int argc, char **argv)
     bpf_object__for_each_program(prog, obj) {
         bpf_program__set_log_level(prog, log_level);
         bpf_program__set_log_buf(prog, verifier_log, sizeof(verifier_log));
+        if (getenv("E1_COMPONENT")) {
+            err = bpf_program__set_flags(prog,
+                    BPF_F_SLEEPABLE | (1U << 10));
+            if (err) {
+                fprintf(stderr, "COMPONENT_FLAGS_FAIL %d\n", err);
+                bpf_object__close(obj);
+                return 1;
+            }
+        }
     }
     err = bpf_object__load(obj);
     printf("VERIFIER_LOG_BEGIN\n%s\nVERIFIER_LOG_END\n", verifier_log);

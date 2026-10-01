@@ -109,6 +109,14 @@ objects compile (`results/e1-canonical-frame-20261001/`), and the four
 diagnostic baseline objects still load on stock 7.1.8 in KVM
 (`results/e1-canonical-frame-stock-20261001/guest.log`).
 
+`run.sh` can make an admitted-load diagnostic with
+`E1_USE_L1_EFFECTS=1 E1_COMPONENT=1` and
+`E1_KERNEL_IMAGE`/`E1_KERNEL_CONFIG` pointing at the L1 build. It activates
+the existing component-call test policy once in the guest and sets the
+sleepable component load flags for each object. This tests verifier admission;
+it does not publish a provider package or invoke the pipe route. The selected
+kernel config is copied beside the raw guest log.
+
 ## Reproduction
 
 From repo root, download upstream `linux-7.1.8.tar.xz` into `.build/e1-upstream/`, extract it as `.build/e1-upstream/linux-7.1.8/`, and verify the SHA-256 above. Build an x86_64 config with `CONFIG_BPF=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_BPF_JIT=y`, `CONFIG_DEBUG_INFO_BTF=y`, `CONFIG_PROC_FS=y`, `CONFIG_SYSFS=y`, serial console and initrd in `.build/e1-upstream/build/`, using `nice make -j6 bzImage vmlinux`. The measured config is in the result directory. Then run `experiments/e1-carrier/run.sh`; it compiles the BPF objects, packages the loader, boots KVM, and writes raw output to `results/e1-<timestamp>/`.
