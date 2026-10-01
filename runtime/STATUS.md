@@ -7,16 +7,16 @@
   epoch. Userspace drives export/import and compare-and-publish.
 - Admission leases every state map actually used by a provider. Legacy policy
   activation/status ioctls and UAPI are gone.
-- Real 4-vCPU KVM `make kvm-test`: 5/5 PASS with gate change
-  `2755084b0` and concurrent restricted IRQ worktree edits at
-  `results/kvm-test-20261001T212138Z/`; raw build log at
-  `results/r-irq-gate-20261001/make-kvm-test.log`.
+- Real 4-vCPU KVM `make kvm-test`: 5/5 PASS with IRQ lease change
+  `58e3d3ec2` and concurrent restricted IRQ worktree edits at
+  `results/kvm-test-20261001T212818Z/`; raw build log at
+  `results/r-irq-lease-20261001/make-kvm-test.log`.
 - Seal now ignores inert descriptor flags, code-format/profile declarations
   and reserved metadata; the guest proved this while enforcing both map leases.
 - Removed unused graph/admission transaction helpers, identity snapshot and
   duplicated binding metadata; root stage/consume/burn remains.
 - The gate now saves IRQ state and has a non-waiting try-enter for IRQ callers;
-  no IRQ provider uses it yet.
+  the per-handle try-lease holds RCU until exit. No IRQ provider uses it yet.
 - Control-only registrations no longer need a userspace diagnostic `call`
   callback. Host check and real 4-vCPU KVM control test pass at
   `results/r-control-20261001/{check.log,kvm/console.log}` (cached guest

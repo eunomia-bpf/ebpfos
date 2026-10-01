@@ -52,6 +52,10 @@ boundary must handle that result as part of its contract, for example by
 quiescing the source or retaining an event for replay; silently falling back
 to native code could mutate state after export. No IRQ provider route is
 wired to this gate yet.
+`ebpfos_executor_root_lease_try_begin` pairs that gate with the per-handle
+bundle lookup and holds RCU until `ebpfos_executor_root_lease_end`, keeping a
+retired bundle alive through a non-sleepable call. It must be ended in the
+same context; a raw-tracepoint provider ABI and call entry are still needed.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old
