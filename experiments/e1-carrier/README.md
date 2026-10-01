@@ -88,6 +88,16 @@ The baseline harness still passes unchanged on stock upstream 7.1.8 (`results/e1
 
 The service KUnit suite ran in a real four-vCPU, 3072 MiB KVM guest: two tests passed with zero failures (`results/e1-services-kvm-20261001/kunit-guest/guest.log:416–423`). They exercise exact-handle scope checks, lock/unlock and leaked-lock cleanup, wait sequence/wake, logical refcount underflow, and iterator copy through a kernel-vector iterator. They do not execute a pipe component or user-buffer copy. The current R route also pre-copies writes into its 128-byte canonical frame and post-copies reads. That conflicts with direct iterator-copy kfuncs: using both would advance or copy the iterator twice. The native route contract must choose one path before E1 can run a valid differential comparison.
 
+Kernel `7cdde962e` exposes `ebpfos_effect_kfunc_allowed(u32 btf_id)`
+through `include/linux/ebpfos_services.h`. It checks membership in the
+13-service BTF ID set and returns false when eBPFOS is disabled. R can call it
+from the component-provider kfunc allowlist; E1 leaves the verifier rule to R.
+The production and KUnit service objects compile with this interface
+(`results/e1-service-allowlist-20261001/{build,kunit-object-final}.log`).
+The new membership KUnit assertion has not yet run in a guest. R's current
+uncommitted route work switches to live iterator scope; the prior frame-copy
+conflict will be rechecked after that route is committed.
+
 ## Reproduction
 
 From repo root, download upstream `linux-7.1.8.tar.xz` into `.build/e1-upstream/`, extract it as `.build/e1-upstream/linux-7.1.8/`, and verify the SHA-256 above. Build an x86_64 config with `CONFIG_BPF=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_BPF_JIT=y`, `CONFIG_DEBUG_INFO_BTF=y`, `CONFIG_PROC_FS=y`, `CONFIG_SYSFS=y`, serial console and initrd in `.build/e1-upstream/build/`, using `nice make -j6 bzImage vmlinux`. The measured config is in the result directory. Then run `experiments/e1-carrier/run.sh`; it compiles the BPF objects, packages the loader, boots KVM, and writes raw output to `results/e1-<timestamp>/`.

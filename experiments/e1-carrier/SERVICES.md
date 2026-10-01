@@ -39,6 +39,14 @@ for those effects are needed to exercise the entire pipe object. Lane D has
 started `tools/difftest`, but its component adapter and KVM runner are not yet
 present; do not claim differential execution until those paths run.
 
+The verifier-facing declaration is
+`include/linux/ebpfos_services.h:ebpfos_effect_kfunc_allowed(u32 btf_id)`.
+It checks the same BTF ID set registered for the 13 effect kfuncs. Lane R can
+use it in the component-provider kfunc allowlist; E1 does not edit the
+verifier. Registration still filters for admitted, sleepable syscall
+components, and every invocation additionally requires a matching effect
+scope.
+
 As of R's `cedc5b87c`, `fops_route_iter` pre-copies write data into the
 canonical 128-byte frame and post-copies read output. A provider using the
 iterator kfuncs would consume or produce bytes twice. The route must choose
