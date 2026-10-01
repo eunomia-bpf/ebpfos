@@ -1,14 +1,19 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# Stock-verifier admission diagnostic for the three scoped block effects.
+# Stock-verifier admission diagnostic for block effects and arena strings.
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 out="$root/.build/kernel-x86_64"
+image=${M1_IMAGE:-"$out/arch/x86/boot/bzImage"}
 run=${M1_RUN:-"$root/results/m1-effect-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p "$run/root/bin" "$run/root/dev" "$run/root/proc" "$run/root/sys"
-clang -target bpf -O2 -g -c \
-  "$root/experiments/modules/block/effect-probe.bpf.c" \
-  -o "$run/root/effect-probe.o"
+if [ -n "${M1_EFFECT_OBJECT:-}" ]; then
+  cp "$M1_EFFECT_OBJECT" "$run/root/effect-probe.o"
+else
+  clang -target bpf -O2 -g -c \
+    "$root/experiments/modules/block/effect-probe.bpf.c" \
+    -o "$run/root/effect-probe.o"
+fi
 cc -O2 -Wall -I"$root/kernel/tools/lib" \
   -o "$run/root/e1-load" "$root/experiments/e1-carrier/load.c" \
   -l:libbpf.so.1 -lelf -lz
@@ -21,6 +26,9 @@ PYTHONPATH="$root/tests/component-call-execution" python3 -c \
   'import package,sys; open(sys.argv[1],"wb").write(package.policy())' \
   "$run/root/policy.bin"
 cp /usr/bin/busybox "$run/root/bin/busybox"
+if [ "${M1_COMPONENT:-1}" = 1 ]; then
+  touch "$run/root/component"
+fi
 ldd "$run/root/e1-load" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
   mkdir -p "$run/root$(dirname "$lib")"
@@ -33,7 +41,11 @@ cat >"$run/root/init" <<'INIT'
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 echo M1_EFFECT_GUEST_BEGIN
 /e1-activate
-E1_COMPONENT=1 /e1-load /effect-probe.o
+if [ -e /component ]; then
+  E1_COMPONENT=1 /e1-load /effect-probe.o
+else
+  /e1-load /effect-probe.o
+fi
 status=$?
 echo "M1_EFFECT_LOAD_RC $status"
 /guest-debug-exit "$status"
@@ -45,13 +57,13 @@ mknod "$run/root/dev/console" c 5 1
 {
   git -C "$root" rev-parse HEAD
   git -C "$root/kernel" rev-parse HEAD
-  sha256sum "$out/arch/x86/boot/bzImage" "$run/root/effect-probe.o"
+  sha256sum "$image" "$run/root/effect-probe.o"
   printf 'cpus=4 ram_mib=1024\n'
 } >"$run/provenance.txt"
 set +e
 timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
   -device isa-debug-exit,iobase=0xf4,iosize=0x01 \
-  -kernel "$out/arch/x86/boot/bzImage" -initrd "$run/initramfs.gz" \
+  -kernel "$image" -initrd "$run/initramfs.gz" \
   -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \
   >"$run/guest.log" 2>&1
 status=$?

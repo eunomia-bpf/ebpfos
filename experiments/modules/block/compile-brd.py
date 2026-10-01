@@ -11,6 +11,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--object", action="store_true")
+    parser.add_argument("--clang", default="clang")
+    parser.add_argument("--mcpu", default="v3")
+    parser.add_argument("--no-debug", action="store_true")
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[3]
     source = root / "kernel"
@@ -38,7 +41,7 @@ def main():
         "#define CONFIG_TINY_SRCU 1\n#define CONFIG_HZ_250 1\n#define CONFIG_HZ 250\n"
     )
     command = [
-        "clang", "--target=bpf", "-mcpu=v3", "-O2", "-g", "-nostdinc",
+        args.clang, "--target=bpf", f"-mcpu={args.mcpu}", "-O2", "-nostdinc",
         "-D__KERNEL__", "-DMODULE", "-std=gnu11", "-fms-extensions",
         "-fno-strict-aliasing", "-I", str(arch / "include"),
         "-I", str(overlay), "-I", str(source / "include"),
@@ -46,6 +49,8 @@ def main():
         "-include", str(source / "include/linux/compiler-version.h"),
         "-include", str(source / "include/linux/kconfig.h"),
     ]
+    if not args.no_debug:
+        command.append("-g")
     module.generate_headers(source, out, command)
     command += (["-c"] if args.object else ["-S", "-emit-llvm"])
     command += [str(source / "drivers/block/brd.c"),
