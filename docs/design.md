@@ -206,22 +206,50 @@ with BTF-typed trusted arguments; generating one `struct_ops` registration per
 ops-table type is the candidate route mechanism to evaluate against the L1
 route.
 
-### Whole-kernel coverage layers
+### Whole-kernel coverage (operator requirements, docs/user-instruction.md)
 
-The design covers the whole kernel; each part reaches eBPF through one of five
-layers, and only layers 4-5 remain a minimal trusted base.
+Every running kernel part ends as eBPF; no native base is retained.
 
-| Layer | Kernel parts | Mechanism |
-|---|---|---|
-| 1 Ops-table components | drivers, modules, fs object classes | compilation + uniform imports + generated routes + live replacement |
-| 2 Core-object components | MM, VFS core, page cache, tasks | core state in a core component's arena (verifier-confined; an arena map can be shared by several programs); others reach it through imports or the shared arena |
-| 3 Restricted-context components | IRQ handlers, softirq, timer callbacks, NMI | non-sleepable BPF program types; imports filtered by execution context at compile time |
-| 4 Machine primitives | exception/interrupt entry, context switch, page tables, MSRs | a small typed primitive set generated from the inline-asm and `.S` semantic table |
-| 5 Runtime | verifier, JIT, L1 dispatch | last trusted base; native first, later replaced by verified checking and generation |
+- Ordinary kernel C — every subsystem, driver and module, including the
+  scheduler, MM, VFS, networking, and the verifier and JIT themselves — is
+  compiled to canonical eBPF by the componentizer.
+- Assembly, privileged instructions and blocking/context/memory-model
+  operations that the eBPF ISA cannot express become KOperations: a vanilla
+  eBPF proof/simulation sequence expresses the x86 operation's semantics and
+  is checked by the verifier, and the JIT emits the corresponding native
+  instruction bound to that semantics. A KOperation is a one-to-one execution
+  cache of its owning eBPF component, never a separate component.
+- The boot/root executor runs only until handoff.
+- Verification bootstrap: before handoff the upstream verifier and JIT verify
+  and compile every reachable component and the artifacts are frozen; after
+  handoff new components go through one generated compiler portal to the
+  isolated donor compiler service (reported as donor-assisted); then the
+  Linux verifier and JIT sources are compiled into eBPF components and the
+  donor is unmapped and reclaimed.
+- Writable state comes only from admitted arena or map roots; state
+  reification moves live kernel state into successor arenas with
+  BTF-generated migration. The verifier confines every arena access; it does
+  not type-check arena contents, so differential tests cover semantics.
+- IRQ, softirq, timer and NMI code runs as non-sleepable eBPF programs with
+  imports filtered by execution context.
+- An inventory classifies every function, block, entry and state object as
+  compiled or KOperation; anything unknown fails the build, and
+  classification is never counted as execution.
 
-The arena confines every access to the arena, so pointer-rich data structures
-can be operated on by verified code; it does not type-check arena contents, so
-correctness inside an arena rests on differential testing.
+### Import resolution order
+
+For each call the componentizer resolves, in order:
+
+1. compile the callee's C into the component (helpers, library code);
+2. bind to the export of an already compiled component;
+3. a KOperation when the callee is assembly or a machine-level operation;
+4. a native donor wrapper — transition only, counted as donor-dependent in
+   `D_L`, never a final state.
+
+Lock, reference and sleep contracts are needed only for step 4. In steps 1-3
+the verifier checks the compiled code itself: mutex code compiled from C, with
+its atomic instructions as KOperations on the same memory, interoperates with
+the remaining native code during migration.
 
 ### Self-improving compilation loop
 
