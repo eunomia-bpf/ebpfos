@@ -26,14 +26,13 @@ struct {
 	__type(value, struct pipe_ring_snapshot);
 } latest_pipe_ring SEC(".maps");
 
-SEC("kprobe/anon_pipe_read")
+SEC("kprobe/pipe_ioctl")
 int export_pipe_ring(struct pt_regs *ctx)
 {
-	struct kiocb *iocb = (struct kiocb *)PT_REGS_PARM1(ctx);
 	struct pipe_inode_info *pipe;
 	struct pipe_buffer *bufs;
 	struct pipe_ring_snapshot *snapshot;
-	struct file *file;
+	struct file *file = (struct file *)PT_REGS_PARM1(ctx);
 	__u32 key = 0;
 	__u64 head_tail;
 	__u32 head, tail, ring_size;
@@ -41,7 +40,6 @@ int export_pipe_ring(struct pt_regs *ctx)
 	snapshot = bpf_map_lookup_elem(&latest_pipe_ring, &key);
 	if (!snapshot)
 		return 0;
-	file = BPF_CORE_READ(iocb, ki_filp);
 	if (!file)
 		return 0;
 	pipe = BPF_CORE_READ(file, private_data);

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #define _GNU_SOURCE
-#include "pipe-state.h"
+#include "linux-pipe-export.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -11,26 +11,26 @@
 /* Caller must have quiesced writers/readers. BTF probe supplies the ring's
  * reader/writer metadata; tee obtains its ordered bytes without consuming it. */
 int e3_export_linux_pipe(int read_fd, uint32_t readers, uint32_t writers,
-			 struct ebpfos_e3_pipe_state *state)
+			 struct ebpfos_pipe_v1_state *state)
 {
 	int staging[2] = {-1, -1}, available, capacity, saved;
 	ssize_t copied;
 	size_t done = 0;
 
 	if (!state || read_fd < 0 || ioctl(read_fd, FIONREAD, &available) ||
-	    available < 0 || (unsigned)available > EBPFOS_E3_PIPE_MAX_BYTES) {
+	    available < 0 || (unsigned)available > EBPFOS_PIPE_CAPACITY) {
 		errno = EINVAL;
 		return -1;
 	}
 	capacity = fcntl(read_fd, F_GETPIPE_SZ);
-	if (capacity < 0 || (unsigned)capacity > EBPFOS_E3_PIPE_MAX_BYTES) {
+	if (capacity < 0 || (unsigned)capacity > EBPFOS_PIPE_CAPACITY) {
 		errno = EOVERFLOW;
 		return -1;
 	}
 	memset(state, 0, sizeof(*state));
-	state->version = EBPFOS_E3_PIPE_STATE_VERSION;
-	state->capacity = capacity;
-	state->length = available;
+	state->magic = EBPFOS_PIPE_V1_MAGIC;
+	state->head = available;
+	state->tail = 0;
 	state->readers = readers;
 	state->writers = writers;
 	if (!available)
