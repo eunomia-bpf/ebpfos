@@ -152,6 +152,10 @@ acceptance, and a live takeover.
 `koperation_smoke.py` compiles every ready measured asm form through this pass
 and checks the emitted BPF pseudo-call encodings; it is a compiler diagnostic,
 not a verifier run.
+`koperation_frontier.py` applies the same inventory pass to U's transitive
+same-build provider IR, deduplicates callsite asm/intrinsic forms, and emits a
+merged table for the strict generator. It counts provider units rather than
+duplicated component copies; inventory is not execution evidence.
 The real KVM guest loader reached no verifier program in round 1: 20 objects
 could not resolve external BTF, two used unsupported extern sections, one
 lacked a BPF program type, and one contained no recognized program. A

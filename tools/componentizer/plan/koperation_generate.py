@@ -56,6 +56,8 @@ def operation(row):
     if row["family"] == "barriers":
         return ("compiler_barrier", "ready") if not asm and signature == "void ()" else \
             ("memory_barrier", "memory_order_proof_needed")
+    if re.fullmatch(r"\s*btrq\s+\$1,\s*\$0", text) and signature == "void (ptr, i64)":
+        return "bit64_reset_nolock", "descriptor_needed"
     if row["lowering"] in ("bit_test", "atomic_bit_update"):
         if "btq" in text and signature == "i8 (ptr, i64)":
             return "bit64_test", "ready"
@@ -67,10 +69,11 @@ def operation(row):
             return "bit64_reset", "ready"
     if row["lowering"] == "atomic_xadd64" and signature == "i64 (ptr, i64, ptr)":
         return "atomic_fetch_add64", "ready"
-    match = re.search(r"\b(?:lock\s+)?(cmpxchg|xchg|xadd|add|sub|inc|dec)([lq])\b", text)
+    match = re.search(r"\b(?:lock\s+)?(cmpxchg|xchg|xadd|add|sub|inc|dec|and|or|xor)([blq])\b", text)
     if match and ("lock" in text or match.group(1) == "xchg"):
         name, suffix = match.groups()
-        semantic = f"atomic_{name}{'32' if suffix == 'l' else '64'}"
+        width = {"b": 8, "l": 32, "q": 64}[suffix]
+        semantic = f"atomic_{name}{width}"
         ready64 = {
             "atomic_xchg64": signature == "i64 (ptr, i64, ptr)",
             "atomic_cmpxchg64": signature == "{ i8, i64 } (ptr, i64, ptr, i64)",
