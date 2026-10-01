@@ -27,5 +27,6 @@
 - Remaining blockers: annotated locks need guard-token transformation and
   native pointer provenance. The arch mutex is an 8-byte handle, while the
   native BTF mutex is 24 bytes; direct pointer relabeling would be unsound.
+  Three pairs are identified in `lock-pairs.tsv`; IRQ-save needs flag state.
   Other imports need ownership/effect contracts.
   Arena compat provides isolation, not verification.

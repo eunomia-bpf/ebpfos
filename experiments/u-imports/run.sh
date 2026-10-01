@@ -24,7 +24,8 @@ python3 "$root/experiments/u-imports/discover.py" \
   > "$out/discover.log"
 sh "$root/tools/componentizer/imports/build-bind.sh" "$out/bind"
 "$out/bind" "$vmlinux" "$out/bindings.tsv" \
-  "$out/semantics/semantics.tsv" "$out/imports-generated.c" "$out/pairs.tsv"
+  "$out/semantics/semantics.tsv" "$out/imports-generated.c" \
+  "$out/pairs.tsv" "$out/lock-pairs.tsv"
 sh "$root/tools/componentizer/imports/build-sleep.sh" "$out/sleep"
 llvm-objdump -d --no-show-raw-insn "$vmlinux" | \
   "$out/sleep" "$out/bindings.tsv" > "$out/sleep.tsv"

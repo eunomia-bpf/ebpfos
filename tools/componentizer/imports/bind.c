@@ -115,16 +115,30 @@ static bool valid_pair(const struct btf *btf, const char *get,
 }
 
 struct pair { char get[128], put[128]; };
+struct lock_fact { char name[128], acquire[64], release[64]; };
+
+static bool unlock_name(const char *acquire, char *name, size_t size)
+{
+	const char *lock = strstr(acquire, "lock");
+	if (!lock || strlen(acquire) + 16 >= size) return false;
+	snprintf(name, size, "%.*sunlock%s", (int)(lock - acquire),
+		 acquire, lock + 4);
+	char *save = strstr(name, "irqsave");
+	if (save && !save[7]) strcpy(save, "irqrestore");
+	return true;
+}
 
 int main(int argc, char **argv)
 {
 	struct btf *btf;
 	FILE *facts, *bindings, *out, *report;
 	struct pair pairs[128];
+	struct lock_fact locks[128];
 	char imported[2048][128], row[1024];
-	int nimports = 0, npairs = 0;
-	if (argc != 6) {
-		fprintf(stderr, "usage: %s vmlinux bindings.tsv semantics.tsv output.c pairs.tsv\n", argv[0]);
+	int nimports = 0, npairs = 0, nlocks = 0;
+	FILE *lock_report;
+	if (argc != 7) {
+		fprintf(stderr, "usage: %s vmlinux bindings.tsv semantics.tsv output.c pairs.tsv locks.tsv\n", argv[0]);
 		return 2;
 	}
 	btf = btf__parse_elf(argv[1], NULL);
@@ -133,7 +147,10 @@ int main(int argc, char **argv)
 	facts = fopen(argv[3], "r");
 	out = fopen(argv[4], "w");
 	report = fopen(argv[5], "w");
-	if (!bindings || !facts || !out || !report) { perror("open"); return 1; }
+	lock_report = fopen(argv[6], "w");
+	if (!bindings || !facts || !out || !report || !lock_report) {
+		perror("open"); return 1;
+	}
 	if (!fgets(row, sizeof(row), bindings)) return 1;
 	while (fgets(row, sizeof(row), bindings)) {
 		char *cursor = row, *unit = strsep(&cursor, "\t");
@@ -161,7 +178,16 @@ int main(int argc, char **argv)
 		char get[128], args[5][256], result[256], release_arg[256];
 		int count = 0;
 		bool imported_get = false, imported_put = false;
-		(void)acquire; (void)release; (void)require;
+		(void)require;
+		if (name && acquire && release && (*acquire || *release) &&
+		    nlocks < 128 && strlen(name) < sizeof(locks[0].name) &&
+		    strlen(acquire) < sizeof(locks[0].acquire) &&
+		    strlen(release) < sizeof(locks[0].release)) {
+			strcpy(locks[nlocks].name, name);
+			strcpy(locks[nlocks].acquire, acquire);
+			strcpy(locks[nlocks].release, release);
+			nlocks++;
+		}
 		if (!name || !cleanup || !*cleanup || !get_name(name, get, sizeof(get)))
 			continue;
 		for (int i = 0; i < nimports; i++) {
@@ -190,6 +216,29 @@ int main(int argc, char **argv)
 		fprintf(out, "__bpf_kfunc void bpf_ebpfos_import_%s(%s)\n"
 			"{\n\t%s(arg0);\n}\n\n", name, release_arg, name);
 	}
+	fprintf(lock_report, "acquire\trelease\tstatus\n");
+	for (int i = 0; i < nlocks; i++) {
+		const struct btf_type *a = prototype(btf, locks[i].name);
+		const struct btf_type *b = NULL;
+		char unlock[128];
+		bool matched = false;
+		if (!*locks[i].acquire) continue;
+		if (unlock_name(locks[i].name, unlock, sizeof(unlock)))
+			for (int j = 0; j < nlocks; j++)
+				if (!strcmp(locks[j].name, unlock) &&
+				    *locks[j].release) matched = true;
+		if (matched) b = prototype(btf, unlock);
+		if (!matched || !a || !b || !btf_vlen(a) || !btf_vlen(b) ||
+		    !same_struct_pointer(btf, btf_params(a)[0].type,
+					btf_params(b)[0].type)) {
+			fprintf(lock_report, "%s\t%s\tunmatched\n",
+				locks[i].name, matched ? unlock : "");
+			continue;
+		}
+		fprintf(lock_report, "%s\t%s\t%s\n", locks[i].name, unlock,
+			btf_vlen(b) > 1 ? "guard_pending_irq_state" :
+			"guard_pending_pointer_bridge");
+	}
 	fprintf(out, "__bpf_kfunc_end_defs();\n\n"
 		"BTF_KFUNCS_START(ebpfos_import_ids)\n");
 	for (int i = 0; i < npairs; i++) {
@@ -212,6 +261,7 @@ int main(int argc, char **argv)
 		"\t\t\t\t\t &ebpfos_import_set);\n}\n"
 		"late_initcall(ebpfos_import_init);\n");
 	fclose(bindings); fclose(facts); fclose(out); fclose(report);
+	fclose(lock_report);
 	btf__free(btf);
 	return npairs ? 0 : 1;
 }

@@ -9,8 +9,10 @@ and renders a typed native wrapper candidate. `bindings.tsv` keeps every
 translation-unit import. `discover.py` asks Clang 19 for filtered x86 Kbuild
 AST nodes and `semantics.cpp` extracts capability annotations and cleanup
 functions. `bind.c` matches cleanup-backed get/put names against BTF types and
-emits `imports-generated.c`. The latter is registered in the pinned kernel;
-`candidates.c` remains diagnostic output.
+emits `imports-generated.c`. It also reports annotation-backed lock pairs in
+`lock-pairs.tsv`, leaving them unregistered until their pointer and IRQ state
+protocols can be represented. The reference wrappers are registered in the
+pinned kernel; `candidates.c` remains diagnostic output.
 
 `sleep.cpp` reads the linked vmlinux disassembly and records direct
 reachability to `might_sleep`, `might_resched` or scheduling roots. Indirect
