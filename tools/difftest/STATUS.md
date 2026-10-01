@@ -38,9 +38,9 @@ emitted by `tools/componentizer/package/build.py` from `drivers/char/mem.c`
 its `wrapper.py` still carried the pre-fix `steps = 4` / 16384-byte clamp, so
 seed 7/300 ops diverged at `V 24576` (component returned 16384). Raising the
 generated wrapper to 16 pages / 65536 B (`tools/componentizer/package/
-wrapper.py`) and rescaling gives 0 divergences at seed 7/300 and seed 99/500
-(`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`):
-`results/omp-char-generated-20261001T192509Z/{run2,run3}/difftest/console.log`.
+wrapper.py`) and rescaling gives 0 divergences at seed 7/300, seed 99/500 and
+seed 1234/800 (`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`):
+`results/omp-char-generated-20261001T192509Z/{run2,run3,run4}/difftest/console.log`.
 Run 1 (pre-fix, divergence) is kept as raw evidence at `.../difftest/`.
 
 Raw evidence (untracked, `results/`): `d-difftest-20261001/` (host-check,
