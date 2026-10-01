@@ -57,7 +57,8 @@ def writable_definitions(ir):
 
 
 def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
-              extra_ir, build=None, depth=0):
+              extra_ir, subprogram_plugin, build=None, commands=None,
+              definitions=None, depth=0):
     original = p_round / "components" / unit
     target = out / "components" / unit
     key = unit.name
@@ -91,7 +92,12 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
     if not run(["opt", "-load-pass-plugin=" + plugin, "-passes=" + passes,
                 "-S", str(linked), "-o", str(native)], target / "lower.log", env):
         return unit, "lower_failed", 0, 0, 0
-    text = native.read_text()
+    subprograms = target / "subprograms.ll"
+    if not run(["opt", "-load-pass-plugin=" + str(subprogram_plugin),
+                "-passes=u-global-subprograms,verify", "-S", str(native),
+                "-o", str(subprograms)], target / "subprograms.log"):
+        return unit, "subprogram_failed", 0, 0, 0
+    text = subprograms.read_text()
     resolved = sum(defined(text, name) for name in imports[key])
     with (target / "imports.tsv").open("w") as stream:
         stream.write("import\tstatus\n")
@@ -146,14 +152,14 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             for name in sorted(names):
                 stream.write(name + "\n")
         if build and names:
-            commands = compile_commands(build)
-            found = symbol_index(commands, names)
             selected = {providers[name]["object"] for name in imports[key]
                         if name in providers and providers[name]["resolution"] == "same_build_c"}
-            fresh = sorted({next(iter(found[name])) for name in names
-                            if len(found[name]) == 1 and
-                            str(next(iter(found[name]))) not in selected and
-                            not commands[next(iter(found[name]))][0].endswith("/" + own_source)})
+            fresh = sorted({next(iter(definitions[name])) for name in names
+                            if len(definitions[name]) == 1 and
+                            str(next(iter(definitions[name]))) not in selected and
+                            not commands[next(iter(definitions[name]))][0].endswith("/" + own_source) and
+                            str((out / "providers" / next(iter(definitions[name])).relative_to(build)).with_suffix(".ll"))
+                            not in provider_ir})
             next_ir = []
             for obj in fresh:
                 compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
@@ -168,7 +174,9 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                     for obj in fresh:
                         stream.write(f"{depth + 1}\t{commands[obj][0]}\n")
                 return build_one(unit, p_round, imports, providers, compiled, out,
-                                 table, arena, [*extra_ir, *next_ir], build, depth + 1)
+                                 table, arena, [*extra_ir, *next_ir],
+                                 subprogram_plugin, build, commands, definitions,
+                                 depth + 1)
     state = writable_definitions(text)
     with (target / "state.tsv").open("w") as stream:
         stream.write("global\troot\n")
@@ -177,7 +185,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
     if state:
         return unit, "unadmitted_state", resolved, inline_asm, intrinsics
     abi_linked = target / "abi-linked.ll"
-    if not run(["llvm-link", str(native), str(arena), "-S", "-o", str(abi_linked)],
+    if not run(["llvm-link", str(subprograms), str(arena), "-S", "-o", str(abi_linked)],
                target / "abi-link.log"):
         return unit, "abi_link_failed", resolved, inline_asm, intrinsics
     abi_command = shlex.split((original / "abi-command.txt").read_text())
@@ -212,6 +220,19 @@ def main():
     parser.add_argument("--compact", action="store_true",
                         help="remove regenerated intermediate IR after recording outcomes")
     args = parser.parse_args()
+    subprogram_plugin = args.out.resolve() / "u-global-subprograms.so"
+    subprogram_plugin.parent.mkdir(parents=True, exist_ok=True)
+    llvm_flags = subprocess.check_output(
+        ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes"],
+        text=True).split()
+    command = ["clang++", "-fPIC", "-shared", *llvm_flags,
+               str(pathlib.Path(__file__).with_name("subprograms.cpp")),
+               "-o", str(subprogram_plugin)]
+    if not run(command, args.out / "subprogram-build.log"):
+        parser.error("global subprogram pass build failed; see subprogram-build.log")
+    build_path = args.build.resolve() if args.build else None
+    commands = compile_commands(build_path) if build_path else None
+    definitions = symbol_index(commands) if commands else None
     with args.bindings.open() as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     imports = collections.defaultdict(set)
@@ -231,7 +252,7 @@ def main():
     def build(unit):
         return build_one(unit, args.p_round, imports, providers, compiled,
                          args.out, args.table, args.arena, args.extra_ir,
-                         args.build.resolve() if args.build else None)
+                         subprogram_plugin, build_path, commands, definitions)
     if args.compact:
         results = []
         for unit in units:

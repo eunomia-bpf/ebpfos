@@ -30,7 +30,7 @@ def compile_commands(build):
     return commands
 
 
-def symbol_index(commands, imports):
+def symbol_index(commands, imports=None):
     files = sorted(commands)
     definitions = collections.defaultdict(set)
     for start in range(0, len(files), 128):
@@ -42,7 +42,7 @@ def symbol_index(commands, imports):
             if not separator:
                 continue
             fields = remainder.split()
-            if len(fields) < 3 or fields[-1] not in imports:
+            if len(fields) < 3 or (imports is not None and fields[-1] not in imports):
                 continue
             if fields[-2] not in {"T", "W"}:
                 continue
