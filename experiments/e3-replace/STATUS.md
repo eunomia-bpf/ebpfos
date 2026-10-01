@@ -5,6 +5,9 @@
 - Real 4-vCPU KVM baseline passes on K's direct image:
   `results/e3-20261001T075311Z/` (30,000 records, CRC32 `f8225997`,
   PID/FD/OFD/inode unchanged). Baseline has no cutover.
+- BTF read-only pipe ring metadata probe passed in the same 4-vCPU KVM guest:
+  `results/e3-20261001T075939Z/`; stock verifier admitted it and kprobe
+  observed one occupied buffer. This does not export buffer payload bytes.
 - Raw KVM diagnostics: `results/e3-20261001T074022Z/` (old image lacked
   `/proc` and futex), `results/e3-20261001T074221Z/` (revised fixture reached
   identity check; old image lacks procfs).
@@ -17,6 +20,10 @@
   BusyBox pipe `file_operations` route; clean pipe schema is still absent.
 - E3 now owns the generic ops-table route under `kernel/kernel/ebpfos/` and
   defined an abstract pipe byte-stream schema in `pipe-state.h` for C to adopt.
+- BTF generation passes on K's `vmlinux`: `read_iter` and `write_iter` share
+  one `file_operations` function type. A plain `file->f_op` swap cannot by
+  itself exclude a caller that cached the old table before publication; a
+  generic VFS call gate is needed for zero post-cutover retired entries.
 - Next: finish generated route, BPF state export, V1/V2/V3 package driver,
   then measure retired entries in a real 4-vCPU KVM run.
 - No Linux-to-BPF cutover or rollback has been executed yet.

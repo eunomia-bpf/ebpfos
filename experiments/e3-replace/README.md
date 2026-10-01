@@ -36,6 +36,10 @@ state migration and retired implementation entry counters for each stage.
 - Lane K's direct substrate image passes the 4-vCPU KVM baseline fixture:
   `results/e3-20261001T075311Z/` contains 30,000 ordered records, CRC32
   `f8225997`, and unchanged PID/FD/OFD/inode. This still has no cutover.
+- The BTF read-only pipe ring probe loads and attaches as a kprobe on that
+  guest's stock verifier: `results/e3-20261001T075939Z/`. It observed
+  `head=1 tail=0 ring=16 readers=1 writers=1 first_len=1`. It exports only
+  metadata; payload bytes and a quiesced snapshot remain to implement.
 
 The remaining E3 integration needs a generic `file_operations` boundary route
 and export of Linux pipe state to the clean component schema. The current
@@ -53,3 +57,11 @@ lane K's direct build currently has them enabled. `pipe-state.h` is the proposed
 abstract byte stream schema for C's clean pipe package. `generate-fops-route.py`
 reads the kernel BTF and verifies the `file_operations` contract members share
 one function prototype before generating the routed method table.
+
+The metadata probe is run with
+
+```sh
+experiments/e3-replace/run-kvm.sh \
+  .build/kernel-K-substrate/arch/x86/boot/bzImage export \
+  .build/kernel-K-substrate/vmlinux
+```
