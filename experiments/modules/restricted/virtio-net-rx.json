@@ -1,0 +1,15 @@
+{
+  "source": "drivers/net/virtio_net.c",
+  "callback": "skb_recv_done",
+  "queue_type": "virtqueue",
+  "queue_device_field": "vdev",
+  "queue_index_field": "index",
+  "queue_index_divisor": 2,
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "owner_type": "virtnet_info",
+  "owner_array_field": "rq",
+  "element_type": "receive_queue",
+  "element_napi_field": "napi",
+  "element_calls_field": "calls"
+}

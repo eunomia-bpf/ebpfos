@@ -32,5 +32,9 @@
   stores; seven remain live-untested. NAPI covers two, drain four, console
   input one. Raw: `results/m3-restricted-next-20261001/inventory/`;
   see `restricted-next-summary.md`.
-- Next: build the `skb_recv_done` non-sleepable provider and generic NAPI
-  effect, then test live virtio-net RX with fault fallback and native return.
+- `skb_recv_done` source provider loads on the stock verifier in KVM; both
+  NAPI private-image branches pass. Raw:
+  `results/m3-vnet-rx-provider-load-20261001/guest.log`; see
+  `virtio-net-rx-provider-summary.md`.
+- Next: implement the generic NAPI effect and generated live route, then
+  exercise virtio-net RX with fault fallback and native return.
