@@ -158,3 +158,13 @@ Twenty-eight stop at missing external BTF, two at native extern sections,
 one at missing program type, and one at no program. The full M2 pass alone
 was tried first and left codegen at 31/139. Raw diagnostics are in the ignored
 `results/p-x86-20261001/{round-4,round-4-byval,kvm-verifier-round4}/`.
+
+Round 5 adds semantic IR lowering for x86 bit test/set/clear, byte atomic
+masking, atomic exchange, and trailing-zero count. The active table maps
+243/302 callsite forms. Whole-tree codegen rises to 34/139, adding
+`proc_coredump_filter_operations` and `signalfd_fops` with no lost successes.
+All 34 BPF ELFs were attempted in KVM: 30 miss external BTF, two have
+unrecognized native extern sections, one lacks program type, and one has no
+recognized program. Verifier and takeover remain zero. Atomic bit offsets
+are lowered as word offset plus bit within the word; no alignment or foreign
+pointer provenance is inferred from that arithmetic.

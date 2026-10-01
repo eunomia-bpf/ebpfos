@@ -27,9 +27,8 @@ def family(kind, text):
         return "current"
     if lower == "lock addl $$0,-4(%rsp)":
         return "barriers"
-    if any(word in lower for word in ("lock xadd", "lock cmpxchg", "lock xchg", "lock bts",
-                                      "lock btr", "lock add", "lock sub", "xchg")) or \
-            re.search(r'lock\s+(?:inc|dec)[lbwq]?\b', lower):
+    if re.search(r'lock\s+(?:xadd|cmpxchg|xchg|bts|btr|add|sub|inc|dec|and|or)', lower) or \
+            re.search(r'\bxchg[ql]\b', lower):
         return "atomics"
     if lower.strip() == "" or any(word in lower for word in ("mfence", "sfence", "lfence",
                                                             "lock addl $$0,-4(%rsp)")):
@@ -74,6 +73,23 @@ def lowering(kind, asm, constraints, signature, call_kind):
             constraints.startswith("=*m,") and signature in ("void (ptr, ptr)",
                                                        "i8 (ptr, ptr)"):
         return "atomic_incdec"
+    if re.search(r'lock\s+bt[sr]q\s+\$[12],\s*\$0$', asm) and \
+            call_kind == "call" and signature in ("void (ptr, i64)",
+                                                   "i8 (ptr, i64, ptr)"):
+        return "atomic_bit_update"
+    if re.fullmatch(r'\s*btq\s+\$2,\s*\$1', asm) and \
+            signature == "i8 (ptr, i64)" and call_kind == "call":
+        return "bit_test"
+    if re.search(r'lock\s+(?:andb|orb)\s+', asm) and \
+            signature == "void (ptr, i32, ptr)" and call_kind == "call":
+        return "atomic_byte_mask"
+    if re.fullmatch(r'xchg[ql]\s+\$0,\s*\$1', asm) or \
+            re.fullmatch(r'xchgq\s+\$\{0:q\},\s*\$1', asm):
+        if call_kind == "call" and signature in ("i32 (ptr, i32, ptr)",
+                                                  "i64 (ptr, i64, ptr)"):
+            return "atomic_xchg"
+    if asm == "tzcnt $1,$0" and signature == "i64 (i64)" and call_kind == "call":
+        return "count_trailing_zeros"
     if asm == "movq %gs:${1:a}, $0" and signature == "i64 (ptr)" and call_kind == "call":
         return "current_task"
     if "__jump_table" in asm and "${2:l}" in asm and \

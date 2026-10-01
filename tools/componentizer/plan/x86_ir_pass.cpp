@@ -3,6 +3,7 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/Intrinsics.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DataLayout.h"
 #include "llvm/ADT/SmallVector.h"
@@ -221,6 +222,57 @@ struct Lower : PassInfoMixin<Lower> {
                                       builder.CreateAdd(old, one);
             replacement = builder.CreateZExt(builder.CreateICmpEQ(
                 next, ConstantInt::get(integer, 0)), builder.getInt8Ty());
+          } else if ((rule == "atomic_bit_update" || rule == "bit_test") &&
+                     isa<CallInst>(call) && call->arg_size() >= 2 &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(64) &&
+                     (call->arg_size() == 2 ||
+                      call->getArgOperand(0)->stripPointerCasts() ==
+                          call->getArgOperand(2)->stripPointerCasts())) {
+            Value *bit = call->getArgOperand(1);
+            Value *word = builder.CreateGEP(builder.getInt64Ty(), call->getArgOperand(0),
+                                            builder.CreateAShr(bit, builder.getInt64(6)));
+            Value *mask = builder.CreateShl(builder.getInt64(1),
+                                             builder.CreateAnd(bit, builder.getInt64(63)));
+            Value *old;
+            if (rule == "bit_test") {
+              old = builder.CreateAlignedLoad(builder.getInt64Ty(), word, Align(8));
+            } else {
+              bool clear = StringRef(assembly->getAsmString()).contains("btrq");
+              old = builder.CreateAtomicRMW(
+                  clear ? AtomicRMWInst::And : AtomicRMWInst::Or, word,
+                  clear ? builder.CreateNot(mask) : mask, MaybeAlign(8),
+                  AtomicOrdering::SequentiallyConsistent);
+            }
+            if (call->getType()->isVoidTy()) {
+              call->eraseFromParent(); ++changed; continue;
+            }
+            replacement = builder.CreateZExt(builder.CreateICmpNE(
+                builder.CreateAnd(old, mask), builder.getInt64(0)), builder.getInt8Ty());
+          } else if (rule == "atomic_byte_mask" && isa<CallInst>(call) &&
+                     call->arg_size() == 3 && call->getType()->isVoidTy() &&
+                     call->getArgOperand(0)->stripPointerCasts() ==
+                         call->getArgOperand(2)->stripPointerCasts()) {
+            bool isAnd = StringRef(assembly->getAsmString()).contains("andb");
+            Value *mask = builder.CreateTrunc(call->getArgOperand(1), builder.getInt8Ty());
+            builder.CreateAtomicRMW(isAnd ? AtomicRMWInst::And : AtomicRMWInst::Or,
+                                    call->getArgOperand(0), mask, MaybeAlign(1),
+                                    AtomicOrdering::SequentiallyConsistent);
+            call->eraseFromParent(); ++changed; continue;
+          } else if (rule == "atomic_xchg" && isa<CallInst>(call) &&
+                     call->arg_size() == 3 &&
+                     call->getArgOperand(0)->stripPointerCasts() ==
+                         call->getArgOperand(2)->stripPointerCasts() &&
+                     call->getArgOperand(1)->getType() == call->getType()) {
+            replacement = builder.CreateAtomicRMW(
+                AtomicRMWInst::Xchg, call->getArgOperand(0), call->getArgOperand(1),
+                MaybeAlign(call->getType()->isIntegerTy(32) ? 4 : 8),
+                AtomicOrdering::SequentiallyConsistent);
+          } else if (rule == "count_trailing_zeros" && isa<CallInst>(call) &&
+                     call->arg_size() == 1) {
+            Function *cttz = Intrinsic::getDeclaration(&M, Intrinsic::cttz,
+                                                       {call->getType()});
+            replacement = builder.CreateCall(cttz,
+                                              {call->getArgOperand(0), builder.getFalse()});
           } else if (rule == "current_task" && isa<CallInst>(call) && call->arg_size() == 1) {
             auto *G = dyn_cast<GlobalValue>(call->getArgOperand(0)->stripPointerCasts());
             if (G && G->getName() == "current_task") {
