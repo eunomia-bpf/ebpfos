@@ -8,6 +8,7 @@ root = Path(__file__).resolve().parents[2]
 src = (root / 'kernel/fs/pipe.c').read_text()
 out = Path(sys.argv[1])
 names = sys.argv[2:]
+combined = {'anon_pipe_read', 'anon_pipe_write'} <= set(names)
 
 def extract(name):
     match = re.search(r'\b' + re.escape(name) + r'\s*\([^;{}]*\)\s*\{', src)
@@ -89,6 +90,16 @@ for name in names:
         body = '#undef pipe_buf_release\n#define pipe_buf_release anon_pipe_buf_release\n' + body
     if name == 'anon_pipe_read':
         body = outline_read(body)
+    if combined and name in ('anon_pipe_read', 'anon_pipe_write'):
+        iterator = 'to' if name == 'anon_pipe_read' else 'from'
+        old = (f'static ssize_t\n{name}(struct kiocb __arena *iocb, '
+               f'struct iov_iter __arena *{iterator})\n{{')
+        new = (f'noinline ssize_t\n{name}(struct kiocb __arena __arg_arena *iocb, '
+               f'struct iov_iter __arena __arg_arena *{iterator})\n'
+               f'{{ E1_CAST_KERN(iocb); E1_CAST_KERN({iterator});')
+        if old not in body:
+            raise SystemExit(f'cannot outline combined entry: {name}')
+        body = body.replace(old, new, 1)
     if name in ('pipe_readable', 'pipe_update_tail'):
         body = body.replace('static inline ', 'noinline ', 1)
         body = body.replace('__arena *', '__arena __arg_arena *')

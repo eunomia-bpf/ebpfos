@@ -12,8 +12,8 @@
 - Effects-mode read/write entries now match the canonical 304-byte call frame and compile; four baseline loads still pass in stock KVM: `results/e1-canonical-frame-stock-20261001/guest.log`.
 - Admitted-load KVM: `results/e1-admitted-l1-20261001/guest.log`; policy and 2/2 service KUnit pass, four objects fail `-EINVAL` before verifier logging due to L1's BTF metadata precheck.
 - Kernel `4943fb9f8` permits ordinary component BTF and upstream program-type kfuncs. KVM retest `results/e1-admission-fix-kvm-20261001/guest.log` reaches verifier, then all four reject the arena map at 0 processed insns: L1 requires one frozen ordinary ARRAY map.
-- Combined single-handle read/write entry with persistent arena globals compiles (`results/e1-persistent-20261001/component.o`). Pinned libbpf resolves arena globals; real KVM `results/e1-persistent-local-libbpf-kvm-20261001/guest.log` still rejects the arena map before instruction analysis. It has not executed.
+- Combined single-handle read/write entry uses a fixed first arena page for persistent state; a precreated arena FD avoids libbpf's automatic user mmap. Real KVM load passes: `results/e1-lease-20261001/persistent-final-load/guest.log` (5,706 processed insns; mmap after lease denied `EBUSY`).
 - Real KVM service KUnit: `results/e1-services-kvm-20261001/kunit-guest/guest.log`, 2 pass/0 fail. E1 effects-mode objects compile but ordinary BPF loading is correctly denied by component admission filter.
-- R's live iterator scope route is committed. E1 has a compiled persistent entry, but no admitted provider or guest adapter for D; no pipe differential result yet.
-- Blocked on L1's measured-state contract: its provider accepts one frozen ordinary ARRAY map, while the arena map needed for compat has no `map_get_hash`. Removing the check alone would bypass package state measurement.
-- Next: design a measurable arena resource for L1 package admission, then wire the route and D's guest adapter and run a Linux-vs-compat trace in KVM.
+- Kernel `80a2c5e38` replaces state hashing and frozen ARRAY admission with an exclusive map lease, pushed and pinned by parent `b485376`. `make kvm-test` passes 4/4 in real KVM: `results/e1-lease-20261001/kvm-test-20261001T101643Z/`.
+- The persistent provider has loaded but has not been sealed, published or executed; no Linux-vs-compat differential result yet. Arena-SFI is isolation, not verification.
+- Next: seal/publish the loaded provider through L1, route a pipe fd, exercise read/write, then adapt D's pipe trace and report any divergence.

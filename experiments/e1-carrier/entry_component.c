@@ -8,9 +8,8 @@
 #error "entry_component.c requires scoped L1 effects"
 #endif
 
-/* Clang 18 emits arena globals through this upstream fallback section. */
-struct pipe_inode_info __arena *e1_pipe_root SEC(".addr_space.1");
-unsigned long e1_pipe_owner SEC(".addr_space.1");
+/* map_extra fixes the arena base; page zero holds this handle's pipe. */
+#define E1_ARENA_BASE (1ULL << 44)
 
 struct e1_call_state {
   struct file file;
@@ -41,14 +40,13 @@ SEC(E1_SECTION) int e1_pipe_component(void *ctx)
   error = bpf_ebpfos_effect_lock(handle);
   if (error)
     return E1_RETURN(ctx, error);
-  pipe = e1_pipe_root;
-  E1_CAST_KERN(pipe);
-  if (!pipe) {
-    pipe = e1_alloc(1);
+  pipe = bpf_arena_alloc_pages(&arena, (void __arena *)E1_ARENA_BASE,
+                               1, -1, 0);
+  if (pipe) {
+    E1_CAST_KERN(pipe);
     bufs = e1_alloc(1);
-    if (!pipe || !bufs) {
-      if (bufs) bpf_arena_free_pages(&arena, bufs, 1);
-      if (pipe) bpf_arena_free_pages(&arena, pipe, 1);
+    if (!bufs) {
+      bpf_arena_free_pages(&arena, pipe, 1);
       bpf_ebpfos_effect_unlock(handle);
       return E1_RETURN(ctx, -ENOMEM);
     }
@@ -59,11 +57,12 @@ SEC(E1_SECTION) int e1_pipe_component(void *ctx)
     pipe->writers = 1;
     pipe->files = 2;
     E1_INIT_EFFECTS(pipe, 0, 0, handle);
-    e1_pipe_owner = handle;
-    e1_pipe_root = pipe;
+  } else {
+    pipe = (struct pipe_inode_info __arena *)E1_ARENA_BASE;
+    E1_CAST_KERN(pipe);
   }
   bpf_ebpfos_effect_unlock(handle);
-  if (e1_pipe_owner != handle)
+  if (pipe->mutex != handle)
     return E1_RETURN(ctx, -EXDEV);
 
   call = e1_alloc(1);

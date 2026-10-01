@@ -156,33 +156,46 @@ processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_stat
 ```
 
 The raw log and build config are in
-`results/e1-admission-fix-kvm-20261001/`. This L1 resource rule protects
-the one frozen map whose contents package admission measures
-(`kernel/kernel/ebpfos/admission.c:1126`). An arena map is outside that
-resource model. Deleting the check alone would leave package measurement
-without a valid state identity. This is an L1 integration blocker, separate
-from the stock-verifier carrier result; no semantic pipe differential run has
-occurred.
+`results/e1-admission-fix-kvm-20261001/`. That historical L1 rule came from
+the old attestation design; state hashes and frozen maps do not protect
+component isolation. Kernel `80a2c5e38` replaces it with an exclusive map
+lease, including arenas. The lease excludes other BPF programs, active user
+writes and all user mappings, and rejects new user writes and mappings while
+the provider owns the map. Atomic package publication remains separate.
 
 The next E1 entry, `entry_component.c`, combines the extracted Linux
 `anon_pipe_read` and `anon_pipe_write` bodies. It initializes a ring once
-for one object handle, keeps the pipe root and owner in the arena global
-section, and allocates per-call wrappers inside that arena. This is a
+for one object handle, keeps the pipe root at the arena's fixed first page,
+and allocates per-call wrappers inside that arena. This is a
 single-handle feasibility prototype, not a general componentizer output;
 poll, release, object migration and Linux pipe construction remain outside
 it. Clang 18.1.3 compiled the combined object
 (`results/e1-persistent-20261001/component.o`).
 
 The host libbpf 1.3 loader could not relocate `.addr_space.1` globals
-(`results/e1-persistent-kvm-20261001/guest.log`). Rebuilding libbpf from
-the pinned kernel source and linking `e1-load` with
-`E1_LIBBPF_A=.build/e1-libbpf/libbpf.a` resolved that loader limitation.
-The 4-vCPU, 3072 MiB KVM retry reached the verifier and rejected the arena
-map with the same exact ARRAY-map message
-(`results/e1-persistent-local-libbpf-kvm-20261001/guest.log`). Thus the
-persistent object has **compiled but has not loaded or executed**. Lane D's
-Linux-vs-compat trace cannot yet run against it; no divergence result is
-claimed.
+(`results/e1-persistent-kvm-20261001/guest.log`). Pinned libbpf resolves
+those relocations, but maps every arena into userspace before loading its
+program, which conflicts with the exclusive lease. The current harness
+precreates the arena and asks libbpf to reuse its FD, avoiding that mapping;
+the fixed first page replaces the arena globals. These are loader and source
+codegen choices, not verifier changes.
+
+In a real 4-vCPU, 3072 MiB KVM guest, the combined persistent entry now
+**loads** on the pinned 7.1.8 verifier with L1 services and lease admission:
+`results/e1-lease-20261001/persistent-final-load/guest.log`. The image reports
+`7.1.8-00136-g80a2c5e38b73-dirty`, SHA-256
+`9c6ca2972e0a66721a068e8a0308d0066bf1ec6a07eda4d9cc2906bd2eda65b3`.
+The program has 5,706 processed instructions, max states/insn 10, 396 total
+states, 372 peak states; the verifier's stack summary is
+`0+64+0+72+0+40+0+0+0+0+0+0+0+104+40+0+0` bytes across its functions.
+A user `mmap` of the leased arena at its configured address fails with
+`EBUSY` (errno 16). `make kvm-test` passed all four KVM suites on this image
+(`results/e1-lease-20261001/kvm-test-20261001T101643Z/`).
+
+This is a verifier load, **not pipe execution**. The entry still covers only
+read/write and synthesizes its own empty object; poll, release, transfer of a
+live Linux pipe and the D differential adapter are pending. Arena-SFI gives
+isolation, not verification or semantic correctness.
 
 ## Reproduction
 
