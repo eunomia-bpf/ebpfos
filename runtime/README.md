@@ -11,7 +11,8 @@ candidate, and invokes `publish` for one compare-and-publish transaction. The
 schema hash is an application migration check, not a kernel privilege check.
 On an import or publish failure, `abort_import` discards candidate state and
 `resume` reopens the old epoch. The control FD also reopens its gate on close.
-`ebpfos_runtime_call` is only a test and diagnostic entry.
+`ebpfos_runtime_call` is only a test and diagnostic entry. A control-plane
+client may omit `ops.call`; a diagnostic call then returns `ENOTSUP`.
 
 `ebpfos_runtime_kernel_quiesce` and `ebpfos_runtime_kernel_resume` are ioctl
 adapters for `/dev/ebpfos`. `ebpfosctl gate-run <handle> <expected-epoch>

@@ -162,6 +162,18 @@ int main(void)
 	assert(p2.counter == CALLS && p3.counter == 0);
 	assert(!atomic_load(&mixed));
 	ebpfos_runtime_destroy(runtime);
+
+	/* A live kernel route does not require a userspace diagnostic callback. */
+	ops.call = NULL;
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, schema, &ops));
+	assert(!ebpfos_runtime_replace(runtime, HANDLE, 0, &v1));
+	errno = 0;
+	assert(ebpfos_runtime_call(runtime, HANDLE, 7, NULL, 0,
+				   NULL, &(size_t){ 0 }) == -1);
+	assert(errno == ENOTSUP);
+	ebpfos_runtime_destroy(runtime);
 	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1");
 	return 0;
 }

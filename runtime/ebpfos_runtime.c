@@ -75,8 +75,7 @@ int ebpfos_runtime_register(struct ebpfos_runtime *runtime, uint64_t handle,
 	if (!runtime || !handle || !contract_id || !schema_hash || !ops ||
 	    !ops->admit || !ops->quiesce || !ops->resume ||
 	    !ops->export_state || !ops->import_state ||
-	    !ops->abort_import || !ops->release_state || !ops->publish ||
-	    !ops->call) {
+	    !ops->abort_import || !ops->release_state || !ops->publish) {
 		errno = EINVAL;
 		return -1;
 	}
@@ -156,6 +155,11 @@ int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
 	if (!object->package) {
 		pthread_mutex_unlock(&runtime->lock);
 		errno = ENOENT;
+		return -1;
+	}
+	if (!object->ops.call) {
+		pthread_mutex_unlock(&runtime->lock);
+		errno = ENOTSUP;
 		return -1;
 	}
 	object->active++;

@@ -10,6 +10,10 @@
 - Real 4-vCPU KVM `make kvm-test`: 5/5 PASS at
   `results/kvm-test-20261001T135321Z/`; raw build log at
   `results/r-final-20261001/make-kvm-test-pinned.log`.
+- Control-only registrations no longer need a userspace diagnostic `call`
+  callback. Host check and real 4-vCPU KVM control test pass at
+  `results/r-control-20261001/{check.log,kvm/console.log}` (cached guest
+  kernel `df16121768f2`; this step changes only userspace code).
 - BTF-generated `.struct_ops.link` candidates for `file_operations` and
   `net_device_ops` compile, but both fail guest admission: no registered
   struct_ops value type, direct load `ENOTSUPP`. Raw 4-vCPU KVM probe:
@@ -23,5 +27,6 @@
 - Recommendation: keep L1 for mem and dummy. No struct_ops target timing is
   available because neither candidate loads. The component times include
   provider and effect-service work; see `structops-eval/README.md`.
-- Next: revisit struct_ops only if upstream registers these types with
-  live-object lifetime and update support.
+- Next: develop a non-sleepable L1 entry for IRQ/softirq providers with
+  context-safe services; revisit struct_ops only if upstream registers these
+  types with live-object lifetime and update support.

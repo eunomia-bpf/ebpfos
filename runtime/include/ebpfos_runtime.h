@@ -41,7 +41,7 @@ struct ebpfos_contract_ops {
 	int (*publish)(uint64_t handle, uint64_t expected_epoch,
 		       uint64_t next_epoch, const struct ebpfos_runtime_package *package,
 		       void *context);
-	/* Diagnostic calls only. Kernel object dispatch uses the kernel root. */
+	/* Optional diagnostic callback. Kernel object dispatch uses the kernel root. */
 	int (*call)(const struct ebpfos_runtime_package *package, uint64_t epoch,
 		    uint64_t method, const void *input, size_t input_size,
 		    void *output, size_t *output_size, void *context);
