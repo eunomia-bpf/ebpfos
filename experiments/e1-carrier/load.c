@@ -22,6 +22,7 @@ int main(int argc, char **argv)
     struct bpf_map *map;
     struct utsname uts;
     int err;
+    int log_level = getenv("E1_LOG_LEVEL") ? atoi(getenv("E1_LOG_LEVEL")) : 1;
 
     if (argc != 2) {
         fprintf(stderr, "usage: %s object.o\n", argv[0]);
@@ -43,7 +44,7 @@ int main(int argc, char **argv)
     map = bpf_object__find_map_by_name(obj, "arena");
     if (map) bpf_map__set_map_extra(map, 1ull << 44);
     bpf_object__for_each_program(prog, obj) {
-        bpf_program__set_log_level(prog, 1);
+        bpf_program__set_log_level(prog, log_level);
         bpf_program__set_log_buf(prog, verifier_log, sizeof(verifier_log));
     }
     err = bpf_object__load(obj);

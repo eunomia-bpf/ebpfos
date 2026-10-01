@@ -34,14 +34,16 @@ ldd "$RUN/rootfs/e1-load" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//)
   cp -L "$lib" "$RUN/rootfs$lib"
 done
 printf '%s\n' ${E1_CASES:-poll release read write} > "$RUN/rootfs/cases"
+printf '%s\n' "${E1_LOG_LEVEL:-1}" > "$RUN/rootfs/log_level"
 cat > "$RUN/rootfs/init" <<'INIT'
 #!/bin/sh
 export PATH=/bin:/usr/bin
+export E1_LOG_LEVEL=$(/bin/busybox cat /log_level)
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
 printf 'E1_GUEST_BEGIN\n'
 /bin/busybox uname -a
-for name in $(cat /cases); do
+for name in $(/bin/busybox cat /cases); do
   printf 'E1_CASE_BEGIN %s\n' "$name"
   if [ -s "/$name.o" ]; then /e1-load "/$name.o"; else printf 'COMPILE_FAIL %s\n' "$name"; fi
   printf 'E1_CASE_END %s\n' "$name"

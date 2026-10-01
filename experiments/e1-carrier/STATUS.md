@@ -7,4 +7,5 @@
 - Blocker sequence for read: scalar arena pointer → missing `arg:arena` → 8193-jump complexity.
 - Blocker sequence for write: scalar arena pointer → missing `arg:arena` → arena return from global subprogram.
 - The former three-blocker stop rule was removed; phase 2 work is in progress.
-- Next: one joint KVM gate with detailed verifier metrics, then replace diagnostic stubs with real services where available.
+- Arena page alloc/refcount/free now load on stock verifier: `results/e1-phase2-page-free-20261001/guest.log` (write 4159) and `results/e1-phase2-page-free-read-20261001/guest.log` (read 538). Reference decrement requires a real component lock; current mutex stub does not supply it.
+- Next: replace lock/copy services where upstream supports them, measure final stack/call-depth/complexity, and classify remaining L1 crossings.

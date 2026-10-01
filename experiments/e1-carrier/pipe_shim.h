@@ -58,7 +58,7 @@ typedef _Bool bool;
 #define PIPE_BUF_FLAG_PACKET 0x08
 #define PIPE_BUF_FLAG_CAN_MERGE 0x10
 #define PIPE_BUF_FLAG_WHOLE 0x20
-struct page { unsigned long token; };
+struct page { unsigned int refs; };
 struct e1_wait { unsigned long lock; };
 struct pipe_inode_info;
 struct pipe_buffer;
@@ -125,8 +125,8 @@ noinline void e1_free_pipe(struct pipe_inode_info __arena __arg_arena *p) { asm 
 #define __GFP_ACCOUNT 0x2
 #define current 0
 static noinline struct page __arena __arg_arena *e1_alloc_page(unsigned int flags);
-noinline int e1_page_count(struct page __arena __arg_arena *p) { int n=1; asm volatile("" : "+r"(n) : "r"(p)); return n; }
-noinline void e1_put_page(struct page __arena __arg_arena *p) { asm volatile("" : : "r"(p) : "memory"); }
+noinline int e1_page_count(struct page __arena __arg_arena *p);
+noinline void e1_put_page(struct page __arena __arg_arena *p);
 noinline void e1_pipe_buf_release(struct pipe_inode_info __arena __arg_arena *p, struct pipe_buffer __arena __arg_arena *b) { asm volatile("" : : "r"(p),"r"(b) : "memory"); }
 noinline int e1_pipe_buf_confirm(struct pipe_inode_info __arena __arg_arena *p, struct pipe_buffer __arena __arg_arena *b) { int n=0; asm volatile("" : "+r"(n) : "r"(p),"r"(b)); return n; }
 noinline int e1_copy_to_iter(struct page __arena __arg_arena *p, unsigned int off, size_t len, struct iov_iter __arena __arg_arena *it) { int n=0; asm volatile("" : "+r"(n) : "r"(p),"r"(off),"r"(len),"r"(it)); return n; }

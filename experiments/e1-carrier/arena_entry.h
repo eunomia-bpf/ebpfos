@@ -10,6 +10,7 @@ struct {
 } arena SEC(".maps");
 extern void __arena *bpf_arena_alloc_pages(void *map, void __arena *addr,
                                            unsigned int count, int node, unsigned long flags) __ksym;
+extern void bpf_arena_free_pages(void *map, void __arena *ptr, unsigned int count) __ksym;
 static __attribute__((always_inline)) inline void __arena *e1_alloc(unsigned int pages) {
   void __arena *p = bpf_arena_alloc_pages(&arena, NULL, pages, -1, 0);
   E1_CAST_KERN(p);
