@@ -1,0 +1,2 @@
+# Initial brd ownership root; add generated import rules when U's ABI lands.
+root	brd_submit_bio	0	bio

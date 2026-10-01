@@ -29,12 +29,12 @@
   faulted once, retried natively, and compared all bytes:
   `results/m1-native-20261001T095815Z/`. That image included concurrent
   uncommitted L1 edits; a committed-kernel rerun remains necessary.
-- Extracted `submit_bio` closure retains native pointers; see `boundary.md`.
-- A fixed arena root verifier-loads as a component in 4-vCPU KVM
-  (`results/m1-effect-20261001T101733Z/`); unflagged execution preserves its
-  value across two calls (`results/m1-effect-20261001T101725Z/`). The L1
-  image has uncommitted admission edits; component dispatch is untested.
+- Shared foreign-handle pass compiles unchanged veth plain xmit and a BPF
+  fixture; raw: `results/m1-20261001/veth-regression/`, `foreign-test8/`.
+- Unchanged brd O0 foreign audit: 30 crossing kinds; raw:
+  `results/m1-foreign-20261001/`. See `boundary.md`.
 - Arena VMA writable accounting fixed in kernel `7c786b7f4`; an unmapped
   `.addr_space.1` component loads in KVM: `results/m1-lease-20261001/kvm/guest.log`.
-- Source-derived brd anchor/page lowering and checksum takeover remain.
+- Blocked on U's BTF-generated import ABI: per-kind services are frozen;
+  brd has no admitted provider or checksummed component takeover yet.
   Arena compat isolates; it does not verify.
