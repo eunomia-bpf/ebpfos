@@ -27,3 +27,11 @@ coordinator.
   112 foreign field sites (mostly splice), shmem 169 core-object sites;
   automatic inventory works, automatic cutting needs alias/escape, op-table,
   lock and RCU analysis (phase 2 running).
+- 2026-10-01: E1 phase 1 (`e5e181a`, upstream 7.1.8, real KVM): reduced
+  arena `pipe_poll`/`pipe_release` load on the stock verifier; `anon_pipe_read`
+  hits the 8193-jump sequence limit and `anon_pipe_write` a global function
+  returning an arena pointer — both being retried with upstream idioms
+  (global `__arg_arena` functions, scalar return + cast) plus real services.
+- 2026-10-01: removed checks that protect no safety property (`648f44a`):
+  admission provenance/certificate build gate, MVP terminal-bar contracts and
+  checks, KOperation donor checks; kernel package signing removal is in lane K.
