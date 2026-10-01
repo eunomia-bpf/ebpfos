@@ -46,6 +46,12 @@ path. BPF callers may use `bpf_ebpfos_executor_root_call` for the same root.
 This entry runs a sleepable syscall-type provider and its gate may wait. It is
 for process/faultable context, not softirq, hard IRQ or NMI. Those contexts
 need a separate non-sleepable entry with an IRQ-safe gate and effect surface.
+The shared gate now offers `ebpfos_component_gate_try_enter`: it saves IRQ
+state and returns immediately when migration has closed the gate. An IRQ
+boundary must handle that result as part of its contract, for example by
+quiescing the source or retaining an event for replay; silently falling back
+to native code could mutate state after export. No current L1 provider uses
+the IRQ entry yet.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old
