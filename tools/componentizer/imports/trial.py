@@ -62,13 +62,18 @@ def provider_slices(target, provider_roots, provider_files):
     with (target / "provider-slices.tsv").open("w") as stream:
         stream.write("object\troots\tir\n")
         for obj, names in sorted(provider_roots.items()):
-            digest = hashlib.sha256(str(obj).encode()).hexdigest()[:16]
-            sliced = target / f"provider-{digest}.ll"
-            command = ["llvm-extract", *[f"--func={name}" for name in sorted(names)],
-                       "--recursive", "-S", str(provider_files[obj]),
-                       "-o", str(sliced)]
-            if not run(command, target / f"provider-{digest}.log"):
-                return None
+            object_id = hashlib.sha256(str(obj).encode()).hexdigest()[:16]
+            roots_id = hashlib.sha256("\0".join(sorted(names)).encode()).hexdigest()[:16]
+            sliced = target / f"provider-{object_id}-{roots_id}.ll"
+            if not sliced.exists():
+                command = ["llvm-extract", *[f"--func={name}" for name in sorted(names)],
+                           "--recursive", "-S", str(provider_files[obj]),
+                           "-o", str(sliced)]
+                if not run(command, target / f"provider-{object_id}-{roots_id}.log"):
+                    return None
+                for old in target.glob(f"provider-{object_id}-*.ll"):
+                    if old != sliced:
+                        old.unlink()
             paths.append(str(sliced))
             stream.write(f"{obj}\t{','.join(sorted(names))}\t{sliced}\n")
     return paths
@@ -84,6 +89,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
     target.mkdir(parents=True, exist_ok=True)
     if depth == 0:
         (target / "recursion.tsv").unlink(missing_ok=True)
+        for path in target.glob("provider-*.ll"):
+            path.unlink()
     lower_command = shlex.split((original / "lower-command.txt").read_text())
     source = lower_command[lower_command.index("-S") + 1]
     own_source = str(source).split("/sources/", 1)[-1].removesuffix("/source.ll") + ".c"
@@ -212,7 +219,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                 # Keep raw logs and inventories, but release the prior IR.
                 for suffix in ("*.ll", "*.bc"):
                     for path in target.glob(suffix):
-                        path.unlink()
+                        if not path.name.startswith("provider-"):
+                            path.unlink()
                 return build_one(unit, p_round, imports, providers, compiled, out,
                                  table, arena, extra_ir,
                                  subprogram_plugin, build, commands, definitions,
