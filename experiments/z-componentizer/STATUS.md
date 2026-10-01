@@ -7,4 +7,5 @@
 - Normal x86 Kbuild: `results/z-eventfd-kbuild-20261001/` built unmodified `fs/eventfd.o` with the pass (five retained definitions). Owned struct is 40 B there versus 48 B on BPF arch.
 - KVM: `results/z-eventfd-kvm-20261001/guest.log`, real Linux 7.1.8, four vCPUs; libbpf `OPEN_FAIL -2` on `_copy_from_user` BTF before verifier. No load or execution claim.
 - L1 gaps: route handles only iter methods, while eventfd also needs `.write`, poll, release; current effect lock is a mutex but source uses IRQ spin locking. E2 task bitfield label aliases `in_eventfd` to its storage word.
+- IR root report: `results/z-eventfd-roots-20261001/`; all 11 BPF entry GEPs (nine under x86 Kbuild) for owned state start at native `file.private_data`. No arena offset/handle origin exists yet.
 - Next: arena address-space rewrite and stable object handle; kernel-side L1 lock/wait state; typed file/task/copy imports; loop and entry lowering; stock-verifier load. Arena compat gives isolation, not verification.

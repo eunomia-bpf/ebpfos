@@ -159,6 +159,46 @@ public:
       visit(entry);
     }
     if (const char *dir = std::getenv("Z_COMPONENTIZER_DIR")) {
+      if (unit == "eventfd") {
+        SmallString<256> rootsPath(dir);
+        sys::path::append(rootsPath, "eventfd-roots.tsv");
+        std::error_code rootsError;
+        raw_fd_ostream roots(rootsPath, rootsError, sys::fs::OF_None);
+        if (!rootsError) {
+          roots << "function\tfield_index\troot\tlocation\n";
+          for (GlobalValue *global : selected) {
+            auto *function = dyn_cast<Function>(global);
+            if (!function) continue;
+            for (Instruction &instruction : instructions(function)) {
+              auto *gep = dyn_cast<GetElementPtrInst>(&instruction);
+              if (!gep || objectClass(gep->getSourceElementType()) != "eventfd_ctx")
+                continue;
+              StringRef root = "unknown";
+              Value *base = gep->getPointerOperand()->stripPointerCasts();
+              if (auto *load = dyn_cast<LoadInst>(base)) {
+                auto *origin = dyn_cast<GetElementPtrInst>(
+                    load->getPointerOperand()->stripPointerCasts());
+                if (origin && objectClass(origin->getSourceElementType()) == "file" &&
+                    origin->getNumIndices() == 2) {
+                  if (auto *field = dyn_cast<ConstantInt>(origin->getOperand(2));
+                      field && field->getZExtValue() == 4)
+                    root = "native_file.private_data";
+                }
+              } else if (isa<Argument>(base)) root = "function_argument";
+              else if (isa<CallBase>(base)) root = "call_result";
+              roots << function->getName() << '\t';
+              if (gep->getNumIndices() == 2)
+                if (auto *field = dyn_cast<ConstantInt>(gep->getOperand(2)))
+                  roots << field->getZExtValue();
+              roots << '\t' << root << '\t';
+              if (DebugLoc loc = instruction.getDebugLoc())
+                roots << loc->getFilename() << ':' << loc.getLine();
+              else roots << "<no-debug>";
+              roots << '\n';
+            }
+          }
+        }
+      }
       SmallString<256> path(dir);
       sys::path::append(path, (unit + "-package.tsv").str());
       std::error_code error;
