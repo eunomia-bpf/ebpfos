@@ -248,6 +248,68 @@ public:
   }
 };
 
+class ImportLoweringPass : public PassInfoMixin<ImportLoweringPass> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    StringRef unit = unitName(module);
+    if (unit.empty()) return PreservedAnalyses::all();
+    LLVMContext &ctx = module.getContext();
+    Type *i64 = Type::getInt64Ty(ctx);
+    Type *i32 = Type::getInt32Ty(ctx);
+    PointerType *ptr = PointerType::get(ctx, 0);
+    FunctionCallee current = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_current_handle",
+        FunctionType::get(i64, {}, false));
+    FunctionCallee copyToIter = module.getOrInsertFunction(
+        "bpf_ebpfos_effect_copy_to_iter",
+        FunctionType::get(i64, {i64, ptr, i32}, false));
+    cast<Function>(current.getCallee())->setSection(".ksyms");
+    cast<Function>(copyToIter.getCallee())->setSection(".ksyms");
+    SmallVector<CallInst *, 8> sites;
+    for (Function &function : module)
+      if (!function.isDeclaration())
+        for (Instruction &instruction : instructions(function)) {
+          auto *call = dyn_cast<CallInst>(&instruction);
+          if (call && call->getCalledFunction() &&
+              call->getCalledFunction()->getName() == "_copy_to_iter")
+            sites.push_back(call);
+        }
+    std::unique_ptr<raw_fd_ostream> file;
+    if (const char *dir = std::getenv("Z_COMPONENTIZER_DIR")) {
+      SmallString<256> path(dir);
+      sys::path::append(path, (unit + "-imports.tsv").str());
+      std::error_code error;
+      file = std::make_unique<raw_fd_ostream>(path, error, sys::fs::OF_None);
+      if (error) file.reset();
+    }
+    raw_ostream &report = file ? *file : errs();
+    report << "function\timport\tresult\n";
+    unsigned converted = 0;
+    for (CallInst *call : sites) {
+      auto *size = call->arg_size() == 3 ?
+          dyn_cast<ConstantInt>(call->getArgOperand(1)) : nullptr;
+      report << call->getFunction()->getName() << "\t_copy_to_iter\t";
+      if (!size || size->getZExtValue() > 256) {
+        report << "needs_bounded_size\n";
+        continue;
+      }
+      IRBuilder<> builder(call);
+      Value *handle = builder.CreateCall(current);
+      CallInst *replacement = builder.CreateCall(copyToIter,
+          {handle, call->getArgOperand(0),
+           ConstantInt::get(i32, size->getZExtValue())});
+      replacement->setDebugLoc(call->getDebugLoc());
+      call->replaceAllUsesWith(replacement);
+      call->eraseFromParent();
+      report << "scoped_kfunc\n";
+      ++converted;
+    }
+    errs() << "componentizer: lowered " << converted
+           << " scoped iterator imports\n";
+    return converted ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+
 class PipeInventory : public PassInfoMixin<PipeInventory> {
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
@@ -443,6 +505,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 [](ModulePassManager &passes, OptimizationLevel) {
                   if (std::getenv("Z_COMPONENT_ARENA"))
                     passes.addPass(OwnedArenaPass());
+                  if (std::getenv("Z_COMPONENT_IMPORTS"))
+                    passes.addPass(ImportLoweringPass());
                   if (std::getenv("Z_COMPONENT_PACKAGE"))
                     passes.addPass(PipePackage());
                 });
@@ -451,6 +515,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                    ArrayRef<PassBuilder::PipelineElement>) {
                   if (name == "z-componentizer") passes.addPass(PipeInventory());
                   else if (name == "z-arena") passes.addPass(OwnedArenaPass());
+                  else if (name == "z-imports") passes.addPass(ImportLoweringPass());
                   else if (name == "z-package") passes.addPass(PipePackage());
                   else return false;
                   return true;

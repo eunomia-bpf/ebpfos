@@ -52,6 +52,8 @@ def main():
                         help="F lane: select one source function for a verifier probe")
     parser.add_argument("--f-function", help="F lane: source function to probe")
     parser.add_argument("--arena", action="store_true", help="move E2-owned scalar field accesses to arena AS1")
+    parser.add_argument("--imports", action="store_true",
+                        help="lower supported typed imports to scoped L1 services")
     parser.add_argument("--link-roots", action="store_true",
                         help="link the generic handle-to-arena-offset map and emit BPF ELF")
     parser.add_argument("--anchor", default="file.private_data",
@@ -60,8 +62,8 @@ def main():
                         help="E2 owned-state TSV (default: repository result)")
     parser.add_argument("--cpu", default="v3", help="LLVM BPF CPU (default: v3)")
     args = parser.parse_args()
-    if (args.package or args.arena) and not args.plugin:
-        parser.error("--package and --arena require --plugin")
+    if (args.package or args.arena or args.imports) and not args.plugin:
+        parser.error("--package, --arena and --imports require --plugin")
     if bool(args.f_mode) != bool(args.f_function):
         parser.error("--f-mode and --f-function must be used together")
     if args.f_mode and (not args.plugin or args.package or args.arena):
@@ -131,6 +133,8 @@ def main():
     env["Z_COMPONENTIZER_DIR"] = str(out)
     if args.package:
         env["Z_COMPONENT_PACKAGE"] = "1"
+    if args.imports:
+        env["Z_COMPONENT_IMPORTS"] = "1"
     if args.f_mode:
         env["F_COMPONENT_MODE"] = args.f_mode
         env["F_COMPONENT_FUNCTION"] = args.f_function
