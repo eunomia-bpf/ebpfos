@@ -7,14 +7,8 @@ struct thread_info {
   unsigned int cpu;
   int preempt_count;
 };
-#define TIF_NEED_RESCHED 0
-#define TIF_SIGPENDING 1
-#define TIF_NOTIFY_SIGNAL 2
-#define TIF_NOTIFY_RESUME 3
-#define _TIF_NEED_RESCHED (1UL << TIF_NEED_RESCHED)
-#define _TIF_SIGPENDING (1UL << TIF_SIGPENDING)
-#define _TIF_NOTIFY_SIGNAL (1UL << TIF_NOTIFY_SIGNAL)
-#define _TIF_NOTIFY_RESUME (1UL << TIF_NOTIFY_RESUME)
+#define HAVE_TIF_NEED_RESCHED_LAZY
+#include <asm-generic/thread_info_tif.h>
 extern struct thread_info *ebpfos_thread_info(void)
   __attribute__((section(".ksyms")));
 #define current_thread_info() ebpfos_thread_info()
