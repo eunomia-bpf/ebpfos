@@ -14,10 +14,12 @@ ln -s busybox "$RUN/rootfs/bin/sh"
 cp /usr/sbin/ip "$RUN/rootfs/sbin/ip"
 cp "$BUILD/drivers/net/dummy.ko" "$RUN/rootfs/dummy.ko"
 cp "$BUILD/drivers/net/veth.ko" "$RUN/rootfs/veth.ko"
-# Pahole 1.25 emits module BTF this pinned kernel rejects (raw failure retained).
-# Remove BTF only from the native workload copies; the source .ko files stay intact.
-objcopy --remove-section .BTF "$RUN/rootfs/dummy.ko"
-objcopy --remove-section .BTF "$RUN/rootfs/veth.ko"
+# A stale module/vmlinux BTF mismatch was observed in native-kvm-2. Keep the
+# raw module BTF by default; retain the diagnostic workaround for comparison.
+if [ "${M2_STRIP_BTF:-0}" = 1 ]; then
+    objcopy --remove-section .BTF "$RUN/rootfs/dummy.ko"
+    objcopy --remove-section .BTF "$RUN/rootfs/veth.ko"
+fi
 gcc -O2 -static -o "$RUN/rootfs/exit" "$ROOT/experiments/e1-carrier/exit.c"
 ldd /usr/sbin/ip | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do

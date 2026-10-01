@@ -16,9 +16,13 @@ driver with Clang 18.1.3 `--target=bpf`. Both emit LLVM IR. Neither emits a
 complete BPF object: dummy hits the five-register BPF call ABI at the
 six-argument `alloc_netdev_mqs` import; veth hits that ABI at
 `rtnl_create_link` and the 512-byte BPF stack limit in `veth_newlink`.
-These diagnostics are before verifier load. The IR still has native pointers
-and unresolved imports, with no arena ownership rewrite or typed network L1
-services. Arena compat would provide isolation, not verification.
+The separate `tools/componentizer/arena_abi_pass.cpp` packs such calls into
+arena argument structs and moves large locals into per-invocation arena
+frames. With that pass, both full-source BPF ELFs emit; a 600-byte fixture
+also passes the LLVM verifier and BPF backend. This is still before a kernel
+verifier load. The objects contain unresolved packed service imports and
+native pointers, with no owned-state migration or typed network L1 effects.
+Arena compat would provide isolation, not verification.
 
 The module boundary exposes calls, but it does not itself isolate data:
 `veth_priv` sits in `net_device` private storage and holds pointers to peer
@@ -29,19 +33,22 @@ registered for sleepable `BPF_PROG_TYPE_SYSCALL` programs, while network TX
 and NAPI paths include non-sleepable contexts; they cannot be reused as-is.
 
 The real four-vCPU KVM native baseline is
-`results/m2-net-20261001/native-kvm-4/guest.log`: dummy transmitted five
-packets, and veth passed 10/10 pings across namespaces. The guest uses
-BTF-free copies of the native modules because the first run's unmodified
-`.ko` files failed module BTF validation (`native-kvm-2/guest.log`); the
-original `.ko` files and BTF remain intact. This is a native workload
-baseline, not a component load or live-replacement result.
+`results/m2-net-20261001/native-btf-stable/guest.log`: unmodified modules
+with BTF loaded, dummy transmitted five packets, and veth passed 10/10 pings
+across namespaces. The first module BTF failure (`native-kvm-2/guest.log`)
+occurred with modules older than the shared `vmlinux`. Rebuilding the image
+and modules together with `CONFIG_LOCALVERSION_AUTO=n` removed both BTF and
+version-magic failures. This is a native workload baseline, not a component
+load or live-replacement result.
 
 Incremental arch cost: one new `asm/vmalloc.h`, 5 lines/182 bytes, with no
 new L1 service yet. The compilation reused 18 local and 50 generic arch
 headers. Veth's front-end diagnostic uses `PAGE_OFFSET=0` to select the
 existing page-pool fallback for an unknown compile-time kernel base.
 
-Next: Z's ownership-to-arena and handle lowering must reach network object
-fields; typed skb/netdev/NAPI effects and a generic `net_device_ops` route
-must exist before a stock-verifier load and cutover can be tested. The current
-L1 service set has no network route.
+The current BPF objects are diagnostic: the pass-generated packed imports
+have no implementations, and frame allocation failure and network-context
+admission still need contract-specific handling. Next: Z's ownership-to-arena
+and handle lowering must reach network object fields; typed skb/netdev/NAPI
+effects and a generic `net_device_ops` route must exist before a
+stock-verifier load and cutover can be tested.
