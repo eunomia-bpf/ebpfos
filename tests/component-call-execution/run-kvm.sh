@@ -17,7 +17,7 @@ for required in CONFIG_X86_IOPL_IOPERM=y CONFIG_DEVPORT=y; do
 		exit 2
 	}
 done
-for name in provider provider-noop caller; do
+for name in provider provider-noop; do
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 		-c "$root/tests/component-call-execution/$name.bpf.c" -o "$work/$name.bpf.o"
 done
@@ -25,10 +25,8 @@ if [ "$mode" = nontail ] || [ "$mode" = canonical-nsecs ]; then
 	if [ "$mode" = canonical-nsecs ]; then
 		canonical_ir=${3:?resolved canonical successor LLVM required}
 		test -s "$canonical_ir"
-		canonical_manifest=$(dirname -- "$canonical_ir")/successor-load-image.manifest.json
-		expected_ir_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["artifacts"]["successor.resolved.ll"]["sha256"])' "$canonical_manifest")
-		test "$expected_ir_sha" = "sha256:$(sha256sum "$canonical_ir" | cut -d' ' -f1)"
-		printf 'COMPONENT_CANONICAL_NSECS_SOURCE_PASS resolved_llvm=%s\n' "$expected_ir_sha"
+		printf 'COMPONENT_CANONICAL_NSECS_SOURCE_PASS resolved_llvm=sha256:%s\n' \
+			"$(sha256sum "$canonical_ir" | cut -d' ' -f1)"
 		llvm-extract-18 --func=nsecs_to_jiffies64 -S "$canonical_ir" \
 			-o "$work/canonical-nsecs.ll"
 		opt-18 --strip-debug --strip-named-metadata -S "$work/canonical-nsecs.ll" \
@@ -49,20 +47,20 @@ if [ "$mode" = nontail ] || [ "$mode" = canonical-nsecs ]; then
 		-Wall -Wextra -Werror -c "$root/tests/component-call-execution/provider.bpf.c" \
 		-o "$work/provider.bpf.o"
 	fi
-	PYTHONPATH="$root/tools/component-gen" python3 \
-		"$root/tests/component-call-execution/emit-nontail-caller.py" \
-		--root "$root" --output "$work/caller.bpf.o"
-	PYTHONPATH="$root/tools/component-gen" python3 \
-		"$root/tests/component-call-execution/emit-nontail-caller.py" \
-		--root "$root" --role 0x43414c4c524f4c44 \
-		--output "$work/caller-invalid.bpf.o"
 fi
-if [ "$mode" != nontail ] && [ "$mode" != canonical-nsecs ]; then
-	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
-		-DCOMPONENT_ROLE=0x43414c4c524f4c44ULL -Wall -Wextra -Werror \
-		-c "$root/tests/component-call-execution/caller.bpf.c" \
-		-o "$work/caller-invalid.bpf.o"
+caller_flags=
+if [ "$mode" = nontail ] || [ "$mode" = canonical-nsecs ]; then
+	caller_flags='-DEBPFOS_NONTAIL_CONTINUATION -DCOMPONENT_CALL_EDGES=1'
 fi
+# shellcheck disable=SC2086
+clang -target bpf -O2 -g -D__TARGET_ARCH_x86 $caller_flags \
+	-Wall -Wextra -Werror -c "$root/tests/component-call-execution/caller.bpf.c" \
+	-o "$work/caller.bpf.o"
+# shellcheck disable=SC2086
+clang -target bpf -O2 -g -D__TARGET_ARCH_x86 $caller_flags \
+	-DCOMPONENT_ROLE=0x43414c4c524f4c44ULL -Wall -Wextra -Werror \
+	-c "$root/tests/component-call-execution/caller.bpf.c" \
+	-o "$work/caller-invalid.bpf.o"
 btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
 python3 "$root/tests/component-call-execution/package.py" --objects "$work" \

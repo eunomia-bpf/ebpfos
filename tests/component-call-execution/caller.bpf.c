@@ -54,7 +54,13 @@ int component_caller(struct frame *frame)
 		error = bpf_ebpfos_executor_root_call(&call, sizeof(call));
 		if (error)
 			return error;
-		if (call.provider_status != 0x2a || call.context.status ||
+		if (call.provider_status !=
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+		    0 ||
+#else
+		    0x2a ||
+#endif
+		    call.context.status ||
 		    call.context.output_size != 8)
 			return -71;
 		if (edge != COMPONENT_CALL_EDGES - 1) {
@@ -64,7 +70,17 @@ int component_caller(struct frame *frame)
 	}
 	frame->status = 0;
 	frame->output_size = 8;
+#ifdef EBPFOS_NONTAIL_CONTINUATION
+	{
+		u64 value;
+
+		__builtin_memcpy(&value, call.context.output, sizeof(value));
+		value += 7;
+		__builtin_memcpy(frame->output, &value, sizeof(value));
+	}
+#else
 	__builtin_memcpy(frame->output, call.context.output, 8);
+#endif
 	__builtin_memcpy(frame->output + 8, &call.observed_epoch, 8);
 	__builtin_memcpy(frame->output + 16, &call.provider_prog_id, 4);
 	return 0;
