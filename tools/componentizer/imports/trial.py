@@ -173,6 +173,11 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                 with (target / "recursion.tsv").open("a") as stream:
                     for obj in fresh:
                         stream.write(f"{depth + 1}\t{commands[obj][0]}\n")
+                # Each hop rebuilds from the root plus its provider list.
+                # Keep raw logs and inventories, but release the prior IR.
+                for suffix in ("*.ll", "*.bc"):
+                    for path in target.glob(suffix):
+                        path.unlink()
                 return build_one(unit, p_round, imports, providers, compiled, out,
                                  table, arena, [*extra_ir, *next_ir],
                                  subprogram_plugin, build, commands, definitions,
@@ -260,6 +265,8 @@ def main():
             for path in (args.out / "components" / unit).glob("*.ll"):
                 path.unlink()
             for path in (args.out / "components" / unit).glob("*.bc"):
+                path.unlink()
+            for path in (args.out / "providers").rglob("*.ll"):
                 path.unlink()
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
