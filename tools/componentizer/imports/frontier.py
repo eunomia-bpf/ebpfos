@@ -59,7 +59,7 @@ def main():
                      for source, kind in found}
             if name.startswith("llvm."):
                 status = "compiler_intrinsic"
-            elif name.startswith(("__ebpfos_", "bpf_ebpfos_effect_")):
+            elif name.startswith(("__SCT__", "__ebpfos_", "bpf_ebpfos_effect_")):
                 status = "generated_operation"
             elif not found:
                 status = "no_same_build_definition"

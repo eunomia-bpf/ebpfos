@@ -118,6 +118,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
         provider_roots = collections.defaultdict(set)
         provider_files = {}
         for name in imports[key]:
+            if name.startswith("__SCT__"):
+                continue
             row = providers[name]
             if (row["resolution"] != "same_build_c" or
                     compiled[row["object"]]["status"] != "compiled" or
@@ -208,6 +210,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             stream.write("import\tsource\tobject\tbinding\n")
             if commands:
                 for name in sorted(names):
+                    if name.startswith("__SCT__"):
+                        continue
                     if len(definitions[name]) != 1:
                         continue
                     obj = next(iter(definitions[name]))
@@ -217,6 +221,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
         if build and names:
             fresh = collections.defaultdict(set)
             for name in names:
+                if name.startswith("__SCT__"):
+                    continue
                 if len(definitions[name]) != 1:
                     continue
                 obj = next(iter(definitions[name]))
