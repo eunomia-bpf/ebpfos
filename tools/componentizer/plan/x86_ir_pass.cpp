@@ -175,6 +175,52 @@ struct Lower : PassInfoMixin<Lower> {
             replacement = builder.CreateAtomicRMW(
                 AtomicRMWInst::Add, call->getArgOperand(0), call->getArgOperand(1),
                 MaybeAlign(rule == "atomic_xadd32" ? 4 : 8), AtomicOrdering::SequentiallyConsistent);
+          } else if ((rule == "atomic_cmpxchg_old" || rule == "atomic_cmpxchg_flag") &&
+                     isa<CallInst>(call) && call->arg_size() == 4) {
+            bool flagged = rule == "atomic_cmpxchg_flag";
+            Value *memory = call->getArgOperand(0);
+            Value *duplicate = call->getArgOperand(flagged ? 2 : 3);
+            Value *expected = call->getArgOperand(flagged ? 3 : 2);
+            Value *desired = call->getArgOperand(1);
+            if (memory->stripPointerCasts() == duplicate->stripPointerCasts() &&
+                expected->getType() == desired->getType() &&
+                expected->getType()->isFirstClassType()) {
+              unsigned width = M.getDataLayout().getTypeStoreSize(expected->getType());
+              auto *pair = builder.CreateAtomicCmpXchg(
+                  memory, expected, desired, MaybeAlign(width),
+                  AtomicOrdering::SequentiallyConsistent,
+                  AtomicOrdering::SequentiallyConsistent);
+              Value *old = builder.CreateExtractValue(pair, 0);
+              if (flagged) {
+                Value *ok = builder.CreateZExt(builder.CreateExtractValue(pair, 1),
+                                              builder.getInt8Ty());
+                Value *result = PoisonValue::get(call->getType());
+                result = builder.CreateInsertValue(result, ok, 0);
+                replacement = builder.CreateInsertValue(result, old, 1);
+              } else {
+                replacement = old;
+              }
+            }
+          } else if (rule == "atomic_incdec" && isa<CallInst>(call) &&
+                     call->arg_size() == 2 &&
+                     call->getArgOperand(0)->stripPointerCasts() ==
+                         call->getArgOperand(1)->stripPointerCasts()) {
+            StringRef asmText = assembly->getAsmString();
+            bool decrement = asmText.contains("decl") || asmText.contains("decq");
+            bool wide = asmText.contains("incq") || asmText.contains("decq");
+            Type *integer = wide ? builder.getInt64Ty() : builder.getInt32Ty();
+            Value *one = ConstantInt::get(integer, 1);
+            Value *old = builder.CreateAtomicRMW(
+                decrement ? AtomicRMWInst::Sub : AtomicRMWInst::Add,
+                call->getArgOperand(0), one, MaybeAlign(wide ? 8 : 4),
+                AtomicOrdering::SequentiallyConsistent);
+            if (call->getType()->isVoidTy()) {
+              call->eraseFromParent(); ++changed; continue;
+            }
+            Value *next = decrement ? builder.CreateSub(old, one) :
+                                      builder.CreateAdd(old, one);
+            replacement = builder.CreateZExt(builder.CreateICmpEQ(
+                next, ConstantInt::get(integer, 0)), builder.getInt8Ty());
           } else if (rule == "current_task" && isa<CallInst>(call) && call->arg_size() == 1) {
             auto *G = dyn_cast<GlobalValue>(call->getArgOperand(0)->stripPointerCasts());
             if (G && G->getName() == "current_task") {

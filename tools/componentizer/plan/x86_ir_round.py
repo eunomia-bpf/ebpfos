@@ -28,7 +28,8 @@ def family(kind, text):
     if lower == "lock addl $$0,-4(%rsp)":
         return "barriers"
     if any(word in lower for word in ("lock xadd", "lock cmpxchg", "lock xchg", "lock bts",
-                                      "lock btr", "lock add", "lock sub", "xchg")):
+                                      "lock btr", "lock add", "lock sub", "xchg")) or \
+            re.search(r'lock\s+(?:inc|dec)[lbwq]?\b', lower):
         return "atomics"
     if lower.strip() == "" or any(word in lower for word in ("mfence", "sfence", "lfence",
                                                             "lock addl $$0,-4(%rsp)")):
@@ -59,6 +60,20 @@ def lowering(kind, asm, constraints, signature, call_kind):
     if asm.startswith(".pushsection .smp_locks,") and "lock xaddq ${0:q}, $1" in asm and \
             signature == "i64 (ptr, i64, ptr)" and call_kind == "call":
         return "atomic_xadd64"
+    if re.search(r'lock cmpxchg[ql]\s+\$[23],\s*\$1$', asm) and \
+            call_kind == "call":
+        if constraints.startswith("={ax},=*m,") and \
+                signature in ("i32 (ptr, i32, i32, ptr)", "ptr (ptr, ptr, ptr, ptr)"):
+            return "atomic_cmpxchg_old"
+        if constraints.startswith("={@ccz},=*m,={ax},") and \
+                signature in ("{ i8, i32 } (ptr, i32, ptr, i32)",
+                              "{ i8, i64 } (ptr, i64, ptr, i64)",
+                              "{ i8, ptr } (ptr, ptr, ptr, ptr)"):
+            return "atomic_cmpxchg_flag"
+    if re.search(r'lock\s+(?:inc|dec)[lq]\s+\$0$', asm) and call_kind == "call" and \
+            constraints.startswith("=*m,") and signature in ("void (ptr, ptr)",
+                                                       "i8 (ptr, ptr)"):
+        return "atomic_incdec"
     if asm == "movq %gs:${1:a}, $0" and signature == "i64 (ptr)" and call_kind == "call":
         return "current_task"
     if "__jump_table" in asm and "${2:l}" in asm and \
