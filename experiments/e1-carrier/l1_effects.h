@@ -107,6 +107,7 @@ noinline int e1_copy_to_iter(struct page __arena __arg_arena *p,
     done += copied;
     if (copied < n) break;
   }
+  it->count -= done;
   return done;
 }
 noinline int e1_copy_from_iter(struct page __arena __arg_arena *p,
@@ -127,6 +128,7 @@ noinline int e1_copy_from_iter(struct page __arena __arg_arena *p,
     done += copied;
     if (copied < n) break;
   }
+  it->count -= done;
   return done;
 }
 

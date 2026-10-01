@@ -15,5 +15,6 @@
 - Combined single-handle read/write entry uses a fixed first arena page for persistent state; a precreated arena FD avoids libbpf's automatic user mmap. Real KVM load passes: `results/e1-lease-20261001/persistent-final-load/guest.log` (5,706 processed insns; mmap after lease denied `EBUSY`).
 - Real KVM service KUnit: `results/e1-services-kvm-20261001/kunit-guest/guest.log`, 2 pass/0 fail. E1 effects-mode objects compile but ordinary BPF loading is correctly denied by component admission filter.
 - Kernel `80a2c5e38` replaces state hashing and frozen ARRAY admission with an exclusive map lease, pushed and pinned by parent `b485376`. `make kvm-test` passes 4/4 in real KVM: `results/e1-lease-20261001/kvm-test-20261001T101643Z/`.
-- The persistent provider has loaded but has not been sealed, published or executed; no Linux-vs-compat differential result yet. Arena-SFI is isolation, not verification.
-- Next: seal/publish the loaded provider through L1, route a pipe fd, exercise read/write, then adapt D's pipe trace and report any divergence.
+- KVM routed execution passes: `results/e1-lease-20261001/execute-count-fix/guest.log` seals and publishes the arena provider, routes both pipe fds, writes 5 bytes and reads identical `hello`. The earlier `EPROTO` came from a synthetic iterator count bug, now fixed.
+- No full Linux-vs-compat differential result yet. Poll, close/release, waits, wraparound and live-state import are untested. Arena-SFI is isolation, not verification.
+- Next: adapt D's pipe trace, compare full results and fix or classify divergences.

@@ -197,6 +197,20 @@ read/write and synthesizes its own empty object; poll, release, transfer of a
 live Linux pipe and the D differential adapter are pending. Arena-SFI gives
 isolation, not verification or semantic correctness.
 
+## First routed execution
+
+`results/e1-lease-20261001/execute-count-fix/guest.log` is a real KVM run
+on the same image. `execute.c` creates a fresh arena, loads and seals the
+provider, publishes its admission through the privileged L1 root ioctl,
+routes both ends of a new Linux pipe, and sends `hello` through the routed
+write and read calls. Both return 5 and the read returns `hello`. This is a
+five-byte smoke test of persistent read/write state, not a full differential
+trace or live-state migration. A prior run returned `EPROTO` because the
+harness's synthetic `iov_iter.count` did not decrease after the native copy
+service consumed bytes (`results/e1-lease-20261001/execute-smoke/guest.log`);
+`l1_effects.h` now keeps those counts consistent. Poll, close/release,
+blocking waits and buffer wraparound remain to be tested against Linux.
+
 ## Reproduction
 
 From repo root, download upstream `linux-7.1.8.tar.xz` into `.build/e1-upstream/`, extract it as `.build/e1-upstream/linux-7.1.8/`, and verify the SHA-256 above. Build an x86_64 config with `CONFIG_BPF=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_BPF_JIT=y`, `CONFIG_DEBUG_INFO_BTF=y`, `CONFIG_PROC_FS=y`, `CONFIG_SYSFS=y`, serial console and initrd in `.build/e1-upstream/build/`, using `nice make -j6 bzImage vmlinux`. The measured config is in the result directory. Then run `experiments/e1-carrier/run.sh`; it compiles the BPF objects, packages the loader, boots KVM, and writes raw output to `results/e1-<timestamp>/`.

@@ -45,6 +45,13 @@ if [ "${E1_COMPONENT:-0}" = 1 ]; then
     "$RUN/rootfs/policy.bin"
   : > "$RUN/rootfs/component_mode"
 fi
+if [ "${E1_EXECUTE:-0}" = 1 ]; then
+  test -n "${E1_LIBBPF_A:-}"
+  gcc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+    -I "$ROOT/kernel/include/uapi" -I "$ROOT/kernel/tools/lib" \
+    -o "$RUN/rootfs/e1-execute" "$LANE/execute.c" \
+    "$E1_LIBBPF_A" -lelf -lz
+fi
 gcc -O2 -static -o "$RUN/rootfs/e1-exit" "$LANE/exit.c"
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
 ln -s busybox "$RUN/rootfs/bin/sh"
@@ -52,6 +59,12 @@ ldd "$RUN/rootfs/e1-load" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//)
   mkdir -p "$RUN/rootfs$(dirname "$lib")"
   cp -L "$lib" "$RUN/rootfs$lib"
 done
+if [ "${E1_EXECUTE:-0}" = 1 ]; then
+  ldd "$RUN/rootfs/e1-execute" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' | while read -r lib; do
+    mkdir -p "$RUN/rootfs$(dirname "$lib")"
+    cp -L "$lib" "$RUN/rootfs$lib"
+  done
+fi
 printf '%s\n' ${E1_CASES:-poll release read write} > "$RUN/rootfs/cases"
 printf '%s\n' "${E1_LOG_LEVEL:-1}" > "$RUN/rootfs/log_level"
 cat > "$RUN/rootfs/init" <<'INIT'
@@ -72,6 +85,10 @@ for name in $(/bin/busybox cat /cases); do
   if [ -s "/$name.o" ]; then /e1-load "/$name.o"; else printf 'COMPILE_FAIL %s\n' "$name"; fi
   printf 'E1_CASE_END %s\n' "$name"
 done
+if [ -x /e1-execute ]; then
+  /e1-execute
+  printf 'E1_EXECUTE_RC=%s\n' "$?"
+fi
 printf 'E1_GUEST_END\n'
 /bin/busybox sleep 3
 /e1-exit
@@ -91,5 +108,8 @@ set -e
 printf '%s\n' "$rc" > "$RUN/qemu-exit-code.txt"
 printf 'E1_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 if [ "$rc" -ne 1 ] || ! grep -q '^E1_GUEST_END' "$RUN/guest.log" || grep -q '^COMPILE_FAIL' "$RUN/guest.log"; then
+  exit 1
+fi
+if [ "${E1_EXECUTE:-0}" = 1 ] && ! grep -q '^E1_EXECUTE_PASS' "$RUN/guest.log"; then
   exit 1
 fi
