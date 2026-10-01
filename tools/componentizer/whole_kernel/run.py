@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Census each defined function of a pinned Clang LTO link unit."""
+
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import json
+import runpy
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+FIELDS = ("link_unit", "id", "function", "source", "internal_calls",
+          "donor_calls", "indirect_calls", "asm_sites", "closure_defs",
+          "bpf_codegen", "guest_load", "verified", "first_failure",
+          "koperation_classes", "evidence")
+
+
+def command(argv, log, env=None, timeout=120):
+    with log.open("w") as output:
+        try:
+            result = subprocess.run([str(arg) for arg in argv], cwd=ROOT,
+                                    env=env, stdout=output,
+                                    stderr=subprocess.STDOUT, timeout=timeout)
+            return result.returncode
+        except subprocess.TimeoutExpired:
+            output.write("TIMEOUT\n")
+            return 124
+
+
+def snapshot_plugin(revision, source, output, log):
+    path = output.with_suffix(".cpp")
+    path.write_bytes(subprocess.check_output(
+        ["git", "show", f"{revision}:{source}"], cwd=ROOT))
+    flags = subprocess.check_output(
+        ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes"],
+        text=True).split()
+    if command(["clang++", "-fPIC", "-shared", path, "-o", output,
+                *flags, "-Wl,-z,defs"], log, timeout=180):
+        raise RuntimeError(f"cannot build {source}: {log}")
+
+
+def failure(stage, detail):
+    if "TIMEOUT" in detail:
+        return stage + "_timeout"
+    patterns = (
+        ("unmapped_inline_asm", r"invalid register/token name|unrecognized opcode|unknown directive|inline asm"),
+        ("bpf_call_abi", r"too many arguments"),
+        ("builtin_memcpy", r"built-in function 'mem(?:cpy|set)' is not supported"),
+        ("bpf_return_abi", r"only small returns supported"),
+        ("backend_select", r"Cannot select|couldn't allocate output register"),
+        ("layout_mismatch", r"layout mismatch"),
+        ("llvm_error", r"LLVM ERROR|PLEASE submit a bug report"),
+    )
+    for name, pattern in patterns:
+        if re.search(pattern, detail, re.I):
+            return name
+    return stage + "_failed"
+
+
+def koperation_classes(entry, folder, plugin, table, classify):
+    if not entry.exists() or not classify:
+        return ""
+    forms = folder / "forms.tsv"
+    rc = command(["opt", "-load-pass-plugin=" + str(plugin),
+                  "-passes=p-x86-inventory", "-disable-output", entry],
+                 folder / "inventory.log",
+                 {**os.environ, "P_X86_RECORD": str(forms)})
+    if rc or not forms.exists():
+        return ""
+    names = set()
+    for kind, form, constraints, signature, _, effect, call in csv.reader(
+            forms.open(), delimiter="\t"):
+        key = (kind, form, constraints, signature, effect, call)
+        asm = base64.b64decode(form).decode(errors="replace").lower()
+        family = ("percpu" if "%gs" in asm or "%fs" in asm else
+                  "barriers" if any(word in asm for word in
+                                    ("mfence", "sfence", "lfence")) else "others")
+        semantic, status = classify({
+            "kind": kind, "asm_or_intrinsic_b64": form,
+            "signature_b64": signature, "family": family,
+            "lowering": table.get(key, "unmapped")})
+        if semantic != "outside":
+            names.add(semantic + ":" + status)
+    return ",".join(sorted(names))
+
+
+def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
+                 form_rules, classify):
+    ident = row["id"]
+    folder = base / "work" / ident
+    folder.mkdir(parents=True, exist_ok=True)
+    current = Path(row["unit"])
+    stages = [
+        ("entry", ["opt", "-load-pass-plugin=" + str(plugins["f"]),
+                   "-passes=f-unit,verify", current, "-o", folder / "entry.bc"],
+         {"F_COMPONENT_MODE": "closure", "F_COMPONENT_FUNCTION": row["function"],
+          "F_ENTRY_SECTION": "syscall"}),
+        ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
+                     "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
+                     folder / "entry.bc", "-o", folder / "p.bc"],
+         {"P_X86_TABLE": str(p_table)}),
+        ("u_bound", ["opt", "-load-pass-plugin=" + str(plugins["u"]),
+                     "-passes=u-bound-imports,verify", folder / "p.bc",
+                     "-o", folder / "u.bc"],
+         {"U_BOUND_PAIRS": str(bound_pairs)}),
+        ("arena_link", ["llvm-link", folder / "u.bc", runtime,
+                        "-o", folder / "linked.bc"], {}),
+        ("arena_abi", ["opt", "-load-pass-plugin=" + str(plugins["abi"]),
+                       "-passes=ebpfos-arena-abi,verify", folder / "linked.bc",
+                       "-o", folder / "abi.bc"], {}),
+        ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+                     folder / "abi.bc", "-o", base / "objects" / (ident + ".o")], {}),
+    ]
+    result = dict(row, bpf_codegen="fail", guest_load="not_run",
+                  verified="not_run", first_failure="",
+                  koperation_classes="", evidence=str(folder))
+    for stage, argv, extra in stages:
+        log = folder / (stage + ".log")
+        rc = command(argv, log, {**os.environ, **extra}, timeout=90)
+        if rc:
+            result["first_failure"] = failure(stage, log.read_text(errors="replace"))
+            break
+    else:
+        obj = base / "objects" / (ident + ".o")
+        if obj.exists() and obj.read_bytes()[:4] == b"\x7fELF":
+            result["bpf_codegen"] = "pass"
+            nm = subprocess.run(["llvm-nm", "-u", str(obj)], text=True,
+                                capture_output=True)
+            (folder / "undefined.txt").write_text(nm.stdout + nm.stderr)
+        else:
+            result["first_failure"] = "missing_bpf_elf"
+    if result["first_failure"]:
+        result["koperation_classes"] = koperation_classes(
+            folder / "entry.bc", folder, plugins["p"], form_rules, classify)
+    # Keep raw diagnostics and emitted object; regenerated IR is disposable.
+    for path in folder.glob("*.bc"):
+        path.unlink()
+    return result
+
+
+def guest_results(log):
+    cases = {}
+    current = None
+    for line in log.splitlines():
+        begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
+        if begin:
+            current = begin.group(1)
+            cases[current] = []
+        elif current:
+            cases[current].append(line)
+            if "F_CASE_END " in line:
+                current = None
+    return {key: "\n".join(lines) for key, lines in cases.items()}
+
+
+def guest_failure(detail):
+    patterns = (
+        ("unresolved_external_btf", r"failed to find (?:kernel )?BTF|extern.*BTF|BTF type ID.*not found"),
+        ("unsupported_extern_section", r"unrecognized data section|unsupported.*extern"),
+        ("missing_program_type", r"program type.*not specified|failed to guess program type"),
+        ("verifier_invalid_access", r"invalid mem access|invalid access to map value|invalid indirect read"),
+        ("verifier_pointer_type", r"R\d+ type=|expected=|pointer type"),
+        ("verifier_stack", r"stack depth|stack limit|stack size"),
+        ("verifier_reference", r"Unreleased reference|reference leak"),
+        ("verifier_complexity", r"too many instructions|processed .* insns|complexity limit"),
+    )
+    for name, pattern in patterns:
+        if re.search(pattern, detail, re.I):
+            return name
+    return "verifier_reject" if "VERIFIER_LOG_BEGIN" in detail else "loader_or_import_reject"
+
+
+def load_batch(rows, out, image, number):
+    folder = out / "guests" / str(number)
+    folder.mkdir(parents=True, exist_ok=True)
+    cases = [{"unit": row["id"], "function": "unit", "mode": "closure",
+              "object": str(out / "objects" / (row["id"] + ".o"))}
+             for row in rows]
+    (folder / "cases.json").write_text(json.dumps(cases) + "\n")
+    rc = command(["sh", ROOT / "experiments/f-per-function/run-kvm.sh",
+                  folder, image], folder / "kvm-driver.log",
+                 {**os.environ, "F_USE_L1": "1"}, timeout=1200)
+    raw = (folder / "guest.log").read_text(errors="replace") if (
+        folder / "guest.log").exists() else ""
+    parsed = guest_results(raw)
+    for row in rows:
+        detail = parsed.get(row["id"], "")
+        row["evidence"] += ";" + str(folder / "guest.log")
+        if not detail:
+            row["guest_load"] = "fail"
+            row["verified"] = "fail"
+            row["first_failure"] = "guest_case_missing" if rc == 0 else "guest_run_failed"
+        elif "LOAD_RESULT 0" in detail and re.search(r"PROGRAM \S+ PASS fd=\d+", detail):
+            row["guest_load"] = "pass"
+            row["verified"] = "pass"
+        else:
+            row["guest_load"] = "fail"
+            row["verified"] = "fail"
+            row["first_failure"] = guest_failure(detail)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ir", type=Path, required=True)
+    parser.add_argument("--image", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--link-unit", required=True)
+    parser.add_argument("--bound-pairs", type=Path, required=True)
+    parser.add_argument("--p-table", type=Path, default=ROOT /
+                        "experiments/p-planner/x86-asm-table-round7.tsv")
+    parser.add_argument("--start", type=int, default=0)
+    parser.add_argument("--count", type=int, default=0,
+                        help="zero means all remaining functions")
+    parser.add_argument("--chunk", type=int, default=100)
+    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--guest-batch", type=int, default=200)
+    parser.add_argument("--compile-only", action="store_true")
+    args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "objects").mkdir(exist_ok=True)
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                       text=True).strip()
+    (out / "inputs.json").write_text(json.dumps({
+        "revision": revision, "ir": str(args.ir.resolve()),
+        "image": str(args.image.resolve()), "link_unit": args.link_unit,
+        "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
+        "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
+    }, indent=2) + "\n")
+    splitter = out / "split"
+    if command(["sh", ROOT / "tools/componentizer/whole_kernel/build.sh", splitter],
+               out / "split-build.log", timeout=180):
+        raise RuntimeError("splitter build failed")
+    inventory = out / "inventory"
+    if command([splitter, "--input", args.ir.resolve(), "--out", inventory],
+               out / "inventory.log", timeout=600):
+        raise RuntimeError("whole IR inventory failed")
+    all_rows = list(csv.DictReader((inventory / "functions.tsv").open(),
+                                   delimiter="\t"))
+    end = min(len(all_rows), args.start + args.count) if args.count else len(all_rows)
+    plugins = {key: out / (key + ".so") for key in ("f", "p", "u", "abi")}
+    for key, source in (("f", "experiments/f-per-function/unit_pass.cpp"),
+                        ("p", "tools/componentizer/plan/x86_ir_pass.cpp"),
+                        ("u", "tools/componentizer/imports/lower.cpp"),
+                        ("abi", "tools/componentizer/arena_abi_pass.cpp")):
+        snapshot_plugin(revision, source, plugins[key], out / (key + "-build.log"))
+    classifier = out / "koperation_generate.py"
+    saved = subprocess.run(["git", "show", revision + ":" +
+                            "tools/componentizer/plan/koperation_generate.py"],
+                           cwd=ROOT, capture_output=True)
+    classify = None
+    if saved.returncode == 0:
+        classifier.write_bytes(saved.stdout)
+        classify = runpy.run_path(str(classifier))["operation"]
+    form_rules = {}
+    with args.p_table.open() as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            form_rules[(row["kind"], row["asm_or_intrinsic_b64"],
+                        row["constraints_b64"], row["signature_b64"],
+                        row["side_effect"], row["call_kind"])] = row["lowering"]
+    runtime = out / "arena.ll"
+    if command(["clang", "-target", "bpf", "-fshort-wchar", "-O2", "-g",
+                "-S", "-emit-llvm", "-x", "c", ROOT /
+                "experiments/modules/net/arena-runtime.h", "-o", runtime],
+               out / "arena-build.log"):
+        raise RuntimeError("arena map IR failed")
+    rows = []
+    for start in range(args.start, end, args.chunk):
+        count = min(args.chunk, end - start)
+        chunk = out / "chunks" / str(start)
+        chunk.mkdir(parents=True, exist_ok=True)
+        if command([splitter, "--input", args.ir.resolve(), "--out", chunk,
+                    "--start", start, "--count", count],
+                   chunk / "split.log", timeout=900):
+            raise RuntimeError(f"split failed at {start}")
+        selected = [row for row in csv.DictReader((chunk / "functions.tsv").open(),
+                                                  delimiter="\t")
+                    if row["unit"]]
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            batch = list(pool.map(lambda row: compile_unit(
+                row, out, plugins, args.bound_pairs.resolve(),
+                args.p_table.resolve(), runtime, form_rules, classify), selected))
+        for row in batch:
+            row["link_unit"] = args.link_unit
+            row.pop("unit", None)
+        rows.extend(batch)
+        shutil.rmtree(chunk / "units")
+        print(f"functions={len(rows)}/{end - args.start} "
+              f"bpf={sum(row['bpf_codegen'] == 'pass' for row in rows)}", flush=True)
+    if not args.compile_only:
+        compiled = [row for row in rows if row["bpf_codegen"] == "pass"]
+        for number, start in enumerate(range(0, len(compiled), args.guest_batch)):
+            load_batch(compiled[start:start + args.guest_batch], out,
+                       args.image.resolve(), number)
+            print(f"guest={number + 1} verified="
+                  f"{sum(row['verified'] == 'pass' for row in compiled)}", flush=True)
+    with (out / "coverage.tsv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter="\t",
+                                lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    from collections import Counter
+    failures = Counter(row["first_failure"] for row in rows if row["first_failure"])
+    for row in rows:
+        if row["first_failure"]:
+            for kind in row["koperation_classes"].split(","):
+                if kind:
+                    failures["kop:" + kind] += 1
+    with (out / "patterns.tsv").open("w") as stream:
+        stream.write("pattern\tfunctions\n")
+        for key, value in failures.most_common():
+            stream.write(f"{key}\t{value}\n")
+    print(f"total={len(rows)} bpf={sum(row['bpf_codegen'] == 'pass' for row in rows)} "
+          f"verified={sum(row['verified'] == 'pass' for row in rows)}")
+
+
+if __name__ == "__main__":
+    main()

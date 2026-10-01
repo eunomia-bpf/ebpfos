@@ -1,0 +1,35 @@
+# Whole-kernel function census
+
+`prepare.py` archives the parent repository's pinned kernel commit into an
+isolated directory, copies the minimal KVM config, enables upstream
+`CONFIG_LTO_CLANG_FULL` and the four workload modules, builds the image, and
+replays the saved `vmlinux.o` link with LLD `--save-temps`. The selected
+`vmlinux.o.*.opt.bc` is the linked, optimized LLVM IR for the exact guest
+image. Keep the build outside the shared checkout when other lanes are active.
+
+```sh
+python3 tools/componentizer/whole_kernel/prepare.py \
+  --out /tmp/ebpfos-m2-lto --config .build/kernel-x86_64/.config
+python3 tools/componentizer/whole_kernel/run.py \
+  --ir /tmp/ebpfos-m2-lto/build/vmlinux.o.0.4.opt.bc \
+  --image /tmp/ebpfos-m2-lto/build/arch/x86/boot/bzImage \
+  --bound-pairs results/u-imports-final-20261001/pairs.tsv \
+  --link-unit vmlinux --out results/<run>/vmlinux
+```
+
+`split.cpp` inventories every defined function and emits a separate LLVM
+bitcode unit for each direct-call closure. A direct callee defined in the
+same LTO link unit is included; external declarations and indirect calls are
+counted as donor edges. Module-level x86 assembly is excluded from a
+function slice; calls into assembly-defined symbols remain donor edges.
+`run.py` uses F's synthetic entry, P's x86 lowering and KOperation class
+inventory, U's bound-import pass, and the generic arena ABI pass before
+LLVM BPF codegen. Successful BPF objects are loaded in batches by F's loader
+inside a real four-vCPU KVM guest. Codegen, loader admission and verifier
+acceptance are separate columns. No function executes as a live component in
+this census. Arena compat isolation is not verification.
+
+The `--start`/`--count` and `--chunk` arguments allow a large census to be
+resumed in measured ranges. A zero `--count` means all remaining functions.
+Raw IR, per-function logs, guest logs and coverage are retained under the
+specified output path; commit only an aggregate table and short summary.
