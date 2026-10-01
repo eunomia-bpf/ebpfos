@@ -9,10 +9,10 @@ Architecture: [`design.md`](design.md).
 | Lane | Owner | Paths owned | Outcome | Oracle |
 |---|---|---|---|---|
 | K | assistant | `kernel/` (except E3's route files), `configs/` | Kernel delta reduced to the L1 substrate; detour verifier changes reverted forward | Kernel builds; component-call/package/epoch KVM tests pass on the reduced kernel; detour list empty |
-| R | assistant | `runtime/`, `cmd/`, `components/include/`, `contracts/` | L1 runtime API: handle registry, package admission, epoch publish, export/import, drain, rollback | KVM test: publish V1→V2 of a provider package, rollback on injected failure, no mixed-epoch call |
+| R | assistant | `runtime/`, `cmd/`, `contracts/`, kernel per-handle routing + quiesce (`kernel/kernel/ebpfos/`, incl. `fops_route_dispatch.c`) | L1 runtime API: handle registry, package admission, epoch publish, export/import, drain, rollback | KVM test: publish V1→V2 of a provider package, rollback on injected failure, no mixed-epoch call |
 | E1 | assistant | `experiments/e1-carrier/` | Linux `fs/pipe.c` object class compiled to arena BPF with `may_goto`, loaded on the stock verifier | Complete blocker list with raw verifier logs; per-function pass/fail table |
 | E2 | assistant | `experiments/e2-ownership/`, `tools/ownership/` | Cross-subsystem access graph for pipe and tmpfs regular files | Table of struct fields × accessing functions × subsystems; count of crossings that must become handles |
-| E3 | assistant | `experiments/e3-replace/`, new route files in `kernel/kernel/ebpfos/` (generic `file_operations` interposition) | BusyBox keeps open fds while the object implementation goes Linux → eBPF V1 → V2, faulting V3 rolls back | KVM run: same PID/FD/OFD/inode, no lost/duplicated op, zero post-cutover entries into retired code |
+| E3 | assistant | `experiments/e3-replace/`, generic `file_operations` interposition (generated route table, f_op swap); uses R's per-handle dispatch | BusyBox keeps open fds while the object implementation goes Linux → eBPF V1 → V2, faulting V3 rolls back | KVM run: same PID/FD/OFD/inode, no lost/duplicated op, zero post-cutover entries into retired code |
 | C | contributor | `components/clean/` | Verifier-strict clean implementation of the pipe buffer / tmpfs file object used by E3 | Loads on the stock verifier; differential test vs Linux on the same operation traces |
 
 Top-level `Makefile`, `README.md`, `AGENTS.md` and `docs/` belong to the
@@ -35,3 +35,6 @@ coordinator.
 - 2026-10-01: removed checks that protect no safety property (`648f44a`):
   admission provenance/certificate build gate, MVP terminal-bar contracts and
   checks, KOperation donor checks; kernel package signing removal is in lane K.
+- 2026-10-01: `make kvm-test` rebuilt by R (`cdcade3`) and passing in real
+  4-vCPU KVM on the reduced kernel: component call, transactional package
+  admission, atomic epoch publish, no-op provider rejection.
