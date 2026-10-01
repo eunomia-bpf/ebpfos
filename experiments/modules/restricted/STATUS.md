@@ -1,40 +1,31 @@
 # M3 restricted callbacks (2026-10-01)
 
-- **Live KVM pass:** null_blk request completion under `irqmode=1` softirq
-  and `irqmode=2` hrtimer, each with native, executed-fault fallback,
-  component and return-to-native phases. Raw:
+- **Live null_blk softirq and hrtimer:** unchanged `main.c`, generated
+  registration route and one generic block-completion effect. Native,
+  executed-fault fallback, component and rollback passed in KVM. Raw:
   `results/m3-restricted-fault-20261001/mode-{1,2}/guest.log`.
-- The non-sleepable callbacks came from unchanged `drivers/block/null_blk/main.c`;
-  the compile-time context filter admitted zero unresolved imports. Native BTF
-  generated the request/timer offsets and in-Kbuild registration route.
-  One generic block-completion effect kind, zero arch headers and zero driver
-  edits. Details: `results/m3-restricted-live-20261001g/`.
-- Unchanged NBD softirq callback took over live `/dev/nbd0` read/write,
-  including executed-fault fallback and native return. Raw and cost:
-  `nbd-summary.md`.
-- Unchanged null_blk bandwidth hrtimer callback took over a throttled queue
-  with executed-fault fallback and native return. Raw and cost:
-  `bandwidth-summary.md`.
-- **Live HPET hard IRQ pass:** unchanged `drivers/char/hpet.c` callback,
-  generated `request_threaded_irq` route, shared-status effect and private
-  MMIO image. A live `/dev/hpet` fd passed native, executed-fault fallback,
-  source-provider takeover and native return. The source program completed
-  64 hard IRQs with zero new native entries and zero faults. Context filter:
-  zero imports. Raw: `results/m3-hpet-live-20261001T204457Z/`; cost and
-  mode boundary: `hpet-summary.md`.
-- With the route still active, a live change to nonperiodic HPET ran 63
-  interrupts natively. Restoring periodic mode ran 64 more in the component;
-  native entries stayed fixed. The final rollback reached 191 native entries.
-- **Live virtio console hard IRQ pass:** unchanged `out_intr` callback, two
-  generated callback-store routes, zero unresolved imports. One open
-  `/dev/vport0p1` fd passed executed-fault fallback (one fault, 16 native
-  completions), source takeover (16 hard IRQ completions, zero new native
-  entries) and return to native (native count 32). The same image reran HPET.
-  Raw: `results/m3-vconsole-live-20261001T211758Z/`; cost and boundary:
-  `virtio-console-summary.md`. Zero new effects or arch headers.
-- Stock verifier throughout; no arena isolation, verifier changes or bytecode hiding.
-- Virtqueue scan: nine callbacks in shared Kbuild; isolated Kbuild adds
-  virtio-rng. Its unchanged callback now compiles as non-sleepable BPF and
-  loads on the stock verifier in KVM (optional BTF metadata rejected).
-  Raw: `results/m3-vq-rng-provider-load-20261001/guest.log`; details:
-  `virtio-rng-provider-summary.md`. Next: generic effect and live owner route.
+- **Live NBD softirq:** unchanged callback took over `/dev/nbd0` read/write,
+  including fault fallback and native return. See `nbd-summary.md`.
+- **Live null_blk bandwidth hrtimer:** source callback took over a throttled
+  queue with fallback and rollback. See `bandwidth-summary.md`.
+- **Live HPET hard IRQ:** unchanged callback, generated IRQ route and generic
+  shared-status effect. A live `/dev/hpet` fd passed source takeover, fault
+  fallback and rollback; mode change to nonperiodic returned to native.
+  Raw: `results/m3-hpet-live-20261001T204457Z/`; see `hpet-summary.md`.
+- **Live virtio console hard IRQ:** unchanged `out_intr`, two generated callback
+  stores and an open `/dev/vport0p1` fd passed fault fallback, 16 source IRQs
+  and native return. Raw: `results/m3-vconsole-live-20261001T211758Z/`;
+  see `virtio-console-summary.md`.
+- **Live virtio RNG hard IRQ:** unchanged `random_recv_done`, generic owner
+  binding, generated registration and teardown route, and one generic
+  consume-and-complete effect. An open `/dev/hwrng` fd passed native reads,
+  one executed fault, 16 source IRQs with no new native entry, and rollback.
+  Raw: `results/m3-vq-rng-live-20261001/guest.log`; see
+  `virtio-rng-live-summary.md`.
+- Virtqueue inventory: 12 callbacks across six sources; nine have IR stores
+  in the shared Kbuild config. Isolated Kbuild added virtio-rng. See
+  `virtqueue-inventory-summary.md` and `virtio-rng-selection.md`.
+- Restricted providers use the stock verifier. Arena isolation is not used;
+  verifier semantics, limits and bytecode structure were not changed.
+- Next: generalize generated owner selection beyond the two tested virtqueue
+  callbacks, then test another source-matched effect on a live queue.

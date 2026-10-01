@@ -18,8 +18,6 @@ program without BTF. Raw build, filter and binding logs:
 `results/m3-vq-rng-provider-20261001/`; guest output:
 `results/m3-vq-rng-provider-load-20261001/guest.log`.
 
-This is a **load result**, not a live takeover. The generic terminal effect
-and an owner route for `/dev/hwrng` are still needed; no callback was attached
-or switched. Cost so far: one reusable owner-binding IR pass, one reusable
-consume-and-complete provider generator, one target contract; zero new kernel
-effects, arch headers or driver edits. No verifier limit or semantics changed.
+This records the provider load step. The subsequent live takeover, generic
+terminal effect, owner route and final per-target cost are in
+`virtio-rng-live-summary.md`.
