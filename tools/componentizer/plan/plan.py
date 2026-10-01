@@ -486,11 +486,11 @@ def main():
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(("kind", "object", "subset", "reasons", "unmapped_imports"))
         writer.writerows(rows)
-    counts = collections.Counter(reason for row in rows for reason in row[3].split(",") if reason)
+    reasons = collections.Counter(reason for row in rows for reason in row[3].split(",") if reason)
     with (args.out / "taxonomy.tsv").open("w") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(("reason", "objects"))
-        writer.writerows(counts.most_common())
+        writer.writerows(reasons.most_common())
     with (args.out / "service-gaps.tsv").open("w") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(("unmapped_import", "candidate_objects"))
@@ -515,14 +515,14 @@ def main():
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(("consumer", "caller", "import", "provider", "LLVM_signature", "status"))
         writer.writerows(composed)
-    counts = collections.Counter(row[0] for row in composed)
+    edge_counts = collections.Counter(row[0] for row in composed)
     with (args.out / "composition.tsv").open("w") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(("consumer", "proposed_edges", "type_status"))
         writer.writerows((module, count, "LLVM_match_BTF_unchecked")
-                         for module, count in counts.most_common())
+                         for module, count in edge_counts.most_common())
     print(f"planned {len(contracts['objects'])} targets; screened {len(rows)} candidates; "
-          f"certified subset 0; taxonomy={dict(counts)}")
+          f"certified subset 0; taxonomy={dict(reasons)}")
 
 
 if __name__ == "__main__":

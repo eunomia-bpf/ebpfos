@@ -76,6 +76,10 @@ edges are proposals and cannot certify subset membership. A status of `outside`
 means the available evidence cannot certify every condition in
 `docs/design.md`'s defined subset. A zero certified count must not be read as
 proof that no object could be componentized.
+The isolated build's `brd.ko` split BTF has FUNC records for defined `brd_*`
+functions, but no FUNC record for its imported `debugfs_create_dir`; checking
+both ends of an import therefore needs consumer declaration type data beyond
+that module BTF (for example its DWARF) or a compiler-emitted type record.
 
 `round.py` starts the whole-tree loop with every `fs/` file table and every
 `=m` driver in the shared build. It compiles each source unit with the generic
