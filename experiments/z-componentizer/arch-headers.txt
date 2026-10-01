@@ -1,5 +1,4 @@
 generic auxvec.h
-generic barrier.h
 generic bitops.h
 generic bitsperlong.h
 generic bpf_perf_event.h
@@ -49,6 +48,7 @@ generic trace_clock.h
 generic types.h
 generic unistd.h
 override atomic.h
+override barrier.h
 override byteorder.h
 override cmpxchg.h
 override current.h

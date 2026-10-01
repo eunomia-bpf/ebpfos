@@ -62,8 +62,8 @@ pinned kernel archive and three generated headers (`bounds.h`, `rq-offsets.h`,
 dependency; their values have not been regenerated for the BPF arch.
 
 The dependency file names every arch header reached by this translation
-unit. The committed [`arch-headers.txt`](arch-headers.txt) records 50 generic
-headers and 16 local overrides (297 lines of local headers). The IR passes
+unit. The committed [`arch-headers.txt`](arch-headers.txt) records 49 generic
+headers and 17 local overrides (311 lines of local headers). The IR passes
 `opt -passes=verify`; it contains the same 210 owned and 89 candidate
 foreign GEPs as the x86 inventory. `results/z-arch-20261001/` holds the
 commands, IR, dependency list, inventory and compiler logs. Ubuntu Clang
@@ -82,8 +82,8 @@ unresolved external calls in `.rel.text` (including page, mutex, wait, copy,
 signal, and task services). The package pass also reports 52 external call
 sites and 11 indirect call sites in `pipe-package.tsv`; the latter include
 buffer ops, poll, and spinlock calls. Buffer-ops callbacks from other
-providers remain an indirect-call boundary. The removed `pipe_resize_ring` `memcpy` is outside
-the selected entry closure; its source code is unchanged.
+providers remain an indirect-call boundary. The removed `pipe_resize_ring`
+`memcpy` is outside the selected entry closure; its source code is unchanged.
 
 The arch port is a **front-end scaffold**, not a valid component ABI yet.
 Its task/pt_regs types are opaque placeholders, and direct core-object
@@ -92,6 +92,12 @@ lowering or implementation. Spinlock lock/unlock declarations use E1's
 `bpf_ebpfos_effect_lock/unlock`, but assigning each lock a stable handle is
 still missing. The selected config also changes foreign `file`/`inode`
 layouts, so all such accesses must become typed imports before admission.
+The generic SMP barrier would have compiled to only a compiler barrier; an
+LLVM 18 probe shows `__atomic_thread_fence` cannot be selected for BPF.
+`asm/barrier.h` therefore emits an explicit, currently unavailable
+`ebpfos_arch_mb` import for each full/read/write barrier. The packaged object
+still compiles and exposes that missing L1 primitive rather than silently
+weakening ordering.
 The full translation-unit IR carries five kernel export module-asm records;
 the package pass drops them with the unrelated definitions. These facts are
 manual inputs and blockers, not evidence of correct pipe execution.
