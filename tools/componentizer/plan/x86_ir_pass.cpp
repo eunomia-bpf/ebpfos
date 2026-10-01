@@ -266,6 +266,57 @@ struct Lower : PassInfoMixin<Lower> {
     return PreservedAnalyses::none();
   }
 };
+
+struct AggregateImports : PassInfoMixin<AggregateImports> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    unsigned changed = 0;
+    for (Function &F : M)
+      for (BasicBlock &B : F)
+        for (Instruction &I : make_early_inc_range(B)) {
+          auto *call = dyn_cast<CallInst>(&I);
+          if (!call) continue;
+          Function *target = call->getCalledFunction();
+          if (!target || !target->isDeclaration() || target->isIntrinsic() ||
+              target->isVarArg()) continue;
+          bool byValue = call->getType()->isAggregateType();
+          for (Value *arg : call->args()) byValue |= arg->getType()->isAggregateType();
+          if (!byValue) continue;
+          IRBuilder<> builder(call);
+          IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
+          SmallVector<Type *> parameterTypes;
+          SmallVector<Value *> arguments;
+          for (Value *arg : call->args()) {
+            if (arg->getType()->isAggregateType()) {
+              Value *slot = slots.CreateAlloca(arg->getType());
+              builder.CreateStore(arg, slot);
+              parameterTypes.push_back(builder.getPtrTy());
+              arguments.push_back(slot);
+            } else {
+              parameterTypes.push_back(arg->getType());
+              arguments.push_back(arg);
+            }
+          }
+          Value *resultSlot = nullptr;
+          Type *resultType = call->getType();
+          if (resultType->isAggregateType()) {
+            resultSlot = slots.CreateAlloca(resultType);
+            parameterTypes.push_back(builder.getPtrTy());
+            arguments.push_back(resultSlot);
+          }
+          FunctionCallee import = M.getOrInsertFunction(
+              ("__ebpfos_byval_" + target->getName()).str(),
+              FunctionType::get(resultSlot ? builder.getVoidTy() : resultType,
+                                parameterTypes, false));
+          Value *replacement = builder.CreateCall(import, arguments);
+          if (resultSlot) replacement = builder.CreateLoad(resultType, resultSlot);
+          if (!call->getType()->isVoidTy()) call->replaceAllUsesWith(replacement);
+          call->eraseFromParent();
+          ++changed;
+        }
+    errs() << "P_X86_BYVAL changed=" << changed << '\n';
+    return PreservedAnalyses::none();
+  }
+};
 }
 
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
@@ -275,6 +326,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 if (name == "p-x86-inventory") { MPM.addPass(Inventory()); return true; }
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }
                 if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }
+                if (name == "p-x86-aggregate-imports") { MPM.addPass(AggregateImports()); return true; }
                 return false;
               }); }};
 }

@@ -48,7 +48,8 @@ def failure(text):
     return "codegen_error"
 
 
-def build_one(target, roots, ir, plugin, table, out):
+def build_one(target, roots, ir, plugin, table, out, abi_plugin=None, arena_map_ir=None,
+              aggregate_imports=False):
     kind, name, sources = target
     unit = out / "components" / name.replace(":", "_")
     unit.mkdir(parents=True, exist_ok=True)
@@ -65,9 +66,13 @@ def build_one(target, roots, ir, plugin, table, out):
         source = unit / "linked.ll"
     env = os.environ.copy()
     env.update(P_X86_ROOTS=",".join(roots), P_X86_TABLE=str(table))
+    first_ir = unit / ("pre-abi.ll" if abi_plugin else "lowered.ll")
+    passes = "p-x86-closure,globaldce,p-x86-lower"
+    if aggregate_imports:
+        passes += ",p-x86-aggregate-imports,globaldce"
     command = ["opt", "-load-pass-plugin=" + str(plugin),
-               "-passes=p-x86-closure,globaldce,p-x86-lower,verify", "-S", str(source),
-               "-o", str(unit / "lowered.ll")]
+               "-passes=" + passes + ",verify", "-S", str(source),
+               "-o", str(first_ir)]
     (unit / "lower-command.txt").write_text(" ".join(command) + "\n")
     with (unit / "lower.log").open("w") as log:
         lowered = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
@@ -77,6 +82,21 @@ def build_one(target, roots, ir, plugin, table, out):
     if lowered.returncode or count == 0:
         return kind, name, ",".join(sources), len(roots), count, "fail", "not_run", "not_run", \
             "empty_closure" if count == 0 else "lowering_error"
+    if abi_plugin:
+        with (unit / "abi-link.log").open("w") as log:
+            linked = subprocess.run(["llvm-link", str(first_ir), str(arena_map_ir),
+                                     "-S", "-o", str(unit / "abi-linked.ll")],
+                                    stdout=log, stderr=subprocess.STDOUT)
+        if linked.returncode:
+            return kind, name, ",".join(sources), len(roots), count, "fail", "not_run", "not_run", "abi_link"
+        command = ["opt", "-load-pass-plugin=" + str(abi_plugin),
+                   "-passes=ebpfos-arena-abi,verify", "-S", str(unit / "abi-linked.ll"),
+                   "-o", str(unit / "lowered.ll")]
+        (unit / "abi-command.txt").write_text(" ".join(command) + "\n")
+        with (unit / "abi.log").open("w") as log:
+            abi = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+        if abi.returncode:
+            return kind, name, ",".join(sources), len(roots), count, "fail", "not_run", "not_run", "abi_lowering"
     command = ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                str(unit / "lowered.ll"), "-o", str(unit / "component.o")]
     (unit / "codegen-command.txt").write_text(" ".join(command) + "\n")
@@ -101,9 +121,17 @@ def main():
     p.add_argument("--ir", type=pathlib.Path, required=True)
     p.add_argument("--plugin", type=pathlib.Path, required=True)
     p.add_argument("--table", type=pathlib.Path, required=True)
+    p.add_argument("--abi-plugin", type=pathlib.Path,
+                   help="M2's generic arena argument and frame lowering pass")
+    p.add_argument("--arena-map-ir", type=pathlib.Path,
+                   help="BPF IR for the generic component arena map")
+    p.add_argument("--aggregate-imports", action="store_true",
+                   help="lower by-value aggregate imports to pointer ABI")
     p.add_argument("--out", type=pathlib.Path, required=True)
     p.add_argument("--workers", type=int, default=3)
     a = p.parse_args()
+    if bool(a.abi_plugin) != bool(a.arena_map_ir):
+        p.error("--abi-plugin and --arena-map-ir must be supplied together")
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     data = read_ir(a.ownership_ir, a.inventory)
@@ -116,7 +144,10 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.workers) as pool:
         rows = list(pool.map(lambda target: build_one(target, roots_for(target, tables, data),
                                                       a.ir.resolve(), a.plugin.resolve(),
-                                                      a.table.resolve(), out), targets))
+                                                      a.table.resolve(), out,
+                                                      a.abi_plugin.resolve() if a.abi_plugin else None,
+                                                      a.arena_map_ir.resolve() if a.arena_map_ir else None,
+                                                      a.aggregate_imports), targets))
     with (out / "coverage.tsv").open("w") as file:
         writer = csv.writer(file, delimiter="\t", lineterminator="\n")
         writer.writerow(("kind", "component", "sources", "requested_entries", "local_entries",

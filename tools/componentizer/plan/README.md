@@ -144,3 +144,17 @@ were tried in KVM. None reached the verifier or a takeover: 23 fail external
 BTF lookup, six have an unrecognized native extern section, one lacks a BPF
 program type, and one contains no program. `x86_report_round.py` joins the
 guest case log to each component's coverage row.
+
+Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+the generic arena map IR compiled from `experiments/modules/net/arena-runtime.h`
+with `clang-18 -target bpf -fshort-wchar -O2 -g -S -emit-llvm`. The
+`-fshort-wchar` flag matches x86 Kbuild module flags. The planner's
+`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+and returns at direct declaration calls to pointer slots and a generated
+`__ebpfos_byval_*` import. These are ABI contracts for future typed wrappers,
+not bound services. The two passes raise BPF codegen to 32/139 (efivarfs is
+new); all 32 were attempted in KVM, with zero verifier or takeover entries.
+Twenty-eight stop at missing external BTF, two at native extern sections,
+one at missing program type, and one at no program. The full M2 pass alone
+was tried first and left codegen at 31/139. Raw diagnostics are in the ignored
+`results/p-x86-20261001/{round-4,round-4-byval,kvm-verifier-round4}/`.
