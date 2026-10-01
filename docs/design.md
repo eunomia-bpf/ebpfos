@@ -171,7 +171,7 @@ of this arch layer is the fixed cost of componentizing new subsystems.
 - **KFlex** (SOSP'24) pairs eBPF verification with a runtime-enforced heap;
   the arena compat tier is the same carrier idea on upstream BPF arena.
 - **PROTEOS** (ASPLOS'13) and **Theseus** (OSDI'20) show live update with state
-  transfer in OSes built for it; eBPF-OS applies object-level live replacement
+  transfer in OSes built for it; eBPFOS applies object-level live replacement
   inside a running monolithic Linux.
 
 What is new is the combination: automatic decomposition of existing kernel
