@@ -56,9 +56,28 @@ def writable_definitions(ir):
     return sorted(result)
 
 
+def provider_slices(target, provider_roots, provider_files):
+    """Keep only each import and its same-translation-unit call closure."""
+    paths = []
+    with (target / "provider-slices.tsv").open("w") as stream:
+        stream.write("object\troots\tir\n")
+        for obj, names in sorted(provider_roots.items()):
+            digest = hashlib.sha256(str(obj).encode()).hexdigest()[:16]
+            sliced = target / f"provider-{digest}.ll"
+            command = ["llvm-extract", *[f"--func={name}" for name in sorted(names)],
+                       "--recursive", "-S", str(provider_files[obj]),
+                       "-o", str(sliced)]
+            if not run(command, target / f"provider-{digest}.log"):
+                return None
+            paths.append(str(sliced))
+            stream.write(f"{obj}\t{','.join(sorted(names))}\t{sliced}\n")
+    return paths
+
+
 def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
               extra_ir, subprogram_plugin, build=None, commands=None,
-              definitions=None, depth=0):
+              definitions=None, depth=0, provider_roots=None,
+              provider_files=None):
     original = p_round / "components" / unit
     target = out / "components" / unit
     key = unit.name
@@ -72,12 +91,22 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
         substitute = target / "source.ll"
         substitute.write_text(read_ir(pathlib.Path(source)))
         source = str(substitute)
-    provider_ir = sorted({compiled[providers[name]["object"]]["ir"]
-                          for name in imports[key]
-                          if providers[name]["resolution"] == "same_build_c"
-                          and compiled[providers[name]["object"]]["status"] == "compiled"
-                          and not providers[name]["source"].endswith("/" + own_source)})
-    provider_ir = sorted(set(provider_ir) | set(map(str, extra_ir)))
+    if provider_roots is None:
+        provider_roots = collections.defaultdict(set)
+        provider_files = {}
+        for name in imports[key]:
+            row = providers[name]
+            if (row["resolution"] != "same_build_c" or
+                    compiled[row["object"]]["status"] != "compiled" or
+                    row["source"].endswith("/" + own_source)):
+                continue
+            obj = pathlib.Path(row["object"])
+            provider_roots[obj].add(name)
+            provider_files[obj] = pathlib.Path(compiled[row["object"]]["ir"])
+    sliced = provider_slices(target, provider_roots, provider_files)
+    if sliced is None:
+        return unit, "provider_slice_failed", 0, 0, 0
+    provider_ir = sorted(set(sliced) | set(map(str, extra_ir)))
     linked = target / "linked.ll"
     if not run(["llvm-link", source, *provider_ir, "-S", "-o", str(linked)],
                target / "link.log"):
@@ -152,36 +181,42 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             for name in sorted(names):
                 stream.write(name + "\n")
         if build and names:
-            selected = {providers[name]["object"] for name in imports[key]
-                        if name in providers and providers[name]["resolution"] == "same_build_c"}
-            fresh = sorted({next(iter(definitions[name])) for name in names
-                            if len(definitions[name]) == 1 and
-                            str(next(iter(definitions[name]))) not in selected and
-                            not commands[next(iter(definitions[name]))][0].endswith("/" + own_source) and
-                            str((out / "providers" / next(iter(definitions[name])).relative_to(build)).with_suffix(".ll"))
-                            not in provider_ir})
-            next_ir = []
-            for obj in fresh:
-                compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
-                if compiled_obj[-1] == "compiled" and str(compiled_obj[2]) not in provider_ir:
-                    next_ir.append(compiled_obj[2])
-            if next_ir:
+            fresh = collections.defaultdict(set)
+            for name in names:
+                if len(definitions[name]) != 1:
+                    continue
+                obj = next(iter(definitions[name]))
+                if (commands[obj][0].endswith("/" + own_source) or
+                        name in provider_roots.get(obj, ())):
+                    continue
+                fresh[obj].add(name)
+            added = []
+            for obj, new_names in sorted(fresh.items()):
+                if obj not in provider_files:
+                    compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
+                    if compiled_obj[-1] != "compiled":
+                        continue
+                    provider_files[obj] = compiled_obj[2]
+                provider_roots[obj].update(new_names)
+                added.append((obj, new_names))
+            if added:
                 if depth >= 100:
                     (target / "recursion-limit.txt").write_text(
                         "100 provider expansion rounds reached; closure incomplete\n")
                     return unit, "recursion_limit", resolved, inline_asm, intrinsics
                 with (target / "recursion.tsv").open("a") as stream:
-                    for obj in fresh:
-                        stream.write(f"{depth + 1}\t{commands[obj][0]}\n")
+                    for obj, new_names in added:
+                        stream.write(f"{depth + 1}\t{commands[obj][0]}\t"
+                                     f"{','.join(sorted(new_names))}\n")
                 # Each hop rebuilds from the root plus its provider list.
                 # Keep raw logs and inventories, but release the prior IR.
                 for suffix in ("*.ll", "*.bc"):
                     for path in target.glob(suffix):
                         path.unlink()
                 return build_one(unit, p_round, imports, providers, compiled, out,
-                                 table, arena, [*extra_ir, *next_ir],
+                                 table, arena, extra_ir,
                                  subprogram_plugin, build, commands, definitions,
-                                 depth + 1)
+                                 depth + 1, provider_roots, provider_files)
     state = writable_definitions(text)
     with (target / "state.tsv").open("w") as stream:
         stream.write("global\troot\n")
