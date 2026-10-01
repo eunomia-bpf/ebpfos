@@ -44,3 +44,13 @@ coordinator.
   kernel delta is L1-only, unsigned admission, 1M upstream complexity limit;
   KVM component-call, two-role dispatch and provider probes pass. Lanes Z and
   D added; C moved to local-large.
+- 2026-10-01: E1 phase 2 (`5628e1f`): all four reduced pipe bodies (poll,
+  release, read, write) load on the stock upstream 7.1.8 verifier in KVM;
+  ≤112 B stack, ≤4 call frames. 12 service kinds (lock/wait, user copy,
+  wake/poll/fasync, signal, lifecycle) need typed L1 effects — E1 phase 3
+  implements them as generic kfuncs.
+- 2026-10-01: E2 phase 2 (`23b7ad4`, `238f877`): in-Kbuild LLVM ownership pass;
+  322 crossing operations group into 7 transaction families; measured
+  crossings per 4 KiB syscall in KVM: pipe write/read 2/1, tmpfs 11/6, splice
+  24/33. Phase 3 scales the analysis to more object classes.
+- 2026-10-01: R pinned per-handle executor-root routing (`f32927d`).
