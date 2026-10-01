@@ -10,7 +10,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf kvm-test \n	elf-program-set-check component-closure-entrypoints-check
+.PHONY: all build check-submodule kernel-image bpftool libbpf kvm-test elf-program-set-check component-closure-entrypoints-check
 
 all: build
 
