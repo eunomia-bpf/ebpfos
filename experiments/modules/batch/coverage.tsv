@@ -1,19 +1,20 @@
-kind	candidate	source	shared_build	compile	load	takeover	first_failure	evidence
-module	drivers/block/brd	drivers/block/brd.c	excluded	pass	not_run	not_run	not_in_shared_build	results/m3-batch-20261001/final/source/drivers/block/brd
-module	drivers/net/dummy	drivers/net/dummy.c	m	pass	pass	pass		results/m3-batch-20261001/final/source/drivers/net/dummy;results/m3-batch-20261001/final/dummy-kvm
-module	drivers/net/veth	drivers/net/veth.c	m	pass	pass	pass		results/m3-batch-20261001/final/source/drivers/net/veth;results/m3-batch-20261001/final/veth-kvm
-file_class	drivers/block/loop.c:loop_ctl_fops	drivers/block/loop.c	vmlinux	fail	not_run	not_run	kbuild_config	results/m3-batch-20261001/final/source/drivers/block/loop
-file_class	drivers/char/hpet.c:hpet_fops	drivers/char/hpet.c	vmlinux	fail	not_run	not_run	arch_io	results/m3-batch-20261001/final/source/drivers/char/hpet
-file_class	drivers/char/hw_random/core.c:rng_chrdev_ops	drivers/char/hw_random/core.c	vmlinux	fail	not_run	not_run	kbuild_identity	results/m3-batch-20261001/final/source/drivers/char/hw_random/core
-file_class	drivers/char/mem.c:full_fops	drivers/char/mem.c	vmlinux	pass	pass	pass		results/m3-batch-20261001/final/source/drivers/char/mem;results/m3-batch-20261001/final/char-kvm
-file_class	drivers/char/mem.c:mem_fops	drivers/char/mem.c	vmlinux	pass	not_run	not_run	no_component_package	results/m3-batch-20261001/final/source/drivers/char/mem
-file_class	drivers/char/mem.c:memory_fops	drivers/char/mem.c	vmlinux	pass	not_run	not_run	no_component_package	results/m3-batch-20261001/final/source/drivers/char/mem
-file_class	drivers/char/mem.c:null_fops	drivers/char/mem.c	vmlinux	pass	pass	pass		results/m3-batch-20261001/final/source/drivers/char/mem;results/m3-batch-20261001/final/char-kvm
-file_class	drivers/char/mem.c:port_fops	drivers/char/mem.c	vmlinux	pass	not_run	not_run	no_component_package	results/m3-batch-20261001/final/source/drivers/char/mem
-file_class	drivers/char/mem.c:zero_fops	drivers/char/mem.c	vmlinux	pass	pass	pass		results/m3-batch-20261001/final/source/drivers/char/mem;results/m3-batch-20261001/final/char-kvm
-file_class	drivers/char/misc.c:misc_fops	drivers/char/misc.c	vmlinux	fail	not_run	not_run	bpf_codegen	results/m3-batch-20261001/final/source/drivers/char/misc
-file_class	drivers/char/nvram.c:nvram_misc_fops	drivers/char/nvram.c	vmlinux	fail	not_run	not_run	arch_header:asm/mc146818rtc.h	results/m3-batch-20261001/final/source/drivers/char/nvram
-file_class	drivers/char/random.c:random_fops	drivers/char/random.c	vmlinux	fail	not_run	not_run	kbuild_identity	results/m3-batch-20261001/final/source/drivers/char/random
-file_class	drivers/char/random.c:urandom_fops	drivers/char/random.c	vmlinux	fail	not_run	not_run	kbuild_identity	results/m3-batch-20261001/final/source/drivers/char/random
-file_class	drivers/char/virtio_console.c:port_debugfs_fops	drivers/char/virtio_console.c	vmlinux	fail	not_run	not_run	kbuild_identity	results/m3-batch-20261001/final/source/drivers/char/virtio_console
-file_class	drivers/char/virtio_console.c:port_fops	drivers/char/virtio_console.c	vmlinux	fail	not_run	not_run	kbuild_identity	results/m3-batch-20261001/final/source/drivers/char/virtio_console
+kind	candidate	source	shared_build	tu_compile	package_compile	load	takeover	first_failure	evidence
+module	drivers/block/brd	drivers/block/brd.c	m	pass	not_run	not_run	not_run	unmapped_method_imports	results/m3-batch-raise-20261001/final/source/drivers/block/brd;results/m3-batch-raise-20261001/final/package-probe/drivers/block/brd
+module	drivers/net/dummy	drivers/net/dummy.c	m	pass	pass	pass	pass		results/m3-batch-raise-20261001/final/source/drivers/net/dummy;results/m3-batch-raise-20261001/final/dummy-kvm
+module	drivers/net/veth	drivers/net/veth.c	m	pass	pass	pass	pass		results/m3-batch-raise-20261001/final/source/drivers/net/veth;results/m3-batch-raise-20261001/final/veth-kvm
+file_class	drivers/block/loop.c:loop_ctl_fops	drivers/block/loop.c	vmlinux	fail	not_run	not_run	not_run	bpf_codegen	results/m3-batch-raise-20261001/final/source/drivers/block/loop
+file_class	drivers/char/hpet.c:hpet_fops	drivers/char/hpet.c	vmlinux	fail	not_run	not_run	not_run	arch_io	results/m3-batch-raise-20261001/final/source/drivers/char/hpet
+file_class	drivers/char/hw_random/core.c:rng_chrdev_ops	drivers/char/hw_random/core.c	vmlinux	pass	not_run	not_run	not_run	unmapped_method_imports	results/m3-batch-raise-20261001/final/source/drivers/char/hw_random/core;results/m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops
+file_class	drivers/char/mem.c:full_fops	drivers/char/mem.c	vmlinux	pass	pass	pass	pass		results/m3-batch-raise-20261001/final/source/drivers/char/mem;results/m3-batch-raise-20261001/final/char-kvm
+file_class	drivers/char/mem.c:mem_fops	drivers/char/mem.c	vmlinux	pass	not_run	not_run	not_run	unmapped_method_imports	results/m3-batch-raise-20261001/final/source/drivers/char/mem;results/m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops;results/m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops
+file_class	drivers/char/mem.c:memory_fops	drivers/char/mem.c	vmlinux	pass	not_run	not_run	not_run	open_rebinds_fops	results/m3-batch-raise-20261001/final/source/drivers/char/mem
+file_class	drivers/char/mem.c:null_fops	drivers/char/mem.c	vmlinux	pass	pass	pass	pass		results/m3-batch-raise-20261001/final/source/drivers/char/mem;results/m3-batch-raise-20261001/final/char-kvm
+file_class	drivers/char/mem.c:port_fops	drivers/char/mem.c	vmlinux	fail	not_run	not_run	not_run	c_frontend	results/m3-batch-raise-20261001/final/source/drivers/char/mem;results/m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops
+file_class	drivers/char/mem.c:zero_fops	drivers/char/mem.c	vmlinux	pass	pass	pass	pass		results/m3-batch-raise-20261001/final/source/drivers/char/mem;results/m3-batch-raise-20261001/final/char-kvm
+file_class	drivers/char/misc.c:misc_fops	drivers/char/misc.c	vmlinux	fail	not_run	not_run	not_run	bpf_codegen	results/m3-batch-raise-20261001/final/source/drivers/char/misc
+file_class	drivers/char/nvram.c:nvram_misc_fops	drivers/char/nvram.c	vmlinux	fail	not_run	not_run	not_run	arch_header:asm/mc146818rtc.h	results/m3-batch-raise-20261001/final/source/drivers/char/nvram
+file_class	drivers/char/random.c:random_fops	drivers/char/random.c	vmlinux	fail	not_run	not_run	not_run	c_frontend	results/m3-batch-raise-20261001/final/source/drivers/char/random
+file_class	drivers/char/random.c:urandom_fops	drivers/char/random.c	vmlinux	fail	not_run	not_run	not_run	c_frontend	results/m3-batch-raise-20261001/final/source/drivers/char/random
+file_class	drivers/char/virtio_console.c:port_debugfs_fops	drivers/char/virtio_console.c	vmlinux	fail	not_run	not_run	not_run	bpf_codegen	results/m3-batch-raise-20261001/final/source/drivers/char/virtio_console
+file_class	drivers/char/virtio_console.c:port_fops	drivers/char/virtio_console.c	vmlinux	fail	not_run	not_run	not_run	bpf_codegen	results/m3-batch-raise-20261001/final/source/drivers/char/virtio_console
+module	drivers/block/null_blk	drivers/block/null_blk/main.c	m	fail	pass	pass	pass		results/m3-batch-raise-20261001/final/source/drivers/block/null_blk/main;results/m3-batch-raise-20261001/final/null_blk-kvm

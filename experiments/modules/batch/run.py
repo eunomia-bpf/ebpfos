@@ -13,8 +13,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 PREFIXES = ("drivers/char/", "drivers/block/", "drivers/net/")
-FIELDS = ("kind", "candidate", "source", "shared_build", "compile", "load",
-          "takeover", "first_failure", "evidence")
+EXTRA_MODULES = ("drivers/block/null_blk",)
+FIELDS = ("kind", "candidate", "source", "shared_build", "tu_compile",
+          "package_compile", "load", "takeover", "first_failure", "evidence")
 # Existing source-provider KVM fixtures; the batch adds no driver implementation.
 FIXTURES = (
     {"name": "char", "targets": {
@@ -23,36 +24,80 @@ FIXTURES = (
         "drivers/char/mem.c:full_fops": "M3_SOURCE_TAKEOVER_PASS name=full",
      }, "runner": "experiments/modules/char/run-native-kvm.sh",
      "env": {"M3_SOURCE_PROVIDER": "1", "M3_BUILD": "{build}",
-             "M3_RUN": "{run}/char-kvm"}, "verifier": "M3_STOCK_VERIFIER_PASS"},
+             "M3_RUN": "{run}/char-kvm"}, "verifier": "M3_STOCK_VERIFIER_PASS",
+     "object": "char-provider.bpf.o"},
     {"name": "dummy", "targets": {"drivers/net/dummy": "M2_ORACLE_PASS"},
      "runner": "experiments/modules/net/run-takeover-kvm.sh",
      "env": {"M2_SOURCE_PROVIDER": "1", "M2_BUILD": "{build}",
              "M2_VMLINUX": "{build}/vmlinux", "M2_RUN": "{run}/dummy-kvm"},
-     "verifier": "M2_STOCK_VERIFIER_PASS"},
+     "verifier": "M2_STOCK_VERIFIER_PASS", "object": "dummy-provider.bpf.o"},
     {"name": "veth", "targets": {"drivers/net/veth": "M2_ORACLE_PASS"},
      "runner": "experiments/modules/net/run-veth-takeover-kvm.sh",
      "env": {"M2_VETH_SOURCE": "1", "M2_BUILD": "{build}",
              "M2_VMLINUX": "{build}/vmlinux", "M2_RUN": "{run}/veth-kvm"},
-     "verifier": "M2_STOCK_VERIFIER_PASS"},
+     "verifier": "M2_STOCK_VERIFIER_PASS", "object": "veth-provider.bpf.o"},
+    {"name": "null_blk", "targets": {
+        "drivers/block/null_blk": "M3_NULL_SOURCE_TAKEOVER_PASS"},
+     "runner": "experiments/modules/null_blk/run-native-kvm.sh",
+     "env": {"M3_SOURCE_PROVIDER": "1", "M3_BUILD": "{build}",
+             "M3_RUN": "{run}/null_blk-kvm"},
+     "verifier": "M3_NULL_STOCK_VERIFIER_PASS", "object": "null-provider.bpf.o"},
 )
 
 
 def source_of(row):
-    return row["object"].split(":", 1)[0] + (
-        ".c" if row["kind"] == "module" else "")
+    target = row["object"].split(":", 1)[0]
+    if row["kind"] != "module":
+        return target
+    if (ROOT / "kernel" / (target + ".c")).exists():
+        return target + ".c"
+    makefile = ROOT / "kernel" / target / "Makefile"
+    match = re.search(rf"^{re.escape(Path(target).name)}-objs\s*[:+]?=\s*(\S+)\.o",
+                      makefile.read_text(), re.M)
+    if not match:
+        raise ValueError(f"cannot discover module source for {target}")
+    return target + "/" + match.group(1) + ".c"
 
 
-def module_config(source, config):
-    path = ROOT / "kernel" / source
-    build = path.parent / "Makefile"
-    if not build.exists():
-        return "unknown"
-    for line in build.read_text().splitlines():
-        match = re.search(r"obj-\$\((CONFIG_[A-Z0-9_]+)\)\s*\+?=\s*([^#]+)", line)
-        if match and f"{path.stem}.o" in match.group(2).split():
-            value = re.search(rf"^{match.group(1)}=([ym])$", config, re.M)
-            return value.group(1) if value else "excluded"
-    return "unknown"
+def module_kconfig(target):
+    path = Path(target)
+    for parent in (path, path.parent):
+        makefile = ROOT / "kernel" / parent / "Makefile"
+        if not makefile.exists():
+            continue
+        for line in makefile.read_text().splitlines():
+            match = re.search(r"obj-\$\((CONFIG_[A-Z0-9_]+)\)\s*\+?=\s*([^#]+)", line)
+            if match and path.name + ".o" in match.group(2).split():
+                return match.group(1)
+    raise ValueError(f"cannot discover Kconfig option for {target}")
+
+
+def module_object_path(target):
+    path = Path(target)
+    return str(path / (path.name + ".o") if
+               (ROOT / "kernel" / path).is_dir() else path.with_suffix(".o"))
+
+
+def prepare_build(candidates, build, run):
+    order_path = build / "modules.order"
+    order = set(order_path.read_text().splitlines())
+    missing = [row["object"] for row in candidates if row["kind"] == "module"
+               and module_object_path(row["object"]) not in order]
+    if not missing:
+        return
+    shutil.copyfile(build / ".config", run / "config-before")
+    for target in missing:
+        option = module_kconfig(target).removeprefix("CONFIG_")
+        subprocess.run([str(ROOT / "kernel/scripts/config"), "--file",
+                        str(build / ".config"), "-m", option], check=True)
+    with (run / "shared-build.log").open("w") as log:
+        for command in (["make", "-C", str(ROOT / "kernel"), f"O={build}",
+                         "olddefconfig"],
+                        ["nice", "-n", "10", "make", "-C", str(ROOT / "kernel"),
+                         f"O={build}", "-j4", "bzImage", "modules"]):
+            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                           check=True)
+    shutil.copyfile(build / ".config", run / "config-after")
 
 
 def first_compile_error(log):
@@ -74,7 +119,98 @@ def first_compile_error(log):
         return "arch_io"
     if "GlobalAddress" in error or "Cannot select" in error or "LLVM ERROR" in error:
         return "bpf_codegen"
+    if "A call to built-in function" in error or "only small returns supported" in error:
+        return "bpf_codegen"
     return "c_frontend"
+
+
+def table_guards(source, table, config):
+    """Find enabled Kconfig guards on a direct reference to an ops table."""
+    guards, stack = set(), []
+    for line in (ROOT / "kernel" / source).read_text().splitlines():
+        start = re.match(r"\s*#\s*ifdef\s+(CONFIG_[A-Z0-9_]+)", line)
+        if start:
+            stack.append(start.group(1))
+        elif re.match(r"\s*#\s*(if|ifndef)\b", line):
+            stack.append(None)
+        elif re.match(r"\s*#\s*(else|elif)\b", line) and stack:
+            stack[-1] = None
+        elif re.match(r"\s*#\s*endif\b", line) and stack:
+            stack.pop()
+        if "&" + table in line:
+            guards.update(name for name in stack if name and
+                          re.search(rf"^{name}=[ym]$", config, re.M))
+    return sorted(guards)
+
+
+def rebinds_fops_on_open(source, table):
+    text = (ROOT / "kernel" / source).read_text()
+    item = re.search(r"struct file_operations\s+(?:__\w+\s+)*" +
+                     re.escape(table) + r"\s*=\s*\{(.*?)\};", text, re.S)
+    if not item:
+        return False
+    opener = re.search(r"\.open\s*=\s*(\w+)", item.group(1))
+    if not opener:
+        return False
+    function = re.search(r"\b" + opener.group(1) + r"\s*\([^;]*?\)\s*\{", text, re.S)
+    if not function:
+        return False
+    depth = 1
+    end = function.end()
+    while depth and end < len(text):
+        depth += (text[end] == "{") - (text[end] == "}")
+        end += 1
+    return bool(re.search(r"->f_op\s*=", text[function.end():end]))
+
+
+def class_compile(row, source, base, build, plugin, config, run):
+    table = row["object"].split(":", 1)[1]
+    obj = base / "source.o"
+    symbols = subprocess.check_output(["llvm-nm", str(obj)], text=True)
+    if table in {line.split()[-1] for line in symbols.splitlines() if line.split()}:
+        return True, "open_rebinds_fops" if rebinds_fops_on_open(source, table) else "", base
+    guards = table_guards(source, table, config)
+    if not guards:
+        return False, "table_elided", base
+    folder = run / "class" / row["object"].replace(":", "/")
+    folder.mkdir(parents=True, exist_ok=True)
+    command = [sys.executable,
+               str(ROOT / "tools/componentizer/arch/ebpf/compile-source.py"),
+               source, "--object", "--opt", "2", "--arena-abi", str(plugin),
+               "--kbuild-build", str(build), "--out", str(folder)]
+    for guard in guards:
+        command += ["--config", guard.removeprefix("CONFIG_")]
+    (folder / "batch-command.json").write_text(json.dumps(command, indent=2) + "\n")
+    with (folder / "batch-runner.log").open("w") as log:
+        code = subprocess.run(command, cwd=ROOT, stdout=log,
+                              stderr=subprocess.STDOUT).returncode
+    if code:
+        return False, first_compile_error((folder / "compile.log").read_text()), folder
+    symbols = subprocess.check_output(["llvm-nm", str(folder / "source.o")], text=True)
+    if table not in {line.split()[-1] for line in symbols.splitlines() if line.split()}:
+        return False, "table_elided", folder
+    return True, "open_rebinds_fops" if rebinds_fops_on_open(source, table) else "", folder
+
+
+def probe_package(row, source, build, plugin, config, run):
+    table = (row["object"].split(":", 1)[1] if row["kind"] == "file_class"
+             else Path(row["object"]).name + "_fops")
+    folder = run / "package-probe" / row["object"].replace(":", "/")
+    command = [sys.executable,
+               str(ROOT / "tools/componentizer/arch/ebpf/probe-ops-package.py"),
+               "--source", source, "--table", table, "--build", str(build),
+               "--arena-abi", str(plugin), "--out", str(folder)]
+    for guard in table_guards(source, table, config):
+        command += ["--config", guard.removeprefix("CONFIG_")]
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "batch-command.json").write_text(json.dumps(command, indent=2) + "\n")
+    with (folder / "batch-runner.log").open("w") as log:
+        code = subprocess.run(command, cwd=ROOT, stdout=log,
+                              stderr=subprocess.STDOUT).returncode
+    report = folder / "report.json"
+    reason = json.loads(report.read_text())["first_stop"] if code == 0 and report.exists() \
+             else "package_probe_process"
+    return reason, folder
 
 
 def run_fixture(fixture, run, build):
@@ -107,6 +243,8 @@ def main():
                         default=ROOT / ".build/kernel-x86_64")
     parser.add_argument("--table", type=Path, required=True)
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--prepare-build", action="store_true",
+                        help="enable missing listed modules in the shared build")
     args = parser.parse_args()
     run, build = args.run.resolve(), args.build.resolve()
     if run.exists() and any(run.iterdir()):
@@ -116,7 +254,12 @@ def main():
     shutil.copyfile(planner, run / "planner-coverage.tsv")
     candidates = [row for row in csv.DictReader(planner.open(), delimiter="\t")
                   if row["object"].startswith(PREFIXES)]
+    candidates += [{"kind": "module", "object": target} for target in EXTRA_MODULES
+                   if not any(row["object"] == target for row in candidates)]
+    if args.prepare_build:
+        prepare_build(candidates, build, run)
     config = (build / ".config").read_text()
+    module_order = set((build / "modules.order").read_text().splitlines())
     vmlinux_symbols = {line.split()[-1] for line in subprocess.check_output(
         ["nm", "-a", str(build / "vmlinux")], text=True).splitlines()
         if line.split()}
@@ -139,9 +282,8 @@ def main():
         command = [sys.executable,
                    str(ROOT / "tools/componentizer/arch/ebpf/compile-source.py"),
                    source, "--object", "--opt", "2", "--arena-abi", str(plugin),
+                   "--kbuild-build", str(build),
                    "--out", str(folder)]
-        if row["kind"] == "module":
-            command += ["--module-name", Path(source).stem]
         (folder / "batch-command.json").write_text(json.dumps(command, indent=2) + "\n")
         with (folder / "batch-runner.log").open("w") as log:
             try:
@@ -164,33 +306,56 @@ def main():
             print(f"kvm {fixture['name']}: rc={fixture_results[fixture['name']][0]}",
                   flush=True)
     rows = []
+    class_results = {}
     for row in candidates:
         source = source_of(row)
         ok, problem, folder = compiled[source]
-        shared = (module_config(source, config) if row["kind"] == "module"
+        object_path = module_object_path(row["object"]) if row["kind"] == "module" else ""
+        shared = ("m" if object_path in module_order and
+                  (build / (object_path[:-2] + ".ko")).exists() else "excluded"
+                  if row["kind"] == "module"
                   else "vmlinux" if row["object"].split(":", 1)[1] in vmlinux_symbols
                   else "absent_from_vmlinux")
         result = dict(kind=row["kind"], candidate=row["object"], source=source,
-                      shared_build=shared, compile="pass" if ok else "fail",
+                      shared_build=shared, tu_compile="pass" if ok else "fail",
+                      package_compile="not_run",
                       load="not_run", takeover="not_run", first_failure="",
                       evidence=str(folder.relative_to(ROOT)))
         fixture = next((item for item in FIXTURES if row["object"] in item["targets"]), None)
+        if not fixture and row["kind"] == "file_class" and ok:
+            class_results[row["object"]] = class_compile(
+                row, source, folder, build, plugin, config, run)
+            class_ok, class_problem, class_folder = class_results[row["object"]]
+            result["tu_compile"] = "pass" if class_ok else "fail"
+            if class_folder != folder:
+                result["evidence"] += ";" + str(class_folder.relative_to(ROOT))
+            result["first_failure"] = class_problem
+        if not fixture and result["tu_compile"] == "pass" and not result["first_failure"]:
+            reason, probe_folder = probe_package(row, source, build, plugin, config, run)
+            result["first_failure"] = reason
+            result["evidence"] += ";" + str(probe_folder.relative_to(ROOT))
         if fixture and fixture["name"] in fixture_results:
             code, guest, runner = fixture_results[fixture["name"]]
-            result["evidence"] += ";" + str((run / (fixture["name"] + "-kvm")).relative_to(ROOT))
+            fixture_folder = run / (fixture["name"] + "-kvm")
+            result["evidence"] += ";" + str(fixture_folder.relative_to(ROOT))
+            package = fixture_folder / "source-provider" / fixture["object"]
+            result["package_compile"] = ("pass" if package.exists() and
+                package.read_bytes()[:4] == b"\x7fELF" else "fail")
             result["load"] = "pass" if fixture["verifier"] in guest else "fail"
             marker = fixture["targets"][row["object"]]
             result["takeover"] = "pass" if code == 0 and marker in guest else "fail"
-            if result["load"] == "fail":
+            if result["package_compile"] == "fail":
+                result["first_failure"] = "package_build"
+            elif result["load"] == "fail":
                 result["first_failure"] = ("verifier_reject" if "VERIFIER_FAIL" in guest
                     else "fixture_build_or_boot")
             elif result["takeover"] == "fail":
                 result["first_failure"] = "kvm_oracle"
-        elif not args.compile_only:
+        elif not args.compile_only and not result["first_failure"]:
             result["first_failure"] = "no_component_package"
         if shared in ("excluded", "absent_from_vmlinux"):
             result["first_failure"] = "not_in_shared_build"
-        elif not ok:
+        elif not ok and result["package_compile"] != "pass":
             result["first_failure"] = problem
         rows.append(result)
     args.table.parent.mkdir(parents=True, exist_ok=True)
@@ -199,7 +364,7 @@ def main():
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"candidates={len(rows)} complete={sum(all(row[key] == 'pass' for key in ('compile','load','takeover')) for row in rows)}")
+    print(f"candidates={len(rows)} complete={sum(all(row[key] == 'pass' for key in ('package_compile','load','takeover')) for row in rows)}")
 
 
 if __name__ == "__main__":
