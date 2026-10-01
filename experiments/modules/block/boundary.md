@@ -29,3 +29,16 @@ outputs, not an L1 interface. The componentizer must replace foreign pointer
 uses and imports before this can be an admitted provider. Replacing the
 whole body with a handwritten RAM disk would not test automatic
 componentization. Arena compat would provide isolation, not verification.
+
+The 4-vCPU KVM arena-root probe found an integration limit in the concurrent
+L1 worktree. An arena-only program loads with the component flag, while an
+arena plus ordinary `.data` map fails the one-state-map rule
+(`results/m1-effect-20261001T100543Z/`). A `.addr_space.1` root needs the
+pinned libbpf, which maps and initializes the arena before load; L1 rejects
+its exclusive lease with `-EBUSY` (`results/m1-effect-20261001T100856Z/`).
+Unmapping before load still yielded `-EBUSY`
+(`results/m1-effect-20261001T101224Z/`); the source shows the arena VMA
+close path does not drop the writable-map count. A fixed-address root avoids
+libbpf's global initializer and executes twice in an ordinary BPF program
+(`results/m1-effect-20261001T101725Z/`), but does not supply source-derived
+`brd_device` migration or a component-dispatched workload.

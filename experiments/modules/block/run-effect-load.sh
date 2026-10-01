@@ -14,9 +14,19 @@ else
     "$root/experiments/modules/block/effect-probe.bpf.c" \
     -o "$run/root/effect-probe.o"
 fi
+if [ -n "${M1_LIBBPF_A:-}" ]; then
+  set -- "$M1_LIBBPF_A" -lelf -lz -lzstd
+else
+  set -- -l:libbpf.so.1 -lelf -lz
+fi
+if [ -n "${M1_TEST_RUN:-}" ]; then
+  loader="$root/experiments/modules/block/arena-load.c"
+  touch "$run/root/test-run"
+else
+  loader="$root/experiments/e1-carrier/load.c"
+fi
 cc -O2 -Wall -I"$root/kernel/tools/lib" \
-  -o "$run/root/e1-load" "$root/experiments/e1-carrier/load.c" \
-  -l:libbpf.so.1 -lelf -lz
+  -o "$run/root/e1-load" "$loader" "$@"
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
   -I"$root/kernel/include/uapi" -o "$run/root/e1-activate" \
   "$root/experiments/e1-carrier/activate.c"
@@ -42,9 +52,17 @@ cat >"$run/root/init" <<'INIT'
 echo M1_EFFECT_GUEST_BEGIN
 /e1-activate
 if [ -e /component ]; then
-  E1_COMPONENT=1 /e1-load /effect-probe.o
+  if [ -e /test-run ]; then
+    E1_COMPONENT=1 M1_TEST_RUN=1 /e1-load /effect-probe.o
+  else
+    E1_COMPONENT=1 /e1-load /effect-probe.o
+  fi
 else
-  /e1-load /effect-probe.o
+  if [ -e /test-run ]; then
+    M1_TEST_RUN=1 /e1-load /effect-probe.o
+  else
+    /e1-load /effect-probe.o
+  fi
 fi
 status=$?
 echo "M1_EFFECT_LOAD_RC $status"

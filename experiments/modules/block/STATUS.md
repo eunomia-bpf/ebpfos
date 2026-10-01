@@ -32,9 +32,9 @@
 - `llvm-extract` isolated unchanged `submit_bio` closure: 3 definitions,
   19 declarations in `results/m1-20261001/brd-arch-string/brd-submit.ll`.
   It still directly accesses Linux `bio`, page, xarray, and `brd_device`.
-- A single-arena component-flagged probe loads in a KVM image with concurrent
-  uncommitted L1 admission edits: `results/m1-effect-20261001T100555Z/`.
-  A second map is rejected; no persistent state layout is established.
-- Outstanding: lower those accesses to typed effects/handles, migrate owned
-  state into arena, load the resulting provider, and perform checksummed
-  takeover plus rollback. Arena compat gives isolation, not verification.
+- A fixed arena root verifier-loads as a component in 4-vCPU KVM
+  (`results/m1-effect-20261001T101733Z/`); unflagged execution preserves its
+  value across two calls (`results/m1-effect-20261001T101725Z/`). The L1
+  image has uncommitted admission edits; component dispatch is untested.
+- Outstanding: lower native accesses, migrate state, and run checksummed
+  component takeover/rollback. Arena compat isolates; it does not verify.
