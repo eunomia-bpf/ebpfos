@@ -49,7 +49,7 @@ def failure(text):
 
 
 def build_one(target, roots, ir, plugin, table, out, abi_plugin=None, arena_map_ir=None,
-              aggregate_imports=False):
+              aggregate_imports=False, import_plugin=None, bound_pairs=None):
     kind, name, sources = target
     unit = out / "components" / name.replace(":", "_")
     unit.mkdir(parents=True, exist_ok=True)
@@ -97,8 +97,20 @@ def build_one(target, roots, ir, plugin, table, out, abi_plugin=None, arena_map_
             abi = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
         if abi.returncode:
             return kind, name, ",".join(sources), len(roots), count, "fail", "not_run", "not_run", "abi_lowering"
+    codegen_ir = unit / "lowered.ll"
+    if import_plugin:
+        command = ["opt", "-load-pass-plugin=" + str(import_plugin),
+                   "-passes=u-bound-imports,verify", "-S", str(codegen_ir),
+                   "-o", str(unit / "bound.ll")]
+        (unit / "bind-command.txt").write_text(" ".join(command) + "\n")
+        with (unit / "bind.log").open("w") as log:
+            bound = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                                   env={**os.environ, "U_BOUND_PAIRS": str(bound_pairs)})
+        if bound.returncode:
+            return kind, name, ",".join(sources), len(roots), count, "fail", "not_run", "not_run", "import_binding"
+        codegen_ir = unit / "bound.ll"
     command = ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-               str(unit / "lowered.ll"), "-o", str(unit / "component.o")]
+               str(codegen_ir), "-o", str(unit / "component.o")]
     (unit / "codegen-command.txt").write_text(" ".join(command) + "\n")
     with (unit / "codegen.log").open("w") as log:
         try:
@@ -127,11 +139,17 @@ def main():
                    help="BPF IR for the generic component arena map")
     p.add_argument("--aggregate-imports", action="store_true",
                    help="lower by-value aggregate imports to pointer ABI")
+    p.add_argument("--import-plugin", type=pathlib.Path,
+                   help="U's BTF-typed binding pass for generated import pairs")
+    p.add_argument("--bound-pairs", type=pathlib.Path,
+                   help="U's generated pairs.tsv; only bound rows are renamed")
     p.add_argument("--out", type=pathlib.Path, required=True)
     p.add_argument("--workers", type=int, default=3)
     a = p.parse_args()
     if bool(a.abi_plugin) != bool(a.arena_map_ir):
         p.error("--abi-plugin and --arena-map-ir must be supplied together")
+    if bool(a.import_plugin) != bool(a.bound_pairs):
+        p.error("--import-plugin and --bound-pairs must be supplied together")
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     data = read_ir(a.ownership_ir, a.inventory)
@@ -147,7 +165,9 @@ def main():
                                                       a.table.resolve(), out,
                                                       a.abi_plugin.resolve() if a.abi_plugin else None,
                                                       a.arena_map_ir.resolve() if a.arena_map_ir else None,
-                                                      a.aggregate_imports), targets))
+                                                      a.aggregate_imports,
+                                                      a.import_plugin.resolve() if a.import_plugin else None,
+                                                      a.bound_pairs.resolve() if a.bound_pairs else None), targets))
     with (out / "coverage.tsv").open("w") as file:
         writer = csv.writer(file, delimiter="\t", lineterminator="\n")
         writer.writerow(("kind", "component", "sources", "requested_entries", "local_entries",

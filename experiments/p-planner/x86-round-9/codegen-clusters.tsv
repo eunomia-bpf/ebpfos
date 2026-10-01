@@ -1,0 +1,13 @@
+stop_reason	components
+unmapped_inline_asm	53
+missing_extern_btf	33
+bpf_call_abi	30
+backend_cannot_select	6
+x86_register_constraint	5
+builtin_memcpy	3
+unsupported_extern_section	2
+backend_error	2
+signed_division	2
+missing_program_type	1
+no_program	1
+bpf_return_abi	1

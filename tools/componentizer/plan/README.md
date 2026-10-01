@@ -201,3 +201,15 @@ finds 13 indirect foreign-ops calls, nine locally defined functions with
 more than five arguments, and eight variadic native imports. The indirect
 and variadic calls need typed boundary/import contracts; register packing
 alone cannot make them callable or verifier-safe.
+
+Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`
+and `fput` declarations to registered BTF kfunc imports. Ten of the 139
+closures contain a bound declaration; one of those ten (`ns_file_operations`)
+emits BPF ELF. Codegen stays 37/139. The guest kernel has U's generated
+`fget`/`fput` wrappers, and all 37 ELFs were retried in real KVM. No program
+reached the verifier: 33 still miss another external BTF symbol, two retain
+native extern sections, one lacks program type, and one has no program. In
+`ns_file_operations`, the next loader stop is `may_see_all_namespaces`.
+The binder is optional in `x86_codegen_round.py` through `--import-plugin`
+and `--bound-pairs`; it does not rename unbound imports.
