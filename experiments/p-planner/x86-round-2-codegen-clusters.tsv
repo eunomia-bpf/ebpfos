@@ -1,0 +1,8 @@
+stop_reason	components
+x86_register_constraint	60
+bpf_call_abi	34
+unpackaged_object	24
+unmapped_inline_asm	13
+bpf_return_abi	3
+builtin_memcpy	3
+signed_division	2

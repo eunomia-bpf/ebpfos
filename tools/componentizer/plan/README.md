@@ -91,3 +91,46 @@ and difftest are `not_run`, with `verifier` as the next stop. `--previous`
 compares a preceding coverage table and recommends retaining a generic rule
 only when stage pass counts rise without a differential regression. The driver
 does not modify lowering rules automatically.
+
+## Normal x86 Kbuild IR experiment
+
+`x86_ir_round.py` replays the saved Clang x86 Kbuild commands from the isolated
+build using the shared kernel configuration, changing only object emission to
+LLVM IR and omitting measurement plugins and the subsequent objtool command.
+The same 139 candidates contain 51 source translation units. `x86_ir_pass.cpp`
+inventories exact callsite asm templates (with constraints, signature, side
+effect bit, and call/callbr kind), target-specific intrinsics, and module-level
+assembly directive lines. The committed `x86-asm-table.tsv` uses base64 for
+text fields so tabs and newlines remain unambiguous; each row records its
+family and a conservative lowering. Module directive lines are counted
+separately from callsite asm strings.
+
+`x86_codegen_round.py` exports the discovered ops entries, prunes other source
+functions and native `llvm.used` retention metadata, then applies the table
+with the LLVM pass. The pass checks named-struct sizes and field offsets when
+changing the x86 IR data layout to BPF. It removes x86 stack-canary and target
+attributes because the BPF verifier checks stack bounds and the BPF backend
+does not implement x86 canaries. A removed asm annotation is only an x86
+objtool NOP; `lock xadd` becomes LLVM atomic RMW, `current_task` uses the stock
+BPF current-task helper, and static-key and full-barrier effects become
+explicit unresolved imports. An unknown asm or intrinsic remains in IR and
+can fail codegen. Export metadata in module assembly is removed only when
+every directive in that module is classified as export metadata by the table.
+
+This is a **codegen experiment**, not a loadable component package. Emitted
+ELF `.text` lacks typed entry sections and many objects retain native externs.
+The real KVM guest loader reached no verifier program in round 1: 20 objects
+could not resolve external BTF, two used unsupported extern sections, one
+lacked a BPF program type, and one contained no recognized program. A
+successful libbpf `bpf_object__load()` with no programs is not a verifier pass.
+The x86 front end preserves the x86 ABI; sampled `file` (184 bytes) and
+`eventfd_ctx` (48 bytes) sizes match the guest kernel BTF, but whole-tree
+field-layout parity and native pointer provenance remain unproved. Arena
+compat isolation is not verification.
+The table maps 223 of 302 callsite asm forms and classifies 284 of 384
+module directive lines as removable export metadata; neither register
+intrinsic is mapped. Round 1 emitted BPF ELF for 24/139 entry closures. A
+round-2 trial added 13 generic per-CPU and CPU-query import declarations,
+but codegen stayed 24/139 and the KVM guest still reached no verifier
+program. Its trial table is retained as evidence; those mappings are absent
+from the active table because whole-tree pass coverage did not rise.
