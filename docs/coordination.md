@@ -14,10 +14,12 @@ results in `implementation.md` (the coordinator keeps it current).
   `run.log`, `last.md` (final report), `pid`, `resume-msg.md`.
 - Start: `/workspaces/.agent-state/ebpfos-lanes/launch.sh <lane> codex` (assistant
   `assistant model`, reasoning high) or `launch.sh <lane> omp fleet/local-large`.
-- Continue a assistant lane in its own session: write `<lane>/resume-msg.md`, run
-  `resume.sh <lane>` (stops the old process group first). For contributor lanes run
-  `omp --model fleet/local-large --session-dir <lane>/omp-sessions --continue -p "<msg>"`
-  detached the same way.
+- Lanes run without the coordinator: `lane-loop.sh <lane>` (started detached
+  with `setsid nohup`) reruns the lane's assistant session whenever a run ends,
+  telling it to continue its row in `implementation.md`; a run that ends within
+  two minutes (e.g. quota) backs off ten minutes. Stop a lane with
+  `touch <lane>/STOP`. To redirect a lane, write `<lane>/resume-msg.md` and run
+  `resume.sh <lane>`; the loop restarts the session with that message.
 - Running = `ps -p $(cat <lane>/pid)`. Up to ~12 assistant and 2 contributor lanes; the
   machine is 16 cores, so one shared kernel build (`.build/kernel-x86_64`).
 
@@ -25,8 +27,8 @@ results in `implementation.md` (the coordinator keeps it current).
 
 1. List lanes; for every finished lane read `last.md`, its `STATUS.md` and the
    cited raw KVM evidence; check the claim against the evidence.
-2. Never leave a finished lane idle: resume it with the next concrete step, or
-   reassign the slot to the highest-value unowned problem.
+2. Lanes continue on their own; redirect a lane when its direction is wrong
+   or reassign the slot to the highest-value unowned problem.
 3. Prefer one generic mechanism over per-case fixes; when several lanes hit
    the same blocker, give it to one lane and tell the others.
 4. Reject work that rewrites kernel code by hand or with AI, weakens
