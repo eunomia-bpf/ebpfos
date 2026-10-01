@@ -31,6 +31,7 @@ def blocked_functions(functions, forms, table, classify=None):
             if classify:
                 semantic, status = classify({
                     "kind": kind, "asm_or_intrinsic_b64": form,
+                    "constraints_b64": constraints,
                     "signature_b64": signature, "family": "others",
                     "lowering": "unmapped"})
                 if semantic != "outside":
