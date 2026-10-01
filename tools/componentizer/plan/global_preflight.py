@@ -6,6 +6,8 @@ import collections
 import csv
 import hashlib
 import pathlib
+import runpy
+import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "whole_kernel"))
@@ -41,21 +43,36 @@ def main():
     parser.add_argument("--census", type=pathlib.Path, required=True)
     parser.add_argument("--legacy-table", type=pathlib.Path, required=True)
     parser.add_argument("--strict-table", type=pathlib.Path, required=True)
+    parser.add_argument("--classifier-revision",
+                        help="repository commit containing the KOperation classifier used by the table")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    classify = operation
+    if args.classifier_revision:
+        repository = pathlib.Path(__file__).resolve().parents[3]
+        source = subprocess.check_output(
+            ["git", "show", args.classifier_revision + ":tools/componentizer/plan/koperation_generate.py"],
+            cwd=repository)
+        snapshot = args.out / "classifier.py"
+        snapshot.write_bytes(source)
+        classify = runpy.run_path(str(snapshot))["operation"]
     rules = table_rules(args.strict_table)
     ranked = collections.defaultdict(lambda: [0, 0, 0])
     totals = collections.Counter()
+    with (args.census / "modules.tsv").open() as stream:
+        module_units = [row["module"].removesuffix(".o").replace("/", "__")
+                        for row in csv.DictReader(stream, delimiter="\t")]
+    units = [args.census / name for name in sorted(["vmlinux", *module_units])]
     with (args.out / "units.tsv").open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("unit", "functions", "legacy_direct", "legacy_closure",
                          "strict_direct", "strict_closure", "strict_only", "legacy_only"))
-        for unit in sorted(args.census.iterdir()):
+        for unit in units:
             inventory = unit / "inventory/functions.tsv"
             forms = unit / "whole-forms.tsv"
-            if not inventory.exists() or not forms.exists() or unit.name.endswith("-pre-section"):
-                continue
+            if not inventory.exists() or not forms.exists():
+                raise FileNotFoundError(f"missing canonical LTO inventory in {unit}")
             with inventory.open() as file:
                 functions = list(csv.DictReader(file, delimiter="\t"))
             with forms.open() as file, args.legacy_table.open() as table:
@@ -89,10 +106,10 @@ def main():
             asm = base64.b64decode(asm_b64).decode(errors="replace")
             signature = base64.b64decode(signature_b64).decode(errors="replace")
             category = family(kind, asm)
-            semantic, status = operation({"kind": kind, "family": category,
-                                          "asm_or_intrinsic_b64": asm_b64,
-                                          "signature_b64": signature_b64,
-                                          "lowering": "unmapped"})
+            semantic, status = classify({"kind": kind, "family": category,
+                                         "asm_or_intrinsic_b64": asm_b64,
+                                         "signature_b64": signature_b64,
+                                         "lowering": "unmapped"})
             digest = hashlib.sha256("\t".join(key).encode()).hexdigest()[:16]
             writer.writerow((digest, *counts, category, semantic, status,
                              signature, " ".join(asm.split())[:100]))

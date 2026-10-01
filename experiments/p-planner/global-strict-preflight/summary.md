@@ -28,6 +28,9 @@ Reproduce with `tools/componentizer/plan/global_preflight.py` using
 `results/m2-whole-kernel-20261001/` as `--census`,
 `experiments/p-planner/x86-asm-table-round7.tsv` as `--legacy-table`, and
 `experiments/p-planner/koperations-round-8/lowering-table.tsv` as
-`--strict-table`. Full per-function raw results are under
+`--strict-table`, and `d8cb0b8` as `--classifier-revision` to preserve
+the semantic labels recorded here. The driver reads the canonical units
+listed in `modules.tsv`; this avoids counting concurrent probe directories
+as modules. Full per-function raw results are under
 `results/p-kop-20261001/global-strict-preflight/`; the reusable report's
 raw outputs are under `global-strict-preflight-v2/`.
