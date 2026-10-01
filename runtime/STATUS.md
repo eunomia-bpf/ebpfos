@@ -7,9 +7,11 @@
   epoch. Userspace drives export/import and compare-and-publish.
 - Admission leases every state map actually used by a provider. Legacy policy
   activation/status ioctls and UAPI are gone.
-- Real 4-vCPU KVM `make kvm-test`: 5/5 PASS at
-  `results/kvm-test-20261001T135321Z/`; raw build log at
-  `results/r-final-20261001/make-kvm-test-pinned.log`.
+- Real 4-vCPU KVM `make kvm-test`: 5/5 PASS on kernel `2d8f59778` at
+  `results/kvm-test-20261001T203250Z/`; raw build log at
+  `results/r-graph-clean-20261001/make-kvm-test.log`.
+- Removed 624 lines of unused legacy graph-publication code and its old
+  identity/authority checks; only the live component gate remains.
 - Control-only registrations no longer need a userspace diagnostic `call`
   callback. Host check and real 4-vCPU KVM control test pass at
   `results/r-control-20261001/{check.log,kvm/console.log}` (cached guest

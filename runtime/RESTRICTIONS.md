@@ -22,6 +22,7 @@ no longer an admission or verifier restriction.
 | Exact ARRAY/frozen map shape and map measurements | Former admission rules | **Removed — none.** The lease follows the actual map object rather than its declared hash or shape. |
 | Separate attach/bind-map bans | Former BPF hooks | **Removed as separate rules.** Reachability of a leased state map is checked by the lease. |
 | One global active slot and same role set on replacement | Former root path | **Removed — none.** Each stable handle owns an independent bundle; a replacement may change roles. |
+| Legacy graph transaction's digest, authority and exact-identity checks | Former `ebpfos/component_graph.c` transaction API | **Removed — none.** No callers remained after per-handle root publication; only its generic gate is retained. |
 
 The component program must be a verified sleepable syscall program because the
 root invokes it in a sleepable context. This is a call ABI requirement, not a
