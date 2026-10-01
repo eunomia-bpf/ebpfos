@@ -32,18 +32,18 @@ def main():
     args = parser.parse_args()
     log = args.guest.joinpath("guest.log").read_text(errors="replace")
     cases = json.loads(args.guest.joinpath("cases.json").read_text())
-    segments = {}
-    for match in re.finditer(r"^F_CASE_BEGIN (.+)\r?$", log, re.M):
-        end = log.find("F_CASE_END " + match.group(1), match.end())
-        segments[match.group(1)] = log[match.end():end if end >= 0 else len(log)]
     status = {}
+    cursor = log.index("F_GUEST_BEGIN")
     for case in cases:
         key = "__".join((case["unit"], case["function"], case["mode"]))
-        if key not in segments:
+        end = log.find("F_CASE_END " + key, cursor)
+        if end < 0:
             raise SystemExit(f"missing guest case {key}")
+        segment = log[cursor:end]
+        cursor = end + len("F_CASE_END " + key)
         component = pathlib.Path(case["object"]).parent.relative_to(
             args.round.joinpath("components").resolve()).as_posix()
-        status[component] = guest_result(segments[key])
+        status[component] = guest_result(segment)
     with args.round.joinpath("coverage.tsv").open() as file:
         rows = list(csv.DictReader(file, delimiter="\t"))
     args.out.mkdir(parents=True, exist_ok=True)

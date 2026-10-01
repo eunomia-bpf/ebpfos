@@ -94,6 +94,11 @@ def lowering(kind, asm, constraints, signature, call_kind):
             constraints.startswith("={cx},={rsp},0,{rax},i,{rsp},") and \
             signature.startswith("{ ptr, i64 } (ptr, i") and call_kind == "call":
         return "user_put_import"
+    if asm == "call __get_user_${4:c}" and \
+            constraints.startswith("={ax},={rdx},={rsp},0,i,{rsp},") and \
+            signature in ("{ ptr, i32, i64 } (ptr, i64, i64)",
+                          "{ ptr, i64, i64 } (ptr, i64, i64)") and call_kind == "call":
+        return "user_get_import"
     if asm == "movq %gs:${1:a}, $0" and signature == "i64 (ptr)" and call_kind == "call":
         return "current_task"
     if "__jump_table" in asm and "${2:l}" in asm and \

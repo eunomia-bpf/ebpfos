@@ -326,6 +326,47 @@ struct Lower : PassInfoMixin<Lower> {
               deadRegisterOps.push_back(read);
               for (CallInst *write : writes) deadRegisterOps.push_back(write);
             }
+          } else if (rule == "user_get_import" && isa<CallInst>(call) &&
+                     call->arg_size() == 3 &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(64)) {
+            auto *read = dyn_cast<CallInst>(call->getArgOperand(2));
+            SmallVector<CallInst *> writes;
+            bool matched = stackRegister(read) && read->hasOneUse();
+            for (User *use : call->users()) {
+              auto *extract = dyn_cast<ExtractValueInst>(use);
+              if (!extract || extract->getNumIndices() != 1) { matched = false; break; }
+              if (extract->getIndices()[0] != 2) continue;
+              for (User *writeUse : extract->users()) {
+                auto *write = dyn_cast<CallInst>(writeUse);
+                if (!stackRegister(write) || write->arg_size() != 2 ||
+                    write->getArgOperand(1) != extract || !write->use_empty()) {
+                  matched = false; break;
+                }
+                writes.push_back(write);
+              }
+            }
+            if (matched) {
+              Type *valueType = cast<StructType>(call->getType())->getElementType(1);
+              IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
+              Value *valueSlot = slots.CreateAlloca(valueType);
+              builder.CreateStore(Constant::getNullValue(valueType), valueSlot);
+              Value *bytes = builder.CreateTrunc(call->getArgOperand(1), builder.getInt32Ty());
+              FunctionCallee effect = M.getOrInsertFunction(
+                  "bpf_ebpfos_effect_get_user",
+                  FunctionType::get(builder.getInt32Ty(),
+                                    {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()},
+                                    false));
+              Value *error = builder.CreateCall(effect,
+                  {call->getArgOperand(0), bytes, valueSlot});
+              Value *errorPointer = builder.CreateIntToPtr(
+                  builder.CreateSExt(error, builder.getInt64Ty()), builder.getPtrTy());
+              Value *result = PoisonValue::get(call->getType());
+              result = builder.CreateInsertValue(result, errorPointer, 0);
+              result = builder.CreateInsertValue(result, builder.CreateLoad(valueType, valueSlot), 1);
+              replacement = builder.CreateInsertValue(result, builder.getInt64(0), 2);
+              deadRegisterOps.push_back(read);
+              for (CallInst *write : writes) deadRegisterOps.push_back(write);
+            }
           } else if (rule == "current_task" && isa<CallInst>(call) && call->arg_size() == 1) {
             auto *G = dyn_cast<GlobalValue>(call->getArgOperand(0)->stripPointerCasts());
             if (G && G->getName() == "current_task") {

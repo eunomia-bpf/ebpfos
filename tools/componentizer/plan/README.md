@@ -178,3 +178,13 @@ binding and fault/ownership contract. Four additional forms raise table
 coverage to 247/302; `ns_file_operations` raises codegen to 35/139. KVM
 attempted all 35, with 31 missing external BTF, two native extern-section
 stops, one missing program type, one no program, and zero verifier/takeover.
+
+Round 7 adds the matching `__get_user` family as an unresolved
+`bpf_ebpfos_effect_get_user(ptr, u32, ptr)` import. It initializes the
+result slot to zero for the fault path and removes only the paired x86 `rsp`
+save/restore intrinsics. Two more forms make 249/302 active mappings;
+codegen rises to 37/139 (autofs root and FAT file), without a lost success.
+KVM attempted all 37: 33 miss external BTF, two have native extern sections,
+one lacks program type, and one has no program. Verifier and takeover remain
+zero. The effect needs a typed U binding and a checked user-pointer/fault
+contract before it can run.
