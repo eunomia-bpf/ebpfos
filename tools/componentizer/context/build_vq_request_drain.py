@@ -39,13 +39,26 @@ def main():
         "INDEX": field_offset(layout["queue"], spec["queue_index_field"]),
         "DPRIV": field_offset(layout["device"], spec["device_private_field"]),
         "ARRAY": field_offset(layout["owner"], spec["owner_array_field"]),
+        "ODEV": field_offset(layout["owner"], spec["owner_device_field"]),
         "DISK": field_offset(layout["owner"], spec["owner_disk_field"]),
         "EVQ": field_offset(layout["element"], spec["element_queue_field"]),
+        "ELOCK": field_offset(layout["element"], spec["element_lock_field"]),
         "GQUEUE": field_offset(layout["disk"], spec["disk_queue_field"]),
     }
     (out / "layout.tsv").write_text(
         "field\toffset\n" + "".join(f"{key}\t{value}\n"
                                   for key, value in values.items()))
+    (out / "route.tsv").write_text("\t".join(map(str, (
+        callback, identifier(spec["registration_function"]),
+        ",".join(identifier(name) for name in spec["remove_functions"]),
+        identifier(spec["element_type"]), values["ODEV"],
+        values["EVQ"], values["ELOCK"]))) + "\n")
+    llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
+                                    "--libs", "core", "passes"], text=True).split()
+    run(["clang++", "-fPIC", "-shared",
+         str(Path(__file__).with_name("vq_request_drain_route_pass.cpp")),
+         "-o", str(out / "vq-request-drain-route.so"), *llvm,
+         "-Wl,-z,defs"], out / "route-plugin.log")
     run(["python3", str(ROOT / "tools/componentizer/package/x86_frontend.py"),
          "--source", spec["source"], "--build", str(args.build.resolve()),
          "--out", str(out / "x86")], out / "frontend.log")

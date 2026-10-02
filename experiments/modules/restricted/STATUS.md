@@ -32,8 +32,9 @@
 - **Live virtio-net TX hard IRQ:** unchanged `skb_xmit_done` reused NAPI;
   pings passed all phases, zero-weight stayed native, RX/config regressed.
   Raw: `results/m3-vnet-tx-live-20261001/`; see `virtio-net-tx-live-summary.md`.
-- **Virtio block request-drain provider:** unchanged `virtblk_done` compiled
-  as non-sleepable BPF with zero imports; eight bounded intent cases passed
-  the stock verifier in KVM. Raw: `results/m3-vblk-drain-20261002/load3/guest.log`.
-- Next: extend the generic drain delivery to block requests, then live
-  `virtblk_done` takeover under I/O with fault fallback and native return.
+- **Live virtio block hard IRQ:** unchanged `virtblk_done` passed native,
+  fault, 32 source hard IRQs and rollback under direct I/O on an open fd.
+  Raw: `results/m3-vblk-drain-20261002/live2/guest.log`; see
+  `virtio-blk-request-drain-live-summary.md`.
+- Next: use the shared drain for SCSI request/event callbacks, then console
+  input refill and wake; ramfs still waits on the shared page cache.
