@@ -1,0 +1,15 @@
+{
+  "source": "drivers/scsi/virtio_scsi.c",
+  "callback": "virtscsi_ctrl_done",
+  "queue_type": "virtqueue",
+  "queue_device_field": "vdev",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "owner_type": "Scsi_Host",
+  "embedded_type": "virtio_scsi",
+  "embedded_queue_type": "virtio_scsi_vq",
+  "embedded_queue_field": "ctrl_vq",
+  "embedded_queue_pointer_field": "vq",
+  "command_type": "virtio_scsi_cmd",
+  "command_completion_field": "comp"
+}
