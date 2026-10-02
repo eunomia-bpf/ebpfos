@@ -7,6 +7,7 @@ result=$(realpath -m "${2:?result directory required}")
 source_result=$(realpath "${3:?Clang source-method result required}")
 binding_target=${4:-data}
 descriptor_source=${5:-bpf}
+state_layout=${6:-v1}
 case "$binding_target" in
 	data|source) ;;
 	*) printf 'unsupported binding target: %s\n' "$binding_target" >&2; exit 2 ;;
@@ -14,6 +15,19 @@ esac
 case "$descriptor_source" in
 	bpf|x86) ;;
 	*) printf 'unsupported descriptor source: %s\n' "$descriptor_source" >&2; exit 2 ;;
+esac
+case "$state_layout" in
+	v1)
+		state_object="$source_result/lifecycle.bpf.o"
+		layout_flag=
+		runner_layout_flag=
+		;;
+	v2)
+		state_object="$source_result/lifecycle_v2.bpf.o"
+		layout_flag=-DVERSION_TWO_LAYOUT
+		runner_layout_flag=-DSTATE_LAYOUT_V2
+		;;
+	*) printf 'unsupported state layout: %s\n' "$state_layout" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
@@ -26,12 +40,12 @@ if [ "$descriptor_source" = x86 ]; then
 		"$source_result/memcpy/compiler/sources/lib/kfifo/source.ll" \
 		-o "$result/kfifo-source-x86.o" > "$result/x86-codegen.log" 2>&1
 	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
-		"$source_result/lifecycle.bpf.o" "$result" \
+		"$state_object" "$result" \
 		--descriptor-object "$result/kfifo-source-x86.o" \
 		--pointer "data=$binding_target" > "$result/generator.txt"
 else
 	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
-		"$source_result/lifecycle.bpf.o" "$result" \
+		"$state_object" "$result" \
 		--pointer "data=$binding_target" > "$result/generator.txt"
 fi
 loader_commit=59f89c7
@@ -39,7 +53,7 @@ for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
 	git -C "$root" show "$loader_commit:cmd/$file" > "$result/loader/$file"
 done
 printf 'loader_commit=%s\n' "$loader_commit" > "$result/loader-source.txt"
-clang-19 -target bpf -O2 -g -fshort-wchar -DUNIT_REQUEST \
+clang-19 -target bpf -O2 -g -fshort-wchar -DUNIT_REQUEST $layout_flag \
 	-DGENERATED_BINDING -I"$result" \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
@@ -73,7 +87,8 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
 	"$result/lifecycle.raw.o" "$work/root/opt/kfifo/lifecycle.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-DUNIT_REQUEST -I"$result/loader" -I"$root/kernel/include/uapi" \
+	-DUNIT_REQUEST $runner_layout_flag \
+	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-lifecycle/persistent_runner.c" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
 	-o "$work/root/bin/runner"
@@ -116,8 +131,8 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 qemu_status=$?
 set -e
 grep 'KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
-printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\n' \
-	"$qemu_status" "$binding_target" "$descriptor_source" >> "$result/summary.txt"
+printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s\n' \
+	"$qemu_status" "$binding_target" "$descriptor_source" "$state_layout" >> "$result/summary.txt"
 cat "$result/summary.txt"
 if [ "$binding_target" = data ]; then
 	test "$qemu_status" -eq 1

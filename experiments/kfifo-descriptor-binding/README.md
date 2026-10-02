@@ -17,6 +17,7 @@ but wrong relation is tested separately against the guest's byte oracle.
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-source-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 source
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data x86
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v2-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data x86 v2
 ```
 
 The third argument supplies previously recorded Clang-derived method IR,
@@ -48,6 +49,17 @@ wrapper's `u32` spelling. The cross-source plan matched the BPF-only plan;
 checks in KVM. The wrong `data→source` relation again failed the byte oracle
 in `results/kfifo-binding-x86-source-20261002/`. The x86 object supplies
 layout evidence only; it is not the code executed in the guest.
+
+The optional sixth argument selects the map state layout. With `v2`, a
+new leading field moves `state_value.data` from offset 16 to 20 while the
+original x86 `__kfifo.data` remains at offset 16. The generated plan in
+`results/kfifo-binding-x86-v2-data-20261002/` records that distinction.
+The v2 wrapper passed eight calls and six map checks in KVM. Binding the
+pointer to `source` instead failed the first byte check in
+`results/kfifo-binding-x86-v2-source-20261002/`; the v1 control passed
+again at `results/kfifo-binding-x86-data-postv2-20261002/`. This tests
+layout-independent source generation for these two simple state versions,
+with the pointer relationship still supplied explicitly.
 
 This establishes code generation for one ephemeral descriptor from flat
 state plus an explicit pointer relation. It does not infer ownership,
