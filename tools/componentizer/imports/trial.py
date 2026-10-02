@@ -490,7 +490,7 @@ def main():
         with args.closed_leaves.open() as stream:
             closed_leaves = {row["import"]: pathlib.Path(row["ir"])
                              for row in csv.DictReader(stream, delimiter="\t")
-                             if row["status"] == "closed_c"}
+                             if row["status"] in ("closed_c", "donor_c")}
     units = sorted(path.parent.relative_to(args.p_round / "components")
                    for path in (args.p_round / "components").glob("**/component.o"))
     if args.unit:

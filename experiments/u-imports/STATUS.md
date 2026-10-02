@@ -27,11 +27,10 @@
   29 state stops remain; root location does not prove ownership. Raw
   `results/u-imports-typed-entry-20261002/state-roots.tsv`, details in
   `P-STATE-ROOT-PROVENANCE.md`.
-- One/two-dependency C bundles compile four `seq_file` helpers without
-  state/machine operations; reconciled 37-object coverage is 147/346
-  original imports, 768 donor edges, 29 state stops, five codegen fails,
-  three ELFs. Chained three-dependency scan closes none. Raw
-  `results/u-imports-two-deps-20261002/coverage-reconciled.tsv`;
+- Direct C bundles, including two with counted donor frontiers, give
+  reconciled 37-object coverage of 149/346 original imports, 770 static
+  donor edges, 29 state stops, five codegen fails, and three ELFs. Raw
+  `results/u-imports-donor-c-20261002/coverage-reconciled.tsv`;
   details in `P-RECURSIVE-LEAF.md`.
 - No compiled export or native donor bound; static edges are not runtime
   `D_L`. Details in `P-MACHINE-ASM-FRONTIER.md`.

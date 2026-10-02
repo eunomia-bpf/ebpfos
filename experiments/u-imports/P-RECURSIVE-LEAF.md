@@ -76,3 +76,27 @@ Reusing the original same-build slices, the three-dependency pass examined
 at external references, writable native state, or a missing same-build C
 definition. Raw: `results/u-imports-three-deps-20261002/promotions.tsv`.
 The reconciled coverage and KVM results above are unchanged.
+
+The strict zero-undefined closure hides C providers whose next calls are
+donor-dependent. With `--allow-donor-frontier`, the same generator includes
+only state-free, machine-free, direct-call C slices while preserving their
+unresolved symbols as counted donor edges. Two of the 16 three-dependency
+parents qualify: `blkdev_issue_flush` closes through `bio_init` and
+`submit_bio_wait` but exposes five donor calls; `find_task_by_pid_ns` closes
+through `idr_find`, whose `radix_tree_lookup` call compiles in under the
+existing `lib` boundary. Both bundles pass LLVM assembly and have no retained
+writable state, inline assembly, module assembly, or indirect call. Raw
+bundles and frontier: `results/u-imports-donor-c-20261002/`.
+
+Focused x86-IR replays of `fat_file_operations`, `ns_file_operations`, and
+`proc_root_operations` compile those original imports: resolved originals
+rise 147→149/346. Static donor edges change 768→770: FAT replaces one edge
+with five (`bio_associate_blkg`, `blk_status_to_errno`, `complete`,
+`submit_bio`, `wait_for_completion_io`); the two PID callers each lose one
+edge and add none. The three objects retain the same number of writable
+roots and remain `unadmitted_state`; 29 state stops, five codegen failures,
+and three ELFs remain in the reconciled 37-object table at
+`results/u-imports-donor-c-20261002/coverage-reconciled.tsv`. This is
+static compile-in evidence, not a runtime `D_L` improvement or new KVM
+verifier admission, execution, or takeover. Arena compat is isolation, not
+verification.

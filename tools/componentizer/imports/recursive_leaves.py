@@ -47,6 +47,8 @@ def main():
     parser.add_argument("--plugin", type=Path, required=True)
     parser.add_argument("--max-direct-dependencies", type=int, default=1,
                         help="discovery breadth per parent slice")
+    parser.add_argument("--allow-donor-frontier", action="store_true",
+                        help="include state-free C with unresolved donor calls")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     build, out = args.build.resolve(), args.out.resolve()
@@ -96,15 +98,18 @@ def main():
             provider_status[name] = "slice_failed"
             continue
         deps = undefined(target, out / "provider")
-        provider_status[name] = ("closed_c" if deps == set() and not unsafe(target)
-                                 else "external_reference" if deps else
-                                 unsafe(target) or "assemble_failed")
-        if provider_status[name] == "closed_c":
+        risk = unsafe(target)
+        if deps is None:
+            provider_status[name] = risk or "assemble_failed"
+        else:
+            provider_status[name] = risk or ("donor_c" if deps else "closed_c")
+        if provider_status[name] == "closed_c" or (
+                args.allow_donor_frontier and provider_status[name] == "donor_c"):
             provider_slices[name] = target
     promotions = {}
     statuses = {}
     for row, parent, missing in candidates:
-        failed = [name for name in missing if provider_status[name] != "closed_c"]
+        failed = [name for name in missing if name not in provider_slices]
         status = provider_status[failed[0]] if failed else "closed_c"
         if not failed:
             target = out / "closures" / (row["import"] + ".ll")
@@ -113,9 +118,14 @@ def main():
                         *(provider_slices[name] for name in missing),
                         "-S", "-o", target], target.with_suffix(".log")):
                 status = "link_failed"
-            elif undefined(target, out / "combined") != set() or unsafe(target):
-                status = "closure_not_closed"
             else:
+                remaining = undefined(target, out / "combined")
+                risk = unsafe(target)
+                if remaining is None or risk or (remaining and not args.allow_donor_frontier):
+                    status = risk or "closure_not_closed"
+                else:
+                    status = "donor_c" if remaining else "closed_c"
+            if status in ("closed_c", "donor_c"):
                 promotions[row["import"]] = Path(row["object"])
         statuses[row["import"]] = status
     bundles = {}
@@ -141,10 +151,13 @@ def main():
                    "-S", source, "-o", selected], selected.with_suffix(".log"), env)
               and run(["llvm-link", selected, *support, "-S", "-o", target],
                       target.with_suffix(".log"))
-              and undefined(target, out / "bundle") == set()
               and not unsafe(target))
+        remaining = undefined(target, out / "bundle") if ok else None
+        ok = ok and remaining is not None and (args.allow_donor_frontier or not remaining)
         if ok:
             bundles[obj] = (target, roots)
+            for name in roots & promotions.keys():
+                statuses[name] = "donor_c" if remaining else "closed_c"
         else:
             for name in roots & promotions.keys():
                 statuses[name] = "bundle_not_closed"
@@ -160,10 +173,11 @@ def main():
         for row in prior:
             bundle = bundles.get(Path(row["object"])) if row["object"] else None
             if bundle and row["import"] in bundle[1]:
-                row = dict(row, ir=str(bundle[0]), status="closed_c")
+                row = dict(row, ir=str(bundle[0]),
+                           status=statuses.get(row["import"], row["status"]))
             writer.writerow(row)
     print(f"direct_candidates={len(candidates)} providers={len(dependencies)} "
-          f"promoted={sum(statuses[name] == 'closed_c' for name in promotions)}")
+          f"promoted={sum(statuses[name] in ('closed_c', 'donor_c') for name in promotions)}")
 
 
 if __name__ == "__main__":
