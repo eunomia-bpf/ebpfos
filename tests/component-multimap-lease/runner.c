@@ -71,8 +71,7 @@ int main(void)
 	if (prog < 0)
 		return fail("provider load");
 	/* The ioctl size fixes the descriptor layout; envelope slots are unused. */
-	seal.descriptor.domain = EBPFOS_COMPONENT_DOMAIN_COMPONENT;
-	seal.descriptor.use = 12;
+	/* Legacy domain and use metadata are not admission requirements. */
 	/* These declarations are metadata, not a second admission policy. */
 	seal.descriptor.reserved_flags = UINT32_MAX;
 	memset(seal.descriptor.reserved_header, 1,
