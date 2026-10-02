@@ -6,8 +6,9 @@ clang_build=${1:?Clang Kbuild output required}
 kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
+source_method_result=${5:-}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -25,10 +26,21 @@ copy_pass=expand-dynamic-memcpy
 if [ "$size_mode" = persistent16fulldec ]; then
 	copy_pass=expand-dynamic-memcpy-decrement
 fi
-sh "$root/experiments/kfifo-memcpy-lowering/run.sh" "$clang_build" \
-	"$result/memcpy" "$copy_pass" > "$result/memcpy-summary.txt"
-sh "$root/experiments/kfifo-bsr-lowering/run.sh" "$clang_build" \
-	"$result/bsr" > "$result/bsr-summary.txt"
+if [ -n "$source_method_result" ]; then
+	source_method_result=$(realpath "$source_method_result")
+	mkdir -p "$result/memcpy" "$result/bsr"
+	cp -a "$source_method_result/memcpy/." "$result/memcpy/"
+	cp -a "$source_method_result/bsr/." "$result/bsr/"
+	cp "$source_method_result/memcpy-summary.txt" "$result/memcpy-summary.txt"
+	cp "$source_method_result/bsr-summary.txt" "$result/bsr-summary.txt"
+	printf 'source_method_result=%s\n' "$source_method_result" \
+		> "$result/source-methods.txt"
+else
+	sh "$root/experiments/kfifo-memcpy-lowering/run.sh" "$clang_build" \
+		"$result/memcpy" "$copy_pass" > "$result/memcpy-summary.txt"
+	sh "$root/experiments/kfifo-bsr-lowering/run.sh" "$clang_build" \
+		"$result/bsr" > "$result/bsr-summary.txt"
+fi
 if [ "$size_mode" = fixed16 ]; then
 	size_flag=-DFIXED_SIZE=16
 else
@@ -43,12 +55,14 @@ split_flag=
 migrate_flag=
 version_flag=
 layout_flag=
+queue_flag=
 if [ "$size_mode" = persistent16full ] || [ "$size_mode" = persistent16fulldec ]; then
 	batch_flag=-DEXACT_BATCH
 elif [ "$size_mode" = persistent16unit ] || [ "$size_mode" = persistent16split ] || \
 	[ "$size_mode" = persistent16reload ] || [ "$size_mode" = persistent16migrate ] || \
 	[ "$size_mode" = persistent16migratev2 ] || \
-	[ "$size_mode" = persistent16migratelayout ]; then
+	[ "$size_mode" = persistent16migratelayout ] || \
+	[ "$size_mode" = persistent16migratequeue ]; then
 	batch_flag=-DUNIT_REQUEST
 fi
 if [ "$size_mode" = persistent16migrate ] || [ "$size_mode" = persistent16migratev2 ] || \
@@ -61,6 +75,9 @@ if [ "$size_mode" = persistent16migratev2 ] || \
 fi
 if [ "$size_mode" = persistent16migratelayout ]; then
 	layout_flag=-DLAYOUT_REPLACEMENT
+fi
+if [ "$size_mode" = persistent16migratequeue ]; then
+	queue_flag=-DQUEUE_SEQUENCE
 fi
 if [ "$size_mode" = persistent16split ]; then
 	split_flag=-DSPLIT_METHODS
@@ -101,7 +118,7 @@ case "$size_mode" in
 	dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop)
 		probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
 		;;
-	persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout)
+	persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue)
 		probe_source="$root/experiments/kfifo-lifecycle/persistent_probe.bpf.c"
 		;;
 	persistent16split)
@@ -111,7 +128,7 @@ case "$size_mode" in
 	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
 	;;
 esac
-clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag $map_flag $shared_flag $loop_flag $batch_flag \
+clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag $map_flag $shared_flag $loop_flag $batch_flag $queue_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
 	"$probe_source" \
@@ -126,7 +143,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -145,7 +162,8 @@ if { [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; } || 
 	[ "$size_mode" = persistent16fulldec ] || [ "$size_mode" = persistent16unit ] || \
 	[ "$size_mode" = persistent16split ] || [ "$size_mode" = persistent16reload ] || \
 	[ "$size_mode" = persistent16migrate ] || [ "$size_mode" = persistent16migratev2 ] || \
-	[ "$size_mode" = persistent16migratelayout ]; then
+	[ "$size_mode" = persistent16migratelayout ] || \
+	[ "$size_mode" = persistent16migratequeue ]; then
 	mv "$result/final.ll" "$result/pre-memmove.ll"
 	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 		-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
@@ -190,12 +208,13 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
 	"$raw" "$work/root/opt/kfifo/lifecycle.bpf.o"
 if [ "$size_mode" = persistent16migratev2 ] || \
-	[ "$size_mode" = persistent16migratelayout ]; then
+	[ "$size_mode" = persistent16migratelayout ] || \
+	[ "$size_mode" = persistent16migratequeue ]; then
 	v2_layout_flag=
 	if [ "$size_mode" = persistent16migratelayout ]; then
 		v2_layout_flag=-DVERSION_TWO_LAYOUT
 	fi
-	clang-19 -target bpf -O2 -g -fshort-wchar $batch_flag $v2_layout_flag -DVERSION_TWO \
+	clang-19 -target bpf -O2 -g -fshort-wchar $batch_flag $queue_flag $v2_layout_flag -DVERSION_TWO \
 		-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 		-S -emit-llvm "$probe_source" -o "$result/wrapper-v2.ll"
 	llvm-link-19 -S "$result/wrapper-v2.ll" \
@@ -232,6 +251,8 @@ elif [ "$size_mode" = persistent16reload ] || [ "$size_mode" = persistent16migra
 	[ "$size_mode" = persistent16migratev2 ] || \
 	[ "$size_mode" = persistent16migratelayout ]; then
 	runner_source="$root/experiments/kfifo-lifecycle/persistent_reload_runner.c"
+elif [ "$size_mode" = persistent16migratequeue ]; then
+	runner_source="$root/experiments/kfifo-lifecycle/persistent_queue_runner.c"
 fi
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	$size_flag $max_flag $map_flag $batch_flag $split_flag $migrate_flag $version_flag $layout_flag \
@@ -267,7 +288,8 @@ sha256sum "$work/bzImage" "$result/wrapper.ll" \
 	"$result/loader/ebpfos-sha256.c" "$result/loader/ebpfos-sha256.h" \
 	> "$result/identity.txt"
 if [ "$size_mode" = persistent16migratev2 ] || \
-	[ "$size_mode" = persistent16migratelayout ]; then
+	[ "$size_mode" = persistent16migratelayout ] || \
+	[ "$size_mode" = persistent16migratequeue ]; then
 	sha256sum "$result/wrapper-v2.ll" "$result/linked-v2.ll" \
 		"$result/inlined-v2.ll" "$result/final-v2.ll" \
 		"$result/lifecycle_v2.bpf.o" >> "$result/identity.txt"
@@ -280,12 +302,12 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-nographic -no-reboot > "$result/console.log" 2>&1
 qemu_status=$?
 set -e
-grep -E 'KFIFO_LIFECYCLE|KFIFO_PERSISTENT|KFIFO_RELOAD' "$result/console.log" > "$result/summary.txt" || true
+grep -E 'KFIFO_LIFECYCLE|KFIFO_PERSISTENT|KFIFO_RELOAD|KFIFO_QUEUE' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 printf 'build_mode=llvm_inline\n' >> "$result/summary.txt"
 printf 'size_mode=%s\n' "$size_mode" >> "$result/summary.txt"
 printf 'codegen_status=0\n' >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
-grep -Eq 'KFIFO_LIFECYCLE_LOAD_REJECT|KFIFO_LIFECYCLE_EXEC_PASS|KFIFO_PERSISTENT_LOAD_REJECT|KFIFO_PERSISTENT_EXEC_PASS|KFIFO_RELOAD_FIRST_LOAD_REJECT|KFIFO_RELOAD_SECOND_LOAD_REJECT|KFIFO_RELOAD_EXEC_PASS|KFIFO_RELOAD_MIGRATE_EXEC_PASS|KFIFO_RELOAD_V2_EXEC_PASS|KFIFO_RELOAD_LAYOUT_EXEC_PASS' \
+grep -Eq 'KFIFO_LIFECYCLE_LOAD_REJECT|KFIFO_LIFECYCLE_EXEC_PASS|KFIFO_PERSISTENT_LOAD_REJECT|KFIFO_PERSISTENT_EXEC_PASS|KFIFO_RELOAD_FIRST_LOAD_REJECT|KFIFO_RELOAD_SECOND_LOAD_REJECT|KFIFO_RELOAD_EXEC_PASS|KFIFO_RELOAD_MIGRATE_EXEC_PASS|KFIFO_RELOAD_V2_EXEC_PASS|KFIFO_RELOAD_LAYOUT_EXEC_PASS|KFIFO_QUEUE_FIRST_LOAD_REJECT|KFIFO_QUEUE_SECOND_LOAD_REJECT|KFIFO_QUEUE_MIGRATE_EXEC_PASS' \
 	"$result/console.log"

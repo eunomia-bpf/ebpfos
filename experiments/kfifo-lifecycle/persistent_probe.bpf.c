@@ -99,9 +99,11 @@ int kfifo_lifecycle(struct request *request)
 			return -7;
 #endif
 		count = __kfifo_out(&fifo, value->dest, n);
+#ifndef QUEUE_SEQUENCE
 		for (int i = 0; i < 16; i++)
 			if (i < count && value->dest[i] != value->source[i])
 				return -4;
+#endif
 	} else {
 		return -5;
 	}

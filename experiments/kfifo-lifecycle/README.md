@@ -35,6 +35,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migrate-<run> persistent16migrate
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratev2-<run> persistent16migratev2
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratelayout-<run> persistent16migratelayout
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratequeue-<run> persistent16migratequeue results/kfifo-lifecycle-persistent16migratelayout-20261003
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -248,6 +249,28 @@ passed at `results/kfifo-lifecycle-persistent16migratev2-20261003b/`.
 This establishes a manually specified layout transform for one tiny
 pointer-free state value. It does not infer layouts or prove that a general
 schema migration algorithm can preserve arbitrary Linux object invariants.
+
+The `persistent16migratequeue` variant keeps one-byte calls but exercises
+the whole queue capacity. Version one wrote 16 distinct bytes, then a
+seventeenth write returned zero. After copying the 64-byte map value into a
+new map, version two read all 16 bytes in order, observed an empty read,
+and wrote and read its changed byte 51 at ring slot zero. The guest
+reported `KFIFO_QUEUE_MIGRATE_EXEC_PASS loads=2 calls=37 map_checks=18` in
+`results/kfifo-lifecycle-persistent16migratequeue-20261003/`. Userspace
+checked the full ring data before migration and every drained byte after
+migration. This shows a pending full queue can survive sequential handoff
+between these manually compatible versions. It still uses one-byte
+operations, hand-built descriptors and a quiescent userspace copy, so it
+does not resolve the verifier rejection for variable-length source methods
+or prove live takeover.
+
+During this run, the shared `.build/m3-nullblk-x86_64` directory had been
+rebuilt with GCC, so a fresh Clang source closure could not be extracted
+from its Kbuild command. The optional fifth argument to `run-kvm.sh`
+instead copied the previously recorded Clang-derived method IR and pass
+artifact from the named result directory. `source-methods.txt` in the new
+result records that input; the new wrapper, BPF objects and KVM execution
+were generated and run for this variant.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
