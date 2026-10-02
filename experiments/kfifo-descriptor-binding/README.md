@@ -4,8 +4,9 @@ This experiment asks whether the stack descriptor used by unchanged Linux
 `__kfifo_init`, `__kfifo_in` and `__kfifo_out` can be reconstructed from
 persistent map state without writing its scalar field assignments by hand.
 `generate.py` reads `struct __kfifo` and `struct state_value` from an
-existing BPF object's DWARF. It binds four matching `u32` fields by name
-and requires an explicit relation for the descriptor's `void *data` field.
+existing BPF object's DWARF. It binds matching `u32` fields by name, accepts
+explicit scalar mappings for renamed fields, and requires an explicit
+relation for the descriptor's `void *data` field.
 It emits a C header that binds an ephemeral descriptor before a method call
 and copies scalar fields back afterward. The map never stores the pointer.
 
@@ -18,6 +19,8 @@ sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-source-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 source
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data x86
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v2-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data x86 v2
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-correct-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-swapped-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 swapped
 ```
 
 The third argument supplies previously recorded Clang-derived method IR,
@@ -61,8 +64,21 @@ again at `results/kfifo-binding-x86-data-postv2-20261002/`. This tests
 layout-independent source generation for these two simple state versions,
 with the pointer relationship still supplied explicitly.
 
+The `v3` state renames `in` to `produced` and `out` to `consumed` and
+reorders them. The seventh argument selects explicit scalar mappings.
+`results/kfifo-binding-x86-v3-correct-20261002/` records
+`in→produced, out→consumed`: the newly generated wrapper passed eight calls
+and six direct map checks in KVM. The same layout with the two mappings
+swapped also loaded through the stock verifier, but the guest detected
+`expected_in=1 actual_in=0 expected_out=0 actual_out=1` after the first
+write in `results/kfifo-binding-x86-v3-swapped-20261002/`. Omitting the
+scalar mapping was rejected during generation (raw failure in
+`results/kfifo-binding-x86-v3-correct-20261002/missing-scalar.log`). The
+v2 positive control passed again at
+`results/kfifo-binding-x86-v2-regression-20261002/`.
+
 This establishes code generation for one ephemeral descriptor from flat
 state plus an explicit pointer relation. It does not infer ownership,
-verify the pointer relation, support stored pointers, handle variable
-length methods, or establish automatic complete-object takeover. Arena
+verify the pointer or scalar relations, support stored pointers, handle
+variable length methods, or establish automatic complete-object takeover. Arena
 compat isolation is not involved.

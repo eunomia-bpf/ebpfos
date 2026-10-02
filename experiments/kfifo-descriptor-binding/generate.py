@@ -61,6 +61,7 @@ def main():
     parser.add_argument("output_dir", type=Path)
     parser.add_argument("--descriptor-object", type=Path)
     parser.add_argument("--pointer", action="append", default=[])
+    parser.add_argument("--scalar", action="append", default=[])
     args = parser.parse_args()
     descriptor_size, descriptor = read_layout(
         args.descriptor_object or args.object, "__kfifo"
@@ -72,9 +73,16 @@ def main():
         if not separator or not source or not target or source in pointers:
             raise ValueError(f"invalid or repeated pointer binding: {item}")
         pointers[source] = target
+    scalar_targets = {}
+    for item in args.scalar:
+        source, separator, target = item.partition("=")
+        if not separator or not source or not target or source in scalar_targets:
+            raise ValueError(f"invalid or repeated scalar binding: {item}")
+        scalar_targets[source] = target
 
     scalars = []
     bindings = []
+    matched_scalars = set()
     for name, field in descriptor.items():
         if "*" in field["type"]:
             if name not in pointers:
@@ -87,16 +95,22 @@ def main():
                              "descriptor_offset": field["offset"],
                              "state_offset": target["offset"]})
             continue
-        target = state.get(name)
+        target_name = scalar_targets.pop(name, name)
+        if target_name in matched_scalars:
+            raise ValueError(f"multiple descriptor scalars map to {target_name}")
+        target = state.get(target_name)
         if (canonical_type(field["type"]) != "u32" or field["count"] != 1 or
             target is None or canonical_type(target["type"]) != "u32" or
             target["count"] != 1 or target["size"] != field["size"]):
-            raise ValueError(f"unsupported scalar binding: {name}")
-        scalars.append({"descriptor": name, "state": name,
+            raise ValueError(f"unsupported scalar binding: {name} -> {target_name}")
+        matched_scalars.add(target_name)
+        scalars.append({"descriptor": name, "state": target_name,
                         "descriptor_offset": field["offset"],
                         "state_offset": target["offset"]})
     if pointers:
         raise ValueError(f"bindings for absent pointers: {sorted(pointers)}")
+    if scalar_targets:
+        raise ValueError(f"bindings for absent scalars: {sorted(scalar_targets)}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     plan = {"descriptor_size": descriptor_size, "state_size": state_size,

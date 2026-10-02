@@ -8,6 +8,7 @@ source_result=$(realpath "${3:?Clang source-method result required}")
 binding_target=${4:-data}
 descriptor_source=${5:-bpf}
 state_layout=${6:-v1}
+scalar_binding_mode=${7:-correct}
 case "$binding_target" in
 	data|source) ;;
 	*) printf 'unsupported binding target: %s\n' "$binding_target" >&2; exit 2 ;;
@@ -27,7 +28,28 @@ case "$state_layout" in
 		layout_flag=-DVERSION_TWO_LAYOUT
 		runner_layout_flag=-DSTATE_LAYOUT_V2
 		;;
+	v3)
+		state_object="$source_result/lifecycle_v2.bpf.o"
+		layout_flag=-DVERSION_THREE_LAYOUT
+		runner_layout_flag=-DSTATE_LAYOUT_V3
+		;;
 	*) printf 'unsupported state layout: %s\n' "$state_layout" >&2; exit 2 ;;
+esac
+scalar_flags=
+case "$scalar_binding_mode" in
+	correct)
+		if [ "$state_layout" = v3 ]; then
+			scalar_flags='--scalar in=produced --scalar out=consumed'
+		fi
+		;;
+	swapped)
+		if [ "$state_layout" != v3 ]; then
+			printf 'swapped scalars require v3 layout\n' >&2
+			exit 2
+		fi
+		scalar_flags='--scalar in=consumed --scalar out=produced'
+		;;
+	*) printf 'unsupported scalar binding mode: %s\n' "$scalar_binding_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
@@ -42,11 +64,11 @@ if [ "$descriptor_source" = x86 ]; then
 	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 		"$state_object" "$result" \
 		--descriptor-object "$result/kfifo-source-x86.o" \
-		--pointer "data=$binding_target" > "$result/generator.txt"
+		--pointer "data=$binding_target" $scalar_flags > "$result/generator.txt"
 else
 	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 		"$state_object" "$result" \
-		--pointer "data=$binding_target" > "$result/generator.txt"
+		--pointer "data=$binding_target" $scalar_flags > "$result/generator.txt"
 fi
 loader_commit=59f89c7
 for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
@@ -113,7 +135,7 @@ cp "$work/root/opt/kfifo/lifecycle.bpf.o" "$result/lifecycle.bpf.o"
 cp "$work/root/bin/runner" "$result/runner"
 python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 	"$result/lifecycle.bpf.o" "$result/current-layout" \
-	--pointer "data=$binding_target" > "$result/current-layout-summary.txt"
+	--pointer "data=$binding_target" $scalar_flags > "$result/current-layout-summary.txt"
 cmp "$result/binding-plan.json" "$result/current-layout/binding-plan.json"
 sha256sum "$work/bzImage" "$result/binding-plan.json" \
 	"$result/fifo_binding.h" "$result/wrapper.ll" "$result/final.ll" \
@@ -131,10 +153,11 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 qemu_status=$?
 set -e
 grep 'KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
-printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s\n' \
-	"$qemu_status" "$binding_target" "$descriptor_source" "$state_layout" >> "$result/summary.txt"
+printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s\nscalar_binding_mode=%s\n' \
+	"$qemu_status" "$binding_target" "$descriptor_source" "$state_layout" \
+	"$scalar_binding_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
-if [ "$binding_target" = data ]; then
+if [ "$binding_target" = data ] && [ "$scalar_binding_mode" = correct ]; then
 	test "$qemu_status" -eq 1
 	rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6' \
 		"$result/console.log"

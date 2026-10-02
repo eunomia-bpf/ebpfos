@@ -13,10 +13,18 @@ struct request {
 
 #ifdef UNIT_REQUEST
 struct state_value {
-#ifdef STATE_LAYOUT_V2
+#if defined(STATE_LAYOUT_V2) || defined(STATE_LAYOUT_V3)
 	uint32_t generation;
 #endif
+#ifdef STATE_LAYOUT_V3
+	uint32_t consumed, produced, mask, esize;
+#define MAP_IN produced
+#define MAP_OUT consumed
+#else
 	uint32_t in, out, mask, esize;
+#define MAP_IN in
+#define MAP_OUT out
+#endif
 	uint8_t data[16], source[16], dest[16];
 };
 
@@ -34,14 +42,14 @@ static int check_state(int map, uint32_t in, uint32_t out,
 		printf("KFIFO_PERSISTENT_LOOKUP_FAIL errno=%d\n", errno);
 		return 1;
 	}
-	if (value.in != in || value.out != out || value.mask != 15 ||
+	if (value.MAP_IN != in || value.MAP_OUT != out || value.mask != 15 ||
 	    value.esize != 1 ||
-#ifdef STATE_LAYOUT_V2
+#if defined(STATE_LAYOUT_V2) || defined(STATE_LAYOUT_V3)
 	    value.generation != 2 ||
 #endif
 	    (data_index >= 0 && value.data[data_index] != expected_byte)) {
 		printf("KFIFO_PERSISTENT_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u expected_byte=%u actual_byte=%u\n",
-		       in, value.in, out, value.out, expected_byte,
+		       in, value.MAP_IN, out, value.MAP_OUT, expected_byte,
 		       data_index >= 0 ? value.data[data_index] : 0);
 		return 1;
 	}
