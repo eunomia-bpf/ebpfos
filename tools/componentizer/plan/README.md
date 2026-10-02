@@ -361,6 +361,24 @@ covers that source function only.
 same-build provider IR, deduplicates callsite asm/intrinsic forms, and emits a
 merged table for the strict generator. It counts provider units rather than
 duplicated component copies; inventory is not execution evidence.
+For saved `too many arguments` backend stops, `call_abi_audit.cpp` reads LLVM
+IR and lists every non-intrinsic call above BPF's five-register call limit.
+`call_abi_frontier.py` applies it to a whole-tree round's compressed
+`bound.ll.gz` files, joins the first backend error by function and debug
+location, and writes `overlimit-calls.tsv` and `first-errors.tsv`. This is a
+diagnostic only; a call with six arguments needs a typed callback or frame
+ABI, not a verifier-limit change. Build and run it with:
+
+```sh
+mkdir -p results/p-call-abi-20261002
+clang++ -O2 -Wall -Wextra -Werror -Wno-unused-parameter \
+  tools/componentizer/plan/call_abi_audit.cpp -o results/p-call-abi-20261002/call-abi-audit \
+  $(llvm-config --cxxflags --ldflags --libs core irreader support) -Wl,-z,defs
+python3 tools/componentizer/plan/call_abi_frontier.py \
+  --round results/p-kop-20261001/whole-tree-round-16 \
+  --audit results/p-call-abi-20261002/call-abi-audit \
+  --out results/p-call-abi-20261002/audit
+```
 `register_frontier.py` joins a whole-tree round's saved llc register errors
 to the retargeted LLVM IR via `!srcloc`, then ranks the first failing asm
 forms by semantic class. It counts candidate classes and source units
