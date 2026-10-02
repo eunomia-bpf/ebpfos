@@ -8,16 +8,18 @@ import time
 
 socket_path, log_path = sys.argv[1:3]
 mode = sys.argv[3] if len(sys.argv) > 3 else "port"
-if mode not in ("port", "block", "net", "scsi"):
+if mode not in ("port", "block", "net", "scsi", "balloon"):
     raise ValueError(mode)
 marker = {"port": "M3_CONTROL_TRIGGER phase=",
           "block": "M3_BLK_TRIGGER phase=",
           "net": "M3_NET_TRIGGER phase=",
-          "scsi": "M3_SCSI_EVENT_TRIGGER phase="}[mode]
+          "scsi": "M3_SCSI_EVENT_TRIGGER phase=",
+          "balloon": "M3_BALLOON_TRIGGER phase="}[mode]
 done = {"port": "M3_CONTROL_GUEST_RC=",
         "block": "M3_BLK_GUEST_RC=",
         "net": "M3_NET_GUEST_RC=",
-        "scsi": "M3_SCSI_EVENT_GUEST_RC="}[mode]
+        "scsi": "M3_SCSI_EVENT_GUEST_RC=",
+        "balloon": "M3_BALLOON_GUEST_RC="}[mode]
 deadline = time.monotonic() + 100
 while not Path(socket_path).exists():
     if time.monotonic() > deadline:
@@ -69,11 +71,23 @@ with socket.socket(socket.AF_UNIX) as connection:
             elif mode == "net":
                 execute({"execute": "set_link", "arguments": {
                     "name": "net0", "up": bool(number % 2)}})
-            else:
+            elif mode == "scsi":
                 execute({"execute": "device_add", "arguments": {
                     "driver": "scsi-hd", "id": f"hot{number}",
                     "drive": f"hot{number}", "bus": "scsi0.0",
                     "scsi-id": number + 1}})
-            print(f"M3_QMP_EVENT mode={mode} phase={number}", flush=True)
+            else:
+                target = (1920 if number % 2 == 0 else 2048) << 20
+                execute({"execute": "balloon", "arguments": {"value": target}})
+                limit = time.monotonic() + 20
+                while True:
+                    actual = execute({"execute": "query-balloon"})["return"]["actual"]
+                    if actual == target:
+                        break
+                    if time.monotonic() > limit:
+                        raise TimeoutError(f"balloon phase {number}: {actual} != {target}")
+                    time.sleep(0.05)
+            detail = f" target={target} actual={actual}" if mode == "balloon" else ""
+            print(f"M3_QMP_EVENT mode={mode} phase={number}{detail}", flush=True)
             seen.add(number)
         time.sleep(0.05)

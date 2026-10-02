@@ -15,8 +15,7 @@
   `results/m3-vq-control-live-20261001/`; see `virtio-control-live-summary.md`.
 - Restricted providers use the stock verifier without arena isolation or verifier changes.
 - **Live virtio config IRQ:** unchanged `config_intr` reused the work route;
-  four QMP hotplugs passed all phases. Raw:
-  `results/m3-config-live-attempt-20261001/`; see `virtio-config-live-summary.md`.
+  QMP hotplugs passed. Raw: `results/m3-config-live-attempt-20261001/`.
 - **Live virtio block config IRQ:** unchanged `virtblk_config_changed` passed
   QMP resizes and direct I/O. Raw: `results/m3-vblk-config-live-20261001/`.
 - **Live virtio-net config IRQ:** unchanged `virtnet_config_changed` passed
@@ -32,9 +31,10 @@
   fault, 32 source hard IRQs and rollback under direct I/O on an open fd.
   Raw: `results/m3-vblk-drain-20261002/live2/guest.log`; see
   `virtio-blk-request-drain-live-summary.md`.
-- **Live virtio-SCSI event hard IRQ:** unchanged `virtscsi_event_done`
-  passed native, fault, source and rollback on an open fd across four
-  QMP disk hotplugs. Raw: `results/m3-vq-event-drain-20261002/live-final4/`;
+- **Live virtio-SCSI event IRQ:** `virtscsi_event_done` passed all phases
+  across four QMP disks. Raw: `results/m3-vq-event-drain-20261002/live-final4/`;
   see `virtio-scsi-event-drain-live-summary.md`.
-- Next: SCSI request and console input need generic IRQ-safe imports; see
-  `next-callback-boundaries.md`. Ramfs page cache remains.
+- **Live virtio balloon wake IRQ:** unchanged `balloon_ack` passed native,
+  fault, source and rollback with QMP memory targets. Raw:
+  `results/m3-balloon-20261002/live-committed/`; see `virtio-balloon-wake-summary.md`.
+- Next: SCSI request and console input need IRQ-safe imports; ramfs needs page cache.

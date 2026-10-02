@@ -100,9 +100,12 @@ int main(void)
 	if (request.native_entries != native_before || !request.component_entries ||
 	    !request.hardirq_entries || request.faults)
 		return 1;
-	component_before = request.component_entries;
 	if (ioctl(fd, HPET_IE_OFF, 0) || ioctl(fd, HPET_DPI, 0) ||
-	    ioctl(fd, HPET_IE_ON, 0) || workload(fd, "nonperiodic_native") ||
+	    ioctl(fd, HPET_IE_ON, 0) ||
+	    command(control, EBPFOS_RESTRICTED_IRQ_EVENT_STATS, &request))
+		return 1;
+	component_before = request.component_entries;
+	if (workload(fd, "nonperiodic_native") ||
 	    command(control, EBPFOS_RESTRICTED_IRQ_EVENT_STATS, &request))
 		return 1;
 	printf("M3_HPET_MODE_NATIVE native=%llu component=%llu active=%u\n",
