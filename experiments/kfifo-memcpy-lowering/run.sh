@@ -4,6 +4,11 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 clang_build=${1:?Clang Kbuild output required}
 result=$(realpath -m "${2:?result directory required}")
+copy_pass=${3:-expand-dynamic-memcpy}
+case "$copy_pass" in
+	expand-dynamic-memcpy|expand-dynamic-memcpy-decrement) ;;
+	*) printf 'unsupported memcpy pass: %s\n' "$copy_pass" >&2; exit 2 ;;
+esac
 mkdir -p "$result"
 : > "$result/summary.txt"
 clang++-19 -std=c++17 -fPIC -shared -O2 \
@@ -23,7 +28,7 @@ for method in __kfifo_in __kfifo_out; do
 	original_status=$?
 	set -e
 	opt-19 -load-pass-plugin="$result/expand_memcpy.so" \
-		-passes=expand-dynamic-memcpy -S "$input" \
+		-passes="$copy_pass" -S "$input" \
 		-o "$result/$method.expanded.ll"
 	llvm-as-19 "$result/$method.expanded.ll" \
 		-o "$result/$method.expanded.bc"
@@ -39,6 +44,7 @@ for method in __kfifo_in __kfifo_out; do
 	test "$expanded_status" -eq 0
 	test -s "$result/$method.expanded.o"
 done
+printf 'copy_pass=%s\n' "$copy_pass" >> "$result/summary.txt"
 {
 	clang++-19 --version | head -1
 	opt-19 --version | head -1

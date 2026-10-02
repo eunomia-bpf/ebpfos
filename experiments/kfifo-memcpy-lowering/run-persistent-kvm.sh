@@ -6,6 +6,7 @@ clang_build=${1:?Clang Kbuild output required}
 kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 opt_level=${4:-O2}
+copy_pass=${5:-expand-dynamic-memcpy}
 case "$opt_level" in
 	O2|O3) ;;
 	*) printf 'unsupported LLVM optimization level: %s\n' "$opt_level" >&2; exit 2 ;;
@@ -22,7 +23,7 @@ for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
 done
 printf 'loader_commit=%s\n' "$loader_commit" > "$result/loader-source.txt"
 sh "$root/experiments/kfifo-memcpy-lowering/run.sh" "$clang_build" \
-	"$result/compiler" > "$result/compiler-summary.txt"
+	"$result/compiler" "$copy_pass" > "$result/compiler-summary.txt"
 clang-19 -target bpf -O2 -g -fshort-wchar \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
@@ -38,7 +39,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 opt-19 -inline-threshold=10000 -passes="default<$opt_level>" -S \
 	"$result/linked.ll" -o "$result/inlined.ll"
 opt-19 -load-pass-plugin="$result/compiler/expand_memcpy.so" \
-	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
+	-passes="$copy_pass" -S "$result/inlined.ll" \
 	-o "$result/final.ll"
 if rg -q 'call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy' \
 	"$result/final.ll"; then
@@ -94,6 +95,7 @@ grep 'KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 printf 'build_mode=llvm_inline\n' >> "$result/summary.txt"
 printf 'opt_level=%s\n' "$opt_level" >> "$result/summary.txt"
+printf 'copy_pass=%s\n' "$copy_pass" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -Eq 'KFIFO_PERSISTENT_LOAD_REJECT|KFIFO_PERSISTENT_EXEC_PASS' \

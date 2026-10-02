@@ -5,12 +5,13 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 clang_build=${1:?Clang Kbuild output required}
 kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
+copy_pass=${4:-expand-dynamic-memcpy}
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev"
 sh "$root/experiments/kfifo-memcpy-lowering/run.sh" "$clang_build" \
-	"$result/compiler" > "$result/compiler-summary.txt"
+	"$result/compiler" "$copy_pass" > "$result/compiler-summary.txt"
 
 for method in __kfifo_in __kfifo_out; do
 	for variant in original expanded; do
@@ -71,6 +72,7 @@ qemu_status=$?
 set -e
 grep 'KFIFO_MEMCPY' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
+printf 'copy_pass=%s\n' "$copy_pass" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -q 'KFIFO_MEMCPY_NATIVE_DIFF_PASS cases=512 methods=2 seed=0x6d656d63' \

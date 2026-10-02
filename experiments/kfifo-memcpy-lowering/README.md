@@ -150,3 +150,22 @@ used the same kernel image as the O2 run and produced an identical BPF
 object hash. The stock verifier rejected it at the same stack read. Raising
 LLVM's ordinary optimization level alone therefore did not recover the
 missing copy bound in this case.
+
+## Copy-loop form comparison
+
+The pass also exposes `expand-dynamic-memcpy-decrement`, a target-neutral
+form that advances source and destination pointers while decrementing the
+remaining byte count. Like the original index-increment form, it copies the
+full intrinsic length and does not cap it. `run.sh`, `run-native-kvm.sh`,
+and `run-persistent-kvm.sh` accept this pass name as an optional argument.
+
+In `results/kfifo-memcpy-decrement-native-20261002/`, the unchanged x86
+`__kfifo_in/out` methods matched the decrement-expanded versions for 512
+deterministic cases per method in KVM. Both transformed methods emitted BPF
+objects. But the persistent-map load in
+`results/kfifo-memcpy-persistent-decrement-20261002/` was rejected by the
+stock verifier with `invalid variable-offset read from stack R6`; it stopped
+after 200 processed instructions, versus 777 for the index form's different
+stack-bound rejection. The kernel image hash was the same. Loop shape alone
+therefore did not establish the missing dynamic copy bound, and no
+persistent-map operation executed.
