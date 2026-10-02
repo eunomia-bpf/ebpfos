@@ -100,6 +100,29 @@ def make_plan(plans, out, handle_base=None, advanced=False):
     return result
 
 
+def select_file_methods(plans, input_ir, out):
+    """Keep only source-defined callbacks with a published frame adapter."""
+    defined = set(re.findall(r"^define\b[^\n]*@([A-Za-z_]\w*)\(",
+                             input_ir.read_text(), re.M))
+    supported = {"read_iter", "write_iter", "read", "write", "llseek"}
+    skipped = []
+    for plan in plans:
+        selected = []
+        for item in plan["methods"]:
+            reason = ("no_frame_adapter" if item["name"] not in supported else
+                      "external_callback" if item["target"] not in defined else "")
+            if reason:
+                skipped.append((plan["table"], item["name"], item["target"], reason))
+            else:
+                selected.append(item)
+        plan["methods"] = selected
+    (out / "unsupported-methods.tsv").write_text(
+        "table\tmethod\ttarget\treason\n" +
+        "".join("\t".join(row) + "\n" for row in skipped))
+    if not any(plan["methods"] for plan in plans):
+        raise ValueError("no source-defined file route method has a frame adapter")
+
+
 def build(args):
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -134,6 +157,8 @@ def build(args):
             compiler += ["--kbuild-build", args.build]
         run(compiler, out / "source-compile.log")
         input_ir = source_dir / "source.ll"
+    if plans[0]["ops_type"] == "file_operations":
+        select_file_methods(plans, input_ir, out)
     target_names = sorted({item["target"] for plan in plans
                            for item in plan["methods"]
                            if not item["target"].startswith("eth_")})
