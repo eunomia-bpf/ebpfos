@@ -94,7 +94,7 @@ def koperation_classes(entry, folder, plugin, table, classify):
 
 def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  form_rules, classify, kop_env, normalize_btf_lines=False,
-                 prune_dead_data=False):
+                 prune_dead_data=False, pack_defined_abi=False):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -116,7 +116,9 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         ("arena_link", ["llvm-link", folder / "u.bc", runtime,
                         "-o", folder / "linked.bc"], {}),
         ("arena_abi", ["opt", "-load-pass-plugin=" + str(plugins["abi"]),
-                       "-passes=ebpfos-arena-abi,verify", folder / "linked.bc",
+                       "-passes=" + ("ebpfos-pack-defined-abi,"
+                                     if pack_defined_abi else "") +
+                       "ebpfos-arena-abi,verify", folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                      folder / "abi.bc", "-o", base / "objects" / (ident + ".o")], {}),
@@ -289,6 +291,8 @@ def main():
                         help="deduplicate same-instruction BTF line records")
     parser.add_argument("--prune-dead-data", action="store_true",
                         help="drop native definitions unreachable after P lowering")
+    parser.add_argument("--pack-defined-abi", action="store_true",
+                        help="pack direct calls to defined functions with over five arguments")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
@@ -325,13 +329,14 @@ def main():
                            if args.kop_ids else None),
         "normalize_btf_lines": args.normalize_btf_lines,
         "prune_dead_data": args.prune_dead_data,
+        "pack_defined_abi": args.pack_defined_abi,
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "ir", "image", "link_unit", "kop_ids_sha256",
-                "normalize_btf_lines", "prune_dead_data")):
+                "normalize_btf_lines", "prune_dead_data", "pack_defined_abi")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -509,7 +514,8 @@ def main():
                         compile_unit, row, out, plugins,
                         args.bound_pairs.resolve(), args.p_table.resolve(),
                         runtime, form_rules, classify, kop_env,
-                        args.normalize_btf_lines, args.prune_dead_data)
+                        args.normalize_btf_lines, args.prune_dead_data,
+                        args.pack_defined_abi)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

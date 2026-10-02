@@ -10,14 +10,120 @@
 #include "llvm/Support/MathExtras.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Support/ErrorHandling.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 
 #include <algorithm>
 #include <cstdlib>
+#include <iterator>
+#include <string>
 #include <vector>
 
 using namespace llvm;
 
 namespace {
+// BPF subprograms receive at most five register arguments. Keep the source
+// body and direct-call graph, but pass larger signatures through a typed
+// caller-owned frame. Address-taken functions retain their native signature.
+class PackDefinedABI : public PassInfoMixin<PackDefinedABI> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    LLVMContext &context = module.getContext();
+    SmallVector<Function *, 16> candidates;
+    for (Function &function : module) {
+      if (function.isDeclaration() || function.isVarArg() ||
+          function.arg_size() <= 5 || function.hasAddressTaken())
+        continue;
+      bool plainArgs = true;
+      unsigned parameter = 0;
+      for (Argument &arg : function.args()) {
+        const AttributeList &attrs = function.getAttributes();
+        if ((!arg.getType()->isIntegerTy() && !arg.getType()->isPointerTy()) ||
+            attrs.hasParamAttr(parameter, Attribute::ByVal) ||
+            attrs.hasParamAttr(parameter, Attribute::ByRef) ||
+            attrs.hasParamAttr(parameter, Attribute::InAlloca) ||
+            attrs.hasParamAttr(parameter, Attribute::Preallocated) ||
+            attrs.hasParamAttr(parameter, Attribute::StructRet) ||
+            attrs.hasParamAttr(parameter, Attribute::InReg) ||
+            attrs.hasParamAttr(parameter, Attribute::Nest) ||
+            attrs.hasParamAttr(parameter, Attribute::SwiftSelf) ||
+            attrs.hasParamAttr(parameter, Attribute::SwiftError))
+          plainArgs = false;
+        ++parameter;
+      }
+      if (!plainArgs) continue;
+      bool directOnly = true;
+      for (User *user : function.users()) {
+        auto *call = dyn_cast<CallInst>(user);
+        if (!call || call->getCalledFunction() != &function ||
+            call->isMustTailCall()) {
+          directOnly = false;
+          break;
+        }
+      }
+      if (directOnly) candidates.push_back(&function);
+    }
+
+    for (Function *old : candidates) {
+      SmallVector<Type *, 8> fields;
+      for (Argument &arg : old->args()) fields.push_back(arg.getType());
+      StructType *frameType = StructType::get(context, fields);
+      std::string name = old->getName().str();
+      old->setName(name + ".ebpfos.old");
+      Function *packed = Function::Create(
+          FunctionType::get(old->getReturnType(),
+                            {PointerType::get(context, 0)}, false),
+          old->getLinkage(), name, &module);
+      packed->setCallingConv(old->getCallingConv());
+      packed->setSection(old->getSection());
+      packed->setDSOLocal(old->isDSOLocal());
+      BasicBlock *prologue = BasicBlock::Create(context, "ebpfos.args", packed);
+      IRBuilder<> builder(prologue);
+      ValueToValueMapTy values;
+      unsigned index = 0;
+      for (Argument &arg : old->args()) {
+        Value *slot = builder.CreateStructGEP(frameType, packed->getArg(0), index);
+        values[&arg] = builder.CreateLoad(arg.getType(), slot);
+        ++index;
+      }
+      SmallVector<ReturnInst *, 8> returns;
+      CloneFunctionInto(packed, old, values,
+                        CloneFunctionChangeType::LocalChangesOnly, returns);
+      builder.CreateBr(&*std::next(packed->begin()));
+      if (DISubprogram *source = packed->getSubprogram()) {
+        DIType *result = source->getType()->getTypeArray()[0];
+        DIType *pointer = DIDerivedType::get(
+            context, dwarf::DW_TAG_pointer_type, "", source->getFile(), 0,
+            source->getScope(), nullptr, 64, 64, 0, std::nullopt,
+            DINode::FlagZero);
+        auto *signature = DISubroutineType::get(
+            context, DINode::FlagZero, 0,
+            MDTuple::get(context, {result, pointer}));
+        source->replaceType(signature);
+      }
+
+      SmallVector<CallInst *, 16> calls;
+      for (User *user : old->users())
+        if (auto *call = dyn_cast<CallInst>(user)) calls.push_back(call);
+      for (CallInst *call : calls) {
+        IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+        Value *frame = entry.CreateAlloca(frameType, nullptr, "ebpfos.args");
+        IRBuilder<> at(call);
+        for (unsigned i = 0; i < call->arg_size(); ++i) {
+          Value *slot = at.CreateStructGEP(frameType, frame, i);
+          at.CreateStore(call->getArgOperand(i), slot);
+        }
+        CallInst *replacement = at.CreateCall(packed, {frame});
+        replacement->setDebugLoc(call->getDebugLoc());
+        call->replaceAllUsesWith(replacement);
+        call->eraseFromParent();
+      }
+      old->eraseFromParent();
+    }
+    return candidates.empty() ? PreservedAnalyses::all()
+                              : PreservedAnalyses::none();
+  }
+};
+
 void describeArenaKfuncs(Module &module, Function *alloc, Function *free) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
   auto *unit = units && units->getNumOperands() ?
@@ -211,6 +317,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
             builder.registerPipelineParsingCallback(
                 [](StringRef name, ModulePassManager &passes,
                    ArrayRef<PassBuilder::PipelineElement>) {
+                  if (name == "ebpfos-pack-defined-abi") {
+                    passes.addPass(PackDefinedABI());
+                    return true;
+                  }
                   if (name != "ebpfos-arena-abi") return false;
                   passes.addPass(ArenaABI());
                   return true;
