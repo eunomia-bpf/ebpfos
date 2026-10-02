@@ -24,7 +24,7 @@ struct ebpfos_state_chunk {
 struct ebpfos_contract_ops {
 	/* Prepare all package members and their migration schema as a unit. */
 	int (*admit)(const struct ebpfos_runtime_package *package, void *context);
-	/* Close the kernel object's call gate and wait for its old epoch to drain. */
+	/* Drain the live object boundary. For epoch 0, gate its native route too. */
 	int (*quiesce)(uint64_t handle, uint64_t expected_epoch, void *context);
 	/* Reopen after commit or rollback; return -1 with errno on failure. */
 	int (*resume)(uint64_t handle, void *context);
@@ -70,7 +70,7 @@ int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
 	uint64_t method, const void *input, size_t input_size,
 	void *output, size_t *output_size);
 
-/* Thin adapters for the kernel migration gate on /dev/ebpfos. */
+/* Root gate adapters; a native route has a separate gate for first handoff. */
 int ebpfos_runtime_kernel_quiesce(int control_fd, uint64_t handle,
 	uint64_t expected_epoch);
 int ebpfos_runtime_kernel_resume(int control_fd);

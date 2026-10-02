@@ -296,7 +296,11 @@ int main(void)
 		fail("control");
 	prepare_version(&a, 1, 7);
 	prepare_version(&b, 1, 7);
+	fd = gate(&a, 0); /* First publication has no active root bundle. */
 	publish(&a, 1);
+	if (ioctl(fd, EBPFOS_IOC_ROOT_RESUME))
+		fail("initial resume");
+	close(fd);
 	publish(&b, 1);
 	prepare_caller(&a);
 	prepare_caller(&b);

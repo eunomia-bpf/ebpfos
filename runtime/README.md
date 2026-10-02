@@ -23,7 +23,10 @@ client may omit `ops.call`; a diagnostic call then returns `ENOTSUP`.
 `ebpfos_runtime_kernel_quiesce` and `ebpfos_runtime_kernel_resume` are ioctl
 adapters for `/dev/ebpfos`. `ebpfosctl gate-run <handle> <expected-epoch>
 <command> [args...]` holds the gate while the migration command runs. Root
-publishes an entire role bundle through `EBPFOS_IOC_ROOT_PUBLISH`; each role
+quiesce accepts epoch 0 before the first bundle is published, so the same
+control callback can stage an initial publication. The root gate drains root
+calls only; it does not drain calls still entering native file operations.
+Root publishes an entire role bundle through `EBPFOS_IOC_ROOT_PUBLISH`; each role
 names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.
 Only the first `role_count` entries participate; reserved fields and unused
@@ -95,9 +98,14 @@ object boundary and a context-safe effect set still need testing.
 
 The per-handle gate blocks new leases and drains old calls before export.
 Publication atomically swaps just that handle's bundle; abort resumes its old
-bundle. Other handles continue independently. Initial Linux-to-component
-replacement also quiesces the handle, and `export_state` receives a null old
-package to identify the native donor.
+bundle. Other handles continue independently. For the first Linux-to-component
+handoff through a file route, attach the route and quiesce its target FD with
+`EBPFOS_FOPS_ROUTE_IOC_QUIESCE` before exporting native state. Publish epoch
+0 to 1 while that native gate is closed, switch the route to component with
+`EBPFOS_FOPS_ROUTE_IOC_SWITCH`, then resume both gates. On an export, import or
+publish fault, resume the native route without switching it. The runtime's
+`quiesce` and `resume` callbacks own this two-gate sequence for epoch 0;
+`export_state` receives a null old package to identify the native donor.
 
 A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
 including real KVM feasibility probes and per-call timing, is in
