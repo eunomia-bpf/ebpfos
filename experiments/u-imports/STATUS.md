@@ -29,9 +29,12 @@
   29 state stops remain; root location does not prove ownership. Raw
   `results/u-imports-typed-entry-20261002/state-roots.tsv`, details in
   `P-STATE-ROOT-PROVENANCE.md`.
+- One-hop same-build C closure compiles `__seq_puts` + `strlen` without
+  state/machine operations; `proc_root` donor edges fall 117→116, still
+  stopped on state. Raw `results/u-imports-recursive-leaves-20261002/`;
+  details in `P-RECURSIVE-LEAF.md`.
 - No compiled export or native donor bound; static edges are not runtime
   `D_L`. Details in `P-MACHINE-ASM-FRONTIER.md`.
-- Next: establish ownership and lifetime for writable roots and the `open`
-  frame, then bind verified exports;
-  P analyzes executable machine forms. Arena compat supplies isolation,
-  not verification. Details in `P-GUEST-C-FEEDBACK.md`.
+- Next: establish writable-root ownership and an `open` frame, then bind
+  verified exports. P analyzes machine forms. Arena compat is isolation,
+  not verification.
