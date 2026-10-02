@@ -16,6 +16,10 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/rootfs/exit"
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
 ln -s busybox "$RUN/rootfs/bin/sh"
+if [ "${M3_TRACE_PAGECACHE:-0}" = 1 ]; then
+    cp "$ROOT/experiments/modules/fs/pagecache-trace.sh" \
+        "$RUN/rootfs/bin/m3-pagecache-trace"
+fi
 cat > "$RUN/rootfs/init" <<'INIT'
 #!/bin/sh
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin
@@ -25,8 +29,17 @@ busybox mount -t devtmpfs devtmpfs /dev
 busybox mount -t ramfs ramfs /mnt/ramfs
 printf 'M3_RAMFS_NATIVE_BEGIN\n'
 uname -a
-/bin/m3-fs-oracle
-status=$?
+status=0
+if [ -x /bin/m3-pagecache-trace ]; then
+    /bin/m3-pagecache-trace start || status=$?
+fi
+if [ "$status" -eq 0 ]; then
+    /bin/m3-fs-oracle
+    status=$?
+fi
+if [ -x /bin/m3-pagecache-trace ]; then
+    /bin/m3-pagecache-trace stop || status=$?
+fi
 printf 'M3_RAMFS_ORACLE_RC=%s\n' "$status"
 busybox sleep 1
 /exit "$status"
@@ -48,3 +61,9 @@ printf 'M3_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
 grep -q '^M3_RAMFS_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_RAMFS_ORACLE_RC=0' "$RUN/guest.log"
+if [ "${M3_TRACE_PAGECACHE:-0}" = 1 ]; then
+    grep -q '^M3_PAGECACHE_TRACE_BEGIN' "$RUN/guest.log"
+    grep -q '^M3_PAGECACHE_TRACE_END' "$RUN/guest.log"
+    grep -q 'm3_generic_file_read_iter:' "$RUN/guest.log"
+    grep -q 'm3_generic_file_write_iter:' "$RUN/guest.log"
+fi
