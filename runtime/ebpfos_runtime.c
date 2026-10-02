@@ -195,7 +195,8 @@ int ebpfos_runtime_replace_at(struct ebpfos_runtime *runtime, uint64_t handle,
 	const struct ebpfos_runtime_package *old;
 	struct ebpfos_state_chunk chunk = {};
 	uint8_t schema_hash[32];
-	int exported = 0, imported = 0, quiesced = 0, result = -1, saved_errno;
+	int exported = 0, imported = 0, quiesced = 0, published = 0;
+	int result = -1, saved_errno;
 	if (!runtime || !package || !package->program_fds ||
 	    !package->program_count || target_epoch <= expected_epoch) {
 		errno = EINVAL;
@@ -249,10 +250,11 @@ int ebpfos_runtime_replace_at(struct ebpfos_runtime *runtime, uint64_t handle,
 	object->package = package;
 	object->epoch = target_epoch;
 	pthread_mutex_unlock(&runtime->lock);
+	published = 1;
 	result = 0;
 finish:
 	saved_errno = errno;
-	if (result && imported)
+	if (!published && imported)
 		ops.abort_import(package, ops.context);
 	if (exported)
 		ops.release_state(&chunk, ops.context);
@@ -263,6 +265,8 @@ finish:
 			result = -1;
 		}
 	}
+	if (!published && ops.abort_candidate)
+		ops.abort_candidate(package, ops.context);
 	pthread_mutex_lock(&runtime->lock);
 	object = find(runtime, handle);
 	object->replacing = 0;

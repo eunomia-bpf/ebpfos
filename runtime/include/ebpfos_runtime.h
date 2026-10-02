@@ -47,6 +47,12 @@ struct ebpfos_contract_ops {
 		    uint64_t method, const void *input, size_t input_size,
 		    void *output, size_t *output_size, void *context);
 	void *context;
+	/* Optional: discard a partially admitted or rejected candidate package.
+	 * Called once after every pre-publication failure, even if admit fails.
+	 * Never called for a published package, including a failed resume.
+	 */
+	void (*abort_candidate)(const struct ebpfos_runtime_package *package,
+				void *context);
 };
 
 struct ebpfos_handle_info {

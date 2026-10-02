@@ -49,7 +49,7 @@ struct object {
 	struct version versions[3];
 	struct ebpfos_runtime *runtime;
 	int gate_fd;
-	unsigned int aborted;
+	unsigned int import_aborted, candidate_aborted;
 	int caller_fd;
 	atomic_uint calls, failures, stopped;
 };
@@ -301,11 +301,20 @@ static void abort_import(const struct ebpfos_runtime_package *package,
 			 void *context)
 {
 	struct object *object = context;
+	(void)package;
+	/* The unpublished candidate state is discarded with its admission FDs. */
+	object->import_aborted++;
+}
+
+static void abort_candidate(const struct ebpfos_runtime_package *package,
+			    void *context)
+{
+	struct object *object = context;
 	struct version *version = package->context;
 	close(version->provider_admission);
 	close(version->provider_fd);
 	close(version->state_map);
-	object->aborted++;
+	object->candidate_aborted++;
 }
 
 static void release_state(struct ebpfos_state_chunk *chunk, void *context)
@@ -379,6 +388,7 @@ static void setup_object(struct object *object)
 		.export_state = export_state, .import_state = import_state,
 		.abort_import = abort_import, .release_state = release_state,
 		.publish = publish, .context = object,
+		.abort_candidate = abort_candidate,
 	};
 	for (unsigned int number = 1; number <= 3; number++) {
 		struct version *version = &object->versions[number - 1];
@@ -435,7 +445,7 @@ int main(void)
 		&a.versions[2].package) != -1 || errno != EFAULT ||
 	    ebpfos_runtime_lookup(a.runtime, a.handle, &info) ||
 	    info.epoch != 2 || info.package != &a.versions[1].package ||
-	    a.aborted != 1)
+	    a.import_aborted != 1 || a.candidate_aborted != 1)
 		fail("V3 rollback");
 	wait_calls(&a, 1000);
 	wait_calls(&b, 1000);

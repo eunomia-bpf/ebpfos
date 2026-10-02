@@ -14,7 +14,7 @@
 #define CALLS 100000
 #define HANDLE 0x50524f5649444552ULL
 
-struct provider { uint64_t counter; int fail_import; };
+struct provider { uint64_t counter; int fail_import, prepared; };
 static struct ebpfos_runtime *runtime;
 static atomic_uint completed;
 static atomic_uint mixed;
@@ -22,13 +22,35 @@ static int gate_closed;
 static int fail_quiesce;
 static int fail_quiesce_before_gate;
 static int fail_resume;
+static int fail_admit;
+static int fail_publish;
 static uint8_t schema[32] = { 1, 2, 3 };
 static unsigned int partial_releases;
+static unsigned int candidate_aborts;
 
 static int admit(const struct ebpfos_runtime_package *package, void *unused)
 {
+	struct provider *p = package->context;
 	(void)unused;
-	return package->program_count == 2 ? 0 : -1;
+	assert(package->program_count == 2);
+	p->prepared = 1;
+	if (fail_admit) {
+		fail_admit = 0;
+		errno = EIO;
+		return -1;
+	}
+	p->prepared = 2;
+	return 0;
+}
+
+static void abort_candidate(const struct ebpfos_runtime_package *package,
+			    void *unused)
+{
+	struct provider *p = package->context;
+	(void)unused;
+	assert(p->prepared > 0);
+	p->prepared = 0;
+	candidate_aborts++;
 }
 
 static int quiesce(uint64_t handle, uint64_t epoch, void *unused)
@@ -134,6 +156,11 @@ static int publish(uint64_t handle, uint64_t old, uint64_t next,
 	(void)unused;
 	assert(handle == HANDLE && next > old);
 	assert(!old || gate_closed);
+	if (fail_publish) {
+		fail_publish = 0;
+		errno = EIO;
+		return -1;
+	}
 	return 0;
 }
 
@@ -183,11 +210,16 @@ int main(void)
 	struct ebpfos_runtime_package v1 = { "v1", fd1, 2, &p1 };
 	struct ebpfos_runtime_package v2 = { "v2", fd2, 2, &p2 };
 	struct ebpfos_runtime_package v3 = { "v3", fd3, 2, &p3 };
-	struct ebpfos_contract_ops ops = { admit, quiesce, resume, export_state,
-		import_state, abort_import, release_state, publish, call, NULL };
+	struct ebpfos_contract_ops ops = {
+		.admit = admit, .quiesce = quiesce, .resume = resume,
+		.export_state = export_state, .import_state = import_state,
+		.abort_import = abort_import, .release_state = release_state,
+		.publish = publish, .call = call,
+		.abort_candidate = abort_candidate,
+	};
 	struct ebpfos_contract_ops stateless = {
 		.admit = admit, .quiesce = quiesce, .resume = resume,
-		.publish = publish,
+		.publish = publish, .abort_candidate = abort_candidate,
 	};
 	struct ebpfos_handle_info info;
 	pthread_t thread;
@@ -205,6 +237,7 @@ int main(void)
 	assert(errno == EFAULT);
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.epoch == 2 && info.package == &v2);
+	assert(candidate_aborts == 1 && !p3.prepared);
 	assert(!pthread_join(thread, NULL));
 	assert(p2.counter == CALLS && p3.counter == 0);
 	assert(!atomic_load(&mixed));
@@ -251,6 +284,7 @@ int main(void)
 	errno = 0;
 	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
 	assert(errno == EFAULT && partial_releases == 1 && !gate_closed);
+	assert(candidate_aborts == 2 && !p1.prepared);
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.epoch == 0 && !info.package);
 	ebpfos_runtime_destroy(runtime);
@@ -265,6 +299,7 @@ int main(void)
 	assert(errno == EIO && gate_closed);
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.epoch == 1 && info.package == &v1);
+	assert(candidate_aborts == 2 && p1.prepared == 2);
 	assert(!resume(HANDLE, NULL));
 	ebpfos_runtime_destroy(runtime);
 
@@ -275,7 +310,7 @@ int main(void)
 	fail_quiesce = 1;
 	errno = 0;
 	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
-	assert(errno == EFAULT && !gate_closed);
+	assert(errno == EFAULT && !gate_closed && candidate_aborts == 3);
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.epoch == 0 && !info.package);
 	ebpfos_runtime_destroy(runtime);
@@ -287,10 +322,34 @@ int main(void)
 	fail_quiesce_before_gate = 1;
 	errno = 0;
 	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
-	assert(errno == ENOENT && !gate_closed);
+	assert(errno == ENOENT && !gate_closed && candidate_aborts == 4);
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.epoch == 0 && !info.package);
 	ebpfos_runtime_destroy(runtime);
-	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 epoch_gap=1 partial_export_released=1 resume_failure=1 partial_quiesce_reopened=1");
+
+	/* A failed admission can have prepared only one of two members. */
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, NULL, &stateless));
+	fail_admit = 1;
+	errno = 0;
+	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
+	assert(errno == EIO && candidate_aborts == 5 && !p1.prepared);
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 0 && !info.package);
+	ebpfos_runtime_destroy(runtime);
+
+	/* A failed publish discards the candidate and reopens the old gate. */
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, NULL, &stateless));
+	fail_publish = 1;
+	errno = 0;
+	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
+	assert(errno == EIO && candidate_aborts == 6 && !gate_closed);
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 0 && !info.package);
+	ebpfos_runtime_destroy(runtime);
+	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 epoch_gap=1 partial_export_released=1 resume_failure=1 partial_quiesce_reopened=1 candidate_abort=6");
 	return 0;
 }

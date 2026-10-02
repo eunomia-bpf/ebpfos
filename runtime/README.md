@@ -14,12 +14,18 @@ Replacement runs the package `admit` callback, closes the kernel handle gate,
 waits for calls to drain, exports an opaque state chunk, imports it into the
 candidate, and invokes `publish` for one compare-and-publish transaction. The
 schema hash is an application migration check, not a kernel privilege check.
-On an import or publish failure, `abort_import` discards candidate state and
-`resume` reopens the old epoch. The control FD also reopens its gate on close.
+On an import or publish failure, `abort_import` handles partially imported
+state and `resume` reopens the old epoch. Optional `abort_candidate` releases
+candidate package resources after any pre-publication failure, including a
+partial `admit`, failed quiesce or failed export. The caller owns that cleanup
+when the hook is absent. A package that published remains live even if resume
+reports an error; its candidate cleanup hook is not called. The control FD
+also reopens its gate on close.
 The `component-runtime-replace` KVM guest connects these callbacks to the real
 admission, gate and publish ioctls. Its verified toy provider imports the state
 chunk through its own entrypoint after admission; a faulting V3 import invokes
-`abort_import` and leaves V2 live while both caller loops continue.
+`abort_import` and `abort_candidate` and leaves V2 live while both caller loops
+continue.
 If `quiesce` fails, replacement calls `resume` to release any gates it may
 have acquired; the callback must also tolerate no gate being held.
 If `resume` fails, replacement returns its error. A publication that already
