@@ -93,7 +93,8 @@ def koperation_classes(entry, folder, plugin, table, classify):
 
 
 def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
-                 form_rules, classify, kop_env, normalize_btf_lines=False):
+                 form_rules, classify, kop_env, normalize_btf_lines=False,
+                 prune_dead_data=False):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -108,7 +109,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                      folder / "entry.bc", "-o", folder / "p.bc"],
          {"P_X86_TABLE": str(p_table), **kop_env}),
         ("u_bound", ["opt", "-load-pass-plugin=" + str(plugins["u"]),
-                     "-passes=u-bound-imports,verify", folder / "p.bc",
+                     "-passes=u-bound-imports,verify",
+                     folder / ("pruned.bc" if prune_dead_data else "p.bc"),
                      "-o", folder / "u.bc"],
          {"U_BOUND_PAIRS": str(bound_pairs)}),
         ("arena_link", ["llvm-link", folder / "u.bc", runtime,
@@ -119,6 +121,11 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                      folder / "abi.bc", "-o", base / "objects" / (ident + ".o")], {}),
     ]
+    if prune_dead_data:
+        stages.insert(2, ("prune_unit", [
+            "opt", "-load-pass-plugin=" + str(plugins["prune"]),
+            "-passes=ebpfos-prune-unit,globaldce,verify", folder / "p.bc",
+            "-o", folder / "pruned.bc"], {}))
     result = dict(row, bpf_codegen="fail", guest_load="not_run",
                   verified="not_run", first_failure="",
                   koperation_classes="", evidence=str(folder))
@@ -280,6 +287,8 @@ def main():
                         help="matching guest image KOperation BTF IDs, two-column TSV")
     parser.add_argument("--normalize-btf-lines", action="store_true",
                         help="deduplicate same-instruction BTF line records")
+    parser.add_argument("--prune-dead-data", action="store_true",
+                        help="drop native definitions unreachable after P lowering")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
@@ -315,13 +324,14 @@ def main():
         "kop_ids_sha256": (hashlib.sha256(args.kop_ids.read_bytes()).hexdigest()
                            if args.kop_ids else None),
         "normalize_btf_lines": args.normalize_btf_lines,
+        "prune_dead_data": args.prune_dead_data,
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "ir", "image", "link_unit", "kop_ids_sha256",
-                "normalize_btf_lines")):
+                "normalize_btf_lines", "prune_dead_data")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -354,6 +364,11 @@ def main():
                         ("u", "tools/componentizer/imports/lower.cpp"),
                         ("abi", "tools/componentizer/arena_abi_pass.cpp")):
         snapshot_plugin(revision, source, plugins[key], out / (key + "-build.log"))
+    if args.prune_dead_data:
+        plugins["prune"] = out / "prune.so"
+        snapshot_plugin(revision,
+                        "tools/componentizer/whole_kernel/prune_unit.cpp",
+                        plugins["prune"], out / "prune-build.log")
     classifier = out / "koperation_generate.py"
     saved = subprocess.run(["git", "show", revision + ":" +
                             "tools/componentizer/plan/koperation_generate.py"],
@@ -494,7 +509,7 @@ def main():
                         compile_unit, row, out, plugins,
                         args.bound_pairs.resolve(), args.p_table.resolve(),
                         runtime, form_rules, classify, kop_env,
-                        args.normalize_btf_lines)
+                        args.normalize_btf_lines, args.prune_dead_data)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()
