@@ -13,6 +13,10 @@ def machine_kind(row):
     asm, constraints, signature = (
         base64.b64decode(row[key]).decode() for key in
         ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (asm == "" and signature == "void ()" and row["side_effect"] == "1" and
+            constraints == "~{memory},~{dirflag},~{fpsr},~{flags}"):
+        # LLVM retains the memory clobber and emits no BPF instruction.
+        return "bpf_compiler_barrier"
     if (asm == "incl %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_preempt_disable_if_preempt_count"
