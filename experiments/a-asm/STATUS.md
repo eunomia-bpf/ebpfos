@@ -27,44 +27,46 @@ files are scanned textually, so `#ifdef`-guarded other-ISA asm inside generic
 files stays in that total as `misc`; the byte-exact x86-arch counts are the
 committed `SUMMARY-S.md` / `SUMMARY-C.md`.
 
-## Layer-4 primitive classes (both surfaces)
+## Layer-4 primitive classes (all four scans)
 
-Contract classes first (entry/interrupt/context_switch/page_table/msr …),
-totals summed over the `.S` and inline-asm scans:
+Totals per class across the whole x86 assembly surface: `.S` occurrences for
+arch and non-arch, inline sites for arch and non-arch, then the sum.  Contract
+classes first (entry/interrupt/context_switch/page_table/msr …):
 
-| class | .S occurrences | inline sites | total |
-|---|---:|---:|---:|
-| entry | 2261 | 0 | 2261 |
-| interrupt | 129 | 26 | 155 |
-| context_switch | 124 | 90 | 214 |
-| page_table | 2 | 4 | 6 |
-| msr | 57 | 11 | 68 |
-| atomics | 49 | 53 | 102 |
-| barriers | 10 | 68 | 78 |
-| percpu | 0 | 12 | 12 |
-| fpu_simd | 5229 | 106 | 5335 |
-| io_port | 4 | 11 | 15 |
-| string_ops | 42 | 64 | 106 |
-| syscall | 24 | 14 | 38 |
-| time | 26 | 2 | 28 |
-| crypto | 459 | 0 | 459 |
-| **primitive subtotal** | **8416** | **461** | **8877** |
-| stack | 1567 | — | 1567 |
-| data_mov | 3113 | — | 3113 |
-| alu | 2476 | — | 2476 |
-| branch | 805 | — | 805 |
-| misc | 6902 | 979 | 7881 |
-| **grand total** | **23279** | **1440** | **24719** |
+| class | .S arch | .S non-arch | inline arch | inline non-arch | total |
+|---|---:|---:|---:|---:|---:|
+| entry | 2261 | 183 | 0 | 0 | 2444 |
+| interrupt | 129 | 0 | 26 | 2 | 157 |
+| context_switch | 124 | 53 | 90 | 43 | 310 |
+| page_table | 2 | 0 | 4 | 0 | 6 |
+| msr | 57 | 0 | 11 | 1 | 69 |
+| atomics | 49 | 2 | 53 | 2 | 106 |
+| barriers | 10 | 0 | 68 | 92 | 170 |
+| percpu | 0 | 0 | 12 | 0 | 12 |
+| fpu_simd | 5229 | 2505 | 106 | 1557 | 9397 |
+| io_port | 4 | 0 | 11 | 14 | 29 |
+| string_ops | 42 | 11 | 64 | 0 | 117 |
+| syscall | 24 | 0 | 14 | 0 | 38 |
+| time | 26 | 0 | 2 | 0 | 28 |
+| crypto | 459 | 44 | 0 | 3 | 506 |
+| **primitive subtotal** | **8416** | **2798** | **461** | **1714** | **13389** |
+| stack | 1567 | 116 | — | — | 1683 |
+| data_mov | 3113 | 563 | — | — | 3676 |
+| alu | 2476 | 1244 | — | — | 3720 |
+| branch | 805 | 198 | — | — | 1003 |
+| misc | 6902 | 7089 | 979 | 3973 | 18943 |
+| **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
-sites); `entry`/`crypto` appear only in `.S` (no C inline sites).
+sites); `crypto` has no arch inline sites but 3 non-arch inline sites;
+`entry` appears only in `.S`.
 
-The table above is the `kernel/arch/x86` surface.  The `--whole-tree` scans add
-the x86 asm outside it: `.S` 7114 x86 machine-code occurrences in 34 files
-(`lib/crypto/x86` 20, `lib/crc/x86` 4 templates + 4 variants, plus generic
-`.S`), on top of 1375 foreign and 3519 GPU occurrences; inline 5687 sites in
-149 files (`drivers`, `lib`, `include`, ...).  Every non-arch class is
-`SUMMARY-nonarch.md` / `SUMMARY-nonarch-C.md`.
+The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
+machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 4
+templates + 4 variants, plus generic `.S`), on top of 1375 foreign and 3519
+GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
+...).  Per-class details are in `SUMMARY-nonarch.md` /
+`SUMMARY-nonarch-C.md`.
 
 ## Notes and limits
 
