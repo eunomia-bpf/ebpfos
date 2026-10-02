@@ -41,6 +41,35 @@ struct ProviderClosure : PassInfoMixin<ProviderClosure> {
 struct GlobalSubprograms : PassInfoMixin<GlobalSubprograms> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
+    // Native export and initcall records publish symbols to the Linux image.
+    // They are not component calls; their relocations otherwise appear to
+    // libbpf as unresolved imports. Keep executable module assembly intact.
+    SmallVector<StringRef> asmLines;
+    StringRef(module.getModuleInlineAsm()).split(asmLines, '\n', -1, false);
+    std::string keptAsm;
+    bool inInitcall = false;
+    for (StringRef line : asmLines) {
+      StringRef trimmed = line.trim();
+      if (inInitcall) {
+        if (trimmed.starts_with(".previous")) inInitcall = false;
+        continue;
+      }
+      if (trimmed.starts_with(".section") &&
+          trimmed.contains(".initcall") && trimmed.contains("\"a\"")) {
+        inInitcall = !trimmed.contains(".previous");
+        changed = true;
+        continue;
+      }
+      if (trimmed.starts_with(".section") &&
+          trimmed.contains(".export_symbol") &&
+          trimmed.contains(".previous")) {
+        changed = true;
+        continue;
+      }
+      keptAsm.append(line.str()).append("\n");
+    }
+    if (inInitcall) report_fatal_error("unterminated native initcall section");
+    if (changed) module.setModuleInlineAsm(keptAsm);
     for (Function &function : module) {
       if (function.isDeclaration() || function.getName().starts_with("llvm."))
         continue;
