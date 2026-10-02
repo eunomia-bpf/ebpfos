@@ -10,8 +10,10 @@ link it with the source closure before running `p-entry-root,verify`.
 `build-timer-current.sh` uses the same pass for a saved `hrtimer_active`
 closure. With `P_ROOT_INTERNALIZE_TARGET=1`, it also aligns the target's
 LLVM debug subprogram flag with its local ELF linkage so BTF marks the function
-static. LLVM 18 leaves that debug flag global after changing IR linkage. The
-script edits that flag only; both resulting BPF text sections are identical.
+static. LLVM 18 leaves that debug flag global after changing IR linkage.
+`local_btf_linkage.py` makes the metadata-only correction for a named private
+function; it leaves an already-local debug subprogram alone and rejects a
+global IR definition. Both resulting BPF text sections are identical.
 `run-timer-current.sh` replays either object on the saved image.
 
 The map value is initialized compat state. It does not establish Linux object

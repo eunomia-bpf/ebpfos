@@ -45,20 +45,8 @@ if [ "${P_ROOT_INTERNALIZE_TARGET:-}" = 1 ]; then
   # LLVM 18 keeps the old global DI flag when IR linkage becomes internal.
   # Make BTF FUNC linkage match the ELF symbol; no instruction is edited.
   llvm-dis-18 "$out/root.bc" -o "$out/root.ll"
-  python3 - "$out/root.ll" "$out/local-debug.ll" <<'PY'
-from pathlib import Path
-import sys
-
-lines = Path(sys.argv[1]).read_text().splitlines(keepends=True)
-hits = 0
-for i, line in enumerate(lines):
-    if 'DISubprogram(name: "hrtimer_active"' in line and 'spFlags: DISPFlagDefinition' in line:
-        lines[i] = line.replace('spFlags: DISPFlagDefinition',
-                                'spFlags: DISPFlagLocalToUnit | DISPFlagDefinition')
-        hits += 1
-assert hits == 1, hits
-Path(sys.argv[2]).write_text(''.join(lines))
-PY
+  python3 "$root/tools/componentizer/plan/entry_root/local_btf_linkage.py" \
+    "$out/root.ll" "$out/local-debug.ll" hrtimer_active
   llvm-as-18 "$out/local-debug.ll" -o "$out/local-debug.bc"
   opt-18 -passes=verify -disable-output "$out/local-debug.bc"
   object_ir="$out/local-debug.bc"

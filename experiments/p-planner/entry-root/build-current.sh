@@ -15,5 +15,14 @@ llvm-link-18 "$root/results/p-funcinfo-current-20261002/aligned.bc" \
 P_ROOT_TARGET=xfrm_policy_lookup_inexact_addr P_ROOT_ARG_INDEX=1 \
   opt-18 -load-pass-plugin="$out/pass.so" -passes=p-entry-root,verify \
   "$out/linked.bc" -o "$out/root.bc"
-llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj "$out/root.bc" -o "$out/root.o"
+object_ir="$out/root.bc"
+if [ "${P_ROOT_INTERNALIZE_TARGET:-}" = 1 ]; then
+  llvm-dis-18 "$out/root.bc" -o "$out/root.ll"
+  python3 "$root/tools/componentizer/plan/entry_root/local_btf_linkage.py" \
+    "$out/root.ll" "$out/local-debug.ll" xfrm_policy_lookup_inexact_addr
+  llvm-as-18 "$out/local-debug.ll" -o "$out/local-debug.bc"
+  opt-18 -passes=verify -disable-output "$out/local-debug.bc"
+  object_ir="$out/local-debug.bc"
+fi
+llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj "$object_ir" -o "$out/root.o"
 llvm-objdump-18 -dr "$out/root.o" > "$out/root.disasm"
