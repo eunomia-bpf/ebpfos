@@ -931,6 +931,70 @@ def attach_table_call_evidence(contracts, data, definitions, build, image, probe
         writer.writerows(rows)
 
 
+def attach_table_parameter_flow(contracts, report, image, probe):
+    flows = collections.defaultdict(list)
+    with report.open() as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            flows[(row["root_function"], int(row["root_argument"]))].append(row)
+    expected = set()
+    btf_cache = {}
+    for plan in contracts["objects"].values():
+        table_types = {slot["type"].removeprefix("struct.") for slot in plan["entry_slots"]}
+        if len(table_types) != 1:
+            continue
+        table_type = next(iter(table_types))
+        for use in plan["entry_table_uses"]:
+            if use["kind"] != "call_arg" or "argument_index" not in use:
+                continue
+            key = (use["sink"], use["argument_index"])
+            expected.add(key)
+            if key not in flows:
+                raise ValueError(f"table flow report omitted {key}")
+            stores = []
+            for row in flows[key]:
+                if row["status"] != "direct_ssa_store":
+                    continue
+                raw_name = row["struct"].removeprefix("struct.")
+                # A shared LLVMContext appends numeric suffixes when separate TUs
+                # define the same named type; BTF retains the original C name.
+                name, dot, suffix = raw_name.rpartition(".")
+                if dot and suffix.isdecimal():
+                    raw_name = name
+                size, offset = int(row["struct_size_bytes"]), int(row["offset_bytes"])
+                btf_key = (raw_name, size, offset)
+                if btf_key not in btf_cache:
+                    result = subprocess.run([str(probe), str(image), raw_name,
+                                             str(size), str(offset)], text=True,
+                                            capture_output=True, check=True)
+                    btf_cache[btf_key] = list(csv.DictReader(
+                        result.stdout.splitlines(), delimiter="\t"))
+                btf = btf_cache[btf_key]
+                variants = int(btf[0]["struct_variants"]) if btf else 0
+                matched = [entry for entry in btf if entry["pointee_name"] == table_type]
+                members = {entry["member"] for entry in matched if entry["member"]}
+                matched_variants = len({entry["struct_id"] for entry in matched})
+                stores.append({
+                    "status": "same_member_all_size_matched_variants"
+                    if variants and matched_variants == variants and len(members) == 1
+                    else "unresolved",
+                    "store_function": row["store_function"],
+                    "destination_struct": raw_name,
+                    "destination_size_bytes": size,
+                    "field_index": int(row["field_index"]),
+                    "field_offset_bytes": offset,
+                    "member_candidates": sorted(members),
+                    "pointee": table_type,
+                    "same_size_struct_variants": variants,
+                    "matched_variants": matched_variants,
+                    "direct_call_path": row["call_path"].split(" -> ")})
+            use["callee_state_flow_candidate"] = {
+                "scope": "same-build direct-call SSA forwarding to direct stores; memory aliases, "
+                         "indirect calls, registration and lifetime unresolved",
+                "stores": stores}
+    if set(flows) != expected:
+        raise ValueError(f"table flow roots differ from contract: {set(flows) ^ expected}")
+
+
 def attach_wait_ir_evidence(contracts, provider_report, caller_report, consumer_source):
     with provider_report.open(newline="") as file:
         providers = {row["function"]: row for row in csv.DictReader(file, delimiter="\t")}
@@ -1192,6 +1256,8 @@ def main():
                         help="same-image BTF member at typed table-store offset")
     parser.add_argument("--btf-function-arg-probe", type=pathlib.Path,
                         help="same-image BTF parameter for direct ops-table call uses")
+    parser.add_argument("--table-flow-report", type=pathlib.Path,
+                        help="same-build direct-call SSA parameter-to-store report TSV")
     parser.add_argument("--wait-provider-ir", type=pathlib.Path,
                         help="same-build provider handoff IR audit TSV")
     parser.add_argument("--wait-caller-ir", type=pathlib.Path,
@@ -1219,6 +1285,8 @@ def main():
         parser.error("--btf-member-probe requires --btf-image")
     if args.btf_function_arg_probe and not (args.btf_image and args.object_build):
         parser.error("--btf-function-arg-probe requires --btf-image and --object-build")
+    if args.table_flow_report and not (args.btf_image and args.btf_member_probe):
+        parser.error("--table-flow-report requires --btf-image and --btf-member-probe")
     if any((args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)) and not all(
             (args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)):
         parser.error("wait IR evidence requires both reports and --wait-caller-source")
@@ -1246,6 +1314,9 @@ def main():
     if args.btf_function_arg_probe:
         attach_table_call_evidence(contracts, data, definitions, args.object_build,
                                    args.btf_image, args.btf_function_arg_probe, args.raw_out)
+    if args.table_flow_report:
+        attach_table_parameter_flow(contracts, args.table_flow_report,
+                                    args.btf_image, args.btf_member_probe)
     attach_lock_candidates(contracts, data)
     attach_wait_handoffs(contracts, data, definitions)
     if args.wait_caller_ir:

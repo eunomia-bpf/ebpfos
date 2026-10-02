@@ -36,9 +36,16 @@ For a direct call argument, the inventory gives its zero-based LLVM index.
 With `--btf-function-arg-probe`, `--btf-image` and `--object-build`, the
 planner compares consumer/provider object DWARF declarations and the same-image
 BTF FUNC parameter at that index. `callee_parameter_evidence` records the
-bounded type result and provider; it does not trace the pointer through the
-callee or establish live registration. Per-call rows are in raw
-`table-call-argument-checks.tsv`.
+bounded type result and provider. Per-call rows are in raw
+`table-call-argument-checks.tsv`. `table_parameter_flow.cpp` takes a TSV of
+`function<TAB>zero_based_argument_index` roots and saved same-build LLVM IR
+files. Compile it with LLVM 18's `llvm-config --cxxflags --ldflags --libs core
+irreader support --system-libs`; its stdout is a TSV of direct-call SSA paths
+to constant-offset struct stores. Pass that report as `--table-flow-report`
+along with `--btf-image` and `--btf-member-probe` to annotate
+`callee_state_flow_candidate`. The annotation includes the direct-call path,
+store field and same-image BTF member comparison. Memory aliases, indirect
+calls, PHIs, selects, live registration and lifetime remain unresolved.
 For a focused replay of saved Kbuild commands, `table_use_replay.py` takes
 `--build`, `--plugin`, `--out`, and source paths; it writes LLVM IR and the
 new inventory under the raw output directory without modifying the saved

@@ -100,6 +100,25 @@ objects:
         btf_pointee: file_operations
         btf_func_id: 64241
         btf_proto_id: 32540
+      callee_state_flow_candidate:
+        scope: same-build direct-call SSA forwarding to direct stores; memory aliases, indirect calls,
+          registration and lifetime unresolved
+        stores:
+        - status: same_member_all_size_matched_variants
+          store_function: file_init_path
+          destination_struct: file
+          destination_size_bytes: 184
+          field_index: 2
+          field_offset_bytes: 8
+          member_candidates:
+          - f_op
+          pointee: file_operations
+          same_size_struct_variants: 3
+          matched_variants: 3
+          direct_call_path:
+          - anon_inode_getfile_fmode
+          - alloc_file_pseudo
+          - file_init_path
     closure_functions: 36
     inside_functions:
     - __remove_wait_queue
@@ -1557,6 +1576,24 @@ objects:
         btf_pointee: file_operations
         btf_func_id: 63754
         btf_proto_id: 30206
+      callee_state_flow_candidate:
+        scope: same-build direct-call SSA forwarding to direct stores; memory aliases, indirect calls,
+          registration and lifetime unresolved
+        stores:
+        - status: same_member_all_size_matched_variants
+          store_function: file_init_path
+          destination_struct: file
+          destination_size_bytes: 184
+          field_index: 2
+          field_offset_bytes: 8
+          member_candidates:
+          - f_op
+          pointee: file_operations
+          same_size_struct_variants: 3
+          matched_variants: 3
+          direct_call_path:
+          - alloc_file_clone
+          - file_init_path
     - function: create_pipe_files
       kind: call_arg
       sink: alloc_file_pseudo
@@ -1570,6 +1607,24 @@ objects:
         btf_pointee: file_operations
         btf_func_id: 63755
         btf_proto_id: 30207
+      callee_state_flow_candidate:
+        scope: same-build direct-call SSA forwarding to direct stores; memory aliases, indirect calls,
+          registration and lifetime unresolved
+        stores:
+        - status: same_member_all_size_matched_variants
+          store_function: file_init_path
+          destination_struct: file
+          destination_size_bytes: 184
+          field_index: 2
+          field_offset_bytes: 8
+          member_candidates:
+          - f_op
+          pointee: file_operations
+          same_size_struct_variants: 3
+          matched_variants: 3
+          direct_call_path:
+          - alloc_file_pseudo
+          - file_init_path
     - function: get_pipe_inode
       kind: store
       sink: struct.inode
