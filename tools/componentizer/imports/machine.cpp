@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0
 /* Lower x86 cycle-counter imports before retargeting the linked IR to BPF. */
 #include "llvm/ADT/STLExtras.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -65,6 +67,102 @@ static int alternativeMoveFeature(const InlineAsm &assembly, const CallBase &cal
   return static_cast<int>(w * 32 + b);
 }
 
+static bool percpuRead64(const InlineAsm &assembly, const CallBase &call) {
+  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+         call.arg_size() == 1 && call.getType()->isIntegerTy(64) &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "movq %gs:$1, $0" &&
+         assembly.getConstraintString() ==
+             "=r,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
+static GlobalVariable *percpuGlobal(
+    Value *pointer, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  auto *global = dyn_cast<GlobalVariable>(pointer->stripPointerCasts());
+  if (!global)
+    if (auto *constant = dyn_cast<ConstantExpr>(pointer))
+      if (constant->getOpcode() == Instruction::GetElementPtr)
+        global = dyn_cast<GlobalVariable>(constant->getOperand(0));
+  return global && percpu.contains(global) ? global : nullptr;
+}
+
+static Value *thisCpuPointer(IRBuilder<> &builder, GlobalVariable *global) {
+  // Helper 154 accepts only a per-CPU BTF ksym. The stock verifier checks the
+  // symbol and gives the result its BTF type; no integer kernel address enters
+  // the component.
+  // The split closure can carry a copy of the kernel global's initializer.
+  // Refer to the native symbol rather than creating component-owned storage.
+  global->setInitializer(nullptr);
+  global->setLinkage(GlobalValue::ExternalLinkage);
+  global->setVisibility(GlobalValue::DefaultVisibility);
+  global->setSection(".ksyms");
+  FunctionType *type = FunctionType::get(builder.getPtrTy(), {builder.getPtrTy()}, false);
+  Value *helper = ConstantExpr::getIntToPtr(
+      ConstantInt::get(builder.getInt64Ty(), 154), builder.getPtrTy());
+  return builder.CreateCall(type, helper, {global});
+}
+
+static bool lowerPerCpuAddress(
+    CallBase *offsetRead, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  auto *offsetGlobal = percpuGlobal(offsetRead->getArgOperand(0), percpu);
+  if (!offsetGlobal || offsetGlobal->getName() != "this_cpu_off" ||
+      offsetRead->getArgOperand(0)->stripPointerCasts() != offsetGlobal)
+    return false;
+  SmallVector<Instruction *, 8> dead;
+  bool changed = false;
+  for (User *user : make_early_inc_range(offsetRead->users())) {
+    auto *add = dyn_cast<BinaryOperator>(user);
+    if (!add || add->getOpcode() != Instruction::Add) continue;
+    Value *other = add->getOperand(add->getOperand(0) == offsetRead ? 1 : 0);
+    auto *constant = dyn_cast<ConstantExpr>(other);
+    if (!constant || constant->getOpcode() != Instruction::PtrToInt) continue;
+    auto *global = percpuGlobal(constant->getOperand(0), percpu);
+    if (!global || global->getName() == "this_cpu_off") continue;
+    SmallVector<IntToPtrInst *, 4> casts;
+    for (User *use : add->users()) {
+      auto *cast = dyn_cast<IntToPtrInst>(use);
+      if (cast) casts.push_back(cast);
+      else if (!isa<DbgInfoIntrinsic>(use)) { casts.clear(); break; }
+    }
+    if (casts.empty()) continue;
+    IRBuilder<> builder(add);
+    Value *pointer = thisCpuPointer(builder, global);
+    for (IntToPtrInst *cast : casts) {
+      cast->replaceAllUsesWith(pointer);
+      dead.push_back(cast);
+    }
+    add->replaceAllUsesWith(PoisonValue::get(add->getType()));
+    dead.push_back(add);
+    changed = true;
+  }
+  for (Instruction *instruction : dead) instruction->eraseFromParent();
+  if (changed) {
+    bool onlyDebug = all_of(offsetRead->users(),
+                            [](User *user) { return isa<DbgInfoIntrinsic>(user); });
+    if (onlyDebug) {
+      offsetRead->replaceAllUsesWith(PoisonValue::get(offsetRead->getType()));
+      offsetRead->eraseFromParent();
+    }
+  }
+  return changed;
+}
+
+static bool lowerPerCpuRead(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  auto *global = percpuGlobal(call->getArgOperand(0), percpu);
+  if (!global || global->getName() == "this_cpu_off") return false;
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, global);
+  if (auto *ge = dyn_cast<GEPOperator>(call->getArgOperand(0))) {
+    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
+    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+  }
+  Value *value = builder.CreateLoad(builder.getInt64Ty(), pointer);
+  call->replaceAllUsesWith(value);
+  call->eraseFromParent();
+  return true;
+}
+
 namespace {
 static void describeImports(Module &module) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
@@ -92,12 +190,30 @@ static void describeImports(Module &module) {
 struct MachineImports : PassInfoMixin<MachineImports> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
+    SmallPtrSet<GlobalVariable *, 32> percpu;
+    for (GlobalVariable &global : module.globals())
+      if (global.getSection().starts_with(".data..percpu"))
+        percpu.insert(&global);
+    // Resolve offset arithmetic before turning any per-CPU symbol into a
+    // BTF ksym, since the original section identifies the source object.
+    for (Function &function : module)
+      for (BasicBlock &block : function)
+        for (Instruction &instruction : make_early_inc_range(block)) {
+          auto *call = dyn_cast<CallBase>(&instruction);
+          auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
+          if (assembly && percpuRead64(*assembly, *call))
+            changed |= lowerPerCpuAddress(call, percpu);
+        }
     for (Function &function : module)
       for (BasicBlock &block : function)
         for (Instruction &instruction : make_early_inc_range(block)) {
           auto *call = dyn_cast<CallBase>(&instruction);
           auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
           if (!assembly) continue;
+          if (percpuRead64(*assembly, *call) && lowerPerCpuRead(call, percpu)) {
+            changed = true;
+            continue;
+          }
           int feature = alternativeMoveFeature(*assembly, *call);
           if (feature >= 0) {
             IRBuilder<> builder(call);

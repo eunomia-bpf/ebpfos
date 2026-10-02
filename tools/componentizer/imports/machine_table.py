@@ -8,11 +8,17 @@ import re
 
 
 def machine_kind(row):
-    if row["kind"] != "asm" or row["side_effect"] != "1" or row["call_kind"] != "call":
+    if row["kind"] != "asm" or row["call_kind"] != "call":
         return None
     asm, constraints, signature = (
         base64.b64decode(row[key]).decode() for key in
         ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (row["side_effect"] == "0" and asm == "movq %gs:$1, $0" and
+            constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
+            signature == "i64 (ptr)"):
+        return "u_percpu_read64"
+    if row["side_effect"] != "1":
+        return None
     if (signature == "i64 (i32, i64, i64)" and
             constraints == "=r,i,i,i,~{dirflag},~{fpsr},~{flags}" and
             asm.startswith("# ALT: oldinstr\n771:\n\tmovq $2,$0\n") and
