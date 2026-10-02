@@ -119,6 +119,11 @@ a raw `--out` directory.
 `import_callback_target_compare.py` separately checks direct struct/union/enum
 targets and one typedef alias named by matching callback declarations. It
 retains paired `pahole` dumps and target-level statuses.
+`import_second_hop_compare.py` takes matching rows from the one-hop
+`nested-layout-checks.tsv` and compares one further level of named pointer
+targets in the same object DWARF. It reports occurrences, including repeated
+names and recursive paths, and leaves missing layouts unresolved. Its input
+is `--nested-report`, with the same `--build` and a separate raw `--out`.
 When `plan.py` receives `--object-build` together with the BTF probe options,
 it runs both object audits and copies their per-import results into
 `contract.yaml` under `imports[].type_evidence.c_declaration` and
