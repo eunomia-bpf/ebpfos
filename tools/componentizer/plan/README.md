@@ -51,6 +51,13 @@ python3 tools/componentizer/plan/plan.py \
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a
 before/after count, a `split`, callback entries, and granularity choices.
+`unresolved_entry_slots` records registered slots whose targets lack a
+definition in the source translation unit. They are not counted as resolved
+entry closures. `boundary-summary.tsv` presents the four target counts in one
+table. Its before count includes original shared-field sites, foreign uses of
+declared private structs, and external call sites. Its after count includes
+cut field sites, foreign uses, and imports. `inlined_helper` counts local call
+sites retained inside the cut; it is separate from the crossing total.
 The replacement unit is a class or module; entry closures are verification
 units; publication is one atomic package. Tables whose entry closures each
 write one owned struct at at least four exact IR sites are merge candidates.

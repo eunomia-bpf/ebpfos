@@ -24,6 +24,8 @@ def main():
         owner = data["fs/eventfd.c"]
         owner["functions"].add("eventfd_read")
         owner["tables"]["eventfd_fops"].append(("struct.file_operations", "5", "eventfd_read"))
+        owner["tables"]["eventfd_fops"].append(("struct.file_operations", "2", "noop_llseek"))
+        owner["tables"]["other_ops"].append(("struct.file_operations", "1", "other_callback"))
         owner["sites"] += [("eventfd_read", "eventfd_ctx", "count", "R", "source/fs/eventfd.c:1", "-", "use"),
                            ("eventfd_read", "file", "private_data", "R", "source/fs/eventfd.c:2", "-", "use")]
         owner["calls"]["eventfd_read"].add("mutex_lock")
@@ -37,6 +39,8 @@ def main():
         assert {row["transaction_family"] for row in result["crossings"]} == {
             "file_binding", "eventfd_counter"}
         assert result["imports"][0]["effect_kind"] == "lock"
+        assert len(result["entry_slots"]) == 2
+        assert result["unresolved_entry_slots"][0]["target"] == "noop_llseek"
     print("planner cut fixture: ok")
 
 

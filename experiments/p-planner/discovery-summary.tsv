@@ -1,7 +1,7 @@
 kind	records
 exported_symbol	10278
 ops_table	8180
-callback_unresolved	7357
+callback_unresolved	3693
 syscall_table	369
 module_import	298
 callback	266

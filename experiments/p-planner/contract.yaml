@@ -13,6 +13,11 @@ objects:
     - eventfd_release
     - eventfd_show_fdinfo
     - eventfd_write
+    unresolved_entry_slots:
+    - slot: '2'
+      target: noop_llseek
+      type: struct.file_operations
+      reason: target has no definition in this translation unit
     granularity:
       replacement_unit: object_class
       verification_units:
@@ -449,6 +454,11 @@ objects:
     - pipe_ioctl
     - pipe_poll
     - pipe_release
+    unresolved_entry_slots:
+    - slot: '22'
+      target: iter_file_splice_write
+      type: struct.file_operations
+      reason: target has no definition in this translation unit
     granularity:
       replacement_unit: object_class
       verification_units:
@@ -471,15 +481,7 @@ objects:
       - pipefifo_fops
       merge_rule: each table closure writes the same owned struct at >=4 exact IR sites
     callback_entries: []
-    callbacks:
-    - kind: callback_unresolved
-      caller: pipe_ioctl
-      registrar: llvm.read_register.i64
-      target: <runtime>
-    - kind: callback_unresolved
-      caller: pipe_ioctl
-      registrar: llvm.write_register.i64
-      target: <runtime>
+    callbacks: []
     entry_slots:
     - slot: '5'
       target: anon_pipe_read
@@ -2933,6 +2935,7 @@ objects:
     table: brd_fops
     entries:
     - brd_submit_bio
+    unresolved_entry_slots: []
     granularity:
       replacement_unit: module
       verification_units:
@@ -3231,6 +3234,15 @@ objects:
     - dummy_validate
     - dummy_xmit
     - set_multicast_list
+    unresolved_entry_slots:
+    - slot: '10'
+      target: eth_mac_addr
+      type: struct.net_device_ops
+      reason: target has no definition in this translation unit
+    - slot: '11'
+      target: eth_validate_addr
+      type: struct.net_device_ops
+      reason: target has no definition in this translation unit
     granularity:
       replacement_unit: module
       verification_units:
@@ -3252,11 +3264,7 @@ objects:
       merge_with: []
       merge_rule: each table closure writes the same owned struct at >=4 exact IR sites
     callback_entries: []
-    callbacks:
-    - kind: callback_unresolved
-      caller: dummy_setup
-      registrar: ether_setup
-      target: <runtime>
+    callbacks: []
     entry_slots:
     - slot: '0'
       target: dummy_dev_init

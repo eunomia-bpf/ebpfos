@@ -86,7 +86,11 @@ def read_ir(directory, inventory):
         elif kind == "signature" and len(p) == 3:
             item["signatures"][p[0]] = p[1]
         elif kind in {"callback", "callback_unresolved"} and len(p) == 3:
-            item["callbacks"].append((kind, *p))
+            # Older inventories mistook llvm.read_register and setup helpers
+            # with no callback argument for runtime callback registrations.
+            if not p[1].startswith("llvm.") and (kind == "callback" or
+                    "setup" not in p[1]):
+                item["callbacks"].append((kind, *p))
     return data
 
 
@@ -221,6 +225,7 @@ def service(name):
 def cut(module, table, data, private, dynamic, solver, providers=None, module_mode=False):
     item = data[module]
     providers = providers or {}
+    slots = item["tables"].get(table, [])
     entries = {fn for _, _, fn in item["tables"].get(table, [])
                if fn in item["functions"]}
     if module_mode:
@@ -352,9 +357,9 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
                             for fn, cls, *_ in item["sites"])
     merge_with = []
     if any(count >= 4 for count in mutated.values()):
-        for other, slots in item["tables"].items():
+        for other, other_slots in item["tables"].items():
             if other == table: continue
-            other_closure = {fn for _, _, fn in slots if fn in item["functions"]}
+            other_closure = {fn for _, _, fn in other_slots if fn in item["functions"]}
             other_queue = list(other_closure)
             for fn in other_queue:
                 for callee in item["calls"].get(fn, ()):
@@ -365,6 +370,9 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
             if any(mutated[cls] >= 4 and other_mutated[cls] >= 4 for cls in private):
                 merge_with.append(other)
     return {"source": module, "table": table, "entries": entries,
+            "unresolved_entry_slots": [{"slot": slot, "target": fn, "type": typ,
+                                        "reason": "target has no definition in this translation unit"}
+                                       for typ, slot, fn in slots if fn not in item["functions"]],
             "granularity": {"replacement_unit": "module" if module_mode else "object_class",
                             "verification_units": verification_units,
                             "publication_unit": "atomic_package",
@@ -375,7 +383,7 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
                            "target": target} for kind, caller, registrar, target in item["callbacks"]
                           if caller in closure],
             "entry_slots": [{"slot": slot, "target": fn, "type": typ}
-                            for typ, slot, fn in item["tables"].get(table, [])],
+                            for typ, slot, fn in slots],
             "closure_functions": len(closure), "inside_functions": sorted(
                 fn for fn in closure if nodes[fn] in inside),
             "outside_functions": sorted(fn for fn in closure if nodes[fn] not in inside),
@@ -433,6 +441,7 @@ def coverage(data, modules_order, dynamic, solver, providers):
             gaps[callee].add(name)
         reasons = [reason] if reason else []
         if not plan["entries"]: reasons.append("missing_entry_IR")
+        if plan["unresolved_entry_slots"]: reasons.append("unresolved_entry_slot")
         if kind == "file_class" and not private: reasons.append("unknown_private_ownership")
         if private: reasons.append("unproved_anchor")
         if private and not plan["owned_exact_sites"]: reasons.append("owned_struct_unobserved")
@@ -481,6 +490,20 @@ def main():
                                           module_mode=name in {"brd", "dummy"})
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
+    with (args.out / "boundary-summary.tsv").open("w") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(("object", "slots", "resolved_entries", "unresolved_slots",
+                         "closure_functions", "inside_functions", "outside_functions",
+                         "crossings_before", "crossings_after", "L1_service",
+                         "handle_call", "inlined_helper", "unmapped_import"))
+        for name, plan in contracts["objects"].items():
+            split = plan["split"]
+            writer.writerow((name, len(plan["entry_slots"]), len(plan["entries"]),
+                             len(plan["unresolved_entry_slots"]), plan["closure_functions"],
+                             len(plan["inside_functions"]), len(plan["outside_functions"]),
+                             plan["crossings_before"], plan["crossings_after"],
+                             split.get("L1_service", 0), split.get("handle_call", 0),
+                             split.get("inlined_helper", 0), split.get("unmapped_import", 0)))
     rows, gaps = coverage(data, args.modules_order, dynamic, args.solver, providers)
     with (args.out / "coverage.tsv").open("w") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")

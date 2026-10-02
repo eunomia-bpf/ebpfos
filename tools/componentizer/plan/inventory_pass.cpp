@@ -57,6 +57,7 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
               const auto *callee = C->getCalledFunction();
               if (!callee) continue;
               StringRef name = callee->getName();
+              if (name.starts_with("llvm.")) continue;
               if (!name.contains("register") && !name.contains("setup") &&
                   !name.contains("request_irq") && !name.contains("init_timer") &&
                   !name.contains("init_work") && !name.contains("notifier"))
@@ -68,7 +69,9 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
                       << '\t' << name << '\t' << target->getName() << '\n';
                   found = true;
                 }
-              if (!found)
+              if (!found && (name.contains("register") || name.contains("request_irq") ||
+                             name.contains("init_timer") || name.contains("init_work") ||
+                             name.contains("notifier")))
                 out << "PPLAN\tcallback_unresolved\t" << source << '\t'
                     << F.getName() << '\t' << name << "\t<runtime>\n";
             }
