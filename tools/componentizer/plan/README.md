@@ -227,6 +227,12 @@ alias/lifetime safety nor a typed L1 service binding. For the current eventfd
 contract, the reports are `results/p-wait-lock-identity-20261002/handoff.tsv`
 and `results/p-wait-caller-20261002/caller.tsv`, with
 `--wait-caller-source fs/eventfd.c`.
+`service_dwarf_compare.py` reports a same-build C declaration comparison for
+every proposed L1 service import in local and combined cuts. It selects a
+provider only when one external in-Kbuild definition has the consumer's LLVM
+signature, then compares consumer declaration and provider definition DWARF.
+This describes the native Linux call, not a registered L1 binding or proof of
+pointer ownership, lock discipline, or lifetime.
 
 `module_machine_frontier.py` reports executable assembly retained in U's
 linked closures. Given its module-assembly TSV, the planner's in-Kbuild
