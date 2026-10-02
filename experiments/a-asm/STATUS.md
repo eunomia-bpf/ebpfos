@@ -24,11 +24,16 @@ any mnemonic beyond the enumerated legitimate cases.
 and asserts the inventory properties below; it prints `A_ASM_CHECK_PASS`:
 
 - every scan reconciles (`sum(per-class) == sum(per-file) == grand total`);
-- all twelve committed scan deliverables (`s-directives.tsv`, `s-files.tsv`,
-  `SUMMARY-S.md`, `nonarch-s-directives.tsv`, `nonarch-s-files.tsv`,
-  `SUMMARY-nonarch.md`, `inline-asm.tsv`, `inline-asm-summary.tsv`,
-  `SUMMARY-C.md`, `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`,
-  `SUMMARY-nonarch-C.md`) are byte-identical after regeneration;
+- all sixteen committed deliverables — the twelve scan outputs
+  (`s-directives.tsv`, `s-files.tsv`, `SUMMARY-S.md`,
+  `nonarch-s-directives.tsv`, `nonarch-s-files.tsv`, `SUMMARY-nonarch.md`,
+  `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md`,
+  `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`,
+  `SUMMARY-nonarch-C.md`) plus the four analysis reports
+  (`cross-surface.tsv`, `SUMMARY-cross-surface.md`, `form-coverage.tsv`,
+  `SUMMARY-form-coverage.md`) — are byte-identical after regeneration (the
+  scans and analyses run before the diff, so their outputs are the ones
+  checked);
 - `cross-surface.tsv` has no `mismatch` rows, only the enumerated legitimate
   cross-surface cases;
 - the four-scan table below equals the scans: every per-class cell matches its

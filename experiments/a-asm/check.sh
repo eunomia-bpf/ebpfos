@@ -22,19 +22,22 @@ python3 scan-inline-asm.py --whole-tree > "$LOG/iwn.log" 2>&1 || { echo "FAIL sc
 grep -q '^RECONCILE' "$LOG/s.log" || { echo "FAIL .S reconcile"; fail=1; }
 grep -q '^RECONCILE' "$LOG/i.log" || { echo "FAIL inline reconcile"; fail=1; }
 
-# Every committed scan deliverable (arch and non-arch) must be reproduced
-# byte-for-byte by the scans above, so the whole-tree counts are checked too.
+python3 cross-surface-check.py > "$LOG/x.log" 2>&1 || { echo "FAIL cross-surface"; fail=1; }
+python3 form-coverage.py > "$LOG/f.log" 2>&1 || { echo "FAIL form-coverage"; fail=1; }
+
+# Every committed deliverable (the twelve scan outputs plus the two
+# cross-surface and two form-coverage reports) must be reproduced
+# byte-for-byte by the scans/analyses above — run them first, then diff.
 for f in s-directives.tsv s-files.tsv SUMMARY-S.md \
          nonarch-s-directives.tsv nonarch-s-files.tsv SUMMARY-nonarch.md \
          inline-asm.tsv inline-asm-summary.tsv SUMMARY-C.md \
-         nonarch-inline-asm.tsv nonarch-inline-asm-summary.tsv SUMMARY-nonarch-C.md; do
+         nonarch-inline-asm.tsv nonarch-inline-asm-summary.tsv SUMMARY-nonarch-C.md \
+         cross-surface.tsv SUMMARY-cross-surface.md \
+         form-coverage.tsv SUMMARY-form-coverage.md; do
     if ! git -C "$ROOT" diff --quiet -- "experiments/a-asm/$f"; then
         echo "FAIL drift:$f"; fail=1
     fi
 done
-
-python3 cross-surface-check.py > "$LOG/x.log" 2>&1 || { echo "FAIL cross-surface"; fail=1; }
-python3 form-coverage.py > "$LOG/f.log" 2>&1 || { echo "FAIL form-coverage"; fail=1; }
 
 python3 - "$HERE" <<'PY' || fail=1
 import base64, csv, collections, sys, os

@@ -73,10 +73,12 @@ Paused: X (paper draft
   `experiments/a-asm/STATUS.md`. `form-coverage.py` cross-references the
   inline-asm inventory against P's live lowering table: 37 of 508 inline-asm
   mnemonics (1040/5511 sites) are named by a table form.
-  `check.sh` re-runs both arch scans and both `--whole-tree` scans and
-  asserts all twelve deliverables are reproduced byte-for-byte, that each
-  scan reconciles, that the STATUS per-class/subtotal/grand table equals the
-  scans, and that the cross-surface table has no unclassified difference.
+  `check.sh` re-runs both arch scans and both `--whole-tree` scans, then the
+  cross-surface and form-coverage analyses, and asserts all sixteen committed
+  deliverables (the twelve scan outputs plus the four analysis reports) are
+  reproduced byte-for-byte in that order, that each scan reconciles, that the
+  STATUS per-class/subtotal/grand table equals the scans, and that the
+  cross-surface table has no unclassified difference.
 - Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
   package (`tools/componentizer/package/build.py` from unchanged
   `drivers/char/mem.c`, `null+zero+full` fops, mask `0xce`) takes over
