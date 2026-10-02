@@ -131,6 +131,24 @@ objects:
         directions:
         - R
         sites: 7
+      import___trace_set_current_state:
+        handle_call: handle_import___trace_set_current_state
+        fields: []
+        directions: []
+        sites: 2
+        calls:
+        - __trace_set_current_state
+        providers:
+        - kernel/sched/core.c
+      import_do_wait_intr_irq:
+        handle_call: handle_import_do_wait_intr_irq
+        fields: []
+        directions: []
+        sites: 2
+        calls:
+        - do_wait_intr_irq
+        providers:
+        - kernel/sched/build_utility.c
       task_context:
         handle_call: handle_task_context
         fields:
@@ -318,12 +336,14 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/build_utility.c
+      transaction_family: import_do_wait_intr_irq
     - caller: eventfd_write
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:265
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/core.c
+      transaction_family: import___trace_set_current_state
     - caller: eventfd_write
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:274
@@ -336,12 +356,14 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/build_utility.c
+      transaction_family: import_do_wait_intr_irq
     - caller: eventfd_read
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:230
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/core.c
+      transaction_family: import___trace_set_current_state
     - caller: eventfd_read
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:238
@@ -515,6 +537,53 @@ objects:
         handle_call: 30
         inlined_helper: 29
         unmapped_import: 1
+      transaction_families:
+        eventfd_counter:
+          handle_call: handle_eventfd_counter
+          fields:
+          - eventfd_ctx.count
+          - eventfd_ctx.flags
+          - eventfd_ctx.id
+          directions:
+          - R
+          - W
+          sites: 8
+        file_binding:
+          handle_call: handle_file_binding
+          fields:
+          - file.f_flags
+          - file.f_pos
+          - file.private_data
+          directions:
+          - R
+          sites: 8
+        import___trace_set_current_state:
+          handle_call: handle_import___trace_set_current_state
+          fields: []
+          directions: []
+          sites: 2
+          calls:
+          - __trace_set_current_state
+          providers:
+          - kernel/sched/core.c
+        import_do_wait_intr_irq:
+          handle_call: handle_import_do_wait_intr_irq
+          fields: []
+          directions: []
+          sites: 2
+          calls:
+          - do_wait_intr_irq
+          providers:
+          - kernel/sched/build_utility.c
+        task_context:
+          handle_call: handle_task_context
+          fields:
+          - task_struct.__state
+          - task_struct.sched_remote_wakeup
+          directions:
+          - R
+          - W
+          sites: 10
       crossings:
       - source: fs/eventfd.c
         function: eventfd_poll
@@ -750,6 +819,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/build_utility.c
+        transaction_family: import_do_wait_intr_irq
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __trace_set_current_state
@@ -757,6 +827,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/core.c
+        transaction_family: import___trace_set_current_state
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __wake_up_locked_key
@@ -784,6 +855,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/build_utility.c
+        transaction_family: import_do_wait_intr_irq
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __trace_set_current_state
@@ -791,6 +863,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/core.c
+        transaction_family: import___trace_set_current_state
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __wake_up_locked_key
@@ -1209,6 +1282,60 @@ objects:
         - R
         - W
         sites: 24
+      import___init_waitqueue_head:
+        handle_call: handle_import___init_waitqueue_head
+        fields: []
+        directions: []
+        sites: 2
+        calls:
+        - __init_waitqueue_head
+        providers:
+        - kernel/sched/build_utility.c
+      import_alloc_pages_noprof:
+        handle_call: handle_import_alloc_pages_noprof
+        fields: []
+        directions: []
+        sites: 2
+        calls:
+        - alloc_pages_noprof
+        providers:
+        - mm/mempolicy.c
+      import_capable:
+        handle_call: handle_import_capable
+        fields: []
+        directions: []
+        sites: 3
+        calls:
+        - capable
+        providers:
+        - kernel/capability.c
+      import_init_wait_entry:
+        handle_call: handle_import_init_wait_entry
+        fields: []
+        directions: []
+        sites: 2
+        calls:
+        - init_wait_entry
+        providers:
+        - kernel/sched/build_utility.c
+      import_kfree:
+        handle_call: handle_import_kfree
+        fields: []
+        directions: []
+        sites: 3
+        calls:
+        - kfree
+        providers:
+        - mm/slub.c
+      import_schedule:
+        handle_call: handle_import_schedule
+        fields: []
+        directions: []
+        sites: 3
+        calls:
+        - schedule
+        providers:
+        - kernel/sched/core.c
       inode_mapping:
         handle_call: handle_inode_mapping
         fields:
@@ -2812,36 +2939,42 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: kernel/capability.c
+      transaction_family: import_capable
     - caller: pipe_is_unprivileged_user
       callee: capable
       location: kernel/fs/pipe.c:789
       must_lock: '-'
       classification: handle_call
       provider: kernel/capability.c
+      transaction_family: import_capable
     - caller: alloc_pipe_info
       callee: capable
       location: kernel/fs/pipe.c:804
       must_lock: '-'
       classification: handle_call
       provider: kernel/capability.c
+      transaction_family: import_capable
     - caller: alloc_pipe_info
       callee: __init_waitqueue_head
       location: kernel/fs/pipe.c:821
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/build_utility.c
+      transaction_family: import___init_waitqueue_head
     - caller: alloc_pipe_info
       callee: __init_waitqueue_head
       location: kernel/fs/pipe.c:822
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/build_utility.c
+      transaction_family: import___init_waitqueue_head
     - caller: alloc_pipe_info
       callee: kfree
       location: kernel/fs/pipe.c:835
       must_lock: '-'
       classification: handle_call
       provider: mm/slub.c
+      transaction_family: import_kfree
     - caller: alloc_pipe_info
       callee: free_uid
       location: kernel/fs/pipe.c:837
@@ -2863,12 +2996,14 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: mm/slub.c
+      transaction_family: import_kfree
     - caller: free_pipe_info
       callee: kfree
       location: kernel/fs/pipe.c:866
       must_lock: '-'
       classification: handle_call
       provider: mm/slub.c
+      transaction_family: import_kfree
     - caller: pipe_ioctl
       callee: mutex_lock
       location: kernel/fs/pipe.c:626
@@ -3012,6 +3147,7 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/build_utility.c
+      transaction_family: import_init_wait_entry
     - caller: anon_pipe_read
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:388
@@ -3024,6 +3160,7 @@ objects:
       must_lock: wait:pipe_inode_info.rd_wait
       classification: handle_call
       provider: kernel/sched/core.c
+      transaction_family: import_schedule
     - caller: anon_pipe_read
       callee: finish_wait
       location: kernel/fs/pipe.c:388
@@ -3112,6 +3249,7 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: kernel/sched/build_utility.c
+      transaction_family: import_init_wait_entry
     - caller: anon_pipe_write
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:573
@@ -3124,6 +3262,7 @@ objects:
       must_lock: wait:pipe_inode_info.wr_wait
       classification: handle_call
       provider: kernel/sched/core.c
+      transaction_family: import_schedule
     - caller: anon_pipe_write
       callee: finish_wait
       location: kernel/fs/pipe.c:573
@@ -3166,12 +3305,14 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: mm/mempolicy.c
+      transaction_family: import_alloc_pages_noprof
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
       must_lock: '-'
       classification: handle_call
       provider: mm/mempolicy.c
+      transaction_family: import_alloc_pages_noprof
     - caller: wake_up_partner
       callee: __wake_up
       location: kernel/fs/pipe.c:1118
@@ -3190,6 +3331,7 @@ objects:
       must_lock: wait:pipe_inode_info.rd_wait
       classification: handle_call
       provider: kernel/sched/core.c
+      transaction_family: import_schedule
     - caller: wait_for_partner
       callee: finish_wait
       location: kernel/fs/pipe.c:1108
@@ -3668,6 +3810,115 @@ objects:
         handle_call: 207
         inlined_helper: 119
         unmapped_import: 24
+      transaction_families:
+        file_binding:
+          handle_call: handle_file_binding
+          fields:
+          - file.@bit640
+          - file.f_flags
+          - file.f_mode
+          - file.f_op
+          - file.private_data
+          directions:
+          - R
+          - W
+          sites: 26
+        import___init_waitqueue_head:
+          handle_call: handle_import___init_waitqueue_head
+          fields: []
+          directions: []
+          sites: 2
+          calls:
+          - __init_waitqueue_head
+          providers:
+          - kernel/sched/build_utility.c
+        import_capable:
+          handle_call: handle_import_capable
+          fields: []
+          directions: []
+          sites: 1
+          calls:
+          - capable
+          providers:
+          - kernel/capability.c
+        import_init_wait_entry:
+          handle_call: handle_import_init_wait_entry
+          fields: []
+          directions: []
+          sites: 2
+          calls:
+          - init_wait_entry
+          providers:
+          - kernel/sched/build_utility.c
+        import_kfree:
+          handle_call: handle_import_kfree
+          fields: []
+          directions: []
+          sites: 5
+          calls:
+          - kfree
+          providers:
+          - mm/slub.c
+        import_schedule:
+          handle_call: handle_import_schedule
+          fields: []
+          directions: []
+          sites: 3
+          calls:
+          - schedule
+          providers:
+          - kernel/sched/core.c
+        inode_mapping:
+          handle_call: handle_inode_mapping
+          fields:
+          - inode.@bit2624
+          - inode.@bit4096
+          directions:
+          - R
+          - W
+          sites: 8
+        pipe_buffer_transfer:
+          handle_call: handle_pipe_buffer_transfer
+          fields:
+          - pipe_buffer.flags
+          - pipe_buffer.len
+          - pipe_buffer.offset
+          - pipe_buffer.ops
+          - pipe_buffer.private
+          directions:
+          - R
+          - W
+          sites: 79
+        pipe_liveness:
+          handle_call: handle_pipe_liveness
+          fields:
+          - pipe_inode_info.@bit576
+          - pipe_inode_info.files
+          - pipe_inode_info.nr_accounted
+          - pipe_inode_info.readers
+          - pipe_inode_info.user
+          - pipe_inode_info.writers
+          directions:
+          - R
+          - W
+          sites: 54
+        pipe_ring:
+          handle_call: handle_pipe_ring
+          fields:
+          - pipe_inode_info.bufs
+          - pipe_inode_info.max_usage
+          - pipe_inode_info.ring_size
+          directions:
+          - R
+          - W
+          sites: 26
+        task_context:
+          handle_call: handle_task_context
+          fields:
+          - task_struct.cred
+          directions:
+          - R
+          sites: 1
       crossings:
       - source: fs/pipe.c
         function: alloc_pipe_info
@@ -5264,6 +5515,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/capability.c
+        transaction_family: import_capable
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: pipe_is_unprivileged_user
@@ -5283,6 +5535,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/build_utility.c
+        transaction_family: import___init_waitqueue_head
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: __init_waitqueue_head
@@ -5290,6 +5543,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/build_utility.c
+        transaction_family: import___init_waitqueue_head
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: kfree
@@ -5297,6 +5551,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: mm/slub.c
+        transaction_family: import_kfree
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: free_uid
@@ -5336,6 +5591,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/build_utility.c
+        transaction_family: import_init_wait_entry
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: prepare_to_wait_event
@@ -5350,6 +5606,7 @@ objects:
         must_lock: wait:pipe_inode_info.rd_wait
         classification: handle_call
         provider: kernel/sched/core.c
+        transaction_family: import_schedule
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: finish_wait
@@ -5465,6 +5722,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: kernel/sched/build_utility.c
+        transaction_family: import_init_wait_entry
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: prepare_to_wait_event
@@ -5479,6 +5737,7 @@ objects:
         must_lock: wait:pipe_inode_info.wr_wait
         classification: handle_call
         provider: kernel/sched/core.c
+        transaction_family: import_schedule
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: finish_wait
@@ -5581,6 +5840,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: mm/slub.c
+        transaction_family: import_kfree
       - source: fs/pipe.c
         caller: free_pipe_info
         callee: kfree
@@ -5588,6 +5848,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: mm/slub.c
+        transaction_family: import_kfree
       - source: fs/pipe.c
         caller: pipe_fasync
         callee: mutex_lock
@@ -5710,6 +5971,7 @@ objects:
         must_lock: wait:pipe_inode_info.rd_wait
         classification: handle_call
         provider: kernel/sched/core.c
+        transaction_family: import_schedule
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: finish_wait
@@ -5731,6 +5993,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: mm/slub.c
+        transaction_family: import_kfree
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: iov_iter_bvec
@@ -5768,6 +6031,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: mm/slub.c
+        transaction_family: import_kfree
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: splice_from_pipe_end
@@ -6509,7 +6773,25 @@ objects:
       handle_call: 4
       inlined_helper: 42
       unmapped_import: 3
-    transaction_families: {}
+    transaction_families:
+      import_alloc_pages_noprof:
+        handle_call: handle_import_alloc_pages_noprof
+        fields: []
+        directions: []
+        sites: 2
+        calls:
+        - alloc_pages_noprof
+        providers:
+        - mm/mempolicy.c
+      import_bio_endio:
+        handle_call: handle_import_bio_endio
+        fields: []
+        directions: []
+        sites: 2
+        calls:
+        - bio_endio
+        providers:
+        - block/bio.c
     crossings: []
     imports:
     - caller: brd_submit_bio
@@ -6518,12 +6800,14 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: block/bio.c
+      transaction_family: import_bio_endio
     - caller: brd_submit_bio
       callee: bio_endio
       location: kernel/drivers/block/brd.c:218
       must_lock: '-'
       classification: handle_call
       provider: block/bio.c
+      transaction_family: import_bio_endio
     - caller: brd_do_discard
       callee: __xa_erase
       location: kernel/drivers/block/brd.c:192
@@ -6540,12 +6824,14 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: mm/mempolicy.c
+      transaction_family: import_alloc_pages_noprof
     - caller: brd_insert_page
       callee: alloc_pages_noprof
       location: kernel/drivers/block/brd.c:91
       must_lock: '-'
       classification: handle_call
       provider: mm/mempolicy.c
+      transaction_family: import_alloc_pages_noprof
     - caller: brd_insert_page
       callee: __xa_cmpxchg
       location: kernel/drivers/block/brd.c:96
@@ -6785,6 +7071,16 @@ objects:
         handle_call: 2
         inlined_helper: 1
         unmapped_import: 2
+      transaction_families:
+        import_bio_endio:
+          handle_call: handle_import_bio_endio
+          fields: []
+          directions: []
+          sites: 2
+          calls:
+          - bio_endio
+          providers:
+          - block/bio.c
       crossings: []
       imports:
       - source: drivers/block/brd.c
@@ -6800,6 +7096,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: block/bio.c
+        transaction_family: import_bio_endio
       - source: drivers/block/brd.c
         caller: brd_submit_bio
         callee: brd_rw_bvec
@@ -6813,6 +7110,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: block/bio.c
+        transaction_family: import_bio_endio
       inlined_helpers:
       - source: drivers/block/brd.c
         caller: brd_submit_bio
@@ -6980,7 +7278,43 @@ objects:
       L1_service: 1
       handle_call: 4
       inlined_helper: 6
-    transaction_families: {}
+    transaction_families:
+      import_dev_lstats_read:
+        handle_call: handle_import_dev_lstats_read
+        fields: []
+        directions: []
+        sites: 1
+        calls:
+        - dev_lstats_read
+        providers:
+        - drivers/net/loopback.c
+      import_ether_setup:
+        handle_call: handle_import_ether_setup
+        fields: []
+        directions: []
+        sites: 1
+        calls:
+        - ether_setup
+        providers:
+        - net/ethernet/eth.c
+      import_netif_carrier_off:
+        handle_call: handle_import_netif_carrier_off
+        fields: []
+        directions: []
+        sites: 1
+        calls:
+        - netif_carrier_off
+        providers:
+        - net/sched/sch_generic.c
+      import_netif_carrier_on:
+        handle_call: handle_import_netif_carrier_on
+        fields: []
+        directions: []
+        sites: 1
+        calls:
+        - netif_carrier_on
+        providers:
+        - net/sched/sch_generic.c
     crossings: []
     imports:
     - caller: dummy_setup
@@ -6989,6 +7323,7 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: net/ethernet/eth.c
+      transaction_family: import_ether_setup
     - caller: dummy_xmit
       callee: consume_skb
       location: kernel/drivers/net/dummy.c:67
@@ -7001,18 +7336,21 @@ objects:
       must_lock: '-'
       classification: handle_call
       provider: drivers/net/loopback.c
+      transaction_family: import_dev_lstats_read
     - caller: dummy_change_carrier
       callee: netif_carrier_on
       location: kernel/drivers/net/dummy.c:82
       must_lock: '-'
       classification: handle_call
       provider: net/sched/sch_generic.c
+      transaction_family: import_netif_carrier_on
     - caller: dummy_change_carrier
       callee: netif_carrier_off
       location: kernel/drivers/net/dummy.c:84
       must_lock: '-'
       classification: handle_call
       provider: net/sched/sch_generic.c
+      transaction_family: import_netif_carrier_off
     inlined_helpers:
     - caller: dummy_setup
       helper: eth_hw_addr_random
@@ -7101,6 +7439,43 @@ objects:
         L1_service: 1
         handle_call: 4
         inlined_helper: 12
+      transaction_families:
+        import_dev_lstats_read:
+          handle_call: handle_import_dev_lstats_read
+          fields: []
+          directions: []
+          sites: 1
+          calls:
+          - dev_lstats_read
+          providers:
+          - drivers/net/loopback.c
+        import_ether_setup:
+          handle_call: handle_import_ether_setup
+          fields: []
+          directions: []
+          sites: 1
+          calls:
+          - ether_setup
+          providers:
+          - net/ethernet/eth.c
+        import_netif_carrier_off:
+          handle_call: handle_import_netif_carrier_off
+          fields: []
+          directions: []
+          sites: 1
+          calls:
+          - netif_carrier_off
+          providers:
+          - net/sched/sch_generic.c
+        import_netif_carrier_on:
+          handle_call: handle_import_netif_carrier_on
+          fields: []
+          directions: []
+          sites: 1
+          calls:
+          - netif_carrier_on
+          providers:
+          - net/sched/sch_generic.c
       crossings: []
       imports:
       - source: drivers/net/dummy.c
@@ -7110,6 +7485,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: net/sched/sch_generic.c
+        transaction_family: import_netif_carrier_on
       - source: drivers/net/dummy.c
         caller: dummy_change_carrier
         callee: netif_carrier_off
@@ -7117,6 +7493,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: net/sched/sch_generic.c
+        transaction_family: import_netif_carrier_off
       - source: drivers/net/dummy.c
         caller: dummy_get_stats64
         callee: dev_lstats_read
@@ -7124,6 +7501,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: drivers/net/loopback.c
+        transaction_family: import_dev_lstats_read
       - source: drivers/net/dummy.c
         caller: dummy_setup
         callee: ether_setup
@@ -7131,6 +7509,7 @@ objects:
         must_lock: '-'
         classification: handle_call
         provider: net/ethernet/eth.c
+        transaction_family: import_ether_setup
       - source: drivers/net/dummy.c
         caller: dummy_xmit
         callee: consume_skb

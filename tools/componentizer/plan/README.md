@@ -102,9 +102,13 @@ write one owned struct at at least four exact IR sites are merge candidates.
 Actual verifier-limit splitting requires a real verifier log. `crossings` lists exact field sites and cut
 calls; `imports` lists external call sites. Each has `classification`:
 `handle_call`, `L1_service`, or `unmapped_import`. `inlined_helpers` lists local
-call sites kept inside. A `transaction_family` groups handle sites; its
-`handle_call` name is a proposed API name, with observed fields and directions,
-not a typed runtime signature or atomicity proof. Consumers Z, M1, and M2 must
+call sites kept inside. Both the local plan and `combined_cut` define
+`transaction_families` for every `handle_call` in their `crossings` and
+`imports`; the sum of family `sites` equals the handle split. Field families
+list observed fields and directions. Imported-function families use
+`import_<callee>`, empty fields/directions, and list candidate providers.
+The `handle_call` name is a proposed API name, not a typed runtime signature
+or atomicity proof. Consumers Z, M1, and M2 must
 resolve unmapped imports and validate transaction invariants before compiling
 or admitting a compat component. Arena compat safety is isolation, not
 verification.

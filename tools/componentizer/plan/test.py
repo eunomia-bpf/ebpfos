@@ -58,6 +58,9 @@ def main():
         assert combined["crossings_before"] == combined["crossings_after"] == 3
         assert combined["weighted_cut_cost"] == 2
         assert combined["imports"][0]["classification"] == "L1_service"
+        assert set(combined["transaction_families"]) == {"file_binding", "eventfd_counter"}
+        assert sum(group["sites"] for group in combined["transaction_families"].values()) == \
+            combined["split"]["handle_call"]
         duplicate = data["fs/duplicate.c"]
         duplicate["functions"].add("noop_llseek")
         duplicate["linkage"]["noop_llseek"] = "external"

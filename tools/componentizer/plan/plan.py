@@ -213,6 +213,38 @@ def family(cls, field):
     return FAMILY.get(cls, cls + "_state")
 
 
+def transaction_families(crossings, imports):
+    groups = collections.defaultdict(lambda: {"fields": set(), "directions": set(),
+                                              "calls": set(), "providers": set(), "sites": 0})
+    for row in crossings:
+        if row["classification"] != "handle_call":
+            continue
+        group = groups[row["transaction_family"]]
+        group["fields"].add(row["struct"] + "." + row["field"])
+        group["directions"].add(row["direction"])
+        group["sites"] += 1
+    for row in imports:
+        if row["classification"] != "handle_call":
+            continue
+        name = "import_" + row["callee"]
+        row["transaction_family"] = name
+        group = groups[name]
+        group["calls"].add(row["callee"])
+        group["providers"].add(row["provider"])
+        group["sites"] += 1
+    result = {}
+    for name, group in sorted(groups.items()):
+        entry = {"handle_call": "handle_" + name,
+                 "fields": sorted(group["fields"]),
+                 "directions": sorted(group["directions"]),
+                 "sites": group["sites"]}
+        if group["calls"]:
+            entry["calls"] = sorted(group["calls"])
+            entry["providers"] = sorted(group["providers"])
+        result[name] = entry
+    return result
+
+
 def service(name):
     if name == "<indirect>":
         return "unresolved_indirect"
@@ -394,7 +426,9 @@ def combined_cut(module, plan, data, private, dynamic, solver, definitions, prov
             "matched_dynamic_executions": sum(row[-1] for row in weighted_sites),
             "weighted_cut_cost": sum(weight for a, b, weight in edges
                                      if (a in inside or a == 0) and b not in inside),
-            "split": dict(sorted(split.items())), "crossings": decisions,
+            "split": dict(sorted(split.items())),
+            "transaction_families": transaction_families(decisions, imports),
+            "crossings": decisions,
             "imports": imports, "inlined_helpers": inline,
             "unmapped_imports": sorted({row["callee"] for row in imports
                                          if row["classification"] == "unmapped_import"})}
@@ -530,13 +564,7 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
                            if fn in closure and callee not in closure)
     split = collections.Counter(row["classification"] for row in decisions + imports)
     split["inlined_helper"] = len(inline)
-    families = collections.defaultdict(lambda: {"fields": set(), "directions": set(), "sites": 0})
-    for row in decisions:
-        if row["classification"] != "handle_call": continue
-        group = families[row["transaction_family"]]
-        group["fields"].add(row["struct"] + "." + row["field"])
-        group["directions"].add(row["direction"])
-        group["sites"] += 1
+    families = transaction_families(decisions, imports)
     mutated = collections.Counter(cls for fn, cls, _, mode, *_ in item["sites"]
                                   if fn in closure and cls in private and "W" in mode)
     owned_exact_sites = sum(fn in closure and cls in private
@@ -577,11 +605,7 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
             "field_crossings_before": baseline_fields,
             "external_imports_before": baseline_imports,
             "split": dict(sorted(split.items())),
-            "transaction_families": {name: {"handle_call": "handle_" + name,
-                                             "fields": sorted(value["fields"]),
-                                             "directions": sorted(value["directions"]),
-                                             "sites": value["sites"]}
-                                     for name, value in sorted(families.items())},
+            "transaction_families": families,
             "crossings": decisions, "imports": imports, "inlined_helpers": inline,
             "unmapped_imports": sorted(unresolved),
             "inline_assembly_functions": sorted(item["asm"] & closure),
