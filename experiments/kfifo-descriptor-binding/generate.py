@@ -49,13 +49,22 @@ def read_layout(obj: Path, name: str):
     return total_size, fields
 
 
+def canonical_type(name: str):
+    if name in {"u32", "unsigned int", "unsigned"}:
+        return "u32"
+    return name
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("object", type=Path)
     parser.add_argument("output_dir", type=Path)
+    parser.add_argument("--descriptor-object", type=Path)
     parser.add_argument("--pointer", action="append", default=[])
     args = parser.parse_args()
-    descriptor_size, descriptor = read_layout(args.object, "__kfifo")
+    descriptor_size, descriptor = read_layout(
+        args.descriptor_object or args.object, "__kfifo"
+    )
     state_size, state = read_layout(args.object, "state_value")
     pointers = {}
     for item in args.pointer:
@@ -79,8 +88,8 @@ def main():
                              "state_offset": target["offset"]})
             continue
         target = state.get(name)
-        if (field["type"] != "u32" or field["count"] != 1 or
-            target is None or target["type"] != field["type"] or
+        if (canonical_type(field["type"]) != "u32" or field["count"] != 1 or
+            target is None or canonical_type(target["type"]) != "u32" or
             target["count"] != 1 or target["size"] != field["size"]):
             raise ValueError(f"unsupported scalar binding: {name}")
         scalars.append({"descriptor": name, "state": name,

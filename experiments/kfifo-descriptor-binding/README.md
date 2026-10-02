@@ -16,6 +16,7 @@ but wrong relation is tested separately against the guest's byte oracle.
 ```sh
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-source-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 source
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data x86
 ```
 
 The third argument supplies previously recorded Clang-derived method IR,
@@ -35,6 +36,18 @@ calls and unsigned counter wraparound. In
 data byte at zero; the oracle expected three and stopped the sequence.
 The missing-binding rejection is recorded in
 `results/kfifo-binding-missing-20261002.log`.
+
+The optional fifth argument `x86` takes the descriptor layout from the
+saved **original Linux C** Clang Kbuild IR instead of the BPF wrapper
+object. `llc-19` creates an x86 object with DWARF from that IR; the state
+layout still comes from the BPF object. The source closure records Clang
+18.1.3, while this experiment uses LLVM 19.1.1 for object generation and
+BPF lowering. The generator normalizes x86's `unsigned int` and the BPF
+wrapper's `u32` spelling. The cross-source plan matched the BPF-only plan;
+`results/kfifo-binding-x86-data-20261002/` passed eight calls and six map
+checks in KVM. The wrong `data→source` relation again failed the byte oracle
+in `results/kfifo-binding-x86-source-20261002/`. The x86 object supplies
+layout evidence only; it is not the code executed in the guest.
 
 This establishes code generation for one ephemeral descriptor from flat
 state plus an explicit pointer relation. It does not infer ownership,

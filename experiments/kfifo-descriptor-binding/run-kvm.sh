@@ -6,9 +6,14 @@ kernel_out=${1:?kernel output directory required}
 result=$(realpath -m "${2:?result directory required}")
 source_result=$(realpath "${3:?Clang source-method result required}")
 binding_target=${4:-data}
+descriptor_source=${5:-bpf}
 case "$binding_target" in
 	data|source) ;;
 	*) printf 'unsupported binding target: %s\n' "$binding_target" >&2; exit 2 ;;
+esac
+case "$descriptor_source" in
+	bpf|x86) ;;
+	*) printf 'unsupported descriptor source: %s\n' "$descriptor_source" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
@@ -16,9 +21,19 @@ trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/kfifo" "$result/loader"
 
 printf 'source_method_result=%s\n' "$source_result" > "$result/source-methods.txt"
-python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
-	"$source_result/lifecycle.bpf.o" "$result" \
-	--pointer "data=$binding_target" > "$result/generator.txt"
+if [ "$descriptor_source" = x86 ]; then
+	llc-19 -filetype=obj \
+		"$source_result/memcpy/compiler/sources/lib/kfifo/source.ll" \
+		-o "$result/kfifo-source-x86.o" > "$result/x86-codegen.log" 2>&1
+	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
+		"$source_result/lifecycle.bpf.o" "$result" \
+		--descriptor-object "$result/kfifo-source-x86.o" \
+		--pointer "data=$binding_target" > "$result/generator.txt"
+else
+	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
+		"$source_result/lifecycle.bpf.o" "$result" \
+		--pointer "data=$binding_target" > "$result/generator.txt"
+fi
 loader_commit=59f89c7
 for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
 	git -C "$root" show "$loader_commit:cmd/$file" > "$result/loader/$file"
@@ -89,6 +104,9 @@ sha256sum "$work/bzImage" "$result/binding-plan.json" \
 	"$result/fifo_binding.h" "$result/wrapper.ll" "$result/final.ll" \
 	"$result/lifecycle.bpf.o" "$result/runner" \
 	"$source_result/memcpy/expand_memcpy.so" > "$result/identity.txt"
+if [ "$descriptor_source" = x86 ]; then
+	sha256sum "$result/kfifo-source-x86.o" >> "$result/identity.txt"
+fi
 set +e
 timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
@@ -98,8 +116,8 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 qemu_status=$?
 set -e
 grep 'KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
-printf 'qemu_status=%s\nbinding_target=%s\n' \
-	"$qemu_status" "$binding_target" >> "$result/summary.txt"
+printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\n' \
+	"$qemu_status" "$binding_target" "$descriptor_source" >> "$result/summary.txt"
 cat "$result/summary.txt"
 if [ "$binding_target" = data ]; then
 	test "$qemu_status" -eq 1
