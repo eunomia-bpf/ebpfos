@@ -26,6 +26,11 @@ sh experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-generated-<run> generated
+sh experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-dynamic-lifecycle-<run>
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -71,6 +76,17 @@ its reconstructed `fifo.data` to the original method. The execution IR's
 buffer pointer still traced to map offset 20, and the same two KVM calls
 and map checks passed. The relation `data→data` remains an explicit input
 to generation; this positive run cannot prove that relation automatically.
+
+`results/kfifo-ir-capacity-dynamic-lifecycle-20261002/` extends the
+generated binding to the original `__kfifo_in` and `__kfifo_out` method
+closures. One persistent map value is initialized at 16 bytes, written
+and read, then reinitialized at 32 bytes and written and read again.
+The four-vCPU guest loaded the stock-verifier program and passed six
+cross-call operations with six direct map checks of masks, counters and
+two-byte data. The bound extracted from both the analysis and execution
+wrapper IR is 32 bytes. This is a small dynamic stateful lifecycle; it
+does not test full or wrapped queues, concurrent calls, live handoff or
+automatic discovery of the pointer and field meanings.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
