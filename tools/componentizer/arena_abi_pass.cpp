@@ -11,6 +11,7 @@
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/Local.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -298,6 +299,104 @@ public:
   }
 };
 
+// Lower ((u64 * u64) + u64) >> shift when only its low 64 result is used.
+// Keep both product words: a wrapping 64-bit multiply alone loses the carry
+// that a right shift can move back into the result.
+class LowerWideMulShift : public PassInfoMixin<LowerWideMulShift> {
+  static Value *operand64(Value *wide) {
+    auto *extend = dyn_cast<ZExtInst>(wide);
+    if (!extend || !extend->getType()->isIntegerTy(128) ||
+        !extend->getOperand(0)->getType()->isIntegerTy() ||
+        extend->getOperand(0)->getType()->getIntegerBitWidth() > 64)
+      return nullptr;
+    return extend->getOperand(0);
+  }
+
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    SmallVector<TruncInst *, 16> truncations;
+    for (Function &function : module)
+      for (BasicBlock &block : function)
+        for (Instruction &instruction : block)
+          if (auto *truncation = dyn_cast<TruncInst>(&instruction))
+            truncations.push_back(truncation);
+
+    unsigned lowered = 0;
+    for (TruncInst *truncation : truncations) {
+      if (!truncation->getType()->isIntegerTy(64) ||
+          !truncation->getOperand(0)->getType()->isIntegerTy(128))
+        continue;
+      auto *shift = dyn_cast<BinaryOperator>(truncation->getOperand(0));
+      if (!shift || shift->getOpcode() != Instruction::LShr ||
+          !shift->hasOneUse())
+        continue;
+      auto *sum = dyn_cast<BinaryOperator>(shift->getOperand(0));
+      if (!sum || sum->getOpcode() != Instruction::Add || !sum->hasOneUse())
+        continue;
+      auto *multiply = dyn_cast<BinaryOperator>(sum->getOperand(0));
+      Value *added = sum->getOperand(1);
+      if (!multiply || multiply->getOpcode() != Instruction::Mul) {
+        multiply = dyn_cast<BinaryOperator>(sum->getOperand(1));
+        added = sum->getOperand(0);
+      }
+      if (!multiply || multiply->getOpcode() != Instruction::Mul ||
+          !multiply->hasOneUse())
+        continue;
+      IRBuilder<> builder(truncation);
+      builder.SetCurrentDebugLocation(truncation->getDebugLoc());
+      Value *a = operand64(multiply->getOperand(0));
+      Value *b = operand64(multiply->getOperand(1));
+      Value *c = operand64(added);
+      Value *s = operand64(shift->getOperand(1));
+      if (!a || !b || !c || !s) continue;
+      a = builder.CreateZExtOrTrunc(a, builder.getInt64Ty());
+      b = builder.CreateZExtOrTrunc(b, builder.getInt64Ty());
+      c = builder.CreateZExtOrTrunc(c, builder.getInt64Ty());
+      s = builder.CreateZExtOrTrunc(s, builder.getInt64Ty());
+
+      Value *mask = builder.getInt64(0xffffffffULL);
+      Value *a0 = builder.CreateAnd(a, mask), *a1 = builder.CreateLShr(a, 32);
+      Value *b0 = builder.CreateAnd(b, mask), *b1 = builder.CreateLShr(b, 32);
+      Value *p0 = builder.CreateMul(a0, b0);
+      Value *p1 = builder.CreateMul(a1, b0);
+      Value *p2 = builder.CreateMul(a0, b1);
+      Value *p3 = builder.CreateMul(a1, b1);
+      Value *middle = builder.CreateAdd(
+          builder.CreateAdd(builder.CreateLShr(p0, 32), builder.CreateAnd(p1, mask)),
+          builder.CreateAnd(p2, mask));
+      Value *low = builder.CreateOr(builder.CreateShl(middle, 32),
+                                    builder.CreateAnd(p0, mask));
+      Value *high = builder.CreateAdd(
+          builder.CreateAdd(p3, builder.CreateLShr(p1, 32)),
+          builder.CreateAdd(builder.CreateLShr(p2, 32),
+                            builder.CreateLShr(middle, 32)));
+      Value *sumLow = builder.CreateAdd(low, c);
+      Value *carry = builder.CreateZExt(builder.CreateICmpULT(sumLow, low),
+                                       builder.getInt64Ty());
+      Value *sumHigh = builder.CreateAdd(high, carry);
+      Value *amount = builder.CreateAnd(s, builder.getInt64(63));
+      Value *small = builder.CreateOr(
+          builder.CreateLShr(sumLow, amount),
+          builder.CreateShl(sumHigh, builder.CreateAnd(
+              builder.CreateSub(builder.getInt64(64), amount),
+              builder.getInt64(63))));
+      small = builder.CreateSelect(builder.CreateICmpEQ(s, builder.getInt64(0)),
+                                   sumLow, small);
+      Value *large = builder.CreateLShr(sumHigh, amount);
+      Value *result = builder.CreateSelect(
+          builder.CreateICmpULT(s, builder.getInt64(64)), small,
+          builder.CreateSelect(builder.CreateICmpULT(s, builder.getInt64(128)),
+                               large, builder.getInt64(0)));
+      truncation->replaceAllUsesWith(result);
+      truncation->eraseFromParent();
+      RecursivelyDeleteTriviallyDeadInstructions(shift);
+      ++lowered;
+    }
+    errs() << "EBPFOS_WIDE_MUL_SHIFT lowered=" << lowered << '\n';
+    return lowered ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+
 void describeArenaKfuncs(Module &module, Function *alloc, Function *free) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
   auto *unit = units && units->getNumOperands() ?
@@ -503,8 +602,13 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                     passes.addPass(LowerWideMulCompare());
                     return true;
                   }
+                  if (name == "ebpfos-lower-wide-mul-shift") {
+                    passes.addPass(LowerWideMulShift());
+                    return true;
+                  }
                   if (name != "ebpfos-arena-abi") return false;
                   passes.addPass(LowerWideMulCompare());
+                  passes.addPass(LowerWideMulShift());
                   passes.addPass(ArenaABI());
                   return true;
                 });
