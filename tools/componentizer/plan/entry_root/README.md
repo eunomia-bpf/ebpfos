@@ -8,12 +8,12 @@ link it with the source closure before running `p-entry-root,verify`.
 `experiments/p-planner/entry-root/build-current.sh` records one exact build;
 `run-current-kvm.sh` replays it on the saved current kernel image.
 `build-timer-current.sh` uses the same pass for a saved `hrtimer_active`
-closure. With `P_ROOT_INTERNALIZE_TARGET=1`, it also aligns the target's
-LLVM debug subprogram flag with its local ELF linkage so BTF marks the function
-static. LLVM 18 leaves that debug flag global after changing IR linkage.
-`local_btf_linkage.py` makes the metadata-only correction for a named private
-function; it leaves an already-local debug subprogram alone and rejects a
-global IR definition. Both resulting BPF text sections are identical.
+closure. With `P_ROOT_INTERNALIZE_TARGET=1`, the pass internalizes the target
+and remaps its LLVM debug subprogram to local linkage so BTF marks the function
+static. LLVM 18 leaves the original debug flag global after changing IR
+linkage alone. The pass remaps debug locations and variables with LLVM's
+metadata mapper; it does not edit LLVM instructions. This replaces the
+earlier text diagnostic.
 `run-timer-current.sh` replays either object on the saved image.
 
 The map value is initialized compat state. It does not establish Linux object

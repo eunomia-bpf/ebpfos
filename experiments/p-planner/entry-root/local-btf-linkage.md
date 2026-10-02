@@ -29,3 +29,7 @@ guest logs are under `results/p-timer-root-internal-20261002/` and
 `results/p-entry-root-local-20261002/`. The helper corrects linkage metadata;
 it does not supply a live state root, an arena pointer graph, or a proof of
 the source retry loop.
+
+Follow-up: the LLVM entry-root pass now remaps this metadata directly, and
+the text helper was removed. The same object and KVM outcomes are recorded in
+[`ir-debug-linkage.md`](ir-debug-linkage.md).

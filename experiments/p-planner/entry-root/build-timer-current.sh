@@ -36,20 +36,9 @@ clang-18 -target bpf -O2 -g -fshort-wchar -DP_ROOT_BYTES=80 -emit-llvm \
 llvm-link-18 "$out/coalesced.bc" "$out/map.bc" -o "$out/map-linked.bc"
 clang++-18 -fPIC -shared -O2 -o "$out/entry-root.so" \
   "$root/tools/componentizer/plan/entry_root/pass.cpp" \
-  $(llvm-config-18 --cxxflags --ldflags --libs core passes) -Wl,-z,defs
+  $(llvm-config-18 --cxxflags --ldflags --libs core passes transformutils) -Wl,-z,defs
 P_ROOT_TARGET=hrtimer_active P_ROOT_ARG_INDEX=0 \
   opt-18 -load-pass-plugin="$out/entry-root.so" -passes=p-entry-root,verify \
   "$out/map-linked.bc" -o "$out/root.bc"
-object_ir="$out/root.bc"
-if [ "${P_ROOT_INTERNALIZE_TARGET:-}" = 1 ]; then
-  # LLVM 18 keeps the old global DI flag when IR linkage becomes internal.
-  # Make BTF FUNC linkage match the ELF symbol; no instruction is edited.
-  llvm-dis-18 "$out/root.bc" -o "$out/root.ll"
-  python3 "$root/tools/componentizer/plan/entry_root/local_btf_linkage.py" \
-    "$out/root.ll" "$out/local-debug.ll" hrtimer_active
-  llvm-as-18 "$out/local-debug.ll" -o "$out/local-debug.bc"
-  opt-18 -passes=verify -disable-output "$out/local-debug.bc"
-  object_ir="$out/local-debug.bc"
-fi
-llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj "$object_ir" -o "$out/root.o"
+llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj "$out/root.bc" -o "$out/root.o"
 llvm-objdump-18 -dr "$out/root.o" > "$out/root.disasm"
