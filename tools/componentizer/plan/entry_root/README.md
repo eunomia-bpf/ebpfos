@@ -7,6 +7,12 @@ Compile `map.c` with `P_ROOT_BYTES` set to the accessible byte extent and
 link it with the source closure before running `p-entry-root,verify`.
 `experiments/p-planner/entry-root/build-current.sh` records one exact build;
 `run-current-kvm.sh` replays it on the saved current kernel image.
+`build-timer-current.sh` uses the same pass for a saved `hrtimer_active`
+closure. With `P_ROOT_INTERNALIZE_TARGET=1`, it also aligns the target's
+LLVM debug subprogram flag with its local ELF linkage so BTF marks the function
+static. LLVM 18 leaves that debug flag global after changing IR linkage. The
+script edits that flag only; both resulting BPF text sections are identical.
+`run-timer-current.sh` replays either object on the saved image.
 
 The map value is initialized compat state. It does not establish Linux object
 identity, aliasing, lifetime, synchronization, or equivalence to a native

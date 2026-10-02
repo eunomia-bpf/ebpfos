@@ -37,6 +37,9 @@ public:
         !call->getArgOperand(index)->getType()->isPointerTy() ||
         !isa<ConstantPointerNull>(call->getArgOperand(index)))
       report_fatal_error("entry-root: target argument is not a null pointer");
+    if (const char *local = std::getenv("P_ROOT_INTERNALIZE_TARGET");
+        local && StringRef(local) == "1")
+      target->setLinkage(GlobalValue::InternalLinkage);
 
     BasicBlock *start = call->getParent();
     BasicBlock *body = start->splitBasicBlock(call, "root.call");
