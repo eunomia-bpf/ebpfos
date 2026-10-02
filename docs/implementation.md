@@ -102,8 +102,10 @@ Paused: X (paper draft
   state leaves carrier to the peer; the peer stays down/unaddressed so
   received frames do not loop
   (`results/omp-net-veth-difftest-20261002T0222{24,33,46}Z/`). With char,
-  dummy and veth all passing, every passing generated package now has a
-  differential.
+  dummy and veth all passing, every passing generated package has a
+  differential, enforced by `tools/difftest/{packages.tsv,check-coverage.sh}`
+  (run by `check.sh`): the claim is checked against every batch coverage
+  table, not just asserted.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
