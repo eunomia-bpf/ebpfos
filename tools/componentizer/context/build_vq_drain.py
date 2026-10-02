@@ -35,6 +35,7 @@ def main():
         "CSIZE": structure_size(layout["command"]),
         "VDEV": field_offset(layout["queue"], spec["queue_device_field"]),
         "DPRIV": field_offset(layout["device"], spec["device_private_field"]),
+        "EVQ": field_offset(layout["embedded"], spec["embedded_queue_field"]),
         "VQP": field_offset(layout["embedded"], spec["embedded_queue_field"])
         + field_offset(pahole(spec["embedded_queue_type"], native),
                        spec["embedded_queue_pointer_field"]),
@@ -42,6 +43,16 @@ def main():
     }
     (out / "layout.tsv").write_text(
         "field\toffset\n" + "".join(f"{key}\t{value}\n" for key, value in values.items()))
+    (out / "route.tsv").write_text("\t".join(map(str, (
+        callback, identifier(spec["registration_function"]),
+        ",".join(identifier(name) for name in spec["remove_functions"]),
+        values["VQP"], values["EVQ"], values["COMP"]))) + "\n")
+    llvm = subprocess.check_output(["llvm-config", "--cxxflags", "--ldflags",
+                                    "--libs", "core", "passes"], text=True).split()
+    run(["clang++", "-fPIC", "-shared",
+         str(Path(__file__).with_name("vq_drain_route_pass.cpp")),
+         "-o", str(out / "vq-drain-route.so"), *llvm, "-Wl,-z,defs"],
+        out / "route-plugin.log")
     run(["python3", str(ROOT / "tools/componentizer/package/x86_frontend.py"),
          "--source", spec["source"], "--build", str(args.build.resolve()),
          "--out", str(out / "x86")], out / "frontend.log")

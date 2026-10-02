@@ -1,4 +1,4 @@
-# Virtio-SCSI control drain provider (2026-10-02)
+# Virtio-SCSI control drain takeover (2026-10-02)
 
 `build_vq_drain.py` compiled unchanged
 `drivers/scsi/virtio_scsi.c:virtscsi_ctrl_done` with its saved x86 Kbuild
@@ -18,15 +18,37 @@ Linux 7.1.8 KVM image built with Ubuntu Clang/LLD 18.1.3.
 
 The private image stages at most three buffers. Its mock `get_buf` uses the
 callback's existing local `len` slot as a bounded ordinal; actual buffer
-length is not consumed by this callback. This demonstrates source compilation
-and verifier admission for the one-pass control-completion branch, not live
-ownership of a virtqueue. Earlier attempts using a map-resident progress
-counter hit the verifier's infinite-loop check, and a retry-capable image
-spent excessive time in analysis; raw guest logs are `load3/` and `load4/`.
-The next generic effect must drain and deliver consumed buffers under the
-native queue lock, handle callback re-enable retries and large batches, and
-provide fault fallback after any terminal completion.
+length is not consumed by this callback. Earlier attempts using a map
+progress counter hit the verifier's infinite-loop check, and a retry-capable
+image spent excessive time in analysis (`load3/` and `load4/`). The live
+effect runs the source-derived one-buffer decision for each consumed buffer;
+the generic native effect owns the queue lock, callback re-enable retries,
+unbounded batches and exactly-once completion after a fault.
 
-Per-target cost so far: zero new kernel effects, zero arch headers, zero
-driver-source edits; one reusable drain-intent builder, one target layout
-contract, and one reusable guest oracle. No live takeover claim is made.
+A generated in-Kbuild route replaced one callback registration, registered
+the control queue after its original pointer store, and added two teardown
+calls. The linked guest image contains the generated trampoline and generic
+effect service. In a real 2-vCPU KVM guest, one `/dev/sg0` fd and one `/dev/sda`
+fd stayed open while SCSI device resets and 4 KiB reads ran through every
+phase. The backing disk's checksum was zero throughout.
+
+| Phase | Route evidence |
+| --- | --- |
+| Native | Two resets; native counter 2 |
+| Fault | One reset; faults 1, active 0, native 3, component 0 |
+| Attached native | Two resets; native 5 |
+| Source takeover | Eight resets; native 5, component 8, hardirq 8, faults 1 |
+| Return to native | Four resets; native 9, component 8 |
+
+Raw Kbuild route and image output: `results/m3-vq-drain-20261002/image-build.log`
+and `build/route.tsv`; raw guest output:
+`results/m3-vq-drain-20261002/live2/guest.log`. The guest reported Linux
+`7.1.8-00199-gaaf9b2265c6b-dirty`, Ubuntu Clang/LLD 18.1.3, and
+`M3_SCSI_PASS`. This is a live control-queue takeover, not request-queue or
+block completion coverage.
+
+Per-target cost: one generic locked virtqueue drain and conditional-completion
+effect kind (302 kernel lines including headers and Makefile), one reusable
+137-line generated route pass, one target layout contract, 142 oracle lines
+and 59 runner lines. Zero arch headers and zero driver-source edits. The
+effect is kernel `348145bbb`; no verifier change or arena isolation is used.

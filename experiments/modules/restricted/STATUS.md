@@ -25,10 +25,10 @@
   Raw: `results/m3-vblk-config-live-20261001/`; see `virtio-blk-config-summary.md`.
 - **Live virtio-net config IRQ:** unchanged `virtnet_config_changed` passed
   all phases with QMP link changes. Raw: `results/m3-vnet-config-live-20261001/`.
-- **Virtio-SCSI control drain provider:** unchanged `virtscsi_ctrl_done`
-  compiled as non-sleepable BPF with zero imports; 16 bounded intent cases
-  passed stock-verifier admission in KVM. Live takeover remains pending.
-  Raw: `results/m3-vq-drain-20261002/load6/guest.log`; see
+- **Live virtio-SCSI control hard IRQ:** unchanged `virtscsi_ctrl_done`
+  compiled as non-sleepable BPF with zero imports; device resets passed
+  native, fault, eight source hard IRQs and rollback on open fds. Raw:
+  `results/m3-vq-drain-20261002/live2/guest.log`; see
   `virtio-scsi-control-drain-summary.md`.
 - **Live virtio-net RX hard IRQ:** unchanged `skb_recv_done` passed native,
   fault, source and rollback on an open socket. Raw:
@@ -36,5 +36,5 @@
 - **Live virtio-net TX hard IRQ:** unchanged `skb_xmit_done` reused NAPI;
   pings passed all phases, zero-weight stayed native, RX/config regressed.
   Raw: `results/m3-vnet-tx-live-20261001/`; see `virtio-net-tx-live-summary.md`.
-- Next: generic locked virtqueue drain effect with retry, completion delivery
-  and consumed-buffer fault handling; then live SCSI/block takeover.
+- Next: extend the generic drain delivery to block and SCSI request
+  completions, then live `virtblk_done` takeover under I/O.
