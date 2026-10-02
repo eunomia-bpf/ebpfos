@@ -20,35 +20,24 @@ for handle in a b; do
 		-c "$root/tests/component-call-execution/caller.bpf.c" \
 		-o "$work/$handle/caller.bpf.o"
 	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
-		-DCOMPONENT_OBJECT="$object" \
-		-DCOMPONENT_ROLE=0x43414c4c524f4c44ULL \
 		-Wall -Wextra -Werror \
-		-c "$root/tests/component-call-execution/caller.bpf.c" \
-		-o "$work/$handle/caller-invalid.bpf.o"
-	for name in provider provider-noop; do
-		clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
-			-Wall -Wextra -Werror \
-			-c "$root/tests/component-call-execution/$name.bpf.c" \
-			-o "$work/$handle/$name.bpf.o"
-	done
-	clang -target bpf -O2 -g -D__TARGET_ARCH_x86 \
-		-Wall -Wextra -Werror \
-		-c "$root/tests/component-runtime-replace/import-state.bpf.c" \
-		-o "$work/$handle/import-state.bpf.o"
+		-c "$root/tests/component-call-execution/provider.bpf.c" \
+		-o "$work/$handle/provider.bpf.o"
 done
 btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
 test -n "$call_id"
 python3 "$root/tests/component-call-execution/package.py" \
-	--output "$work/package-a"
+	--output "$work/package-a" --names provider provider-v2
 python3 "$root/tests/component-call-execution/package.py" \
-	--output "$work/package-b"
+	--output "$work/package-b" --names provider provider-v2
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -pthread \
 	-D__EXPORTED_HEADERS__ -DCALL_BTF_ID="$call_id" \
-	-I"$root/cmd" \
+	-I"$root/cmd" -I"$root/runtime/include" \
 	-I"$root/kernel/include/uapi" \
 	"$root/tests/component-runtime-replace/runner.c" \
-	"$root/cmd/ebpfos-elf.c" \
+	"$root/cmd/ebpfos-elf.c" "$root/runtime/ebpfos_runtime.c" \
+	"$root/runtime/ebpfos_control.c" \
 	-o "$work/root/bin/runner"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \

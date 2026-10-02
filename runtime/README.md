@@ -16,6 +16,10 @@ candidate, and invokes `publish` for one compare-and-publish transaction. The
 schema hash is an application migration check, not a kernel privilege check.
 On an import or publish failure, `abort_import` discards candidate state and
 `resume` reopens the old epoch. The control FD also reopens its gate on close.
+The `component-runtime-replace` KVM guest connects these callbacks to the real
+admission, gate and publish ioctls. Its verified toy provider imports the state
+chunk through its own entrypoint after admission; a faulting V3 import invokes
+`abort_import` and leaves V2 live while both caller loops continue.
 If `quiesce` fails, replacement calls `resume` to release any gates it may
 have acquired; the callback must also tolerate no gate being held.
 If `resume` fails, replacement returns its error. A publication that already

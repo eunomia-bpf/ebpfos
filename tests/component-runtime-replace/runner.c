@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "ebpfos-elf.h"
+#include "ebpfos_runtime.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/bpf.h>
@@ -21,6 +22,9 @@
 #define HANDLE_A UINT64_C(0x43414c4c54455354)
 #define HANDLE_B UINT64_C(0x43414c4c54455355)
 #define ROLE UINT64_C(0x43414c4c524f4c45)
+static const uint8_t state_schema[32] = { 0x72, 0x65, 0x70, 0x6c, 0x61, 0x63, 0x65 };
+
+struct object;
 
 struct frame {
 	uint32_t version, flags;
@@ -34,11 +38,18 @@ struct frame {
 struct version {
 	int state_map, provider_fd, provider_admission;
 	uint32_t provider_id;
+	struct object *owner;
+	unsigned int number;
+	int program_fds[1];
+	struct ebpfos_runtime_package package;
 };
 struct object {
 	const char *directory;
 	uint64_t handle;
-	struct version versions[2];
+	struct version versions[3];
+	struct ebpfos_runtime *runtime;
+	int gate_fd;
+	unsigned int aborted;
 	int caller_fd;
 	atomic_uint calls, failures, stopped;
 };
@@ -173,21 +184,7 @@ static void prepare_version(struct object *object, unsigned int number,
 		version->state_map, NULL, 0, EBPFOS_BPF_F_COMPONENT);
 	version->provider_admission = seal(object, name, version->provider_fd,
 		version->state_map, &version->provider_id);
-}
-
-static void publish(struct object *object, unsigned int number)
-{
-	struct version *version = &object->versions[number - 1];
-	struct ebpfos_ioc_root_publish request = {
-		.version = UINT32_MAX, .object_id = object->handle,
-		.expected_epoch = number - 1, .target_epoch = number,
-		.role_count = 1, .reserved = 0xa5a5a5a5,
-		.roles = { { .admission_fd = version->provider_admission,
-			     .reserved = 0x5a5a5a5a, .role_type = ROLE },
-			   { .role_type = ROLE + 1 } },
-	};
-	if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &request))
-		fail("publish");
+	version->program_fds[0] = version->provider_fd;
 }
 
 static void prepare_caller(struct object *object)
@@ -207,17 +204,132 @@ static uint64_t state(int map_fd)
 	return value;
 }
 
-static void fault_import(struct object *object, uint64_t value)
+static int admit(const struct ebpfos_runtime_package *package, void *context)
 {
-	uint64_t empty = 7;
-	int candidate = map_bytes(&empty, sizeof(empty), 0);
-	int importer = program(object, "import-state.bpf.o", "syscall/import_fault",
-		"component_state", candidate, NULL, 0, 0);
-	if (run(importer, &value, sizeof(value), -EFAULT) ||
-	    state(candidate) != value)
-		fail("V3 migration fault");
-	close(importer);
-	close(candidate);
+	struct object *object = context;
+	struct version *version = package->context;
+	if (package->program_count != 1 || version->owner != object) {
+		errno = EINVAL;
+		return -1;
+	}
+	prepare_version(object, version->number, 0);
+	return 0;
+}
+
+static int quiesce(uint64_t handle, uint64_t epoch, void *context)
+{
+	struct object *object = context;
+	if (handle != object->handle || object->gate_fd >= 0) {
+		errno = EINVAL;
+		return -1;
+	}
+	object->gate_fd = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+	if (object->gate_fd < 0)
+		return -1;
+	if (ebpfos_runtime_kernel_quiesce(object->gate_fd, handle, epoch)) {
+		int error = errno;
+		close(object->gate_fd);
+		object->gate_fd = -1;
+		errno = error;
+		return -1;
+	}
+	return 0;
+}
+
+static int resume(uint64_t handle, void *context)
+{
+	struct object *object = context;
+	if (handle != object->handle) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (object->gate_fd < 0)
+		return 0;
+	if (ebpfos_runtime_kernel_resume(object->gate_fd))
+		return -1;
+	close(object->gate_fd);
+	object->gate_fd = -1;
+	return 0;
+}
+
+static int export_state(const struct ebpfos_runtime_package *old,
+			struct ebpfos_state_chunk *chunk, void *context)
+{
+	struct object *object = context;
+	uint64_t value = old ? state(((struct version *)old->context)->state_map) : 7;
+	if (object->gate_fd < 0) {
+		errno = EINVAL;
+		return -1;
+	}
+	chunk->data = malloc(sizeof(value));
+	if (!chunk->data)
+		return -1;
+	chunk->size = sizeof(value);
+	memcpy(chunk->data, &value, sizeof(value));
+	memcpy(chunk->schema_hash, state_schema, sizeof(state_schema));
+	return 0;
+}
+
+static int import_state(const struct ebpfos_runtime_package *package,
+			const struct ebpfos_state_chunk *chunk, void *context)
+{
+	struct object *object = context;
+	struct version *version = package->context;
+	struct frame frame = { .version = 1, .method_id = 10,
+		.input_size = 16 };
+	uint64_t value, fault = version->number == 3;
+	if (object->gate_fd < 0 || chunk->size != sizeof(value)) {
+		errno = EINVAL;
+		return -1;
+	}
+	memcpy(&value, chunk->data, sizeof(value));
+	memcpy(frame.input, &value, sizeof(value));
+	memcpy(frame.input + sizeof(value), &fault, sizeof(fault));
+	if (run(version->provider_fd, &frame, sizeof(frame), fault ? -EFAULT : 0) ||
+	    state(version->state_map) != value) {
+		errno = EIO;
+		return -1;
+	}
+	if (fault) {
+		errno = EFAULT;
+		return -1;
+	}
+	return 0;
+}
+
+static void abort_import(const struct ebpfos_runtime_package *package,
+			 void *context)
+{
+	struct object *object = context;
+	struct version *version = package->context;
+	close(version->provider_admission);
+	close(version->provider_fd);
+	close(version->state_map);
+	object->aborted++;
+}
+
+static void release_state(struct ebpfos_state_chunk *chunk, void *context)
+{
+	(void)context;
+	free(chunk->data);
+}
+
+static int publish(uint64_t handle, uint64_t old_epoch, uint64_t new_epoch,
+		   const struct ebpfos_runtime_package *package, void *context)
+{
+	struct object *object = context;
+	struct version *version = package->context;
+	struct ebpfos_ioc_root_publish request = {
+		.object_id = handle, .expected_epoch = old_epoch,
+		.target_epoch = new_epoch, .role_count = 1,
+		.roles = { { .admission_fd = version->provider_admission,
+			     .role_type = ROLE } },
+	};
+	if (handle != object->handle) {
+		errno = EINVAL;
+		return -1;
+	}
+	return ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &request);
 }
 
 static void *call_loop(void *opaque)
@@ -260,48 +372,53 @@ static void wait_calls(struct object *object, unsigned int threshold)
 	}
 }
 
-static int gate(struct object *object, uint64_t epoch)
+static void setup_object(struct object *object)
 {
-	struct ebpfos_ioc_root_quiesce request = {
-		.object_id = object->handle, .expected_epoch = epoch
+	struct ebpfos_contract_ops ops = {
+		.admit = admit, .quiesce = quiesce, .resume = resume,
+		.export_state = export_state, .import_state = import_state,
+		.abort_import = abort_import, .release_state = release_state,
+		.publish = publish, .context = object,
 	};
-	int fd = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
-	if (fd < 0 || ioctl(fd, EBPFOS_IOC_ROOT_QUIESCE, &request))
-		fail("quiesce");
-	return fd;
+	for (unsigned int number = 1; number <= 3; number++) {
+		struct version *version = &object->versions[number - 1];
+		version->owner = object;
+		version->number = number;
+		version->program_fds[0] = -1;
+		version->package = (struct ebpfos_runtime_package) {
+			.name = number == 1 ? "v1" : number == 2 ? "v2" : "v3",
+			.program_fds = version->program_fds,
+			.program_count = 1,
+			.context = version,
+		};
+	}
+	object->runtime = ebpfos_runtime_create();
+	if (!object->runtime || ebpfos_runtime_register(object->runtime,
+		object->handle, 42, state_schema, &ops))
+		fail("runtime register");
 }
 
-static void migrate(struct object *object)
+static void replace(struct object *object, unsigned int number)
 {
-	int fd = gate(object, 1);
-	uint64_t exported = state(object->versions[0].state_map);
-	prepare_version(object, 2, exported);
-	if (state(object->versions[1].state_map) != exported)
-		fail("import mismatch");
-	publish(object, 2);
-	if (ioctl(fd, EBPFOS_IOC_ROOT_RESUME))
-		fail("resume");
-	close(fd);
+	if (ebpfos_runtime_replace(object->runtime, object->handle,
+		number - 1, &object->versions[number - 1].package))
+		fail("runtime replace");
 }
 
 int main(void)
 {
-	struct object a = { .directory = "a", .handle = HANDLE_A };
-	struct object b = { .directory = "b", .handle = HANDLE_B };
+	struct object a = { .directory = "a", .handle = HANDLE_A, .gate_fd = -1 };
+	struct object b = { .directory = "b", .handle = HANDLE_B, .gate_fd = -1 };
+	struct ebpfos_handle_info info;
 	pthread_t thread_a, thread_b;
-	int fd;
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
 	if (control < 0)
 		fail("control");
-	prepare_version(&a, 1, 7);
-	prepare_version(&b, 1, 7);
-	fd = gate(&a, 0); /* First publication has no active root bundle. */
-	publish(&a, 1);
-	if (ioctl(fd, EBPFOS_IOC_ROOT_RESUME))
-		fail("initial resume");
-	close(fd);
-	publish(&b, 1);
+	setup_object(&a);
+	setup_object(&b);
+	replace(&a, 1);
+	replace(&b, 1);
 	prepare_caller(&a);
 	prepare_caller(&b);
 	if (pthread_create(&thread_a, NULL, call_loop, &a) ||
@@ -309,13 +426,17 @@ int main(void)
 		fail("threads");
 	wait_calls(&a, 100);
 	wait_calls(&b, 100);
-	migrate(&a);
-	migrate(&b);
+	replace(&a, 2);
+	replace(&b, 2);
 	wait_calls(&a, 500);
 	wait_calls(&b, 500);
-	fd = gate(&a, 2);
-	fault_import(&a, state(a.versions[1].state_map));
-	close(fd); /* FD close aborts the gate and preserves V2. */
+	errno = 0;
+	if (ebpfos_runtime_replace(a.runtime, a.handle, 2,
+		&a.versions[2].package) != -1 || errno != EFAULT ||
+	    ebpfos_runtime_lookup(a.runtime, a.handle, &info) ||
+	    info.epoch != 2 || info.package != &a.versions[1].package ||
+	    a.aborted != 1)
+		fail("V3 rollback");
 	wait_calls(&a, 1000);
 	wait_calls(&b, 1000);
 	atomic_store(&a.stopped, 1);
@@ -327,7 +448,9 @@ int main(void)
 	    state(b.versions[1].state_map) != 7 + atomic_load(&b.calls))
 		fail("counter or epoch mismatch");
 	printf("COMPONENT_REPLACE_PASS handles=2 calls_a=%u calls_b=%u "
-	       "epochs=1,2 rollback=V3 mixed=0 lost=0\n",
+	       "epochs=1,2 rollback=V3 mixed=0 lost=0 runtime_api=1\n",
 	       atomic_load(&a.calls), atomic_load(&b.calls));
+	ebpfos_runtime_destroy(a.runtime);
+	ebpfos_runtime_destroy(b.runtime);
 	return 0;
 }

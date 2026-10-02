@@ -20,10 +20,23 @@ struct frame {
 SEC("syscall/ebpfos_component_call")
 int component_provider(struct frame *frame)
 {
-	u64 input, output, *state;
+	u64 input, output, *state, fault;
 	u32 key = 0;
 
-	if (frame->version != 1 || frame->flags || frame->method_id != 7 ||
+	if (frame->version != 1 || frame->flags)
+		return 22;
+	if (frame->method_id == 10) {
+		if (frame->input_size != 2 * sizeof(input))
+			return 22;
+		state = map_lookup(&component_state, &key);
+		if (!state)
+			return 2;
+		__builtin_memcpy(&input, frame->input, sizeof(input));
+		__builtin_memcpy(&fault, frame->input + sizeof(input), sizeof(fault));
+		*state = input;
+		return fault ? -14 : 0;
+	}
+	if (frame->method_id != 7 ||
 	    frame->input_size != sizeof(input) ||
 	    frame->output_capacity < sizeof(output))
 		return 22;
