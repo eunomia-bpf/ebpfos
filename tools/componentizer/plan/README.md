@@ -170,12 +170,18 @@ The exact non-side-effecting x86 `bsrl` and `bsrq` forms with tied register
 output lower to a width-halving LLVM IR bit search. A zero input selects the
 tied output value, as the Linux `fls` forms expect; the 32-bit return
 truncates the 64-bit index. This is ordinary LLVM IR, not a KOperation or a
-bytecode rewrite. The
-generator preserves these `ir_bsr32` and `ir_bsr64` table rules separately
+bytecode rewrite. The generator preserves these `ir_bsr32` and `ir_bsr64` table rules separately
 from descriptor-backed KOperations. Both LLVM 18.1.3 and 19.1.1 emit BPF for
 the `__kfifo_init` closure. The earlier `ctlz` form stopped at LLVM 18's
 backend opcode. The measured cut and guest probe are in
 `experiments/p-planner/bit-scan/summary.md`.
+
+The same IR pass expands a dynamic `llvm.memcpy` into guarded byte accesses
+only when LLVM ScalarEvolution proves that the length is at most 16 bytes.
+Each access is guarded by the original unsigned length, preserving zero and
+short copies. Copies without this bound remain visible to the BPF backend as
+stops. `experiments/p-planner/bounded-memcpy/summary.md` records the measured
+`mpi_read_buffer` case and its compiler limits.
 
 This is a **codegen experiment**, not a loadable component package. Emitted
 ELF `.text` lacks typed entry sections and many objects retain native externs.

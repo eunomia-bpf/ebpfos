@@ -9,6 +9,8 @@
 #include "llvm/IR/Metadata.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DataLayout.h"
+#include "llvm/Analysis/ScalarEvolution.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -187,7 +189,7 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
 }
 
 struct Lower : PassInfoMixin<Lower> {
-  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
     const char *path = std::getenv("P_X86_TABLE");
     if (!path) report_fatal_error("P_X86_TABLE is required");
     auto buffer = MemoryBuffer::getFile(path);
@@ -780,6 +782,45 @@ struct Lower : PassInfoMixin<Lower> {
         }
     for (Instruction *operation : deadRegisterOps)
       if (operation->use_empty()) operation->eraseFromParent();
+    // A short dynamic memcpy can be expanded into guarded byte accesses.
+    // The bound comes from the ordinary LLVM range analysis, so this keeps
+    // the intrinsic's length and pointer semantics on every defined path.
+    auto &FAM = MAM.getResult<FunctionAnalysisManagerModuleProxy>(M).getManager();
+    for (Function &F : M) {
+      if (F.isDeclaration()) continue;
+      SmallVector<MemCpyInst *> dynamicCopies;
+      for (Instruction &I : instructions(F))
+        if (auto *copy = dyn_cast<MemCpyInst>(&I))
+          if (!isa<ConstantInt>(copy->getLength())) dynamicCopies.push_back(copy);
+      if (dynamicCopies.empty()) continue;
+      SmallVector<std::pair<MemCpyInst *, unsigned>> copies;
+      auto &SE = FAM.getResult<ScalarEvolutionAnalysis>(F);
+      for (MemCpyInst *copy : dynamicCopies) {
+        APInt maximum = SE.getUnsignedRange(SE.getSCEV(copy->getLength()))
+                             .getUnsignedMax();
+        if (!maximum.isZero() && maximum.ule(16))
+          copies.emplace_back(copy, maximum.getZExtValue());
+      }
+      for (auto [copy, maximum] : copies) {
+        for (unsigned byte = 0; byte < maximum; ++byte) {
+          IRBuilder<> test(copy);
+          Value *active = test.CreateICmpUGT(
+              copy->getLength(), ConstantInt::get(copy->getLength()->getType(), byte));
+          Instruction *thenTerm = SplitBlockAndInsertIfThen(active, copy, false);
+          IRBuilder<> body(thenTerm);
+          Value *source = body.CreateGEP(body.getInt8Ty(), copy->getSource(),
+                                         body.getInt64(byte));
+          Value *target = body.CreateGEP(body.getInt8Ty(), copy->getDest(),
+                                         body.getInt64(byte));
+          LoadInst *value = body.CreateLoad(body.getInt8Ty(), source);
+          value->setVolatile(copy->isVolatile());
+          StoreInst *write = body.CreateStore(value, target);
+          write->setVolatile(copy->isVolatile());
+        }
+        copy->eraseFromParent();
+        ++changed;
+      }
+    }
     errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';
     return PreservedAnalyses::none();
   }
