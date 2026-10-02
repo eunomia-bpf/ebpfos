@@ -33,5 +33,8 @@ for kind in pipe eventfd block char net veth; do
 	fi
 done
 
+# Every passing generated package must have a differential (see packages.tsv).
+"$here/check-coverage.sh" || failed=1
+
 [ "$failed" -eq 0 ] && echo "DIFTTEST_SELFTEST_PASS out=$out"
 exit "$failed"
