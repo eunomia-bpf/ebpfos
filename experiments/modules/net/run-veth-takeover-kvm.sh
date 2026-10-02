@@ -20,9 +20,11 @@ BPF_INCLUDE="-I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
 if [ -n "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
     cp "$M2_GENERATED_PACKAGE_DIR/provider.bpf.o" \
         "$RUN/objects/veth-provider.bpf.o"
-    cp "$M2_GENERATED_PACKAGE_DIR/effect-ids.bin" \
-        "$M2_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
-    SOURCE_DEFINE="-DM2_VETH_SOURCE -DM2_GENERATED_PACKAGE -I$M2_GENERATED_PACKAGE_DIR"
+    cp "$M2_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
+    python3 "$ROOT/tools/componentizer/package/rebind.py" \
+        --object "$RUN/objects/veth-provider.bpf.o" \
+        --btf "$RUN/btf.raw" --out "$RUN/records" > "$RUN/rebind.log"
+    SOURCE_DEFINE="-DM2_VETH_SOURCE -DM2_GENERATED_PACKAGE -I$RUN/records -I$M2_GENERATED_PACKAGE_DIR"
 elif [ "${M2_VETH_SOURCE:-0}" = 1 ]; then
     sh "$ROOT/experiments/modules/net/build-veth-source-provider.sh" \
         "$RUN/source-provider" > "$RUN/source-provider.log"
@@ -59,7 +61,7 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -DM2_VETH \
     -I"$ROOT/cmd" -I"$RUN/headers/include" \
     -I"$ROOT/kernel/tools/lib" $BPF_INCLUDE \
     "$ROOT/experiments/modules/net/oracle.c" \
-    "$ROOT/cmd/ebpfos-elf.c" "$ROOT/cmd/ebpfos-sha256.c" \
+    "$ROOT/cmd/ebpfos-elf.c" \
     "$ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
     -lelf -lz -lzstd -o "$RUN/overlay/bin/m2-oracle"
 cc -O2 -static -Wall -Wextra -Werror \
