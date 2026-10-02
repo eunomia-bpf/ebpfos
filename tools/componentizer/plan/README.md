@@ -121,6 +121,9 @@ Known L1 effect kinds take precedence over native export matches when an
 import has both: the export does not turn a lock, wait, wake, signal, fasync
 or network effect into an object handle. These are proposed service kinds,
 not proof that a kfunc binding exists.
+The catalog includes the observed scheduler/wait queue primitives and
+`netif_carrier_on/off` as wait and net effects. Their source semantics still
+need typed bindings; `do_wait_intr_irq` includes an IRQ-spinlock handoff.
 
 `coverage.tsv` has one row for each module and discovered file table; multiple
 reasons may apply. `taxonomy.tsv` ranks reasons by candidate count.

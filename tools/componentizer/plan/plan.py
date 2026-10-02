@@ -30,7 +30,7 @@ SERVICE = (
     ("wake", ("wake_up", "__wake_up")),
     ("poll", ("poll_wait",)),
     ("user_copy", ("copy_from_user", "copy_to_user", "copy_from_iter", "copy_to_iter", "access_ok")),
-    ("net", ("dev_kfree_skb", "consume_skb")),
+    ("net", ("dev_kfree_skb", "consume_skb", "netif_carrier_")),
     ("current", ("get_current",)),
     ("signal", ("signal_pending", "send_sig")),
     ("fasync", ("kill_fasync",)),
@@ -250,6 +250,8 @@ def service(name):
         return "unresolved_indirect"
     if name.startswith(IGNORE):
         return "compiler"
+    if name in {"schedule", "do_wait_intr_irq", "__init_waitqueue_head", "init_wait_entry"}:
+        return "wait"
     for effect, names in SERVICE:
         if any(name.startswith(prefix) for prefix in names):
             return effect
