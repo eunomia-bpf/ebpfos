@@ -17,6 +17,9 @@ Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
 asserts `sum(per-class) == sum(per-file) == grand total`; the `--whole-tree`
 runs leave the four committed arch deliverables byte-identical.
+`form-coverage.py` and `cross-surface-check.py` regenerate their tables from
+the four scans; the latter exits non-zero if the two rule tables disagree on
+any mnemonic beyond the enumerated legitimate cases.
 
 Scope of the `--whole-tree` runs: kernel-image source under `kernel/`
 excluding `arch/` (so `arch/x86` is not double-counted), non-x86 source trees
@@ -143,15 +146,20 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
   unmodelled instructions, macro names in `.S` the classifier does not
   recognise, and inline mnemonics the arch table does not cover.  The
   primitive subtotal is the meaningful layer-4 number, not the grand total.
-- Cross-surface check: each mnemonic is classified at its first non-prefix
-  token in both surfaces.  Across the whole corpus the only disagreements are
-  six `lock`-prefixed arithmetic mnemonics (`orl`/`orq`/`incq`/`decq`/`andb`/
-  `xorq`), where the `lock` prefix rule runs first and both surfaces agree the
-  result is `atomics`.  All other differences are operand-driven refinements
-  the inline scanner applies and `.S` does not: `int $0x80` -> `syscall`
-  (`interrupt` otherwise), `mov`/`movb`/`movw`/`movl` on `%cr3` -> `page_table`
-  / on `%fs:`/`%gs:` -> `percpu` (plain `data_mov`), non-prefixed `addl`/`orl`
-  base-forms, and bare-token `.S` classes for foreign ISA; these are not
+- Cross-surface check (`cross-surface-check.py`, regenerates
+  `cross-surface.tsv` / `SUMMARY-cross-surface.md`, exits non-zero on an
+  unclassified disagreement).  It compares the two corpora mnemonic by
+  mnemonic (prefix-aware, so `lock`-prefixed arithmetic that both surfaces
+  route to `atomics` is not a mismatch) and calls both rule tables on each
+  bare mnemonic so `.S` rule members never written in a `.S` file are still
+  compared.  Result: 0 unclassified; 15 legitimate differences, each filed as
+  `foreign` (non-x86 asm — `ldq`, `jeq`, `depd`, `msr`), `s_gap` (the frozen
+  `.S` regex omits a size suffix the inline `_base_form` adds — `bswapl`,
+  `cmovzl`, `movs`, `xchgb`) or `inline_refine` (inline is deliberately finer
+  than `.S` — `rdtsc`/`rdpmc` -> `time`, `invlpg`/`invpcid` -> `page_table`,
+  `xgetbv`/`xsetbv` -> `fpu_simd`).  Operand-driven refinements the inline
+  scanner applies and `.S` does not (`int $0x80` -> `syscall`, `mov` on
+  `%cr3` -> `page_table`, on `%fs:`/`%gs:` -> `percpu`) are likewise not
   defects.
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
