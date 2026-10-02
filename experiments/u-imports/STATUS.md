@@ -30,7 +30,7 @@
 - One/two-dependency C bundles compile four `seq_file` helpers without
   state/machine operations; reconciled 37-object coverage is 147/346
   original imports, 768 donor edges, 29 state stops, five codegen fails,
-  three ELFs. Multi-root and in-cut full-IR selection are verified. Raw
+  three ELFs. Chained three-dependency scan closes none. Raw
   `results/u-imports-two-deps-20261002/coverage-reconciled.tsv`;
   details in `P-RECURSIVE-LEAF.md`.
 - No compiled export or native donor bound; static edges are not runtime

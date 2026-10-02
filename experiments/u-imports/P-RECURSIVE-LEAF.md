@@ -67,3 +67,12 @@ explicitly reconciled 37-object table at
 29 state stops, five codegen failures, and three ELFs. This is a static
 compile-in result; no new KVM verifier admission, execution, takeover, or
 runtime `D_L` reduction is claimed.
+
+The follow-on pass initially reported zero candidates because it looked for
+the original C slices beside the new result table. The scanner now accepts
+`--candidate-slices` for chained passes and fails if that directory is absent.
+Reusing the original same-build slices, the three-dependency pass examined
+16 parents and 18 provider names; none closed. The remaining candidates end
+at external references, writable native state, or a missing same-build C
+definition. Raw: `results/u-imports-three-deps-20261002/promotions.tsv`.
+The reconciled coverage and KVM results above are unchanged.

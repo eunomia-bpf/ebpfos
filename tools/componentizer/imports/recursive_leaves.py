@@ -42,6 +42,8 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--prior", type=Path, required=True,
                         help="closed-leaves.tsv from the prior discovery")
+    parser.add_argument("--candidate-slices", type=Path,
+                        help="original same-build C slices when chaining passes")
     parser.add_argument("--plugin", type=Path, required=True)
     parser.add_argument("--max-direct-dependencies", type=int, default=1,
                         help="discovery breadth per parent slice")
@@ -53,7 +55,9 @@ def main():
     prior = list(csv.DictReader(prior_path.open(), delimiter="\t"))
     known = {row["import"] for row in prior}
     closed = {row["import"] for row in prior if row["status"] == "closed_c"}
-    slices = prior_path.parent / "slices"
+    slices = (args.candidate_slices or prior_path.parent / "slices").resolve()
+    if not slices.is_dir():
+        parser.error(f"candidate slices missing: {slices}")
     candidates = []
     for row in prior:
         if row["status"] != "external_reference":
