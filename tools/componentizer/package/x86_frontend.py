@@ -29,9 +29,13 @@ def source_ir(source, build, out, plugin, extra_cflags=()):
         return None
     line = saved.read_text().splitlines()[0].split(" ; ", 1)[0]
     command = shlex.split(line.split(":=", 1)[1])
+    compiler = Path(command[0]).name
+    if not compiler.startswith("clang"):
+        (path.parent / "compile.log").write_text(
+            f"saved Kbuild compiler is {compiler}; x86 IR requires a Clang Kbuild\n")
+        return None
     command = [arg for arg in command
                if not arg.startswith(("-Wp,-MMD", "-fpass-plugin="))]
-    command[0] = "clang"
     command[1:1] = extra_cflags
     command.remove("-c")
     command += ["-S", "-emit-llvm"]
