@@ -106,7 +106,7 @@ def koperation_classes(entry, folder, plugin, table, classify):
 def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  form_rules, classify, kop_env, normalize_btf_lines=False,
                  prune_dead_data=False, pack_defined_abi=False,
-                 pack_defined_return=False):
+                 pack_defined_return=False, lower_wide_mul_compare=False):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -132,6 +132,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                                      if pack_defined_return else "") +
                        ("ebpfos-pack-defined-abi,"
                                      if pack_defined_abi else "") +
+                       ("ebpfos-lower-wide-mul-compare,"
+                                     if lower_wide_mul_compare else "") +
                        "ebpfos-arena-abi,verify", folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
@@ -313,6 +315,8 @@ def main():
                         help="pack direct calls to defined functions with over five arguments")
     parser.add_argument("--pack-defined-return", action="store_true",
                         help="move direct-only aggregate returns into caller-owned storage")
+    parser.add_argument("--lower-wide-mul-compare", action="store_true",
+                        help="lower signed 64x64-to-128 comparison arithmetic")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
@@ -351,6 +355,7 @@ def main():
         "prune_dead_data": args.prune_dead_data,
         "pack_defined_abi": args.pack_defined_abi,
         "pack_defined_return": args.pack_defined_return,
+        "lower_wide_mul_compare": args.lower_wide_mul_compare,
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
@@ -358,7 +363,7 @@ def main():
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
-                "pack_defined_return")):
+                "pack_defined_return", "lower_wide_mul_compare")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -537,7 +542,8 @@ def main():
                         args.bound_pairs.resolve(), args.p_table.resolve(),
                         runtime, form_rules, classify, kop_env,
                         args.normalize_btf_lines, args.prune_dead_data,
-                        args.pack_defined_abi, args.pack_defined_return)
+                        args.pack_defined_abi, args.pack_defined_return,
+                        args.lower_wide_mul_compare)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

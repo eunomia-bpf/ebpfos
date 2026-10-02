@@ -87,6 +87,11 @@ def operation(row):
         }
         if (asm, signature) in scans:
             return scans[(asm, signature)], "ready"
+    if (asm == "bsfl $1,$0" and signature == "i32 (i32)" and
+            row.get("side_effect") == "0" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=r,r,~{dirflag},~{fpsr},~{flags}"):
+        return "bit_scan32_first_simple", "ready"
     if "__bug_table" in asm:
         return ("bug_trap" if "ud2" in text else "bug_record",
                 "callsite_flags_needed")
@@ -372,6 +377,7 @@ def main():
                     "bit_scan32_first": "kop_bit_scan32_first",
                     "bit_scan32_last": "kop_bit_scan32_last",
                     "bit_scan64_last": "kop_bit_scan64_last",
+                    "bit_scan32_first_simple": "kop_bit_scan32_first_simple",
                 }
                 row["lowering"] = ready_rules[semantic] if status == "ready" else "unmapped"
             writer.writerow(row)

@@ -215,6 +215,89 @@ public:
   }
 };
 
+// A signed 64x64 product fits in 128 bits, but BPF has no __multi3 runtime.
+// Compare its two 64-bit words directly when the only use is a comparison
+// against a sign-extended 64-bit value. All partial products are unsigned;
+// the final high-word corrections restore the signed product exactly.
+class LowerWideMulCompare : public PassInfoMixin<LowerWideMulCompare> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    SmallVector<ICmpInst *, 8> comparisons;
+    for (Function &function : module)
+      for (BasicBlock &block : function)
+        for (Instruction &instruction : block)
+          if (auto *compare = dyn_cast<ICmpInst>(&instruction))
+            comparisons.push_back(compare);
+
+    unsigned lowered = 0;
+    for (ICmpInst *compare : comparisons) {
+      auto predicate = compare->getPredicate();
+      if (predicate != ICmpInst::ICMP_SLT && predicate != ICmpInst::ICMP_SLE &&
+          predicate != ICmpInst::ICMP_SGT && predicate != ICmpInst::ICMP_SGE)
+        continue;
+      auto *multiply = dyn_cast<BinaryOperator>(compare->getOperand(0));
+      auto *limit = dyn_cast<SExtInst>(compare->getOperand(1));
+      if (!multiply || multiply->getOpcode() != Instruction::Mul ||
+          !multiply->hasOneUse() || !limit ||
+          !limit->getType()->isIntegerTy(128) ||
+          !limit->getOperand(0)->getType()->isIntegerTy(64))
+        continue;
+      auto *left = dyn_cast<SExtInst>(multiply->getOperand(0));
+      auto *right = dyn_cast<SExtInst>(multiply->getOperand(1));
+      if (!left || !right || !left->getOperand(0)->getType()->isIntegerTy(64) ||
+          !right->getOperand(0)->getType()->isIntegerTy(64) ||
+          !multiply->getType()->isIntegerTy(128))
+        continue;
+
+      IRBuilder<> builder(compare);
+      builder.SetCurrentDebugLocation(compare->getDebugLoc());
+      Value *a = left->getOperand(0), *b = right->getOperand(0);
+      Value *c = limit->getOperand(0);
+      auto *mask = ConstantInt::get(a->getType(), 0xffffffffULL);
+      auto part = [&](Value *value, bool upper) -> Value * {
+        return upper ? builder.CreateLShr(value, 32) : builder.CreateAnd(value, mask);
+      };
+      Value *a0 = part(a, false), *a1 = part(a, true);
+      Value *b0 = part(b, false), *b1 = part(b, true);
+      Value *p0 = builder.CreateMul(a0, b0);
+      Value *p1 = builder.CreateMul(a1, b0);
+      Value *p2 = builder.CreateMul(a0, b1);
+      Value *p3 = builder.CreateMul(a1, b1);
+      Value *middle = builder.CreateAdd(
+          builder.CreateAdd(builder.CreateLShr(p0, 32), builder.CreateAnd(p1, mask)),
+          builder.CreateAnd(p2, mask));
+      Value *low = builder.CreateOr(builder.CreateShl(middle, 32),
+                                    builder.CreateAnd(p0, mask));
+      Value *high = builder.CreateAdd(
+          builder.CreateAdd(p3, builder.CreateLShr(p1, 32)),
+          builder.CreateAdd(builder.CreateLShr(p2, 32),
+                            builder.CreateLShr(middle, 32)));
+      Value *zero = ConstantInt::get(a->getType(), 0);
+      Value *aNegative = builder.CreateICmpSLT(a, zero);
+      Value *bNegative = builder.CreateICmpSLT(b, zero);
+      high = builder.CreateSub(high, builder.CreateSelect(aNegative, b, zero));
+      high = builder.CreateSub(high, builder.CreateSelect(bNegative, a, zero));
+      Value *limitHigh = builder.CreateAShr(c, 63);
+      bool less = predicate == ICmpInst::ICMP_SLT || predicate == ICmpInst::ICMP_SLE;
+      bool inclusive = predicate == ICmpInst::ICMP_SLE || predicate == ICmpInst::ICMP_SGE;
+      Value *different = less ? builder.CreateICmpSLT(high, limitHigh)
+                              : builder.CreateICmpSGT(high, limitHigh);
+      Value *equal = builder.CreateICmpEQ(high, limitHigh);
+      Value *same = less ? (inclusive ? builder.CreateICmpULE(low, c)
+                                      : builder.CreateICmpULT(low, c))
+                         : (inclusive ? builder.CreateICmpUGE(low, c)
+                                      : builder.CreateICmpUGT(low, c));
+      compare->replaceAllUsesWith(
+          builder.CreateOr(different, builder.CreateAnd(equal, same)));
+      compare->eraseFromParent();
+      multiply->eraseFromParent();
+      lowered++;
+    }
+    errs() << "EBPFOS_WIDE_MUL_COMPARE lowered=" << lowered << '\n';
+    return lowered ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+
 void describeArenaKfuncs(Module &module, Function *alloc, Function *free) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
   auto *unit = units && units->getNumOperands() ?
@@ -414,6 +497,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                   }
                   if (name == "ebpfos-pack-defined-return") {
                     passes.addPass(PackDefinedReturn());
+                    return true;
+                  }
+                  if (name == "ebpfos-lower-wide-mul-compare") {
+                    passes.addPass(LowerWideMulCompare());
                     return true;
                   }
                   if (name != "ebpfos-arena-abi") return false;

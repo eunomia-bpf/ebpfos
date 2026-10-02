@@ -605,9 +605,13 @@ struct Lower : PassInfoMixin<Lower> {
                                               {call->getArgOperand(0), builder.getFalse()});
           } else if (rule.starts_with("kop_bit_scan") && isa<CallInst>(call) &&
                      !assembly->hasSideEffects() && tzcnt64BtfId &&
-                     call->arg_size() == 2 && call->getType()->isIntegerTy(32) &&
-                     call->getArgOperand(1)->getType()->isIntegerTy(32)) {
-            bool first = rule == "kop_bit_scan32_first";
+                     call->arg_size() ==
+                         (rule == "kop_bit_scan32_first_simple" ? 1 : 2) &&
+                     call->getType()->isIntegerTy(32) &&
+                     (rule == "kop_bit_scan32_first_simple" ||
+                      call->getArgOperand(1)->getType()->isIntegerTy(32))) {
+            bool simple = rule == "kop_bit_scan32_first_simple";
+            bool first = rule == "kop_bit_scan32_first" || simple;
             unsigned width = rule == "kop_bit_scan64_last" ? 64 : 32;
             if ((first || rule == "kop_bit_scan32_last" || width == 64) &&
                 call->getArgOperand(0)->getType()->isIntegerTy(width)) {
@@ -632,11 +636,14 @@ struct Lower : PassInfoMixin<Lower> {
                                             tzcnt64BtfId, {work}, 64);
               Value *index = first ? count :
                   builder.CreateSub(builder.getInt64(width - 1), count);
-              replacement = builder.CreateSelect(
+              Value *result = builder.CreateTrunc(index, builder.getInt32Ty());
+              // BSF leaves its output undefined for zero. The untied form
+              // may choose any value there; the tied form preserves Linux's
+              // initial destination value.
+              replacement = simple ? result : builder.CreateSelect(
                   builder.CreateICmpEQ(input,
                                        ConstantInt::get(input->getType(), 0)),
-                  call->getArgOperand(1),
-                  builder.CreateTrunc(index, builder.getInt32Ty()));
+                  call->getArgOperand(1), result);
             }
           } else if ((rule == "ir_bsr32" || rule == "ir_bsr64") &&
                      isa<CallInst>(call) && !assembly->hasSideEffects() &&
