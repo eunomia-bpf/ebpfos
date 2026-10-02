@@ -76,6 +76,10 @@ live data initializers and required license/map sections, then runs LLVM
 addresses still used by source code. The paired matching-image KVM trial is
 reported in `experiments/m2-busybox-set/dead-data-prune.md`; the global
 baseline above does not enable this option.
+`native_global_btf.py VMLINUX USES_TSV OUT_TSV` compares globals in an
+`extern_use_audit.cpp` report with ELF symbols and BTF VARs in the exact guest
+image. It identifies which native references can be represented by BTF
+variable imports and which need a route-supplied or generated L1 reference.
 Raw IR, per-function logs, guest logs and coverage are retained under the
 specified output path; commit only an aggregate table and short summary.
 The full pinned LTO baseline and its ranked failures are in
