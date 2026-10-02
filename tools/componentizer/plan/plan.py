@@ -899,6 +899,9 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_layout_compare.py")),
                     "--prototypes", str(audit / "import-dwarf-checks.tsv"), "--build", str(build),
                     "--out", str(audit / "layouts")], check=True)
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_second_hop_compare.py")),
+                    "--nested-report", str(audit / "layouts/nested-layout-checks.tsv"),
+                    "--build", str(build), "--out", str(audit / "layouts/second-hop")], check=True)
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_typedef_member_compare.py")),
                     "--layouts", str(audit / "layouts/import-layout-checks.tsv"),
                     "--build", str(build), "--out", str(audit / "layouts")], check=True)
@@ -936,7 +939,18 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
             if row["status"] != "layout_match":
                 missing_targets[key].add(row["target"])
                 missing_rows.append(row)
-    sought = {(module, target) for (consumer, provider, _), targets in missing_targets.items()
+    second_hop = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    second_missing_targets = collections.defaultdict(set)
+    second_missing_rows = []
+    with (audit / "layouts/second-hop/second-hop-checks.tsv").open(newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = (row["consumer"], row["provider"], row["callee"])
+            second_hop[key][row["pointee"]][row["status"]] += 1
+            if row["status"] != "layout_match":
+                second_missing_targets[key].add(row["target"])
+                second_missing_rows.append(row)
+    sought = {(module, target) for targets_by_pair in (missing_targets, second_missing_targets)
+              for (consumer, provider, _), targets in targets_by_pair.items()
               for module in (consumer, provider) for target in targets}
     exact = exact_access_counts(ir, sought)
     with (audit / "layouts/nested-access-checks.tsv").open("w", newline="") as stream:
@@ -946,6 +960,15 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
         for row in missing_rows:
             writer.writerow((row["consumer"], row["provider"], row["callee"],
                              row["pointee"], row["target"], row["status"],
+                             exact[(row["consumer"], row["target"])],
+                             exact[(row["provider"], row["target"])]))
+    with (audit / "layouts/second-hop/missing-access-checks.tsv").open("w", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("consumer", "provider", "callee", "pointee", "parent", "target",
+                         "layout_status", "consumer_exact_sites", "provider_exact_sites"))
+        for row in second_missing_rows:
+            writer.writerow((row["consumer"], row["provider"], row["callee"],
+                             row["pointee"], row["parent"], row["target"], row["status"],
                              exact[(row["consumer"], row["target"])],
                              exact[(row["provider"], row["target"])]))
     image_types = {}
@@ -993,6 +1016,15 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                         for root, members in sorted(callback_targets[key].items())}
                 imp["type_evidence"]["nested_pointer_layouts"] = {
                     root: dict(sorted(counts.items())) for root, counts in sorted(nested.get(key, {}).items())}
+                if key in second_hop:
+                    imp["type_evidence"]["second_hop_pointer_layouts"] = {
+                        root: dict(sorted(counts.items()))
+                        for root, counts in sorted(second_hop[key].items())}
+                second_targets = second_missing_targets.get(key, set())
+                if second_targets:
+                    imp["type_evidence"]["missing_second_hop_target_exact_accesses"] = {
+                        "consumer": sum(exact[(key[0], target)] for target in second_targets),
+                        "provider": sum(exact[(key[1], target)] for target in second_targets)}
                 targets = missing_targets.get(key, set())
                 if targets:
                     imp["type_evidence"]["missing_nested_target_exact_accesses"] = {
@@ -1003,7 +1035,8 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                             collections.Counter(image_types[target]["status"]
                                                 for target in targets).items()))
     if (set(declarations) != expected or set(layouts) - expected or
-            set(nested) - expected or set(typedef_members) - expected or
+            set(nested) - expected or set(second_hop) - expected or
+            set(typedef_members) - expected or
             set(callback_targets) - expected):
         raise ValueError("object type audit contains unexpected native imports")
 
@@ -1114,8 +1147,8 @@ def main():
         contracts["type_validation"] = (
             "LLVM/BTF coarse ABI, static vmlinux set8 membership and same-build C "
             "declarations checked for native handle "
-            "imports; direct aggregates, scalar typedef chains, one-hop named pointer "
-            "targets, plain typedef pointer members, and direct callback targets "
+            "imports; direct aggregates, scalar typedef chains, named pointer "
+            "targets through two bounded hops, plain typedef pointer members, and direct callback targets "
             "compared where available; "
             "deeper pointers, ownership, lifetime and "
             "kfunc callable admission unchecked")

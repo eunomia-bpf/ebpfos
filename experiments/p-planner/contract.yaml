@@ -3,9 +3,9 @@ weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
 type_validation: LLVM/BTF coarse ABI, static vmlinux set8 membership and same-build C declarations checked
-  for native handle imports; direct aggregates, scalar typedef chains, one-hop named pointer targets,
-  plain typedef pointer members, and direct callback targets compared where available; deeper pointers,
-  ownership, lifetime and kfunc callable admission unchecked
+  for native handle imports; direct aggregates, scalar typedef chains, named pointer targets through two
+  bounded hops, plain typedef pointer members, and direct callback targets compared where available; deeper
+  pointers, ownership, lifetime and kfunc callable admission unchecked
 objects:
   eventfd:
     source: fs/eventfd.c
@@ -4863,6 +4863,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        second_hop_pointer_layouts:
+          page:
+            layout_match: 2
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -4895,6 +4898,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        second_hop_pointer_layouts:
+          page:
+            layout_match: 2
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -9818,6 +9824,14 @@ objects:
           bio:
             consumer_layout_missing: 1
             layout_match: 4
+        second_hop_pointer_layouts:
+          bio:
+            both_layouts_missing: 3
+            consumer_layout_missing: 2
+            layout_match: 11
+        missing_second_hop_target_exact_accesses:
+          consumer: 0
+          provider: 0
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -9857,6 +9871,14 @@ objects:
           bio:
             consumer_layout_missing: 1
             layout_match: 4
+        second_hop_pointer_layouts:
+          bio:
+            both_layouts_missing: 3
+            consumer_layout_missing: 2
+            layout_match: 11
+        missing_second_hop_target_exact_accesses:
+          consumer: 0
+          provider: 0
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -9899,6 +9921,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        second_hop_pointer_layouts:
+          page:
+            layout_match: 2
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -9931,6 +9956,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        second_hop_pointer_layouts:
+          page:
+            layout_match: 2
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -10228,6 +10256,14 @@ objects:
             bio:
               consumer_layout_missing: 1
               layout_match: 4
+          second_hop_pointer_layouts:
+            bio:
+              both_layouts_missing: 3
+              consumer_layout_missing: 2
+              layout_match: 11
+          missing_second_hop_target_exact_accesses:
+            consumer: 0
+            provider: 0
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
@@ -10274,6 +10310,14 @@ objects:
             bio:
               consumer_layout_missing: 1
               layout_match: 4
+          second_hop_pointer_layouts:
+            bio:
+              both_layouts_missing: 3
+              consumer_layout_missing: 2
+              layout_match: 11
+          missing_second_hop_target_exact_accesses:
+            consumer: 0
+            provider: 0
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
@@ -10517,6 +10561,14 @@ objects:
             both_layouts_missing: 17
             consumer_layout_missing: 4
             layout_match: 21
+        second_hop_pointer_layouts:
+          net_device:
+            both_layouts_missing: 22
+            consumer_layout_missing: 10
+            layout_match: 106
+        missing_second_hop_target_exact_accesses:
+          consumer: 0
+          provider: 0
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -10594,6 +10646,14 @@ objects:
             both_layouts_missing: 20
             consumer_layout_missing: 1
             layout_match: 21
+        second_hop_pointer_layouts:
+          net_device:
+            both_layouts_missing: 26
+            consumer_layout_missing: 6
+            layout_match: 106
+        missing_second_hop_target_exact_accesses:
+          consumer: 0
+          provider: 0
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -10827,6 +10887,14 @@ objects:
               both_layouts_missing: 20
               consumer_layout_missing: 1
               layout_match: 21
+          second_hop_pointer_layouts:
+            net_device:
+              both_layouts_missing: 26
+              consumer_layout_missing: 6
+              layout_match: 106
+          missing_second_hop_target_exact_accesses:
+            consumer: 0
+            provider: 0
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
@@ -10872,6 +10940,14 @@ objects:
               both_layouts_missing: 17
               consumer_layout_missing: 4
               layout_match: 21
+          second_hop_pointer_layouts:
+            net_device:
+              both_layouts_missing: 22
+              consumer_layout_missing: 10
+              layout_match: 106
+          missing_second_hop_target_exact_accesses:
+            consumer: 0
+            provider: 0
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0

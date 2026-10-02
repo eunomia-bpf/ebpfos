@@ -133,6 +133,12 @@ also carry any `imports[].type_evidence.typedef_pointer_members` with the
 member alias, status, and both printed declarations, and
 `imports[].type_evidence.callback_target_layouts` with bounded target statuses
 under each callback member.
+Matching one-hop named pointer layouts are examined one further level;
+`imports[].type_evidence.second_hop_pointer_layouts` reports the occurrence
+counts by status. For missing second-hop layouts,
+`missing_second_hop_target_exact_accesses` counts exact E2 IR sites in the
+paired translation units. These counts do not resolve aliased or transitive
+accesses, pointer provenance, or lifetime.
 The target-level report is
 `nested-layout-checks.tsv` under the raw layout audit. The detailed reports and
 original layout dumps go under `--raw-out/import-types/`. The object directory
