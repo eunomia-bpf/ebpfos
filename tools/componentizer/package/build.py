@@ -134,6 +134,12 @@ def build(args):
         raise ValueError("grouped tables must share an ops type")
     if len({plan["source"] for plan in plans}) != 1:
         raise ValueError("grouped tables must share a source translation unit")
+    if plans[0]["ops_type"] == "file_operations" and args.handle_base is None:
+        raise ValueError("file_operations packages need --handle-base")
+    required_file_methods = {
+        (plan["table"], item["name"], item["target"])
+        for plan in plans for item in plan["methods"]
+    } if plans[0]["ops_type"] == "file_operations" else set()
     source_dir = out / "source"
     if args.frontend == "x86":
         if not args.x86_plugin or not args.import_plugin or not args.bound_pairs:
@@ -171,25 +177,46 @@ def build(args):
     method_ir = []
     advanced = False
     if plans[0]["ops_type"] == "file_operations":
-        if args.frontend == "x86":
-            closures = [lower_closure(input_ir, target,
-                                      out / "methods" / target,
-                                      args.x86_plugin.resolve(),
-                                      args.import_plugin.resolve(),
-                                      args.bound_pairs.resolve())
-                        for target in target_names]
-            input_ir = out / "file-closures.ll"
-            run(["llvm-link", *closures, "-S", "-o", input_ir],
-                out / "file-closures.log")
-        effects = out / "effects.ll"
-        env = dict(os.environ, EBPFOS_EFFECT_ENTRIES=",".join(target_names))
-        run(["opt", "-load-pass-plugin=" + str(effect_plugin),
-             "-passes=ebpfos-iterator-effects,verify", "-S", input_ir,
-             "-o", effects], out / "effect-lowering.log", env)
-        methods = out / "methods.ll"
-        run(["llvm-extract", *("-func=" + name for name in target_names),
-             "-S", effects, "-o", methods], out / "extract.log")
-        method_ir.append(methods)
+        for target in target_names:
+            folder = out / "methods" / target
+            folder.mkdir(parents=True, exist_ok=True)
+            try:
+                candidate_ir = (lower_closure(input_ir, target, folder,
+                                              args.x86_plugin.resolve(),
+                                              args.import_plugin.resolve(),
+                                              args.bound_pairs.resolve())
+                                if args.frontend == "x86" else input_ir)
+                effects = folder / "effects.ll"
+                env = dict(os.environ, EBPFOS_EFFECT_ENTRIES=target)
+                run(["opt", "-load-pass-plugin=" + str(effect_plugin),
+                     "-passes=ebpfos-iterator-effects,verify", "-S", candidate_ir,
+                     "-o", effects], folder / "effect-lowering.log", env)
+                isolated = folder / "isolated.ll"
+                run(["llvm-extract", "-func=" + target, "-S", effects,
+                     "-o", isolated], folder / "extract.log")
+                one = [dict(plan, methods=[item for item in plan["methods"]
+                                           if item["target"] == target])
+                       for plan in plans]
+                probe = folder / "probe"
+                probe.mkdir(exist_ok=True)
+                (probe / "wrapper.c").write_text(
+                    file_wrapper(one, args.handle_base))
+                link_object([isolated], probe / "wrapper.c", probe / "provider.bpf.o",
+                            probe, args.abi_plugin if args.frontend == "x86" else None)
+                method_ir.append(isolated)
+            except (subprocess.CalledProcessError, ValueError) as error:
+                (folder / "unsupported.txt").write_text(str(error) + "\n")
+                for plan in plans:
+                    plan["methods"] = [item for item in plan["methods"]
+                                       if item["target"] != target]
+        available = {(plan["table"], item["name"], item["target"])
+                     for plan in plans for item in plan["methods"]}
+        missing = sorted(required_file_methods - available)
+        (out / "missing-file-methods.tsv").write_text(
+            "table\tmethod\ttarget\n" +
+            "".join("\t".join(item) + "\n" for item in missing))
+        if missing:
+            raise ValueError(f"file package lacks {len(missing)} routed methods")
     elif plans[0]["ops_type"] in ("net_device_ops", "block_device_operations",
                                   "blk_mq_ops"):
         contract_plugin = None
