@@ -14,14 +14,13 @@
   edges, 5,103 inline-asm sites. Two more objects stop on state, giving
   29 state stops, five codegen failures, three BPF ELFs. Raw
   `results/u-imports-guest-c-37-20261002/`.
-- Two of three remaining ELFs now have typed `read`/`write` frames from P's
-  x86 IR. A four-vCPU KVM guest admitted both `ops_provider` programs on
-  the stock verifier (51 instructions each). Original generated section
-  was unrecognized by guest libbpf; diagnostic `SEC("syscall")` loaded.
-  Raw `results/u-imports-typed-entry-20261002/kvm/guest-syscall.log`.
-- `bad_file_open` lacks a published `open` frame adapter. No callback
-  execution or native takeover was performed. Details in
-  `P-TYPED-ENTRY-ADMISSION.md`.
+- Three of 37 objects now have diagnostic stock-verifier admissions in
+  four-vCPU KVM: two typed read/write entries (51 instructions each) and
+  the unchanged, pointer-unused `bad_file_open` body (7 instructions).
+  The latter's BTF failed optional load; no native `open` frame exists.
+  No callback execution or takeover. Raw
+  `results/u-imports-unused-entry-20261002/guest.log`; details in
+  `P-TYPED-ENTRY-ADMISSION.md` and `P-UNUSED-ENTRY-ADMISSION.md`.
 - Same-build BTF/ELF locates all 788 retained writable-root occurrences:
   592 `.data`, 70 `.rodata`, 69 `.bss`, 56 per-CPU, one ambiguous. The
   29 state stops remain; root location does not prove ownership. Raw
