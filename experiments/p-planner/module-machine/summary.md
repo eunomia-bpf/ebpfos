@@ -33,3 +33,8 @@ This is a static assembly inventory, not a KVM execution, verifier
 admission, or whole-program reachability result. U's six BPF ELFs still have
 zero programs reaching the stock verifier in its guest run. Arena compat
 supplies isolation, not verification.
+
+The follow-up [`typed-summary.md`](typed-summary.md) compares every retained
+tracepoint trampoline's LLVM declaration with the same-image BTF prototype of
+its initial iterator. It validates coarse ABI shape, not the live update
+binding.

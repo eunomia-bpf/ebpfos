@@ -139,6 +139,14 @@ The catalog includes the observed scheduler/wait queue primitives and
 `netif_carrier_on/off` as wait and net effects. Their source semantics still
 need typed bindings; `do_wait_intr_irq` includes an IRQ-spinlock handoff.
 
+`module_machine_frontier.py` reports executable assembly retained in U's
+linked closures. Given its module-assembly TSV, the planner's in-Kbuild
+inventory, the same-build `vmlinux`, and `btf_function_probe.c`, it also emits
+`typed-symbols.tsv`: one LLVM declaration shape per static-call trampoline
+compared with its initial `__traceiter_*` BTF FUNC shape. A match does not
+freeze the target. Tracepoint registration changes the static-call target,
+so runtime binding and callable admission remain separate work.
+
 `coverage.tsv` has one row for each module and discovered file table; multiple
 reasons may apply. `taxonomy.tsv` ranks reasons by candidate count.
 `service-gaps.tsv` ranks unhandled imported symbols and lists affected
