@@ -57,6 +57,11 @@ sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-kvm-<run>
+sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-variable-esize-init-<run> init
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -184,6 +189,17 @@ method closure remain in that result directory. Static capacity bounds at
 the initializer call did not establish a verifier-visible bound for the
 later `in/out` copy offset. The same rejection was reproduced by the
 current harness at `results/kfifo-ir-capacity-variable-esize-control-20261002/`.
+
+The `init` control keeps the same map layout, runtime `size/esize` guards,
+generated binding and source-derived `__kfifo_init`, while excluding the
+`in/out` paths. The stock verifier admitted it, and all four combinations
+passed four KVM calls and four direct map checks at
+`results/kfifo-ir-capacity-variable-esize-init-20261002/`. Restoring the
+three-method closure reproduced the unbounded write rejection at
+`results/kfifo-ir-capacity-variable-esize-all-postinit-20261002/`.
+This isolates the observed verifier barrier to the variable-width copy
+closure in this build; it does not show that either isolated `in` or `out`
+is independently responsible.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in

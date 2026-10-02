@@ -43,6 +43,10 @@ int kfifo_variable_esize(struct request *request)
 #endif
 	    )
 		return -1;
+#ifdef INIT_ONLY
+	if (request->op != 0)
+		return -5;
+#endif
 	if (request->op == 0) {
 		__builtin_memset(value, 0, sizeof(*value));
 		value->generation = 2;

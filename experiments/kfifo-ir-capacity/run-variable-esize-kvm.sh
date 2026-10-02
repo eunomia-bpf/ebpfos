@@ -6,6 +6,12 @@ kernel_out=$(realpath "${1:?kernel output required}")
 source_result=$(realpath "${2:?source-method result required}")
 x86_result=$(realpath "${3:?x86 descriptor result required}")
 result=$(realpath -m "${4:?result directory required}")
+method_mode=${5:-all}
+case "$method_mode" in
+	all) method_flag= ;;
+	init) method_flag=-DINIT_ONLY ;;
+	*) printf 'unsupported method mode: %s\n' "$method_mode" >&2; exit 2 ;;
+esac
 mkdir -p "$result/loader"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
@@ -17,13 +23,15 @@ for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
 done
 printf 'loader_commit=%s\nsource_method_result=%s\nx86_descriptor_result=%s\n' \
 	"$loader_commit" "$source_result" "$x86_result" > "$result/sources.txt"
+printf 'method_mode=%s\n' "$method_mode" >> "$result/sources.txt"
 
 clang-19 -target bpf -O2 -g -fshort-wchar \
+	$method_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
 	"$root/experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c" \
 	-o "$result/analysis-wrapper.ll"
-clang-19 -target bpf -O0 -g -c \
+clang-19 -target bpf -O0 -g $method_flag -c \
 	"$root/experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c" \
 	-o "$result/layout.bpf.o"
 python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
@@ -63,6 +71,7 @@ python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 	--pointer data=data --scalar in=produced --scalar out=consumed \
 	--capacity "data=$capacity" > "$result/capacity-check.log"
 clang-19 -target bpf -O2 -g -fshort-wchar \
+	$method_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-DGENERATED_BINDING -I"$result/checked" -S -emit-llvm \
 	"$root/experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c" \
@@ -99,6 +108,7 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	"$result/variable_esize.raw.o" \
 	"$work/root/opt/kfifo/variable_esize.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	$method_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-ir-capacity/variable_esize_runner.c" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
@@ -138,8 +148,14 @@ qemu_status=$?
 set -e
 grep 'KFIFO_VARIABLE_ESIZE' "$result/console.log" \
 	> "$result/summary.txt" || true
-printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
+printf 'qemu_status=%s\nmethod_mode=%s\n' "$qemu_status" \
+	"$method_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
-rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
-rg -q 'R5 unbounded memory access' "$result/console.log"
+if [ "$method_mode" = init ]; then
+	rg -q 'KFIFO_VARIABLE_ESIZE_INIT_PASS methods=1 variants=4 calls=4 map_checks=4' \
+		"$result/console.log"
+else
+	rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
+	rg -q 'R5 unbounded memory access' "$result/console.log"
+fi
