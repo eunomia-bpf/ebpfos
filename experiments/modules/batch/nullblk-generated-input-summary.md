@@ -20,3 +20,11 @@ This closes an input-wiring error, not the generic package gap. The generic
 builder still rejects `null_queue_rq` for unresolved same-unit and kernel
 imports; the prior generated-only batch count remains 5/19. Incremental
 cost: zero effects, zero arch headers, zero driver implementation lines.
+
+As a generic closure probe, recursively extracting `null_queue_rq` from the
+unchanged BPF translation unit pulled in data-transfer and allocation paths.
+The BPF backend then rejected stack arguments, a 128-bit multiply helper and
+variadic printk. Raw: `results/m3-recursive-closure-20261002/null_blk/codegen.log`.
+Whole-function recursion therefore does not yield an admissible no-storage
+package; the queue route's scalar frame also needs a source-compatible
+adapter before a generated `queue_rq` package can be run.
