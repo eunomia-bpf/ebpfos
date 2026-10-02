@@ -36,6 +36,7 @@ static cl::opt<std::string> Out("out", cl::Required);
 static cl::opt<unsigned> Start("start", cl::init(0));
 static cl::opt<unsigned> Count("count", cl::init(0));
 static cl::opt<std::string> SelectionFile("selection-file", cl::init(""));
+static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
 
 struct Closure {
   DenseSet<const GlobalValue *> globals;
@@ -60,9 +61,18 @@ struct Closure {
     if (!functions.insert(function).second || function->isDeclaration()) return;
     globals.insert(function);
     for (Instruction &instruction : instructions(function)) {
-      if (auto *call = dyn_cast<CallBase>(&instruction))
+      if (auto *call = dyn_cast<CallBase>(&instruction)) {
         if (Function *callee = call->getCalledFunction())
           visitFunction(callee);
+        // A constant callback passed to a copied helper belongs to this
+        // unit too: specializing the helper can turn its indirect call into
+        // a direct call without admitting native function pointers to BPF.
+        if (ConstantCallbacks)
+          for (Use &argument : call->args())
+            if (auto *callback = dyn_cast<Function>(
+                    argument->stripPointerCasts()))
+              visitFunction(callback);
+      }
       for (Value *operand : instruction.operands()) visitData(operand);
     }
   }
@@ -269,6 +279,12 @@ int main(int argc, char **argv) {
         } else {
           indirectCalls++;
         }
+        if (ConstantCallbacks)
+          for (const Use &argument : call->args())
+            if (auto *callback = dyn_cast<Function>(
+                    argument->stripPointerCasts()))
+              if (!callback->isDeclaration())
+                calleeIds.push_back(indices.lookup(callback));
       }
     std::sort(calleeIds.begin(), calleeIds.end());
     calleeIds.erase(std::unique(calleeIds.begin(), calleeIds.end()),
