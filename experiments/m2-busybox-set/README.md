@@ -147,3 +147,26 @@ python3 experiments/m2-busybox-set/analyze.py \
 intermediate inventories, generated table, compiler logs and guest logs are
 under `results/m2-busybox-same-image-20261002/`. The report counts verifier
 admission for synthetic entries, not live component execution.
+
+## Repeated execution-set rounds
+
+The original raw trace under `/tmp` was lost in the workspace restart. The
+durable `results/m2-busybox-frontier-20261001/executed-frontier.tsv` retains
+all 1,077 exact-joined names and their trace event counts. For each new
+committed compiler or KOperation revision, run one fresh directory:
+
+```sh
+python3 experiments/m2-busybox-set/rerun.py \
+  --ir /path/to/lto-vmlinux.o.0.4.opt.bc \
+  --image /path/to/matching/arch/x86/boot/bzImage \
+  --out results/m2-busybox-cycle-YYYYMMDD/round-REVISION
+```
+
+The driver joins preserved names to the supplied IR, generates the exact-form
+KOperation table, compiles each matched function with the committed pass
+sources, and loads emitted objects in real four-vCPU KVM batches on the
+matching image. It updates `joined.md` and `current.md` only after every
+selected result and guest batch completes. `current.md` ranks first failures
+and single-form x86 blockers; raw compiler, form and guest logs stay under the
+round directory. A new image may match fewer than 1,077 names; the report
+states the matched denominator and lists missing names in `unmatched.txt`.

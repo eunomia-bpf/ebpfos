@@ -118,7 +118,8 @@ def main():
         for kind, asm, constraints, signature, name, effect, call in csv.reader(
                 stream, delimiter="\t"):
             form = (kind, asm, constraints, signature, effect, call)
-            if kind == "module_asm" or name not in by_name or \
+            if kind == "module_asm" or (kind == "asm" and not asm) or \
+                    name not in by_name or \
                     rules.get(form, "unmapped") != "unmapped":
                 continue
             direct[by_name[name]].add(form)
@@ -228,7 +229,7 @@ def main():
                "additional exact forms from the LTO IR before KOperation "
                "generation. ") +
               f"Lowering table SHA-256: `{table_hash}`. Source: "
-              "the saved whole-kernel vmlinux inventory and the real 4-vCPU "
+              "the linked vmlinux inventory and the real 4-vCPU "
               "BusyBox KVM trace. " +
               ("Trace and LTO use the same image. " if args.same_image else
                "Trace and LTO images differ, so exact joins are comparative. ") +
