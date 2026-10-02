@@ -23,9 +23,12 @@ reports an error; its candidate cleanup hook is not called. The control FD
 also reopens its gate on close.
 The `component-runtime-replace` KVM guest connects these callbacks to the real
 admission, gate and publish ioctls. Its verified toy provider imports the state
-chunk through its own entrypoint after admission; a faulting V3 import invokes
-`abort_import` and `abort_candidate` and leaves V2 live while both caller loops
+chunk through its own entrypoint after admission. A faulting V3 import invokes
+`abort_import` and `abort_candidate`, leaving V2 live while both caller loops
 continue.
+The two-role runtime guest seals two independently verified entrypoints in one
+`admit` callback and publishes them together through `ebpfos_runtime_replace_at`.
+Its companion guest checks the same package through `ebpfosctl publish-at`.
 If `quiesce` fails, replacement calls `resume` to release any gates it may
 have acquired; the callback must also tolerate no gate being held.
 If `resume` fails, replacement returns its error. A publication that already

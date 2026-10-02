@@ -14,11 +14,14 @@
  *   - an unknown role has no route (ENOENT) and no provider is entered;
  *   - a method belonging to the other role enters the selected provider,
  *     whose contract rejects it with EPROTO;
- *   - the whole package is replaced by one atomic epoch switch, and afterwards
- *     the same calls resolve to the new epoch and the new programs.
+ *   - both roles publish in one epoch switch; reusing consumed grants for a
+ *     later replacement is refused while the old bundle remains live.
  */
 #define _GNU_SOURCE
 #include "ebpfos-elf.h"
+#ifdef RUNTIME_API
+#include "ebpfos_runtime.h"
+#endif
 
 #include <errno.h>
 #include <fcntl.h>
@@ -213,6 +216,7 @@ static int runtime_entries(int control, int admission_fd, uint64_t *entries)
 	return 0;
 }
 
+#ifndef RUNTIME_API
 static int publish_with_cli(const struct ebpfos_ioc_root_publish *request)
 {
 	char handle[32], expected[32], target[32], roles[2][64];
@@ -249,10 +253,96 @@ static int publish_with_cli(const struct ebpfos_ioc_root_publish *request)
 	return waited == child && WIFEXITED(status) && !WEXITSTATUS(status) ?
 		0 : -1;
 }
+#else
+struct runtime_context {
+	int control;
+	int gate;
+};
+
+static int admit_package(const struct ebpfos_runtime_package *package,
+			 void *context)
+{
+	struct runtime_context *runtime = context;
+	size_t index;
+	if (package->program_count != 2) {
+		errno = EINVAL;
+		return -1;
+	}
+	for (index = 0; index < 2; index++)
+		if (seal(runtime->control, role_specs[index].descriptor,
+			 package->program_fds[index], -1, &role_specs[index].prog_id,
+			 &role_specs[index].admission_fd))
+			return -1;
+	return 0;
+}
+
+static void abort_package(const struct ebpfos_runtime_package *package,
+			  void *context)
+{
+	(void)package;
+	(void)context;
+	for (size_t index = 0; index < 2; index++) {
+		if (role_specs[index].admission_fd >= 0)
+			close(role_specs[index].admission_fd);
+		role_specs[index].admission_fd = -1;
+	}
+}
+
+static int quiesce_package(uint64_t handle, uint64_t epoch, void *context)
+{
+	struct runtime_context *runtime = context;
+	runtime->gate = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+	if (runtime->gate < 0)
+		return -1;
+	if (ebpfos_runtime_kernel_quiesce(runtime->gate, handle, epoch)) {
+		int error = errno;
+		close(runtime->gate);
+		runtime->gate = -1;
+		errno = error;
+		return -1;
+	}
+	return 0;
+}
+
+static int resume_package(uint64_t handle, void *context)
+{
+	struct runtime_context *runtime = context;
+	(void)handle;
+	if (runtime->gate < 0)
+		return 0;
+	if (ebpfos_runtime_kernel_resume(runtime->gate))
+		return -1;
+	close(runtime->gate);
+	runtime->gate = -1;
+	return 0;
+}
+
+static int publish_package(uint64_t handle, uint64_t expected, uint64_t target,
+			   const struct ebpfos_runtime_package *package,
+			   void *context)
+{
+	struct runtime_context *runtime = context;
+	struct ebpfos_ioc_root_publish request = {
+		.object_id = handle, .expected_epoch = expected,
+		.target_epoch = target, .role_count = package->program_count,
+	};
+	for (size_t index = 0; index < package->program_count; index++) {
+		request.roles[index].role_type = role_specs[index].role_type;
+		request.roles[index].admission_fd = role_specs[index].admission_fd;
+	}
+	return ioctl(runtime->control, EBPFOS_IOC_ROOT_PUBLISH, &request);
+}
+#endif
 
 int main(void)
 {
 	struct ebpfos_prepared_program_set provider_set = { 0 };
+#ifdef RUNTIME_API
+	struct ebpfos_runtime *runtime = NULL;
+	struct runtime_context runtime_context = { .gate = -1 };
+	struct ebpfos_handle_info handle_info;
+	struct ebpfos_runtime_package package;
+#endif
 	int control = -1, caller = -1;
 	int provider_adm[2] = { -1, -1 };
 	uint32_t provider_id[2] = { 0, 0 };
@@ -265,12 +355,7 @@ int main(void)
 	if (control < 0)
 		goto out;
 
-	/*
-	 * Prepare both entrypoints of the object as independent programs, seal
-	 * each as its own role, then publish both in one epoch switch.  A role
-	 * that fails to load, seal or satisfy the package contract aborts the
-	 * publication, so the previous epoch stays live.
-	 */
+	/* Prepare both entrypoints as independent verified programs. */
 	{
 		struct ebpfos_program_load_opts entry_opts = {
 			.prog_type = BPF_PROG_TYPE_SYSCALL,
@@ -280,17 +365,43 @@ int main(void)
 			{ SECTION_ONE, &entry_opts },
 			{ SECTION_TWO, &entry_opts },
 		};
-		struct ebpfos_ioc_root_publish request = {
-			.version = 1, .object_id = OBJECT,
-			.expected_epoch = 0, .target_epoch = 7,
-			.flags = UINT32_MAX,
-			.role_count = 2,
-		};
-
 		if (ebpfos_prepare_program_set(ROOT "/dispatch.bpf.o", members, 2,
 					       &provider_set) ||
 		    provider_set.count != 2)
 			goto out;
+	}
+#ifdef RUNTIME_API
+	{
+		package = (struct ebpfos_runtime_package) {
+			.name = "dispatch-two-role",
+			.program_fds = provider_set.fds,
+			.program_count = 2,
+		};
+		struct ebpfos_contract_ops ops = {
+			.admit = admit_package, .quiesce = quiesce_package,
+			.resume = resume_package, .publish = publish_package,
+			.abort_candidate = abort_package,
+			.context = &runtime_context,
+		};
+		runtime_context.control = control;
+		runtime = ebpfos_runtime_create();
+		if (!runtime || ebpfos_runtime_register(runtime, OBJECT, 0,
+				NULL, &ops) ||
+		    ebpfos_runtime_replace_at(runtime, OBJECT, 0, 7, &package) ||
+		    ebpfos_runtime_lookup(runtime, OBJECT, &handle_info) ||
+		    handle_info.epoch != 7 || handle_info.package != &package) {
+			fprintf(stderr, "runtime package publication failed\n");
+			goto out;
+		}
+		printf("RUNTIME_PACKAGE_PUBLISH_PASS roles=2 epoch=7\n");
+	}
+#else
+	{
+		struct ebpfos_ioc_root_publish request = {
+			.version = 1, .object_id = OBJECT,
+			.expected_epoch = 0, .target_epoch = 7,
+			.flags = UINT32_MAX, .role_count = 2,
+		};
 		for (index = 0; index < 2; index++) {
 			if (seal(control, role_specs[index].descriptor,
 				 provider_set.fds[index], -1,
@@ -305,6 +416,7 @@ int main(void)
 			goto out;
 		}
 	}
+#endif
 	for (index = 0; index < 2; index++) {
 		provider_id[index] = role_specs[index].prog_id;
 		provider_adm[index] = role_specs[index].admission_fd;
@@ -417,5 +529,8 @@ out:
 	ebpfos_discard_prepared_program_set(&provider_set);
 	if (control >= 0)
 		close(control);
+#ifdef RUNTIME_API
+	ebpfos_runtime_destroy(runtime);
+#endif
 	return result;
 }

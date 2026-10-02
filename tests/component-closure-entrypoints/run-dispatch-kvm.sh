@@ -12,12 +12,14 @@
 #   role B / method 47 must reach entry.two  -> 5*5+2 = 27
 #   an unknown role has no route (ENOENT); a wrong method enters the selected
 #   provider and is rejected by its contract;
-#   a replacement moves both calls to the new epoch with the same handles.
+#   a refused replacement retains both roles and the published epoch.
 set -eu
 
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 kernel_out=${1:?kernel output directory required}
 result=${2:-}
+mode=${3:-cli}
+case "$mode" in cli|api) ;; *) echo "unknown dispatch mode: $mode" >&2; exit 2 ;; esac
 tests="$root/tests/component-closure-entrypoints"
 work=$(mktemp -d "${TMPDIR:-/tmp}/ebpfos-dispatch-kvm.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
@@ -35,20 +37,32 @@ test -n "$call_id"
 python3 "$root/tests/component-call-execution/package.py" \
 	--output "$work/package" --names entry-one entry-two
 
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-DDISPATCH_CALL_BTF_ID="$call_id" \
-	-I"$root/cmd" -I"$root/kernel/include/uapi" \
-	"$tests/runner-dispatch.c" "$root/cmd/ebpfos-elf.c" \
-	-o "$work/runner"
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
-	"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \
-	-o "$work/ebpfosctl"
+if [ "$mode" = api ]; then
+	cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
+		-DRUNTIME_API -DDISPATCH_CALL_BTF_ID="$call_id" \
+		-I"$root/cmd" -I"$root/runtime/include" \
+		-I"$root/kernel/include/uapi" \
+		"$tests/runner-dispatch.c" "$root/cmd/ebpfos-elf.c" \
+		"$root/runtime/ebpfos_runtime.c" \
+		"$root/runtime/ebpfos_control.c" -o "$work/runner"
+else
+	cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+		-DDISPATCH_CALL_BTF_ID="$call_id" \
+		-I"$root/cmd" -I"$root/kernel/include/uapi" \
+		"$tests/runner-dispatch.c" "$root/cmd/ebpfos-elf.c" \
+		-o "$work/runner"
+	cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+		-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
+		"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \
+		-o "$work/ebpfosctl"
+fi
 
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/dispatch"
 cp /bin/busybox "$work/root/bin/"
 cp "$work/runner" "$work/root/bin/runner"
-cp "$work/ebpfosctl" "$work/root/bin/ebpfosctl"
+if [ "$mode" = cli ]; then
+	cp "$work/ebpfosctl" "$work/root/bin/ebpfosctl"
+fi
 cp "$work/dispatch.bpf.o" "$work/root/opt/dispatch/"
 cp "$work/caller-dispatch.bpf.o" "$work/root/opt/dispatch/caller.bpf.o"
 cp "$work/package"/* "$work/root/opt/dispatch/"
@@ -81,4 +95,8 @@ fail() {
 [ "$status" -eq 0 ] || [ "$status" -eq 124 ] || fail "qemu_status=$status"
 grep -q COMPONENT_PACKAGE_DISPATCH_PASS "$console" || fail "no_pass_token"
 grep -q COMPONENT_PACKAGE_DISPATCH_FAIL "$console" && fail "guest_reported_fail"
-printf 'COMPONENT_PACKAGE_DISPATCH_KVM_PASS\n'
+if [ "$mode" = api ]; then
+	grep -q 'RUNTIME_PACKAGE_PUBLISH_PASS roles=2 epoch=7' "$console" || \
+		fail "no_runtime_publish_token"
+fi
+printf 'COMPONENT_PACKAGE_DISPATCH_KVM_PASS mode=%s\n' "$mode"
