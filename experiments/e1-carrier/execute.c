@@ -42,11 +42,8 @@ static void descriptor_init(struct ebpfos_component_desc_v1 *d)
 	d->format_version = EBPFOS_ADMISSION_FORMAT_VERSION;
 	d->header_size = sizeof(*d);
 	d->total_size = sizeof(*d);
-	d->flags = EBPFOS_COMPONENT_F_TEST_ONLY;
 	d->domain = EBPFOS_COMPONENT_DOMAIN_COMPONENT;
 	d->use = 12; /* EBPFOS_COMPONENT_USE_CALL_PROVIDER */
-	d->code_format = EBPFOS_COMPONENT_CODE_BPF_ELF;
-	d->verifier_profile = EBPFOS_VERIFIER_PROFILE_COMPONENT_CALL;
 	d->abi_id = 0x454243414c4c0001ULL;
 	d->abi_version = 1;
 	d->context_size = 304;

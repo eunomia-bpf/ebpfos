@@ -42,6 +42,8 @@ does not carry package identity or digest fields.
 The 1024-byte descriptor still has reserved wire space at the old metadata
 offsets so existing ioctl records keep their layout; admission reads only the
 format header and typed call fields.
+The former descriptor flag, code-format and verifier-profile declarations are
+also reserved bytes; the actual loaded BPF program type governs dispatch.
 Admission status keeps the same ioctl sizes. Former digest and map-rehash
 output slots are reserved and zeroed; program/map IDs and invocation counters
 remain available for diagnostics.
