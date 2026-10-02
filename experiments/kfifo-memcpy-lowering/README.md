@@ -214,3 +214,18 @@ lengths or address spaces. The request offsets and length are checked at
 16 before map access; keeping those checked values in local scalars was
 necessary for the verifier to retain their bounds across the map lookup
 in this compilation. The map is test storage, not isolation or verification.
+
+The same script accepts `stack` as a third argument. This puts the source
+bytes in a 32-byte BPF stack array and keeps the destination in the map
+value. The C entry still calls `__builtin_memmove`, but LLVM 19 proves the
+two objects disjoint and emits dynamic `llvm.memcpy`; the existing generic
+memcpy lowering handles it. In
+`results/kfifo-memmove-stack-to-map-20261002/`, all 4,352 offset and length
+cases passed in the same KVM image, with the complete destination map value
+compared after each call. This is one concrete case where ordinary alias
+analysis selects a simpler copy primitive without a handwritten
+subsystem rule.
+
+```sh
+sh experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh .build/kernel-x86_64 results/kfifo-memmove-stack-to-map-<run> stack
+```

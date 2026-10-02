@@ -49,8 +49,16 @@ int main(void)
 				for (uint32_t i = 0; i < 32; i++)
 					actual.data[i] = expected.data[i] =
 						(uint8_t)(i * 7 + cases);
+#ifdef STACK_SOURCE
+				uint8_t source_buffer[32];
+				for (uint32_t i = 0; i < 32; i++)
+					source_buffer[i] = (uint8_t)(i * 11 + cases);
+				memmove(expected.data + dest,
+					source_buffer + source, length);
+#else
 				memmove(expected.data + dest,
 					expected.data + source, length);
+#endif
 				attr.test.prog_fd = program;
 				attr.test.ctx_in = (uintptr_t)&request;
 				attr.test.ctx_size_in = sizeof(request);

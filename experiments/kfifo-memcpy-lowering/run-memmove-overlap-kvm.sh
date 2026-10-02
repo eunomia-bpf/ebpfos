@@ -4,6 +4,12 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 kernel_out=${1:?kernel output directory required}
 result=$(realpath -m "${2:?result directory required}")
+source_mode=${3:-map}
+case "$source_mode" in
+	map) source_flag= ;;
+	stack) source_flag=-DSTACK_SOURCE ;;
+	*) printf 'unsupported source mode: %s\n' "$source_mode" >&2; exit 2 ;;
+esac
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
@@ -20,15 +26,21 @@ clang++-19 -std=c++17 -fPIC -shared -O2 \
 	"$root/experiments/kfifo-memcpy-lowering/expand_memcpy.cpp" \
 	-o "$result/expand_memcpy.so" \
 	$(llvm-config-19 --ldflags --libs core passes support)
-clang-19 -target bpf -O2 -g -S -emit-llvm \
+clang-19 -target bpf -O2 -g $source_flag -S -emit-llvm \
 	"$root/experiments/kfifo-memcpy-lowering/memmove_overlap.bpf.c" \
 	-o "$result/original.ll"
-rg -q 'call void @llvm.memmove' "$result/original.ll"
+if [ "$source_mode" = stack ]; then
+	rg -q 'call void @llvm.memcpy' "$result/original.ll"
+	copy_pass=expand-dynamic-memcpy
+else
+	rg -q 'call void @llvm.memmove' "$result/original.ll"
+	copy_pass=expand-dynamic-memmove
+fi
 opt-19 -load-pass-plugin="$result/expand_memcpy.so" \
-	-passes=expand-dynamic-memmove -S "$result/original.ll" \
+	-passes="$copy_pass" -S "$result/original.ll" \
 	-o "$result/expanded.ll"
-if rg -q 'call void @llvm.memmove' "$result/expanded.ll"; then
-	printf 'dynamic memmove remained after lowering\n' >&2
+if rg -q 'call void @llvm.memmove|call void @llvm.memcpy' "$result/expanded.ll"; then
+	printf 'dynamic copy intrinsic remained after lowering\n' >&2
 	exit 1
 fi
 llvm-as-19 "$result/expanded.ll" -o "$result/expanded.bc"
@@ -38,6 +50,7 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
 	"$result/overlap.raw.o" "$work/root/opt/memmove/overlap.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	$source_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-memcpy-lowering/memmove_overlap_runner.c" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
@@ -74,6 +87,7 @@ qemu_status=$?
 set -e
 grep 'MEMMOVE_OVERLAP' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
+printf 'source_mode=%s\n' "$source_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -Eq 'MEMMOVE_OVERLAP_LOAD_REJECT|MEMMOVE_OVERLAP_EXEC_PASS' \
