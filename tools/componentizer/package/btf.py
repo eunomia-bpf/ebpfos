@@ -37,31 +37,40 @@ class BTF:
     def ops(self, struct_name, selected=None):
         matches = [type_id for type_id, (kind, _) in self.types.items()
                    if kind.startswith(f"STRUCT '{struct_name}' ")]
-        if len(matches) != 1:
-            raise ValueError(f"expected one BTF struct {struct_name}, found {len(matches)}")
-        members = []
-        for line in self.types[matches[0]][1]:
-            match = re.match(r"\s*'([^']+)' type_id=(\d+) bits_offset=(\d+)", line)
-            if not match:
-                continue
-            member, type_id, offset = match[1], int(match[2]), int(match[3])
-            if selected is not None and member not in selected:
-                continue
-            if not self.types[type_id][0].startswith("PTR "):
-                continue
-            proto_id = self.referenced(type_id)
-            proto, args = self.types[proto_id]
-            if not proto.startswith("FUNC_PROTO "):
-                continue
-            if offset % 64:
-                raise ValueError(f"{struct_name}.{member} is not pointer aligned")
-            ret = int(re.search(r"ret_type_id=(\d+)", proto)[1])
-            arg_types = []
-            for arg in args:
-                found = re.search(r"type_id=(\d+)", arg)
-                if not found:
-                    raise ValueError(f"unrecognized BTF argument {arg}")
-                arg_types.append(self.name(int(found[1])))
-            members.append(dict(name=member, slot=offset // 64,
-                                result=self.name(ret), args=arg_types))
-        return members
+        if not matches:
+            raise ValueError(f"expected BTF struct {struct_name}, found none")
+        variants = []
+        for type_id in matches:
+            kind, lines = self.types[type_id]
+            size = int(re.search(r"\bsize=(\d+)", kind)[1])
+            members = []
+            for line in lines:
+                match = re.match(r"\s*'([^']+)' type_id=(\d+) bits_offset=(\d+)", line)
+                if not match:
+                    continue
+                member, member_type, offset = match[1], int(match[2]), int(match[3])
+                if not self.types[member_type][0].startswith("PTR "):
+                    members.append((member, offset, None))
+                    continue
+                proto_id = self.referenced(member_type)
+                proto, args = self.types[proto_id]
+                if not proto.startswith("FUNC_PROTO "):
+                    members.append((member, offset, None))
+                    continue
+                if offset % 64:
+                    raise ValueError(f"{struct_name}.{member} is not pointer aligned")
+                ret = int(re.search(r"ret_type_id=(\d+)", proto)[1])
+                arg_types = []
+                for arg in args:
+                    found = re.search(r"type_id=(\d+)", arg)
+                    if not found:
+                        raise ValueError(f"unrecognized BTF argument {arg}")
+                    arg_types.append(self.name(int(found[1])))
+                members.append((member, offset, (self.name(ret), tuple(arg_types))))
+            variants.append((size, members))
+        if any(variant != variants[0] for variant in variants[1:]):
+            raise ValueError(f"conflicting BTF struct {struct_name} definitions")
+        return [dict(name=name, slot=offset // 64, result=proto[0],
+                     args=list(proto[1]))
+                for name, offset, proto in variants[0][1]
+                if proto is not None and (selected is None or name in selected)]
