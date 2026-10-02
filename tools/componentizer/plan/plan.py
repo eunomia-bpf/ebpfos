@@ -785,7 +785,17 @@ def attach_wait_handoffs(contracts, data, definitions):
                         break
 
 
-def import_object_evidence(contracts, build, out, raw_out):
+def exact_access_counts(ir, sought):
+    counts = collections.Counter()
+    for kind, module, fields in records(ir, "E2IR"):
+        if kind == "access" and len(fields) == 8 and fields[4] == "exact":
+            key = (module, fields[1])
+            if key in sought:
+                counts[key] += 1
+    return counts
+
+
+def import_object_evidence(contracts, ir, build, out, raw_out):
     audit = raw_out / "import-types"
     audit.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_dwarf_compare.py")),
@@ -802,9 +812,27 @@ def import_object_evidence(contracts, build, out, raw_out):
         for row in csv.DictReader(stream, delimiter="\t"):
             layouts[(row["consumer"], row["provider"], row["callee"])][row["pointee"]] = row["status"]
     nested = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    missing_targets = collections.defaultdict(set)
+    missing_rows = []
     with (audit / "layouts/nested-layout-checks.tsv").open(newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
-            nested[(row["consumer"], row["provider"], row["callee"])][row["pointee"]][row["status"]] += 1
+            key = (row["consumer"], row["provider"], row["callee"])
+            nested[key][row["pointee"]][row["status"]] += 1
+            if row["status"] != "layout_match":
+                missing_targets[key].add(row["target"])
+                missing_rows.append(row)
+    sought = {(module, target) for (consumer, provider, _), targets in missing_targets.items()
+              for module in (consumer, provider) for target in targets}
+    exact = exact_access_counts(ir, sought)
+    with (audit / "layouts/nested-access-checks.tsv").open("w", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("consumer", "provider", "callee", "pointee", "target",
+                         "layout_status", "consumer_exact_sites", "provider_exact_sites"))
+        for row in missing_rows:
+            writer.writerow((row["consumer"], row["provider"], row["callee"],
+                             row["pointee"], row["target"], row["status"],
+                             exact[(row["consumer"], row["target"])],
+                             exact[(row["provider"], row["target"])]))
     expected = set()
     for plan in contracts["objects"].values():
         for cut in (plan, plan["combined_cut"]):
@@ -822,6 +850,11 @@ def import_object_evidence(contracts, build, out, raw_out):
                 imp["type_evidence"]["direct_pointee_layouts"] = dict(sorted(layouts.get(key, {}).items()))
                 imp["type_evidence"]["nested_pointer_layouts"] = {
                     root: dict(sorted(counts.items())) for root, counts in sorted(nested.get(key, {}).items())}
+                targets = missing_targets.get(key, set())
+                if targets:
+                    imp["type_evidence"]["missing_nested_target_exact_accesses"] = {
+                        "consumer": sum(exact[(key[0], target)] for target in targets),
+                        "provider": sum(exact[(key[1], target)] for target in targets)}
     if set(declarations) != expected or set(layouts) - expected or set(nested) - expected:
         raise ValueError("object type audit contains unexpected native imports")
 
@@ -901,7 +934,7 @@ def main():
             "LLVM signature equality and same-image BTF coarse ABI checked for native "
             "handle imports; pointer shapes, ownership, lifetime and kfunc callable admission unchecked")
     if args.object_build:
-        import_object_evidence(contracts, args.object_build, args.out, args.raw_out)
+        import_object_evidence(contracts, args.ir, args.object_build, args.out, args.raw_out)
         contracts["type_validation"] = (
             "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
             "imports; direct aggregates, scalar typedef chains, and one-hop named pointer "

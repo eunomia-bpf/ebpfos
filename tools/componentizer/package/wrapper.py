@@ -175,9 +175,10 @@ def file_wrapper(plans, handle_base):
         __builtin_memcpy(&offset, frame->input, 8);
         __builtin_memcpy(&whence, frame->input + 8, 4);
         {dispatch}
-        frame->status = 0;
-        __builtin_memcpy(frame->output, &result, 8);
-        frame->output_size = 8;'''
+        if (result < 0) {{ frame->status = (s32)result; frame->output_size = 0; }}
+        else {{ frame->status = 0;
+               __builtin_memcpy(frame->output, &result, 8);
+               frame->output_size = 8; }}'''
         cases.append(f"    case {method_id}: {{\n        {body}\n        return 0;\n    }}")
     return FRAME + "struct iter_state { u64 remaining, steps; };\n" + \
         "\n".join(sorted(set(declarations))) + f'''

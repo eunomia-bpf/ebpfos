@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 from plan import (attach_lock_candidates, attach_wait_handoffs, combined_cut, cut,
-                  external_definitions, external_entries)
+                  exact_access_counts, external_definitions, external_entries)
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
@@ -126,6 +126,13 @@ def main():
         assert audit["objects"]["example"]["combined_cut"]["imports"][0][
             "wait_handoff_candidate"]["provider"] == "kernel/wait.c"
         assert "wait_handoff_candidate" not in partial
+        audit_ir = pathlib.Path(directory) / "ir"
+        audit_ir.mkdir()
+        (audit_ir / "example.tsv").write_text(
+            "E2IR\taccess\t/workspaces/repository/kernel/drivers/example.c\tf\twidget\tstate\tR\texact\tkernel/include/widget.h:1\t-\tuse\n"
+            "E2IR\taccess\t/workspaces/repository/kernel/drivers/example.c\tf\twidget\tstate\tR\tmay-alias\tkernel/include/widget.h:2\t-\tuse\n")
+        assert exact_access_counts(audit_ir, {("drivers/example.c", "widget")}) == {
+            ("drivers/example.c", "widget"): 1}
     print("planner cut fixture: ok")
 
 

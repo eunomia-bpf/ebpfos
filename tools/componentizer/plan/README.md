@@ -113,6 +113,12 @@ original layout dumps go under `--raw-out/import-types/`. The object directory
 must come from the same Kbuild run as the IR inventory and `vmlinux`. These
 fields report type evidence for consumers; they do not confer callable or
 ownership authority.
+For unavailable named one-hop layouts, `nested-access-checks.tsv` counts exact
+E2 IR accesses to that struct in the importing and provider translation units,
+including header-attributed sites. The contract carries pair totals as
+`imports[].type_evidence.missing_nested_target_exact_accesses`. Zero means no
+exact named access was recorded in these units; inexact/aliased accesses and
+accesses in other units remain unresolved.
 
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a

@@ -4094,6 +4094,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -4118,6 +4121,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: wake_up_partner
       callee: __wake_up
       location: kernel/fs/pipe.c:1118
@@ -8312,6 +8318,9 @@ objects:
           bio:
             consumer_layout_missing: 1
             layout_match: 4
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: brd_submit_bio
       callee: bio_endio
       location: kernel/drivers/block/brd.c:218
@@ -8336,6 +8345,9 @@ objects:
           bio:
             consumer_layout_missing: 1
             layout_match: 4
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: brd_do_discard
       callee: __xa_erase
       location: kernel/drivers/block/brd.c:192
@@ -8370,6 +8382,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: brd_insert_page
       callee: alloc_pages_noprof
       location: kernel/drivers/block/brd.c:91
@@ -8394,6 +8409,9 @@ objects:
           page:
             both_layouts_missing: 1
             layout_match: 1
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: brd_insert_page
       callee: __xa_cmpxchg
       location: kernel/drivers/block/brd.c:96
@@ -8676,6 +8694,9 @@ objects:
             bio:
               consumer_layout_missing: 1
               layout_match: 4
+          missing_nested_target_exact_accesses:
+            consumer: 0
+            provider: 0
       - source: drivers/block/brd.c
         caller: brd_submit_bio
         callee: brd_rw_bvec
@@ -8707,6 +8728,9 @@ objects:
             bio:
               consumer_layout_missing: 1
               layout_match: 4
+          missing_nested_target_exact_accesses:
+            consumer: 0
+            provider: 0
       inlined_helpers:
       - source: drivers/block/brd.c
         caller: brd_submit_bio
@@ -8920,6 +8944,9 @@ objects:
             both_layouts_missing: 17
             consumer_layout_missing: 4
             layout_match: 21
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: dummy_xmit
       callee: consume_skb
       location: kernel/drivers/net/dummy.c:67
@@ -8952,6 +8979,9 @@ objects:
             both_layouts_missing: 20
             consumer_layout_missing: 1
             layout_match: 21
+        missing_nested_target_exact_accesses:
+          consumer: 0
+          provider: 0
     - caller: dummy_change_carrier
       callee: netif_carrier_on
       location: kernel/drivers/net/dummy.c:82
@@ -9114,6 +9144,9 @@ objects:
               both_layouts_missing: 20
               consumer_layout_missing: 1
               layout_match: 21
+          missing_nested_target_exact_accesses:
+            consumer: 0
+            provider: 0
       - source: drivers/net/dummy.c
         caller: dummy_setup
         callee: ether_setup
@@ -9140,6 +9173,9 @@ objects:
               both_layouts_missing: 17
               consumer_layout_missing: 4
               layout_match: 21
+          missing_nested_target_exact_accesses:
+            consumer: 0
+            provider: 0
       - source: drivers/net/dummy.c
         caller: dummy_xmit
         callee: consume_skb
