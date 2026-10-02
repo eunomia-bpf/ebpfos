@@ -41,6 +41,7 @@ if [ -z "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
     python3 "$ROOT/experiments/modules/net/package.py" \
         --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
         $SOURCE_FLAG > "$RUN/package.log"
+    SOURCE_DEFINE="$SOURCE_DEFINE -DM2_PACKAGE_EFFECT_NAMES -I$RUN/records"
 fi
 if [ "${M2_STRUCTOPS_BENCH:-0}" = 1 ]; then
     SOURCE_DEFINE="$SOURCE_DEFINE -DEBPFOS_STRUCTOPS_BENCH -I$ROOT/runtime/structops-eval"

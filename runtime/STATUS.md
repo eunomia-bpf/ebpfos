@@ -17,16 +17,13 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 7/7 PASS at
-  `results/kvm-test-20261002T002235Z/`; build log at
-  `results/r-readonly-ioctl-final-20261002/make-kvm-test.log`.
+  `results/kvm-test-20261002T010328Z/`; build log at
+  `results/r-package-descriptor-20261002/retry-make-kvm-test.log`.
 - Call, noop, replacement and two-role packages use minimal typed descriptors
   and direct publication. Closure and ELF host checks pass at
   `results/r-relocation-options-20261001/`.
-- Deleted unused package/JSON/continuation identity tooling and its old
-  closure fixtures; `make component-closure-entrypoints-check` still passes.
-- Removed the unused ELF artifact digest/manifest/policy callback path while
-  keeping image measurements as optional loader diagnostics;
-  `make elf-program-set-check` passes.
+- Closure and ELF host checks pass; legacy identity/manifest/policy callbacks
+  are gone while image measurements remain optional loader diagnostics.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
@@ -35,5 +32,9 @@
 - BTF-generated struct_ops candidates for `file_operations` and
   `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
   KVM comparison is in `runtime/structops-eval/README.md`.
-- Next: audit compatibility descriptor fields without changing verifier
-  behavior or the typed publication ABI.
+- Minimal typed descriptor serialization is shared by call tests, M2/M3
+  providers and componentizer packages. Effect IDs/names come from ELF imports
+  and matching kernel BTF; host checks cover char, net, null block and seal at
+  `results/r-package-descriptor-20261002/`.
+- Next: audit remaining compatibility descriptor fields without changing
+  verifier behavior or typed publication.

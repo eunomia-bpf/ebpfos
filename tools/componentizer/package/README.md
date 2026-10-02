@@ -27,7 +27,7 @@ does not invent ownership or effect contracts for those tables.
 
 After linking the lowered source methods and wrapper into a BPF ELF, use
 `seal.py --object ... --btf ... --plan ... --out ...` to emit `provider.bpf.o`,
-`provider.descriptor.bin`, `policy.bin`, effect relocation IDs and a C include
+`provider.descriptor.bin`, effect relocation IDs and a C include
 for the loader. The route mask is emitted alongside them. The KVM oracles can
 consume the package directory through `M2_GENERATED_PACKAGE_DIR` or
 `M3_GENERATED_PACKAGE_DIR`. Arena compat execution provides isolation, not

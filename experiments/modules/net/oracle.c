@@ -33,7 +33,7 @@
 #endif
 #endif
 
-#ifdef M2_GENERATED_PACKAGE
+#if defined(M2_GENERATED_PACKAGE) || defined(M2_PACKAGE_EFFECT_NAMES)
 #include "effect-names.h"
 #else
 #ifdef M2_VETH

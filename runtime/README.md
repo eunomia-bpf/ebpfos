@@ -34,6 +34,11 @@ verified program actually uses, once each; the kernel leases all of them as
 one admission. For a provider with one map, `map_count = 0` retains the
 existing `map_fd` form. A provider with no maps uses `map_fd = -1`.
 There is no policy activation step: root seals and publishes directly.
+`package_descriptor.py` emits the minimal typed call-provider descriptor for
+test and generated packages. Package scripts derive their effect ID list from
+the provider ELF's undefined L1 effect symbols and the target kernel BTF;
+`effect-names.h` gives the guest loader the same ordering. The descriptor
+does not carry package identity or digest fields.
 
 ## Kernel dispatch boundary for E3
 

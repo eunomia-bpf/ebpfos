@@ -48,6 +48,7 @@ if [ -z "${M2_GENERATED_PACKAGE_DIR:-}" ]; then
     python3 "$ROOT/experiments/modules/net/package.py" \
         --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
         "$PACKAGE_FLAG" > "$RUN/package.log"
+    SOURCE_DEFINE="$SOURCE_DEFINE -DM2_PACKAGE_EFFECT_NAMES -I$RUN/records"
 fi
 GRO_DEFINE=
 if [ "${M2_GRO_ON:-0}" = 1 ] || [ "${M2_XDP_ON:-0}" = 1 ]; then

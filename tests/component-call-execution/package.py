@@ -3,15 +3,10 @@
 import argparse
 import pathlib
 import struct
+import sys
 
-
-def descriptor():
-    data = bytearray(1024)
-    struct.pack_into("<8sHHI", data, 0, b"EBPFDES1", 1, 1024, 1024)
-    struct.pack_into("<II", data, 20, 3, 12)  # component, call provider
-    struct.pack_into("<QII", data, 496, 0x454243414C4C0001, 1, 304)
-    struct.pack_into("<I", data, 536, 31)  # BPF_PROG_TYPE_SYSCALL
-    return data
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from runtime.package_descriptor import provider_descriptor
 
 
 def main():
@@ -22,7 +17,7 @@ def main():
     args = parser.parse_args()
     output = args.output
     output.mkdir()
-    wire = descriptor()
+    wire = provider_descriptor()
     for name in args.names:
         (output / f"{name}.descriptor.bin").write_bytes(wire)
     if "provider" in args.names:

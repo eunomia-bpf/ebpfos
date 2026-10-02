@@ -32,7 +32,7 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
         python3 "$ROOT/experiments/modules/char/package.py" \
             --objects "$RUN/objects" --output "$RUN/records" --btf "$RUN/btf.raw" \
             > "$RUN/package.log"
-        SOURCE_FLAGS="$SOURCE_FLAGS -DM3_SOURCE_PROVIDER"
+        SOURCE_FLAGS="$SOURCE_FLAGS -DM3_SOURCE_PROVIDER -DM3_PACKAGE_EFFECT_NAMES -I$RUN/records"
     fi
     cp "$RUN/objects/char-provider.bpf.o" "$RUN/records/"* \
         "$RUN/rootfs/opt/m3/"

@@ -23,10 +23,12 @@
 #include <linux/ebpfos.h>
 #include <linux/ebpfos_root.h>
 
-#define EFFECT_COUNT 7
 #define NDEV 3
 
-static const char *const effect_names[EFFECT_COUNT] = {
+#ifdef M3_PACKAGE_EFFECT_NAMES
+#include "effect-names.h"
+#else
+static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_current_handle",
 	"bpf_ebpfos_effect_iter_advance",
 	"bpf_ebpfos_effect_iter_zero",
@@ -35,6 +37,8 @@ static const char *const effect_names[EFFECT_COUNT] = {
 	"bpf_ebpfos_effect_task_flags",
 	"bpf_ebpfos_effect_cond_resched",
 };
+#endif
+#define EFFECT_COUNT (sizeof(effect_names) / sizeof(effect_names[0]))
 static const char *const dev_path[NDEV] = { "/dev/null", "/dev/zero",
 					    "/dev/full" };
 

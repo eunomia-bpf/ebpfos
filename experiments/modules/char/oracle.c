@@ -21,7 +21,7 @@
 
 #ifdef M3_SOURCE_PROVIDER
 static char verifier_log[256 * 1024];
-#ifdef M3_GENERATED_PACKAGE
+#if defined(M3_GENERATED_PACKAGE) || defined(M3_PACKAGE_EFFECT_NAMES)
 #include "effect-names.h"
 #else
 static const char *const effect_names[] = {
