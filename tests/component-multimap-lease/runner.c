@@ -70,10 +70,7 @@ int main(void)
 		"syscall/multimap", &opts);
 	if (prog < 0)
 		return fail("provider load");
-	memcpy(seal.descriptor.magic, EBPFOS_COMPONENT_DESC_V1_MAGIC, 8);
-	seal.descriptor.format_version = EBPFOS_ADMISSION_FORMAT_VERSION;
-	seal.descriptor.header_size = sizeof(seal.descriptor);
-	seal.descriptor.total_size = sizeof(seal.descriptor);
+	/* The ioctl size fixes the descriptor layout; envelope slots are unused. */
 	seal.descriptor.domain = EBPFOS_COMPONENT_DOMAIN_COMPONENT;
 	seal.descriptor.use = 12;
 	/* These declarations are metadata, not a second admission policy. */
