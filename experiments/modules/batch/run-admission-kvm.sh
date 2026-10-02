@@ -9,8 +9,10 @@ test "$#" -gt 0
 test -r /dev/kvm
 mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/dev"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
+"$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$BUILD/vmlinux" \
+    format raw > "$RUN/btf.raw"
 python3 "$ROOT/experiments/modules/batch/prepare-admission.py" \
-    --out "$RUN" "$@"
+    --out "$RUN" --btf "$RUN/btf.raw" "$@"
 nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
     INSTALL_HDR_PATH="$RUN/headers" > "$RUN/headers.log" 2>&1
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
@@ -18,7 +20,7 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
     -I"$ROOT/kernel/tools/lib" \
     -I"$BUILD/tools/bpf/resolve_btfids/libbpf/include" \
     "$ROOT/experiments/modules/batch/load-admission.c" \
-    "$ROOT/cmd/ebpfos-elf.c" "$ROOT/cmd/ebpfos-sha256.c" \
+    "$ROOT/cmd/ebpfos-elf.c" \
     "$ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a" -lelf -lz -lzstd \
     -o "$RUN/rootfs/bin/load-admission"
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/rootfs/exit"
