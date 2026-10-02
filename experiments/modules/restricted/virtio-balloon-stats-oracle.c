@@ -4,8 +4,10 @@
 #include <bpf/libbpf.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <glob.h>
 #include <linux/ebpfos_restricted_work.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
 
@@ -28,6 +30,23 @@ static struct bpf_object *load(const char *path)
 		return NULL;
 	}
 	return object;
+}
+
+static int driver_command(const char *action, const char *device)
+{
+	char path[96];
+	char name[48];
+	int fd, result;
+
+	snprintf(path, sizeof(path), "/sys/bus/virtio/drivers/virtio_balloon/%s",
+		 action);
+	snprintf(name, sizeof(name), "%s\n", device);
+	fd = open(path, O_WRONLY | O_CLOEXEC);
+	if (fd < 0)
+		return -1;
+	result = write(fd, name, strlen(name)) == (ssize_t)strlen(name) ? 0 : -1;
+	close(fd);
+	return result;
 }
 
 static int phase(int fd, int number,
@@ -69,6 +88,8 @@ int main(void)
 	struct ebpfos_restricted_work_request request = {.prog_fd = -1};
 	struct bpf_object *fault, *source;
 	struct bpf_program *program;
+	glob_t matches = {};
+	char device[48];
 	int control;
 
 	setvbuf(stdout, NULL, _IONBF, 0);
@@ -111,6 +132,46 @@ int main(void)
 	    command(control, EBPFOS_RESTRICTED_WORK_STATS, &request) ||
 	    phase(control, 3, &request, 0) ||
 	    command(control, EBPFOS_RESTRICTED_WORK_DETACH, &request))
+		return 1;
+	if (glob("/sys/bus/virtio/drivers/virtio_balloon/virtio*",
+		 GLOB_NOSORT, NULL, &matches) || matches.gl_pathc != 1)
+		return 1;
+	snprintf(device, sizeof(device), "%s",
+		 strrchr(matches.gl_pathv[0], '/') + 1);
+	globfree(&matches);
+	printf("M3_STATS_UNBIND device=%s\n", device);
+	if (driver_command("unbind", device))
+		return 1;
+	for (int i = 0; i < 500; i++) {
+		struct ebpfos_restricted_work_request probe = {.prog_fd = -1};
+
+		if (ioctl(control, EBPFOS_RESTRICTED_WORK_NEXT, &probe) < 0 &&
+		    errno == ENOENT)
+			goto removed;
+		usleep(20000);
+	}
+	puts("M3_STATS_REMOVE_FAIL");
+	return 1;
+removed:
+	printf("M3_STATS_REMOVED old_id=%llu\n", request.id);
+	if (driver_command("bind", device))
+		return 1;
+	for (int i = 0; i < 500; i++) {
+		struct ebpfos_restricted_work_request probe = {.prog_fd = -1};
+
+		if (!ioctl(control, EBPFOS_RESTRICTED_WORK_NEXT, &probe) &&
+		    probe.id > request.id) {
+			request = probe;
+			goto added;
+		}
+		usleep(20000);
+	}
+	puts("M3_STATS_ADD_FAIL");
+	return 1;
+added:
+	printf("M3_STATS_ADDED new_id=%llu\n", request.id);
+	if (command(control, EBPFOS_RESTRICTED_WORK_STATS, &request) ||
+	    phase(control, 4, &request, 0))
 		return 1;
 	bpf_object__close(source);
 	bpf_object__close(fault);

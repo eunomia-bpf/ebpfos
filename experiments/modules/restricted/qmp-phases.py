@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drive one QMP device event at each guest phase marker."""
+"""Drive or observe one QMP action at each guest phase marker."""
 import json
 from pathlib import Path
 import socket
@@ -46,7 +46,8 @@ with socket.socket(socket.AF_UNIX) as connection:
     pending = b""
     seen = set()
     last_update = 0
-    while len(seen) < 4:
+    target_count = 5 if mode == "stats" else 4
+    while len(seen) < target_count:
         if time.monotonic() > deadline:
             raise TimeoutError(f"guest reached only {sorted(seen)}")
         with open(log_path, "rb") as log:
@@ -57,7 +58,7 @@ with socket.socket(socket.AF_UNIX) as connection:
         pending = lines.pop()
         for raw_line in lines:
             line = raw_line.decode(errors="replace")
-            if done in line and len(seen) < 4:
+            if done in line and len(seen) < target_count:
                 raise RuntimeError(f"guest stopped after phases {sorted(seen)}")
             if marker not in line:
                 continue
