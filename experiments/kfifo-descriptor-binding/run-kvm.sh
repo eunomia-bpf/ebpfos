@@ -9,6 +9,7 @@ binding_target=${4:-data}
 descriptor_source=${5:-bpf}
 state_layout=${6:-v1}
 scalar_binding_mode=${7:-correct}
+instance_mode=${8:-single}
 case "$binding_target" in
 	data|source) ;;
 	*) printf 'unsupported binding target: %s\n' "$binding_target" >&2; exit 2 ;;
@@ -51,6 +52,18 @@ case "$scalar_binding_mode" in
 		;;
 	*) printf 'unsupported scalar binding mode: %s\n' "$scalar_binding_mode" >&2; exit 2 ;;
 esac
+case "$instance_mode" in
+	single)
+		instance_flags=
+		;;
+	multi)
+		instance_flags=-DMULTI_INSTANCE
+		;;
+	alias)
+		instance_flags='-DMULTI_INSTANCE -DMULTI_INSTANCE_ALIAS'
+		;;
+	*) printf 'unsupported instance mode: %s\n' "$instance_mode" >&2; exit 2 ;;
+esac
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
@@ -76,6 +89,7 @@ for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
 done
 printf 'loader_commit=%s\n' "$loader_commit" > "$result/loader-source.txt"
 clang-19 -target bpf -O2 -g -fshort-wchar -DUNIT_REQUEST $layout_flag \
+	$instance_flags \
 	-DGENERATED_BINDING -I"$result" \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
@@ -110,6 +124,7 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	"$result/lifecycle.raw.o" "$work/root/opt/kfifo/lifecycle.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DUNIT_REQUEST $runner_layout_flag \
+	$instance_flags \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-lifecycle/persistent_runner.c" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
@@ -153,14 +168,19 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 qemu_status=$?
 set -e
 grep 'KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
-printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s\nscalar_binding_mode=%s\n' \
+printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s\nscalar_binding_mode=%s\ninstance_mode=%s\n' \
 	"$qemu_status" "$binding_target" "$descriptor_source" "$state_layout" \
-	"$scalar_binding_mode" >> "$result/summary.txt"
+	"$scalar_binding_mode" "$instance_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
-if [ "$binding_target" = data ] && [ "$scalar_binding_mode" = correct ]; then
+if [ "$binding_target" = data ] && [ "$scalar_binding_mode" = correct ] && [ "$instance_mode" != alias ]; then
 	test "$qemu_status" -eq 1
-	rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6' \
-		"$result/console.log"
+	if [ "$instance_mode" = multi ]; then
+		rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6 map_checks=10 instances=2' \
+			"$result/console.log"
+	else
+		rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6' \
+			"$result/console.log"
+	fi
 else
 	test "$qemu_status" -eq 3
 	rg -q 'KFIFO_PERSISTENT_STATE_MISMATCH' "$result/console.log"

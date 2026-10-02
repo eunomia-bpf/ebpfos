@@ -9,6 +9,9 @@
 
 struct request {
 	uint32_t size, n, base, op;
+#ifdef MULTI_INSTANCE
+	uint32_t slot;
+#endif
 };
 
 #ifdef UNIT_REQUEST
@@ -28,11 +31,11 @@ struct state_value {
 	uint8_t data[16], source[16], dest[16];
 };
 
-static int check_state(int map, uint32_t in, uint32_t out,
-		       int data_index, uint8_t expected_byte)
+static int check_state_slot(int map, uint32_t slot, uint32_t in, uint32_t out,
+			    int data_index, uint8_t expected_byte)
 {
 	struct state_value value = {};
-	uint32_t key = 0;
+	uint32_t key = slot;
 	union bpf_attr attr = {};
 
 	attr.map_fd = map;
@@ -48,21 +51,40 @@ static int check_state(int map, uint32_t in, uint32_t out,
 	    value.generation != 2 ||
 #endif
 	    (data_index >= 0 && value.data[data_index] != expected_byte)) {
-		printf("KFIFO_PERSISTENT_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u expected_byte=%u actual_byte=%u\n",
-		       in, value.MAP_IN, out, value.MAP_OUT, expected_byte,
+		printf("KFIFO_PERSISTENT_STATE_MISMATCH slot=%u expected_in=%u actual_in=%u expected_out=%u actual_out=%u actual_mask=%u actual_esize=%u actual_generation=%u expected_byte=%u actual_byte=%u\n",
+		       slot, in, value.MAP_IN, out, value.MAP_OUT,
+		       value.mask, value.esize,
+#if defined(STATE_LAYOUT_V2) || defined(STATE_LAYOUT_V3)
+		       value.generation,
+#else
+		       0U,
+#endif
+		       expected_byte,
 		       data_index >= 0 ? value.data[data_index] : 0);
 		return 1;
 	}
 	return 0;
 }
+#ifndef MULTI_INSTANCE
+static int check_state(int map, uint32_t in, uint32_t out,
+		       int data_index, uint8_t expected_byte)
+{
+	return check_state_slot(map, 0, in, out, data_index, expected_byte);
+}
+#endif
 #endif
 
-static int run(const int programs[3], uint32_t op, uint32_t n, uint32_t base,
-	       uint32_t expected)
+static int run_slot(const int programs[3], uint32_t slot, uint32_t op,
+		    uint32_t n, uint32_t base, uint32_t expected)
 {
 	struct request request = { .size = 16, .n = n, .base = base, .op = op };
 	union bpf_attr attr = {};
 
+#ifdef MULTI_INSTANCE
+	request.slot = slot;
+#else
+	(void)slot;
+#endif
 	attr.test.prog_fd = programs[op == 3 ? 0 : op];
 	attr.test.ctx_in = (uintptr_t)&request;
 	attr.test.ctx_size_in = sizeof(request);
@@ -77,6 +99,13 @@ static int run(const int programs[3], uint32_t op, uint32_t n, uint32_t base,
 	}
 	return 0;
 }
+#ifndef MULTI_INSTANCE
+static int run(const int programs[3], uint32_t op, uint32_t n, uint32_t base,
+	       uint32_t expected)
+{
+	return run_slot(programs, 0, op, n, base, expected);
+}
+#endif
 
 int main(void)
 {
@@ -84,7 +113,13 @@ int main(void)
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
 		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
 	};
-	int map = ebpfos_create_array_map(4, sizeof(struct state_value), 1, 0);
+	int map = ebpfos_create_array_map(4, sizeof(struct state_value),
+#ifdef MULTI_INSTANCE
+					2,
+#else
+					1,
+#endif
+					0);
 	int programs[3] = { -1, -1, -1 };
 
 	if (map < 0) {
@@ -119,7 +154,24 @@ int main(void)
 	}
 	programs[1] = programs[2] = programs[0];
 #endif
-#ifdef UNIT_REQUEST
+#if defined(UNIT_REQUEST) && defined(MULTI_INSTANCE)
+	if (run_slot(programs, 0, 0, 0, 0, 15) ||
+	    run_slot(programs, 1, 0, 0, 0, 15) ||
+	    check_state_slot(map, 0, 0, 0, -1, 0) ||
+	    check_state_slot(map, 1, 0, 0, -1, 0) ||
+	    run_slot(programs, 0, 1, 1, 3, 1) ||
+	    check_state_slot(map, 0, 1, 0, 0, 3) ||
+	    check_state_slot(map, 1, 0, 0, 0, 0) ||
+	    run_slot(programs, 1, 1, 1, 19, 1) ||
+	    check_state_slot(map, 1, 1, 0, 0, 19) ||
+	    check_state_slot(map, 0, 1, 0, 0, 3) ||
+	    run_slot(programs, 0, 2, 1, 0, 1) ||
+	    check_state_slot(map, 0, 1, 1, 0, 3) ||
+	    check_state_slot(map, 1, 1, 0, 0, 19) ||
+	    run_slot(programs, 1, 2, 1, 0, 1) ||
+	    check_state_slot(map, 1, 1, 1, 0, 19) ||
+	    check_state_slot(map, 0, 1, 1, 0, 3)) {
+#elif defined(UNIT_REQUEST)
 	if (run(programs, 0, 0, 0, 15) ||
 	    check_state(map, 0, 0, -1, 0) ||
 	    run(programs, 2, 1, 0, 0) ||
@@ -155,7 +207,9 @@ int main(void)
 		close(map);
 		return 1;
 	}
-#ifdef UNIT_REQUEST
+#if defined(UNIT_REQUEST) && defined(MULTI_INSTANCE)
+	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6 map_checks=10 instances=2\n");
+#elif defined(UNIT_REQUEST)
 	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6\n");
 #else
 	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6\n");

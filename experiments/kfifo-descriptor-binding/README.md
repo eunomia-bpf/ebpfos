@@ -21,6 +21,8 @@ sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v2-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data x86 v2
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-correct-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-swapped-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 swapped
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-multi-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct multi
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-alias-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct alias
 ```
 
 The third argument supplies previously recorded Clang-derived method IR,
@@ -77,8 +79,22 @@ scalar mapping was rejected during generation (raw failure in
 v2 positive control passed again at
 `results/kfifo-binding-x86-v2-regression-20261002/`.
 
+The eighth argument tests map object identity. With `multi`, the same
+source methods operate on two map values selected by a request slot.
+`results/kfifo-binding-x86-v3-multi-20261002/` passed six interleaved
+calls and ten direct state checks in KVM; each slot retained its own data
+and counters. With `alias`, both requests deliberately select key zero.
+The stock verifier still loaded the program, but the guest found slot one
+uninitialized (`mask=0`, `esize=0`, `generation=0`) after its init request
+in `results/kfifo-binding-x86-v3-alias-20261002b/`. The single-instance
+control passed again in
+`results/kfifo-binding-x86-v3-single-regression-20261002/`. The slot-to-key
+relation is hand specified in this experiment; DWARF does not infer object
+identity.
+
 This establishes code generation for one ephemeral descriptor from flat
 state plus an explicit pointer relation. It does not infer ownership,
-verify the pointer or scalar relations, support stored pointers, handle
-variable length methods, or establish automatic complete-object takeover. Arena
+verify pointer, scalar or object-identity relations, support stored pointers,
+handle variable length methods, or establish automatic complete-object
+takeover. Arena
 compat isolation is not involved.

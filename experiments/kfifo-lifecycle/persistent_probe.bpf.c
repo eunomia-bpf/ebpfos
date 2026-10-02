@@ -9,6 +9,9 @@ struct __kfifo {
 };
 struct request {
 	u32 size, n, base, op;
+#ifdef MULTI_INSTANCE
+	u32 slot;
+#endif
 };
 struct state_value {
 #if defined(VERSION_TWO_LAYOUT) || defined(VERSION_THREE_LAYOUT)
@@ -36,7 +39,11 @@ struct state_value {
 #endif
 struct {
 	__uint(type, 2); /* BPF_MAP_TYPE_ARRAY */
+#ifdef MULTI_INSTANCE
+	__uint(max_entries, 2);
+#else
 	__uint(max_entries, 1);
+#endif
 	__uint(key_size, sizeof(u32));
 	__uint(value_size, sizeof(struct state_value));
 } state SEC(".maps");
@@ -51,6 +58,13 @@ SEC("syscall/kfifo_lifecycle")
 int kfifo_lifecycle(struct request *request)
 {
 	u32 key = 0, n = request->n;
+#ifdef MULTI_INSTANCE
+	if (request->slot >= 2)
+		return -12;
+#ifndef MULTI_INSTANCE_ALIAS
+	key = request->slot;
+#endif
+#endif
 	struct state_value *value = bpf_map_lookup_elem(&state, &key);
 	struct __kfifo fifo;
 	u32 count;
