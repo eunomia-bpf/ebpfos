@@ -77,6 +77,16 @@ These classes overlap; one function may have several.
 | `atomic_xchg32:descriptor_needed` | 2 |
 | `atomic_inc32:descriptor_needed` | 2 |
 
+## Optional defined-function ABI trial
+
+A same-revision paired rerun of all 399 original `bpf_call_abi` rows emitted
+0 BPF objects in the control and 209 with `--pack-defined-abi`; 136 packed
+objects passed the matching-image stock verifier in four-vCPU KVM. The
+other 50,186 functions were not rerun under this option, so these gains are
+not added to the global totals above. Per-function results and remaining
+failure patterns: `experiments/m2-busybox-set/defined-abi-all.md`; raw:
+`results/m2-defined-abi-20261002/`.
+
 Original compiler logs, per-function rows/objects and KVM guest logs:
 `results/m2-whole-kernel-20261001/`. The corrected 49 rows and their matching
 KVM guest log are in `results/m2-global-empty-asm-20261002/`. The two new
