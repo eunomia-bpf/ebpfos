@@ -140,7 +140,6 @@ int main(int argc, char **argv)
 	/* Read-only output fields are overwritten, not input requirements. */
 	memset(&runtime,0xa5,sizeof(runtime));
 	runtime.admission_fd=provider_adm;
-	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
 	if(noop) {
 		/* The provider returns the status the caller expects and writes
 		 * nothing. The caller's frame contract must reject that, and the
@@ -154,6 +153,7 @@ int main(int argc, char **argv)
 		 * being missing: the provider really was entered. */
 		runtime.admission_fd=provider_adm;
 		if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+		   runtime.version!=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION||
 		   runtime.flags||runtime.reserved2||runtime.reserved_digest[0]||
 		   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
 		printf("COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 "
@@ -176,6 +176,7 @@ int main(int argc, char **argv)
 	if(input2!=input) { fprintf(stderr,"the caller's input was modified\n"); goto out; }
 	runtime.admission_fd=provider_adm;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+	   runtime.version!=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION||
 	   runtime.flags||runtime.reserved2||runtime.reserved_digest[0]||
 	   runtime.active_invocations||runtime.invocation_entries!=
 #ifdef EBPFOS_NONTAIL_CONTINUATION
