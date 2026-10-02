@@ -25,7 +25,7 @@ def main():
                                                   "sites": [], "tables": collections.defaultdict(list),
                                                   "asm": set(), "callbacks": [], "exports": set(),
                                                   "module_entries": [], "signatures": {},
-                                                  "linkage": {}})
+                                                  "linkage": {}, "table_uses": []})
         owner = data["fs/eventfd.c"]
         owner["functions"].add("eventfd_read")
         owner["tables"]["eventfd_fops"].append(("struct.file_operations", "5", "eventfd_read"))
