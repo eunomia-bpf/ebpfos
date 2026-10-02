@@ -683,8 +683,9 @@ def main():
                                             args.solver, definitions, providers)
         contracts["objects"][name] = plan
     if args.btf_checker:
-        contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs only; "
-                                  "a difference is not a structural incompatibility proof")
+        contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs or "
+                                  "recursive BTF type-shape match; pointer ownership, lifetime "
+                                  "and callable admission remain unchecked")
         btf_rows = []
         for name, plan in contracts["objects"].items():
             for entry in plan["external_entry_slots"]:

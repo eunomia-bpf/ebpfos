@@ -63,10 +63,13 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror \
 
 `btf-entry-checks.tsv` compares return and argument BTF type IDs for each
 external ops slot and named function. Matching IDs give an exact prototype
-match within that BTF image. Different IDs are reported without calling them
-incompatible; duplicate BTF type records can describe structurally similar
-types. Missing BTF functions remain explicit. This check does not establish
-pointer ownership, lifetime, or callable kfunc admission.
+match within that BTF image. Differing IDs are compared recursively by BTF
+kind, qualifiers, primitive width/encoding, aggregate name/size/field layout,
+array shape, enum values, and function arguments. Recursive pairs are tracked
+to handle self-referential structs. Unknown kinds or excessive recursion are
+reported as unresolved; a structural match means equivalent recorded type
+shapes in this BTF image, not pointer ownership, lifetime, or callable kfunc
+admission. Missing BTF functions remain explicit.
 
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a

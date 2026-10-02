@@ -6860,7 +6860,7 @@ objects:
       - <indirect>
       - dev_addr_mod
       btf:
-        status: type_ids_differ
+        status: structural_match_type_ids_differ
         ops_member: ndo_set_mac_address
         expected_proto_id: 3310
         function_proto_id: 21359
@@ -6877,7 +6877,7 @@ objects:
       - is_zero_ether_addr
       unresolved_cross_unit_calls: []
       btf:
-        status: type_ids_differ
+        status: structural_match_type_ids_differ
         ops_member: ndo_validate_addr
         expected_proto_id: 3295
         function_proto_id: 21362
@@ -7196,5 +7196,5 @@ objects:
         provider: net/ethernet/eth.c
         location: kernel/net/ethernet/eth.c:321
       unmapped_imports: []
-btf_scope: same-build ELF BTF; exact return/argument type IDs only; a difference is not a structural incompatibility
-  proof
+btf_scope: same-build ELF BTF; exact return/argument type IDs or recursive BTF type-shape match; pointer
+  ownership, lifetime and callable admission remain unchecked
