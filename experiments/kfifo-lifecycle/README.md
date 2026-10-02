@@ -15,6 +15,8 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch-<run> dispatch
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch32-<run> dispatch32
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch64-<run> dispatch64
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128-<run> dispatch128
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256-<run> dispatch256
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -50,7 +52,7 @@ prove an automatic specialization rule, scalability to large capacities,
 or the broader Linux API: the normalization and branch list are manual
 experiment glue, and all state remains stack-local for one call.
 
-The same finite-dispatch probe also ran with 32- and 64-byte maximum
+The same finite-dispatch probe also ran with 32-, 64- and 128-byte maximum
 capacities in the same KVM image. Each size from 2 to the maximum was tried
 with zero, size-length and twice-maximum requests. Full returned bytes were
 checked inside the BPF entry, and the runner checked counts and masks.
@@ -60,12 +62,22 @@ checked inside the BPF entry, and the runner checked counts and masks.
 | 16 | 45 | 3,272 | `results/kfifo-lifecycle-dispatch-20261002/` |
 | 32 | 93 | 6,064 | `results/kfifo-lifecycle-dispatch32-20261002/` |
 | 64 | 189 | 3,568 | `results/kfifo-lifecycle-dispatch64-20261002/` |
+| 128 | 381 | 4,584 | `results/kfifo-lifecycle-dispatch128-20261002/` |
 
-All three loaded on the stock verifier and executed. The non-monotonic
+All four loaded on the stock verifier and executed. The non-monotonic
 section sizes are the observed LLVM 19 outputs for these exact inputs;
 they do not establish a general cost bound. The per-capacity branches and
 large cold-callsite inlining threshold remain experiment choices, and this
 does not address persistent state or a whole-kernel automatic planner.
+
+At maximum capacity 256, LLVM 19.1.1 stopped **before verifier load** with
+`Looks like the BPF stack limit is exceeded` for the stack-local data,
+source and destination buffers. The raw IR and compiler errors are in
+`results/kfifo-lifecycle-dispatch256-20261002/`; `summary.txt` records
+`kvm_executed=no`. No stack or verifier limit was raised. This is the first
+observed carrier boundary of this particular stack-local specialization
+shape, not a proof that 256-byte FIFOs cannot be components with an owned
+heap representation.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each

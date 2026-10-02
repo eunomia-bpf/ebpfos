@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -35,9 +35,13 @@ if [ "$size_mode" = dispatch32 ]; then
 	max_flag=-DMAX_CAPACITY=32
 elif [ "$size_mode" = dispatch64 ]; then
 	max_flag=-DMAX_CAPACITY=64
+elif [ "$size_mode" = dispatch128 ]; then
+	max_flag=-DMAX_CAPACITY=128
+elif [ "$size_mode" = dispatch256 ]; then
+	max_flag=-DMAX_CAPACITY=256
 fi
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256)
 	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
 	;;
 	*)
@@ -59,7 +63,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -81,8 +85,24 @@ fi
 if [ "$size_mode" = dynamic ]; then
 	rg -q 'ctlz' "$result/final.ll"
 fi
+set +e
 llc-19 -march=bpf -filetype=obj "$result/final.ll" \
 	-o "$result/inlined.raw.o" > "$result/codegen.log" 2>&1
+codegen_status=$?
+set -e
+if [ "$codegen_status" -ne 0 ]; then
+	printf 'codegen_status=%s\nsize_mode=%s\nkvm_executed=no\n' \
+		"$codegen_status" "$size_mode" > "$result/summary.txt"
+	sha256sum "$result/final.ll" "$result/codegen.log" \
+		> "$result/identity.txt"
+	cat "$result/summary.txt"
+	if [ "$size_mode" = dispatch256 ] && \
+		rg -q 'BPF stack limit is exceeded' "$result/codegen.log"; then
+		exit 0
+	fi
+	cat "$result/codegen.log" >&2
+	exit 1
+fi
 raw="$result/inlined.raw.o"
 llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
@@ -132,6 +152,7 @@ grep 'KFIFO_LIFECYCLE' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 printf 'build_mode=llvm_inline\n' >> "$result/summary.txt"
 printf 'size_mode=%s\n' "$size_mode" >> "$result/summary.txt"
+printf 'codegen_status=0\n' >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 grep -Eq 'KFIFO_LIFECYCLE_LOAD_REJECT|KFIFO_LIFECYCLE_EXEC_PASS' \

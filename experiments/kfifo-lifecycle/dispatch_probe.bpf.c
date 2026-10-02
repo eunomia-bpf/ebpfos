@@ -66,6 +66,14 @@ int kfifo_lifecycle(struct request *request)
 	if (size < 64)
 		return run_capacity(request, 32);
 #endif
+#if MAX_CAPACITY >= 128
+	if (size < 128)
+		return run_capacity(request, 64);
+#endif
+#if MAX_CAPACITY >= 256
+	if (size < 256)
+		return run_capacity(request, 128);
+#endif
 	return run_capacity(request, MAX_CAPACITY);
 }
 
