@@ -1,0 +1,7 @@
+# Generated-package verifier admission, 2026-10-02
+
+The generic batch admission runner copies generated packages and their existing BTF effect IDs into one KVM guest, then calls `ebpfos_load_program` for each `syscall/ebpfos_component_call` program. It does not seal, publish, or route a package. Its inputs are the six distinct packages built in the 19-row BPF v3 batch: grouped char, dummy, veth, loop control, memory, and misc. The generated manifest binds kfunc names to the IDs sealed with each package; no driver-specific loader code was added.
+
+On Linux `7.1.8-00213-gf22125085ecf` in real KVM, all six packages passed the stock verifier (eight candidate rows, because grouped char covers null/zero/full). Raw guest log: `results/m3-package-admission-final-20261002/guest.log`; candidate mapping: `coverage-admission.tsv`. The v3 char package separately passed live takeover, fault fallback, and return to native in `results/m3-atomic-v3-20261002/char-kvm/guest.log`. This admission run did not exercise live dummy or veth instances. Loop control disables seeking on open; memory and misc replace their file operations on open, so these three packages have no live open-fd takeover result. The source-derived batch live count remains 6/19.
+
+Incremental cost per admitted target: zero new effects, zero arch headers, zero driver-specific code. The runner is generic tooling only. Arena compat, where used by a package, supplies isolation rather than verification; the load results above are actual stock verifier results.

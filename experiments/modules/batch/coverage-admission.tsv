@@ -1,0 +1,9 @@
+candidate	package	verifier_load	live_takeover	remaining_boundary
+drivers/char/mem.c:null_fops	char	pass	pass	
+drivers/char/mem.c:zero_fops	char	pass	pass	
+drivers/char/mem.c:full_fops	char	pass	pass	
+drivers/net/dummy	dummy	pass	not_run	v3_package_live_oracle_not_run
+drivers/net/veth	veth	pass	not_run	v3_package_live_oracle_not_run
+drivers/block/loop.c:loop_ctl_fops	loop_ctl_fops	pass	not_run	open_disables_seek
+drivers/char/mem.c:memory_fops	memory_fops	pass	not_run	open_rebinds_fops
+drivers/char/misc.c:misc_fops	misc_fops	pass	not_run	open_rebinds_fops
