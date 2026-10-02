@@ -7,7 +7,7 @@
 # through the in-guest adapters and the host log is diffed against the guest
 # log. Execution claims require these real KVM runs.
 #
-# kind is pipe (default), eventfd, block or char.
+# kind is pipe (default), eventfd, block, char or net.
 #
 # Env:
 #   DIFTTEST_KIND           trace kind when the positional kind is omitted
@@ -58,6 +58,7 @@ $cc ${DIFTTEST_COMPONENT_STD:--std=c11} -O2 -Wall -Wextra -Werror \
 	"$here/linux_eventfd_adapter.c" "$here/buggy_eventfd_adapter.c" \
 	"$here/linux_block_adapter.c" "$here/buggy_block_adapter.c" \
 	"$here/linux_char_adapter.c" "$here/buggy_char_adapter.c" \
+	"$here/linux_net_adapter.c" "$here/buggy_net_adapter.c" \
 	${DIFTTEST_COMPONENT_SRC:-} ${DIFTTEST_COMPONENT_LDFLAGS:-} \
 	${DIFTTEST_COMPONENT_OBJ:-}
 

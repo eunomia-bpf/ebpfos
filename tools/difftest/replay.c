@@ -28,13 +28,14 @@
 #include "adapter.h"
 #include "block_adapter.h"
 #include "char_adapter.h"
+#include "net_adapter.h"
 #include "common.h"
 #include "eventfd_adapter.h"
 
 #define MAX_LINE 256
 #define BUFSZ   65536
 
-enum kind { K_PIPE, K_EVENTFD, K_BLOCK, K_CHAR };
+enum kind { K_PIPE, K_EVENTFD, K_BLOCK, K_CHAR, K_NET };
 
 /* Optional lane Z / M1 / M3 objects; weak so their absence is clean. */
 extern const struct eventfd_adapter *difftest_component_eventfd_adapter(void)
@@ -44,6 +45,8 @@ extern const struct block_adapter *difftest_component_block_adapter(void)
 extern const struct pipe_adapter *difftest_component_adapter(void)
 	__attribute__((weak));
 extern const struct char_adapter *difftest_component_char_adapter(void)
+	__attribute__((weak));
+extern const struct net_adapter *difftest_component_net_adapter(void)
 	__attribute__((weak));
 
 static const struct eventfd_adapter *eventfd_adapter(const char *n)
@@ -91,6 +94,18 @@ static const struct char_adapter *char_adapter(const char *n)
 	if (!strcmp(n, "component") && difftest_component_char_adapter)
 		return difftest_component_char_adapter();
 	fprintf(stderr, "unknown char adapter '%s'\n", n);
+	return NULL;
+}
+
+static const struct net_adapter *net_adapter(const char *n)
+{
+	if (!strcmp(n, "linux"))
+		return difftest_linux_net_adapter();
+	if (!strcmp(n, "buggy"))
+		return difftest_buggy_net_adapter();
+	if (!strcmp(n, "component") && difftest_component_net_adapter)
+		return difftest_component_net_adapter();
+	fprintf(stderr, "unknown net adapter '%s'\n", n);
 	return NULL;
 }
 
@@ -406,6 +421,124 @@ static void run_char(const struct char_adapter *a, char **ln, int n,
 	}
 }
 
+/* Network-device replay. `O` picks the interface, the rest drive it, and each
+ * line reports the observable it made (address, carrier, flags, tx count,
+ * counters) so the first differing line is the divergence point. */
+static void run_net(const struct net_adapter *a, char **ln, int n,
+		    uint64_t seed, FILE *out)
+{
+	unsigned char mac[6];
+	void *st;
+	int i;
+
+	(void)seed;
+	errno = 0;
+	st = a->init(DT_NET_IF_DUMMY0);
+	log_op(out, "INIT", st ? 0 : -1, st ? 0 : errno, 0, 0);
+	if (!st)
+		return;
+
+	for (i = 0; i < n; i++) {
+		unsigned a0 = 0, a1 = 0, a2 = 0, a3 = 0, a4 = 0, a5 = 0;
+		uint64_t pkts = 0, bytes = 0;
+		long ret = 0;
+		int err = 0;
+		uint32_t crc = 0;
+		unsigned mask = 0;
+		const char *op = "?";
+
+		if (ln[i][0] == 'A' && ln[i][1] == 'M') {
+			if (sscanf(ln[i], "%*s %x:%x:%x:%x:%x:%x", &a0, &a1,
+				   &a2, &a3, &a4, &a5) != 6)
+				continue;
+			mac[0] = (unsigned char)a0;
+			mac[1] = (unsigned char)a1;
+			mac[2] = (unsigned char)a2;
+			mac[3] = (unsigned char)a3;
+			mac[4] = (unsigned char)a4;
+			mac[5] = (unsigned char)a5;
+			errno = 0;
+			ret = a->set_mac(st, mac);
+			err = ret < 0 ? errno : 0;
+			op = "AM";
+		} else if (ln[i][0] == 'G' && ln[i][1] == 'M') {
+			memset(mac, 0, sizeof(mac));
+			errno = 0;
+			ret = a->get_mac(st, mac);
+			err = ret < 0 ? errno : 0;
+			if (ret == 0) {
+				crc = (uint32_t)mac[0] | (uint32_t)mac[1] << 8 |
+				      (uint32_t)mac[2] << 16 |
+				      (uint32_t)mac[3] << 24;
+				mask = (unsigned)mac[4] << 8 | mac[5];
+				dump_bytes(out, mac, 6);
+			}
+			op = "GM";
+		} else if (ln[i][0] == 'S' && ln[i][1] == 'C') {
+			if (sscanf(ln[i], "%*s %u", &a0) != 1)
+				continue;
+			errno = 0;
+			ret = a->set_carrier(st, (int)a0);
+			err = ret < 0 ? errno : 0;
+			op = "SC";
+		} else if (ln[i][0] == 'G' && ln[i][1] == 'C') {
+			errno = 0;
+			ret = a->get_carrier(st);
+			err = ret < 0 ? errno : 0;
+			op = "GC";
+		} else if (ln[i][0] == 'S' && ln[i][1] == 'U') {
+			if (sscanf(ln[i], "%*s %u", &a0) != 1)
+				continue;
+			errno = 0;
+			ret = a->set_up(st, (int)a0);
+			err = ret < 0 ? errno : 0;
+			op = "SU";
+		} else if (ln[i][0] == 'S' && ln[i][1] == 'P') {
+			if (sscanf(ln[i], "%*s %u", &a0) != 1)
+				continue;
+			errno = 0;
+			ret = a->set_promisc(st, (int)a0);
+			err = ret < 0 ? errno : 0;
+			op = "SP";
+		} else if (ln[i][0] == 'G' && ln[i][1] == 'F') {
+			errno = 0;
+			ret = a->get_flags(st);
+			err = ret < 0 ? errno : 0;
+			op = "GF";
+		} else if (ln[i][0] == 'T' && ln[i][1] == 'X') {
+			unsigned len = 0, nf = 0;
+
+			if (sscanf(ln[i], "%*s %u %u", &len, &nf) != 2)
+				continue;
+			errno = 0;
+			ret = a->tx(st, len, nf);
+			err = ret < 0 ? errno : 0;
+			op = "TX";
+		} else if (ln[i][0] == 'S' && ln[i][1] == 'T') {
+			errno = 0;
+			ret = a->get_stats(st, &pkts, &bytes);
+			err = ret < 0 ? errno : 0;
+			if (ret == 0) {
+				fprintf(out, "STAT pkts=%llu bytes=%llu\n",
+					(unsigned long long)pkts,
+					(unsigned long long)bytes);
+				crc = (uint32_t)pkts;
+				mask = (unsigned)bytes;
+			}
+			op = "ST";
+		} else if (ln[i][0] == 'X') {
+			a->close(st);
+			st = NULL;
+			op = "X";
+		} else {
+			continue;
+		}
+		log_op(out, op, ret, err, crc, mask);
+	}
+	if (st)
+		a->close(st);
+}
+
 /* ---- trace loading ----------------------------------------------------- */
 
 static char **load_trace(FILE *in, int *n_out, uint64_t *seed)
@@ -463,6 +596,8 @@ int main(int argc, char **argv)
 				kind = K_BLOCK;
 			else if (!strcmp(argv[i], "char"))
 				kind = K_CHAR;
+			else if (!strcmp(argv[i], "net"))
+				kind = K_NET;
 			else {
 				fprintf(stderr, "unknown kind '%s'\n", argv[i]);
 				return 1;
@@ -530,6 +665,14 @@ int main(int argc, char **argv)
 		if (!a)
 			return 1;
 		run_char(a, lines, n, seed, out);
+		break;
+	}
+	case K_NET: {
+		const struct net_adapter *a = net_adapter(aname);
+
+		if (!a)
+			return 1;
+		run_net(a, lines, n, seed, out);
 		break;
 	}
 	}

@@ -17,7 +17,10 @@
  * char ops:    O <dev> <flags> | W <flags> <len> [nb] | R <flags> <len> [nb]
  *              V/U <flags> <l1> <l2> (readv/writev) | S <off> <whence>
  *   <dev> selects null/zero/full and <flags> the open mode.
- *
+ * net ops:     O <if> | AM <aa:bb:cc:dd:ee:ff> | GM | SC <on> | GC | SU <on>
+ *              SP <on> | GF | TX <len> <nframes> | ST
+ *   every net line echoes the resulting observable, so the first field that
+ *   differs is the divergence point.
  * Trace semantics (see README): no operation may block. */
 #define _GNU_SOURCE
 #include <stdint.h>
@@ -26,6 +29,7 @@
 #include <string.h>
 
 #include "char_adapter.h"
+#include "net_adapter.h"
 
 static uint64_t rng_state;
 
@@ -255,6 +259,60 @@ static void gen_char(unsigned nops, uint64_t seed)
 	}
 }
 
+/* ---- network devices (lane network) ------------------------------------ */
+
+/* Fixed address pool, all unicast. The current address is tracked so the
+ * generated trace always re-reads the value it just wrote. */
+static const unsigned char net_macs[][6] = {
+	{ 0x02, 0x11, 0x22, 0x33, 0x44, 0x55 },
+	{ 0x02, 0xaa, 0xbb, 0xcc, 0xdd, 0xee },
+	{ 0x02, 0x01, 0x02, 0x03, 0x04, 0x05 },
+	{ 0x02, 0xde, 0xad, 0xbe, 0xef, 0x01 },
+};
+
+static void gen_net(unsigned nops, uint64_t seed)
+{
+	static const unsigned len_tab[] = { 14, 42, 60, 100, 512, 1514 };
+	unsigned i, mi = 0;
+
+	rng_state = seed;
+	printf("# difftest net trace v1 seed=%llu ops=%u\n",
+	       (unsigned long long)seed, nops);
+	printf("O %d\n", DT_NET_IF_DUMMY0);
+	for (i = 0; i < nops; i++) {
+		unsigned r = (unsigned)(rnd() % 100);
+
+		if (r < 24) {
+			mi = (mi + 1 + (unsigned)(rnd() % 3)) % 4;
+			printf("AM %02x:%02x:%02x:%02x:%02x:%02x\n",
+			       net_macs[mi][0], net_macs[mi][1],
+			       net_macs[mi][2], net_macs[mi][3],
+			       net_macs[mi][4], net_macs[mi][5]);
+		} else if (r < 40) {
+			printf("GM\n");
+		} else if (r < 58) {
+			unsigned len = len_tab[rnd() % NTAB(len_tab)];
+			unsigned nf = 1 + (unsigned)(rnd() % 5);
+
+			printf("TX %u %u\n", len, nf);
+		} else if (r < 70) {
+			printf("ST\n");
+		} else if (r < 80) {
+			printf("SC %u\n", (unsigned)(rnd() % 2));
+		} else if (r < 88) {
+			printf("GC\n");
+		} else if (r < 94) {
+			printf("SP %u\n", (unsigned)(rnd() % 2));
+		} else if (r < 97) {
+			/* Promiscuity needs the link up; cycle it explicitly. */
+			printf("SU 0\n");
+			printf("SU 1\n");
+		} else {
+			printf("GF\n");
+		}
+	}
+}
+
 int main(int argc, char **argv)
 {
 	const char *kind = argc > 1 ? argv[1] : "pipe";
@@ -269,6 +327,8 @@ int main(int argc, char **argv)
 		gen_block(nops, seed);
 	else if (!strcmp(kind, "char"))
 		gen_char(nops, seed);
+	else if (!strcmp(kind, "net"))
+		gen_net(nops, seed);
 	else
 		fprintf(stderr, "unknown trace kind '%s'\n", kind);
 	return 0;

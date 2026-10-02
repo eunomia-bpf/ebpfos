@@ -5,7 +5,7 @@
 # Generate a deterministic trace, replay it through both adapters, and report
 # the first divergence. Exits 0 when the logs are identical, 1 on divergence.
 #
-# kind is pipe (default), eventfd, block or char.
+# kind is pipe (default), eventfd, block, char or net.
 #   DIFTTEST_KIND          trace kind when the positional kind is omitted
 #   DIFTTEST_OUT           output dir (default: a fresh mktemp -d, printed)
 #   DIFTTEST_COMPONENT_OBJ host object(s) providing the lane's
@@ -29,7 +29,8 @@ $cc -std=c11 -O2 -Wall -Wextra -Werror -o "$out/difftest-replay" \
 	"$here/buggy_adapter.c" "$here/linux_eventfd_adapter.c" \
 	"$here/buggy_eventfd_adapter.c" "$here/linux_block_adapter.c" \
 	"$here/buggy_block_adapter.c" "$here/linux_char_adapter.c" \
-	"$here/buggy_char_adapter.c" ${DIFTTEST_COMPONENT_OBJ:-}
+	"$here/buggy_char_adapter.c" "$here/linux_net_adapter.c" \
+	"$here/buggy_net_adapter.c" ${DIFTTEST_COMPONENT_OBJ:-}
 
 "$out/difftest-trace" "$kind" "$seed" "$nops" > "$out/trace.txt"
 "$out/difftest-replay" --kind "$kind" --adapter "$a" \

@@ -11,7 +11,7 @@ out=${DIFTTEST_OUT:-$(mktemp -d "${TMPDIR:-/tmp}/difftest-check.XXXXXX")}
 mkdir -p "$out"
 failed=0
 
-for kind in pipe eventfd block char; do
+for kind in pipe eventfd block char net; do
 	if DIFTTEST_OUT="$out/$kind-self" "$here/run.sh" "$kind" 7 400 \
 			linux linux > "$out/$kind-self.out" 2>&1
 	then
