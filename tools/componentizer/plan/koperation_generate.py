@@ -77,7 +77,7 @@ def operation(row):
     asm = base64.b64decode(row["asm_or_intrinsic_b64"]).decode(errors="replace")
     signature = base64.b64decode(row["signature_b64"]).decode(errors="replace")
     text = asm.lower()
-    if (row["side_effect"] == "0" and row["call_kind"] == "call" and
+    if (row.get("side_effect") == "0" and row.get("call_kind") == "call" and
             base64.b64decode(row["constraints_b64"]) ==
             b"=r,r,0,~{dirflag},~{fpsr},~{flags}"):
         scans = {
