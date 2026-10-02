@@ -1,0 +1,3 @@
+candidate	package_compile	stock_verifier_load	live_takeover	fault_fallback	return_native	evidence
+drivers/net/dummy	pass	pass	pass	pass	pass	results/m3-net-coherent-20261002/dummy-live/guest.log
+drivers/net/veth	pass	pass	pass	pass	pass	results/m3-net-coherent-20261002/veth-live/guest.log
