@@ -6,6 +6,8 @@
   Quiesce drains old calls before migration; abort resumes the old epoch.
 - The kernel root role snapshot now keeps only route IDs; inert authority,
   schema and digest copies were removed (`747dab88e`).
+- Seal no longer computes or stores admission digests (`aaf9b2265`);
+  compatibility response fields are zeroed.
 - Admission leases every state map actually used by a provider. The verifier
   uses the stock pinned kernel semantics; legacy policy ioctls are gone.
 - The generic IRQ entry uses a per-handle try-lease and holds RCU until exit.
@@ -13,11 +15,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 7/7 PASS at
-  `results/kvm-test-20261002T000123Z/`; build log at
-  `results/r-root-snapshot-20261001/retry-make-kvm-test.log`.
-- The first build stopped at `objcopy` for lack of disk space; raw failure is
-  `results/r-root-snapshot-20261001/make-kvm-test.log`. Removing five old
-  generated Lane R build files freed space for the passing retry.
+  `results/kvm-test-20261002T000919Z/`; build log at
+  `results/r-seal-no-digest-20261002/make-kvm-test.log`.
 - Call, noop, replacement and two-role packages use minimal typed descriptors
   and direct publication. Closure and ELF host checks pass at
   `results/r-relocation-options-20261001/`.
@@ -34,5 +33,5 @@
 - BTF-generated struct_ops candidates for `file_operations` and
   `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
   KVM comparison is in `runtime/structops-eval/README.md`.
-- Next: audit remaining active control-plane code for obsolete signed-admission
-  assumptions without changing verifier behavior.
+- Next: audit output-only ioctl validation and compatibility descriptor fields
+  without changing verifier behavior.
