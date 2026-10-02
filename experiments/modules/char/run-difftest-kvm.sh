@@ -5,6 +5,9 @@
 # full} with tools/difftest.
 #
 # M3_RUN   output dir (default results/m3-char-difftest-<utc>)
+# M3_PACKAGE_DIR  generated package dir (e.g. build.py output); takes
+#                 provider.bpf.o instead of building the source provider
+# M3_PROVIDER_DIR source-provider parent dir (source-provider/char-provider.bpf.o)
 # M3_SEED / M3_NOPS   trace parameters
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
@@ -18,7 +21,13 @@ test -r /dev/kvm
 
 nice -n 10 make -C "$ROOT/kernel" O="$BUILD" headers_install \
     INSTALL_HDR_PATH="$RUN/headers" > "$RUN/headers.log" 2>&1
-if [ -n "${M3_PROVIDER_DIR:-}" ]; then
+if [ -n "${M3_PACKAGE_DIR:-}" ]; then
+    # Generated package from tools/componentizer/package/build.py: same fops
+    # route, provider emitted as provider.bpf.o; records are rebuilt below
+    # against the current build's BTF, so only the object is taken here.
+    mkdir -p "$RUN/objects"
+    cp "$M3_PACKAGE_DIR/provider.bpf.o" "$RUN/objects/char-provider.bpf.o"
+elif [ -n "${M3_PROVIDER_DIR:-}" ]; then
     mkdir -p "$RUN/objects"
     cp "$M3_PROVIDER_DIR/source-provider/char-provider.bpf.o" "$RUN/objects/"
 else

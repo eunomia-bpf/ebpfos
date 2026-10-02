@@ -85,6 +85,14 @@ Raw evidence (untracked, `results/`): `d-difftest-20261001/` (host-check,
 kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`;
 `omp-net-difftest-20261002T0132{57,7}Z/`, `...T013411Z/`, `...T013420Z/`,
 `...T022311Z/`; `omp-net-veth-difftest-20261002T0222{24,33,46}Z/`.
+Fresh re-verification on the current build (after the driver link-input fix):
+all three passing packages re-run from the newest batch packages
+(`results/m3-batch-live-coherent-20261002/packages/`) with 0 divergences,
+`GUEST_LINUX_RC=0` — `contributor-reverify-dummy-20261002T215825Z` (`component=405
+mask=0x7e`), `contributor-reverify-veth-20261002T215943Z` (`component=190 mask=0x92`),
+`contributor-reverify-char-20261002T220021Z` (generated `provider.bpf.o`). `M3_PACKAGE_DIR`
+on the char driver now takes a `build.py` package directly, so this is
+reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
 (diagnostic only); char comparison covers the three mem.c nodes only; the
 guest kernel+module must be built in one `make` invocation so their vermagic
