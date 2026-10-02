@@ -39,3 +39,4 @@ direct functions and 57 propagated direct-call closures from the round-16
 preflight (39,393 to 39,336 blocked). This is a front-end prediction only;
 the fixed 139-candidate codegen result above did not rise. Raw totals:
 `results/p-bsr-portable-20261002/preflight/`.
+The subsequent targeted compiler and KVM round is in `global-release.md`.
