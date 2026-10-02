@@ -436,6 +436,8 @@ def main():
                 text=True, bufsize=1)
             pending = []
             received = 0
+            stream_manifest = None
+            stream_rows = None
 
             def append_result(row, unit=""):
                 row["link_unit"] = args.link_unit
@@ -469,7 +471,18 @@ def main():
                         continue
                     _, ident, unit = line.rstrip("\n").split("\t", 2)
                     received += 1
-                    row = dict(all_rows[int(ident)], unit=unit)
+                    if stream_rows is None:
+                        stream_manifest = (stream_dir / "functions.tsv").open()
+                        stream_rows = csv.DictReader(stream_manifest, delimiter="\t")
+                    for source_row in stream_rows:
+                        if int(source_row["id"]) >= int(ident):
+                            break
+                    else:
+                        raise RuntimeError(f"missing streamed function {ident}")
+                    if source_row["id"] != ident:
+                        raise RuntimeError(f"streamed function order: {ident} after "
+                                           f"{source_row['id']}")
+                    row = dict(source_row, unit=unit)
                     if not unit:
                         append_result(dict(row, bpf_codegen="fail",
                                            guest_load="not_run", verified="not_run",
@@ -487,6 +500,8 @@ def main():
                         finish_one()
                 while pending:
                     finish_one()
+            if stream_manifest is not None:
+                stream_manifest.close()
             rc = process.wait()
         save_coverage(rows, out)
         if rc or received != len(selected):
