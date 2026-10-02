@@ -225,16 +225,19 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                 continue
             row = providers[name]
             leaf = (closed_leaves or {}).get(name)
+            inside = in_compiled_subtree(row["source"], source_root, active_subtrees)
             if (row["resolution"] != "same_build_c" or
                     row["source"].endswith("/" + own_source) or
-                    not (leaf or in_compiled_subtree(row["source"],
-                                                     source_root, active_subtrees))):
+                    not (leaf or inside)):
                 continue
             obj = pathlib.Path(row["object"])
-            if not leaf and compiled[row["object"]]["status"] != "compiled":
+            if inside and compiled[row["object"]]["status"] != "compiled":
                 continue
             provider_roots[obj].add(name)
-            provider_files[obj] = leaf or pathlib.Path(compiled[row["object"]]["ir"])
+            # A full in-cut TU must retain all its selected callbacks. A
+            # closed leaf bundle is only an out-of-cut substitute.
+            provider_files[obj] = (pathlib.Path(compiled[row["object"]]["ir"])
+                                   if inside else leaf)
     sliced = provider_slices(target, provider_roots, provider_files, subprogram_plugin,
                              resolve_machine_c)
     if sliced is None:
@@ -359,15 +362,17 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             added = []
             for obj, new_names in sorted(fresh.items()):
                 if obj not in provider_files:
-                    leaf = next(((closed_leaves or {}).get(name) for name in new_names
-                                 if (closed_leaves or {}).get(name)), None)
-                    if leaf:
-                        provider_files[obj] = leaf
-                    else:
+                    inside = in_compiled_subtree(commands[obj][0], source_root,
+                                                 active_subtrees)
+                    if inside:
                         compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
                         if compiled_obj[-1] != "compiled":
                             continue
                         provider_files[obj] = compiled_obj[2]
+                    else:
+                        provider_files[obj] = next(
+                            (closed_leaves or {}).get(name) for name in new_names
+                            if (closed_leaves or {}).get(name))
                 provider_roots[obj].update(new_names)
                 added.append((obj, new_names))
             if added:
