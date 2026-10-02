@@ -7,6 +7,9 @@
 #include <string.h>
 #include <sys/syscall.h>
 #include <unistd.h>
+#ifdef AUTO_LAYOUT_MIGRATION
+#include "migration_plan.h"
+#endif
 
 struct request {
 	uint32_t size, n, base, op;
@@ -20,6 +23,10 @@ struct state_value_v2 {
 	uint32_t generation, in, out, mask, esize;
 	uint8_t data[16], source[16], dest[16];
 };
+#ifdef AUTO_LAYOUT_MIGRATION
+_Static_assert(OLD_VALUE_SIZE == sizeof(struct state_value), "old layout mismatch");
+_Static_assert(NEW_VALUE_SIZE == sizeof(struct state_value_v2), "new layout mismatch");
+#endif
 #endif
 
 static int load(int map, int replacement)
@@ -111,17 +118,35 @@ static int check_state(int map, uint32_t in, uint32_t out,
 static int copy_state(int source_map, int dest_map)
 {
 	uint32_t key = 0;
+#ifdef AUTO_LAYOUT_MIGRATION
+	uint8_t old_bytes[OLD_VALUE_SIZE] = {};
+	uint8_t new_bytes[NEW_VALUE_SIZE] = {};
+#else
 	struct state_value value = {};
+#endif
 	union bpf_attr attr = {};
 
 	attr.map_fd = source_map;
 	attr.key = (uintptr_t)&key;
+#ifdef AUTO_LAYOUT_MIGRATION
+	attr.value = (uintptr_t)old_bytes;
+#else
 	attr.value = (uintptr_t)&value;
+#endif
 	if (syscall(__NR_bpf, BPF_MAP_LOOKUP_ELEM, &attr, sizeof(attr))) {
 		printf("KFIFO_RELOAD_MIGRATE_FAIL step=lookup errno=%d\n", errno);
 		return 1;
 	}
-#ifdef LAYOUT_REPLACEMENT
+#ifdef AUTO_LAYOUT_MIGRATION
+	for (size_t i = 0; i < sizeof(migration_copies) / sizeof(migration_copies[0]); i++)
+		memcpy(new_bytes + migration_copies[i].new_offset,
+		       old_bytes + migration_copies[i].old_offset,
+		       migration_copies[i].size);
+	for (size_t i = 0; i < sizeof(migration_inits) / sizeof(migration_inits[0]); i++)
+		memcpy(new_bytes + migration_inits[i].new_offset,
+		       &migration_inits[i].value, sizeof(uint32_t));
+	attr.value = (uintptr_t)new_bytes;
+#elif defined(LAYOUT_REPLACEMENT)
 	struct state_value_v2 changed = {
 		.generation = 2,
 		.in = value.in, .out = value.out,
@@ -165,7 +190,9 @@ int main(void)
 		return 1;
 	}
 #ifdef MIGRATE_MAP
-#ifdef LAYOUT_REPLACEMENT
+#ifdef AUTO_LAYOUT_MIGRATION
+	int new_map = ebpfos_create_array_map(4, NEW_VALUE_SIZE, 1, 0);
+#elif defined(LAYOUT_REPLACEMENT)
 	int new_map = ebpfos_create_array_map(4, sizeof(struct state_value_v2), 1, 0);
 #else
 	int new_map = ebpfos_create_array_map(4, sizeof(struct state_value), 1, 0);
@@ -203,7 +230,9 @@ int main(void)
 		close(map);
 		return 1;
 	}
-#ifdef LAYOUT_REPLACEMENT
+#ifdef AUTO_LAYOUT_MIGRATION
+	printf("KFIFO_RELOAD_AUTO_EXEC_PASS loads=2 calls=6 map_checks=3\n");
+#elif defined(LAYOUT_REPLACEMENT)
 	printf("KFIFO_RELOAD_LAYOUT_EXEC_PASS loads=2 calls=6 map_checks=3\n");
 #elif defined(VERSION_TWO_REPLACEMENT)
 	printf("KFIFO_RELOAD_V2_EXEC_PASS loads=2 calls=6 map_checks=3\n");

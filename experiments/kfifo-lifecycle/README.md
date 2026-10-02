@@ -36,6 +36,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratev2-<run> persistent16migratev2
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratelayout-<run> persistent16migratelayout
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratequeue-<run> persistent16migratequeue results/kfifo-lifecycle-persistent16migratelayout-20261003
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migrateauto-<run> persistent16migrateauto results/kfifo-lifecycle-persistent16migratelayout-20261003
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -271,6 +272,23 @@ instead copied the previously recorded Clang-derived method IR and pass
 artifact from the named result directory. `source-methods.txt` in the new
 result records that input; the new wrapper, BPF objects and KVM execution
 were generated and run for this variant.
+
+The `persistent16migrateauto` variant replaces the handwritten field copy
+with an experiment-only generator. It runs `pahole` on the two freshly
+built BPF objects' DWARF, matches same-named scalar and byte-array fields
+with identical shapes, and emits a C copy table. For this 64-to-68-byte
+change it found seven matching fields; `generation=2` was supplied
+explicitly as the only new-field initializer. The generated plan and header
+are in `results/kfifo-lifecycle-persistent16migrateauto-20261003/`.
+The same two-version KVM sequence passed with two loads, six calls and
+three map checks. Omitting the initializer caused plan generation to fail
+with `new field has no initializer: generation`, recorded in
+`missing-init.log`. Both objects contained DWARF for `state_value`; their
+BTF sections did not expose this local experiment type to `pahole`.
+This establishes automatic **flat field-offset mapping** for one
+pointer-free value, not automatic ownership, pointer relocation, semantic
+compatibility, or a general safe migration algorithm. The generator rejects
+missing or shape-changed fields rather than inventing a conversion.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
