@@ -31,6 +31,8 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16fulldec-<run> persistent16fulldec
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16unit-<run> persistent16unit
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16split-<run> persistent16split
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16reload-<run> persistent16reload
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migrate-<run> persistent16migrate
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -198,6 +200,25 @@ map policy, a generated object with multiple methods needs one owning BPF
 program that dispatches the methods, or a different upstreamable L1
 ownership mechanism. This experiment does not establish which mechanism
 would be appropriate for general objects.
+
+The `persistent16reload` probe closed an owning program after two calls,
+kept its map fd, and tried to load the same object again with that map.
+The second load still failed with `EBUSY` and `map is exclusively owned by
+another BPF program` in
+`results/kfifo-lifecycle-persistent16reload-20261003/`. Closing the program
+fd was insufficient for a same-map handoff in this setup; no replacement
+call executed.
+
+The `persistent16migrate` control instead copied all 64 bytes from the old
+map into a fresh, unowned ARRAY map before loading the same BPF object a
+second time. In `results/kfifo-lifecycle-persistent16migrate-20261003/`,
+the four-vCPU KVM guest reported two successful loads, six calls and three
+direct map checks. The second program read a byte written by the first,
+then wrote and read across unsigned counter wraparound. This establishes
+manual scalar-and-byte state migration after quiescing the old program.
+It does not establish live concurrent handoff, automatic layout migration,
+pointer relocation or complete-object takeover; the map value contains no
+stored pointer, and the wrapper reconstructs the descriptor by hand.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
