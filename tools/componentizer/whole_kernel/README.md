@@ -71,3 +71,7 @@ and an ELF with `llvm-mc`; both logs are kept, and the resulting ELF takes
 the same guest verifier path.
 Raw IR, per-function logs, guest logs and coverage are retained under the
 specified output path; commit only an aggregate table and short summary.
+The full pinned LTO baseline and its ranked failures are in
+`global-baseline.md`. `summarize.py` checks inventory completeness, pending
+guest cases, pass revisions and matching guest-image hashes before writing
+the report.
