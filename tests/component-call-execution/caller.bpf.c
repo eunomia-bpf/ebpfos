@@ -39,6 +39,8 @@ int component_caller(struct frame *frame)
 	call.version = 1;
 	call.object_id = frame->object_id;
 	call.role_type = COMPONENT_ROLE;
+	/* The epoch is ignored unless its comparison flag is set. */
+	call.expected_epoch = 17;
 	call.context_size = sizeof(call.context);
 	call.method_id = 7;
 	call.context.version = 1;
