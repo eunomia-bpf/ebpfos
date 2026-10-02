@@ -154,7 +154,7 @@ int main(int argc, char **argv)
 		 * being missing: the provider really was entered. */
 		runtime.admission_fd=provider_adm;
 		if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
-		   runtime.flags||runtime.reserved2||runtime.content_digest[0]||
+		   runtime.flags||runtime.reserved2||runtime.reserved_digest[0]||
 		   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
 		printf("COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 "
 		       "caller_status=-71 provider_prog_id=%u verifier=ADMITTED jit=EXECUTED\n",
@@ -176,7 +176,7 @@ int main(int argc, char **argv)
 	if(input2!=input) { fprintf(stderr,"the caller's input was modified\n"); goto out; }
 	runtime.admission_fd=provider_adm;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
-	   runtime.flags||runtime.reserved2||runtime.content_digest[0]||
+	   runtime.flags||runtime.reserved2||runtime.reserved_digest[0]||
 	   runtime.active_invocations||runtime.invocation_entries!=
 #ifdef EBPFOS_NONTAIL_CONTINUATION
 	   1

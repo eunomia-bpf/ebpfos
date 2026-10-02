@@ -15,8 +15,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 7/7 PASS at
-  `results/kvm-test-20261002T012912Z/`; build log at
-  `results/r-descriptor-uapi-20261002/retry-make-kvm-test.log`.
+  `results/kvm-test-20261002T013840Z/`; build log at
+  `results/r-output-slots-20261002/make-kvm-test.log`.
 - Call, noop, replacement and two-role packages use minimal typed descriptors
   and direct publication. Closure and ELF host checks pass at
   `results/r-relocation-options-20261001/`.
@@ -36,4 +36,5 @@
   `results/r-package-descriptor-20261002/`.
 - Legacy descriptor identity/resource/budget fields are reserved wire bytes;
   format and typed call fields retain their offsets (`6b23aa414`).
-- Next: audit inert UAPI names and output slots.
+- Digest and inert map-rehash outputs are reserved and zeroed (`5062a5178`).
+- Outcome: the L1 restriction oracle passes; no admission limit is pending.

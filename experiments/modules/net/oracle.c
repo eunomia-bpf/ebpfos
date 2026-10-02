@@ -100,8 +100,7 @@ static int read_exact(const char *path, void *data, size_t size)
 	return -1;
 }
 
-static int seal(int control, const char *path, int program, int map,
-		uint8_t digest[32])
+static int seal(int control, const char *path, int program, int map)
 {
 	struct ebpfos_ioc_admission_seal request = {
 		.prog_fd = program, .map_fd = map, .admission_fd = -1,
@@ -109,7 +108,6 @@ static int seal(int control, const char *path, int program, int map,
 	if (read_exact(path, &request.descriptor, sizeof(request.descriptor)) ||
 	    ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &request))
 		return -1;
-	if (digest) memcpy(digest, request.content_digest, 32);
 	return request.admission_fd;
 }
 
@@ -271,7 +269,7 @@ int main(void)
 	}
 	printf("M2_STOCK_VERIFIER_PASS provider_fd=%d\n", provider);
 	provider_admission = seal(control, ROOT "/provider.descriptor.bin",
-				  provider, -1, NULL);
+				  provider, -1);
 	if (provider_admission < 0) return fail("provider admission");
 	publication.roles[0].admission_fd = provider_admission;
 	if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publication))
