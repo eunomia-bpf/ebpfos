@@ -119,6 +119,17 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) ==
             b"~{dirflag},~{fpsr},~{flags}"):
         return "fatal_bug", "ready"
+    if (signature == "void (ptr, i32, ptr)" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call"):
+        prefix = ('.pushsection .smp_locks,"a"\n.balign 4\n'
+                  '.long 671f - .\n.popsection\n671:\n\tlock ')
+        constraints = base64.b64decode(row["constraints_b64"])
+        if (asm == prefix + "orb ${1:b},$0" and constraints ==
+                b"=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"):
+            return "atomic_or8", "ready"
+        if (asm == prefix + "andb ${1:b},$0" and constraints ==
+                b"=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"):
+            return "atomic_and8", "ready"
     if (asm == "inb ${1:w}, ${0:b}" and signature == "i8 (i16)" and
             row.get("side_effect") == "1" and row.get("call_kind") == "call" and
             base64.b64decode(row["constraints_b64"]) ==
@@ -385,6 +396,8 @@ def main():
                     "compiler_barrier": "kop_compiler_barrier",
                     "pause": "kop_pause",
                     "fatal_bug": "effect_fatal_bug",
+                    "atomic_or8": "effect_atomic_or8",
+                    "atomic_and8": "effect_atomic_and8",
                     "io_port_read8": "effect_io_port_read8",
                     "io_port_write8": "effect_io_port_write8",
                     "tzcnt64": "kop_tzcnt64",

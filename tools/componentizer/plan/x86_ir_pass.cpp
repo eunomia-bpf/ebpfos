@@ -73,6 +73,27 @@ static void describeFatalEffect(Module &M, FunctionCallee callee) {
   debug.finalize();
 }
 
+static void describeAtomic8Effect(Module &M, FunctionCallee callee) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("byte atomic effect requires BTF debug metadata");
+  DIBuilder debug(M, true);
+  DIFile *file = unit->getFile();
+  DIType *ptr = debug.createPointerType(nullptr, 64);
+  DIType *size = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  DIType *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
+  auto *type = debug.createSubroutineType(
+      debug.getOrCreateTypeArray({nullptr, ptr, size, byte}));
+  effect->setSubprogram(debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+  debug.finalize();
+}
+
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     const char *path = std::getenv("P_X86_RECORD");
@@ -399,6 +420,24 @@ struct Lower : PassInfoMixin<Lower> {
                 FunctionType::get(builder.getInt8Ty(), {builder.getInt16Ty()}, false));
             describeIoPortEffect(M, effect, true);
             replacement = builder.CreateCall(effect, {call->getArgOperand(0)});
+          } else if ((rule == "effect_atomic_or8" ||
+                      rule == "effect_atomic_and8") && isa<CallInst>(call) &&
+                     call->arg_size() == 3 && call->getType()->isVoidTy() &&
+                     call->getArgOperand(0)->getType()->isPointerTy() &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(32) &&
+                     call->getArgOperand(0) == call->getArgOperand(2)) {
+            StringRef name = rule == "effect_atomic_or8" ?
+                "bpf_ebpfos_effect_atomic_or8" :
+                "bpf_ebpfos_effect_atomic_and8";
+            FunctionCallee effect = M.getOrInsertFunction(
+                name, FunctionType::get(builder.getVoidTy(),
+                                        {builder.getPtrTy(), builder.getInt32Ty(),
+                                         builder.getInt8Ty()}, false));
+            describeAtomic8Effect(M, effect);
+            builder.CreateCall(effect,
+                {call->getArgOperand(0), builder.getInt32(1),
+                 builder.CreateTrunc(call->getArgOperand(1), builder.getInt8Ty())});
+            call->eraseFromParent(); ++changed; continue;
           } else if (rule == "effect_io_port_write8" && isa<CallInst>(call) &&
                      call->arg_size() == 2 && call->getType()->isVoidTy() &&
                      call->getArgOperand(0)->getType()->isIntegerTy(8) &&
