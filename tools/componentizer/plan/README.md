@@ -91,6 +91,13 @@ definition, including pointer pointee names and qualifiers. Its per-pair
 establish recursive type layout, pointer lifetime or callable admission. Run
 it with `--imports` on `import-btf-checks.tsv`, `--build` on the matching Kbuild
 output, and `--out` on a raw results directory.
+`import_layout_compare.py` takes that DWARF prototype report and compares
+`pahole`'s printed size and member layout for direct aggregate pointer targets
+in both object files. It retains the original dumps under `--out`. A matching
+aggregate layout does not cover structures reached through pointer members,
+pointer provenance, lifetime or callable admission. Run it with
+`--prototypes` on `import-dwarf-checks.tsv`, the same `--build` directory, and
+a raw `--out` directory.
 
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a
