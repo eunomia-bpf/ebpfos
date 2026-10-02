@@ -155,7 +155,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                                      if pack_defined_abi else "") +
                        ("ebpfos-lower-wide-mul-compare,"
                                      if lower_wide_mul_compare else "") +
-                       "ebpfos-arena-abi,verify", folder / "linked.bc",
+                       "ebpfos-lower-const-tables,ebpfos-arena-abi,verify",
+                       folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                      folder / ("callbacks.bc" if active_callbacks else "abi.bc"),

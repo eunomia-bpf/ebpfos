@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 // Generic IR lowering for BPF's five-argument ABI and bounded stack.
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Constants.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/InstIterator.h"
@@ -22,6 +23,52 @@
 using namespace llvm;
 
 namespace {
+// Materialize small, private, immutable lookup tables as scalar selections.
+// This keeps their source values available when the target has no global-data
+// maps, while leaving mutable and externally visible objects untouched.
+class LowerConstantTables : public PassInfoMixin<LowerConstantTables> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    SmallVector<LoadInst *, 16> loads;
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function)) {
+        auto *load = dyn_cast<LoadInst>(&instruction);
+        auto *gep = load ? dyn_cast<GetElementPtrInst>(load->getPointerOperand()) : nullptr;
+        if (!gep || load->isVolatile() || load->isAtomic() ||
+            gep->getNumIndices() != 2) continue;
+        auto *global = dyn_cast<GlobalVariable>(gep->getPointerOperand());
+        auto *array = global && global->hasInitializer() ?
+            dyn_cast<ConstantDataArray>(global->getInitializer()) : nullptr;
+        auto *first = dyn_cast<ConstantInt>(gep->getOperand(1));
+        if (!array || (!global->hasLocalLinkage() &&
+                       !global->hasHiddenVisibility()) || !global->isConstant() ||
+            !first || !first->isZero() ||
+            array->getNumElements() > 32 ||
+            array->getNumElements() < 2 ||
+            !load->getType()->isIntegerTy() ||
+            array->getElementType() != load->getType() ||
+            !gep->getOperand(2)->getType()->isIntegerTy()) continue;
+        loads.push_back(load);
+      }
+    for (LoadInst *load : loads) {
+      auto *gep = cast<GetElementPtrInst>(load->getPointerOperand());
+      auto *global = cast<GlobalVariable>(gep->getPointerOperand());
+      auto *array = cast<ConstantDataArray>(global->getInitializer());
+      Value *index = gep->getOperand(2);
+      IRBuilder<> builder(load);
+      builder.SetCurrentDebugLocation(load->getDebugLoc());
+      Value *value = ConstantInt::get(load->getType(), 0);
+      for (unsigned i = 0; i < array->getNumElements(); ++i)
+        value = builder.CreateSelect(
+            builder.CreateICmpEQ(index, ConstantInt::get(index->getType(), i)),
+            array->getElementAsConstant(i), value);
+      load->replaceAllUsesWith(value);
+      load->eraseFromParent();
+    }
+    return loads.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+  }
+};
+
 // BPF subprograms receive at most five register arguments. Keep the source
 // body and direct-call graph, but pass larger signatures through a typed
 // caller-owned frame. Address-taken functions retain their native signature.
@@ -592,6 +639,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                    ArrayRef<PassBuilder::PipelineElement>) {
                   if (name == "ebpfos-pack-defined-abi") {
                     passes.addPass(PackDefinedABI());
+                    return true;
+                  }
+                  if (name == "ebpfos-lower-const-tables") {
+                    passes.addPass(LowerConstantTables());
                     return true;
                   }
                   if (name == "ebpfos-pack-defined-return") {
