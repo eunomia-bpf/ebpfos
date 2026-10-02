@@ -101,4 +101,5 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q '^M3_NULL_STOCK_VERIFIER_PASS' "$RUN/guest.log"
     grep -q '^M3_NULL_SOURCE_TAKEOVER_PASS' "$RUN/guest.log"
     grep -q '^M3_NULL_CONCURRENT phase=source_component threads=2 operations=64 pass=1' "$RUN/guest.log"
+    grep -q '^M3_NULL_LIVE_SWITCH pairs=.* component_added=.* native_added=.* pass=1' "$RUN/guest.log"
 fi

@@ -6,6 +6,7 @@
 #include <linux/ebpfos_mqops_route.h>
 #include <pthread.h>
 #include <stdint.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -187,13 +188,106 @@ static int route_call(int route, unsigned long command,
 static int switch_route(int route, struct ebpfos_mqops_route_request *request,
                         uint32_t flags)
 {
+    int switched, resumed;
+
     if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_QUIESCE, request))
         return -1;
     request->flags = flags;
-    if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_SWITCH, request))
-        return -1;
-    return route_call(route, EBPFOS_MQOPS_ROUTE_IOC_RESUME, request);
+    switched = route_call(route, EBPFOS_MQOPS_ROUTE_IOC_SWITCH, request);
+    resumed = route_call(route, EBPFOS_MQOPS_ROUTE_IOC_RESUME, request);
+    return switched || resumed ? -1 : 0;
 }
+
+#ifdef M3_SOURCE_PROVIDER
+struct live_io {
+    int fd;
+    atomic_ulong pairs;
+    atomic_int stop, failed;
+};
+
+static void *live_io_worker(void *arg)
+{
+    struct live_io *load = arg;
+    void *page;
+
+    if (posix_memalign(&page, 4096, 4096)) {
+        atomic_store(&load->failed, 1);
+        return NULL;
+    }
+    memset(page, 0x5a, 4096);
+    while (!atomic_load(&load->stop)) {
+        if (pwrite(load->fd, page, 4096, 0) != 4096 ||
+            pread(load->fd, page, 4096, 0) != 4096) {
+            atomic_store(&load->failed, 1);
+            break;
+        }
+        atomic_fetch_add(&load->pairs, 1);
+        usleep(1000);
+    }
+    free(page);
+    return NULL;
+}
+
+static int wait_live_pairs(struct live_io *load, unsigned long target)
+{
+    for (int i = 0; i < 2000; i++) {
+        if (atomic_load(&load->failed)) return -1;
+        if (atomic_load(&load->pairs) >= target) return 0;
+        usleep(1000);
+    }
+    return -1;
+}
+
+static int live_switch_workload(int fd, int route,
+                                struct ebpfos_mqops_route_request *request)
+{
+    struct live_io load = {.fd = fd};
+    pthread_t thread;
+    unsigned long target;
+    uint64_t native_at_component, component_at_switch, native_at_return;
+    uint64_t component_added = 0, native_added = 0;
+    int failed = 0;
+
+    if (pthread_create(&thread, NULL, live_io_worker, &load)) return -1;
+    if (wait_live_pairs(&load, 32) ||
+        switch_route(route, request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, request)) {
+        failed = 1;
+        goto out;
+    }
+    native_at_component = request->linux_entries;
+    component_at_switch = request->component_entries;
+    target = atomic_load(&load.pairs) + 32;
+    if (wait_live_pairs(&load, target) ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, request) ||
+        request->linux_entries != native_at_component ||
+        request->component_entries <= component_at_switch) {
+        failed = 1;
+        goto out;
+    }
+    component_added = request->component_entries - component_at_switch;
+    if (switch_route(route, request, 0) ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, request)) {
+        failed = 1;
+        goto out;
+    }
+    native_at_return = request->linux_entries;
+    target = atomic_load(&load.pairs) + 32;
+    if (wait_live_pairs(&load, target) ||
+        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, request) ||
+        request->linux_entries <= native_at_return)
+        failed = 1;
+    else
+        native_added = request->linux_entries - native_at_return;
+out:
+    atomic_store(&load.stop, 1);
+    if (pthread_join(thread, NULL) || atomic_load(&load.failed)) failed = 1;
+    printf("M3_NULL_LIVE_SWITCH pairs=%lu component_added=%llu native_added=%llu pass=%d\n",
+           atomic_load(&load.pairs), (unsigned long long)component_added,
+           (unsigned long long)native_added, !failed);
+    return failed ? -1 : 0;
+}
+#endif
 
 int main(void)
 {
@@ -250,8 +344,12 @@ int main(void)
     if (switch_route(route, &request, 0) ||
         live_fd_io(fd, "return_native") ||
         concurrent_workload(fd, "return_native") ||
-        workload("return_native") ||
-        route_call(route, EBPFOS_MQOPS_ROUTE_IOC_DETACH, &request) ||
+        workload("return_native"))
+        return 1;
+#ifdef M3_SOURCE_PROVIDER
+    if (live_switch_workload(fd, route, &request)) return 1;
+#endif
+    if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_DETACH, &request) ||
         live_fd_io(fd, "detached") ||
         concurrent_workload(fd, "detached") ||
         workload("detached"))
