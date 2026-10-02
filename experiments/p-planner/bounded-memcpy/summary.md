@@ -43,9 +43,10 @@ run uses the current generic `cmd/ebpfos-elf.c` loader. Raw IR, ELF, console
 and identity: `results/p-memcpy-20261002/kvm-current-loader/`.
 The guest image is the same SHA-256 as above.
 
-The first non-null probe left the source method out of line and the stock
-verifier rejected its indexed stack read (`invalid unbounded variable-offset
-read from stack R6`). Raw failure: `results/p-memcpy-20261002/kvm-exec/`.
+With the same current loader and guest image, an out-of-line link of the
+non-null probe is rejected by the stock verifier for its indexed stack read
+(`invalid unbounded variable-offset read from stack R6`). Raw failure:
+`results/p-memcpy-20261002/kvm-current-noinline/`.
 The passing harness marks the extracted method `alwaysinline` only for its
 test link, letting LLVM propagate the probe's one-limb bound; it changes no
 source-method operations and no product lowering rule. This is a specialized
