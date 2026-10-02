@@ -38,7 +38,7 @@ static int run(int program, uint32_t size, uint32_t op,
 }
 
 static int check_state(int map, uint32_t mask, uint32_t in, uint32_t out,
-		       uint8_t data, uint8_t dest)
+		       uint32_t data_index, uint8_t data, uint8_t dest)
 {
 	struct state_value value = {};
 	uint32_t key = 0;
@@ -53,15 +53,53 @@ static int check_state(int map, uint32_t mask, uint32_t in, uint32_t out,
 	}
 	if (value.generation != 2 || value.mask != mask || value.esize != 2 ||
 	    value.produced != in || value.consumed != out ||
-	    value.data[0] != data ||
+	    data_index >= sizeof(value.data) ||
+	    value.data[data_index] != data ||
 	    value.dest[0] != dest ||
-	    (data && value.data[1] != data + 1) ||
+	    (data && value.data[data_index + 1] != data + 1) ||
 	    (dest && value.dest[1] != dest + 1)) {
-		printf("KFIFO_DYNAMIC_LIFECYCLE_STATE_MISMATCH mask=%u actual_mask=%u in=%u actual_in=%u out=%u actual_out=%u data=%u actual_data=%u dest=%u actual_dest=%u\n",
+		printf("KFIFO_DYNAMIC_LIFECYCLE_STATE_MISMATCH mask=%u actual_mask=%u in=%u actual_in=%u out=%u actual_out=%u data_index=%u data=%u actual_data=%u dest=%u actual_dest=%u\n",
 		       mask, value.mask, in, value.produced, out, value.consumed,
-		       data, value.data[0], dest, value.dest[0]);
+		       data_index, data,
+		       data_index < sizeof(value.data) ? value.data[data_index] : 0,
+		       dest, value.dest[0]);
 		return 1;
 	}
+	return 0;
+}
+
+static int exercise_size(int program, int map, uint32_t size)
+{
+	uint32_t elements = size / 2, mask = elements - 1;
+	uint8_t last = 3 + 2 * (elements - 1);
+
+	if (run(program, size, 0, 0, mask) ||
+	    check_state(map, mask, 0, 0, 0, 0, 0))
+		return 1;
+	for (uint32_t i = 0; i < elements; i++) {
+		uint8_t first = 3 + 2 * i;
+		if (run(program, size, 1, first, 1) ||
+		    check_state(map, mask, i + 1, 0, 2 * i, first, 0))
+			return 1;
+	}
+	if (run(program, size, 1, 100, 0) ||
+	    check_state(map, mask, elements, 0, 2 * (elements - 1), last, 0))
+		return 1;
+	for (uint32_t i = 0; i < elements; i++) {
+		uint8_t first = 3 + 2 * i;
+		if (run(program, size, 2, 0, 1) ||
+		    check_state(map, mask, elements, i + 1, 2 * i, first, first))
+			return 1;
+	}
+	if (run(program, size, 2, 0, 0) ||
+	    check_state(map, mask, elements, elements,
+			2 * (elements - 1), last, last))
+		return 1;
+	if (run(program, size, 1, 61, 1) ||
+	    check_state(map, mask, elements + 1, elements, 0, 61, last) ||
+	    run(program, size, 2, 0, 1) ||
+	    check_state(map, mask, elements + 1, elements + 1, 0, 61, 61))
+		return 1;
 	return 0;
 }
 
@@ -87,17 +125,12 @@ int main(void)
 		close(map);
 		return 0;
 	}
-	if (run(program, 16, 0, 0, 7) || check_state(map, 7, 0, 0, 0, 0) ||
-	    run(program, 16, 1, 3, 1) || check_state(map, 7, 1, 0, 3, 0) ||
-	    run(program, 16, 2, 0, 1) || check_state(map, 7, 1, 1, 3, 3) ||
-	    run(program, 32, 0, 0, 15) || check_state(map, 15, 0, 0, 0, 0) ||
-	    run(program, 32, 1, 19, 1) || check_state(map, 15, 1, 0, 19, 0) ||
-	    run(program, 32, 2, 0, 1) || check_state(map, 15, 1, 1, 19, 19)) {
+	if (exercise_size(program, map, 16) || exercise_size(program, map, 32)) {
 		close(program);
 		close(map);
 		return 1;
 	}
-	puts("KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=6 map_checks=6");
+	puts("KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=58 map_checks=58 full_empty_wrap=2");
 	close(program);
 	close(map);
 	return 0;

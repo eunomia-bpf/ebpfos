@@ -84,9 +84,18 @@ and read, then reinitialized at 32 bytes and written and read again.
 The four-vCPU guest loaded the stock-verifier program and passed six
 cross-call operations with six direct map checks of masks, counters and
 two-byte data. The bound extracted from both the analysis and execution
-wrapper IR is 32 bytes. This is a small dynamic stateful lifecycle; it
-does not test full or wrapped queues, concurrent calls, live handoff or
-automatic discovery of the pointer and field meanings.
+wrapper IR is 32 bytes. That six-call run is a small dynamic stateful
+lifecycle; it does not test full or wrapped queues, concurrent calls,
+live handoff or automatic discovery of the pointer and field meanings.
+
+`results/kfifo-ir-capacity-dynamic-full-wrap-20261002/` extends the same
+program's guest sequence to fill and drain both capacities. Each capacity
+also checks a rejected write when full, a zero-count read when empty, and
+a write/read at the wrapped ring index. The stock-verifier program passed
+58 calls and 58 direct map checks in four-vCPU KVM, including all two-byte
+payloads and counters. The source methods and generated bindings are the
+same as in the six-call run; this remains a single map value with no live
+handoff or concurrent caller test.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in

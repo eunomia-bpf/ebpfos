@@ -140,5 +140,5 @@ grep 'KFIFO_DYNAMIC_LIFECYCLE' "$result/console.log" \
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
-rg -q 'KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=6 map_checks=6' \
+rg -q 'KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=58 map_checks=58 full_empty_wrap=2' \
 	"$result/console.log"
