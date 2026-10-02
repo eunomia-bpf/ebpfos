@@ -28,9 +28,9 @@ Scope is everything under `kernel/` that the x86 build compiles, excluding `arch
 | crypto | 0 | 7 | 44 |
 | stack | 0 | 15 | 116 |
 | data_mov | 2 | 24 | 563 |
-| alu | 0 | 30 | 1244 |
+| alu | 2 | 30 | 1351 |
 | branch | 0 | 22 | 198 |
-| misc | 41 | 49 | 7089 |
+| misc | 39 | 49 | 6982 |
 | **total** | **52** | **52** | **12008** |
 
 Reconciliation: sum of per-class occurrences (12008) == sum of per-file occurrences (12008) == grand total (12008).
@@ -166,8 +166,8 @@ _(none)_
 
 | file | occurrences |
 |---|---:|
-| kernel/lib/crypto/x86/sha256-avx2-asm.S | 161 |
-| kernel/lib/crypto/x86/sha512-avx2-asm.S | 155 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 209 |
+| kernel/lib/crypto/x86/sha512-avx2-asm.S | 203 |
 | kernel/lib/crypto/x86/sha256-ssse3-asm.S | 126 |
 | kernel/drivers/net/wan/wanxlfw.S | 111 |
 | kernel/lib/crypto/x86/sha256-avx-asm.S | 97 |
@@ -175,7 +175,7 @@ _(none)_
 | kernel/lib/crypto/x86/sha512-ssse3-asm.S | 78 |
 | kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 55 |
 | kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 55 |
-| kernel/lib/crc/x86/crc32c-3way.S | 32 |
+| kernel/lib/crypto/x86/sha1-avx2-asm.S | 33 |
 
 ### branch
 
@@ -201,9 +201,9 @@ _(none)_
 | kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx9.asm | 677 |
 | kernel/drivers/net/wan/wanxlfw.S | 544 |
 | kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx8.asm | 468 |
-| kernel/lib/crypto/x86/sha1-avx2-asm.S | 264 |
+| kernel/lib/crypto/x86/sha1-avx2-asm.S | 255 |
 | kernel/lib/crc/x86/crc-pclmul-template.S | 239 |
 | kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 236 |
-| kernel/lib/crypto/x86/sha256-avx2-asm.S | 226 |
-| kernel/lib/crypto/x86/sha512-avx2-asm.S | 206 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 178 |
+| kernel/lib/crc/x86/crc32c-3way.S | 171 |
 

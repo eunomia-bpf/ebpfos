@@ -23,7 +23,7 @@ s_cbranch_scc1	misc	4	128
 .macro	misc	16	111
 paddd	fpu_simd	8	106
 jl	branch	6	104
-rorx	misc	3	103
+rorx	alu	3	103
 vmovdqu	fpu_simd	8	102
 vpxord	fpu_simd	1	99
 s_getreg_b32	misc	4	92
@@ -542,7 +542,7 @@ _gen_round_key	misc	1	2
 _prefix_sum	misc	1	2
 _vbroadcast	misc	1	2
 andb	alu	1	2
-andn	misc	1	2
+andn	alu	1	2
 avx2_zeroupper	misc	1	2
 bclrl	misc	1	2
 ble	misc	1	2
@@ -931,7 +931,7 @@ amark1	misc	1	1
 amark2	misc	1	1
 amark3	misc	1	1
 andi	misc	1	1
-andnl	misc	1	1
+andnl	alu	1	1
 andq	alu	1	1
 arch	misc	1	1
 asm_end	misc	1	1
@@ -1074,7 +1074,7 @@ ret	entry	1	1
 revocation_certificate_list	misc	1	1
 revocation_certificate_list_size	misc	1	1
 roll3mov	misc	1	1
-rorxl	misc	1	1
+rorxl	alu	1	1
 rotate_Ys	misc	1	1
 rx	misc	1	1
 rx_1	misc	1	1

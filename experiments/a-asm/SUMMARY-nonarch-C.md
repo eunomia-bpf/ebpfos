@@ -13,7 +13,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * classified instruction sites: **5687**
 * distinct instruction forms: **2405**
-* classes with at least one site: 9
+* classes with at least one site: 10
 
 * ISA split: x86 5687, foreign 0, gpu 0
 
@@ -29,13 +29,14 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | atomics | 2 | 2 | 2 | `xchgl` (2) |
 | barriers | 92 | 23 | 46 | `` (70), `sfence` (21), `clflush` (1) |
 | percpu | 0 | 0 | 0 | — |
-| fpu_simd | 1557 | 18 | 644 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
+| fpu_simd | 1575 | 18 | 654 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
 | io_port | 14 | 7 | 9 | `out` (5), `outb` (5), `inb` (2), `inl` (1), `outsl` (1) |
 | string_ops | 0 | 0 | 0 | — |
 | syscall | 0 | 0 | 0 | — |
 | time | 0 | 0 | 0 | — |
 | crypto | 3 | 1 | 3 | `crc32l` (1), `crc32w` (1), `crc32b` (1) |
-| misc | 3973 | 139 | 1666 | `ldq` (294), `xor` (270), `movq` (263), `adcx` (142), `.option` (129) |
+| alu | 381 | 2 | 113 | `adcx` (142), `mulxq` (94), `adox` (69), `adoxq` (24), `adcxq` (15) |
+| misc | 3574 | 138 | 1543 | `ldq` (294), `xor` (270), `movq` (263), `.option` (129), `vle8` (103) |
 | **total** | **5687** | **149** | **2405** | |
 
 ## Top files per class
@@ -70,13 +71,13 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/lib/raid6/avx512.c` — 6
 * `kernel/lib/raid6/sse2.c` — 6
 
-### fpu_simd (1557 sites, 18 files)
+### fpu_simd (1575 sites, 18 files)
 
 * `kernel/lib/raid6/avx512.c` — 258
 * `kernel/lib/raid6/sse2.c` — 248
 * `kernel/lib/raid6/avx2.c` — 236
 * `kernel/lib/raid6/rvv.c` — 180
-* `kernel/lib/raid6/recov_ssse3.c` — 113
+* `kernel/lib/raid6/recov_ssse3.c` — 131
 
 ### io_port (14 sites, 7 files)
 
@@ -90,12 +91,17 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * `kernel/lib/crc/x86/crc32.h` — 3
 
-### misc (3973 sites, 139 files)
+### alu (381 sites, 2 files)
 
-* `kernel/lib/crypto/x86/curve25519.h` — 684
+* `kernel/lib/crypto/x86/curve25519.h` — 369
+* `kernel/lib/crypto/mpi/longlong.h` — 12
+
+### misc (3574 sites, 138 files)
+
 * `kernel/lib/raid/xor/alpha/xor.c` — 631
 * `kernel/lib/raid6/rvv.c` — 386
-* `kernel/lib/crypto/mpi/longlong.h` — 256
+* `kernel/lib/crypto/x86/curve25519.h` — 315
+* `kernel/lib/crypto/mpi/longlong.h` — 244
 * `kernel/drivers/video/fbdev/atafb_utils.h` — 218
 
 ## Reconciliation

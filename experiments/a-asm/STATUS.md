@@ -43,23 +43,29 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | atomics | 49 | 2 | 53 | 2 | 106 |
 | barriers | 10 | 0 | 68 | 92 | 170 |
 | percpu | 0 | 0 | 12 | 0 | 12 |
-| fpu_simd | 5229 | 2505 | 106 | 1557 | 9397 |
+| fpu_simd | 5229 | 2505 | 106 | 1575 | 9415 |
 | io_port | 4 | 0 | 11 | 14 | 29 |
 | string_ops | 42 | 11 | 64 | 0 | 117 |
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 3 | 506 |
-| **primitive subtotal** | **8416** | **2798** | **461** | **1714** | **13389** |
+| alu | 2476 | 1351 | 89 | 381 | 4297 |
+| **primitive subtotal** | **10892** | **4149** | **550** | **2113** | **17704** |
 | stack | 1567 | 116 | — | — | 1683 |
 | data_mov | 3113 | 563 | — | — | 3676 |
-| alu | 2476 | 1244 | — | — | 3720 |
 | branch | 805 | 198 | — | — | 1003 |
-| misc | 6902 | 7089 | 979 | 3973 | 18943 |
+| misc | 6902 | 6982 | 890 | 3574 | 18348 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
 sites); `crypto` has no arch inline sites but 3 non-arch inline sites;
 `entry` appears only in `.S`.
+
+`alu` covers integer arithmetic in both surfaces: `.S` `add`/`sub`/`mul`/
+`shift`/bit-scan families plus the ADX/BMI/`rdrand`/`rdseed`/`rdfsbase`
+extensions, and C inline `adc`/`sbb`/`mulx`/`adcx`/`adox`/`andn`/`pext`/
+`rorx`/`shlx`/`tzcnt`/… .  Byte/bit-shuffle SIMD (`pshufb`, `palignr`) is
+counted under `fpu_simd`.
 
 The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
 machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 4

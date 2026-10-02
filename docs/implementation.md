@@ -63,9 +63,9 @@ Paused: X (paper draft
   936 forms / 1440 sites. Per-class totals reconcile with per-file and grand
   totals; primitive classes (entry, interrupt, context_switch, page_table,
   msr, atomics, barriers, percpu, fpu_simd, io_port, string_ops, syscall,
-  time, crypto) sum to 8877, mostly from `.S` entry and crypto/FPU. The
-  `--whole-tree` scans add the x86 asm outside `arch/x86` that the x86 build
-  also compiles (ISA-split .S and the kernel-image `.c/.h` inline sites);
+  time, crypto, alu) sum to 11442 on the arch surface. The `--whole-tree`
+  scans add the x86 asm outside `arch/x86` that the x86 build also compiles
+  (ISA-split .S and the kernel-image `.c/.h` inline sites);
   committed as `SUMMARY-nonarch.md` / `SUMMARY-nonarch-C.md` and described in
   `experiments/a-asm/STATUS.md`. `form-coverage.py` cross-references the
   inline-asm inventory against P's live lowering table: 37 of 508 inline-asm

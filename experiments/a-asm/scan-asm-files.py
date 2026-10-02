@@ -169,7 +169,16 @@ INSTR_RULES = [
              r"rcl|rclb|rclw|rcll|rclq|rcr|rcrb|rcrw|rcrl|rcrq|"
              r"shld|shldl|shldq|shrd|shrdl|shrdq|"
              r"bsf|bsfl|bsfq|bsr|bsrl|bsrq|bzhi|popcnt|popcntl|popcntq|"
-             r"lzcnt|tzcnt|movbe)$"),
+             r"lzcnt|tzcnt|movbe|"
+             r"adcx|adcxl|adcxq|adox|adoxl|adoxq|"
+             r"mulx|mulxl|mulxq|"
+             r"andn|andnl|andnq|bextr|bextrl|bextrq|"
+             r"pdep|pdq|pdepq|pext|pextl|pextq|"
+             r"rorx|rorxl|rorxq|sarx|sarxl|sarxq|"
+             r"shlx|shlxl|shlxq|shrx|shrxl|shrxq|"
+             r"rdrand|rdrandl|rdrandq|rdseed|rdseedl|rdseedq|"
+             r"rdfsbase|rdfsbasel|rdfsbaseq|rdgsbase|rdgsbasel|rdgsbaseq|"
+             r"wrfsbase|wrfsbasel|wrfsbaseq|wrgsbase|wrgsbasel|wrgsbaseq)$"),
 ]
 
 # x86 SIMD/FPU mnemonic families (checked for lowercase tokens only, after the

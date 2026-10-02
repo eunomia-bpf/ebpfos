@@ -11,4 +11,5 @@ io_port	11	6
 string_ops	64	12
 syscall	14	5
 time	2	2
-misc	979	135
+alu	89	15
+misc	890	133

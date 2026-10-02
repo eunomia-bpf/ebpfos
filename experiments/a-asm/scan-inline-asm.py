@@ -96,6 +96,7 @@ CLASSES = [
     "syscall",
     "time",
     "crypto",
+    "alu",
     "misc",
 ]
 
@@ -445,6 +446,26 @@ CRYPTO = {
 
 FPU_SIMD_PREFIXES = ("v",)  # handled with an explicit SSE/AVX base check
 
+# Bit/byte-shuffle SIMD instructions whose base is not a bare `v`/p-prefixed
+# SIMD stem and so are missed by FPU_SIMD / _is_simd.
+SHUFFLE_LIKE = {"pshufb", "pshufw", "vpshufb", "palignr", "vpalignr"}
+
+# ADX/BMI integer arithmetic and carry chains.  These are x86-only mnemonics
+# that fit no narrower class; they are ordinary integer arithmetic and belong
+# with the other ALU ops, not in the residual `misc`.
+ALU_MISC = {
+    "adc", "adcx", "adox", "sbb", "adcl", "adcq", "adcw", "adcb",
+    "adcxl", "adcxq", "adoxl", "adoxq", "sbbl", "sbbq",
+    "mul", "mulx", "mulxl", "mulxq", "imul", "imull", "imulq",
+    "andn", "andnl", "andnq", "bextr", "bextrl", "bextrq",
+    "bzhi", "bzhil", "bzhiq", "pdep", "pdq", "pdepq",
+    "pext", "pextl", "pextq", "rorx", "rorxl", "rorxq",
+    "sarx", "sarxl", "sarxq", "shlx", "shlxl", "shlxq",
+    "shrx", "shrxl", "shrxq", "tzcnt", "tzcntl", "tzcntq",
+    "lzcnt", "lzcntl", "lzcntq", "rdfsbase", "rdgsbase",
+    "wrfsbase", "wrgsbase", "rdrand", "rdseed",
+}
+
 
 def _is_simd(m):
     if m in FPU_SIMD:
@@ -518,6 +539,10 @@ def classify(mnemonic, prefixes, instr):
         return "crypto"
     if m in ("wrmsr",):
         return "msr"
+    if m in SHUFFLE_LIKE:
+        return "fpu_simd"
+    if m in ALU_MISC:
+        return "alu"
     return "misc"
 
 

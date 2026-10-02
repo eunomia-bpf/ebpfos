@@ -14,7 +14,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 
 * classified instruction sites: **1440**
 * distinct instruction forms: **936**
-* classes with at least one site: 13
+* classes with at least one site: 14
 
 ## Per-class totals
 
@@ -34,7 +34,8 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 | syscall | 14 | 5 | 3 | `int` (7), `syscall` (6), `swapgs` (1) |
 | time | 2 | 2 | 2 | `rdpmc` (1), `rdtsc` (1) |
 | crypto | 0 | 0 | 0 | — |
-| misc | 979 | 135 | 650 | `movl` (148), `mov` (78), `adcl` (54), `movq` (45), `call` (29) |
+| alu | 89 | 15 | 48 | `adcl` (54), `adcq` (19), `sbbl` (5), `mul` (2), `rdrand` (1) |
+| misc | 890 | 133 | 602 | `movl` (148), `mov` (78), `movq` (45), `call` (29), `addl` (27) |
 | **total** | **1440** | **162** | **936** | |
 
 ## Top files per class
@@ -126,13 +127,21 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/include/asm/msr.h` — 1
 * `kernel/arch/x86/include/asm/tsc.h` — 1
 
-### misc (979 sites, 135 files)
+### alu (89 sites, 15 files)
+
+* `kernel/arch/x86/include/asm/checksum_32.h` — 19
+* `kernel/arch/x86/include/asm/checksum_64.h` — 14
+* `kernel/arch/x86/lib/csum-partial_64.c` — 14
+* `kernel/arch/x86/um/asm/checksum_32.h` — 10
+* `kernel/arch/x86/um/asm/checksum.h` — 9
+
+### misc (890 sites, 133 files)
 
 * `kernel/arch/x86/lib/usercopy_32.c` — 92
-* `kernel/arch/x86/lib/string_32.c` — 54
+* `kernel/arch/x86/lib/string_32.c` — 52
 * `kernel/arch/x86/kernel/alternative.c` — 50
-* `kernel/arch/x86/math-emu/poly.h` — 38
-* `kernel/arch/x86/include/asm/checksum_32.h` — 33
+* `kernel/arch/x86/math-emu/poly.h` — 32
+* `kernel/arch/x86/kernel/kprobes/opt.c` — 26
 
 ## Reconciliation
 
