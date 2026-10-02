@@ -23,6 +23,8 @@ root, manifest = sys.argv[1], sys.argv[2]
 
 # Sources the batch runner can reach takeover=pass for (FIXTURES in run.py:
 # char/mem.c, net/dummy.c, net/veth.c; null_blk is source-derived below).
+# Deriving them from FIXTURES would reimplement run.py's source_of() against
+# the kernel tree; OFF_ADMITTED below instead enforces this mirror is closed.
 ADMITTED = {"drivers/char/mem.c", "drivers/net/dummy.c", "drivers/net/veth.c"}
 
 rows = []
