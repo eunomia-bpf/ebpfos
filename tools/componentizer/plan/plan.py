@@ -805,6 +805,9 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_layout_compare.py")),
                     "--prototypes", str(audit / "import-dwarf-checks.tsv"), "--build", str(build),
                     "--out", str(audit / "layouts")], check=True)
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_typedef_member_compare.py")),
+                    "--layouts", str(audit / "layouts/import-layout-checks.tsv"),
+                    "--build", str(build), "--out", str(audit / "layouts")], check=True)
     with (audit / "import-dwarf-checks.tsv").open(newline="") as stream:
         declarations = {(row["consumer"], row["provider"], row["callee"]): row
                         for row in csv.DictReader(stream, delimiter="\t")}
@@ -812,6 +815,13 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
     with (audit / "layouts/import-layout-checks.tsv").open(newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             layouts[(row["consumer"], row["provider"], row["callee"])][row["pointee"]] = row["status"]
+    typedef_members = collections.defaultdict(lambda: collections.defaultdict(dict))
+    with (audit / "layouts/typedef-member-checks.tsv").open(newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = (row["consumer"], row["provider"], row["callee"])
+            typedef_members[key][row["pointee"]][row["member"]] = {
+                "alias": row["alias"], "status": row["status"],
+                "consumer": row["consumer_type"], "provider": row["provider_type"]}
     nested = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     missing_targets = collections.defaultdict(set)
     missing_rows = []
@@ -868,6 +878,10 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                     "status": row["status"], "consumer": row["consumer_c"],
                     "provider": row["provider_c"]}
                 imp["type_evidence"]["direct_pointee_layouts"] = dict(sorted(layouts.get(key, {}).items()))
+                if key in typedef_members:
+                    imp["type_evidence"]["typedef_pointer_members"] = {
+                        root: dict(sorted(members.items()))
+                        for root, members in sorted(typedef_members[key].items())}
                 imp["type_evidence"]["nested_pointer_layouts"] = {
                     root: dict(sorted(counts.items())) for root, counts in sorted(nested.get(key, {}).items())}
                 targets = missing_targets.get(key, set())
@@ -879,7 +893,8 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                         imp["type_evidence"]["missing_nested_image_btf"] = dict(sorted(
                             collections.Counter(image_types[target]["status"]
                                                 for target in targets).items()))
-    if set(declarations) != expected or set(layouts) - expected or set(nested) - expected:
+    if (set(declarations) != expected or set(layouts) - expected or
+            set(nested) - expected or set(typedef_members) - expected):
         raise ValueError("object type audit contains unexpected native imports")
 
 
@@ -966,8 +981,9 @@ def main():
                                args.btf_image, args.btf_named_type_probe)
         contracts["type_validation"] = (
             "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
-            "imports; direct aggregates, scalar typedef chains, and one-hop named pointer "
-            "targets compared where available; deeper pointers, ownership, lifetime and "
+            "imports; direct aggregates, scalar typedef chains, one-hop named pointer "
+            "targets, and plain typedef pointer members compared where available; "
+            "deeper pointers, ownership, lifetime and "
             "kfunc callable admission unchecked")
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)

@@ -3,8 +3,8 @@ weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
 type_validation: LLVM/BTF coarse ABI and same-build C declarations checked for native handle imports;
-  direct aggregates, scalar typedef chains, and one-hop named pointer targets compared where available;
-  deeper pointers, ownership, lifetime and kfunc callable admission unchecked
+  direct aggregates, scalar typedef chains, one-hop named pointer targets, and plain typedef pointer members
+  compared where available; deeper pointers, ownership, lifetime and kfunc callable admission unchecked
 objects:
   eventfd:
     source: fs/eventfd.c
@@ -8318,6 +8318,13 @@ objects:
           provider: void (bio *)
         direct_pointee_layouts:
           bio: aggregate_layout_match
+        typedef_pointer_members:
+          bio:
+            bi_end_io: &id001
+              alias: bio_end_io_t
+              status: typedef_match
+              consumer: typedef void (bio_end_io_t)(struct bio *);
+              provider: typedef void (bio_end_io_t)(struct bio *);
         nested_pointer_layouts:
           bio:
             consumer_layout_missing: 1
@@ -8347,6 +8354,9 @@ objects:
           provider: void (bio *)
         direct_pointee_layouts:
           bio: aggregate_layout_match
+        typedef_pointer_members:
+          bio:
+            bi_end_io: *id001
         nested_pointer_layouts:
           bio:
             consumer_layout_missing: 1
@@ -8702,6 +8712,9 @@ objects:
             provider: void (bio *)
           direct_pointee_layouts:
             bio: aggregate_layout_match
+          typedef_pointer_members:
+            bio:
+              bi_end_io: *id001
           nested_pointer_layouts:
             bio:
               consumer_layout_missing: 1
@@ -8738,6 +8751,9 @@ objects:
             provider: void (bio *)
           direct_pointee_layouts:
             bio: aggregate_layout_match
+          typedef_pointer_members:
+            bio:
+              bi_end_io: *id001
           nested_pointer_layouts:
             bio:
               consumer_layout_missing: 1
@@ -8955,6 +8971,13 @@ objects:
           provider: void (net_device *)
         direct_pointee_layouts:
           net_device: aggregate_layout_match
+        typedef_pointer_members:
+          net_device:
+            rx_handler: &id003
+              alias: rx_handler_func_t
+              status: typedef_match
+              consumer: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
+              provider: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
         nested_pointer_layouts:
           net_device:
             both_layouts_missing: 17
@@ -8994,6 +9017,13 @@ objects:
         direct_pointee_layouts:
           net_device: aggregate_layout_match
           u64: scalar_typedef_match
+        typedef_pointer_members:
+          net_device:
+            rx_handler: &id002
+              alias: rx_handler_func_t
+              status: typedef_match
+              consumer: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
+              provider: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
         nested_pointer_layouts:
           net_device:
             both_layouts_missing: 20
@@ -9163,6 +9193,9 @@ objects:
           direct_pointee_layouts:
             net_device: aggregate_layout_match
             u64: scalar_typedef_match
+          typedef_pointer_members:
+            net_device:
+              rx_handler: *id002
           nested_pointer_layouts:
             net_device:
               both_layouts_missing: 20
@@ -9196,6 +9229,9 @@ objects:
             provider: void (net_device *)
           direct_pointee_layouts:
             net_device: aggregate_layout_match
+          typedef_pointer_members:
+            net_device:
+              rx_handler: *id003
           nested_pointer_layouts:
             net_device:
               both_layouts_missing: 17

@@ -107,15 +107,16 @@ DWARF chains end in built-in scalar types; the complete printed chains must
 match. Other typedefs, deeper pointer targets, pointer provenance, lifetime
 and callable admission remain unresolved. `import_typedef_member_compare.py`
 separately compares printed declarations for plain typedef pointer members
-of matched direct aggregates; its report is diagnostic and is not currently
-attached to the contract. Run the layout audit with
+of matched direct aggregates. Run the layout audit with
 `--prototypes` on `import-dwarf-checks.tsv`, the same `--build` directory, and
 a raw `--out` directory.
 When `plan.py` receives `--object-build` together with the BTF probe options,
 it runs both object audits and copies their per-import results into
 `contract.yaml` under `imports[].type_evidence.c_declaration` and
 `imports[].type_evidence.direct_pointee_layouts`. One-hop status counts are in
-`imports[].type_evidence.nested_pointer_layouts`; the target-level report is
+`imports[].type_evidence.nested_pointer_layouts`; matching direct aggregates
+also carry any `imports[].type_evidence.typedef_pointer_members` with the
+member alias, status, and both printed declarations. The target-level report is
 `nested-layout-checks.tsv` under the raw layout audit. The detailed reports and
 original layout dumps go under `--raw-out/import-types/`. The object directory
 must come from the same Kbuild run as the IR inventory and `vmlinux`. These
