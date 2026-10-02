@@ -62,6 +62,7 @@ def main():
     parser.add_argument("--descriptor-object", type=Path)
     parser.add_argument("--pointer", action="append", default=[])
     parser.add_argument("--scalar", action="append", default=[])
+    parser.add_argument("--capacity", action="append", default=[])
     args = parser.parse_args()
     descriptor_size, descriptor = read_layout(
         args.descriptor_object or args.object, "__kfifo"
@@ -79,6 +80,13 @@ def main():
         if not separator or not source or not target or source in scalar_targets:
             raise ValueError(f"invalid or repeated scalar binding: {item}")
         scalar_targets[source] = target
+    capacities = {}
+    for item in args.capacity:
+        source, separator, count = item.partition("=")
+        if (not separator or not source or not count.isdecimal() or
+            int(count) == 0 or source in capacities):
+            raise ValueError(f"invalid or repeated capacity binding: {item}")
+        capacities[source] = int(count)
 
     scalars = []
     bindings = []
@@ -91,9 +99,19 @@ def main():
             target = state.get(target_name)
             if target is None or target["type"] != "unsigned char" or target["count"] < 1:
                 raise ValueError(f"pointer target is not a byte array: {target_name}")
-            bindings.append({"descriptor": name, "state": target_name,
-                             "descriptor_offset": field["offset"],
-                             "state_offset": target["offset"]})
+            required = capacities.pop(name, None)
+            if required is not None and target["count"] < required:
+                raise ValueError(
+                    f"pointer target too short: {name} -> {target_name}: "
+                    f"required {required} bytes, found {target['count']}"
+                )
+            binding = {"descriptor": name, "state": target_name,
+                       "descriptor_offset": field["offset"],
+                       "state_offset": target["offset"],
+                       "target_count": target["count"]}
+            if required is not None:
+                binding["required_capacity"] = required
+            bindings.append(binding)
             continue
         target_name = scalar_targets.pop(name, name)
         if target_name in matched_scalars:
@@ -111,6 +129,8 @@ def main():
         raise ValueError(f"bindings for absent pointers: {sorted(pointers)}")
     if scalar_targets:
         raise ValueError(f"bindings for absent scalars: {sorted(scalar_targets)}")
+    if capacities:
+        raise ValueError(f"capacities for absent pointers: {sorted(capacities)}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     plan = {"descriptor_size": descriptor_size, "state_size": state_size,

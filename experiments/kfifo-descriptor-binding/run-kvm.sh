@@ -10,6 +10,7 @@ descriptor_source=${5:-bpf}
 state_layout=${6:-v1}
 scalar_binding_mode=${7:-correct}
 instance_mode=${8:-single}
+capacity_mode=${9:-unchecked}
 case "$binding_target" in
 	data|source) ;;
 	*) printf 'unsupported binding target: %s\n' "$binding_target" >&2; exit 2 ;;
@@ -69,6 +70,11 @@ case "$instance_mode" in
 		;;
 	*) printf 'unsupported instance mode: %s\n' "$instance_mode" >&2; exit 2 ;;
 esac
+case "$capacity_mode" in
+	unchecked) capacity_flags= ;;
+	checked) capacity_flags='--capacity data=16' ;;
+	*) printf 'unsupported capacity mode: %s\n' "$capacity_mode" >&2; exit 2 ;;
+esac
 if [ "$state_layout" = v4 ] && [ "$instance_mode" != single ]; then
 	printf 'v4 short-data layout requires single instance\n' >&2
 	exit 2
@@ -91,11 +97,11 @@ if [ "$descriptor_source" = x86 ]; then
 	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 		"$state_object" "$result" \
 		--descriptor-object "$result/kfifo-source-x86.o" \
-		--pointer "data=$binding_target" $scalar_flags > "$result/generator.txt"
+		--pointer "data=$binding_target" $scalar_flags $capacity_flags > "$result/generator.txt"
 else
 	python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 		"$state_object" "$result" \
-		--pointer "data=$binding_target" $scalar_flags > "$result/generator.txt"
+		--pointer "data=$binding_target" $scalar_flags $capacity_flags > "$result/generator.txt"
 fi
 loader_commit=59f89c7
 for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
@@ -164,7 +170,7 @@ cp "$work/root/opt/kfifo/lifecycle.bpf.o" "$result/lifecycle.bpf.o"
 cp "$work/root/bin/runner" "$result/runner"
 python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 	"$result/lifecycle.bpf.o" "$result/current-layout" \
-	--pointer "data=$binding_target" $scalar_flags > "$result/current-layout-summary.txt"
+	--pointer "data=$binding_target" $scalar_flags $capacity_flags > "$result/current-layout-summary.txt"
 cmp "$result/binding-plan.json" "$result/current-layout/binding-plan.json"
 sha256sum "$work/bzImage" "$result/binding-plan.json" \
 	"$result/fifo_binding.h" "$result/wrapper.ll" "$result/final.ll" \
@@ -182,9 +188,9 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 qemu_status=$?
 set -e
 grep 'KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
-printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s\nscalar_binding_mode=%s\ninstance_mode=%s\n' \
+printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s\nscalar_binding_mode=%s\ninstance_mode=%s\ncapacity_mode=%s\n' \
 	"$qemu_status" "$binding_target" "$descriptor_source" "$state_layout" \
-	"$scalar_binding_mode" "$instance_mode" >> "$result/summary.txt"
+	"$scalar_binding_mode" "$instance_mode" "$capacity_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
 if [ "$binding_target" = data ] && [ "$scalar_binding_mode" = correct ] &&
 	[ "$instance_mode" != alias ] && [ "$state_layout" != v4 ]; then

@@ -24,6 +24,7 @@ sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-multi-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct multi
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-alias-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct alias
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v4-short-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v4 correct single
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-capacity-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct single checked
 ```
 
 The third argument supplies previously recorded Clang-derived method IR,
@@ -105,9 +106,21 @@ algorithm therefore needs an explicit capacity relation between the FIFO
 descriptor and its target byte array; DWARF layout and verifier acceptance
 alone do not establish that relation.
 
+The ninth argument `checked` supplies the explicit relation
+`--capacity data=16` to the experimental generator. Its plan records the
+required capacity and DWARF array length. The 16-byte target passed the
+same eight-call KVM sequence in
+`results/kfifo-binding-x86-v3-capacity-20261002/`. Applying that relation
+to the saved 8-byte target was rejected before code generation with
+`required 16 bytes, found 8` in
+`results/kfifo-binding-x86-v4-short-20261002/capacity-reject.log`.
+This check proves only that the declared static array is long enough for
+the supplied capacity; the capacity assertion itself still comes from
+outside DWARF and must agree with the actual FIFO configuration.
+
 This establishes code generation for one ephemeral descriptor from flat
 state plus an explicit pointer relation. It does not infer ownership,
-verify pointer, scalar, capacity or object-identity relations, support stored pointers,
+infer or verify pointer, scalar, capacity or object-identity relations, support stored pointers,
 handle variable length methods, or establish automatic complete-object
 takeover. Arena
 compat isolation is not involved.
