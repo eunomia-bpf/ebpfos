@@ -24,7 +24,7 @@ stages is `8245772a147826a6ea65259885265cb74aed248b`.
 New BPF objects: `__hrtimer_setup`, `hrtimer_reprogram`, and
 `rcu_is_cpu_rrupt_from_idle`. Only `rcu_is_cpu_rrupt_from_idle` gains stock
 verifier admission. `hrtimer_reprogram` reaches `verifier_invalid_access`
-on a kernel pointer write; `__hrtimer_setup` stops at an unrelated unresolved
+on its unproven entry `timer` pointer; `__hrtimer_setup` stops at an unrelated unresolved
 external BTF import. No compiled object or admission is lost. The paired
 preflight differs for exactly these three selected functions (15,277 to
 15,214 blocked functions across the entire linked IR).

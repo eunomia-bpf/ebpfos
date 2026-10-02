@@ -8,11 +8,21 @@ import re
 
 
 def machine_kind(row):
-    if row["kind"] != "asm" or row["call_kind"] != "call":
+    if row["kind"] != "asm" or row["call_kind"] not in ("call", "callbr"):
         return None
     asm, constraints, signature = (
         base64.b64decode(row[key]).decode() for key in
         ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (row["side_effect"] == "1" and row["call_kind"] == "callbr" and
+            signature == "void (i16, i32, ptr)" and
+            constraints == "i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}" and
+            asm.startswith("# ALT: oldinstr\n771:\n\t# ALT: oldinstr\n771:\n\tjmp 6f\n") and
+            ".4byte ( 3*32+21)" in asm and ".4byte ${0:c}" in asm and
+            "# ALT: replacement\n774:\n\tjmp ${4:l}\n" in asm and
+            "testb $1, ${2:a}\n jnz ${3:l}\n jmp ${4:l}" in asm):
+        return "u_alternative_branch"
+    if row["call_kind"] != "call":
+        return None
     if (row["side_effect"] == "0" and asm == "movq %gs:$1, $0" and
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
             signature == "i64 (ptr)"):
