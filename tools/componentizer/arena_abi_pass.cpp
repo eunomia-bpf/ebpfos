@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0
 // Generic IR lowering for BPF's five-argument ABI and bounded stack.
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/MathExtras.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/Support/ErrorHandling.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -14,6 +18,31 @@
 using namespace llvm;
 
 namespace {
+void describeArenaKfuncs(Module &module, Function *alloc, Function *free) {
+  NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("arena kfuncs require BTF debug metadata");
+
+  DIBuilder debug(module, true);
+  DIFile *file = unit->getFile();
+  DIType *pointer = debug.createPointerType(nullptr, 64);
+  DIType *count = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  DIType *node = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+  DIType *flags = debug.createBasicType("unsigned long long", 64,
+                                         dwarf::DW_ATE_unsigned);
+  auto describe = [&](Function *function, ArrayRef<Metadata *> types) {
+    auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
+    auto *subprogram = debug.createFunction(
+        file, function->getName(), function->getName(), file, 0, type, 0,
+        DINode::FlagPrototyped, DISubprogram::SPFlagOptimized);
+    function->setSubprogram(subprogram);
+  };
+  describe(alloc, {pointer, pointer, pointer, count, node, flags});
+  describe(free, {nullptr, pointer, pointer, count});
+  debug.finalize();
+}
+
 struct PackedCall {
   CallInst *call;
   StructType *args;
@@ -45,6 +74,7 @@ public:
         arenaPtr, i32);
     cast<Function>(alloc.getCallee())->setSection(".ksyms");
     cast<Function>(free.getCallee())->setSection(".ksyms");
+    bool needsArena = false;
     for (Function &function : module) {
       if (function.isDeclaration()) continue;
       std::vector<AllocaInst *> locals;
@@ -95,6 +125,7 @@ public:
         frameSize += shape->getSizeInBytes();
       }
       if (!frameSize) continue;
+      needsArena = true;
       uint64_t pages = (frameSize + 4095) / 4096;
       if (pages > UINT32_MAX) continue;
 
@@ -162,6 +193,9 @@ public:
       for (const MovedLocal &local : moved)
         local.alloca->eraseFromParent();
     }
+    if (needsArena)
+      describeArenaKfuncs(module, cast<Function>(alloc.getCallee()),
+                          cast<Function>(free.getCallee()));
     return PreservedAnalyses::none();
   }
 };
