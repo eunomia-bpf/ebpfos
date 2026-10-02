@@ -1543,6 +1543,16 @@ objects:
     - function: get_pipe_inode
       kind: store
       sink: struct.inode
+      field_index: 43
+      field_offset_bytes: 328
+      destination_size_bytes: 544
+      btf_destination:
+        status: same_member_all_size_matched_variants
+        member_candidates:
+        - i_fop
+        pointee: file_operations
+        same_size_struct_variants: 3
+        matched_variants: 3
     closure_functions: 98
     inside_functions:
     - __mutex_init
@@ -9699,6 +9709,16 @@ objects:
     - function: brd_alloc
       kind: store
       sink: struct.gendisk
+      field_index: 8
+      field_offset_bytes: 72
+      destination_size_bytes: 576
+      btf_destination:
+        status: same_member_all_size_matched_variants
+        member_candidates:
+        - fops
+        pointee: block_device_operations
+        same_size_struct_variants: 1
+        matched_variants: 1
     closure_functions: 79
     inside_functions:
     - ERR_PTR
@@ -10491,6 +10511,16 @@ objects:
     - function: dummy_setup
       kind: store
       sink: struct.net_device
+      field_index: 2
+      field_offset_bytes: 8
+      destination_size_bytes: 2560
+      btf_destination:
+        status: same_member_all_size_matched_variants
+        member_candidates:
+        - netdev_ops
+        pointee: net_device_ops
+        same_size_struct_variants: 3
+        matched_variants: 3
     closure_functions: 27
     inside_functions:
     - dev_lstats_add

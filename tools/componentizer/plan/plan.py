@@ -94,7 +94,7 @@ def read_ir(directory, inventory):
         if kind == "table" and len(p) == 4:
             table, typ, slot, fn = p
             item["tables"][table].append((typ, slot, fn))
-        elif kind == "table_use" and len(p) == 4:
+        elif kind == "table_use" and len(p) == 7:
             item["table_uses"].append(tuple(p))
         elif kind == "asm" and len(p) == 1:
             item["asm"].add(p[0])
@@ -636,8 +636,10 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
             "entry_slots": [{"slot": slot, "target": fn, "type": typ}
                             for typ, slot, fn in slots],
             "entry_table_uses": [
-                {"function": fn, "kind": kind, "sink": sink}
-                for fn, used_table, kind, sink in sorted(item["table_uses"])
+                {"function": fn, "kind": kind, "sink": sink,
+                 **({"field_index": int(index), "field_offset_bytes": int(offset),
+                     "destination_size_bytes": int(size)} if index != "-1" else {})}
+                for fn, used_table, kind, sink, index, offset, size in sorted(item["table_uses"])
                 if used_table == table],
             "closure_functions": len(closure), "inside_functions": sorted(
                 fn for fn in closure if nodes[fn] in inside),
@@ -835,6 +837,37 @@ def attach_wait_handoffs(contracts, data, definitions):
                                 {"call": name, "location": loc} for name, loc in listing]
                         imp["wait_handoff_candidate"] = candidate
                         break
+
+
+def attach_table_member_evidence(contracts, image, probe):
+    cache = {}
+    for plan in contracts["objects"].values():
+        table_types = {slot["type"].removeprefix("struct.") for slot in plan["entry_slots"]}
+        if len(table_types) != 1:
+            continue
+        expected = next(iter(table_types))
+        for use in plan["entry_table_uses"]:
+            if use["kind"] != "store" or "field_offset_bytes" not in use:
+                continue
+            key = (use["sink"].removeprefix("struct."),
+                   use["destination_size_bytes"], use["field_offset_bytes"])
+            if key not in cache:
+                result = subprocess.run([str(probe), str(image), key[0], str(key[1]),
+                                         str(key[2])], text=True, capture_output=True,
+                                        check=True)
+                cache[key] = list(csv.DictReader(result.stdout.splitlines(), delimiter="\t"))
+            rows = cache[key]
+            matching = [row for row in rows if row["pointee_name"] == expected]
+            names = {row["member"] for row in matching if row["member"]}
+            variants = int(rows[0]["struct_variants"]) if rows else 0
+            matched_variants = len({row["struct_id"] for row in matching})
+            use["btf_destination"] = {
+                "status": "same_member_all_size_matched_variants"
+                if len(names) == 1 and matched_variants == variants and variants else
+                "unresolved",
+                "member_candidates": sorted(names), "pointee": expected,
+                "same_size_struct_variants": variants,
+                "matched_variants": matched_variants}
 
 
 def attach_wait_ir_evidence(contracts, provider_report, caller_report, consumer_source):
@@ -1094,6 +1127,8 @@ def main():
                         help="same-build DWARF objects for native import type evidence")
     parser.add_argument("--btf-named-type-probe", type=pathlib.Path,
                         help="same-image named BTF aggregate availability probe")
+    parser.add_argument("--btf-member-probe", type=pathlib.Path,
+                        help="same-image BTF member at typed table-store offset")
     parser.add_argument("--wait-provider-ir", type=pathlib.Path,
                         help="same-build provider handoff IR audit TSV")
     parser.add_argument("--wait-caller-ir", type=pathlib.Path,
@@ -1117,6 +1152,8 @@ def main():
         parser.error("--object-build requires --btf-function-probe")
     if args.btf_named_type_probe and not args.object_build:
         parser.error("--btf-named-type-probe requires --object-build")
+    if args.btf_member_probe and not args.btf_image:
+        parser.error("--btf-member-probe requires --btf-image")
     if any((args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)) and not all(
             (args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)):
         parser.error("wait IR evidence requires both reports and --wait-caller-source")
@@ -1139,6 +1176,8 @@ def main():
         plan["combined_cut"] = combined_cut(module, plan, data, PRIVATE[name], dynamic,
                                             args.solver, definitions, providers)
         contracts["objects"][name] = plan
+    if args.btf_member_probe:
+        attach_table_member_evidence(contracts, args.btf_image, args.btf_member_probe)
     attach_lock_candidates(contracts, data)
     attach_wait_handoffs(contracts, data, definitions)
     if args.wait_caller_ir:

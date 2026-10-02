@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Record typed callback tables and inline assembly beside E2's in-Kbuild IR.
 #include "llvm/IR/Constants.h"
+#include "llvm/IR/DataLayout.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InlineAsm.h"
@@ -59,11 +60,29 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
               auto *G = dyn_cast<GlobalVariable>(S->getValueOperand()->stripPointerCasts());
               if (G && tables.contains(G)) {
                 StringRef destination = "<unknown>";
-                if (auto *gep = dyn_cast<GetElementPtrInst>(S->getPointerOperand()))
-                  if (auto *type = dyn_cast<StructType>(gep->getSourceElementType()))
-                    if (type->hasName()) destination = type->getName();
+                long long field_index = -1, field_offset = -1, type_size = -1;
+                if (auto *gep = dyn_cast<GetElementPtrInst>(S->getPointerOperand())) {
+                  if (auto *type = dyn_cast<StructType>(gep->getSourceElementType())) {
+                    if (type->hasName() && !type->isOpaque()) {
+                      destination = type->getName();
+                      const StructLayout *layout = M.getDataLayout().getStructLayout(type);
+                      type_size = layout->getSizeInBytes();
+                      if (gep->getNumIndices() == 2) {
+                        auto *base = dyn_cast<ConstantInt>(gep->getOperand(1));
+                        auto *field = dyn_cast<ConstantInt>(gep->getOperand(2));
+                        if (base && base->isZero() && field &&
+                            field->getZExtValue() < type->getNumElements()) {
+                          field_index = field->getZExtValue();
+                          field_offset = layout->getElementOffset(field_index);
+                        }
+                      }
+                    }
+                  }
+                }
                 out << "PPLAN\ttable_use\t" << source << '\t' << F.getName()
-                    << '\t' << G->getName() << "\tstore\t" << destination << '\n';
+                    << '\t' << G->getName() << "\tstore\t" << destination
+                    << '\t' << field_index << '\t' << field_offset << '\t'
+                    << type_size << '\n';
               }
             } else if (auto *C = dyn_cast<CallBase>(&I)) {
               for (const Use &arg : C->args())
@@ -72,7 +91,8 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
                     const auto *callee = C->getCalledFunction();
                     out << "PPLAN\ttable_use\t" << source << '\t' << F.getName()
                         << '\t' << G->getName() << "\tcall_arg\t"
-                        << (callee ? callee->getName() : StringRef("<indirect>")) << '\n';
+                        << (callee ? callee->getName() : StringRef("<indirect>"))
+                        << "\t-1\t-1\t-1\n";
                   }
               if (isa<InlineAsm>(C->getCalledOperand()))
                 out << "PPLAN\tasm\t" << source << '\t' << F.getName() << '\n';

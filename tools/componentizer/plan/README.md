@@ -26,6 +26,12 @@ classes, not a complete census of dynamically allocated operation tables.
 table global: `store` gives the destination GEP struct, and `call_arg` gives
 the direct callee. These are candidate binding paths, not live registration
 or lifetime proof. Runtime-built or aliased table flows remain unresolved.
+For a direct store, the inventory also gives the GEP field index, byte offset
+and destination struct size. With `--btf-member-probe` and the matching
+`--btf-image`, the planner compares same-name, same-size BTF members at that
+offset and retains a pointer member whose pointee name is the table type.
+`btf_destination` reports the member name and how many same-size BTF variants
+contain it. Name/offset agreement does not establish live object provenance.
 For a focused replay of saved Kbuild commands, `table_use_replay.py` takes
 `--build`, `--plugin`, `--out`, and source paths; it writes LLVM IR and the
 new inventory under the raw output directory without modifying the saved
