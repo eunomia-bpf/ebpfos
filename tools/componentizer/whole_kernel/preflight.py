@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Propagate unmapped P front-end operations through the direct-call graph."""
+"""Propagate x86 operations that require lowering through direct calls."""
 
 import argparse
 import csv
@@ -21,6 +21,11 @@ def blocked_functions(functions, forms, table, classify=None):
     for kind, form, constraints, signature, name, effect, call in csv.reader(
             forms, delimiter="\t"):
         if kind == "module_asm" or name not in names:
+            continue
+        # An empty asm template emits no x86 instruction. LLVM's BPF backend
+        # handles its operand constraints and compiler clobbers directly; the
+        # table's "unmapped" entry only means P has no rewrite for it.
+        if kind == "asm" and not form:
             continue
         key = (kind, form, constraints, signature, effect, call)
         if rules.get(key, "unmapped") != "unmapped":
