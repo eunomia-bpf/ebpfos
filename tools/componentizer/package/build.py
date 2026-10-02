@@ -252,7 +252,7 @@ def build(args):
                      "-passes=ebpfos-iterator-effects,verify", "-S", candidate_ir,
                      "-o", effects], folder / "effect-lowering.log", env)
                 isolated = folder / "isolated.ll"
-                run(["llvm-extract", "-func=" + target, "-S", effects,
+                run(["llvm-extract", "-recursive", "-func=" + target, "-S", effects,
                      "-o", isolated], folder / "extract.log")
                 one = [dict(plan, methods=[item for item in plan["methods"]
                                            if item["target"] == target])
@@ -277,6 +277,20 @@ def build(args):
             "".join("\t".join(item) + "\n" for item in missing))
         if missing:
             raise ValueError(f"file package lacks {len(missing)} routed methods")
+        if args.frontend == "arch" and len(method_ir) > 1:
+            # Per-method probes share source definitions; link their union once.
+            targets = sorted({item["target"] for plan in plans
+                              for item in plan["methods"]})
+            effects = out / "file-effects.ll"
+            env = dict(os.environ, EBPFOS_EFFECT_ENTRIES=",".join(targets))
+            run(["opt", "-load-pass-plugin=" + str(effect_plugin),
+                 "-passes=ebpfos-iterator-effects,verify", "-S", input_ir,
+                 "-o", effects], out / "file-effects.log", env)
+            combined = out / "file-methods.ll"
+            run(["llvm-extract", "-recursive",
+                 *("-func=" + target for target in targets), "-S",
+                 effects, "-o", combined], out / "file-methods.log")
+            method_ir = [combined]
     elif plans[0]["ops_type"] in ("net_device_ops", "block_device_operations",
                                   "blk_mq_ops"):
         contract_plugin = None
