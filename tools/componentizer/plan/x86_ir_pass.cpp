@@ -73,6 +73,24 @@ static void describeFatalEffect(Module &M, FunctionCallee callee) {
   debug.finalize();
 }
 
+static void describePkruEffect(Module &M, FunctionCallee callee) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("PKRU effect requires BTF debug metadata");
+  DIBuilder debug(M, true);
+  DIFile *file = unit->getFile();
+  DIType *value = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({value}));
+  effect->setSubprogram(debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+  debug.finalize();
+}
+
 static void describeAtomic8Effect(Module &M, FunctionCallee callee) {
   Function *effect = dyn_cast<Function>(callee.getCallee());
   if (!effect || effect->getSubprogram()) return;
@@ -420,6 +438,21 @@ struct Lower : PassInfoMixin<Lower> {
                 FunctionType::get(builder.getInt8Ty(), {builder.getInt16Ty()}, false));
             describeIoPortEffect(M, effect, true);
             replacement = builder.CreateCall(effect, {call->getArgOperand(0)});
+          } else if (rule == "effect_pkru_read" && isa<CallInst>(call) &&
+                     call->arg_size() == 1 &&
+                     isa<ConstantInt>(call->getArgOperand(0)) &&
+                     cast<ConstantInt>(call->getArgOperand(0))->isZero() &&
+                     call->getType()->isStructTy() &&
+                     call->getType()->getStructNumElements() == 2 &&
+                     call->getType()->getStructElementType(0)->isIntegerTy(32) &&
+                     call->getType()->getStructElementType(1)->isIntegerTy(32)) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_pkru_read",
+                FunctionType::get(builder.getInt32Ty(), false));
+            describePkruEffect(M, effect);
+            Value *result = PoisonValue::get(call->getType());
+            result = builder.CreateInsertValue(result, builder.CreateCall(effect), 0);
+            replacement = builder.CreateInsertValue(result, builder.getInt32(0), 1);
           } else if ((rule == "effect_atomic_or8" ||
                       rule == "effect_atomic_and8") && isa<CallInst>(call) &&
                      call->arg_size() == 3 && call->getType()->isVoidTy() &&
