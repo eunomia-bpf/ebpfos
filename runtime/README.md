@@ -113,6 +113,11 @@ read/write/seek after takeover without new native route entries. A continuous
 resumed after both gates reopened, and stopped increasing after the successful
 retry while over 1,000 further writes completed. The run does not observe a
 call held inside the native route at the instant quiesce begins.
+A separate routed pipe test holds a blocking native read inside the gate
+without the wait bridge. In real 4-vCPU KVM, quiesce remained pending while
+that read waited, completed after byte A released it, and held a second read
+with byte B queued until resume. This is a bounded execution check of drain
+and gate closure, not a proof over all scheduling interleavings.
 
 A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
 including real KVM feasibility probes and per-call timing, is in

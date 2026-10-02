@@ -11,17 +11,14 @@
   A 4-vCPU KVM hrtimer saw V1, `-EAGAIN` while quiesced, V2 after publish,
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
-- Real 4-vCPU `make kvm-test`: 7/7 PASS at
-  `results/kvm-test-20261002T023912Z/`; build log at
-  `results/r-initial-gate-kvm-test.log`.
+- Real 4-vCPU `make kvm-test`: 8/8 PASS at
+  `results/kvm-test-20261002T030542Z/`; build log at
+  `results/r-native-drain-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
 - Stateless contracts omit state hooks and schema; failed partial exports are
   released before rollback. The runtime-control KVM test exercises both.
-- BTF-generated struct_ops candidates for `file_operations` and
-  `net_device_ops` do not load (`ENOTSUPP`); L1 remains the recommended route.
-  KVM comparison is in `runtime/structops-eval/README.md`.
 - Minimal typed descriptor serialization is shared by call tests, M2/M3
   providers and componentizer packages. Effect IDs/names come from ELF imports
   and matching kernel BTF; host checks cover char, net, null block and seal at
@@ -36,4 +33,7 @@
   A continuous null writer survived failed first publication and retry; native
   entries resumed after fault then stopped at cutover. 4-vCPU KVM raw:
   `results/r-native-inflight-v2-20261002/`.
-- Next: observe a held native call at gate engage to prove drain timing.
+- A routed pipe read held the native gate: quiesce waited for byte A, and a
+  queued second read waited for resume. KVM raw:
+  `results/kvm-test-20261002T030542Z/component-native-drain/`.
+- Next: test simultaneous native and root gates during a stateful handoff.

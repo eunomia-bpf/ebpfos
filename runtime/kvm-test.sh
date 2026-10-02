@@ -31,4 +31,7 @@ run_test component-multimap-lease "$root/tests/component-multimap-lease/run-kvm.
 	"$kernel_out" "$result/component-multimap-lease"
 run_test component-irq-admission "$root/tests/component-irq-admission/run-kvm.sh" \
 	"$kernel_out" "$result/component-irq-admission"
+run_test component-native-drain \
+	sh "$root/tests/component-native-drain/run-kvm.sh" \
+	"$kernel_out" "$result/component-native-drain"
 exit "$failed"
