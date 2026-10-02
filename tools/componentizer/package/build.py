@@ -79,6 +79,27 @@ def link_object(methods, wrapper, output, folder, abi_plugin=None):
         raise ValueError(f"unresolved non-effect imports: {unknown}")
 
 
+def diagnose_block_closure(input_ir, target, folder):
+    """Expose callback blockers behind an unsupported pointer frame."""
+    try:
+        closure = folder / "callback-closure.ll"
+        bitcode = folder / "callback-closure.bc"
+        run(["llvm-extract", "-recursive", "-func=" + target, "-S", input_ir,
+             "-o", closure], folder / "callback-extract.log")
+        run(["llvm-as", closure, "-o", bitcode], folder / "callback-as.log")
+        with (folder / "callback-undefined.txt").open("w") as output:
+            subprocess.run(["llvm-nm", "-u", str(bitcode)], stdout=output,
+                           check=True)
+        with (folder / "callback-llc.log").open("w") as output:
+            code = subprocess.run(["llc", "-march=bpf", "-mcpu=v3",
+                                   "-filetype=obj", str(bitcode), "-o",
+                                   str(folder / "callback-closure.o")],
+                                  stdout=output, stderr=subprocess.STDOUT).returncode
+        (folder / "callback-llc-status.txt").write_text(str(code) + "\n")
+    except subprocess.CalledProcessError as error:
+        (folder / "callback-diagnostic-error.txt").write_text(str(error) + "\n")
+
+
 def make_plan(plans, out, handle_base=None, advanced=False):
     result = dict(plans[0])
     if len(plans) > 1:
@@ -355,6 +376,10 @@ def build(args):
                 good.append(item)
             except (subprocess.CalledProcessError, ValueError) as error:
                 (folder / "unsupported.txt").write_text(str(error) + "\n")
+                if (isinstance(error, ValueError) and
+                    "source-compatible pointer adapter" in str(error) and
+                    one["ops_type"] in ("block_device_operations", "blk_mq_ops")):
+                    diagnose_block_closure(input_ir, item["target"], folder)
         plans[0]["methods"] = good
         target_names = {item["target"] for item in good}
         method_ir = [ir for ir in method_ir if ir.parent.name in target_names]
