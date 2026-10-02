@@ -2,10 +2,8 @@
 
 - Input: P's 37 x86-IR codegen objects, 346 live import occurrences;
   exact P Clang 18.1.3 Kbuild at `results/p-planner-20261001/build/`.
-- Kbuild-linked vmlinux/module C providers plus automatic closed C leaves
-  define 145/346 original imports (was 141). Twelve out-of-cut C
-  functions remove 30 static donor edges (799 to 769). Raw
-  `results/u-imports-closed-leaves-strict-20261002/` and
+- Linked C and closed leaves define 145/346 original imports; 12 out-of-cut
+  functions remove 30 static donor edges (799→769). Raw
   `results/u-imports-closed-leaves-strict-37-20261002/`.
 - Executable module assembly now retains 240 C-root occurrences, 48
   distinct targets, across ten components. It exposes inode's eight
@@ -30,8 +28,10 @@
   `results/u-imports-typed-entry-20261002/state-roots.tsv`, details in
   `P-STATE-ROOT-PROVENANCE.md`.
 - One-hop same-build C closure compiles `__seq_puts` + `strlen` without
-  state/machine operations; `proc_root` donor edges fall 117→116, still
-  stopped on state. Raw `results/u-imports-recursive-leaves-20261002/`;
+  state/machine operations; reconciled 37-object coverage is 147/346
+  original imports, 771 donor edges, 29 state stops, five codegen fails,
+  three ELFs. In-cut full-IR selection was repaired. Raw
+  `results/u-imports-recursive-leaves-37-20261002/coverage-corrected.tsv`;
   details in `P-RECURSIVE-LEAF.md`.
 - No compiled export or native donor bound; static edges are not runtime
   `D_L`. Details in `P-MACHINE-ASM-FRONTIER.md`.
