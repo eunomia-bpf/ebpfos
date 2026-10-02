@@ -31,8 +31,9 @@
   donor edges, 29 state stops, five codegen fails, and three ELFs. Raw
   `results/u-imports-donor-c-20261002/coverage-reconciled.tsv`;
   details in `P-RECURSIVE-LEAF.md`.
-- No compiled export or native donor bound; static edges are not runtime
-  `D_L`. Details in `P-MACHINE-ASM-FRONTIER.md`.
-- Next: establish writable-root ownership and an `open` frame, then bind
-  verified exports. P analyzes machine forms. Arena compat is isolation,
-  not verification.
+- BusyBox refocus: 1,071/1,077 saved executed names join the matching IR;
+  109 BPF and 22 stock-verifier admissions in real four-vCPU KVM. Its 186
+  unresolved direct calls end at assembly, none at same-build C. Raw
+  `results/u-busybox-compilein-20261002/`; details in `BUSYBOX-COMPILE-IN.md`.
+- Next U compile-in awaits a C donor edge; P owns the assembly KOperations.
+  No runtime `D_L` reduction. Arena compat is isolation, not verification.
