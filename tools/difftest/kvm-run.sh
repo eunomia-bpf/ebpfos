@@ -91,7 +91,7 @@ if [ -f /brd.ko ]; then
 	/bin/busybox insmod /brd.ko || echo BRD_INSMOD_FAIL
 	[ -b /dev/ram0 ] || /bin/busybox mknod /dev/ram0 b 1 0
 fi
-${DIFTTEST_INIT_PRE:-}
+. /bin/init-pre 2>/dev/null || true
 # One replay serves both: --log tees the full log for diagnosis, the exit
 # status carries the divergence result. Replaying twice would double the
 # component attach/detach work and can fault during teardown.
@@ -107,6 +107,7 @@ echo "GUEST_LINUX_RC=$guest_rc"
 sync
 /bin/busybox poweroff -f
 EOF
+printf '%s\n' "${DIFTTEST_INIT_PRE:-}" > "$out/root/bin/init-pre"
 sed -i "s/--kind KIND/--kind $kind/; s/--adapter ADAPTER/--adapter $adapter/" \
 	"$out/root/init"
 chmod +x "$out/root/init"

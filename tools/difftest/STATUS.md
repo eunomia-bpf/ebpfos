@@ -1,18 +1,22 @@
-# Lane D — differential oracle (pipe, eventfd, block, char)
+# Lane D — differential oracle (pipe, eventfd, block, char, net)
 
-Outcome: reusable differential tester in `tools/difftest/` for four trace
+Outcome: reusable differential tester in `tools/difftest/` for five trace
 kinds — `pipe` (lane C), `eventfd` (lane Z, compiled `fs/eventfd.c`),
-`block` (lane M1, compiled `drivers/block/brd.c`) and `char` (lane M3,
-source-derived `drivers/char/mem.c` nodes `/dev/{null,zero,full}`). One seeded
-trace is replayed through two adapters, the full byte stream is compared, and
-the first divergence is reported.
+`block` (lane M1, compiled `drivers/block/brd.c`), `char` (lane M3,
+source-derived `drivers/char/mem.c` nodes `/dev/{null,zero,full}`) and `net`
+(lane M2/M3, live `dummy0` netdev). One seeded trace is replayed through two
+adapters, the full byte stream is compared, and the first divergence is
+reported.
 
 What works:
 - `check.sh`: for every kind, linux-vs-linux = 0 divergences and
   linux-vs-buggy is caught at the first divergent line (host run).
 - `kvm-run.sh`: real KVM guest (4 vCPU), guest Linux log == host Linux log,
   0 divergences, all seeded kinds. `eventfd` uses `.build/kernel-K-substrate`;
-  `block` uses `.build/kernel-x86_64` with `brd.ko` + `/dev/ram0`.
+  `block` uses `.build/kernel-x86_64` with `brd.ko` + `/dev/ram0`; `net` uses
+  the same build with `dummy.ko` (or `veth.ko`) and the netdev route.
+  `DIFTTEST_INIT_PRE` is sourced from `/bin/init-pre`, so guest setup (insmod,
+  link up) runs before the replay.
 - Full byte stream: every read/write/returned region is logged as
   `D<stream-offset> <hex>` and compared, so operation-boundary chunking
   cannot hide a mismatch; payloads are seeded random (`dt_payload`).
@@ -22,7 +26,7 @@ What works:
 - Component path: `{eventfd,block,char}_adapter_example.c` plus
   `DIFTTEST_COMPONENT_OBJ`; knobs (`DIFTTEST_TRACE_FILE`,
   `DIFTTEST_GUEST_FILES`, `DIFTTEST_COMPONENT_*`) let lane M3 drive its
-  verifier-loaded provider (`experiments/modules/char/run-difftest-kvm.sh`).
+  verifier-loaded provider (`experiments/modules/{char,net}/run-difftest-kvm.sh`).
 
 Char differential (real KVM, lane M3 provider vs native mem.c): seed 7/300
 ops and seed 99/500 ops, both 0 divergences (`DIFTTEST_KVM_PASS`) —
@@ -43,7 +47,27 @@ seed 1234/800 (`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`):
 `results/omp-char-generated-20261001T192509Z/{run2,run3,run4}/difftest/console.log`.
 Run 1 (pre-fix, divergence) is kept as raw evidence at `.../difftest/`.
 
+Net differential (real KVM, lane M3 generated dummy provider vs native
+`dummy0`): the `net` kind drives a live netdev through the netdev route
+(`/dev/ebpfos-netdev-route`) using the shared engine in `net_adapter.h`
+(`dt_net_*`), so linux/buggy/component adapters differ only in the operation
+shim. Determinism: `dt_net_tx`/`dt_net_get_stats` use engine-owned counters
+rather than `/proc/net/dev`, which races asynchronous background frames (ARP,
+IPv6 DAD/NS); a device-counter delta was observed off by +2 pkts/+1024 B plus
+a 28 B IPv6 NS. The generated `dummy` package (`net_device_ops`, mask `0x7e`)
+was driven kind by kind: seeds 7/300, 99/500 and 1234/800 all pass with 0
+divergences (`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`) at
+`results/omp-net-difftest-20261002T013257Z/difftest/console.log` (stats probe
+below) and `...013411Z`/`...013420Z`. `component=405 linux=0 faults=0 mask=0xfe`
+printed by the adapter's close path proves the route dispatched every
+operation to the component, so the 0 divergences are not a native fallback.
+
 Raw evidence (untracked, `results/`): `d-difftest-20261001/` (host-check,
-kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`.
+kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`;
+`omp-net-difftest-20261002T0132{57,7}Z/`, `...T013411Z/`, `...T013420Z/`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
-(diagnostic only); char comparison covers the three mem.c nodes only.
+(diagnostic only); char comparison covers the three mem.c nodes only; the
+`net` kind exercises `dummy0` (it does not open sockets or carry a `veth`
+peer), and the guest kernel+module must be built in one `make` invocation so
+their vermagic prefixes match (a kernel rebuild without the module, or HEAD
+moving between them, yields `invalid module format`).

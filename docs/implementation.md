@@ -67,6 +67,16 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
   the *generator* path — `wrapper.py` still emitted `steps = 4` / 16384-byte
   clamps — so the clamp was raised to 16 pages / 65536 B there too
   (`results/omp-char-generated-20261001T192509Z/{run2,run3}/`).
+- Generated-package differential, net kind (contributor duty, `78f18d0`): the `net`
+  trace kind drives a live netdev through the netdev route and the generated
+  `dummy` package (`net_device_ops`, mask `0x7e`) matches native `dummy0` in
+  real KVM with 0 divergences at seeds 7/300, 99/500 and 1234/800. The route
+  reports `component=405 linux=0 faults=0`, so every operation was dispatched
+  to the compiled provider rather than falling back to native. Determinism
+  required engine-owned tx counters (`dt_net_tx`/`dt_net_get_stats`) instead
+  of `/proc/net/dev`, whose device counters race asynchronous background
+  frames (`results/omp-net-difftest-20261002T0132{57,7}Z/`, `...013411Z/`,
+  `...013420Z/`).
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
