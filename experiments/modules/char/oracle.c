@@ -207,6 +207,22 @@ static int large_null_write_exercise(int fd, const char *phase)
     return written == sizeof(bytes) ? 0 : -1;
 }
 
+static int large_discard_vector_exercise(int fd, const char *phase,
+                                         const char *name)
+{
+    static unsigned char bytes[M3_LARGE_ZERO_BYTES];
+    struct iovec iov[2] = {
+        {.iov_base = bytes, .iov_len = sizeof(bytes) / 2},
+        {.iov_base = bytes + sizeof(bytes) / 2,
+         .iov_len = sizeof(bytes) - sizeof(bytes) / 2},
+    };
+    ssize_t written = writev(fd, iov, 2);
+
+    printf("M3_LARGE_DISCARD_VECTOR name=%s phase=%s count=%zd\n",
+           name, phase, written);
+    return written == sizeof(bytes) ? 0 : -1;
+}
+
 static int fault_zero_exercise(int fd, const char *phase, int vectored,
                                size_t good_pages)
 {
@@ -348,6 +364,8 @@ int main(void)
                names[i], fd);
         if (exercise(names[i], fd) ||
             (i == 0 && large_null_write_exercise(fd, "native")) ||
+            (i != 2 && large_discard_vector_exercise(fd, "native",
+                                                     names[i])) ||
             (i == 1 && (large_zero_exercise(fd, "native") ||
                         large_zero_vector_exercise(fd, "native") ||
                         fault_zero_exercise(fd, "native", 0, 1) ||
@@ -423,6 +441,8 @@ int main(void)
                 if (exercise(names[i], fd) ||
                     (i != 2 && vectored_exercise(names[i], fd)) ||
                     (i == 0 && large_null_write_exercise(fd, "component")) ||
+                    (i != 2 && large_discard_vector_exercise(fd, "component",
+                                                              names[i])) ||
                     (i == 1 && (large_zero_exercise(fd, "component") ||
                                 large_zero_vector_exercise(fd, "component") ||
                                 fault_zero_exercise(fd, "component", 0, 1) ||
@@ -436,7 +456,7 @@ int main(void)
                                &request) ||
                     request.linux_entries != native_before +
                         (M3_LARGE_ZERO_BYTES > EBPFOS_FOPS_ROUTE_COMPONENT_IO_MAX
-                         ? (i == 0 ? 1 : i == 1 ? 2 : 0) : 0))
+                         ? (i == 0 ? 2 : i == 1 ? 3 : 0) : 0))
                     return 1;
                 if (M3_LARGE_ZERO_BYTES > EBPFOS_FOPS_ROUTE_COMPONENT_IO_MAX &&
                     i != 2)

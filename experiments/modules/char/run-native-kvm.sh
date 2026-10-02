@@ -38,7 +38,10 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     cp "$RUN/objects/char-provider.bpf.o" "$RUN/records/"* \
         "$RUN/rootfs/opt/m3/"
     SOURCE_FLAGS="$SOURCE_FLAGS -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
-    SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
+    SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
+    if [ -f "$ROOT/cmd/ebpfos-sha256.c" ]; then
+        SOURCE_LINK="$SOURCE_LINK $ROOT/cmd/ebpfos-sha256.c"
+    fi
 fi
 cc -O2 -static -pthread -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
     $SOURCE_FLAGS -DM3_LARGE_ZERO_BYTES="$LARGE_ZERO_BYTES" \
@@ -90,6 +93,9 @@ grep -q '^M3_CHAR_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_CHAR_ORACLE_RC=0' "$RUN/guest.log"
 grep -q "^M3_LARGE_ZERO_VECTOR phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
 grep -q "^M3_LARGE_NULL_WRITE phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+for name in null zero; do
+    grep -q "^M3_LARGE_DISCARD_VECTOR name=$name phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+done
 for kind in scalar vector; do
     for pages in 1 15; do
         grep -q "^M3_ZERO_USER_FAULT kind=$kind phase=native good_pages=$pages " "$RUN/guest.log"
@@ -109,9 +115,12 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q "^M3_LARGE_ZERO_READ phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
     grep -q "^M3_LARGE_ZERO_VECTOR phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
     grep -q "^M3_LARGE_NULL_WRITE phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+    for name in null zero; do
+        grep -q "^M3_LARGE_DISCARD_VECTOR name=$name phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+    done
     if [ "$LARGE_ZERO_BYTES" -gt 65536 ]; then
-        grep -q '^M3_LARGE_NATIVE_FALLBACK name=null entries=1' "$RUN/guest.log"
-        grep -q '^M3_LARGE_NATIVE_FALLBACK name=zero entries=2' "$RUN/guest.log"
+        grep -q '^M3_LARGE_NATIVE_FALLBACK name=null entries=2' "$RUN/guest.log"
+        grep -q '^M3_LARGE_NATIVE_FALLBACK name=zero entries=3' "$RUN/guest.log"
     fi
     for kind in scalar vector; do
         for pages in 1 15; do
