@@ -191,3 +191,26 @@ a temporary array, including overlapping and zero-length cases. This is a
 bounded semantic check of the IR transformation, not a proof of all lengths
 or verifier acceptance. The lifecycle KVM comparisons using this pass are
 documented in `experiments/kfifo-lifecycle/README.md`.
+
+## Overlapping map-value copies in KVM
+
+`run-memmove-overlap-kvm.sh` compiles a separate BPF entry that initializes a
+32-byte ARRAY map value, then applies a dynamic `memmove` with source and
+destination offsets from a checked request. The same generic
+`expand-dynamic-memmove` pass lowers the intrinsic. The guest tests every
+source and destination offset from 0 to 15 and every length from 0 to 16;
+after each BPF run it reads the full map value and compares it with user
+space's `memmove` on an identical byte array.
+
+```sh
+sh experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh .build/kernel-x86_64 results/kfifo-memmove-overlap-<run>
+```
+
+`results/kfifo-memmove-overlap-local-20261002/` records
+`MEMMOVE_OVERLAP_EXEC_PASS cases=4352` in four-vCPU KVM. This tests actual
+overlapping map-value copies through the BPF backend and stock verifier,
+including both copy directions and zero length. It does not prove arbitrary
+lengths or address spaces. The request offsets and length are checked at
+16 before map access; keeping those checked values in local scalars was
+necessary for the verifier to retain their bounds across the map lookup
+in this compilation. The map is test storage, not isolation or verification.
