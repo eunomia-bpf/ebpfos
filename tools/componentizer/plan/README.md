@@ -64,6 +64,7 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror \
 # --btf-checker results/p-planner-20261001/btf-entry-compare \
 # --btf-image results/p-planner-20261001/build/vmlinux
 # --btf-function-probe results/p-planner-20261001/btf-function-probe
+# --object-build results/p-planner-20261001/build
 ```
 
 `btf-entry-checks.tsv` compares return and argument BTF type IDs for each
@@ -98,6 +99,14 @@ aggregate layout does not cover structures reached through pointer members,
 pointer provenance, lifetime or callable admission. Run it with
 `--prototypes` on `import-dwarf-checks.tsv`, the same `--build` directory, and
 a raw `--out` directory.
+When `plan.py` receives `--object-build` together with the BTF probe options,
+it runs both object audits and copies their per-import results into
+`contract.yaml` under `imports[].type_evidence.c_declaration` and
+`imports[].type_evidence.direct_pointee_layouts`. The detailed reports and
+original layout dumps go under `--raw-out/import-types/`. The object directory
+must come from the same Kbuild run as the IR inventory and `vmlinux`. These
+fields report type evidence for consumers; they do not confer callable or
+ownership authority.
 
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a

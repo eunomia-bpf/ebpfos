@@ -2,8 +2,9 @@ version: p-plan-1
 weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
-type_validation: LLVM signature equality and same-image BTF coarse ABI checked for native handle imports;
-  pointer shapes, ownership, lifetime and kfunc callable admission unchecked
+type_validation: LLVM/BTF coarse ABI and same-build C declarations checked for native handle imports;
+  direct aggregate pointee layouts compared where available; nested pointers, ownership, lifetime and
+  kfunc callable admission unchecked
 objects:
   eventfd:
     source: fs/eventfd.c
@@ -342,6 +343,11 @@ objects:
         btf_function_id: 59170
         btf_proto_id: 30016
         btf_abi_signature: void (i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (int)
+          provider: void (int)
+        direct_pointee_layouts: {}
     - caller: eventfd_write
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:274
@@ -368,6 +374,11 @@ objects:
         btf_function_id: 59170
         btf_proto_id: 30016
         btf_abi_signature: void (i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (int)
+          provider: void (int)
+        direct_pointee_layouts: {}
     - caller: eventfd_read
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:238
@@ -881,6 +892,11 @@ objects:
           btf_function_id: 59170
           btf_proto_id: 30016
           btf_abi_signature: void (i32)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (int)
+            provider: void (int)
+          direct_pointee_layouts: {}
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __wake_up_locked_key
@@ -923,6 +939,11 @@ objects:
           btf_function_id: 59170
           btf_proto_id: 30016
           btf_abi_signature: void (i32)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (int)
+            provider: void (int)
+          direct_pointee_layouts: {}
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __wake_up_locked_key
@@ -3279,6 +3300,11 @@ objects:
         btf_function_id: 70550
         btf_proto_id: 32784
         btf_abi_signature: i1 (i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: bool (int)
+          provider: bool (int)
+        direct_pointee_layouts: {}
     - caller: pipe_is_unprivileged_user
       callee: capable
       location: kernel/fs/pipe.c:789
@@ -3293,6 +3319,11 @@ objects:
         btf_function_id: 70550
         btf_proto_id: 32784
         btf_abi_signature: i1 (i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: bool (int)
+          provider: bool (int)
+        direct_pointee_layouts: {}
     - caller: alloc_pipe_info
       callee: capable
       location: kernel/fs/pipe.c:804
@@ -3307,6 +3338,11 @@ objects:
         btf_function_id: 70550
         btf_proto_id: 32784
         btf_abi_signature: i1 (i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: bool (int)
+          provider: bool (int)
+        direct_pointee_layouts: {}
     - caller: alloc_pipe_info
       callee: __init_waitqueue_head
       location: kernel/fs/pipe.c:821
@@ -3333,6 +3369,12 @@ objects:
         btf_function_id: 86645
         btf_proto_id: 33087
         btf_abi_signature: void (ptr)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (const void *)
+          provider: void (const void *)
+        direct_pointee_layouts:
+          void: void_pointee
     - caller: alloc_pipe_info
       callee: free_uid
       location: kernel/fs/pipe.c:837
@@ -3362,6 +3404,12 @@ objects:
         btf_function_id: 86645
         btf_proto_id: 33087
         btf_abi_signature: void (ptr)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (const void *)
+          provider: void (const void *)
+        direct_pointee_layouts:
+          void: void_pointee
     - caller: free_pipe_info
       callee: kfree
       location: kernel/fs/pipe.c:866
@@ -3376,6 +3424,12 @@ objects:
         btf_function_id: 86645
         btf_proto_id: 33087
         btf_abi_signature: void (ptr)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (const void *)
+          provider: void (const void *)
+        direct_pointee_layouts:
+          void: void_pointee
     - caller: pipe_ioctl
       callee: mutex_lock
       location: kernel/fs/pipe.c:626
@@ -3681,6 +3735,12 @@ objects:
         btf_function_id: 63802
         btf_proto_id: 52472
         btf_abi_signature: ptr (i32, i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: page * (gfp_t, unsigned int)
+          provider: page * (gfp_t, unsigned int)
+        direct_pointee_layouts:
+          page: aggregate_layout_match
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -3695,6 +3755,12 @@ objects:
         btf_function_id: 63802
         btf_proto_id: 52472
         btf_abi_signature: ptr (i32, i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: page * (gfp_t, unsigned int)
+          provider: page * (gfp_t, unsigned int)
+        direct_pointee_layouts:
+          page: aggregate_layout_match
     - caller: wake_up_partner
       callee: __wake_up
       location: kernel/fs/pipe.c:1118
@@ -6265,6 +6331,11 @@ objects:
           btf_function_id: 70550
           btf_proto_id: 32784
           btf_abi_signature: i1 (i32)
+          c_declaration:
+            status: c_prototype_match
+            consumer: bool (int)
+            provider: bool (int)
+          direct_pointee_layouts: {}
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: pipe_is_unprivileged_user
@@ -6306,6 +6377,12 @@ objects:
           btf_function_id: 86645
           btf_proto_id: 33087
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (const void *)
+            provider: void (const void *)
+          direct_pointee_layouts:
+            void: void_pointee
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: free_uid
@@ -6598,6 +6675,12 @@ objects:
           btf_function_id: 86645
           btf_proto_id: 33087
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (const void *)
+            provider: void (const void *)
+          direct_pointee_layouts:
+            void: void_pointee
       - source: fs/pipe.c
         caller: free_pipe_info
         callee: kfree
@@ -6613,6 +6696,12 @@ objects:
           btf_function_id: 86645
           btf_proto_id: 33087
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (const void *)
+            provider: void (const void *)
+          direct_pointee_layouts:
+            void: void_pointee
       - source: fs/pipe.c
         caller: pipe_fasync
         callee: mutex_lock
@@ -6764,6 +6853,12 @@ objects:
           btf_function_id: 86645
           btf_proto_id: 33087
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (const void *)
+            provider: void (const void *)
+          direct_pointee_layouts:
+            void: void_pointee
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: iov_iter_bvec
@@ -6809,6 +6904,12 @@ objects:
           btf_function_id: 86645
           btf_proto_id: 33087
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (const void *)
+            provider: void (const void *)
+          direct_pointee_layouts:
+            void: void_pointee
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: splice_from_pipe_end
@@ -7585,6 +7686,12 @@ objects:
         btf_function_id: 65853
         btf_proto_id: 16846
         btf_abi_signature: void (ptr)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (bio *)
+          provider: void (bio *)
+        direct_pointee_layouts:
+          bio: aggregate_layout_match
     - caller: brd_submit_bio
       callee: bio_endio
       location: kernel/drivers/block/brd.c:218
@@ -7599,6 +7706,12 @@ objects:
         btf_function_id: 65853
         btf_proto_id: 16846
         btf_abi_signature: void (ptr)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (bio *)
+          provider: void (bio *)
+        direct_pointee_layouts:
+          bio: aggregate_layout_match
     - caller: brd_do_discard
       callee: __xa_erase
       location: kernel/drivers/block/brd.c:192
@@ -7623,6 +7736,12 @@ objects:
         btf_function_id: 63802
         btf_proto_id: 52472
         btf_abi_signature: ptr (i32, i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: page * (gfp_t, unsigned int)
+          provider: page * (gfp_t, unsigned int)
+        direct_pointee_layouts:
+          page: aggregate_layout_match
     - caller: brd_insert_page
       callee: alloc_pages_noprof
       location: kernel/drivers/block/brd.c:91
@@ -7637,6 +7756,12 @@ objects:
         btf_function_id: 63802
         btf_proto_id: 52472
         btf_abi_signature: ptr (i32, i32)
+        c_declaration:
+          status: c_prototype_match
+          consumer: page * (gfp_t, unsigned int)
+          provider: page * (gfp_t, unsigned int)
+        direct_pointee_layouts:
+          page: aggregate_layout_match
     - caller: brd_insert_page
       callee: __xa_cmpxchg
       location: kernel/drivers/block/brd.c:96
@@ -7909,6 +8034,12 @@ objects:
           btf_function_id: 65853
           btf_proto_id: 16846
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (bio *)
+            provider: void (bio *)
+          direct_pointee_layouts:
+            bio: aggregate_layout_match
       - source: drivers/block/brd.c
         caller: brd_submit_bio
         callee: brd_rw_bvec
@@ -7930,6 +8061,12 @@ objects:
           btf_function_id: 65853
           btf_proto_id: 16846
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (bio *)
+            provider: void (bio *)
+          direct_pointee_layouts:
+            bio: aggregate_layout_match
       inlined_helpers:
       - source: drivers/block/brd.c
         caller: brd_submit_bio
@@ -8132,6 +8269,12 @@ objects:
         btf_function_id: 77275
         btf_proto_id: 21363
         btf_abi_signature: void (ptr)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (net_device *)
+          provider: void (net_device *)
+        direct_pointee_layouts:
+          net_device: aggregate_layout_match
     - caller: dummy_xmit
       callee: consume_skb
       location: kernel/drivers/net/dummy.c:67
@@ -8152,6 +8295,13 @@ objects:
         btf_function_id: 74073
         btf_proto_id: 42083
         btf_abi_signature: void (ptr, ptr, ptr)
+        c_declaration:
+          status: c_prototype_match
+          consumer: void (net_device *, u64 *, u64 *)
+          provider: void (net_device *, u64 *, u64 *)
+        direct_pointee_layouts:
+          net_device: aggregate_layout_match
+          u64: nonaggregate_or_missing_layout
     - caller: dummy_change_carrier
       callee: netif_carrier_on
       location: kernel/drivers/net/dummy.c:82
@@ -8302,6 +8452,13 @@ objects:
           btf_function_id: 74073
           btf_proto_id: 42083
           btf_abi_signature: void (ptr, ptr, ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (net_device *, u64 *, u64 *)
+            provider: void (net_device *, u64 *, u64 *)
+          direct_pointee_layouts:
+            net_device: aggregate_layout_match
+            u64: nonaggregate_or_missing_layout
       - source: drivers/net/dummy.c
         caller: dummy_setup
         callee: ether_setup
@@ -8317,6 +8474,12 @@ objects:
           btf_function_id: 77275
           btf_proto_id: 21363
           btf_abi_signature: void (ptr)
+          c_declaration:
+            status: c_prototype_match
+            consumer: void (net_device *)
+            provider: void (net_device *)
+          direct_pointee_layouts:
+            net_device: aggregate_layout_match
       - source: drivers/net/dummy.c
         caller: dummy_xmit
         callee: consume_skb

@@ -5,6 +5,7 @@ import collections
 import csv
 import pathlib
 import subprocess
+import sys
 
 import yaml
 
@@ -721,6 +722,41 @@ def import_btf_evidence(contracts, data, image, probe, out):
         writer.writerows(rows)
 
 
+def import_object_evidence(contracts, build, out, raw_out):
+    audit = raw_out / "import-types"
+    audit.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_dwarf_compare.py")),
+                    "--imports", str(out / "import-btf-checks.tsv"), "--build", str(build),
+                    "--out", str(audit)], check=True)
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_layout_compare.py")),
+                    "--prototypes", str(audit / "import-dwarf-checks.tsv"), "--build", str(build),
+                    "--out", str(audit / "layouts")], check=True)
+    with (audit / "import-dwarf-checks.tsv").open(newline="") as stream:
+        declarations = {(row["consumer"], row["provider"], row["callee"]): row
+                        for row in csv.DictReader(stream, delimiter="\t")}
+    layouts = collections.defaultdict(dict)
+    with (audit / "layouts/import-layout-checks.tsv").open(newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            layouts[(row["consumer"], row["provider"], row["callee"])][row["pointee"]] = row["status"]
+    expected = set()
+    for plan in contracts["objects"].values():
+        for cut in (plan, plan["combined_cut"]):
+            for imp in cut["imports"]:
+                if imp["classification"] != "handle_call":
+                    continue
+                key = (imp.get("source", plan["source"]), imp["provider"], imp["callee"])
+                expected.add(key)
+                row = declarations.get(key)
+                if row is None:
+                    raise ValueError(f"object type audit omitted native import {key}")
+                imp["type_evidence"]["c_declaration"] = {
+                    "status": row["status"], "consumer": row["consumer_c"],
+                    "provider": row["provider_c"]}
+                imp["type_evidence"]["direct_pointee_layouts"] = dict(sorted(layouts.get(key, {}).items()))
+    if set(declarations) != expected or set(layouts) - expected:
+        raise ValueError("object type audit contains unexpected native imports")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ir", type=pathlib.Path, required=True)
@@ -731,6 +767,8 @@ def main():
     parser.add_argument("--btf-checker", type=pathlib.Path)
     parser.add_argument("--btf-image", type=pathlib.Path)
     parser.add_argument("--btf-function-probe", type=pathlib.Path)
+    parser.add_argument("--object-build", type=pathlib.Path,
+                        help="same-build DWARF objects for native import type evidence")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--raw-out", type=pathlib.Path, required=True)
     parser.add_argument("--syscall-table", type=pathlib.Path,
@@ -740,6 +778,8 @@ def main():
         parser.error("--btf-checker and --btf-image must be provided together")
     if args.btf_function_probe and not args.btf_image:
         parser.error("--btf-function-probe requires --btf-image")
+    if args.object_build and not args.btf_function_probe:
+        parser.error("--object-build requires --btf-function-probe")
     args.out.mkdir(parents=True, exist_ok=True)
     args.raw_out.mkdir(parents=True, exist_ok=True)
     data = read_ir(args.ir, args.inventory)
@@ -789,6 +829,12 @@ def main():
         contracts["type_validation"] = (
             "LLVM signature equality and same-image BTF coarse ABI checked for native "
             "handle imports; pointer shapes, ownership, lifetime and kfunc callable admission unchecked")
+    if args.object_build:
+        import_object_evidence(contracts, args.object_build, args.out, args.raw_out)
+        contracts["type_validation"] = (
+            "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
+            "imports; direct aggregate pointee layouts compared where available; nested "
+            "pointers, ownership, lifetime and kfunc callable admission unchecked")
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
     with (args.out / "boundary-summary.tsv").open("w") as out:
