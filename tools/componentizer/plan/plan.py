@@ -61,6 +61,7 @@ def records(directory, tag):
 def read_ir(directory, inventory):
     data = collections.defaultdict(lambda: {"functions": set(), "calls": collections.defaultdict(set),
                                      "call_sites": [], "sites": [], "tables": collections.defaultdict(list),
+                                     "handoff_call_sites": [],
                                      "mustlocks": collections.defaultdict(list),
                                      "asm": set(), "exports": set(), "signatures": {},
                                      "linkage": {},
@@ -74,6 +75,9 @@ def read_ir(directory, inventory):
             item["calls"][p[0]].add(p[1])
         elif kind == "callmust" and len(p) == 4:
             fn, callee, loc, must = p
+            if callee in {"spin_unlock_irq", "spin_lock_irq", "spin_unlock",
+                          "spin_lock", "schedule"}:
+                item["handoff_call_sites"].append((fn, callee, loc))
             if module_name(loc.split(":")[0]) == module:
                 item["call_sites"].append((fn, callee, loc, must))
         elif kind == "mustlock" and len(p) == 6:
@@ -768,10 +772,16 @@ def attach_wait_handoffs(contracts, data, definitions):
                 calls = data[provider]["calls"].get(imp["callee"], set())
                 for kind, required in patterns:
                     if required <= calls:
-                        imp["wait_handoff_candidate"] = {
+                        candidate = {
                             "kind": kind, "provider": provider,
                             "llvm_signature": sig,
                             "provider_calls": sorted(required)}
+                        listing = [(name, loc) for fn, name, loc in data[provider]["handoff_call_sites"]
+                                   if fn == imp["callee"] and name in required]
+                        if len(listing) == len(required) and {name for name, _ in listing} == required:
+                            candidate["provider_ir_listing"] = [
+                                {"call": name, "location": loc} for name, loc in listing]
+                        imp["wait_handoff_candidate"] = candidate
                         break
 
 

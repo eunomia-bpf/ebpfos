@@ -179,9 +179,11 @@ need typed bindings; `do_wait_intr_irq` includes an IRQ-spinlock handoff.
 For wait-service imports with one matching same-build provider, the planner
 records `wait_handoff_candidate` when provider IR directly calls an IRQ or
 ordinary spin unlock, `schedule`, and the corresponding relock. This is an
-unordered call-set pattern, not a proof of control-flow order, lock object
-identity, held-lock precondition, or a callable service binding. The existing
-`must_lock` call-site label stays visible beside the candidate.
+unordered call-set pattern. When each call has one E2 IR record, the candidate
+also carries its `provider_ir_listing` in the pass's basic-block iteration
+order with debug locations. Listing order does not prove control-flow order,
+lock object identity, held-lock precondition, or a callable service binding.
+The existing `must_lock` call-site label stays visible beside the candidate.
 
 `module_machine_frontier.py` reports executable assembly retained in U's
 linked closures. Given its module-assembly TSV, the planner's in-Kbuild

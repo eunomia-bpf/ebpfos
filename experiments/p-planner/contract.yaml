@@ -356,6 +356,13 @@ objects:
         - schedule
         - spin_lock_irq
         - spin_unlock_irq
+        provider_ir_listing:
+        - call: spin_unlock_irq
+          location: kernel/kernel/sched/wait.c:358
+        - call: schedule
+          location: kernel/kernel/sched/wait.c:359
+        - call: spin_lock_irq
+          location: kernel/kernel/sched/wait.c:360
     - caller: eventfd_write
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:265
@@ -396,6 +403,13 @@ objects:
         - schedule
         - spin_lock_irq
         - spin_unlock_irq
+        provider_ir_listing:
+        - call: spin_unlock_irq
+          location: kernel/kernel/sched/wait.c:358
+        - call: schedule
+          location: kernel/kernel/sched/wait.c:359
+        - call: spin_lock_irq
+          location: kernel/kernel/sched/wait.c:360
     - caller: eventfd_read
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:230
@@ -956,6 +970,13 @@ objects:
           - schedule
           - spin_lock_irq
           - spin_unlock_irq
+          provider_ir_listing:
+          - call: spin_unlock_irq
+            location: kernel/kernel/sched/wait.c:358
+          - call: schedule
+            location: kernel/kernel/sched/wait.c:359
+          - call: spin_lock_irq
+            location: kernel/kernel/sched/wait.c:360
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __trace_set_current_state
@@ -1012,6 +1033,13 @@ objects:
           - schedule
           - spin_lock_irq
           - spin_unlock_irq
+          provider_ir_listing:
+          - call: spin_unlock_irq
+            location: kernel/kernel/sched/wait.c:358
+          - call: schedule
+            location: kernel/kernel/sched/wait.c:359
+          - call: spin_lock_irq
+            location: kernel/kernel/sched/wait.c:360
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __trace_set_current_state

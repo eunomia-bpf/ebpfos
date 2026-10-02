@@ -17,3 +17,11 @@ matching IRQ state, lock identity, and signal/return semantics. The field
 crossing counts, type audits and 337-candidate coverage are unchanged. Raw
 planner rerun: `results/p-wait-handoff-20261002/`. No guest execution or
 verifier admission is claimed.
+
+The follow-up planner pass retains each relevant E2 IR call record for this
+same-build provider. Its listing has `spin_unlock_irq` at
+`kernel/kernel/sched/wait.c:358`, `schedule` at `:359`, and `spin_lock_irq` at
+`:360`; all four local/combined contract occurrences now carry that listing.
+The pass iterates basic blocks while recording calls, so this listing and its
+debug locations do not establish path order, the same lock operand, or the
+held-lock precondition. Raw rerun: `results/p-wait-order-20261002/`.

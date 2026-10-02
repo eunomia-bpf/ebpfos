@@ -19,6 +19,7 @@ def main():
         data = collections.defaultdict(lambda: {"functions": set(),
                                                   "calls": collections.defaultdict(set),
                                                   "call_sites": [],
+                                                  "handoff_call_sites": [],
                                                   "sites": [], "tables": collections.defaultdict(list),
                                                   "asm": set(), "callbacks": [], "exports": set(),
                                                   "module_entries": [], "signatures": {},
@@ -108,6 +109,10 @@ def main():
         unit["signatures"]["partial_wait"] = "i32 (ptr, ptr)"
         imported["kernel/wait.c"]["calls"]["wait_handoff"].update(
             {"spin_unlock_irq", "schedule", "spin_lock_irq"})
+        imported["kernel/wait.c"]["handoff_call_sites"] += [
+            ("wait_handoff", call, f"kernel/wait.c:{line}")
+            for line, call in ((10, "spin_unlock_irq"), (11, "schedule"),
+                               (12, "spin_lock_irq"))]
         imported["kernel/wait.c"]["calls"]["partial_wait"].update(
             {"spin_unlock_irq", "schedule"})
         audit["objects"]["example"]["imports"] = [wait, partial]
@@ -116,6 +121,8 @@ def main():
                              {name: [("kernel/wait.c", "i32 (ptr, ptr)")]
                               for name in ("wait_handoff", "partial_wait")})
         assert wait["wait_handoff_candidate"]["kind"] == "irq_spin"
+        assert [row["call"] for row in wait["wait_handoff_candidate"]["provider_ir_listing"]] == [
+            "spin_unlock_irq", "schedule", "spin_lock_irq"]
         assert audit["objects"]["example"]["combined_cut"]["imports"][0][
             "wait_handoff_candidate"]["provider"] == "kernel/wait.c"
         assert "wait_handoff_candidate" not in partial
