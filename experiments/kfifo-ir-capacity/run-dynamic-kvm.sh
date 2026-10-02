@@ -6,6 +6,11 @@ kernel_out=$(realpath "${1:?kernel output required}")
 source_result=$(realpath "${2:?source-method result required}")
 x86_result=$(realpath "${3:?x86 descriptor result required}")
 result=$(realpath -m "${4:?result directory required}")
+binding_mode=${5:-manual}
+case "$binding_mode" in
+	manual|generated) ;;
+	*) printf 'unsupported binding mode: %s\n' "$binding_mode" >&2; exit 2 ;;
+esac
 mkdir -p "$result/loader"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
@@ -21,7 +26,7 @@ printf 'loader_commit=%s\nsource_method_result=%s\nx86_descriptor_result=%s\n' \
 clang-19 -target bpf -O2 -g -fshort-wchar \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm "$root/experiments/kfifo-ir-capacity/dynamic_probe.bpf.c" \
-	-o "$result/wrapper.ll"
+	-o "$result/analysis-wrapper.ll"
 clang-19 -target bpf -O0 -g -c \
 	"$root/experiments/kfifo-ir-capacity/dynamic_probe.bpf.c" \
 	-o "$result/layout.bpf.o"
@@ -43,7 +48,7 @@ clang++-19 -std=c++17 -O2 \
 	"$root/experiments/kfifo-ir-capacity/extract.cpp" \
 	$(llvm-config-19 --cxxflags --ldflags --libs core irreader analysis support --system-libs) \
 	-o "$result/extract" > "$result/extract-build.log" 2>&1
-"$result/extract" "$result/wrapper.ll" kfifo_dynamic \
+"$result/extract" "$result/analysis-wrapper.ll" kfifo_dynamic \
 	__kfifo_init state "$offset" > "$result/capacity.json"
 capacity=$(python3 - "$result/capacity.json" <<'PY'
 import json
@@ -60,6 +65,18 @@ python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 	--descriptor-object "$x86_result/kfifo-source-x86.o" \
 	--pointer data=data --scalar in=produced --scalar out=consumed \
 	--capacity "data=$capacity" > "$result/capacity-check.log"
+if [ "$binding_mode" = generated ]; then
+	clang-19 -target bpf -O2 -g -fshort-wchar \
+		-fno-delete-null-pointer-checks -fno-builtin-wcslen \
+		-DGENERATED_BINDING -I"$result/checked" \
+		-S -emit-llvm "$root/experiments/kfifo-ir-capacity/dynamic_probe.bpf.c" \
+		-o "$result/wrapper.ll"
+	"$result/extract" "$result/wrapper.ll" kfifo_dynamic \
+		__kfifo_init state "$offset" > "$result/execution-capacity.json"
+	cmp "$result/capacity.json" "$result/execution-capacity.json"
+else
+	cp "$result/analysis-wrapper.ll" "$result/wrapper.ll"
+fi
 
 llvm-extract-19 --func=__kfifo_init -S \
 	"$source_result/bsr/ctlz.ll" -o "$result/method.ll"
@@ -101,7 +118,8 @@ chmod +x "$work/root/init"
 cp "$kernel_out/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$work/root/opt/kfifo/dynamic.bpf.o" "$result/dynamic.bpf.o"
 cp "$work/root/bin/runner" "$result/runner"
-sha256sum "$work/bzImage" "$result/wrapper.ll" "$result/method.ll" \
+sha256sum "$work/bzImage" "$result/analysis-wrapper.ll" \
+	"$result/wrapper.ll" "$result/method.ll" \
 	"$result/final.ll" "$result/dynamic.bpf.o" "$result/runner" \
 	"$result/capacity.json" "$result/checked/binding-plan.json" \
 	"$result/extract" > "$result/identity.txt"
@@ -114,7 +132,8 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 qemu_status=$?
 set -e
 grep 'KFIFO_DYNAMIC' "$result/console.log" > "$result/summary.txt" || true
-printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
+printf 'qemu_status=%s\nbinding_mode=%s\n' "$qemu_status" \
+	"$binding_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 rg -q 'KFIFO_DYNAMIC_EXEC_PASS sizes=2 calls=2 map_checks=2' \

@@ -21,6 +21,11 @@ sh experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-kvm-<run>
+sh experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-dynamic-generated-<run> generated
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -48,6 +53,17 @@ code generation. The wrapper writes scalar state by hand; the generated
 binding header is diagnostic here and is not used by the executing BPF
 program. This demonstrates dynamic initializer execution with a map-backed
 buffer, not automatic stateful takeover.
+
+`results/kfifo-ir-capacity-dynamic-generated-20261002/` runs the same
+two sizes with scalar writeback from the DWARF-generated binding header.
+The execution wrapper's IR is analyzed again after header insertion; its
+32-byte upper bound matches the analysis wrapper. The source-derived
+initializer passed the stock verifier and both KVM map checks again.
+The manual control also passed at
+`results/kfifo-ir-capacity-dynamic-manual-regression-20261002/`.
+The wrapper still selects `value->data` explicitly for initialization;
+this result covers generated scalar writeback, not automatic pointer
+ownership or complete-object takeover.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in

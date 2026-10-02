@@ -14,6 +14,9 @@ struct state_value {
 	u32 generation, consumed, produced, mask, esize;
 	unsigned char data[32];
 };
+#ifdef GENERATED_BINDING
+#include "fifo_binding.h"
+#endif
 struct {
 	__uint(type, 2);
 	__uint(max_entries, 1);
@@ -42,10 +45,14 @@ int kfifo_dynamic(struct request *request)
 	rc = __kfifo_init(&fifo, value->data, size, 2);
 	if (rc)
 		return rc;
+#ifdef GENERATED_BINDING
+	fifo_commit_to_state(value, &fifo);
+#else
 	value->produced = fifo.in;
 	value->consumed = fifo.out;
 	value->mask = fifo.mask;
 	value->esize = fifo.esize;
+#endif
 	return fifo.mask;
 }
 
