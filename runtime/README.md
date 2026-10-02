@@ -37,6 +37,8 @@ publishes roles 0 and 9 at epoch 1 for handle 42.
 Root publishes an entire role bundle through `EBPFOS_IOC_ROOT_PUBLISH`; each role
 names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.
+The target epoch must exceed the expected epoch; the CLI selects the next
+integer epoch by default.
 Only the first `role_count` entries participate; reserved fields and unused
 role slots carry no publication condition. Publish request flags are ignored.
 Role and method IDs may be zero; object handles remain nonzero because the

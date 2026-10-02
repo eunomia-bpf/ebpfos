@@ -14,6 +14,8 @@ no longer an admission or verifier restriction.
 | Zero request flags and inactive map FD fields at seal | Former `ebpfos/admission.c` check | **Removed — none.** Only the active map FD form is read; the actual program map set is still leased. |
 | Zero expected-epoch field on an unflagged root call | Former `ebpfos/executor_root.c` check | **Removed — none.** The epoch is compared only when the call requests that comparison. |
 | Per-handle quiesce, drain, compare-and-publish, retirement and abort | `ebpfos/component_graph.c`, `executor_root.c` | **Keep — epoch atomicity.** Calls pin one bundle; migration waits for old calls; abort reopens the old epoch. |
+| Strictly increasing published epoch | `ebpfos/executor_root.c` | **Keep — epoch identity.** A later publication cannot reuse an epoch that a caller or publisher already observed. |
+| Exactly one epoch increment per publication | Former `ebpfos/executor_root.c` check | **Removed — none.** The expected epoch comparison and a strictly greater target preserve publication order even across gaps. |
 | Bounded publish request and distinct role IDs | `ebpfos/executor_root.c` | **Keep — memory safety and unambiguous dispatch.** The ioctl copies at most 64 roles and routes each role once. |
 | Zeroed reserved publish fields and unused role slots | Former `ebpfos/executor_root.c` checks | **Removed — none.** The bounded ioctl reads only `role_count` entries; other bytes have no dispatch meaning. |
 | Test-only publish failure flag and orphaned KUnit suite | Former `ebpfos/executor_root.c` code | **Removed — none.** The suite had no Kconfig option; fault injection belongs in user-run admission/migration tests. Publish flags are ignored. |

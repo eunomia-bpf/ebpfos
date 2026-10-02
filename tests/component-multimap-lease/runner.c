@@ -44,7 +44,7 @@ int main(void)
 	};
 	struct ebpfos_ioc_admission_seal seal = { .map_fd = -1, .admission_fd = -1 };
 	struct ebpfos_ioc_root_publish publish = {
-		.version = 1, .object_id = OBJECT, .target_epoch = 1,
+		.version = 1, .object_id = OBJECT, .target_epoch = 7,
 		.flags = UINT32_MAX,
 		.role_count = 1, .roles = {{ .role_type = ROLE }},
 	};
@@ -116,7 +116,7 @@ int main(void)
 	    ebpfos_map_lookup(map_a, &key, &a) ||
 	    ebpfos_map_lookup(map_b, &key, &b) || a != 4 || b != 6)
 		return fail("state and output");
-	printf("COMPONENT_MULTIMAP_LEASE_PASS maps=2 sum=%llu state=%llu,%llu missing_rejected=1 duplicate_rejected=1 metadata_ignored=1\n",
+	printf("COMPONENT_MULTIMAP_LEASE_PASS maps=2 sum=%llu state=%llu,%llu epoch=7 missing_rejected=1 duplicate_rejected=1 metadata_ignored=1\n",
 	       (unsigned long long)sum, (unsigned long long)a,
 	       (unsigned long long)b);
 	result = 0;
