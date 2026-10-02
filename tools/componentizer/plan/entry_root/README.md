@@ -5,11 +5,13 @@
 `P_ROOT_ARG_INDEX`; the pass fails if that argument is not a null pointer.
 Compile `map.c` with `P_ROOT_BYTES` set to the accessible byte extent and
 link it with the source closure before running `p-entry-root,verify`.
-`P_ROOT_ARG_INDEX=first-output` instead selects the first null pointer
-argument used only for fixed-offset stores within `P_ROOT_BYTES`. It leaves
-the module unchanged when no such argument exists. Reads, calls, dynamic
-offsets and pointer escapes need a real ownership or input contract and are
-not rebound by this diagnostic mode.
+`P_ROOT_ARG_INDEX=first-output` selects the first null pointer argument used
+only for fixed-offset stores within `P_ROOT_BYTES`. `first-input` selects a
+direct, fixed-offset scalar read, allowing bounded stores to the same root;
+`first-bounded` tries output first, then input. None follows a loaded pointer,
+call, dynamic offset or escape. These modes leave the module unchanged when
+no argument qualifies. Reads from the diagnostic map are not native Linux
+state; a live component needs an input ownership contract.
 `experiments/p-planner/entry-root/build-current.sh` records one exact build;
 `run-current-kvm.sh` replays it on the saved current kernel image.
 `build-timer-current.sh` uses the same pass for a saved `hrtimer_active`

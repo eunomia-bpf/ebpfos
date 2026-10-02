@@ -121,7 +121,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  form_rules, classify, kop_env, normalize_btf_lines=False,
                  prune_dead_data=False, pack_defined_abi=False,
                  pack_defined_return=False, lower_wide_mul_compare=False,
-                 machine_imports=False, checked_output_root=0):
+                 machine_imports=False, checked_output_root=0,
+                 checked_root_mode="first-output"):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -166,7 +167,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                                   folder / "root-linked.bc", "-o",
                                   folder / "root.bc"],
                           {"P_ROOT_TARGET": row["function"],
-                           "P_ROOT_ARG_INDEX": "first-output",
+                           "P_ROOT_ARG_INDEX": checked_root_mode,
                            "P_ROOT_BYTES": str(checked_output_root),
                            "P_ROOT_INTERNALIZE_TARGET": "1"}))
     if machine_imports:
@@ -356,8 +357,13 @@ def main():
                         help="lower signed 64x64-to-128 comparison arithmetic")
     parser.add_argument("--machine-imports", action="store_true",
                         help="lower recognized x86 machine imports before P retargeting")
-    parser.add_argument("--checked-output-root", type=int, default=0,
-                        help="bind a fixed-offset write-only entry argument to a checked map value of this size")
+    parser.add_argument("--checked-output-root", "--checked-root-bytes",
+                        dest="checked_output_root", type=int, default=0,
+                        help="bind one fixed-offset entry argument to a checked map value of this size")
+    parser.add_argument("--checked-root-mode",
+                        choices=("first-output", "first-input", "first-bounded"),
+                        default="first-output",
+                        help="select a bounded output or direct-read input argument")
     parser.add_argument("--checked-output-root-revision", default="HEAD",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -406,6 +412,7 @@ def main():
         "lower_wide_mul_compare": args.lower_wide_mul_compare,
         "machine_imports": args.machine_imports,
         "checked_output_root": args.checked_output_root,
+        "checked_root_mode": args.checked_root_mode,
         "checked_output_root_revision": root_revision,
     }
     input_path = out / "inputs.json"
@@ -416,7 +423,7 @@ def main():
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "checked_output_root",
-                "checked_output_root_revision")):
+                "checked_output_root_revision", "checked_root_mode")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -621,7 +628,7 @@ def main():
                         args.normalize_btf_lines, args.prune_dead_data,
                         args.pack_defined_abi, args.pack_defined_return,
                         args.lower_wide_mul_compare, args.machine_imports,
-                        args.checked_output_root)
+                        args.checked_output_root, args.checked_root_mode)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

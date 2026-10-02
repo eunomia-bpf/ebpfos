@@ -16,12 +16,12 @@
 
 using namespace llvm;
 
-// Accept only writes through constant offsets from the argument. Reading
-// compat state, passing the pointer onward, or following a nested pointer
-// needs an ownership contract; a synthetic output buffer cannot supply one.
-static bool directOutput(Value *value, const DataLayout &layout, int64_t offset,
-                         uint64_t bytes, SmallPtrSetImpl<Value *> &seen,
-                         bool &wrote) {
+// A diagnostic input may be read or written, but only through fixed offsets
+// into the map value. Loaded pointers, calls and escapes remain unsupported.
+static bool directAccess(Value *value, const DataLayout &layout, int64_t offset,
+                         uint64_t bytes, bool allowRead,
+                         SmallPtrSetImpl<Value *> &seen,
+                         bool &wrote, bool &read) {
   if (!seen.insert(value).second) return false;
   for (User *user : value->users()) {
     if (auto *store = dyn_cast<StoreInst>(user)) {
@@ -30,16 +30,24 @@ static bool directOutput(Value *value, const DataLayout &layout, int64_t offset,
       if (size.isScalable() || uint64_t(offset) > bytes ||
           size.getFixedValue() > bytes - uint64_t(offset)) return false;
       wrote = true;
+    } else if (auto *load = dyn_cast<LoadInst>(user)) {
+      if (!allowRead || offset < 0) return false;
+      TypeSize size = layout.getTypeStoreSize(load->getType());
+      if (size.isScalable() || uint64_t(offset) > bytes ||
+          size.getFixedValue() > bytes - uint64_t(offset) ||
+          load->getType()->isPointerTy()) return false;
+      read = true;
     } else if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
       APInt step(64, 0);
       int64_t next;
       if (!gep->accumulateConstantOffset(layout, step) ||
           __builtin_add_overflow(offset, step.getSExtValue(), &next) ||
-          !directOutput(gep, layout, next,
-                        bytes, seen, wrote)) return false;
+          !directAccess(gep, layout, next, bytes, allowRead,
+                        seen, wrote, read)) return false;
     } else if (auto *cast = dyn_cast<CastInst>(user)) {
       if (!cast->getType()->isPointerTy() ||
-          !directOutput(cast, layout, offset, bytes, seen, wrote)) return false;
+          !directAccess(cast, layout, offset, bytes, allowRead,
+                        seen, wrote, read)) return false;
     } else if (!isa<DbgInfoIntrinsic>(user)) {
       return false;
     }
@@ -84,7 +92,9 @@ public:
         }
     if (!call) report_fatal_error("entry-root: missing target call");
     unsigned long index;
-    if (StringRef(indexText) == "first-output") {
+    if (StringRef(indexText) == "first-output" ||
+        StringRef(indexText) == "first-input" ||
+        StringRef(indexText) == "first-bounded") {
       const char *sizeText = std::getenv("P_ROOT_BYTES");
       if (!sizeText) report_fatal_error("entry-root: missing root extent");
       char *end = nullptr;
@@ -92,15 +102,22 @@ public:
       if (!*sizeText || *end || !bytes)
         report_fatal_error("entry-root: invalid root extent");
       index = call->arg_size();
-      for (unsigned candidate = 0; candidate < call->arg_size(); ++candidate) {
-        if (!isa<ConstantPointerNull>(call->getArgOperand(candidate))) continue;
-        SmallPtrSet<Value *, 16> seen;
-        bool wrote = false;
-        if (directOutput(target->getArg(candidate), module.getDataLayout(),
-                         0, bytes, seen, wrote) && wrote) {
-          index = candidate;
-          break;
+      bool bounded = StringRef(indexText) == "first-bounded";
+      for (unsigned mode = 0; mode < (bounded ? 2U : 1U); ++mode) {
+        bool input = StringRef(indexText) == "first-input" ||
+                     (bounded && mode == 1);
+        for (unsigned candidate = 0; candidate < call->arg_size(); ++candidate) {
+          if (!isa<ConstantPointerNull>(call->getArgOperand(candidate))) continue;
+          SmallPtrSet<Value *, 16> seen;
+          bool wrote = false, read = false;
+          if (directAccess(target->getArg(candidate), module.getDataLayout(),
+                           0, bytes, input, seen, wrote, read) &&
+              (input ? read : wrote)) {
+            index = candidate;
+            break;
+          }
         }
+        if (index < call->arg_size()) break;
       }
       if (index == call->arg_size()) return PreservedAnalyses::all();
     } else {
