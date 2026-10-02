@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -21,8 +21,12 @@ for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
 	git -C "$root" show "$loader_commit:cmd/$file" > "$result/loader/$file"
 done
 printf 'loader_commit=%s\n' "$loader_commit" > "$result/loader-source.txt"
+copy_pass=expand-dynamic-memcpy
+if [ "$size_mode" = persistent16fulldec ]; then
+	copy_pass=expand-dynamic-memcpy-decrement
+fi
 sh "$root/experiments/kfifo-memcpy-lowering/run.sh" "$clang_build" \
-	"$result/memcpy" > "$result/memcpy-summary.txt"
+	"$result/memcpy" "$copy_pass" > "$result/memcpy-summary.txt"
 sh "$root/experiments/kfifo-bsr-lowering/run.sh" "$clang_build" \
 	"$result/bsr" > "$result/bsr-summary.txt"
 if [ "$size_mode" = fixed16 ]; then
@@ -34,6 +38,12 @@ max_flag=
 map_flag=
 shared_flag=
 loop_flag=
+batch_flag=
+if [ "$size_mode" = persistent16full ] || [ "$size_mode" = persistent16fulldec ]; then
+	batch_flag=-DEXACT_BATCH
+elif [ "$size_mode" = persistent16unit ]; then
+	batch_flag=-DUNIT_REQUEST
+fi
 if [ "$size_mode" = dispatch32 ]; then
 	max_flag=-DMAX_CAPACITY=32
 elif [ "$size_mode" = dispatch64 ]; then
@@ -70,14 +80,14 @@ case "$size_mode" in
 	dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop)
 		probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
 		;;
-	persistent16)
+	persistent16|persistent16full|persistent16fulldec|persistent16unit)
 		probe_source="$root/experiments/kfifo-lifecycle/persistent_probe.bpf.c"
 		;;
 	*)
 	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
 	;;
 esac
-clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag $map_flag $shared_flag $loop_flag \
+clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag $map_flag $shared_flag $loop_flag $batch_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
 	"$probe_source" \
@@ -92,7 +102,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -104,10 +114,11 @@ case "$size_mode" in
 	;;
 esac
 opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
-	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
+	-passes="$copy_pass" -S "$result/inlined.ll" \
 	-o "$result/final.ll"
 if { [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; } || \
-	[ "$size_mode" = persistent16 ]; then
+	[ "$size_mode" = persistent16 ] || [ "$size_mode" = persistent16full ] || \
+	[ "$size_mode" = persistent16fulldec ] || [ "$size_mode" = persistent16unit ]; then
 	mv "$result/final.ll" "$result/pre-memmove.ll"
 	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 		-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
@@ -152,11 +163,12 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
 	"$raw" "$work/root/opt/kfifo/lifecycle.bpf.o"
 runner_source="$root/experiments/kfifo-lifecycle/lifecycle_runner.c"
-if [ "$size_mode" = persistent16 ]; then
+if [ "$size_mode" = persistent16 ] || [ "$size_mode" = persistent16full ] || \
+	[ "$size_mode" = persistent16fulldec ] || [ "$size_mode" = persistent16unit ]; then
 	runner_source="$root/experiments/kfifo-lifecycle/persistent_runner.c"
 fi
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	$size_flag $max_flag $map_flag \
+	$size_flag $max_flag $map_flag $batch_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$runner_source" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \

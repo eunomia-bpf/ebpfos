@@ -11,6 +11,37 @@ struct request {
 	uint32_t size, n, base, op;
 };
 
+#ifdef UNIT_REQUEST
+struct state_value {
+	uint32_t in, out, mask, esize;
+	uint8_t data[16], source[16], dest[16];
+};
+
+static int check_state(int map, uint32_t in, uint32_t out,
+		       int data_index, uint8_t expected_byte)
+{
+	struct state_value value = {};
+	uint32_t key = 0;
+	union bpf_attr attr = {};
+
+	attr.map_fd = map;
+	attr.key = (uintptr_t)&key;
+	attr.value = (uintptr_t)&value;
+	if (syscall(__NR_bpf, BPF_MAP_LOOKUP_ELEM, &attr, sizeof(attr))) {
+		printf("KFIFO_PERSISTENT_LOOKUP_FAIL errno=%d\n", errno);
+		return 1;
+	}
+	if (value.in != in || value.out != out || value.mask != 15 ||
+	    value.esize != 1 ||
+	    (data_index >= 0 && value.data[data_index] != expected_byte)) {
+		printf("KFIFO_PERSISTENT_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u\n",
+		       in, value.in, out, value.out);
+		return 1;
+	}
+	return 0;
+}
+#endif
+
 static int run(int program, uint32_t op, uint32_t n, uint32_t base,
 	       uint32_t expected)
 {
@@ -54,17 +85,43 @@ int main(void)
 		close(map);
 		return 0;
 	}
+#ifdef UNIT_REQUEST
 	if (run(program, 0, 0, 0, 15) ||
+	    check_state(map, 0, 0, -1, 0) ||
+	    run(program, 2, 1, 0, 0) ||
+	    run(program, 1, 1, 3, 1) ||
+	    check_state(map, 1, 0, 0, 3) ||
+	    run(program, 2, 1, 3, 1) ||
+	    check_state(map, 1, 1, 0, 3) ||
+	    run(program, 3, 0, 0, 0) ||
+	    check_state(map, 0xffffffffU, 0xffffffffU, 0, 3) ||
+	    run(program, 2, 1, 0, 0) ||
+	    run(program, 1, 1, 19, 1) ||
+	    check_state(map, 0, 0xffffffffU, 15, 19) ||
+	    run(program, 2, 1, 19, 1) ||
+	    check_state(map, 0, 0, 15, 19)) {
+#else
+	if (run(program, 0, 0, 0, 15) ||
+#ifdef EXACT_BATCH
+	    run(program, 1, 16, 3, 16) ||
+	    run(program, 2, 16, 3, 16) ||
+#else
 	    run(program, 1, 12, 3, 12) ||
 	    run(program, 2, 12, 3, 12) ||
+#endif
 	    run(program, 3, 0, 0, 0) ||
 	    run(program, 1, 16, 19, 16) ||
 	    run(program, 2, 16, 19, 16)) {
+#endif
 		close(program);
 		close(map);
 		return 1;
 	}
+#ifdef UNIT_REQUEST
+	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6\n");
+#else
 	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6\n");
+#endif
 	close(program);
 	close(map);
 	return 0;

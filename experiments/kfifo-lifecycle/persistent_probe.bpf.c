@@ -49,8 +49,13 @@ int kfifo_lifecycle(struct request *request)
 	    value->in - value->out > 16)
 		return -3;
 	if (request->op == 3) {
+#ifdef UNIT_REQUEST
+		value->in = 0xffffffffU;
+		value->out = 0xffffffffU;
+#else
 		value->in = 0xfffffff8U;
 		value->out = 0xfffffff8U;
+#endif
 		return 0;
 	}
 	fifo.in = value->in;
@@ -59,10 +64,26 @@ int kfifo_lifecycle(struct request *request)
 	fifo.esize = value->esize;
 	fifo.data = value->data;
 	if (request->op == 1) {
+#ifdef UNIT_REQUEST
+		if (n != 1)
+			return -8;
+#endif
+#ifdef EXACT_BATCH
+		if (n != 16 || fifo.in != fifo.out)
+			return -6;
+#endif
 		for (int i = 0; i < 16; i++)
 			value->source[i] = (unsigned char)(request->base + i);
 		count = __kfifo_in(&fifo, value->source, n);
 	} else if (request->op == 2) {
+#ifdef UNIT_REQUEST
+		if (n != 1)
+			return -9;
+#endif
+#ifdef EXACT_BATCH
+		if (n != 16 || fifo.in - fifo.out != 16)
+			return -7;
+#endif
 		count = __kfifo_out(&fifo, value->dest, n);
 		for (int i = 0; i < 16; i++)
 			if (i < count && value->dest[i] != value->source[i])

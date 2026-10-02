@@ -27,6 +27,9 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128mapshared-<run> dispatch128mapshared
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128maploop-<run> dispatch128maploop
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16-<run> persistent16
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16full-<run> persistent16full
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16fulldec-<run> persistent16fulldec
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16unit-<run> persistent16unit
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -158,6 +161,27 @@ and occupancy check. No limit, buffer padding or bytecode rewrite was used
 to conceal this access. Even if that bound were established, rebuilding the
 descriptor by hand would still fall short of automatic complete-object
 ownership.
+
+The `persistent16full` control permits only a 16-byte write to an empty
+FIFO or a 16-byte read from a full FIFO. These are real operation
+preconditions, so a full copy should fit the 16-byte source and destination
+arrays. The verifier still rejected the out path at map offset 64 after
+2,879 processed instructions; its range for the second segment allowed one
+byte too far. Using the previously checked decrementing generic copy loop
+in `persistent16fulldec` also failed at offset 64, after 738 instructions.
+Both raw logs are under their corresponding `results/kfifo-lifecycle-*`
+directories. Neither variant executed.
+
+The `persistent16unit` control permits one byte per write or read. It
+passed the stock verifier and executed eight calls in KVM, including empty
+reads and a write that advances `in` from `0xffffffff` to zero. Six direct
+userspace map lookups checked persisted counters, mask, element size, and
+the data bytes at ring indexes 0 and 15. Its raw log and map-check result
+are in `results/kfifo-lifecycle-persistent16unit-20261002/`. This shows
+cross-call state continuity for the restricted one-byte interface. It does
+not establish variable-length copying, automatic descriptor ownership,
+component isolation, or full-object takeover; the ARRAY map only carries
+the data and scalar fields.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
