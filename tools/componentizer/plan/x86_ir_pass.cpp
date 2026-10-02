@@ -603,6 +603,41 @@ struct Lower : PassInfoMixin<Lower> {
                                                        {call->getType()});
             replacement = builder.CreateCall(cttz,
                                               {call->getArgOperand(0), builder.getFalse()});
+          } else if (rule.starts_with("kop_bit_scan") && isa<CallInst>(call) &&
+                     !assembly->hasSideEffects() && tzcnt64BtfId &&
+                     call->arg_size() == 2 && call->getType()->isIntegerTy(32) &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(32)) {
+            bool first = rule == "kop_bit_scan32_first";
+            unsigned width = rule == "kop_bit_scan64_last" ? 64 : 32;
+            if ((first || rule == "kop_bit_scan32_last" || width == 64) &&
+                call->getArgOperand(0)->getType()->isIntegerTy(width)) {
+              Value *input = call->getArgOperand(0);
+              Value *work = input;
+              if (!first) {
+                static constexpr uint64_t masks[] = {
+                    0x5555555555555555ULL, 0x3333333333333333ULL,
+                    0x0f0f0f0f0f0f0f0fULL, 0x00ff00ff00ff00ffULL,
+                    0x0000ffff0000ffffULL, 0x00000000ffffffffULL};
+                for (unsigned shift = 1, stage = 0; shift < width;
+                     shift *= 2, ++stage) {
+                  Value *mask = ConstantInt::get(input->getType(), masks[stage]);
+                  work = builder.CreateOr(
+                      builder.CreateShl(builder.CreateAnd(work, mask), shift),
+                      builder.CreateAnd(builder.CreateLShr(work, shift), mask));
+                }
+              }
+              if (width == 32)
+                work = builder.CreateZExt(work, builder.getInt64Ty());
+              Value *count = emitKoperation(builder, tzcnt64BtfId,
+                                            tzcnt64BtfId, {work}, 64);
+              Value *index = first ? count :
+                  builder.CreateSub(builder.getInt64(width - 1), count);
+              replacement = builder.CreateSelect(
+                  builder.CreateICmpEQ(input,
+                                       ConstantInt::get(input->getType(), 0)),
+                  call->getArgOperand(1),
+                  builder.CreateTrunc(index, builder.getInt32Ty()));
+            }
           } else if ((rule == "ir_bsr32" || rule == "ir_bsr64") &&
                      isa<CallInst>(call) && !assembly->hasSideEffects() &&
                      call->arg_size() == 2 &&

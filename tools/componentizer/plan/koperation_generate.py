@@ -77,6 +77,16 @@ def operation(row):
     asm = base64.b64decode(row["asm_or_intrinsic_b64"]).decode(errors="replace")
     signature = base64.b64decode(row["signature_b64"]).decode(errors="replace")
     text = asm.lower()
+    if (row["side_effect"] == "0" and row["call_kind"] == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=r,r,0,~{dirflag},~{fpsr},~{flags}"):
+        scans = {
+            ("bsfl $1,$0", "i32 (i32, i32)"): "bit_scan32_first",
+            ("bsrl $1,$0", "i32 (i32, i32)"): "bit_scan32_last",
+            ("bsrq $1,${0:q}", "i32 (i64, i32)"): "bit_scan64_last",
+        }
+        if (asm, signature) in scans:
+            return scans[(asm, signature)], "ready"
     if "__bug_table" in asm:
         return ("bug_trap" if "ud2" in text else "bug_record",
                 "callsite_flags_needed")
@@ -325,8 +335,7 @@ def main():
         for row in rows:
             row = row.copy()
             semantic, status = operation(row)
-            if row["kind"] == "asm" and row["lowering"] not in (
-                    "annotation_nop", "ir_bsr32", "ir_bsr64"):
+            if row["kind"] == "asm" and row["lowering"] != "annotation_nop":
                 ready_rules = {
                     "atomic_fetch_add64": "kop_xadd64",
                     "atomic_xchg64": "kop_atomic64_xchg",
@@ -360,6 +369,9 @@ def main():
                     "current_task": "kop_current_task",
                     "compare_mask32": "kop_compare_mask32",
                     "compare_mask64": "kop_compare_mask64",
+                    "bit_scan32_first": "kop_bit_scan32_first",
+                    "bit_scan32_last": "kop_bit_scan32_last",
+                    "bit_scan64_last": "kop_bit_scan64_last",
                 }
                 row["lowering"] = ready_rules[semantic] if status == "ready" else "unmapped"
             writer.writerow(row)
