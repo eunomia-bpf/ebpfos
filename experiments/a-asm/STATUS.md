@@ -76,5 +76,11 @@ the x86 asm outside it: `.S` 7114 x86 machine-code occurrences in 34 files
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).
 - Relation to P's planner table: `experiments/p-planner/x86-asm-table.tsv`
-  lists 302 distinct asm *forms* (223 mapped) for codegen; this lane is the
-  full inventory those forms are drawn from, split by `.S` vs inline.
+  holds the live KOperation inline-asm *forms* and their lowering.  This lane
+  is the inventory those forms are drawn from, split by `.S` vs inline.
+  `form-coverage.py` regenerates `form-coverage.tsv` /
+  `SUMMARY-form-coverage.md`, the mnemonic-level cross-reference: of the 508
+  distinct inline-asm mnemonics in the inventory, 37 (1040 of 5511 sites) are
+  named by a table form and 471 are not; 8 of the table's 45 mnemonics appear
+  only inside multi-instruction forms.  Inline sites are the apples-to-apples
+  coordinate — a whole `.S` routine is not a KOperation form.

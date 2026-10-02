@@ -65,7 +65,9 @@ the `experiments/a-asm` inventory `1460542`). Paused: X (paper draft
   `--whole-tree` scans add the x86 asm outside `arch/x86` that the x86 build
   also compiles (ISA-split .S and the kernel-image `.c/.h` inline sites);
   committed as `SUMMARY-nonarch.md` / `SUMMARY-nonarch-C.md` and described in
-  `experiments/a-asm/STATUS.md`.
+  `experiments/a-asm/STATUS.md`. `form-coverage.py` cross-references the
+  inline-asm inventory against P's live lowering table: 37 of 508 inline-asm
+  mnemonics (1040/5511 sites) are named by a table form.
 - Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
   package (`tools/componentizer/package/build.py` from unchanged
   `drivers/char/mem.c`, `null+zero+full` fops, mask `0xce`) takes over
