@@ -122,8 +122,10 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  prune_dead_data=False, pack_defined_abi=False,
                  pack_defined_return=False, lower_wide_mul_compare=False,
                  machine_imports=False, checked_output_root=0,
-                 checked_root_mode="first-output"):
+                 constant_callbacks=False, checked_root_mode="first-output"):
     ident = row["id"]
+    active_callbacks = constant_callbacks and (
+        int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
     current = Path(row["unit"])
@@ -155,8 +157,15 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                        "ebpfos-arena-abi,verify", folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                     folder / "abi.bc", "-o", base / "objects" / (ident + ".o")], {}),
+                     folder / ("callbacks.bc" if active_callbacks else "abi.bc"),
+                     "-o", base / "objects" / (ident + ".o")], {}),
     ]
+    if active_callbacks:
+        stages.insert(-1, ("constant_callbacks", [
+            "opt", "-passes=internalize,ipsccp<func-spec>,verify",
+            "-internalize-public-api-list=f_probe_entry,f_probe_license,"
+            "ebpfos_component_arena", folder / "abi.bc", "-o",
+            folder / "callbacks.bc"], {}))
     if checked_output_root:
         stages.insert(1, ("root_link", ["llvm-link", folder / "entry.bc",
                                          plugins["root_map"], "-o",
@@ -192,7 +201,9 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                 log.read_text(errors="replace"):
             assembly = folder / "codegen.s"
             rc = command(["llc", "-mtriple=bpf", "-mcpu=v3",
-                          "-filetype=asm", folder / "abi.bc", "-o", assembly],
+                          "-filetype=asm",
+                          folder / ("callbacks.bc" if active_callbacks else "abi.bc"),
+                          "-o", assembly],
                          folder / "codegen-asm.log", timeout=90)
             if not rc:
                 count = canonicalize_bpf_assembly(assembly)
@@ -357,6 +368,8 @@ def main():
                         help="lower signed 64x64-to-128 comparison arithmetic")
     parser.add_argument("--machine-imports", action="store_true",
                         help="lower recognized x86 machine imports before P retargeting")
+    parser.add_argument("--constant-callbacks", action="store_true",
+                        help="copy constant callback bodies and specialize internal calls")
     parser.add_argument("--checked-output-root", "--checked-root-bytes",
                         dest="checked_output_root", type=int, default=0,
                         help="bind one fixed-offset entry argument to a checked map value of this size")
@@ -411,6 +424,7 @@ def main():
         "pack_defined_return": args.pack_defined_return,
         "lower_wide_mul_compare": args.lower_wide_mul_compare,
         "machine_imports": args.machine_imports,
+        "constant_callbacks": args.constant_callbacks,
         "checked_output_root": args.checked_output_root,
         "checked_root_mode": args.checked_root_mode,
         "checked_output_root_revision": root_revision,
@@ -423,13 +437,15 @@ def main():
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "checked_output_root",
-                "checked_output_root_revision", "checked_root_mode")):
+                "checked_output_root_revision", "checked_root_mode",
+                "constant_callbacks")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
     snapshot_splitter(revision, splitter, out / "split-build.log")
     inventory = out / "inventory"
-    if command([splitter, "--input", args.ir.resolve(), "--out", inventory],
+    if command([splitter, "--input", args.ir.resolve(), "--out", inventory,
+                *(["--constant-callbacks"] if args.constant_callbacks else [])],
                out / "inventory.log", timeout=600):
         raise RuntimeError("whole IR inventory failed")
     all_rows = list(csv.DictReader((inventory / "functions.tsv").open(),
@@ -546,6 +562,7 @@ def main():
                        koperation_classes=operation,
                        evidence=str(out / "preflight.tsv"))
             row.pop("unit", None)
+            row.pop("constant_callback_args", None)
             rows.append(row)
             completed.add(str(ident))
         save_coverage(rows, out)
@@ -562,7 +579,8 @@ def main():
         with (out / "split.log").open("w") as split_log:
             process = subprocess.Popen(
                 [str(splitter), "--input", str(args.ir.resolve()),
-                 "--out", str(stream_dir), "--selection-file", str(selection)],
+                 "--out", str(stream_dir), "--selection-file", str(selection),
+                 *(["--constant-callbacks"] if args.constant_callbacks else [])],
                 cwd=ROOT, stdout=subprocess.PIPE, stderr=split_log,
                 text=True, bufsize=1)
             pending = []
@@ -573,6 +591,7 @@ def main():
             def append_result(row, unit=""):
                 row["link_unit"] = args.link_unit
                 row.pop("unit", None)
+                row.pop("constant_callback_args", None)
                 rows.append(row)
                 completed.add(row["id"])
                 if unit:
@@ -628,7 +647,8 @@ def main():
                         args.normalize_btf_lines, args.prune_dead_data,
                         args.pack_defined_abi, args.pack_defined_return,
                         args.lower_wide_mul_compare, args.machine_imports,
-                        args.checked_output_root, args.checked_root_mode)
+                        args.checked_output_root, args.constant_callbacks,
+                        args.checked_root_mode)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

@@ -19,14 +19,20 @@ BPF compiled**, and **0/1 to 0/1 verifier admitted**. Raw object and guest
 log: `results/m2-busybox-constant-callbacks-20261002/`; temporary compiler IR
 was removed after inspection.
 
-Control matching-image set was **104/1,021 BPF compiled and
-13/1,021 admitted** (`results/m2-busybox-bsfl-full-20261002/`). The optional
-mode's first complete rerun emitted **115/1,021 BPF** and admitted
-**14/1,021** (`results/m2-busybox-constant-callbacks-20261002/full/`). It
-cleared 11 former `callx` compiler stops, including two new admissions
-(`do_output_char`, `__uart_start`). Applying LLVM internalization to every
-unit also changed five unrelated verifier outcomes: two gains and three
-losses. The extractor now records constant callback arguments so the next
-run can apply specialization only where such a callback was copied.
-Synthetic-entry load admission is not execution; arena isolation is not
-verification.
+The complete control set was **104/1,021 BPF compiled and 13/1,021 admitted**
+(`results/m2-busybox-bsfl-full-20261002/`). An initial full run that
+specialized every unit reached 115/14 but changed five unrelated verifier
+outcomes, including three losses (`results/m2-busybox-constant-callbacks-20261002/full/`).
+The compiler now specializes only units with a copied constant callback or
+an indirect call in the selected function.
+
+The final same-image, same-selection run is **115/1,021 BPF compiled and
+15/1,021 admitted**: **+11 compiled, +2 admitted, no losses**. All 11 changed
+roots previously stopped at indirect `callx` codegen; `do_output_char` and
+`__uart_start` are the two new stock-verifier admissions. The other nine
+reach ordinary verifier failures. Both four-vCPU KVM guest batches reached
+`F_GUEST_END`. Raw coverage, objects, and guest logs:
+`results/m2-busybox-constant-callbacks-20261002/full-final/`. Compiler and
+verifier are LLVM 18.1.3 and the stock verifier of the matching pinned
+kernel image, respectively. Synthetic-entry load admission is not execution;
+arena isolation is not verification.
