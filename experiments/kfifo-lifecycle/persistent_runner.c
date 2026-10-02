@@ -28,7 +28,11 @@ struct state_value {
 #define MAP_IN in
 #define MAP_OUT out
 #endif
+#ifdef STATE_SHORT_DATA
+	uint8_t data[8], guard[8], source[16], dest[16];
+#else
 	uint8_t data[16], source[16], dest[16];
+#endif
 };
 
 static int check_state_slot(int map, uint32_t slot, uint32_t in, uint32_t out,
@@ -50,12 +54,20 @@ static int check_state_slot(int map, uint32_t slot, uint32_t in, uint32_t out,
 #if defined(STATE_LAYOUT_V2) || defined(STATE_LAYOUT_V3)
 	    value.generation != 2 ||
 #endif
+#ifdef STATE_SHORT_DATA
+	    value.guard[0] != 0 ||
+#endif
 	    (data_index >= 0 && value.data[data_index] != expected_byte)) {
-		printf("KFIFO_PERSISTENT_STATE_MISMATCH slot=%u expected_in=%u actual_in=%u expected_out=%u actual_out=%u actual_mask=%u actual_esize=%u actual_generation=%u expected_byte=%u actual_byte=%u\n",
+		printf("KFIFO_PERSISTENT_STATE_MISMATCH slot=%u expected_in=%u actual_in=%u expected_out=%u actual_out=%u actual_mask=%u actual_esize=%u actual_generation=%u actual_guard=%u expected_byte=%u actual_byte=%u\n",
 		       slot, in, value.MAP_IN, out, value.MAP_OUT,
 		       value.mask, value.esize,
 #if defined(STATE_LAYOUT_V2) || defined(STATE_LAYOUT_V3)
 		       value.generation,
+#else
+		       0U,
+#endif
+#ifdef STATE_SHORT_DATA
+		       value.guard[0],
 #else
 		       0U,
 #endif
@@ -65,7 +77,7 @@ static int check_state_slot(int map, uint32_t slot, uint32_t in, uint32_t out,
 	}
 	return 0;
 }
-#ifndef MULTI_INSTANCE
+#if !defined(MULTI_INSTANCE) && !defined(STATE_SHORT_DATA)
 static int check_state(int map, uint32_t in, uint32_t out,
 		       int data_index, uint8_t expected_byte)
 {
@@ -99,11 +111,25 @@ static int run_slot(const int programs[3], uint32_t slot, uint32_t op,
 	}
 	return 0;
 }
-#ifndef MULTI_INSTANCE
+#if !defined(MULTI_INSTANCE) && !defined(STATE_SHORT_DATA)
 static int run(const int programs[3], uint32_t op, uint32_t n, uint32_t base,
 	       uint32_t expected)
 {
 	return run_slot(programs, 0, op, n, base, expected);
+}
+#endif
+
+#if defined(UNIT_REQUEST) && defined(STATE_SHORT_DATA)
+static int run_short_data_sequence(const int programs[3], int map)
+{
+	if (run_slot(programs, 0, 0, 0, 0, 15) ||
+	    check_state_slot(map, 0, 0, 0, -1, 0))
+		return 1;
+	for (int i = 0; i < 9; i++) {
+		if (run_slot(programs, 0, 1, 1, 3, 1))
+			return 1;
+	}
+	return check_state_slot(map, 0, 9, 0, 0, 3);
 }
 #endif
 
@@ -154,7 +180,9 @@ int main(void)
 	}
 	programs[1] = programs[2] = programs[0];
 #endif
-#if defined(UNIT_REQUEST) && defined(MULTI_INSTANCE)
+#if defined(UNIT_REQUEST) && defined(STATE_SHORT_DATA)
+	if (run_short_data_sequence(programs, map)) {
+#elif defined(UNIT_REQUEST) && defined(MULTI_INSTANCE)
 	if (run_slot(programs, 0, 0, 0, 0, 15) ||
 	    run_slot(programs, 1, 0, 0, 0, 15) ||
 	    check_state_slot(map, 0, 0, 0, -1, 0) ||
@@ -207,7 +235,9 @@ int main(void)
 		close(map);
 		return 1;
 	}
-#if defined(UNIT_REQUEST) && defined(MULTI_INSTANCE)
+#if defined(UNIT_REQUEST) && defined(STATE_SHORT_DATA)
+	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=10 map_checks=2 short_data=1\n");
+#elif defined(UNIT_REQUEST) && defined(MULTI_INSTANCE)
 	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6 map_checks=10 instances=2\n");
 #elif defined(UNIT_REQUEST)
 	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6\n");

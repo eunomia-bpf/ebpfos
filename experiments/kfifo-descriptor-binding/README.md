@@ -23,6 +23,7 @@ sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-swapped-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 swapped
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-multi-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct multi
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-alias-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct alias
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v4-short-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v4 correct single
 ```
 
 The third argument supplies previously recorded Clang-derived method IR,
@@ -92,9 +93,21 @@ control passed again in
 relation is hand specified in this experiment; DWARF does not infer object
 identity.
 
+The `v4` layout has only `data[8]` followed immediately by `guard[8]`,
+while initialization still advertises a 16-byte FIFO. The generator's
+current pointer check accepts any nonempty byte array. In
+`results/kfifo-binding-x86-v4-short-20261002/`, the generated program
+loaded through the stock verifier; after nine one-byte writes, the guest
+found `guard[0]=3`. The write stayed within the map value but crossed the
+field boundary. The original 16-byte layout passed again in
+`results/kfifo-binding-x86-v3-postshort-20261002/`. A complete binding
+algorithm therefore needs an explicit capacity relation between the FIFO
+descriptor and its target byte array; DWARF layout and verifier acceptance
+alone do not establish that relation.
+
 This establishes code generation for one ephemeral descriptor from flat
 state plus an explicit pointer relation. It does not infer ownership,
-verify pointer, scalar or object-identity relations, support stored pointers,
+verify pointer, scalar, capacity or object-identity relations, support stored pointers,
 handle variable length methods, or establish automatic complete-object
 takeover. Arena
 compat isolation is not involved.

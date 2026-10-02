@@ -34,18 +34,23 @@ case "$state_layout" in
 		layout_flag=-DVERSION_THREE_LAYOUT
 		runner_layout_flag=-DSTATE_LAYOUT_V3
 		;;
+	v4)
+		state_object="$result/layout-v4.bpf.o"
+		layout_flag='-DVERSION_THREE_LAYOUT -DSHORT_DATA'
+		runner_layout_flag='-DSTATE_LAYOUT_V3 -DSTATE_SHORT_DATA'
+		;;
 	*) printf 'unsupported state layout: %s\n' "$state_layout" >&2; exit 2 ;;
 esac
 scalar_flags=
 case "$scalar_binding_mode" in
 	correct)
-		if [ "$state_layout" = v3 ]; then
+		if [ "$state_layout" = v3 ] || [ "$state_layout" = v4 ]; then
 			scalar_flags='--scalar in=produced --scalar out=consumed'
 		fi
 		;;
 	swapped)
-		if [ "$state_layout" != v3 ]; then
-			printf 'swapped scalars require v3 layout\n' >&2
+		if [ "$state_layout" != v3 ] && [ "$state_layout" != v4 ]; then
+			printf 'swapped scalars require v3 or v4 layout\n' >&2
 			exit 2
 		fi
 		scalar_flags='--scalar in=consumed --scalar out=produced'
@@ -64,10 +69,19 @@ case "$instance_mode" in
 		;;
 	*) printf 'unsupported instance mode: %s\n' "$instance_mode" >&2; exit 2 ;;
 esac
+if [ "$state_layout" = v4 ] && [ "$instance_mode" != single ]; then
+	printf 'v4 short-data layout requires single instance\n' >&2
+	exit 2
+fi
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/kfifo" "$result/loader"
+if [ "$state_layout" = v4 ]; then
+	clang-19 -target bpf -O0 -g -fshort-wchar -DUNIT_REQUEST $layout_flag \
+		-c "$root/experiments/kfifo-lifecycle/persistent_probe.bpf.c" \
+		-o "$state_object" > "$result/layout-codegen.log" 2>&1
+fi
 
 printf 'source_method_result=%s\n' "$source_result" > "$result/source-methods.txt"
 if [ "$descriptor_source" = x86 ]; then
@@ -172,7 +186,8 @@ printf 'qemu_status=%s\nbinding_target=%s\ndescriptor_source=%s\nstate_layout=%s
 	"$qemu_status" "$binding_target" "$descriptor_source" "$state_layout" \
 	"$scalar_binding_mode" "$instance_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
-if [ "$binding_target" = data ] && [ "$scalar_binding_mode" = correct ] && [ "$instance_mode" != alias ]; then
+if [ "$binding_target" = data ] && [ "$scalar_binding_mode" = correct ] &&
+	[ "$instance_mode" != alias ] && [ "$state_layout" != v4 ]; then
 	test "$qemu_status" -eq 1
 	if [ "$instance_mode" = multi ]; then
 		rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6 map_checks=10 instances=2' \

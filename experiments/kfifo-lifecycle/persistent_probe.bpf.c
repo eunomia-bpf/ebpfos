@@ -32,7 +32,11 @@ struct state_value {
 #define STATE_IN out
 #define STATE_OUT in
 #endif
+#ifdef SHORT_DATA
+	unsigned char data[8], guard[8], source[16], dest[16];
+#else
 	unsigned char data[16], source[16], dest[16];
+#endif
 };
 #ifdef GENERATED_BINDING
 #include "fifo_binding.h"
