@@ -2,7 +2,8 @@ version: p-plan-1
 weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
-type_validation: LLVM opaque-pointer signature prefilter only; BTF compatibility unchecked
+type_validation: LLVM signature equality and same-image BTF coarse ABI checked for native handle imports;
+  pointer shapes, ownership, lifetime and kfunc callable admission unchecked
 objects:
   eventfd:
     source: fs/eventfd.c
@@ -334,6 +335,13 @@ objects:
       classification: handle_call
       provider: kernel/sched/core.c
       transaction_family: import___trace_set_current_state
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (i32)
+        provider_llvm_signature: void (i32)
+        btf_function_id: 59170
+        btf_proto_id: 30016
+        btf_abi_signature: void (i32)
     - caller: eventfd_write
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:274
@@ -353,6 +361,13 @@ objects:
       classification: handle_call
       provider: kernel/sched/core.c
       transaction_family: import___trace_set_current_state
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (i32)
+        provider_llvm_signature: void (i32)
+        btf_function_id: 59170
+        btf_proto_id: 30016
+        btf_abi_signature: void (i32)
     - caller: eventfd_read
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:238
@@ -859,6 +874,13 @@ objects:
         classification: handle_call
         provider: kernel/sched/core.c
         transaction_family: import___trace_set_current_state
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (i32)
+          provider_llvm_signature: void (i32)
+          btf_function_id: 59170
+          btf_proto_id: 30016
+          btf_abi_signature: void (i32)
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __wake_up_locked_key
@@ -894,6 +916,13 @@ objects:
         classification: handle_call
         provider: kernel/sched/core.c
         transaction_family: import___trace_set_current_state
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (i32)
+          provider_llvm_signature: void (i32)
+          btf_function_id: 59170
+          btf_proto_id: 30016
+          btf_abi_signature: void (i32)
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __wake_up_locked_key
@@ -3243,6 +3272,13 @@ objects:
       classification: handle_call
       provider: kernel/capability.c
       transaction_family: import_capable
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: i1 (i32)
+        provider_llvm_signature: i1 (i32)
+        btf_function_id: 70550
+        btf_proto_id: 32784
+        btf_abi_signature: i1 (i32)
     - caller: pipe_is_unprivileged_user
       callee: capable
       location: kernel/fs/pipe.c:789
@@ -3250,6 +3286,13 @@ objects:
       classification: handle_call
       provider: kernel/capability.c
       transaction_family: import_capable
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: i1 (i32)
+        provider_llvm_signature: i1 (i32)
+        btf_function_id: 70550
+        btf_proto_id: 32784
+        btf_abi_signature: i1 (i32)
     - caller: alloc_pipe_info
       callee: capable
       location: kernel/fs/pipe.c:804
@@ -3257,6 +3300,13 @@ objects:
       classification: handle_call
       provider: kernel/capability.c
       transaction_family: import_capable
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: i1 (i32)
+        provider_llvm_signature: i1 (i32)
+        btf_function_id: 70550
+        btf_proto_id: 32784
+        btf_abi_signature: i1 (i32)
     - caller: alloc_pipe_info
       callee: __init_waitqueue_head
       location: kernel/fs/pipe.c:821
@@ -3276,6 +3326,13 @@ objects:
       classification: handle_call
       provider: mm/slub.c
       transaction_family: import_kfree
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (ptr)
+        provider_llvm_signature: void (ptr)
+        btf_function_id: 86645
+        btf_proto_id: 33087
+        btf_abi_signature: void (ptr)
     - caller: alloc_pipe_info
       callee: free_uid
       location: kernel/fs/pipe.c:837
@@ -3298,6 +3355,13 @@ objects:
       classification: handle_call
       provider: mm/slub.c
       transaction_family: import_kfree
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (ptr)
+        provider_llvm_signature: void (ptr)
+        btf_function_id: 86645
+        btf_proto_id: 33087
+        btf_abi_signature: void (ptr)
     - caller: free_pipe_info
       callee: kfree
       location: kernel/fs/pipe.c:866
@@ -3305,6 +3369,13 @@ objects:
       classification: handle_call
       provider: mm/slub.c
       transaction_family: import_kfree
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (ptr)
+        provider_llvm_signature: void (ptr)
+        btf_function_id: 86645
+        btf_proto_id: 33087
+        btf_abi_signature: void (ptr)
     - caller: pipe_ioctl
       callee: mutex_lock
       location: kernel/fs/pipe.c:626
@@ -3603,6 +3674,13 @@ objects:
       classification: handle_call
       provider: mm/mempolicy.c
       transaction_family: import_alloc_pages_noprof
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: ptr (i32, i32)
+        provider_llvm_signature: ptr (i32, i32)
+        btf_function_id: 63802
+        btf_proto_id: 52472
+        btf_abi_signature: ptr (i32, i32)
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -3610,6 +3688,13 @@ objects:
       classification: handle_call
       provider: mm/mempolicy.c
       transaction_family: import_alloc_pages_noprof
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: ptr (i32, i32)
+        provider_llvm_signature: ptr (i32, i32)
+        btf_function_id: 63802
+        btf_proto_id: 52472
+        btf_abi_signature: ptr (i32, i32)
     - caller: wake_up_partner
       callee: __wake_up
       location: kernel/fs/pipe.c:1118
@@ -6173,6 +6258,13 @@ objects:
         classification: handle_call
         provider: kernel/capability.c
         transaction_family: import_capable
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: i1 (i32)
+          provider_llvm_signature: i1 (i32)
+          btf_function_id: 70550
+          btf_proto_id: 32784
+          btf_abi_signature: i1 (i32)
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: pipe_is_unprivileged_user
@@ -6207,6 +6299,13 @@ objects:
         classification: handle_call
         provider: mm/slub.c
         transaction_family: import_kfree
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 86645
+          btf_proto_id: 33087
+          btf_abi_signature: void (ptr)
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: free_uid
@@ -6492,6 +6591,13 @@ objects:
         classification: handle_call
         provider: mm/slub.c
         transaction_family: import_kfree
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 86645
+          btf_proto_id: 33087
+          btf_abi_signature: void (ptr)
       - source: fs/pipe.c
         caller: free_pipe_info
         callee: kfree
@@ -6500,6 +6606,13 @@ objects:
         classification: handle_call
         provider: mm/slub.c
         transaction_family: import_kfree
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 86645
+          btf_proto_id: 33087
+          btf_abi_signature: void (ptr)
       - source: fs/pipe.c
         caller: pipe_fasync
         callee: mutex_lock
@@ -6644,6 +6757,13 @@ objects:
         classification: handle_call
         provider: mm/slub.c
         transaction_family: import_kfree
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 86645
+          btf_proto_id: 33087
+          btf_abi_signature: void (ptr)
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: iov_iter_bvec
@@ -6682,6 +6802,13 @@ objects:
         classification: handle_call
         provider: mm/slub.c
         transaction_family: import_kfree
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 86645
+          btf_proto_id: 33087
+          btf_abi_signature: void (ptr)
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: splice_from_pipe_end
@@ -7451,6 +7578,13 @@ objects:
       classification: handle_call
       provider: block/bio.c
       transaction_family: import_bio_endio
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (ptr)
+        provider_llvm_signature: void (ptr)
+        btf_function_id: 65853
+        btf_proto_id: 16846
+        btf_abi_signature: void (ptr)
     - caller: brd_submit_bio
       callee: bio_endio
       location: kernel/drivers/block/brd.c:218
@@ -7458,6 +7592,13 @@ objects:
       classification: handle_call
       provider: block/bio.c
       transaction_family: import_bio_endio
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (ptr)
+        provider_llvm_signature: void (ptr)
+        btf_function_id: 65853
+        btf_proto_id: 16846
+        btf_abi_signature: void (ptr)
     - caller: brd_do_discard
       callee: __xa_erase
       location: kernel/drivers/block/brd.c:192
@@ -7475,6 +7616,13 @@ objects:
       classification: handle_call
       provider: mm/mempolicy.c
       transaction_family: import_alloc_pages_noprof
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: ptr (i32, i32)
+        provider_llvm_signature: ptr (i32, i32)
+        btf_function_id: 63802
+        btf_proto_id: 52472
+        btf_abi_signature: ptr (i32, i32)
     - caller: brd_insert_page
       callee: alloc_pages_noprof
       location: kernel/drivers/block/brd.c:91
@@ -7482,6 +7630,13 @@ objects:
       classification: handle_call
       provider: mm/mempolicy.c
       transaction_family: import_alloc_pages_noprof
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: ptr (i32, i32)
+        provider_llvm_signature: ptr (i32, i32)
+        btf_function_id: 63802
+        btf_proto_id: 52472
+        btf_abi_signature: ptr (i32, i32)
     - caller: brd_insert_page
       callee: __xa_cmpxchg
       location: kernel/drivers/block/brd.c:96
@@ -7747,6 +7902,13 @@ objects:
         classification: handle_call
         provider: block/bio.c
         transaction_family: import_bio_endio
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 65853
+          btf_proto_id: 16846
+          btf_abi_signature: void (ptr)
       - source: drivers/block/brd.c
         caller: brd_submit_bio
         callee: brd_rw_bvec
@@ -7761,6 +7923,13 @@ objects:
         classification: handle_call
         provider: block/bio.c
         transaction_family: import_bio_endio
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 65853
+          btf_proto_id: 16846
+          btf_abi_signature: void (ptr)
       inlined_helpers:
       - source: drivers/block/brd.c
         caller: brd_submit_bio
@@ -7956,6 +8125,13 @@ objects:
       classification: handle_call
       provider: net/ethernet/eth.c
       transaction_family: import_ether_setup
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (ptr)
+        provider_llvm_signature: void (ptr)
+        btf_function_id: 77275
+        btf_proto_id: 21363
+        btf_abi_signature: void (ptr)
     - caller: dummy_xmit
       callee: consume_skb
       location: kernel/drivers/net/dummy.c:67
@@ -7969,6 +8145,13 @@ objects:
       classification: handle_call
       provider: drivers/net/loopback.c
       transaction_family: import_dev_lstats_read
+      type_evidence:
+        status: coarse_abi_match
+        llvm_signature: void (ptr, ptr, ptr)
+        provider_llvm_signature: void (ptr, ptr, ptr)
+        btf_function_id: 74073
+        btf_proto_id: 42083
+        btf_abi_signature: void (ptr, ptr, ptr)
     - caller: dummy_change_carrier
       callee: netif_carrier_on
       location: kernel/drivers/net/dummy.c:82
@@ -8112,6 +8295,13 @@ objects:
         classification: handle_call
         provider: drivers/net/loopback.c
         transaction_family: import_dev_lstats_read
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr, ptr, ptr)
+          provider_llvm_signature: void (ptr, ptr, ptr)
+          btf_function_id: 74073
+          btf_proto_id: 42083
+          btf_abi_signature: void (ptr, ptr, ptr)
       - source: drivers/net/dummy.c
         caller: dummy_setup
         callee: ether_setup
@@ -8120,6 +8310,13 @@ objects:
         classification: handle_call
         provider: net/ethernet/eth.c
         transaction_family: import_ether_setup
+        type_evidence:
+          status: coarse_abi_match
+          llvm_signature: void (ptr)
+          provider_llvm_signature: void (ptr)
+          btf_function_id: 77275
+          btf_proto_id: 21363
+          btf_abi_signature: void (ptr)
       - source: drivers/net/dummy.c
         caller: dummy_xmit
         callee: consume_skb

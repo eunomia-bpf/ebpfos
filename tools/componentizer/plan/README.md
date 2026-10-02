@@ -56,9 +56,14 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror \
   -I kernel/tools/lib -I kernel/tools/include -I kernel/tools/include/uapi \
   tools/componentizer/plan/btf_entry_compare.c -o results/p-planner-20261001/btf-entry-compare \
   -l:libbpf.so.1 -lelf -lz
+cc -std=gnu11 -O2 -Wall -Wextra -Werror \
+  -I kernel/tools/lib -I kernel/tools/include -I kernel/tools/include/uapi \
+  tools/componentizer/plan/btf_function_probe.c -o results/p-planner-20261001/btf-function-probe \
+  -l:libbpf.so.1 -lelf -lz
 # Add to the plan.py invocation above:
 # --btf-checker results/p-planner-20261001/btf-entry-compare \
 # --btf-image results/p-planner-20261001/build/vmlinux
+# --btf-function-probe results/p-planner-20261001/btf-function-probe
 ```
 
 `btf-entry-checks.tsv` compares return and argument BTF type IDs for each
@@ -70,6 +75,15 @@ to handle self-referential structs. Unknown kinds or excessive recursion are
 reported as unresolved; a structural match means equivalent recorded type
 shapes in this BTF image, not pointer ownership, lifetime, or callable kfunc
 admission. Missing BTF functions remain explicit.
+`import-btf-checks.tsv` checks every native `handle_call` import in the local
+and combined cuts against the provider's same-image BTF FUNC prototype. It
+records the consumer and provider LLVM signatures, BTF function/prototype IDs,
+and a coarse ABI signature: integer width, floating-point width, and opaque
+pointer positions. The contract repeats this as `imports[].type_evidence`.
+`coarse_abi_match` means those three signatures agree. It does not establish
+the pointee type, pointer provenance, ownership, lifetime, calling context,
+or that the function is admitted as a callable kfunc. Missing or ambiguous BTF
+functions, unsupported aggregate signatures, and mismatches remain explicit.
 
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a
@@ -131,9 +145,10 @@ reasons may apply. `taxonomy.tsv` ranks reasons by candidate count.
 candidates, making the cost of adding a service visible. The full per-object
 service-gap listing, `discovery.tsv`, and full `composition-edges.tsv` stay under
 `--raw-out`; `discovery-summary.tsv` counts each discovery kind.
-`composition.tsv` counts proposed edges per consumer. BTF type agreement is
-**not yet checked**, so these
-edges are proposals and cannot certify subset membership. A status of `outside`
+`composition.tsv` counts proposed edges per consumer. The native handle-import
+ABI check is only a coarse shape check; full BTF type agreement for the
+composition graph is **not yet checked**. These edges are proposals and cannot
+certify subset membership. A status of `outside`
 means the available evidence cannot certify every condition in
 `docs/design.md`'s defined subset. A zero certified count must not be read as
 proof that no object could be componentized.

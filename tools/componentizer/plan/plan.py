@@ -677,6 +677,50 @@ def coverage(data, modules_order, dynamic, solver, providers, definitions):
     return report, gaps
 
 
+def import_btf_evidence(contracts, data, image, probe, out):
+    symbols = sorted({row["callee"] for plan in contracts["objects"].values()
+                      for cut in (plan, plan["combined_cut"])
+                      for row in cut["imports"] if row["classification"] == "handle_call"})
+    result = subprocess.run([str(probe), str(image), *symbols], text=True,
+                            capture_output=True, check=True)
+    types = {row["symbol"]: row for row in csv.DictReader(result.stdout.splitlines(),
+                                                          delimiter="\t")}
+    if set(types) != set(symbols):
+        raise ValueError("BTF function probe omitted or added imported symbols")
+    rows = []
+    for object_name, plan in contracts["objects"].items():
+        for cut_name, cut in (("local", plan), ("combined", plan["combined_cut"])):
+            for imp in cut["imports"]:
+                if imp["classification"] != "handle_call":
+                    continue
+                info = types[imp["callee"]]
+                source = imp.get("source", plan["source"])
+                caller = data[source]["signatures"].get(imp["callee"])
+                provider = data[imp["provider"]]["signatures"].get(imp["callee"])
+                if caller != provider:
+                    status = "llvm_signature_mismatch"
+                elif info["status"] != "abi_shape":
+                    status = info["status"]
+                else:
+                    status = ("coarse_abi_match" if caller == info["abi_signature"] else
+                              "coarse_abi_mismatch")
+                imp["type_evidence"] = {
+                    "status": status, "llvm_signature": caller,
+                    "provider_llvm_signature": provider,
+                    "btf_function_id": int(info["func_id"]),
+                    "btf_proto_id": int(info["proto_id"]),
+                    "btf_abi_signature": info["abi_signature"]}
+                rows.append((object_name, cut_name, source, imp["callee"],
+                             imp["provider"], imp["location"], status, caller, provider,
+                             info["func_id"], info["proto_id"], info["abi_signature"]))
+    with (out / "import-btf-checks.tsv").open("w") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("object", "cut", "consumer", "callee", "provider", "location",
+                         "status", "consumer_llvm", "provider_llvm", "btf_func_id",
+                         "btf_proto_id", "btf_abi"))
+        writer.writerows(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ir", type=pathlib.Path, required=True)
@@ -686,6 +730,7 @@ def main():
     parser.add_argument("--solver", type=pathlib.Path, required=True)
     parser.add_argument("--btf-checker", type=pathlib.Path)
     parser.add_argument("--btf-image", type=pathlib.Path)
+    parser.add_argument("--btf-function-probe", type=pathlib.Path)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--raw-out", type=pathlib.Path, required=True)
     parser.add_argument("--syscall-table", type=pathlib.Path,
@@ -693,6 +738,8 @@ def main():
     args = parser.parse_args()
     if bool(args.btf_checker) != bool(args.btf_image):
         parser.error("--btf-checker and --btf-image must be provided together")
+    if args.btf_function_probe and not args.btf_image:
+        parser.error("--btf-function-probe requires --btf-image")
     args.out.mkdir(parents=True, exist_ok=True)
     args.raw_out.mkdir(parents=True, exist_ok=True)
     data = read_ir(args.ir, args.inventory)
@@ -736,6 +783,12 @@ def main():
             writer.writerow(("object", "slot", "ops_member", "function", "status",
                              "expected_proto_id", "function_proto_id", "type_id_differences"))
             writer.writerows(btf_rows)
+    if args.btf_function_probe:
+        import_btf_evidence(contracts, data, args.btf_image,
+                            args.btf_function_probe, args.out)
+        contracts["type_validation"] = (
+            "LLVM signature equality and same-image BTF coarse ABI checked for native "
+            "handle imports; pointer shapes, ownership, lifetime and kfunc callable admission unchecked")
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
     with (args.out / "boundary-summary.tsv").open("w") as out:
