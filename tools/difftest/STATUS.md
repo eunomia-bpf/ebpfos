@@ -109,14 +109,17 @@ Coverage guard: `packages.tsv` lists the passing generated packages
 scans every batch coverage table under `results/` for
 `package_compile=load=takeover=pass` rows, and asserts each is in the
 manifest with an evidence `console.log` that records `GUEST_LINUX_RC=0` (a
-passing verdict, not just a present file).  A full-pass row outside the
-mirrored fixture set is reported (`OFF_ADMITTED`) and fails the check rather
-than being silently dropped, while any uncovered source or unrecorded
-fixture fails too.  It also parses `run.py`'s `FIXTURES` and asserts every
-non-source-derived fixture (`null_blk` is source-derived, not a generated
-package) has a manifest row, so admitting a new fixture without a
-differential is caught instead of silently broadening the claim.  It exits
-non-zero on any off-admitted, uncovered, evidence-less or fixture-less row.
+passing verdict, not just a present file); for `net_device_ops` rows it also
+binds the row's `package_mask` to the `mask=` the evidence's `M3_NET_STATS`
+records and requires `faults=0`, so a stale or wrong mask claim fails.  A
+full-pass row outside the mirrored fixture set is reported (`OFF_ADMITTED`)
+and fails the check rather than being silently dropped, while any uncovered
+source or unrecorded fixture fails too.  It also parses `run.py`'s `FIXTURES`
+and asserts every non-source-derived fixture (`null_blk` is source-derived,
+not a generated package) has a manifest row, so admitting a new fixture
+without a differential is caught instead of silently broadening the claim.
+It exits non-zero on any off-admitted, uncovered, evidence-less, mask-mismatch
+or fixture-less row.
 `check.sh` runs it after the kind self-tests, so
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
 

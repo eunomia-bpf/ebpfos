@@ -69,15 +69,29 @@ fixture_drift = sorted(fixture_names - SOURCE_DERIVED - manifest_fixtures)
 
 uncovered = sorted({key for key, _ in rows if key[0] not in covered})
 missing = []
+mask_fail = []
 for src, r in covered.items():
     for ev in r["evidence"].split(";"):
         log = os.path.join(root, ev, "difftest", "console.log")
         if not os.path.isfile(log):
             missing.append((src, ev, "no log"))
             continue
-        with open(log, encoding="utf-8", errors="replace") as fh:
-            if "GUEST_LINUX_RC=0" not in fh.read():
-                missing.append((src, ev, "no GUEST_LINUX_RC=0 verdict"))
+        text = open(log, encoding="utf-8", errors="replace").read()
+        if "GUEST_LINUX_RC=0" not in text:
+            missing.append((src, ev, "no GUEST_LINUX_RC=0 verdict"))
+            continue
+        # net_device_ops evidence carries the observed effect mask and fault
+        # count (M3_NET_STATS); bind them to the manifest claim.
+        if r["route"] == "net_device_ops":
+            stats = re.findall(r"M3_NET_STATS[^<\n]*", text)
+            want = f"mask={r['package_mask']}"
+            if not stats:
+                mask_fail.append((src, ev, "no M3_NET_STATS line"))
+            else:
+                if not any(want in s for s in stats):
+                    mask_fail.append((src, ev, f"mask != {r['package_mask']}"))
+                if not any("faults=0" in s for s in stats):
+                    mask_fail.append((src, ev, "faults != 0"))
 
 print(f"passing generated candidates (takeover=pass): {len(rows)}")
 print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}")
@@ -91,9 +105,12 @@ if uncovered:
 if missing:
     for src, ev, why in missing:
         print(f"  NO_EVIDENCE {src}: {ev}/difftest/console.log ({why})")
+if mask_fail:
+    for src, ev, why in mask_fail:
+        print(f"  MASK_MISMATCH {src}: {ev}/difftest/console.log ({why})")
 if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
-if off_admitted or uncovered or missing or fixture_drift:
+if off_admitted or uncovered or missing or mask_fail or fixture_drift:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")
