@@ -106,6 +106,14 @@ Paused: X (paper draft
   differential, enforced by `tools/difftest/{packages.tsv,check-coverage.sh}`
   (run by `check.sh`): the claim is checked against every batch coverage
   table, not just asserted.
+- Differential drivers fixed and re-verified (contributor duty): a source removed in
+  `2edf90a1` (`cmd/ebpfos-sha256.c`) left all three char/net/veth drivers
+  unable to compile at HEAD; dropping the link input (the load path no longer
+  digests) restores them, and all three passing packages were re-run against
+  the newest batch packages on the current build with 0 divergences
+  (`results/omp-reverify-{dummy,veth,char}-20261002T2*`). The char driver now
+  takes a generated package directly (`M3_PACKAGE_DIR`), and `check-drivers.sh`
+  guards against the same class of breakage.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
