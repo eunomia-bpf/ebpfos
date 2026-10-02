@@ -179,31 +179,36 @@ static int large_zero_exercise(int fd, const char *phase)
     return 0;
 }
 
-static int fault_zero_exercise(int fd, const char *phase)
+static int fault_zero_exercise(int fd, const char *phase, int vectored)
 {
     long page = sysconf(_SC_PAGESIZE);
     unsigned char *bytes;
+    struct iovec iov[2];
     ssize_t partial, first;
-    int fault_errno;
+    int fault_errno, zeroed = 1;
 
     if (page <= 0) return -1;
     bytes = mmap(NULL, (size_t)page * 2, PROT_READ | PROT_WRITE,
                  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (bytes == MAP_FAILED) return -1;
     memset(bytes, 0x5a, (size_t)page);
+    iov[0] = (struct iovec){.iov_base = bytes, .iov_len = (size_t)page};
+    iov[1] = (struct iovec){.iov_base = bytes + page,
+                            .iov_len = (size_t)page};
     if (mprotect(bytes + page, (size_t)page, PROT_NONE)) goto fail;
-    partial = read(fd, bytes, (size_t)page * 2);
-    if (partial != page) goto fail;
+    partial = vectored ? readv(fd, iov, 2) : read(fd, bytes, (size_t)page * 2);
     for (long i = 0; i < page; i++)
-        if (bytes[i]) goto fail;
+        if (bytes[i]) zeroed = 0;
     if (mprotect(bytes, (size_t)page, PROT_NONE)) goto fail;
     errno = 0;
-    first = read(fd, bytes, (size_t)page);
+    first = vectored ? readv(fd, iov, 1) : read(fd, bytes, (size_t)page);
     fault_errno = errno;
-    printf("M3_ZERO_USER_FAULT phase=%s partial=%zd first=%zd errno=%d\n",
-           phase, partial, first, fault_errno);
+    printf("M3_ZERO_USER_FAULT kind=%s phase=%s partial=%zd first=%zd errno=%d zeroed=%d\n",
+           vectored ? "vector" : "scalar", phase, partial, first,
+           fault_errno, zeroed);
     munmap(bytes, (size_t)page * 2);
-    return first == -1 && fault_errno == EFAULT ? 0 : -1;
+    return partial == page && zeroed && first == -1 && fault_errno == EFAULT
+           ? 0 : -1;
 fail:
     munmap(bytes, (size_t)page * 2);
     return -1;
@@ -310,7 +315,8 @@ int main(void)
                names[i], fd);
         if (exercise(names[i], fd) ||
             (i == 1 && (large_zero_exercise(fd, "native") ||
-                        fault_zero_exercise(fd, "native"))) ||
+                        fault_zero_exercise(fd, "native", 0) ||
+                        fault_zero_exercise(fd, "native", 1))) ||
             route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0, &request))
             return 1;
         printf("M3_NATIVE_ROUTE name=%s linux_entries=%llu\n", names[i],
@@ -380,7 +386,8 @@ int main(void)
                 if (exercise(names[i], fd) ||
                     (i != 2 && vectored_exercise(names[i], fd)) ||
                     (i == 1 && (large_zero_exercise(fd, "component") ||
-                                fault_zero_exercise(fd, "component")))) return 1;
+                                fault_zero_exercise(fd, "component", 0) ||
+                                fault_zero_exercise(fd, "component", 1)))) return 1;
 #ifdef EBPFOS_STRUCTOPS_BENCH
                 if (i == 0 && bench_null_write(fd, "l1-component")) return 1;
 #endif

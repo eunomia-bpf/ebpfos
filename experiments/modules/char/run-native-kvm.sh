@@ -88,6 +88,8 @@ printf 'M3_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
 grep -q '^M3_CHAR_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_CHAR_ORACLE_RC=0' "$RUN/guest.log"
+grep -q '^M3_ZERO_USER_FAULT kind=scalar phase=native ' "$RUN/guest.log"
+grep -q '^M3_ZERO_USER_FAULT kind=vector phase=native ' "$RUN/guest.log"
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     grep -q '^M3_STOCK_VERIFIER_PASS' "$RUN/guest.log"
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=null' "$RUN/guest.log"
@@ -100,6 +102,6 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
     grep -q "^M3_LARGE_ZERO_READ phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
     grep -q "^M3_LARGE_ZERO_READ phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
-    grep -q '^M3_ZERO_USER_FAULT phase=native ' "$RUN/guest.log"
-    grep -q '^M3_ZERO_USER_FAULT phase=component ' "$RUN/guest.log"
+    grep -q '^M3_ZERO_USER_FAULT kind=scalar phase=component ' "$RUN/guest.log"
+    grep -q '^M3_ZERO_USER_FAULT kind=vector phase=component ' "$RUN/guest.log"
 fi
