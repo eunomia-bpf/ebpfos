@@ -79,8 +79,11 @@ def main():
     parser.add_argument("--executed", required=True, type=Path)
     parser.add_argument("--census", required=True, type=Path,
                         help="saved vmlinux whole-kernel census directory")
-    parser.add_argument("--base-table", required=True, type=Path,
+    parser.add_argument("--base-table", type=Path,
                         help="measured x86 form table, extended with exact LTO forms")
+    parser.add_argument("--strict-table", type=Path,
+                        help="use this exact committed lowering table without extension")
+    parser.add_argument("--same-image", action="store_true")
     parser.add_argument("--generator", type=Path, default=ROOT /
                         "tools/componentizer/plan/koperation_generate.py",
                         help="KOperation generator from the selected pass revision")
@@ -88,16 +91,22 @@ def main():
     parser.add_argument("--out", required=True, type=Path,
                         help="raw per-function and per-form TSV directory")
     args = parser.parse_args()
+    if not args.base_table and not args.strict_table:
+        parser.error("provide --base-table or --strict-table")
     args.out.mkdir(parents=True, exist_ok=True)
     operation = runpy.run_path(str(args.generator))["operation"]
     functions = rows(args.census / "inventory/functions.tsv")
     traced = rows(args.executed)
-    added = full_catalog(args.base_table, args.census / "whole-forms.tsv",
-                         args.out / "whole-form-catalog.tsv")
-    subprocess.run([sys.executable, str(args.generator),
-                    "--table", str(args.out / "whole-form-catalog.tsv"),
-                    "--out", str(args.out / "generator")], check=True)
-    table_path = args.out / "generator/lowering-table.tsv"
+    if args.strict_table:
+        table_path = args.strict_table.resolve()
+        added = 0
+    else:
+        added = full_catalog(args.base_table, args.census / "whole-forms.tsv",
+                             args.out / "whole-form-catalog.tsv")
+        subprocess.run([sys.executable, str(args.generator),
+                        "--table", str(args.out / "whole-form-catalog.tsv"),
+                        "--out", str(args.out / "generator")], check=True)
+        table_path = args.out / "generator/lowering-table.tsv"
     table = rows(table_path)
     rules = {key(row): row["lowering"] for row in table}
     by_name = {row["function"]: int(row["id"]) for row in functions}
@@ -180,15 +189,15 @@ def main():
     table_hash = hashlib.sha256(table_path.read_bytes()).hexdigest()
     single_count = sum(sole.values())
     lines = ["# BusyBox x86 operation frontier", "",
-             f"Exact trace-to-LTO joins: **{len(exact):,}**. With the current "
-             f"generated KOperation table, **{current['blocked']:,}** have "
+             f"Exact trace-to-LTO joins: **{len(exact):,}**. With the selected "
+             f"KOperation table, **{current['blocked']:,}** have "
              "at least one unmapped x86 form in their same-IR direct-call "
              f"closure; **{current['clear']:,}** have none. In the saved "
              f"baseline, **{baseline['unmapped_x86_operation']:,}** of these "
              "were marked `unmapped_x86_operation`. "
              f"Relative to that baseline, **{baseline_released}** clear the "
-             f"x86 preflight and **{newly_blocked}** enter it under the stricter "
-             "descriptor-backed rules; these are preflight changes only. "
+             f"x86 preflight and **{newly_blocked}** enter it under the selected "
+             "table; these are preflight changes only. "
              f"**{single_count}** functions have exactly one distinct "
              "unmapped form across the closure.", "",
              "## Single-form opportunities", "",
@@ -213,14 +222,17 @@ def main():
               "would clear their x86 preflight only. Trace events are workload "
               "frequency, not a verifier or performance forecast. Direct calls "
               "outside this LTO link unit and indirect calls are excluded.", "",
-              f"The measured base table was extended with **{added:,}** "
-              "additional exact forms from the LTO IR before KOperation "
-              "generation, so unlisted forms with ready descriptors are "
-              "recognized. Generated lowering table SHA-256: "
-              f"`{table_hash}`. Source: "
+              ("The exact committed lowering table was used without form "
+               "extension. " if args.strict_table else
+               f"The measured base table was extended with **{added:,}** "
+               "additional exact forms from the LTO IR before KOperation "
+               "generation. ") +
+              f"Lowering table SHA-256: `{table_hash}`. Source: "
               "the saved whole-kernel vmlinux inventory and the real 4-vCPU "
-              "BusyBox KVM trace. The trace image differs from the LTO image, "
-              "so exact symbol joins are comparative. No new BPF codegen, "
+              "BusyBox KVM trace. " +
+              ("Trace and LTO use the same image. " if args.same_image else
+               "Trace and LTO images differ, so exact joins are comparative. ") +
+              "No new BPF codegen, "
               "verifier, or execution outcome is claimed. Arena compat "
               "isolation is not verification.", "",
               f"Raw per-function and exact-form rows: `{args.out}`.", ""]
