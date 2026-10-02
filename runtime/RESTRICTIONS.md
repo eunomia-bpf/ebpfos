@@ -15,6 +15,7 @@ no longer an admission or verifier restriction.
 | Bounded publish request and distinct role IDs | `ebpfos/executor_root.c` | **Keep — memory safety and unambiguous dispatch.** The ioctl copies at most 64 roles and routes each role once. |
 | Zeroed reserved publish fields and unused role slots | Former `ebpfos/executor_root.c` checks | **Removed — none.** The bounded ioctl reads only `role_count` entries; other bytes have no dispatch meaning. |
 | Nonzero role and method keys | Former root call and native route checks | **Removed — none.** Zero is an ordinary role or method key; the handle, role bundle and typed frame still determine dispatch. |
+| Nonzero userspace contract ID | Former `runtime/ebpfos_runtime.c` registration check | **Removed — none.** The registry treats contract IDs as opaque keys; zero has no sentinel role. |
 | Component `BPF_PROG_TEST_RUN` refusal | Former `bpf/syscall.c` branch | **Removed — none.** Privileged diagnostic runs use the stock path. |
 | Component `BPF_PSEUDO_BTF_ID` and used-BTF refusal | Former `bpf/verifier.c` branches | **Removed — none.** Stock BTF/verifier checks apply. |
 | Policy capability/effect ceilings, authority monotonicity and KOperation semantic identity | Former admission, root and verifier checks | **Removed — none.** Root chooses providers; registered L1 kfuncs bound their effect surface. |

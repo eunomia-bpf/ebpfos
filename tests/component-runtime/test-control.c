@@ -210,11 +210,11 @@ int main(void)
 	/* A stateless contract needs no dummy migration callbacks or schema. */
 	runtime = ebpfos_runtime_create();
 	assert(runtime);
-	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, NULL, &stateless));
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 0, NULL, &stateless));
 	assert(!ebpfos_runtime_replace(runtime, HANDLE, 0, &v1));
 	assert(!ebpfos_runtime_replace(runtime, HANDLE, 1, &v2));
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
-	assert(info.epoch == 2 && info.package == &v2);
+	assert(info.contract_id == 0 && info.epoch == 2 && info.package == &v2);
 	ebpfos_runtime_destroy(runtime);
 
 	/* An exporter that faults after allocation still releases its chunk. */

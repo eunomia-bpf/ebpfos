@@ -4,6 +4,8 @@
 object handle with a contract and schema, then replace its 1..N-program package
 with `ebpfos_runtime_replace`. The registry mirrors the published epoch for
 control and diagnostics; live object calls use the kernel routing table.
+Contract ID zero is valid; object handle zero remains reserved by the control
+gate's empty-session sentinel.
 
 Replacement runs the package `admit` callback, closes the kernel handle gate,
 waits for calls to drain, exports an opaque state chunk, imports it into the

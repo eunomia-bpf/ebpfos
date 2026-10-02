@@ -12,8 +12,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 8/8 PASS at
-  `results/kvm-test-20261002T031655Z/`; build log at
-  `results/r-native-state-kvm-test.log`.
+  `results/kvm-test-20261002T032617Z/`; build log at
+  `results/r-zero-contract-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
@@ -29,6 +29,7 @@
   the registry epoch. The control KVM test simulates a failed resume.
 - Role 0 and method 0 route in the two-role KVM test; only handles require a
   nonzero value for the control gate's empty-session sentinel (`e1aa1a7e1`).
+- Contract ID zero registers and replaces in the runtime-control KVM guest.
 - Live char handoff quiesces native and empty root gates before publish/switch.
   A continuous null writer survived failed first publication and retry; native
   entries resumed after fault then stopped at cutover. 4-vCPU KVM raw:

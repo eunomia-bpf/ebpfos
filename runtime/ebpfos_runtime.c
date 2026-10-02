@@ -73,7 +73,7 @@ int ebpfos_runtime_register(struct ebpfos_runtime *runtime, uint64_t handle,
 	struct object *objects, *object;
 	size_t capacity;
 	int stateful;
-	if (!runtime || !handle || !contract_id || !ops ||
+	if (!runtime || !handle || !ops ||
 	    !ops->admit || !ops->quiesce || !ops->resume ||
 	    !ops->publish) {
 		errno = EINVAL;
