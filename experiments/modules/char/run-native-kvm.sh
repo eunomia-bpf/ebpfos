@@ -90,6 +90,9 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=null' "$RUN/guest.log"
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=zero' "$RUN/guest.log"
     grep -q '^M3_SOURCE_TAKEOVER_PASS name=full' "$RUN/guest.log"
+    grep -q '^M3_TWO_GATE_HANDOFF_PASS name=null' "$RUN/guest.log"
+    grep -q '^M3_TWO_GATE_HANDOFF_PASS name=zero' "$RUN/guest.log"
+    grep -q '^M3_TWO_GATE_HANDOFF_PASS name=full' "$RUN/guest.log"
     grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
     grep -q '^M3_LARGE_ZERO_READ count=16384' "$RUN/guest.log"
 fi

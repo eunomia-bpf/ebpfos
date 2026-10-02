@@ -106,6 +106,11 @@ handoff through a file route, attach the route and quiesce its target FD with
 publish fault, resume the native route without switching it. The runtime's
 `quiesce` and `resume` callbacks own this two-gate sequence for epoch 0;
 `export_state` receives a null old package to identify the native donor.
+A real 4-vCPU KVM run exercised this order on live-open `/dev/null`,
+`/dev/zero` and `/dev/full` FDs with source-derived providers; each passed
+read/write/seek after takeover without new native route entries. This run
+uses sequential calls around handoff, so it does not test a concurrent native
+call draining at that boundary.
 
 A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
 including real KVM feasibility probes and per-call timing, is in

@@ -234,17 +234,24 @@ int main(void)
             printf("M3_FAULT_FALLBACK_PASS name=%s linux_entries=%llu\n",
                    names[i], (unsigned long long)request.linux_entries);
             {
+                struct ebpfos_ioc_root_quiesce root_gate = {
+                    .object_id = request.handle, .expected_epoch = 0,
+                };
+
                 native_before = request.linux_entries;
-                if (load_and_publish(control, request.handle, request.role) ||
-                    route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
+                if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
                                &request) ||
+                    ioctl(control, EBPFOS_IOC_ROOT_QUIESCE, &root_gate) ||
+                    load_and_publish(control, request.handle, request.role) ||
                     route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH,
                                EBPFOS_FOPS_ROUTE_F_COMPONENT, &request) ||
+                    ioctl(control, EBPFOS_IOC_ROOT_RESUME) ||
                     route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0,
                                &request)) {
                     perror("M3_PUBLISH_OR_SWITCH");
                     return 1;
                 }
+                printf("M3_TWO_GATE_HANDOFF_PASS name=%s\n", names[i]);
                 if (exercise(names[i], fd) ||
                     (i != 2 && vectored_exercise(names[i], fd)) ||
                     (i == 1 && large_zero_exercise(fd))) return 1;

@@ -5,8 +5,6 @@
 - Root-only direct publication atomically swaps 1..N admitted roles per handle.
   Quiesce drains old calls; abort resumes the old epoch. The root gate accepts
   empty epoch 0 (`f22125085`); native handoff also needs its object route gate.
-- Read-only admission info ioctls ignore caller bytes in output fields;
-  nonzero-buffer call and noop guests pass (`d378ff4b2`).
 - Admission leases every state map actually used by a provider. The verifier
   uses the stock pinned kernel semantics; legacy policy ioctls are gone.
 - The generic IRQ entry uses a per-handle try-lease and holds RCU until exit.
@@ -36,4 +34,7 @@
   count and distinct live role IDs still govern dispatch (`1146ea1de`).
 - Role 0 and method 0 route in the two-role KVM test; only handles require a
   nonzero value for the control gate's empty-session sentinel (`e1aa1a7e1`).
-- Next: test the two-gate native handoff on a live object boundary in KVM.
+- Live `/dev/null`, `/dev/zero` and `/dev/full` handoff quiesces native and
+  empty root gates before publish/switch; 4-vCPU KVM pass at
+  `results/r-two-gate-native-20261002/` (sequential live-FD calls).
+- Next: stress an in-flight native call and fault rollback at first handoff.
