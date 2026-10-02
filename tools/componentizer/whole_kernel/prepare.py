@@ -31,6 +31,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--config", type=Path,
                         default=ROOT / ".build/kernel-x86_64/.config")
+    parser.add_argument("--gitlink", help="pinned kernel commit to archive")
+    parser.add_argument("--no-modules", action="store_true",
+                        help="build only vmlinux for a minimal kernel config")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--reuse-build", action="store_true",
                         help="save LTO IR from an already completed pinned build")
@@ -41,7 +44,7 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     saved_gitlink = out / "gitlink.txt"
     gitlink = (saved_gitlink.read_text().strip() if args.reuse_build and
-               saved_gitlink.exists() else subprocess.check_output(
+               saved_gitlink.exists() else args.gitlink or subprocess.check_output(
                    ["git", "ls-tree", "HEAD", "kernel"],
                    cwd=ROOT, text=True).split()[2])
     saved_gitlink.write_text(gitlink + "\n")
@@ -57,14 +60,16 @@ def main():
         config = source / "scripts/config"
         run([config, "--file", build / ".config", "-d", "LTO_NONE",
              "-e", "LTO_CLANG_FULL",
-             *(argument for name in MODULES for argument in ("-m", name))],
+             *(argument for name in (() if args.no_modules else MODULES)
+               for argument in ("-m", name))],
             out / "config-edit.log")
         run(["make", "-C", source, f"O={build}", "LLVM=1", "olddefconfig"],
             out / "config.log")
         if "CONFIG_LTO_CLANG_FULL=y" not in (build / ".config").read_text():
             raise RuntimeError("upstream Clang full LTO was not selected")
         run(["nice", "-n", "10", "make", "-C", source, f"O={build}",
-             "LLVM=1", f"-j{args.jobs}", "bzImage", "modules"],
+             "LLVM=1", f"-j{args.jobs}", "bzImage",
+             *([] if args.no_modules else ["modules"])],
             out / "build.log")
     saved = build / ".vmlinux.o.cmd"
     line = saved.read_text().splitlines()[0].split(" ; ", 1)[0]
