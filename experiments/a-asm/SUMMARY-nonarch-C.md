@@ -13,7 +13,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * classified instruction sites: **5687**
 * distinct instruction forms: **2405**
-* classes with at least one site: 14
+* classes with at least one site: 15
 
 * ISA split: x86 5687, foreign 0, gpu 0
 
@@ -21,8 +21,8 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 | class | sites | files | distinct forms | top mnemonics |
 |---|---:|---:|---:|---|
-| entry | 0 | 0 | 0 | — |
-| interrupt | 2 | 2 | 2 | `hlt` (1), `cli` (1) |
+| entry | 20 | 9 | 8 | `ret` (8), `call` (7), `jmpl` (2), `jmp` (1), `lret` (1) |
+| interrupt | 13 | 6 | 4 | `cpuid` (7), `wbinvd` (4), `hlt` (1), `cli` (1) |
 | context_switch | 22 | 8 | 17 | `str` (22) |
 | page_table | 0 | 0 | 0 | — |
 | msr | 1 | 1 | 1 | `msr` (1) |
@@ -40,15 +40,26 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | branch | 38 | 9 | 13 | `jnz` (16), `jeq` (11), `jz` (4), `jbeq` (3), `je` (1) |
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 397 | 43 | 142 | `.option` (129), `.long` (48), `.align` (44), `.previous` (19), `.p2align` (18) |
-| misc | 2237 | 114 | 1012 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
+| misc | 2206 | 104 | 1002 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
 | **total** | **5687** | **149** | **2405** | |
 
 ## Top files per class
 
-### interrupt (2 sites, 2 files)
+### entry (20 sites, 9 files)
 
+* `kernel/lib/raid/xor/alpha/xor.c` — 8
+* `kernel/drivers/char/adi.c` — 2
+* `kernel/drivers/pnp/pnpbios/bioscalls.c` — 2
+* `kernel/drivers/video/fbdev/uvesafb.c` — 2
+* `kernel/drivers/video/fbdev/vesafb.c` — 2
+
+### interrupt (13 sites, 6 files)
+
+* `kernel/lib/zstd/common/cpu.h` — 6
+* `kernel/drivers/mtd/maps/nettel.c` — 3
 * `kernel/drivers/firmware/efi/libstub/x86-stub.c` — 1
 * `kernel/drivers/pci/hotplug/cpqphp_nvram.c` — 1
+* `kernel/drivers/video/fbdev/i810/i810_main.h` — 1
 
 ### context_switch (22 sites, 8 files)
 
@@ -135,9 +146,9 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/include/linux/btf_ids.h` — 24
 * `kernel/drivers/scsi/mac_esp.c` — 22
 
-### misc (2237 sites, 114 files)
+### misc (2206 sites, 104 files)
 
-* `kernel/lib/raid/xor/alpha/xor.c` — 394
+* `kernel/lib/raid/xor/alpha/xor.c` — 386
 * `kernel/lib/raid6/rvv.c` — 278
 * `kernel/lib/crypto/mpi/longlong.h` — 209
 * `kernel/drivers/video/fbdev/atafb_utils.h` — 192

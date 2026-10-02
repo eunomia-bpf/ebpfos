@@ -1,9 +1,10 @@
 class	sites	files
-interrupt	26	18
+entry	58	32
+interrupt	32	24
 context_switch	19	5
 page_table	4	3
-msr	11	6
-atomics	53	16
+msr	22	12
+atomics	59	18
 barriers	68	34
 percpu	12	1
 fpu_simd	106	10
@@ -11,9 +12,9 @@ io_port	11	6
 string_ops	64	12
 syscall	14	5
 time	2	2
-alu	275	48
+alu	273	48
 data_mov	321	65
 branch	61	22
 stack	92	18
 directive	108	23
-misc	193	73
+misc	114	40

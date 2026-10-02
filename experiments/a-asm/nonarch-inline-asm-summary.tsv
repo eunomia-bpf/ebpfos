@@ -1,5 +1,6 @@
 class	sites	files
-interrupt	2	2
+entry	20	9
+interrupt	13	6
 context_switch	22	8
 msr	1	1
 atomics	2	2
@@ -12,4 +13,4 @@ data_mov	405	20
 branch	38	9
 stack	43	7
 directive	397	43
-misc	2237	114
+misc	2206	104

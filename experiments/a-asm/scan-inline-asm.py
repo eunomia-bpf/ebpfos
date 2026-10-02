@@ -378,9 +378,13 @@ BARRIERS = {
     "pause", "serialize",
 }
 ATOMICS = {
-    "cmpxchg", "cmpxchg8b", "cmpxchg16b", "xadd", "xchg", "cmpxchgb",
-    "cmpxchgw", "cmpxchgl", "cmpxchgq", "xaddb", "xaddw", "xaddl", "xaddq",
+    "lock", "cmpxchg", "cmpxchg8b", "cmpxchg16b", "xadd", "xchg",
+    "cmpxchgb", "cmpxchgw", "cmpxchgl", "cmpxchgq",
+    "xaddb", "xaddw", "xaddl", "xaddq",
     "xchgb", "xchgw", "xchgl", "xchgq", "cmpxchg_double",
+    # bit-test ops share the `.S` scanner's `atomics` class (like `lock`).
+    "bt", "btl", "btq", "btw", "bts", "btsl", "btsq", "btsw",
+    "btr", "btrl", "btrq", "btrw", "btc", "btcl", "btcq", "btcw",
 }
 
 # Base mnemonic sets.  These mirror scan-asm-files.py's ordered data_mov /
@@ -424,7 +428,13 @@ def _base_form(m):
 
 
 MSR = {"rdmsr", "wrmsr", "rdmsrl", "wrmsrl", "rdmsrq", "wrmsrq",
-       "rdmsr_safe", "wrmsr_safe"}
+       "rdmsr_safe", "wrmsr_safe",
+       # parity with `.S`: base/GS bases and hypervisor calls live in msr
+       "rdgsbase", "wrgsbase", "enclu", "tdcall", "seamcall",
+       "vmcall", "vmlaunch", "vmresume", "vmmcall"}
+ENTRY = {"call", "calll", "callq", "callw", "jmp", "jmpl", "jmpq", "jmpw",
+         "ljmp", "ljmpl", "ljmpw", "lcall", "lcalll", "lcallq",
+         "lret", "lretl", "lretq", "lretw", "ret", "retl", "retq", "retw"}
 PAGE_TABLE = {"invlpg", "invpcid", "invlpga", "mov_cr3"}
 # Stack-frame ops (matches scan-asm-files.py: push/pop are `stack`,
 # `context_switch` is descriptor/CR3 switching).
@@ -479,7 +489,7 @@ STRING_OPS = {"movs", "movsb", "movsw", "movsl", "movsq", "stos", "stosb",
 SYSCALL = {"syscall", "sysret", "sysretl", "sysretq", "sysenter",
            "sysexit", "swapgs"}
 INTERRUPT = {"int", "int3", "into", "iret", "iretd", "iretq",
-             "cli", "sti", "ud2", "ud0", "ud1", "hlt"}
+             "cli", "sti", "ud2", "ud0", "ud1", "hlt", "wbinvd", "cpuid"}
 TIME = {"rdtsc", "rdtscp", "rdpmc", "rdtscp_l", "rdtsc_l"}
 CRYPTO = {
     "aesenc", "aesenclast", "aesdec", "aesdeclast", "aesimc",
@@ -565,6 +575,8 @@ def classify(mnemonic, prefixes, instr):
     # cr3 manipulation is a page-table operation
     if m in ("movl", "movq", "mov") and re.search(r"%+cr3", low):
         return "page_table"
+    if m in ENTRY:
+        return "entry"
     if m in STACK:
         return "stack"
     if m in CONTEXT_SWITCH:

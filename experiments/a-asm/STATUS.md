@@ -35,12 +35,12 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 
 | class | .S arch | .S non-arch | inline arch | inline non-arch | total |
 |---|---:|---:|---:|---:|---:|
-| entry | 1109 | 90 | 0 | 0 | 1199 |
-| interrupt | 129 | 0 | 26 | 2 | 157 |
+| entry | 1109 | 90 | 58 | 20 | 1277 |
+| interrupt | 129 | 0 | 32 | 13 | 174 |
 | context_switch | 80 | 53 | 19 | 22 | 174 |
 | page_table | 1 | 0 | 4 | 0 | 5 |
-| msr | 57 | 0 | 11 | 1 | 69 |
-| atomics | 49 | 2 | 53 | 2 | 106 |
+| msr | 57 | 0 | 22 | 1 | 80 |
+| atomics | 49 | 2 | 59 | 2 | 112 |
 | barriers | 10 | 0 | 68 | 92 | 170 |
 | percpu | 0 | 0 | 12 | 0 | 12 |
 | fpu_simd | 5229 | 2505 | 106 | 1575 | 9415 |
@@ -49,19 +49,20 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 3 | 506 |
-| alu | 2476 | 1351 | 275 | 856 | 4958 |
-| **primitive subtotal** | **9695** | **4056** | **665** | **2567** | **16983** |
+| alu | 2476 | 1351 | 273 | 856 | 4956 |
+| **primitive subtotal** | **9695** | **4056** | **744** | **2598** | **17093** |
 | stack | 1252 | 104 | 92 | 43 | 1491 |
 | data_mov | 3113 | 563 | 321 | 405 | 4402 |
 | branch | 805 | 198 | 61 | 38 | 1102 |
 | directive | 3041 | 1561 | 108 | 397 | 5107 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3906 | 5421 | 193 | 2237 | 11757 |
+| misc | 3906 | 5421 | 114 | 2206 | 11647 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
-sites); `crypto` has no arch inline sites but 3 non-arch inline sites;
-`entry` appears only in `.S` (no uppercase macros appear in C inline asm).
+sites); `crypto` has no arch inline sites but 3 non-arch inline sites.
+`entry` is `.S` uppercase macros (`ENTRY`/`RET`/`THUNK`/`CALL*`) plus the
+literal inline `call*`/`jmp*`/`ret*` control transfers the C front end emits.
 
 `alu` covers integer arithmetic in both surfaces: `.S` `add`/`sub`/`mul`/
 `shift`/bit-scan families plus the ADX/BMI/`rdrand`/`rdseed`/`rdfsbase`
@@ -77,6 +78,15 @@ transfer and conditional-set (`j*`, `loop*`, `set*`).  Both were `.S`-only
 until the inline scanner adopted the same base-mnemonic sets (inline arch
 `data_mov` 321 / `branch` 61, non-arch 405 / 38); the inline residual `misc`
 drops accordingly and the grand total is unchanged.
+
+`entry`, `interrupt` and `msr` also keep one class across surfaces.  The
+inline scanner now routes literal control transfers (`call*`, `jmp*`,
+`lret*`, `ret*`) to `entry`, `cpuid`/`wbinvd` to `interrupt`, and the
+base-register and hypervisor calls (`rdgsbase`/`wrgsbase`, `enclu`,
+`tdcall`, `seamcall`, `vmcall`, `vmlaunch`, `vmresume`, `vmmcall`) to
+`msr`, matching the `.S` rule table.  `atomics` likewise owns the bit-test
+ops (`bt`/`bts`/`btr`/`btc` + operand sizes) and a bare `lock` in both
+surfaces, so `btl`/`btsl`/`btrl` no longer fall into `misc`.
 
 `stack` and `context_switch` mean the same thing in both surfaces:
 `push`/`pop`/`pushf`/`leave`/`enter` are `stack` frame ops, while
@@ -115,10 +125,9 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
 - Classification is mnemonic-driven with a per-class rule table in each
   script.  Directives are their own `directive` class and asm symbol/frame/
   CFI macros their own `metadata` class, so `misc` is the genuine residual:
-  unmodelled instructions (`call`, `xchg`, `xor`-less leftovers, …), macro
-  names in `.S` the classifier does not recognise, and inline mnemonics the
-  arch table does not cover.  The primitive subtotal is the meaningful
-  layer-4 number, not the grand total.
+  unmodelled instructions, macro names in `.S` the classifier does not
+  recognise, and inline mnemonics the arch table does not cover.  The
+  primitive subtotal is the meaningful layer-4 number, not the grand total.
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).

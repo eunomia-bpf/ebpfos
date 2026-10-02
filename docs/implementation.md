@@ -63,7 +63,7 @@ Paused: X (paper draft
   936 forms / 1440 sites. Per-class totals reconcile with per-file and grand
   totals; primitive classes (entry, interrupt, context_switch, page_table,
   msr, atomics, barriers, percpu, fpu_simd, io_port, string_ops, syscall,
-  time, crypto, alu) sum to 10360 on the arch surface (9695 `.S` + 665
+  time, crypto, alu) sum to 10439 on the arch surface (9695 `.S` + 744
   inline; after directives, symbol/frame/CFI macros, stack-frame push/pop,
   data-movement and branch mnemonics are split into their own classes). The
   `--whole-tree` scans add the x86 asm outside `arch/x86` that the x86 build
