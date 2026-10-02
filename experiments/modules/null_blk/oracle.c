@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_mqops_route.h>
+#include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -122,6 +123,57 @@ static int live_fd_io(int fd, const char *phase)
     return written == 4096 && received == 4096 ? 0 : -1;
 }
 
+struct parallel_io {
+    int fd, id, failed;
+};
+
+static void *parallel_io_worker(void *arg)
+{
+    struct parallel_io *worker = arg;
+    void *page;
+
+    if (posix_memalign(&page, 4096, 4096)) {
+        worker->failed = 1;
+        return NULL;
+    }
+    memset(page, 0x5a, 4096);
+    for (int i = 0; i < 16; i++) {
+        off_t offset = (off_t)(worker->id * 16 + i) * 4096;
+
+        if (pwrite(worker->fd, page, 4096, offset) != 4096 ||
+            pread(worker->fd, page, 4096, offset) != 4096) {
+            worker->failed = 1;
+            break;
+        }
+    }
+    free(page);
+    return NULL;
+}
+
+static int concurrent_workload(int fd, const char *phase)
+{
+    struct parallel_io workers[2] = {{.fd = fd, .id = 0},
+                                     {.fd = fd, .id = 1}};
+    pthread_t threads[2];
+    int started = 0, failed = 0;
+
+    for (int i = 0; i < 2; i++) {
+        if (pthread_create(&threads[i], NULL, parallel_io_worker,
+                           &workers[i])) {
+            failed = 1;
+            break;
+        }
+        started++;
+    }
+    for (int i = 0; i < started; i++)
+        if (pthread_join(threads[i], NULL)) failed = 1;
+    for (int i = 0; i < 2; i++)
+        if (workers[i].failed) failed = 1;
+    printf("M3_NULL_CONCURRENT phase=%s threads=%d operations=%d pass=%d\n",
+           phase, started, started * 32, !failed);
+    return failed ? -1 : 0;
+}
+
 static int route_call(int route, unsigned long command,
                       struct ebpfos_mqops_route_request *request)
 {
@@ -161,7 +213,8 @@ int main(void)
     }
     request.fd = fd;
     if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_ATTACH, &request) ||
-        live_fd_io(fd, "native") || workload("native") ||
+        live_fd_io(fd, "native") || concurrent_workload(fd, "native") ||
+        workload("native") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
         !request.linux_entries)
         return 1;
@@ -169,7 +222,9 @@ int main(void)
            (unsigned long long)request.linux_entries);
     native_before = request.linux_entries;
     if (switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
-        live_fd_io(fd, "fault_fallback") || workload("fault_fallback") ||
+        live_fd_io(fd, "fault_fallback") ||
+        concurrent_workload(fd, "fault_fallback") ||
+        workload("fault_fallback") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
         !request.faults || request.linux_entries <= native_before ||
         request.component_entries)
@@ -183,6 +238,7 @@ int main(void)
                                         request.role) ||
         switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
         live_fd_io(fd, "source_component") ||
+        concurrent_workload(fd, "source_component") ||
         workload("source_component") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
         !request.component_entries || request.linux_entries != native_before)
@@ -192,9 +248,13 @@ int main(void)
            (unsigned long long)request.linux_entries);
 #endif
     if (switch_route(route, &request, 0) ||
-        live_fd_io(fd, "return_native") || workload("return_native") ||
+        live_fd_io(fd, "return_native") ||
+        concurrent_workload(fd, "return_native") ||
+        workload("return_native") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_DETACH, &request) ||
-        live_fd_io(fd, "detached") || workload("detached"))
+        live_fd_io(fd, "detached") ||
+        concurrent_workload(fd, "detached") ||
+        workload("detached"))
         return 1;
     close(route);
     close(fd);

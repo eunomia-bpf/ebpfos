@@ -31,10 +31,13 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
             "$RUN/rootfs/opt/m3/"
     fi
     SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
-    SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
+    SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
+    if [ -f "$ROOT/cmd/ebpfos-sha256.c" ]; then
+        SOURCE_LINK="$SOURCE_LINK $ROOT/cmd/ebpfos-sha256.c"
+    fi
 fi
 if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
-    cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+    cc -O2 -static -pthread -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
         $SOURCE_FLAGS -I"$ROOT/kernel/include/uapi" \
         "$ROOT/experiments/modules/null_blk/oracle.c" $SOURCE_LINK \
         -o "$RUN/rootfs/bin/m3-null-oracle"
@@ -88,10 +91,14 @@ printf 'M3_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
 grep -q '^M3_NULL_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_NULL_ORACLE_RC=0' "$RUN/guest.log"
+for phase in native fault_fallback return_native detached; do
+    grep -q "^M3_NULL_CONCURRENT phase=$phase threads=2 operations=64 pass=1" "$RUN/guest.log"
+done
 if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     grep -q '^M3_MQ_FAULT_FALLBACK_PASS' "$RUN/guest.log"
 fi
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     grep -q '^M3_NULL_STOCK_VERIFIER_PASS' "$RUN/guest.log"
     grep -q '^M3_NULL_SOURCE_TAKEOVER_PASS' "$RUN/guest.log"
+    grep -q '^M3_NULL_CONCURRENT phase=source_component threads=2 operations=64 pass=1' "$RUN/guest.log"
 fi
