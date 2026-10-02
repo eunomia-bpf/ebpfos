@@ -40,10 +40,15 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$tests/runner-dispatch.c" "$root/cmd/ebpfos-elf.c" \
 	"$root/cmd/ebpfos-sha256.c" -o "$work/runner"
+cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
+	"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \
+	-o "$work/ebpfosctl"
 
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/dispatch"
 cp /bin/busybox "$work/root/bin/"
 cp "$work/runner" "$work/root/bin/runner"
+cp "$work/ebpfosctl" "$work/root/bin/ebpfosctl"
 cp "$work/dispatch.bpf.o" "$work/root/opt/dispatch/"
 cp "$work/caller-dispatch.bpf.o" "$work/root/opt/dispatch/caller.bpf.o"
 cp "$work/package"/* "$work/root/opt/dispatch/"

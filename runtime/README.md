@@ -30,6 +30,10 @@ adapters for `/dev/ebpfos`. `ebpfosctl gate-run <handle> <expected-epoch>
 quiesce accepts epoch 0 before the first bundle is published, so the same
 control callback can stage an initial publication. The root gate drains root
 calls only; it does not drain calls still entering native file operations.
+`ebpfosctl publish <handle> <expected-epoch> <role>:<admission-fd>...`
+publishes one to 64 admitted roles as the next epoch. Admission FDs must be
+inherited by the CLI process. For example, `ebpfosctl publish 42 0 0:7 9:8`
+publishes roles 0 and 9 at epoch 1 for handle 42.
 Root publishes an entire role bundle through `EBPFOS_IOC_ROOT_PUBLISH`; each role
 names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.

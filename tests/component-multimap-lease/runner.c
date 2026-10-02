@@ -45,6 +45,7 @@ int main(void)
 	struct ebpfos_ioc_admission_seal seal = { .map_fd = -1, .admission_fd = -1 };
 	struct ebpfos_ioc_root_publish publish = {
 		.version = 1, .object_id = OBJECT, .target_epoch = 1,
+		.flags = UINT32_MAX,
 		.role_count = 1, .roles = {{ .role_type = ROLE }},
 	};
 	struct frame frame = { .version = 1, .object_id = OBJECT,

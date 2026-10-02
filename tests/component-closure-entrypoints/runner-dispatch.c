@@ -33,6 +33,7 @@
 #include <sys/ioctl.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #define ROOT "/opt/dispatch"
@@ -212,6 +213,41 @@ static int runtime_entries(int control, int admission_fd, uint64_t *entries)
 	return 0;
 }
 
+static int publish_with_cli(const struct ebpfos_ioc_root_publish *request)
+{
+	char handle[32], expected[32], roles[2][64];
+	char *const args[] = { "/bin/ebpfosctl", "publish", handle, expected,
+		roles[0], roles[1], NULL };
+	pid_t child, waited;
+	int status;
+	size_t index;
+
+	snprintf(handle, sizeof(handle), "%llu",
+		 (unsigned long long)request->object_id);
+	snprintf(expected, sizeof(expected), "%llu",
+		 (unsigned long long)request->expected_epoch);
+	for (index = 0; index < 2; index++)
+		snprintf(roles[index], sizeof(roles[index]), "%llu:%d",
+			 (unsigned long long)request->roles[index].role_type,
+			 request->roles[index].admission_fd);
+	child = fork();
+	if (child < 0)
+		return -1;
+	if (!child) {
+		for (index = 0; index < 2; index++)
+			if (fcntl(request->roles[index].admission_fd,
+				  F_SETFD, 0))
+				_exit(127);
+		execv(args[0], args);
+		_exit(127);
+	}
+	do {
+		waited = waitpid(child, &status, 0);
+	} while (waited < 0 && errno == EINTR);
+	return waited == child && WIFEXITED(status) && !WEXITSTATUS(status) ?
+		0 : -1;
+}
+
 int main(void)
 {
 	struct ebpfos_prepared_program_set provider_set = { 0 };
@@ -262,8 +298,8 @@ int main(void)
 			request.roles[index].role_type = role_specs[index].role_type;
 			request.roles[index].admission_fd = role_specs[index].admission_fd;
 		}
-		if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &request)) {
-			perror("publish");
+		if (publish_with_cli(&request)) {
+			fprintf(stderr, "publish CLI failed\n");
 			goto out;
 		}
 	}
