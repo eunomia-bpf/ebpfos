@@ -13,7 +13,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * classified instruction sites: **5687**
 * distinct instruction forms: **2405**
-* classes with at least one site: 15
+* classes with at least one site: 14
 
 * ISA split: x86 5687, foreign 0, gpu 0
 
@@ -29,18 +29,18 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | atomics | 2 | 2 | 2 | `xchgl` (2) |
 | barriers | 92 | 23 | 46 | `` (70), `sfence` (21), `clflush` (1) |
 | percpu | 0 | 0 | 0 | — |
-| fpu_simd | 1575 | 18 | 654 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
-| io_port | 14 | 7 | 9 | `out` (5), `outb` (5), `inb` (2), `inl` (1), `outsl` (1) |
+| fpu_simd | 1613 | 17 | 665 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
+| io_port | 9 | 5 | 6 | `outb` (5), `inb` (2), `inl` (1), `outsl` (1) |
 | string_ops | 0 | 0 | 0 | — |
 | syscall | 0 | 0 | 0 | — |
 | time | 0 | 0 | 0 | — |
-| crypto | 3 | 1 | 3 | `crc32l` (1), `crc32w` (1), `crc32b` (1) |
+| crypto | 0 | 0 | 0 | — |
 | alu | 856 | 17 | 285 | `xor` (270), `adcx` (142), `mulxq` (94), `adox` (69), `add` (63) |
 | data_mov | 405 | 20 | 187 | `movq` (263), `mov` (90), `cmovc` (27), `movl` (16), `bswapl` (3) |
 | branch | 38 | 9 | 13 | `jnz` (16), `jeq` (11), `jz` (4), `jbeq` (3), `je` (1) |
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 397 | 43 | 142 | `.option` (129), `.long` (48), `.align` (44), `.previous` (19), `.p2align` (18) |
-| misc | 2206 | 104 | 1002 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
+| misc | 2176 | 104 | 997 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
 | **total** | **5687** | **149** | **2405** | |
 
 ## Top files per class
@@ -86,7 +86,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/lib/raid6/avx512.c` — 6
 * `kernel/lib/raid6/sse2.c` — 6
 
-### fpu_simd (1575 sites, 18 files)
+### fpu_simd (1613 sites, 17 files)
 
 * `kernel/lib/raid6/avx512.c` — 258
 * `kernel/lib/raid6/sse2.c` — 248
@@ -94,17 +94,13 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/lib/raid6/rvv.c` — 180
 * `kernel/lib/raid6/recov_ssse3.c` — 131
 
-### io_port (14 sites, 7 files)
+### io_port (9 sites, 5 files)
 
 * `kernel/drivers/firmware/google/gsmi.c` — 4
-* `kernel/drivers/cpufreq/speedstep-smi.c` — 3
-* `kernel/drivers/hwmon/dell-smm-hwmon.c` — 2
 * `kernel/drivers/platform/x86/dell/dcdbas.c` — 2
 * `kernel/drivers/char/toshiba.c` — 1
-
-### crypto (3 sites, 1 files)
-
-* `kernel/lib/crc/x86/crc32.h` — 3
+* `kernel/drivers/misc/vmw_balloon.c` — 1
+* `kernel/include/linux/scx200_gpio.h` — 1
 
 ### alu (856 sites, 17 files)
 
@@ -146,7 +142,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/include/linux/btf_ids.h` — 24
 * `kernel/drivers/scsi/mac_esp.c` — 22
 
-### misc (2206 sites, 104 files)
+### misc (2176 sites, 104 files)
 
 * `kernel/lib/raid/xor/alpha/xor.c` — 386
 * `kernel/lib/raid6/rvv.c` — 278

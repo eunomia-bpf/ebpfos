@@ -5,12 +5,11 @@ context_switch	22	8
 msr	1	1
 atomics	2	2
 barriers	92	23
-fpu_simd	1575	18
-io_port	14	7
-crypto	3	1
+fpu_simd	1613	17
+io_port	9	5
 alu	856	17
 data_mov	405	20
 branch	38	9
 stack	43	7
 directive	397	43
-misc	2206	104
+misc	2176	104

@@ -43,24 +43,25 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | atomics | 49 | 2 | 59 | 2 | 112 |
 | barriers | 10 | 0 | 68 | 92 | 170 |
 | percpu | 0 | 0 | 12 | 0 | 12 |
-| fpu_simd | 5229 | 2505 | 106 | 1575 | 9415 |
-| io_port | 4 | 0 | 11 | 14 | 29 |
+| fpu_simd | 5229 | 2505 | 106 | 1613 | 9453 |
+| io_port | 4 | 0 | 7 | 9 | 20 |
 | string_ops | 42 | 11 | 64 | 0 | 117 |
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 0 | 28 |
-| crypto | 459 | 44 | 0 | 3 | 506 |
+| crypto | 459 | 44 | 0 | 0 | 503 |
 | alu | 2476 | 1351 | 273 | 856 | 4956 |
-| **primitive subtotal** | **9695** | **4056** | **744** | **2598** | **17093** |
+| **primitive subtotal** | **9695** | **4056** | **740** | **2628** | **17119** |
 | stack | 1252 | 104 | 92 | 43 | 1491 |
 | data_mov | 3113 | 563 | 321 | 405 | 4402 |
 | branch | 805 | 198 | 61 | 38 | 1102 |
 | directive | 3041 | 1561 | 108 | 397 | 5107 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3906 | 5421 | 114 | 2206 | 11647 |
+| misc | 3906 | 5421 | 118 | 2176 | 11621 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
-sites); `crypto` has no arch inline sites but 3 non-arch inline sites.
+sites).  `crypto` is the `.S` rule set only (arch 459 + non-arch 44);
+inline `crc32*` is `misc` in both surfaces, matching the `.S` table.
 `entry` is `.S` uppercase macros (`ENTRY`/`RET`/`THUNK`/`CALL*`) plus the
 literal inline `call*`/`jmp*`/`ret*` control transfers the C front end emits.
 
@@ -87,6 +88,14 @@ base-register and hypervisor calls (`rdgsbase`/`wrgsbase`, `enclu`,
 `msr`, matching the `.S` rule table.  `atomics` likewise owns the bit-test
 ops (`bt`/`bts`/`btr`/`btc` + operand sizes) and a bare `lock` in both
 surfaces, so `btl`/`btsl`/`btrl` no longer fall into `misc`.
+
+`fpu_simd` carries every explicit SIMD/FPU mnemonic in both surfaces, so the
+inline scanner gained `movntdqa`, `movdqa64`/`movdqu64`/`movdqu8`,
+`vzeroall`/`vzeroupper`, `femms`, plus the `.S` `vbroa*` prefix rule
+(`vbroadcasti128`/`vbroadcasti64x2`).  `fwait`/`emms`/`fxsave*`/`xsave*`
+stay here; bare `wait` is `misc`, matching `.S`.  `io_port` holds the
+sized port ops (`inb`/`outb`/`insb`/`outsb`/…); bare `in`/`out` are `misc`
+in both surfaces, so the portable `in`/`out` inline idioms agree with `.S`.
 
 `stack` and `context_switch` mean the same thing in both surfaces:
 `push`/`pop`/`pushf`/`leave`/`enter` are `stack` frame ops, while

@@ -333,8 +333,8 @@ kernel/arch/x86/include/asm/invpcid.h	16	page_table	aW52cGNpZCAlW2Rlc2NdLCAlW3R5
 kernel/arch/x86/include/asm/io.h	49	data_mov	bW92ICUxLCUw	2
 kernel/arch/x86/include/asm/io.h	54	data_mov	bW92ICUwLCUx	3
 kernel/arch/x86/include/asm/io.h	220	string_ops	cmVwIG1vdnNs	8
-kernel/arch/x86/include/asm/io.h	282	io_port	cmVwIG91dHM=	1
-kernel/arch/x86/include/asm/io.h	298	io_port	cmVwIGlucw==	1
+kernel/arch/x86/include/asm/io.h	282	misc	cmVwIG91dHM=	1
+kernel/arch/x86/include/asm/io.h	298	misc	cmVwIGlucw==	1
 kernel/arch/x86/include/asm/irq_stack.h	83	misc	cjEx	1
 kernel/arch/x86/include/asm/irq_stack.h	87	data_mov	bW92cSAlJXJzcCwgKCVbdG9zXSk=	1
 kernel/arch/x86/include/asm/irq_stack.h	87	data_mov	bW92cSAlW3Rvc10sICUlcnNw	1
@@ -460,8 +460,8 @@ kernel/arch/x86/include/asm/segment.h	351	data_mov	bW92bCAlJSwlazA=	1
 kernel/arch/x86/include/asm/sev.h	24	msr	cmVwIHZtbWNhbGw=	2
 kernel/arch/x86/include/asm/sev.h	480	directive	LmJ5dGUgMHhGMywweDBGLDB4MDEsMHhGRQ==	1
 kernel/arch/x86/include/asm/sev.h	493	directive	LmJ5dGUgMHhGMiwgMHgwRiwgMHgwMSwgMHhGRg==	1
-kernel/arch/x86/include/asm/shared/io.h	10	io_port	b3V0ICUwLCAldzE=	1
-kernel/arch/x86/include/asm/shared/io.h	17	io_port	aW4gJXcxLCAlMA==	1
+kernel/arch/x86/include/asm/shared/io.h	10	misc	b3V0ICUwLCAldzE=	1
+kernel/arch/x86/include/asm/shared/io.h	17	misc	aW4gJXcxLCAlMA==	1
 kernel/arch/x86/include/asm/shared/msr.h	22	msr	cmRtc3I=	5
 kernel/arch/x86/include/asm/shared/msr.h	27	msr	d3Jtc3I=	6
 kernel/arch/x86/include/asm/signal.h	51	atomics	YnRzbCAlMSwlMA==	2

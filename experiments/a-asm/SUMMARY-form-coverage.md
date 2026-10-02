@@ -20,13 +20,12 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | barriers | 2 | 6 | 18 | 43 |
 | branch | 1 | 15 | 23 | 78 |
 | context_switch | 0 | 10 | 0 | 41 |
-| crypto | 0 | 3 | 0 | 3 |
 | data_mov | 5 | 11 | 658 | 80 |
 | entry | 1 | 7 | 35 | 29 |
-| fpu_simd | 0 | 39 | 0 | 1361 |
+| fpu_simd | 0 | 41 | 0 | 1399 |
 | interrupt | 3 | 6 | 18 | 34 |
-| io_port | 0 | 10 | 0 | 25 |
-| misc | 2 | 266 | 62 | 1616 |
+| io_port | 0 | 6 | 0 | 16 |
+| misc | 2 | 271 | 62 | 1590 |
 | msr | 2 | 5 | 11 | 12 |
 | page_table | 0 | 2 | 0 | 2 |
 | stack | 1 | 12 | 5 | 123 |
@@ -95,7 +94,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `xvst` | misc | 16 | 2 |
 | `adcxq` | alu | 15 | 1 |
 | `b` | misc | 15 | 8 |
-| `movntdqa` | misc | 15 | 2 |
+| `movntdqa` | fpu_simd | 15 | 2 |
 | `xorl` | alu/atomics | 15 | 9 |
 | `la` | misc | 14 | 1 |
 | `swap` | misc | 14 | 2 |
@@ -104,8 +103,8 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `ret` | entry/misc | 13 | 5 |
 | `subs` | misc | 13 | 4 |
 | `movsl` | string_ops | 12 | 5 |
-| `vbroadcasti128` | misc | 12 | 1 |
-| `vbroadcasti64x2` | misc | 12 | 1 |
+| `vbroadcasti128` | fpu_simd | 12 | 1 |
+| `vbroadcasti64x2` | fpu_simd | 12 | 1 |
 | `int` | interrupt/syscall | 11 | 3 |
 | `jeq` | branch | 11 | 2 |
 | `movsb` | string_ops | 11 | 5 |
@@ -158,7 +157,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `jc` | branch | 6 | 2 |
 | `jra` | misc | 6 | 2 |
 | `movntq` | fpu_simd | 6 | 1 |
-| `out` | io_port | 6 | 3 |
+| `out` | misc | 6 | 3 |
 | `r1` | misc | 6 | 3 |
 | `r2` | misc | 6 | 4 |
 | `sbbl` | alu | 6 | 4 |
@@ -353,9 +352,9 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `cmovne` | data_mov | 1 | 1 |
 | `cmovz` | data_mov | 1 | 1 |
 | `cpucfg` | misc | 1 | 1 |
-| `crc32b` | crypto | 1 | 1 |
-| `crc32l` | crypto | 1 | 1 |
-| `crc32w` | crypto | 1 | 1 |
+| `crc32b` | misc | 1 | 1 |
+| `crc32l` | misc | 1 | 1 |
+| `crc32w` | misc | 1 | 1 |
 | `dcbz` | misc | 1 | 1 |
 | `deid` | misc | 1 | 1 |
 | `depd` | misc | 1 | 1 |
@@ -386,9 +385,9 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `gs` | string_ops | 1 | 1 |
 | `ibar` | misc | 1 | 1 |
 | `ic` | misc | 1 | 1 |
-| `in` | io_port | 1 | 1 |
+| `in` | misc | 1 | 1 |
 | `inc` | alu | 1 | 1 |
-| `ins` | io_port | 1 | 1 |
+| `ins` | misc | 1 | 1 |
 | `insb` | io_port | 1 | 1 |
 | `invlpg` | page_table | 1 | 1 |
 | `invpcid` | page_table | 1 | 1 |
@@ -437,7 +436,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `negl` | alu | 1 | 1 |
 | `not` | alu | 1 | 1 |
 | `notq` | alu | 1 | 1 |
-| `outs` | io_port | 1 | 1 |
+| `outs` | misc | 1 | 1 |
 | `outsb` | io_port | 1 | 1 |
 | `outsl` | io_port | 1 | 1 |
 | `popq` | stack | 1 | 1 |
@@ -496,7 +495,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `vmxon` | misc | 1 | 1 |
 | `vptest` | fpu_simd | 1 | 1 |
 | `w` | misc | 1 | 1 |
-| `wait` | fpu_simd | 1 | 1 |
+| `wait` | misc | 1 | 1 |
 | `wfe` | misc | 1 | 1 |
 | `wfi` | misc | 1 | 1 |
 | `wrfsbase` | alu | 1 | 1 |

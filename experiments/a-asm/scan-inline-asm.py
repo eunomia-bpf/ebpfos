@@ -445,14 +445,16 @@ STACK = {"push", "pushw", "pushl", "pushq", "pushf", "pushfl", "pushfq",
 CONTEXT_SWITCH = {"lgdt", "lgdtl", "lidt", "lidtl", "ltr", "str", "lldt",
                   "lmsw", "sgdt", "sgdtl", "sidt", "sldt"}
 FPU_SIMD = {
+    "vzeroall", "vzeroupper", "femms",
     "fxsave", "fxsave64", "fxrstor", "fxrstor64", "fnsave", "frstor",
     "fsave", "fldenv", "fstenv", "fnstenv", "fldcw", "fnstcw", "fstcw",
     "xsave", "xsave64", "xsaveopt", "xsavec", "xsaves", "xrstor",
     "xrstor64", "xrstors", "xrstors64", "xgetbv", "xsetbv",
     "ldmxcsr", "stmxcsr", "clts", "finit", "fninit", "emms", "fwait",
-    "wait", "fld", "fst", "fstp", "fadd", "fsub", "fmul", "fdiv",
+    "fld", "fst", "fstp", "fadd", "fsub", "fmul", "fdiv",
     "fsincos", "fsqrt", "fptan", "fyl2x", "fchs", "fabs",
     "movaps", "movups", "movapd", "movupd", "movdqa", "movdqu",
+    "movdqa64", "movdqu64", "movdqu8", "movntdqa",
     "movss", "movsd", "movhlps", "movlhps", "movhps", "movlps",
     "movhpd", "movlpd", "movmskps", "movmskpd", "movntps", "movntdq",
     "movnti", "movntq", "movq2dq", "movdq2q",
@@ -479,8 +481,8 @@ FPU_SIMD = {
     "stmxcsr", "fxam",
 }
 # AVX/VEX forms: v-prefixed copies are caught generically below.
-IO_PORT = {"in", "out", "inb", "outb", "inw", "outw", "inl", "outl",
-           "ins", "outs", "insb", "outsb", "insw", "outsw", "insl",
+IO_PORT = {"inb", "outb", "inw", "outw", "inl", "outl",
+           "insb", "outsb", "insw", "outsw", "insl",
            "outsl", "insd", "outsd"}
 STRING_OPS = {"movs", "movsb", "movsw", "movsl", "movsq", "stos", "stosb",
               "stosw", "stosl", "stosq", "lods", "lodsb", "lodsw",
@@ -495,7 +497,7 @@ CRYPTO = {
     "aesenc", "aesenclast", "aesdec", "aesdeclast", "aesimc",
     "aeskeygenassist", "pclmulqdq", "vpclmulqdq", "sha1msg1",
     "sha1msg2", "sha1nexte", "sha1rnds4", "sha256msg1", "sha256msg2",
-    "sha256rnds2", "crc32", "crc32b", "crc32w", "crc32l", "crc32q",
+    "sha256rnds2",
     "gf2p8affineinvqb", "gf2p8affineqb", "gf2p8mulb", "aesdec128kl",
     "aesenc128kl", "aesdec256kl", "aesenc256kl", "aesdecwide128kl",
     "aesencwide128kl", "aesdecwide256kl", "aesencwide256kl",
@@ -531,6 +533,8 @@ def _is_simd(m):
     if m.startswith("v") and len(m) > 1:
         base = m[1:]
         if base in FPU_SIMD:
+            return True
+        if base.startswith("broa"):
             return True
         # common scalar/vector bases not enumerated above
         stem = re.match(r"(mov|add|sub|mul|div|sqrt|min|max|and|or|xor|"
@@ -598,7 +602,7 @@ def classify(mnemonic, prefixes, instr):
     if m in CRYPTO:
         return "crypto"
     if m.startswith("aes") or m.startswith("vaes") or m.startswith("sha") \
-            or m.startswith("crc32") or m.startswith("gf2p8"):
+            or m.startswith("gf2p8"):
         return "crypto"
     if m in ("wrmsr",):
         return "msr"

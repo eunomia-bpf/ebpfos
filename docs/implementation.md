@@ -63,7 +63,7 @@ Paused: X (paper draft
   936 forms / 1440 sites. Per-class totals reconcile with per-file and grand
   totals; primitive classes (entry, interrupt, context_switch, page_table,
   msr, atomics, barriers, percpu, fpu_simd, io_port, string_ops, syscall,
-  time, crypto, alu) sum to 10439 on the arch surface (9695 `.S` + 744
+  time, crypto, alu) sum to 10435 on the arch surface (9695 `.S` + 740
   inline; after directives, symbol/frame/CFI macros, stack-frame push/pop,
   data-movement and branch mnemonics are split into their own classes). The
   `--whole-tree` scans add the x86 asm outside `arch/x86` that the x86 build
@@ -127,3 +127,4 @@ Paused: X (paper draft
 - Minimal BusyBox kernel: `configs/busybox-minimal.config` (tinyconfig + serial console, initramfs, ELF, devtmpfs/proc/sysfs/tmpfs, SMP, BPF/BTF/eBPFOS), `make busybox-kvm`. Without eBPFOS: 1.7 MB bzImage, 584 options, 76 s build, BusyBox runs `echo EBPFOS | cat; cat /hello` in 4-vCPU KVM (`results/busybox-min-20261001/kvm-noebpfos`). With eBPFOS it does not link yet: `services.c` uses networking symbols without `CONFIG_NET` (fix queued for M2).
 - BusyBox metric on the matching image (`2abdf38f`): 82/1,021 executed functions compile to BPF, 9/1,021 pass the stock verifier. First-failure ranking: 898 unmapped x86 machine forms in the closure, 44 verifier invalid accesses, 38 inline-asm stops, 15 missing BTF. P now works only on ranking and implementing the top unmapped forms as KOperations with a rerun per round.
 - 2026-10-02: the Workspace was down for about 12 hours because cleanup `d46a0ee` deleted the envbuilder Dockerfile; restored in `8da2b81` (spark-manage incident record `incident-logs/2026-10-02-ebpfos-dev-dockerfile-deleted.md`).
+- 2026-10-02 20:26: the workspace volume reached 100% and all assistant runs exited at start; stale build output of stopped lanes was deleted (20G freed) and finished lanes' results are being compressed in place. Disk budget rule in `coordination.md`.

@@ -29,7 +29,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 | barriers | 68 | 34 | 35 | `` (53), `mfence` (4), `pause` (3), `lfence` (3), `sfence` (3) |
 | percpu | 12 | 1 | 12 | `movb` (4), `movw` (4), `movl` (4) |
 | fpu_simd | 106 | 10 | 96 | `vmovdqa` (32), `movdqa` (32), `movnti` (22), `fninit` (7), `fnstcw` (3) |
-| io_port | 11 | 6 | 11 | `outb` (4), `outs` (1), `ins` (1), `outsb` (1), `insb` (1) |
+| io_port | 7 | 4 | 7 | `outb` (4), `outsb` (1), `insb` (1), `inl` (1) |
 | string_ops | 64 | 12 | 20 | `movsl` (12), `movsb` (11), `stosb` (9), `scasb` (8), `lodsb` (7) |
 | syscall | 14 | 5 | 3 | `int` (7), `syscall` (6), `swapgs` (1) |
 | time | 2 | 2 | 2 | `rdpmc` (1), `rdtsc` (1) |
@@ -39,7 +39,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 | branch | 61 | 22 | 31 | `jne` (19), `jnz` (7), `jbe` (6), `je` (6), `jc` (5) |
 | stack | 92 | 18 | 48 | `pop` (17), `push` (15), `pushl` (13), `pushq` (11), `pushfl` (9) |
 | directive | 108 | 23 | 64 | `.popsection` (17), `.pushsection` (16), `.global` (16), `.byte` (13), `.align` (11) |
-| misc | 114 | 40 | 83 | `cld` (9), `nop` (5), `insn` (5), `fnstsw` (3), `r8` (3) |
+| misc | 118 | 42 | 87 | `cld` (9), `nop` (5), `insn` (5), `fnstsw` (3), `r8` (3) |
 | **total** | **1440** | **162** | **936** | |
 
 ## Top files per class
@@ -110,13 +110,12 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/kernel/fpu/core.c` — 5
 * `kernel/arch/x86/kernel/fpu/init.c` — 4
 
-### io_port (11 sites, 6 files)
+### io_port (7 sites, 4 files)
 
-* `kernel/arch/x86/include/asm/io.h` — 2
-* `kernel/arch/x86/include/asm/shared/io.h` — 2
 * `kernel/arch/x86/include/asm/vmware.h` — 2
 * `kernel/arch/x86/kernel/io_delay.c` — 2
 * `kernel/arch/x86/platform/olpc/olpc-xo1-pm.c` — 2
+* `kernel/arch/x86/kernel/cpu/vmware.c` — 1
 
 ### string_ops (64 sites, 12 files)
 
@@ -179,7 +178,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/kernel/uprobes.c` — 9
 * `kernel/arch/x86/include/asm/runtime-const.h` — 6
 
-### misc (114 sites, 40 files)
+### misc (118 sites, 42 files)
 
 * `kernel/arch/x86/kernel/alternative.c` — 20
 * `kernel/arch/x86/kernel/kprobes/opt.c` — 8
