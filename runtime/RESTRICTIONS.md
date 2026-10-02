@@ -13,6 +13,7 @@ no longer an admission or verifier restriction.
 | Exclusive lease of every state map referenced by a provider | `bpf/syscall.c`, `ebpfos/admission.c` | **Keep — state exclusivity.** Foreign programs, userspace writers/mappings and indirect map aliases cannot mutate leased state. A seal can name every map FD used by the provider. |
 | Per-handle quiesce, drain, compare-and-publish, retirement and abort | `ebpfos/component_graph.c`, `executor_root.c` | **Keep — epoch atomicity.** Calls pin one bundle; migration waits for old calls; abort reopens the old epoch. |
 | Bounded publish request and distinct role IDs | `ebpfos/executor_root.c` | **Keep — memory safety and unambiguous dispatch.** The ioctl copies at most 64 roles and routes each role once. |
+| Zeroed reserved publish fields and unused role slots | Former `ebpfos/executor_root.c` checks | **Removed — none.** The bounded ioctl reads only `role_count` entries; other bytes have no dispatch meaning. |
 | Component `BPF_PROG_TEST_RUN` refusal | Former `bpf/syscall.c` branch | **Removed — none.** Privileged diagnostic runs use the stock path. |
 | Component `BPF_PSEUDO_BTF_ID` and used-BTF refusal | Former `bpf/verifier.c` branches | **Removed — none.** Stock BTF/verifier checks apply. |
 | Policy capability/effect ceilings, authority monotonicity and KOperation semantic identity | Former admission, root and verifier checks | **Removed — none.** Root chooses providers; registered L1 kfuncs bound their effect surface. |

@@ -181,9 +181,10 @@ static void publish(struct object *object, unsigned int number)
 	struct ebpfos_ioc_root_publish request = {
 		.version = 1, .object_id = object->handle,
 		.expected_epoch = number - 1, .target_epoch = number,
-		.role_count = 1,
+		.role_count = 1, .reserved = 0xa5a5a5a5,
 		.roles = { { .admission_fd = version->provider_admission,
-			     .role_type = ROLE } },
+			     .reserved = 0x5a5a5a5a, .role_type = ROLE },
+			   { .role_type = ROLE + 1 } },
 	};
 	if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &request))
 		fail("publish");

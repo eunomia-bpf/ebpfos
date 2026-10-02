@@ -26,6 +26,8 @@ adapters for `/dev/ebpfos`. `ebpfosctl gate-run <handle> <expected-epoch>
 publishes an entire role bundle through `EBPFOS_IOC_ROOT_PUBLISH`; each role
 names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.
+Only the first `role_count` entries participate; reserved fields and unused
+role slots carry no publication condition.
 No BPF publisher program or manifest is involved.
 
 An admitted provider may reference several state maps. Open or create every

@@ -13,11 +13,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 7/7 PASS at
-  `results/kvm-test-20261002T020030Z/`; build log at
-  `results/r-resume-error-20261002/make-kvm-test.log`.
-- Call, noop, replacement and two-role packages use minimal typed descriptors
-  and direct publication. Closure and ELF host checks pass at
-  `results/r-relocation-options-20261001/`.
+  `results/kvm-test-20261002T021159Z/`; build log at
+  `results/r-publish-unused-20261002/make-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
@@ -37,4 +34,6 @@
   E1's producer and the L1 multimap fixture use the typed fields (`f3f3ef546`).
 - Resume callback errors now surface; a committed publication still updates
   the registry epoch. The control KVM test simulates a failed resume.
+- Publication ignores reserved fields and unused role slots; bounded role
+  count and distinct live role IDs still govern dispatch (`1146ea1de`).
 - Outcome: the L1 restriction oracle passes; no admission limit is pending.
