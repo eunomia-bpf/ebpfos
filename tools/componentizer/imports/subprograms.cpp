@@ -41,34 +41,37 @@ struct ProviderClosure : PassInfoMixin<ProviderClosure> {
 struct GlobalSubprograms : PassInfoMixin<GlobalSubprograms> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
-    // Native export and initcall records publish symbols to the Linux image.
-    // They are not component calls; their relocations otherwise appear to
-    // libbpf as unresolved imports. Keep executable module assembly intact.
+    // Native registration sections publish symbols to the Linux image. They
+    // are not component calls; their relocations otherwise appear to libbpf
+    // as unresolved imports. Keep executable and unknown assembly intact.
     SmallVector<StringRef> asmLines;
     StringRef(module.getModuleInlineAsm()).split(asmLines, '\n', -1, false);
     std::string keptAsm;
-    bool inInitcall = false;
+    StringRef closing;
     for (StringRef line : asmLines) {
       StringRef trimmed = line.trim();
-      if (inInitcall) {
-        if (trimmed.starts_with(".previous")) inInitcall = false;
+      if (!closing.empty()) {
+        if (trimmed.starts_with(".section") ||
+            trimmed.starts_with(".pushsection"))
+          report_fatal_error("nested native registration assembly");
+        if (trimmed.starts_with(closing)) closing = "";
         continue;
       }
-      if (trimmed.starts_with(".section") &&
-          trimmed.contains(".initcall") && trimmed.contains("\"a\"")) {
-        inInitcall = !trimmed.contains(".previous");
-        changed = true;
-        continue;
-      }
-      if (trimmed.starts_with(".section") &&
-          trimmed.contains(".export_symbol") &&
-          trimmed.contains(".previous")) {
+      bool registration = trimmed.starts_with(".section") &&
+                          trimmed.contains("\"a\"") &&
+                          (trimmed.contains(".export_symbol") ||
+                           trimmed.contains(".initcall") ||
+                           trimmed.contains("__tracepoints_ptrs"));
+      bool annotation = trimmed.starts_with(".pushsection .discard.");
+      if (registration || annotation) {
+        StringRef end = annotation ? ".popsection" : ".previous";
+        if (!trimmed.contains(end)) closing = end;
         changed = true;
         continue;
       }
       keptAsm.append(line.str()).append("\n");
     }
-    if (inInitcall) report_fatal_error("unterminated native initcall section");
+    if (!closing.empty()) report_fatal_error("unterminated native registration section");
     if (changed) module.setModuleInlineAsm(keptAsm);
     for (Function &function : module) {
       if (function.isDeclaration() || function.getName().starts_with("llvm."))
