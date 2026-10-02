@@ -22,6 +22,19 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/component-entry-root.XXXXXX")
 trap 'rm -rf -- "$work"' EXIT HUP INT TERM
 sha256sum "$unit" "$image" "$passes/f.so" "$passes/p.so" "$passes/u.so" \
 	"$passes/abi.so" "$table" "$pairs" > "$result/inputs.sha256"
+if [ -n "${ENTRY_ROOT_KOP_IDS:-}" ]; then
+	sha256sum "$ENTRY_ROOT_KOP_IDS" >> "$result/inputs.sha256"
+	while IFS="$(printf '\t')" read -r name value; do
+		case "$name" in
+			''|*[!a-zA-Z0-9_]*) echo "invalid KOperation name" >&2; exit 2 ;;
+		esac
+		case "$value" in
+			''|*[!0-9]*) echo "invalid KOperation ID" >&2; exit 2 ;;
+		esac
+		upper=$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]')
+		export "P_X86_KOP_${upper}_BTF_ID=$value"
+	done < "$ENTRY_ROOT_KOP_IDS"
+fi
 clang --version | head -1 > "$result/compiler.txt"
 F_COMPONENT_MODE=closure F_COMPONENT_FUNCTION="$function" F_ENTRY_SECTION=syscall \
 	opt -load-pass-plugin="$passes/f.so" -passes=f-unit,verify \

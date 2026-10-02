@@ -10,6 +10,8 @@ rejection for the control and stock-verifier admission for the root variant.
 `ARG_INDEX=first-output` selects the first null pointer argument whose
 source uses are only fixed-offset stores within `ROOT_BYTES`; it skips
 functions needing an input, nested pointer, or passed-on pointer.
+Set `ENTRY_ROOT_KOP_IDS` to the matching-image two-column KOperation BTF ID
+table when a closure contains KOperations.
 
 `ROOT_BYTES` is the actual storage extent being tested. The map value is
 diagnostic compat state: it supplies bounded memory, but it does not establish
