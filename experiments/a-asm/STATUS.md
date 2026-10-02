@@ -20,10 +20,19 @@ runs leave the four committed arch deliverables byte-identical.
 `form-coverage.py` and `cross-surface-check.py` regenerate their tables from
 the four scans; the latter exits non-zero if the two rule tables disagree on
 any mnemonic beyond the enumerated legitimate cases.
-`check.sh` runs the arch scans plus both analyses and asserts the three
-inventory properties (scans reconcile, arch deliverables byte-identical,
-cross-surface consistent with only the enumerated differences); it prints
-`A_ASM_CHECK_PASS`.
+`check.sh` runs the arch scans plus both analyses and asserts the inventory
+properties below; it prints `A_ASM_CHECK_PASS`:
+
+- the scans reconcile (`sum(per-class) == sum(per-file) == grand total`);
+- the four committed arch deliverables (`s-directives.tsv`, `s-files.tsv`,
+  `SUMMARY-S.md`, `nonarch-s-*`, `SUMMARY-nonarch.md`, plus the inline
+  `inline-asm.tsv`/`inline-asm-summary.tsv`/`SUMMARY-C.md`) are byte-identical
+  after regeneration;
+- `cross-surface.tsv` has no `mismatch` rows, only the enumerated legitimate
+  cross-surface cases;
+- the four-scan table below equals the scans: every per-class cell matches its
+  scan, each row's `total` column is the row sum, and the `primitive subtotal`
+  and `grand total` rows match the scans column by column.
 
 Scope of the `--whole-tree` runs: kernel-image source under `kernel/`
 excluding `arch/` (so `arch/x86` is not double-counted), non-x86 source trees

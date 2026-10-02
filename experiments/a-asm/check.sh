@@ -59,8 +59,52 @@ rows = list(csv.DictReader(open(os.path.join(here, "cross-surface.tsv")),
                            delimiter="\t"))
 bad = [r for r in rows if r["tag"] == "mismatch"]
 assert not bad, bad
+
+# The STATUS four-scan table must equal the scans: per-class totals, both
+# subtotals and the grand total, column by column.
+cols = {"s arch": a, "s non": b, "inline arch": di, "inline non": ni}
+table = {}
+in_table = False
+for line in open(os.path.join(here, "STATUS.md")):
+    if line.startswith("| class | .S arch"):
+        in_table = True
+        continue
+    if not in_table:
+        continue
+    if line.startswith("| **grand total**"):
+        gc = [c.strip().strip("*") for c in line.strip().strip("|").split("|")]
+        gnums = [int(c) for c in gc[1:]]
+        gwant = [sum(cols[k].values()) for k in
+                 ("s arch", "s non", "inline arch", "inline non")]
+        assert gnums[:4] == gwant, (gnums[:4], gwant)
+        assert gnums[4] == sum(gwant) == grand, (gnums[4], grand)
+        break
+    if line.startswith("| **primitive subtotal**"):
+        pc = [c.strip().strip("*") for c in line.strip().strip("|").split("|")]
+        pnums = [int(c) for c in pc[1:]]
+        pwant = [sum(cols[k][c] for c in order) for k in
+                 ("s arch", "s non", "inline arch", "inline non")]
+        assert pnums[:4] == pwant, (pnums[:4], pwant)
+        assert pnums[4] == sum(pnums[:4]), (pnums[4], sum(pnums[:4]))
+        continue
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    if len(cells) != 6 or cells[0].startswith("**") or cells[0] == "class" \
+            or cells[0].startswith("---"):
+        continue
+    table[cells[0]] = [
+        0 if c.strip("*").strip() in ("—", "-", "") else int(c.strip("*"))
+        for c in cells[1:]]
+assert table, "STATUS table not found"
+classes = set(a) | set(b) | set(di) | set(ni)
+assert set(table) == classes, (set(table) ^ classes)
+for cls in sorted(classes):
+    want = ([cols["s arch"][cls], cols["s non"][cls],
+             cols["inline arch"][cls], cols["inline non"][cls]])
+    assert table[cls][:4] == want, (cls, table[cls][:4], want)
+    assert table[cls][4] == sum(want), (cls, table[cls][4])
+    assert table[cls][4] == sum(v[cls] for v in cols.values()), cls
 print(f"RECONCILE grand={grand} arch_primitive={prim} "
-      f"cross_surface_differences={len(rows)}")
+      f"cross_surface_differences={len(rows)} status_table_classes={len(table)}")
 PY
 
 if [ "$fail" -eq 0 ]; then
