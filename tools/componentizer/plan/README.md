@@ -105,7 +105,10 @@ and retaining the original dumps under `--out`. This is a bounded layout
 check. Direct scalar typedef pointees are classified only when both object
 DWARF chains end in built-in scalar types; the complete printed chains must
 match. Other typedefs, deeper pointer targets, pointer provenance, lifetime
-and callable admission remain unresolved. Run it with
+and callable admission remain unresolved. `import_typedef_member_compare.py`
+separately compares printed declarations for plain typedef pointer members
+of matched direct aggregates; its report is diagnostic and is not currently
+attached to the contract. Run the layout audit with
 `--prototypes` on `import-dwarf-checks.tsv`, the same `--build` directory, and
 a raw `--out` directory.
 When `plan.py` receives `--object-build` together with the BTF probe options,
