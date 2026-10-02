@@ -54,6 +54,25 @@ static void describeIoPortEffect(Module &M, FunctionCallee callee, bool read) {
   debug.finalize();
 }
 
+static void describeFatalEffect(Module &M, FunctionCallee callee) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  effect->addFnAttr(Attribute::NoReturn);
+  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("fatal effect requires BTF debug metadata");
+  DIBuilder debug(M, true);
+  DIFile *file = unit->getFile();
+  auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr}));
+  auto *subprogram = debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized);
+  effect->setSubprogram(subprogram);
+  debug.finalize();
+}
+
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     const char *path = std::getenv("P_X86_RECORD");
@@ -295,6 +314,37 @@ struct Lower : PassInfoMixin<Lower> {
         for (Instruction &I : make_early_inc_range(B)) {
           auto *call = dyn_cast<CallBase>(&I);
           if (!call) continue;
+          if (auto *intrinsic = dyn_cast<IntrinsicInst>(call))
+            if (intrinsic->getIntrinsicID() == Intrinsic::umul_with_overflow &&
+                call->arg_size() == 2 &&
+                call->getArgOperand(0)->getType()->isIntegerTy(64)) {
+              IRBuilder<> builder(call);
+              builder.SetCurrentDebugLocation(call->getDebugLoc());
+              Value *a = call->getArgOperand(0), *b = call->getArgOperand(1);
+              Value *mask = builder.getInt64(0xffffffffULL);
+              Value *a0 = builder.CreateAnd(a, mask);
+              Value *a1 = builder.CreateLShr(a, 32);
+              Value *b0 = builder.CreateAnd(b, mask);
+              Value *b1 = builder.CreateLShr(b, 32);
+              Value *p0 = builder.CreateMul(a0, b0);
+              Value *p1 = builder.CreateMul(a1, b0);
+              Value *p2 = builder.CreateMul(a0, b1);
+              Value *p3 = builder.CreateMul(a1, b1);
+              Value *middle = builder.CreateAdd(
+                  builder.CreateAdd(builder.CreateLShr(p0, 32),
+                                    builder.CreateAnd(p1, mask)),
+                  builder.CreateAnd(p2, mask));
+              Value *high = builder.CreateAdd(
+                  builder.CreateAdd(p3, builder.CreateLShr(p1, 32)),
+                  builder.CreateAdd(builder.CreateLShr(p2, 32),
+                                    builder.CreateLShr(middle, 32)));
+              Value *result = PoisonValue::get(call->getType());
+              result = builder.CreateInsertValue(result, builder.CreateMul(a, b), 0);
+              result = builder.CreateInsertValue(result,
+                  builder.CreateICmpNE(high, builder.getInt64(0)), 1);
+              call->replaceAllUsesWith(result);
+              call->eraseFromParent(); ++changed; continue;
+            }
           auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!assembly) continue;
           std::string signature;
@@ -310,6 +360,16 @@ struct Lower : PassInfoMixin<Lower> {
           Value *replacement = nullptr;
           if (rule == "annotation_nop" && isa<CallInst>(call) && call->use_empty() &&
               all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
+            call->eraseFromParent(); ++changed; continue;
+          }
+          if (rule == "effect_fatal_bug" && isa<CallInst>(call) &&
+              call->arg_empty() && call->getType()->isVoidTy() &&
+              isa<UnreachableInst>(call->getNextNode())) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_fatal_bug",
+                FunctionType::get(builder.getVoidTy(), false));
+            describeFatalEffect(M, effect);
+            builder.CreateCall(effect);
             call->eraseFromParent(); ++changed; continue;
           }
           if ((rule == "kop_compiler_barrier" || rule == "kop_pause") &&

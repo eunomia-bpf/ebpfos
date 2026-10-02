@@ -114,6 +114,11 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) == \
             b"~{memory},~{dirflag},~{fpsr},~{flags}":
         return "pause", "ready"
+    if (asm == " ud2 " and signature == "void ()" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"~{dirflag},~{fpsr},~{flags}"):
+        return "fatal_bug", "ready"
     if (asm == "inb ${1:w}, ${0:b}" and signature == "i8 (i16)" and
             row.get("side_effect") == "1" and row.get("call_kind") == "call" and
             base64.b64decode(row["constraints_b64"]) ==
@@ -379,6 +384,7 @@ def main():
                     "bit64_set_nolock": "kop_bit64_set_nolock",
                     "compiler_barrier": "kop_compiler_barrier",
                     "pause": "kop_pause",
+                    "fatal_bug": "effect_fatal_bug",
                     "io_port_read8": "effect_io_port_read8",
                     "io_port_write8": "effect_io_port_write8",
                     "tzcnt64": "kop_tzcnt64",
