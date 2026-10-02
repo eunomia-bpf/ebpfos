@@ -5,7 +5,8 @@ import pathlib
 import subprocess
 import tempfile
 
-from plan import attach_lock_candidates, combined_cut, cut, external_definitions, external_entries
+from plan import (attach_lock_candidates, attach_wait_handoffs, combined_cut, cut,
+                  external_definitions, external_entries)
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
@@ -100,6 +101,24 @@ def main():
             assert row["must_lock_candidate_paths"] == ["spin:example.guard"]
             assert "must_lock_unknown_kinds" not in row
             assert row["must_lock_records"] == 2
+        wait = {"classification": "L1_service", "effect_kind": "wait",
+                "callee": "wait_handoff", "must_lock": "-"}
+        partial = {**wait, "callee": "partial_wait"}
+        unit["signatures"]["wait_handoff"] = "i32 (ptr, ptr)"
+        unit["signatures"]["partial_wait"] = "i32 (ptr, ptr)"
+        imported["kernel/wait.c"]["calls"]["wait_handoff"].update(
+            {"spin_unlock_irq", "schedule", "spin_lock_irq"})
+        imported["kernel/wait.c"]["calls"]["partial_wait"].update(
+            {"spin_unlock_irq", "schedule"})
+        audit["objects"]["example"]["imports"] = [wait, partial]
+        audit["objects"]["example"]["combined_cut"]["imports"] = [wait.copy(), partial.copy()]
+        attach_wait_handoffs(audit, imported,
+                             {name: [("kernel/wait.c", "i32 (ptr, ptr)")]
+                              for name in ("wait_handoff", "partial_wait")})
+        assert wait["wait_handoff_candidate"]["kind"] == "irq_spin"
+        assert audit["objects"]["example"]["combined_cut"]["imports"][0][
+            "wait_handoff_candidate"]["provider"] == "kernel/wait.c"
+        assert "wait_handoff_candidate" not in partial
     print("planner cut fixture: ok")
 
 

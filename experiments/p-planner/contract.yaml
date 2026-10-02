@@ -348,6 +348,14 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      wait_handoff_candidate:
+        kind: irq_spin
+        provider: kernel/sched/build_utility.c
+        llvm_signature: i32 (ptr, ptr)
+        provider_calls:
+        - schedule
+        - spin_lock_irq
+        - spin_unlock_irq
     - caller: eventfd_write
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:265
@@ -379,6 +387,14 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      wait_handoff_candidate:
+        kind: irq_spin
+        provider: kernel/sched/build_utility.c
+        llvm_signature: i32 (ptr, ptr)
+        provider_calls:
+        - schedule
+        - spin_lock_irq
+        - spin_unlock_irq
     - caller: eventfd_read
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:230
@@ -930,6 +946,14 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        wait_handoff_candidate:
+          kind: irq_spin
+          provider: kernel/sched/build_utility.c
+          llvm_signature: i32 (ptr, ptr)
+          provider_calls:
+          - schedule
+          - spin_lock_irq
+          - spin_unlock_irq
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __trace_set_current_state
@@ -977,6 +1001,14 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        wait_handoff_candidate:
+          kind: irq_spin
+          provider: kernel/sched/build_utility.c
+          llvm_signature: i32 (ptr, ptr)
+          provider_calls:
+          - schedule
+          - spin_lock_irq
+          - spin_unlock_irq
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __trace_set_current_state

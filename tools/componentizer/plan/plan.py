@@ -750,6 +750,31 @@ def attach_lock_candidates(contracts, data):
                     row["must_lock_records"] = len(records)
 
 
+def attach_wait_handoffs(contracts, data, definitions):
+    patterns = (("irq_spin", {"spin_unlock_irq", "schedule", "spin_lock_irq"}),
+                ("spin", {"spin_unlock", "schedule", "spin_lock"}))
+    for plan in contracts["objects"].values():
+        for cut in (plan, plan["combined_cut"]):
+            for imp in cut["imports"]:
+                if imp["classification"] != "L1_service" or imp.get("effect_kind") != "wait":
+                    continue
+                source = imp.get("source", plan["source"])
+                consumer_sig = data[source]["signatures"].get(imp["callee"])
+                providers = [(module, sig) for module, sig in definitions.get(imp["callee"], ())
+                             if sig and sig == consumer_sig]
+                if len(providers) != 1:
+                    continue
+                provider, sig = providers[0]
+                calls = data[provider]["calls"].get(imp["callee"], set())
+                for kind, required in patterns:
+                    if required <= calls:
+                        imp["wait_handoff_candidate"] = {
+                            "kind": kind, "provider": provider,
+                            "llvm_signature": sig,
+                            "provider_calls": sorted(required)}
+                        break
+
+
 def import_object_evidence(contracts, build, out, raw_out):
     audit = raw_out / "import-types"
     audit.mkdir(parents=True, exist_ok=True)
@@ -827,6 +852,7 @@ def main():
                                             args.solver, definitions, providers)
         contracts["objects"][name] = plan
     attach_lock_candidates(contracts, data)
+    attach_wait_handoffs(contracts, data, definitions)
     if args.btf_checker:
         contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs or "
                                   "recursive BTF type-shape match; pointer ownership, lifetime "
