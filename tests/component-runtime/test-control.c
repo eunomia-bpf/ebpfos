@@ -19,6 +19,7 @@ static struct ebpfos_runtime *runtime;
 static atomic_uint completed;
 static atomic_uint mixed;
 static int gate_closed;
+static int fail_resume;
 static uint8_t schema[32] = { 1, 2, 3 };
 static unsigned int partial_releases;
 
@@ -36,11 +37,17 @@ static int quiesce(uint64_t handle, uint64_t epoch, void *unused)
 	return 0;
 }
 
-static void resume(uint64_t handle, void *unused)
+static int resume(uint64_t handle, void *unused)
 {
 	(void)unused;
 	assert(handle == HANDLE && gate_closed);
+	if (fail_resume) {
+		fail_resume = 0;
+		errno = EIO;
+		return -1;
+	}
 	gate_closed = 0;
+	return 0;
 }
 
 static int export_state(const struct ebpfos_runtime_package *old,
@@ -222,6 +229,19 @@ int main(void)
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.epoch == 0 && !info.package);
 	ebpfos_runtime_destroy(runtime);
-	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1");
+
+	/* Publication is committed even if reopening the kernel gate fails. */
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, NULL, &stateless));
+	fail_resume = 1;
+	errno = 0;
+	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
+	assert(errno == EIO && gate_closed);
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 1 && info.package == &v1);
+	assert(!resume(HANDLE, NULL));
+	ebpfos_runtime_destroy(runtime);
+	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1 resume_failure=1");
 	return 0;
 }

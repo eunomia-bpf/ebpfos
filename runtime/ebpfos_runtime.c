@@ -249,8 +249,13 @@ finish:
 		ops.abort_import(package, ops.context);
 	if (exported)
 		ops.release_state(&chunk, ops.context);
-	if (quiesced)
-		ops.resume(handle, ops.context);
+	if (quiesced) {
+		errno = 0;
+		if (ops.resume(handle, ops.context)) {
+			saved_errno = errno ? errno : EIO;
+			result = -1;
+		}
+	}
 	pthread_mutex_lock(&runtime->lock);
 	object = find(runtime, handle);
 	object->replacing = 0;

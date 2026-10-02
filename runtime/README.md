@@ -11,6 +11,9 @@ candidate, and invokes `publish` for one compare-and-publish transaction. The
 schema hash is an application migration check, not a kernel privilege check.
 On an import or publish failure, `abort_import` discards candidate state and
 `resume` reopens the old epoch. The control FD also reopens its gate on close.
+If `resume` fails, replacement returns its error. A publication that already
+committed stays at its new epoch in the control registry; recover the gate by
+retrying resume or closing its control FD before starting another migration.
 For a stateless contract, pass a null schema hash at registration and omit all
 four state hooks (`export_state`, `import_state`, `abort_import`,
 `release_state`); replacement then moves directly from quiesce to publish.

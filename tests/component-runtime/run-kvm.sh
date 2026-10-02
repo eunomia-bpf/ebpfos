@@ -33,7 +33,7 @@ timeout 90 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	>"$result/console.log" 2>&1
 qemu_status=$?
 set -e
-if ! grep -Fq 'COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1' \
+if ! grep -Fq 'COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1 resume_failure=1' \
 	"$result/console.log" || [ "$qemu_status" -ne 1 ]; then
 	printf 'COMPONENT_RUNTIME_CONTROL_KVM_FAIL qemu_status=%s\n' "$qemu_status"
 	tail -40 "$result/console.log"
