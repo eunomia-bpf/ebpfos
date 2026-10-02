@@ -352,6 +352,32 @@ def package_mask(package):
     return json.loads((package / "package-plan.json").read_text())["method_mask"]
 
 
+def package_failure(folder):
+    """Report the first observed package boundary from its raw build artifacts."""
+    source = folder / "source"
+    compile_log = source / "compile.log"
+    if not (source / "source.ll").exists() and compile_log.exists():
+        return first_compile_error(compile_log.read_text(errors="replace"))
+    runner = (folder / "batch-runner.log").read_text(errors="replace")
+    if "cannot find initializer" in runner:
+        return "table_resolution"
+    unsupported = folder / "unsupported-methods.tsv"
+    if unsupported.exists() and "\tno_frame_adapter" in unsupported.read_text():
+        return "no_frame_adapter"
+    for path in sorted(folder.glob("methods/*/unsupported.txt")) + sorted(
+            folder.glob("probes/*/unsupported.txt")):
+        failure = path.read_text(errors="replace")
+        if "source-compatible pointer adapter" in failure:
+            return "pointer_frame_abi"
+        if "unresolved non-effect imports" in failure:
+            return "unmapped_method_imports"
+        if "llc" in failure or "LLVM ERROR" in failure:
+            return "bpf_codegen"
+    if "no source-defined file route method" in runner:
+        return "external_callback"
+    return "generated_package_build"
+
+
 def generated_package(fixture, targets, run, build, btf, x86_inputs):
     """Try P/U first; retain the larger generated route if P cannot cover it."""
     x86 = None
@@ -611,7 +637,8 @@ def main():
                 if package:
                     result["first_failure"] = result["first_failure"] or "no_live_oracle"
                 elif not result["first_failure"]:
-                    result["first_failure"] = "generated_package_build"
+                    result["first_failure"] = (package_failure(package_folder)
+                                               if package_folder else "table_resolution")
             elif not result["first_failure"]:
                 reason, probe_folder = probe_package(row, source, build, plugin, config, run)
                 result["first_failure"] = reason
@@ -641,12 +668,14 @@ def main():
             result["package_compile"] = "pass" if package else "fail"
             result["package_frontend"] = package_frontends[fixture["name"]]
             result["first_failure"] = (result["first_failure"] or "not_kvm_loaded"
-                                       if package else "generated_package_unsupported")
+                                       if package else package_failure(run / "packages" /
+                                                                      fixture["name"]))
             result["evidence"] += ";" + str((run / "packages" /
                 fixture["name"]).relative_to(ROOT))
         elif args.generated_packages and not args.compile_only and fixture and packages.get(fixture["name"]) is None:
             result["package_compile"] = "fail"
-            result["first_failure"] = "generated_package_unsupported"
+            result["first_failure"] = package_failure(run / "packages" /
+                                                      fixture["name"])
             result["evidence"] += ";" + str((run / "packages" /
                 fixture["name"]).relative_to(ROOT))
             if args.x86_ir:
