@@ -64,10 +64,13 @@ def main():
         module_units = [row["module"].removesuffix(".o").replace("/", "__")
                         for row in csv.DictReader(stream, delimiter="\t")]
     units = [args.census / name for name in sorted(["vmlinux", *module_units])]
-    with (args.out / "units.tsv").open("w") as stream:
+    with (args.out / "units.tsv").open("w") as stream, \
+            (args.out / "released-functions.tsv").open("w") as released_stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("unit", "functions", "legacy_direct", "legacy_closure",
                          "strict_direct", "strict_closure", "strict_only", "legacy_only"))
+        released = csv.writer(released_stream, delimiter="\t", lineterminator="\n")
+        released.writerow(("unit", "id", "function", "reason_function"))
         for unit in units:
             inventory = unit / "inventory/functions.tsv"
             forms = unit / "whole-forms.tsv"
@@ -80,6 +83,11 @@ def main():
             with forms.open() as file, args.strict_table.open() as table:
                 strict, strict_direct = blocked_functions(functions, file, table)
             legacy_ids, strict_ids = set(legacy), set(strict)
+            by_id = {int(row["id"]): row for row in functions}
+            for ident in sorted(legacy_ids - strict_ids):
+                reason, _ = legacy[ident]
+                released.writerow((unit.name, ident, by_id[ident]["function"],
+                                   by_id[reason]["function"]))
             counts = (unit.name, len(functions), legacy_direct, len(legacy),
                       strict_direct, len(strict), len(strict_ids - legacy_ids),
                       len(legacy_ids - strict_ids))

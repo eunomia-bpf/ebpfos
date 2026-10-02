@@ -261,6 +261,10 @@ duplicated component copies; inventory is not execution evidence.
 to the retargeted LLVM IR via `!srcloc`, then ranks the first failing asm
 forms by semantic class. It counts candidate classes and source units
 separately; this is a diagnostic report, not a lowering or verifier result.
+`global_preflight.py` also writes `released-functions.tsv`: exact link unit,
+function ID/name, and the formerly blocking source function for closures
+released by the proposed table. This list can drive targeted codegen; release
+from preflight is not codegen or verifier admission.
 The real KVM guest loader reached no verifier program in round 1: 20 objects
 could not resolve external BTF, two used unsupported extern sections, one
 lacked a BPF program type, and one contained no recognized program. A
