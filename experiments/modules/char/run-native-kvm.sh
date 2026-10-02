@@ -21,9 +21,13 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     if [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
         cp "$M3_GENERATED_PACKAGE_DIR/provider.bpf.o" \
             "$RUN/objects/char-provider.bpf.o"
-        cp "$M3_GENERATED_PACKAGE_DIR/effect-ids.bin" \
-            "$M3_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
-        SOURCE_FLAGS="$SOURCE_FLAGS -DM3_SOURCE_PROVIDER -DM3_GENERATED_PACKAGE -I$M3_GENERATED_PACKAGE_DIR"
+        cp "$M3_GENERATED_PACKAGE_DIR/provider.descriptor.bin" "$RUN/records/"
+        "$ROOT/kernel/tools/bpf/bpftool/bpftool" btf dump file "$BUILD/vmlinux" \
+            format raw > "$RUN/btf.raw"
+        python3 "$ROOT/tools/componentizer/package/rebind.py" \
+            --object "$RUN/objects/char-provider.bpf.o" \
+            --btf "$RUN/btf.raw" --out "$RUN/records" > "$RUN/rebind.log"
+        SOURCE_FLAGS="$SOURCE_FLAGS -DM3_SOURCE_PROVIDER -DM3_GENERATED_PACKAGE -I$RUN/records -I$M3_GENERATED_PACKAGE_DIR"
     else
         sh "$ROOT/experiments/modules/char/build-source-provider.sh" \
             "$RUN/source-provider" > "$RUN/source-provider.log"

@@ -34,6 +34,13 @@ consume the package directory through `M2_GENERATED_PACKAGE_DIR` or
 `M3_GENERATED_PACKAGE_DIR`. Arena compat execution provides isolation, not
 verification; admission requires the stock kernel verifier.
 
+Numeric effect BTF IDs belong to the kernel image used at load time. When a
+package is reused with a later image, run `rebind.py --object provider.bpf.o
+--btf current-btf.raw --out deployment-records` and load its fresh
+`effect-ids.bin` and `effect-names.h`. The tool derives the ordered import
+names from the ELF object; an import absent from the target BTF fails before
+load. The M3 char KVM runner performs this rebinding for supplied packages.
+
 `build.py` runs the source compiler, effect lowering, method extraction,
 wrapper generation, BPF link and sealing in one command. It probes each
 network or block route method separately; methods whose lowering, frame
