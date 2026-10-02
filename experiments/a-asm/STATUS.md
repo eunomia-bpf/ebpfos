@@ -20,14 +20,15 @@ runs leave the four committed arch deliverables byte-identical.
 `form-coverage.py` and `cross-surface-check.py` regenerate their tables from
 the four scans; the latter exits non-zero if the two rule tables disagree on
 any mnemonic beyond the enumerated legitimate cases.
-`check.sh` runs the arch scans plus both analyses and asserts the inventory
-properties below; it prints `A_ASM_CHECK_PASS`:
+`check.sh` runs all four scans (arch and `--whole-tree`) plus both analyses
+and asserts the inventory properties below; it prints `A_ASM_CHECK_PASS`:
 
-- the scans reconcile (`sum(per-class) == sum(per-file) == grand total`);
-- the four committed arch deliverables (`s-directives.tsv`, `s-files.tsv`,
-  `SUMMARY-S.md`, `nonarch-s-*`, `SUMMARY-nonarch.md`, plus the inline
-  `inline-asm.tsv`/`inline-asm-summary.tsv`/`SUMMARY-C.md`) are byte-identical
-  after regeneration;
+- every scan reconciles (`sum(per-class) == sum(per-file) == grand total`);
+- all twelve committed scan deliverables (`s-directives.tsv`, `s-files.tsv`,
+  `SUMMARY-S.md`, `nonarch-s-directives.tsv`, `nonarch-s-files.tsv`,
+  `SUMMARY-nonarch.md`, `inline-asm.tsv`, `inline-asm-summary.tsv`,
+  `SUMMARY-C.md`, `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`,
+  `SUMMARY-nonarch-C.md`) are byte-identical after regeneration;
 - `cross-surface.tsv` has no `mismatch` rows, only the enumerated legitimate
   cross-surface cases;
 - the four-scan table below equals the scans: every per-class cell matches its
