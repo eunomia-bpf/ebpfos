@@ -56,6 +56,34 @@ def writable_definitions(ir):
     return sorted(result)
 
 
+def module_assembly(ir):
+    """Group retained module assembly by section for KOperation discovery."""
+    rows = []
+    active = None
+    section_start = re.compile(r'^\.(?:push)?section\s+("[^"]+"|[^,\s]+)\s*,\s*"([^"]+)"')
+    for raw in re.findall(r'^module asm "(.*)"$', ir, re.MULTILINE):
+        line = re.sub(r'\\([0-9A-Fa-f]{2})',
+                      lambda match: chr(int(match.group(1), 16)), raw)
+        stripped = line.strip()
+        start = section_start.match(stripped)
+        if start:
+            if active:
+                rows.append(active)
+            section, flags = start.groups()
+            active = (section.strip('"'), 'machine_candidate' if 'x' in flags
+                      else 'unclassified', [line])
+        elif active:
+            active[2].append(line)
+        elif stripped:
+            rows.append(('', 'unclassified', [line]))
+        if active and ('.previous' in stripped or stripped.startswith('.popsection')):
+            rows.append(active)
+            active = None
+    if active:
+        rows.append(active)
+    return rows
+
+
 def provider_slices(target, provider_roots, provider_files, plugin):
     """Keep only each import and its same-translation-unit call closure."""
     paths = []
@@ -153,6 +181,13 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                 "-o", str(subprograms)], target / "subprograms.log"):
         return unit, "subprogram_failed", 0, 0, 0
     text = subprograms.read_text()
+    with (target / "module-assembly.tsv").open("w") as stream:
+        stream.write("section\tclass\tform_id\tassembly_b64\n")
+        for section, kind, lines in module_assembly(text):
+            assembly = "\n".join(lines)
+            form_id = hashlib.sha256(assembly.encode()).hexdigest()[:16]
+            stream.write(f"{section}\t{kind}\t{form_id}\t"
+                         f"{base64.b64encode(assembly.encode()).decode()}\n")
     resolved = sum(defined(text, name) for name in imports[key])
     with (target / "imports.tsv").open("w") as stream:
         stream.write("import\tstatus\n")
@@ -182,8 +217,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
     inline_asm = len(asm_rows)
     intrinsics = len(set(re.findall(r"@llvm\.(?:x86|read_register|write_register)[^\s(]*", text)))
     bitcode = target / "native-closure.bc"
-    # Module asm export/initcall records can name symbols that code never calls.
-    # Strip those lines only from this inventory copy, never from codegen IR.
+    # Module-assembly relocations are inventoried above, separately from C
+    # call imports. llvm-nm on this copy sees only IR-level unresolved names.
     inventory = "\n".join(line for line in text.splitlines()
                           if not line.startswith("module asm ")) + "\n"
     with (target / "assemble.log").open("w") as log:
