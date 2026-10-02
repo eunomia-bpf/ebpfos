@@ -8,18 +8,20 @@ import time
 
 socket_path, log_path = sys.argv[1:3]
 mode = sys.argv[3] if len(sys.argv) > 3 else "port"
-if mode not in ("port", "block", "net", "scsi", "balloon"):
+if mode not in ("port", "block", "net", "scsi", "balloon", "stats"):
     raise ValueError(mode)
 marker = {"port": "M3_CONTROL_TRIGGER phase=",
           "block": "M3_BLK_TRIGGER phase=",
           "net": "M3_NET_TRIGGER phase=",
           "scsi": "M3_SCSI_EVENT_TRIGGER phase=",
-          "balloon": "M3_BALLOON_TRIGGER phase="}[mode]
+          "balloon": "M3_BALLOON_TRIGGER phase=",
+          "stats": "M3_STATS_TRIGGER phase="}[mode]
 done = {"port": "M3_CONTROL_GUEST_RC=",
         "block": "M3_BLK_GUEST_RC=",
         "net": "M3_NET_GUEST_RC=",
         "scsi": "M3_SCSI_EVENT_GUEST_RC=",
-        "balloon": "M3_BALLOON_GUEST_RC="}[mode]
+        "balloon": "M3_BALLOON_GUEST_RC=",
+        "stats": "M3_STATS_GUEST_RC="}[mode]
 deadline = time.monotonic() + 100
 while not Path(socket_path).exists():
     if time.monotonic() > deadline:
@@ -43,6 +45,7 @@ with socket.socket(socket.AF_UNIX) as connection:
     position = 0
     pending = b""
     seen = set()
+    last_update = 0
     while len(seen) < 4:
         if time.monotonic() > deadline:
             raise TimeoutError(f"guest reached only {sorted(seen)}")
@@ -76,7 +79,7 @@ with socket.socket(socket.AF_UNIX) as connection:
                     "driver": "scsi-hd", "id": f"hot{number}",
                     "drive": f"hot{number}", "bus": "scsi0.0",
                     "scsi-id": number + 1}})
-            else:
+            elif mode == "balloon":
                 target = (1920 if number % 2 == 0 else 2048) << 20
                 execute({"execute": "balloon", "arguments": {"value": target}})
                 limit = time.monotonic() + 20
@@ -87,7 +90,21 @@ with socket.socket(socket.AF_UNIX) as connection:
                     if time.monotonic() > limit:
                         raise TimeoutError(f"balloon phase {number}: {actual} != {target}")
                     time.sleep(0.05)
-            detail = f" target={target} actual={actual}" if mode == "balloon" else ""
+            elif mode == "stats":
+                limit = time.monotonic() + 15
+                while True:
+                    guest_stats = execute({"execute": "qom-get", "arguments": {
+                        "path": "/machine/peripheral/balloon0",
+                        "property": "guest-stats"}})["return"]
+                    updated = guest_stats["last-update"]
+                    if updated > last_update:
+                        last_update = updated
+                        break
+                    if time.monotonic() > limit:
+                        raise TimeoutError(f"stats phase {number}: {guest_stats}")
+                    time.sleep(0.05)
+            detail = (f" target={target} actual={actual}" if mode == "balloon" else
+                      f" last_update={last_update}" if mode == "stats" else "")
             print(f"M3_QMP_EVENT mode={mode} phase={number}{detail}", flush=True)
             seen.add(number)
         time.sleep(0.05)

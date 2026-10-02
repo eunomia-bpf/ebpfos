@@ -1,0 +1,22 @@
+{
+  "source": "drivers/virtio/virtio_balloon.c",
+  "callback": "stats_request",
+  "registration_function": "init_vqs",
+  "remove_functions": ["virtballoon_remove", "virtballoon_freeze"],
+  "queue_type": "virtqueue",
+  "queue_device_field": "vdev",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "device_dev_field": "dev",
+  "owner_type": "virtio_balloon",
+  "owner_device_field": "vdev",
+  "owner_queue_field": "stats_vq",
+  "owner_work_field": "update_balloon_stats_work",
+  "owner_stop_lock_field": "stop_update_lock",
+  "owner_stop_field": "stop_update",
+  "owner_wake_lock_field": "wakeup_lock",
+  "owner_mask_field": "wakeup_signal_mask",
+  "owner_processing_field": "processing_wakeup_event",
+  "workqueue_symbol": "system_freezable_wq",
+  "mask_bit": 2
+}

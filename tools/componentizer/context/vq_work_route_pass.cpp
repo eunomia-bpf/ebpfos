@@ -17,6 +17,9 @@ struct Rule {
   std::string callback, registration, removals;
   std::string workqueue;
   unsigned queueDevice, devicePrivate, ownerQueue, ownerWork;
+  bool pmWork = false;
+  unsigned ownerDevice = 0, deviceDev = 0, stopLock = 0, stop = 0;
+  unsigned wakeLock = 0, wakeMask = 0, processing = 0, maskBit = 0;
 };
 
 static Rule readRule() {
@@ -28,6 +31,15 @@ static Rule readRule() {
         rule.queueDevice >> rule.devicePrivate >> rule.ownerQueue >>
         rule.ownerWork >> rule.workqueue))
     report_fatal_error("invalid virtqueue work route config");
+  std::string effect;
+  if (input >> effect) {
+    if (effect != "pm_work" ||
+        !(input >> rule.ownerDevice >> rule.deviceDev >> rule.stopLock >>
+          rule.stop >> rule.wakeLock >> rule.wakeMask >>
+          rule.processing >> rule.maskBit))
+      report_fatal_error("invalid virtqueue PM work route config");
+    rule.pmWork = true;
+  }
   return rule;
 }
 
@@ -50,6 +62,7 @@ struct Route : PassInfoMixin<Route> {
     LLVMContext &context = module.getContext();
     Type *pointer = PointerType::getUnqual(context);
     Type *i8 = Type::getInt8Ty(context);
+    Type *i32 = Type::getInt32Ty(context);
     Type *i64 = Type::getInt64Ty(context);
     Type *voidType = Type::getVoidTy(context);
     Function *trampoline = Function::Create(native->getFunctionType(),
@@ -67,12 +80,29 @@ struct Route : PassInfoMixin<Route> {
     if (!workqueue)
       report_fatal_error("selected workqueue symbol missing");
     Value *wq = builder.CreateLoad(pointer, workqueue);
-    FunctionCallee dispatch = module.getOrInsertFunction(
-        "ebpfos_restricted_work", FunctionType::get(voidType,
-            {pointer, pointer, pointer, pointer, i64}, false));
-    cast<Function>(dispatch.getCallee())->setDSOLocal(true);
-    builder.CreateCall(dispatch, {vq, native, work, wq,
-                                  ConstantInt::get(i64, 0)});
+    if (rule.pmWork) {
+      Value *stopLock = builder.CreateConstGEP1_64(i8, owner, rule.stopLock);
+      Value *stop = builder.CreateConstGEP1_64(i8, owner, rule.stop);
+      Value *wakeLock = builder.CreateConstGEP1_64(i8, owner, rule.wakeLock);
+      Value *wakeMask = builder.CreateConstGEP1_64(i8, owner, rule.wakeMask);
+      Value *processing = builder.CreateConstGEP1_64(i8, owner, rule.processing);
+      Value *dev = builder.CreateConstGEP1_64(i8, device, rule.deviceDev);
+      FunctionCallee dispatch = module.getOrInsertFunction(
+          "ebpfos_restricted_pm_work", FunctionType::get(voidType,
+              {pointer, pointer, pointer, pointer, pointer, pointer,
+               pointer, pointer, pointer, pointer, i32}, false));
+      cast<Function>(dispatch.getCallee())->setDSOLocal(true);
+      builder.CreateCall(dispatch, {vq, native, stopLock, stop, wakeLock,
+                                    wakeMask, processing, dev, work, wq,
+                                    ConstantInt::get(i32, rule.maskBit)});
+    } else {
+      FunctionCallee dispatch = module.getOrInsertFunction(
+          "ebpfos_restricted_work", FunctionType::get(voidType,
+              {pointer, pointer, pointer, pointer, i64}, false));
+      cast<Function>(dispatch.getCallee())->setDSOLocal(true);
+      builder.CreateCall(dispatch, {vq, native, work, wq,
+                                    ConstantInt::get(i64, 0)});
+    }
     builder.CreateRetVoid();
 
     unsigned stores = 0;
@@ -94,7 +124,9 @@ struct Route : PassInfoMixin<Route> {
       if (!store || !store->getValueOperand()->getType()->isPointerTy()) continue;
       auto *field = dyn_cast<GEPOperator>(
           store->getPointerOperand()->stripPointerCasts());
-      if (field && offsetIs(layout, field, rule.ownerQueue))
+      if (field && offsetIs(layout, field, rule.ownerQueue) &&
+          field->getPointerOperand()->stripPointerCasts() ==
+              registration->getArg(0))
         ownerStores.push_back(store);
     }
     if (ownerStores.size() != 1)
@@ -104,8 +136,12 @@ struct Route : PassInfoMixin<Route> {
         FunctionType::get(voidType, {pointer, pointer}, false));
     cast<Function>(add.getCallee())->setDSOLocal(true);
     builder.SetInsertPoint(ownerStores[0]->getNextNode());
+    Value *registeredOwner = registration->getArg(0);
+    if (rule.pmWork)
+      registeredOwner = builder.CreateLoad(pointer,
+          builder.CreateConstGEP1_64(i8, registeredOwner, rule.ownerDevice));
     builder.CreateCall(add, {ownerStores[0]->getValueOperand(),
-                             registration->getArg(0)});
+                             registeredOwner});
 
     FunctionCallee remove = module.getOrInsertFunction(
         "ebpfos_restricted_work_unregister",
