@@ -3,9 +3,8 @@
 - **Live block callbacks:** unchanged null_blk softirq/hrtimer and bandwidth
   timer, plus NBD softirq, passed all phases in KVM. Raw:
   `results/m3-restricted-fault-20261001/`; see `nbd-summary.md`, `bandwidth-summary.md`.
-- **Live HPET hard IRQ:** unchanged callback, generated route and generic
-  shared-status effect passed all phases on `/dev/hpet`. Raw:
-  `results/m3-hpet-live-20261001T204457Z/`; see `hpet-summary.md`.
+- **Live HPET hard IRQ:** unchanged callback passed all phases on `/dev/hpet`.
+  Raw: `results/m3-hpet-live-20261001T204457Z/`; see `hpet-summary.md`.
 - **Live virtio console hard IRQ:** unchanged `out_intr` passed fault fallback,
   16 source IRQs and native return on `/dev/vport0p1`. Raw:
   `results/m3-vconsole-live-20261001T211758Z/`; see `virtio-console-summary.md`.
@@ -26,15 +25,15 @@
 - **Live virtio-net config IRQ:** unchanged `virtnet_config_changed` passed
   all phases with QMP link changes. Raw: `results/m3-vnet-config-live-20261001/`.
 - **Live virtio-SCSI control hard IRQ:** unchanged `virtscsi_ctrl_done`
-  compiled as non-sleepable BPF with zero imports; device resets passed
-  native, fault, eight source hard IRQs and rollback on open fds. Raw:
-  `results/m3-vq-drain-20261002/live2/guest.log`; see
-  `virtio-scsi-control-drain-summary.md`.
-- **Live virtio-net RX hard IRQ:** unchanged `skb_recv_done` passed native,
-  fault, source and rollback on an open socket. Raw:
-  `results/m3-vnet-rx-live-20261001/`.
+  passed native, fault, eight source IRQs and rollback on open fds. Raw:
+  `results/m3-vq-drain-20261002/live2/guest.log`.
+- **Live virtio-net RX hard IRQ:** unchanged `skb_recv_done` passed all
+  phases on an open socket. Raw: `results/m3-vnet-rx-live-20261001/`.
 - **Live virtio-net TX hard IRQ:** unchanged `skb_xmit_done` reused NAPI;
   pings passed all phases, zero-weight stayed native, RX/config regressed.
   Raw: `results/m3-vnet-tx-live-20261001/`; see `virtio-net-tx-live-summary.md`.
-- Next: extend the generic drain delivery to block and SCSI request
-  completions, then live `virtblk_done` takeover under I/O.
+- **Virtio block request-drain provider:** unchanged `virtblk_done` compiled
+  as non-sleepable BPF with zero imports; eight bounded intent cases passed
+  the stock verifier in KVM. Raw: `results/m3-vblk-drain-20261002/load3/guest.log`.
+- Next: extend the generic drain delivery to block requests, then live
+  `virtblk_done` takeover under I/O with fault fallback and native return.

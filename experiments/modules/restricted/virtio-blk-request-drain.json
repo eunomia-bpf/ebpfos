@@ -1,0 +1,18 @@
+{
+  "source": "drivers/block/virtio_blk.c",
+  "callback": "virtblk_done",
+  "queue_type": "virtqueue",
+  "queue_device_field": "vdev",
+  "queue_index_field": "index",
+  "device_type": "virtio_device",
+  "device_private_field": "priv",
+  "owner_type": "virtio_blk",
+  "owner_array_field": "vqs",
+  "owner_disk_field": "disk",
+  "element_type": "virtio_blk_vq",
+  "element_queue_field": "vq",
+  "disk_type": "gendisk",
+  "disk_queue_field": "queue",
+  "request_type": "request",
+  "pdu_type": "virtblk_req"
+}
