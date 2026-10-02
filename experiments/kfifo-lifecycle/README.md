@@ -24,6 +24,8 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch64mapmove-<run> dispatch64mapmove
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128mapmove-<run> dispatch128mapmove
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256mapmove-<run> dispatch256mapmove
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128mapshared-<run> dispatch128mapshared
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128maploop-<run> dispatch128maploop
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -120,6 +122,25 @@ first obstacle; duplicated dispatch and copy paths become expensive to
 verify. The data do not establish how an automatic planner would share
 paths, preserve ownership across calls or scale to full kernel objects.
 The ARRAY map supplies storage, not component isolation or verification.
+
+Two 128-byte variants tested whether code sharing could reduce the verifier
+cost. With `run_capacity` marked `noinline`, LLVM emitted a 336-byte entry
+and a 6,096-byte `.text` subprogram, but the fixed experiment loader from
+commit `59f89c7` rejected it **before verifier load** with
+`unlinked BPF-to-BPF closure in syscall/kfifo_lifecycle`. The raw object
+and guest console are in
+`results/kfifo-lifecycle-dispatch128mapshared-20261002/`. This identifies a
+loader closure requirement for this shape; it says nothing about verifier
+acceptance of the shared subprogram.
+
+The other variant asked Clang to preserve the buffer-fill and result-check
+loops. The unroll-disable metadata survived into the final IR, but the BPF
+entry bytes were identical to the ordinary 128-byte map result (SHA-256
+`307002366c5408df97a2c6e131e98024de47912fef48ab15aa413eb8453306fa`).
+The verifier again stopped at 1,000,001 processed instructions. Its raw
+output is in `results/kfifo-lifecycle-dispatch128maploop-20261002/`.
+Those two loops were not the cause of the observed code duplication in this
+build.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each

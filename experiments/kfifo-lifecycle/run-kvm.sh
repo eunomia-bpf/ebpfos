@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -32,6 +32,8 @@ else
 fi
 max_flag=
 map_flag=
+shared_flag=
+loop_flag=
 if [ "$size_mode" = dispatch32 ]; then
 	max_flag=-DMAX_CAPACITY=32
 elif [ "$size_mode" = dispatch64 ]; then
@@ -49,6 +51,14 @@ elif [ "$size_mode" = dispatch64mapmove ]; then
 elif [ "$size_mode" = dispatch128mapmove ]; then
 	max_flag=-DMAX_CAPACITY=128
 	map_flag=-DMAP_BACKED
+elif [ "$size_mode" = dispatch128mapshared ]; then
+	max_flag=-DMAX_CAPACITY=128
+	map_flag=-DMAP_BACKED
+	shared_flag=-DSHARED_RUN_CAPACITY
+elif [ "$size_mode" = dispatch128maploop ]; then
+	max_flag=-DMAX_CAPACITY=128
+	map_flag=-DMAP_BACKED
+	loop_flag=-DPRESERVE_LOOPS
 elif [ "$size_mode" = dispatch256map ] || [ "$size_mode" = dispatch256mapmove ]; then
 	max_flag=-DMAX_CAPACITY=256
 	map_flag=-DMAP_BACKED
@@ -57,14 +67,14 @@ case "$size_mode" in
 	dispatch|dispatch32|dispatch64|dispatch128|dispatch256)
 	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
 	;;
-	dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove)
+	dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop)
 	probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
 	;;
 	*)
 	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
 	;;
 esac
-clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag $map_flag \
+clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag $map_flag $shared_flag $loop_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
 	"$probe_source" \
@@ -79,7 +89,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \

@@ -35,7 +35,12 @@ extern int __kfifo_init(struct __kfifo *fifo, void *buffer,
 extern u32 __kfifo_in(struct __kfifo *fifo, const void *buf, u32 len);
 extern u32 __kfifo_out(struct __kfifo *fifo, void *buf, u32 len);
 
-static __attribute__((always_inline)) int run_capacity(struct request *request,
+#ifdef SHARED_RUN_CAPACITY
+#define CAPACITY_ATTR __attribute__((noinline))
+#else
+#define CAPACITY_ATTR __attribute__((always_inline))
+#endif
+static CAPACITY_ATTR int run_capacity(struct request *request,
 						      u32 capacity,
 						      struct buffers *buffers)
 {
@@ -47,12 +52,18 @@ static __attribute__((always_inline)) int run_capacity(struct request *request,
 	__builtin_memset(buffers, 0, sizeof(*buffers));
 	if (__kfifo_init(&fifo, buffers->data, capacity, 1))
 		return -2;
+#ifdef PRESERVE_LOOPS
+#pragma clang loop unroll(disable)
+#endif
 	for (int i = 0; i < MAX_CAPACITY; i++)
 		buffers->source[i] = (unsigned char)(i + 1 + request->base);
 	put = __kfifo_in(&fifo, buffers->source, n);
 	got = __kfifo_out(&fifo, buffers->dest, n);
 	if (put != got || fifo.in != fifo.out)
 		return -3;
+#ifdef PRESERVE_LOOPS
+#pragma clang loop unroll(disable)
+#endif
 	for (int i = 0; i < MAX_CAPACITY; i++) {
 		if (buffers->dest[i] !=
 		    (i < got ? buffers->source[i] : 0))
