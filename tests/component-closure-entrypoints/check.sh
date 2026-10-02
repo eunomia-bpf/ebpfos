@@ -31,7 +31,7 @@ test "$helpers" = 2
 
 cc -O1 -std=c11 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I"$root/cmd" \
 	"$root/tests/component-closure-entrypoints/test-closure.c" \
-	"$root/cmd/ebpfos-sha256.c" -o "$tmp/test-closure"
+	-o "$tmp/test-closure"
 "$tmp/test-closure" "$out/clokvm.bpf.o" "$out/caller-dispatch.bpf.o"
 
 # The direct two-role guest runner must still link against the current UAPI.
@@ -39,6 +39,6 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DDISPATCH_CALL_BTF_ID=1 \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-closure-entrypoints/runner-dispatch.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
+	"$root/cmd/ebpfos-elf.c" \
 	-o "$tmp/runner-dispatch"
 printf '%s\n' 'COMPONENT_CLOSURE_ENTRYPOINTS_CHECK_PASS entries=2 helpers=2 object=ONE'

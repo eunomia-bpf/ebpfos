@@ -12,9 +12,6 @@ IRQ_ABI_ID = 0x454243414C4C0002
 
 def provider_descriptor(abi_id=CALL_ABI_ID, context_size=304, prog_type=31):
     data = bytearray(DESCRIPTOR_SIZE)
-    struct.pack_into("<8sHHI", data, 0, b"EBPFDES1", 1,
-                     DESCRIPTOR_SIZE, DESCRIPTOR_SIZE)
-    struct.pack_into("<II", data, 20, 3, 12)  # component, call provider
     struct.pack_into("<QII", data, 496, abi_id, 1, context_size)
     struct.pack_into("<I", data, 536, prog_type)
     return bytes(data)

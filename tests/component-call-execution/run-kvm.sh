@@ -71,7 +71,7 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	$(test "$mode" != canonical-nsecs || printf '%s' '-DEBPFOS_CANONICAL_NSECS') \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-call-execution/runner.c" "$root/cmd/ebpfos-elf.c" \
-	"$root/cmd/ebpfos-sha256.c" -o "$work/runner"
+	-o "$work/runner"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \
 	-o "$work/guest-debug-exit"

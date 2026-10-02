@@ -48,7 +48,7 @@ cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -pthread \
 	-I"$root/cmd" \
 	-I"$root/kernel/include/uapi" \
 	"$root/tests/component-runtime-replace/runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
+	"$root/cmd/ebpfos-elf.c" \
 	-o "$work/root/bin/runner"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \

@@ -19,7 +19,7 @@ clang -target bpf -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror \
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/tests/component-irq-admission/runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
+	"$root/cmd/ebpfos-elf.c" \
 	-o "$work/root/bin/runner"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \

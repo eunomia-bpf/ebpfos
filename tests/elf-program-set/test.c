@@ -56,12 +56,9 @@ int main(void)
 	const struct ebpfos_program_load_opts opts = {
 		.diagnostic = &diagnostic,
 	};
-	uint8_t expected_packed_digest[32];
-	uint8_t observed_packed_digest[32] = { 0 };
 	uint32_t observed_packed_count = 0;
 	const struct ebpfos_program_load_opts packed_opts = {
 		.prog_type = BPF_PROG_TYPE_SOCKET_FILTER,
-		.load_image_sha256 = observed_packed_digest,
 		.exact_insn_count = &observed_packed_count,
 		.diagnostic = &diagnostic,
 	};
@@ -98,9 +95,6 @@ int main(void)
 	assert(errno == ENOEXEC);
 	assert(diagnostic.load_errno == ENOEXEC);
 	assert(!diagnostic.log_size);
-	assert(!ebpfos_measure_load_image(packed,
-					  sizeof(packed) / sizeof(packed[0]),
-					  expected_packed_digest));
 	assert(ebpfos_load_packed_program_snapshot(
 		       packed, sizeof(packed) - 1, "packed", "entry/raw",
 		       &packed_opts) == -1);
@@ -108,8 +102,6 @@ int main(void)
 	packed_fd = ebpfos_load_packed_program_snapshot(
 		packed, sizeof(packed), "packed", "entry/raw", &packed_opts);
 	assert(observed_packed_count == sizeof(packed) / sizeof(packed[0]));
-	assert(!memcmp(observed_packed_digest, expected_packed_digest,
-		       sizeof(expected_packed_digest)));
 	if (packed_fd >= 0)
 		close(packed_fd);
 	else

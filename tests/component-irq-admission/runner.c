@@ -89,12 +89,6 @@ int main(int argc, char **argv)
 			"raw_tracepoint/irq_provider", &opts);
 	if (prog < 0)
 		return fail("provider load");
-	memcpy(seal.descriptor.magic, EBPFOS_COMPONENT_DESC_V1_MAGIC, 8);
-	seal.descriptor.format_version = EBPFOS_ADMISSION_FORMAT_VERSION;
-	seal.descriptor.header_size = sizeof(seal.descriptor);
-	seal.descriptor.total_size = sizeof(seal.descriptor);
-	seal.descriptor.domain = EBPFOS_COMPONENT_DOMAIN_COMPONENT;
-	seal.descriptor.use = 12;
 	seal.descriptor.abi_id = IRQ_ABI_ID;
 	seal.descriptor.abi_version = 1;
 	seal.descriptor.context_size = 12 * sizeof(uint64_t);

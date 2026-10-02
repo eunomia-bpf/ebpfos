@@ -39,7 +39,7 @@ cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-DDISPATCH_CALL_BTF_ID="$call_id" \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$tests/runner-dispatch.c" "$root/cmd/ebpfos-elf.c" \
-	"$root/cmd/ebpfos-sha256.c" -o "$work/runner"
+	-o "$work/runner"
 cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/runtime/include" -I"$root/kernel/include/uapi" \
 	"$root/cmd/ebpfosctl.c" "$root/runtime/ebpfos_control.c" \

@@ -6,6 +6,6 @@ out="$root/.build/tests/elf-program-set"
 
 mkdir -p "$out"
 ${CC:-cc} -std=c11 -Wall -Wextra -Werror -I"$root/cmd" \
-	"$root/tests/elf-program-set/test.c" "$root/cmd/ebpfos-sha256.c" \
+	"$root/tests/elf-program-set/test.c" \
 	-o "$out/test"
 "$out/test"

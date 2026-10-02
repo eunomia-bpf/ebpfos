@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 #include "ebpfos-elf.h"
-#include "ebpfos-sha256.h"
 
 #include <elf.h>
 #include <errno.h>
@@ -879,41 +878,6 @@ static int patch_relocations(const void *data, size_t size,
 	return 0;
 }
 
-int ebpfos_measure_load_image(const void *image, size_t instruction_count,
-			      uint8_t digest[32])
-{
-	const struct bpf_insn *instructions = image;
-	struct ebpfos_sha256 hash;
-	struct bpf_insn instruction;
-	bool map_second = false;
-	size_t index;
-
-	if (!instructions || !instruction_count || !digest) {
-		errno = EINVAL;
-		return -1;
-	}
-	ebpfos_sha256_init(&hash);
-	for (index = 0; index < instruction_count; index++) {
-		instruction = instructions[index];
-		if (!map_second && instruction.code == (BPF_LD | BPF_DW | BPF_IMM) &&
-		    (instruction.src_reg == BPF_PSEUDO_MAP_FD ||
-		     instruction.src_reg == BPF_PSEUDO_MAP_VALUE)) {
-			instruction.imm = 0;
-			map_second = true;
-		} else if (map_second && instruction.code == 0 &&
-			   instruction.dst_reg == 0 && instruction.src_reg == 0 &&
-			   instruction.off == 0) {
-			instruction.imm = 0;
-			map_second = false;
-		} else {
-			map_second = false;
-		}
-		ebpfos_sha256_update(&hash, &instruction, sizeof(instruction));
-	}
-	ebpfos_sha256_final(&hash, digest);
-	return 0;
-}
-
 static void record_verifier_diagnostic(
 	struct ebpfos_verifier_diagnostic *diagnostic, const char *log,
 	size_t log_capacity, uint32_t kernel_log_true_size, int load_errno,
@@ -1080,9 +1044,6 @@ int ebpfos_load_program_snapshot(const void *data, size_t size,
 	if (ebpfos_build_program_image(data, size, source, section, opts,
 				       &instructions, &instruction_count))
 		goto out;
-	if (opts->load_image_sha256)
-		ebpfos_measure_load_image(instructions, instruction_count,
-					  opts->load_image_sha256);
 	if (opts->exact_insn_count)
 		*opts->exact_insn_count = (uint32_t)instruction_count;
 
@@ -1179,12 +1140,6 @@ int ebpfos_load_packed_program_snapshot(
 	instruction_count = size / sizeof(*instructions);
 	if (!instruction_count || instruction_count > UINT32_MAX) {
 		load_errno = EOVERFLOW;
-		goto out;
-	}
-	if (opts->load_image_sha256 &&
-	    ebpfos_measure_load_image(instructions, instruction_count,
-				      opts->load_image_sha256)) {
-		load_errno = errno ? errno : EINVAL;
 		goto out;
 	}
 	if (opts->exact_insn_count)
