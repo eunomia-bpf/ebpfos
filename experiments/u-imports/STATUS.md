@@ -35,5 +35,6 @@
   109 BPF and 22 stock-verifier admissions in real four-vCPU KVM. Its 186
   unresolved direct calls end at assembly, none at same-build C. Raw
   `results/u-busybox-compilein-20261002/`; details in `BUSYBOX-COMPILE-IN.md`.
-- Next U compile-in awaits a C donor edge; P owns the assembly KOperations.
-  No runtime `D_L` reduction. Arena compat is isolation, not verification.
+- Import follow-up: ten first missing-BTF cases = 1 assembly, 2 native scalars,
+  6 native table addresses, 1 callback store; zero alias calls. Raw `results/u-busybox-import-frontier-20261002/`.
+- Next U compile-in awaits a C donor edge; P owns assembly KOperations. No runtime `D_L` reduction. Arena compat is isolation, not verification.

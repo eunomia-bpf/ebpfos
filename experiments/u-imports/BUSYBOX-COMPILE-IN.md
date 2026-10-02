@@ -37,3 +37,14 @@ same-build C direct callee. The remaining declaration calls need assembly
 KOperations, and the live native table cases need native-reference semantics.
 Verifier admission here is a synthetic load test, not execution or takeover.
 Arena compat provides isolation, not verification; runtime `D_L` is unchanged.
+
+A follow-up import audit of the same guest run classified its ten first
+missing-BTF failures: one assembly static call, two reads of native mutable
+`jiffies`, six native ops-table address uses whose initializers name a C
+callback, and one direct callback-address store. Copying the callback bodies
+would not preserve the native addresses used by those instructions. The exact
+linked IR has eight aliases, only two of functions, and neither function alias
+is called by this image. Thus aliases hide no further direct C callee in this
+set. Row-level evidence is in
+`results/u-busybox-import-frontier-20261002/`; the guest admissions remain
+22/1,071 because this audit made no compiler change or new guest run.
