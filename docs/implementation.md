@@ -32,7 +32,9 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
 `experiments/e2-ownership/`), contributor duty (differential for every passing
 generated package — char `a4f0b07`, dummy `78f18d0`, veth `e4c04b92` — plus
-the `experiments/a-asm` inventory `1460542`). Paused: X (paper draft
+the `experiments/a-asm` inventory `1460542`, extended to the whole kernel
+image `14f7b59b` and cross-referenced against P's lowering table `53ba6be9`).
+Paused: X (paper draft
 `d439246`; experiments first). Stopped: C, E3, T (hand-written components).
 
 ## Key results so far
