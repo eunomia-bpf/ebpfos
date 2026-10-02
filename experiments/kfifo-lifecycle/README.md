@@ -17,6 +17,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch64-<run> dispatch64
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128-<run> dispatch128
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256-<run> dispatch256
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256map-<run> dispatch256map
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -78,6 +79,19 @@ source and destination buffers. The raw IR and compiler errors are in
 observed carrier boundary of this particular stack-local specialization
 shape, not a proof that 256-byte FIFOs cannot be components with an owned
 heap representation.
+
+An independent 256-byte carrier probe places the three byte buffers in one
+768-byte ARRAY map value and keeps the FIFO descriptor local to the call.
+This changes only the data carrier; the same three source-derived methods
+and finite dispatch remain. LLVM 19.1.1 turns eight of the expanded byte
+copy loops back into `llvm.memmove` calls during optimization, then the BPF
+backend rejects the unsupported built-in before verifier load. The raw IR
+and codegen error are in
+`results/kfifo-lifecycle-dispatch256map-20261002/`, with `kvm_executed=no`.
+Disabling LLVM's memcpy and memmove loop idioms did not remove these calls
+in a separate diagnostic IR run. This ARRAY map provides a larger buffer,
+not component isolation or verification; no persistent ownership claim is
+established by this negative result.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each

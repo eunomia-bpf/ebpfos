@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -31,6 +31,7 @@ else
 	size_flag=
 fi
 max_flag=
+map_flag=
 if [ "$size_mode" = dispatch32 ]; then
 	max_flag=-DMAX_CAPACITY=32
 elif [ "$size_mode" = dispatch64 ]; then
@@ -39,16 +40,22 @@ elif [ "$size_mode" = dispatch128 ]; then
 	max_flag=-DMAX_CAPACITY=128
 elif [ "$size_mode" = dispatch256 ]; then
 	max_flag=-DMAX_CAPACITY=256
+elif [ "$size_mode" = dispatch256map ]; then
+	max_flag=-DMAX_CAPACITY=256
+	map_flag=-DMAP_BACKED
 fi
 case "$size_mode" in
 	dispatch|dispatch32|dispatch64|dispatch128|dispatch256)
 	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
 	;;
+	dispatch256map)
+	probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
+	;;
 	*)
 	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
 	;;
 esac
-clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag \
+clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag $map_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
 	"$probe_source" \
@@ -63,7 +70,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -100,6 +107,10 @@ if [ "$codegen_status" -ne 0 ]; then
 		rg -q 'BPF stack limit is exceeded' "$result/codegen.log"; then
 		exit 0
 	fi
+	if [ "$size_mode" = dispatch256map ] && \
+		rg -q "built-in function 'memmove' is not supported" "$result/codegen.log"; then
+		exit 0
+	fi
 	cat "$result/codegen.log" >&2
 	exit 1
 fi
@@ -108,7 +119,7 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
 	"$raw" "$work/root/opt/kfifo/lifecycle.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	$size_flag $max_flag \
+	$size_flag $max_flag $map_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-lifecycle/lifecycle_runner.c" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
