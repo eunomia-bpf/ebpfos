@@ -12,11 +12,18 @@ from run import guest_results
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--coverage", type=Path, required=True)
-    parser.add_argument("--guest-log", type=Path, action="append", required=True)
+    parser.add_argument("--guest-log", type=Path, action="append", default=[])
+    parser.add_argument("--guest-dir", type=Path,
+                        help="directory containing numbered guest batches")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    paths = list(args.guest_log)
+    if args.guest_dir:
+        paths.extend(sorted(args.guest_dir.glob("*/guest.log")))
+    if not paths:
+        parser.error("provide --guest-log or --guest-dir")
     cases = {}
-    for path in args.guest_log:
+    for path in paths:
         cases.update(guest_results(path.read_text(errors="replace")))
 
     rows = []
@@ -27,7 +34,10 @@ def main():
         failures = list(re.finditer(
             r"R(\d+) invalid mem access '([^']+)'", detail))
         if not failures:
-            rows.append((row["id"], row["function"], "", "", "no"))
+            bounds = re.search(r"invalid access to map value, value_size=\d+"
+                               r" off=\d+ size=\d+", detail)
+            kind = "map_value_bounds" if bounds else "unmatched_diagnostic"
+            rows.append((row["id"], row["function"], "", kind, "no"))
             continue
         failure = failures[-1]
         register = failure.group(1)
