@@ -10,7 +10,10 @@ is compared, and the first divergence is reported.
 
 What works:
 - `check.sh`: for every kind, linux-vs-linux = 0 divergences and
-  linux-vs-buggy is caught at the first divergent line (host run).
+  linux-vs-buggy is caught at the first divergent line (host run).  The kind
+  set under test is read from `trace.c`'s dispatch and asserted, and
+  `trace.c` exits non-zero on an unknown kind — so a misnamed kind can no
+  longer generate an empty trace and pass vacuously.
 - `kvm-run.sh`: real KVM guest (4 vCPU), guest Linux log == host Linux log,
   0 divergences, all seeded kinds. `eventfd` uses `.build/kernel-K-substrate`;
   `block` uses `.build/kernel-x86_64` with `brd.ko` + `/dev/ram0`; `net`/`veth`

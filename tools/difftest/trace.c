@@ -341,7 +341,9 @@ int main(int argc, char **argv)
 		gen_net(nops, seed, 0);
 	else if (!strcmp(kind, "veth"))
 		gen_net(nops, seed, 1);
-	else
+	else {
 		fprintf(stderr, "unknown trace kind '%s'\n", kind);
+		return 2;
+	}
 	return 0;
 }

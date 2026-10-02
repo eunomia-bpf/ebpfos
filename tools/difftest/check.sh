@@ -11,7 +11,22 @@ out=${DIFTTEST_OUT:-$(mktemp -d "${TMPDIR:-/tmp}/difftest-check.XXXXXX")}
 mkdir -p "$out"
 failed=0
 
-for kind in pipe eventfd block char net veth; do
+# The self-tested kind set is trace.c's dispatch set, so a renamed or added
+# kind cannot silently drop out of the self-test (a typo'd kind used to
+# generate an empty trace and pass vacuously).
+kinds=$(python3 - "$here/trace.c" <<'PY'
+import re, sys
+found = re.findall(r'strcmp\(kind, "([a-z_]+)"\)', open(sys.argv[1]).read())
+order = ["pipe", "eventfd", "block", "char", "net", "veth"]
+if sorted(found) != sorted(order):
+    print(f"SELFTEST_FAIL kind-set drift: trace.c={sorted(set(found))} "
+          f"expected={sorted(order)}", file=sys.stderr)
+    sys.exit(1)
+print(" ".join(order))
+PY
+) || failed=1
+
+for kind in $kinds; do
 	if DIFTTEST_OUT="$out/$kind-self" "$here/run.sh" "$kind" 7 400 \
 			linux linux > "$out/$kind-self.out" 2>&1
 	then
