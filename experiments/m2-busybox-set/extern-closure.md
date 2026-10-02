@@ -2,15 +2,15 @@
 
 The clean pinned `08c459978` BusyBox census has 14 emitted BPF objects that
 libbpf cannot load because an external symbol has no kernel BTF record. Five
-of these object roots were traced in the 976-function set and refer to
+of these object roots were traced in the 976-function set. Four refer to
 function addresses held in linked IR globals: `post_init_entity_util_avg`,
 `splice_folio_into_pipe`, `memfd_check_seals_mmap`, and
 `xattr_resolve_name` are examples. The linked IR has definitions for targets
 such as `enqueue_task_fair`, `page_cache_pipe_buf_confirm`,
 `noop_dirty_folio`, and `bad_inode_lookup`; the ordinary splitter leaves
-those initializer references as declarations. The x86 module-assembly
-symbol `__SCT__apic_call_send_IPI` is different: it is a declaration in the
-IR, so no same-IR body can be copied for it.
+those initializer references as declarations. The fifth traced root directly
+calls the x86 module-assembly symbol `__SCT__apic_call_send_IPI`. It is a
+declaration in the IR, so no same-IR body can be copied for it.
 
 An isolated trial made the splitter recursively include every defined
 function referenced by reachable global initializers. This preserved the
