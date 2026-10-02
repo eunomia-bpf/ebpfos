@@ -69,6 +69,13 @@ object writer can fail with `Not supported instr: <MCInst 26>` on these
 sidecars. For that exact failure, the driver emits BPF assembly with `llc`
 and an ELF with `llvm-mc`; both logs are kept, and the resulting ELF takes
 the same guest verifier path.
+`--prune-dead-data` optionally runs `prune_unit.cpp` after P lowering. It
+keeps definitions reachable from the extracted BPF entry, its direct calls,
+live data initializers and required license/map sections, then runs LLVM
+`globaldce`. It removes data made dead by lowering while preserving native
+addresses still used by source code. The paired matching-image KVM trial is
+reported in `experiments/m2-busybox-set/dead-data-prune.md`; the global
+baseline above does not enable this option.
 Raw IR, per-function logs, guest logs and coverage are retained under the
 specified output path; commit only an aggregate table and short summary.
 The full pinned LTO baseline and its ranked failures are in
