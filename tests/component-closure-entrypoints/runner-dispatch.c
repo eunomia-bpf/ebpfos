@@ -9,7 +9,7 @@
  *
  * The assertions are about the routing decision, not about a single happy path:
  *
- *   - role A / method 16 reaches entry.one, role B / method 47 reaches
+ *   - role 0 / method 0 reaches entry.one, role B / method 47 reaches
  *     entry.two, and each returns the value only its own closure computes;
  *   - an unknown role has no route (ENOENT) and no provider is entered;
  *   - a method belonging to the other role enters the selected provider,
@@ -37,9 +37,9 @@
 
 #define ROOT "/opt/dispatch"
 #define OBJECT UINT64_C(0x43414c4c54455354)
-#define ROLE_ONE UINT64_C(0x43414c4c524f4c45)
+#define ROLE_ONE UINT64_C(0)
 #define ROLE_TWO UINT64_C(0x43414c4c524f4c46)
-#define METHOD_ONE 16U
+#define METHOD_ONE 0U
 #define METHOD_TWO 47U
 #define SECTION_ONE "syscall/dispatch_entry_one"
 #define SECTION_TWO "syscall/dispatch_entry_two"

@@ -28,6 +28,8 @@ names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.
 Only the first `role_count` entries participate; reserved fields and unused
 role slots carry no publication condition.
+Role and method IDs may be zero; object handles remain nonzero because the
+control session uses zero to mean no handle is quiesced.
 No BPF publisher program or manifest is involved.
 
 An admitted provider may reference several state maps. Open or create every

@@ -8,10 +8,10 @@
 # Every call goes through bpf_ebpfos_executor_root_call with a typed
 # 304-byte frame:
 #
-#   role A / method 16 must reach entry.one  -> 5*3+1 = 16
+#   role 0 / method 0 must reach entry.one  -> 5*3+1 = 16
 #   role B / method 47 must reach entry.two  -> 5*5+2 = 27
-#   a method the role does not publish must not route at all (ENOENT), and no
-#   provider may be entered;
+#   an unknown role has no route (ENOENT); a wrong method enters the selected
+#   provider and is rejected by its contract;
 #   a replacement moves both calls to the new epoch with the same handles.
 set -eu
 

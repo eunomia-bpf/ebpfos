@@ -5,14 +5,14 @@
  * Each entrypoint is an independently verifier-loaded component provider that
  * serves exactly one method and shares one noinline helper, so its verifier
  * unit really owns a BPF-to-BPF closure.  The two entrypoints are published as
- * two distinct roles of one object; the dispatcher must route method 16 to
+ * two distinct roles of one object; the dispatcher must route method 0 to
  * `entry.one` and method 47 to `entry.two` through
  * bpf_ebpfos_executor_root_call.
  */
 #include "ebpfos_bpf.h"
 
 #define EBPFOS_DISPATCH_VERSION 1U
-#define EBPFOS_DISPATCH_METHOD_ONE 16ULL
+#define EBPFOS_DISPATCH_METHOD_ONE 0ULL
 #define EBPFOS_DISPATCH_METHOD_TWO 47ULL
 #define EBPFOS_DISPATCH_OUTPUT_SIZE 8U
 
@@ -41,8 +41,7 @@ static __attribute__((noinline)) int dispatch_entry(
 	__builtin_memcpy(frame->output, &output, sizeof(output));
 	/*
 	 * The status payload echoes the method this entrypoint actually served.
-	 * It is non-zero, so the caller can tell a provider really ran, and it
-	 * names the method, so a caller that reached the other role's closure
+	 * It names the method, so a caller that reached the other role's closure
 	 * sees a disagreement rather than a silent success.
 	 */
 	return EBPFOS_CALL_OK(expected_method);
