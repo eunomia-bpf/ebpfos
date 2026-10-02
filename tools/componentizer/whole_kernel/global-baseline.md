@@ -33,6 +33,11 @@ Direct call sites resolved within link units: 179,124. Direct donor call sites: 
 ## First failure patterns
 
 Each function has one first failure. An unmapped P x86 operation in a direct-call closure is counted before BPF emission; it was not submitted to the verifier.
+For codegen failures, this table uses the original classifier's keyword
+priority across the whole compiler log. In the 399 `bpf_call_abi` rows, nine
+have a different earliest compiler diagnostic; see
+`experiments/m2-busybox-set/global-call-abi.md`. This does not change the
+compiled or verifier-admitted totals.
 
 | Pattern | Functions |
 | --- | ---: |
