@@ -456,6 +456,488 @@ objects:
     outside_structs:
     - file
     - task_struct
+    combined_cut:
+      closure_functions: 37
+      inside_functions:
+      - fs/eventfd.c:__remove_wait_queue
+      - fs/eventfd.c:arch_static_branch
+      - fs/eventfd.c:copy_from_user
+      - fs/eventfd.c:copy_to_iter
+      - fs/eventfd.c:eventfd_ctx_do_read
+      - fs/eventfd.c:eventfd_ctx_put
+      - fs/eventfd.c:eventfd_poll
+      - fs/eventfd.c:eventfd_read
+      - fs/eventfd.c:eventfd_release
+      - fs/eventfd.c:eventfd_show_fdinfo
+      - fs/eventfd.c:eventfd_write
+      - fs/eventfd.c:get_current
+      - fs/eventfd.c:iov_iter_count
+      - fs/eventfd.c:kref_put
+      - fs/eventfd.c:poll_wait
+      - fs/eventfd.c:spin_lock_irq
+      - fs/eventfd.c:spin_unlock_irq
+      - fs/eventfd.c:waitqueue_active
+      - fs/read_write.c:noop_llseek
+      outside_functions:
+      - fs/eventfd.c:__list_del
+      - fs/eventfd.c:__list_del_entry
+      - fs/eventfd.c:__list_del_entry_valid
+      - fs/eventfd.c:__refcount_dec_and_test
+      - fs/eventfd.c:__refcount_sub_and_test
+      - fs/eventfd.c:arch_atomic_fetch_add
+      - fs/eventfd.c:atomic_fetch_sub_release
+      - fs/eventfd.c:check_copy_size
+      - fs/eventfd.c:check_object_size
+      - fs/eventfd.c:copy_overflow
+      - fs/eventfd.c:instrument_atomic_check_alignment
+      - fs/eventfd.c:instrument_atomic_read_write
+      - fs/eventfd.c:kasan_check_write
+      - fs/eventfd.c:kcsan_check_access
+      - fs/eventfd.c:list_del
+      - fs/eventfd.c:list_empty
+      - fs/eventfd.c:raw_atomic_fetch_sub_release
+      - fs/eventfd.c:refcount_dec_and_test
+      field_crossings_before: 26
+      external_imports_before: 8
+      crossings_before: 34
+      crossings_after: 34
+      matched_dynamic_executions: 12
+      weighted_cut_cost: 38
+      split:
+        handle_call: 33
+        inlined_helper: 29
+        unmapped_import: 1
+      crossings:
+      - source: fs/eventfd.c
+        function: eventfd_poll
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/eventfd.c:120
+        dynamic_executions: 2
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_read
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/eventfd.c:217
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_read
+        struct: file
+        field: f_flags
+        direction: R
+        location: kernel/fs/eventfd.c:224
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_read
+        struct: task_struct
+        field: __state
+        direction: W
+        location: kernel/fs/eventfd.c:230
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_read
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: R
+        location: kernel/fs/eventfd.c:236
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_read
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: W
+        location: kernel/fs/eventfd.c:236
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_read
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: R
+        location: kernel/fs/eventfd.c:239
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_read
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: W
+        location: kernel/fs/eventfd.c:239
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_release
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/eventfd.c:111
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_show_fdinfo
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/eventfd.c:285
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_write
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/eventfd.c:250
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_write
+        struct: file
+        field: f_flags
+        direction: R
+        location: kernel/fs/eventfd.c:264
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_write
+        struct: task_struct
+        field: __state
+        direction: W
+        location: kernel/fs/eventfd.c:265
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_write
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: R
+        location: kernel/fs/eventfd.c:272
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_write
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: W
+        location: kernel/fs/eventfd.c:272
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_write
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: R
+        location: kernel/fs/eventfd.c:275
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/eventfd.c
+        function: eventfd_write
+        struct: task_struct
+        field: sched_remote_wakeup
+        direction: W
+        location: kernel/fs/eventfd.c:275
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/read_write.c
+        function: noop_llseek
+        struct: file
+        field: f_pos
+        direction: R
+        location: kernel/fs/read_write.c:328
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/eventfd.c
+        function: eventfd_signal_mask
+        struct: eventfd_ctx
+        field: count
+        direction: R
+        location: kernel/fs/eventfd.c:73
+        classification: handle_call
+        transaction_family: eventfd_counter
+      - source: fs/eventfd.c
+        function: eventfd_signal_mask
+        struct: eventfd_ctx
+        field: count
+        direction: R
+        location: kernel/fs/eventfd.c:74
+        classification: handle_call
+        transaction_family: eventfd_counter
+      - source: fs/eventfd.c
+        function: eventfd_signal_mask
+        struct: eventfd_ctx
+        field: count
+        direction: W
+        location: kernel/fs/eventfd.c:74
+        classification: handle_call
+        transaction_family: eventfd_counter
+      - source: fs/eventfd.c
+        function: eventfd_free_ctx
+        struct: eventfd_ctx
+        field: id
+        direction: R
+        location: kernel/fs/eventfd.c:84
+        classification: handle_call
+        transaction_family: eventfd_counter
+      - source: fs/eventfd.c
+        function: eventfd_free_ctx
+        struct: eventfd_ctx
+        field: id
+        direction: R
+        location: kernel/fs/eventfd.c:85
+        classification: handle_call
+        transaction_family: eventfd_counter
+      - source: fs/eventfd.c
+        function: do_eventfd
+        struct: eventfd_ctx
+        field: count
+        direction: W
+        location: kernel/fs/eventfd.c:397
+        classification: handle_call
+        transaction_family: eventfd_counter
+      - source: fs/eventfd.c
+        function: do_eventfd
+        struct: eventfd_ctx
+        field: flags
+        direction: W
+        location: kernel/fs/eventfd.c:398
+        classification: handle_call
+        transaction_family: eventfd_counter
+      - source: fs/eventfd.c
+        function: do_eventfd
+        struct: eventfd_ctx
+        field: id
+        direction: W
+        location: kernel/fs/eventfd.c:409
+        classification: handle_call
+        transaction_family: eventfd_counter
+      imports:
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        callee: do_wait_intr_irq
+        location: kernel/fs/eventfd.c:230
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        callee: __trace_set_current_state
+        location: kernel/fs/eventfd.c:230
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/core.c
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        callee: __wake_up_locked_key
+        location: kernel/fs/eventfd.c:238
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/eventfd.c
+        caller: eventfd_release
+        callee: __wake_up
+        location: kernel/fs/eventfd.c:113
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/eventfd.c
+        caller: eventfd_show_fdinfo
+        callee: seq_printf
+        location: kernel/fs/eventfd.c:292
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        callee: do_wait_intr_irq
+        location: kernel/fs/eventfd.c:265
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        callee: __trace_set_current_state
+        location: kernel/fs/eventfd.c:265
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/core.c
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        callee: __wake_up_locked_key
+        location: kernel/fs/eventfd.c:274
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      inlined_helpers:
+      - source: fs/eventfd.c
+        caller: eventfd_ctx_put
+        helper: kref_put
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:105
+      - source: fs/eventfd.c
+        caller: eventfd_poll
+        helper: poll_wait
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:124
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: iov_iter_count
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:220
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: spin_lock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:222
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: spin_unlock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:226
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:230
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: __remove_wait_queue
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:230
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: arch_static_branch
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:230
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:230
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: spin_unlock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:231
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: eventfd_ctx_do_read
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:235
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:236
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: waitqueue_active
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:237
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:239
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: spin_unlock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:240
+      - source: fs/eventfd.c
+        caller: eventfd_read
+        helper: copy_to_iter
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:241
+      - source: fs/eventfd.c
+        caller: eventfd_release
+        helper: eventfd_ctx_put
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:114
+      - source: fs/eventfd.c
+        caller: eventfd_show_fdinfo
+        helper: spin_lock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:288
+      - source: fs/eventfd.c
+        caller: eventfd_show_fdinfo
+        helper: spin_unlock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:290
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: copy_from_user
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:256
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: spin_lock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:260
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:265
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: __remove_wait_queue
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:265
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: arch_static_branch
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:265
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:265
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:272
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: waitqueue_active
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:273
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: get_current
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:275
+      - source: fs/eventfd.c
+        caller: eventfd_write
+        helper: spin_unlock_irq
+        provider: fs/eventfd.c
+        location: kernel/fs/eventfd.c:277
+      unmapped_imports:
+      - seq_printf
   pipe:
     source: fs/pipe.c
     table: pipeanon_fops
@@ -3014,6 +3496,2893 @@ objects:
     - file
     - inode
     - task_struct
+    combined_cut:
+      closure_functions: 143
+      inside_functions:
+      - fs/pipe.c:__mutex_init
+      - fs/pipe.c:account_pipe_buffers
+      - fs/pipe.c:alloc_pipe_info
+      - fs/pipe.c:anon_pipe_put_page
+      - fs/pipe.c:anon_pipe_read
+      - fs/pipe.c:anon_pipe_write
+      - fs/pipe.c:atomic_long_add_return
+      - fs/pipe.c:fifo_open
+      - fs/pipe.c:free_pipe_info
+      - fs/pipe.c:get_current
+      - fs/pipe.c:get_uid
+      - fs/pipe.c:iov_iter_count
+      - fs/pipe.c:kmsan_copy_to_user
+      - fs/pipe.c:kzalloc_noprof
+      - fs/pipe.c:mem_alloc_profiling_enabled
+      - fs/pipe.c:might_fault
+      - fs/pipe.c:might_resched
+      - fs/pipe.c:page_count
+      - fs/pipe.c:pipe_buf
+      - fs/pipe.c:pipe_buf_confirm
+      - fs/pipe.c:pipe_buf_release
+      - fs/pipe.c:pipe_empty
+      - fs/pipe.c:pipe_fasync
+      - fs/pipe.c:pipe_full
+      - fs/pipe.c:pipe_has_watch_queue
+      - fs/pipe.c:pipe_ioctl
+      - fs/pipe.c:pipe_is_empty
+      - fs/pipe.c:pipe_is_full
+      - fs/pipe.c:pipe_lock
+      - fs/pipe.c:pipe_poll
+      - fs/pipe.c:pipe_readable
+      - fs/pipe.c:pipe_release
+      - fs/pipe.c:pipe_unlock
+      - fs/pipe.c:pipe_update_tail
+      - fs/pipe.c:pipe_writable
+      - fs/pipe.c:poll_wait
+      - fs/pipe.c:put_page
+      - fs/pipe.c:put_pipe_info
+      - fs/pipe.c:signal_pending
+      - fs/pipe.c:size_mul
+      - fs/pipe.c:spin_lock
+      - fs/pipe.c:spin_lock_irq
+      - fs/pipe.c:spin_unlock
+      - fs/pipe.c:spin_unlock_irq
+      - fs/pipe.c:too_many_pipe_buffers_hard
+      - fs/pipe.c:too_many_pipe_buffers_soft
+      - fs/pipe.c:wait_for_partner
+      - fs/pipe.c:wake_up_partner
+      - fs/splice.c:__WARN_validate_printf
+      - fs/splice.c:bvec_set_page
+      - fs/splice.c:eat_empty_buffer
+      - fs/splice.c:get_current
+      - fs/splice.c:init_sync_kiocb
+      - fs/splice.c:iter_file_splice_write
+      - fs/splice.c:kzalloc_noprof
+      - fs/splice.c:mem_alloc_profiling_enabled
+      - fs/splice.c:pipe_buf
+      - fs/splice.c:pipe_buf_confirm
+      - fs/splice.c:pipe_buf_release
+      - fs/splice.c:pipe_empty
+      - fs/splice.c:pipe_is_empty
+      - fs/splice.c:signal_pending
+      - fs/splice.c:size_mul
+      - fs/splice.c:splice_from_pipe_begin
+      - fs/splice.c:splice_from_pipe_next
+      outside_functions:
+      - fs/pipe.c:__kcsan_disable_current
+      - fs/pipe.c:__kcsan_enable_current
+      - fs/pipe.c:__kmalloc_index
+      - fs/pipe.c:__must_check_overflow
+      - fs/pipe.c:__refcount_add
+      - fs/pipe.c:__refcount_inc
+      - fs/pipe.c:_compound_head
+      - fs/pipe.c:_test_bit
+      - fs/pipe.c:anon_pipe_get_page
+      - fs/pipe.c:arch_atomic64_add_return
+      - fs/pipe.c:arch_atomic_dec_and_test
+      - fs/pipe.c:arch_atomic_fetch_add
+      - fs/pipe.c:arch_atomic_read
+      - fs/pipe.c:arch_test_bit
+      - fs/pipe.c:atomic_dec_and_test
+      - fs/pipe.c:atomic_fetch_add_relaxed
+      - fs/pipe.c:atomic_read
+      - fs/pipe.c:compound_info_has_mask
+      - fs/pipe.c:const_test_bit
+      - fs/pipe.c:constant_test_bit
+      - fs/pipe.c:folio_put
+      - fs/pipe.c:folio_put_testzero
+      - fs/pipe.c:folio_ref_count
+      - fs/pipe.c:folio_test_large_kmalloc
+      - fs/pipe.c:folio_test_slab
+      - fs/pipe.c:instrument_atomic_check_alignment
+      - fs/pipe.c:instrument_atomic_read
+      - fs/pipe.c:instrument_atomic_read_write
+      - fs/pipe.c:is_packetized
+      - fs/pipe.c:is_power_of_2
+      - fs/pipe.c:kasan_check_read
+      - fs/pipe.c:kasan_check_write
+      - fs/pipe.c:kcsan_check_access
+      - fs/pipe.c:kmalloc_noprof
+      - fs/pipe.c:kmalloc_type
+      - fs/pipe.c:page_ref_count
+      - fs/pipe.c:page_ref_dec_and_test
+      - fs/pipe.c:pipe_is_unprivileged_user
+      - fs/pipe.c:pipe_occupancy
+      - fs/pipe.c:put_page_testzero
+      - fs/pipe.c:raw_atomic64_add_return
+      - fs/pipe.c:raw_atomic_dec_and_test
+      - fs/pipe.c:raw_atomic_fetch_add_relaxed
+      - fs/pipe.c:raw_atomic_long_add_return
+      - fs/pipe.c:raw_atomic_read
+      - fs/pipe.c:refcount_inc
+      - fs/pipe.c:task_sigpending
+      - fs/pipe.c:test_ti_thread_flag
+      - fs/pipe.c:test_tsk_thread_flag
+      - fs/pipe.c:variable_test_bit
+      - fs/splice.c:__get_task_ioprio
+      - fs/splice.c:__kmalloc_index
+      - fs/splice.c:__must_check_overflow
+      - fs/splice.c:_test_bit
+      - fs/splice.c:arch_test_bit
+      - fs/splice.c:const_test_bit
+      - fs/splice.c:constant_test_bit
+      - fs/splice.c:get_current_ioprio
+      - fs/splice.c:instrument_atomic_check_alignment
+      - fs/splice.c:instrument_atomic_read
+      - fs/splice.c:ioprio_value
+      - fs/splice.c:kasan_check_read
+      - fs/splice.c:kcsan_check_access
+      - fs/splice.c:kmalloc_noprof
+      - fs/splice.c:kmalloc_type
+      - fs/splice.c:list_empty
+      - fs/splice.c:pipe_occupancy
+      - fs/splice.c:rt_or_dl_task_policy
+      - fs/splice.c:splice_from_pipe_end
+      - fs/splice.c:task_nice
+      - fs/splice.c:task_nice_ioclass
+      - fs/splice.c:task_nice_ioprio
+      - fs/splice.c:task_sigpending
+      - fs/splice.c:test_ti_thread_flag
+      - fs/splice.c:test_tsk_thread_flag
+      - fs/splice.c:variable_test_bit
+      - fs/splice.c:waitqueue_active
+      - fs/splice.c:wakeup_pipe_writers
+      field_crossings_before: 195
+      external_imports_before: 80
+      crossings_before: 275
+      crossings_after: 273
+      matched_dynamic_executions: 20
+      weighted_cut_cost: 125
+      split:
+        L1_service: 5
+        handle_call: 244
+        inlined_helper: 119
+        unmapped_import: 24
+      crossings:
+      - source: fs/pipe.c
+        function: alloc_pipe_info
+        struct: task_struct
+        field: cred
+        direction: R
+        location: kernel/fs/pipe.c:796
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: task_context
+      - source: fs/pipe.c
+        function: anon_pipe_read
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/pipe.c:273
+        dynamic_executions: 2
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: anon_pipe_read
+        struct: file
+        field: f_flags
+        direction: R
+        location: kernel/fs/pipe.c:374
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: anon_pipe_write
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/pipe.c:434
+        dynamic_executions: 1
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: anon_pipe_write
+        struct: file
+        field: f_flags
+        direction: R
+        location: kernel/fs/pipe.c:551
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: inode
+        field: '@bit2624'
+        direction: R
+        location: kernel/fs/pipe.c:1123
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: file
+        field: '@bit640'
+        direction: W
+        location: kernel/fs/pipe.c:1127
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: inode
+        field: '@bit4096'
+        direction: R
+        location: kernel/fs/pipe.c:1130
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: inode
+        field: '@bit4096'
+        direction: R
+        location: kernel/fs/pipe.c:1131
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: inode
+        field: '@bit4096'
+        direction: R
+        location: kernel/fs/pipe.c:1141
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: inode
+        field: '@bit4096'
+        direction: R
+        location: kernel/fs/pipe.c:1142
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: inode
+        field: '@bit4096'
+        direction: R
+        location: kernel/fs/pipe.c:1145
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: inode
+        field: '@bit4096'
+        direction: W
+        location: kernel/fs/pipe.c:1147
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: file
+        field: private_data
+        direction: W
+        location: kernel/fs/pipe.c:1151
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:1159
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: file
+        field: f_flags
+        direction: R
+        location: kernel/fs/pipe.c:1171
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: file
+        field: '@bit640'
+        direction: W
+        location: kernel/fs/pipe.c:1174
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: fifo_open
+        struct: file
+        field: f_flags
+        direction: R
+        location: kernel/fs/pipe.c:1189
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_fasync
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/pipe.c:751
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_fasync
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:755
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_fasync
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:757
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_fasync
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:759
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_ioctl
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/pipe.c:621
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_poll
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/pipe.c:663
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_poll
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:675
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_poll
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:677
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_poll
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:688
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_poll
+        struct: file
+        field: '@bit640'
+        direction: R
+        location: kernel/fs/pipe.c:691
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_poll
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:695
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_release
+        struct: file
+        field: private_data
+        direction: R
+        location: kernel/fs/pipe.c:727
+        dynamic_executions: 2
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_release
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:730
+        dynamic_executions: 2
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: pipe_release
+        struct: file
+        field: f_mode
+        direction: R
+        location: kernel/fs/pipe.c:732
+        dynamic_executions: 2
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/pipe.c
+        function: put_pipe_info
+        struct: inode
+        field: '@bit4096'
+        direction: W
+        location: kernel/fs/pipe.c:715
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: inode_mapping
+      - source: fs/splice.c
+        function: iter_file_splice_write
+        struct: file
+        field: f_op
+        direction: R
+        location: kernel/fs/splice.c:675
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: fs/splice.c
+        function: iter_file_splice_write
+        struct: file
+        field: f_op
+        direction: R
+        location: kernel/fs/splice.c:736
+        dynamic_executions: 0
+        classification: handle_call
+        transaction_family: file_binding
+      - source: drivers/char/virtio_console.c
+        function: pipe_to_sg
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/drivers/char/virtio_console.c:871
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: drivers/char/virtio_console.c
+        function: pipe_to_sg
+        struct: pipe_buffer
+        field: offset
+        direction: R
+        location: kernel/drivers/char/virtio_console.c:872
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: drivers/char/virtio_console.c
+        function: pipe_to_sg
+        struct: pipe_buffer
+        field: offset
+        direction: R
+        location: kernel/drivers/char/virtio_console.c:888
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/coredump.c:595
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: readers
+        direction: W
+        location: kernel/fs/coredump.c:595
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: writers
+        direction: R
+        location: kernel/fs/coredump.c:596
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: writers
+        direction: W
+        location: kernel/fs/coredump.c:596
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/coredump.c:605
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/coredump.c:605
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/coredump.c:605
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/coredump.c:608
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: readers
+        direction: W
+        location: kernel/fs/coredump.c:608
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: writers
+        direction: R
+        location: kernel/fs/coredump.c:609
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/coredump.c
+        function: wait_for_dump_helpers
+        struct: pipe_inode_info
+        field: writers
+        direction: W
+        location: kernel/fs/coredump.c:609
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: get_pipe_inode
+        struct: pipe_inode_info
+        field: files
+        direction: W
+        location: kernel/fs/pipe.c:901
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: get_pipe_inode
+        struct: pipe_inode_info
+        field: writers
+        direction: W
+        location: kernel/fs/pipe.c:902
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: get_pipe_inode
+        struct: pipe_inode_info
+        field: readers
+        direction: W
+        location: kernel/fs/pipe.c:902
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: ring_size
+        direction: R
+        location: kernel/fs/pipe.c:1305
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/pipe.c:1306
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: bufs
+        direction: R
+        location: kernel/fs/pipe.c:1324
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: ring_size
+        direction: R
+        location: kernel/fs/pipe.c:1327
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: bufs
+        direction: R
+        location: kernel/fs/pipe.c:1329
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: bufs
+        direction: R
+        location: kernel/fs/pipe.c:1331
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: bufs
+        direction: R
+        location: kernel/fs/pipe.c:1339
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: bufs
+        direction: W
+        location: kernel/fs/pipe.c:1340
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: ring_size
+        direction: W
+        location: kernel/fs/pipe.c:1341
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/pipe.c:1342
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: max_usage
+        direction: W
+        location: kernel/fs/pipe.c:1343
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/pipe.c:1345
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: max_usage
+        direction: W
+        location: kernel/fs/pipe.c:1348
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_resize_ring
+        struct: pipe_inode_info
+        field: nr_accounted
+        direction: W
+        location: kernel/fs/pipe.c:1349
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: pipe_fcntl
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/pipe.c:1443
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_set_size
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/pipe.c:1385
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_set_size
+        struct: pipe_inode_info
+        field: user
+        direction: R
+        location: kernel/fs/pipe.c:1389
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: pipe_set_size
+        struct: pipe_inode_info
+        field: nr_accounted
+        direction: R
+        location: kernel/fs/pipe.c:1389
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: pipe_set_size
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/pipe.c:1391
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_set_size
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/pipe.c:1403
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/pipe.c
+        function: pipe_set_size
+        struct: pipe_inode_info
+        field: user
+        direction: R
+        location: kernel/fs/pipe.c:1406
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/pipe.c
+        function: pipe_set_size
+        struct: pipe_inode_info
+        field: nr_accounted
+        direction: R
+        location: kernel/fs/pipe.c:1406
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: page_cache_pipe_buf_release
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:112
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: page_cache_pipe_buf_release
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:112
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: page_cache_pipe_buf_try_steal
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:94
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: page_cache_pipe_buf_try_steal
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:94
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:202
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/splice.c:209
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/splice.c:215
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/fs/splice.c:219
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:220
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_buffer
+        field: private
+        direction: W
+        location: kernel/fs/splice.c:221
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_buffer
+        field: ops
+        direction: W
+        location: kernel/fs/splice.c:222
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:223
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/splice.c:226
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:228
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: add_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:247
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: add_to_pipe
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/splice.c:251
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: add_to_pipe
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/splice.c:254
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: add_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/splice.c:258
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: add_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:259
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_grow_spd
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/splice.c:272
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/splice.c:332
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/fs/splice.c:386
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:386
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_buffer
+        field: ops
+        direction: W
+        location: kernel/fs/splice.c:386
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:386
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_buffer
+        field: private
+        direction: W
+        location: kernel/fs/splice.c:386
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:392
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: copy_splice_read
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/splice.c:392
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:445
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:452
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_buffer
+        field: offset
+        direction: R
+        location: kernel/fs/splice.c:467
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/fs/splice.c:467
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:468
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:468
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:475
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_from_pipe_feed
+        struct: pipe_inode_info
+        field: files
+        direction: R
+        location: kernel/fs/splice.c:479
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_inode_info
+        field: writers
+        direction: R
+        location: kernel/fs/splice.c:821
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:843
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:850
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:855
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: offset
+        direction: R
+        location: kernel/fs/splice.c:864
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:877
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:893
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: offset
+        direction: R
+        location: kernel/fs/splice.c:895
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/fs/splice.c:895
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:896
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:896
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:899
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_to_socket
+        struct: pipe_inode_info
+        field: files
+        direction: R
+        location: kernel/fs/splice.c:907
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: do_splice_read
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/splice.c:966
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: splice_direct_to_actor
+        struct: pipe_inode_info
+        field: readers
+        direction: W
+        location: kernel/fs/splice.c:1056
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_direct_to_actor
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/splice.c:1120
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_direct_to_actor
+        struct: pipe_inode_info
+        field: ring_size
+        direction: R
+        location: kernel/fs/splice.c:1138
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: splice_direct_to_actor
+        struct: pipe_inode_info
+        field: bufs
+        direction: R
+        location: kernel/fs/splice.c:1139
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: splice_direct_to_actor
+        struct: pipe_buffer
+        field: ops
+        direction: R
+        location: kernel/fs/splice.c:1141
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: wait_for_space
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/splice.c:1262
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:1744
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/splice.c:1749
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:1756
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_inode_info
+        field: writers
+        direction: R
+        location: kernel/fs/splice.c:1759
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/splice.c:1767
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:1790
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: ops
+        direction: W
+        location: kernel/fs/splice.c:1795
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:1799
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/splice.c:1801
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:1818
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:1818
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:1819
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:1819
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:1821
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: offset
+        direction: R
+        location: kernel/fs/splice.c:1822
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/fs/splice.c:1822
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:1823
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:1823
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: splice_pipe_to_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/splice.c:1826
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: ipipe_prep
+        struct: pipe_inode_info
+        field: writers
+        direction: R
+        location: kernel/fs/splice.c:1661
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: opipe_prep
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/splice.c:1693
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:1867
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_inode_info
+        field: readers
+        direction: R
+        location: kernel/fs/splice.c:1870
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/fs/splice.c:1877
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/fs/splice.c:1885
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:1907
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:1907
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:1908
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:1908
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:1910
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:1911
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:1912
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_buffer
+        field: len
+        direction: R
+        location: kernel/fs/splice.c:1913
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: link_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/fs/splice.c:1916
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: fs/splice.c
+        function: iter_to_pipe
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/fs/splice.c:1447
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: iter_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:1447
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: iter_to_pipe
+        struct: pipe_buffer
+        field: ops
+        direction: W
+        location: kernel/fs/splice.c:1447
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: iter_to_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:1447
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: iter_to_pipe
+        struct: pipe_buffer
+        field: private
+        direction: W
+        location: kernel/fs/splice.c:1447
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: iter_to_pipe
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/fs/splice.c:1471
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: iter_to_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/fs/splice.c:1472
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: user_page_pipe_buf_try_steal
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:165
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: user_page_pipe_buf_try_steal
+        struct: pipe_buffer
+        field: flags
+        direction: R
+        location: kernel/fs/splice.c:168
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: user_page_pipe_buf_try_steal
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/fs/splice.c:168
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: fs/splice.c
+        function: pipe_to_user
+        struct: pipe_buffer
+        field: offset
+        direction: R
+        location: kernel/fs/splice.c:1493
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/filemap.c
+        function: splice_folio_into_pipe
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/mm/filemap.c:3019
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/filemap.c
+        function: splice_folio_into_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/mm/filemap.c:3019
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/filemap.c
+        function: splice_folio_into_pipe
+        struct: pipe_buffer
+        field: ops
+        direction: W
+        location: kernel/mm/filemap.c:3019
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/filemap.c
+        function: splice_folio_into_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/mm/filemap.c:3019
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/filemap.c
+        function: splice_folio_into_pipe
+        struct: pipe_buffer
+        field: private
+        direction: W
+        location: kernel/mm/filemap.c:3019
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/filemap.c
+        function: splice_folio_into_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/mm/filemap.c:3026
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: mm/filemap.c
+        function: splice_folio_into_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/mm/filemap.c:3026
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: mm/filemap.c
+        function: filemap_splice_read
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/mm/filemap.c:3073
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: mm/shmem.c
+        function: shmem_file_splice_read
+        struct: pipe_inode_info
+        field: max_usage
+        direction: R
+        location: kernel/mm/shmem.c:3541
+        classification: handle_call
+        transaction_family: pipe_ring
+      - source: mm/shmem.c
+        function: splice_zeropage_into_pipe
+        struct: pipe_buffer
+        field: offset
+        direction: W
+        location: kernel/mm/shmem.c:3516
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/shmem.c
+        function: splice_zeropage_into_pipe
+        struct: pipe_buffer
+        field: len
+        direction: W
+        location: kernel/mm/shmem.c:3516
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/shmem.c
+        function: splice_zeropage_into_pipe
+        struct: pipe_buffer
+        field: ops
+        direction: W
+        location: kernel/mm/shmem.c:3516
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/shmem.c
+        function: splice_zeropage_into_pipe
+        struct: pipe_buffer
+        field: flags
+        direction: W
+        location: kernel/mm/shmem.c:3516
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/shmem.c
+        function: splice_zeropage_into_pipe
+        struct: pipe_buffer
+        field: private
+        direction: W
+        location: kernel/mm/shmem.c:3516
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: mm/shmem.c
+        function: splice_zeropage_into_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: R
+        location: kernel/mm/shmem.c:3522
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: mm/shmem.c
+        function: splice_zeropage_into_pipe
+        struct: pipe_inode_info
+        field: '@bit576'
+        direction: W
+        location: kernel/mm/shmem.c:3522
+        classification: handle_call
+        transaction_family: pipe_liveness
+      - source: kernel/trace/trace.c
+        function: buffer_pipe_buf_release
+        struct: pipe_buffer
+        field: private
+        direction: R
+        location: kernel/kernel/trace/trace.c:7221
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: kernel/trace/trace.c
+        function: buffer_pipe_buf_release
+        struct: pipe_buffer
+        field: private
+        direction: W
+        location: kernel/kernel/trace/trace.c:7224
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      - source: kernel/trace/trace.c
+        function: buffer_pipe_buf_get
+        struct: pipe_buffer
+        field: private
+        direction: R
+        location: kernel/kernel/trace/trace.c:7230
+        classification: handle_call
+        transaction_family: pipe_buffer_transfer
+      imports:
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        callee: capable
+        location: kernel/fs/pipe.c:804
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/capability.c
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        callee: pipe_is_unprivileged_user
+        location: kernel/fs/pipe.c:809
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        callee: pipe_is_unprivileged_user
+        location: kernel/fs/pipe.c:814
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        callee: __init_waitqueue_head
+        location: kernel/fs/pipe.c:821
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        callee: __init_waitqueue_head
+        location: kernel/fs/pipe.c:822
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        callee: kfree
+        location: kernel/fs/pipe.c:835
+        must_lock: '-'
+        classification: handle_call
+        provider: mm/slub.c
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        callee: free_uid
+        location: kernel/fs/pipe.c:837
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:282
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: <indirect>
+        location: kernel/fs/pipe.c:294
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: copy_page_to_iter
+        location: kernel/fs/pipe.c:343
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:379
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: init_wait_entry
+        location: kernel/fs/pipe.c:388
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: prepare_to_wait_event
+        location: kernel/fs/pipe.c:388
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: schedule
+        location: kernel/fs/pipe.c:388
+        must_lock: wait:pipe_inode_info.rd_wait
+        classification: handle_call
+        provider: kernel/sched/core.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: finish_wait
+        location: kernel/fs/pipe.c:388
+        must_lock: wait:pipe_inode_info.rd_wait
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:392
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:396
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: __wake_up_sync_key
+        location: kernel/fs/pipe.c:399
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: __wake_up_sync_key
+        location: kernel/fs/pipe.c:401
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        callee: kill_fasync
+        location: kernel/fs/pipe.c:402
+        must_lock: '-'
+        classification: L1_service
+        effect_kind: fasync
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:458
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: send_sig
+        location: kernel/fs/pipe.c:462
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/signal.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: copy_page_from_iter
+        location: kernel/fs/pipe.c:488
+        must_lock: mutex:unknown
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: send_sig
+        location: kernel/fs/pipe.c:503
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/signal.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: anon_pipe_get_page
+        location: kernel/fs/pipe.c:515
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: copy_page_from_iter
+        location: kernel/fs/pipe.c:522
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: is_packetized
+        location: kernel/fs/pipe.c:536
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:569
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: __wake_up_sync_key
+        location: kernel/fs/pipe.c:571
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: kill_fasync
+        location: kernel/fs/pipe.c:572
+        must_lock: '-'
+        classification: L1_service
+        effect_kind: fasync
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: init_wait_entry
+        location: kernel/fs/pipe.c:573
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: prepare_to_wait_event
+        location: kernel/fs/pipe.c:573
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: schedule
+        location: kernel/fs/pipe.c:573
+        must_lock: wait:pipe_inode_info.wr_wait
+        classification: handle_call
+        provider: kernel/sched/core.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: finish_wait
+        location: kernel/fs/pipe.c:573
+        must_lock: wait:pipe_inode_info.wr_wait
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:574
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:581
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: __wake_up_sync_key
+        location: kernel/fs/pipe.c:596
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: kill_fasync
+        location: kernel/fs/pipe.c:597
+        must_lock: '-'
+        classification: L1_service
+        effect_kind: fasync
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        callee: __wake_up_sync_key
+        location: kernel/fs/pipe.c:599
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: fifo_open
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:1154
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: fifo_open
+        callee: stream_open
+        location: kernel/fs/pipe.c:1157
+        must_lock: mutex:unknown
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: fifo_open
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:1224
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: fifo_open
+        callee: __wake_up
+        location: kernel/fs/pipe.c:1229
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: fifo_open
+        callee: __wake_up
+        location: kernel/fs/pipe.c:1235
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: fifo_open
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:1240
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: free_pipe_info
+        callee: free_uid
+        location: kernel/fs/pipe.c:851
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: free_pipe_info
+        callee: __free_pages
+        location: kernel/fs/pipe.c:863
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: free_pipe_info
+        callee: kfree
+        location: kernel/fs/pipe.c:865
+        must_lock: '-'
+        classification: handle_call
+        provider: mm/slub.c
+      - source: fs/pipe.c
+        caller: free_pipe_info
+        callee: kfree
+        location: kernel/fs/pipe.c:866
+        must_lock: '-'
+        classification: handle_call
+        provider: mm/slub.c
+      - source: fs/pipe.c
+        caller: pipe_fasync
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:754
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: pipe_fasync
+        callee: fasync_helper
+        location: kernel/fs/pipe.c:756
+        must_lock: mutex:unknown
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: pipe_fasync
+        callee: fasync_helper
+        location: kernel/fs/pipe.c:758
+        must_lock: mutex:unknown
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: pipe_fasync
+        callee: fasync_helper
+        location: kernel/fs/pipe.c:761
+        must_lock: mutex:unknown
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: pipe_fasync
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:763
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: pipe_ioctl
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:626
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: pipe_ioctl
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:635
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: pipe_ioctl
+        callee: <indirect>
+        location: kernel/fs/pipe.c:637
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/pipe.c
+        caller: pipe_lock
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:91
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: pipe_release
+        callee: mutex_lock
+        location: kernel/fs/pipe.c:729
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: pipe_release
+        callee: __wake_up
+        location: kernel/fs/pipe.c:737
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: pipe_release
+        callee: __wake_up
+        location: kernel/fs/pipe.c:738
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: pipe_release
+        callee: kill_fasync
+        location: kernel/fs/pipe.c:739
+        must_lock: mutex:unknown
+        classification: L1_service
+        effect_kind: fasync
+      - source: fs/pipe.c
+        caller: pipe_release
+        callee: kill_fasync
+        location: kernel/fs/pipe.c:740
+        must_lock: mutex:unknown
+        classification: L1_service
+        effect_kind: fasync
+      - source: fs/pipe.c
+        caller: pipe_release
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:742
+        must_lock: mutex:unknown
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: pipe_unlock
+        callee: mutex_unlock
+        location: kernel/fs/pipe.c:98
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/locking/mutex.c
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        callee: prepare_to_wait
+        location: kernel/fs/pipe.c:1105
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        callee: schedule
+        location: kernel/fs/pipe.c:1107
+        must_lock: wait:pipe_inode_info.rd_wait
+        classification: handle_call
+        provider: kernel/sched/core.c
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        callee: finish_wait
+        location: kernel/fs/pipe.c:1108
+        must_lock: wait:pipe_inode_info.rd_wait
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/pipe.c
+        caller: wake_up_partner
+        callee: __wake_up
+        location: kernel/fs/pipe.c:1118
+        must_lock: '-'
+        classification: handle_call
+        provider: kernel/sched/build_utility.c
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: kfree
+        location: kernel/fs/splice.c:697
+        must_lock: '-'
+        classification: handle_call
+        provider: mm/slub.c
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: iov_iter_bvec
+        location: kernel/fs/splice.c:733
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: <indirect>
+        location: kernel/fs/splice.c:736
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: <indirect>
+        location: kernel/fs/splice.c:740
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: <indirect>
+        location: kernel/fs/splice.c:740
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: <indirect>
+        location: kernel/fs/splice.c:740
+        must_lock: '-'
+        classification: unmapped_import
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: kfree
+        location: kernel/fs/splice.c:768
+        must_lock: '-'
+        classification: handle_call
+        provider: mm/slub.c
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        callee: splice_from_pipe_end
+        location: kernel/fs/splice.c:769
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        callee: wakeup_pipe_writers
+        location: kernel/fs/splice.c:539
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        callee: pipe_wait_readable
+        location: kernel/fs/splice.c:543
+        must_lock: '-'
+        classification: unmapped_import
+      inlined_helpers:
+      - source: fs/pipe.c
+        caller: account_pipe_buffers
+        helper: atomic_long_add_return
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:770
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: get_current
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:796
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: get_uid
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:796
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: size_mul
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:800
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: mem_alloc_profiling_enabled
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:800
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: kzalloc_noprof
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:800
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: kzalloc_noprof
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:800
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: account_pipe_buffers
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:807
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: too_many_pipe_buffers_soft
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:809
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: account_pipe_buffers
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:810
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: too_many_pipe_buffers_hard
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:814
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: size_mul
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:817
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: mem_alloc_profiling_enabled
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:817
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: kzalloc_noprof
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:817
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: kzalloc_noprof
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:817
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: __mutex_init
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:828
+      - source: fs/pipe.c
+        caller: alloc_pipe_info
+        helper: account_pipe_buffers
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:834
+      - source: fs/pipe.c
+        caller: anon_pipe_put_page
+        helper: page_count
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:130
+      - source: fs/pipe.c
+        caller: anon_pipe_put_page
+        helper: put_page
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:139
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: iov_iter_count
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:271
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:321
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_buf
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:322
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_buf_confirm
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:336
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_full
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:360
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_update_tail
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:361
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:366
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: might_resched
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:388
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_readable
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:388
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_readable
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:388
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_readable
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:388
+      - source: fs/pipe.c
+        caller: anon_pipe_read
+        helper: pipe_is_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:394
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: iov_iter_count
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:437
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_has_watch_queue
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:451
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: get_current
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:462
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:476
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_buf
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:479
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_buf_confirm
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:484
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: iov_iter_count
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:495
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: get_current
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:503
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_full
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:510
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: iov_iter_count
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:523
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: anon_pipe_put_page
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:524
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_buf
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:532
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: iov_iter_count
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:544
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: get_current
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:557
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: signal_pending
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:557
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: might_resched
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:573
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_writable
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:573
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_writable
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:573
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_writable
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:573
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_is_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:575
+      - source: fs/pipe.c
+        caller: anon_pipe_write
+        helper: pipe_is_full
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:579
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: spin_lock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1129
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: spin_unlock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1133
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: spin_unlock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1135
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: alloc_pipe_info
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1136
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: spin_lock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1140
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: spin_unlock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1143
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: free_pipe_info
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1144
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: spin_unlock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1148
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: wake_up_partner
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1168
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: wait_for_partner
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1176
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: wake_up_partner
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1194
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: wait_for_partner
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1197
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: wake_up_partner
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1215
+      - source: fs/pipe.c
+        caller: fifo_open
+        helper: put_pipe_info
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1242
+      - source: fs/pipe.c
+        caller: free_pipe_info
+        helper: account_pipe_buffers
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:850
+      - source: fs/pipe.c
+        caller: free_pipe_info
+        helper: pipe_buf_release
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:855
+      - source: fs/pipe.c
+        caller: pipe_ioctl
+        helper: pipe_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:631
+      - source: fs/pipe.c
+        caller: pipe_ioctl
+        helper: pipe_buf
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:632
+      - source: fs/pipe.c
+        caller: pipe_ioctl
+        helper: might_fault
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:637
+      - source: fs/pipe.c
+        caller: pipe_ioctl
+        helper: kmsan_copy_to_user
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:637
+      - source: fs/pipe.c
+        caller: pipe_poll
+        helper: poll_wait
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:676
+      - source: fs/pipe.c
+        caller: pipe_poll
+        helper: poll_wait
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:678
+      - source: fs/pipe.c
+        caller: pipe_poll
+        helper: pipe_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:689
+      - source: fs/pipe.c
+        caller: pipe_poll
+        helper: pipe_full
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:696
+      - source: fs/pipe.c
+        caller: pipe_readable
+        helper: pipe_empty
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:235
+      - source: fs/pipe.c
+        caller: pipe_release
+        helper: put_pipe_info
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:744
+      - source: fs/pipe.c
+        caller: pipe_update_tail
+        helper: pipe_buf_release
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:242
+      - source: fs/pipe.c
+        caller: pipe_update_tail
+        helper: pipe_has_watch_queue
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:249
+      - source: fs/pipe.c
+        caller: pipe_update_tail
+        helper: spin_lock_irq
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:250
+      - source: fs/pipe.c
+        caller: pipe_update_tail
+        helper: spin_unlock_irq
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:256
+      - source: fs/pipe.c
+        caller: pipe_writable
+        helper: pipe_full
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:426
+      - source: fs/pipe.c
+        caller: put_pipe_info
+        helper: spin_lock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:713
+      - source: fs/pipe.c
+        caller: put_pipe_info
+        helper: spin_unlock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:718
+      - source: fs/pipe.c
+        caller: put_pipe_info
+        helper: free_pipe_info
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:721
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        helper: get_current
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1101
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        helper: pipe_unlock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1106
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        helper: pipe_lock
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1109
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        helper: get_current
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1110
+      - source: fs/pipe.c
+        caller: wait_for_partner
+        helper: signal_pending
+        provider: fs/pipe.c
+        location: kernel/fs/pipe.c:1110
+      - source: fs/splice.c
+        caller: eat_empty_buffer
+        helper: pipe_buf
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:494
+      - source: fs/splice.c
+        caller: eat_empty_buffer
+        helper: pipe_buf_release
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:497
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: size_mul
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:678
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: mem_alloc_profiling_enabled
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:678
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: kzalloc_noprof
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:678
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: kzalloc_noprof
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:678
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: pipe_lock
+        provider: fs/pipe.c
+        location: kernel/fs/splice.c:682
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: splice_from_pipe_begin
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:684
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: splice_from_pipe_next
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:692
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: size_mul
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:699
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: mem_alloc_profiling_enabled
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:699
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: kzalloc_noprof
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:699
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: kzalloc_noprof
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:699
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: pipe_empty
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:711
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: pipe_buf
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:712
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: pipe_buf_confirm
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:720
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: bvec_set_page
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:727
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: init_sync_kiocb
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:734
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: __WARN_validate_printf
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:740
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: pipe_buf
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:751
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: pipe_buf_release
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:755
+      - source: fs/splice.c
+        caller: iter_file_splice_write
+        helper: pipe_unlock
+        provider: fs/pipe.c
+        location: kernel/fs/splice.c:771
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        helper: get_current
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:521
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        helper: signal_pending
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:521
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        helper: pipe_is_empty
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:525
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        helper: get_current
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:535
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        helper: signal_pending
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:535
+      - source: fs/splice.c
+        caller: splice_from_pipe_next
+        helper: eat_empty_buffer
+        provider: fs/splice.c
+        location: kernel/fs/splice.c:546
+      unmapped_imports:
+      - <indirect>
+      - __free_pages
+      - anon_pipe_get_page
+      - copy_page_from_iter
+      - copy_page_to_iter
+      - fasync_helper
+      - free_uid
+      - iov_iter_bvec
+      - is_packetized
+      - pipe_is_unprivileged_user
+      - pipe_wait_readable
+      - splice_from_pipe_end
+      - stream_open
+      - wakeup_pipe_writers
   brd:
     source: drivers/block/brd.c
     table: brd_fops
@@ -3309,6 +6678,136 @@ objects:
     owned_exact_sites: 0
     evidence_gap: owned struct has no exact IR access in entry closure
     outside_structs: []
+    combined_cut:
+      closure_functions: 79
+      inside_functions:
+      - drivers/block/brd.c:brd_submit_bio
+      - drivers/block/brd.c:op_is_discard
+      outside_functions:
+      - drivers/block/brd.c:ERR_PTR
+      - drivers/block/brd.c:IS_ERR
+      - drivers/block/brd.c:PTR_ERR
+      - drivers/block/brd.c:__kcsan_disable_current
+      - drivers/block/brd.c:__kcsan_enable_current
+      - drivers/block/brd.c:__kunmap_local
+      - drivers/block/brd.c:_compound_head
+      - drivers/block/brd.c:arch_atomic_dec_and_test
+      - drivers/block/brd.c:arch_atomic_inc
+      - drivers/block/brd.c:arch_atomic_read
+      - drivers/block/brd.c:arch_atomic_try_cmpxchg
+      - drivers/block/brd.c:atomic_add_unless
+      - drivers/block/brd.c:atomic_dec_and_test
+      - drivers/block/brd.c:atomic_inc
+      - drivers/block/brd.c:bio_advance_iter_single
+      - drivers/block/brd.c:bio_io_error
+      - drivers/block/brd.c:bio_no_advance_iter
+      - drivers/block/brd.c:bio_op
+      - drivers/block/brd.c:bio_set_flag
+      - drivers/block/brd.c:bio_wouldblock_error
+      - drivers/block/brd.c:brd_do_discard
+      - drivers/block/brd.c:brd_insert_page
+      - drivers/block/brd.c:brd_lookup_page
+      - drivers/block/brd.c:brd_rw_bvec
+      - drivers/block/brd.c:bvec_iter_advance_single
+      - drivers/block/brd.c:bvec_kmap_local
+      - drivers/block/brd.c:compound_info_has_mask
+      - drivers/block/brd.c:flush_dcache_page
+      - drivers/block/brd.c:folio_get
+      - drivers/block/brd.c:folio_put
+      - drivers/block/brd.c:folio_put_testzero
+      - drivers/block/brd.c:folio_ref_inc
+      - drivers/block/brd.c:folio_test_large_kmalloc
+      - drivers/block/brd.c:folio_test_slab
+      - drivers/block/brd.c:get_page
+      - drivers/block/brd.c:get_page_unless_zero
+      - drivers/block/brd.c:instrument_atomic_check_alignment
+      - drivers/block/brd.c:instrument_atomic_read_write
+      - drivers/block/brd.c:is_power_of_2
+      - drivers/block/brd.c:kasan_check_write
+      - drivers/block/brd.c:kcsan_check_access
+      - drivers/block/brd.c:kmap_local_page
+      - drivers/block/brd.c:lowmem_page_address
+      - drivers/block/brd.c:mem_alloc_profiling_enabled
+      - drivers/block/brd.c:memcpy_from_page
+      - drivers/block/brd.c:memcpy_to_page
+      - drivers/block/brd.c:op_is_write
+      - drivers/block/brd.c:page_ref_add_unless_zero
+      - drivers/block/brd.c:page_ref_dec_and_test
+      - drivers/block/brd.c:page_ref_inc
+      - drivers/block/brd.c:put_page
+      - drivers/block/brd.c:put_page_testzero
+      - drivers/block/brd.c:raw_atomic_add_unless
+      - drivers/block/brd.c:raw_atomic_dec_and_test
+      - drivers/block/brd.c:raw_atomic_fetch_add_unless
+      - drivers/block/brd.c:raw_atomic_inc
+      - drivers/block/brd.c:raw_atomic_read
+      - drivers/block/brd.c:raw_atomic_try_cmpxchg
+      - drivers/block/brd.c:rcu_read_lock
+      - drivers/block/brd.c:rcu_read_unlock
+      - drivers/block/brd.c:spin_lock
+      - drivers/block/brd.c:spin_unlock
+      - drivers/block/brd.c:xa_entry
+      - drivers/block/brd.c:xa_err
+      - drivers/block/brd.c:xa_head
+      - drivers/block/brd.c:xa_is_err
+      - drivers/block/brd.c:xa_is_internal
+      - drivers/block/brd.c:xa_is_retry
+      - drivers/block/brd.c:xa_is_sibling
+      - drivers/block/brd.c:xa_is_zero
+      - drivers/block/brd.c:xa_mk_internal
+      - drivers/block/brd.c:xa_mk_sibling
+      - drivers/block/brd.c:xa_to_internal
+      - drivers/block/brd.c:xa_to_sibling
+      - drivers/block/brd.c:xas_reload
+      - drivers/block/brd.c:xas_reset
+      - drivers/block/brd.c:xas_retry
+      field_crossings_before: 0
+      external_imports_before: 7
+      crossings_before: 7
+      crossings_after: 4
+      matched_dynamic_executions: 0
+      weighted_cut_cost: 4
+      split:
+        handle_call: 2
+        inlined_helper: 1
+        unmapped_import: 2
+      crossings: []
+      imports:
+      - source: drivers/block/brd.c
+        caller: brd_submit_bio
+        callee: brd_do_discard
+        location: kernel/drivers/block/brd.c:207
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: drivers/block/brd.c
+        caller: brd_submit_bio
+        callee: bio_endio
+        location: kernel/drivers/block/brd.c:209
+        must_lock: '-'
+        classification: handle_call
+        provider: block/bio.c
+      - source: drivers/block/brd.c
+        caller: brd_submit_bio
+        callee: brd_rw_bvec
+        location: kernel/drivers/block/brd.c:214
+        classification: unmapped_import
+        reason: included helper placed across cut
+      - source: drivers/block/brd.c
+        caller: brd_submit_bio
+        callee: bio_endio
+        location: kernel/drivers/block/brd.c:218
+        must_lock: '-'
+        classification: handle_call
+        provider: block/bio.c
+      inlined_helpers:
+      - source: drivers/block/brd.c
+        caller: brd_submit_bio
+        helper: op_is_discard
+        provider: drivers/block/brd.c
+        location: kernel/drivers/block/brd.c:206
+      unmapped_imports:
+      - brd_do_discard
+      - brd_rw_bvec
   dummy:
     source: drivers/net/dummy.c
     table: dummy_netdev_ops
@@ -3515,3 +7014,161 @@ objects:
     owned_exact_sites: 0
     evidence_gap: null
     outside_structs: []
+    combined_cut:
+      closure_functions: 46
+      inside_functions:
+      - drivers/net/dummy.c:dev_lstats_add
+      - drivers/net/dummy.c:dummy_change_carrier
+      - drivers/net/dummy.c:dummy_dev_init
+      - drivers/net/dummy.c:dummy_get_stats64
+      - drivers/net/dummy.c:dummy_setup
+      - drivers/net/dummy.c:dummy_validate
+      - drivers/net/dummy.c:dummy_xmit
+      - drivers/net/dummy.c:eth_hw_addr_random
+      - drivers/net/dummy.c:is_valid_ether_addr
+      - drivers/net/dummy.c:nla_data
+      - drivers/net/dummy.c:nla_len
+      - drivers/net/dummy.c:set_multicast_list
+      - drivers/net/dummy.c:skb_tx_timestamp
+      - net/ethernet/eth.c:eth_commit_mac_addr_change
+      - net/ethernet/eth.c:eth_hw_addr_set
+      - net/ethernet/eth.c:eth_mac_addr
+      - net/ethernet/eth.c:eth_prepare_mac_addr_change
+      - net/ethernet/eth.c:eth_validate_addr
+      - net/ethernet/eth.c:is_valid_ether_addr
+      - net/ethernet/eth.c:netif_running
+      outside_functions:
+      - drivers/net/dummy.c:__dev_addr_set
+      - drivers/net/dummy.c:__u64_stats_update_begin
+      - drivers/net/dummy.c:__u64_stats_update_end
+      - drivers/net/dummy.c:eth_random_addr
+      - drivers/net/dummy.c:is_multicast_ether_addr
+      - drivers/net/dummy.c:is_zero_ether_addr
+      - drivers/net/dummy.c:local_add
+      - drivers/net/dummy.c:local_inc
+      - drivers/net/dummy.c:skb_clone_tx_timestamp
+      - drivers/net/dummy.c:skb_end_pointer
+      - drivers/net/dummy.c:u64_stats_add
+      - drivers/net/dummy.c:u64_stats_inc
+      - drivers/net/dummy.c:u64_stats_update_begin
+      - drivers/net/dummy.c:u64_stats_update_end
+      - net/ethernet/eth.c:__dev_addr_set
+      - net/ethernet/eth.c:_test_bit
+      - net/ethernet/eth.c:arch_test_bit
+      - net/ethernet/eth.c:const_test_bit
+      - net/ethernet/eth.c:constant_test_bit
+      - net/ethernet/eth.c:instrument_atomic_check_alignment
+      - net/ethernet/eth.c:instrument_atomic_read
+      - net/ethernet/eth.c:is_multicast_ether_addr
+      - net/ethernet/eth.c:is_zero_ether_addr
+      - net/ethernet/eth.c:kasan_check_read
+      - net/ethernet/eth.c:kcsan_check_access
+      - net/ethernet/eth.c:variable_test_bit
+      field_crossings_before: 0
+      external_imports_before: 5
+      crossings_before: 5
+      crossings_after: 5
+      matched_dynamic_executions: 0
+      weighted_cut_cost: 5
+      split:
+        handle_call: 5
+        inlined_helper: 12
+      crossings: []
+      imports:
+      - source: drivers/net/dummy.c
+        caller: dummy_change_carrier
+        callee: netif_carrier_on
+        location: kernel/drivers/net/dummy.c:82
+        must_lock: '-'
+        classification: handle_call
+        provider: net/sched/sch_generic.c
+      - source: drivers/net/dummy.c
+        caller: dummy_change_carrier
+        callee: netif_carrier_off
+        location: kernel/drivers/net/dummy.c:84
+        must_lock: '-'
+        classification: handle_call
+        provider: net/sched/sch_generic.c
+      - source: drivers/net/dummy.c
+        caller: dummy_get_stats64
+        callee: dev_lstats_read
+        location: kernel/drivers/net/dummy.c:59
+        must_lock: '-'
+        classification: handle_call
+        provider: drivers/net/loopback.c
+      - source: drivers/net/dummy.c
+        caller: dummy_setup
+        callee: ether_setup
+        location: kernel/drivers/net/dummy.c:104
+        must_lock: '-'
+        classification: handle_call
+        provider: net/ethernet/eth.c
+      - source: drivers/net/dummy.c
+        caller: dummy_xmit
+        callee: consume_skb
+        location: kernel/drivers/net/dummy.c:67
+        must_lock: '-'
+        classification: handle_call
+        provider: net/core/skbuff.c
+      inlined_helpers:
+      - source: drivers/net/dummy.c
+        caller: dummy_setup
+        helper: eth_hw_addr_random
+        provider: drivers/net/dummy.c
+        location: kernel/drivers/net/dummy.c:123
+      - source: drivers/net/dummy.c
+        caller: dummy_validate
+        helper: nla_len
+        provider: drivers/net/dummy.c
+        location: kernel/drivers/net/dummy.c:133
+      - source: drivers/net/dummy.c
+        caller: dummy_validate
+        helper: nla_data
+        provider: drivers/net/dummy.c
+        location: kernel/drivers/net/dummy.c:135
+      - source: drivers/net/dummy.c
+        caller: dummy_validate
+        helper: is_valid_ether_addr
+        provider: drivers/net/dummy.c
+        location: kernel/drivers/net/dummy.c:135
+      - source: drivers/net/dummy.c
+        caller: dummy_xmit
+        helper: dev_lstats_add
+        provider: drivers/net/dummy.c
+        location: kernel/drivers/net/dummy.c:64
+      - source: drivers/net/dummy.c
+        caller: dummy_xmit
+        helper: skb_tx_timestamp
+        provider: drivers/net/dummy.c
+        location: kernel/drivers/net/dummy.c:66
+      - source: net/ethernet/eth.c
+        caller: eth_commit_mac_addr_change
+        helper: eth_hw_addr_set
+        provider: net/ethernet/eth.c
+        location: kernel/net/ethernet/eth.c:293
+      - source: net/ethernet/eth.c
+        caller: eth_mac_addr
+        helper: eth_prepare_mac_addr_change
+        provider: net/ethernet/eth.c
+        location: kernel/net/ethernet/eth.c:311
+      - source: net/ethernet/eth.c
+        caller: eth_mac_addr
+        helper: eth_commit_mac_addr_change
+        provider: net/ethernet/eth.c
+        location: kernel/net/ethernet/eth.c:314
+      - source: net/ethernet/eth.c
+        caller: eth_prepare_mac_addr_change
+        helper: netif_running
+        provider: net/ethernet/eth.c
+        location: kernel/net/ethernet/eth.c:276
+      - source: net/ethernet/eth.c
+        caller: eth_prepare_mac_addr_change
+        helper: is_valid_ether_addr
+        provider: net/ethernet/eth.c
+        location: kernel/net/ethernet/eth.c:278
+      - source: net/ethernet/eth.c
+        caller: eth_validate_addr
+        helper: is_valid_ether_addr
+        provider: net/ethernet/eth.c
+        location: kernel/net/ethernet/eth.c:321
+      unmapped_imports: []

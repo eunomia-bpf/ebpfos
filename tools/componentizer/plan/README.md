@@ -56,13 +56,21 @@ translation unit when the name has one external definition and its LLVM
 function signature matches the table source's declaration. Each records its
 source-unit direct-call/callback closure and remaining cross-unit calls. LLVM
 opaque-pointer signatures do not establish BTF or pointer-provenance agreement.
-These extra entry units are not yet part of the weighted ownership cut;
-`cross_unit_entry_uncut` marks that gap in `coverage.tsv`.
+For the four selected targets, `combined_cut` places the owner and these
+external source-unit closures in one graph. Direct calls to included
+functions have static unit-weight edges; other imported calls have unit-weight
+sink edges. Exact field edges add E2's matched dynamic count to one static
+site. `combined_cut.crossings` includes exact foreign private-state sites
+outside this closure. `cross_unit_entry_uncut` marks other candidate classes
+whose screen still uses only the owning translation unit.
 `unresolved_entry_slots` records targets with no unique matching definition.
-`boundary-summary.tsv` presents the four target counts in one table. Its
-before count includes original shared-field sites, foreign uses of declared
-private structs, and external call sites in the local closure. Its after count
-includes cut field sites, foreign uses, and imports in that closure.
+`boundary-summary.tsv` presents local and combined before/after counts. Before
+means shared-field sites plus private sites outside the entry closure plus
+external calls. After means field sites cut by the solver plus private sites
+outside the closure plus retained imports. Both are site counts, not runtime
+call counts. The combined cut's `weighted_cut_cost` includes its optimizable
+field, direct-call and import edges; fixed foreign private sites are counted
+in crossings but do not change the cut objective.
 `inlined_helper` counts local call sites retained inside the cut; it is
 separate from the crossing total.
 The replacement unit is a class or module; entry closures are verification

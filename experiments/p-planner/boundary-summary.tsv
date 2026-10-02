@@ -1,5 +1,5 @@
-object	slots	local_entry_roots	external_entries	unresolved_slots	closure_functions	inside_functions	outside_functions	crossings_before	crossings_after	L1_service	handle_call	inlined_helper	unmapped_import
-eventfd	6	5	1	0	36	18	18	25	25	0	24	29	1
-pipe	8	7	1	0	98	50	48	253	253	5	235	95	13
-brd	1	1	0	0	79	30	49	7	7	0	4	42	3
-dummy	7	7	2	0	27	13	14	5	5	0	5	6	0
+object	slots	local_entry_roots	external_entries	unresolved_slots	combined_closure_functions	inside_functions	outside_functions	local_crossings_before	local_crossings_after	combined_crossings_before	combined_crossings_after	L1_service	handle_call	inlined_helper	unmapped_import
+eventfd	6	5	1	0	37	19	18	25	25	34	34	0	33	29	1
+pipe	8	7	1	0	143	65	78	253	253	275	273	5	244	119	24
+brd	1	1	0	0	79	2	77	7	7	7	4	0	2	1	2
+dummy	7	7	2	0	46	20	26	5	5	5	5	0	5	12	0

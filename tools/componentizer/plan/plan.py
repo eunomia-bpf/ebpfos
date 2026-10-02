@@ -270,6 +270,136 @@ def external_entries(module, slots, data, definitions):
     return resolved, unresolved
 
 
+def combined_cut(module, plan, data, private, dynamic, solver, definitions, providers):
+    """Cut the owning source and uniquely resolved external entry closures together."""
+    functions = {(module, fn) for fn in plan["inside_functions"] + plan["outside_functions"]}
+    roots = {(module, fn) for fn in plan["entries"] + plan["callback_entries"]}
+    for entry in plan["external_entry_slots"]:
+        source = entry["source"]
+        functions.update((source, fn) for fn in entry["source_unit_closure"])
+        roots.add((source, entry["target"]))
+    for source, item in data.items():
+        for kind, caller, _, target in item["callbacks"]:
+            if kind == "callback" and (source, caller) in functions and (source, target) in functions:
+                roots.add((source, target))
+    nodes = {key: i + 2 for i, key in enumerate(sorted(functions))}
+    sites = [(source, fn, cls, field, mode, loc, scope, mssa)
+             for source, fn in sorted(functions)
+             for fn_site, cls, field, mode, loc, scope, mssa in data[source]["sites"]
+             if fn_site == fn]
+    types = sorted({row[2] for row in sites} | private)
+    type_nodes = {cls: i + 2 + len(nodes) for i, cls in enumerate(types)}
+    inf = 10**12
+    edges = [(0, nodes[key], inf) for key in roots]
+    edges += [(0, vertex, inf) if cls in private else (vertex, 1, inf)
+              for cls, vertex in type_nodes.items()]
+
+    def call_target(source, callee):
+        local = (source, callee)
+        if local in functions:
+            return local
+        signature = data[source]["signatures"].get(callee)
+        matches = [(provider, callee) for provider, defined_type in definitions.get(callee, ())
+                   if signature and signature == defined_type and (provider, callee) in functions]
+        return matches[0] if len(matches) == 1 else None
+
+    calls = []
+    for source, fn in sorted(functions):
+        for caller, callee, loc, must in data[source]["call_sites"]:
+            if caller != fn:
+                continue
+            target = call_target(source, callee)
+            calls.append((source, fn, callee, loc, must, target))
+            if target:
+                edges.extend(((nodes[(source, fn)], nodes[target], 1),
+                              (nodes[target], nodes[(source, fn)], 1)))
+            elif service(callee) != "compiler":
+                edges.append((nodes[(source, fn)], 1, 1))
+    repeated = collections.Counter((pathlib.Path(source).name, fn, cls, field, mode,
+                                    loc.rsplit(":", 1)[-1])
+                                   for source, fn, cls, field, mode, loc, *_ in sites)
+    allocated = collections.Counter()
+    weighted_sites = []
+    for source, fn, cls, field, mode, loc, scope, mssa in sites:
+        key = (pathlib.Path(source).name, fn, cls, field, mode, loc.rsplit(":", 1)[-1])
+        observed = dynamic[key] // repeated[key] + (allocated[key] < dynamic[key] % repeated[key])
+        allocated[key] += 1
+        edges.extend(((nodes[(source, fn)], type_nodes[cls], 1 + observed),
+                      (type_nodes[cls], nodes[(source, fn)], 1 + observed)))
+        weighted_sites.append((source, fn, cls, field, mode, loc, observed))
+    graph = f"{2 + len(nodes) + len(type_nodes)} {len(edges)}\n" + "".join(
+        f"{a} {b} {weight}\n" for a, b, weight in edges)
+    result = subprocess.run([str(solver)], input=graph, text=True, capture_output=True, check=True)
+    inside = {int(line.split("\t")[0]) for line in result.stdout.splitlines()
+              if line.endswith("\t1")}
+    decisions = []
+    for source, fn, cls, field, mode, loc, observed in weighted_sites:
+        if (nodes[(source, fn)] in inside) != (type_nodes[cls] in inside):
+            decisions.append({"source": source, "function": fn, "struct": cls,
+                              "field": field, "direction": mode, "location": loc,
+                              "dynamic_executions": observed, "classification": "handle_call",
+                              "transaction_family": family(cls, field)})
+    foreign = []
+    for source, item in data.items():
+        for fn, cls, field, mode, loc, *_ in item["sites"]:
+            if cls in private and (source, fn) not in functions:
+                foreign.append({"source": source, "function": fn, "struct": cls,
+                                "field": field, "direction": mode, "location": loc,
+                                "classification": "handle_call",
+                                "transaction_family": family(cls, field)})
+    decisions.extend(foreign)
+    imports, inline = [], []
+    for source, fn, callee, loc, must, target in calls:
+        if nodes[(source, fn)] not in inside:
+            continue
+        if target:
+            if nodes[target] in inside:
+                inline.append({"source": source, "caller": fn, "helper": callee,
+                               "provider": target[0], "location": loc})
+            else:
+                imports.append({"source": source, "caller": fn, "callee": callee,
+                                "location": loc, "classification": "unmapped_import",
+                                "reason": "included helper placed across cut"})
+            continue
+        effect = service(callee)
+        if effect == "compiler":
+            continue
+        matches = [(provider, signature) for provider, signature in providers.get(callee, ())
+                   if provider != source and signature and
+                   signature == data[source]["signatures"].get(callee)]
+        imp = {"source": source, "caller": fn, "callee": callee, "location": loc,
+               "must_lock": must,
+               "classification": "handle_call" if len(matches) == 1 else
+               "L1_service" if effect and effect != "unresolved_indirect" else
+               "unmapped_import"}
+        if len(matches) == 1:
+            imp["provider"] = matches[0][0]
+        elif effect and effect != "unresolved_indirect":
+            imp["effect_kind"] = effect
+        imports.append(imp)
+    split = collections.Counter(row["classification"] for row in decisions + imports)
+    split["inlined_helper"] = len(inline)
+    baseline_fields = sum(cls not in private for _, _, cls, *_ in sites) + len(foreign)
+    baseline_imports = sum(target is None and service(callee) != "compiler"
+                           for _, _, callee, _, _, target in calls)
+    return {"closure_functions": len(functions),
+            "inside_functions": [f"{source}:{fn}" for source, fn in sorted(functions)
+                                 if nodes[(source, fn)] in inside],
+            "outside_functions": [f"{source}:{fn}" for source, fn in sorted(functions)
+                                  if nodes[(source, fn)] not in inside],
+            "field_crossings_before": baseline_fields,
+            "external_imports_before": baseline_imports,
+            "crossings_before": baseline_fields + baseline_imports,
+            "crossings_after": len(decisions) + len(imports),
+            "matched_dynamic_executions": sum(row[-1] for row in weighted_sites),
+            "weighted_cut_cost": sum(weight for a, b, weight in edges
+                                     if (a in inside or a == 0) and b not in inside),
+            "split": dict(sorted(split.items())), "crossings": decisions,
+            "imports": imports, "inlined_helpers": inline,
+            "unmapped_imports": sorted({row["callee"] for row in imports
+                                         if row["classification"] == "unmapped_import"})}
+
+
 def cut(module, table, data, private, dynamic, solver, providers=None, module_mode=False,
         definitions=None):
     item = data[module]
@@ -497,7 +627,8 @@ def coverage(data, modules_order, dynamic, solver, providers, definitions):
         reasons = [reason] if reason else []
         if not plan["entries"]: reasons.append("missing_entry_IR")
         if plan["unresolved_entry_slots"]: reasons.append("unresolved_entry_slot")
-        if plan["external_entry_slots"]: reasons.append("cross_unit_entry_uncut")
+        if plan["external_entry_slots"] and (module, table) not in TARGET.values():
+            reasons.append("cross_unit_entry_uncut")
         if kind == "file_class" and not private: reasons.append("unknown_private_ownership")
         if private: reasons.append("unproved_anchor")
         if private and not plan["owned_exact_sites"]: reasons.append("owned_struct_unobserved")
@@ -542,25 +673,29 @@ def main():
                  "type_validation": "LLVM opaque-pointer signature prefilter only; BTF compatibility unchecked",
                  "objects": {}}
     for name, (module, table) in TARGET.items():
-        contracts["objects"][name] = cut(module, table, data, PRIVATE[name], dynamic,
-                                          args.solver, providers,
-                                          module_mode=name in {"brd", "dummy"},
-                                          definitions=definitions)
+        plan = cut(module, table, data, PRIVATE[name], dynamic, args.solver, providers,
+                   module_mode=name in {"brd", "dummy"}, definitions=definitions)
+        plan["combined_cut"] = combined_cut(module, plan, data, PRIVATE[name], dynamic,
+                                            args.solver, definitions, providers)
+        contracts["objects"][name] = plan
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
     with (args.out / "boundary-summary.tsv").open("w") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(("object", "slots", "local_entry_roots", "external_entries", "unresolved_slots",
-                         "closure_functions", "inside_functions", "outside_functions",
-                         "crossings_before", "crossings_after", "L1_service",
+                         "combined_closure_functions", "inside_functions", "outside_functions",
+                         "local_crossings_before", "local_crossings_after",
+                         "combined_crossings_before", "combined_crossings_after", "L1_service",
                          "handle_call", "inlined_helper", "unmapped_import"))
         for name, plan in contracts["objects"].items():
-            split = plan["split"]
+            combined = plan["combined_cut"]
+            split = combined["split"]
             writer.writerow((name, len(plan["entry_slots"]), len(plan["entries"]),
                              len(plan["external_entry_slots"]), len(plan["unresolved_entry_slots"]),
-                             plan["closure_functions"],
-                             len(plan["inside_functions"]), len(plan["outside_functions"]),
-                             plan["crossings_before"], plan["crossings_after"],
+                             combined["closure_functions"], len(combined["inside_functions"]),
+                             len(combined["outside_functions"]), plan["crossings_before"],
+                             plan["crossings_after"], combined["crossings_before"],
+                             combined["crossings_after"],
                              split.get("L1_service", 0), split.get("handle_call", 0),
                              split.get("inlined_helper", 0), split.get("unmapped_import", 0)))
     rows, gaps = coverage(data, args.modules_order, dynamic, args.solver, providers, definitions)

@@ -5,7 +5,7 @@ import pathlib
 import subprocess
 import tempfile
 
-from plan import cut, external_definitions, external_entries
+from plan import combined_cut, cut, external_definitions, external_entries
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
@@ -48,6 +48,11 @@ def main():
         assert len(result["entry_slots"]) == 2
         assert not result["unresolved_entry_slots"]
         assert result["external_entry_slots"][0]["source"] == "fs/read_write.c"
+        combined = combined_cut("fs/eventfd.c", result, data, {"eventfd_ctx"},
+                                collections.Counter(), solver, external_definitions(data), {})
+        assert combined["closure_functions"] == 2
+        assert combined["crossings_before"] == combined["crossings_after"] == 3
+        assert combined["weighted_cut_cost"] == 2
         duplicate = data["fs/duplicate.c"]
         duplicate["functions"].add("noop_llseek")
         duplicate["linkage"]["noop_llseek"] = "external"
@@ -55,6 +60,22 @@ def main():
         _, unresolved = external_entries("fs/eventfd.c", owner["tables"]["eventfd_fops"],
                                          data, external_definitions(data))
         assert unresolved[0]["reason"] == "ambiguous_matching_definitions"
+        imported = collections.defaultdict(data.default_factory)
+        unit = imported["drivers/example.c"]
+        unit["functions"].update({"entry", "helper"})
+        unit["tables"]["example_ops"].append(("struct.example_ops", "0", "entry"))
+        unit["calls"]["entry"].add("helper")
+        unit["call_sites"].append(("entry", "helper", "source/drivers/example.c:1", "-"))
+        for line, callee in ((2, "external_a"), (3, "external_b")):
+            unit["call_sites"].append(("helper", callee,
+                                       f"source/drivers/example.c:{line}", "-"))
+        local = cut("drivers/example.c", "example_ops", imported, set(),
+                    collections.Counter(), solver)
+        optimized = combined_cut("drivers/example.c", local, imported, set(),
+                                 collections.Counter(), solver, external_definitions(imported), {})
+        assert optimized["crossings_before"] == 2
+        assert optimized["crossings_after"] == optimized["weighted_cut_cost"] == 1
+        assert optimized["outside_functions"] == ["drivers/example.c:helper"]
     print("planner cut fixture: ok")
 
 

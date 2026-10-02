@@ -1,16 +1,16 @@
 # Lane P boundary planner, 2026-10-02
 
-The in-Kbuild E2 ownership pass and P ops inventory provide exact IR access sites, direct call sites, and typed constant ops slots. The planner discovers local entries, closes over local direct calls and known callback targets, and uses a weighted source/sink min-cut. Declared private structs are pinned inside; other encountered structs are pinned outside. Each exact access costs one static site plus the matched E2 KVM execution count. `contract.yaml` is a planning contract for Z, M1 and M2, not an admitted component.
+The in-Kbuild E2 ownership pass and P ops inventory provide exact IR access sites, direct call sites, and typed constant ops slots. The planner discovers entry roots, closes over direct calls and known callback targets within each source unit, and uses a weighted source/sink min-cut. Declared private structs are pinned inside; other encountered structs are pinned outside. Each exact access costs one static site plus the matched E2 KVM execution count. Direct call edges and imports have one static unit of cost. `contract.yaml` is a planning contract for Z, M1 and M2, not an admitted component.
 
-| Target | Local roots / external slots | Functions inside / outside local cut | Local crossings before → after | L1 / handle / inline / unresolved |
-|---|---:|---:|---:|---:|
-| eventfd | 5 / 1 | 18 / 18 | 25 → 25 | 0 / 24 / 29 / 1 |
-| pipe | 7 / 1 | 50 / 48 | 253 → 253 | 5 / 235 / 95 / 13 |
-| brd | 1 / 0 | 30 / 49 | 7 → 7 | 0 / 4 / 42 / 3 |
-| dummy | 7 / 2 | 13 / 14 | 5 → 5 | 0 / 5 / 6 / 0 |
+| Target | Local roots / external slots | Combined closure inside / outside | Local crossings before → after | Combined crossings before → after | Combined L1 / handle / inline / unresolved |
+|---|---:|---:|---:|---:|---:|
+| eventfd | 5 / 1 | 19 / 18 | 25 → 25 | 34 → 34 | 0 / 33 / 29 / 1 |
+| pipe | 7 / 1 | 65 / 78 | 253 → 253 | 275 → 273 | 5 / 244 / 119 / 24 |
+| brd | 1 / 0 | 2 / 77 | 7 → 7 | 7 → 4 | 0 / 2 / 1 / 2 |
+| dummy | 7 / 2 | 20 / 26 | 5 → 5 | 5 → 5 | 0 / 5 / 12 / 0 |
 
-All four external ops slots now resolve to a unique definition with a matching LLVM function signature: `noop_llseek` in `fs/read_write.c` (1-function source-unit closure), `iter_file_splice_write` in `fs/splice.c` (45 functions, 12 remaining cross-unit calls), and `eth_mac_addr` / `eth_validate_addr` in `net/ethernet/eth.c` (18 / 4 functions; 2 / 0 remaining calls). These closures are listed in `contract.yaml` under `external_entry_slots` and `granularity.verification_units`. They have not been joined to the owning class's weighted cut, compiled as entries, or checked against BTF. `coverage.tsv` calls this `cross_unit_entry_uncut`.
+Four external ops slots resolve to unique definitions with matching LLVM function signatures: `noop_llseek` in `fs/read_write.c`, `iter_file_splice_write` in `fs/splice.c`, and `eth_mac_addr` / `eth_validate_addr` in `net/ethernet/eth.c`. Their source-unit closures have 1, 45, 18 and 4 functions. The combined cut includes these closures, cross-unit calls between functions already in the closure, exact field sites, external imports, and private-state sites outside the closure. It does not transitively compile every external call; the remaining imports are listed. LLVM opaque-pointer signature matches do not prove BTF compatibility or pointer provenance.
 
-Counts are exact IR sites and call sites in the local cut, not runtime calls. Inlined helper sites do not contribute to crossing totals. E2 dynamic weights came from its earlier real KVM trace in `experiments/e2-ownership/scale-dynamic-sites.tsv`; this planner rerun did not execute a guest. The local cut did not reduce counted crossings on these four targets. Unmapped imports remain explicit. `brd_device` has no exact owned IR access in the entry closure. The proposed L1/handle classifications still need typed binding, pointer/lifetime checks, and transaction validation. Arena compat safety is isolation, not verification.
+The combined cut reduces two counted pipe crossings and three brd crossings by placing helpers outside. These are planning choices, not verified replacements; pipe has 24 unresolved imports after the cut. The `inlined_helper` count is inside the boundary and does not contribute to crossing totals. Counts are exact IR sites and call sites, not runtime calls. E2 dynamic weights came from its earlier real KVM trace in `experiments/e2-ownership/scale-dynamic-sites.tsv`; this planner rerun did not execute a guest. `brd_device` still has no exact owned IR access. Transaction APIs, locks, lifetime and typed bindings still need validation. Arena compat safety is isolation, not verification.
 
-Raw planner output: `results/p-planner-cross-tu-20261002/plan/` (untracked). The rerun reused the earlier in-Kbuild IR and inventory from `results/p-planner-20261001/`. Machine-readable counts are in `boundary-summary.tsv`; the full contract is `contract.yaml`.
+Raw planner output: `results/p-planner-cross-tu-20261002/combined-plan/` (untracked). The rerun reused the earlier in-Kbuild IR and inventory from `results/p-planner-20261001/`. Machine-readable counts are in `boundary-summary.tsv`; the full per-site proposal is in `contract.yaml` under `combined_cut`.
