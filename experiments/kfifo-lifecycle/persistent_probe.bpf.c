@@ -11,6 +11,9 @@ struct request {
 	u32 size, n, base, op;
 };
 struct state_value {
+#ifdef VERSION_TWO_LAYOUT
+	u32 generation;
+#endif
 	u32 in, out, mask, esize;
 	unsigned char data[16], source[16], dest[16];
 };
@@ -37,8 +40,15 @@ int kfifo_lifecycle(struct request *request)
 
 	if (!value || request->size != 16 || n > 16)
 		return -1;
+#ifdef VERSION_TWO_LAYOUT
+	if (request->op != 0 && value->generation != 2)
+		return -11;
+#endif
 	if (request->op == 0) {
 		__builtin_memset(value, 0, sizeof(*value));
+#ifdef VERSION_TWO_LAYOUT
+		value->generation = 2;
+#endif
 		if (__kfifo_init(&fifo, value->data, 16, 1))
 			return -2;
 		value->mask = fifo.mask;

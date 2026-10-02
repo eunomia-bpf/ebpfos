@@ -34,6 +34,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16reload-<run> persistent16reload
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migrate-<run> persistent16migrate
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratev2-<run> persistent16migratev2
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratelayout-<run> persistent16migratelayout
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -233,6 +234,20 @@ The two BPF object hashes differ and are recorded there. This establishes
 sequential handoff between compatible, manually built program versions;
 it does not establish automatic schema checking, pointer relocation,
 atomic live replacement or concurrent state consistency.
+
+The `persistent16migratelayout` variant changes the second program's map
+value from 64 to 68 bytes by placing a generation field before the
+counters. Its guest runner explicitly copies each old scalar and byte array
+to the corresponding field in a new 68-byte map and sets the new field.
+The second object still uses the same three source-derived methods, reads
+the old pending byte, and writes the version-two byte 24 after counter
+wraparound. `results/kfifo-lifecycle-persistent16migratelayout-20261003/`
+records two loads, six calls and three direct map checks in KVM. The
+same-layout version-two control was rerun with the modified runner and also
+passed at `results/kfifo-lifecycle-persistent16migratev2-20261003b/`.
+This establishes a manually specified layout transform for one tiny
+pointer-free state value. It does not infer layouts or prove that a general
+schema migration algorithm can preserve arbitrary Linux object invariants.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each

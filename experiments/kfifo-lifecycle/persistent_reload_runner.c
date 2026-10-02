@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 
@@ -14,6 +15,12 @@ struct state_value {
 	uint32_t in, out, mask, esize;
 	uint8_t data[16], source[16], dest[16];
 };
+#ifdef LAYOUT_REPLACEMENT
+struct state_value_v2 {
+	uint32_t generation, in, out, mask, esize;
+	uint8_t data[16], source[16], dest[16];
+};
+#endif
 
 static int load(int map, int replacement)
 {
@@ -57,19 +64,40 @@ static int run(int program, uint32_t op, uint32_t n, uint32_t base,
 }
 
 static int check_state(int map, uint32_t in, uint32_t out,
-		       uint32_t index, uint8_t byte)
+		       uint32_t index, uint8_t byte, int replacement)
 {
 	uint32_t key = 0;
 	struct state_value value = {};
 	union bpf_attr attr = {};
+#ifdef LAYOUT_REPLACEMENT
+	struct state_value_v2 changed = {};
+#else
+	(void)replacement;
+#endif
 
 	attr.map_fd = map;
 	attr.key = (uintptr_t)&key;
 	attr.value = (uintptr_t)&value;
+#ifdef LAYOUT_REPLACEMENT
+	if (replacement)
+		attr.value = (uintptr_t)&changed;
+#endif
 	if (syscall(__NR_bpf, BPF_MAP_LOOKUP_ELEM, &attr, sizeof(attr))) {
 		printf("KFIFO_RELOAD_LOOKUP_FAIL errno=%d\n", errno);
 		return 1;
 	}
+#ifdef LAYOUT_REPLACEMENT
+	if (replacement) {
+		if (changed.generation != 2 || changed.in != in ||
+		    changed.out != out || changed.mask != 15 ||
+		    changed.esize != 1 || changed.data[index] != byte) {
+			printf("KFIFO_RELOAD_LAYOUT_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u\n",
+			       in, changed.in, out, changed.out);
+			return 1;
+		}
+		return 0;
+	}
+#endif
 	if (value.in != in || value.out != out || value.mask != 15 ||
 	    value.esize != 1 || value.data[index] != byte) {
 		printf("KFIFO_RELOAD_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u\n",
@@ -93,6 +121,17 @@ static int copy_state(int source_map, int dest_map)
 		printf("KFIFO_RELOAD_MIGRATE_FAIL step=lookup errno=%d\n", errno);
 		return 1;
 	}
+#ifdef LAYOUT_REPLACEMENT
+	struct state_value_v2 changed = {
+		.generation = 2,
+		.in = value.in, .out = value.out,
+		.mask = value.mask, .esize = value.esize,
+	};
+	memcpy(changed.data, value.data, sizeof(value.data));
+	memcpy(changed.source, value.source, sizeof(value.source));
+	memcpy(changed.dest, value.dest, sizeof(value.dest));
+	attr.value = (uintptr_t)&changed;
+#endif
 	attr.map_fd = dest_map;
 	attr.flags = BPF_ANY;
 	if (syscall(__NR_bpf, BPF_MAP_UPDATE_ELEM, &attr, sizeof(attr))) {
@@ -120,13 +159,17 @@ int main(void)
 	}
 	if (run(program, 0, 0, 0, 15) ||
 	    run(program, 1, 1, 7, 1) ||
-	    check_state(map, 1, 0, 0, 7)) {
+	    check_state(map, 1, 0, 0, 7, 0)) {
 		close(program);
 		close(map);
 		return 1;
 	}
 #ifdef MIGRATE_MAP
+#ifdef LAYOUT_REPLACEMENT
+	int new_map = ebpfos_create_array_map(4, sizeof(struct state_value_v2), 1, 0);
+#else
 	int new_map = ebpfos_create_array_map(4, sizeof(struct state_value), 1, 0);
+#endif
 	if (new_map < 0 || copy_state(map, new_map)) {
 		if (new_map >= 0)
 			close(new_map);
@@ -147,20 +190,22 @@ int main(void)
 		return 0;
 	}
 	if (run(program, 2, 1, 7, 1) ||
-	    check_state(map, 1, 1, 0, 7) ||
+	    check_state(map, 1, 1, 0, 7, 1) ||
 	    run(program, 3, 0, 0, 0) ||
 	    run(program, 1, 1, 23, 1) ||
 	    run(program, 2, 1, 23, 1) ||
 #ifdef VERSION_TWO_REPLACEMENT
-	    check_state(map, 0, 0, 15, 24)) {
+	    check_state(map, 0, 0, 15, 24, 1)) {
 #else
-	    check_state(map, 0, 0, 15, 23)) {
+	    check_state(map, 0, 0, 15, 23, 1)) {
 #endif
 		close(program);
 		close(map);
 		return 1;
 	}
-#ifdef VERSION_TWO_REPLACEMENT
+#ifdef LAYOUT_REPLACEMENT
+	printf("KFIFO_RELOAD_LAYOUT_EXEC_PASS loads=2 calls=6 map_checks=3\n");
+#elif defined(VERSION_TWO_REPLACEMENT)
 	printf("KFIFO_RELOAD_V2_EXEC_PASS loads=2 calls=6 map_checks=3\n");
 #elif defined(MIGRATE_MAP)
 	printf("KFIFO_RELOAD_MIGRATE_EXEC_PASS loads=2 calls=6 map_checks=3\n");
