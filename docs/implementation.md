@@ -110,6 +110,9 @@ Paused: X (paper draft
   differential, enforced by `tools/difftest/{packages.tsv,check-coverage.sh}`
   (run by `check.sh`): the claim is checked against every batch coverage
   table, not just asserted.
+  `check-coverage.sh` also parses `run.py`'s `FIXTURES` and rejects any
+  non-source-derived fixture without a manifest row, so admitting a new
+  fixture cannot silently broaden the claim.
 - Differential drivers fixed and re-verified (contributor duty): a source removed in
   `2edf90a1` (`cmd/ebpfos-sha256.c`) left all three char/net/veth drivers
   unable to compile at HEAD; dropping the link input (the load path no longer

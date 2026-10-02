@@ -100,14 +100,19 @@ prefixes match (a kernel rebuild without the module, or HEAD moving between
 them, yields `invalid module format`). veth host runs need
 `unshare(CLONE_NEWUSER|CLONE_NEWNET)` (KVM runs enter the guest's own netns).
 
-Coverage guard: `packages.tsv` lists the three passing generated packages
-(source, kind, route, mask, difftest kind, driver, evidence); `check-coverage.sh`
+Coverage guard: `packages.tsv` lists the passing generated packages
+(`source`, `candidate`, `kind`, `route`, `package_mask`, `difftest_kind`,
+`driver`, `evidence`, `fixture`); `check-coverage.sh`
 scans every batch coverage table under `results/` for
 `package_compile=load=takeover=pass` rows, collapses them to the
 `experiments/modules/batch/run.py` fixture sources (the only sources a
 generated package can reach `takeover=pass` for), and asserts each is in the
-manifest with an existing evidence `console.log`; it exits non-zero on any
-uncovered or stale row. `check.sh` runs it after the kind self-tests, so
+manifest with an existing evidence `console.log`.  It also parses `run.py`'s
+`FIXTURES` and asserts every non-source-derived fixture (`null_blk` is
+source-derived, not a generated package) has a manifest row, so admitting a
+new fixture without a differential is caught instead of silently broadening
+the claim.  It exits non-zero on any uncovered, evidence-less, fixture-less or
+stale row. `check.sh` runs it after the kind self-tests, so
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
 
 Driver guard: `check-drivers.sh` asserts the char/net/veth drivers reference

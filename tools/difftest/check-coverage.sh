@@ -18,7 +18,7 @@ manifest="$here/packages.tsv"
 test -r "$manifest"
 
 python3 - "$root" "$manifest" <<'PY'
-import csv, glob, os, sys
+import csv, glob, os, re, sys
 root, manifest = sys.argv[1], sys.argv[2]
 
 # Sources the batch runner can reach takeover=pass for (FIXTURES in run.py:
@@ -46,6 +46,21 @@ covered = {}
 for r in csv.DictReader(open(manifest), delimiter="\t"):
     covered[r["source"]] = r
 
+# The admitted-fixture set above mirrors run.py's FIXTURES.  Assert the
+# manifest covers every non-source-derived fixture name, so a new fixture
+# cannot be admitted without a differential row (drift that would otherwise
+# silently un-cover it).
+fixture_names = set()
+run_py = os.path.join(root, "experiments", "modules", "batch", "run.py")
+for line in open(run_py, encoding="utf-8"):
+    m = re.search(r'\{"name":\s*"([^"]+)"', line)
+    if m:
+        fixture_names.add(m.group(1))
+# null_blk's `takeover=pass` is source-derived; it is not a generated package.
+SOURCE_DERIVED = {"null_blk"}
+manifest_fixtures = {r["fixture"] for r in covered.values()}
+fixture_drift = sorted(fixture_names - SOURCE_DERIVED - manifest_fixtures)
+
 uncovered = sorted({key for key, _ in rows if key[0] not in covered})
 missing = []
 for src, r in covered.items():
@@ -54,14 +69,16 @@ for src, r in covered.items():
             missing.append((src, ev))
 
 print(f"passing generated candidates (fixture sources): {len(rows)}")
-print(f"manifest rows: {len(covered)}")
+print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}")
 if uncovered:
     for src, kind in uncovered:
         print(f"  UNCOVERED {src} ({kind})")
 if missing:
     for src, ev in missing:
         print(f"  NO_EVIDENCE {src}: {ev}/difftest/console.log")
-if uncovered or missing:
+if fixture_drift:
+    for name in fixture_drift:
+        print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
+if uncovered or missing or fixture_drift:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")
-PY
