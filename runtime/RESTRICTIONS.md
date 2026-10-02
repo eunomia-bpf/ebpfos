@@ -7,7 +7,8 @@ no longer an admission or verifier restriction.
 
 | Restriction | Where | Property or result |
 | --- | --- | --- |
-| Root-only admission and publish | `ebpfos/admission.c`, `executor_root.c` | **Keep — privilege.** Only root may hand a live object to BPF or replace its bundle. |
+| Root-only admission, gate control and publish | `ebpfos/admission.c`, `core.c`, `executor_root.c` | **Keep — privilege and epoch atomicity.** An unprivileged holder of a control FD cannot change a migration gate or publish a bundle. |
+| Root-only read of admission information | Former `ebpfos/admission.c` checks | **Removed — none.** Possession of the admission FD permits read-only status and counters; sealing and publication still require root. |
 | Component call ABI and actual program type | `ebpfos/admission.c` | **Keep — typed dispatch.** The root admits either a sleepable syscall provider with a 304-byte frame or a non-sleepable raw-tracepoint provider with a read-only 96-byte frame. |
 | Typed component frame bounds and input/output permissions | `bpf/syscall.c`, `bpf/verifier.c` | **Keep — memory safety.** The verifier limits component context reads and writes to the 304-byte frame. |
 | Exclusive lease of every state map referenced by a provider | `bpf/syscall.c`, `ebpfos/admission.c` | **Keep — state exclusivity.** Foreign programs, userspace writers/mappings and indirect map aliases cannot mutate leased state. A seal can name every map FD used by the provider. |

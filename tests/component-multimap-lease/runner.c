@@ -11,6 +11,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/syscall.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #define OBJECT UINT64_C(0x4d554c54494d4150)
@@ -51,6 +52,8 @@ int main(void)
 	struct frame frame = { .version = 1, .object_id = OBJECT,
 		.output_capacity = 8 };
 	union bpf_attr test = {};
+	pid_t child;
+	int child_status;
 	int result = 1;
 
 	control = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
@@ -99,6 +102,38 @@ int main(void)
 	if (seal.grant_id)
 		return fail("obsolete grant ID");
 	publish.roles[0].admission_fd = seal.admission_fd;
+	child = fork();
+	if (child < 0)
+		return fail("fork");
+	if (!child) {
+		struct ebpfos_ioc_admission_info info = {
+			.admission_fd = seal.admission_fd,
+		};
+		struct ebpfos_ioc_admission_runtime_info runtime = {
+			.admission_fd = seal.admission_fd,
+		};
+		struct ebpfos_ioc_root_quiesce quiesce = {
+			.object_id = OBJECT,
+		};
+
+		if (setuid(65534) || geteuid() != 65534 ||
+		    ioctl(control, EBPFOS_IOC_ADMISSION_INFO, &info) ||
+		    ioctl(control, EBPFOS_IOC_ADMISSION_RUNTIME_INFO, &runtime) ||
+		    info.prog_id != seal.prog_id ||
+		    runtime.prog_id != seal.prog_id ||
+		    runtime.version != EBPFOS_ADMISSION_RUNTIME_INFO_VERSION ||
+		    ioctl(control, EBPFOS_IOC_ROOT_QUIESCE, &quiesce) != -1 ||
+		    errno != EPERM ||
+		    ioctl(control, EBPFOS_IOC_ROOT_RESUME) != -1 ||
+		    errno != EPERM ||
+		    ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publish) != -1 ||
+		    errno != EPERM)
+			_exit(1);
+		_exit(0);
+	}
+	if (waitpid(child, &child_status, 0) != child ||
+	    !WIFEXITED(child_status) || WEXITSTATUS(child_status))
+		return fail("unprivileged control permissions");
 	if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publish))
 		return fail("publish");
 	if (!ebpfos_map_update(map_a, &key, &a, BPF_ANY) ||

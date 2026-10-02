@@ -69,6 +69,8 @@ also reserved bytes; the actual loaded BPF program type governs dispatch.
 Admission status keeps the same ioctl sizes. Former digest and map-rehash
 output slots and the synthetic grant ID are reserved and zeroed; program/map
 IDs and invocation counters remain available for diagnostics.
+An admission FD holder may read those status records without root privilege;
+sealing, gate control and publication still require root.
 
 ## Kernel dispatch boundary for E3
 
