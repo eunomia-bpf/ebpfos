@@ -37,6 +37,7 @@ int component_caller(struct frame *frame)
 	    frame->input_size != sizeof(input) || frame->output_capacity < 8)
 		return -22;
 	call.version = 1;
+	call.flags = 0x80000000U; /* Only EXPECT_EPOCH changes dispatch. */
 	call.object_id = frame->object_id;
 	call.role_type = COMPONENT_ROLE;
 	/* The epoch is ignored unless its comparison flag is set. */

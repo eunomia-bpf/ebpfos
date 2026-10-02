@@ -14,6 +14,7 @@ no longer an admission or verifier restriction.
 | Zero request flags and inactive map FD fields at seal | Former `ebpfos/admission.c` check | **Removed — none.** Only the active map FD form is read; the actual program map set is still leased. |
 | Synthetic grant IDs and duplicate program-ID checks in a package | Former `ebpfos/admission.c` staging path | **Removed — none.** The admission FD identifies the one-shot grant; duplicate grant pointers are rejected before staging. The old ID output slot is zero. |
 | Zero expected-epoch field on an unflagged root call | Former `ebpfos/executor_root.c` check | **Removed — none.** The epoch is compared only when the call requests that comparison. |
+| Zero unknown root-call flag bits | Former `ebpfos/executor_root.c` check | **Removed — none.** Only the `EXPECT_EPOCH` bit has behavior; other bits do not change dispatch. |
 | Per-handle quiesce, drain, compare-and-publish, retirement and abort | `ebpfos/component_graph.c`, `executor_root.c` | **Keep — epoch atomicity.** Calls pin one bundle; migration waits for old calls; abort reopens the old epoch. |
 | Strictly increasing published epoch | `ebpfos/executor_root.c` | **Keep — epoch identity.** A later publication cannot reuse an epoch that a caller or publisher already observed. |
 | Exactly one epoch increment per publication | Former `ebpfos/executor_root.c` check | **Removed — none.** The expected epoch comparison and a strictly greater target preserve publication order even across gaps. |

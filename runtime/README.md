@@ -80,6 +80,8 @@ the admitted provider, and releases the lease after the provider returns.
 The caller interprets the frame and provider status according to its contract.
 E3's pipe file operations use this path; no userspace call is on the live data
 path. BPF callers may use `bpf_ebpfos_executor_root_call` for the same root.
+Only the `EXPECT_EPOCH` flag bit changes root-call behavior; other bits are
+ignored.
 This entry runs a sleepable syscall-type provider and its gate may wait. It is
 for process/faultable context, not softirq, hard IRQ or NMI. Those contexts
 need a separate non-sleepable entry with an IRQ-safe gate and effect surface.
