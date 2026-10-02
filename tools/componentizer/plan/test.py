@@ -5,7 +5,7 @@ import pathlib
 import subprocess
 import tempfile
 
-from plan import (attach_lock_candidates, attach_service_declarations,
+from plan import (attach_lock_candidates, attach_service_btf, attach_service_declarations,
                   attach_wait_handoffs, attach_wait_ir_evidence,
                   combined_cut, cut,
                   exact_access_counts, external_definitions, external_entries)
@@ -155,6 +155,18 @@ def main():
         assert partial["native_declaration_evidence"]["status"] == "missing_or_ambiguous_dwarf"
         assert audit["objects"]["example"]["combined_cut"]["imports"][0][
             "native_declaration_evidence"]["provider"] == "kernel/wait.c"
+        btf_report = pathlib.Path(directory) / "service-btf.tsv"
+        btf_report.write_text(
+            "consumer\tcallee\teffect_kind\tprovider\tllvm_signature\tbtf_status\t"
+            "btf_func_id\tbtf_proto_id\tbtf_abi\tstatic_set8_status\tsets\n"
+            "drivers/example.c\twait_handoff\twait\tkernel/wait.c\ti32 (ptr, ptr)\t"
+            "coarse_abi_match\t7\t8\ti32 (ptr, ptr)\tabsent_from_vmlinux_set8\t\n"
+            "drivers/example.c\tpartial_wait\twait\tkernel/wait.c\ti32 (ptr, ptr)\t"
+            "missing_function\t0\t0\t-\tno_btf_func_id\t\n")
+        attach_service_btf(audit, imported, btf_report)
+        assert wait["native_btf_evidence"]["function_id"] == 7
+        assert wait["native_btf_evidence"]["static_vmlinux_set8"]["sets"] == []
+        assert partial["native_btf_evidence"]["status"] == "missing_function"
         audit_ir = pathlib.Path(directory) / "ir"
         audit_ir.mkdir()
         (audit_ir / "example.tsv").write_text(

@@ -852,6 +852,33 @@ def attach_service_declarations(contracts, data, report):
                     "consumer_c": row["consumer_c"], "provider_c": row["provider_c"]}
 
 
+def attach_service_btf(contracts, data, report):
+    with report.open(newline="") as file:
+        rows = {(row["consumer"], row["callee"], row["effect_kind"]): row
+                for row in csv.DictReader(file, delimiter="\t")}
+    for plan in contracts["objects"].values():
+        for cut in (plan, plan["combined_cut"]):
+            for imp in cut["imports"]:
+                if imp["classification"] != "L1_service":
+                    continue
+                source = imp.get("source", plan["source"])
+                key = (source, imp["callee"], imp["effect_kind"])
+                row = rows.get(key)
+                if row is None or row["llvm_signature"] != data[source]["signatures"].get(imp["callee"]):
+                    raise ValueError(f"missing or stale service BTF audit: {key}")
+                declaration = imp.get("native_declaration_evidence")
+                if declaration and row["provider"] != declaration["provider"]:
+                    raise ValueError(f"service BTF provider differs from declaration audit: {key}")
+                imp["native_btf_evidence"] = {
+                    "status": row["btf_status"],
+                    "function_id": int(row["btf_func_id"]),
+                    "prototype_id": int(row["btf_proto_id"]),
+                    "abi_signature": row["btf_abi"],
+                    "static_vmlinux_set8": {
+                        "status": row["static_set8_status"],
+                        "sets": row["sets"].split(",") if row["sets"] else []}}
+
+
 def exact_access_counts(ir, sought):
     counts = collections.Counter()
     for kind, module, fields in records(ir, "E2IR"):
@@ -1003,6 +1030,8 @@ def main():
                         help="source unit for the caller IR audit, relative to the kernel tree")
     parser.add_argument("--service-dwarf-report", type=pathlib.Path,
                         help="same-build native service C declaration audit TSV")
+    parser.add_argument("--service-btf-report", type=pathlib.Path,
+                        help="same-image native service BTF and static set8 audit TSV")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--raw-out", type=pathlib.Path, required=True)
     parser.add_argument("--syscall-table", type=pathlib.Path,
@@ -1044,6 +1073,8 @@ def main():
                                 args.wait_caller_source)
     if args.service_dwarf_report:
         attach_service_declarations(contracts, data, args.service_dwarf_report)
+    if args.service_btf_report:
+        attach_service_btf(contracts, data, args.service_btf_report)
     if args.btf_checker:
         contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs or "
                                   "recursive BTF type-shape match; pointer ownership, lifetime "

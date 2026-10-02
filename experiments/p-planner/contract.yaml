@@ -374,6 +374,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
         provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 75946
+        prototype_id: 48576
+        abi_signature: i32 (ptr, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: eventfd_write
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:265
@@ -408,6 +416,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, unsigned int, void *)
         provider_c: void (wait_queue_head *, unsigned int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60635
+        prototype_id: 48265
+        abi_signature: void (ptr, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: eventfd_read
       callee: do_wait_intr_irq
       location: kernel/fs/eventfd.c:230
@@ -439,6 +455,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
         provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 75946
+        prototype_id: 48576
+        abi_signature: i32 (ptr, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: eventfd_read
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:230
@@ -473,6 +497,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, unsigned int, void *)
         provider_c: void (wait_queue_head *, unsigned int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60635
+        prototype_id: 48265
+        abi_signature: void (ptr, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: eventfd_release
       callee: __wake_up
       location: kernel/fs/eventfd.c:113
@@ -484,6 +516,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head *, unsigned int, int, void *)
         provider_c: int (wait_queue_head *, unsigned int, int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60632
+        prototype_id: 48262
+        abi_signature: i32 (ptr, i32, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: eventfd_show_fdinfo
       callee: seq_printf
       location: kernel/fs/eventfd.c:292
@@ -1029,6 +1069,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
           provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 75946
+          prototype_id: 48576
+          abi_signature: i32 (ptr, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __trace_set_current_state
@@ -1065,6 +1113,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, unsigned int, void *)
           provider_c: void (wait_queue_head *, unsigned int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60635
+          prototype_id: 48265
+          abi_signature: void (ptr, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/eventfd.c
         caller: eventfd_release
         callee: __wake_up
@@ -1077,6 +1133,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head *, unsigned int, int, void *)
           provider_c: int (wait_queue_head *, unsigned int, int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60632
+          prototype_id: 48262
+          abi_signature: i32 (ptr, i32, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/eventfd.c
         caller: eventfd_show_fdinfo
         callee: seq_printf
@@ -1115,6 +1179,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
           provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 75946
+          prototype_id: 48576
+          abi_signature: i32 (ptr, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __trace_set_current_state
@@ -1151,6 +1223,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, unsigned int, void *)
           provider_c: void (wait_queue_head *, unsigned int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60635
+          prototype_id: 48265
+          abi_signature: void (ptr, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       inlined_helpers:
       - source: fs/eventfd.c
         caller: eventfd_ctx_put
@@ -3711,6 +3791,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_unlock
       callee: mutex_unlock
       location: kernel/fs/pipe.c:98
@@ -3722,6 +3810,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_is_unprivileged_user
       callee: capable
       location: kernel/fs/pipe.c:789
@@ -3802,6 +3898,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
         provider_c: void (wait_queue_head *, const char *, lock_class_key *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 56681
+        prototype_id: 48153
+        abi_signature: void (ptr, ptr, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: alloc_pipe_info
       callee: __init_waitqueue_head
       location: kernel/fs/pipe.c:822
@@ -3813,6 +3917,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
         provider_c: void (wait_queue_head *, const char *, lock_class_key *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 56681
+        prototype_id: 48153
+        abi_signature: void (ptr, ptr, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: alloc_pipe_info
       callee: kfree
       location: kernel/fs/pipe.c:835
@@ -3911,6 +4023,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_ioctl
       callee: mutex_unlock
       location: kernel/fs/pipe.c:635
@@ -3922,6 +4042,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_ioctl
       callee: <indirect>
       location: kernel/fs/pipe.c:637
@@ -3938,6 +4066,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: fifo_open
       callee: stream_open
       location: kernel/fs/pipe.c:1157
@@ -3954,6 +4090,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: fifo_open
       callee: __wake_up
       location: kernel/fs/pipe.c:1229
@@ -3965,6 +4109,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head *, unsigned int, int, void *)
         provider_c: int (wait_queue_head *, unsigned int, int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60632
+        prototype_id: 48262
+        abi_signature: i32 (ptr, i32, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: fifo_open
       callee: __wake_up
       location: kernel/fs/pipe.c:1235
@@ -3976,6 +4128,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head *, unsigned int, int, void *)
         provider_c: int (wait_queue_head *, unsigned int, int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60632
+        prototype_id: 48262
+        abi_signature: i32 (ptr, i32, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: fifo_open
       callee: mutex_unlock
       location: kernel/fs/pipe.c:1240
@@ -3987,6 +4147,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_release
       callee: mutex_lock
       location: kernel/fs/pipe.c:729
@@ -3998,6 +4166,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_release
       callee: __wake_up
       location: kernel/fs/pipe.c:737
@@ -4009,6 +4185,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head *, unsigned int, int, void *)
         provider_c: int (wait_queue_head *, unsigned int, int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60632
+        prototype_id: 48262
+        abi_signature: i32 (ptr, i32, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_release
       callee: __wake_up
       location: kernel/fs/pipe.c:738
@@ -4020,6 +4204,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head *, unsigned int, int, void *)
         provider_c: int (wait_queue_head *, unsigned int, int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60632
+        prototype_id: 48262
+        abi_signature: i32 (ptr, i32, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_release
       callee: kill_fasync
       location: kernel/fs/pipe.c:739
@@ -4031,6 +4223,14 @@ objects:
         provider: fs/fcntl.c
         consumer_c: void (fasync_struct **, int, int)
         provider_c: void (fasync_struct **, int, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 86677
+        prototype_id: 39758
+        abi_signature: void (ptr, i32, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_release
       callee: kill_fasync
       location: kernel/fs/pipe.c:740
@@ -4042,6 +4242,14 @@ objects:
         provider: fs/fcntl.c
         consumer_c: void (fasync_struct **, int, int)
         provider_c: void (fasync_struct **, int, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 86677
+        prototype_id: 39758
+        abi_signature: void (ptr, i32, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_release
       callee: mutex_unlock
       location: kernel/fs/pipe.c:742
@@ -4053,6 +4261,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_fasync
       callee: mutex_lock
       location: kernel/fs/pipe.c:754
@@ -4064,6 +4280,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: pipe_fasync
       callee: fasync_helper
       location: kernel/fs/pipe.c:756
@@ -4090,6 +4314,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: mutex_lock
       location: kernel/fs/pipe.c:282
@@ -4101,6 +4333,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: <indirect>
       location: kernel/fs/pipe.c:294
@@ -4122,6 +4362,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: init_wait_entry
       location: kernel/fs/pipe.c:388
@@ -4133,6 +4381,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_entry *, int)
         provider_c: void (wait_queue_entry *, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 83273
+        prototype_id: 48737
+        abi_signature: void (ptr, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:388
@@ -4144,6 +4400,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
         provider_c: long (wait_queue_head *, wait_queue_entry *, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 98184
+        prototype_id: 49058
+        abi_signature: i64 (ptr, ptr, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: schedule
       location: kernel/fs/pipe.c:388
@@ -4155,6 +4419,14 @@ objects:
         provider: kernel/sched/core.c
         consumer_c: void ()
         provider_c: void ()
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 102655
+        prototype_id: 631
+        abi_signature: void ()
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: finish_wait
       location: kernel/fs/pipe.c:388
@@ -4166,6 +4438,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, wait_queue_entry *)
         provider_c: void (wait_queue_head *, wait_queue_entry *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 79558
+        prototype_id: 48343
+        abi_signature: void (ptr, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: mutex_lock
       location: kernel/fs/pipe.c:392
@@ -4177,6 +4457,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: mutex_unlock
       location: kernel/fs/pipe.c:396
@@ -4188,6 +4476,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:399
@@ -4199,6 +4495,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, unsigned int, void *)
         provider_c: void (wait_queue_head *, unsigned int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60641
+        prototype_id: 48265
+        abi_signature: void (ptr, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:401
@@ -4210,6 +4514,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, unsigned int, void *)
         provider_c: void (wait_queue_head *, unsigned int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60641
+        prototype_id: 48265
+        abi_signature: void (ptr, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_read
       callee: kill_fasync
       location: kernel/fs/pipe.c:402
@@ -4221,6 +4533,14 @@ objects:
         provider: fs/fcntl.c
         consumer_c: void (fasync_struct **, int, int)
         provider_c: void (fasync_struct **, int, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 86677
+        prototype_id: 39758
+        abi_signature: void (ptr, i32, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: mutex_lock
       location: kernel/fs/pipe.c:458
@@ -4232,6 +4552,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: send_sig
       location: kernel/fs/pipe.c:462
@@ -4243,6 +4571,14 @@ objects:
         provider: kernel/signal.c
         consumer_c: int (int, task_struct *, int)
         provider_c: int (int, task_struct *, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 103929
+        prototype_id: 36007
+        abi_signature: i32 (i32, ptr, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: copy_page_from_iter
       location: kernel/fs/pipe.c:488
@@ -4259,6 +4595,14 @@ objects:
         provider: kernel/signal.c
         consumer_c: int (int, task_struct *, int)
         provider_c: int (int, task_struct *, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 103929
+        prototype_id: 36007
+        abi_signature: i32 (i32, ptr, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: copy_page_from_iter
       location: kernel/fs/pipe.c:522
@@ -4275,6 +4619,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:571
@@ -4286,6 +4638,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, unsigned int, void *)
         provider_c: void (wait_queue_head *, unsigned int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60641
+        prototype_id: 48265
+        abi_signature: void (ptr, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: kill_fasync
       location: kernel/fs/pipe.c:572
@@ -4297,6 +4657,14 @@ objects:
         provider: fs/fcntl.c
         consumer_c: void (fasync_struct **, int, int)
         provider_c: void (fasync_struct **, int, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 86677
+        prototype_id: 39758
+        abi_signature: void (ptr, i32, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: init_wait_entry
       location: kernel/fs/pipe.c:573
@@ -4308,6 +4676,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_entry *, int)
         provider_c: void (wait_queue_entry *, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 83273
+        prototype_id: 48737
+        abi_signature: void (ptr, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:573
@@ -4319,6 +4695,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
         provider_c: long (wait_queue_head *, wait_queue_entry *, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 98184
+        prototype_id: 49058
+        abi_signature: i64 (ptr, ptr, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: schedule
       location: kernel/fs/pipe.c:573
@@ -4330,6 +4714,14 @@ objects:
         provider: kernel/sched/core.c
         consumer_c: void ()
         provider_c: void ()
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 102655
+        prototype_id: 631
+        abi_signature: void ()
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: finish_wait
       location: kernel/fs/pipe.c:573
@@ -4341,6 +4733,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, wait_queue_entry *)
         provider_c: void (wait_queue_head *, wait_queue_entry *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 79558
+        prototype_id: 48343
+        abi_signature: void (ptr, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: mutex_lock
       location: kernel/fs/pipe.c:574
@@ -4352,6 +4752,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90196
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: mutex_unlock
       location: kernel/fs/pipe.c:581
@@ -4363,6 +4771,14 @@ objects:
         provider: kernel/locking/mutex.c
         consumer_c: void (mutex *)
         provider_c: void (mutex *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90202
+        prototype_id: 46179
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:596
@@ -4374,6 +4790,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, unsigned int, void *)
         provider_c: void (wait_queue_head *, unsigned int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60641
+        prototype_id: 48265
+        abi_signature: void (ptr, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: kill_fasync
       location: kernel/fs/pipe.c:597
@@ -4385,6 +4809,14 @@ objects:
         provider: fs/fcntl.c
         consumer_c: void (fasync_struct **, int, int)
         provider_c: void (fasync_struct **, int, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 86677
+        prototype_id: 39758
+        abi_signature: void (ptr, i32, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:599
@@ -4396,6 +4828,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, unsigned int, void *)
         provider_c: void (wait_queue_head *, unsigned int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60641
+        prototype_id: 48265
+        abi_signature: void (ptr, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -4471,6 +4911,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: int (wait_queue_head *, unsigned int, int, void *)
         provider_c: int (wait_queue_head *, unsigned int, int, void *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 60632
+        prototype_id: 48262
+        abi_signature: i32 (ptr, i32, i32, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: wait_for_partner
       callee: prepare_to_wait
       location: kernel/fs/pipe.c:1105
@@ -4482,6 +4930,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, wait_queue_entry *, int)
         provider_c: void (wait_queue_head *, wait_queue_entry *, int)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 98183
+        prototype_id: 49057
+        abi_signature: void (ptr, ptr, i32)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: wait_for_partner
       callee: schedule
       location: kernel/fs/pipe.c:1107
@@ -4493,6 +4949,14 @@ objects:
         provider: kernel/sched/core.c
         consumer_c: void ()
         provider_c: void ()
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 102655
+        prototype_id: 631
+        abi_signature: void ()
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: wait_for_partner
       callee: finish_wait
       location: kernel/fs/pipe.c:1108
@@ -4504,6 +4968,14 @@ objects:
         provider: kernel/sched/build_utility.c
         consumer_c: void (wait_queue_head *, wait_queue_entry *)
         provider_c: void (wait_queue_head *, wait_queue_entry *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 79558
+        prototype_id: 48343
+        abi_signature: void (ptr, ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     inlined_helpers:
     - caller: account_pipe_buffers
       helper: atomic_long_add_return
@@ -7336,6 +7808,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
           provider_c: void (wait_queue_head *, const char *, lock_class_key *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 56681
+          prototype_id: 48153
+          abi_signature: void (ptr, ptr, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: __init_waitqueue_head
@@ -7348,6 +7828,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
           provider_c: void (wait_queue_head *, const char *, lock_class_key *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 56681
+          prototype_id: 48153
+          abi_signature: void (ptr, ptr, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: kfree
@@ -7391,6 +7879,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: <indirect>
@@ -7415,6 +7911,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: init_wait_entry
@@ -7427,6 +7931,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_entry *, int)
           provider_c: void (wait_queue_entry *, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 83273
+          prototype_id: 48737
+          abi_signature: void (ptr, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: prepare_to_wait_event
@@ -7439,6 +7951,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
           provider_c: long (wait_queue_head *, wait_queue_entry *, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 98184
+          prototype_id: 49058
+          abi_signature: i64 (ptr, ptr, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: schedule
@@ -7451,6 +7971,14 @@ objects:
           provider: kernel/sched/core.c
           consumer_c: void ()
           provider_c: void ()
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 102655
+          prototype_id: 631
+          abi_signature: void ()
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: finish_wait
@@ -7463,6 +7991,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, wait_queue_entry *)
           provider_c: void (wait_queue_head *, wait_queue_entry *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 79558
+          prototype_id: 48343
+          abi_signature: void (ptr, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: mutex_lock
@@ -7475,6 +8011,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: mutex_unlock
@@ -7487,6 +8031,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: __wake_up_sync_key
@@ -7499,6 +8051,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, unsigned int, void *)
           provider_c: void (wait_queue_head *, unsigned int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60641
+          prototype_id: 48265
+          abi_signature: void (ptr, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: __wake_up_sync_key
@@ -7511,6 +8071,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, unsigned int, void *)
           provider_c: void (wait_queue_head *, unsigned int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60641
+          prototype_id: 48265
+          abi_signature: void (ptr, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: kill_fasync
@@ -7523,6 +8091,14 @@ objects:
           provider: fs/fcntl.c
           consumer_c: void (fasync_struct **, int, int)
           provider_c: void (fasync_struct **, int, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 86677
+          prototype_id: 39758
+          abi_signature: void (ptr, i32, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_lock
@@ -7535,6 +8111,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: send_sig
@@ -7547,6 +8131,14 @@ objects:
           provider: kernel/signal.c
           consumer_c: int (int, task_struct *, int)
           provider_c: int (int, task_struct *, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 103929
+          prototype_id: 36007
+          abi_signature: i32 (i32, ptr, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: copy_page_from_iter
@@ -7565,6 +8157,14 @@ objects:
           provider: kernel/signal.c
           consumer_c: int (int, task_struct *, int)
           provider_c: int (int, task_struct *, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 103929
+          prototype_id: 36007
+          abi_signature: i32 (i32, ptr, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: anon_pipe_get_page
@@ -7595,6 +8195,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
@@ -7607,6 +8215,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, unsigned int, void *)
           provider_c: void (wait_queue_head *, unsigned int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60641
+          prototype_id: 48265
+          abi_signature: void (ptr, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: kill_fasync
@@ -7619,6 +8235,14 @@ objects:
           provider: fs/fcntl.c
           consumer_c: void (fasync_struct **, int, int)
           provider_c: void (fasync_struct **, int, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 86677
+          prototype_id: 39758
+          abi_signature: void (ptr, i32, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: init_wait_entry
@@ -7631,6 +8255,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_entry *, int)
           provider_c: void (wait_queue_entry *, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 83273
+          prototype_id: 48737
+          abi_signature: void (ptr, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: prepare_to_wait_event
@@ -7643,6 +8275,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
           provider_c: long (wait_queue_head *, wait_queue_entry *, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 98184
+          prototype_id: 49058
+          abi_signature: i64 (ptr, ptr, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: schedule
@@ -7655,6 +8295,14 @@ objects:
           provider: kernel/sched/core.c
           consumer_c: void ()
           provider_c: void ()
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 102655
+          prototype_id: 631
+          abi_signature: void ()
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: finish_wait
@@ -7667,6 +8315,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, wait_queue_entry *)
           provider_c: void (wait_queue_head *, wait_queue_entry *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 79558
+          prototype_id: 48343
+          abi_signature: void (ptr, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_lock
@@ -7679,6 +8335,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_unlock
@@ -7691,6 +8355,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
@@ -7703,6 +8375,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, unsigned int, void *)
           provider_c: void (wait_queue_head *, unsigned int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60641
+          prototype_id: 48265
+          abi_signature: void (ptr, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: kill_fasync
@@ -7715,6 +8395,14 @@ objects:
           provider: fs/fcntl.c
           consumer_c: void (fasync_struct **, int, int)
           provider_c: void (fasync_struct **, int, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 86677
+          prototype_id: 39758
+          abi_signature: void (ptr, i32, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
@@ -7727,6 +8415,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, unsigned int, void *)
           provider_c: void (wait_queue_head *, unsigned int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60641
+          prototype_id: 48265
+          abi_signature: void (ptr, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: fifo_open
         callee: mutex_lock
@@ -7739,6 +8435,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: fifo_open
         callee: stream_open
@@ -7757,6 +8461,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: fifo_open
         callee: __wake_up
@@ -7769,6 +8481,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head *, unsigned int, int, void *)
           provider_c: int (wait_queue_head *, unsigned int, int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60632
+          prototype_id: 48262
+          abi_signature: i32 (ptr, i32, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: fifo_open
         callee: __wake_up
@@ -7781,6 +8501,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head *, unsigned int, int, void *)
           provider_c: int (wait_queue_head *, unsigned int, int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60632
+          prototype_id: 48262
+          abi_signature: i32 (ptr, i32, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: fifo_open
         callee: mutex_unlock
@@ -7793,6 +8521,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: free_pipe_info
         callee: free_uid
@@ -7867,6 +8603,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_fasync
         callee: fasync_helper
@@ -7897,6 +8641,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: mutex_lock
@@ -7909,6 +8661,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: mutex_unlock
@@ -7921,6 +8681,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: <indirect>
@@ -7939,6 +8707,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_release
         callee: mutex_lock
@@ -7951,6 +8727,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90196
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_release
         callee: __wake_up
@@ -7963,6 +8747,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head *, unsigned int, int, void *)
           provider_c: int (wait_queue_head *, unsigned int, int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60632
+          prototype_id: 48262
+          abi_signature: i32 (ptr, i32, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_release
         callee: __wake_up
@@ -7975,6 +8767,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head *, unsigned int, int, void *)
           provider_c: int (wait_queue_head *, unsigned int, int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60632
+          prototype_id: 48262
+          abi_signature: i32 (ptr, i32, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_release
         callee: kill_fasync
@@ -7987,6 +8787,14 @@ objects:
           provider: fs/fcntl.c
           consumer_c: void (fasync_struct **, int, int)
           provider_c: void (fasync_struct **, int, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 86677
+          prototype_id: 39758
+          abi_signature: void (ptr, i32, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_release
         callee: kill_fasync
@@ -7999,6 +8807,14 @@ objects:
           provider: fs/fcntl.c
           consumer_c: void (fasync_struct **, int, int)
           provider_c: void (fasync_struct **, int, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 86677
+          prototype_id: 39758
+          abi_signature: void (ptr, i32, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_release
         callee: mutex_unlock
@@ -8011,6 +8827,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: pipe_unlock
         callee: mutex_unlock
@@ -8023,6 +8847,14 @@ objects:
           provider: kernel/locking/mutex.c
           consumer_c: void (mutex *)
           provider_c: void (mutex *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90202
+          prototype_id: 46179
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: prepare_to_wait
@@ -8035,6 +8867,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, wait_queue_entry *, int)
           provider_c: void (wait_queue_head *, wait_queue_entry *, int)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 98183
+          prototype_id: 49057
+          abi_signature: void (ptr, ptr, i32)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: schedule
@@ -8047,6 +8887,14 @@ objects:
           provider: kernel/sched/core.c
           consumer_c: void ()
           provider_c: void ()
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 102655
+          prototype_id: 631
+          abi_signature: void ()
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: finish_wait
@@ -8059,6 +8907,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: void (wait_queue_head *, wait_queue_entry *)
           provider_c: void (wait_queue_head *, wait_queue_entry *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 79558
+          prototype_id: 48343
+          abi_signature: void (ptr, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/pipe.c
         caller: wake_up_partner
         callee: __wake_up
@@ -8071,6 +8927,14 @@ objects:
           provider: kernel/sched/build_utility.c
           consumer_c: int (wait_queue_head *, unsigned int, int, void *)
           provider_c: int (wait_queue_head *, unsigned int, int, void *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 60632
+          prototype_id: 48262
+          abi_signature: i32 (ptr, i32, i32, ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: kfree
@@ -9671,6 +10535,14 @@ objects:
         provider: net/core/skbuff.c
         consumer_c: void (sk_buff *)
         provider_c: void (sk_buff *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 71952
+        prototype_id: 16661
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: dummy_get_stats64
       callee: dev_lstats_read
       location: kernel/drivers/net/dummy.c:59
@@ -9740,6 +10612,14 @@ objects:
         provider: net/sched/sch_generic.c
         consumer_c: void (net_device *)
         provider_c: void (net_device *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90949
+        prototype_id: 12264
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     - caller: dummy_change_carrier
       callee: netif_carrier_off
       location: kernel/drivers/net/dummy.c:84
@@ -9751,6 +10631,14 @@ objects:
         provider: net/sched/sch_generic.c
         consumer_c: void (net_device *)
         provider_c: void (net_device *)
+      native_btf_evidence:
+        status: coarse_abi_match
+        function_id: 90948
+        prototype_id: 12264
+        abi_signature: void (ptr)
+        static_vmlinux_set8:
+          status: absent_from_vmlinux_set8
+          sets: []
     inlined_helpers:
     - caller: dummy_setup
       helper: eth_hw_addr_random
@@ -9872,6 +10760,14 @@ objects:
           provider: net/sched/sch_generic.c
           consumer_c: void (net_device *)
           provider_c: void (net_device *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90949
+          prototype_id: 12264
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: drivers/net/dummy.c
         caller: dummy_change_carrier
         callee: netif_carrier_off
@@ -9884,6 +10780,14 @@ objects:
           provider: net/sched/sch_generic.c
           consumer_c: void (net_device *)
           provider_c: void (net_device *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 90948
+          prototype_id: 12264
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       - source: drivers/net/dummy.c
         caller: dummy_get_stats64
         callee: dev_lstats_read
@@ -9987,6 +10891,14 @@ objects:
           provider: net/core/skbuff.c
           consumer_c: void (sk_buff *)
           provider_c: void (sk_buff *)
+        native_btf_evidence:
+          status: coarse_abi_match
+          function_id: 71952
+          prototype_id: 16661
+          abi_signature: void (ptr)
+          static_vmlinux_set8:
+            status: absent_from_vmlinux_set8
+            sets: []
       inlined_helpers:
       - source: drivers/net/dummy.c
         caller: dummy_setup

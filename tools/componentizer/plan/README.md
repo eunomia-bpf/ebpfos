@@ -244,6 +244,10 @@ and argument ABI shape to the LLVM signature, and scans resolved static
 set8 symbols in the same image. A matching FUNC shape does not establish
 pointer safety. Absence from static set8 does not rule out later module
 registration; presence alone would not establish live callable admission.
+With `--service-btf-report`, the planner carries the report's FUNC/prototype
+IDs, coarse ABI result and static set8 status in each matching
+`L1_service` import's `native_btf_evidence`. These describe native Linux
+symbols in the planner image; consumers still need an actual typed L1 binding.
 
 `module_machine_frontier.py` reports executable assembly retained in U's
 linked closures. Given its module-assembly TSV, the planner's in-Kbuild
