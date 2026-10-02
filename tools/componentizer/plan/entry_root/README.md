@@ -6,12 +6,15 @@
 Compile `map.c` with `P_ROOT_BYTES` set to the accessible byte extent and
 link it with the source closure before running `p-entry-root,verify`.
 `P_ROOT_ARG_INDEX=first-output` selects the first null pointer argument used
-only for fixed-offset stores within `P_ROOT_BYTES`. `first-input` selects a
-direct, fixed-offset scalar read, allowing bounded stores to the same root;
-`first-bounded` tries output first, then input. None follows a loaded pointer,
-call, dynamic offset or escape. These modes leave the module unchanged when
-no argument qualifies. Reads from the diagnostic map are not native Linux
-state; a live component needs an input ownership contract.
+for stores within `P_ROOT_BYTES`. `first-input` selects a scalar read, allowing
+bounded stores to the same root; `first-bounded` tries output first, then input.
+The pass follows constant offsets and indexed GEPs only when ScalarEvolution
+proves their entire accessed byte range fits the map. It also accepts a
+constant-length memcpy within that range. It does not follow loaded pointers,
+ordinary calls, or escapes. These modes leave the module unchanged when no
+argument qualifies. The stock kernel verifier still checks the emitted BPF.
+Reads from the diagnostic map are not native Linux state; a live component
+needs an input ownership contract.
 `all-bounded` binds every eligible null argument to a distinct map value,
 using the argument index as the key. Compile `map.c` with
 `P_ROOT_ENTRIES` at least as large as the number of candidate arguments and

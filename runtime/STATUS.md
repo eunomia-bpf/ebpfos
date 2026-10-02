@@ -27,11 +27,11 @@
 - Cleanup fallout is resolved: closure tests no longer import the deleted
   successor runtime, call variants do not require its caller emitter, and
   the provider oracle describes direct publication. Host checks pass.
-- Matching-image BusyBox bounded-root set: 123/1,021 BPF, 26/1,021 stock
-  verifier admissions. Paired control was 123/24; preserving root-map linkage
-  admitted two more with no losses. Both arms completed two four-vCPU KVM
-  batches. Raw: `results/r-busybox-roots-20261002/`; report:
-  `runtime/busybox-root-map-linkage.md`. Pipe-write slice remains 1/16.
+- Matching-image BusyBox bounded-root set: 123/1,021 BPF, 27/1,021 stock
+  verifier admissions. Bounded indexed access and constant memcpy gained
+  `chacha_block_generic` over 123/26, with no losses. Both arms completed
+  four-vCPU KVM batches. Raw: `results/r-busybox-root-range-20261002/full/`;
+  report: `runtime/busybox-root-range.md`. Pipe-write slice remains 1/16.
 - Next: derive input/output extents and ownership from component contracts
   before live takeover. Synthetic-entry admission is not execution or Linux
   object identity; arena compat safety is isolation, not verification.

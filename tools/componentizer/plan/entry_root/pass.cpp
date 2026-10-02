@@ -1,12 +1,14 @@
 // Bind one synthetic entry argument to a checked array-map value.
 // This is a diagnostic compat-state root, not a live Linux object binding.
 #include <llvm/IR/BasicBlock.h>
+#include <llvm/Analysis/ScalarEvolution.h>
 #include <llvm/IR/Constants.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/IRBuilder.h>
 #include <llvm/IR/Instructions.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IR/IntrinsicInst.h>
+#include <llvm/IR/GetElementPtrTypeIterator.h>
 #include <llvm/IR/Module.h>
 #include <llvm/Passes/PassBuilder.h>
 #include <llvm/Passes/PassPlugin.h>
@@ -17,37 +19,86 @@
 
 using namespace llvm;
 
-// A diagnostic input may be read or written, but only through fixed offsets
-// into the map value. Loaded pointers, calls and escapes remain unsupported.
-static bool directAccess(Value *value, const DataLayout &layout, int64_t offset,
+// Prove the full byte range of a GEP before binding its source to a map value.
+// A SCEV range is only a selection hint; the stock verifier checks the BPF.
+static bool gepRange(GetElementPtrInst &gep, const DataLayout &layout,
+                     ScalarEvolution &se, int64_t &low, int64_t &high) {
+  low = high = 0;
+  for (auto it = gep_type_begin(gep), end = gep_type_end(gep); it != end; ++it) {
+    Value *index = it.getOperand();
+    int64_t first, last;
+    if (auto *constant = dyn_cast<ConstantInt>(index)) {
+      if (!constant->getValue().isSignedIntN(64)) return false;
+      first = last = constant->getSExtValue();
+    } else {
+      ConstantRange range = se.getSignedRange(se.getSCEV(index));
+      if (!range.getSignedMin().isNonNegative() ||
+          !range.getSignedMax().isSignedIntN(64)) return false;
+      first = range.getSignedMin().getSExtValue();
+      last = range.getSignedMax().getSExtValue();
+    }
+    if (it.isStruct()) {
+      if (!isa<ConstantInt>(index)) return false;
+      uint64_t field = layout.getStructLayout(it.getStructType())
+                           ->getElementOffset(unsigned(first));
+      if (field > INT64_MAX ||
+          __builtin_add_overflow(low, int64_t(field), &low) ||
+          __builtin_add_overflow(high, int64_t(field), &high)) return false;
+    } else {
+      TypeSize stride = it.getSequentialElementStride(layout);
+      if (stride.isScalable() || stride.getFixedValue() > INT64_MAX) return false;
+      int64_t step = int64_t(stride.getFixedValue());
+      int64_t loStep, hiStep;
+      if (__builtin_mul_overflow(first, step, &loStep) ||
+          __builtin_mul_overflow(last, step, &hiStep) ||
+          __builtin_add_overflow(low, loStep, &low) ||
+          __builtin_add_overflow(high, hiStep, &high)) return false;
+    }
+  }
+  return true;
+}
+
+// Loaded pointers, ordinary calls and escapes remain unsupported.
+static bool directAccess(Value *value, const DataLayout &layout,
+                         ScalarEvolution &se, int64_t low, int64_t high,
                          uint64_t bytes, bool allowRead,
                          SmallPtrSetImpl<Value *> &seen,
                          bool &wrote, bool &read) {
   if (!seen.insert(value).second) return false;
   for (User *user : value->users()) {
     if (auto *store = dyn_cast<StoreInst>(user)) {
-      if (store->getPointerOperand() != value || offset < 0) return false;
+      if (store->getPointerOperand() != value || low < 0 || high < 0) return false;
       TypeSize size = layout.getTypeStoreSize(store->getValueOperand()->getType());
-      if (size.isScalable() || uint64_t(offset) > bytes ||
-          size.getFixedValue() > bytes - uint64_t(offset)) return false;
+      if (size.isScalable() || uint64_t(high) > bytes ||
+          size.getFixedValue() > bytes - uint64_t(high)) return false;
       wrote = true;
     } else if (auto *load = dyn_cast<LoadInst>(user)) {
-      if (!allowRead || offset < 0) return false;
+      if (!allowRead || low < 0 || high < 0) return false;
       TypeSize size = layout.getTypeStoreSize(load->getType());
-      if (size.isScalable() || uint64_t(offset) > bytes ||
-          size.getFixedValue() > bytes - uint64_t(offset) ||
+      if (size.isScalable() || uint64_t(high) > bytes ||
+          size.getFixedValue() > bytes - uint64_t(high) ||
           load->getType()->isPointerTy()) return false;
       read = true;
+    } else if (auto *copy = dyn_cast<MemTransferInst>(user)) {
+      auto *length = dyn_cast<ConstantInt>(copy->getLength());
+      if (!length || copy->isVolatile() || low < 0 || high < 0 ||
+          !length->getValue().isIntN(64) || uint64_t(high) > bytes ||
+          length->getZExtValue() > bytes - uint64_t(high)) return false;
+      if (copy->getSource() == value) {
+        if (!allowRead) return false;
+        read = true;
+      }
+      if (copy->getDest() == value) wrote = true;
     } else if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
-      APInt step(64, 0);
-      int64_t next;
-      if (!gep->accumulateConstantOffset(layout, step) ||
-          __builtin_add_overflow(offset, step.getSExtValue(), &next) ||
-          !directAccess(gep, layout, next, bytes, allowRead,
+      int64_t loStep, hiStep, nextLow, nextHigh;
+      if (!gepRange(*gep, layout, se, loStep, hiStep) ||
+          __builtin_add_overflow(low, loStep, &nextLow) ||
+          __builtin_add_overflow(high, hiStep, &nextHigh) ||
+          !directAccess(gep, layout, se, nextLow, nextHigh, bytes, allowRead,
                         seen, wrote, read)) return false;
     } else if (auto *cast = dyn_cast<CastInst>(user)) {
       if (!cast->getType()->isPointerTy() ||
-          !directAccess(cast, layout, offset, bytes, allowRead,
+          !directAccess(cast, layout, se, low, high, bytes, allowRead,
                         seen, wrote, read)) return false;
     } else if (!isa<DbgInfoIntrinsic>(user)) {
       return false;
@@ -76,7 +127,7 @@ static void localizeSubprogram(Function &function) {
 
 class EntryRootPass : public PassInfoMixin<EntryRootPass> {
 public:
-  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &mam) {
     Function *entry = module.getFunction("f_probe_entry");
     GlobalVariable *map = module.getGlobalVariable("p_entry_root");
     const char *targetName = std::getenv("P_ROOT_TARGET");
@@ -92,6 +143,8 @@ public:
           call = candidate;
         }
     if (!call) report_fatal_error("entry-root: missing target call");
+    ScalarEvolution &se = mam.getResult<FunctionAnalysisManagerModuleProxy>(module)
+                              .getManager().getResult<ScalarEvolutionAnalysis>(*target);
     SmallVector<unsigned, 8> indices;
     unsigned long index;
     if (StringRef(indexText) == "first-output" ||
@@ -122,7 +175,7 @@ public:
           SmallPtrSet<Value *, 16> seen;
           bool wrote = false, read = false;
           if (directAccess(target->getArg(candidate), module.getDataLayout(),
-                           0, bytes, true, seen, wrote, read) && (wrote || read))
+                           se, 0, 0, bytes, true, seen, wrote, read) && (wrote || read))
             indices.push_back(candidate);
         }
       }
@@ -134,7 +187,7 @@ public:
           SmallPtrSet<Value *, 16> seen;
           bool wrote = false, read = false;
           if (directAccess(target->getArg(candidate), module.getDataLayout(),
-                           0, bytes, input, seen, wrote, read) &&
+                           se, 0, 0, bytes, input, seen, wrote, read) &&
               (input ? read : wrote)) {
             index = candidate;
             break;
