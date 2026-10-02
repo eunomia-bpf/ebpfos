@@ -25,6 +25,8 @@ sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-alias-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct alias
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v4-short-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v4 correct single
 sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v3-capacity-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v3 correct single checked
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v5-wide-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v5 correct single checked32
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-x86-v6-wide-short-<run> results/kfifo-lifecycle-persistent16migraterename-20261003 data x86 v6 correct single checked
 ```
 
 The third argument supplies previously recorded Clang-derived method IR,
@@ -117,6 +119,24 @@ to the saved 8-byte target was rejected before code generation with
 This check proves only that the declared static array is long enough for
 the supplied capacity; the capacity assertion itself still comes from
 outside DWARF and must agree with the actual FIFO configuration.
+
+The two-byte-element variants make the capacity unit explicit. Original
+Linux `__kfifo_init` takes its `size` argument in **bytes** and divides it
+by `esize` before setting the element mask. An initial experimental call
+with `(size=16, esize=2)` returned mask 7, not 15
+(`results/kfifo-binding-x86-v5-wide-20261002/`); the corrected probe passes
+`(size=32, esize=2)`. With `data[32]`, the generated binding passed 19
+calls and 13 direct map checks in KVM, including nine two-byte writes and
+reads (`results/kfifo-binding-x86-v5-wide3-20261002/`). With `data[16]`
+followed by `guard[16]`, the weaker declaration `--capacity data=16`
+passed generation and stock-verifier loading, but the ninth write set
+`guard[0]=19` (`results/kfifo-binding-x86-v6-wide-short-20261002/`).
+Declaring the actual 32-byte requirement instead rejected this target
+before code generation (`capacity-reject.log` in that directory). The
+original one-byte positive control passed again at
+`results/kfifo-binding-x86-v3-postwide-20261002/`. This bounds the
+capacity check to the real byte contract; it still relies on supplying
+that contract accurately.
 
 This establishes code generation for one ephemeral descriptor from flat
 state plus an explicit pointer relation. It does not infer ownership,

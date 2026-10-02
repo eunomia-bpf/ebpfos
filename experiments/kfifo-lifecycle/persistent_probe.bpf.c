@@ -2,6 +2,13 @@
 #define SEC(name) __attribute__((section(name), used))
 #define __uint(name, value) int (*name)[value]
 typedef unsigned int u32;
+#ifdef WIDE_ELEMENT
+#define FIFO_BYTES 32
+#define FIFO_ESIZE 2
+#else
+#define FIFO_BYTES 16
+#define FIFO_ESIZE 1
+#endif
 
 struct __kfifo {
 	u32 in, out, mask, esize;
@@ -32,7 +39,11 @@ struct state_value {
 #define STATE_IN out
 #define STATE_OUT in
 #endif
-#ifdef SHORT_DATA
+#ifdef WIDE_SHORT
+	unsigned char data[16], guard[16], source[16], dest[16];
+#elif defined(WIDE_ELEMENT)
+	unsigned char data[32], source[16], dest[16];
+#elif defined(SHORT_DATA)
 	unsigned char data[8], guard[8], source[16], dest[16];
 #else
 	unsigned char data[16], source[16], dest[16];
@@ -73,7 +84,7 @@ int kfifo_lifecycle(struct request *request)
 	struct __kfifo fifo;
 	u32 count;
 
-	if (!value || request->size != 16 || n > 16)
+	if (!value || request->size != FIFO_BYTES || n > 16)
 		return -1;
 #if defined(VERSION_TWO_LAYOUT) || defined(VERSION_THREE_LAYOUT)
 	if (request->op != 0 && value->generation != 2)
@@ -84,7 +95,7 @@ int kfifo_lifecycle(struct request *request)
 #if defined(VERSION_TWO_LAYOUT) || defined(VERSION_THREE_LAYOUT)
 		value->generation = 2;
 #endif
-		if (__kfifo_init(&fifo, value->data, 16, 1))
+		if (__kfifo_init(&fifo, value->data, FIFO_BYTES, FIFO_ESIZE))
 			return -2;
 #ifdef GENERATED_BINDING
 		fifo_commit_to_state(value, &fifo);
@@ -94,7 +105,7 @@ int kfifo_lifecycle(struct request *request)
 #endif
 		return fifo.mask;
 	}
-	if (value->mask != 15 || value->esize != 1 ||
+	if (value->mask != 15 || value->esize != FIFO_ESIZE ||
 	    value->STATE_IN - value->STATE_OUT > 16)
 		return -3;
 	if (request->op == 3) {
