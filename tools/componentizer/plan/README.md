@@ -60,11 +60,16 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror \
   -I kernel/tools/lib -I kernel/tools/include -I kernel/tools/include/uapi \
   tools/componentizer/plan/btf_function_probe.c -o results/p-planner-20261001/btf-function-probe \
   -l:libbpf.so.1 -lelf -lz
+cc -std=gnu11 -O2 -Wall -Wextra -Werror \
+  -I kernel/tools/lib -I kernel/tools/include -I kernel/tools/include/uapi \
+  tools/componentizer/plan/btf_named_type_probe.c -o results/p-planner-20261001/btf-named-type-probe \
+  -l:libbpf.so.1 -lelf -lz
 # Add to the plan.py invocation above:
 # --btf-checker results/p-planner-20261001/btf-entry-compare \
 # --btf-image results/p-planner-20261001/build/vmlinux
 # --btf-function-probe results/p-planner-20261001/btf-function-probe
 # --object-build results/p-planner-20261001/build
+# --btf-named-type-probe results/p-planner-20261001/btf-named-type-probe
 ```
 
 `btf-entry-checks.tsv` compares return and argument BTF type IDs for each
@@ -119,6 +124,12 @@ including header-attributed sites. The contract carries pair totals as
 `imports[].type_evidence.missing_nested_target_exact_accesses`. Zero means no
 exact named access was recorded in these units; inexact/aliased accesses and
 accesses in other units remain unresolved.
+With `--btf-named-type-probe`, the planner reads matching-image `vmlinux`
+BTF once and reports each unavailable named target as a unique full type,
+ambiguous full types, forward-only or missing. Raw IDs and sizes are in
+`named-image-types.tsv`, per-import targets in `nested-image-checks.tsv`, and
+status counts in `imports[].type_evidence.missing_nested_image_btf`. A global
+BTF name does not establish that an object-local declaration has that layout.
 
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a

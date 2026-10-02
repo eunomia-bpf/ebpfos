@@ -4097,6 +4097,8 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          unique_full: 1
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -4124,6 +4126,8 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          unique_full: 1
     - caller: wake_up_partner
       callee: __wake_up
       location: kernel/fs/pipe.c:1118
@@ -8321,6 +8325,8 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          unique_full: 1
     - caller: brd_submit_bio
       callee: bio_endio
       location: kernel/drivers/block/brd.c:218
@@ -8348,6 +8354,8 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          unique_full: 1
     - caller: brd_do_discard
       callee: __xa_erase
       location: kernel/drivers/block/brd.c:192
@@ -8385,6 +8393,8 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          unique_full: 1
     - caller: brd_insert_page
       callee: alloc_pages_noprof
       location: kernel/drivers/block/brd.c:91
@@ -8412,6 +8422,8 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          unique_full: 1
     - caller: brd_insert_page
       callee: __xa_cmpxchg
       location: kernel/drivers/block/brd.c:96
@@ -8697,6 +8709,8 @@ objects:
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_nested_image_btf:
+            unique_full: 1
       - source: drivers/block/brd.c
         caller: brd_submit_bio
         callee: brd_rw_bvec
@@ -8731,6 +8745,8 @@ objects:
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_nested_image_btf:
+            unique_full: 1
       inlined_helpers:
       - source: drivers/block/brd.c
         caller: brd_submit_bio
@@ -8947,6 +8963,10 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          ambiguous_full: 1
+          forward_only: 2
+          unique_full: 18
     - caller: dummy_xmit
       callee: consume_skb
       location: kernel/drivers/net/dummy.c:67
@@ -8982,6 +9002,10 @@ objects:
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_nested_image_btf:
+          ambiguous_full: 1
+          forward_only: 2
+          unique_full: 18
     - caller: dummy_change_carrier
       callee: netif_carrier_on
       location: kernel/drivers/net/dummy.c:82
@@ -9147,6 +9171,10 @@ objects:
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_nested_image_btf:
+            ambiguous_full: 1
+            forward_only: 2
+            unique_full: 18
       - source: drivers/net/dummy.c
         caller: dummy_setup
         callee: ether_setup
@@ -9176,6 +9204,10 @@ objects:
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_nested_image_btf:
+            ambiguous_full: 1
+            forward_only: 2
+            unique_full: 18
       - source: drivers/net/dummy.c
         caller: dummy_xmit
         callee: consume_skb

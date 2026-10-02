@@ -795,7 +795,8 @@ def exact_access_counts(ir, sought):
     return counts
 
 
-def import_object_evidence(contracts, ir, build, out, raw_out):
+def import_object_evidence(contracts, ir, build, out, raw_out,
+                           btf_image=None, named_type_probe=None):
     audit = raw_out / "import-types"
     audit.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_dwarf_compare.py")),
@@ -833,6 +834,25 @@ def import_object_evidence(contracts, ir, build, out, raw_out):
                              row["pointee"], row["target"], row["status"],
                              exact[(row["consumer"], row["target"])],
                              exact[(row["provider"], row["target"])]))
+    image_types = {}
+    if named_type_probe and missing_rows:
+        names = sorted({row["target"] for row in missing_rows})
+        result = subprocess.run([str(named_type_probe), str(btf_image), *names],
+                                text=True, capture_output=True, check=True)
+        (audit / "layouts/named-image-types.tsv").write_text(result.stdout)
+        image_types = {row["name"]: row for row in csv.DictReader(
+            result.stdout.splitlines(), delimiter="\t")}
+        if set(image_types) != set(names):
+            raise ValueError("named BTF probe omitted a missing nested target")
+        with (audit / "layouts/nested-image-checks.tsv").open("w", newline="") as stream:
+            writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+            writer.writerow(("consumer", "provider", "callee", "pointee", "target",
+                             "image_btf_status", "type_id", "size"))
+            for row in missing_rows:
+                typ = image_types[row["target"]]
+                writer.writerow((row["consumer"], row["provider"], row["callee"],
+                                 row["pointee"], row["target"], typ["status"],
+                                 typ["type_id"], typ["size"]))
     expected = set()
     for plan in contracts["objects"].values():
         for cut in (plan, plan["combined_cut"]):
@@ -855,6 +875,10 @@ def import_object_evidence(contracts, ir, build, out, raw_out):
                     imp["type_evidence"]["missing_nested_target_exact_accesses"] = {
                         "consumer": sum(exact[(key[0], target)] for target in targets),
                         "provider": sum(exact[(key[1], target)] for target in targets)}
+                    if image_types:
+                        imp["type_evidence"]["missing_nested_image_btf"] = dict(sorted(
+                            collections.Counter(image_types[target]["status"]
+                                                for target in targets).items()))
     if set(declarations) != expected or set(layouts) - expected or set(nested) - expected:
         raise ValueError("object type audit contains unexpected native imports")
 
@@ -871,6 +895,8 @@ def main():
     parser.add_argument("--btf-function-probe", type=pathlib.Path)
     parser.add_argument("--object-build", type=pathlib.Path,
                         help="same-build DWARF objects for native import type evidence")
+    parser.add_argument("--btf-named-type-probe", type=pathlib.Path,
+                        help="same-image named BTF aggregate availability probe")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--raw-out", type=pathlib.Path, required=True)
     parser.add_argument("--syscall-table", type=pathlib.Path,
@@ -882,6 +908,8 @@ def main():
         parser.error("--btf-function-probe requires --btf-image")
     if args.object_build and not args.btf_function_probe:
         parser.error("--object-build requires --btf-function-probe")
+    if args.btf_named_type_probe and not args.object_build:
+        parser.error("--btf-named-type-probe requires --object-build")
     args.out.mkdir(parents=True, exist_ok=True)
     args.raw_out.mkdir(parents=True, exist_ok=True)
     data = read_ir(args.ir, args.inventory)
@@ -934,7 +962,8 @@ def main():
             "LLVM signature equality and same-image BTF coarse ABI checked for native "
             "handle imports; pointer shapes, ownership, lifetime and kfunc callable admission unchecked")
     if args.object_build:
-        import_object_evidence(contracts, args.ir, args.object_build, args.out, args.raw_out)
+        import_object_evidence(contracts, args.ir, args.object_build, args.out, args.raw_out,
+                               args.btf_image, args.btf_named_type_probe)
         contracts["type_validation"] = (
             "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
             "imports; direct aggregates, scalar typedef chains, and one-hop named pointer "
