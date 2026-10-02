@@ -46,6 +46,12 @@ int kfifo_variable_esize(struct request *request)
 #ifdef INIT_ONLY
 	if (request->op != 0)
 		return -5;
+#elif defined(INIT_IN)
+	if (request->op == 2)
+		return -5;
+#elif defined(INIT_OUT)
+	if (request->op == 1)
+		return -5;
 #endif
 	if (request->op == 0) {
 		__builtin_memset(value, 0, sizeof(*value));

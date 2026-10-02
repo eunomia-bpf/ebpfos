@@ -62,6 +62,16 @@ sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-init-<run> init
+sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-variable-esize-init-in-<run> init_in
+sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-variable-esize-init-out-<run> init_out
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -197,9 +207,15 @@ passed four KVM calls and four direct map checks at
 `results/kfifo-ir-capacity-variable-esize-init-20261002/`. Restoring the
 three-method closure reproduced the unbounded write rejection at
 `results/kfifo-ir-capacity-variable-esize-all-postinit-20261002/`.
-This isolates the observed verifier barrier to the variable-width copy
-closure in this build; it does not show that either isolated `in` or `out`
-is independently responsible.
+The two copy methods were then loaded separately with init. Both failed
+before execution: `init+in` reported `R5 unbounded memory access` after
+264 processed instructions in
+`results/kfifo-ir-capacity-variable-esize-init-in-20261002/`, and
+`init+out` reported `R6 unbounded memory access` after 243 instructions
+in `results/kfifo-ir-capacity-variable-esize-init-out-20261002/`.
+Thus each variable-width copy path independently exceeds the verifier's
+available offset bound in this exact build. No verifier budget or bytecode
+was changed.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in

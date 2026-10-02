@@ -96,12 +96,19 @@ int main(void)
 
 			if (run(program, size, esize, 0, 0, mask) ||
 			    check_state(map, mask, esize, 0, 0, 0, 0)
-#ifndef INIT_ONLY
+#if defined(INIT_OUT)
+			    ||
+			    run(program, size, esize, 2, 0, 0) ||
+			    check_state(map, mask, esize, 0, 0, 0, 0)
+#elif !defined(INIT_ONLY)
 			    ||
 			    run(program, size, esize, 1, 3, 1) ||
-			    check_state(map, mask, esize, 1, 0, 3, 0) ||
+			    check_state(map, mask, esize, 1, 0, 3, 0)
+#ifndef INIT_IN
+			    ||
 			    run(program, size, esize, 2, 0, 1) ||
 			    check_state(map, mask, esize, 1, 1, 3, 3)
+#endif
 #endif
 			    ) {
 				close(program);
@@ -112,6 +119,10 @@ int main(void)
 	}
 #ifdef INIT_ONLY
 	puts("KFIFO_VARIABLE_ESIZE_INIT_PASS methods=1 variants=4 calls=4 map_checks=4");
+#elif defined(INIT_IN)
+	puts("KFIFO_VARIABLE_ESIZE_IN_PASS methods=2 variants=4 calls=8 map_checks=8");
+#elif defined(INIT_OUT)
+	puts("KFIFO_VARIABLE_ESIZE_OUT_PASS methods=2 variants=4 calls=8 map_checks=8");
 #else
 	puts("KFIFO_VARIABLE_ESIZE_EXEC_PASS methods=3 variants=4 calls=12 map_checks=12");
 #endif
