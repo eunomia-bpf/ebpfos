@@ -57,7 +57,7 @@ def writable_definitions(ir):
 
 
 def module_assembly(ir):
-    """Group retained module assembly by section for KOperation discovery."""
+    """Group retained module assembly and note direct IR references."""
     rows = []
     active = None
     section_start = re.compile(r'^\.(?:push)?section\s+("[^"]+"|[^,\s]+)\s*,\s*"([^"]+)"')
@@ -81,12 +81,22 @@ def module_assembly(ir):
             active = None
     if active:
         rows.append(active)
-    return rows
+    code = "\n".join(line for line in ir.splitlines()
+                     if not line.startswith(("module asm ", "declare ", "define ", "!", ";")))
+    result = []
+    for section, kind, lines in rows:
+        assembly = "\n".join(lines)
+        symbols = re.findall(r'(?m)^\s*\.globl\s+([\w.$]+)', assembly)
+        symbol = symbols[0] if len(symbols) == 1 else ""
+        reference = (bool(re.search(r'(?<![\w.$])' + re.escape(symbol) + r'(?![\w.$])', code))
+                     if symbol else False)
+        result.append((section, kind, lines, symbol, reference))
+    return result
 
 
 def merge_module_assembly(out, units):
     with (out / "module-assembly.tsv").open("w") as stream:
-        stream.write("unit\tsection\tclass\tform_id\tassembly_b64\n")
+        stream.write("unit\tsection\tclass\tform_id\tsymbol\tir_reference\tassembly_b64\n")
         for unit in units:
             path = out / "components" / unit / "module-assembly.tsv"
             if not path.exists():
@@ -94,7 +104,8 @@ def merge_module_assembly(out, units):
             with path.open() as input_stream:
                 for row in csv.DictReader(input_stream, delimiter="\t"):
                     stream.write(f"{unit}\t{row['section']}\t{row['class']}\t"
-                                 f"{row['form_id']}\t{row['assembly_b64']}\n")
+                                 f"{row['form_id']}\t{row['symbol']}\t"
+                                 f"{row['ir_reference']}\t{row['assembly_b64']}\n")
 
 
 def provider_slices(target, provider_roots, provider_files, plugin):
@@ -195,11 +206,12 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
         return unit, "subprogram_failed", 0, 0, 0
     text = subprograms.read_text()
     with (target / "module-assembly.tsv").open("w") as stream:
-        stream.write("section\tclass\tform_id\tassembly_b64\n")
-        for section, kind, lines in module_assembly(text):
+        stream.write("section\tclass\tform_id\tsymbol\tir_reference\tassembly_b64\n")
+        for section, kind, lines, symbol, reference in module_assembly(text):
             assembly = "\n".join(lines)
             form_id = hashlib.sha256(assembly.encode()).hexdigest()[:16]
-            stream.write(f"{section}\t{kind}\t{form_id}\t"
+            stream.write(f"{section}\t{kind}\t{form_id}\t{symbol}\t"
+                         f"{int(reference)}\t"
                          f"{base64.b64encode(assembly.encode()).decode()}\n")
     resolved = sum(defined(text, name) for name in imports[key])
     with (target / "imports.tsv").open("w") as stream:
