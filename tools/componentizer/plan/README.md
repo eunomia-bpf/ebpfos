@@ -110,6 +110,10 @@ separately compares printed declarations for plain typedef pointer members
 of matched direct aggregates. Run the layout audit with
 `--prototypes` on `import-dwarf-checks.tsv`, the same `--build` directory, and
 a raw `--out` directory.
+`import_callback_target_compare.py` separately checks direct struct/union/enum
+targets and one typedef alias named by matching callback declarations. It
+retains paired `pahole` dumps and target-level statuses. These bounded
+results are diagnostic until attached to the contract.
 When `plan.py` receives `--object-build` together with the BTF probe options,
 it runs both object audits and copies their per-import results into
 `contract.yaml` under `imports[].type_evidence.c_declaration` and
