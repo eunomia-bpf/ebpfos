@@ -93,7 +93,7 @@ def koperation_classes(entry, folder, plugin, table, classify):
 
 
 def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
-                 form_rules, classify, kop_env):
+                 form_rules, classify, kop_env, normalize_btf_lines=False):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -148,10 +148,19 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
     else:
         obj = base / "objects" / (ident + ".o")
         if obj.exists() and obj.read_bytes()[:4] == b"\x7fELF":
-            result["bpf_codegen"] = "pass"
-            nm = subprocess.run(["llvm-nm", "-u", str(obj)], text=True,
-                                capture_output=True)
-            (folder / "undefined.txt").write_text(nm.stdout + nm.stderr)
+            if normalize_btf_lines:
+                revised = folder / "normalized.o"
+                rc = command(["python3", ROOT / "tools/componentizer/whole_kernel/normalize_btf_ext.py",
+                              obj, revised], folder / "btf-lines.log")
+                if rc:
+                    result["first_failure"] = "btf_line_normalize_failed"
+                else:
+                    revised.replace(obj)
+            if not result["first_failure"]:
+                result["bpf_codegen"] = "pass"
+                nm = subprocess.run(["llvm-nm", "-u", str(obj)], text=True,
+                                    capture_output=True)
+                (folder / "undefined.txt").write_text(nm.stdout + nm.stderr)
         else:
             result["first_failure"] = "missing_bpf_elf"
     if result["first_failure"]:
@@ -269,6 +278,8 @@ def main():
                         "experiments/p-planner/x86-asm-table-round7.tsv")
     parser.add_argument("--kop-ids", type=Path,
                         help="matching guest image KOperation BTF IDs, two-column TSV")
+    parser.add_argument("--normalize-btf-lines", action="store_true",
+                        help="deduplicate same-instruction BTF line records")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
@@ -303,12 +314,14 @@ def main():
         "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
         "kop_ids_sha256": (hashlib.sha256(args.kop_ids.read_bytes()).hexdigest()
                            if args.kop_ids else None),
+        "normalize_btf_lines": args.normalize_btf_lines,
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "ir", "image", "link_unit", "kop_ids_sha256")):
+               ("revision", "ir", "image", "link_unit", "kop_ids_sha256",
+                "normalize_btf_lines")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -467,7 +480,8 @@ def main():
                     future = pool.submit(
                         compile_unit, row, out, plugins,
                         args.bound_pairs.resolve(), args.p_table.resolve(),
-                        runtime, form_rules, classify, kop_env)
+                        runtime, form_rules, classify, kop_env,
+                        args.normalize_btf_lines)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()
