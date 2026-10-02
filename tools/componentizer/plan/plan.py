@@ -791,6 +791,10 @@ def import_object_evidence(contracts, build, out, raw_out):
     with (audit / "layouts/import-layout-checks.tsv").open(newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             layouts[(row["consumer"], row["provider"], row["callee"])][row["pointee"]] = row["status"]
+    nested = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    with (audit / "layouts/nested-layout-checks.tsv").open(newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            nested[(row["consumer"], row["provider"], row["callee"])][row["pointee"]][row["status"]] += 1
     expected = set()
     for plan in contracts["objects"].values():
         for cut in (plan, plan["combined_cut"]):
@@ -806,7 +810,9 @@ def import_object_evidence(contracts, build, out, raw_out):
                     "status": row["status"], "consumer": row["consumer_c"],
                     "provider": row["provider_c"]}
                 imp["type_evidence"]["direct_pointee_layouts"] = dict(sorted(layouts.get(key, {}).items()))
-    if set(declarations) != expected or set(layouts) - expected:
+                imp["type_evidence"]["nested_pointer_layouts"] = {
+                    root: dict(sorted(counts.items())) for root, counts in sorted(nested.get(key, {}).items())}
+    if set(declarations) != expected or set(layouts) - expected or set(nested) - expected:
         raise ValueError("object type audit contains unexpected native imports")
 
 
@@ -888,8 +894,9 @@ def main():
         import_object_evidence(contracts, args.object_build, args.out, args.raw_out)
         contracts["type_validation"] = (
             "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
-            "imports; direct aggregate pointee layouts compared where available; nested "
-            "pointers, ownership, lifetime and kfunc callable admission unchecked")
+            "imports; direct aggregate and one-hop named pointer-target layouts compared "
+            "where available; deeper pointers, ownership, lifetime and kfunc callable "
+            "admission unchecked")
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
     with (args.out / "boundary-summary.tsv").open("w") as out:

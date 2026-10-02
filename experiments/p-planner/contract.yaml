@@ -3,8 +3,8 @@ weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
 type_validation: LLVM/BTF coarse ABI and same-build C declarations checked for native handle imports;
-  direct aggregate pointee layouts compared where available; nested pointers, ownership, lifetime and
-  kfunc callable admission unchecked
+  direct aggregate and one-hop named pointer-target layouts compared where available; deeper pointers,
+  ownership, lifetime and kfunc callable admission unchecked
 objects:
   eventfd:
     source: fs/eventfd.c
@@ -375,6 +375,7 @@ objects:
           consumer: void (int)
           provider: void (int)
         direct_pointee_layouts: {}
+        nested_pointer_layouts: {}
     - caller: eventfd_write
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:274
@@ -414,6 +415,7 @@ objects:
           consumer: void (int)
           provider: void (int)
         direct_pointee_layouts: {}
+        nested_pointer_layouts: {}
     - caller: eventfd_read
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:238
@@ -974,6 +976,7 @@ objects:
             consumer: void (int)
             provider: void (int)
           direct_pointee_layouts: {}
+          nested_pointer_layouts: {}
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __wake_up_locked_key
@@ -1029,6 +1032,7 @@ objects:
             consumer: void (int)
             provider: void (int)
           direct_pointee_layouts: {}
+          nested_pointer_layouts: {}
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __wake_up_locked_key
@@ -3616,6 +3620,7 @@ objects:
           consumer: bool (int)
           provider: bool (int)
         direct_pointee_layouts: {}
+        nested_pointer_layouts: {}
     - caller: pipe_is_unprivileged_user
       callee: capable
       location: kernel/fs/pipe.c:789
@@ -3635,6 +3640,7 @@ objects:
           consumer: bool (int)
           provider: bool (int)
         direct_pointee_layouts: {}
+        nested_pointer_layouts: {}
     - caller: alloc_pipe_info
       callee: capable
       location: kernel/fs/pipe.c:804
@@ -3654,6 +3660,7 @@ objects:
           consumer: bool (int)
           provider: bool (int)
         direct_pointee_layouts: {}
+        nested_pointer_layouts: {}
     - caller: alloc_pipe_info
       callee: __init_waitqueue_head
       location: kernel/fs/pipe.c:821
@@ -3686,6 +3693,7 @@ objects:
           provider: void (const void *)
         direct_pointee_layouts:
           void: void_pointee
+        nested_pointer_layouts: {}
     - caller: alloc_pipe_info
       callee: free_uid
       location: kernel/fs/pipe.c:837
@@ -3721,6 +3729,7 @@ objects:
           provider: void (const void *)
         direct_pointee_layouts:
           void: void_pointee
+        nested_pointer_layouts: {}
     - caller: free_pipe_info
       callee: kfree
       location: kernel/fs/pipe.c:866
@@ -3741,6 +3750,7 @@ objects:
           provider: void (const void *)
         direct_pointee_layouts:
           void: void_pointee
+        nested_pointer_layouts: {}
     - caller: pipe_ioctl
       callee: mutex_lock
       location: kernel/fs/pipe.c:626
@@ -4052,6 +4062,10 @@ objects:
           provider: page * (gfp_t, unsigned int)
         direct_pointee_layouts:
           page: aggregate_layout_match
+        nested_pointer_layouts:
+          page:
+            both_layouts_missing: 1
+            layout_match: 1
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -4072,6 +4086,10 @@ objects:
           provider: page * (gfp_t, unsigned int)
         direct_pointee_layouts:
           page: aggregate_layout_match
+        nested_pointer_layouts:
+          page:
+            both_layouts_missing: 1
+            layout_match: 1
     - caller: wake_up_partner
       callee: __wake_up
       location: kernel/fs/pipe.c:1118
@@ -6900,6 +6918,7 @@ objects:
             consumer: bool (int)
             provider: bool (int)
           direct_pointee_layouts: {}
+          nested_pointer_layouts: {}
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: pipe_is_unprivileged_user
@@ -6947,6 +6966,7 @@ objects:
             provider: void (const void *)
           direct_pointee_layouts:
             void: void_pointee
+          nested_pointer_layouts: {}
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: free_uid
@@ -7245,6 +7265,7 @@ objects:
             provider: void (const void *)
           direct_pointee_layouts:
             void: void_pointee
+          nested_pointer_layouts: {}
       - source: fs/pipe.c
         caller: free_pipe_info
         callee: kfree
@@ -7266,6 +7287,7 @@ objects:
             provider: void (const void *)
           direct_pointee_layouts:
             void: void_pointee
+          nested_pointer_layouts: {}
       - source: fs/pipe.c
         caller: pipe_fasync
         callee: mutex_lock
@@ -7423,6 +7445,7 @@ objects:
             provider: void (const void *)
           direct_pointee_layouts:
             void: void_pointee
+          nested_pointer_layouts: {}
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: iov_iter_bvec
@@ -7474,6 +7497,7 @@ objects:
             provider: void (const void *)
           direct_pointee_layouts:
             void: void_pointee
+          nested_pointer_layouts: {}
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: splice_from_pipe_end
@@ -8256,6 +8280,10 @@ objects:
           provider: void (bio *)
         direct_pointee_layouts:
           bio: aggregate_layout_match
+        nested_pointer_layouts:
+          bio:
+            consumer_layout_missing: 1
+            layout_match: 4
     - caller: brd_submit_bio
       callee: bio_endio
       location: kernel/drivers/block/brd.c:218
@@ -8276,6 +8304,10 @@ objects:
           provider: void (bio *)
         direct_pointee_layouts:
           bio: aggregate_layout_match
+        nested_pointer_layouts:
+          bio:
+            consumer_layout_missing: 1
+            layout_match: 4
     - caller: brd_do_discard
       callee: __xa_erase
       location: kernel/drivers/block/brd.c:192
@@ -8306,6 +8338,10 @@ objects:
           provider: page * (gfp_t, unsigned int)
         direct_pointee_layouts:
           page: aggregate_layout_match
+        nested_pointer_layouts:
+          page:
+            both_layouts_missing: 1
+            layout_match: 1
     - caller: brd_insert_page
       callee: alloc_pages_noprof
       location: kernel/drivers/block/brd.c:91
@@ -8326,6 +8362,10 @@ objects:
           provider: page * (gfp_t, unsigned int)
         direct_pointee_layouts:
           page: aggregate_layout_match
+        nested_pointer_layouts:
+          page:
+            both_layouts_missing: 1
+            layout_match: 1
     - caller: brd_insert_page
       callee: __xa_cmpxchg
       location: kernel/drivers/block/brd.c:96
@@ -8604,6 +8644,10 @@ objects:
             provider: void (bio *)
           direct_pointee_layouts:
             bio: aggregate_layout_match
+          nested_pointer_layouts:
+            bio:
+              consumer_layout_missing: 1
+              layout_match: 4
       - source: drivers/block/brd.c
         caller: brd_submit_bio
         callee: brd_rw_bvec
@@ -8631,6 +8675,10 @@ objects:
             provider: void (bio *)
           direct_pointee_layouts:
             bio: aggregate_layout_match
+          nested_pointer_layouts:
+            bio:
+              consumer_layout_missing: 1
+              layout_match: 4
       inlined_helpers:
       - source: drivers/block/brd.c
         caller: brd_submit_bio
@@ -8839,6 +8887,11 @@ objects:
           provider: void (net_device *)
         direct_pointee_layouts:
           net_device: aggregate_layout_match
+        nested_pointer_layouts:
+          net_device:
+            both_layouts_missing: 17
+            consumer_layout_missing: 4
+            layout_match: 21
     - caller: dummy_xmit
       callee: consume_skb
       location: kernel/drivers/net/dummy.c:67
@@ -8866,6 +8919,11 @@ objects:
         direct_pointee_layouts:
           net_device: aggregate_layout_match
           u64: nonaggregate_or_missing_layout
+        nested_pointer_layouts:
+          net_device:
+            both_layouts_missing: 20
+            consumer_layout_missing: 1
+            layout_match: 21
     - caller: dummy_change_carrier
       callee: netif_carrier_on
       location: kernel/drivers/net/dummy.c:82
@@ -9023,6 +9081,11 @@ objects:
           direct_pointee_layouts:
             net_device: aggregate_layout_match
             u64: nonaggregate_or_missing_layout
+          nested_pointer_layouts:
+            net_device:
+              both_layouts_missing: 20
+              consumer_layout_missing: 1
+              layout_match: 21
       - source: drivers/net/dummy.c
         caller: dummy_setup
         callee: ether_setup
@@ -9044,6 +9107,11 @@ objects:
             provider: void (net_device *)
           direct_pointee_layouts:
             net_device: aggregate_layout_match
+          nested_pointer_layouts:
+            net_device:
+              both_layouts_missing: 17
+              consumer_layout_missing: 4
+              layout_match: 21
       - source: drivers/net/dummy.c
         caller: dummy_xmit
         callee: consume_skb

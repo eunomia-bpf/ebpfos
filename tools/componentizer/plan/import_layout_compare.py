@@ -9,6 +9,7 @@ import subprocess
 
 
 POINTER = re.compile(r"\b([A-Za-z_]\w*)\s*\*")
+NESTED_POINTER = re.compile(r"\b(?:struct|union)\s+([A-Za-z_]\w*)\s*\*")
 
 
 def dump(pahole, obj, name, out):
@@ -35,6 +36,8 @@ def main():
     dumps.mkdir(exist_ok=True)
     fields = ("consumer", "provider", "callee", "pointee", "status")
     counts = {}
+    nested_counts = {}
+    nested_rows = []
     with (args.out / "import-layout-checks.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t",
                                 lineterminator="\n")
@@ -60,11 +63,35 @@ def main():
                     else:
                         status = ("aggregate_layout_match" if left == right else
                                   "aggregate_layout_mismatch")
+                        for target in sorted(set(NESTED_POINTER.findall(left)) |
+                                             set(NESTED_POINTER.findall(right))):
+                            nested_tag = f"{tag}__{target}"
+                            consumer_target = dump(args.pahole, consumer_obj, target,
+                                                   dumps / f"{nested_tag}.consumer.txt")
+                            provider_target = dump(args.pahole, provider_obj, target,
+                                                   dumps / f"{nested_tag}.provider.txt")
+                            if consumer_target is None and provider_target is None:
+                                nested_status = "both_layouts_missing"
+                            elif consumer_target is None:
+                                nested_status = "consumer_layout_missing"
+                            elif provider_target is None:
+                                nested_status = "provider_layout_missing"
+                            else:
+                                nested_status = ("layout_match" if consumer_target == provider_target
+                                                 else "layout_mismatch")
+                            nested_counts[nested_status] = nested_counts.get(nested_status, 0) + 1
+                            nested_rows.append((consumer, provider, callee, pointee,
+                                                target, nested_status))
                 counts[status] = counts.get(status, 0) + 1
                 writer.writerow(dict(consumer=consumer, provider=provider,
                                      callee=callee, pointee=pointee, status=status))
+    with (args.out / "nested-layout-checks.tsv").open("w", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("consumer", "provider", "callee", "pointee", "target", "status"))
+        writer.writerows(nested_rows)
     summary = [f"pairs\t{len(pairs)}", f"pointer_types\t{sum(counts.values())}"]
     summary += [f"{status}\t{count}" for status, count in sorted(counts.items())]
+    summary += [f"nested_{status}\t{count}" for status, count in sorted(nested_counts.items())]
     (args.out / "counts.tsv").write_text("\n".join(summary) + "\n")
     print("\n".join(summary))
 

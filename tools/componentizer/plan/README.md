@@ -94,15 +94,19 @@ it with `--imports` on `import-btf-checks.tsv`, `--build` on the matching Kbuild
 output, and `--out` on a raw results directory.
 `import_layout_compare.py` takes that DWARF prototype report and compares
 `pahole`'s printed size and member layout for direct aggregate pointer targets
-in both object files. It retains the original dumps under `--out`. A matching
-aggregate layout does not cover structures reached through pointer members,
-pointer provenance, lifetime or callable admission. Run it with
+in both object files. For matched direct aggregates it also compares one hop
+of named `struct`/`union` pointer members, reporting each unavailable layout
+and retaining the original dumps under `--out`. This is a bounded layout
+check: typedef pointers, deeper pointer targets, pointer provenance, lifetime
+and callable admission remain unresolved. Run it with
 `--prototypes` on `import-dwarf-checks.tsv`, the same `--build` directory, and
 a raw `--out` directory.
 When `plan.py` receives `--object-build` together with the BTF probe options,
 it runs both object audits and copies their per-import results into
 `contract.yaml` under `imports[].type_evidence.c_declaration` and
-`imports[].type_evidence.direct_pointee_layouts`. The detailed reports and
+`imports[].type_evidence.direct_pointee_layouts`. One-hop status counts are in
+`imports[].type_evidence.nested_pointer_layouts`; the target-level report is
+`nested-layout-checks.tsv` under the raw layout audit. The detailed reports and
 original layout dumps go under `--raw-out/import-types/`. The object directory
 must come from the same Kbuild run as the IR inventory and `vmlinux`. These
 fields report type evidence for consumers; they do not confer callable or
