@@ -34,7 +34,8 @@ static int admit(const struct ebpfos_runtime_package *package, void *unused)
 static int quiesce(uint64_t handle, uint64_t epoch, void *unused)
 {
 	(void)unused;
-	assert(handle == HANDLE && epoch < 3 && !gate_closed);
+	(void)epoch;
+	assert(handle == HANDLE && !gate_closed);
 	if (fail_quiesce_before_gate) {
 		fail_quiesce_before_gate = 0;
 		errno = ENOENT;
@@ -131,7 +132,7 @@ static int publish(uint64_t handle, uint64_t old, uint64_t next,
 {
 	(void)package;
 	(void)unused;
-	assert(handle == HANDLE && next == old + 1);
+	assert(handle == HANDLE && next > old);
 	assert(!old || gate_closed);
 	return 0;
 }
@@ -229,6 +230,16 @@ int main(void)
 	assert(!ebpfos_runtime_replace(runtime, HANDLE, 1, &v2));
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.contract_id == 0 && info.epoch == 2 && info.package == &v2);
+	/* The kernel accepts a strictly increasing epoch with gaps. */
+	assert(!ebpfos_runtime_replace_at(runtime, HANDLE, 2, 7, &v1));
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 7 && info.package == &v1);
+	errno = 0;
+	assert(ebpfos_runtime_replace_at(runtime, HANDLE, 7, 7, &v2) == -1);
+	assert(errno == EINVAL && !gate_closed);
+	assert(!ebpfos_runtime_replace_at(runtime, HANDLE, 7, 11, &v2));
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 11 && info.package == &v2);
 	ebpfos_runtime_destroy(runtime);
 
 	/* An exporter that faults after allocation still releases its chunk. */
@@ -280,6 +291,6 @@ int main(void)
 	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
 	assert(info.epoch == 0 && !info.package);
 	ebpfos_runtime_destroy(runtime);
-	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1 resume_failure=1 partial_quiesce_reopened=1");
+	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 epoch_gap=1 partial_export_released=1 resume_failure=1 partial_quiesce_reopened=1");
 	return 0;
 }

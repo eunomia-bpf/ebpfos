@@ -19,7 +19,7 @@ no longer an admission or verifier restriction.
 | Zero unknown root-call flag bits | Former `ebpfos/executor_root.c` check | **Removed — none.** Only the `EXPECT_EPOCH` bit has behavior; other bits do not change dispatch. |
 | Per-handle quiesce, drain, compare-and-publish, retirement and abort | `ebpfos/component_graph.c`, `executor_root.c` | **Keep — epoch atomicity.** Calls pin one bundle; migration waits for old calls; abort reopens the old epoch. |
 | Strictly increasing published epoch | `ebpfos/executor_root.c` | **Keep — epoch identity.** A later publication cannot reuse an epoch that a caller or publisher already observed. |
-| Exactly one epoch increment per publication | Former `ebpfos/executor_root.c` check | **Removed — none.** The expected epoch comparison and a strictly greater target preserve publication order even across gaps. |
+| Exactly one epoch increment per publication | Former `ebpfos/executor_root.c` check | **Removed — none.** The expected epoch comparison and a strictly greater target preserve publication order even across gaps. The runtime API and CLI expose an explicit target epoch. |
 | Bounded publish request and distinct role IDs | `ebpfos/executor_root.c` | **Keep — memory safety and unambiguous dispatch.** The ioctl copies at most 64 roles and routes each role once. |
 | Revalidating a computed variable-length publish size | Former `ebpfos/executor_root.c` helper | **Removed — none.** The ioctl copies the fixed 64-slot struct, then validates `role_count` before reading any role. |
 | Zeroed reserved publish fields and unused role slots | Former `ebpfos/executor_root.c` checks | **Removed — none.** The bounded ioctl reads only `role_count` entries; other bytes have no dispatch meaning. |

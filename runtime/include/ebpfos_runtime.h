@@ -65,6 +65,10 @@ int ebpfos_runtime_lookup(struct ebpfos_runtime *runtime, uint64_t handle,
 	struct ebpfos_handle_info *info);
 int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 	uint64_t expected_epoch, const struct ebpfos_runtime_package *package);
+/* Publish at any target_epoch greater than expected_epoch. */
+int ebpfos_runtime_replace_at(struct ebpfos_runtime *runtime, uint64_t handle,
+	uint64_t expected_epoch, uint64_t target_epoch,
+	const struct ebpfos_runtime_package *package);
 /* Test/diagnostic entry. Live OS calls must never route through this API. */
 int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
 	uint64_t method, const void *input, size_t input_size,

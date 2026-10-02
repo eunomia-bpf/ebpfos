@@ -4,6 +4,9 @@
 object handle with a contract and schema, then replace its 1..N-program package
 with `ebpfos_runtime_replace`. The registry mirrors the published epoch for
 control and diagnostics; live object calls use the kernel routing table.
+`ebpfos_runtime_replace_at` accepts any target epoch greater than the expected
+epoch, matching kernel compare-and-publish. `ebpfos_runtime_replace` selects
+the next integer epoch for callers that do not need a gap.
 Contract ID zero is valid; object handle zero remains reserved by the control
 gate's empty-session sentinel.
 
@@ -34,6 +37,9 @@ calls only; it does not drain calls still entering native file operations.
 publishes one to 64 admitted roles as the next epoch. Admission FDs must be
 inherited by the CLI process. For example, `ebpfosctl publish 42 0 0:7 9:8`
 publishes roles 0 and 9 at epoch 1 for handle 42.
+`ebpfosctl publish-at <handle> <expected-epoch> <target-epoch>
+<role>:<admission-fd>...` selects any greater epoch, for example epoch 7
+from an empty epoch 0 handle.
 Root publishes an entire role bundle through `EBPFOS_IOC_ROOT_PUBLISH`; each role
 names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.

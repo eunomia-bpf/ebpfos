@@ -186,8 +186,9 @@ int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
 	return result;
 }
 
-int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
-	uint64_t expected_epoch, const struct ebpfos_runtime_package *package)
+int ebpfos_runtime_replace_at(struct ebpfos_runtime *runtime, uint64_t handle,
+	uint64_t expected_epoch, uint64_t target_epoch,
+	const struct ebpfos_runtime_package *package)
 {
 	struct object *object;
 	struct ebpfos_contract_ops ops;
@@ -196,7 +197,7 @@ int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 	uint8_t schema_hash[32];
 	int exported = 0, imported = 0, quiesced = 0, result = -1, saved_errno;
 	if (!runtime || !package || !package->program_fds ||
-	    !package->program_count || expected_epoch == UINT64_MAX) {
+	    !package->program_count || target_epoch <= expected_epoch) {
 		errno = EINVAL;
 		return -1;
 	}
@@ -240,13 +241,13 @@ int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 		if (ops.import_state(package, &chunk, ops.context))
 			goto finish;
 	}
-	if (ops.publish(handle, expected_epoch, expected_epoch + 1,
+	if (ops.publish(handle, expected_epoch, target_epoch,
 			package, ops.context))
 		goto finish;
 	pthread_mutex_lock(&runtime->lock);
 	object = find(runtime, handle);
 	object->package = package;
-	object->epoch++;
+	object->epoch = target_epoch;
 	pthread_mutex_unlock(&runtime->lock);
 	result = 0;
 finish:
@@ -270,4 +271,15 @@ finish:
 	if (result)
 		errno = saved_errno ? saved_errno : EIO;
 	return result;
+}
+
+int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
+	uint64_t expected_epoch, const struct ebpfos_runtime_package *package)
+{
+	if (expected_epoch == UINT64_MAX) {
+		errno = EINVAL;
+		return -1;
+	}
+	return ebpfos_runtime_replace_at(runtime, handle, expected_epoch,
+					expected_epoch + 1, package);
 }

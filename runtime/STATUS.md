@@ -10,14 +10,22 @@
   verifier checks the BPF programs. No verifier limits were raised.
 - `make kvm-test` passed 9/9 in real 4-vCPU KVM on pinned kernel
   `29dd1b55b` with Ubuntu clang 18.1.3. Raw output:
-  `results/kvm-test-20261002T193551Z/`.
+  `results/kvm-test-20261002T194311Z/`.
 - The stateful toy replacement oracle kept two caller loops running through
-  V1 to V2 export/import and a faulting V3 import. It recorded 4,110 and
-  6,919 calls, matching final state counters, with zero mixed or lost calls;
-  raw: `results/kvm-test-20261002T193551Z/component-replace/console.log`.
+  V1 to V2 export/import and a faulting V3 import. It recorded 1,002 and
+  1,314 calls, matching final state counters, with zero mixed or lost calls;
+  raw: `results/kvm-test-20261002T194311Z/component-replace/console.log`.
 - The non-tail continuation, two-role publication, multi-map lease, runtime
   control, IRQ gate/rollback and native drain guests also passed. The IRQ
-  stream delivered 403/403 events across its gate and epoch transition.
+  stream delivered 386/386 events across its gate and epoch transition.
+- `ebpfos_runtime_replace_at` and `ebpfosctl publish-at` accept any strictly
+  increasing target epoch. A two-role package published epoch 7 from epoch 0
+  through the CLI in KVM; both roles routed at 7 and refused replacement
+  retained 7. The control guest checked registry updates across epoch gaps.
+- The first control guest returned a wrapper FAIL only because its expected
+  output string lacked the new `epoch_gap=1` field; the guest itself passed.
+  The corrected wrapper and full suite passed. Raw first run:
+  `results/r-runtime-epoch-gap-20261002/console.log`.
 - Cleanup fallout is resolved: closure checks no longer import the deleted
   successor runtime, call variants no longer require its caller emitter, and the
   provider oracle documents the current direct-publish path. The non-tail

@@ -28,20 +28,21 @@ static int status(int fd)
 }
 
 static int publish(int fd, int argc, char **argv,
-		   unsigned long long handle, unsigned long long epoch)
+		   unsigned long long handle, unsigned long long epoch,
+		   unsigned long long target, int first_role)
 {
 	struct ebpfos_ioc_root_publish request = {
 		.version = 1,
 		.object_id = handle,
 		.expected_epoch = epoch,
-		.target_epoch = epoch + 1,
-		.role_count = argc - 4,
+		.target_epoch = target,
+		.role_count = argc - first_role,
 	};
 	char *end;
 	int index;
 
-	for (index = 0; index < argc - 4; index++) {
-		const char *spec = argv[index + 4];
+	for (index = 0; index < argc - first_role; index++) {
+		const char *spec = argv[index + first_role];
 		char *colon;
 		unsigned long long role;
 		long admission_fd;
@@ -63,7 +64,7 @@ static int publish(int fd, int argc, char **argv,
 		return 1;
 	}
 	printf("published handle=%llu epoch=%llu roles=%u\n",
-	       handle, epoch + 1, request.role_count);
+	       handle, target, request.role_count);
 	return 0;
 }
 
@@ -71,19 +72,22 @@ int main(int argc, char **argv)
 {
 	const char *device = "/dev/ebpfos";
 	char *end;
-	unsigned long long handle, epoch;
+	unsigned long long handle, epoch, target;
 	pid_t child;
 	int child_status;
 	int fd;
 	int result;
 	int publishing = argc >= 5 && !strcmp(argv[1], "publish");
+	int publishing_at = argc >= 6 && !strcmp(argv[1], "publish-at");
+	int first_role = publishing_at ? 5 : 4;
 
-	if (argc != 2 && !publishing &&
+	if (argc != 2 && !publishing && !publishing_at &&
 	    (argc < 5 || strcmp(argv[1], "gate-run")))
 		return 2;
 	if (argc == 2 && strcmp(argv[1], "status"))
 		return 2;
-	if (publishing && (unsigned int)(argc - 4) > EBPFOS_ROOT_MAX_ROLES)
+	if ((publishing || publishing_at) &&
+	    (unsigned int)(argc - first_role) > EBPFOS_ROOT_MAX_ROLES)
 		return 2;
 	fd = open(device, O_RDWR | O_CLOEXEC);
 	if (fd < 0) {
@@ -106,8 +110,23 @@ int main(int argc, char **argv)
 		result = 2;
 		goto out;
 	}
-	if (publishing) {
-		result = publish(fd, argc, argv, handle, epoch);
+	if (publishing || publishing_at) {
+		if (publishing_at) {
+			errno = 0;
+			target = strtoull(argv[4], &end, 0);
+			if (errno || *end || target <= epoch) {
+				result = 2;
+				goto out;
+			}
+		} else {
+			if (epoch == ULLONG_MAX) {
+				result = 2;
+				goto out;
+			}
+			target = epoch + 1;
+		}
+		result = publish(fd, argc, argv, handle, epoch, target,
+				 first_role);
 		goto out;
 	}
 	if (ebpfos_runtime_kernel_quiesce(fd, handle, epoch)) {

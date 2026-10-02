@@ -215,9 +215,9 @@ static int runtime_entries(int control, int admission_fd, uint64_t *entries)
 
 static int publish_with_cli(const struct ebpfos_ioc_root_publish *request)
 {
-	char handle[32], expected[32], roles[2][64];
-	char *const args[] = { "/bin/ebpfosctl", "publish", handle, expected,
-		roles[0], roles[1], NULL };
+	char handle[32], expected[32], target[32], roles[2][64];
+	char *const args[] = { "/bin/ebpfosctl", "publish-at", handle, expected,
+		target, roles[0], roles[1], NULL };
 	pid_t child, waited;
 	int status;
 	size_t index;
@@ -226,6 +226,8 @@ static int publish_with_cli(const struct ebpfos_ioc_root_publish *request)
 		 (unsigned long long)request->object_id);
 	snprintf(expected, sizeof(expected), "%llu",
 		 (unsigned long long)request->expected_epoch);
+	snprintf(target, sizeof(target), "%llu",
+		 (unsigned long long)request->target_epoch);
 	for (index = 0; index < 2; index++)
 		snprintf(roles[index], sizeof(roles[index]), "%llu:%d",
 			 (unsigned long long)request->roles[index].role_type,
@@ -280,7 +282,7 @@ int main(void)
 		};
 		struct ebpfos_ioc_root_publish request = {
 			.version = 1, .object_id = OBJECT,
-			.expected_epoch = 0, .target_epoch = 1,
+			.expected_epoch = 0, .target_epoch = 7,
 			.flags = UINT32_MAX,
 			.role_count = 2,
 		};
@@ -318,7 +320,7 @@ int main(void)
 	/* Routing positive: each role reaches the entrypoint that serves it. */
 	if (invoke(caller, ROLE_ONE, METHOD_ONE, 5, &output, &epoch, &observed, 0))
 		goto out;
-	if (output != 16 || epoch != 1 || observed != provider_id[0]) {
+	if (output != 16 || epoch != 7 || observed != provider_id[0]) {
 		fprintf(stderr, "role one routed wrong: out=%llu epoch=%llu id=%u\n",
 			(unsigned long long)output, (unsigned long long)epoch,
 			observed);
@@ -326,7 +328,7 @@ int main(void)
 	}
 	if (invoke(caller, ROLE_TWO, METHOD_TWO, 5, &output, &epoch, &observed, 0))
 		goto out;
-	if (output != 27 || epoch != 1 || observed != provider_id[1]) {
+	if (output != 27 || epoch != 7 || observed != provider_id[1]) {
 		fprintf(stderr, "role two routed wrong: out=%llu epoch=%llu id=%u\n",
 			(unsigned long long)output, (unsigned long long)epoch,
 			observed);
@@ -370,7 +372,7 @@ int main(void)
 	{
 		struct ebpfos_ioc_root_publish request = {
 			.version = 1, .object_id = OBJECT,
-			.expected_epoch = 1, .target_epoch = 2,
+			.expected_epoch = 7, .target_epoch = 8,
 			.role_count = 2,
 		};
 
@@ -387,13 +389,13 @@ int main(void)
 		if (invoke(caller, ROLE_ONE, METHOD_ONE, 5, &output, &epoch,
 			   &observed, 0))
 			goto out;
-		if (output != 16 || epoch != 1 || observed != provider_id[0]) {
+		if (output != 16 || epoch != 7 || observed != provider_id[0]) {
 			fprintf(stderr,
 				"a refused replacement disturbed the live epoch: "
 				"epoch=%llu\n", (unsigned long long)epoch);
 			goto out;
 		}
-		printf("REPLACE_REFUSED epoch=1 output=%llu prog_id=%u "
+		printf("REPLACE_REFUSED epoch=7 output=%llu prog_id=%u "
 		       "retained=1\n", (unsigned long long)output, observed);
 	}
 
