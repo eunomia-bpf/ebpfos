@@ -160,14 +160,17 @@ static int vectored_exercise(const char *name, int fd)
     return 0;
 }
 
-static int large_zero_exercise(int fd)
+static int large_zero_exercise(int fd, const char *phase)
 {
-    static unsigned char bytes[16384];
+#ifndef M3_LARGE_ZERO_BYTES
+#define M3_LARGE_ZERO_BYTES 16384
+#endif
+    static unsigned char bytes[M3_LARGE_ZERO_BYTES];
     ssize_t received;
 
     memset(bytes, 0x5a, sizeof(bytes));
     received = read(fd, bytes, sizeof(bytes));
-    printf("M3_LARGE_ZERO_READ count=%zd\n", received);
+    printf("M3_LARGE_ZERO_READ phase=%s count=%zd\n", phase, received);
     if (received != sizeof(bytes)) return -1;
     for (size_t i = 0; i < sizeof(bytes); i++)
         if (bytes[i]) return -1;
@@ -273,6 +276,7 @@ int main(void)
         printf("M3_LIVE_FD name=%s fd=%d inode_route=attached\n",
                names[i], fd);
         if (exercise(names[i], fd) ||
+            (i == 1 && large_zero_exercise(fd, "native")) ||
             route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0, &request))
             return 1;
         printf("M3_NATIVE_ROUTE name=%s linux_entries=%llu\n", names[i],
@@ -341,7 +345,7 @@ int main(void)
                 printf("M3_TWO_GATE_HANDOFF_PASS name=%s\n", names[i]);
                 if (exercise(names[i], fd) ||
                     (i != 2 && vectored_exercise(names[i], fd)) ||
-                    (i == 1 && large_zero_exercise(fd))) return 1;
+                    (i == 1 && large_zero_exercise(fd, "component"))) return 1;
 #ifdef EBPFOS_STRUCTOPS_BENCH
                 if (i == 0 && bench_null_write(fd, "l1-component")) return 1;
 #endif

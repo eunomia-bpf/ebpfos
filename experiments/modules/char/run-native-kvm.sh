@@ -4,6 +4,7 @@ set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 RUN=${M3_RUN:-"$ROOT/results/m3-char-native-$(date -u +%Y%m%dT%H%M%SZ)"}
 BUILD=${M3_BUILD:-"$ROOT/.build/kernel-x86_64"}
+LARGE_ZERO_BYTES=${M3_LARGE_ZERO_BYTES:-16384}
 mkdir -p "$RUN/rootfs/bin" "$RUN/rootfs/dev" "$RUN/rootfs/proc" \
     "$RUN/rootfs/sys" "$RUN/rootfs/opt/m3"
 RUN=$(CDPATH='' cd -- "$RUN" && pwd)
@@ -40,7 +41,8 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
 fi
 cc -O2 -static -pthread -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-    $SOURCE_FLAGS -I"$RUN/headers/include" \
+    $SOURCE_FLAGS -DM3_LARGE_ZERO_BYTES="$LARGE_ZERO_BYTES" \
+    -I"$RUN/headers/include" \
     "$ROOT/experiments/modules/char/oracle.c" $SOURCE_LINK \
     -o "$RUN/rootfs/bin/m3-char-oracle"
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/rootfs/exit"
@@ -96,5 +98,6 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q '^M3_TWO_GATE_HANDOFF_PASS name=full' "$RUN/guest.log"
     grep -q '^M3_FIRST_PUBLISH_ROLLBACK_PASS' "$RUN/guest.log"
     grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
-    grep -q '^M3_LARGE_ZERO_READ count=16384' "$RUN/guest.log"
+    grep -q "^M3_LARGE_ZERO_READ phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+    grep -q "^M3_LARGE_ZERO_READ phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
 fi

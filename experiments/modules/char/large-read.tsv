@@ -1,0 +1,4 @@
+run	package	requested	native	component	oracle	stock_verifier
+64k-baseline	old	65536	65536	16384	fail	pass
+64k-fixed	rebuilt	65536	65536	65536	pass	pass
+128k-limit	rebuilt	131072	131072	65536	fail	pass

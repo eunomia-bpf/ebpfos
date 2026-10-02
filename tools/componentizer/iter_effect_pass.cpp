@@ -78,7 +78,8 @@ public:
           if (!budget) {
             IRBuilder<> entry(&*function->getEntryBlock().getFirstInsertionPt());
             budget = entry.CreateAlloca(i64, nullptr, "user.clear.budget");
-            entry.CreateStore(ConstantInt::get(i64, 4), budget);
+            // Match the 64 KiB file-frame quantum (16 page effects).
+            entry.CreateStore(ConstantInt::get(i64, 16), budget);
             clearBudgets[function] = budget;
           }
           Value *left = builder.CreateLoad(i64, budget);
