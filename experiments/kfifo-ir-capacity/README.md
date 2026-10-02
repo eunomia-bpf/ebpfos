@@ -31,6 +31,14 @@ sh experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-lifecycle-<run>
+sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
+  results/kfifo-ir-capacity-dynamic-migrate-<run> correct
+sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
+  results/kfifo-ir-capacity-dynamic-migrate-swap-<run> swap
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -96,6 +104,25 @@ a write/read at the wrapped ring index. The stock-verifier program passed
 payloads and counters. The source methods and generated bindings are the
 same as in the six-call run; this remains a single map value with no live
 handoff or concurrent caller test.
+
+The same generated BPF object was then exercised through fresh maps and
+program loads. For each 16- and 32-byte capacity, the guest filled the
+queue, read some elements, wrote new elements across the ring boundary,
+and left a full logical queue pending. A DWARF-generated field-copy plan
+moved the pointer-free map value to a fresh map; after the old program
+closed, the new load drained every pending two-byte element in order.
+`results/kfifo-ir-capacity-dynamic-migrate-control-20261002/` records
+three loads, two sequential migrations, 68 calls and 38 map lookups in
+four-vCPU KVM. The plan is same-layout and copies all eight fields; the
+ephemeral pointer is reconstructed on each call. This tests quiesced
+state continuity, not a live concurrent cutover or layout conversion.
+
+An explicit but wrong `produced↔consumed` migration mapping has the same
+field shapes. It generated a plan and reached the new program, but its
+first pending read returned `-3` instead of one element in
+`results/kfifo-ir-capacity-dynamic-migrate-swap-20261002/`. The correct
+plan passed again after this negative control. The field relation still
+needs a semantic oracle; layout compatibility alone cannot certify it.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
