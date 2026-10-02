@@ -79,6 +79,13 @@ static bool directAccess(Value *value, const DataLayout &layout,
           size.getFixedValue() > bytes - uint64_t(high) ||
           load->getType()->isPointerTy()) return false;
       read = true;
+    } else if (auto *fill = dyn_cast<MemSetInst>(user)) {
+      auto *length = dyn_cast<ConstantInt>(fill->getLength());
+      if (fill->getDest() != value || !length || fill->isVolatile() ||
+          low < 0 || high < 0 || !length->getValue().isIntN(64) ||
+          uint64_t(high) > bytes ||
+          length->getZExtValue() > bytes - uint64_t(high)) return false;
+      wrote = true;
     } else if (auto *copy = dyn_cast<MemTransferInst>(user)) {
       auto *length = dyn_cast<ConstantInt>(copy->getLength());
       if (!length || copy->isVolatile() || low < 0 || high < 0 ||

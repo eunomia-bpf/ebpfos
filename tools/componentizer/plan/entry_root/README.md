@@ -9,8 +9,8 @@ link it with the source closure before running `p-entry-root,verify`.
 for stores within `P_ROOT_BYTES`. `first-input` selects a scalar read, allowing
 bounded stores to the same root; `first-bounded` tries output first, then input.
 The pass follows constant offsets and indexed GEPs only when ScalarEvolution
-proves their entire accessed byte range fits the map. It also accepts a
-constant-length memcpy within that range. It does not follow loaded pointers,
+proves their entire accessed byte range fits the map. It also accepts
+constant-length memcpy and memset within that range. It does not follow loaded pointers,
 ordinary calls, or escapes. These modes leave the module unchanged when no
 argument qualifies. The stock kernel verifier still checks the emitted BPF.
 Reads from the diagnostic map are not native Linux state; a live component
