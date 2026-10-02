@@ -82,7 +82,8 @@ def main():
         for key, counts in sorted(forms.items()):
             kind, form, constraints, signature, side_effect, call_kind = key
             text = decoded(form)
-            rule = lowering(kind, text, decoded(constraints), decoded(signature), call_kind)
+            rule = lowering(kind, text, decoded(constraints), decoded(signature),
+                            call_kind, side_effect)
             row = dict(zip(TABLE, (str(len(merged) + 1), kind, family(kind, text),
                                    form, constraints, signature, side_effect, call_kind,
                                    str(counts["sites"]), str(len(counts["providers"])),

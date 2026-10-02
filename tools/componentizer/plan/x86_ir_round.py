@@ -45,7 +45,7 @@ ANNOTATION_NOP = re.compile(
     r'@progbits, 8; \.long \1b - \., [34]; \.popsection$')
 
 
-def lowering(kind, asm, constraints, signature, call_kind):
+def lowering(kind, asm, constraints, signature, call_kind, side_effect="0"):
     if kind == "module_asm":
         return ("module_export_metadata" if asm.startswith('.section ".export_symbol"')
                 and "__export_symbol_" in asm else "unmapped")
@@ -90,6 +90,12 @@ def lowering(kind, asm, constraints, signature, call_kind):
             return "atomic_xchg"
     if asm == "tzcnt $1,$0" and signature == "i64 (i64)" and call_kind == "call":
         return "count_trailing_zeros"
+    if asm in ("bsrl $1,$0", "bsrq $1,${0:q}") and \
+            constraints == "=r,r,0,~{dirflag},~{fpsr},~{flags}" and \
+            signature == ("i32 (i32, i32)" if asm.startswith("bsrl") else
+                          "i32 (i64, i32)") and call_kind == "call" and \
+            side_effect == "0":
+        return "ir_bsr32" if asm.startswith("bsrl") else "ir_bsr64"
     if asm == "call __put_user_${4:c}" and \
             constraints.startswith("={cx},={rsp},0,{rax},i,{rsp},") and \
             signature.startswith("{ ptr, i64 } (ptr, i") and call_kind == "call":
@@ -190,7 +196,8 @@ def main():
             writer.writerow((index, kind, family(kind, decoded), form, constraints,
                              signature, side_effect, call_kind, record["sites"],
                              len(record["sources"]), len(record["components"]),
-                             lowering(kind, decoded, constraint_text, signature_text, call_kind)))
+                             lowering(kind, decoded, constraint_text, signature_text,
+                                      call_kind, side_effect)))
     print(f"targets={len(targets)} sources={len(sources)} "
           f"x86_ir={sum(v[0] == 'pass' for v in results.values())} "
           f"inventory={sum(v[1] == 'pass' for v in results.values())} "

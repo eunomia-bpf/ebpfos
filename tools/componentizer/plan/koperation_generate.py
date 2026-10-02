@@ -316,8 +316,8 @@ def main():
         writer.writerow(("semantic_class", "status", "distinct_forms"))
         writer.writerows((name, status, count) for (name, status), count in
                          sorted(totals.items()))
-    # Product front end: only the generated, descriptor-backed operation is
-    # executable. Other inline asm stays visible to the BPF backend as a stop.
+    # Preserve generic IR rules; only `ready` KOperation rows gain a
+    # descriptor-backed call. Other inline asm stays visible as a stop.
     with (args.out / "lowering-table.tsv").open("w") as file:
         writer = csv.DictWriter(file, fieldnames=rows[0].keys(), delimiter="\t",
                                 lineterminator="\n")
@@ -325,7 +325,8 @@ def main():
         for row in rows:
             row = row.copy()
             semantic, status = operation(row)
-            if row["kind"] == "asm" and row["lowering"] != "annotation_nop":
+            if row["kind"] == "asm" and row["lowering"] not in (
+                    "annotation_nop", "ir_bsr32", "ir_bsr64"):
                 ready_rules = {
                     "atomic_fetch_add64": "kop_xadd64",
                     "atomic_xchg64": "kop_atomic64_xchg",
