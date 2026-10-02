@@ -147,7 +147,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
               extra_ir, subprogram_plugin, build=None, commands=None,
               definitions=None, depth=0, provider_roots=None,
               provider_files=None, source_root=None, subtrees=(),
-              include_root_directory=False):
+              include_root_directory=False, closed_leaves=None):
     original = p_round / "components" / unit
     target = out / "components" / unit
     key = unit.name
@@ -173,14 +173,17 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
             if name.startswith("__SCT__"):
                 continue
             row = providers[name]
+            leaf = (closed_leaves or {}).get(name)
             if (row["resolution"] != "same_build_c" or
-                    compiled[row["object"]]["status"] != "compiled" or
                     row["source"].endswith("/" + own_source) or
-                    not in_compiled_subtree(row["source"], source_root, active_subtrees)):
+                    not (leaf or in_compiled_subtree(row["source"],
+                                                     source_root, active_subtrees))):
                 continue
             obj = pathlib.Path(row["object"])
+            if not leaf and compiled[row["object"]]["status"] != "compiled":
+                continue
             provider_roots[obj].add(name)
-            provider_files[obj] = pathlib.Path(compiled[row["object"]]["ir"])
+            provider_files[obj] = leaf or pathlib.Path(compiled[row["object"]]["ir"])
     sliced = provider_slices(target, provider_roots, provider_files, subprogram_plugin)
     if sliced is None:
         return unit, "provider_slice_failed", 0, 0, 0
@@ -287,17 +290,23 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                     continue
                 obj = next(iter(definitions[name]))
                 if (commands[obj][0].endswith("/" + own_source) or
-                        not in_compiled_subtree(commands[obj][0], source_root, active_subtrees) or
+                        not ((closed_leaves or {}).get(name) or
+                             in_compiled_subtree(commands[obj][0], source_root, active_subtrees)) or
                         name in provider_roots.get(obj, ())):
                     continue
                 fresh[obj].add(name)
             added = []
             for obj, new_names in sorted(fresh.items()):
                 if obj not in provider_files:
-                    compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
-                    if compiled_obj[-1] != "compiled":
-                        continue
-                    provider_files[obj] = compiled_obj[2]
+                    leaf = next(((closed_leaves or {}).get(name) for name in new_names
+                                 if (closed_leaves or {}).get(name)), None)
+                    if leaf:
+                        provider_files[obj] = leaf
+                    else:
+                        compiled_obj = compile_ir(build, out.resolve(), obj, *commands[obj])
+                        if compiled_obj[-1] != "compiled":
+                            continue
+                        provider_files[obj] = compiled_obj[2]
                 provider_roots[obj].update(new_names)
                 added.append((obj, new_names))
             if added:
@@ -319,7 +328,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                                  table, arena, extra_ir,
                                  subprogram_plugin, build, commands, definitions,
                                  depth + 1, provider_roots, provider_files,
-                                 source_root, subtrees, include_root_directory)
+                                 source_root, subtrees, include_root_directory,
+                                 closed_leaves)
     state = writable_definitions(text)
     with (target / "state.tsv").open("w") as stream:
         stream.write("global\troot\n")
@@ -366,6 +376,8 @@ def main():
                         help="source path prefix to compile in; outside C calls become unbound donor edges")
     parser.add_argument("--include-root-directory", action="store_true",
                         help="compile C from each root source directory")
+    parser.add_argument("--closed-leaves", type=pathlib.Path,
+                        help="same-build, state-free out-of-cut C closures")
     parser.add_argument("--compact", action="store_true",
                         help="remove regenerated intermediate IR after recording outcomes")
     args = parser.parse_args()
@@ -395,6 +407,12 @@ def main():
         providers = {row["import"]: row for row in csv.DictReader(stream, delimiter="\t")}
     with args.compiled.open() as stream:
         compiled = {row["object"]: row for row in csv.DictReader(stream, delimiter="\t")}
+    closed_leaves = {}
+    if args.closed_leaves:
+        with args.closed_leaves.open() as stream:
+            closed_leaves = {row["import"]: pathlib.Path(row["ir"])
+                             for row in csv.DictReader(stream, delimiter="\t")
+                             if row["status"] == "closed_c"}
     units = sorted(path.parent.relative_to(args.p_round / "components")
                    for path in (args.p_round / "components").glob("**/component.o"))
     if args.unit:
@@ -407,7 +425,8 @@ def main():
                          args.out, args.table, args.arena, args.extra_ir,
                          subprogram_plugin, build_path, commands, definitions,
                          source_root=source_root, subtrees=subtrees,
-                         include_root_directory=args.include_root_directory)
+                         include_root_directory=args.include_root_directory,
+                         closed_leaves=closed_leaves)
     if args.compact:
         results = []
         for unit in units:
