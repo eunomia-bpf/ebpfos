@@ -379,6 +379,26 @@ python3 tools/componentizer/plan/call_abi_frontier.py \
   --audit results/p-call-abi-20261002/call-abi-audit \
   --out results/p-call-abi-20261002/audit
 ```
+`call_abi_pack.cpp` is an optional IR pass for direct internal functions with
+scalar/pointer parameters and no address-taken use. It replaces an over-limit
+call with a single explicit stack-frame pointer and reconstructs arguments
+in the callee. Indirect and external ABI calls are left for typed bindings.
+The pass is not in the default pipeline; the saved round-16 trial cleared
+four first ABI errors but emitted no new BPF ELF. Reproduce it with:
+
+```sh
+mkdir -p results/p-call-abi-pack-20261002
+clang++ -fPIC -shared -O2 -Wall -Wextra -Werror -Wno-unused-parameter \
+  tools/componentizer/plan/call_abi_pack.cpp \
+  -o results/p-call-abi-pack-20261002/call-abi-pack.so \
+  $(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs
+python3 tools/componentizer/plan/test_call_abi_pack.py \
+  --plugin results/p-call-abi-pack-20261002/call-abi-pack.so
+python3 tools/componentizer/plan/call_abi_pack_trial.py \
+  --round results/p-kop-20261001/whole-tree-round-16 \
+  --plugin results/p-call-abi-pack-20261002/call-abi-pack.so \
+  --out results/p-call-abi-pack-20261002/trial
+```
 `register_frontier.py` joins a whole-tree round's saved llc register errors
 to the retargeted LLVM IR via `!srcloc`, then ranks the first failing asm
 forms by semantic class. It counts candidate classes and source units
