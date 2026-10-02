@@ -154,6 +154,15 @@ Each exact field crossing in both cuts retains E2's `scope_candidate` and
 A scope candidate records an acquire/release dominance pattern; it does not
 establish lock object identity, a held lock on every path, or pointer
 lifetime. Imported calls have no field-site MemorySSA label.
+Exact field crossings also carry E2's `mustlock` result as
+`must_lock_candidate_paths`, `must_lock_unknown_kinds`, and
+`must_lock_records`. Empty candidate lists mean no named path; the latter two
+fields appear only for unresolved operands or a record count other than one.
+The planner intersects multiple records with the same
+source site and excludes `kind:unknown` from named paths. E2's block-level
+must analysis can establish that a field path key appears held through all
+merged paths in one function, but a field path is not a unique lock object;
+unknown operands, interprocedural handoff and lifetime remain unresolved.
 Known L1 effect kinds take precedence over native export matches when an
 import has both: the export does not turn a lock, wait, wake, signal, fasync
 or network effect into an object handle. These are proposed service kinds,

@@ -162,6 +162,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: eventfd_write
       struct: file
       field: f_flags
@@ -172,6 +173,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths:
+      - spin:eventfd_ctx.wqh
     - function: eventfd_write
       struct: task_struct
       field: __state
@@ -182,6 +185,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_write
       struct: task_struct
       field: sched_remote_wakeup
@@ -192,6 +196,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_write
       struct: task_struct
       field: sched_remote_wakeup
@@ -202,6 +207,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_write
       struct: task_struct
       field: sched_remote_wakeup
@@ -212,6 +218,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_write
       struct: task_struct
       field: sched_remote_wakeup
@@ -222,6 +229,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_read
       struct: file
       field: private_data
@@ -232,6 +240,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: eventfd_read
       struct: file
       field: f_flags
@@ -242,6 +251,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths:
+      - spin:eventfd_ctx.wqh
     - function: eventfd_read
       struct: task_struct
       field: __state
@@ -252,6 +263,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_read
       struct: task_struct
       field: sched_remote_wakeup
@@ -262,6 +274,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_read
       struct: task_struct
       field: sched_remote_wakeup
@@ -272,6 +285,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_read
       struct: task_struct
       field: sched_remote_wakeup
@@ -282,6 +296,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_read
       struct: task_struct
       field: sched_remote_wakeup
@@ -292,6 +307,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: eventfd_poll
       struct: file
       field: private_data
@@ -302,6 +318,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: eventfd_release
       struct: file
       field: private_data
@@ -312,6 +329,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: eventfd_show_fdinfo
       struct: file
       field: private_data
@@ -322,6 +340,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     imports:
     - caller: eventfd_write
       callee: do_wait_intr_irq
@@ -602,6 +621,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_read
         struct: file
@@ -613,6 +633,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_read
         struct: file
@@ -624,6 +645,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths:
+        - spin:eventfd_ctx.wqh
       - source: fs/eventfd.c
         function: eventfd_read
         struct: task_struct
@@ -635,6 +658,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_read
         struct: task_struct
@@ -646,6 +670,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_read
         struct: task_struct
@@ -657,6 +682,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_read
         struct: task_struct
@@ -668,6 +694,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_read
         struct: task_struct
@@ -679,6 +706,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_release
         struct: file
@@ -690,6 +718,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_show_fdinfo
         struct: file
@@ -701,6 +730,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_write
         struct: file
@@ -712,6 +742,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_write
         struct: file
@@ -723,6 +754,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths:
+        - spin:eventfd_ctx.wqh
       - source: fs/eventfd.c
         function: eventfd_write
         struct: task_struct
@@ -734,6 +767,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_write
         struct: task_struct
@@ -745,6 +779,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_write
         struct: task_struct
@@ -756,6 +791,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_write
         struct: task_struct
@@ -767,6 +803,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_write
         struct: task_struct
@@ -778,6 +815,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/read_write.c
         function: noop_llseek
         struct: file
@@ -789,6 +827,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_signal_mask
         struct: eventfd_ctx
@@ -799,6 +838,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - spin
       - source: fs/eventfd.c
         function: eventfd_signal_mask
         struct: eventfd_ctx
@@ -809,6 +851,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - spin
       - source: fs/eventfd.c
         function: eventfd_signal_mask
         struct: eventfd_ctx
@@ -819,6 +864,9 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - spin
       - source: fs/eventfd.c
         function: eventfd_free_ctx
         struct: eventfd_ctx
@@ -829,6 +877,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: eventfd_free_ctx
         struct: eventfd_ctx
@@ -839,6 +888,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: do_eventfd
         struct: eventfd_ctx
@@ -849,6 +899,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: do_eventfd
         struct: eventfd_ctx
@@ -859,6 +910,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
       - source: fs/eventfd.c
         function: do_eventfd
         struct: eventfd_ctx
@@ -869,6 +921,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
+        must_lock_candidate_paths: []
       imports:
       - source: fs/eventfd.c
         caller: eventfd_read
@@ -1448,6 +1501,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: task_context
+      must_lock_candidate_paths: []
     - function: put_pipe_info
       struct: inode
       field: '@bit4096'
@@ -1458,6 +1512,8 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths:
+      - spin:inode.i_lock
     - function: pipe_poll
       struct: file
       field: private_data
@@ -1468,6 +1524,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_poll
       struct: file
       field: f_mode
@@ -1478,6 +1535,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_poll
       struct: file
       field: f_mode
@@ -1488,6 +1546,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_poll
       struct: file
       field: f_mode
@@ -1498,6 +1557,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_poll
       struct: file
       field: '@bit640'
@@ -1508,6 +1568,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_poll
       struct: file
       field: f_mode
@@ -1518,6 +1579,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_ioctl
       struct: file
       field: private_data
@@ -1528,6 +1590,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: fifo_open
       struct: inode
       field: '@bit2624'
@@ -1538,6 +1601,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths: []
     - function: fifo_open
       struct: file
       field: '@bit640'
@@ -1548,6 +1612,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: fifo_open
       struct: inode
       field: '@bit4096'
@@ -1558,6 +1623,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths:
+      - spin:inode.i_lock
     - function: fifo_open
       struct: inode
       field: '@bit4096'
@@ -1568,6 +1635,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths:
+      - spin:inode.i_lock
     - function: fifo_open
       struct: inode
       field: '@bit4096'
@@ -1578,6 +1647,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths:
+      - spin:inode.i_lock
     - function: fifo_open
       struct: inode
       field: '@bit4096'
@@ -1588,6 +1659,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths:
+      - spin:inode.i_lock
     - function: fifo_open
       struct: inode
       field: '@bit4096'
@@ -1598,6 +1671,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths: []
     - function: fifo_open
       struct: inode
       field: '@bit4096'
@@ -1608,6 +1682,8 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: inode_mapping
+      must_lock_candidate_paths:
+      - spin:inode.i_lock
     - function: fifo_open
       struct: file
       field: private_data
@@ -1618,6 +1694,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: fifo_open
       struct: file
       field: f_mode
@@ -1628,6 +1705,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: fifo_open
       struct: file
       field: f_flags
@@ -1638,6 +1718,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: fifo_open
       struct: file
       field: '@bit640'
@@ -1648,6 +1731,9 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: fifo_open
       struct: file
       field: f_flags
@@ -1658,6 +1744,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: pipe_release
       struct: file
       field: private_data
@@ -1668,6 +1757,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_release
       struct: file
       field: f_mode
@@ -1678,6 +1768,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: pipe_release
       struct: file
       field: f_mode
@@ -1688,6 +1781,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: pipe_fasync
       struct: file
       field: private_data
@@ -1698,6 +1794,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: pipe_fasync
       struct: file
       field: f_mode
@@ -1708,6 +1805,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: pipe_fasync
       struct: file
       field: f_mode
@@ -1718,6 +1818,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: pipe_fasync
       struct: file
       field: f_mode
@@ -1728,6 +1831,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - function: anon_pipe_read
       struct: file
       field: private_data
@@ -1738,6 +1844,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: anon_pipe_read
       struct: file
       field: f_flags
@@ -1748,6 +1855,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: anon_pipe_write
       struct: file
       field: private_data
@@ -1758,6 +1866,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - function: anon_pipe_write
       struct: file
       field: f_flags
@@ -1768,6 +1877,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: file_binding
+      must_lock_candidate_paths: []
     - caller: anon_pipe_write
       callee: is_packetized
       location: kernel/fs/pipe.c:536
@@ -1783,6 +1893,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: drivers/char/virtio_console.c
       function: pipe_to_sg
       struct: pipe_buffer
@@ -1793,6 +1904,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: drivers/char/virtio_console.c
       function: pipe_to_sg
       struct: pipe_buffer
@@ -1803,6 +1915,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1813,6 +1926,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1823,6 +1939,9 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1833,6 +1952,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1843,6 +1965,9 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1853,6 +1978,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_records: 3
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1863,6 +1990,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_records: 3
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1873,6 +2002,8 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_records: 3
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1883,6 +2014,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1893,6 +2027,9 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1903,6 +2040,9 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/coredump.c
       function: wait_for_dump_helpers
       struct: pipe_inode_info
@@ -1913,6 +2053,9 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
+      must_lock_unknown_kinds:
+      - mutex
     - module: fs/splice.c
       function: page_cache_pipe_buf_release
       struct: pipe_buffer
@@ -1923,6 +2066,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: page_cache_pipe_buf_release
       struct: pipe_buffer
@@ -1933,6 +2077,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: page_cache_pipe_buf_try_steal
       struct: pipe_buffer
@@ -1943,6 +2088,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: page_cache_pipe_buf_try_steal
       struct: pipe_buffer
@@ -1953,6 +2099,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_inode_info
@@ -1963,6 +2110,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_inode_info
@@ -1973,6 +2121,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_inode_info
@@ -1983,6 +2132,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_buffer
@@ -1993,6 +2143,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_buffer
@@ -2003,6 +2154,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_buffer
@@ -2013,6 +2165,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_buffer
@@ -2023,6 +2176,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_buffer
@@ -2033,6 +2187,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_inode_info
@@ -2043,6 +2198,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_pipe
       struct: pipe_buffer
@@ -2053,6 +2209,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: add_to_pipe
       struct: pipe_inode_info
@@ -2063,6 +2220,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: add_to_pipe
       struct: pipe_inode_info
@@ -2073,6 +2231,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: add_to_pipe
       struct: pipe_inode_info
@@ -2083,6 +2242,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: add_to_pipe
       struct: pipe_inode_info
@@ -2093,6 +2253,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: add_to_pipe
       struct: pipe_buffer
@@ -2103,6 +2264,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_grow_spd
       struct: pipe_inode_info
@@ -2113,6 +2275,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_inode_info
@@ -2123,6 +2286,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_buffer
@@ -2133,6 +2297,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_buffer
@@ -2143,6 +2308,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_buffer
@@ -2153,6 +2319,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_buffer
@@ -2163,6 +2330,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_buffer
@@ -2173,6 +2341,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_inode_info
@@ -2183,6 +2352,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: copy_splice_read
       struct: pipe_inode_info
@@ -2193,6 +2363,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_next
       struct: pipe_inode_info
@@ -2203,6 +2374,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_inode_info
@@ -2213,6 +2385,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_buffer
@@ -2223,6 +2396,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_buffer
@@ -2233,6 +2407,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_buffer
@@ -2243,6 +2418,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_buffer
@@ -2253,6 +2429,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_buffer
@@ -2263,6 +2440,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_buffer
@@ -2273,6 +2451,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_from_pipe_feed
       struct: pipe_inode_info
@@ -2283,6 +2462,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_inode_info
@@ -2293,6 +2473,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_inode_info
@@ -2303,6 +2484,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_inode_info
@@ -2313,6 +2495,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_inode_info
@@ -2323,6 +2506,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2333,6 +2517,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2343,6 +2528,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2353,6 +2539,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2363,6 +2550,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2373,6 +2561,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_inode_info
@@ -2383,6 +2572,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2393,6 +2583,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2403,6 +2594,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2413,6 +2605,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_file_splice_write
       struct: pipe_buffer
@@ -2423,6 +2616,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_inode_info
@@ -2433,6 +2627,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_inode_info
@@ -2443,6 +2638,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2453,6 +2649,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2463,6 +2660,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2473,6 +2671,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_inode_info
@@ -2483,6 +2682,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2493,6 +2693,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2503,6 +2704,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2513,6 +2715,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2523,6 +2726,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2533,6 +2737,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_buffer
@@ -2543,6 +2748,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_to_socket
       struct: pipe_inode_info
@@ -2553,6 +2759,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: do_splice_read
       struct: pipe_inode_info
@@ -2563,6 +2770,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_direct_to_actor
       struct: pipe_inode_info
@@ -2573,6 +2781,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_direct_to_actor
       struct: pipe_inode_info
@@ -2583,6 +2792,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_direct_to_actor
       struct: pipe_inode_info
@@ -2593,6 +2803,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_direct_to_actor
       struct: pipe_inode_info
@@ -2603,6 +2814,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_direct_to_actor
       struct: pipe_buffer
@@ -2613,6 +2825,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: wait_for_space
       struct: pipe_inode_info
@@ -2623,6 +2836,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_inode_info
@@ -2633,6 +2847,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_inode_info
@@ -2643,6 +2858,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_inode_info
@@ -2653,6 +2869,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_inode_info
@@ -2663,6 +2880,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_inode_info
@@ -2673,6 +2891,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2683,6 +2902,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2693,6 +2913,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2703,6 +2924,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_inode_info
@@ -2713,6 +2935,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2723,6 +2946,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2733,6 +2957,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2743,6 +2968,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2753,6 +2979,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2763,6 +2990,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2773,6 +3001,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2783,6 +3012,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2793,6 +3023,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_buffer
@@ -2803,6 +3034,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: splice_pipe_to_pipe
       struct: pipe_inode_info
@@ -2813,6 +3045,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: ipipe_prep
       struct: pipe_inode_info
@@ -2823,6 +3056,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: opipe_prep
       struct: pipe_inode_info
@@ -2833,6 +3067,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_inode_info
@@ -2843,6 +3078,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_inode_info
@@ -2853,6 +3089,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_inode_info
@@ -2863,6 +3100,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_inode_info
@@ -2873,6 +3111,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2883,6 +3122,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2893,6 +3133,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2903,6 +3144,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2913,6 +3155,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2923,6 +3166,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2933,6 +3177,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2943,6 +3188,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_buffer
@@ -2953,6 +3199,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: link_pipe
       struct: pipe_inode_info
@@ -2963,6 +3210,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: eat_empty_buffer
       struct: pipe_buffer
@@ -2973,6 +3221,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_to_pipe
       struct: pipe_buffer
@@ -2983,6 +3232,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_to_pipe
       struct: pipe_buffer
@@ -2993,6 +3243,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_to_pipe
       struct: pipe_buffer
@@ -3003,6 +3254,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_to_pipe
       struct: pipe_buffer
@@ -3013,6 +3265,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_to_pipe
       struct: pipe_buffer
@@ -3023,6 +3276,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_to_pipe
       struct: pipe_buffer
@@ -3033,6 +3287,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: iter_to_pipe
       struct: pipe_buffer
@@ -3043,6 +3298,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: user_page_pipe_buf_try_steal
       struct: pipe_buffer
@@ -3053,6 +3309,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: user_page_pipe_buf_try_steal
       struct: pipe_buffer
@@ -3063,6 +3320,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: user_page_pipe_buf_try_steal
       struct: pipe_buffer
@@ -3073,6 +3331,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: fs/splice.c
       function: pipe_to_user
       struct: pipe_buffer
@@ -3083,6 +3342,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: splice_folio_into_pipe
       struct: pipe_buffer
@@ -3093,6 +3353,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: splice_folio_into_pipe
       struct: pipe_buffer
@@ -3103,6 +3364,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: splice_folio_into_pipe
       struct: pipe_buffer
@@ -3113,6 +3375,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: splice_folio_into_pipe
       struct: pipe_buffer
@@ -3123,6 +3386,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: splice_folio_into_pipe
       struct: pipe_buffer
@@ -3133,6 +3397,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: splice_folio_into_pipe
       struct: pipe_inode_info
@@ -3143,6 +3408,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: splice_folio_into_pipe
       struct: pipe_inode_info
@@ -3153,6 +3419,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: mm/filemap.c
       function: filemap_splice_read
       struct: pipe_inode_info
@@ -3163,6 +3430,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: shmem_file_splice_read
       struct: pipe_inode_info
@@ -3173,6 +3441,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: splice_zeropage_into_pipe
       struct: pipe_buffer
@@ -3183,6 +3452,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: splice_zeropage_into_pipe
       struct: pipe_buffer
@@ -3193,6 +3463,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: splice_zeropage_into_pipe
       struct: pipe_buffer
@@ -3203,6 +3474,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: splice_zeropage_into_pipe
       struct: pipe_buffer
@@ -3213,6 +3485,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: splice_zeropage_into_pipe
       struct: pipe_buffer
@@ -3223,6 +3496,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: splice_zeropage_into_pipe
       struct: pipe_inode_info
@@ -3233,6 +3507,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: mm/shmem.c
       function: splice_zeropage_into_pipe
       struct: pipe_inode_info
@@ -3243,6 +3518,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
+      must_lock_candidate_paths: []
     - module: kernel/trace/trace.c
       function: buffer_pipe_buf_release
       struct: pipe_buffer
@@ -3253,6 +3529,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: kernel/trace/trace.c
       function: buffer_pipe_buf_release
       struct: pipe_buffer
@@ -3263,6 +3540,7 @@ objects:
       memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     - module: kernel/trace/trace.c
       function: buffer_pipe_buf_get
       struct: pipe_buffer
@@ -3273,6 +3551,7 @@ objects:
       memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
+      must_lock_candidate_paths: []
     imports:
     - caller: pipe_lock
       callee: mutex_lock
@@ -4351,6 +4630,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: task_context
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: anon_pipe_read
         struct: file
@@ -4362,6 +4642,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: anon_pipe_read
         struct: file
@@ -4373,6 +4654,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: anon_pipe_write
         struct: file
@@ -4384,6 +4666,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: anon_pipe_write
         struct: file
@@ -4395,6 +4678,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: fifo_open
         struct: inode
@@ -4406,6 +4690,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: fifo_open
         struct: file
@@ -4417,6 +4702,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: fifo_open
         struct: inode
@@ -4428,6 +4714,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths:
+        - spin:inode.i_lock
       - source: fs/pipe.c
         function: fifo_open
         struct: inode
@@ -4439,6 +4727,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths:
+        - spin:inode.i_lock
       - source: fs/pipe.c
         function: fifo_open
         struct: inode
@@ -4450,6 +4740,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths:
+        - spin:inode.i_lock
       - source: fs/pipe.c
         function: fifo_open
         struct: inode
@@ -4461,6 +4753,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths:
+        - spin:inode.i_lock
       - source: fs/pipe.c
         function: fifo_open
         struct: inode
@@ -4472,6 +4766,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: fifo_open
         struct: inode
@@ -4483,6 +4778,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths:
+        - spin:inode.i_lock
       - source: fs/pipe.c
         function: fifo_open
         struct: file
@@ -4494,6 +4791,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: fifo_open
         struct: file
@@ -4505,6 +4803,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: fifo_open
         struct: file
@@ -4516,6 +4817,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: fifo_open
         struct: file
@@ -4527,6 +4831,9 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: fifo_open
         struct: file
@@ -4538,6 +4845,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: pipe_fasync
         struct: file
@@ -4549,6 +4859,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_fasync
         struct: file
@@ -4560,6 +4871,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: pipe_fasync
         struct: file
@@ -4571,6 +4885,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: pipe_fasync
         struct: file
@@ -4582,6 +4899,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: pipe_ioctl
         struct: file
@@ -4593,6 +4913,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_poll
         struct: file
@@ -4604,6 +4925,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_poll
         struct: file
@@ -4615,6 +4937,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_poll
         struct: file
@@ -4626,6 +4949,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_poll
         struct: file
@@ -4637,6 +4961,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_poll
         struct: file
@@ -4648,6 +4973,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_poll
         struct: file
@@ -4659,6 +4985,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_release
         struct: file
@@ -4670,6 +4997,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_release
         struct: file
@@ -4681,6 +5009,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: pipe_release
         struct: file
@@ -4692,6 +5023,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: put_pipe_info
         struct: inode
@@ -4703,6 +5037,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: inode_mapping
+        must_lock_candidate_paths:
+        - spin:inode.i_lock
       - source: fs/splice.c
         function: iter_file_splice_write
         struct: file
@@ -4714,6 +5050,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_file_splice_write
         struct: file
@@ -4725,6 +5062,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
+        must_lock_candidate_paths: []
       - source: drivers/char/virtio_console.c
         function: pipe_to_sg
         struct: pipe_buffer
@@ -4735,6 +5073,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: drivers/char/virtio_console.c
         function: pipe_to_sg
         struct: pipe_buffer
@@ -4745,6 +5084,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: drivers/char/virtio_console.c
         function: pipe_to_sg
         struct: pipe_buffer
@@ -4755,6 +5095,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4765,6 +5106,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4775,6 +5119,9 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4785,6 +5132,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4795,6 +5145,9 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4805,6 +5158,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_records: 3
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4815,6 +5170,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_records: 3
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4825,6 +5182,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_records: 3
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4835,6 +5194,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4845,6 +5207,9 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4855,6 +5220,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/coredump.c
         function: wait_for_dump_helpers
         struct: pipe_inode_info
@@ -4865,6 +5233,9 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: get_pipe_inode
         struct: pipe_inode_info
@@ -4875,6 +5246,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: get_pipe_inode
         struct: pipe_inode_info
@@ -4885,6 +5257,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: get_pipe_inode
         struct: pipe_inode_info
@@ -4895,6 +5268,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4905,6 +5279,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4915,6 +5291,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4925,6 +5303,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4935,6 +5315,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4945,6 +5327,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4955,6 +5339,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4965,6 +5351,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4975,6 +5363,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4985,6 +5375,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -4995,6 +5387,8 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -5005,6 +5399,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -5015,6 +5411,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -5025,6 +5423,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_resize_ring
         struct: pipe_inode_info
@@ -5035,6 +5435,8 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths:
+        - spin:pipe_inode_info.rd_wait
       - source: fs/pipe.c
         function: pipe_fcntl
         struct: pipe_inode_info
@@ -5045,6 +5447,9 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
+        must_lock_unknown_kinds:
+        - mutex
       - source: fs/pipe.c
         function: pipe_set_size
         struct: pipe_inode_info
@@ -5055,6 +5460,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_set_size
         struct: pipe_inode_info
@@ -5065,6 +5471,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_set_size
         struct: pipe_inode_info
@@ -5075,6 +5482,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_set_size
         struct: pipe_inode_info
@@ -5085,6 +5493,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_set_size
         struct: pipe_inode_info
@@ -5095,6 +5504,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_set_size
         struct: pipe_inode_info
@@ -5105,6 +5515,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/pipe.c
         function: pipe_set_size
         struct: pipe_inode_info
@@ -5115,6 +5526,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: page_cache_pipe_buf_release
         struct: pipe_buffer
@@ -5125,6 +5537,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: page_cache_pipe_buf_release
         struct: pipe_buffer
@@ -5135,6 +5548,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: page_cache_pipe_buf_try_steal
         struct: pipe_buffer
@@ -5145,6 +5559,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: page_cache_pipe_buf_try_steal
         struct: pipe_buffer
@@ -5155,6 +5570,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_inode_info
@@ -5165,6 +5581,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_inode_info
@@ -5175,6 +5592,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_inode_info
@@ -5185,6 +5603,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_buffer
@@ -5195,6 +5614,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_buffer
@@ -5205,6 +5625,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_buffer
@@ -5215,6 +5636,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_buffer
@@ -5225,6 +5647,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_buffer
@@ -5235,6 +5658,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_inode_info
@@ -5245,6 +5669,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_pipe
         struct: pipe_buffer
@@ -5255,6 +5680,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: add_to_pipe
         struct: pipe_inode_info
@@ -5265,6 +5691,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: add_to_pipe
         struct: pipe_inode_info
@@ -5275,6 +5702,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: add_to_pipe
         struct: pipe_inode_info
@@ -5285,6 +5713,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: add_to_pipe
         struct: pipe_inode_info
@@ -5295,6 +5724,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: add_to_pipe
         struct: pipe_buffer
@@ -5305,6 +5735,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_grow_spd
         struct: pipe_inode_info
@@ -5315,6 +5746,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_inode_info
@@ -5325,6 +5757,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_buffer
@@ -5335,6 +5768,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_buffer
@@ -5345,6 +5779,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_buffer
@@ -5355,6 +5790,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_buffer
@@ -5365,6 +5801,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_buffer
@@ -5375,6 +5812,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_inode_info
@@ -5385,6 +5823,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: copy_splice_read
         struct: pipe_inode_info
@@ -5395,6 +5834,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_inode_info
@@ -5405,6 +5845,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_buffer
@@ -5415,6 +5856,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_buffer
@@ -5425,6 +5867,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_buffer
@@ -5435,6 +5878,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_buffer
@@ -5445,6 +5889,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_buffer
@@ -5455,6 +5900,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_buffer
@@ -5465,6 +5911,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_from_pipe_feed
         struct: pipe_inode_info
@@ -5475,6 +5922,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_inode_info
@@ -5485,6 +5933,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_inode_info
@@ -5495,6 +5944,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5505,6 +5955,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5515,6 +5966,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5525,6 +5977,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_inode_info
@@ -5535,6 +5988,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5545,6 +5999,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5555,6 +6010,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5565,6 +6021,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5575,6 +6032,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5585,6 +6043,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_buffer
@@ -5595,6 +6054,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_to_socket
         struct: pipe_inode_info
@@ -5605,6 +6065,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: do_splice_read
         struct: pipe_inode_info
@@ -5615,6 +6076,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_direct_to_actor
         struct: pipe_inode_info
@@ -5625,6 +6087,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_direct_to_actor
         struct: pipe_inode_info
@@ -5635,6 +6098,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_direct_to_actor
         struct: pipe_inode_info
@@ -5645,6 +6109,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_direct_to_actor
         struct: pipe_inode_info
@@ -5655,6 +6120,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_direct_to_actor
         struct: pipe_buffer
@@ -5665,6 +6131,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: wait_for_space
         struct: pipe_inode_info
@@ -5675,6 +6142,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_inode_info
@@ -5685,6 +6153,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_inode_info
@@ -5695,6 +6164,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_inode_info
@@ -5705,6 +6175,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_inode_info
@@ -5715,6 +6186,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_inode_info
@@ -5725,6 +6197,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5735,6 +6208,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5745,6 +6219,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5755,6 +6230,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_inode_info
@@ -5765,6 +6241,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5775,6 +6252,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5785,6 +6263,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5795,6 +6274,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5805,6 +6285,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5815,6 +6296,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5825,6 +6307,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5835,6 +6318,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5845,6 +6329,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_buffer
@@ -5855,6 +6340,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: splice_pipe_to_pipe
         struct: pipe_inode_info
@@ -5865,6 +6351,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: ipipe_prep
         struct: pipe_inode_info
@@ -5875,6 +6362,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: opipe_prep
         struct: pipe_inode_info
@@ -5885,6 +6373,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_inode_info
@@ -5895,6 +6384,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_inode_info
@@ -5905,6 +6395,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_inode_info
@@ -5915,6 +6406,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_inode_info
@@ -5925,6 +6417,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -5935,6 +6428,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -5945,6 +6439,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -5955,6 +6450,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -5965,6 +6461,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -5975,6 +6472,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -5985,6 +6483,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -5995,6 +6494,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_buffer
@@ -6005,6 +6505,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: link_pipe
         struct: pipe_inode_info
@@ -6015,6 +6516,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_to_pipe
         struct: pipe_buffer
@@ -6025,6 +6527,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_to_pipe
         struct: pipe_buffer
@@ -6035,6 +6538,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_to_pipe
         struct: pipe_buffer
@@ -6045,6 +6549,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_to_pipe
         struct: pipe_buffer
@@ -6055,6 +6560,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_to_pipe
         struct: pipe_buffer
@@ -6065,6 +6571,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_to_pipe
         struct: pipe_buffer
@@ -6075,6 +6582,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: iter_to_pipe
         struct: pipe_buffer
@@ -6085,6 +6593,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: user_page_pipe_buf_try_steal
         struct: pipe_buffer
@@ -6095,6 +6604,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: user_page_pipe_buf_try_steal
         struct: pipe_buffer
@@ -6105,6 +6615,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: user_page_pipe_buf_try_steal
         struct: pipe_buffer
@@ -6115,6 +6626,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: fs/splice.c
         function: pipe_to_user
         struct: pipe_buffer
@@ -6125,6 +6637,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: splice_folio_into_pipe
         struct: pipe_buffer
@@ -6135,6 +6648,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: splice_folio_into_pipe
         struct: pipe_buffer
@@ -6145,6 +6659,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: splice_folio_into_pipe
         struct: pipe_buffer
@@ -6155,6 +6670,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: splice_folio_into_pipe
         struct: pipe_buffer
@@ -6165,6 +6681,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: splice_folio_into_pipe
         struct: pipe_buffer
@@ -6175,6 +6692,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: splice_folio_into_pipe
         struct: pipe_inode_info
@@ -6185,6 +6703,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: splice_folio_into_pipe
         struct: pipe_inode_info
@@ -6195,6 +6714,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: mm/filemap.c
         function: filemap_splice_read
         struct: pipe_inode_info
@@ -6205,6 +6725,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: shmem_file_splice_read
         struct: pipe_inode_info
@@ -6215,6 +6736,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: splice_zeropage_into_pipe
         struct: pipe_buffer
@@ -6225,6 +6747,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: splice_zeropage_into_pipe
         struct: pipe_buffer
@@ -6235,6 +6758,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: splice_zeropage_into_pipe
         struct: pipe_buffer
@@ -6245,6 +6769,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: splice_zeropage_into_pipe
         struct: pipe_buffer
@@ -6255,6 +6780,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: splice_zeropage_into_pipe
         struct: pipe_buffer
@@ -6265,6 +6791,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: splice_zeropage_into_pipe
         struct: pipe_inode_info
@@ -6275,6 +6802,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: mm/shmem.c
         function: splice_zeropage_into_pipe
         struct: pipe_inode_info
@@ -6285,6 +6813,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
+        must_lock_candidate_paths: []
       - source: kernel/trace/trace.c
         function: buffer_pipe_buf_release
         struct: pipe_buffer
@@ -6295,6 +6824,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: kernel/trace/trace.c
         function: buffer_pipe_buf_release
         struct: pipe_buffer
@@ -6305,6 +6835,7 @@ objects:
         memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       - source: kernel/trace/trace.c
         function: buffer_pipe_buf_get
         struct: pipe_buffer
@@ -6315,6 +6846,7 @@ objects:
         memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
+        must_lock_candidate_paths: []
       imports:
       - source: fs/pipe.c
         caller: alloc_pipe_info

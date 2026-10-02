@@ -61,6 +61,7 @@ def records(directory, tag):
 def read_ir(directory, inventory):
     data = collections.defaultdict(lambda: {"functions": set(), "calls": collections.defaultdict(set),
                                      "call_sites": [], "sites": [], "tables": collections.defaultdict(list),
+                                     "mustlocks": collections.defaultdict(list),
                                      "asm": set(), "exports": set(), "signatures": {},
                                      "linkage": {},
                                      "callbacks": [], "module_entries": []})
@@ -75,6 +76,11 @@ def read_ir(directory, inventory):
             fn, callee, loc, must = p
             if module_name(loc.split(":")[0]) == module:
                 item["call_sites"].append((fn, callee, loc, must))
+        elif kind == "mustlock" and len(p) == 6:
+            fn, cls, field, mode, loc, held = p
+            if module_name(loc.split(":")[0]) == module:
+                item["mustlocks"][(fn, cls, field, mode, loc)].append(
+                    set() if held == "-" else set(held.split(",")))
         elif kind == "access" and len(p) == 8 and p[4] == "exact":
             fn, cls, field, mode, _, loc, scope, mssa = p
             if module_name(loc.split(":")[0]) == module:
@@ -722,6 +728,28 @@ def import_btf_evidence(contracts, data, image, probe, out):
         writer.writerows(rows)
 
 
+def attach_lock_candidates(contracts, data):
+    for plan in contracts["objects"].values():
+        for cut in (plan, plan["combined_cut"]):
+            for row in cut["crossings"]:
+                if row["classification"] != "handle_call":
+                    continue
+                source = row.get("source", row.get("module", plan["source"]))
+                key = (row["function"], row["struct"], row["field"],
+                       row["direction"], row["location"])
+                records = data[source].get("mustlocks", {}).get(key, [])
+                common = set.intersection(*records) if records else set()
+                row["must_lock_candidate_paths"] = sorted(
+                    path for path in common if not path.endswith(":unknown"))
+                unknown = sorted(
+                    path.removesuffix(":unknown") for path in common
+                    if path.endswith(":unknown"))
+                if unknown:
+                    row["must_lock_unknown_kinds"] = unknown
+                if len(records) != 1:
+                    row["must_lock_records"] = len(records)
+
+
 def import_object_evidence(contracts, build, out, raw_out):
     audit = raw_out / "import-types"
     audit.mkdir(parents=True, exist_ok=True)
@@ -798,6 +826,7 @@ def main():
         plan["combined_cut"] = combined_cut(module, plan, data, PRIVATE[name], dynamic,
                                             args.solver, definitions, providers)
         contracts["objects"][name] = plan
+    attach_lock_candidates(contracts, data)
     if args.btf_checker:
         contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs or "
                                   "recursive BTF type-shape match; pointer ownership, lifetime "

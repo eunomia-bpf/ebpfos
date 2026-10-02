@@ -5,7 +5,7 @@ import pathlib
 import subprocess
 import tempfile
 
-from plan import combined_cut, cut, external_definitions, external_entries
+from plan import attach_lock_candidates, combined_cut, cut, external_definitions, external_entries
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
@@ -88,6 +88,18 @@ def main():
         assert optimized["crossings_before"] == 2
         assert optimized["crossings_after"] == optimized["weighted_cut_cost"] == 1
         assert optimized["outside_functions"] == ["drivers/example.c:helper"]
+        field = {"classification": "handle_call", "function": "entry", "struct": "example",
+                 "field": "state", "direction": "R", "location": "source/drivers/example.c:2"}
+        unit["mustlocks"] = {("entry", "example", "state", "R", "source/drivers/example.c:2"):
+                             [{"spin:example.guard", "mutex:unknown"},
+                              {"spin:example.guard"}]}
+        audit = {"objects": {"example": {"source": "drivers/example.c", "crossings": [field],
+                                       "combined_cut": {"crossings": [field.copy()]}}}}
+        attach_lock_candidates(audit, imported)
+        for row in (field, audit["objects"]["example"]["combined_cut"]["crossings"][0]):
+            assert row["must_lock_candidate_paths"] == ["spin:example.guard"]
+            assert "must_lock_unknown_kinds" not in row
+            assert row["must_lock_records"] == 2
     print("planner cut fixture: ok")
 
 
