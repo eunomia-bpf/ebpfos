@@ -49,3 +49,26 @@ reported `KFIFO_BSR_NATIVE_DIFF_PASS cases=512`. This supports the
 `bsrq`-to-`ctlz` lowering on the tested nonzero domain. It is still an x86
 guest user-space differential, not BPF verifier admission or a source
 `__kfifo_init` component execution.
+
+## Source method execution in KVM
+
+`run-bpf-kvm.sh` links the `ctlz`-lowered source method with a small
+experiment entry at LLVM IR level, uses matching Kbuild attributes so LLVM
+can inline it, and checks that the optimized IR still contains `ctlz`.
+The entry initializes a stack-local FIFO with a valid buffer and reports
+its mask or the size-one error result. It tests positive sizes up to 64;
+zero remains outside the experiment's defined input domain.
+
+```sh
+sh experiments/kfifo-bsr-lowering/run-bpf-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-bsr-bpf-<run>
+```
+
+`results/kfifo-bsr-bpf-20261002/` records
+`KFIFO_BSR_EXEC_PASS cases=12` from a four-vCPU KVM guest: LLVM 19.1.1
+generated the BPF object, the stock verifier admitted it, and all tested
+results matched the expected rounded-down power-of-two masks. The guest
+loader was copied from commit `59f89c7` into the untracked result directory
+to avoid concurrent changes in the shared checkout. The original Linux C
+method was not hand-written, but the entry and the exact `bsrq` IR
+substitution are experiment-only. No persistent pointer, state migration,
+or complete object takeover is claimed.
