@@ -66,8 +66,8 @@ format header and typed call fields.
 The former descriptor flag, code-format and verifier-profile declarations are
 also reserved bytes; the actual loaded BPF program type governs dispatch.
 Admission status keeps the same ioctl sizes. Former digest and map-rehash
-output slots are reserved and zeroed; program/map IDs and invocation counters
-remain available for diagnostics.
+output slots and the synthetic grant ID are reserved and zeroed; program/map
+IDs and invocation counters remain available for diagnostics.
 
 ## Kernel dispatch boundary for E3
 

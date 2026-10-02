@@ -12,8 +12,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 8/8 PASS at
-  `results/kvm-test-20261002T043532Z/`. Direct publish accepts epoch 0 to 7;
-  log: `results/r-epoch-gap-kvm-test-v2.log`.
+  `results/kvm-test-20261002T044926Z/`. Admission grants use FDs, with the
+  synthetic ID slot zeroed; log: `results/r-grant-id-removal-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.

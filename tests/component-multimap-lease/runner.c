@@ -100,6 +100,8 @@ int main(void)
 	seal.flags = UINT32_MAX;
 	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &seal))
 		return fail("two-map seal");
+	if (seal.grant_id)
+		return fail("obsolete grant ID");
 	publish.roles[0].admission_fd = seal.admission_fd;
 	if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &publish))
 		return fail("publish");
