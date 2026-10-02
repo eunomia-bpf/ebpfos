@@ -52,6 +52,11 @@ sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
 sh experiments/kfifo-ir-capacity/run-variable-esize.sh \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-<run>
+sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-variable-esize-kvm-<run>
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -167,8 +172,18 @@ initializer call. The generated binding accepts `data[32]`; the same
 bound is extracted from the wrapper after header insertion. Removing the
 element-width guard makes the analysis reject an unbounded or zero width.
 The earlier constant-width analyzer had rejected the bounded fixture, so
-this step widens the static subset. It does not yet show verifier loading
-or KVM execution for a variable-width lifecycle.
+this step widens the static subset. That host-only step did not establish
+verifier loading or KVM execution for a variable-width lifecycle.
+
+The three-method variable-width object did reach KVM at
+`results/kfifo-ir-capacity-variable-esize-kvm-20261002/`, but the stock
+verifier rejected its first variable-width write into the map value:
+`R5 unbounded memory access` after 249 processed instructions. No method
+call executed. The BPF object, final IR, verifier log and source-derived
+method closure remain in that result directory. Static capacity bounds at
+the initializer call did not establish a verifier-visible bound for the
+later `in/out` copy offset. The same rejection was reproduced by the
+current harness at `results/kfifo-ir-capacity-variable-esize-control-20261002/`.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
