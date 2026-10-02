@@ -80,7 +80,7 @@ int main(void)
 	seal.descriptor.code_format = 0;
 	seal.descriptor.verifier_profile = 0;
 	seal.descriptor.reserved0 = 1;
-	seal.descriptor.reserved[0] = 1;
+	seal.descriptor.reserved_payload[0] = 1;
 	seal.descriptor.abi_id = COMPONENT_CALL_ABI_ID;
 	seal.descriptor.abi_version = 1;
 	seal.descriptor.context_size = sizeof(frame);

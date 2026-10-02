@@ -39,6 +39,9 @@ test and generated packages. Package scripts derive their effect ID list from
 the provider ELF's undefined L1 effect symbols and the target kernel BTF;
 `effect-names.h` gives the guest loader the same ordering. The descriptor
 does not carry package identity or digest fields.
+The 1024-byte descriptor still has reserved wire space at the old metadata
+offsets so existing ioctl records keep their layout; admission reads only the
+format header and typed call fields.
 
 ## Kernel dispatch boundary for E3
 

@@ -4,8 +4,6 @@
   boundaries use per-call kernel epoch leases, not the userspace mirror.
 - Root-only direct publication atomically swaps 1..N admitted roles per handle.
   Quiesce drains old calls before migration; abort resumes the old epoch.
-- The kernel root role snapshot now keeps only route IDs; inert authority,
-  schema and digest copies were removed (`747dab88e`).
 - Seal no longer computes or stores admission digests (`aaf9b2265`);
   compatibility response fields are zeroed.
 - Read-only admission info ioctls ignore caller bytes in output fields;
@@ -17,8 +15,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 7/7 PASS at
-  `results/kvm-test-20261002T010328Z/`; build log at
-  `results/r-package-descriptor-20261002/retry-make-kvm-test.log`.
+  `results/kvm-test-20261002T012912Z/`; build log at
+  `results/r-descriptor-uapi-20261002/retry-make-kvm-test.log`.
 - Call, noop, replacement and two-role packages use minimal typed descriptors
   and direct publication. Closure and ELF host checks pass at
   `results/r-relocation-options-20261001/`.
@@ -36,5 +34,6 @@
   providers and componentizer packages. Effect IDs/names come from ELF imports
   and matching kernel BTF; host checks cover char, net, null block and seal at
   `results/r-package-descriptor-20261002/`.
-- Next: audit remaining compatibility descriptor fields without changing
-  verifier behavior or typed publication.
+- Legacy descriptor identity/resource/budget fields are reserved wire bytes;
+  format and typed call fields retain their offsets (`6b23aa414`).
+- Next: audit inert UAPI names and output slots.
