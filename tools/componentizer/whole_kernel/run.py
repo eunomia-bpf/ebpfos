@@ -162,10 +162,13 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                      "-o", base / "objects" / (ident + ".o")], {}),
     ]
     if active_callbacks:
+        public_api = "f_probe_entry,f_probe_license,ebpfos_component_arena"
+        if checked_output_root:
+            public_api += ",p_entry_root"
         stages.insert(-1, ("constant_callbacks", [
             "opt", "-passes=internalize,ipsccp<func-spec>,verify",
-            "-internalize-public-api-list=f_probe_entry,f_probe_license,"
-            "ebpfos_component_arena", folder / "abi.bc", "-o",
+            "-internalize-public-api-list=" + public_api,
+            folder / "abi.bc", "-o",
             folder / "callbacks.bc"], {}))
     if checked_output_root:
         stages.insert(1, ("root_link", ["llvm-link", folder / "entry.bc",
