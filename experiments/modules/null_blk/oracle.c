@@ -198,7 +198,7 @@ static int switch_route(int route, struct ebpfos_mqops_route_request *request,
     return switched || resumed ? -1 : 0;
 }
 
-#ifdef M3_SOURCE_PROVIDER
+#if defined(M3_SOURCE_PROVIDER) && !defined(M3_FAULT_PROVIDER)
 struct live_io {
     int fd;
     atomic_ulong pairs;
@@ -330,8 +330,37 @@ int main(void)
     native_before = request.linux_entries;
     if (control < 0 || load_and_publish(control, request.handle,
                                         request.role) ||
-        switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT) ||
-        live_fd_io(fd, "source_component") ||
+        switch_route(route, &request, EBPFOS_MQOPS_ROUTE_F_COMPONENT))
+        return 1;
+#ifdef M3_FAULT_PROVIDER
+    {
+        void *page;
+        ssize_t result;
+        int saved_errno;
+        uint64_t faults_before = request.faults;
+
+        if (posix_memalign(&page, 4096, 4096)) return 1;
+        memset(page, 0x5a, 4096);
+        errno = 0;
+        result = pwrite(fd, page, 4096, 0);
+        saved_errno = errno;
+        free(page);
+        if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request))
+            return 1;
+        printf("M3_MQ_POSTENTRY_FAULT result=%zd errno=%d faults_added=%llu native_added=%llu component_entries=%llu\n",
+               result, saved_errno,
+               (unsigned long long)(request.faults - faults_before),
+               (unsigned long long)(request.linux_entries - native_before),
+               (unsigned long long)request.component_entries);
+        if (result != -1 || saved_errno != EIO ||
+            request.faults != faults_before + 1 ||
+            request.linux_entries != native_before ||
+            request.component_entries ||
+            live_fd_io(fd, "native_after_postentry_fault"))
+            return 1;
+    }
+#else
+    if (live_fd_io(fd, "source_component") ||
         concurrent_workload(fd, "source_component") ||
         workload("source_component") ||
         route_call(route, EBPFOS_MQOPS_ROUTE_IOC_STATS, &request) ||
@@ -341,13 +370,16 @@ int main(void)
            (unsigned long long)request.component_entries,
            (unsigned long long)request.linux_entries);
 #endif
+#endif
     if (switch_route(route, &request, 0) ||
         live_fd_io(fd, "return_native") ||
         concurrent_workload(fd, "return_native") ||
         workload("return_native"))
         return 1;
 #ifdef M3_SOURCE_PROVIDER
+#ifndef M3_FAULT_PROVIDER
     if (live_switch_workload(fd, route, &request)) return 1;
+#endif
 #endif
     if (route_call(route, EBPFOS_MQOPS_ROUTE_IOC_DETACH, &request) ||
         live_fd_io(fd, "detached") ||

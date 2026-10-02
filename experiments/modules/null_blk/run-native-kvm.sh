@@ -13,6 +13,16 @@ ln -s busybox "$RUN/rootfs/bin/sh"
 cp "$BUILD/fs/configfs/configfs.ko" "$RUN/rootfs/configfs.ko"
 cp "$BUILD/drivers/block/null_blk/null_blk.ko" "$RUN/rootfs/null_blk.ko"
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/rootfs/exit"
+if [ "${M3_FAULT_PROVIDER:-0}" = 1 ] && [ -z "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
+    M3_GENERATED_PACKAGE_DIR="$RUN/fault-package"
+    mkdir -p "$M3_GENERATED_PACKAGE_DIR"
+    clang --target=bpf -mcpu=v3 -O2 -g -c \
+        "$ROOT/experiments/modules/null_blk/postentry-fault.bpf.c" \
+        -o "$M3_GENERATED_PACKAGE_DIR/provider.bpf.o"
+    python3 "$ROOT/experiments/modules/null_blk/package.py" \
+        --object "$M3_GENERATED_PACKAGE_DIR/provider.bpf.o" \
+        --output "$M3_GENERATED_PACKAGE_DIR" > "$RUN/package.log"
+fi
 SOURCE_FLAGS=
 SOURCE_LINK=
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
@@ -31,6 +41,9 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
             "$RUN/rootfs/opt/m3/"
     fi
     SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
+    if [ "${M3_FAULT_PROVIDER:-0}" = 1 ]; then
+        SOURCE_FLAGS="$SOURCE_FLAGS -DM3_FAULT_PROVIDER"
+    fi
     SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
     if [ -f "$ROOT/cmd/ebpfos-sha256.c" ]; then
         SOURCE_LINK="$SOURCE_LINK $ROOT/cmd/ebpfos-sha256.c"
@@ -99,7 +112,11 @@ if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_
 fi
 if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     grep -q '^M3_NULL_STOCK_VERIFIER_PASS' "$RUN/guest.log"
+    if [ "${M3_FAULT_PROVIDER:-0}" = 1 ]; then
+        grep -q '^M3_MQ_POSTENTRY_FAULT result=-1 errno=5 faults_added=1 native_added=0 component_entries=0' "$RUN/guest.log"
+    else
     grep -q '^M3_NULL_SOURCE_TAKEOVER_PASS' "$RUN/guest.log"
     grep -q '^M3_NULL_CONCURRENT phase=source_component threads=2 operations=64 pass=1' "$RUN/guest.log"
     grep -q '^M3_NULL_LIVE_SWITCH pairs=.* component_added=.* native_added=.* pass=1' "$RUN/guest.log"
+    fi
 fi
