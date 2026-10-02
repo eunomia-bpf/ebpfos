@@ -91,9 +91,10 @@ def x86_build_for(source, builds):
 
 def prepare_build(candidates, build, run):
     order_path = build / "modules.order"
-    order = set(order_path.read_text().splitlines())
+    order = set(order_path.read_text().splitlines()) if order_path.exists() else set()
+    release = kernel_release(build)
     missing = [row["object"] for row in candidates if row["kind"] == "module"
-               and module_object_path(row["object"]) not in order]
+               and module_state(row["object"], build, release, order) != "m"]
     if not missing:
         return
     shutil.copyfile(build / ".config", run / "config-before")
@@ -305,21 +306,22 @@ def fixture_package(fixture, candidates, run, build, btf, frontend="arch",
     return folder / "package" if code == 0 else None
 
 
-def check_module_versions(candidates, build):
-    """Catch the observed shared-build image/module version mismatch."""
-    release = re.search(r'UTS_RELEASE "([^"]+)"',
-                        (build / "include/generated/utsrelease.h").read_text())[1]
-    for row in candidates:
-        if row["kind"] != "module":
-            continue
-        module = build / (module_object_path(row["object"])[:-2] + ".ko")
-        if not module.exists():
-            continue
+def kernel_release(build):
+    return re.search(r'UTS_RELEASE "([^"]+)"',
+                     (build / "include/generated/utsrelease.h").read_text())[1]
+
+
+def module_state(target, build, release, order):
+    """Classify an actual .ko against the boot image; modules.order is optional."""
+    object_path = module_object_path(target)
+    module = build / (object_path[:-2] + ".ko")
+    if module.exists():
         vermagic = subprocess.check_output(
-            ["modinfo", "-F", "vermagic", str(module)], text=True).split()[0]
-        if vermagic != release:
-            raise RuntimeError(f"incoherent shared build: {module} has {vermagic}; "
-                               f"boot image expects {release}")
+            ["modinfo", "-F", "vermagic", str(module)], text=True).split()
+        return "m" if vermagic and vermagic[0] == release else "stale_module"
+    if not order:
+        return "unknown"
+    return "missing_module" if object_path in order else "excluded"
 
 
 def candidate_package(row, source, run, build, btf, frontend="arch",
@@ -428,6 +430,8 @@ def run_fixture(fixture, run, build, package=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--scratch", type=Path,
+                        help="store large intermediate artifacts outside the run volume")
     parser.add_argument("--build", type=Path,
                         default=ROOT / ".build/kernel-x86_64")
     parser.add_argument("--table", type=Path, required=True)
@@ -455,6 +459,14 @@ def main():
     if run.exists() and any(run.iterdir()):
         parser.error(f"run directory is not empty: {run}")
     run.mkdir(parents=True, exist_ok=True)
+    if args.scratch:
+        scratch = args.scratch.resolve()
+        if scratch.exists() and any(scratch.iterdir()):
+            parser.error(f"scratch directory is not empty: {scratch}")
+        scratch.mkdir(parents=True, exist_ok=True)
+        for name in ("source", "packages", "class"):
+            (scratch / name).mkdir()
+            (run / name).symlink_to(scratch / name, target_is_directory=True)
     planner = ROOT / "experiments/p-planner/coverage.tsv"
     shutil.copyfile(planner, run / "planner-coverage.tsv")
     candidates = [row for row in csv.DictReader(planner.open(), delimiter="\t")
@@ -465,9 +477,10 @@ def main():
         prepare_build(candidates, build, run)
     config = (build / ".config").read_text()
     order_path = build / "modules.order"
-    if not order_path.exists() and not args.package_only:
-        raise FileNotFoundError(f"shared build lacks {order_path}")
     module_order = set(order_path.read_text().splitlines()) if order_path.exists() else set()
+    release = kernel_release(build)
+    module_states = {row["object"]: module_state(row["object"], build, release,
+                     module_order) for row in candidates if row["kind"] == "module"}
     vmlinux_symbols = {line.split()[-1] for line in subprocess.check_output(
         ["nm", "-a", str(build / "vmlinux")], text=True).splitlines()
         if line.split()}
@@ -535,12 +548,11 @@ def main():
         print(f"compile {source}: {'pass' if ok else compiled[source][1]}", flush=True)
     fixture_results = {}
     fixture_folders = {}
+    fixture_skips = {}
     package_frontends = {}
     packages = {}
     if not args.compile_only:
         if args.generated_packages:
-            if not args.package_only:
-                check_module_versions(candidates, build)
             btf = run / "btf.raw"
             with btf.open("w") as output:
                 subprocess.run([str(ROOT / "kernel/tools/bpf/bpftool/bpftool"),
@@ -567,6 +579,14 @@ def main():
             if args.package_only:
                 print(f"package {fixture['name']}: ready", flush=True)
                 continue
+            module_targets = [target for target in fixture["targets"]
+                              if target in module_states]
+            blocked = [module_states[target] for target in module_targets
+                       if module_states[target] != "m"]
+            if blocked:
+                fixture_skips[fixture["name"]] = blocked[0]
+                print(f"kvm {fixture['name']}: skipped ({blocked[0]})", flush=True)
+                continue
             kvm_run = run / frontend if args.x86_ir else run
             result = run_fixture(fixture, kvm_run, build, package)
             if args.x86_ir and frontend == "x86" and (
@@ -587,11 +607,7 @@ def main():
     for row in candidates:
         source = source_of(row)
         ok, problem, folder = compiled[source]
-        object_path = module_object_path(row["object"]) if row["kind"] == "module" else ""
-        shared = ("unknown" if row["kind"] == "module" and not order_path.exists()
-                  else "m" if object_path in module_order and
-                  (build / (object_path[:-2] + ".ko")).exists() else "excluded"
-                  if row["kind"] == "module"
+        shared = (module_states[row["object"]] if row["kind"] == "module"
                   else "vmlinux" if row["object"].split(":", 1)[1] in vmlinux_symbols
                   else "absent_from_vmlinux")
         result = dict(kind=row["kind"], candidate=row["object"], source=source,
@@ -663,11 +679,12 @@ def main():
                     else "fixture_build_or_boot")
             elif result["takeover"] == "fail":
                 result["first_failure"] = "kvm_oracle"
-        elif args.package_only and fixture:
+        elif fixture and (args.package_only or fixture["name"] in fixture_skips):
             package = packages[fixture["name"]]
             result["package_compile"] = "pass" if package else "fail"
             result["package_frontend"] = package_frontends[fixture["name"]]
-            result["first_failure"] = (result["first_failure"] or "not_kvm_loaded"
+            result["first_failure"] = (fixture_skips.get(fixture["name"]) or
+                                       result["first_failure"] or "not_kvm_loaded"
                                        if package else package_failure(run / "packages" /
                                                                       fixture["name"]))
             result["evidence"] += ";" + str((run / "packages" /
