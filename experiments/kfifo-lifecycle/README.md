@@ -290,6 +290,17 @@ pointer-free value, not automatic ownership, pointer relocation, semantic
 compatibility, or a general safe migration algorithm. The generator rejects
 missing or shape-changed fields rather than inventing a conversion.
 
+A negative control exposed a parser bug: the first generator version read
+four scalar members of `struct __kfifo` and silently skipped its fifth,
+`void *data`, yet emitted a plan. The generator now requires every DWARF
+member to be recognized and restricts this experiment to `u32` and
+`unsigned char` fields. It rejects `__kfifo` with `unsupported member
+layout`, recorded in `pointer-reject.log` under the automatic-migration
+result. The flat-state KVM sequence passed again with the corrected
+generator at
+`results/kfifo-lifecycle-persistent16migrateauto-validated-20261003/`.
+No pointer-containing object migration is claimed.
+
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
 result contains the IR stages, compiler output, full verifier or execution

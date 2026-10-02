@@ -14,6 +14,8 @@ FIELD = re.compile(
     r"\s+/\*\s+(?P<offset>\d+)\s+(?P<size>\d+)\s+\*/"
 )
 SIZE = re.compile(r"/\* size: (?P<size>\d+),")
+MEMBERS = re.compile(r"members: (?P<count>\d+)")
+SCALAR_TYPES = {"u32", "unsigned char"}
 
 
 def layout(path: Path, name: str):
@@ -23,6 +25,7 @@ def layout(path: Path, name: str):
     ).stdout
     fields = {}
     total_size = None
+    member_count = None
     for line in output.splitlines():
         member = FIELD.match(line)
         if member:
@@ -35,11 +38,20 @@ def layout(path: Path, name: str):
                 "offset": int(member["offset"]),
                 "size": int(member["size"]),
             }
+            if fields[key]["type"] not in SCALAR_TYPES:
+                raise ValueError(f"unsupported field type in {name}: {key}")
+        elif ";" in line and "/*" in line and line.rstrip().endswith("*/"):
+            raise ValueError(f"unsupported member layout in {name}: {line.strip()}")
         summary = SIZE.search(line)
         if summary:
             total_size = int(summary["size"])
-    if not fields or total_size is None:
+            count = MEMBERS.search(line)
+            if count:
+                member_count = int(count["count"])
+    if not fields or total_size is None or member_count is None:
         raise ValueError(f"no complete DWARF layout for {name} in {path}")
+    if len(fields) != member_count:
+        raise ValueError(f"unsupported or missing {name} members in {path}")
     for key, field in fields.items():
         if field["offset"] + field["size"] > total_size:
             raise ValueError(f"field outside {name}: {key}")
