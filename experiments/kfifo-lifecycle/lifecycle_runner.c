@@ -11,6 +11,10 @@ struct request {
 	uint32_t size, n, base;
 };
 
+#ifndef MAX_CAPACITY
+#define MAX_CAPACITY 16
+#endif
+
 int main(void)
 {
 	struct ebpfos_program_load_opts opts = {
@@ -24,11 +28,12 @@ int main(void)
 		printf("KFIFO_LIFECYCLE_LOAD_REJECT errno=%d\n", errno);
 		return 0;
 	}
-	for (uint32_t size = 2; size <= 16; size++) {
+	for (uint32_t size = 2; size <= MAX_CAPACITY; size++) {
 		for (uint32_t variant = 0; variant < 3; variant++) {
 			struct request request = {
 				.size = size,
-				.n = variant == 0 ? 0 : variant == 1 ? size : 32,
+				.n = variant == 0 ? 0 : variant == 1 ? size :
+					2 * MAX_CAPACITY,
 				.base = size % 5,
 			};
 			union bpf_attr attr = {};
@@ -60,6 +65,7 @@ int main(void)
 		}
 	}
 	close(program);
-	puts("KFIFO_LIFECYCLE_EXEC_PASS methods=3 cases=45");
+	printf("KFIFO_LIFECYCLE_EXEC_PASS methods=3 cases=%u max_capacity=%u\n",
+		3 * (MAX_CAPACITY - 1), MAX_CAPACITY);
 	return 0;
 }

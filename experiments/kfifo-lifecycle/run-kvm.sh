@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -30,12 +30,21 @@ if [ "$size_mode" = fixed16 ]; then
 else
 	size_flag=
 fi
-if [ "$size_mode" = dispatch ]; then
-	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
-else
-	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
+max_flag=
+if [ "$size_mode" = dispatch32 ]; then
+	max_flag=-DMAX_CAPACITY=32
+elif [ "$size_mode" = dispatch64 ]; then
+	max_flag=-DMAX_CAPACITY=64
 fi
-clang-19 -target bpf -O2 -g -fshort-wchar $size_flag \
+case "$size_mode" in
+	dispatch|dispatch32|dispatch64)
+	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
+	;;
+	*)
+	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
+	;;
+esac
+clang-19 -target bpf -O2 -g -fshort-wchar $size_flag $max_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
 	"$probe_source" \
@@ -49,15 +58,18 @@ llvm-extract-19 --func=__kfifo_out -S \
 llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
-if [ "$size_mode" = dispatch ]; then
+case "$size_mode" in
+	dispatch|dispatch32|dispatch64)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
 		-o "$result/inlined.ll"
-else
+	;;
+	*)
 	opt-19 -inline-threshold=10000 -passes='default<O2>' -S \
 		"$result/linked.ll" -o "$result/inlined.ll"
-fi
+	;;
+esac
 opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
 	-o "$result/final.ll"
@@ -70,13 +82,13 @@ if [ "$size_mode" = dynamic ]; then
 	rg -q 'ctlz' "$result/final.ll"
 fi
 llc-19 -march=bpf -filetype=obj "$result/final.ll" \
-	-o "$result/inlined.raw.o"
+	-o "$result/inlined.raw.o" > "$result/codegen.log" 2>&1
 raw="$result/inlined.raw.o"
 llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
 	"$raw" "$work/root/opt/kfifo/lifecycle.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	$size_flag \
+	$size_flag $max_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-lifecycle/lifecycle_runner.c" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \

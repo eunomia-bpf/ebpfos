@@ -13,6 +13,8 @@ Run either case:
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dynamic-<run> dynamic
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-fixed16-<run> fixed16
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch-<run> dispatch
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch32-<run> dispatch32
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch64-<run> dispatch64
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -47,6 +49,23 @@ domain without changing verifier rules or BPF bytecode. It does **not**
 prove an automatic specialization rule, scalability to large capacities,
 or the broader Linux API: the normalization and branch list are manual
 experiment glue, and all state remains stack-local for one call.
+
+The same finite-dispatch probe also ran with 32- and 64-byte maximum
+capacities in the same KVM image. Each size from 2 to the maximum was tried
+with zero, size-length and twice-maximum requests. Full returned bytes were
+checked inside the BPF entry, and the runner checked counts and masks.
+
+| Maximum capacity | KVM cases | Entry section bytes | Result directory |
+|---:|---:|---:|---|
+| 16 | 45 | 3,272 | `results/kfifo-lifecycle-dispatch-20261002/` |
+| 32 | 93 | 6,064 | `results/kfifo-lifecycle-dispatch32-20261002/` |
+| 64 | 189 | 3,568 | `results/kfifo-lifecycle-dispatch64-20261002/` |
+
+All three loaded on the stock verifier and executed. The non-monotonic
+section sizes are the observed LLVM 19 outputs for these exact inputs;
+they do not establish a general cost bound. The per-capacity branches and
+large cold-callsite inlining threshold remain experiment choices, and this
+does not address persistent state or a whole-kernel automatic planner.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
