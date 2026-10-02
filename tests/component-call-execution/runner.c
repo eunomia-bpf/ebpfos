@@ -48,12 +48,20 @@ static int seal(int control, const char *name, int prog_fd, int map_fd,
 		uint32_t *prog_id, int *admission_fd)
 {
 	struct ebpfos_ioc_admission_seal req={.prog_fd=prog_fd,.map_fd=map_fd,.admission_fd=-1};
+	struct ebpfos_ioc_admission_info info;
 	char path[256]; size_t n; void *p;
 	snprintf(path,sizeof(path),ROOT "/%s.descriptor.bin",name); p=read_file(path,sizeof(req.descriptor),&n);
 	if(!p) return -1;
 	memcpy(&req.descriptor,p,sizeof(req.descriptor));
 	free(p);
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_SEAL,&req)) { fprintf(stderr,"seal %s: %s\n",name,strerror(errno)); return -1; }
+	memset(&info,0xa5,sizeof(info));
+	info.admission_fd=req.admission_fd;
+	if(ioctl(control,EBPFOS_IOC_ADMISSION_INFO,&info)||
+	   info.flags||info.reserved0||info.prog_id!=req.prog_id) {
+		close(req.admission_fd);
+		return -1;
+	}
 	*prog_id=req.prog_id; *admission_fd=req.admission_fd; return 0;
 }
 static int load_map(const char *name, uint32_t value_size)
@@ -129,6 +137,10 @@ int main(int argc, char **argv)
 		"bpf_ebpfos_executor_root_call",CALL_BTF_ID,0);
 	if(caller<0) goto out;
 	memcpy(frame.input,&input,8);
+	/* Read-only output fields are overwritten, not input requirements. */
+	memset(&runtime,0xa5,sizeof(runtime));
+	runtime.admission_fd=provider_adm;
+	runtime.version=EBPFOS_ADMISSION_RUNTIME_INFO_VERSION;
 	if(noop) {
 		/* The provider returns the status the caller expects and writes
 		 * nothing. The caller's frame contract must reject that, and the
@@ -142,6 +154,7 @@ int main(int argc, char **argv)
 		 * being missing: the provider really was entered. */
 		runtime.admission_fd=provider_adm;
 		if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+		   runtime.flags||runtime.reserved2||runtime.content_digest[0]||
 		   runtime.active_invocations||runtime.invocation_entries!=1) goto out;
 		printf("COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 "
 		       "caller_status=-71 provider_prog_id=%u verifier=ADMITTED jit=EXECUTED\n",
@@ -163,6 +176,7 @@ int main(int argc, char **argv)
 	if(input2!=input) { fprintf(stderr,"the caller's input was modified\n"); goto out; }
 	runtime.admission_fd=provider_adm;
 	if(ioctl(control,EBPFOS_IOC_ADMISSION_RUNTIME_INFO,&runtime)||
+	   runtime.flags||runtime.reserved2||runtime.content_digest[0]||
 	   runtime.active_invocations||runtime.invocation_entries!=
 #ifdef EBPFOS_NONTAIL_CONTINUATION
 	   1
