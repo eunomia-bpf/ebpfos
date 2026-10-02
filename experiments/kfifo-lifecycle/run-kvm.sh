@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -40,7 +40,16 @@ elif [ "$size_mode" = dispatch128 ]; then
 	max_flag=-DMAX_CAPACITY=128
 elif [ "$size_mode" = dispatch256 ]; then
 	max_flag=-DMAX_CAPACITY=256
-elif [ "$size_mode" = dispatch256map ]; then
+elif [ "$size_mode" = dispatch32mapmove ]; then
+	max_flag=-DMAX_CAPACITY=32
+	map_flag=-DMAP_BACKED
+elif [ "$size_mode" = dispatch64mapmove ]; then
+	max_flag=-DMAX_CAPACITY=64
+	map_flag=-DMAP_BACKED
+elif [ "$size_mode" = dispatch128mapmove ]; then
+	max_flag=-DMAX_CAPACITY=128
+	map_flag=-DMAP_BACKED
+elif [ "$size_mode" = dispatch256map ] || [ "$size_mode" = dispatch256mapmove ]; then
 	max_flag=-DMAX_CAPACITY=256
 	map_flag=-DMAP_BACKED
 fi
@@ -48,7 +57,7 @@ case "$size_mode" in
 	dispatch|dispatch32|dispatch64|dispatch128|dispatch256)
 	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
 	;;
-	dispatch256map)
+	dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove)
 	probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
 	;;
 	*)
@@ -70,7 +79,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -84,6 +93,16 @@ esac
 opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
 	-o "$result/final.ll"
+if [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; then
+	mv "$result/final.ll" "$result/pre-memmove.ll"
+	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
+		-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
+		-o "$result/final.ll"
+	if rg -q 'call void @llvm.memmove' "$result/final.ll"; then
+		printf 'dynamic memmove remained after lowering\n' >&2
+		exit 1
+	fi
+fi
 if rg -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy' \
 	"$result/final.ll"; then
 	printf 'source calls or dynamic memcpy remained after lowering\n' >&2

@@ -4,8 +4,10 @@ This experiment combines LLVM closures extracted from unchanged Linux
 `kernel/lib/kfifo.c`: `__kfifo_init`, `__kfifo_in`, and `__kfifo_out`.
 The experiment-only compiler steps lower the observed x86 `bsrq` to `ctlz`
 for init and expand dynamic `llvm.memcpy` for in/out. LLVM links and inlines
-the three methods into one BPF entry. The FIFO and buffers live only on the
-entry's stack; there is no persistent object, migration or live handoff.
+the three methods into one BPF entry. The original modes keep the FIFO and
+buffers on the entry's stack. The later map-carrier modes place byte buffers
+in an ARRAY map value, but reset them on each call. There is no persistent
+object, migration or live handoff.
 
 Run either case:
 
@@ -18,6 +20,10 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128-<run> dispatch128
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256-<run> dispatch256
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256map-<run> dispatch256map
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch32mapmove-<run> dispatch32mapmove
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch64mapmove-<run> dispatch64mapmove
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128mapmove-<run> dispatch128mapmove
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256mapmove-<run> dispatch256mapmove
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -92,6 +98,28 @@ Disabling LLVM's memcpy and memmove loop idioms did not remove these calls
 in a separate diagnostic IR run. This ARRAY map provides a larger buffer,
 not component isolation or verification; no persistent ownership claim is
 established by this negative result.
+
+A separate generic LLVM pass lowers those dynamic `memmove` calls with
+forward or backward byte loops according to pointer order. Its overlap
+semantics were checked on 4,352 native IR cases before the map-carrier KVM
+probe. With this pass, the same three source-derived kfifo methods and
+finite size dispatch reach the stock verifier for four map capacities:
+
+| Maximum capacity | KVM result | Entry section bytes | Result directory |
+|---:|---|---:|---|
+| 32 | 93 cases passed | 7,128 | `results/kfifo-lifecycle-dispatch32mapmove-20261002/` |
+| 64 | 189 cases passed | 13,112 | `results/kfifo-lifecycle-dispatch64mapmove-20261002/` |
+| 128 | verifier rejected after 1,000,001 processed instructions | 26,008 | `results/kfifo-lifecycle-dispatch128mapmove-20261002/` |
+| 256 | verifier rejected after 1,000,001 processed instructions | 54,264 | `results/kfifo-lifecycle-dispatch256mapmove-20261002/` |
+
+For the two passing sizes, the guest checked every returned byte and the
+runner checked counts and masks. The larger modes generated BPF objects but
+did not execute. The verifier's existing one-million-instruction processing
+limit was not changed. In this probe, map carrier size ceases to be the
+first obstacle; duplicated dispatch and copy paths become expensive to
+verify. The data do not establish how an automatic planner would share
+paths, preserve ownership across calls or scale to full kernel objects.
+The ARRAY map supplies storage, not component isolation or verification.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
