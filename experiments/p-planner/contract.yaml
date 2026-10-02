@@ -364,6 +364,11 @@ objects:
           location: kernel/kernel/sched/wait.c:359
         - call: spin_lock_irq
           location: kernel/kernel/sched/wait.c:360
+        ir_evidence:
+          provider_status: same_operand_ordered_block
+          caller_status: held_on_all_reachable_paths
+          caller_block: '35'
+          caller_ssa_operand: '%17'
     - caller: eventfd_write
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:265
@@ -414,6 +419,11 @@ objects:
           location: kernel/kernel/sched/wait.c:359
         - call: spin_lock_irq
           location: kernel/kernel/sched/wait.c:360
+        ir_evidence:
+          provider_status: same_operand_ordered_block
+          caller_status: held_on_all_reachable_paths
+          caller_block: '34'
+          caller_ssa_operand: '%12'
     - caller: eventfd_read
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:230
@@ -984,6 +994,11 @@ objects:
             location: kernel/kernel/sched/wait.c:359
           - call: spin_lock_irq
             location: kernel/kernel/sched/wait.c:360
+          ir_evidence:
+            provider_status: same_operand_ordered_block
+            caller_status: held_on_all_reachable_paths
+            caller_block: '34'
+            caller_ssa_operand: '%12'
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __trace_set_current_state
@@ -1050,6 +1065,11 @@ objects:
             location: kernel/kernel/sched/wait.c:359
           - call: spin_lock_irq
             location: kernel/kernel/sched/wait.c:360
+          ir_evidence:
+            provider_status: same_operand_ordered_block
+            caller_status: held_on_all_reachable_paths
+            caller_block: '35'
+            caller_ssa_operand: '%17'
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __trace_set_current_state

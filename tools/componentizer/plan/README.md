@@ -217,6 +217,16 @@ also carries its `provider_ir_listing` in the pass's basic-block iteration
 order with debug locations. Listing order does not prove control-flow order,
 lock object identity, held-lock precondition, or a callable service binding.
 The existing `must_lock` call-site label stays visible beside the candidate.
+The optional `--wait-provider-ir`, `--wait-caller-ir`, and
+`--wait-caller-source` inputs carry bounded same-build IR audits into
+`wait_handoff_candidate.ir_evidence` for matching imports. The provider audit
+checks same-block unlock/schedule/relock order and SSA operand identity; the
+caller audit checks paths to each wait call for a matching direct lock without
+an intervening matching unlock. These reports establish neither pointer
+alias/lifetime safety nor a typed L1 service binding. For the current eventfd
+contract, the reports are `results/p-wait-lock-identity-20261002/handoff.tsv`
+and `results/p-wait-caller-20261002/caller.tsv`, with
+`--wait-caller-source fs/eventfd.c`.
 
 `module_machine_frontier.py` reports executable assembly retained in U's
 linked closures. Given its module-assembly TSV, the planner's in-Kbuild

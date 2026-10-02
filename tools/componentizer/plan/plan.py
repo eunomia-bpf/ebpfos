@@ -811,6 +811,28 @@ def attach_wait_handoffs(contracts, data, definitions):
                         break
 
 
+def attach_wait_ir_evidence(contracts, provider_report, caller_report, consumer_source):
+    with provider_report.open(newline="") as file:
+        providers = {row["function"]: row for row in csv.DictReader(file, delimiter="\t")}
+    with caller_report.open(newline="") as file:
+        callers = {row["function"]: row for row in csv.DictReader(file, delimiter="\t")}
+    for plan in contracts["objects"].values():
+        for cut in (plan, plan["combined_cut"]):
+            for imp in cut["imports"]:
+                candidate = imp.get("wait_handoff_candidate")
+                if not candidate or imp.get("source", plan["source"]) != consumer_source:
+                    continue
+                provider = providers.get(imp["callee"])
+                caller = callers.get(imp["caller"])
+                if provider and caller:
+                    candidate["ir_evidence"] = {
+                        "provider_status": provider["status"],
+                        "caller_status": caller["status"],
+                        "caller_block": caller["block"],
+                        "caller_ssa_operand": caller["operand"],
+                    }
+
+
 def exact_access_counts(ir, sought):
     counts = collections.Counter()
     for kind, module, fields in records(ir, "E2IR"):
@@ -954,6 +976,12 @@ def main():
                         help="same-build DWARF objects for native import type evidence")
     parser.add_argument("--btf-named-type-probe", type=pathlib.Path,
                         help="same-image named BTF aggregate availability probe")
+    parser.add_argument("--wait-provider-ir", type=pathlib.Path,
+                        help="same-build provider handoff IR audit TSV")
+    parser.add_argument("--wait-caller-ir", type=pathlib.Path,
+                        help="same-build caller lock-path IR audit TSV")
+    parser.add_argument("--wait-caller-source",
+                        help="source unit for the caller IR audit, relative to the kernel tree")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--raw-out", type=pathlib.Path, required=True)
     parser.add_argument("--syscall-table", type=pathlib.Path,
@@ -967,6 +995,9 @@ def main():
         parser.error("--object-build requires --btf-function-probe")
     if args.btf_named_type_probe and not args.object_build:
         parser.error("--btf-named-type-probe requires --object-build")
+    if any((args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)) and not all(
+            (args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)):
+        parser.error("wait IR evidence requires both reports and --wait-caller-source")
     args.out.mkdir(parents=True, exist_ok=True)
     args.raw_out.mkdir(parents=True, exist_ok=True)
     data = read_ir(args.ir, args.inventory)
@@ -987,6 +1018,9 @@ def main():
         contracts["objects"][name] = plan
     attach_lock_candidates(contracts, data)
     attach_wait_handoffs(contracts, data, definitions)
+    if args.wait_caller_ir:
+        attach_wait_ir_evidence(contracts, args.wait_provider_ir, args.wait_caller_ir,
+                                args.wait_caller_source)
     if args.btf_checker:
         contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs or "
                                   "recursive BTF type-shape match; pointer ownership, lifetime "

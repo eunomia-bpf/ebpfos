@@ -5,7 +5,8 @@ import pathlib
 import subprocess
 import tempfile
 
-from plan import (attach_lock_candidates, attach_wait_handoffs, combined_cut, cut,
+from plan import (attach_lock_candidates, attach_wait_handoffs, attach_wait_ir_evidence,
+                  combined_cut, cut,
                   exact_access_counts, external_definitions, external_entries)
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -126,6 +127,21 @@ def main():
         assert audit["objects"]["example"]["combined_cut"]["imports"][0][
             "wait_handoff_candidate"]["provider"] == "kernel/wait.c"
         assert "wait_handoff_candidate" not in partial
+        provider_report = pathlib.Path(directory) / "provider.tsv"
+        provider_report.write_text("function\tstatus\nwait_handoff\tsame_operand_ordered_block\n")
+        caller_report = pathlib.Path(directory) / "caller.tsv"
+        caller_report.write_text("function\tblock\toperand\tstatus\n"
+                                 "entry\t7\t%3\theld_on_all_reachable_paths\n")
+        wait["caller"] = "entry"
+        audit["objects"]["example"]["combined_cut"]["imports"][0]["caller"] = "entry"
+        attach_wait_ir_evidence(audit, provider_report, caller_report, "other.c")
+        assert "ir_evidence" not in wait["wait_handoff_candidate"]
+        attach_wait_ir_evidence(audit, provider_report, caller_report, "drivers/example.c")
+        for entry in (wait, audit["objects"]["example"]["combined_cut"]["imports"][0]):
+            evidence = entry["wait_handoff_candidate"]["ir_evidence"]
+            assert evidence["provider_status"] == "same_operand_ordered_block"
+            assert evidence["caller_status"] == "held_on_all_reachable_paths"
+            assert evidence["caller_ssa_operand"] == "%3"
         audit_ir = pathlib.Path(directory) / "ir"
         audit_ir.mkdir()
         (audit_ir / "example.tsv").write_text(
