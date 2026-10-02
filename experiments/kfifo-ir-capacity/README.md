@@ -3,11 +3,12 @@
 This experiment asks whether a byte-capacity assertion for a generated
 state binding can come from a compiled call site instead of a hand-entered
 number. `extract.cpp` reads LLVM 19 IR, finds one named initializer call,
-requires constant byte and element-size arguments, and traces its buffer
+accepts a constant byte size or a bounded call-site byte range, requires a
+constant element size, and traces its buffer
 argument to a specified offset in the `state` map lookup result. The call
 name, map name and expected offset are inputs, not inferred ownership.
 The expected offset comes from the descriptor-binding plan generated from
-DWARF. The extractor emits the call's declared byte argument as JSON; the
+DWARF. The extractor emits a byte upper bound as JSON; the
 runner passes that value to the existing experimental array-length check.
 
 ```sh
@@ -17,13 +18,21 @@ sh experiments/kfifo-ir-capacity/run.sh \
   results/kfifo-ir-capacity-<run>
 ```
 
-`results/kfifo-ir-capacity-20261002-run/` records LLVM 19.1.1 tool output,
+`results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
 the two extracted JSON records, generated binding output, negative-control
 errors and hashes. Both wrappers yield 32 declared bytes, two-byte
 elements and map-value offset 20. Binding that extracted requirement to
 the 32-byte array succeeds; binding it to the 16-byte array fails before
 code generation with `required 32 bytes, found 16`. A deliberately wrong
 state offset 36 is rejected by IR pointer tracing.
+
+The separate `dynamic_probe.bpf.c` supplies a runtime size constrained by
+the entry to either 16 or 32 bytes. LLVM `LazyValueInfo` finds a 32-byte
+unsigned upper bound at the initializer call, and that bound passes the
+32-byte DWARF array check. Compiling the same fixture without the entry
+constraint produces an unbounded range that the extractor rejects. The
+dynamic fixture was analyzed on the host only; it was not loaded or
+executed in KVM.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
@@ -34,7 +43,7 @@ extractor itself is a host-side analysis, not a guest execution.
 
 The experiment does not prove that the callee respects its size argument.
 Its API contract must say that argument is an upper bound in bytes; the
-original `__kfifo_init` source is the semantic oracle here. Nonconstant
+original `__kfifo_init` source is the semantic oracle here. Unbounded
 size, multiple matching calls, unexpected pointer provenance and unknown
 element width fail closed. This small call-site analysis is evidence that
 the byte bound can be transported through IR and DWARF for this case, not

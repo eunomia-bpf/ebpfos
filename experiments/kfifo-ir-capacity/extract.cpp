@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Experimental call-site extraction of a declared byte extent from LLVM IR.
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/LazyValueInfo.h"
+#include "llvm/Analysis/AssumptionCache.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
@@ -53,6 +55,8 @@ int main(int argc, char **argv)
 		return 2;
 	}
 	int matches = 0;
+	AssumptionCache assumptions(*entry);
+	LazyValueInfo lvi(&assumptions, &module->getDataLayout());
 	json::Object result;
 	for (auto &block : *entry) {
 		for (auto &instruction : block) {
@@ -64,10 +68,29 @@ int main(int argc, char **argv)
 				errs() << "unexpected initializer argument count\n";
 				return 1;
 			}
-			auto *bytes = dyn_cast<ConstantInt>(call->getArgOperand(2));
 			auto *esize = dyn_cast<ConstantInt>(call->getArgOperand(3));
-			if (!bytes || !esize || bytes->isZero() || esize->isZero()) {
-				errs() << "nonconstant or zero byte extent/element size\n";
+			if (!esize || esize->isZero()) {
+				errs() << "nonconstant or zero element size\n";
+				return 1;
+			}
+			uint64_t maxBytes = 0;
+			StringRef extentKind;
+			if (auto *bytes = dyn_cast<ConstantInt>(call->getArgOperand(2))) {
+				maxBytes = bytes->getZExtValue();
+				extentKind = "constant";
+			} else {
+				auto range = lvi.getConstantRangeAtUse(
+					call->getArgOperandUse(2), false);
+				if (range.isFullSet() || range.isEmptySet() ||
+				    range.getUnsignedMax().isMaxValue()) {
+					errs() << "unbounded byte extent at call site\n";
+					return 1;
+				}
+				maxBytes = range.getUnsignedMax().getZExtValue();
+				extentKind = "range_upper_bound";
+			}
+			if (!maxBytes) {
+				errs() << "zero byte extent\n";
 				return 1;
 			}
 			int64_t offset = 0;
@@ -81,7 +104,8 @@ int main(int argc, char **argv)
 			result["callee"] = argv[3];
 			result["map"] = argv[4];
 			result["state_offset"] = offset;
-			result["declared_bytes"] = bytes->getZExtValue();
+			result["capacity_upper_bound_bytes"] = maxBytes;
+			result["extent_kind"] = extentKind;
 			result["element_bytes"] = esize->getZExtValue();
 			matches++;
 		}
