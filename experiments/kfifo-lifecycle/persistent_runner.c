@@ -34,8 +34,9 @@ static int check_state(int map, uint32_t in, uint32_t out,
 	if (value.in != in || value.out != out || value.mask != 15 ||
 	    value.esize != 1 ||
 	    (data_index >= 0 && value.data[data_index] != expected_byte)) {
-		printf("KFIFO_PERSISTENT_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u\n",
-		       in, value.in, out, value.out);
+		printf("KFIFO_PERSISTENT_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u expected_byte=%u actual_byte=%u\n",
+		       in, value.in, out, value.out, expected_byte,
+		       data_index >= 0 ? value.data[data_index] : 0);
 		return 1;
 	}
 	return 0;

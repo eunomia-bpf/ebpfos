@@ -1,0 +1,43 @@
+# Generated ephemeral kfifo descriptor binding
+
+This experiment asks whether the stack descriptor used by unchanged Linux
+`__kfifo_init`, `__kfifo_in` and `__kfifo_out` can be reconstructed from
+persistent map state without writing its scalar field assignments by hand.
+`generate.py` reads `struct __kfifo` and `struct state_value` from an
+existing BPF object's DWARF. It binds four matching `u32` fields by name
+and requires an explicit relation for the descriptor's `void *data` field.
+It emits a C header that binds an ephemeral descriptor before a method call
+and copies scalar fields back afterward. The map never stores the pointer.
+
+The generator rejects an omitted pointer relation. The supplied relation
+is an ownership assertion, not something DWARF proves. A type-compatible
+but wrong relation is tested separately against the guest's byte oracle.
+
+```sh
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-data-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 data
+sh experiments/kfifo-descriptor-binding/run-kvm.sh .build/kernel-x86_64 results/kfifo-binding-source-<run> results/kfifo-lifecycle-persistent16migratelayout-20261003 source
+```
+
+The third argument supplies previously recorded Clang-derived method IR,
+the LLVM lowering pass and an object with DWARF. The script records that
+source, compiles a new wrapper and BPF object, then re-extracts the layout
+from the new object to check that the descriptor ABI has not drifted.
+The guest loader is copied from commit `59f89c7`; all KVM console output,
+IR, generated plans, object hashes and compiler output stay in the ignored
+`results/` directories.
+
+In `results/kfifo-binding-data-20261002/`, the generated `data→data`
+binding passed the stock verifier and executed eight calls with six direct
+map checks in four-vCPU KVM. The same source methods handled state across
+calls and unsigned counter wraparound. In
+`results/kfifo-binding-source-20261002/`, the deliberately wrong
+`data→source` binding also loaded but the first write left the real FIFO
+data byte at zero; the oracle expected three and stopped the sequence.
+The missing-binding rejection is recorded in
+`results/kfifo-binding-missing-20261002.log`.
+
+This establishes code generation for one ephemeral descriptor from flat
+state plus an explicit pointer relation. It does not infer ownership,
+verify the pointer relation, support stored pointers, handle variable
+length methods, or establish automatic complete-object takeover. Arena
+compat isolation is not involved.

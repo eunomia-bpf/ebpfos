@@ -302,6 +302,9 @@ result. The flat-state KVM sequence passed again with the corrected
 generator at
 `results/kfifo-lifecycle-persistent16migrateauto-validated-20261003/`.
 No pointer-containing object migration is claimed.
+An experiment-only generator for rebuilding the ephemeral `__kfifo`
+descriptor from this map state is documented in
+`experiments/kfifo-descriptor-binding/README.md`.
 
 The `persistent16migraterename` variant renames and reorders the two
 counter fields in version two: old `in@0` maps to `produced@8`, and old

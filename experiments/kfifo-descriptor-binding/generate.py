@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Experiment-only descriptor reconstruction from DWARF and pointer bindings."""
+
+import argparse
+import json
+import re
+import subprocess
+from pathlib import Path
+
+
+FIELD = re.compile(
+    r"^\s*(?P<type>.+?)\s+(?P<name>[A-Za-z_][A-Za-z_0-9]*)"
+    r"(?:\[(?P<count>\d+)\])?;\s+/\*\s+"
+    r"(?P<offset>\d+)\s+(?P<size>\d+)\s+\*/"
+)
+SIZE = re.compile(r"/\* size: (?P<size>\d+),.*members: (?P<members>\d+)")
+
+
+def read_layout(obj: Path, name: str):
+    output = subprocess.run(
+        ["pahole", "-F", "dwarf", "-C", name, str(obj)],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    fields = {}
+    total_size = member_count = None
+    for line in output.splitlines():
+        member = FIELD.match(line)
+        if member:
+            field_name = member["name"]
+            if field_name in fields:
+                raise ValueError(f"duplicate {name} field: {field_name}")
+            fields[field_name] = {
+                "type": " ".join(member["type"].split()).replace(" *", "*"),
+                "count": int(member["count"] or 1),
+                "offset": int(member["offset"]),
+                "size": int(member["size"]),
+            }
+        elif ";" in line and "/*" in line and line.rstrip().endswith("*/"):
+            raise ValueError(f"unsupported {name} member: {line.strip()}")
+        summary = SIZE.search(line)
+        if summary:
+            total_size = int(summary["size"])
+            member_count = int(summary["members"])
+    if not fields or total_size is None or len(fields) != member_count:
+        raise ValueError(f"incomplete {name} layout in {obj}")
+    for field_name, field in fields.items():
+        if field["offset"] + field["size"] > total_size:
+            raise ValueError(f"{name}.{field_name} is outside the struct")
+    return total_size, fields
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("object", type=Path)
+    parser.add_argument("output_dir", type=Path)
+    parser.add_argument("--pointer", action="append", default=[])
+    args = parser.parse_args()
+    descriptor_size, descriptor = read_layout(args.object, "__kfifo")
+    state_size, state = read_layout(args.object, "state_value")
+    pointers = {}
+    for item in args.pointer:
+        source, separator, target = item.partition("=")
+        if not separator or not source or not target or source in pointers:
+            raise ValueError(f"invalid or repeated pointer binding: {item}")
+        pointers[source] = target
+
+    scalars = []
+    bindings = []
+    for name, field in descriptor.items():
+        if "*" in field["type"]:
+            if name not in pointers:
+                raise ValueError(f"unbound descriptor pointer: {name}")
+            target_name = pointers.pop(name)
+            target = state.get(target_name)
+            if target is None or target["type"] != "unsigned char" or target["count"] < 1:
+                raise ValueError(f"pointer target is not a byte array: {target_name}")
+            bindings.append({"descriptor": name, "state": target_name,
+                             "descriptor_offset": field["offset"],
+                             "state_offset": target["offset"]})
+            continue
+        target = state.get(name)
+        if (field["type"] != "u32" or field["count"] != 1 or
+            target is None or target["type"] != field["type"] or
+            target["count"] != 1 or target["size"] != field["size"]):
+            raise ValueError(f"unsupported scalar binding: {name}")
+        scalars.append({"descriptor": name, "state": name,
+                        "descriptor_offset": field["offset"],
+                        "state_offset": target["offset"]})
+    if pointers:
+        raise ValueError(f"bindings for absent pointers: {sorted(pointers)}")
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    plan = {"descriptor_size": descriptor_size, "state_size": state_size,
+            "scalars": scalars, "pointers": bindings}
+    (args.output_dir / "binding-plan.json").write_text(
+        json.dumps(plan, indent=2) + "\n"
+    )
+    header = [
+        "// SPDX-License-Identifier: MIT",
+        "// Generated from object DWARF and explicit pointer bindings.",
+        "static __attribute__((always_inline)) void",
+        "fifo_bind_from_state(struct __kfifo *descriptor, struct state_value *state)",
+        "{",
+    ]
+    header += [f'    descriptor->{item["descriptor"]} = '
+               f'state->{item["state"]};' for item in scalars + bindings]
+    header += [
+        "}",
+        "static __attribute__((always_inline)) void",
+        "fifo_commit_to_state(struct state_value *state, struct __kfifo *descriptor)",
+        "{",
+    ]
+    header += [f'    state->{item["state"]} = '
+               f'descriptor->{item["descriptor"]};' for item in scalars]
+    header += ["}"]
+    (args.output_dir / "fifo_binding.h").write_text("\n".join(header) + "\n")
+    print(f"descriptor_size={descriptor_size} state_size={state_size} "
+          f"scalars={len(scalars)} pointers={len(bindings)}")
+
+
+if __name__ == "__main__":
+    main()
