@@ -442,6 +442,8 @@ def main():
                         help="enable missing listed modules in the shared build")
     parser.add_argument("--generated-packages", action="store_true",
                         help="build all workload packages with the generic ops generator")
+    parser.add_argument("--admit-all", action="store_true",
+                        help="load every built package in KVM after live fixtures")
     parser.add_argument("--x86-ir", action="store_true",
                         help="use P's x86 IR source front end and U's bound imports")
     parser.add_argument("--x86-build", type=Path,
@@ -455,6 +457,8 @@ def main():
         parser.error("--x86-ir requires --generated-packages")
     if args.package_only and (not args.generated_packages or args.compile_only):
         parser.error("--package-only requires --generated-packages without --compile-only")
+    if args.admit_all and (not args.generated_packages or args.compile_only):
+        parser.error("--admit-all requires --generated-packages without --compile-only")
     run, build = args.run.resolve(), args.build.resolve()
     if run.exists() and any(run.iterdir()):
         parser.error(f"run directory is not empty: {run}")
@@ -714,7 +718,15 @@ def main():
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    if args.admit_all:
+        subprocess.run([sys.executable, str(ROOT / "experiments/modules/batch/admit.py"),
+                        "--input", str(args.table), "--output", str(args.table),
+                        "--run", str(run / "admission-kvm"), "--build", str(build)],
+                       cwd=ROOT, check=True)
+        with args.table.open() as file:
+            rows = list(csv.DictReader(file, delimiter="\t"))
     print(f"candidates={len(rows)} packages={sum(row['package_compile'] == 'pass' for row in rows)} "
+          f"loads={sum(row['load'] == 'pass' for row in rows)} "
           f"complete={sum(all(row[key] == 'pass' for key in ('package_compile','load','takeover')) for row in rows)}")
 
 
