@@ -22,11 +22,20 @@ struct bn_state {
 static void *bna_init(int if_sel)
 {
 	struct bn_state *s = calloc(1, sizeof(*s));
+	const char *kind;
 
-	(void)if_sel;
 	if (!s)
 		return NULL;
-	s->net = dt_net_open(1);
+	if (if_sel == DT_NET_IF_DUMMY0)
+		kind = "dummy";
+	else if (if_sel == DT_NET_IF_VETH0)
+		kind = "veth";
+	else {
+		free(s);
+		errno = ENODEV;
+		return NULL;
+	}
+	s->net = dt_net_open_kind(1, kind);
 	if (!s->net) {
 		free(s);
 		return NULL;
@@ -93,6 +102,10 @@ static long bna_get_stats(void *st, uint64_t *tx_packets, uint64_t *tx_bytes)
 	return dt_net_get_stats(((struct bn_state *)st)->net, tx_packets,
 				tx_bytes);
 }
+static long bna_get_iflink(void *st)
+{
+	return dt_net_get_iflink(((struct bn_state *)st)->net);
+}
 
 const struct net_adapter *difftest_buggy_net_adapter(void)
 {
@@ -109,6 +122,7 @@ const struct net_adapter *difftest_buggy_net_adapter(void)
 		.get_flags = bna_get_flags,
 		.tx = bna_tx,
 		.get_stats = bna_get_stats,
+		.get_iflink = bna_get_iflink,
 	};
 	return &a;
 }

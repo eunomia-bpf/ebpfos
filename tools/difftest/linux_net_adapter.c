@@ -14,6 +14,7 @@
 #include <linux/if_link.h>
 #include <linux/if_packet.h>
 #include <linux/rtnetlink.h>
+#include <linux/veth.h>
 #include <net/ethernet.h>
 #include <net/if.h>
 #include <net/if_arp.h>
@@ -32,10 +33,14 @@
 
 struct dt_net {
 	int ifindex;
+	int peer;		/* peer index for veth, else 0 */
 	int nl;			/* NETLINK_ROUTE socket */
 	int pkt;		/* AF_PACKET SOCK_RAW socket */
+	const char *name;
 	uint64_t tx_packets, tx_bytes;
 };
+
+static int dt_net_set_up_peer(struct dt_net *n, int on);
 
 /* ---- namespace setup --------------------------------------------------- */
 
@@ -120,6 +125,13 @@ static void nl_add_str(struct nlmsghdr *req, int type, const char *s)
 	nl_add(req, type, s, (int)strlen(s) + 1);
 }
 
+/* Append raw bytes (an rtattr payload header) into the message being built. */
+static void nl_add_raw(struct nlmsghdr *req, const void *data, int len)
+{
+	memcpy((char *)req + NLMSG_ALIGN(req->nlmsg_len), data, len);
+	req->nlmsg_len = NLMSG_ALIGN(req->nlmsg_len) + NLMSG_ALIGN(len);
+}
+
 static struct rtattr *nl_nest_begin(struct nlmsghdr *req, int type)
 {
 	struct rtattr *a = nl_tail(req);
@@ -134,6 +146,93 @@ static void nl_nest_end(struct nlmsghdr *req, struct rtattr *a)
 {
 	a->rta_len = (unsigned short)((char *)req + req->nlmsg_len -
 				      (char *)a);
+}
+
+/* RTM_GETLINK -> IFLA_LINK (peer index of a veth pair; 0 for a plain device
+ * whose link is not set). Used to locate the peer for MTU/setup. */
+static int nl_get_iflink(int ifindex)
+{
+	struct {
+		struct nlmsghdr n;
+		struct ifinfomsg i;
+	} req;
+	struct sockaddr_nl sa = { .nl_family = AF_NETLINK };
+	char buf[8192];
+	struct nlmsghdr *h;
+	struct ifinfomsg *ifi;
+	int alen, fd, r;
+
+	memset(&req, 0, sizeof(req));
+	req.n.nlmsg_type = RTM_GETLINK;
+	req.n.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+	req.n.nlmsg_seq = 11;
+	req.i.ifi_family = AF_UNSPEC;
+	req.i.ifi_index = ifindex;
+	req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
+	fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
+	if (fd < 0)
+		return -1;
+	if (sendto(fd, &req, req.n.nlmsg_len, 0, (void *)&sa, sizeof(sa)) < 0) {
+		close(fd);
+		return -1;
+	}
+	r = (int)recv(fd, buf, sizeof(buf), 0);
+	close(fd);
+	if (r < (int)sizeof(*h))
+		return -1;
+	h = (struct nlmsghdr *)buf;
+	if (h->nlmsg_type != RTM_NEWLINK)
+		return -1;
+	ifi = NLMSG_DATA(h);
+	alen = (int)h->nlmsg_len - (int)NLMSG_LENGTH(sizeof(*ifi));
+	for (struct rtattr *a = (struct rtattr *)((char *)ifi +
+						 NLMSG_ALIGN(sizeof(*ifi)));
+	     RTA_OK(a, alen); a = RTA_NEXT(a, alen)) {
+		if (a->rta_type == IFLA_LINK)
+			return *(int *)RTA_DATA(a);
+	}
+	return 0;
+}
+
+/* Create a veth pair `a` <-> `b`: RTM_NEWLINK with IFLA_INFO_KIND="veth" and
+ * the peer name in the nested IFLA_INFO_DATA/IFLA_VETH_PEER. */
+static int nl_create_veth_pair(const char *a, const char *b)
+{
+	struct {
+		struct nlmsghdr n;
+		struct ifinfomsg i;
+		char buf[512];
+	} req;
+	struct ifinfomsg peer = { .ifi_family = AF_UNSPEC };
+	struct rtattr *linkinfo, *infodata;
+	int fd, err;
+
+	memset(&req, 0, sizeof(req));
+	req.n.nlmsg_type = RTM_NEWLINK;
+	req.n.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | NLM_F_CREATE |
+			    NLM_F_EXCL;
+	req.n.nlmsg_seq = 12;
+	req.i.ifi_family = AF_UNSPEC;
+	req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
+	nl_add_str(&req.n, IFLA_IFNAME, a);
+	linkinfo = nl_nest_begin(&req.n, IFLA_LINKINFO);
+	nl_add_str(&req.n, IFLA_INFO_KIND, "veth");
+	infodata = nl_nest_begin(&req.n, IFLA_INFO_DATA);
+	{
+		struct rtattr *p = nl_nest_begin(&req.n, VETH_INFO_PEER);
+
+		nl_add_raw(&req.n, &peer, sizeof(peer));
+		nl_add_str(&req.n, IFLA_IFNAME, b);
+		nl_nest_end(&req.n, p);
+	}
+	nl_nest_end(&req.n, infodata);
+	nl_nest_end(&req.n, linkinfo);
+	fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
+	if (fd < 0)
+		return -1;
+	err = nl_send_recv(fd, &req.n);
+	close(fd);
+	return err;
 }
 
 /* RTM_NEWLINK with IFLA_LINKINFO/IFLA_INFO_KIND creates a device. */
@@ -241,46 +340,69 @@ static int nl_get_carrier(int ifindex, int *on)
 
 /* ---- device engine ----------------------------------------------------- */
 
-struct dt_net *dt_net_open(int create)
+struct dt_net *dt_net_open_kind(int create, const char *kind)
 {
+	int veth = !strcmp(kind, "veth");
+	const char *name = veth ? "ve0" : DT_NET_NAME;
 	struct dt_net *n;
 
 	if (create) {
 		if (enter_ns())
 			return NULL;
-		nl_create(DT_NET_NAME, "dummy");
+		if (veth)
+			nl_create_veth_pair(name, "ve1");
+		else
+			nl_create(name, "dummy");
 	}
 	n = calloc(1, sizeof(*n));
 	if (!n)
 		return NULL;
-	n->ifindex = (int)if_nametoindex(DT_NET_NAME);
+	n->name = name;
+	n->peer = 0;
+	n->ifindex = (int)if_nametoindex(name);
 	if (!n->ifindex)
 		goto fail;
+	if (veth) {
+		n->peer = nl_get_iflink(n->ifindex);
+		if (n->peer <= 0)
+			goto fail;
+	}
 	n->nl = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
 	if (n->nl < 0)
 		goto fail;
 	n->pkt = socket(AF_PACKET, SOCK_RAW | SOCK_CLOEXEC, htons(ETH_P_ALL));
 	if (n->pkt < 0)
 		goto fail;
-	/* Deterministic base state: fixed address, carrier up, link up and no
-	 * promisc. get_stats counts frames this engine itself hands to the
-	 * xmit path (dt_net_tx), so asynchronous background frames the device
-	 * counters also see (ARP, DAD/ND, link churn) do not perturb it. */
+	/* Deterministic base state: fixed address, link up, carrier up (dummy
+	 * only: veth derives carrier from its peer and rejects IFLA_CARRIER)
+	 * and no promisc. get_stats counts frames this engine itself hands to
+	 * the xmit path (dt_net_tx), so asynchronous background frames the
+	 * device counters also see (ARP, DAD/ND, link churn) do not perturb it. */
 	{
 		static const unsigned char base[6] = { 0x02, 0, 0, 0, 0, 0x01 };
 		int on = 0;
 
-		if (dt_net_set_mac(n, base) ||
-		    dt_net_set_promisc(n, 0) ||
-		    nl_set_carrier(n->ifindex, 1) ||
-		    nl_get_carrier(n->ifindex, &on) || !on ||
+		if (dt_net_set_mac(n, base) || dt_net_set_promisc(n, 0) ||
 		    dt_net_set_up(n, 1))
+			goto fail;
+		if (!veth &&
+		    (nl_set_carrier(n->ifindex, 1) ||
+		     nl_get_carrier(n->ifindex, &on) || !on))
+			goto fail;
+		/* The veth peer contributes on receive; leave it down and
+		 * address-free so no frames loop back across the pair. */
+		if (veth && dt_net_set_up_peer(n, 0))
 			goto fail;
 	}
 	return n;
 fail:
 	dt_net_close(n);
 	return NULL;
+}
+
+struct dt_net *dt_net_open(int create)
+{
+	return dt_net_open_kind(create, "dummy");
 }
 
 void dt_net_close(struct dt_net *n)
@@ -308,7 +430,7 @@ static int if_flags(struct dt_net *n, short *flags)
 	if (fd < 0)
 		return -1;
 	memset(&ifr, 0, sizeof(ifr));
-	strncpy(ifr.ifr_name, DT_NET_NAME, IFNAMSIZ - 1);
+	strncpy(ifr.ifr_name, n->name, IFNAMSIZ - 1);
 	if (ioctl(fd, SIOCGIFFLAGS, &ifr)) {
 		close(fd);
 		return -1;
@@ -327,7 +449,7 @@ static int put_if_flags(struct dt_net *n, short flags)
 	if (fd < 0)
 		return -1;
 	memset(&ifr, 0, sizeof(ifr));
-	strncpy(ifr.ifr_name, DT_NET_NAME, IFNAMSIZ - 1);
+	strncpy(ifr.ifr_name, n->name, IFNAMSIZ - 1);
 	ifr.ifr_flags = flags;
 	if (ioctl(fd, SIOCSIFFLAGS, &ifr)) {
 		close(fd);
@@ -346,7 +468,7 @@ long dt_net_set_mac(struct dt_net *n, const unsigned char mac[6])
 	if (fd < 0)
 		return -1;
 	memset(&ifr, 0, sizeof(ifr));
-	strncpy(ifr.ifr_name, DT_NET_NAME, IFNAMSIZ - 1);
+	strncpy(ifr.ifr_name, n->name, IFNAMSIZ - 1);
 	ifr.ifr_hwaddr.sa_family = ARPHRD_ETHER;
 	memcpy(ifr.ifr_hwaddr.sa_data, mac, 6);
 	if (ioctl(fd, SIOCSIFHWADDR, &ifr)) {
@@ -366,7 +488,7 @@ long dt_net_get_mac(struct dt_net *n, unsigned char mac[6])
 	if (fd < 0)
 		return -1;
 	memset(&ifr, 0, sizeof(ifr));
-	strncpy(ifr.ifr_name, DT_NET_NAME, IFNAMSIZ - 1);
+	strncpy(ifr.ifr_name, n->name, IFNAMSIZ - 1);
 	if (ioctl(fd, SIOCGIFHWADDR, &ifr)) {
 		close(fd);
 		return -1;
@@ -403,6 +525,47 @@ long dt_net_set_up(struct dt_net *n, int on)
 	else
 		flags &= (short)~IFF_UP;
 	return put_if_flags(n, flags);
+}
+
+/* Bring the peer device (veth only) up or down. */
+static int dt_net_set_up_peer(struct dt_net *n, int on)
+{
+	struct ifreq ifr;
+	int fd, flags = on ? IFF_UP : 0;
+
+	if (!n->peer)
+		return 0;
+	fd = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+	if (fd < 0)
+		return -1;
+	memset(&ifr, 0, sizeof(ifr));
+	if (!if_indextoname((unsigned)n->peer, ifr.ifr_name)) {
+		close(fd);
+		return -1;
+	}
+	if (ioctl(fd, SIOCGIFFLAGS, &ifr)) {
+		close(fd);
+		return -1;
+	}
+	if (on)
+		ifr.ifr_flags |= (short)flags;
+	else
+		ifr.ifr_flags &= (short)~IFF_UP;
+	if (ioctl(fd, SIOCSIFFLAGS, &ifr)) {
+		close(fd);
+		return -1;
+	}
+	close(fd);
+	return 0;
+}
+
+long dt_net_get_iflink(struct dt_net *n)
+{
+	int link = nl_get_iflink(n->ifindex);
+
+	if (link < 0)
+		return -1;
+	return link;
 }
 
 long dt_net_tx(struct dt_net *n, unsigned len, unsigned nframes)
@@ -469,11 +632,12 @@ long dt_net_get_flags(struct dt_net *n)
 
 static void *lna_init(int if_sel)
 {
-	if (if_sel != DT_NET_IF_DUMMY0) {
-		errno = ENODEV;
-		return NULL;
-	}
-	return dt_net_open(1);
+	if (if_sel == DT_NET_IF_DUMMY0)
+		return dt_net_open_kind(1, "dummy");
+	if (if_sel == DT_NET_IF_VETH0)
+		return dt_net_open_kind(1, "veth");
+	errno = ENODEV;
+	return NULL;
 }
 
 static void lna_close(void *st)
@@ -517,6 +681,10 @@ static long lna_get_stats(void *st, uint64_t *tx_packets, uint64_t *tx_bytes)
 {
 	return dt_net_get_stats(st, tx_packets, tx_bytes);
 }
+static long lna_get_iflink(void *st)
+{
+	return dt_net_get_iflink(st);
+}
 
 const struct net_adapter *difftest_linux_net_adapter(void)
 {
@@ -533,6 +701,7 @@ const struct net_adapter *difftest_linux_net_adapter(void)
 		.get_flags = lna_get_flags,
 		.tx = lna_tx,
 		.get_stats = lna_get_stats,
+		.get_iflink = lna_get_iflink,
 	};
 	return &a;
 }

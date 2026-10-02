@@ -77,6 +77,19 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
   of `/proc/net/dev`, whose device counters race asynchronous background
   frames (`results/omp-net-difftest-20261002T0132{57,7}Z/`, `...013411Z/`,
   `...013420Z/`).
+- Generated-package differential, veth (contributor duty): the `veth` trace kind opens
+  a private `ve0`/`ve1` pair in the throwaway namespace and drives it through
+  the route, so the generated `veth` package (`ndo_start_xmit` bit 1,
+  `ndo_set_mac_address` bit 4, `ndo_get_iflink` bit 7, mask `0x92`) matches
+  native `ve0` in real KVM with 0 divergences at seeds 7/300, 99/500 and
+  1234/800. The route reports `component=190 linux=0 faults=0 mask=0x92`, so
+  every operation was dispatched to the compiled provider rather than falling
+  back to native. veth rejects `IFLA_CARRIER` (`EOPNOTSUPP`), so the base
+  state leaves carrier to the peer; the peer stays down/unaddressed so
+  received frames do not loop
+  (`results/omp-net-veth-difftest-20261002T0222{24,33,46}Z/`). With char,
+  dummy and veth all passing, every passing generated package now has a
+  differential.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).

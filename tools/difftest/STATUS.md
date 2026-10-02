@@ -1,20 +1,20 @@
-# Lane D — differential oracle (pipe, eventfd, block, char, net)
+# Lane D — differential oracle (pipe, eventfd, block, char, net/veth)
 
-Outcome: reusable differential tester in `tools/difftest/` for five trace
+Outcome: reusable differential tester in `tools/difftest/` for six trace
 kinds — `pipe` (lane C), `eventfd` (lane Z, compiled `fs/eventfd.c`),
 `block` (lane M1, compiled `drivers/block/brd.c`), `char` (lane M3,
-source-derived `drivers/char/mem.c` nodes `/dev/{null,zero,full}`) and `net`
-(lane M2/M3, live `dummy0` netdev). One seeded trace is replayed through two
-adapters, the full byte stream is compared, and the first divergence is
-reported.
+source-derived `drivers/char/mem.c` nodes `/dev/{null,zero,full}`), `net`
+(lane M2/M3, live `dummy0` netdev) and `veth` (`net` on a private `ve0`/`ve1`
+pair). One seeded trace is replayed through two adapters, the full byte stream
+is compared, and the first divergence is reported.
 
 What works:
 - `check.sh`: for every kind, linux-vs-linux = 0 divergences and
   linux-vs-buggy is caught at the first divergent line (host run).
 - `kvm-run.sh`: real KVM guest (4 vCPU), guest Linux log == host Linux log,
   0 divergences, all seeded kinds. `eventfd` uses `.build/kernel-K-substrate`;
-  `block` uses `.build/kernel-x86_64` with `brd.ko` + `/dev/ram0`; `net` uses
-  the same build with `dummy.ko` (or `veth.ko`) and the netdev route.
+  `block` uses `.build/kernel-x86_64` with `brd.ko` + `/dev/ram0`; `net`/`veth`
+  use the same build with `dummy.ko`/`veth.ko` and the netdev route.
   `DIFTTEST_INIT_PRE` is sourced from `/bin/init-pre`, so guest setup (insmod,
   link up) runs before the replay.
 - Full byte stream: every read/write/returned region is logged as
@@ -58,16 +58,36 @@ a 28 B IPv6 NS. The generated `dummy` package (`net_device_ops`, mask `0x7e`)
 was driven kind by kind: seeds 7/300, 99/500 and 1234/800 all pass with 0
 divergences (`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`) at
 `results/omp-net-difftest-20261002T013257Z/difftest/console.log` (stats probe
-below) and `...013411Z`/`...013420Z`. `component=405 linux=0 faults=0 mask=0xfe`
-printed by the adapter's close path proves the route dispatched every
-operation to the component, so the 0 divergences are not a native fallback.
+below) and `...013411Z`/`...013420Z`, and again after the adapter was made
+package-generic at `...T022311Z`. `component=405 linux=0 faults=0 mask=0xfe`
+(the pre-generic default) and later `component=400 linux=0 faults=0 mask=0x7e`
+(the package's own signature) printed by the adapter's close path prove the
+route dispatched every operation to the component, so the 0 divergences are
+not a native fallback.
+
+Generated-package veth differential (real KVM, lane M3 generated veth
+provider vs native `ve0`): the `veth` trace opens a private `ve0`/`ve1` pair
+in the throwaway namespace (rtnetlink `RTM_NEWLINK`/`VETH_INFO_PEER`), leaves
+the peer down and address-free so received frames do not loop back, and
+exercises the three methods the veth package dispatches: `ndo_start_xmit`
+(bit 1), `ndo_set_mac_address` (bit 4) and `ndo_get_iflink` (bit 7, mask
+`0x92`). `ip link set ve0 carrier` is skipped (veth rejects `IFLA_CARRIER`
+with `EOPNOTSUPP`; carrier follows the peer). The generated `veth` package
+passes seeds 7/300, 99/500 and 1234/800 with 0 divergences
+(`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`) at
+`results/omp-net-veth-difftest-20261002T022224Z/difftest/console.log` and
+`...022333Z`/`...022346Z`. `M3_NET_STATS linux=0 component=190 faults=0
+mask=0x92` (resp. 345) printed by the adapter's close path proves the route
+dispatched every operation to the component, so the 0 divergences are not a
+native fallback.
 
 Raw evidence (untracked, `results/`): `d-difftest-20261001/` (host-check,
 kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`;
-`omp-net-difftest-20261002T0132{57,7}Z/`, `...T013411Z/`, `...T013420Z/`.
+`omp-net-difftest-20261002T0132{57,7}Z/`, `...T013411Z/`, `...T013420Z/`,
+`...T022311Z/`; `omp-net-veth-difftest-20261002T0222{24,33,46}Z/`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
 (diagnostic only); char comparison covers the three mem.c nodes only; the
-`net` kind exercises `dummy0` (it does not open sockets or carry a `veth`
-peer), and the guest kernel+module must be built in one `make` invocation so
-their vermagic prefixes match (a kernel rebuild without the module, or HEAD
-moving between them, yields `invalid module format`).
+guest kernel+module must be built in one `make` invocation so their vermagic
+prefixes match (a kernel rebuild without the module, or HEAD moving between
+them, yields `invalid module format`). veth host runs need
+`unshare(CLONE_NEWUSER|CLONE_NEWNET)` (KVM runs enter the guest's own netns).

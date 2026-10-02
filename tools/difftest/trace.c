@@ -17,10 +17,11 @@
  * char ops:    O <dev> <flags> | W <flags> <len> [nb] | R <flags> <len> [nb]
  *              V/U <flags> <l1> <l2> (readv/writev) | S <off> <whence>
  *   <dev> selects null/zero/full and <flags> the open mode.
- * net ops:     O <if> | AM <aa:bb:cc:dd:ee:ff> | GM | SC <on> | GC | SU <on>
- *              SP <on> | GF | TX <len> <nframes> | ST
- *   every net line echoes the resulting observable, so the first field that
- *   differs is the divergence point.
+ * net ops:     O <if> | IF <if> | AM <aa:bb:cc:dd:ee:ff> | GM | SC <on> | GC
+ *              SU <on> | SP <on> | GF | GI | TX <len> <nframes> | ST
+ *   `O`/`IF` select the interface (dummy0 or a private veth pair); the first
+ *   driving op implicitly starts the device. Every net line echoes the
+ *   resulting observable, so the first field that differs is the divergence.
  * Trace semantics (see README): no operation may block. */
 #define _GNU_SOURCE
 #include <stdint.h>
@@ -270,7 +271,7 @@ static const unsigned char net_macs[][6] = {
 	{ 0x02, 0xde, 0xad, 0xbe, 0xef, 0x01 },
 };
 
-static void gen_net(unsigned nops, uint64_t seed)
+static void gen_net(unsigned nops, uint64_t seed, int veth)
 {
 	static const unsigned len_tab[] = { 14, 42, 60, 100, 512, 1514 };
 	unsigned i, mi = 0;
@@ -278,7 +279,16 @@ static void gen_net(unsigned nops, uint64_t seed)
 	rng_state = seed;
 	printf("# difftest net trace v1 seed=%llu ops=%u\n",
 	       (unsigned long long)seed, nops);
-	printf("O %d\n", DT_NET_IF_DUMMY0);
+	if (veth)
+		printf("IF %d\n", DT_NET_IF_VETH0);
+	else
+		printf("IF %d\n", DT_NET_IF_DUMMY0);
+	printf("ISTART\n");
+	if (veth) {
+		/* get_iflink is veth-specific: it reports the peer index on every
+		 * read, so it cannot drift. */
+		printf("GI\n");
+	}
 	for (i = 0; i < nops; i++) {
 		unsigned r = (unsigned)(rnd() % 100);
 
@@ -308,7 +318,7 @@ static void gen_net(unsigned nops, uint64_t seed)
 			printf("SU 0\n");
 			printf("SU 1\n");
 		} else {
-			printf("GF\n");
+			printf(veth ? "GI\n" : "GF\n");
 		}
 	}
 }
@@ -328,7 +338,9 @@ int main(int argc, char **argv)
 	else if (!strcmp(kind, "char"))
 		gen_char(nops, seed);
 	else if (!strcmp(kind, "net"))
-		gen_net(nops, seed);
+		gen_net(nops, seed, 0);
+	else if (!strcmp(kind, "veth"))
+		gen_net(nops, seed, 1);
 	else
 		fprintf(stderr, "unknown trace kind '%s'\n", kind);
 	return 0;

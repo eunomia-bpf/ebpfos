@@ -8,6 +8,7 @@
 /* Interface selector encoded in the trace as a small integer so the trace
  * file stays portable. */
 #define DT_NET_IF_DUMMY0 0
+#define DT_NET_IF_VETH0  1
 
 /* One live network device under test. The reference adapter drives the real
  * dummy0 in a private user+net namespace; a component adapter first routes
@@ -34,12 +35,18 @@ struct net_adapter {
 	long (*get_flags)(void *st);
 	long (*tx)(void *st, unsigned len, unsigned nframes);
 	long (*get_stats)(void *st, uint64_t *tx_packets, uint64_t *tx_bytes);
+	/* Header-side index the device reports (ndo_get_iflink): its own index
+	 * for dummy, the peer's index for veth. */
+	long (*get_iflink)(void *st);
 };
 
 /* Live-device engine over the real stack, defined in linux_net_adapter.c and
  * reused by the buggy and the M3 component adapters so all three observe the
  * same kernel through the same syscalls. */
 struct dt_net;
+/* Open the engine over an existing device (create=0) or create one in a
+ * throwaway namespace (create=1) of the given kind ("dummy" or "veth"). */
+struct dt_net *dt_net_open_kind(int create, const char *kind);
 
 struct dt_net *dt_net_open(int create);
 void dt_net_close(struct dt_net *n);
@@ -55,6 +62,7 @@ long dt_net_get_flags(struct dt_net *n);
 long dt_net_tx(struct dt_net *n, unsigned len, unsigned nframes);
 long dt_net_get_stats(struct dt_net *n, uint64_t *tx_packets,
 		      uint64_t *tx_bytes);
+long dt_net_get_iflink(struct dt_net *n);
 
 const struct net_adapter *difftest_linux_net_adapter(void);
 const struct net_adapter *difftest_buggy_net_adapter(void);

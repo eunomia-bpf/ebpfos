@@ -7,7 +7,8 @@
 # through the in-guest adapters and the host log is diffed against the guest
 # log. Execution claims require these real KVM runs.
 #
-# kind is pipe (default), eventfd, block, char or net.
+# kind is pipe (default), eventfd, block, char, net or veth (net with a
+# private veth pair).
 #
 # Env:
 #   DIFTTEST_KIND           trace kind when the positional kind is omitted
@@ -36,6 +37,8 @@ kernel=${DIFTTEST_KERNEL:-$root/.build/kernel-K-substrate/arch/x86/boot/bzImage}
 brdko=${DIFTTEST_BRD_KO:-$root/.build/kernel-x86_64/drivers/block/brd.ko}
 cc=${CC:-cc}
 mkdir -p "$out"
+rkind=$kind
+[ "$kind" = veth ] && rkind=net
 
 test -s "$kernel" || { echo "missing kernel image: $kernel" >&2; exit 2; }
 test -x /bin/busybox || { echo "missing /bin/busybox" >&2; exit 2; }
@@ -68,7 +71,7 @@ if [ -n "${DIFTTEST_TRACE_FILE:-}" ]; then
 else
 	"$out/difftest-trace" "$kind" "$seed" "$nops" > "$out/trace.txt"
 fi
-"$out/difftest-replay" --kind "$kind" --adapter linux \
+"$out/difftest-replay" --kind "$rkind" --adapter linux \
 	< "$out/trace.txt" > "$out/linux-host.log"
 
 mkdir -p "$out/root/bin" "$out/root/dev" "$out/root/proc" "$out/root/tmp"
@@ -108,7 +111,7 @@ sync
 /bin/busybox poweroff -f
 EOF
 printf '%s\n' "${DIFTTEST_INIT_PRE:-}" > "$out/root/bin/init-pre"
-sed -i "s/--kind KIND/--kind $kind/; s/--adapter ADAPTER/--adapter $adapter/" \
+sed -i "s/--kind KIND/--kind $rkind/; s/--adapter ADAPTER/--adapter $adapter/" \
 	"$out/root/init"
 chmod +x "$out/root/init"
 (cd "$out/root" && find . -print0 | cpio --null -o --format=newc 2>/dev/null) \

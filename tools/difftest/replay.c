@@ -428,16 +428,11 @@ static void run_net(const struct net_adapter *a, char **ln, int n,
 		    uint64_t seed, FILE *out)
 {
 	unsigned char mac[6];
-	void *st;
-	int i;
+	void *st = NULL;
+	int if_sel = DT_NET_IF_DUMMY0;
+	int i, started = 0;
 
 	(void)seed;
-	errno = 0;
-	st = a->init(DT_NET_IF_DUMMY0);
-	log_op(out, "INIT", st ? 0 : -1, st ? 0 : errno, 0, 0);
-	if (!st)
-		return;
-
 	for (i = 0; i < n; i++) {
 		unsigned a0 = 0, a1 = 0, a2 = 0, a3 = 0, a4 = 0, a5 = 0;
 		uint64_t pkts = 0, bytes = 0;
@@ -447,7 +442,30 @@ static void run_net(const struct net_adapter *a, char **ln, int n,
 		unsigned mask = 0;
 		const char *op = "?";
 
-		if (ln[i][0] == 'A' && ln[i][1] == 'M') {
+		if (ln[i][0] == 'O' && ln[i][1] == ' ') {
+			if (sscanf(ln[i], "%*s %u", &a0) != 1)
+				continue;
+			if_sel = (int)a0;
+			continue;
+		}
+		if (ln[i][0] == 'I' && ln[i][1] == 'F') {
+			if (sscanf(ln[i], "%*s %u", &a0) != 1)
+				continue;
+			a->close(st);
+			st = NULL;
+			if_sel = (int)a0;
+			started = 0;
+			op = "IF";
+		} else if (!started) {
+			errno = 0;
+			st = a->init(if_sel);
+			log_op(out, "INIT", st ? 0 : -1,
+			       st ? 0 : errno, 0, 0);
+			if (!st)
+				return;
+			started = 1;
+			continue;
+		} else if (ln[i][0] == 'A' && ln[i][1] == 'M') {
 			if (sscanf(ln[i], "%*s %x:%x:%x:%x:%x:%x", &a0, &a1,
 				   &a2, &a3, &a4, &a5) != 6)
 				continue;
@@ -502,9 +520,14 @@ static void run_net(const struct net_adapter *a, char **ln, int n,
 			op = "SP";
 		} else if (ln[i][0] == 'G' && ln[i][1] == 'F') {
 			errno = 0;
-			ret = a->get_flags(st);
+			ret = a->get_flags ? a->get_flags(st) : -1;
 			err = ret < 0 ? errno : 0;
 			op = "GF";
+		} else if (ln[i][0] == 'G' && ln[i][1] == 'I') {
+			errno = 0;
+			ret = a->get_iflink ? a->get_iflink(st) : -1;
+			err = ret < 0 ? errno : 0;
+			op = "GI";
 		} else if (ln[i][0] == 'T' && ln[i][1] == 'X') {
 			unsigned len = 0, nf = 0;
 

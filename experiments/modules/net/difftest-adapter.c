@@ -31,8 +31,21 @@
 #define M3_HANDLE UINT64_C(0xe3000011)
 #define M3_ROLE   UINT64_C(0xe3000012)
 
+/* Which generated package and which live device this adapter targets. The
+ * runner passes both: dummy uses the netdev created by the initramfs, veth
+ * creates a private pair. */
+#ifndef M3_DEV_KIND
+#define M3_DEV_KIND DT_NET_IF_DUMMY0
+#endif
+#ifndef M3_PROVIDER
+#define M3_PROVIDER "dummy-provider.bpf.o"
+#endif
+#ifndef M3_MAC_ADDR
+#define M3_MAC_ADDR { 0x02, 0x11, 0x22, 0x33, 0x44, 0x55 }
+#endif
 #ifdef M3_PACKAGE_EFFECT_NAMES
 #include "effect-names.h"
+#include "method-mask.h"
 #else
 static const char *const effect_names[] = {
 	"bpf_ebpfos_effect_net_carrier_set",
@@ -100,7 +113,7 @@ static int publish_and_switch(struct ebpfos_netdev_route_request *net)
 		effects[i].symbol = effect_names[i];
 		effects[i].btf_id = ids[i];
 	}
-	seal.prog_fd = ebpfos_load_program("/opt/m3/dummy-provider.bpf.o",
+	seal.prog_fd = ebpfos_load_program("/opt/m3/" M3_PROVIDER,
 		"syscall/ebpfos_component_call", &options);
 	if (seal.prog_fd < 0) {
 		fprintf(stderr, "M3_NET_LOAD_FAIL size=%zu errno=%d\n%s\n",
@@ -119,13 +132,6 @@ static int publish_and_switch(struct ebpfos_netdev_route_request *net)
 		       EBPFOS_NETDEV_ROUTE_F_COMPONENT, net) ||
 	    route_call(EBPFOS_NETDEV_ROUTE_IOC_RESUME, 0, net))
 		return -1;
-	route_call(EBPFOS_NETDEV_ROUTE_IOC_STATS, 0, net);
-	fprintf(stderr,
-		"M3_NET_STATS linux=%llu component=%llu faults=%llu mask=%llx\n",
-		(unsigned long long)net->linux_entries,
-		(unsigned long long)net->component_entries,
-		(unsigned long long)net->faults,
-		(unsigned long long)net->method_mask);
 	return 0;
 }
 
@@ -169,11 +175,12 @@ static void *mc_init(int if_sel)
 
 	if (!s)
 		return NULL;
-	if (if_sel != DT_NET_IF_DUMMY0) {
+	if (if_sel != M3_DEV_KIND) {
 		errno = ENODEV;
 		goto fail;
 	}
-	s->net = dt_net_open(0);
+	s->net = dt_net_open_kind(0,
+				  M3_DEV_KIND == DT_NET_IF_VETH0 ? "veth" : "dummy");
 	if (!s->net)
 		goto fail;
 	attached_ifindex = (uint64_t)dt_net_ifindex(s->net);
@@ -253,6 +260,10 @@ static long mc_get_stats(void *st, uint64_t *tx_packets, uint64_t *tx_bytes)
 	return dt_net_get_stats(((struct mc_state *)st)->net, tx_packets,
 				tx_bytes);
 }
+static long mc_get_iflink(void *st)
+{
+	return dt_net_get_iflink(((struct mc_state *)st)->net);
+}
 
 const struct net_adapter *difftest_component_net_adapter(void)
 {
@@ -269,6 +280,7 @@ const struct net_adapter *difftest_component_net_adapter(void)
 		.get_flags = mc_get_flags,
 		.tx = mc_tx,
 		.get_stats = mc_get_stats,
+		.get_iflink = mc_get_iflink,
 	};
 	return &a;
 }
