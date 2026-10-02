@@ -568,7 +568,8 @@ def main():
             if class_folder != folder:
                 result["evidence"] += ";" + str(class_folder.relative_to(ROOT))
             result["first_failure"] = class_problem
-        if not fixture and result["tu_compile"] == "pass":
+        if not fixture and (result["tu_compile"] == "pass" or
+                            args.generated_packages and not args.compile_only):
             if args.generated_packages and not args.compile_only:
                 x86_package = None
                 if args.x86_ir:
