@@ -5,11 +5,20 @@ Pinned kernel gitlink: `596e8f0f57804b7f123a31bcdeb15e7e039ace64`. Upstream `CON
 Guest image SHA-256: `e2e3e839340ab81d99363dce756c4a55709a1aa9b74a94d8cdd96a71d2a59599`. Config SHA-256: `dc24315eae3d4b338aadab051920287ae4c602edbb661a3b683dd9a20231bff5`. Linked IR SHA-256: `58eaee2b5af0bda5791e96a2fc4f60a46c9c3e0e6b60327b99c0e56a18d3cd6a`. F/P/U/arena pass revision: `24f11eca74b9c51b2484477b1a0705b79113c3b3`.
 The generic guest runner's `kernel-head.txt` samples the concurrently changing shared checkout; each batch's `kernel-image.sha256` instead identifies the actual boot image and is checked against the build input.
 
-**Global baseline: 50,585 defined functions; 10,327 compiled to BPF; 3,179 accepted by the guest verifier.**
+**Corrected global baseline: 50,585 defined functions; 10,334 compiled to BPF; 3,181 accepted by the guest verifier.**
+
+The original run counted 10,327 compiled and 3,179 admitted. Its preflight
+mistook empty inline-asm templates for x86 instructions requiring P lowering.
+Recomputing the same saved IR and round-7 table cleared 49 vmlinux closures
+and no module functions. The 49 functions were compiled with the original
+F/P/U/arena revision and loaded on the original matching image: seven emitted
+BPF, two passed the stock verifier, and the guest reached `F_GUEST_END`.
+The corrected table replaces just those 49 rows in the original census.
+Raw delta: `results/m2-global-empty-asm-20261002/`.
 
 | Link unit | Defined | BPF compiled | Guest verified |
 | --- | ---: | ---: | ---: |
-| `vmlinux` | 50,286 | 10,105 | 3,165 |
+| `vmlinux` | 50,286 | 10,112 | 3,167 |
 | `fs/configfs/configfs.o` | 77 | 41 | 2 |
 | `fs/efivarfs/efivarfs.o` | 46 | 43 | 5 |
 | `drivers/block/brd.o` | 8 | 6 | 0 |
@@ -17,7 +26,7 @@ The generic guest runner's `kernel-head.txt` samples the concurrently changing s
 | `drivers/net/dummy.o` | 10 | 9 | 1 |
 | `drivers/net/veth.o` | 47 | 38 | 3 |
 | `drivers/thermal/intel/x86_pkg_temp_thermal.o` | 10 | 4 | 1 |
-| **Total** | **50,585** | **10,327** | **3,179** |
+| **Total** | **50,585** | **10,334** | **3,181** |
 
 Direct call sites resolved within link units: 179,124. Direct donor call sites: 20,568. Indirect call sites: 13,249. These count call sites, including repeats, rather than distinct symbols.
 
@@ -27,21 +36,22 @@ Each function has one first failure. An unmapped P x86 operation in a direct-cal
 
 | Pattern | Functions |
 | --- | ---: |
-| `unmapped_x86_operation` | 39,066 |
-| `verifier_invalid_access` | 3,759 |
-| `unresolved_external_btf` | 2,371 |
+| `unmapped_x86_operation` | 39,017 |
+| `verifier_invalid_access` | 3,762 |
+| `unresolved_external_btf` | 2,372 |
 | `verifier_unknown_opcode` | 924 |
 | `bpf_call_abi` | 399 |
-| `builtin_memcpy` | 285 |
+| `builtin_memcpy` | 326 |
 | `llvm_error` | 219 |
 | `backend_select` | 131 |
 | `codegen_failed` | 116 |
 | `verifier_pointer_type` | 72 |
-| `bpf_return_abi` | 38 |
+| `bpf_return_abi` | 39 |
 | `verifier_reject` | 12 |
-| `verifier_timeout` | 7 |
+| `verifier_timeout` | 8 |
 | `split_invalid_ir` | 3 |
 | `libbpf_open_failed` | 3 |
+| `unmapped_inline_asm` | 1 |
 
 ## KOperation classes in failed closures
 
@@ -62,4 +72,11 @@ These classes overlap; one function may have several.
 | `atomic_xchg32:descriptor_needed` | 2 |
 | `atomic_inc32:descriptor_needed` | 2 |
 
-Raw compiler logs, per-function rows/objects and KVM guest logs: `results/m2-whole-kernel-20261001/`. Arena-based compat components provide isolation, not verification. A verifier pass here is load admission for the synthetic entry, not a live component takeover or execution proof.
+Original compiler logs, per-function rows/objects and KVM guest logs:
+`results/m2-whole-kernel-20261001/`. The corrected 49 rows and their matching
+KVM guest log are in `results/m2-global-empty-asm-20261002/`. The two new
+admissions are `__crypto_memneq` and `bpf_fentry_test7`; one newly compiled
+function reached the 60-second verifier case timeout. Arena-based compat
+components provide isolation, not verification. A verifier pass here is load
+admission for the synthetic entry, not a live component takeover or execution
+proof.
