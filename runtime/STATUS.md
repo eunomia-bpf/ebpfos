@@ -27,5 +27,14 @@
 - Cleanup fallout is resolved: closure tests no longer import the deleted
   successor runtime, call variants do not require its caller emitter, and
   the provider oracle describes direct publication. Host checks pass.
-- Next integration: live stateful eventfd or pipe handoff when a loadable
-  provider exists. Toy replacement does not establish that result.
+- BusyBox matching-image baseline remains 101 BPF compiled / 12 admitted of
+  1,021 executed functions. The generic checked entry-root lowering admitted
+  two formerly rejected source closures in paired four-vCPU KVM diagnostics:
+  `set_normalized_timespec64` and `calc_wheel_index` (control 0/2, root 2/2).
+  Raw: `results/r-busybox-entry-root-20261002/{recheck,timer}/guest.log`.
+  Both `F_GUEST_END` markers precede QEMU exit 0 (no shutdown `ioperm`).
+  The full 1,021-function metric has not been rerun with this binding.
+- Next: derive entry-root extents and ownership from the component contract,
+  rerun the matching-image set, then connect live stateful eventfd or pipe
+  handoff. These map-root loads are diagnostic admission, not takeover;
+  arena compat safety is isolation, not verification.
