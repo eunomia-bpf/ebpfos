@@ -64,6 +64,17 @@ def failure(stage, detail):
     return stage + "_failed"
 
 
+def canonicalize_bpf_assembly(path):
+    # LLVM 18 prints a 32-bit source move as "rX = wY" in the fallback
+    # assembly. BPF's ALU32 move is spelled "wX = wY" and zero-extends rX.
+    assembly = path.read_text()
+    revised, count = re.subn(r"(?m)^([ \t]*)r(\d+) = w(\d+)([ \t]*(?:#.*)?)$",
+                             r"\1w\2 = w\3\4", assembly)
+    if count:
+        path.write_text(revised)
+    return count
+
+
 def koperation_classes(entry, folder, plugin, table, classify):
     if not entry.exists() or not classify:
         return ""
@@ -144,6 +155,10 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                           "-filetype=asm", folder / "abi.bc", "-o", assembly],
                          folder / "codegen-asm.log", timeout=90)
             if not rc:
+                count = canonicalize_bpf_assembly(assembly)
+                if count:
+                    with (folder / "codegen-asm.log").open("a") as output:
+                        output.write(f"canonicalized_mov32={count}\n")
                 rc = command(["llvm-mc", "-triple=bpf", "-mcpu=v3",
                               "-filetype=obj", assembly, "-o",
                               base / "objects" / (ident + ".o")],
