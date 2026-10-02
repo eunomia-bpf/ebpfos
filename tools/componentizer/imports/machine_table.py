@@ -16,6 +16,9 @@ def machine_kind(row):
     if (asm == "incl %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_preempt_disable_if_preempt_count"
+    if (asm == "decq %gs:$0" and signature == "void (ptr, ptr)" and
+            constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
+        return "u_percpu_dec64"
     if (row["side_effect"] == "1" and asm == "decl %gs:$0" and
             signature == "i8 (ptr, ptr)" and
             constraints ==

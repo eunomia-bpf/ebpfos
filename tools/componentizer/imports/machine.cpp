@@ -111,6 +111,16 @@ static bool percpuRead16(const InlineAsm &assembly, const CallBase &call) {
              "=r,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuDec64(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "decq %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool preemptEnableFlagUsers(const CallBase &call) {
   bool sawSchedule = false;
   for (const User *user : call.users()) {
@@ -260,6 +270,22 @@ static bool lowerPerCpuRead(
   return true;
 }
 
+static bool lowerPerCpuDec64(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  auto *global = percpuGlobal(call->getArgOperand(0), percpu);
+  if (!global || global->getName() == "this_cpu_off" ||
+      call->getArgOperand(0)->stripPointerCasts() != global ||
+      call->getArgOperand(1)->stripPointerCasts() != global ||
+      global->getAlign().valueOrOne().value() < 8)
+    return false;
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, global);
+  builder.CreateAtomicRMW(AtomicRMWInst::Sub, pointer, builder.getInt64(1),
+                          MaybeAlign(8), AtomicOrdering::SequentiallyConsistent);
+  call->eraseFromParent();
+  return true;
+}
+
 namespace {
 static void describeImports(Module &module) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
@@ -342,6 +368,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           if ((percpuRead64(*assembly, *call) ||
                percpuRead16(*assembly, *call)) &&
               lowerPerCpuRead(call, percpu)) {
+            changed = true;
+            continue;
+          }
+          if (percpuDec64(*assembly, *call) &&
+              lowerPerCpuDec64(call, percpu)) {
             changed = true;
             continue;
           }
