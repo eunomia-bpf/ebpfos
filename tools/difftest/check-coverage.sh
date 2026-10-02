@@ -26,6 +26,7 @@ root, manifest = sys.argv[1], sys.argv[2]
 ADMITTED = {"drivers/char/mem.c", "drivers/net/dummy.c", "drivers/net/veth.c"}
 
 rows = []
+off_admitted = []
 for path in sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
                              recursive=True)):
     try:
@@ -39,8 +40,11 @@ for path in sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
                ("package_compile", "load", "takeover")):
             src, kind = r.get("source"), r.get("kind")
             key = (src, kind) if kind == "module" else (src, "file_class")
-            if src in ADMITTED:
-                rows.append((key, os.path.relpath(path, root)))
+            if src not in ADMITTED:
+                # A full-pass row outside the mirrored fixture set: never
+                # silently drop the claim for it.
+                off_admitted.append((key, os.path.relpath(path, root)))
+            rows.append((key, os.path.relpath(path, root)))
 
 covered = {}
 for r in csv.DictReader(open(manifest), delimiter="\t"):
@@ -73,8 +77,12 @@ for src, r in covered.items():
             if "GUEST_LINUX_RC=0" not in fh.read():
                 missing.append((src, ev, "no GUEST_LINUX_RC=0 verdict"))
 
-print(f"passing generated candidates (fixture sources): {len(rows)}")
+print(f"passing generated candidates (takeover=pass): {len(rows)}")
 print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}")
+if off_admitted:
+    for src, kind in sorted({k for k, _ in off_admitted}):
+        print(f"  OFF_ADMITTED {src} ({kind}): full-pass row not in the "
+              f"mirrored fixture set")
 if uncovered:
     for src, kind in uncovered:
         print(f"  UNCOVERED {src} ({kind})")
@@ -84,6 +92,6 @@ if missing:
 if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
-if uncovered or missing or fixture_drift:
+if off_admitted or uncovered or missing or fixture_drift:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")
