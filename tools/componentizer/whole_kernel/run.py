@@ -5,6 +5,7 @@ import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor
 import csv
+import hashlib
 import json
 import runpy
 import os
@@ -49,10 +50,10 @@ def failure(stage, detail):
     if "TIMEOUT" in detail:
         return stage + "_timeout"
     patterns = (
-        ("unmapped_inline_asm", r"invalid register/token name|unrecognized opcode|unknown directive|inline asm"),
-        ("bpf_call_abi", r"too many arguments"),
+        ("unmapped_inline_asm", r"invalid register/token name|invalid operand for instruction|unrecognized opcode|unknown directive|inline asm"),
+        ("bpf_call_abi", r"too many arguments|stack arguments are not supported"),
         ("builtin_memcpy", r"built-in function 'mem(?:cpy|set)' is not supported"),
-        ("bpf_return_abi", r"only small returns supported"),
+        ("bpf_return_abi", r"only small returns supported|aggregate returns are not supported"),
         ("backend_select", r"Cannot select|couldn't allocate output register"),
         ("layout_mismatch", r"layout mismatch"),
         ("llvm_error", r"LLVM ERROR|PLEASE submit a bug report"),
@@ -92,7 +93,7 @@ def koperation_classes(entry, folder, plugin, table, classify):
 
 
 def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
-                 form_rules, classify):
+                 form_rules, classify, kop_env):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -105,7 +106,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
                      "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
                      folder / "entry.bc", "-o", folder / "p.bc"],
-         {"P_X86_TABLE": str(p_table)}),
+         {"P_X86_TABLE": str(p_table), **kop_env}),
         ("u_bound", ["opt", "-load-pass-plugin=" + str(plugins["u"]),
                      "-passes=u-bound-imports,verify", folder / "p.bc",
                      "-o", folder / "u.bc"],
@@ -124,8 +125,25 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
     for stage, argv, extra in stages:
         log = folder / (stage + ".log")
         rc = command(argv, log, {**os.environ, **extra}, timeout=90)
+        if stage == "codegen" and rc and "Not supported instr: <MCInst 26>" in \
+                log.read_text(errors="replace"):
+            assembly = folder / "codegen.s"
+            rc = command(["llc", "-mtriple=bpf", "-mcpu=v3",
+                          "-filetype=asm", folder / "abi.bc", "-o", assembly],
+                         folder / "codegen-asm.log", timeout=90)
+            if not rc:
+                rc = command(["llvm-mc", "-triple=bpf", "-mcpu=v3",
+                              "-filetype=obj", assembly, "-o",
+                              base / "objects" / (ident + ".o")],
+                             folder / "codegen-mc.log", timeout=90)
         if rc:
-            result["first_failure"] = failure(stage, log.read_text(errors="replace"))
+            details = log.read_text(errors="replace")
+            if stage == "codegen":
+                for suffix in ("codegen-asm.log", "codegen-mc.log"):
+                    extra_log = folder / suffix
+                    if extra_log.exists():
+                        details += extra_log.read_text(errors="replace")
+            result["first_failure"] = failure(stage, details)
             break
     else:
         obj = base / "objects" / (ident + ".o")
@@ -175,6 +193,8 @@ def guest_failure(detail):
         verifier = ""
     patterns = (
         ("missing_program_type", r"program type.*not specified|failed to guess program type"),
+        ("verifier_line_info", r"Invalid line_info"),
+        ("verifier_func_info", r"func_info BTF section doesn't match subprog layout"),
         ("verifier_invalid_access", r"invalid mem access|invalid access to map value|invalid indirect read"),
         ("verifier_pointer_type", r"reference type.*cannot be determined|R\d+ type=.*expected|pointer type"),
         ("verifier_stack", r"stack depth|stack limit|stack size"),
@@ -247,6 +267,8 @@ def main():
     parser.add_argument("--bound-pairs", type=Path, required=True)
     parser.add_argument("--p-table", type=Path, default=ROOT /
                         "experiments/p-planner/x86-asm-table-round7.tsv")
+    parser.add_argument("--kop-ids", type=Path,
+                        help="matching guest image KOperation BTF IDs, two-column TSV")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
@@ -279,12 +301,14 @@ def main():
         "case_timeout": args.case_timeout,
         "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
         "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
+        "kop_ids_sha256": (hashlib.sha256(args.kop_ids.read_bytes()).hexdigest()
+                           if args.kop_ids else None),
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "ir", "image", "link_unit")):
+               ("revision", "ir", "image", "link_unit", "kop_ids_sha256")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -331,6 +355,11 @@ def main():
             form_rules[(row["kind"], row["asm_or_intrinsic_b64"],
                         row["constraints_b64"], row["signature_b64"],
                         row["side_effect"], row["call_kind"])] = row["lowering"]
+    kop_env = {}
+    if args.kop_ids:
+        with args.kop_ids.open() as stream:
+            for name, value in csv.reader(stream, delimiter="\t"):
+                kop_env[f"P_X86_KOP_{name.upper()}_BTF_ID"] = value
     runtime = out / "arena.ll"
     if command(["clang", "-target", "bpf", "-fshort-wchar", "-O2", "-g",
                 "-S", "-emit-llvm", "-x", "c", ROOT /
@@ -438,7 +467,7 @@ def main():
                     future = pool.submit(
                         compile_unit, row, out, plugins,
                         args.bound_pairs.resolve(), args.p_table.resolve(),
-                        runtime, form_rules, classify)
+                        runtime, form_rules, classify, kop_env)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

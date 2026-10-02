@@ -62,5 +62,12 @@ resumed in measured ranges. A zero `--count` means all remaining functions.
 `--function-file` selects exact defined function names, one per line, and can
 be combined with a range. Missing or ambiguous names stop the run instead of
 silently changing the measured set.
+`--kop-ids` accepts the two-column output of
+`tools/componentizer/plan/koperation_image_ids.sh BZIMAGE` and passes those
+matching-image BTF IDs to P's ready KOperation lowerings. LLVM 18's direct BPF
+object writer can fail with `Not supported instr: <MCInst 26>` on these
+sidecars. For that exact failure, the driver emits BPF assembly with `llc`
+and an ELF with `llvm-mc`; both logs are kept, and the resulting ELF takes
+the same guest verifier path.
 Raw IR, per-function logs, guest logs and coverage are retained under the
 specified output path; commit only an aggregate table and short summary.

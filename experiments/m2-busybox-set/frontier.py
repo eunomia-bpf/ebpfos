@@ -7,13 +7,13 @@ from collections import Counter, defaultdict
 import csv
 import hashlib
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/componentizer/plan"))
-from koperation_generate import operation  # noqa: E402
 from x86_ir_round import family, lowering  # noqa: E402
 
 
@@ -81,17 +81,20 @@ def main():
                         help="saved vmlinux whole-kernel census directory")
     parser.add_argument("--base-table", required=True, type=Path,
                         help="measured x86 form table, extended with exact LTO forms")
+    parser.add_argument("--generator", type=Path, default=ROOT /
+                        "tools/componentizer/plan/koperation_generate.py",
+                        help="KOperation generator from the selected pass revision")
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path,
                         help="raw per-function and per-form TSV directory")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    operation = runpy.run_path(str(args.generator))["operation"]
     functions = rows(args.census / "inventory/functions.tsv")
     traced = rows(args.executed)
     added = full_catalog(args.base_table, args.census / "whole-forms.tsv",
                          args.out / "whole-form-catalog.tsv")
-    subprocess.run([sys.executable,
-                    str(ROOT / "tools/componentizer/plan/koperation_generate.py"),
+    subprocess.run([sys.executable, str(args.generator),
                     "--table", str(args.out / "whole-form-catalog.tsv"),
                     "--out", str(args.out / "generator")], check=True)
     table_path = args.out / "generator/lowering-table.tsv"

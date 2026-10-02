@@ -6,9 +6,12 @@ import base64
 from collections import Counter, defaultdict
 import csv
 import gzip
+import hashlib
+import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 
 CATEGORIES = ("boot", "mm", "process/exec", "sched/time", "irq",
@@ -147,6 +150,8 @@ def main():
     parser.add_argument("--baseline", type=Path, required=True,
                         help="whole-kernel census vmlinux coverage.tsv")
     parser.add_argument("--trace-kernel-revision", required=True)
+    parser.add_argument("--same-image", action="store_true",
+                        help="trace and per-function census use the same guest image")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     raw = args.raw.resolve()
@@ -155,6 +160,14 @@ def main():
     addresses = sorted(key for key in events if re.fullmatch(r"(?:0x)?[0-9a-f]+", key))
     locations = source_paths(args.vmlinux, addresses)
     baseline = read_baseline(args.baseline)
+    guest_cases = {}
+    guest_failure = None
+    if args.same_image:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] /
+                               "tools/componentizer/whole_kernel"))
+        from run import failure, guest_failure, guest_results
+        for path in sorted((args.baseline.parent / "guests").glob("*/guest.log")):
+            guest_cases.update(guest_results(path.read_text(errors="replace")))
     groups = defaultdict(Counter)
     failures = Counter()
     matches = Counter()
@@ -167,7 +180,16 @@ def main():
             candidates = baseline.get(name, [])
             match = "exact" if len(candidates) == 1 else (
                 "ambiguous" if candidates else "unmatched")
-            row = candidates[0] if match == "exact" else {}
+            row = candidates[0].copy() if match == "exact" else {}
+            if row.get("first_failure") == "verifier_reject" and guest_failure:
+                row["first_failure"] = guest_failure(guest_cases.get(row["id"], ""))
+            elif row.get("first_failure") == "llvm_error" and args.same_image:
+                folder = Path(row["evidence"].split(";", 1)[0])
+                details = "".join((folder / suffix).read_text(errors="replace")
+                                  for suffix in ("codegen-asm.log", "codegen-mc.log")
+                                  if (folder / suffix).exists())
+                if details:
+                    row["first_failure"] = failure("codegen", details)
             source = locations.get(key, "??")
             if source == "??" and row:
                 source = row["source"]
@@ -179,7 +201,7 @@ def main():
                 groups[subsystem]["compiled"] += 1
             if row.get("verified") == "pass":
                 groups[subsystem]["verified"] += 1
-            elif row:
+            elif row.get("first_failure"):
                 failures[row["first_failure"]] += 1
             writer.writerow((name, key if key in locations else "", events[key],
                              source, subsystem, match, row.get("bpf_codegen", ""),
@@ -188,6 +210,17 @@ def main():
     compiled = sum(group["compiled"] for group in groups.values())
     verified = sum(group["verified"] for group in groups.values())
     image_hash = (raw / "image.sha256").read_text().split()[0]
+    if args.same_image:
+        inputs = json.loads((args.baseline.parent / "inputs.json").read_text())
+        measured = hashlib.sha256(Path(inputs["image"]).read_bytes()).hexdigest()
+        guest_hashes = {path.read_text().split()[0] for path in
+                        (args.baseline.parent / "guests").glob("*/kernel-image.sha256")}
+        if measured != image_hash or guest_hashes != {image_hash}:
+            raise RuntimeError("trace and verifier guest images differ")
+    source_label = ("the matching-image vmlinux LTO census" if args.same_image
+                    else "the earlier whole-kernel vmlinux LTO baseline")
+    verifier_label = ("the matching image's" if args.same_image
+                      else "that baseline's")
     lines = [
         "# Minimal BusyBox kernel execution set",
         "",
@@ -198,15 +231,24 @@ def main():
         f"Per-CPU entries: `{entries_per_cpu}`; overruns and dropped events: zero.",
         "",
         f"**{total:,} distinct ftrace-visible kernel function addresses executed** "
-        f"in {sum(events.values()):,} entries. By exact symbol name against the "
-        f"earlier whole-kernel vmlinux LTO baseline: {matches['exact']:,} joined, "
-        f"{compiled:,} compiled to BPF, {verified:,} accepted by that baseline's "
+        f"in {sum(events.values()):,} entries. By exact symbol name against "
+        f"{source_label}: {matches['exact']:,} joined, "
+        f"{compiled:,} compiled to BPF, {verified:,} accepted by {verifier_label} "
         f"stock verifier; {matches['unmatched']:,} unmatched and "
         f"{matches['ambiguous']:,} ambiguous.",
         "",
-        "| Subsystem | Executed | Exact join | BPF compiled | Baseline verified | Unmatched | Ambiguous |",
+        "| Subsystem | Executed | Exact join | BPF compiled | Guest verified | Unmatched | Ambiguous |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
+    if args.same_image:
+        fallback = sum(row["bpf_codegen"] == "pass" and
+                       (Path(row["evidence"].split(";", 1)[0]) /
+                        "codegen-mc.log").exists()
+                       for candidates in baseline.values() for row in candidates)
+        lines[6:6] = [f"{fallback} BPF objects used LLVM assembly output plus "
+                      "`llvm-mc` ELF emission after direct LLVM object emission "
+                      "failed. Every emitted object was submitted to the stock "
+                      "guest loader.", ""]
     for name in CATEGORIES:
         group = groups[name]
         lines.append(f"| {name} | {group['executed']:,} | {group['exact']:,} | "
@@ -224,14 +266,16 @@ def main():
     lines.extend([
         "", "Subsystems use DWARF source paths in the traced image. The boot "
         "row excludes kernel startup and the initial tracefs mounts, which "
-        "precede the trace window. The join uses exact symbol names only. "
-        "The trace kernel has a "
-        "different configuration and revision from the earlier Clang LTO "
-        "baseline, so these baseline outcomes are comparisons, not verifier "
-        "results for the traced image. ftrace omits inline, assembly and "
+        "precede the trace window. The join uses exact symbol names only. " +
+        ("The trace and verifier runs use the same image. " if args.same_image else
+         "The trace kernel has a different configuration and revision from "
+         "the earlier Clang LTO baseline, so those outcomes are comparisons, "
+         "not verifier results for the traced image. ") +
+        "ftrace omits inline, assembly and "
         "uninstrumented functions; the executed count is a lower bound. "
         "Arena compat isolation is not verification.",
-        "", f"Raw console, per-CPU stats and per-function join: `{args.raw}`.", "",
+        "", f"Raw console, per-CPU stats and per-function join: `{args.raw}`. "
+        f"Compiler and guest logs: `{args.baseline.parent}`.", "",
     ])
     args.report.write_text("\n".join(lines))
     print(f"executed={total} exact={matches['exact']} bpf={compiled} verified={verified}")

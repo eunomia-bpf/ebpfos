@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 
-if [ "$#" -ne 5 ]; then
-  echo "usage: $0 LINKED_IR BZIMAGE BOUND_PAIRS KOP_TABLE RAW_OUT" >&2
+if [ "$#" -lt 5 ] || [ "$#" -gt 6 ]; then
+  echo "usage: $0 LINKED_IR BZIMAGE BOUND_PAIRS KOP_TABLE RAW_OUT [EXECUTED_TSV]" >&2
   exit 2
 fi
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
@@ -11,8 +11,9 @@ image=$2
 pairs=$3
 table=$4
 raw=$5
+executed=${6:-"$root/results/m2-busybox-set-20261001/executed-functions.tsv"}
 mkdir -p "$raw"
-python3 - "$root/results/m2-busybox-set-20261001/executed-functions.tsv" \
+python3 - "$executed" \
   "$raw/functions.txt" <<'PY'
 import csv
 import sys
@@ -35,8 +36,11 @@ PY
   )
   set -- --resume --retry-incomplete
 else
-  revision=$(git -C "$root" rev-parse HEAD)
+  revision=${M2_PASS_REVISION:-$(git -C "$root" rev-parse HEAD)}
   set --
+fi
+if [ -n "${M2_KOP_IDS:-}" ]; then
+  set -- "$@" --kop-ids "$M2_KOP_IDS"
 fi
 python3 "$root/tools/componentizer/whole_kernel/run.py" \
   --ir "$ir" --image "$image" --bound-pairs "$pairs" \

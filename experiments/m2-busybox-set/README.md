@@ -71,3 +71,79 @@ and retries incomplete compiler cases. `analyze-current.py` checks all selected
 rows and four-vCPU guest completion before comparing subsystem counts and
 first failures. The rerun uses the saved IR/image, not the traced BusyBox
 image; `current.md` describes the comparison and its limits.
+
+## Matching-image LTO execution set
+
+`same-image.md` removes the trace-to-LTO configuration mismatch. Build a
+traced Clang LTO image from the pinned gitlink with `prepare.py --no-modules`
+and the trace-enabled `.config` from the first recipe:
+
+```sh
+python3 tools/componentizer/whole_kernel/prepare.py \
+  --out /tmp/ebpfos-m2-busybox-lto-20261001 \
+  --config /tmp/busybox-trace-build/.config \
+  --gitlink 860ca4a0b403a18ce27a7244d7084b8bd0f6fff5 \
+  --no-modules --jobs 4
+mkdir -p /tmp/ebpfos-m2-busybox-same-image-20261002
+ln -s /tmp/ebpfos-m2-busybox-same-image-20261002 \
+  results/m2-busybox-same-image-20261002
+sh experiments/m2-busybox-set/run.sh \
+  /tmp/ebpfos-m2-busybox-lto-20261001/build/arch/x86/boot/bzImage \
+  results/m2-busybox-same-image-20261002/trace
+```
+
+Inventory, join, table generation and selected compilation use the same
+linked IR and pinned compiler pass revision:
+
+```sh
+raw=results/m2-busybox-same-image-20261002
+build=/tmp/ebpfos-m2-busybox-lto-20261001
+revision=d9d9aace1c202d0658e1e014aeefa3e434b937c0
+sh tools/componentizer/whole_kernel/build.sh "$raw/split"
+"$raw/split" --input "$build/lto-vmlinux.o.0.4.opt.bc" --out "$raw/inventory"
+python3 experiments/m2-busybox-set/analyze.py --raw "$raw/trace" \
+  --vmlinux "$build/build/vmlinux" --baseline "$raw/inventory/functions.tsv" \
+  --trace-kernel-revision 860ca4a0b403a18ce27a7244d7084b8bd0f6fff5 \
+  --report "$raw/prejoin.md"
+python3 - "$revision" "$raw" <<'PY'
+import pathlib, sys
+sys.path.insert(0, 'tools/componentizer/whole_kernel')
+from run import snapshot_plugin
+out = pathlib.Path(sys.argv[2])
+snapshot_plugin(sys.argv[1], 'tools/componentizer/plan/x86_ir_pass.cpp',
+                out / 'p.so', out / 'p-build.log')
+PY
+P_X86_RECORD="$raw/whole-forms.tsv" opt -load-pass-plugin="$raw/p.so" \
+  -passes=p-x86-inventory -disable-output "$build/lto-vmlinux.o.0.4.opt.bc"
+git show "$revision:tools/componentizer/plan/koperation_generate.py" \
+  > "$raw/koperation_generate.py"
+python3 experiments/m2-busybox-set/frontier.py \
+  --executed "$raw/trace/executed-functions.tsv" --census "$raw" \
+  --base-table experiments/p-planner/x86-asm-table.tsv \
+  --generator "$raw/koperation_generate.py" --out "$raw/frontier" \
+  --report "$raw/frontier.md"
+sh tools/componentizer/plan/koperation_image_ids.sh \
+  "$build/build/arch/x86/boot/bzImage" > "$raw/koperation-ids.tsv"
+M2_PASS_REVISION="$revision" M2_KOP_IDS="$raw/koperation-ids.tsv" \
+  sh experiments/m2-busybox-set/run-current.sh \
+  "$build/lto-vmlinux.o.0.4.opt.bc" "$build/build/arch/x86/boot/bzImage" \
+  results/u-imports-final-20261001/pairs.tsv \
+  "$raw/frontier/generator/lowering-table.tsv" "$raw/current-asm" \
+  "$raw/trace/executed-functions.tsv"
+```
+
+The final same-image join is:
+
+```sh
+python3 experiments/m2-busybox-set/analyze.py \
+  --raw results/m2-busybox-same-image-20261002/trace \
+  --vmlinux /tmp/ebpfos-m2-busybox-lto-20261001/build/vmlinux \
+  --baseline results/m2-busybox-same-image-20261002/current-asm/coverage.tsv \
+  --trace-kernel-revision 860ca4a0b403a18ce27a7244d7084b8bd0f6fff5 \
+  --same-image --report experiments/m2-busybox-set/same-image.md
+```
+
+`--same-image` checks the trace and verifier guest image hashes. The raw
+intermediate inventories, generated table, compiler logs and guest logs are
+under `results/m2-busybox-same-image-20261002/`. The report counts verifier
+admission for synthetic entries, not live component execution.
