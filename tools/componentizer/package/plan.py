@@ -39,15 +39,48 @@ def source_table(source, table):
     return ops_type, targets
 
 
-def resolve(btf, contract, table, route_header, source=None):
+def ir_table(ir_path, table, btf):
+    """Read a macro-expanded ops initializer from the source compiler's IR."""
+    raw = Path(ir_path).read_text()
+    match = re.search(r"^@" + re.escape(table) +
+                      r"\s*=\s*[^\n]*?\bconstant\s+%struct\.(\w+)\s+\{([^\n]*)\}",
+                      raw, re.M)
+    if not match:
+        raise ValueError(f"cannot find compiled initializer for {table}")
+    struct_name, initializer = match.groups()
+    fields, start, depth = [], 0, 0
+    for index, char in enumerate(initializer):
+        depth += (char in "([{<") - (char in ")]}>")
+        if char == "," and depth == 0:
+            fields.append(initializer[start:index].strip())
+            start = index + 1
+    fields.append(initializer[start:].strip())
+    targets = {}
+    for member in btf.ops(struct_name):
+        slot = member["slot"]
+        if slot >= len(fields):
+            raise ValueError(f"BTF slot {slot} exceeds {table} IR initializer")
+        target = re.fullmatch(r"ptr @([A-Za-z_]\w*)", fields[slot])
+        if target:
+            targets[member["name"]] = target[1]
+    return struct_name, targets
+
+
+def resolve(btf, contract, table, route_header, source=None, source_ir=None):
     try:
         plan = planner_table(contract, table)
     except LookupError:
         if source is None:
             raise
-        struct_name, targets = source_table(source, table)
+        try:
+            struct_name, targets = source_table(source, table)
+            origin = "source_initializer"
+        except ValueError:
+            if source_ir is None:
+                raise
+            struct_name, targets = ir_table(source_ir, table, btf)
+            origin = "compiled_initializer"
         source_name = str(source)
-        origin = "source_initializer"
         slots = None
     else:
         slots = {int(entry["slot"]): entry for entry in plan["entry_slots"]}

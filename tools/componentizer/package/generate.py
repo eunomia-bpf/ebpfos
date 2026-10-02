@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--table", action="append", required=True)
     parser.add_argument("--source", type=Path,
                         help="discover an initializer absent from the planner cut")
+    parser.add_argument("--source-ir", type=Path,
+                        help="resolve a macro-expanded initializer from compiled source IR")
     parser.add_argument("--route-header", type=Path, required=True)
     parser.add_argument("--handle-base", type=lambda value: int(value, 0),
                         help="first object handle for grouped file classes")
@@ -27,7 +29,8 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     btf = BTF(args.btf.read_text())
-    plans = [resolve(btf, args.contract, table, args.route_header, args.source)
+    plans = [resolve(btf, args.contract, table, args.route_header,
+                     args.source, args.source_ir)
              for table in args.table]
     if len({plan["ops_type"] for plan in plans}) != 1:
         parser.error("grouped tables must share one ops type")
@@ -42,7 +45,11 @@ def main():
     if result["ops_type"] == "net_device_ops" and len(plans) == 1:
         wrapper = net_wrapper(plans[0], args.advanced_native)
     elif result["ops_type"] == "file_operations" and args.handle_base is not None:
-        wrapper = file_wrapper(plans, args.handle_base)
+        try:
+            wrapper = file_wrapper(plans, args.handle_base)
+        except ValueError as error:
+            wrapper = None
+            (args.out / "unsupported-wrapper.txt").write_text(str(error) + "\n")
         result["handle_base"] = args.handle_base
     elif result["ops_type"] in ("block_device_operations", "blk_mq_ops") and len(plans) == 1:
         wrapper = None

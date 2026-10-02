@@ -135,7 +135,7 @@ def compile_file_callbacks(plans, input_ir, build, out):
         return input_ir
     commands = compile_commands(build)
     owners = symbol_index(commands, missing, linked_objects(build))
-    slices, rows = [], []
+    slices, rows, groups = [], [], {}
     for target in sorted(missing):
         matches = owners[target]
         if len(matches) != 1:
@@ -150,7 +150,9 @@ def compile_file_callbacks(plans, input_ir, build, out):
         except ValueError:
             rows.append((target, "outside_kernel_source", ""))
             continue
-        folder = out / "imports" / target
+        groups.setdefault(owner, (source, []))[1].append(target)
+    for source, targets in groups.values():
+        folder = out / "imports" / source.with_suffix("")
         folder.mkdir(parents=True, exist_ok=True)
         try:
             run([sys.executable,
@@ -159,12 +161,13 @@ def compile_file_callbacks(plans, input_ir, build, out):
                  "--out", folder / "source"], folder / "compile.log")
             imported = folder / "source/source.ll"
             slice_ir = folder / "slice.ll"
-            run(["llvm-extract", "-recursive", "-func=" + target, "-S",
+            run(["llvm-extract", "-recursive",
+                 *("-func=" + target for target in targets), "-S",
                  imported, "-o", slice_ir], folder / "extract.log")
             slices.append(slice_ir)
-            rows.append((target, "compiled", str(source)))
+            rows.extend((target, "compiled", str(source)) for target in targets)
         except (subprocess.CalledProcessError, ValueError):
-            rows.append((target, "compile_failed", str(source)))
+            rows.extend((target, "compile_failed", str(source)) for target in targets)
     (out / "file-imports.tsv").write_text(
         "target\tstatus\tsource\n" +
         "".join("\t".join(row) + "\n" for row in rows))
@@ -181,18 +184,6 @@ def build(args):
     out.mkdir(parents=True, exist_ok=True)
     btf = BTF(args.btf.read_text())
     source = args.source.removeprefix("kernel/")
-    plans = [resolve(btf, args.contract, table, args.route_header,
-                     ROOT / "kernel" / source) for table in args.table]
-    if len({plan["ops_type"] for plan in plans}) != 1:
-        raise ValueError("grouped tables must share an ops type")
-    if len({plan["source"] for plan in plans}) != 1:
-        raise ValueError("grouped tables must share a source translation unit")
-    if plans[0]["ops_type"] == "file_operations" and args.handle_base is None:
-        raise ValueError("file_operations packages need --handle-base")
-    required_file_methods = {
-        (plan["table"], item["name"], item["target"])
-        for plan in plans for item in plan["methods"]
-    } if plans[0]["ops_type"] == "file_operations" else set()
     source_dir = out / "source"
     if args.frontend == "x86":
         if not args.x86_plugin or not args.import_plugin or not args.bound_pairs:
@@ -218,6 +209,18 @@ def build(args):
             compiler += ["--kbuild-build", args.build]
         run(compiler, out / "source-compile.log")
         input_ir = source_dir / "source.ll"
+    plans = [resolve(btf, args.contract, table, args.route_header,
+                     ROOT / "kernel" / source, input_ir) for table in args.table]
+    if len({plan["ops_type"] for plan in plans}) != 1:
+        raise ValueError("grouped tables must share an ops type")
+    if len({plan["source"] for plan in plans}) != 1:
+        raise ValueError("grouped tables must share a source translation unit")
+    if plans[0]["ops_type"] == "file_operations" and args.handle_base is None:
+        raise ValueError("file_operations packages need --handle-base")
+    required_file_methods = {
+        (plan["table"], item["name"], item["target"])
+        for plan in plans for item in plan["methods"]
+    } if plans[0]["ops_type"] == "file_operations" else set()
     if plans[0]["ops_type"] == "file_operations" and args.frontend == "arch":
         input_ir = compile_file_callbacks(plans, input_ir, args.build.resolve(), out)
     if plans[0]["ops_type"] == "file_operations":
