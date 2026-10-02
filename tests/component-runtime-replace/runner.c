@@ -179,7 +179,7 @@ static void publish(struct object *object, unsigned int number)
 {
 	struct version *version = &object->versions[number - 1];
 	struct ebpfos_ioc_root_publish request = {
-		.version = 1, .object_id = object->handle,
+		.version = UINT32_MAX, .object_id = object->handle,
 		.expected_epoch = number - 1, .target_epoch = number,
 		.role_count = 1, .reserved = 0xa5a5a5a5,
 		.roles = { { .admission_fd = version->provider_admission,
