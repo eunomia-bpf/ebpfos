@@ -13,6 +13,7 @@ no longer an admission or verifier restriction.
 | Typed component frame bounds and input/output permissions | `bpf/syscall.c`, `bpf/verifier.c` | **Keep — memory safety.** The verifier limits component context reads and writes to the 304-byte frame. |
 | Exclusive lease of every state map referenced by a provider | `bpf/syscall.c`, `ebpfos/admission.c` | **Keep — state exclusivity.** Foreign programs, userspace writers/mappings and indirect map aliases cannot mutate leased state. A seal can name every map FD used by the provider. |
 | Zero request flags and inactive map FD fields at seal | Former `ebpfos/admission.c` check | **Removed — none.** Only the active map FD form is read; the actual program map set is still leased. |
+| Precheck for a null counted-map pointer | Former `ebpfos/admission.c` check | **Removed — none.** The bounded `memdup_user` copy already rejects an invalid pointer before any map lookup. |
 | Synthetic grant IDs and duplicate program-ID checks in a package | Former `ebpfos/admission.c` staging path | **Removed — none.** The admission FD identifies the one-shot grant; duplicate grant pointers are rejected before staging. The old ID output slot is zero. |
 | Zero expected-epoch field on an unflagged root call | Former `ebpfos/executor_root.c` check | **Removed — none.** The epoch is compared only when the call requests that comparison. |
 | Zero unknown root-call flag bits | Former `ebpfos/executor_root.c` check | **Removed — none.** Only the `EXPECT_EPOCH` bit has behavior; other bits do not change dispatch. |

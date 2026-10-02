@@ -11,9 +11,9 @@
   A 4-vCPU KVM hrtimer saw V1, `-EAGAIN` while quiesced, V2 after publish,
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
-- 4-vCPU KVM 8/8 on clean `f368cbacc`: `results/kvm-test-20261002T061050Z/`.
-  Fixed a host false fail from a split serial print
-  (`results/kvm-test-20261002T060018Z/`); log: `results/r-pinned-clean-kvm-test.log`.
+- 4-vCPU KVM 8/8 with `29dd1b55b`: `results/kvm-test-20261002T061717Z/`.
+  Counted-map pointer copy now handles its own invalid input;
+  log: `results/r-map-pointer-precheck-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
