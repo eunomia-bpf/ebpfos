@@ -24,7 +24,9 @@ This diagnostic must not be used as a component takeover binding.
 
 `pointer_graph.cpp` is a conservative IR report for one pointer argument. It
 follows constant-offset GEPs and pointer loads, records scalar accesses, and
-stops at dynamic offsets, merges and calls. It does not infer aliasing or
+stops at dynamic offsets and calls. It follows PHI/select merges only as
+uncertain candidates, marked with `?` in the path and
+`candidate_after_merge` on later accesses. It does not infer aliasing or
 ownership. Build and run it on saved LLVM IR with:
 
 ```sh

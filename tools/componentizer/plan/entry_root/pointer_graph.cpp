@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Report direct pointer loads reachable from one LLVM function argument.
+// Report direct pointer loads and merge-dependent candidates from one argument.
 // This is a bounded planning inventory, not a pointer provenance proof.
 #include <llvm/IR/DataLayout.h>
 #include <llvm/IR/Instructions.h>
@@ -20,6 +20,7 @@ struct PointerPath {
   std::string path;
   unsigned depth;
   int64_t offset;
+  bool uncertain;
 };
 
 int main(int argc, char **argv) {
@@ -47,13 +48,14 @@ int main(int argc, char **argv) {
   std::queue<PointerPath> queue;
   std::set<Value *> seen;
   Argument *root = function->getArg(index);
-  queue.push({root, "arg" + std::to_string(index), 0, 0});
+  queue.push({root, "arg" + std::to_string(index), 0, 0, false});
   seen.insert(root);
   outs() << "function\targument\tpath\tdepth\taccess\toffset_bytes\tline\tstatus\n";
   auto enqueue = [&](Value *value, const PointerPath &parent,
-                     std::string path, unsigned depth, int64_t offset) {
+                     std::string path, unsigned depth, int64_t offset,
+                     bool uncertain) {
     if (seen.insert(value).second)
-      queue.push({value, std::move(path), depth, offset});
+      queue.push({value, std::move(path), depth, offset, uncertain});
     else
       outs() << function->getName() << '\t' << index << '\t' << parent.path
              << '\t' << parent.depth << "\tmerge\t" << parent.offset
@@ -70,7 +72,7 @@ int main(int argc, char **argv) {
         APInt bytes(layout.getIndexTypeSizeInBits(gep->getPointerOperandType()), 0);
         if (gep->accumulateConstantOffset(layout, bytes))
           enqueue(gep, current, current.path, current.depth,
-                  current.offset + bytes.getSExtValue());
+                  current.offset + bytes.getSExtValue(), current.uncertain);
         else
           outs() << function->getName() << '\t' << index << '\t' << current.path
                  << '\t' << current.depth << "\tgep\t" << current.offset
@@ -80,14 +82,16 @@ int main(int argc, char **argv) {
       }
       if (isa<BitCastInst>(instruction) || isa<AddrSpaceCastInst>(instruction) ||
           isa<FreezeInst>(instruction)) {
-        enqueue(instruction, current, current.path, current.depth, current.offset);
+        enqueue(instruction, current, current.path, current.depth,
+                current.offset, current.uncertain);
         continue;
       }
       auto emit = [&](StringRef access, StringRef status) {
         outs() << function->getName() << '\t' << index << '\t' << current.path
                << '\t' << current.depth << '\t' << access << '\t'
                << current.offset << '\t' << instruction->getDebugLoc().getLine()
-               << '\t' << status << '\n';
+               << '\t' << (current.uncertain && access != "merge" ?
+                            "candidate_after_merge" : status) << '\n';
       };
       if (auto *load = dyn_cast<LoadInst>(instruction)) {
         if (load->getPointerOperand() != current.value) continue;
@@ -95,7 +99,7 @@ int main(int argc, char **argv) {
           emit("pointer_load", "nested_root_needs_binding");
           enqueue(load, current,
                   current.path + "+" + std::to_string(current.offset) + "*",
-                  current.depth + 1, 0);
+                  current.depth + 1, 0, current.uncertain);
         } else {
           emit("scalar_load", "direct_access");
         }
@@ -106,6 +110,8 @@ int main(int argc, char **argv) {
           emit("escape", "stored_pointer_unresolved");
       } else if (isa<PHINode>(instruction) || isa<SelectInst>(instruction)) {
         emit("merge", "merged_pointer_unresolved");
+        enqueue(instruction, current, current.path + "?", current.depth,
+                current.offset, true);
       } else if (isa<CallBase>(instruction)) {
         emit("call", "callee_effect_unresolved");
       }
