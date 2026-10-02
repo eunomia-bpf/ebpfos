@@ -30,7 +30,10 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 | M3 | assistant | Char devices complete; ramfs page-cache boundary blocked; `null_blk` no-storage completion complete | Live fd and request queue cutovers, fault fallback and return to native in KVM |
 
 Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis,
-`experiments/e2-ownership/`). Paused: X (paper draft `d439246`; experiments first). Stopped: C, E3, T (hand-written components).
+`experiments/e2-ownership/`), contributor duty (differential for every passing
+generated package — char `a4f0b07`, dummy `78f18d0`, veth `e4c04b92` — plus
+the `experiments/a-asm` inventory `1460542`). Paused: X (paper draft
+`d439246`; experiments first). Stopped: C, E3, T (hand-written components).
 
 ## Key results so far
 
