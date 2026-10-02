@@ -5,7 +5,8 @@ import pathlib
 import subprocess
 import tempfile
 
-from plan import (attach_lock_candidates, attach_wait_handoffs, attach_wait_ir_evidence,
+from plan import (attach_lock_candidates, attach_service_declarations,
+                  attach_wait_handoffs, attach_wait_ir_evidence,
                   combined_cut, cut,
                   exact_access_counts, external_definitions, external_entries)
 
@@ -142,6 +143,18 @@ def main():
             assert evidence["provider_status"] == "same_operand_ordered_block"
             assert evidence["caller_status"] == "held_on_all_reachable_paths"
             assert evidence["caller_ssa_operand"] == "%3"
+        service_report = pathlib.Path(directory) / "services.tsv"
+        service_report.write_text(
+            "consumer\tcallee\teffect_kind\tllvm_signature\tstatus\tprovider\tconsumer_c\tprovider_c\n"
+            "drivers/example.c\twait_handoff\twait\ti32 (ptr, ptr)\tc_prototype_match\t"
+            "kernel/wait.c\tint (wait_queue_head *)\tint (wait_queue_head *)\n"
+            "drivers/example.c\tpartial_wait\twait\ti32 (ptr, ptr)\tmissing_or_ambiguous_dwarf\t"
+            "kernel/wait.c\t-\t-\n")
+        attach_service_declarations(audit, imported, service_report)
+        assert wait["native_declaration_evidence"]["status"] == "c_prototype_match"
+        assert partial["native_declaration_evidence"]["status"] == "missing_or_ambiguous_dwarf"
+        assert audit["objects"]["example"]["combined_cut"]["imports"][0][
+            "native_declaration_evidence"]["provider"] == "kernel/wait.c"
         audit_ir = pathlib.Path(directory) / "ir"
         audit_ir.mkdir()
         (audit_ir / "example.tsv").write_text(

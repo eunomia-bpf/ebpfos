@@ -369,6 +369,11 @@ objects:
           caller_status: held_on_all_reachable_paths
           caller_block: '35'
           caller_ssa_operand: '%17'
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+        provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
     - caller: eventfd_write
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:265
@@ -398,6 +403,11 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, unsigned int, void *)
+        provider_c: void (wait_queue_head *, unsigned int, void *)
     - caller: eventfd_read
       callee: do_wait_intr_irq
       location: kernel/fs/eventfd.c:230
@@ -424,6 +434,11 @@ objects:
           caller_status: held_on_all_reachable_paths
           caller_block: '34'
           caller_ssa_operand: '%12'
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+        provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
     - caller: eventfd_read
       callee: __trace_set_current_state
       location: kernel/fs/eventfd.c:230
@@ -453,12 +468,22 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, unsigned int, void *)
+        provider_c: void (wait_queue_head *, unsigned int, void *)
     - caller: eventfd_release
       callee: __wake_up
       location: kernel/fs/eventfd.c:113
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+        provider_c: int (wait_queue_head *, unsigned int, int, void *)
     - caller: eventfd_show_fdinfo
       callee: seq_printf
       location: kernel/fs/eventfd.c:292
@@ -999,6 +1024,11 @@ objects:
             caller_status: held_on_all_reachable_paths
             caller_block: '34'
             caller_ssa_operand: '%12'
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+          provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
       - source: fs/eventfd.c
         caller: eventfd_read
         callee: __trace_set_current_state
@@ -1030,6 +1060,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, unsigned int, void *)
+          provider_c: void (wait_queue_head *, unsigned int, void *)
       - source: fs/eventfd.c
         caller: eventfd_release
         callee: __wake_up
@@ -1037,6 +1072,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+          provider_c: int (wait_queue_head *, unsigned int, int, void *)
       - source: fs/eventfd.c
         caller: eventfd_show_fdinfo
         callee: seq_printf
@@ -1070,6 +1110,11 @@ objects:
             caller_status: held_on_all_reachable_paths
             caller_block: '35'
             caller_ssa_operand: '%17'
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head_t *, wait_queue_entry_t *)
+          provider_c: int (wait_queue_head_t *, wait_queue_entry_t *)
       - source: fs/eventfd.c
         caller: eventfd_write
         callee: __trace_set_current_state
@@ -1101,6 +1146,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, unsigned int, void *)
+          provider_c: void (wait_queue_head *, unsigned int, void *)
       inlined_helpers:
       - source: fs/eventfd.c
         caller: eventfd_ctx_put
@@ -3656,12 +3706,22 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_unlock
       callee: mutex_unlock
       location: kernel/fs/pipe.c:98
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_is_unprivileged_user
       callee: capable
       location: kernel/fs/pipe.c:789
@@ -3737,12 +3797,22 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
+        provider_c: void (wait_queue_head *, const char *, lock_class_key *)
     - caller: alloc_pipe_info
       callee: __init_waitqueue_head
       location: kernel/fs/pipe.c:822
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
+        provider_c: void (wait_queue_head *, const char *, lock_class_key *)
     - caller: alloc_pipe_info
       callee: kfree
       location: kernel/fs/pipe.c:835
@@ -3836,12 +3906,22 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_ioctl
       callee: mutex_unlock
       location: kernel/fs/pipe.c:635
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_ioctl
       callee: <indirect>
       location: kernel/fs/pipe.c:637
@@ -3853,6 +3933,11 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: fifo_open
       callee: stream_open
       location: kernel/fs/pipe.c:1157
@@ -3864,66 +3949,121 @@ objects:
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: fifo_open
       callee: __wake_up
       location: kernel/fs/pipe.c:1229
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+        provider_c: int (wait_queue_head *, unsigned int, int, void *)
     - caller: fifo_open
       callee: __wake_up
       location: kernel/fs/pipe.c:1235
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+        provider_c: int (wait_queue_head *, unsigned int, int, void *)
     - caller: fifo_open
       callee: mutex_unlock
       location: kernel/fs/pipe.c:1240
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_release
       callee: mutex_lock
       location: kernel/fs/pipe.c:729
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_release
       callee: __wake_up
       location: kernel/fs/pipe.c:737
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+        provider_c: int (wait_queue_head *, unsigned int, int, void *)
     - caller: pipe_release
       callee: __wake_up
       location: kernel/fs/pipe.c:738
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+        provider_c: int (wait_queue_head *, unsigned int, int, void *)
     - caller: pipe_release
       callee: kill_fasync
       location: kernel/fs/pipe.c:739
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: fasync
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: fs/fcntl.c
+        consumer_c: void (fasync_struct **, int, int)
+        provider_c: void (fasync_struct **, int, int)
     - caller: pipe_release
       callee: kill_fasync
       location: kernel/fs/pipe.c:740
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: fasync
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: fs/fcntl.c
+        consumer_c: void (fasync_struct **, int, int)
+        provider_c: void (fasync_struct **, int, int)
     - caller: pipe_release
       callee: mutex_unlock
       location: kernel/fs/pipe.c:742
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_fasync
       callee: mutex_lock
       location: kernel/fs/pipe.c:754
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: pipe_fasync
       callee: fasync_helper
       location: kernel/fs/pipe.c:756
@@ -3945,12 +4085,22 @@ objects:
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_read
       callee: mutex_lock
       location: kernel/fs/pipe.c:282
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_read
       callee: <indirect>
       location: kernel/fs/pipe.c:294
@@ -3967,72 +4117,132 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_read
       callee: init_wait_entry
       location: kernel/fs/pipe.c:388
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_entry *, int)
+        provider_c: void (wait_queue_entry *, int)
     - caller: anon_pipe_read
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:388
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
+        provider_c: long (wait_queue_head *, wait_queue_entry *, int)
     - caller: anon_pipe_read
       callee: schedule
       location: kernel/fs/pipe.c:388
       must_lock: wait:pipe_inode_info.rd_wait
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/core.c
+        consumer_c: void ()
+        provider_c: void ()
     - caller: anon_pipe_read
       callee: finish_wait
       location: kernel/fs/pipe.c:388
       must_lock: wait:pipe_inode_info.rd_wait
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, wait_queue_entry *)
+        provider_c: void (wait_queue_head *, wait_queue_entry *)
     - caller: anon_pipe_read
       callee: mutex_lock
       location: kernel/fs/pipe.c:392
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_read
       callee: mutex_unlock
       location: kernel/fs/pipe.c:396
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_read
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:399
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, unsigned int, void *)
+        provider_c: void (wait_queue_head *, unsigned int, void *)
     - caller: anon_pipe_read
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:401
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, unsigned int, void *)
+        provider_c: void (wait_queue_head *, unsigned int, void *)
     - caller: anon_pipe_read
       callee: kill_fasync
       location: kernel/fs/pipe.c:402
       must_lock: '-'
       classification: L1_service
       effect_kind: fasync
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: fs/fcntl.c
+        consumer_c: void (fasync_struct **, int, int)
+        provider_c: void (fasync_struct **, int, int)
     - caller: anon_pipe_write
       callee: mutex_lock
       location: kernel/fs/pipe.c:458
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_write
       callee: send_sig
       location: kernel/fs/pipe.c:462
       must_lock: mutex:unknown
       classification: L1_service
       effect_kind: signal
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/signal.c
+        consumer_c: int (int, task_struct *, int)
+        provider_c: int (int, task_struct *, int)
     - caller: anon_pipe_write
       callee: copy_page_from_iter
       location: kernel/fs/pipe.c:488
@@ -4044,6 +4254,11 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: signal
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/signal.c
+        consumer_c: int (int, task_struct *, int)
+        provider_c: int (int, task_struct *, int)
     - caller: anon_pipe_write
       callee: copy_page_from_iter
       location: kernel/fs/pipe.c:522
@@ -4055,72 +4270,132 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:571
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, unsigned int, void *)
+        provider_c: void (wait_queue_head *, unsigned int, void *)
     - caller: anon_pipe_write
       callee: kill_fasync
       location: kernel/fs/pipe.c:572
       must_lock: '-'
       classification: L1_service
       effect_kind: fasync
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: fs/fcntl.c
+        consumer_c: void (fasync_struct **, int, int)
+        provider_c: void (fasync_struct **, int, int)
     - caller: anon_pipe_write
       callee: init_wait_entry
       location: kernel/fs/pipe.c:573
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_entry *, int)
+        provider_c: void (wait_queue_entry *, int)
     - caller: anon_pipe_write
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:573
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
+        provider_c: long (wait_queue_head *, wait_queue_entry *, int)
     - caller: anon_pipe_write
       callee: schedule
       location: kernel/fs/pipe.c:573
       must_lock: wait:pipe_inode_info.wr_wait
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/core.c
+        consumer_c: void ()
+        provider_c: void ()
     - caller: anon_pipe_write
       callee: finish_wait
       location: kernel/fs/pipe.c:573
       must_lock: wait:pipe_inode_info.wr_wait
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, wait_queue_entry *)
+        provider_c: void (wait_queue_head *, wait_queue_entry *)
     - caller: anon_pipe_write
       callee: mutex_lock
       location: kernel/fs/pipe.c:574
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_write
       callee: mutex_unlock
       location: kernel/fs/pipe.c:581
       must_lock: '-'
       classification: L1_service
       effect_kind: lock
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/locking/mutex.c
+        consumer_c: void (mutex *)
+        provider_c: void (mutex *)
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:596
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, unsigned int, void *)
+        provider_c: void (wait_queue_head *, unsigned int, void *)
     - caller: anon_pipe_write
       callee: kill_fasync
       location: kernel/fs/pipe.c:597
       must_lock: '-'
       classification: L1_service
       effect_kind: fasync
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: fs/fcntl.c
+        consumer_c: void (fasync_struct **, int, int)
+        provider_c: void (fasync_struct **, int, int)
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:599
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, unsigned int, void *)
+        provider_c: void (wait_queue_head *, unsigned int, void *)
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -4191,24 +4466,44 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: wake
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+        provider_c: int (wait_queue_head *, unsigned int, int, void *)
     - caller: wait_for_partner
       callee: prepare_to_wait
       location: kernel/fs/pipe.c:1105
       must_lock: '-'
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, wait_queue_entry *, int)
+        provider_c: void (wait_queue_head *, wait_queue_entry *, int)
     - caller: wait_for_partner
       callee: schedule
       location: kernel/fs/pipe.c:1107
       must_lock: wait:pipe_inode_info.rd_wait
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/core.c
+        consumer_c: void ()
+        provider_c: void ()
     - caller: wait_for_partner
       callee: finish_wait
       location: kernel/fs/pipe.c:1108
       must_lock: wait:pipe_inode_info.rd_wait
       classification: L1_service
       effect_kind: wait
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: kernel/sched/build_utility.c
+        consumer_c: void (wait_queue_head *, wait_queue_entry *)
+        provider_c: void (wait_queue_head *, wait_queue_entry *)
     inlined_helpers:
     - caller: account_pipe_buffers
       helper: atomic_long_add_return
@@ -7036,6 +7331,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
+          provider_c: void (wait_queue_head *, const char *, lock_class_key *)
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: __init_waitqueue_head
@@ -7043,6 +7343,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, const char *, lock_class_key *)
+          provider_c: void (wait_queue_head *, const char *, lock_class_key *)
       - source: fs/pipe.c
         caller: alloc_pipe_info
         callee: kfree
@@ -7081,6 +7386,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: <indirect>
@@ -7100,6 +7410,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: init_wait_entry
@@ -7107,6 +7422,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_entry *, int)
+          provider_c: void (wait_queue_entry *, int)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: prepare_to_wait_event
@@ -7114,6 +7434,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
+          provider_c: long (wait_queue_head *, wait_queue_entry *, int)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: schedule
@@ -7121,6 +7446,11 @@ objects:
         must_lock: wait:pipe_inode_info.rd_wait
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/core.c
+          consumer_c: void ()
+          provider_c: void ()
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: finish_wait
@@ -7128,6 +7458,11 @@ objects:
         must_lock: wait:pipe_inode_info.rd_wait
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, wait_queue_entry *)
+          provider_c: void (wait_queue_head *, wait_queue_entry *)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: mutex_lock
@@ -7135,6 +7470,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: mutex_unlock
@@ -7142,6 +7482,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: __wake_up_sync_key
@@ -7149,6 +7494,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, unsigned int, void *)
+          provider_c: void (wait_queue_head *, unsigned int, void *)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: __wake_up_sync_key
@@ -7156,6 +7506,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, unsigned int, void *)
+          provider_c: void (wait_queue_head *, unsigned int, void *)
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: kill_fasync
@@ -7163,6 +7518,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: fasync
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: fs/fcntl.c
+          consumer_c: void (fasync_struct **, int, int)
+          provider_c: void (fasync_struct **, int, int)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_lock
@@ -7170,6 +7530,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: send_sig
@@ -7177,6 +7542,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: signal
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/signal.c
+          consumer_c: int (int, task_struct *, int)
+          provider_c: int (int, task_struct *, int)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: copy_page_from_iter
@@ -7190,6 +7560,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: signal
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/signal.c
+          consumer_c: int (int, task_struct *, int)
+          provider_c: int (int, task_struct *, int)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: anon_pipe_get_page
@@ -7215,6 +7590,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
@@ -7222,6 +7602,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, unsigned int, void *)
+          provider_c: void (wait_queue_head *, unsigned int, void *)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: kill_fasync
@@ -7229,6 +7614,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: fasync
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: fs/fcntl.c
+          consumer_c: void (fasync_struct **, int, int)
+          provider_c: void (fasync_struct **, int, int)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: init_wait_entry
@@ -7236,6 +7626,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_entry *, int)
+          provider_c: void (wait_queue_entry *, int)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: prepare_to_wait_event
@@ -7243,6 +7638,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: long (wait_queue_head *, wait_queue_entry *, int)
+          provider_c: long (wait_queue_head *, wait_queue_entry *, int)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: schedule
@@ -7250,6 +7650,11 @@ objects:
         must_lock: wait:pipe_inode_info.wr_wait
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/core.c
+          consumer_c: void ()
+          provider_c: void ()
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: finish_wait
@@ -7257,6 +7662,11 @@ objects:
         must_lock: wait:pipe_inode_info.wr_wait
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, wait_queue_entry *)
+          provider_c: void (wait_queue_head *, wait_queue_entry *)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_lock
@@ -7264,6 +7674,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_unlock
@@ -7271,6 +7686,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
@@ -7278,6 +7698,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, unsigned int, void *)
+          provider_c: void (wait_queue_head *, unsigned int, void *)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: kill_fasync
@@ -7285,6 +7710,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: fasync
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: fs/fcntl.c
+          consumer_c: void (fasync_struct **, int, int)
+          provider_c: void (fasync_struct **, int, int)
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
@@ -7292,6 +7722,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, unsigned int, void *)
+          provider_c: void (wait_queue_head *, unsigned int, void *)
       - source: fs/pipe.c
         caller: fifo_open
         callee: mutex_lock
@@ -7299,6 +7734,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: fifo_open
         callee: stream_open
@@ -7312,6 +7752,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: fifo_open
         callee: __wake_up
@@ -7319,6 +7764,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+          provider_c: int (wait_queue_head *, unsigned int, int, void *)
       - source: fs/pipe.c
         caller: fifo_open
         callee: __wake_up
@@ -7326,6 +7776,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+          provider_c: int (wait_queue_head *, unsigned int, int, void *)
       - source: fs/pipe.c
         caller: fifo_open
         callee: mutex_unlock
@@ -7333,6 +7788,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: free_pipe_info
         callee: free_uid
@@ -7402,6 +7862,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: pipe_fasync
         callee: fasync_helper
@@ -7427,6 +7892,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: mutex_lock
@@ -7434,6 +7904,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: mutex_unlock
@@ -7441,6 +7916,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: <indirect>
@@ -7454,6 +7934,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: pipe_release
         callee: mutex_lock
@@ -7461,6 +7946,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: pipe_release
         callee: __wake_up
@@ -7468,6 +7958,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+          provider_c: int (wait_queue_head *, unsigned int, int, void *)
       - source: fs/pipe.c
         caller: pipe_release
         callee: __wake_up
@@ -7475,6 +7970,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+          provider_c: int (wait_queue_head *, unsigned int, int, void *)
       - source: fs/pipe.c
         caller: pipe_release
         callee: kill_fasync
@@ -7482,6 +7982,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: fasync
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: fs/fcntl.c
+          consumer_c: void (fasync_struct **, int, int)
+          provider_c: void (fasync_struct **, int, int)
       - source: fs/pipe.c
         caller: pipe_release
         callee: kill_fasync
@@ -7489,6 +7994,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: fasync
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: fs/fcntl.c
+          consumer_c: void (fasync_struct **, int, int)
+          provider_c: void (fasync_struct **, int, int)
       - source: fs/pipe.c
         caller: pipe_release
         callee: mutex_unlock
@@ -7496,6 +8006,11 @@ objects:
         must_lock: mutex:unknown
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: pipe_unlock
         callee: mutex_unlock
@@ -7503,6 +8018,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: lock
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/locking/mutex.c
+          consumer_c: void (mutex *)
+          provider_c: void (mutex *)
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: prepare_to_wait
@@ -7510,6 +8030,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, wait_queue_entry *, int)
+          provider_c: void (wait_queue_head *, wait_queue_entry *, int)
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: schedule
@@ -7517,6 +8042,11 @@ objects:
         must_lock: wait:pipe_inode_info.rd_wait
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/core.c
+          consumer_c: void ()
+          provider_c: void ()
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: finish_wait
@@ -7524,6 +8054,11 @@ objects:
         must_lock: wait:pipe_inode_info.rd_wait
         classification: L1_service
         effect_kind: wait
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: void (wait_queue_head *, wait_queue_entry *)
+          provider_c: void (wait_queue_head *, wait_queue_entry *)
       - source: fs/pipe.c
         caller: wake_up_partner
         callee: __wake_up
@@ -7531,6 +8066,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: wake
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: kernel/sched/build_utility.c
+          consumer_c: int (wait_queue_head *, unsigned int, int, void *)
+          provider_c: int (wait_queue_head *, unsigned int, int, void *)
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: kfree
@@ -9126,6 +9666,11 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: net
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: net/core/skbuff.c
+        consumer_c: void (sk_buff *)
+        provider_c: void (sk_buff *)
     - caller: dummy_get_stats64
       callee: dev_lstats_read
       location: kernel/drivers/net/dummy.c:59
@@ -9190,12 +9735,22 @@ objects:
       must_lock: '-'
       classification: L1_service
       effect_kind: net
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: net/sched/sch_generic.c
+        consumer_c: void (net_device *)
+        provider_c: void (net_device *)
     - caller: dummy_change_carrier
       callee: netif_carrier_off
       location: kernel/drivers/net/dummy.c:84
       must_lock: '-'
       classification: L1_service
       effect_kind: net
+      native_declaration_evidence:
+        status: c_prototype_match
+        provider: net/sched/sch_generic.c
+        consumer_c: void (net_device *)
+        provider_c: void (net_device *)
     inlined_helpers:
     - caller: dummy_setup
       helper: eth_hw_addr_random
@@ -9312,6 +9867,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: net
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: net/sched/sch_generic.c
+          consumer_c: void (net_device *)
+          provider_c: void (net_device *)
       - source: drivers/net/dummy.c
         caller: dummy_change_carrier
         callee: netif_carrier_off
@@ -9319,6 +9879,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: net
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: net/sched/sch_generic.c
+          consumer_c: void (net_device *)
+          provider_c: void (net_device *)
       - source: drivers/net/dummy.c
         caller: dummy_get_stats64
         callee: dev_lstats_read
@@ -9417,6 +9982,11 @@ objects:
         must_lock: '-'
         classification: L1_service
         effect_kind: net
+        native_declaration_evidence:
+          status: c_prototype_match
+          provider: net/core/skbuff.c
+          consumer_c: void (sk_buff *)
+          provider_c: void (sk_buff *)
       inlined_helpers:
       - source: drivers/net/dummy.c
         caller: dummy_setup

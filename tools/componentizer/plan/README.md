@@ -233,6 +233,11 @@ provider only when one external in-Kbuild definition has the consumer's LLVM
 signature, then compares consumer declaration and provider definition DWARF.
 This describes the native Linux call, not a registered L1 binding or proof of
 pointer ownership, lock discipline, or lifetime.
+With `--service-dwarf-report` on the planner invocation, each matching
+`L1_service` import carries this bounded result in
+`native_declaration_evidence`. Use the `service-dwarf.tsv` generated from the
+same saved Kbuild inputs. The reported provider is the native Linux
+definition; it does not name a callable L1 service.
 
 `module_machine_frontier.py` reports executable assembly retained in U's
 linked closures. Given its module-assembly TSV, the planner's in-Kbuild

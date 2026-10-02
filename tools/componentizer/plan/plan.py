@@ -833,6 +833,25 @@ def attach_wait_ir_evidence(contracts, provider_report, caller_report, consumer_
                     }
 
 
+def attach_service_declarations(contracts, data, report):
+    with report.open(newline="") as file:
+        rows = {(row["consumer"], row["callee"], row["effect_kind"]): row
+                for row in csv.DictReader(file, delimiter="\t")}
+    for plan in contracts["objects"].values():
+        for cut in (plan, plan["combined_cut"]):
+            for imp in cut["imports"]:
+                if imp["classification"] != "L1_service":
+                    continue
+                source = imp.get("source", plan["source"])
+                key = (source, imp["callee"], imp["effect_kind"])
+                row = rows.get(key)
+                if row is None or row["llvm_signature"] != data[source]["signatures"].get(imp["callee"]):
+                    raise ValueError(f"missing or stale service declaration audit: {key}")
+                imp["native_declaration_evidence"] = {
+                    "status": row["status"], "provider": row["provider"],
+                    "consumer_c": row["consumer_c"], "provider_c": row["provider_c"]}
+
+
 def exact_access_counts(ir, sought):
     counts = collections.Counter()
     for kind, module, fields in records(ir, "E2IR"):
@@ -982,6 +1001,8 @@ def main():
                         help="same-build caller lock-path IR audit TSV")
     parser.add_argument("--wait-caller-source",
                         help="source unit for the caller IR audit, relative to the kernel tree")
+    parser.add_argument("--service-dwarf-report", type=pathlib.Path,
+                        help="same-build native service C declaration audit TSV")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--raw-out", type=pathlib.Path, required=True)
     parser.add_argument("--syscall-table", type=pathlib.Path,
@@ -1021,6 +1042,8 @@ def main():
     if args.wait_caller_ir:
         attach_wait_ir_evidence(contracts, args.wait_provider_ir, args.wait_caller_ir,
                                 args.wait_caller_source)
+    if args.service_dwarf_report:
+        attach_service_declarations(contracts, data, args.service_dwarf_report)
     if args.btf_checker:
         contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs or "
                                   "recursive BTF type-shape match; pointer ownership, lifetime "
