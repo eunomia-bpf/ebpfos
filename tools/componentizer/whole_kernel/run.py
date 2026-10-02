@@ -202,7 +202,7 @@ def guest_failure(detail):
         verifier = ""
     patterns = (
         ("missing_program_type", r"program type.*not specified|failed to guess program type"),
-        ("verifier_line_info", r"Invalid line_info"),
+        ("verifier_line_info", r"Invalid line_info|Invalid insn code at line_info|missing bpf_line_info"),
         ("verifier_func_info", r"func_info BTF section doesn't match subprog layout"),
         ("verifier_invalid_access", r"invalid mem access|invalid access to map value|invalid indirect read"),
         ("verifier_pointer_type", r"reference type.*cannot be determined|R\d+ type=.*expected|pointer type"),

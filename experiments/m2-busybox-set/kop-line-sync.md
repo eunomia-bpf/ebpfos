@@ -1,7 +1,9 @@
 # KOperation proof image BTF line offsets
 
-The clean pinned BusyBox census had four `Invalid line_info` stops. All four
-objects contain compiler-barrier KOperation calls. The pinned kernel copied
+The clean pinned BusyBox census had ten line-metadata stops: four explicit
+`Invalid line_info` and six `Invalid insn code at line_info`. The latter were
+initially classified as generic verifier rejections. All four explicit cases
+contain compiler-barrier KOperation calls. The pinned kernel copied
 and validated BTF line records after expanding KOperation proofs; sidecar
 removal had already shortened the temporary program, so late records still
 described the original instruction layout and exceeded its new length.
@@ -35,4 +37,6 @@ patch-isolation diagnostic, not a matching-image global baseline or component
 execution. Raw compiler objects, KVM log and per-function rows:
 `results/m2-kop-line-trial-20261002/`. Raw isolated build and KOperation IDs:
 `results/m2-kop-funcinfo-20261002/`. Arena compat isolation is not
-verification.
+verification. A later clean build from the committed `08c459978` gitlink
+cleared all ten line-metadata stops in its traced-function census. That
+same-image run is reported in `clean-line-pinned.md`.
