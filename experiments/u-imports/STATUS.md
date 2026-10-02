@@ -1,5 +1,16 @@
 # U status (2026-10-02)
 
+- Pipe-write slice (`experiments/m2-busybox-set/slice.md`): generic preemption
+  pair lowering uses the stock verifier-tracked kfuncs. Paired four-vCPU KVM
+  runs and direct compilation remain 1/16 BPF and 1/16 admitted, delta 0/0.
+  The balanced probe admits; an unbalanced probe is rejected. Raw evidence:
+  `results/u-busybox-slice-preempt-20261002/`; details in
+  `BUSYBOX-PREEMPT-PAIR.md`.
+- Latest complete matching-image set: 122/1,021 BPF and 17/1,021 admissions
+  (`results/m2-busybox-percpu16-20261002/full-local/coverage.tsv`). No
+  composed execution yet. Next: typed per-CPU pointer and remaining machine
+  operations on the pipe-write slice, then real composed execution.
+
 - Latest U matching-image BusyBox run: 992 executed functions on a real
   four-vCPU KVM guest. Generic CPU-feature branch lowering moves paired runs
   from 101 to 102 BPF objects and leaves 16 stock-verifier admissions.
@@ -15,8 +26,3 @@
 - Earlier matching-image TSC/CPU-feature result: 100 to 103 BPF objects and
   14 to 16 admissions on a 998-function image; see `BUSYBOX-MACHINE.md` and
   `results/u-busybox-main-20261002/`.
-- Next: prioritize the `ksys_write` pipe-write path in
-  `experiments/m2-busybox-set/slice.md`, starting from its exact native
-  imports and operation blockers. The slice's latest complete same-image
-  metric is 122 BPF / 17 admissions; 1/16 visible path functions is admitted.
-  No live takeover or `D_L` reduction; synthetic admission is not execution.

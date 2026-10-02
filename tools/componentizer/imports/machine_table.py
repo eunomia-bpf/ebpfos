@@ -13,6 +13,14 @@ def machine_kind(row):
     asm, constraints, signature = (
         base64.b64decode(row[key]).decode() for key in
         ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (asm == "incl %gs:$0" and signature == "void (ptr, ptr)" and
+            constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
+        return "u_preempt_disable_if_preempt_count"
+    if (row["side_effect"] == "1" and asm == "decl %gs:$0" and
+            signature == "i8 (ptr, ptr)" and
+            constraints ==
+            "=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}"):
+        return "u_preempt_enable_if_preempt_count"
     if (row["side_effect"] == "1" and row["call_kind"] == "callbr" and
             signature == "void (i16, i32, ptr)" and
             constraints == "i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}" and

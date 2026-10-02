@@ -111,6 +111,68 @@ static bool percpuRead16(const InlineAsm &assembly, const CallBase &call) {
              "=r,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool preemptEnableFlagUsers(const CallBase &call) {
+  bool sawSchedule = false;
+  for (const User *user : call.users()) {
+    if (isa<DbgInfoIntrinsic>(user)) continue;
+    auto *compare = dyn_cast<ICmpInst>(user);
+    if (!compare || compare->getOperand(0) != &call)
+      return false;
+    auto *number = dyn_cast<ConstantInt>(compare->getOperand(1));
+    if (!number) return false;
+    if (compare->getPredicate() == ICmpInst::ICMP_ULT &&
+        number->equalsInt(2)) {
+      if (!all_of(compare->users(), [](const User *use) {
+            auto *assume = dyn_cast<IntrinsicInst>(use);
+            return assume && assume->getIntrinsicID() == Intrinsic::assume;
+          }))
+        return false;
+      continue;
+    }
+    if (compare->getPredicate() != ICmpInst::ICMP_EQ ||
+        !number->isZero() || !compare->hasOneUse())
+      return false;
+    auto *branch = dyn_cast<BranchInst>(*compare->user_begin());
+    if (!branch || !branch->isConditional() ||
+        branch->getCondition() != compare)
+      return false;
+    // The false edge is the source preempt_enable() schedule thunk. The
+    // native kfunc already performs that scheduling when it enables preemption.
+    bool thunk = any_of(*branch->getSuccessor(1), [](const Instruction &insn) {
+      auto *next = dyn_cast<CallBase>(&insn);
+      auto *assembly = next ? dyn_cast<InlineAsm>(next->getCalledOperand()) : nullptr;
+      return assembly && assembly->getAsmString() ==
+                             "call preempt_schedule_thunk";
+    });
+    if (!thunk) return false;
+    sawSchedule = true;
+  }
+  return sawSchedule;
+}
+
+static int preemptCountKind(const InlineAsm &assembly, const CallBase &call) {
+  if (!isa<CallInst>(call) || call.arg_size() != 2 ||
+      call.getArgOperand(0) != call.getArgOperand(1))
+    return -1;
+  auto *global = dyn_cast<GlobalVariable>(call.getArgOperand(0)->stripPointerCasts());
+  if (!global || global->getName() != "__preempt_count" ||
+      !global->getSection().starts_with(".data..percpu"))
+    return -1;
+  if (assembly.getAsmString() == "incl %gs:$0" &&
+      call.getType()->isVoidTy() &&
+      assembly.getConstraintString() ==
+          "=*m,*m,~{dirflag},~{fpsr},~{flags}")
+    return 0;
+  if (assembly.hasSideEffects() &&
+      assembly.getAsmString() == "decl %gs:$0" &&
+      call.getType()->isIntegerTy(8) &&
+      assembly.getConstraintString() ==
+          "=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}" &&
+      preemptEnableFlagUsers(call))
+    return 1;
+  return -1;
+}
+
 static GlobalVariable *percpuGlobal(
     Value *pointer, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
   auto *global = dyn_cast<GlobalVariable>(pointer->stripPointerCasts());
@@ -219,6 +281,8 @@ static void describeImports(Module &module) {
   };
   describe("bpf_ebpfos_effect_tsc", {u64, u32});
   describe("bpf_ebpfos_effect_cpu_feature", {u32, u32});
+  describe("bpf_preempt_disable", {nullptr});
+  describe("bpf_preempt_enable", {nullptr});
   debug.finalize();
 }
 
@@ -245,6 +309,21 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           auto *call = dyn_cast<CallBase>(&instruction);
           auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
           if (!assembly) continue;
+          int preemptKind = preemptCountKind(*assembly, *call);
+          if (preemptKind >= 0) {
+            IRBuilder<> builder(call);
+            StringRef name = preemptKind ? "bpf_preempt_enable" :
+                                          "bpf_preempt_disable";
+            FunctionCallee effect = module.getOrInsertFunction(
+                name, FunctionType::get(builder.getVoidTy(), false));
+            cast<Function>(effect.getCallee())->setSection(".ksyms");
+            builder.CreateCall(effect);
+            if (preemptKind)
+              call->replaceAllUsesWith(builder.getInt8(0));
+            call->eraseFromParent();
+            changed = true;
+            continue;
+          }
           int branchFeature = alternativeBranchFeature(*assembly, *call);
           if (branchFeature >= 0) {
             auto *branch = cast<CallBrInst>(call);
