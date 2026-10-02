@@ -94,6 +94,16 @@ def module_assembly(ir):
     return result
 
 
+def machine_c_roots(ir):
+    """C definitions referenced by executable native module assembly."""
+    definitions = set(re.findall(r'^define [^\n]*@([^\s(]+)\(', ir, re.MULTILINE))
+    references = set()
+    for _, kind, lines, _, _ in module_assembly(ir):
+        if kind == "machine_candidate":
+            references.update(re.findall(r'[A-Za-z_.$][\w.$]*', "\n".join(lines)))
+    return definitions & references
+
+
 def merge_module_assembly(out, units):
     with (out / "module-assembly.tsv").open("w") as stream:
         stream.write("unit\tsection\tclass\tform_id\tsymbol\tir_reference\tassembly_b64\n")
@@ -108,28 +118,32 @@ def merge_module_assembly(out, units):
                                  f"{row['ir_reference']}\t{row['assembly_b64']}\n")
 
 
-def provider_slices(target, provider_roots, provider_files, plugin):
+def provider_slices(target, provider_roots, provider_files, plugin,
+                    resolve_machine_c=False):
     """Keep only each import and its same-translation-unit call closure."""
     paths = []
     with (target / "provider-slices.tsv").open("w") as stream:
         stream.write("object\troots\tir\n")
         for obj, names in sorted(provider_roots.items()):
+            selected = set(names)
+            if resolve_machine_c:
+                selected.update(machine_c_roots(read_ir(provider_files[obj])))
             object_id = hashlib.sha256(str(obj).encode()).hexdigest()[:16]
-            roots_id = hashlib.sha256("\0".join(sorted(names)).encode()).hexdigest()[:16]
+            roots_id = hashlib.sha256("\0".join(sorted(selected)).encode()).hexdigest()[:16]
             sliced = target / f"provider-{object_id}-{roots_id}.ll"
             if not sliced.exists():
                 command = ["opt", "-load-pass-plugin=" + str(plugin),
                            "-passes=u-provider-closure,globaldce,verify",
                            "-S", str(provider_files[obj]), "-o", str(sliced)]
                 log = target / f"provider-{object_id}-{roots_id}.log"
-                env = {**os.environ, "U_PROVIDER_ROOTS": ",".join(sorted(names))}
+                env = {**os.environ, "U_PROVIDER_ROOTS": ",".join(sorted(selected))}
                 if not run(command, log, env):
                     return None
                 for old in target.glob(f"provider-{object_id}-*.ll"):
                     if old != sliced:
                         old.unlink()
             paths.append(str(sliced))
-            stream.write(f"{obj}\t{','.join(sorted(names))}\t{sliced}\n")
+            stream.write(f"{obj}\t{','.join(sorted(selected))}\t{sliced}\n")
     return paths
 
 
@@ -147,7 +161,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
               extra_ir, subprogram_plugin, build=None, commands=None,
               definitions=None, depth=0, provider_roots=None,
               provider_files=None, source_root=None, subtrees=(),
-              include_root_directory=False, closed_leaves=None):
+              include_root_directory=False, closed_leaves=None,
+              resolve_machine_c=False):
     original = p_round / "components" / unit
     target = out / "components" / unit
     key = unit.name
@@ -184,7 +199,8 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                 continue
             provider_roots[obj].add(name)
             provider_files[obj] = leaf or pathlib.Path(compiled[row["object"]]["ir"])
-    sliced = provider_slices(target, provider_roots, provider_files, subprogram_plugin)
+    sliced = provider_slices(target, provider_roots, provider_files, subprogram_plugin,
+                             resolve_machine_c)
     if sliced is None:
         return unit, "provider_slice_failed", 0, 0, 0
     provider_ir = sorted(set(sliced) | set(map(str, extra_ir)))
@@ -197,7 +213,16 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
     passes = next(word.split("=", 1)[1] for word in lower_command
                   if word.startswith("-passes="))
     native = target / "native-closure.ll"
-    env = {**os.environ, "P_X86_ROOTS": ",".join(roots(read_ir(original / "pre-abi.ll"))),
+    original_roots = set(roots(read_ir(original / "pre-abi.ll")))
+    entry_roots = set(original_roots)
+    if resolve_machine_c:
+        entry_roots.update(machine_c_roots(read_ir(linked)))
+    with (target / "machine-c-roots.tsv").open("w") as stream:
+        stream.write("symbol\n")
+        if resolve_machine_c:
+            for name in sorted(entry_roots - original_roots):
+                stream.write(name + "\n")
+    env = {**os.environ, "P_X86_ROOTS": ",".join(sorted(entry_roots)),
            "P_X86_TABLE": str(table.resolve())}
     if not run(["opt", "-load-pass-plugin=" + plugin, "-passes=" + passes,
                 "-S", str(linked), "-o", str(native)], target / "lower.log", env):
@@ -329,7 +354,7 @@ def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
                                  subprogram_plugin, build, commands, definitions,
                                  depth + 1, provider_roots, provider_files,
                                  source_root, subtrees, include_root_directory,
-                                 closed_leaves)
+                                 closed_leaves, resolve_machine_c)
     state = writable_definitions(text)
     with (target / "state.tsv").open("w") as stream:
         stream.write("global\troot\n")
@@ -378,6 +403,8 @@ def main():
                         help="compile C from each root source directory")
     parser.add_argument("--closed-leaves", type=pathlib.Path,
                         help="same-build, state-free out-of-cut C closures")
+    parser.add_argument("--resolve-machine-c", action="store_true",
+                        help="retain C definitions referenced by executable module assembly")
     parser.add_argument("--compact", action="store_true",
                         help="remove regenerated intermediate IR after recording outcomes")
     args = parser.parse_args()
@@ -426,7 +453,8 @@ def main():
                          subprogram_plugin, build_path, commands, definitions,
                          source_root=source_root, subtrees=subtrees,
                          include_root_directory=args.include_root_directory,
-                         closed_leaves=closed_leaves)
+                         closed_leaves=closed_leaves,
+                         resolve_machine_c=args.resolve_machine_c)
     if args.compact:
         results = []
         for unit in units:
