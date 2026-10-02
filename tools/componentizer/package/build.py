@@ -210,6 +210,8 @@ def build(args):
         compiler = [sys.executable,
                     ROOT / "tools/componentizer/arch/ebpf/compile-source.py",
                     source, "--opt", "0", "--out", source_dir]
+        for config in args.config:
+            compiler += ["--config", config]
         saved = (args.build / Path(source).parent /
                  ("." + Path(source).stem + ".o.cmd"))
         if saved.exists():
@@ -358,6 +360,8 @@ def main():
     parser.add_argument("--route-header", type=Path, required=True)
     parser.add_argument("--handle-base", type=lambda value: int(value, 0))
     parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--config", action="append", default=[],
+                        help="enabled Kconfig guard for a source ops-table reference")
     parser.add_argument("--frontend", choices=("arch", "x86"), default="arch")
     parser.add_argument("--x86-build", type=Path)
     parser.add_argument("--source-ir", type=Path)

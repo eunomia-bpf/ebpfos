@@ -286,6 +286,11 @@ def fixture_package(fixture, candidates, run, build, btf, frontend="arch",
                "--build", str(build), "--out", str(folder)]
     for table in tables:
         command += ["--table", table]
+    if frontend == "arch":
+        config = (build / ".config").read_text()
+        for guard in sorted({guard for table in tables
+                             for guard in table_guards(source, table, config)}):
+            command += ["--config", guard.removeprefix("CONFIG_")]
     if "handle_base" in fixture:
         command += ["--handle-base", fixture["handle_base"]]
     if frontend == "x86":
