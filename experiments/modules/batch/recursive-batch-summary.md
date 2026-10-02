@@ -1,0 +1,5 @@
+# Recursive-closure package batch, 2026-10-02
+
+The full 19-row package-only batch after macro-table resolution and recursive file-method extraction built 8 generated packages. Load and live takeover were deliberately `not_run`; the established live count remains 6/19. The planner input SHA-256 was `5e2e53e5fdb75449ef00f2a0e53c933743134cf7653b37fc659704c98e8ca9cb`; compiler: Ubuntu clang 18.1.3. Raw output: `results/m3-batch-recursive-20261002/`; committed rows: `coverage-recursive.tsv`.
+
+Among the 11 package failures, ranked first failures were C frontend 3, pointer frame ABI 2, missing frame adapter 2, arch I/O 1, BPF codegen 1, unresolved method imports 1, and arch header 1. The macro-generated `port_debugfs_fops` advanced from table resolution to missing release adapter; its read/seek callbacks still have unresolved imports. `rng_chrdev_ops` advanced from unresolved imports to an earlier BPF backend failure after same-unit definitions were retained. No new effects, arch headers, or driver-specific code were added for this batch.
