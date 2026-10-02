@@ -111,12 +111,31 @@ static bool percpuRead16(const InlineAsm &assembly, const CallBase &call) {
              "=r,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuRead32(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 1 &&
+         call.getType()->isIntegerTy(32) &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "movl %gs:$1, $0" &&
+         assembly.getConstraintString() ==
+             "=r,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuDec64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 2 &&
          call.getType()->isVoidTy() &&
          call.getArgOperand(0)->getType()->isPointerTy() &&
          call.getArgOperand(1)->getType()->isPointerTy() &&
          assembly.getAsmString() == "decq %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
+static bool percpuInc64(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "incq %gs:$0" &&
          assembly.getConstraintString() ==
              "=*m,*m,~{dirflag},~{fpsr},~{flags}";
 }
@@ -255,7 +274,8 @@ static bool lowerPerCpuAddress(
 }
 
 static bool lowerPerCpuRead(
-    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
+    bool isVolatile) {
   auto *global = percpuGlobal(call->getArgOperand(0), percpu);
   if (!global || global->getName() == "this_cpu_off") return false;
   IRBuilder<> builder(call);
@@ -264,14 +284,16 @@ static bool lowerPerCpuRead(
     SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
     pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
   }
-  Value *value = builder.CreateLoad(call->getType(), pointer);
+  LoadInst *value = builder.CreateLoad(call->getType(), pointer);
+  value->setVolatile(isVolatile);
   call->replaceAllUsesWith(value);
   call->eraseFromParent();
   return true;
 }
 
-static bool lowerPerCpuDec64(
-    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+static bool lowerPerCpuAdd64(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
+    AtomicRMWInst::BinOp operation) {
   auto *global = percpuGlobal(call->getArgOperand(0), percpu);
   if (!global || global->getName() == "this_cpu_off" ||
       call->getArgOperand(0)->stripPointerCasts() != global ||
@@ -280,7 +302,7 @@ static bool lowerPerCpuDec64(
     return false;
   IRBuilder<> builder(call);
   Value *pointer = thisCpuPointer(builder, global);
-  builder.CreateAtomicRMW(AtomicRMWInst::Sub, pointer, builder.getInt64(1),
+  builder.CreateAtomicRMW(operation, pointer, builder.getInt64(1),
                           MaybeAlign(8), AtomicOrdering::SequentiallyConsistent);
   call->eraseFromParent();
   return true;
@@ -366,13 +388,17 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             continue;
           }
           if ((percpuRead64(*assembly, *call) ||
+               percpuRead32(*assembly, *call) ||
                percpuRead16(*assembly, *call)) &&
-              lowerPerCpuRead(call, percpu)) {
+              lowerPerCpuRead(call, percpu, assembly->hasSideEffects())) {
             changed = true;
             continue;
           }
-          if (percpuDec64(*assembly, *call) &&
-              lowerPerCpuDec64(call, percpu)) {
+          if ((percpuDec64(*assembly, *call) ||
+               percpuInc64(*assembly, *call)) &&
+              lowerPerCpuAdd64(call, percpu,
+                  percpuInc64(*assembly, *call) ? AtomicRMWInst::Add :
+                                                   AtomicRMWInst::Sub)) {
             changed = true;
             continue;
           }

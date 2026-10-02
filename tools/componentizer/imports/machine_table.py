@@ -23,6 +23,9 @@ def machine_kind(row):
     if (asm == "decq %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_dec64"
+    if (asm == "incq %gs:$0" and signature == "void (ptr, ptr)" and
+            constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
+        return "u_percpu_inc64"
     if (row["side_effect"] == "1" and asm == "decl %gs:$0" and
             signature == "i8 (ptr, ptr)" and
             constraints ==
@@ -42,6 +45,10 @@ def machine_kind(row):
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
             signature == "i64 (ptr)"):
         return "u_percpu_read64"
+    if (asm == "movl %gs:$1, $0" and signature == "i32 (ptr)" and
+            row["side_effect"] in ("0", "1") and
+            constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}"):
+        return "u_percpu_read32"
     if (row["side_effect"] == "0" and asm == "movw %gs:$1, $0" and
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
             signature == "i16 (ptr)"):
