@@ -11,10 +11,23 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 root=$(CDPATH='' cd -- "$here/../.." && pwd)
 failed=0
 
-for driver in \
-	experiments/modules/char/run-difftest-kvm.sh \
-	experiments/modules/net/run-difftest-kvm.sh \
-	experiments/modules/net/run-difftest-veth-kvm.sh; do
+# The drivers are the manifest's `driver` column, so the checked set cannot
+# drift from the coverage manifest.
+drivers=$(python3 - "$here/packages.tsv" <<'PY'
+import csv, sys
+seen = []
+for r in csv.DictReader(open(sys.argv[1]), delimiter="\t"):
+    if r["driver"] not in seen:
+        seen.append(r["driver"])
+print("\n".join(seen))
+PY
+)
+if [ -z "$drivers" ]; then
+	echo "DRIVER_FAIL no drivers in packages.tsv"
+	exit 1
+fi
+
+for driver in $drivers; do
 	path="$root/$driver"
 	if [ ! -r "$path" ]; then
 		echo "DRIVER_FAIL missing $driver"

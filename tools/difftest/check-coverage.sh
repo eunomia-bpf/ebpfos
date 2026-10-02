@@ -65,8 +65,13 @@ uncovered = sorted({key for key, _ in rows if key[0] not in covered})
 missing = []
 for src, r in covered.items():
     for ev in r["evidence"].split(";"):
-        if not os.path.isfile(os.path.join(root, ev, "difftest", "console.log")):
-            missing.append((src, ev))
+        log = os.path.join(root, ev, "difftest", "console.log")
+        if not os.path.isfile(log):
+            missing.append((src, ev, "no log"))
+            continue
+        with open(log, encoding="utf-8", errors="replace") as fh:
+            if "GUEST_LINUX_RC=0" not in fh.read():
+                missing.append((src, ev, "no GUEST_LINUX_RC=0 verdict"))
 
 print(f"passing generated candidates (fixture sources): {len(rows)}")
 print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}")
@@ -74,8 +79,8 @@ if uncovered:
     for src, kind in uncovered:
         print(f"  UNCOVERED {src} ({kind})")
 if missing:
-    for src, ev in missing:
-        print(f"  NO_EVIDENCE {src}: {ev}/difftest/console.log")
+    for src, ev, why in missing:
+        print(f"  NO_EVIDENCE {src}: {ev}/difftest/console.log ({why})")
 if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")

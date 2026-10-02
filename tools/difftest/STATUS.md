@@ -107,7 +107,8 @@ scans every batch coverage table under `results/` for
 `package_compile=load=takeover=pass` rows, collapses them to the
 `experiments/modules/batch/run.py` fixture sources (the only sources a
 generated package can reach `takeover=pass` for), and asserts each is in the
-manifest with an existing evidence `console.log`.  It also parses `run.py`'s
+manifest with an evidence `console.log` that records `GUEST_LINUX_RC=0` (a
+passing verdict, not just a present file).  It also parses `run.py`'s
 `FIXTURES` and asserts every non-source-derived fixture (`null_blk` is
 source-derived, not a generated package) has a manifest row, so admitting a
 new fixture without a differential is caught instead of silently broadening
@@ -115,7 +116,8 @@ the claim.  It exits non-zero on any uncovered, evidence-less, fixture-less or
 stale row. `check.sh` runs it after the kind self-tests, so
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
 
-Driver guard: `check-drivers.sh` asserts the char/net/veth drivers reference
-only existing source paths and each invokes `kvm-run.sh`; `check.sh` runs it.
-This catches a source removed under the drivers' feet (as `cmd/ebpfos-sha256.c`
-was in `2edf90a1`), which otherwise only fails at KVM-run time.
+Driver guard: `check-drivers.sh` takes the driver set from the manifest's
+`driver` column (no duplicated list), and asserts each driver references only
+existing source paths and invokes `kvm-run.sh`; `check.sh` runs it.  This
+catches a source removed under the drivers' feet (as `cmd/ebpfos-sha256.c` was
+in `2edf90a1`), which otherwise only fails at KVM-run time.
