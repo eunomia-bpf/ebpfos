@@ -84,6 +84,13 @@ pointer positions. The contract repeats this as `imports[].type_evidence`.
 the pointee type, pointer provenance, ownership, lifetime, calling context,
 or that the function is admitted as a callable kfunc. Missing or ambiguous BTF
 functions, unsupported aggregate signatures, and mismatches remain explicit.
+`import_dwarf_compare.py` uses the same-build object DWARF to compare C return
+and argument type names between the consumer declaration and provider
+definition, including pointer pointee names and qualifiers. Its per-pair
+`import-dwarf-checks.tsv` report is a declaration check; names alone do not
+establish recursive type layout, pointer lifetime or callable admission. Run
+it with `--imports` on `import-btf-checks.tsv`, `--build` on the matching Kbuild
+output, and `--out` on a raw results directory.
 
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a
