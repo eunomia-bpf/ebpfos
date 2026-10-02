@@ -218,6 +218,26 @@ def dynamics(path):
     return counts
 
 
+def dynamic_match_summary(data, dynamic):
+    sources = collections.defaultdict(set)
+    for source, item in data.items():
+        for fn, cls, field, mode, location, *_ in item["sites"]:
+            key = (pathlib.Path(source).name, fn, cls, field, mode,
+                   location.rsplit(":", 1)[-1])
+            if key in dynamic:
+                sources[key].add(source)
+    matched = {key for key in sources if len(sources[key]) == 1}
+    ambiguous = {key for key in sources if len(sources[key]) > 1}
+    return {"measured_keys": len(dynamic),
+            "measured_executions": sum(dynamic.values()),
+            "exact_key_matches": len(matched),
+            "matched_executions": sum(dynamic[key] for key in matched),
+            "unmatched_keys": len(set(dynamic) - set(sources)),
+            "unmatched_executions": sum(dynamic[key] for key in set(dynamic) - set(sources)),
+            "ambiguous_source_keys": len(ambiguous),
+            "ambiguous_source_executions": sum(dynamic[key] for key in ambiguous)}
+
+
 def family(cls, field):
     if cls == "pipe_inode_info" and field not in {"head", "tail", "ring_size", "max_usage", "bufs"}:
         return "pipe_liveness"
@@ -1104,6 +1124,7 @@ def main():
     contracts = {"version": "p-plan-1", "weight": "1 static exact IR site + observed E2 executions",
                  "dynamic_evidence": str(args.dynamic.resolve().relative_to(ROOT)),
                  "dynamic_scope": "earlier E2 KVM workloads; unmatched current sites get static weight only",
+                 "dynamic_key_match": dynamic_match_summary(data, dynamic),
                  "type_validation": "LLVM opaque-pointer signature prefilter only; BTF compatibility unchecked",
                  "objects": {}}
     for name, (module, table) in TARGET.items():

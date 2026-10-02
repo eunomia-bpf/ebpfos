@@ -165,6 +165,11 @@ BTF name does not establish that an object-local declaration has that layout.
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a
 before/after count, a `split`, callback entries, and granularity choices.
+Top-level `dynamic_key_match` counts measured E2 keys and executions whose
+full recorded identifiers match exact IR sites in this build, alongside
+unmatched and basename-ambiguous counts. `dynamic_key_audit.py` writes the
+per-key report and same-line field alternatives; it never moves a measured
+count to a different field offset.
 `external_entry_slots` resolves table targets defined in another in-Kbuild
 translation unit when the name has one external definition and its LLVM
 function signature matches the table source's declaration. Each records its

@@ -2,6 +2,15 @@ version: p-plan-1
 weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
+dynamic_key_match:
+  measured_keys: 103
+  measured_executions: 221
+  exact_key_matches: 93
+  matched_executions: 204
+  unmatched_keys: 10
+  unmatched_executions: 17
+  ambiguous_source_keys: 0
+  ambiguous_source_executions: 0
 type_validation: LLVM/BTF coarse ABI, static vmlinux set8 membership and same-build C declarations checked
   for native handle imports; direct aggregates, scalar typedef chains, named pointer targets through two
   bounded hops, plain typedef pointer members, and direct callback targets compared where available; deeper
