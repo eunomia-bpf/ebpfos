@@ -84,6 +84,19 @@ def module_assembly(ir):
     return rows
 
 
+def merge_module_assembly(out, units):
+    with (out / "module-assembly.tsv").open("w") as stream:
+        stream.write("unit\tsection\tclass\tform_id\tassembly_b64\n")
+        for unit in units:
+            path = out / "components" / unit / "module-assembly.tsv"
+            if not path.exists():
+                continue
+            with path.open() as input_stream:
+                for row in csv.DictReader(input_stream, delimiter="\t"):
+                    stream.write(f"{unit}\t{row['section']}\t{row['class']}\t"
+                                 f"{row['form_id']}\t{row['assembly_b64']}\n")
+
+
 def provider_slices(target, provider_roots, provider_files, plugin):
     """Keep only each import and its same-translation-unit call closure."""
     paths = []
@@ -396,6 +409,7 @@ def main():
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(build, units))
+    merge_module_assembly(args.out, units)
     with (args.out / "coverage.tsv").open("w") as stream:
         stream.write("unit\tstatus\tresolved_original_imports\tremaining_original_imports\tinline_asm_calls\tx86_intrinsics\tunbound_donor_edges\n")
         for unit, status, resolved, assembly, intrinsics in results:
