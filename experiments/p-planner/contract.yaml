@@ -3,8 +3,9 @@ weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
 type_validation: LLVM/BTF coarse ABI and same-build C declarations checked for native handle imports;
-  direct aggregates, scalar typedef chains, one-hop named pointer targets, and plain typedef pointer members
-  compared where available; deeper pointers, ownership, lifetime and kfunc callable admission unchecked
+  direct aggregates, scalar typedef chains, one-hop named pointer targets, plain typedef pointer members,
+  and direct callback targets compared where available; deeper pointers, ownership, lifetime and kfunc
+  callable admission unchecked
 objects:
   eventfd:
     source: fs/eventfd.c
@@ -8325,6 +8326,13 @@ objects:
               status: typedef_match
               consumer: typedef void (bio_end_io_t)(struct bio *);
               provider: typedef void (bio_end_io_t)(struct bio *);
+        callback_target_layouts:
+          bio:
+            bi_end_io:
+              bio: &id002
+                kind: struct
+                depth: 1
+                status: definition_match
         nested_pointer_layouts:
           bio:
             consumer_layout_missing: 1
@@ -8357,6 +8365,10 @@ objects:
         typedef_pointer_members:
           bio:
             bi_end_io: *id001
+        callback_target_layouts:
+          bio:
+            bi_end_io:
+              bio: *id002
         nested_pointer_layouts:
           bio:
             consumer_layout_missing: 1
@@ -8715,6 +8727,10 @@ objects:
           typedef_pointer_members:
             bio:
               bi_end_io: *id001
+          callback_target_layouts:
+            bio:
+              bi_end_io:
+                bio: *id002
           nested_pointer_layouts:
             bio:
               consumer_layout_missing: 1
@@ -8754,6 +8770,10 @@ objects:
           typedef_pointer_members:
             bio:
               bi_end_io: *id001
+          callback_target_layouts:
+            bio:
+              bi_end_io:
+                bio: *id002
           nested_pointer_layouts:
             bio:
               consumer_layout_missing: 1
@@ -8973,11 +8993,26 @@ objects:
           net_device: aggregate_layout_match
         typedef_pointer_members:
           net_device:
-            rx_handler: &id003
+            rx_handler: &id007
               alias: rx_handler_func_t
               status: typedef_match
               consumer: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
               provider: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
+        callback_target_layouts:
+          net_device:
+            rx_handler:
+              rx_handler_result: &id008
+                kind: enum
+                depth: 2
+                status: definition_match
+              rx_handler_result_t: &id009
+                kind: typedef
+                depth: 1
+                status: definition_match
+              sk_buff: &id010
+                kind: struct
+                depth: 1
+                status: definition_match
         nested_pointer_layouts:
           net_device:
             both_layouts_missing: 17
@@ -9019,11 +9054,26 @@ objects:
           u64: scalar_typedef_match
         typedef_pointer_members:
           net_device:
-            rx_handler: &id002
+            rx_handler: &id003
               alias: rx_handler_func_t
               status: typedef_match
               consumer: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
               provider: typedef rx_handler_result_t (rx_handler_func_t)(struct sk_buff * *);
+        callback_target_layouts:
+          net_device:
+            rx_handler:
+              rx_handler_result: &id004
+                kind: enum
+                depth: 2
+                status: definition_match
+              rx_handler_result_t: &id005
+                kind: typedef
+                depth: 1
+                status: definition_match
+              sk_buff: &id006
+                kind: struct
+                depth: 1
+                status: definition_match
         nested_pointer_layouts:
           net_device:
             both_layouts_missing: 20
@@ -9195,7 +9245,13 @@ objects:
             u64: scalar_typedef_match
           typedef_pointer_members:
             net_device:
-              rx_handler: *id002
+              rx_handler: *id003
+          callback_target_layouts:
+            net_device:
+              rx_handler:
+                rx_handler_result: *id004
+                rx_handler_result_t: *id005
+                sk_buff: *id006
           nested_pointer_layouts:
             net_device:
               both_layouts_missing: 20
@@ -9231,7 +9287,13 @@ objects:
             net_device: aggregate_layout_match
           typedef_pointer_members:
             net_device:
-              rx_handler: *id003
+              rx_handler: *id007
+          callback_target_layouts:
+            net_device:
+              rx_handler:
+                rx_handler_result: *id008
+                rx_handler_result_t: *id009
+                sk_buff: *id010
           nested_pointer_layouts:
             net_device:
               both_layouts_missing: 17

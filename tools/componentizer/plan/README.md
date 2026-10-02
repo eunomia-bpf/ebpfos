@@ -112,15 +112,17 @@ of matched direct aggregates. Run the layout audit with
 a raw `--out` directory.
 `import_callback_target_compare.py` separately checks direct struct/union/enum
 targets and one typedef alias named by matching callback declarations. It
-retains paired `pahole` dumps and target-level statuses. These bounded
-results are diagnostic until attached to the contract.
+retains paired `pahole` dumps and target-level statuses.
 When `plan.py` receives `--object-build` together with the BTF probe options,
 it runs both object audits and copies their per-import results into
 `contract.yaml` under `imports[].type_evidence.c_declaration` and
 `imports[].type_evidence.direct_pointee_layouts`. One-hop status counts are in
 `imports[].type_evidence.nested_pointer_layouts`; matching direct aggregates
 also carry any `imports[].type_evidence.typedef_pointer_members` with the
-member alias, status, and both printed declarations. The target-level report is
+member alias, status, and both printed declarations, and
+`imports[].type_evidence.callback_target_layouts` with bounded target statuses
+under each callback member.
+The target-level report is
 `nested-layout-checks.tsv` under the raw layout audit. The detailed reports and
 original layout dumps go under `--raw-out/import-types/`. The object directory
 must come from the same Kbuild run as the IR inventory and `vmlinux`. These

@@ -808,6 +808,9 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_typedef_member_compare.py")),
                     "--layouts", str(audit / "layouts/import-layout-checks.tsv"),
                     "--build", str(build), "--out", str(audit / "layouts")], check=True)
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("import_callback_target_compare.py")),
+                    "--members", str(audit / "layouts/typedef-member-checks.tsv"),
+                    "--build", str(build), "--out", str(audit / "layouts")], check=True)
     with (audit / "import-dwarf-checks.tsv").open(newline="") as stream:
         declarations = {(row["consumer"], row["provider"], row["callee"]): row
                         for row in csv.DictReader(stream, delimiter="\t")}
@@ -822,6 +825,13 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
             typedef_members[key][row["pointee"]][row["member"]] = {
                 "alias": row["alias"], "status": row["status"],
                 "consumer": row["consumer_type"], "provider": row["provider_type"]}
+    callback_targets = collections.defaultdict(
+        lambda: collections.defaultdict(lambda: collections.defaultdict(dict)))
+    with (audit / "layouts/callback-target-checks.tsv").open(newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = (row["consumer"], row["provider"], row["callee"])
+            callback_targets[key][row["pointee"]][row["member"]][row["target"]] = {
+                "kind": row["kind"], "depth": int(row["depth"]), "status": row["status"]}
     nested = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     missing_targets = collections.defaultdict(set)
     missing_rows = []
@@ -882,6 +892,11 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                     imp["type_evidence"]["typedef_pointer_members"] = {
                         root: dict(sorted(members.items()))
                         for root, members in sorted(typedef_members[key].items())}
+                if key in callback_targets:
+                    imp["type_evidence"]["callback_target_layouts"] = {
+                        root: {member: dict(sorted(targets.items()))
+                               for member, targets in sorted(members.items())}
+                        for root, members in sorted(callback_targets[key].items())}
                 imp["type_evidence"]["nested_pointer_layouts"] = {
                     root: dict(sorted(counts.items())) for root, counts in sorted(nested.get(key, {}).items())}
                 targets = missing_targets.get(key, set())
@@ -894,7 +909,8 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                             collections.Counter(image_types[target]["status"]
                                                 for target in targets).items()))
     if (set(declarations) != expected or set(layouts) - expected or
-            set(nested) - expected or set(typedef_members) - expected):
+            set(nested) - expected or set(typedef_members) - expected or
+            set(callback_targets) - expected):
         raise ValueError("object type audit contains unexpected native imports")
 
 
@@ -982,7 +998,8 @@ def main():
         contracts["type_validation"] = (
             "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
             "imports; direct aggregates, scalar typedef chains, one-hop named pointer "
-            "targets, and plain typedef pointer members compared where available; "
+            "targets, plain typedef pointer members, and direct callback targets "
+            "compared where available; "
             "deeper pointers, ownership, lifetime and "
             "kfunc callable admission unchecked")
     with (args.out / "contract.yaml").open("w") as out:
