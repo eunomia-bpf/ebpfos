@@ -76,6 +76,15 @@ static bool percpuRead64(const InlineAsm &assembly, const CallBase &call) {
              "=r,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuRead16(const InlineAsm &assembly, const CallBase &call) {
+  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+         call.arg_size() == 1 && call.getType()->isIntegerTy(16) &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "movw %gs:$1, $0" &&
+         assembly.getConstraintString() ==
+             "=r,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static GlobalVariable *percpuGlobal(
     Value *pointer, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
   auto *global = dyn_cast<GlobalVariable>(pointer->stripPointerCasts());
@@ -157,7 +166,7 @@ static bool lowerPerCpuRead(
     SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
     pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
   }
-  Value *value = builder.CreateLoad(builder.getInt64Ty(), pointer);
+  Value *value = builder.CreateLoad(call->getType(), pointer);
   call->replaceAllUsesWith(value);
   call->eraseFromParent();
   return true;
@@ -210,7 +219,9 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           auto *call = dyn_cast<CallBase>(&instruction);
           auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
           if (!assembly) continue;
-          if (percpuRead64(*assembly, *call) && lowerPerCpuRead(call, percpu)) {
+          if ((percpuRead64(*assembly, *call) ||
+               percpuRead16(*assembly, *call)) &&
+              lowerPerCpuRead(call, percpu)) {
             changed = true;
             continue;
           }
