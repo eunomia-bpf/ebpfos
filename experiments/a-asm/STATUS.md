@@ -20,6 +20,10 @@ runs leave the four committed arch deliverables byte-identical.
 `form-coverage.py` and `cross-surface-check.py` regenerate their tables from
 the four scans; the latter exits non-zero if the two rule tables disagree on
 any mnemonic beyond the enumerated legitimate cases.
+`check.sh` runs the arch scans plus both analyses and asserts the three
+inventory properties (scans reconcile, arch deliverables byte-identical,
+cross-surface consistent with only the enumerated differences); it prints
+`A_ASM_CHECK_PASS`.
 
 Scope of the `--whole-tree` runs: kernel-image source under `kernel/`
 excluding `arch/` (so `arch/x86` is not double-counted), non-x86 source trees

@@ -1,0 +1,72 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# Lane A (layer-4 asm inventory) self-check.  Re-runs the arch scans and both
+# analysis scripts, then asserts the three contributor-layer-4 properties:
+#   1. every scan reconciles per-class == per-file == grand total;
+#   2. the frozen `.S` deliverables are byte-identical to the committed ones;
+#   3. the two surfaces agree on every mnemonic except the enumerated
+#      legitimate differences (cross-surface-check.py exit 0).
+# Prints A_ASM_CHECK_PASS on success.
+set -eu
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ROOT=$(CDPATH='' cd -- "$HERE/../.." && pwd)
+cd "$HERE"
+LOG=$(mktemp -d)
+
+fail=0
+
+python3 scan-asm-files.py > "$LOG/s.log" 2>&1 || { echo "FAIL scan-asm-files"; fail=1; }
+python3 scan-inline-asm.py > "$LOG/i.log" 2>&1 || { echo "FAIL scan-inline-asm"; fail=1; }
+grep -q '^RECONCILE' "$LOG/s.log" || { echo "FAIL .S reconcile"; fail=1; }
+
+# The arch scans must reproduce the committed deliverables exactly.
+for f in s-directives.tsv s-files.tsv SUMMARY-S.md inline-asm.tsv \
+         inline-asm-summary.tsv SUMMARY-C.md; do
+    if ! git -C "$ROOT" diff --quiet -- "experiments/a-asm/$f"; then
+        echo "FAIL drift:$f"; fail=1
+    fi
+done
+
+python3 cross-surface-check.py > "$LOG/x.log" 2>&1 || { echo "FAIL cross-surface"; fail=1; }
+python3 form-coverage.py > "$LOG/f.log" 2>&1 || { echo "FAIL form-coverage"; fail=1; }
+
+python3 - "$HERE" <<'PY' || fail=1
+import base64, csv, collections, sys, os
+here = sys.argv[1]
+order = ["entry", "interrupt", "context_switch", "page_table", "msr",
+         "atomics", "barriers", "percpu", "fpu_simd", "io_port", "string_ops",
+         "syscall", "time", "crypto", "alu"]
+
+def sc(f):
+    d = collections.Counter()
+    for r in csv.DictReader(open(os.path.join(here, f)), delimiter="\t"):
+        d[r["class"]] += int(r["occurrences"])
+    return d
+
+def inl(f):
+    d = collections.Counter()
+    for r in csv.DictReader(open(os.path.join(here, f)), delimiter="\t"):
+        d[r["class"]] += int(r["sites"])
+    return d
+
+a, b = sc("s-directives.tsv"), sc("nonarch-s-directives.tsv")
+di, ni = inl("inline-asm-summary.tsv"), inl("nonarch-inline-asm-summary.tsv")
+grand = sum(a.values()) + sum(b.values()) + sum(di.values()) + sum(ni.values())
+prim = sum(a[c] for c in order) + sum(di[c] for c in order)
+assert grand == 42414, grand
+assert prim == 10449, prim
+rows = list(csv.DictReader(open(os.path.join(here, "cross-surface.tsv")),
+                           delimiter="\t"))
+bad = [r for r in rows if r["tag"] == "mismatch"]
+assert not bad, bad
+print(f"RECONCILE grand={grand} arch_primitive={prim} "
+      f"cross_surface_differences={len(rows)}")
+PY
+
+if [ "$fail" -eq 0 ]; then
+    echo "A_ASM_CHECK_PASS"
+else
+    echo "A_ASM_CHECK_FAIL"
+fi
+rm -rf "$LOG"
+exit "$fail"
