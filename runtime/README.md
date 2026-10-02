@@ -34,7 +34,7 @@ Root publishes an entire role bundle through `EBPFOS_IOC_ROOT_PUBLISH`; each rol
 names an admitted provider FD. The ioctl copies a bounded request, verifies
 root privilege, stages the bundle, then swaps the handle's active pointer.
 Only the first `role_count` entries participate; reserved fields and unused
-role slots carry no publication condition.
+role slots carry no publication condition. Publish request flags are ignored.
 Role and method IDs may be zero; object handles remain nonzero because the
 control session uses zero to mean no handle is quiesced.
 No BPF publisher program or manifest is involved.

@@ -16,6 +16,7 @@ no longer an admission or verifier restriction.
 | Per-handle quiesce, drain, compare-and-publish, retirement and abort | `ebpfos/component_graph.c`, `executor_root.c` | **Keep — epoch atomicity.** Calls pin one bundle; migration waits for old calls; abort reopens the old epoch. |
 | Bounded publish request and distinct role IDs | `ebpfos/executor_root.c` | **Keep — memory safety and unambiguous dispatch.** The ioctl copies at most 64 roles and routes each role once. |
 | Zeroed reserved publish fields and unused role slots | Former `ebpfos/executor_root.c` checks | **Removed — none.** The bounded ioctl reads only `role_count` entries; other bytes have no dispatch meaning. |
+| Test-only publish failure flag and orphaned KUnit suite | Former `ebpfos/executor_root.c` code | **Removed — none.** The suite had no Kconfig option; fault injection belongs in user-run admission/migration tests. Publish flags are ignored. |
 | Nonzero role and method keys | Former root call and native route checks | **Removed — none.** Zero is an ordinary role or method key; the handle, role bundle and typed frame still determine dispatch. |
 | Nonzero userspace contract ID | Former `runtime/ebpfos_runtime.c` registration check | **Removed — none.** The registry treats contract IDs as opaque keys; zero has no sentinel role. |
 | Component `BPF_PROG_TEST_RUN` refusal | Former `bpf/syscall.c` branch | **Removed — none.** Privileged diagnostic runs use the stock path. |

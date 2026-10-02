@@ -245,6 +245,7 @@ int main(void)
 		struct ebpfos_ioc_root_publish request = {
 			.version = 1, .object_id = OBJECT,
 			.expected_epoch = 0, .target_epoch = 1,
+			.flags = UINT32_MAX,
 			.role_count = 2,
 		};
 

@@ -12,8 +12,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 8/8 PASS at
-  `results/kvm-test-20261002T040030Z/`. Inactive seal fields and unflagged
-  expected epochs are ignored; log: `results/r-optional-epoch-kvm-test.log`.
+  `results/kvm-test-20261002T041358Z/`. Publish flags are ignored; orphaned
+  KUnit fault injection is gone. Log: `results/r-publish-deadcode-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
