@@ -85,14 +85,15 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
                     << type_size << '\n';
               }
             } else if (auto *C = dyn_cast<CallBase>(&I)) {
-              for (const Use &arg : C->args())
-                if (auto *G = dyn_cast<GlobalVariable>(arg.get()->stripPointerCasts()))
+              for (unsigned arg_index = 0; arg_index < C->arg_size(); arg_index++)
+                if (auto *G = dyn_cast<GlobalVariable>(
+                        C->getArgOperand(arg_index)->stripPointerCasts()))
                   if (tables.contains(G)) {
                     const auto *callee = C->getCalledFunction();
                     out << "PPLAN\ttable_use\t" << source << '\t' << F.getName()
                         << '\t' << G->getName() << "\tcall_arg\t"
                         << (callee ? callee->getName() : StringRef("<indirect>"))
-                        << "\t-1\t-1\t-1\n";
+                        << '\t' << arg_index << "\t-1\t-1\n";
                   }
               if (isa<InlineAsm>(C->getCalledOperand()))
                 out << "PPLAN\tasm\t" << source << '\t' << F.getName() << '\n';

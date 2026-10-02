@@ -90,6 +90,16 @@ objects:
     - function: do_eventfd
       kind: call_arg
       sink: anon_inode_getfile_fmode
+      argument_index: 1
+      callee_parameter_evidence:
+        status: same_build_table_pointer_parameter
+        provider: fs/anon_inodes.c
+        consumer_c: const file_operations *
+        provider_c: const file_operations *
+        btf_status: pointer
+        btf_pointee: file_operations
+        btf_func_id: 64241
+        btf_proto_id: 32540
     closure_functions: 36
     inside_functions:
     - __remove_wait_queue
@@ -1537,9 +1547,29 @@ objects:
     - function: create_pipe_files
       kind: call_arg
       sink: alloc_file_clone
+      argument_index: 2
+      callee_parameter_evidence:
+        status: same_build_table_pointer_parameter
+        provider: fs/file_table.c
+        consumer_c: const file_operations *
+        provider_c: const file_operations *
+        btf_status: pointer
+        btf_pointee: file_operations
+        btf_func_id: 63754
+        btf_proto_id: 30206
     - function: create_pipe_files
       kind: call_arg
       sink: alloc_file_pseudo
+      argument_index: 4
+      callee_parameter_evidence:
+        status: same_build_table_pointer_parameter
+        provider: fs/file_table.c
+        consumer_c: const file_operations *
+        provider_c: const file_operations *
+        btf_status: pointer
+        btf_pointee: file_operations
+        btf_func_id: 63755
+        btf_proto_id: 30207
     - function: get_pipe_inode
       kind: store
       sink: struct.inode

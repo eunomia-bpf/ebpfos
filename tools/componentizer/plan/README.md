@@ -32,6 +32,13 @@ and destination struct size. With `--btf-member-probe` and the matching
 offset and retains a pointer member whose pointee name is the table type.
 `btf_destination` reports the member name and how many same-size BTF variants
 contain it. Name/offset agreement does not establish live object provenance.
+For a direct call argument, the inventory gives its zero-based LLVM index.
+With `--btf-function-arg-probe`, `--btf-image` and `--object-build`, the
+planner compares consumer/provider object DWARF declarations and the same-image
+BTF FUNC parameter at that index. `callee_parameter_evidence` records the
+bounded type result and provider; it does not trace the pointer through the
+callee or establish live registration. Per-call rows are in raw
+`table-call-argument-checks.tsv`.
 For a focused replay of saved Kbuild commands, `table_use_replay.py` takes
 `--build`, `--plugin`, `--out`, and source paths; it writes LLVM IR and the
 new inventory under the raw output directory without modifying the saved

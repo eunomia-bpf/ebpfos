@@ -7,7 +7,7 @@ callee for a call. These are binding candidates, not proof that the table
 reaches a live registered object or that its lifetime is safe.
 
 Replaying the four saved Kbuild compile commands with Clang 18.1.3 found 16
-table uses in their source units. Five belong to the four selected tables:
+table uses in their source units. Six belong to the four selected tables:
 
 | Object | Table use candidates |
 | --- | --- |
@@ -16,8 +16,8 @@ table uses in their source units. Five belong to the four selected tables:
 | brd | `brd_alloc` stores `brd_fops` in `struct.gendisk` |
 | dummy | `dummy_setup` stores `dummy_netdev_ops` in `struct.net_device` |
 
-`contract.yaml` carries these five rows as `entry_table_uses`. The other
-eleven observed uses involve other tables in the same units. The replayed
+`contract.yaml` carries these six rows as `entry_table_uses`. The other
+ten observed uses involve other tables in the same units. The replayed
 inventory was overlaid on the earlier 2,220-file in-Kbuild inventory; the
 four replacements have the same table and function signature records as
 before. Two also omit old spurious callback-unresolved records that the

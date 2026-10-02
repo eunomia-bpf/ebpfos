@@ -638,7 +638,8 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
             "entry_table_uses": [
                 {"function": fn, "kind": kind, "sink": sink,
                  **({"field_index": int(index), "field_offset_bytes": int(offset),
-                     "destination_size_bytes": int(size)} if index != "-1" else {})}
+                     "destination_size_bytes": int(size)} if kind == "store" and index != "-1" else {}),
+                 **({"argument_index": int(index)} if kind == "call_arg" and index != "-1" else {})}
                 for fn, used_table, kind, sink, index, offset, size in sorted(item["table_uses"])
                 if used_table == table],
             "closure_functions": len(closure), "inside_functions": sorted(
@@ -868,6 +869,66 @@ def attach_table_member_evidence(contracts, image, probe):
                 "member_candidates": sorted(names), "pointee": expected,
                 "same_size_struct_variants": variants,
                 "matched_variants": matched_variants}
+
+
+def attach_table_call_evidence(contracts, data, definitions, build, image, probe, out):
+    from import_dwarf_compare import prototypes
+
+    rows = []
+    for name, plan in contracts["objects"].items():
+        table_types = {slot["type"].removeprefix("struct.") for slot in plan["entry_slots"]}
+        if len(table_types) != 1:
+            continue
+        expected = next(iter(table_types))
+        source = plan["source"]
+        for use in plan["entry_table_uses"]:
+            if use["kind"] != "call_arg" or "argument_index" not in use:
+                continue
+            callee, index = use["sink"], use["argument_index"]
+            signature = data[source]["signatures"].get(callee)
+            providers = [provider for provider, provider_sig in definitions.get(callee, ())
+                         if signature and signature == provider_sig]
+            provider = providers[0] if len(providers) == 1 else ""
+            consumer_arg = provider_arg = ""
+            c_match = False
+            c_param_count = 0
+            if provider:
+                consumer_obj = build / (source.removesuffix(".c") + ".o")
+                provider_obj = build / (provider.removesuffix(".c") + ".o")
+                consumer_types = prototypes(consumer_obj, callee, "llvm-dwarfdump")
+                provider_types = prototypes(provider_obj, callee, "llvm-dwarfdump",
+                                            require_definition=True)
+                if len(consumer_types) == len(provider_types) == 1 and consumer_types == provider_types:
+                    _, parameters = next(iter(consumer_types))
+                    c_param_count = len(parameters)
+                    if index < len(parameters):
+                        consumer_arg = provider_arg = parameters[index]
+                        c_match = consumer_arg.endswith(expected + " *")
+            result = subprocess.run([str(probe), str(image), callee, str(index)],
+                                    text=True, capture_output=True, check=True)
+            btf = list(csv.DictReader(result.stdout.splitlines(), delimiter="\t"))
+            if len(btf) != 1:
+                raise ValueError(f"BTF argument probe returned {len(btf)} rows for {callee}")
+            btf = btf[0]
+            btf_match = (btf["status"] == "pointer" and btf["pointee_name"] == expected
+                         and int(btf["argument_index"]) == index
+                         and int(btf["argument_count"]) == c_param_count)
+            status = "same_build_table_pointer_parameter" if c_match and btf_match else "unresolved"
+            use["callee_parameter_evidence"] = {
+                "status": status, "provider": provider or None,
+                "consumer_c": consumer_arg or None, "provider_c": provider_arg or None,
+                "btf_status": btf["status"], "btf_pointee": btf["pointee_name"],
+                "btf_func_id": int(btf["func_id"]),
+                "btf_proto_id": int(btf["proto_id"])}
+            rows.append((name, source, use["function"], callee, index, provider,
+                         consumer_arg, provider_arg, btf["status"],
+                         btf["pointee_name"], status))
+    with (out / "table-call-argument-checks.tsv").open("w", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("object", "consumer", "caller", "callee", "argument_index",
+                         "provider", "consumer_c", "provider_c", "btf_status",
+                         "btf_pointee", "status"))
+        writer.writerows(rows)
 
 
 def attach_wait_ir_evidence(contracts, provider_report, caller_report, consumer_source):
@@ -1129,6 +1190,8 @@ def main():
                         help="same-image named BTF aggregate availability probe")
     parser.add_argument("--btf-member-probe", type=pathlib.Path,
                         help="same-image BTF member at typed table-store offset")
+    parser.add_argument("--btf-function-arg-probe", type=pathlib.Path,
+                        help="same-image BTF parameter for direct ops-table call uses")
     parser.add_argument("--wait-provider-ir", type=pathlib.Path,
                         help="same-build provider handoff IR audit TSV")
     parser.add_argument("--wait-caller-ir", type=pathlib.Path,
@@ -1154,6 +1217,8 @@ def main():
         parser.error("--btf-named-type-probe requires --object-build")
     if args.btf_member_probe and not args.btf_image:
         parser.error("--btf-member-probe requires --btf-image")
+    if args.btf_function_arg_probe and not (args.btf_image and args.object_build):
+        parser.error("--btf-function-arg-probe requires --btf-image and --object-build")
     if any((args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)) and not all(
             (args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)):
         parser.error("wait IR evidence requires both reports and --wait-caller-source")
@@ -1178,6 +1243,9 @@ def main():
         contracts["objects"][name] = plan
     if args.btf_member_probe:
         attach_table_member_evidence(contracts, args.btf_image, args.btf_member_probe)
+    if args.btf_function_arg_probe:
+        attach_table_call_evidence(contracts, data, definitions, args.object_build,
+                                   args.btf_image, args.btf_function_arg_probe, args.raw_out)
     attach_lock_candidates(contracts, data)
     attach_wait_handoffs(contracts, data, definitions)
     if args.wait_caller_ir:
