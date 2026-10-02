@@ -2,6 +2,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_fops_route.h>
+#include <linux/ebpfos_root.h>
 #include <pthread.h>
 #include <sched.h>
 #include <signal.h>
@@ -66,19 +67,33 @@ int main(void)
 	struct ebpfos_fops_route_request request = {
 		.handle = UINT64_C(0x4e41544956454452), .role = 0,
 	};
+	struct ebpfos_fops_route_request write_request;
+	struct ebpfos_ioc_root_quiesce root_gate = {
+		.object_id = UINT64_C(0x4e41544956454452),
+	};
+	struct ebpfos_ioc_root_publish fault = {
+		.version = 1, .object_id = UINT64_C(0x4e41544956454452),
+		.target_epoch = 1, .role_count = 1,
+		.roles = {{.admission_fd = -1, .role_type = 0}},
+	};
 	struct read_call first = {}, second = {};
 	struct gate_call gate = {};
 	pthread_t first_thread, second_thread, gate_thread;
-	int pipefd[2], route;
+	int pipefd[2], route, root, buffered;
 	unsigned int tries;
 
 	alarm(10);
 	route = open("/dev/ebpfos-route", O_RDWR | O_CLOEXEC);
-	if (route < 0 || pipe(pipefd))
+	root = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+	if (route < 0 || root < 0 || pipe(pipefd))
 		fail("open");
 	request.fd = pipefd[0];
 	if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_ATTACH, &request))
 		fail("attach");
+	write_request = request;
+	write_request.fd = pipefd[1];
+	if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_ATTACH, &write_request))
+		fail("attach writer");
 	first.fd = pipefd[0];
 	if (pthread_create(&first_thread, NULL, read_one, &first))
 		fail("first thread");
@@ -106,6 +121,14 @@ int main(void)
 
 	if (write(pipefd[1], "B", 1) != 1)
 		fail("queue second");
+	if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, &write_request) ||
+	    ioctl(root, EBPFOS_IOC_ROOT_QUIESCE, &root_gate))
+		fail("close state gates");
+	if (ioctl(pipefd[0], FIONREAD, &buffered) || buffered != 1)
+		fail("snapshot buffered state");
+	if (ioctl(root, EBPFOS_IOC_ROOT_PUBLISH, &fault) != -1 ||
+	    ioctl(pipefd[0], FIONREAD, &buffered) || buffered != 1)
+		fail("failed publish retained state");
 	second.fd = pipefd[0];
 	if (pthread_create(&second_thread, NULL, read_one, &second))
 		fail("second thread");
@@ -114,17 +137,25 @@ int main(void)
 	usleep(50000);
 	if (atomic_load(&second.done) || native_entries(route, &request) != 1)
 		fail("closed gate");
-	if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_RESUME, &request))
+	if (ioctl(root, EBPFOS_IOC_ROOT_RESUME) ||
+	    ioctl(route, EBPFOS_FOPS_ROUTE_IOC_RESUME, &write_request) ||
+	    ioctl(route, EBPFOS_FOPS_ROUTE_IOC_RESUME, &request))
 		fail("resume");
 	pthread_join(second_thread, NULL);
 	if (second.result != 1 || second.byte != 'B' ||
 	    native_entries(route, &request) != 2)
 		fail("second entry");
-	if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_DETACH, &request))
+	if (ioctl(root, EBPFOS_IOC_ROOT_QUIESCE, &root_gate) ||
+	    ioctl(root, EBPFOS_IOC_ROOT_RESUME))
+		fail("root remained empty");
+	if (ioctl(route, EBPFOS_FOPS_ROUTE_IOC_DETACH, &request) ||
+	    ioctl(route, EBPFOS_FOPS_ROUTE_IOC_DETACH, &write_request))
 		fail("detach");
 	printf("NATIVE_DRAIN_PASS first=A second=B entries=2 waited=1\n");
+	printf("NATIVE_STATE_ROLLBACK_PASS buffered=1 restored=B gates=3\n");
 	close(pipefd[0]);
 	close(pipefd[1]);
 	close(route);
+	close(root);
 	return 0;
 }

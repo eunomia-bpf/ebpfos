@@ -117,7 +117,11 @@ A separate routed pipe test holds a blocking native read inside the gate
 without the wait bridge. In real 4-vCPU KVM, quiesce remained pending while
 that read waited, completed after byte A released it, and held a second read
 with byte B queued until resume. This is a bounded execution check of drain
-and gate closure, not a proof over all scheduling interleavings.
+and gate closure, not a proof over all scheduling interleavings. The test
+also closes the pipe's write route and the epoch-0 root gate, observes one
+buffered byte, rejects a first publication with no admitted provider, and
+reads that same byte after abort and resume. It tests native state retention
+during rollback preparation; no pipe provider is published.
 
 A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
 including real KVM feasibility probes and per-call timing, is in

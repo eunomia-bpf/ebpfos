@@ -12,8 +12,8 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 8/8 PASS at
-  `results/kvm-test-20261002T030542Z/`; build log at
-  `results/r-native-drain-kvm-test.log`.
+  `results/kvm-test-20261002T031655Z/`; build log at
+  `results/r-native-state-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
@@ -33,7 +33,7 @@
   A continuous null writer survived failed first publication and retry; native
   entries resumed after fault then stopped at cutover. 4-vCPU KVM raw:
   `results/r-native-inflight-v2-20261002/`.
-- A routed pipe read held the native gate: quiesce waited for byte A, and a
-  queued second read waited for resume. KVM raw:
-  `results/kvm-test-20261002T030542Z/component-native-drain/`.
-- Next: test simultaneous native and root gates during a stateful handoff.
+- Routed pipe drain and buffered-byte rollback with read/write native gates
+  and the epoch-0 root gate pass in KVM. Raw:
+  `results/kvm-test-20261002T031655Z/component-native-drain/`.
+- Next: full stateful cutover when a loadable eventfd/pipe provider exists.

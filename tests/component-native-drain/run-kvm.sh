@@ -36,6 +36,8 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 qemu_status=$?
 set -e
 if ! grep -Fq 'NATIVE_DRAIN_PASS first=A second=B entries=2 waited=1' \
+	"$result/console.log" ||
+	! grep -Fq 'NATIVE_STATE_ROLLBACK_PASS buffered=1 restored=B gates=3' \
 	"$result/console.log" || [ "$qemu_status" -ne 1 ]; then
 	tail -60 "$result/console.log"
 	printf 'NATIVE_DRAIN_KVM_FAIL qemu_status=%s\n' "$qemu_status"
