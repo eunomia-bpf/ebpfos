@@ -41,6 +41,7 @@ static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
 struct Closure {
   DenseSet<const GlobalValue *> globals;
   DenseSet<const Function *> functions;
+  unsigned constantCallbackArgs = 0;
 
   void visitData(Value *value) {
     if (!value) return;
@@ -70,8 +71,10 @@ struct Closure {
         if (ConstantCallbacks)
           for (Use &argument : call->args())
             if (auto *callback = dyn_cast<Function>(
-                    argument->stripPointerCasts()))
+                    argument->stripPointerCasts())) {
+              if (!callback->isDeclaration()) ++constantCallbackArgs;
               visitFunction(callback);
+            }
       }
       for (Value *operand : instruction.operands()) visitData(operand);
     }
@@ -262,7 +265,7 @@ int main(int argc, char **argv) {
   std::error_code ec;
   raw_fd_ostream manifest(Out + "/functions.tsv", ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }
-  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tunit\n";
+  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tconstant_callback_args\tunit\n";
   for (unsigned index = 0; index < functions.size(); ++index) {
     Function *function = functions[index];
     unsigned internalCalls = 0, donorCalls = 0, indirectCalls = 0, asmSites = 0;
@@ -322,6 +325,7 @@ int main(int argc, char **argv) {
              << internalCalls << '\t' << edges << '\t' << donorCalls << '\t'
              << indirectCalls << '\t' << asmSites << '\t'
              << closure.globals.size() << '\t'
+             << closure.constantCallbackArgs << '\t'
              << unit << '\n';
     if (selected) {
       manifest.flush();

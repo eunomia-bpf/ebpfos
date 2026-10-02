@@ -19,7 +19,14 @@ BPF compiled**, and **0/1 to 0/1 verifier admitted**. Raw object and guest
 log: `results/m2-busybox-constant-callbacks-20261002/`; temporary compiler IR
 was removed after inspection.
 
-Latest complete matching-image set remains **104/1,021 BPF compiled and
+Control matching-image set was **104/1,021 BPF compiled and
 13/1,021 admitted** (`results/m2-busybox-bsfl-full-20261002/`). The optional
-closure mode has not been run over that complete set. Synthetic-entry load
-admission is not execution; arena isolation is not verification.
+mode's first complete rerun emitted **115/1,021 BPF** and admitted
+**14/1,021** (`results/m2-busybox-constant-callbacks-20261002/full/`). It
+cleared 11 former `callx` compiler stops, including two new admissions
+(`do_output_char`, `__uart_start`). Applying LLVM internalization to every
+unit also changed five unrelated verifier outcomes: two gains and three
+losses. The extractor now records constant callback arguments so the next
+run can apply specialization only where such a callback was copied.
+Synthetic-entry load admission is not execution; arena isolation is not
+verification.
