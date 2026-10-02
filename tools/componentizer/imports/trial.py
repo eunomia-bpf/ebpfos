@@ -157,6 +157,42 @@ def in_compiled_subtree(source, source_root, subtrees):
     return any(parts[:len(tree)] == tree for tree in subtrees)
 
 
+def guest_c_promotions(guest, previous, commands, definitions, source_root, out):
+    """Map each guest's first missing-BTF symbol to its same-build C source."""
+    object_units = collections.defaultdict(set)
+    for path in (previous / "components").rglob("component.o"):
+        digest = hashlib.sha256(path.read_bytes()).digest()
+        object_units[digest].add(str(path.parent.relative_to(previous / "components")))
+    missing = {}
+    case = None
+    for line in (guest / "guest.log").read_text(errors="replace").splitlines():
+        if line.startswith("F_CASE_BEGIN "):
+            case = line.split()[1]
+        match = re.search(r"failed to find BTF for extern '([^']+)'", line)
+        if case and match:
+            missing.setdefault(case, match.group(1))
+    promotions = {}
+    with (out / "guest-c-promotions.tsv").open("w") as stream:
+        stream.write("case\tunit\timport\tsource\tstatus\n")
+        for case, name in sorted(missing.items()):
+            path = guest / "rootfs" / "objects" / (case + ".o")
+            units = object_units[hashlib.sha256(path.read_bytes()).digest()] if path.exists() else set()
+            unit = next(iter(units)) if len(units) == 1 else ""
+            matches = definitions[name]
+            source = commands[next(iter(matches))][0] if len(matches) == 1 else ""
+            try:
+                subtree = pathlib.Path(source).resolve().relative_to(source_root).parts
+            except ValueError:
+                subtree = ()
+            status = ("same_build_c" if unit and subtree else
+                      "unmatched_object" if not unit else
+                      "ambiguous_c" if len(matches) > 1 else "no_same_build_c")
+            if status == "same_build_c":
+                promotions[unit] = subtree
+            stream.write(f"{case}\t{unit}\t{name}\t{source}\t{status}\n")
+    return promotions
+
+
 def build_one(unit, p_round, imports, providers, compiled, out, table, arena,
               extra_ir, subprogram_plugin, build=None, commands=None,
               definitions=None, depth=0, provider_roots=None,
@@ -405,11 +441,18 @@ def main():
                         help="same-build, state-free out-of-cut C closures")
     parser.add_argument("--resolve-machine-c", action="store_true",
                         help="retain C definitions referenced by executable module assembly")
+    parser.add_argument("--guest-frontier", type=pathlib.Path,
+                        help="guest run whose first missing BTF C imports should be compiled in")
+    parser.add_argument("--prior-trial", type=pathlib.Path,
+                        help="component objects submitted by --guest-frontier")
     parser.add_argument("--compact", action="store_true",
                         help="remove regenerated intermediate IR after recording outcomes")
     args = parser.parse_args()
     if (args.compiled_subtree or args.include_root_directory) and (not args.source_root or not args.build):
         parser.error("source boundaries require --source-root and --build")
+    if bool(args.guest_frontier) != bool(args.prior_trial) or (
+            args.guest_frontier and (not args.source_root or not args.build)):
+        parser.error("--guest-frontier requires --prior-trial, --source-root and --build")
     source_root = args.source_root.resolve() if args.source_root else None
     subtrees = tuple(pathlib.Path(value).parts for value in args.compiled_subtree)
     subprogram_plugin = args.out.resolve() / "u-global-subprograms.so"
@@ -425,6 +468,9 @@ def main():
     build_path = args.build.resolve() if args.build else None
     commands = compile_commands(build_path) if build_path else None
     definitions = symbol_index(commands, members=linked_objects(build_path)) if commands else None
+    promotions = (guest_c_promotions(args.guest_frontier, args.prior_trial,
+                                     commands, definitions, source_root, args.out)
+                  if args.guest_frontier else {})
     with args.bindings.open() as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     imports = collections.defaultdict(set)
@@ -448,10 +494,12 @@ def main():
             parser.error("--unit does not name a codegen object")
     args.out.mkdir(parents=True, exist_ok=True)
     def build(unit):
+        unit_subtrees = subtrees + ((promotions[str(unit)],)
+                                    if str(unit) in promotions else ())
         return build_one(unit, args.p_round, imports, providers, compiled,
                          args.out, args.table, args.arena, args.extra_ir,
                          subprogram_plugin, build_path, commands, definitions,
-                         source_root=source_root, subtrees=subtrees,
+                         source_root=source_root, subtrees=unit_subtrees,
                          include_root_directory=args.include_root_directory,
                          closed_leaves=closed_leaves,
                          resolve_machine_c=args.resolve_machine_c)

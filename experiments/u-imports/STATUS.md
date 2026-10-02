@@ -11,15 +11,17 @@
   distinct targets, across ten components. It exposes inode's eight
   unadmitted tracepoint/static-call globals. Raw
   `results/u-imports-machine-c-37-20261002/`.
-- At the root-directory + `lib/` + `kernel/locking/` cut: 769 unbound
-  cross-subsystem C edges and 5,101 inline-asm sites. Twenty-seven objects
-  stop on unadmitted state, five fail codegen, five emit BPF ELFs.
-- Fresh four-vCPU KVM tried all five current ELFs: two missing external
-  BTF, one untyped entry, two map-only loads without a recognized program.
+- Guest-guided same-build C retry defines `single_open` and
+  `mm_get_unmapped_area`: 147/346 original imports, 772 exposed unbound C
+  edges, 5,103 inline-asm sites. Two more objects stop on state, giving
+  29 state stops, five codegen failures, three BPF ELFs. Raw
+  `results/u-imports-guest-c-37-20261002/`.
+- Fresh four-vCPU KVM tried all three current ELFs: one untyped entry and
+  two map-only loads without a recognized program.
   Zero stock-verifier programs, execution, or takeover. Raw
-  `results/u-imports-machine-c-kvm-20261002/guest.log`.
+  `results/u-imports-guest-c-kvm-20261002/guest.log`.
 - No compiled export or native donor bound; static edges are not runtime
   `D_L`. Details in `P-MACHINE-ASM-FRONTIER.md`.
 - Next: admit writable roots and typed entries, then bind verified exports;
   P analyzes executable machine forms. Arena compat supplies isolation,
-  not verification. Details in `P-MACHINE-C-ROOTS.md`.
+  not verification. Details in `P-GUEST-C-FEEDBACK.md`.
