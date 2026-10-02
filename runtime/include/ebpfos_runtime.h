@@ -26,7 +26,7 @@ struct ebpfos_contract_ops {
 	int (*admit)(const struct ebpfos_runtime_package *package, void *context);
 	/* Drain the live object boundary. For epoch 0, gate its native route too. */
 	int (*quiesce)(uint64_t handle, uint64_t expected_epoch, void *context);
-	/* Reopen after commit or rollback; return -1 with errno on failure. */
+	/* Reopen acquired gates; safe after quiesce fails with none or some held. */
 	int (*resume)(uint64_t handle, void *context);
 	/* State hooks are all present or all absent for a stateless contract. */
 	/* old_package is NULL for the first Linux-to-component migration. */

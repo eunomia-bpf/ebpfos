@@ -219,8 +219,14 @@ int ebpfos_runtime_replace(struct ebpfos_runtime *runtime, uint64_t handle,
 
 	if (ops.admit(package, ops.context))
 		goto finish;
-	if (ops.quiesce(handle, expected_epoch, ops.context))
+	if (ops.quiesce(handle, expected_epoch, ops.context)) {
+		saved_errno = errno ? errno : EIO;
+		/* Quiesce may have closed one gate before a later gate failed. */
+		if (ops.resume(handle, ops.context))
+			saved_errno = errno ? errno : EIO;
+		errno = saved_errno;
 		goto finish;
+	}
 	quiesced = 1;
 	if (ops.export_state) {
 		exported = 1;

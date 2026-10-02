@@ -12,13 +12,13 @@
   and V2 after a faulting V3 import. Its continuous run delivered all 395
   generated events after 65 gated retries, with no mixed epochs.
 - Real 4-vCPU `make kvm-test`: 8/8 PASS at
-  `results/kvm-test-20261002T032617Z/`; build log at
-  `results/r-zero-contract-kvm-test.log`.
+  `results/kvm-test-20261002T034752Z/`; build log at
+  `results/r-quiesce-failure-kvm-test.log`.
 - The ELF loader accepts shared map/kfunc declaration lists with unused
   entries, including more than 64 kfunc names; unresolved relocations still
   fail. Active map seeds are state data, not manifests.
-- Stateless contracts omit state hooks and schema; failed partial exports are
-  released before rollback. The runtime-control KVM test exercises both.
+- Stateless contracts omit state hooks; partial exports are released and
+  failed quiesce (before/after gate acquisition) resumes in control KVM.
 - Minimal typed descriptor serialization is shared by call tests, M2/M3
   providers and componentizer packages. Effect IDs/names come from ELF imports
   and matching kernel BTF; host checks cover char, net, null block and seal at

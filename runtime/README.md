@@ -13,6 +13,8 @@ candidate, and invokes `publish` for one compare-and-publish transaction. The
 schema hash is an application migration check, not a kernel privilege check.
 On an import or publish failure, `abort_import` discards candidate state and
 `resume` reopens the old epoch. The control FD also reopens its gate on close.
+If `quiesce` fails, replacement calls `resume` to release any gates it may
+have acquired; the callback must also tolerate no gate being held.
 If `resume` fails, replacement returns its error. A publication that already
 committed stays at its new epoch in the control registry; recover the gate by
 retrying resume or closing its control FD before starting another migration.

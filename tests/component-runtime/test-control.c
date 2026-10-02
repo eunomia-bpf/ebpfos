@@ -19,6 +19,8 @@ static struct ebpfos_runtime *runtime;
 static atomic_uint completed;
 static atomic_uint mixed;
 static int gate_closed;
+static int fail_quiesce;
+static int fail_quiesce_before_gate;
 static int fail_resume;
 static uint8_t schema[32] = { 1, 2, 3 };
 static unsigned int partial_releases;
@@ -33,14 +35,26 @@ static int quiesce(uint64_t handle, uint64_t epoch, void *unused)
 {
 	(void)unused;
 	assert(handle == HANDLE && epoch < 3 && !gate_closed);
+	if (fail_quiesce_before_gate) {
+		fail_quiesce_before_gate = 0;
+		errno = ENOENT;
+		return -1;
+	}
 	gate_closed = 1;
+	if (fail_quiesce) {
+		fail_quiesce = 0;
+		errno = EFAULT;
+		return -1;
+	}
 	return 0;
 }
 
 static int resume(uint64_t handle, void *unused)
 {
 	(void)unused;
-	assert(handle == HANDLE && gate_closed);
+	assert(handle == HANDLE);
+	if (!gate_closed)
+		return 0;
 	if (fail_resume) {
 		fail_resume = 0;
 		errno = EIO;
@@ -242,6 +256,30 @@ int main(void)
 	assert(info.epoch == 1 && info.package == &v1);
 	assert(!resume(HANDLE, NULL));
 	ebpfos_runtime_destroy(runtime);
-	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1 resume_failure=1");
+
+	/* A second gate fault must reopen the first gate before returning. */
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, NULL, &stateless));
+	fail_quiesce = 1;
+	errno = 0;
+	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
+	assert(errno == EFAULT && !gate_closed);
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 0 && !info.package);
+	ebpfos_runtime_destroy(runtime);
+
+	/* Cleanup after a gate-free failure preserves the original error too. */
+	runtime = ebpfos_runtime_create();
+	assert(runtime);
+	assert(!ebpfos_runtime_register(runtime, HANDLE, 42, NULL, &stateless));
+	fail_quiesce_before_gate = 1;
+	errno = 0;
+	assert(ebpfos_runtime_replace(runtime, HANDLE, 0, &v1) == -1);
+	assert(errno == ENOENT && !gate_closed);
+	assert(!ebpfos_runtime_lookup(runtime, HANDLE, &info));
+	assert(info.epoch == 0 && !info.package);
+	ebpfos_runtime_destroy(runtime);
+	puts("COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1 stateless=1 partial_export_released=1 resume_failure=1 partial_quiesce_reopened=1");
 	return 0;
 }
