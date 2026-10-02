@@ -5,6 +5,8 @@
 # package's methods through its published roles.
 #
 # Two entrypoints of ONE object are sealed and published as two component roles.
+# API mode first fails the second seal and checks that the first grant is
+# discarded before loading fresh programs for successful publication.
 # Every call goes through bpf_ebpfos_executor_root_call with a typed
 # 304-byte frame:
 #
@@ -66,7 +68,7 @@ fi
 cp "$work/dispatch.bpf.o" "$work/root/opt/dispatch/"
 cp "$work/caller-dispatch.bpf.o" "$work/root/opt/dispatch/caller.bpf.o"
 cp "$work/package"/* "$work/root/opt/dispatch/"
-printf '#!/bin/busybox sh\n/bin/busybox mount -t devtmpfs devtmpfs /dev\n/bin/runner\nstatus=$?\nsync\n/bin/busybox reboot -f\nexit "$status"\n' >"$work/root/init"
+printf '#!/bin/busybox sh\n/bin/busybox mount -t devtmpfs devtmpfs /dev\n/bin/busybox dmesg -n 1 2>/dev/null || true\n/bin/runner\nstatus=$?\nsync\n/bin/busybox reboot -f\nexit "$status"\n' >"$work/root/init"
 chmod +x "$work/root/init"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) \
 	| gzip -9 >"$work/initramfs.gz"
@@ -85,7 +87,7 @@ if [ -n "$result" ]; then
 	mkdir -p "$result"
 	cp "$console" "$result/console.log"
 fi
-sed -n '/IDENT\|LOADED\|ROUTE\|REJECT\|REPLACE\|publish\|seal \|caller\|DISPATCH_PASS\|DISPATCH_FAIL\|Key was rejected\|rolled\|rollback/p' \
+sed -n '/IDENT\|LOADED\|ROUTE\|REJECT\|REPLACE\|publish\|seal \|caller\|DISPATCH_PASS\|DISPATCH_FAIL\|ADMISSION_PARTIAL\|RUNTIME_PACKAGE\|Key was rejected\|rolled\|rollback/p' \
 	"$console"
 fail() {
 	printf 'COMPONENT_PACKAGE_DISPATCH_KVM_FAIL %s\n' "$1"
@@ -96,6 +98,8 @@ fail() {
 grep -q COMPONENT_PACKAGE_DISPATCH_PASS "$console" || fail "no_pass_token"
 grep -q COMPONENT_PACKAGE_DISPATCH_FAIL "$console" && fail "guest_reported_fail"
 if [ "$mode" = api ]; then
+	grep -q 'ADMISSION_PARTIAL_ABORT_PASS closed=1 epoch=0 route=ENOENT' \
+		"$console" || fail "no_partial_abort_token"
 	grep -q 'RUNTIME_PACKAGE_PUBLISH_PASS roles=2 epoch=7' "$console" || \
 		fail "no_runtime_publish_token"
 fi

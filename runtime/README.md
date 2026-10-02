@@ -29,6 +29,11 @@ continue.
 The two-role runtime guest seals two independently verified entrypoints in one
 `admit` callback and publishes them together through `ebpfos_runtime_replace_at`.
 Its companion guest checks the same package through `ebpfosctl publish-at`.
+The runtime guest also injects a failed second-role seal after the first role
+was sealed. Candidate cleanup closes the first grant; the handle remains at
+epoch 0 with no route. It then loads fresh provider programs and publishes
+both roles. The already sealed program FD cannot be sealed again after its
+grant closes (`EALREADY` in the guest), so retry uses a new load.
 If `quiesce` fails, replacement calls `resume` to release any gates it may
 have acquired; the callback must also tolerate no gate being held.
 If `resume` fails, replacement returns its error. A publication that already

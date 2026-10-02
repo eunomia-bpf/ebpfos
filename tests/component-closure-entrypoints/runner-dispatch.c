@@ -159,6 +159,22 @@ static int load_program(const char *object, const char *section,
 	return fd;
 }
 
+static int prepare_dispatch_set(struct ebpfos_prepared_program_set *set)
+{
+	struct ebpfos_program_load_opts entry_opts = {
+		.prog_type = BPF_PROG_TYPE_SYSCALL,
+		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
+	};
+	struct ebpfos_program_member members[2] = {
+		{ SECTION_ONE, &entry_opts },
+		{ SECTION_TWO, &entry_opts },
+	};
+	if (ebpfos_prepare_program_set(ROOT "/dispatch.bpf.o", members, 2,
+					 set) || set->count != 2)
+		return -1;
+	return 0;
+}
+
 static int invoke(int caller, uint64_t role, uint64_t method, uint64_t value,
 		  uint64_t *output, uint64_t *epoch, uint32_t *provider_id,
 		  int32_t expected_status)
@@ -257,6 +273,7 @@ static int publish_with_cli(const struct ebpfos_ioc_root_publish *request)
 struct runtime_context {
 	int control;
 	int gate;
+	unsigned int aborted_members;
 };
 
 static int admit_package(const struct ebpfos_runtime_package *package,
@@ -279,11 +296,13 @@ static int admit_package(const struct ebpfos_runtime_package *package,
 static void abort_package(const struct ebpfos_runtime_package *package,
 			  void *context)
 {
+	struct runtime_context *runtime = context;
 	(void)package;
-	(void)context;
 	for (size_t index = 0; index < 2; index++) {
-		if (role_specs[index].admission_fd >= 0)
+		if (role_specs[index].admission_fd >= 0) {
 			close(role_specs[index].admission_fd);
+			runtime->aborted_members++;
+		}
 		role_specs[index].admission_fd = -1;
 	}
 }
@@ -342,6 +361,7 @@ int main(void)
 	struct runtime_context runtime_context = { .gate = -1 };
 	struct ebpfos_handle_info handle_info;
 	struct ebpfos_runtime_package package;
+	int incomplete_fds[2];
 #endif
 	int control = -1, caller = -1;
 	int provider_adm[2] = { -1, -1 };
@@ -356,25 +376,13 @@ int main(void)
 		goto out;
 
 	/* Prepare both entrypoints as independent verified programs. */
-	{
-		struct ebpfos_program_load_opts entry_opts = {
-			.prog_type = BPF_PROG_TYPE_SYSCALL,
-			.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
-		};
-		struct ebpfos_program_member members[2] = {
-			{ SECTION_ONE, &entry_opts },
-			{ SECTION_TWO, &entry_opts },
-		};
-		if (ebpfos_prepare_program_set(ROOT "/dispatch.bpf.o", members, 2,
-					       &provider_set) ||
-		    provider_set.count != 2)
-			goto out;
-	}
+	if (prepare_dispatch_set(&provider_set))
+		goto out;
 #ifdef RUNTIME_API
 	{
 		package = (struct ebpfos_runtime_package) {
 			.name = "dispatch-two-role",
-			.program_fds = provider_set.fds,
+			.program_fds = incomplete_fds,
 			.program_count = 2,
 		};
 		struct ebpfos_contract_ops ops = {
@@ -386,8 +394,34 @@ int main(void)
 		runtime_context.control = control;
 		runtime = ebpfos_runtime_create();
 		if (!runtime || ebpfos_runtime_register(runtime, OBJECT, 0,
-				NULL, &ops) ||
-		    ebpfos_runtime_replace_at(runtime, OBJECT, 0, 7, &package) ||
+				NULL, &ops))
+			goto out;
+		incomplete_fds[0] = provider_set.fds[0];
+		incomplete_fds[1] = -1;
+		if (ebpfos_runtime_replace_at(runtime, OBJECT, 0, 7,
+				&package) != -1 ||
+		    runtime_context.aborted_members != 1 ||
+		    runtime_context.gate != -1 ||
+		    ebpfos_runtime_lookup(runtime, OBJECT, &handle_info) ||
+		    handle_info.epoch != 0 || handle_info.package) {
+			fprintf(stderr, "partial admission was not aborted\n");
+			goto out;
+		}
+		caller = load_program("caller.bpf.o",
+			"syscall/ebpfos_dispatch_caller", NULL, -1,
+			"bpf_ebpfos_executor_root_call", CALL_BTF_ID,
+			0, "caller");
+		if (caller < 0 || invoke(caller, ROLE_ONE, METHOD_ONE, 5,
+				&output, &epoch, &observed, -ENOENT))
+			goto out;
+		printf("ADMISSION_PARTIAL_ABORT_PASS closed=1 epoch=0 route=ENOENT\n");
+		/* A sealed program cannot be sealed again after its grant closes. */
+		ebpfos_discard_prepared_program_set(&provider_set);
+		provider_set = (struct ebpfos_prepared_program_set) { 0 };
+		if (prepare_dispatch_set(&provider_set))
+			goto out;
+		package.program_fds = provider_set.fds;
+		if (ebpfos_runtime_replace_at(runtime, OBJECT, 0, 7, &package) ||
 		    ebpfos_runtime_lookup(runtime, OBJECT, &handle_info) ||
 		    handle_info.epoch != 7 || handle_info.package != &package) {
 			fprintf(stderr, "runtime package publication failed\n");
@@ -422,12 +456,14 @@ int main(void)
 		provider_adm[index] = role_specs[index].admission_fd;
 	}
 
+#ifndef RUNTIME_API
 	caller = load_program("caller.bpf.o",
 			      "syscall/ebpfos_dispatch_caller", NULL, -1,
 			      "bpf_ebpfos_executor_root_call", CALL_BTF_ID,
 			      0, "caller");
 	if (caller < 0)
 		goto out;
+#endif
 
 	/* Routing positive: each role reaches the entrypoint that serves it. */
 	if (invoke(caller, ROLE_ONE, METHOD_ONE, 5, &output, &epoch, &observed, 0))
