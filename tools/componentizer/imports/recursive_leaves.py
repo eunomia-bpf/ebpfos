@@ -94,32 +94,65 @@ def main():
         if provider_status[name] == "closed_c":
             provider_slices[name] = target
     promotions = {}
+    statuses = {}
+    for row, parent, dependency in candidates:
+        status = provider_status[dependency]
+        if status == "closed_c":
+            target = out / "closures" / (row["import"] + ".ll")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if not run(["llvm-link", parent, provider_slices[dependency],
+                        "-S", "-o", target], target.with_suffix(".log")):
+                status = "link_failed"
+            elif undefined(target, out / "combined") != set() or unsafe(target):
+                status = "closure_not_closed"
+            else:
+                promotions[row["import"]] = Path(row["object"])
+        statuses[row["import"]] = status
+    bundles = {}
+    for obj in sorted(set(promotions.values())):
+        roots = {row["import"] for row in prior if row["object"] == str(obj)
+                 and (row["status"] == "closed_c" or row["import"] in promotions)}
+        source = prior_path.parent / "providers" / obj.relative_to(build).with_suffix(".ll")
+        if not source.exists():
+            _, _, source, status = compile_ir(build, out, obj, *commands[obj])
+            if status != "compiled":
+                for name in roots & promotions.keys():
+                    statuses[name] = status
+                continue
+        target = out / "bundles" / obj.relative_to(build).with_suffix(".ll")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        selected = target.with_suffix(".roots.ll")
+        env = {**os.environ, "U_PROVIDER_ROOTS": ",".join(sorted(roots))}
+        support = sorted({provider_slices[dep] for row, _, dep in candidates
+                          if row["import"] in roots & promotions.keys()})
+        ok = (run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
+                   "-passes=u-provider-closure,globaldce,u-global-subprograms,verify",
+                   "-S", source, "-o", selected], selected.with_suffix(".log"), env)
+              and run(["llvm-link", selected, *support, "-S", "-o", target],
+                      target.with_suffix(".log"))
+              and undefined(target, out / "bundle") == set()
+              and not unsafe(target))
+        if ok:
+            bundles[obj] = (target, roots)
+        else:
+            for name in roots & promotions.keys():
+                statuses[name] = "bundle_not_closed"
     with (out / "promotions.tsv").open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("import", "dependency", "status"))
-        for row, parent, dependency in candidates:
-            status = provider_status[dependency]
-            if status == "closed_c":
-                target = out / "closures" / (row["import"] + ".ll")
-                target.parent.mkdir(parents=True, exist_ok=True)
-                if not run(["llvm-link", parent, provider_slices[dependency],
-                            "-S", "-o", target], target.with_suffix(".log")):
-                    status = "link_failed"
-                elif undefined(target, out / "combined") != set() or unsafe(target):
-                    status = "closure_not_closed"
-                else:
-                    promotions[row["import"]] = target
-            writer.writerow((row["import"], dependency, status))
+        for row, _, dependency in candidates:
+            writer.writerow((row["import"], dependency, statuses[row["import"]]))
     with (out / "closed-leaves.tsv").open("w") as stream:
         writer = csv.DictWriter(stream, fieldnames=prior[0].keys(), delimiter="\t",
                                 lineterminator="\n")
         writer.writeheader()
         for row in prior:
-            if row["import"] in promotions:
-                row = dict(row, ir=str(promotions[row["import"]]), status="closed_c")
+            bundle = bundles.get(Path(row["object"])) if row["object"] else None
+            if bundle and row["import"] in bundle[1]:
+                row = dict(row, ir=str(bundle[0]), status="closed_c")
             writer.writerow(row)
     print(f"one_hop_candidates={len(candidates)} providers={len(dependencies)} "
-          f"promoted={len(promotions)}")
+          f"promoted={sum(statuses[name] == 'closed_c' for name in promotions)}")
 
 
 if __name__ == "__main__":

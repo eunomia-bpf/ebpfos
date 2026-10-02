@@ -30,7 +30,7 @@
 - One-hop same-build C closure compiles `__seq_puts` + `strlen` without
   state/machine operations; reconciled 37-object coverage is 147/346
   original imports, 771 donor edges, 29 state stops, five codegen fails,
-  three ELFs. In-cut full-IR selection was repaired. Raw
+  three ELFs. Multi-root bundle and in-cut full-IR selection are verified. Raw
   `results/u-imports-recursive-leaves-37-20261002/coverage-corrected.tsv`;
   details in `P-RECURSIVE-LEAF.md`.
 - No compiled export or native donor bound; static edges are not runtime

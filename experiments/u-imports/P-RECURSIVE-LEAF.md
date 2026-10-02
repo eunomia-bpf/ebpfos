@@ -36,3 +36,14 @@ the one `proc_root` donor-edge removal. Two ELFs are byte-identical to the
 prior run; the third has identical `.text` bytes but different debug data.
 No new guest run was made; the earlier KVM admission evidence remains about
 the two previously loaded typed packages.
+
+The out-of-cut `seq_file.o` provider also supplies `seq_putc` and
+`seq_write` to `proc_root`. Discovery now emits one multi-root bundle for
+all three selected callbacks and their `strlen` dependency. It verifies the
+combined IR has no undefined symbol, writable state, indirect call, or
+machine operation. All three closed-leaf rows point at that same bundle;
+their selection no longer depends on iteration order. The new bundle replay
+again gives `proc_root` 116 donor edges and the same state table. An in-cut
+`proc_mounts` replay still compiles its six sibling `seq_file.o` callbacks,
+with 15 resolved original imports, 55 donor edges, and the same state table.
+Raw bundles and focused replays: `results/u-imports-multi-root-20261002/`.
