@@ -124,6 +124,97 @@ public:
   }
 };
 
+// BPF subprograms cannot return aggregates. Move a direct-only definition's
+// result into caller-owned storage while keeping its body and call graph.
+class PackDefinedReturn : public PassInfoMixin<PackDefinedReturn> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    LLVMContext &context = module.getContext();
+    SmallVector<Function *, 16> candidates;
+    for (Function &function : module) {
+      if (function.isDeclaration() || function.isVarArg() ||
+          !function.getReturnType()->isAggregateType() ||
+          function.hasAddressTaken())
+        continue;
+      bool directOnly = true;
+      for (User *user : function.users()) {
+        auto *call = dyn_cast<CallInst>(user);
+        if (!call || call->getCalledFunction() != &function ||
+            call->isMustTailCall()) {
+          directOnly = false;
+          break;
+        }
+      }
+      if (directOnly) candidates.push_back(&function);
+    }
+
+    for (Function *old : candidates) {
+      Type *resultType = old->getReturnType();
+      SmallVector<Type *, 8> parameters;
+      for (Argument &argument : old->args())
+        parameters.push_back(argument.getType());
+      parameters.push_back(PointerType::get(context, 0));
+      std::string name = old->getName().str();
+      old->setName(name + ".ebpfos.old");
+      Function *packed = Function::Create(
+          FunctionType::get(Type::getVoidTy(context), parameters, false),
+          old->getLinkage(), name, &module);
+      packed->setCallingConv(old->getCallingConv());
+      packed->setSection(old->getSection());
+      packed->setDSOLocal(old->isDSOLocal());
+      ValueToValueMapTy values;
+      unsigned index = 0;
+      for (Argument &argument : old->args())
+        values[&argument] = packed->getArg(index++);
+      SmallVector<ReturnInst *, 8> returns;
+      CloneFunctionInto(packed, old, values,
+                        CloneFunctionChangeType::LocalChangesOnly, returns);
+      for (ReturnInst *ret : returns) {
+        IRBuilder<> at(ret);
+        at.CreateStore(ret->getReturnValue(), packed->getArg(index));
+        at.CreateRetVoid();
+        ret->eraseFromParent();
+      }
+      if (DISubprogram *source = packed->getSubprogram()) {
+        auto types = source->getType()->getTypeArray();
+        DIType *result = dyn_cast_or_null<DIType>(types[0]);
+        DIType *pointer = DIDerivedType::get(
+            context, dwarf::DW_TAG_pointer_type, "", source->getFile(), 0,
+            source->getScope(), result, 64, 64, 0, std::nullopt,
+            DINode::FlagZero);
+        SmallVector<Metadata *, 8> signature = {nullptr};
+        for (unsigned i = 1; i < types.size(); ++i)
+          signature.push_back(types[i]);
+        signature.push_back(pointer);
+        source->replaceType(DISubroutineType::get(
+            context, DINode::FlagZero, 0, MDTuple::get(context, signature)));
+      }
+
+      SmallVector<CallInst *, 16> calls;
+      for (User *user : old->users())
+        if (auto *call = dyn_cast<CallInst>(user)) calls.push_back(call);
+      for (CallInst *call : calls) {
+        IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+        Value *slot = entry.CreateAlloca(resultType, nullptr, "ebpfos.result");
+        IRBuilder<> at(call);
+        SmallVector<Value *, 8> arguments;
+        for (Value *argument : call->args()) arguments.push_back(argument);
+        arguments.push_back(slot);
+        CallInst *replacement = at.CreateCall(packed, arguments);
+        replacement->setDebugLoc(call->getDebugLoc());
+        if (!call->use_empty()) {
+          Value *value = at.CreateLoad(resultType, slot);
+          call->replaceAllUsesWith(value);
+        }
+        call->eraseFromParent();
+      }
+      old->eraseFromParent();
+    }
+    return candidates.empty() ? PreservedAnalyses::all()
+                              : PreservedAnalyses::none();
+  }
+};
+
 void describeArenaKfuncs(Module &module, Function *alloc, Function *free) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
   auto *unit = units && units->getNumOperands() ?
@@ -319,6 +410,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                    ArrayRef<PassBuilder::PipelineElement>) {
                   if (name == "ebpfos-pack-defined-abi") {
                     passes.addPass(PackDefinedABI());
+                    return true;
+                  }
+                  if (name == "ebpfos-pack-defined-return") {
+                    passes.addPass(PackDefinedReturn());
                     return true;
                   }
                   if (name != "ebpfos-arena-abi") return false;
