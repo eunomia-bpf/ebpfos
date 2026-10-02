@@ -61,9 +61,16 @@ The execution wrapper's IR is analyzed again after header insertion; its
 initializer passed the stock verifier and both KVM map checks again.
 The manual control also passed at
 `results/kfifo-ir-capacity-dynamic-manual-regression-20261002/`.
-The wrapper still selects `value->data` explicitly for initialization;
-this result covers generated scalar writeback, not automatic pointer
+In that run the wrapper still selects `value->data` explicitly for
+initialization; it covers generated scalar writeback, not automatic pointer
 ownership or complete-object takeover.
+
+`results/kfifo-ir-capacity-dynamic-pointer-20261002/` then used the
+generated `fifo_bind_from_state` helper before initialization and passed
+its reconstructed `fifo.data` to the original method. The execution IR's
+buffer pointer still traced to map offset 20, and the same two KVM calls
+and map checks passed. The relation `data→data` remains an explicit input
+to generation; this positive run cannot prove that relation automatically.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in

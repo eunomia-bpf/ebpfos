@@ -42,7 +42,12 @@ int kfifo_dynamic(struct request *request)
 #endif
 	    )
 		return -1;
+#ifdef GENERATED_BINDING
+	fifo_bind_from_state(&fifo, value);
+	rc = __kfifo_init(&fifo, fifo.data, size, 2);
+#else
 	rc = __kfifo_init(&fifo, value->data, size, 2);
+#endif
 	if (rc)
 		return rc;
 #ifdef GENERATED_BINDING
