@@ -156,24 +156,33 @@ def table_guards(source, table, config):
     return sorted(guards)
 
 
-def rebinds_fops_on_open(source, table):
+def open_boundary(source, table):
     text = (ROOT / "kernel" / source).read_text()
     item = re.search(r"struct file_operations\s+(?:__\w+\s+)*" +
                      re.escape(table) + r"\s*=\s*\{(.*?)\};", text, re.S)
     if not item:
-        return False
+        return ""
     opener = re.search(r"\.open\s*=\s*(\w+)", item.group(1))
     if not opener:
-        return False
+        return ""
+    if (opener.group(1) == "nonseekable_open" and
+            re.search(r"\.llseek\s*=", item.group(1))):
+        return "open_disables_seek"
     function = re.search(r"\b" + opener.group(1) + r"\s*\([^;]*?\)\s*\{", text, re.S)
     if not function:
-        return False
+        return ""
     depth = 1
     end = function.end()
     while depth and end < len(text):
         depth += (text[end] == "{") - (text[end] == "}")
         end += 1
-    return bool(re.search(r"->f_op\s*=", text[function.end():end]))
+    body = text[function.end():end]
+    if re.search(r"\breplace_fops\s*\(|->f_op\s*=", body):
+        return "open_rebinds_fops"
+    if re.search(r"\.llseek\s*=", item.group(1)) and re.search(
+            r"\bnonseekable_open\s*\(", body):
+        return "open_disables_seek"
+    return ""
 
 
 def class_compile(row, source, base, build, plugin, config, run, x86_ir=False):
@@ -187,7 +196,7 @@ def class_compile(row, source, base, build, plugin, config, run, x86_ir=False):
         present = table in {line.split()[-1] for line in symbols.splitlines()
                             if line.split()}
     if present:
-        return True, "open_rebinds_fops" if rebinds_fops_on_open(source, table) else "", base
+        return True, open_boundary(source, table), base
     if x86_ir:
         return False, "table_elided", base
     guards = table_guards(source, table, config)
@@ -210,7 +219,7 @@ def class_compile(row, source, base, build, plugin, config, run, x86_ir=False):
     symbols = subprocess.check_output(["llvm-nm", str(folder / "source.o")], text=True)
     if table not in {line.split()[-1] for line in symbols.splitlines() if line.split()}:
         return False, "table_elided", folder
-    return True, "open_rebinds_fops" if rebinds_fops_on_open(source, table) else "", folder
+    return True, open_boundary(source, table), folder
 
 
 def probe_package(row, source, build, plugin, config, run):
@@ -547,6 +556,9 @@ def main():
                       package_compile="not_run", package_frontend="none",
                       load="not_run", takeover="not_run", first_failure="",
                       evidence=str(folder.relative_to(ROOT)))
+        if row["kind"] == "file_class":
+            result["first_failure"] = open_boundary(
+                source, row["object"].split(":", 1)[1])
         fixture = next((item for item in FIXTURES if row["object"] in item["targets"]), None)
         if not fixture and row["kind"] == "file_class" and ok:
             class_results[row["object"]] = class_compile(
@@ -618,7 +630,7 @@ def main():
             result["first_failure"] = "no_component_package"
         if shared in ("excluded", "absent_from_vmlinux"):
             result["first_failure"] = "not_in_shared_build"
-        elif not ok and result["package_compile"] != "pass":
+        elif not ok and result["package_compile"] != "pass" and not result["first_failure"]:
             result["first_failure"] = problem
         rows.append(result)
     args.table.parent.mkdir(parents=True, exist_ok=True)

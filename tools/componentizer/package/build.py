@@ -16,6 +16,8 @@ from wrapper import block_wrapper, file_wrapper, net_wrapper
 from x86_frontend import lower_closure, source_ir
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/componentizer/imports"))
+from compile_in import compile_commands, linked_objects, symbol_index
 
 
 def run(argv, log, env=None):
@@ -123,6 +125,57 @@ def select_file_methods(plans, input_ir, out):
         raise ValueError("no source-defined file route method has a frame adapter")
 
 
+def compile_file_callbacks(plans, input_ir, build, out):
+    """Compile a uniquely linked C definition for a referenced file callback."""
+    defined = set(re.findall(r"^define\b[^\n]*@([A-Za-z_]\w*)\(",
+                             input_ir.read_text(), re.M))
+    missing = {item["target"] for plan in plans for item in plan["methods"]
+               if item["target"] not in defined}
+    if not missing:
+        return input_ir
+    commands = compile_commands(build)
+    owners = symbol_index(commands, missing, linked_objects(build))
+    slices, rows = [], []
+    for target in sorted(missing):
+        matches = owners[target]
+        if len(matches) != 1:
+            rows.append((target, "ambiguous" if matches else "not_linked", ""))
+            continue
+        owner = next(iter(matches))
+        location = Path(commands[owner][0])
+        if not location.is_absolute():
+            location = build / location
+        try:
+            source = location.resolve().relative_to(ROOT / "kernel")
+        except ValueError:
+            rows.append((target, "outside_kernel_source", ""))
+            continue
+        folder = out / "imports" / target
+        folder.mkdir(parents=True, exist_ok=True)
+        try:
+            run([sys.executable,
+                 ROOT / "tools/componentizer/arch/ebpf/compile-source.py",
+                 source, "--opt", "0", "--kbuild-build", build,
+                 "--out", folder / "source"], folder / "compile.log")
+            imported = folder / "source/source.ll"
+            slice_ir = folder / "slice.ll"
+            run(["llvm-extract", "-recursive", "-func=" + target, "-S",
+                 imported, "-o", slice_ir], folder / "extract.log")
+            slices.append(slice_ir)
+            rows.append((target, "compiled", str(source)))
+        except (subprocess.CalledProcessError, ValueError):
+            rows.append((target, "compile_failed", str(source)))
+    (out / "file-imports.tsv").write_text(
+        "target\tstatus\tsource\n" +
+        "".join("\t".join(row) + "\n" for row in rows))
+    if not slices:
+        return input_ir
+    combined = out / "file-imports.ll"
+    run(["llvm-link", input_ir, *slices, "-S", "-o", combined],
+        out / "file-imports-link.log")
+    return combined
+
+
 def build(args):
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -163,6 +216,8 @@ def build(args):
             compiler += ["--kbuild-build", args.build]
         run(compiler, out / "source-compile.log")
         input_ir = source_dir / "source.ll"
+    if plans[0]["ops_type"] == "file_operations" and args.frontend == "arch":
+        input_ir = compile_file_callbacks(plans, input_ir, args.build.resolve(), out)
     if plans[0]["ops_type"] == "file_operations":
         select_file_methods(plans, input_ir, out)
     target_names = sorted({item["target"] for plan in plans
