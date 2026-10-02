@@ -1024,6 +1024,49 @@ def attach_table_return_uses(contracts, report):
         raise ValueError(f"table return roots differ from contract: {set(uses) ^ expected}")
 
 
+def attach_table_output_slots(contracts, report):
+    rows = collections.defaultdict(list)
+    with report.open() as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            rows[(row["origin_callee"], row["table"])].append(row)
+    matched = set()
+    for plan in contracts["objects"].values():
+        for use in plan["entry_table_uses"]:
+            if use["kind"] != "call_arg" or "caller_result_uses" not in use:
+                continue
+            key = (use["sink"], plan["table"])
+            escapes = {(row["caller"], row["sink_argument"],
+                        row["destination_offset_bytes"])
+                       for row in use["caller_result_uses"]["uses"]
+                       if row["kind"] == "memory_escape" and
+                       row["sink"] == "caller_argument"}
+            candidates = []
+            for row in rows.get(key, ()):
+                root = (row["producer"], int(row["producer_argument"]),
+                        int(row["slot_offset_bytes"]))
+                if root not in escapes:
+                    raise ValueError(f"output slot does not match return escape: {key} {root}")
+                path = row["direct_call_path"].split(" -> ")
+                if path[0] != row["producer"] or path[-1] != row["load_function"]:
+                    raise ValueError(f"output slot call path differs from endpoints: {key}")
+                candidates.append({"producer": row["producer"],
+                                   "producer_argument": root[1],
+                                   "slot_offset_bytes": root[2],
+                                   "load_function": row["load_function"],
+                                   "sink": row["sink"],
+                                   "sink_argument": int(row["sink_argument"]),
+                                   "direct_call_path": path,
+                                   "status": row["status"]})
+                matched.add(key)
+            if escapes:
+                use["output_slot_sink_candidates"] = {
+                    "scope": "same-TU constant-offset caller slot; producer call dominates "
+                             "load; intervening writes and alias effects unresolved",
+                    "uses": candidates}
+    if set(rows) != matched:
+        raise ValueError(f"output slot report has unmatched origins: {set(rows) - matched}")
+
+
 def attach_wait_ir_evidence(contracts, provider_report, caller_report, consumer_source):
     with provider_report.open(newline="") as file:
         providers = {row["function"]: row for row in csv.DictReader(file, delimiter="\t")}
@@ -1289,6 +1332,8 @@ def main():
                         help="same-build direct-call SSA parameter-to-store report TSV")
     parser.add_argument("--table-return-report", type=pathlib.Path,
                         help="same-build direct caller uses of typed table call results TSV")
+    parser.add_argument("--table-output-slot-report", type=pathlib.Path,
+                        help="same-TU constant-offset caller output-slot load uses TSV")
     parser.add_argument("--wait-provider-ir", type=pathlib.Path,
                         help="same-build provider handoff IR audit TSV")
     parser.add_argument("--wait-caller-ir", type=pathlib.Path,
@@ -1318,6 +1363,8 @@ def main():
         parser.error("--btf-function-arg-probe requires --btf-image and --object-build")
     if args.table_flow_report and not (args.btf_image and args.btf_member_probe):
         parser.error("--table-flow-report requires --btf-image and --btf-member-probe")
+    if args.table_output_slot_report and not args.table_return_report:
+        parser.error("--table-output-slot-report requires --table-return-report")
     if any((args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)) and not all(
             (args.wait_provider_ir, args.wait_caller_ir, args.wait_caller_source)):
         parser.error("wait IR evidence requires both reports and --wait-caller-source")
@@ -1350,6 +1397,8 @@ def main():
                                     args.btf_image, args.btf_member_probe)
     if args.table_return_report:
         attach_table_return_uses(contracts, args.table_return_report)
+    if args.table_output_slot_report:
+        attach_table_output_slots(contracts, args.table_output_slot_report)
     attach_lock_candidates(contracts, data)
     attach_wait_handoffs(contracts, data, definitions)
     if args.wait_caller_ir:

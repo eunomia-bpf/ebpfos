@@ -51,6 +51,12 @@ roots and consumer IR files, then emits direct calls and memory stores of each
 matching call's returned pointer. It uses the same LLVM build command as the
 parameter-flow tool. `--table-return-report` adds these immediate uses to
 `caller_result_uses`; a store into caller memory stops the trace.
+`table_output_slots.cpp` takes that return-use TSV and same-TU consumer IR.
+For caller-argument memory escapes, it follows exact constant-offset pointer
+arguments through direct calls and reports matching alloca loads dominated by
+the call plus their direct call consumers. `--table-output-slot-report` adds
+`output_slot_sink_candidates`. This is a candidate route across memory:
+intervening writes, aliases and path conditions are not proved.
 For a focused replay of saved Kbuild commands, `table_use_replay.py` takes
 `--build`, `--plugin`, `--out`, and source paths; it writes LLVM IR and the
 new inventory under the raw output directory without modifying the saved

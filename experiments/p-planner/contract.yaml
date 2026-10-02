@@ -1612,6 +1612,43 @@ objects:
           sink: caller_argument
           sink_argument: 0
           destination_offset_bytes: 0
+      output_slot_sink_candidates:
+        scope: same-TU constant-offset caller slot; producer call dominates load; intervening writes and
+          alias effects unresolved
+        uses:
+        - producer: create_pipe_files
+          producer_argument: 0
+          slot_offset_bytes: 0
+          load_function: do_pipe2
+          sink: fd_install
+          sink_argument: 1
+          direct_call_path:
+          - create_pipe_files
+          - __do_pipe_flags
+          - do_pipe2
+          status: call_dominates_matching_slot_load
+        - producer: create_pipe_files
+          producer_argument: 0
+          slot_offset_bytes: 0
+          load_function: do_pipe2
+          sink: fput
+          sink_argument: 0
+          direct_call_path:
+          - create_pipe_files
+          - __do_pipe_flags
+          - do_pipe2
+          status: call_dominates_matching_slot_load
+        - producer: create_pipe_files
+          producer_argument: 0
+          slot_offset_bytes: 0
+          load_function: do_pipe_flags
+          sink: fd_install
+          sink_argument: 1
+          direct_call_path:
+          - create_pipe_files
+          - __do_pipe_flags
+          - do_pipe_flags
+          status: call_dominates_matching_slot_load
     - function: create_pipe_files
       kind: call_arg
       sink: alloc_file_pseudo
@@ -1662,6 +1699,43 @@ objects:
           sink: caller_argument
           sink_argument: 0
           destination_offset_bytes: 8
+      output_slot_sink_candidates:
+        scope: same-TU constant-offset caller slot; producer call dominates load; intervening writes and
+          alias effects unresolved
+        uses:
+        - producer: create_pipe_files
+          producer_argument: 0
+          slot_offset_bytes: 8
+          load_function: do_pipe2
+          sink: fd_install
+          sink_argument: 1
+          direct_call_path:
+          - create_pipe_files
+          - __do_pipe_flags
+          - do_pipe2
+          status: call_dominates_matching_slot_load
+        - producer: create_pipe_files
+          producer_argument: 0
+          slot_offset_bytes: 8
+          load_function: do_pipe2
+          sink: fput
+          sink_argument: 0
+          direct_call_path:
+          - create_pipe_files
+          - __do_pipe_flags
+          - do_pipe2
+          status: call_dominates_matching_slot_load
+        - producer: create_pipe_files
+          producer_argument: 0
+          slot_offset_bytes: 8
+          load_function: do_pipe_flags
+          sink: fd_install
+          sink_argument: 1
+          direct_call_path:
+          - create_pipe_files
+          - __do_pipe_flags
+          - do_pipe_flags
+          status: call_dominates_matching_slot_load
     - function: get_pipe_inode
       kind: store
       sink: struct.inode
