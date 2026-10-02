@@ -67,7 +67,8 @@ def link_object(methods, wrapper, output, folder, abi_plugin=None):
         optimized_input = folder / "abi.bc"
     run(["opt", "-passes=default<O2>,verify", optimized_input,
          "-o", folder / "optimized.bc"], folder / "opt.log")
-    run(["llc", "-march=bpf", "-filetype=obj", folder / "optimized.bc",
+    # Source atomic fetch-add needs the BPF v3 fetch encoding.
+    run(["llc", "-march=bpf", "-mcpu=v3", "-filetype=obj", folder / "optimized.bc",
          "-o", output], folder / "llc.log")
     imports = subprocess.check_output(["llvm-nm", "-u", str(output)], text=True)
     unknown = [line.split()[-1] for line in imports.splitlines()
