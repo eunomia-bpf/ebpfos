@@ -20,6 +20,8 @@ run_test runtime-control "$root/tests/component-runtime/run-kvm.sh" \
 	"$kernel_out" "$result/runtime-control"
 run_test component-call "$root/tests/component-call-execution/run-kvm.sh" \
 	"$kernel_out"
+run_test component-call-nontail "$root/tests/component-call-execution/run-kvm.sh" \
+	"$kernel_out" nontail
 run_test component-call-noop "$root/tests/component-call-execution/run-kvm.sh" \
 	"$kernel_out" noop
 run_test component-two-role \

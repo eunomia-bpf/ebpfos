@@ -1,40 +1,27 @@
 # Lane R status
 
-- Stable handles route to independent immutable role bundles. Native object
-  boundaries use per-call kernel epoch leases, not the userspace mirror.
-- Root-only direct publication atomically swaps 1..N admitted roles per handle.
-  Quiesce drains old calls; abort resumes the old epoch. The root gate accepts
-  empty epoch 0 (`f22125085`); native handoff also needs its object route gate.
-- Admission leases every state map actually used by a provider. The verifier
-  uses the stock pinned kernel semantics; legacy policy ioctls are gone.
-- The generic IRQ entry uses a per-handle try-lease and holds RCU until exit.
-  A 4-vCPU KVM hrtimer saw V1, `-EAGAIN` while quiesced, V2 after publish,
-  and V2 after a faulting V3 import. Its continuous run delivered all 395
-  generated events after 65 gated retries, with no mixed epochs.
-- 4-vCPU KVM 8/8 with `29dd1b55b`: `results/kvm-test-20261002T061717Z/`.
-  Counted-map pointer copy now handles its own invalid input;
-  log: `results/r-map-pointer-precheck-kvm-test.log`.
-- The ELF loader accepts shared map/kfunc declaration lists with unused
-  entries, including more than 64 kfunc names; unresolved relocations still
-  fail. Active map seeds are state data, not manifests.
-- Stateless contracts omit state hooks; partial exports are released and
-  failed quiesce (before/after gate acquisition) resumes in control KVM.
-- Minimal typed descriptor serialization is shared by call tests, M2/M3
-  providers and componentizer packages. Effect IDs/names come from ELF imports
-  and matching kernel BTF; host checks cover char, net, null block and seal at
-  `results/r-package-descriptor-20261002/`.
-- Obsolete descriptor metadata remains reserved wire space; format and typed
-  call fields retain their offsets (`6b23aa414`, `f3f3ef546`).
-- Resume callback errors now surface; a committed publication still updates
-  the registry epoch. The control KVM test simulates a failed resume.
-- Role 0 and method 0 route in the two-role KVM test; only handles require a
-  nonzero value for the control gate's empty-session sentinel (`e1aa1a7e1`).
-- Contract ID zero registers and replaces in the runtime-control KVM guest.
-- Live char handoff quiesces native and empty root gates before publish/switch.
-  A continuous null writer survived failed first publication and retry; native
-  entries resumed after fault then stopped at cutover. 4-vCPU KVM raw:
-  `results/r-native-inflight-v2-20261002/`.
-- Routed pipe drain and buffered-byte rollback with read/write native gates
-  and the epoch-0 root gate pass in KVM. Raw:
-  `results/kvm-test-20261002T031655Z/component-native-drain/`.
-- Next: full stateful cutover when a loadable eventfd/pipe provider exists.
+- The L1 API is in `runtime/include/ebpfos_runtime.h`. It registers stable
+  handles and contracts, admits 1..N programs, quiesces and drains calls,
+  exports/imports opaque state with a schema hash, publishes one new epoch,
+  and aborts a failed migration. `cmd/ebpfosctl` controls the kernel root.
+- Kernel object calls use per-handle epoch leases and immutable role bundles.
+  The userspace registry is a control mirror, not the live dispatch path.
+  Admission leases every referenced state map; the pinned kernel's stock
+  verifier checks the BPF programs. No verifier limits were raised.
+- `make kvm-test` passed 9/9 in real 4-vCPU KVM on pinned kernel
+  `29dd1b55b` with Ubuntu clang 18.1.3. Raw output:
+  `results/kvm-test-20261002T193551Z/`.
+- The stateful toy replacement oracle kept two caller loops running through
+  V1 to V2 export/import and a faulting V3 import. It recorded 4,110 and
+  6,919 calls, matching final state counters, with zero mixed or lost calls;
+  raw: `results/kvm-test-20261002T193551Z/component-replace/console.log`.
+- The non-tail continuation, two-role publication, multi-map lease, runtime
+  control, IRQ gate/rollback and native drain guests also passed. The IRQ
+  stream delivered 403/403 events across its gate and epoch transition.
+- Cleanup fallout is resolved: closure checks no longer import the deleted
+  successor runtime, call variants no longer require its caller emitter, and the
+  provider oracle documents the current direct-publish path. The non-tail
+  variant now runs in `make kvm-test`. Host closure and control checks pass.
+- Next integration: apply this API to a loadable live-object provider for
+  stateful eventfd or pipe handoff when that package is available. The toy
+  replacement check does not establish that live-object result.
