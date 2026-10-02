@@ -23,6 +23,12 @@ struct state_value {
 #define STATE_IN in
 #define STATE_OUT out
 #endif
+#ifdef VERSION_BAD_SEMANTICS
+#undef STATE_IN
+#undef STATE_OUT
+#define STATE_IN out
+#define STATE_OUT in
+#endif
 	unsigned char data[16], source[16], dest[16];
 };
 struct {

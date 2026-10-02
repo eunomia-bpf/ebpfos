@@ -38,6 +38,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratequeue-<run> persistent16migratequeue results/kfifo-lifecycle-persistent16migratelayout-20261003
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migrateauto-<run> persistent16migrateauto results/kfifo-lifecycle-persistent16migratelayout-20261003
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migraterename-<run> persistent16migraterename results/kfifo-lifecycle-persistent16migratelayout-20261003
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratesemantic-<run> persistent16migratesemantic results/kfifo-lifecycle-persistent16migratelayout-20261003
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -316,6 +317,21 @@ The earlier same-name automatic case also passed after this change at
 Field names are not proof of semantic equivalence; this experiment
 requires the rename meanings to be supplied, and still handles only the
 flat pointer-free value.
+
+The `persistent16migratesemantic` negative control keeps the same version-two
+field names, sizes and offsets as the successful automatic layout case,
+but intentionally interprets `in` as `out` and `out` as `in` in the new
+wrapper. The generator still produced a seven-field structural plan and
+initialized `generation`. Both programs loaded in KVM; after migrating a
+pending byte, the new entry's occupancy invariant returned `-3` before
+calling the source-derived out method. Direct map checks confirmed the
+copied counters and byte were present. The raw result is in
+`results/kfifo-lifecycle-persistent16migratesemantic-20261003/` with
+`KFIFO_RELOAD_SEMANTIC_COLLISION_DETECTED loads=2 calls=3 map_checks=2`.
+The intentionally invalid version did not complete a read. Identical
+field layouts cannot establish semantic compatibility; an automatic
+migration planner needs object invariants and behavior oracles in addition
+to a byte-copy plan.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each

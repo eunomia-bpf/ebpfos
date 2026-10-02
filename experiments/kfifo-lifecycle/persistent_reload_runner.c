@@ -243,6 +243,18 @@ int main(void)
 		close(map);
 		return 0;
 	}
+#ifdef EXPECT_SEMANTIC_MISMATCH
+	if (run(program, 2, 1, 7, (uint32_t)-3) ||
+	    check_state(map, 1, 0, 0, 7, 1)) {
+		close(program);
+		close(map);
+		return 1;
+	}
+	printf("KFIFO_RELOAD_SEMANTIC_COLLISION_DETECTED loads=2 calls=3 map_checks=2\n");
+	close(program);
+	close(map);
+	return 0;
+#endif
 	if (run(program, 2, 1, 7, 1) ||
 	    check_state(map, 1, 1, 0, 7, 1) ||
 	    run(program, 3, 0, 0, 0) ||

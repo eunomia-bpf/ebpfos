@@ -8,7 +8,7 @@ result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 source_method_result=${5:-}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue|persistent16migrateauto|persistent16migraterename) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue|persistent16migrateauto|persistent16migraterename|persistent16migratesemantic) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -58,6 +58,7 @@ layout_flag=
 queue_flag=
 auto_flag=
 rename_flag=
+semantic_flag=
 if [ "$size_mode" = persistent16full ] || [ "$size_mode" = persistent16fulldec ]; then
 	batch_flag=-DEXACT_BATCH
 elif [ "$size_mode" = persistent16unit ] || [ "$size_mode" = persistent16split ] || \
@@ -66,32 +67,40 @@ elif [ "$size_mode" = persistent16unit ] || [ "$size_mode" = persistent16split ]
 	[ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migratequeue ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	batch_flag=-DUNIT_REQUEST
 fi
 if [ "$size_mode" = persistent16migrate ] || [ "$size_mode" = persistent16migratev2 ] || \
 	[ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	migrate_flag=-DMIGRATE_MAP
 fi
 if [ "$size_mode" = persistent16migratev2 ] || \
 	[ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	version_flag=-DVERSION_TWO_REPLACEMENT
 fi
 if [ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	layout_flag=-DLAYOUT_REPLACEMENT
 fi
 if [ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	auto_flag=-DAUTO_LAYOUT_MIGRATION
 fi
 if [ "$size_mode" = persistent16migraterename ]; then
 	rename_flag=-DRENAME_REPLACEMENT
+fi
+if [ "$size_mode" = persistent16migratesemantic ]; then
+	semantic_flag=-DEXPECT_SEMANTIC_MISMATCH
 fi
 if [ "$size_mode" = persistent16migratequeue ]; then
 	queue_flag=-DQUEUE_SEQUENCE
@@ -135,7 +144,7 @@ case "$size_mode" in
 	dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop)
 		probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
 		;;
-	persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue|persistent16migrateauto|persistent16migraterename)
+	persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue|persistent16migrateauto|persistent16migraterename|persistent16migratesemantic)
 		probe_source="$root/experiments/kfifo-lifecycle/persistent_probe.bpf.c"
 		;;
 	persistent16split)
@@ -160,7 +169,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue|persistent16migrateauto|persistent16migraterename)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split|persistent16reload|persistent16migrate|persistent16migratev2|persistent16migratelayout|persistent16migratequeue|persistent16migrateauto|persistent16migraterename|persistent16migratesemantic)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -182,7 +191,8 @@ if { [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; } || 
 	[ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migratequeue ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	mv "$result/final.ll" "$result/pre-memmove.ll"
 	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 		-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
@@ -230,15 +240,21 @@ if [ "$size_mode" = persistent16migratev2 ] || \
 	[ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migratequeue ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	v2_layout_flag=
 	if [ "$size_mode" = persistent16migraterename ]; then
 		v2_layout_flag=-DVERSION_THREE_LAYOUT
 	elif [ "$size_mode" = persistent16migratelayout ] || \
-		[ "$size_mode" = persistent16migrateauto ]; then
+		[ "$size_mode" = persistent16migrateauto ] || \
+		[ "$size_mode" = persistent16migratesemantic ]; then
 		v2_layout_flag=-DVERSION_TWO_LAYOUT
 	fi
-	clang-19 -target bpf -O2 -g -fshort-wchar $batch_flag $queue_flag $v2_layout_flag -DVERSION_TWO \
+	v2_semantic_flag=
+	if [ "$size_mode" = persistent16migratesemantic ]; then
+		v2_semantic_flag=-DVERSION_BAD_SEMANTICS
+	fi
+	clang-19 -target bpf -O2 -g -fshort-wchar $batch_flag $queue_flag $v2_layout_flag $v2_semantic_flag -DVERSION_TWO \
 		-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 		-S -emit-llvm "$probe_source" -o "$result/wrapper-v2.ll"
 	llvm-link-19 -S "$result/wrapper-v2.ll" \
@@ -267,7 +283,8 @@ if [ "$size_mode" = persistent16migratev2 ] || \
 	cp "$work/root/opt/kfifo/lifecycle_v2.bpf.o" "$result/lifecycle_v2.bpf.o"
 fi
 if [ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	rename_args=
 	if [ "$size_mode" = persistent16migraterename ]; then
 		rename_args='--rename in=produced --rename out=consumed'
@@ -286,13 +303,14 @@ elif [ "$size_mode" = persistent16reload ] || [ "$size_mode" = persistent16migra
 	[ "$size_mode" = persistent16migratev2 ] || \
 	[ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	runner_source="$root/experiments/kfifo-lifecycle/persistent_reload_runner.c"
 elif [ "$size_mode" = persistent16migratequeue ]; then
 	runner_source="$root/experiments/kfifo-lifecycle/persistent_queue_runner.c"
 fi
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	$size_flag $max_flag $map_flag $batch_flag $split_flag $migrate_flag $version_flag $layout_flag $auto_flag $rename_flag \
+	$size_flag $max_flag $map_flag $batch_flag $split_flag $migrate_flag $version_flag $layout_flag $auto_flag $rename_flag $semantic_flag \
 	-I"$result" -I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$runner_source" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
@@ -328,13 +346,15 @@ if [ "$size_mode" = persistent16migratev2 ] || \
 	[ "$size_mode" = persistent16migratelayout ] || \
 	[ "$size_mode" = persistent16migratequeue ] || \
 	[ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	sha256sum "$result/wrapper-v2.ll" "$result/linked-v2.ll" \
 		"$result/inlined-v2.ll" "$result/final-v2.ll" \
 		"$result/lifecycle_v2.bpf.o" >> "$result/identity.txt"
 fi
 if [ "$size_mode" = persistent16migrateauto ] || \
-	[ "$size_mode" = persistent16migraterename ]; then
+	[ "$size_mode" = persistent16migraterename ] || \
+	[ "$size_mode" = persistent16migratesemantic ]; then
 	sha256sum "$result/migration-plan.json" "$result/migration_plan.h" \
 		>> "$result/identity.txt"
 fi
@@ -353,5 +373,5 @@ printf 'size_mode=%s\n' "$size_mode" >> "$result/summary.txt"
 printf 'codegen_status=0\n' >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
-grep -Eq 'KFIFO_LIFECYCLE_LOAD_REJECT|KFIFO_LIFECYCLE_EXEC_PASS|KFIFO_PERSISTENT_LOAD_REJECT|KFIFO_PERSISTENT_EXEC_PASS|KFIFO_RELOAD_FIRST_LOAD_REJECT|KFIFO_RELOAD_SECOND_LOAD_REJECT|KFIFO_RELOAD_EXEC_PASS|KFIFO_RELOAD_MIGRATE_EXEC_PASS|KFIFO_RELOAD_V2_EXEC_PASS|KFIFO_RELOAD_LAYOUT_EXEC_PASS|KFIFO_RELOAD_AUTO_EXEC_PASS|KFIFO_RELOAD_RENAME_EXEC_PASS|KFIFO_QUEUE_FIRST_LOAD_REJECT|KFIFO_QUEUE_SECOND_LOAD_REJECT|KFIFO_QUEUE_MIGRATE_EXEC_PASS' \
+grep -Eq 'KFIFO_LIFECYCLE_LOAD_REJECT|KFIFO_LIFECYCLE_EXEC_PASS|KFIFO_PERSISTENT_LOAD_REJECT|KFIFO_PERSISTENT_EXEC_PASS|KFIFO_RELOAD_FIRST_LOAD_REJECT|KFIFO_RELOAD_SECOND_LOAD_REJECT|KFIFO_RELOAD_EXEC_PASS|KFIFO_RELOAD_MIGRATE_EXEC_PASS|KFIFO_RELOAD_V2_EXEC_PASS|KFIFO_RELOAD_LAYOUT_EXEC_PASS|KFIFO_RELOAD_AUTO_EXEC_PASS|KFIFO_RELOAD_RENAME_EXEC_PASS|KFIFO_RELOAD_SEMANTIC_COLLISION_DETECTED|KFIFO_QUEUE_FIRST_LOAD_REJECT|KFIFO_QUEUE_SECOND_LOAD_REJECT|KFIFO_QUEUE_MIGRATE_EXEC_PASS' \
 	"$result/console.log"
