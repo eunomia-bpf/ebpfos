@@ -49,14 +49,14 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 3 | 506 |
-| alu | 2476 | 1351 | 89 | 381 | 4297 |
-| **primitive subtotal** | **9695** | **4056** | **479** | **2092** | **16322** |
+| alu | 2476 | 1351 | 275 | 856 | 4958 |
+| **primitive subtotal** | **9695** | **4056** | **665** | **2567** | **16983** |
 | stack | 1252 | 104 | 92 | 43 | 1491 |
-| data_mov | 3113 | 563 | — | — | 3676 |
-| branch | 805 | 198 | — | — | 1003 |
+| data_mov | 3113 | 563 | 321 | 405 | 4402 |
+| branch | 805 | 198 | 61 | 38 | 1102 |
 | directive | 3041 | 1561 | 108 | 397 | 5107 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3906 | 5421 | 761 | 3155 | 13243 |
+| misc | 3906 | 5421 | 193 | 2237 | 11757 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
@@ -66,8 +66,17 @@ sites); `crypto` has no arch inline sites but 3 non-arch inline sites;
 `alu` covers integer arithmetic in both surfaces: `.S` `add`/`sub`/`mul`/
 `shift`/bit-scan families plus the ADX/BMI/`rdrand`/`rdseed`/`rdfsbase`
 extensions, and C inline `adc`/`sbb`/`mulx`/`adcx`/`adox`/`andn`/`pext`/
-`rorx`/`shlx`/`tzcnt`/… .  Byte/bit-shuffle SIMD (`pshufb`, `palignr`) is
-counted under `fpu_simd`.
+`rorx`/`shlx`/`tzcnt`/… .  Plain (non-locked) inline `addl`/`orl`/`cmpl`/
+`testq`/`incl`/… are ordinary arithmetic and are `alu` too, so a mnemonic
+keeps one class across surfaces.  Byte/bit-shuffle SIMD (`pshufb`,
+`palignr`) is counted under `fpu_simd`.
+
+`data_mov` and `branch` likewise span both surfaces: `data_mov` is data
+movement (`mov`/`movz*`/`movs*`/`lea`/`bswap`/`cmov*`), `branch` is control
+transfer and conditional-set (`j*`, `loop*`, `set*`).  Both were `.S`-only
+until the inline scanner adopted the same base-mnemonic sets (inline arch
+`data_mov` 321 / `branch` 61, non-arch 405 / 38); the inline residual `misc`
+drops accordingly and the grand total is unchanged.
 
 `stack` and `context_switch` mean the same thing in both surfaces:
 `push`/`pop`/`pushf`/`leave`/`enter` are `stack` frame ops, while
@@ -106,10 +115,10 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
 - Classification is mnemonic-driven with a per-class rule table in each
   script.  Directives are their own `directive` class and asm symbol/frame/
   CFI macros their own `metadata` class, so `misc` is the genuine residual:
-  generic moves and unmodelled instructions (`movl`, `mov`, `call`, `xor`,
-  …), macro names in `.S` the classifier does not recognise, and inline
-  mnemonics the arch table does not cover.  The primitive subtotal is the
-  meaningful layer-4 number, not the grand total.
+  unmodelled instructions (`call`, `xchg`, `xor`-less leftovers, …), macro
+  names in `.S` the classifier does not recognise, and inline mnemonics the
+  arch table does not cover.  The primitive subtotal is the meaningful
+  layer-4 number, not the grand total.
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).

@@ -11,7 +11,9 @@ io_port	11	6
 string_ops	64	12
 syscall	14	5
 time	2	2
-alu	89	15
+alu	275	48
+data_mov	321	65
+branch	61	22
 stack	92	18
 directive	108	23
-misc	761	125
+misc	193	73

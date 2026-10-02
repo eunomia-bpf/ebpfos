@@ -13,7 +13,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * classified instruction sites: **5687**
 * distinct instruction forms: **2405**
-* classes with at least one site: 12
+* classes with at least one site: 14
 
 * ISA split: x86 5687, foreign 0, gpu 0
 
@@ -35,10 +35,12 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | syscall | 0 | 0 | 0 | — |
 | time | 0 | 0 | 0 | — |
 | crypto | 3 | 1 | 3 | `crc32l` (1), `crc32w` (1), `crc32b` (1) |
-| alu | 381 | 2 | 113 | `adcx` (142), `mulxq` (94), `adox` (69), `adoxq` (24), `adcxq` (15) |
+| alu | 856 | 17 | 285 | `xor` (270), `adcx` (142), `mulxq` (94), `adox` (69), `add` (63) |
+| data_mov | 405 | 20 | 187 | `movq` (263), `mov` (90), `cmovc` (27), `movl` (16), `bswapl` (3) |
+| branch | 38 | 9 | 13 | `jnz` (16), `jeq` (11), `jz` (4), `jbeq` (3), `je` (1) |
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 397 | 43 | 142 | `.option` (129), `.long` (48), `.align` (44), `.previous` (19), `.p2align` (18) |
-| misc | 3155 | 125 | 1384 | `ldq` (294), `xor` (270), `movq` (263), `vle8` (103), `mov` (90) |
+| misc | 2237 | 114 | 1012 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
 | **total** | **5687** | **149** | **2405** | |
 
 ## Top files per class
@@ -93,10 +95,29 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * `kernel/lib/crc/x86/crc32.h` — 3
 
-### alu (381 sites, 2 files)
+### alu (856 sites, 17 files)
 
-* `kernel/lib/crypto/x86/curve25519.h` — 369
-* `kernel/lib/crypto/mpi/longlong.h` — 12
+* `kernel/lib/crypto/x86/curve25519.h` — 425
+* `kernel/lib/raid/xor/alpha/xor.c` — 196
+* `kernel/lib/raid/xor/sparc/xor-sparc32.c` — 80
+* `kernel/lib/crypto/mpi/longlong.h` — 42
+* `kernel/lib/raid/xor/x86/xor-mmx.c` — 36
+
+### data_mov (405 sites, 20 files)
+
+* `kernel/lib/crypto/x86/curve25519.h` — 258
+* `kernel/lib/raid/xor/x86/xor-mmx.c` — 64
+* `kernel/lib/raid6/mmx.c` — 17
+* `kernel/drivers/char/toshiba.c` — 12
+* `kernel/lib/raid6/sse1.c` — 12
+
+### branch (38 sites, 9 files)
+
+* `kernel/drivers/video/fbdev/atafb_utils.h` — 9
+* `kernel/lib/raid/xor/x86/xor-mmx.c` — 8
+* `kernel/lib/raid/xor/x86/xor-sse.c` — 8
+* `kernel/lib/raid/xor/s390/xor.c` — 4
+* `kernel/drivers/scsi/mac_esp.c` — 3
 
 ### stack (43 sites, 7 files)
 
@@ -114,13 +135,13 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/include/linux/btf_ids.h` — 24
 * `kernel/drivers/scsi/mac_esp.c` — 22
 
-### misc (3155 sites, 125 files)
+### misc (2237 sites, 114 files)
 
-* `kernel/lib/raid/xor/alpha/xor.c` — 590
-* `kernel/lib/crypto/x86/curve25519.h` — 315
+* `kernel/lib/raid/xor/alpha/xor.c` — 394
 * `kernel/lib/raid6/rvv.c` — 278
-* `kernel/lib/crypto/mpi/longlong.h` — 244
-* `kernel/drivers/video/fbdev/atafb_utils.h` — 218
+* `kernel/lib/crypto/mpi/longlong.h` — 209
+* `kernel/drivers/video/fbdev/atafb_utils.h` — 192
+* `kernel/lib/raid6/recov_loongarch_simd.c` — 138
 
 ## Reconciliation
 

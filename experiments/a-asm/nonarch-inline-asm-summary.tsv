@@ -7,7 +7,9 @@ barriers	92	23
 fpu_simd	1575	18
 io_port	14	7
 crypto	3	1
-alu	381	2
+alu	856	17
+data_mov	405	20
+branch	38	9
 stack	43	7
 directive	397	43
-misc	3155	125
+misc	2237	114

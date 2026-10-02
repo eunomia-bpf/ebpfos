@@ -15,15 +15,17 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 
 | class | covered mnemonics | missing mnemonics | covered sites | missing sites |
 |---|---:|---:|---:|---:|
-| alu | 1 | 20 | 1 | 469 |
-| atomics | 14 | 12 | 179 | 46 |
+| alu | 12 | 52 | 185 | 937 |
+| atomics | 7 | 9 | 16 | 19 |
 | barriers | 2 | 6 | 18 | 43 |
+| branch | 1 | 15 | 23 | 78 |
 | context_switch | 0 | 10 | 0 | 41 |
 | crypto | 0 | 3 | 0 | 3 |
+| data_mov | 5 | 11 | 658 | 80 |
 | fpu_simd | 0 | 39 | 0 | 1361 |
 | interrupt | 2 | 5 | 6 | 29 |
 | io_port | 0 | 10 | 0 | 25 |
-| misc | 14 | 334 | 811 | 2264 |
+| misc | 4 | 279 | 109 | 1665 |
 | msr | 2 | 1 | 11 | 1 |
 | page_table | 0 | 2 | 0 | 2 |
 | stack | 1 | 12 | 5 | 123 |
@@ -36,7 +38,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | mnemonic | class | sites | files |
 |---|---|---:|---:|
 | `ldq` | misc | 294 | 1 |
-| `xor` | misc | 283 | 10 |
+| `xor` | alu | 283 | 10 |
 | `pxor` | fpu_simd | 256 | 5 |
 | `adcx` | alu | 142 | 1 |
 | `movdqa` | fpu_simd | 138 | 3 |
@@ -48,7 +50,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `adox` | alu | 69 | 1 |
 | `stq` | misc | 64 | 1 |
 | `vld` | misc | 64 | 2 |
-| `add` | misc | 59 | 6 |
+| `add` | alu | 59 | 6 |
 | `ldd` | misc | 56 | 1 |
 | `adcl` | alu | 55 | 8 |
 | `mrc` | misc | 52 | 11 |
@@ -69,8 +71,8 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `paddb` | fpu_simd | 29 | 3 |
 | `pcmpgtb` | fpu_simd | 29 | 3 |
 | `pushl` | stack | 29 | 10 |
-| `cmovc` | misc | 27 | 1 |
-| `movw` | misc/percpu | 27 | 8 |
+| `cmovc` | data_mov | 27 | 1 |
+| `movw` | data_mov/percpu | 27 | 8 |
 | `xvld` | misc | 26 | 2 |
 | `adoxq` | alu | 24 | 1 |
 | `sfence` | barriers | 24 | 8 |
@@ -86,17 +88,17 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `adcq` | alu | 19 | 3 |
 | `pshufb` | fpu_simd | 18 | 1 |
 | `vpsraw` | fpu_simd | 18 | 2 |
-| `jne` | misc | 17 | 7 |
+| `jne` | branch | 17 | 7 |
 | `m` | misc | 16 | 1 |
 | `std` | misc | 16 | 1 |
 | `xvst` | misc | 16 | 2 |
 | `adcxq` | alu | 15 | 1 |
 | `b` | misc | 15 | 8 |
 | `movntdqa` | misc | 15 | 2 |
-| `xorl` | atomics/misc | 15 | 9 |
+| `xorl` | alu/atomics | 15 | 9 |
 | `la` | misc | 14 | 1 |
 | `swap` | misc | 14 | 2 |
-| `dec` | misc | 13 | 4 |
+| `dec` | alu | 13 | 4 |
 | `mulx` | alu | 13 | 2 |
 | `ret` | misc | 13 | 5 |
 | `subs` | misc | 13 | 4 |
@@ -104,38 +106,38 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `vbroadcasti128` | misc | 12 | 1 |
 | `vbroadcasti64x2` | misc | 12 | 1 |
 | `int` | interrupt/syscall | 11 | 3 |
-| `jeq` | misc | 11 | 2 |
+| `jeq` | branch | 11 | 2 |
 | `movsb` | string_ops | 11 | 5 |
 | `pushfl` | stack | 11 | 7 |
 | `pushq` | stack | 11 | 4 |
-| `sub` | misc | 11 | 3 |
+| `sub` | alu | 11 | 3 |
 | `exrl` | misc | 10 | 1 |
 | `movaps` | fpu_simd | 10 | 2 |
 | `srl` | misc | 10 | 2 |
 | `tst` | misc | 10 | 6 |
 | `vsetvli` | misc | 10 | 2 |
 | `vxorps` | fpu_simd | 10 | 1 |
-| `andl` | atomics/misc | 9 | 6 |
+| `andl` | alu/atomics | 9 | 6 |
 | `cld` | misc | 9 | 3 |
 | `lcall` | misc | 9 | 3 |
-| `movb` | misc/percpu | 9 | 4 |
+| `movb` | data_mov/percpu | 9 | 4 |
 | `outb` | io_port | 9 | 4 |
 | `psraw` | fpu_simd | 9 | 1 |
 | `rd` | misc | 9 | 6 |
-| `shrl` | misc | 9 | 7 |
+| `shrl` | alu | 9 | 7 |
 | `bgt` | misc | 8 | 1 |
 | `bmi` | misc | 8 | 1 |
 | `bne` | misc | 8 | 4 |
-| `cmpl` | misc | 8 | 4 |
+| `cmpl` | alu | 8 | 4 |
 | `hlt` | interrupt | 8 | 7 |
 | `int3` | interrupt | 8 | 7 |
 | `jcs` | misc | 8 | 1 |
-| `jz` | misc | 8 | 5 |
+| `jz` | branch | 8 | 5 |
 | `ldmia` | misc | 8 | 4 |
 | `movel` | misc | 8 | 2 |
 | `mrs` | misc | 8 | 3 |
 | `mul` | alu | 8 | 2 |
-| `mull` | misc | 8 | 6 |
+| `mull` | alu | 8 | 6 |
 | `popfl` | barriers/stack | 8 | 6 |
 | `scasb` | string_ops | 8 | 2 |
 | `strb` | misc | 8 | 1 |
@@ -144,15 +146,15 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `dbra` | misc | 7 | 1 |
 | `fninit` | fpu_simd | 7 | 5 |
 | `imul` | alu | 7 | 1 |
-| `je` | misc | 7 | 4 |
+| `je` | branch | 7 | 4 |
 | `lodsb` | string_ops | 7 | 1 |
 | `r0` | misc | 7 | 3 |
 | `r8` | misc | 7 | 4 |
-| `bswapl` | misc | 6 | 2 |
+| `bswapl` | data_mov | 6 | 2 |
 | `btst` | misc | 6 | 1 |
-| `divl` | misc | 6 | 5 |
-| `jbe` | misc | 6 | 4 |
-| `jc` | misc | 6 | 2 |
+| `divl` | alu | 6 | 5 |
+| `jbe` | branch | 6 | 4 |
+| `jc` | branch | 6 | 2 |
 | `jra` | misc | 6 | 2 |
 | `movntq` | fpu_simd | 6 | 1 |
 | `out` | io_port | 6 | 3 |
@@ -165,7 +167,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `insn` | misc | 5 | 2 |
 | `ld1` | misc | 5 | 2 |
 | `movups` | fpu_simd | 5 | 1 |
-| `notl` | misc | 5 | 5 |
+| `notl` | alu | 5 | 5 |
 | `r9` | misc | 5 | 2 |
 | `subcc` | misc | 5 | 1 |
 | `tstl` | misc | 5 | 2 |
@@ -178,12 +180,12 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `x7` | misc | 5 | 1 |
 | `adc` | alu | 4 | 2 |
 | `addc` | misc | 4 | 1 |
-| `addw` | misc | 4 | 4 |
+| `addw` | alu | 4 | 4 |
 | `aghi` | misc | 4 | 1 |
 | `bic` | misc | 4 | 3 |
 | `brctg` | misc | 4 | 1 |
 | `cmpxchg8b` | atomics | 4 | 2 |
-| `cs` | misc | 4 | 1 |
+| `cs` | branch/data_mov/misc | 4 | 1 |
 | `ip` | misc | 4 | 1 |
 | `j` | misc | 4 | 1 |
 | `jm` | misc | 4 | 1 |
@@ -199,7 +201,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `pushfq` | stack | 4 | 4 |
 | `r4` | misc | 4 | 3 |
 | `r5` | misc | 4 | 3 |
-| `rcrl` | misc | 4 | 2 |
+| `rcrl` | alu | 4 | 2 |
 | `sbb` | alu | 4 | 2 |
 | `slbmte` | misc | 4 | 1 |
 | `srlg` | misc | 4 | 1 |
@@ -212,25 +214,25 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `addx` | misc | 3 | 1 |
 | `addxcc` | misc | 3 | 1 |
 | `adr` | misc | 3 | 1 |
-| `and` | misc | 3 | 3 |
-| `andq` | atomics/misc | 3 | 3 |
-| `bsfl` | misc | 3 | 1 |
+| `and` | alu | 3 | 3 |
+| `andq` | alu/atomics | 3 | 3 |
+| `bsfl` | alu | 3 | 1 |
 | `btl` | misc | 3 | 3 |
-| `cmpb` | misc | 3 | 2 |
+| `cmpb` | alu | 3 | 2 |
 | `csrr` | misc | 3 | 1 |
 | `dc` | misc | 3 | 2 |
-| `div` | misc | 3 | 3 |
+| `div` | alu | 3 | 3 |
 | `dsb` | misc | 3 | 1 |
 | `emul` | misc | 3 | 1 |
 | `fnstcw` | fpu_simd | 3 | 3 |
 | `fnstsw` | misc | 3 | 3 |
 | `fwait` | fpu_simd | 3 | 2 |
 | `ipm` | misc | 3 | 2 |
-| `ja` | misc | 3 | 2 |
-| `jbeq` | misc | 3 | 1 |
+| `ja` | branch | 3 | 2 |
+| `jbeq` | branch | 3 | 1 |
 | `jmpl` | misc | 3 | 2 |
-| `jna` | misc | 3 | 1 |
-| `js` | misc | 3 | 1 |
+| `jna` | branch | 3 | 1 |
+| `js` | branch | 3 | 1 |
 | `lcallw` | misc | 3 | 3 |
 | `lci` | misc | 3 | 3 |
 | `ldxa` | misc | 3 | 3 |
@@ -244,13 +246,13 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `r3` | misc | 3 | 2 |
 | `r6` | misc | 3 | 2 |
 | `sbbq` | alu | 3 | 1 |
-| `setc` | misc | 3 | 2 |
+| `setc` | branch | 3 | 2 |
 | `stosw` | string_ops | 3 | 3 |
 | `stp` | misc | 3 | 2 |
 | `stxa` | misc | 3 | 3 |
 | `subc` | misc | 3 | 1 |
 | `tbx` | misc | 3 | 1 |
-| `test` | misc | 3 | 3 |
+| `test` | alu | 3 | 3 |
 | `tstw` | misc | 3 | 1 |
 | `x` | misc | 3 | 2 |
 | `addcc` | misc | 2 | 1 |
@@ -258,14 +260,14 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `bcs` | misc | 2 | 1 |
 | `bpl` | misc | 2 | 1 |
 | `bra` | misc | 2 | 1 |
-| `bswap` | misc | 2 | 1 |
-| `bswapq` | misc | 2 | 2 |
+| `bswap` | data_mov | 2 | 1 |
+| `bswapq` | data_mov | 2 | 2 |
 | `btsl` | misc | 2 | 2 |
 | `c` | misc | 2 | 1 |
 | `cache` | misc | 2 | 1 |
 | `clflush` | barriers | 2 | 2 |
 | `clrb` | misc | 2 | 2 |
-| `cmovzl` | misc | 2 | 1 |
+| `cmovzl` | data_mov | 2 | 1 |
 | `cmpo` | misc | 2 | 1 |
 | `cmpsb` | string_ops | 2 | 2 |
 | `cmpxchg` | atomics | 2 | 1 |
@@ -276,7 +278,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `d2` | misc | 2 | 1 |
 | `dcbf` | misc | 2 | 2 |
 | `depw` | misc | 2 | 1 |
-| `divq` | misc | 2 | 2 |
+| `divq` | alu | 2 | 2 |
 | `ds` | barriers/misc | 2 | 2 |
 | `ediv` | misc | 2 | 1 |
 | `encls` | misc | 2 | 1 |
@@ -287,7 +289,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `inb` | io_port | 2 | 2 |
 | `inl` | io_port | 2 | 2 |
 | `jbne` | misc | 2 | 1 |
-| `jnc` | misc | 2 | 2 |
+| `jnc` | branch | 2 | 2 |
 | `lahf` | misc | 2 | 2 |
 | `ldp` | misc | 2 | 1 |
 | `ldreqb` | misc | 2 | 1 |
@@ -295,10 +297,10 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `lsrb` | misc | 2 | 1 |
 | `meid` | misc | 2 | 1 |
 | `moveq` | misc | 2 | 1 |
-| `movzbl` | misc | 2 | 1 |
+| `movzbl` | data_mov | 2 | 1 |
 | `mr` | misc | 2 | 1 |
 | `mtdec` | misc | 2 | 1 |
-| `mulq` | misc | 2 | 2 |
+| `mulq` | alu | 2 | 2 |
 | `mulwux` | misc | 2 | 1 |
 | `mwait` | misc | 2 | 1 |
 | `nopl` | misc | 2 | 1 |
@@ -314,7 +316,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `s` | misc | 2 | 1 |
 | `sbc` | misc | 2 | 1 |
 | `sethi` | misc | 2 | 1 |
-| `shrd` | misc | 2 | 2 |
+| `shrd` | alu | 2 | 2 |
 | `slbmfee` | misc | 2 | 1 |
 | `slbmfev` | misc | 2 | 1 |
 | `sldt` | context_switch | 2 | 2 |
@@ -339,7 +341,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `bge` | misc | 1 | 1 |
 | `bl` | misc | 1 | 1 |
 | `blo` | misc | 1 | 1 |
-| `bsr` | misc | 1 | 1 |
+| `bsr` | alu | 1 | 1 |
 | `btrl` | misc | 1 | 1 |
 | `bx` | misc | 1 | 1 |
 | `cas` | misc | 1 | 1 |
@@ -347,8 +349,8 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `clmulh` | misc | 1 | 1 |
 | `clmulr` | misc | 1 | 1 |
 | `clrw` | misc | 1 | 1 |
-| `cmovne` | misc | 1 | 1 |
-| `cmovz` | misc | 1 | 1 |
+| `cmovne` | data_mov | 1 | 1 |
+| `cmovz` | data_mov | 1 | 1 |
 | `cpucfg` | misc | 1 | 1 |
 | `crc32b` | crypto | 1 | 1 |
 | `crc32l` | crypto | 1 | 1 |
@@ -384,7 +386,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `ibar` | misc | 1 | 1 |
 | `ic` | misc | 1 | 1 |
 | `in` | io_port | 1 | 1 |
-| `inc` | misc | 1 | 1 |
+| `inc` | alu | 1 | 1 |
 | `ins` | io_port | 1 | 1 |
 | `insb` | io_port | 1 | 1 |
 | `invlpg` | page_table | 1 | 1 |
@@ -399,13 +401,13 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `ldmfd` | misc | 1 | 1 |
 | `ldmxcsr` | fpu_simd | 1 | 1 |
 | `ldrd` | misc | 1 | 1 |
-| `leaq` | misc | 1 | 1 |
+| `leaq` | data_mov | 1 | 1 |
 | `lgdtl` | context_switch | 1 | 1 |
 | `lghi` | misc | 1 | 1 |
 | `lidtl` | context_switch | 1 | 1 |
 | `ljmp` | misc | 1 | 1 |
 | `ljmpl` | misc | 1 | 1 |
-| `loop` | misc | 1 | 1 |
+| `loop` | branch | 1 | 1 |
 | `lret` | misc | 1 | 1 |
 | `lretq` | misc | 1 | 1 |
 | `lwbrx` | misc | 1 | 1 |
@@ -431,9 +433,9 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `mulwx` | misc | 1 | 1 |
 | `mwaitx` | misc | 1 | 1 |
 | `name` | misc | 1 | 1 |
-| `negl` | misc | 1 | 1 |
-| `not` | misc | 1 | 1 |
-| `notq` | misc | 1 | 1 |
+| `negl` | alu | 1 | 1 |
+| `not` | alu | 1 | 1 |
+| `notq` | alu | 1 | 1 |
 | `outs` | io_port | 1 | 1 |
 | `outsb` | io_port | 1 | 1 |
 | `outsl` | io_port | 1 | 1 |
@@ -455,15 +457,15 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `rdtsc` | time | 1 | 1 |
 | `rdtsclfence` | misc | 1 | 1 |
 | `rdtscrdtscp` | misc | 1 | 1 |
-| `rorl` | misc | 1 | 1 |
+| `rorl` | alu | 1 | 1 |
 | `sahf` | misc | 1 | 1 |
 | `sbwc` | misc | 1 | 1 |
 | `se` | misc | 1 | 1 |
-| `setz` | misc | 1 | 1 |
+| `setz` | branch | 1 | 1 |
 | `sgdt` | context_switch | 1 | 1 |
-| `shr` | misc | 1 | 1 |
+| `shr` | alu | 1 | 1 |
 | `shre` | misc | 1 | 1 |
-| `shrw` | misc | 1 | 1 |
+| `shrw` | alu | 1 | 1 |
 | `sidt` | context_switch | 1 | 1 |
 | `smc` | misc | 1 | 1 |
 | `sra` | misc | 1 | 1 |
@@ -477,9 +479,9 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | `stosq` | string_ops | 1 | 1 |
 | `stosqrep` | misc | 1 | 1 |
 | `stwbrx` | misc | 1 | 1 |
-| `subb` | misc | 1 | 1 |
+| `subb` | alu | 1 | 1 |
 | `subl2` | misc | 1 | 1 |
-| `subw` | misc | 1 | 1 |
+| `subw` | alu | 1 | 1 |
 | `subwb` | misc | 1 | 1 |
 | `swapgs` | syscall | 1 | 1 |
 | `sync` | misc | 1 | 1 |

@@ -97,6 +97,8 @@ CLASSES = [
     "time",
     "crypto",
     "alu",
+    "data_mov",
+    "branch",
     "stack",
     "directive",
     "misc",
@@ -380,10 +382,47 @@ ATOMICS = {
     "cmpxchgw", "cmpxchgl", "cmpxchgq", "xaddb", "xaddw", "xaddl", "xaddq",
     "xchgb", "xchgw", "xchgl", "xchgq", "cmpxchg_double",
 }
-ATOMIC_RMW = {"addl", "subl", "incl", "decl", "andl", "orl", "xorl",
-              "addq", "subq", "incq", "decq", "andq", "orq", "xorq",
-              "addb", "subb", "incb", "decb", "andb", "orb", "xorb",
-              "addw", "subw", "incw", "decw", "andw", "orw", "xorw"}
+
+# Base mnemonic sets.  These mirror scan-asm-files.py's ordered data_mov /
+# branch / alu rules so a mnemonic keeps one class across the `.S` and inline
+# surfaces.  Modifier suffixes (operand-size b/w/l/q, `v`-prefixed AVX forms)
+# are matched by prefix in classify().
+DATA_MOV = {
+    "mov", "movabs", "movzx", "movsx", "movzbl", "movzbw", "movzbq",
+    "movzwl", "movzwq", "movsbl", "movsbw", "movsbq", "movswl", "movswq",
+    "movslq", "movsxd",
+    "lea", "bswap",
+    "cmova", "cmovae", "cmovb", "cmovbe", "cmovc", "cmove", "cmovg",
+    "cmovge", "cmovl", "cmovle", "cmovne", "cmovnz", "cmovz", "cmovo",
+    "cmovno", "cmovs", "cmovns", "cmovp", "cmovnp",
+}
+BRANCH = {
+    "ja", "jae", "jb", "jbe", "jc", "je", "jg", "jge", "jl", "jle", "jne",
+    "jnz", "jz", "js", "jns", "jo", "jno", "jp", "jpe", "jnp", "jpo",
+    "jnb", "jnc", "jna", "jnae", "jnbe", "jng", "jnge", "jnl", "jnle",
+    "jecxz", "jrcxz", "loop", "loope", "loopne", "loopz", "loopnz",
+    "seta", "setae", "setb", "setbe", "setc", "sete", "setg", "setge",
+    "setl", "setle", "setne", "setnz", "setz", "seto", "setno", "sets",
+    "setns", "setp", "setnp",
+}
+BASE_ALU = {
+    "add", "adc", "sub", "sbb", "and", "or", "xor", "not", "neg", "cmp",
+    "test", "inc", "dec", "mul", "imul", "div", "idiv",
+    "shl", "shr", "sar", "sal", "rol", "ror", "rcl", "rcr", "shld", "shrd",
+    "bsf", "bsr", "popcnt", "movbe",
+}
+
+
+def _base_form(m):
+    """Strip one operand-size suffix and a leading VEX `v`, if present."""
+    for suffix in ("q", "l", "w", "b"):
+        if m.endswith(suffix) and m[:-1] in DATA_MOV | BRANCH | BASE_ALU:
+            return m[:-1]
+    if len(m) > 1 and m[0] == "v" and m[1:] in DATA_MOV | BASE_ALU:
+        return m[1:]
+    return m
+
+
 MSR = {"rdmsr", "wrmsr", "rdmsrl", "wrmsrl", "rdmsrq", "wrmsrq",
        "rdmsr_safe", "wrmsr_safe"}
 PAGE_TABLE = {"invlpg", "invpcid", "invlpga", "mov_cr3"}
@@ -554,6 +593,15 @@ def classify(mnemonic, prefixes, instr):
     if m in SHUFFLE_LIKE:
         return "fpu_simd"
     if m in ALU_MISC:
+        return "alu"
+    # Shared with scan-asm-files.py: base data-movement, branch/conditional-set
+    # and integer-arithmetic mnemonics keep one class across both surfaces.
+    base = _base_form(m)
+    if base in DATA_MOV:
+        return "data_mov"
+    if base in BRANCH:
+        return "branch"
+    if base in BASE_ALU:
         return "alu"
     return "misc"
 
