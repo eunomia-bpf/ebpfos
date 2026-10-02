@@ -87,9 +87,29 @@ int kfifo_variable_esize(struct request *request)
 	if (request->op == 1) {
 		value->source[0] = (unsigned char)request->base;
 		value->source[1] = (unsigned char)(request->base + 1);
+#ifdef SPECIALIZE_ESIZE
+		if (esize == 1) {
+			fifo.esize = 1;
+			count = __kfifo_in(&fifo, value->source, 1);
+		} else {
+			fifo.esize = 2;
+			count = __kfifo_in(&fifo, value->source, 1);
+		}
+#else
 		count = __kfifo_in(&fifo, value->source, 1);
+#endif
 	} else if (request->op == 2) {
+#ifdef SPECIALIZE_ESIZE
+		if (esize == 1) {
+			fifo.esize = 1;
+			count = __kfifo_out(&fifo, value->dest, 1);
+		} else {
+			fifo.esize = 2;
+			count = __kfifo_out(&fifo, value->dest, 1);
+		}
+#else
 		count = __kfifo_out(&fifo, value->dest, 1);
+#endif
 	} else {
 		return -4;
 	}

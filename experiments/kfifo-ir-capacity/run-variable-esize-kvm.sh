@@ -12,6 +12,7 @@ case "$method_mode" in
 	init) method_flag=-DINIT_ONLY ;;
 	init_in) method_flag=-DINIT_IN ;;
 	init_out) method_flag=-DINIT_OUT ;;
+	specialized) method_flag=-DSPECIALIZE_ESIZE ;;
 	*) printf 'unsupported method mode: %s\n' "$method_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result/loader"
@@ -157,6 +158,9 @@ test "$qemu_status" -eq 1
 if [ "$method_mode" = init ]; then
 	rg -q 'KFIFO_VARIABLE_ESIZE_INIT_PASS methods=1 variants=4 calls=4 map_checks=4' \
 		"$result/console.log"
+elif [ "$method_mode" = specialized ]; then
+	rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
+	rg -q 'R7 unbounded memory access' "$result/console.log"
 elif [ "$method_mode" = init_in ]; then
 	rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
 	rg -q 'R5 unbounded memory access' "$result/console.log"

@@ -72,6 +72,11 @@ sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-init-out-<run> init_out
+sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-variable-esize-specialized-<run> specialized
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -216,6 +221,16 @@ in `results/kfifo-ir-capacity-variable-esize-init-out-20261002/`.
 Thus each variable-width copy path independently exceeds the verifier's
 available offset bound in this exact build. No verifier budget or bytecode
 was changed.
+
+An experiment-only finite branch split the already validated widths into
+separate `esize=1` and `esize=2` source-method calls. It preserves the
+valid-input behavior and uses ordinary LLVM lowering, but the stock
+verifier still rejected the resulting program at a map write:
+`R7 unbounded memory access` after 279 instructions in
+`results/kfifo-ir-capacity-variable-esize-specialized-20261002/`.
+Its BPF ELF grew from 263,088 to 265,448 bytes; neither run reached the
+complexity limit. Specializing the call alone did not supply a bound on
+the persistent ring offset in this compilation shape.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
