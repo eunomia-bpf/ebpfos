@@ -93,6 +93,9 @@ functions, unsupported aggregate signatures, and mismatches remain explicit.
 `btf_set8_membership.py` separately compares those FUNC IDs with resolved
 static set8 entries in the same `vmlinux`. It reports absence or membership,
 not live callable admission; later module registration is outside this audit.
+With BTF import evidence enabled, the planner carries this status under
+`imports[].type_evidence.static_vmlinux_set8` and writes
+`import-set8-checks.tsv` beside the contract.
 `import_dwarf_compare.py` uses the same-build object DWARF to compare C return
 and argument type names between the consumer declaration and provider
 definition, including pointer pointee names and qualifiers. Its per-pair

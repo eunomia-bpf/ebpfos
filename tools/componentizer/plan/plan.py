@@ -732,6 +732,32 @@ def import_btf_evidence(contracts, data, image, probe, out):
         writer.writerows(rows)
 
 
+def import_set8_evidence(contracts, image, out):
+    report = out / "import-set8-checks.tsv"
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("btf_set8_membership.py")),
+                    "--image", str(image), "--imports", str(out / "import-btf-checks.tsv"),
+                    "--out", str(report)], check=True)
+    with report.open(newline="") as stream:
+        rows = {row["callee"]: row for row in csv.DictReader(stream, delimiter="\t")}
+    expected = set()
+    for plan in contracts["objects"].values():
+        for cut in (plan, plan["combined_cut"]):
+            for imp in cut["imports"]:
+                if imp["classification"] != "handle_call":
+                    continue
+                name = imp["callee"]
+                expected.add(name)
+                row = rows[name]
+                if int(row["btf_func_id"]) != imp["type_evidence"]["btf_function_id"]:
+                    raise ValueError(f"set8 report used a different FUNC ID for {name}")
+                imp["type_evidence"]["static_vmlinux_set8"] = {
+                    "status": ("present_in_vmlinux_set8" if int(row["set8_memberships"]) else
+                               "absent_from_vmlinux_set8"),
+                    "sets": row["sets"].split(",") if row["sets"] else []}
+    if set(rows) != expected:
+        raise ValueError("set8 report omitted or added native import providers")
+
+
 def attach_lock_candidates(contracts, data):
     for plan in contracts["objects"].values():
         for cut in (plan, plan["combined_cut"]):
@@ -989,14 +1015,17 @@ def main():
     if args.btf_function_probe:
         import_btf_evidence(contracts, data, args.btf_image,
                             args.btf_function_probe, args.out)
+        import_set8_evidence(contracts, args.btf_image, args.out)
         contracts["type_validation"] = (
-            "LLVM signature equality and same-image BTF coarse ABI checked for native "
-            "handle imports; pointer shapes, ownership, lifetime and kfunc callable admission unchecked")
+            "LLVM signature equality, same-image BTF coarse ABI and static vmlinux set8 "
+            "membership checked for native handle imports; pointer shapes, ownership, "
+            "lifetime and live kfunc callable admission unchecked")
     if args.object_build:
         import_object_evidence(contracts, args.ir, args.object_build, args.out, args.raw_out,
                                args.btf_image, args.btf_named_type_probe)
         contracts["type_validation"] = (
-            "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
+            "LLVM/BTF coarse ABI, static vmlinux set8 membership and same-build C "
+            "declarations checked for native handle "
             "imports; direct aggregates, scalar typedef chains, one-hop named pointer "
             "targets, plain typedef pointer members, and direct callback targets "
             "compared where available; "
