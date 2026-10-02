@@ -94,6 +94,9 @@ int main(void)
 	if (!ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &seal))
 		return fail("duplicate map accepted");
 	fds[1] = map_b;
+	/* Counted-map mode ignores the legacy FD and reserved request flags. */
+	seal.map_fd = map_a;
+	seal.flags = UINT32_MAX;
 	if (ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &seal))
 		return fail("two-map seal");
 	publish.roles[0].admission_fd = seal.admission_fd;

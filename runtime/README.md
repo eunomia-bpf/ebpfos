@@ -47,6 +47,7 @@ FDs that remains valid for the ioctl. The array must name every map the
 verified program actually uses, once each; the kernel leases all of them as
 one admission. For a provider with one map, `map_count = 0` retains the
 existing `map_fd` form. A provider with no maps uses `map_fd = -1`.
+The inactive map FD form and seal request flags are ignored.
 There is no policy activation step: root seals and publishes directly.
 `package_descriptor.py` emits the minimal typed call-provider descriptor for
 test and generated packages. Package scripts derive their effect ID list from
