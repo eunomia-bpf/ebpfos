@@ -238,6 +238,12 @@ With `--service-dwarf-report` on the planner invocation, each matching
 `native_declaration_evidence`. Use the `service-dwarf.tsv` generated from the
 same saved Kbuild inputs. The reported provider is the native Linux
 definition; it does not name a callable L1 service.
+`service_btf_compare.py` takes that service report, probes each distinct
+callee's FUNC record in the planner's `vmlinux`, compares its coarse return
+and argument ABI shape to the LLVM signature, and scans resolved static
+set8 symbols in the same image. A matching FUNC shape does not establish
+pointer safety. Absence from static set8 does not rule out later module
+registration; presence alone would not establish live callable admission.
 
 `module_machine_frontier.py` reports executable assembly retained in U's
 linked closures. Given its module-assembly TSV, the planner's in-Kbuild
