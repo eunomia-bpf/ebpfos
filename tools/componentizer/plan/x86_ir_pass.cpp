@@ -610,11 +610,17 @@ struct Lower : PassInfoMixin<Lower> {
                      call->getArgOperand(1)->getType()->isIntegerTy(32)) {
             Value *input = call->getArgOperand(0);
             unsigned width = input->getType()->getIntegerBitWidth();
-            Function *ctlz = Intrinsic::getDeclaration(&M, Intrinsic::ctlz,
-                                                       {input->getType()});
-            Value *leading = builder.CreateCall(ctlz, {input, builder.getFalse()});
-            Value *index = builder.CreateSub(ConstantInt::get(input->getType(), width - 1),
-                                             leading);
+            Value *work = input;
+            Value *index = ConstantInt::get(input->getType(), 0);
+            for (unsigned shift = width / 2; shift; shift /= 2) {
+              Value *upper = builder.CreateLShr(work, shift);
+              Value *nonzero = builder.CreateICmpNE(
+                  upper, ConstantInt::get(input->getType(), 0));
+              index = builder.CreateSelect(nonzero,
+                  builder.CreateAdd(index, ConstantInt::get(input->getType(), shift)),
+                  index);
+              work = builder.CreateSelect(nonzero, upper, work);
+            }
             if (width == 64) index = builder.CreateTrunc(index, builder.getInt32Ty());
             // Linux's tied output starts at -1 for fls/ffs. On zero x86
             // preserves that register on AMD; Intel calls the result

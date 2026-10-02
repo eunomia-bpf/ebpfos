@@ -167,13 +167,14 @@ can fail codegen. Export metadata in module assembly is removed only when
 every directive in that module is classified as export metadata by the table.
 
 The exact non-side-effecting x86 `bsrl` and `bsrq` forms with tied register
-output lower to LLVM `ctlz`. A zero input selects the tied output value, as
-the Linux `fls` forms expect; the 32-bit return truncates the 64-bit index.
-This is ordinary LLVM IR, not a KOperation or a bytecode rewrite. The
+output lower to a width-halving LLVM IR bit search. A zero input selects the
+tied output value, as the Linux `fls` forms expect; the 32-bit return
+truncates the 64-bit index. This is ordinary LLVM IR, not a KOperation or a
+bytecode rewrite. The
 generator preserves these `ir_bsr32` and `ir_bsr64` table rules separately
-from descriptor-backed KOperations. LLVM 19.1.1 emits BPF for the
-`__kfifo_init` closure; LLVM 18.1.3 stops at its `ctlz` backend opcode.
-The measured cut and guest probe are in
+from descriptor-backed KOperations. Both LLVM 18.1.3 and 19.1.1 emit BPF for
+the `__kfifo_init` closure. The earlier `ctlz` form stopped at LLVM 18's
+backend opcode. The measured cut and guest probe are in
 `experiments/p-planner/bit-scan/summary.md`.
 
 This is a **codegen experiment**, not a loadable component package. Emitted
