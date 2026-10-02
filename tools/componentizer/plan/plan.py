@@ -61,11 +61,13 @@ def read_ir(directory, inventory):
     data = collections.defaultdict(lambda: {"functions": set(), "calls": collections.defaultdict(set),
                                      "call_sites": [], "sites": [], "tables": collections.defaultdict(list),
                                      "asm": set(), "exports": set(), "signatures": {},
+                                     "linkage": {},
                                      "callbacks": [], "module_entries": []})
     for kind, module, p in records(directory, "E2IR"):
         item = data[module]
         if kind == "function" and len(p) == 3:
             item["functions"].add(p[0])
+            item["linkage"][p[0]] = p[1]
         elif kind == "call" and len(p) == 2:
             item["calls"][p[0]].add(p[1])
         elif kind == "callmust" and len(p) == 4:
@@ -222,10 +224,60 @@ def service(name):
     return None
 
 
-def cut(module, table, data, private, dynamic, solver, providers=None, module_mode=False):
+def external_definitions(data):
+    definitions = collections.defaultdict(list)
+    for source, item in data.items():
+        for fn in item["functions"]:
+            if item["linkage"].get(fn) == "external":
+                definitions[fn].append((source, item["signatures"].get(fn)))
+    return definitions
+
+
+def external_entries(module, slots, data, definitions):
+    resolved, unresolved = [], []
+    item = data[module]
+    for typ, slot, fn in slots:
+        if fn in item["functions"]:
+            continue
+        signature = item["signatures"].get(fn)
+        matches = [(source, defined_type) for source, defined_type in definitions.get(fn, ())
+                   if signature and signature == defined_type]
+        if len(matches) != 1:
+            unresolved.append({"slot": slot, "target": fn, "type": typ,
+                               "reason": "missing_declared_signature" if not signature else
+                               "ambiguous_matching_definitions" if len(matches) > 1 else
+                               "no_matching_external_definition"})
+            continue
+        source = matches[0][0]
+        provider = data[source]
+        callbacks = collections.defaultdict(set)
+        for kind, caller, _, target in provider["callbacks"]:
+            if kind == "callback" and target in provider["functions"]:
+                callbacks[caller].add(target)
+        closure = {fn}
+        queue = [fn]
+        for caller in queue:
+            for callee in provider["calls"].get(caller, set()) | callbacks[caller]:
+                if callee in provider["functions"] and callee not in closure:
+                    closure.add(callee)
+                    queue.append(callee)
+        imports = {callee for caller in closure for callee in provider["calls"].get(caller, ())
+                   if callee not in provider["functions"] and service(callee) != "compiler"}
+        resolved.append({"slot": slot, "target": fn, "type": typ, "source": source,
+                         "type_status": "LLVM_signature_match_BTF_unchecked",
+                         "source_unit_closure": sorted(closure),
+                         "unresolved_cross_unit_calls": sorted(imports)})
+    return resolved, unresolved
+
+
+def cut(module, table, data, private, dynamic, solver, providers=None, module_mode=False,
+        definitions=None):
     item = data[module]
     providers = providers or {}
     slots = item["tables"].get(table, [])
+    external, unresolved_slots = external_entries(module, slots, data,
+                                                   definitions if definitions is not None else
+                                                   external_definitions(data))
     entries = {fn for _, _, fn in item["tables"].get(table, [])
                if fn in item["functions"]}
     if module_mode:
@@ -253,7 +305,11 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
             for callee in item["calls"].get(fn, set()) | callbacks_by_caller[fn]:
                 if callee in item["functions"] and callee not in visited:
                     visited.add(callee); visit_queue.append(callee)
-        verification_units.append({"entry": entry, "closure_functions": len(visited)})
+        verification_units.append({"entry": entry, "source": module,
+                                   "closure_functions": len(visited)})
+    verification_units += [{"entry": row["target"], "source": row["source"],
+                            "closure_functions": len(row["source_unit_closure"])}
+                           for row in external]
     nodes = {name: index + 2 for index, name in enumerate(sorted(closure))}
     types = {cls for fn, cls, *_ in item["sites"] if fn in closure}
     types.update(private)
@@ -370,9 +426,8 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
             if any(mutated[cls] >= 4 and other_mutated[cls] >= 4 for cls in private):
                 merge_with.append(other)
     return {"source": module, "table": table, "entries": entries,
-            "unresolved_entry_slots": [{"slot": slot, "target": fn, "type": typ,
-                                        "reason": "target has no definition in this translation unit"}
-                                       for typ, slot, fn in slots if fn not in item["functions"]],
+            "external_entry_slots": external,
+            "unresolved_entry_slots": unresolved_slots,
             "granularity": {"replacement_unit": "module" if module_mode else "object_class",
                             "verification_units": verification_units,
                             "publication_unit": "atomic_package",
@@ -407,7 +462,7 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
             "outside_structs": sorted(types - private)}
 
 
-def coverage(data, modules_order, dynamic, solver, providers):
+def coverage(data, modules_order, dynamic, solver, providers, definitions):
     rows = []
     build = modules_order.parent
     for object_path in modules_order.read_text().splitlines():
@@ -436,12 +491,13 @@ def coverage(data, modules_order, dynamic, solver, providers):
         private = next((PRIVATE[key] for key, value in TARGET.items()
                         if value[0] == module), set())
         plan = cut(module, table, data, private, dynamic, solver, providers,
-                   module_mode=kind == "module")
+                   module_mode=kind == "module", definitions=definitions)
         for callee in plan["unmapped_imports"]:
             gaps[callee].add(name)
         reasons = [reason] if reason else []
         if not plan["entries"]: reasons.append("missing_entry_IR")
         if plan["unresolved_entry_slots"]: reasons.append("unresolved_entry_slot")
+        if plan["external_entry_slots"]: reasons.append("cross_unit_entry_uncut")
         if kind == "file_class" and not private: reasons.append("unknown_private_ownership")
         if private: reasons.append("unproved_anchor")
         if private and not plan["owned_exact_sites"]: reasons.append("owned_struct_unobserved")
@@ -479,6 +535,7 @@ def main():
     dynamic = dynamics(args.dynamic)
     native_exports, native_imports = native_symbols(data, args.modules_order)
     providers = exported_providers(data)
+    definitions = external_definitions(data)
     contracts = {"version": "p-plan-1", "weight": "1 static exact IR site + observed E2 executions",
                  "dynamic_evidence": str(args.dynamic.resolve().relative_to(ROOT)),
                  "dynamic_scope": "earlier E2 KVM workloads; unmatched current sites get static weight only",
@@ -487,24 +544,26 @@ def main():
     for name, (module, table) in TARGET.items():
         contracts["objects"][name] = cut(module, table, data, PRIVATE[name], dynamic,
                                           args.solver, providers,
-                                          module_mode=name in {"brd", "dummy"})
+                                          module_mode=name in {"brd", "dummy"},
+                                          definitions=definitions)
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
     with (args.out / "boundary-summary.tsv").open("w") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
-        writer.writerow(("object", "slots", "resolved_entries", "unresolved_slots",
+        writer.writerow(("object", "slots", "local_entry_roots", "external_entries", "unresolved_slots",
                          "closure_functions", "inside_functions", "outside_functions",
                          "crossings_before", "crossings_after", "L1_service",
                          "handle_call", "inlined_helper", "unmapped_import"))
         for name, plan in contracts["objects"].items():
             split = plan["split"]
             writer.writerow((name, len(plan["entry_slots"]), len(plan["entries"]),
-                             len(plan["unresolved_entry_slots"]), plan["closure_functions"],
+                             len(plan["external_entry_slots"]), len(plan["unresolved_entry_slots"]),
+                             plan["closure_functions"],
                              len(plan["inside_functions"]), len(plan["outside_functions"]),
                              plan["crossings_before"], plan["crossings_after"],
                              split.get("L1_service", 0), split.get("handle_call", 0),
                              split.get("inlined_helper", 0), split.get("unmapped_import", 0)))
-    rows, gaps = coverage(data, args.modules_order, dynamic, args.solver, providers)
+    rows, gaps = coverage(data, args.modules_order, dynamic, args.solver, providers, definitions)
     with (args.out / "coverage.tsv").open("w") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(("kind", "object", "subset", "reasons", "unmapped_imports"))

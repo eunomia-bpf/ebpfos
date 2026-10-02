@@ -1,7 +1,7 @@
 reason	objects
 unknown_private_ownership	329
 unmapped_import	304
-unresolved_entry_slot	280
+cross_unit_entry_uncut	280
 assembly_origin_unresolved	248
 btf_type_unverified	244
 split_local_closure	242

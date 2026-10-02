@@ -5,7 +5,7 @@ import pathlib
 import subprocess
 import tempfile
 
-from plan import cut
+from plan import cut, external_definitions, external_entries
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
@@ -20,12 +20,18 @@ def main():
                                                   "call_sites": [],
                                                   "sites": [], "tables": collections.defaultdict(list),
                                                   "asm": set(), "callbacks": [], "exports": set(),
-                                                  "module_entries": [], "signatures": {}})
+                                                  "module_entries": [], "signatures": {},
+                                                  "linkage": {}})
         owner = data["fs/eventfd.c"]
         owner["functions"].add("eventfd_read")
         owner["tables"]["eventfd_fops"].append(("struct.file_operations", "5", "eventfd_read"))
         owner["tables"]["eventfd_fops"].append(("struct.file_operations", "2", "noop_llseek"))
         owner["tables"]["other_ops"].append(("struct.file_operations", "1", "other_callback"))
+        owner["signatures"]["noop_llseek"] = "i64 (ptr, i64, i32)"
+        provider = data["fs/read_write.c"]
+        provider["functions"].add("noop_llseek")
+        provider["linkage"]["noop_llseek"] = "external"
+        provider["signatures"]["noop_llseek"] = "i64 (ptr, i64, i32)"
         owner["sites"] += [("eventfd_read", "eventfd_ctx", "count", "R", "source/fs/eventfd.c:1", "-", "use"),
                            ("eventfd_read", "file", "private_data", "R", "source/fs/eventfd.c:2", "-", "use")]
         owner["calls"]["eventfd_read"].add("mutex_lock")
@@ -40,7 +46,15 @@ def main():
             "file_binding", "eventfd_counter"}
         assert result["imports"][0]["effect_kind"] == "lock"
         assert len(result["entry_slots"]) == 2
-        assert result["unresolved_entry_slots"][0]["target"] == "noop_llseek"
+        assert not result["unresolved_entry_slots"]
+        assert result["external_entry_slots"][0]["source"] == "fs/read_write.c"
+        duplicate = data["fs/duplicate.c"]
+        duplicate["functions"].add("noop_llseek")
+        duplicate["linkage"]["noop_llseek"] = "external"
+        duplicate["signatures"]["noop_llseek"] = "i64 (ptr, i64, i32)"
+        _, unresolved = external_entries("fs/eventfd.c", owner["tables"]["eventfd_fops"],
+                                         data, external_definitions(data))
+        assert unresolved[0]["reason"] == "ambiguous_matching_definitions"
     print("planner cut fixture: ok")
 
 

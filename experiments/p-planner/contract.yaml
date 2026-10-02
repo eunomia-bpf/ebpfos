@@ -13,24 +13,37 @@ objects:
     - eventfd_release
     - eventfd_show_fdinfo
     - eventfd_write
-    unresolved_entry_slots:
+    external_entry_slots:
     - slot: '2'
       target: noop_llseek
       type: struct.file_operations
-      reason: target has no definition in this translation unit
+      source: fs/read_write.c
+      type_status: LLVM_signature_match_BTF_unchecked
+      source_unit_closure:
+      - noop_llseek
+      unresolved_cross_unit_calls: []
+    unresolved_entry_slots: []
     granularity:
       replacement_unit: object_class
       verification_units:
       - entry: eventfd_poll
+        source: fs/eventfd.c
         closure_functions: 2
       - entry: eventfd_read
+        source: fs/eventfd.c
         closure_functions: 18
       - entry: eventfd_release
+        source: fs/eventfd.c
         closure_functions: 13
       - entry: eventfd_show_fdinfo
+        source: fs/eventfd.c
         closure_functions: 3
       - entry: eventfd_write
+        source: fs/eventfd.c
         closure_functions: 16
+      - entry: noop_llseek
+        source: fs/read_write.c
+        closure_functions: 1
       publication_unit: atomic_package
       merge_with: []
       merge_rule: each table closure writes the same owned struct at >=4 exact IR sites
@@ -454,28 +467,99 @@ objects:
     - pipe_ioctl
     - pipe_poll
     - pipe_release
-    unresolved_entry_slots:
+    external_entry_slots:
     - slot: '22'
       target: iter_file_splice_write
       type: struct.file_operations
-      reason: target has no definition in this translation unit
+      source: fs/splice.c
+      type_status: LLVM_signature_match_BTF_unchecked
+      source_unit_closure:
+      - __WARN_validate_printf
+      - __get_task_ioprio
+      - __kmalloc_index
+      - __must_check_overflow
+      - _test_bit
+      - arch_test_bit
+      - bvec_set_page
+      - const_test_bit
+      - constant_test_bit
+      - eat_empty_buffer
+      - get_current
+      - get_current_ioprio
+      - init_sync_kiocb
+      - instrument_atomic_check_alignment
+      - instrument_atomic_read
+      - ioprio_value
+      - iter_file_splice_write
+      - kasan_check_read
+      - kcsan_check_access
+      - kmalloc_noprof
+      - kmalloc_type
+      - kzalloc_noprof
+      - list_empty
+      - mem_alloc_profiling_enabled
+      - pipe_buf
+      - pipe_buf_confirm
+      - pipe_buf_release
+      - pipe_empty
+      - pipe_is_empty
+      - pipe_occupancy
+      - rt_or_dl_task_policy
+      - signal_pending
+      - size_mul
+      - splice_from_pipe_begin
+      - splice_from_pipe_end
+      - splice_from_pipe_next
+      - task_nice
+      - task_nice_ioclass
+      - task_nice_ioprio
+      - task_sigpending
+      - test_ti_thread_flag
+      - test_tsk_thread_flag
+      - variable_test_bit
+      - waitqueue_active
+      - wakeup_pipe_writers
+      unresolved_cross_unit_calls:
+      - <indirect>
+      - __compiletime_assert_380
+      - __kmalloc_cache_noprof
+      - __kmalloc_large_noprof
+      - __kmalloc_noprof
+      - __wake_up
+      - iov_iter_bvec
+      - kfree
+      - kill_fasync
+      - pipe_lock
+      - pipe_unlock
+      - pipe_wait_readable
+    unresolved_entry_slots: []
     granularity:
       replacement_unit: object_class
       verification_units:
       - entry: anon_pipe_read
+        source: fs/pipe.c
         closure_functions: 15
       - entry: anon_pipe_write
+        source: fs/pipe.c
         closure_functions: 53
       - entry: fifo_open
+        source: fs/pipe.c
         closure_functions: 50
       - entry: pipe_fasync
+        source: fs/pipe.c
         closure_functions: 1
       - entry: pipe_ioctl
+        source: fs/pipe.c
         closure_functions: 6
       - entry: pipe_poll
+        source: fs/pipe.c
         closure_functions: 5
       - entry: pipe_release
+        source: fs/pipe.c
         closure_functions: 15
+      - entry: iter_file_splice_write
+        source: fs/splice.c
+        closure_functions: 45
       publication_unit: atomic_package
       merge_with:
       - pipefifo_fops
@@ -2935,11 +3019,13 @@ objects:
     table: brd_fops
     entries:
     - brd_submit_bio
+    external_entry_slots: []
     unresolved_entry_slots: []
     granularity:
       replacement_unit: module
       verification_units:
       - entry: brd_submit_bio
+        source: drivers/block/brd.c
         closure_functions: 79
       publication_unit: atomic_package
       merge_with: []
@@ -3234,32 +3320,76 @@ objects:
     - dummy_validate
     - dummy_xmit
     - set_multicast_list
-    unresolved_entry_slots:
+    external_entry_slots:
     - slot: '10'
       target: eth_mac_addr
       type: struct.net_device_ops
-      reason: target has no definition in this translation unit
+      source: net/ethernet/eth.c
+      type_status: LLVM_signature_match_BTF_unchecked
+      source_unit_closure:
+      - __dev_addr_set
+      - _test_bit
+      - arch_test_bit
+      - const_test_bit
+      - constant_test_bit
+      - eth_commit_mac_addr_change
+      - eth_hw_addr_set
+      - eth_mac_addr
+      - eth_prepare_mac_addr_change
+      - instrument_atomic_check_alignment
+      - instrument_atomic_read
+      - is_multicast_ether_addr
+      - is_valid_ether_addr
+      - is_zero_ether_addr
+      - kasan_check_read
+      - kcsan_check_access
+      - netif_running
+      - variable_test_bit
+      unresolved_cross_unit_calls:
+      - <indirect>
+      - dev_addr_mod
     - slot: '11'
       target: eth_validate_addr
       type: struct.net_device_ops
-      reason: target has no definition in this translation unit
+      source: net/ethernet/eth.c
+      type_status: LLVM_signature_match_BTF_unchecked
+      source_unit_closure:
+      - eth_validate_addr
+      - is_multicast_ether_addr
+      - is_valid_ether_addr
+      - is_zero_ether_addr
+      unresolved_cross_unit_calls: []
+    unresolved_entry_slots: []
     granularity:
       replacement_unit: module
       verification_units:
       - entry: dummy_change_carrier
+        source: drivers/net/dummy.c
         closure_functions: 1
       - entry: dummy_dev_init
+        source: drivers/net/dummy.c
         closure_functions: 1
       - entry: dummy_get_stats64
+        source: drivers/net/dummy.c
         closure_functions: 1
       - entry: dummy_setup
+        source: drivers/net/dummy.c
         closure_functions: 4
       - entry: dummy_validate
+        source: drivers/net/dummy.c
         closure_functions: 6
       - entry: dummy_xmit
+        source: drivers/net/dummy.c
         closure_functions: 13
       - entry: set_multicast_list
+        source: drivers/net/dummy.c
         closure_functions: 1
+      - entry: eth_mac_addr
+        source: net/ethernet/eth.c
+        closure_functions: 18
+      - entry: eth_validate_addr
+        source: net/ethernet/eth.c
+        closure_functions: 4
       publication_unit: atomic_package
       merge_with: []
       merge_rule: each table closure writes the same owned struct at >=4 exact IR sites
