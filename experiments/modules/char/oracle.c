@@ -179,6 +179,34 @@ static int large_zero_exercise(int fd, const char *phase)
     return 0;
 }
 
+static int large_zero_vector_exercise(int fd, const char *phase)
+{
+    static unsigned char bytes[M3_LARGE_ZERO_BYTES];
+    struct iovec iov[2] = {
+        {.iov_base = bytes, .iov_len = sizeof(bytes) / 2},
+        {.iov_base = bytes + sizeof(bytes) / 2,
+         .iov_len = sizeof(bytes) - sizeof(bytes) / 2},
+    };
+    ssize_t received;
+
+    memset(bytes, 0x5a, sizeof(bytes));
+    received = readv(fd, iov, 2);
+    printf("M3_LARGE_ZERO_VECTOR phase=%s count=%zd\n", phase, received);
+    if (received != sizeof(bytes)) return -1;
+    for (size_t i = 0; i < sizeof(bytes); i++)
+        if (bytes[i]) return -1;
+    return 0;
+}
+
+static int large_null_write_exercise(int fd, const char *phase)
+{
+    static unsigned char bytes[M3_LARGE_ZERO_BYTES];
+    ssize_t written = write(fd, bytes, sizeof(bytes));
+
+    printf("M3_LARGE_NULL_WRITE phase=%s count=%zd\n", phase, written);
+    return written == sizeof(bytes) ? 0 : -1;
+}
+
 static int fault_zero_exercise(int fd, const char *phase, int vectored,
                                size_t good_pages)
 {
@@ -319,7 +347,9 @@ int main(void)
         printf("M3_LIVE_FD name=%s fd=%d inode_route=attached\n",
                names[i], fd);
         if (exercise(names[i], fd) ||
+            (i == 0 && large_null_write_exercise(fd, "native")) ||
             (i == 1 && (large_zero_exercise(fd, "native") ||
+                        large_zero_vector_exercise(fd, "native") ||
                         fault_zero_exercise(fd, "native", 0, 1) ||
                         fault_zero_exercise(fd, "native", 1, 1) ||
                         fault_zero_exercise(fd, "native", 0, 15) ||
@@ -392,7 +422,9 @@ int main(void)
                 printf("M3_TWO_GATE_HANDOFF_PASS name=%s\n", names[i]);
                 if (exercise(names[i], fd) ||
                     (i != 2 && vectored_exercise(names[i], fd)) ||
+                    (i == 0 && large_null_write_exercise(fd, "component")) ||
                     (i == 1 && (large_zero_exercise(fd, "component") ||
+                                large_zero_vector_exercise(fd, "component") ||
                                 fault_zero_exercise(fd, "component", 0, 1) ||
                                 fault_zero_exercise(fd, "component", 1, 1) ||
                                 fault_zero_exercise(fd, "component", 0, 15) ||
@@ -402,8 +434,15 @@ int main(void)
 #endif
                 if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
                                &request) ||
-                    request.linux_entries != native_before)
+                    request.linux_entries != native_before +
+                        (M3_LARGE_ZERO_BYTES > EBPFOS_FOPS_ROUTE_COMPONENT_IO_MAX
+                         ? (i == 0 ? 1 : i == 1 ? 2 : 0) : 0))
                     return 1;
+                if (M3_LARGE_ZERO_BYTES > EBPFOS_FOPS_ROUTE_COMPONENT_IO_MAX &&
+                    i != 2)
+                    printf("M3_LARGE_NATIVE_FALLBACK name=%s entries=%llu\n",
+                           names[i], (unsigned long long)
+                           (request.linux_entries - native_before));
                 if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
                                &request) ||
                     route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH, 0,

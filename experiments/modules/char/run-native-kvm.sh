@@ -88,6 +88,8 @@ printf 'M3_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
 grep -q '^M3_CHAR_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_CHAR_ORACLE_RC=0' "$RUN/guest.log"
+grep -q "^M3_LARGE_ZERO_VECTOR phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+grep -q "^M3_LARGE_NULL_WRITE phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
 for kind in scalar vector; do
     for pages in 1 15; do
         grep -q "^M3_ZERO_USER_FAULT kind=$kind phase=native good_pages=$pages " "$RUN/guest.log"
@@ -105,6 +107,12 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
     grep -q "^M3_LARGE_ZERO_READ phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
     grep -q "^M3_LARGE_ZERO_READ phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+    grep -q "^M3_LARGE_ZERO_VECTOR phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+    grep -q "^M3_LARGE_NULL_WRITE phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+    if [ "$LARGE_ZERO_BYTES" -gt 65536 ]; then
+        grep -q '^M3_LARGE_NATIVE_FALLBACK name=null entries=1' "$RUN/guest.log"
+        grep -q '^M3_LARGE_NATIVE_FALLBACK name=zero entries=2' "$RUN/guest.log"
+    fi
     for kind in scalar vector; do
         for pages in 1 15; do
             grep -q "^M3_ZERO_USER_FAULT kind=$kind phase=component good_pages=$pages " "$RUN/guest.log"
