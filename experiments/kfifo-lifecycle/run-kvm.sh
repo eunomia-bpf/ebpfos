@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16) ;;
+	dynamic|fixed16|dispatch) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -30,10 +30,15 @@ if [ "$size_mode" = fixed16 ]; then
 else
 	size_flag=
 fi
+if [ "$size_mode" = dispatch ]; then
+	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
+else
+	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
+fi
 clang-19 -target bpf -O2 -g -fshort-wchar $size_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
-	"$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c" \
+	"$probe_source" \
 	-o "$result/wrapper.ll"
 llvm-extract-19 --func=__kfifo_init -S \
 	"$result/bsr/ctlz.ll" -o "$result/init-method.ll"
@@ -44,8 +49,15 @@ llvm-extract-19 --func=__kfifo_out -S \
 llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
-opt-19 -inline-threshold=10000 -passes='default<O2>' -S \
-	"$result/linked.ll" -o "$result/inlined.ll"
+if [ "$size_mode" = dispatch ]; then
+	opt-19 -inline-threshold=10000 \
+		-inline-cold-callsite-threshold=10000 \
+		-passes='default<O2>' -S "$result/linked.ll" \
+		-o "$result/inlined.ll"
+else
+	opt-19 -inline-threshold=10000 -passes='default<O2>' -S \
+		"$result/linked.ll" -o "$result/inlined.ll"
+fi
 opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
 	-o "$result/final.ll"

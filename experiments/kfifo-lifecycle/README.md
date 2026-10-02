@@ -12,6 +12,7 @@ Run either case:
 ```sh
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dynamic-<run> dynamic
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-fixed16-<run> fixed16
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch-<run> dispatch
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -24,9 +25,28 @@ lifecycle operation executed.**
 The fixed-size control uses the same kernel image and fixes capacity at 16
 before optimization. `results/kfifo-lifecycle-fixed16-20261002/` loaded and
 executed ten request cases, reporting
-`KFIFO_LIFECYCLE_EXEC_PASS methods=3 cases=10`. LLVM folds the init
+`KFIFO_LIFECYCLE_EXEC_PASS methods=3 cases=45`. LLVM folds the init
 method's bit scan for this constant size; this case shows the three-source
 method build can run together, but does not execute a variable bit scan.
+
+The `dispatch` experiment accepts every request size from 2 through 16.
+Its **hand-written** entry groups sizes by `__kfifo_init`'s power-of-two
+rounding rule, then calls the unchanged source methods in four constant
+capacity branches (2, 4, 8, 16). Standard LLVM inlining needed a higher
+cold-callsite threshold to specialize every branch; LLVM then folds each
+constant-size init computation. On the same kernel
+image, `results/kfifo-lifecycle-dispatch-20261002/` passed the stock
+verifier and executed 45 cases: each size with zero, size-length, and
+32-byte requests, with returned masks, counts and individual bytes checked.
+The program section grew to 3,272 bytes, versus 840 for fixed capacity and
+1,432 for the rejected ordinary dynamic-capacity entry. Those sizes are
+the entry sections, not entire ELF files.
+
+This proves finite, visible specialization can cover this small capacity
+domain without changing verifier rules or BPF bytecode. It does **not**
+prove an automatic specialization rule, scalability to large capacities,
+or the broader Linux API: the normalization and branch list are manual
+experiment glue, and all state remains stack-local for one call.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
