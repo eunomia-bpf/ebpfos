@@ -10,6 +10,7 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/Path.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/ADT/DenseSet.h"
 #include <cstdlib>
 #include <string>
 
@@ -29,6 +30,7 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
     raw_fd_ostream out(path, error, sys::fs::OF_None);
     if (error) { errs() << "PPLAN error " << path << ' ' << error.message() << '\n';
                  return PreservedAnalyses::all(); }
+    DenseSet<const GlobalVariable *> tables;
     for (GlobalVariable &G : M.globals()) {
       if (!G.hasInitializer()) continue;
       auto *init = dyn_cast_or_null<ConstantStruct>(G.getInitializer());
@@ -37,9 +39,11 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
       if (!type->hasName()) continue;
       for (unsigned i = 0; i < init->getNumOperands(); ++i) {
         const Value *value = init->getOperand(i)->stripPointerCasts();
-        if (const auto *F = dyn_cast<Function>(value))
+        if (const auto *F = dyn_cast<Function>(value)) {
+          tables.insert(&G);
           out << "PPLAN\ttable\t" << source << '\t' << G.getName() << '\t'
               << type->getName() << '\t' << i << '\t' << F->getName() << '\n';
+        }
       }
     }
     for (Function &F : M) {
@@ -48,10 +52,28 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
       F.getFunctionType()->print(sig);
       out << "PPLAN\tsignature\t" << source << '\t' << F.getName() << '\t'
           << sig.str() << '\t' << (F.isDeclaration() ? "import" : "definition") << '\n';
-      if (!F.isDeclaration())
-        for (BasicBlock &B : F)
-          for (Instruction &I : B)
-            if (auto *C = dyn_cast<CallBase>(&I)) {
+      if (!F.isDeclaration()) {
+        for (BasicBlock &B : F) {
+          for (Instruction &I : B) {
+            if (auto *S = dyn_cast<StoreInst>(&I)) {
+              auto *G = dyn_cast<GlobalVariable>(S->getValueOperand()->stripPointerCasts());
+              if (G && tables.contains(G)) {
+                StringRef destination = "<unknown>";
+                if (auto *gep = dyn_cast<GetElementPtrInst>(S->getPointerOperand()))
+                  if (auto *type = dyn_cast<StructType>(gep->getSourceElementType()))
+                    if (type->hasName()) destination = type->getName();
+                out << "PPLAN\ttable_use\t" << source << '\t' << F.getName()
+                    << '\t' << G->getName() << "\tstore\t" << destination << '\n';
+              }
+            } else if (auto *C = dyn_cast<CallBase>(&I)) {
+              for (const Use &arg : C->args())
+                if (auto *G = dyn_cast<GlobalVariable>(arg.get()->stripPointerCasts()))
+                  if (tables.contains(G)) {
+                    const auto *callee = C->getCalledFunction();
+                    out << "PPLAN\ttable_use\t" << source << '\t' << F.getName()
+                        << '\t' << G->getName() << "\tcall_arg\t"
+                        << (callee ? callee->getName() : StringRef("<indirect>")) << '\n';
+                  }
               if (isa<InlineAsm>(C->getCalledOperand()))
                 out << "PPLAN\tasm\t" << source << '\t' << F.getName() << '\n';
               const auto *callee = C->getCalledFunction();
@@ -75,6 +97,9 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
                 out << "PPLAN\tcallback_unresolved\t" << source << '\t'
                     << F.getName() << '\t' << name << "\t<runtime>\n";
             }
+          }
+        }
+      }
     }
     return PreservedAnalyses::all();
   }

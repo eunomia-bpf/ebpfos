@@ -86,6 +86,10 @@ objects:
     - slot: '27'
       target: eventfd_show_fdinfo
       type: struct.file_operations
+    entry_table_uses:
+    - function: do_eventfd
+      kind: call_arg
+      sink: anon_inode_getfile_fmode
     closure_functions: 36
     inside_functions:
     - __remove_wait_queue
@@ -1529,6 +1533,16 @@ objects:
     - slot: '22'
       target: iter_file_splice_write
       type: struct.file_operations
+    entry_table_uses:
+    - function: create_pipe_files
+      kind: call_arg
+      sink: alloc_file_clone
+    - function: create_pipe_files
+      kind: call_arg
+      sink: alloc_file_pseudo
+    - function: get_pipe_inode
+      kind: store
+      sink: struct.inode
     closure_functions: 98
     inside_functions:
     - __mutex_init
@@ -9681,6 +9695,10 @@ objects:
     - slot: '0'
       target: brd_submit_bio
       type: struct.block_device_operations
+    entry_table_uses:
+    - function: brd_alloc
+      kind: store
+      sink: struct.gendisk
     closure_functions: 79
     inside_functions:
     - ERR_PTR
@@ -10469,6 +10487,10 @@ objects:
     - slot: '66'
       target: dummy_change_carrier
       type: struct.net_device_ops
+    entry_table_uses:
+    - function: dummy_setup
+      kind: store
+      sink: struct.net_device
     closure_functions: 27
     inside_functions:
     - dev_lstats_add

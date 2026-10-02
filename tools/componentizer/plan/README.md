@@ -2,7 +2,7 @@
 
 `inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
 constant ops slots, direct callback registrations, LLVM function signatures,
-and functions containing inline
+direct table-global uses in stores and call arguments, and functions containing inline
 assembly. The current asm record does not distinguish source code from header
 expansions, so coverage calls its origin unresolved. `plan.py` reads ELF
 export and module-entry symbols and x86's `syscall_64.tbl`. It
@@ -22,6 +22,14 @@ module denominator is every entry in the build's `modules.order`. The file
 class denominator is every constant `file_operations` table found by the IR
 pass in the build. This is an inventory of statically discoverable table-backed
 classes, not a complete census of dynamically allocated operation tables.
+`entry_table_uses` in each selected contract object lists direct uses of its
+table global: `store` gives the destination GEP struct, and `call_arg` gives
+the direct callee. These are candidate binding paths, not live registration
+or lifetime proof. Runtime-built or aliased table flows remain unresolved.
+For a focused replay of saved Kbuild commands, `table_use_replay.py` takes
+`--build`, `--plugin`, `--out`, and source paths; it writes LLVM IR and the
+new inventory under the raw output directory without modifying the saved
+build objects.
 
 Build the plugins with:
 

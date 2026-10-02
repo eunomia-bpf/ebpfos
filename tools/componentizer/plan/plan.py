@@ -65,7 +65,7 @@ def read_ir(directory, inventory):
                                      "mustlocks": collections.defaultdict(list),
                                      "asm": set(), "exports": set(), "signatures": {},
                                      "linkage": {},
-                                     "callbacks": [], "module_entries": []})
+                                     "callbacks": [], "table_uses": [], "module_entries": []})
     for kind, module, p in records(directory, "E2IR"):
         item = data[module]
         if kind == "function" and len(p) == 3:
@@ -94,6 +94,8 @@ def read_ir(directory, inventory):
         if kind == "table" and len(p) == 4:
             table, typ, slot, fn = p
             item["tables"][table].append((typ, slot, fn))
+        elif kind == "table_use" and len(p) == 4:
+            item["table_uses"].append(tuple(p))
         elif kind == "asm" and len(p) == 1:
             item["asm"].add(p[0])
         elif kind == "signature" and len(p) == 3:
@@ -633,6 +635,10 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
                           if caller in closure],
             "entry_slots": [{"slot": slot, "target": fn, "type": typ}
                             for typ, slot, fn in slots],
+            "entry_table_uses": [
+                {"function": fn, "kind": kind, "sink": sink}
+                for fn, used_table, kind, sink in sorted(item["table_uses"])
+                if used_table == table],
             "closure_functions": len(closure), "inside_functions": sorted(
                 fn for fn in closure if nodes[fn] in inside),
             "outside_functions": sorted(fn for fn in closure if nodes[fn] not in inside),
