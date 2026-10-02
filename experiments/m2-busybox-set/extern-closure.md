@@ -30,9 +30,10 @@ under the broad expansion only one of those five emitted BPF, and that one
 still failed libbpf external BTF resolution in the matching four-vCPU KVM
 guest. Global records pull in large callback tables and unrelated call
 graphs; a plain transitive closure is not a usable resolution rule. The
-trial change was removed. The next generic lowering needs field-sensitive
-handling of function-valued globals or typed callable handles, while
-preserving their actual behavior. These results do not claim component
+trial change was removed. A direct-use audit of the root IR
+(`global-ref-use.md`) found three native table-address comparisons and one
+table-address store; these require preserving native address identity and
+reference semantics. These results do not claim component
 execution or verifier admission. Arena compat isolation is not verification.
 
 Raw split manifests, compiler logs, emitted object and KVM guest log:
