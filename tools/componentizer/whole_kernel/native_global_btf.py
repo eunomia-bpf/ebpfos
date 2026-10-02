@@ -67,12 +67,16 @@ def elf_symbols(image):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path, help="exact guest vmlinux")
-    parser.add_argument("uses", type=Path, help="extern_use_audit uses.tsv")
+    parser.add_argument("uses", type=Path, help="TSV with referenced global names")
     parser.add_argument("out", type=Path)
+    parser.add_argument("--column", default="operand_global",
+                        help="input TSV column containing global names")
     args = parser.parse_args()
     with args.uses.open() as stream:
-        names = {row["operand_global"] for row in csv.DictReader(stream, delimiter="\t")
-                 if row["operand_global"]}
+        reader = csv.DictReader(stream, delimiter="\t")
+        if args.column not in reader.fieldnames:
+            parser.error(f"input has no {args.column!r} column")
+        names = {row[args.column] for row in reader if row[args.column]}
     variables = btf_variables(args.image)
     symbols = elf_symbols(args.image)
     args.out.parent.mkdir(parents=True, exist_ok=True)

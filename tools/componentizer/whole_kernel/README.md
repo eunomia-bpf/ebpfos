@@ -80,6 +80,12 @@ baseline above does not enable this option.
 `extern_use_audit.cpp` report with ELF symbols and BTF VARs in the exact guest
 image. It identifies which native references can be represented by BTF
 variable imports and which need a route-supplied or generated L1 reference.
+For a whole-image callback audit, `global_ref_audit IR EXTERNS_TSV OUT_TSV
+--transitive` follows each root's direct-call closure and records direct
+function-address operands as well as globals whose initializers contain the
+callback. Pass its output to `native_global_btf.py` with
+`--column parent_global` to compare the referenced globals with the exact
+guest vmlinux.
 Raw IR, per-function logs, guest logs and coverage are retained under the
 specified output path; commit only an aggregate table and short summary.
 The full pinned LTO baseline and its ranked failures are in
