@@ -375,7 +375,7 @@ def run_fixture(fixture, run, build, package=None):
     env.update({key: value.format(run=run, build=build)
                 for key, value in fixture["env"].items()})
     if package:
-        env[("M3" if fixture["name"] == "char" else "M2") +
+        env[("M3" if fixture["name"] in ("char", "null_blk") else "M2") +
             "_GENERATED_PACKAGE_DIR"] = str(package)
     command = ["sh", str(ROOT / fixture["runner"])]
     (folder / "batch-command.json").write_text(json.dumps(

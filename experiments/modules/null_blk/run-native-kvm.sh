@@ -15,18 +15,25 @@ cp "$BUILD/drivers/block/null_blk/null_blk.ko" "$RUN/rootfs/null_blk.ko"
 cc -O2 -static "$ROOT/experiments/e1-carrier/exit.c" -o "$RUN/rootfs/exit"
 SOURCE_FLAGS=
 SOURCE_LINK=
-if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
-    sh "$ROOT/experiments/modules/null_blk/build-source-provider.sh" \
-        "$RUN/source-provider" > "$RUN/source-provider.log"
-    python3 "$ROOT/experiments/modules/null_blk/package.py" \
-        --object "$RUN/source-provider/null-provider.bpf.o" \
-        --output "$RUN/records" > "$RUN/package.log"
-    cp "$RUN/source-provider/null-provider.bpf.o" "$RUN/records/"* \
-        "$RUN/rootfs/opt/m3/"
+if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
+    if [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
+        cp "$M3_GENERATED_PACKAGE_DIR/provider.bpf.o" \
+            "$RUN/rootfs/opt/m3/null-provider.bpf.o"
+        cp "$M3_GENERATED_PACKAGE_DIR/provider.descriptor.bin" \
+            "$RUN/rootfs/opt/m3/"
+    else
+        sh "$ROOT/experiments/modules/null_blk/build-source-provider.sh" \
+            "$RUN/source-provider" > "$RUN/source-provider.log"
+        python3 "$ROOT/experiments/modules/null_blk/package.py" \
+            --object "$RUN/source-provider/null-provider.bpf.o" \
+            --output "$RUN/records" > "$RUN/package.log"
+        cp "$RUN/source-provider/null-provider.bpf.o" "$RUN/records/"* \
+            "$RUN/rootfs/opt/m3/"
+    fi
     SOURCE_FLAGS="-DM3_SOURCE_PROVIDER -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
     SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
 fi
-if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
+if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
         $SOURCE_FLAGS -I"$ROOT/kernel/include/uapi" \
         "$ROOT/experiments/modules/null_blk/oracle.c" $SOURCE_LINK \
@@ -81,10 +88,10 @@ printf 'M3_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
 grep -q '^M3_NULL_NATIVE_PASS' "$RUN/guest.log"
 grep -q '^M3_NULL_ORACLE_RC=0' "$RUN/guest.log"
-if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
+if [ "${M3_ROUTE:-0}" = 1 ] || [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     grep -q '^M3_MQ_FAULT_FALLBACK_PASS' "$RUN/guest.log"
 fi
-if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ]; then
+if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ]; then
     grep -q '^M3_NULL_STOCK_VERIFIER_PASS' "$RUN/guest.log"
     grep -q '^M3_NULL_SOURCE_TAKEOVER_PASS' "$RUN/guest.log"
 fi
