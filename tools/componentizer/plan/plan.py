@@ -972,15 +972,15 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                              exact[(row["consumer"], row["target"])],
                              exact[(row["provider"], row["target"])]))
     image_types = {}
-    if named_type_probe and missing_rows:
-        names = sorted({row["target"] for row in missing_rows})
+    if named_type_probe and (missing_rows or second_missing_rows):
+        names = sorted({row["target"] for row in missing_rows + second_missing_rows})
         result = subprocess.run([str(named_type_probe), str(btf_image), *names],
                                 text=True, capture_output=True, check=True)
         (audit / "layouts/named-image-types.tsv").write_text(result.stdout)
         image_types = {row["name"]: row for row in csv.DictReader(
             result.stdout.splitlines(), delimiter="\t")}
         if set(image_types) != set(names):
-            raise ValueError("named BTF probe omitted a missing nested target")
+            raise ValueError("named BTF probe omitted a missing pointer target")
         with (audit / "layouts/nested-image-checks.tsv").open("w", newline="") as stream:
             writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
             writer.writerow(("consumer", "provider", "callee", "pointee", "target",
@@ -990,6 +990,15 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                 writer.writerow((row["consumer"], row["provider"], row["callee"],
                                  row["pointee"], row["target"], typ["status"],
                                  typ["type_id"], typ["size"]))
+        with (audit / "layouts/second-hop/image-checks.tsv").open("w", newline="") as stream:
+            writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+            writer.writerow(("consumer", "provider", "callee", "pointee", "parent",
+                             "target", "image_btf_status", "type_id", "size"))
+            for row in second_missing_rows:
+                typ = image_types[row["target"]]
+                writer.writerow((row["consumer"], row["provider"], row["callee"],
+                                 row["pointee"], row["parent"], row["target"],
+                                 typ["status"], typ["type_id"], typ["size"]))
     expected = set()
     for plan in contracts["objects"].values():
         for cut in (plan, plan["combined_cut"]):
@@ -1025,6 +1034,10 @@ def import_object_evidence(contracts, ir, build, out, raw_out,
                     imp["type_evidence"]["missing_second_hop_target_exact_accesses"] = {
                         "consumer": sum(exact[(key[0], target)] for target in second_targets),
                         "provider": sum(exact[(key[1], target)] for target in second_targets)}
+                    if image_types:
+                        imp["type_evidence"]["missing_second_hop_image_btf"] = dict(sorted(
+                            collections.Counter(image_types[target]["status"]
+                                                for target in second_targets).items()))
                 targets = missing_targets.get(key, set())
                 if targets:
                     imp["type_evidence"]["missing_nested_target_exact_accesses"] = {

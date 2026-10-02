@@ -9832,6 +9832,8 @@ objects:
         missing_second_hop_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_second_hop_image_btf:
+          unique_full: 5
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -9879,6 +9881,8 @@ objects:
         missing_second_hop_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_second_hop_image_btf:
+          unique_full: 5
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -10264,6 +10268,8 @@ objects:
           missing_second_hop_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_second_hop_image_btf:
+            unique_full: 5
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
@@ -10318,6 +10324,8 @@ objects:
           missing_second_hop_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_second_hop_image_btf:
+            unique_full: 5
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
@@ -10569,6 +10577,10 @@ objects:
         missing_second_hop_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_second_hop_image_btf:
+          ambiguous_full: 4
+          forward_only: 2
+          unique_full: 23
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -10654,6 +10666,10 @@ objects:
         missing_second_hop_target_exact_accesses:
           consumer: 0
           provider: 0
+        missing_second_hop_image_btf:
+          ambiguous_full: 4
+          forward_only: 2
+          unique_full: 23
         missing_nested_target_exact_accesses:
           consumer: 0
           provider: 0
@@ -10895,6 +10911,10 @@ objects:
           missing_second_hop_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_second_hop_image_btf:
+            ambiguous_full: 4
+            forward_only: 2
+            unique_full: 23
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0
@@ -10948,6 +10968,10 @@ objects:
           missing_second_hop_target_exact_accesses:
             consumer: 0
             provider: 0
+          missing_second_hop_image_btf:
+            ambiguous_full: 4
+            forward_only: 2
+            unique_full: 23
           missing_nested_target_exact_accesses:
             consumer: 0
             provider: 0

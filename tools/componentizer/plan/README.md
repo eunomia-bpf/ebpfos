@@ -139,6 +139,10 @@ counts by status. For missing second-hop layouts,
 `missing_second_hop_target_exact_accesses` counts exact E2 IR sites in the
 paired translation units. These counts do not resolve aliased or transitive
 accesses, pointer provenance, or lifetime.
+With the matching-image BTF probe, missing second-hop names are also counted
+under `missing_second_hop_image_btf`; target-level IDs and sizes are in
+`second-hop/image-checks.tsv`. A global name match does not bind an
+object-local pointer to that type.
 The target-level report is
 `nested-layout-checks.tsv` under the raw layout audit. The detailed reports and
 original layout dumps go under `--raw-out/import-types/`. The object directory
