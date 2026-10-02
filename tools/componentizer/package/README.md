@@ -4,10 +4,11 @@
 kernel's raw BTF. BTF supplies member offsets and callable prototypes; the
 planner supplies the exact table initializer targets; the generated route
 header supplies runtime method numbers. The result records the BTF member
-name and prototype beside each planner target for review. Adapters cover the
-four published route frame families: file, network device, block device and
-blk-mq. New route families need a description of their serialized frame;
-ops-table BTF alone does not encode that runtime ABI.
+name and prototype beside each planner target for review. Executable frame
+adapters cover file and network device routes. Block and blk-mq plans retain
+their BTF methods and masks, but their scalar frames need a source-compatible
+pointer adapter before an unchanged callback can execute. Ops-table BTF
+alone does not encode that runtime ABI.
 
 ```sh
 python3 tools/componentizer/package/generate.py \
@@ -35,8 +36,9 @@ verification; admission requires the stock kernel verifier.
 
 `build.py` runs the source compiler, effect lowering, method extraction,
 wrapper generation, BPF link and sealing in one command. It probes each
-network or block route method separately; methods whose lowering or BPF codegen fails
-are omitted with a raw `unsupported.txt` and compiler log. A foreign-object
+network or block route method separately; methods whose lowering, frame
+mapping or BPF codegen fails are omitted with a raw `unsupported.txt` and
+compiler log. A foreign-object
 contract is located by its root symbol, so a package build does not name a
 driver-specific lowering script. A generated wrapper is not an execution
 claim: unresolved callback imports prevent a package from being emitted. For example:

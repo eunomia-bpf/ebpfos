@@ -7,7 +7,7 @@ from pathlib import Path
 
 from btf import BTF
 from plan import resolve
-from wrapper import block_wrapper, file_wrapper, net_wrapper
+from wrapper import file_wrapper, net_wrapper
 
 
 def main():
@@ -45,7 +45,7 @@ def main():
         wrapper = file_wrapper(plans, args.handle_base)
         result["handle_base"] = args.handle_base
     elif result["ops_type"] in ("block_device_operations", "blk_mq_ops") and len(plans) == 1:
-        wrapper = block_wrapper(plans[0])
+        wrapper = None
     else:
         wrapper = None
     (args.out / "package-plan.json").write_text(json.dumps(result, indent=2) + "\n")

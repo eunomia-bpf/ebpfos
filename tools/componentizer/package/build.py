@@ -324,12 +324,12 @@ def build(args):
             folder = out / "probes" / item["name"]
             folder.mkdir(parents=True, exist_ok=True)
             one = dict(plans[0], methods=[item])
-            wrapper = (net_wrapper(one, advanced) if one["ops_type"] == "net_device_ops"
-                       else block_wrapper(one))
-            (folder / "wrapper.c").write_text(wrapper)
             target_ir = [ir for ir in method_ir
                          if ir.parent.name == item["target"]]
             try:
+                wrapper = (net_wrapper(one, advanced) if one["ops_type"] == "net_device_ops"
+                           else block_wrapper(one))
+                (folder / "wrapper.c").write_text(wrapper)
                 link_object(target_ir, folder / "wrapper.c", folder / "probe.bpf.o", folder,
                             args.abi_plugin if args.frontend == "x86" else None)
                 good.append(item)
