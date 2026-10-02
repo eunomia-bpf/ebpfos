@@ -32,9 +32,8 @@
   fault, 32 source hard IRQs and rollback under direct I/O on an open fd.
   Raw: `results/m3-vblk-drain-20261002/live2/guest.log`; see
   `virtio-blk-request-drain-live-summary.md`.
-- **Virtio-SCSI event-drain provider:** unchanged `virtscsi_event_done`
-  compiled as non-sleepable BPF with zero imports; 16 bounded intent cases
-  passed the stock verifier in KVM. Raw:
-  `results/m3-vq-event-drain-20261002/load1/guest.log`.
-- Next: add event-work delivery to the shared drain, then live event-queue
-  takeover; SCSI request, console input and ramfs boundaries remain.
+- **Live virtio-SCSI event hard IRQ:** unchanged `virtscsi_event_done`
+  passed native, fault, source and rollback on an open fd across four
+  QMP disk hotplugs. Raw: `results/m3-vq-event-drain-20261002/live-final4/`;
+  see `virtio-scsi-event-drain-live-summary.md`.
+- Next: SCSI request and console input callbacks; ramfs page cache remains.

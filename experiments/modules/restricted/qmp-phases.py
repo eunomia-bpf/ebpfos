@@ -8,14 +8,16 @@ import time
 
 socket_path, log_path = sys.argv[1:3]
 mode = sys.argv[3] if len(sys.argv) > 3 else "port"
-if mode not in ("port", "block", "net"):
+if mode not in ("port", "block", "net", "scsi"):
     raise ValueError(mode)
 marker = {"port": "M3_CONTROL_TRIGGER phase=",
           "block": "M3_BLK_TRIGGER phase=",
-          "net": "M3_NET_TRIGGER phase="}[mode]
+          "net": "M3_NET_TRIGGER phase=",
+          "scsi": "M3_SCSI_EVENT_TRIGGER phase="}[mode]
 done = {"port": "M3_CONTROL_GUEST_RC=",
         "block": "M3_BLK_GUEST_RC=",
-        "net": "M3_NET_GUEST_RC="}[mode]
+        "net": "M3_NET_GUEST_RC=",
+        "scsi": "M3_SCSI_EVENT_GUEST_RC="}[mode]
 deadline = time.monotonic() + 100
 while not Path(socket_path).exists():
     if time.monotonic() > deadline:
@@ -37,15 +39,19 @@ with socket.socket(socket.AF_UNIX) as connection:
 
     execute({"execute": "qmp_capabilities"})
     position = 0
+    pending = b""
     seen = set()
     while len(seen) < 4:
         if time.monotonic() > deadline:
             raise TimeoutError(f"guest reached only {sorted(seen)}")
-        with open(log_path, "r", errors="replace") as log:
+        with open(log_path, "rb") as log:
             log.seek(position)
-            lines = log.readlines()
+            pending += log.read()
             position = log.tell()
-        for line in lines:
+        lines = pending.split(b"\n")
+        pending = lines.pop()
+        for raw_line in lines:
+            line = raw_line.decode(errors="replace")
             if done in line and len(seen) < 4:
                 raise RuntimeError(f"guest stopped after phases {sorted(seen)}")
             if marker not in line:
@@ -60,9 +66,14 @@ with socket.socket(socket.AF_UNIX) as connection:
             elif mode == "block":
                 execute({"execute": "block_resize", "arguments": {
                     "device": "drive0", "size": (20 + number * 4) << 20}})
-            else:
+            elif mode == "net":
                 execute({"execute": "set_link", "arguments": {
                     "name": "net0", "up": bool(number % 2)}})
+            else:
+                execute({"execute": "device_add", "arguments": {
+                    "driver": "scsi-hd", "id": f"hot{number}",
+                    "drive": f"hot{number}", "bus": "scsi0.0",
+                    "scsi-id": number + 1}})
             print(f"M3_QMP_EVENT mode={mode} phase={number}", flush=True)
             seen.add(number)
         time.sleep(0.05)

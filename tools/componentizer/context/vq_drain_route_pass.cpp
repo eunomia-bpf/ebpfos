@@ -9,24 +9,41 @@
 #include <cstdlib>
 #include <fstream>
 #include <sstream>
+#include <vector>
 
 using namespace llvm;
 
 namespace {
 struct Rule {
-  std::string callback, registration, removals;
-  unsigned queueField, lockField, completionField;
+  std::string callback, registration, removals, workqueue;
+  unsigned queueField, lockField, completionField, stopField = 0, workField = 0;
+  bool work = false;
 };
 
-static Rule readRule() {
+static std::vector<Rule> readRules() {
   const char *path = std::getenv("EBPFOS_VQ_DRAIN_ROUTE_CONFIG");
   if (!path) report_fatal_error("missing virtqueue drain route config");
   std::ifstream input(path);
-  Rule rule;
-  if (!(input >> rule.callback >> rule.registration >> rule.removals >>
-        rule.queueField >> rule.lockField >> rule.completionField))
-    report_fatal_error("invalid virtqueue drain route config");
-  return rule;
+  std::vector<Rule> rules;
+  std::string line;
+  while (std::getline(input, line)) {
+    if (line.empty()) continue;
+    std::istringstream fields(line);
+    Rule rule;
+    if (!(fields >> rule.callback >> rule.registration >> rule.removals >>
+          rule.queueField >> rule.lockField >> rule.completionField))
+      report_fatal_error("invalid virtqueue drain route config");
+    std::string mode;
+    if (fields >> mode) {
+      if (mode != "work" || !(fields >> rule.stopField >> rule.workField >>
+                              rule.workqueue))
+        report_fatal_error("invalid virtqueue work route config");
+      rule.work = true;
+    }
+    rules.push_back(rule);
+  }
+  if (rules.empty()) report_fatal_error("empty virtqueue drain route config");
+  return rules;
 }
 
 static bool offsetIs(const DataLayout &layout, const GEPOperator *gep,
@@ -37,11 +54,10 @@ static bool offsetIs(const DataLayout &layout, const GEPOperator *gep,
 }
 
 struct Route : PassInfoMixin<Route> {
-  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    Rule rule = readRule();
+  static bool apply(Module &module, const Rule &rule) {
     Function *native = module.getFunction(rule.callback);
     if (!native || native->isDeclaration())
-      return PreservedAnalyses::all();
+      return false;
     Function *registration = module.getFunction(rule.registration);
     if (!registration || registration->isDeclaration() ||
         registration->arg_size() < 2)
@@ -52,7 +68,8 @@ struct Route : PassInfoMixin<Route> {
     Type *i32 = Type::getInt32Ty(context);
     Type *voidType = Type::getVoidTy(context);
     Function *trampoline = Function::Create(native->getFunctionType(),
-        GlobalValue::InternalLinkage, "ebpfos_generated_vq_drain_route", module);
+        GlobalValue::InternalLinkage,
+        "ebpfos_generated_vq_drain_route_" + rule.callback, module);
     trampoline->setAttributes(native->getAttributes());
     trampoline->setCallingConv(native->getCallingConv());
     IRBuilder<> builder(BasicBlock::Create(context, "entry", trampoline));
@@ -91,16 +108,32 @@ struct Route : PassInfoMixin<Route> {
     }
     if (queueStores.size() != 1)
       report_fatal_error("expected one selected queue registration store");
-    FunctionCallee add = module.getOrInsertFunction(
-        "ebpfos_restricted_vq_drain_register",
-        FunctionType::get(voidType, {pointer, pointer, pointer, i32}, false));
-    cast<Function>(add.getCallee())->setDSOLocal(true);
     builder.SetInsertPoint(queueStores[0]->getNextNode());
     Value *lock = builder.CreateConstGEP1_64(
         i8, registration->getArg(1), rule.lockField);
-    builder.CreateCall(add, {queueStores[0]->getValueOperand(), lock,
-                            registration->getArg(0),
-                            ConstantInt::get(i32, rule.completionField)});
+    if (rule.work) {
+      GlobalVariable *workqueue = module.getGlobalVariable(rule.workqueue);
+      if (!workqueue) report_fatal_error("selected workqueue symbol missing");
+      FunctionCallee add = module.getOrInsertFunction(
+          "ebpfos_restricted_vq_drain_register_work",
+          FunctionType::get(voidType,
+              {pointer, pointer, pointer, pointer, i32, pointer}, false));
+      cast<Function>(add.getCallee())->setDSOLocal(true);
+      Value *stop = builder.CreateConstGEP1_64(
+          i8, registration->getArg(1), rule.stopField);
+      Value *queue = builder.CreateLoad(pointer, workqueue);
+      builder.CreateCall(add, {queueStores[0]->getValueOperand(), lock,
+                              registration->getArg(0), stop,
+                              ConstantInt::get(i32, rule.workField), queue});
+    } else {
+      FunctionCallee add = module.getOrInsertFunction(
+          "ebpfos_restricted_vq_drain_register",
+          FunctionType::get(voidType, {pointer, pointer, pointer, i32}, false));
+      cast<Function>(add.getCallee())->setDSOLocal(true);
+      builder.CreateCall(add, {queueStores[0]->getValueOperand(), lock,
+                              registration->getArg(0),
+                              ConstantInt::get(i32, rule.completionField)});
+    }
 
     FunctionCallee remove = module.getOrInsertFunction(
         "ebpfos_restricted_vq_drain_unregister",
@@ -121,7 +154,14 @@ struct Route : PassInfoMixin<Route> {
            << " callback_stores=" << callbackStores
            << " queue_stores=" << queueStores.size()
            << " teardown=" << removals << "\n";
-    return PreservedAnalyses::none();
+    return true;
+  }
+
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    bool changed = false;
+    for (const Rule &rule : readRules())
+      changed |= apply(module, rule);
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }
