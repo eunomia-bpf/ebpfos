@@ -11,6 +11,9 @@ struct request {
 	uint32_t size, op, base;
 };
 struct state_value {
+#ifdef STATE_LAYOUT_V2
+	uint32_t epoch;
+#endif
 	uint32_t generation, consumed, produced, mask, esize;
 	uint8_t data[32], source[32], dest[32];
 };
@@ -51,7 +54,11 @@ static int check_state(int map, uint32_t mask, uint32_t in, uint32_t out,
 		printf("KFIFO_DYNAMIC_LIFECYCLE_LOOKUP_FAIL errno=%d\n", errno);
 		return 1;
 	}
-	if (value.generation != 2 || value.mask != mask || value.esize != 2 ||
+	if (value.generation != 2 ||
+#ifdef STATE_LAYOUT_V2
+	    value.epoch != 2 ||
+#endif
+	    value.mask != mask || value.esize != 2 ||
 	    value.produced != in || value.consumed != out ||
 	    data_index >= sizeof(value.data) ||
 	    value.data[data_index] != data ||

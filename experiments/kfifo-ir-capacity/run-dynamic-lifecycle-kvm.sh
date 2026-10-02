@@ -6,6 +6,12 @@ kernel_out=$(realpath "${1:?kernel output required}")
 source_result=$(realpath "${2:?source-method result required}")
 x86_result=$(realpath "${3:?x86 descriptor result required}")
 result=$(realpath -m "${4:?result directory required}")
+layout_mode=${5:-v1}
+case "$layout_mode" in
+	v1) layout_flag= ;;
+	v2) layout_flag=-DSTATE_LAYOUT_V2 ;;
+	*) printf 'unsupported layout mode: %s\n' "$layout_mode" >&2; exit 2 ;;
+esac
 mkdir -p "$result/loader"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
@@ -17,13 +23,15 @@ for file in ebpfos-elf.c ebpfos-elf.h ebpfos-sha256.c ebpfos-sha256.h; do
 done
 printf 'loader_commit=%s\nsource_method_result=%s\nx86_descriptor_result=%s\n' \
 	"$loader_commit" "$source_result" "$x86_result" > "$result/sources.txt"
+printf 'layout_mode=%s\n' "$layout_mode" >> "$result/sources.txt"
 
 clang-19 -target bpf -O2 -g -fshort-wchar \
+	$layout_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-S -emit-llvm \
 	"$root/experiments/kfifo-ir-capacity/dynamic_lifecycle_probe.bpf.c" \
 	-o "$result/analysis-wrapper.ll"
-clang-19 -target bpf -O0 -g -c \
+clang-19 -target bpf -O0 -g $layout_flag -c \
 	"$root/experiments/kfifo-ir-capacity/dynamic_lifecycle_probe.bpf.c" \
 	-o "$result/layout.bpf.o"
 python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
@@ -62,6 +70,7 @@ python3 "$root/experiments/kfifo-descriptor-binding/generate.py" \
 	--pointer data=data --scalar in=produced --scalar out=consumed \
 	--capacity "data=$capacity" > "$result/capacity-check.log"
 clang-19 -target bpf -O2 -g -fshort-wchar \
+	$layout_flag \
 	-fno-delete-null-pointer-checks -fno-builtin-wcslen \
 	-DGENERATED_BINDING -I"$result/checked" -S -emit-llvm \
 	"$root/experiments/kfifo-ir-capacity/dynamic_lifecycle_probe.bpf.c" \
@@ -98,6 +107,7 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	"$result/dynamic_lifecycle.raw.o" \
 	"$work/root/opt/kfifo/dynamic_lifecycle.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	$layout_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-ir-capacity/dynamic_lifecycle_runner.c" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
@@ -137,7 +147,8 @@ qemu_status=$?
 set -e
 grep 'KFIFO_DYNAMIC_LIFECYCLE' "$result/console.log" \
 	> "$result/summary.txt" || true
-printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
+printf 'qemu_status=%s\nlayout_mode=%s\n' "$qemu_status" \
+	"$layout_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 rg -q 'KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=58 map_checks=58 full_empty_wrap=2' \

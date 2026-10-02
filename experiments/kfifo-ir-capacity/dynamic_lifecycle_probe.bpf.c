@@ -11,6 +11,9 @@ struct request {
 	u32 size, op, base;
 };
 struct state_value {
+#ifdef STATE_LAYOUT_V2
+	u32 epoch;
+#endif
 	u32 generation, consumed, produced, mask, esize;
 	unsigned char data[32], source[32], dest[32];
 };
@@ -41,6 +44,9 @@ int kfifo_dynamic_lifecycle(struct request *request)
 		return -1;
 	if (request->op == 0) {
 		__builtin_memset(value, 0, sizeof(*value));
+#ifdef STATE_LAYOUT_V2
+		value->epoch = 2;
+#endif
 		value->generation = 2;
 #ifdef GENERATED_BINDING
 		fifo_bind_from_state(&fifo, value);
@@ -57,7 +63,11 @@ int kfifo_dynamic_lifecycle(struct request *request)
 #endif
 		return fifo.mask;
 	}
-	if (value->generation != 2 || value->mask != size / 2 - 1 ||
+	if (value->generation != 2 ||
+#ifdef STATE_LAYOUT_V2
+	    value->epoch != 2 ||
+#endif
+	    value->mask != size / 2 - 1 ||
 	    value->esize != 2 ||
 	    value->produced - value->consumed > size / 2)
 		return -3;

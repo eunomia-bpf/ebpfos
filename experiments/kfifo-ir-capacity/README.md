@@ -31,6 +31,11 @@ sh experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-lifecycle-<run>
+sh experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-dynamic-layout-v2-<run> v2
 sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
@@ -123,6 +128,15 @@ first pending read returned `-3` instead of one element in
 `results/kfifo-ir-capacity-dynamic-migrate-swap-20261002/`. The correct
 plan passed again after this negative control. The field relation still
 needs a semantic oracle; layout compatibility alone cannot certify it.
+
+A replacement layout adds a leading `epoch` field, moving all existing
+fields by four bytes and changing the map value from 116 to 120 bytes.
+`results/kfifo-ir-capacity-dynamic-layout-v2-20261002/` independently
+passed the same 58-call KVM sequence using a newly generated descriptor
+binding for its moved offsets. The DWARF migration generator produced an
+old-to-new plan with eight field copies and `epoch=2` initialization in
+`results/kfifo-ir-capacity-layout-plan-20261002/`. That plan has not yet
+been tested as a live state migration by this result alone.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
