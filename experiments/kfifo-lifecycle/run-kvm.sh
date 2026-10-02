@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -39,10 +39,14 @@ map_flag=
 shared_flag=
 loop_flag=
 batch_flag=
+split_flag=
 if [ "$size_mode" = persistent16full ] || [ "$size_mode" = persistent16fulldec ]; then
 	batch_flag=-DEXACT_BATCH
-elif [ "$size_mode" = persistent16unit ]; then
+elif [ "$size_mode" = persistent16unit ] || [ "$size_mode" = persistent16split ]; then
 	batch_flag=-DUNIT_REQUEST
+fi
+if [ "$size_mode" = persistent16split ]; then
+	split_flag=-DSPLIT_METHODS
 fi
 if [ "$size_mode" = dispatch32 ]; then
 	max_flag=-DMAX_CAPACITY=32
@@ -83,6 +87,9 @@ case "$size_mode" in
 	persistent16|persistent16full|persistent16fulldec|persistent16unit)
 		probe_source="$root/experiments/kfifo-lifecycle/persistent_probe.bpf.c"
 		;;
+	persistent16split)
+		probe_source="$root/experiments/kfifo-lifecycle/persistent_split_probe.bpf.c"
+		;;
 	*)
 	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
 	;;
@@ -102,7 +109,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16|persistent16full|persistent16fulldec|persistent16unit|persistent16split)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -118,7 +125,8 @@ opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 	-o "$result/final.ll"
 if { [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; } || \
 	[ "$size_mode" = persistent16 ] || [ "$size_mode" = persistent16full ] || \
-	[ "$size_mode" = persistent16fulldec ] || [ "$size_mode" = persistent16unit ]; then
+	[ "$size_mode" = persistent16fulldec ] || [ "$size_mode" = persistent16unit ] || \
+	[ "$size_mode" = persistent16split ]; then
 	mv "$result/final.ll" "$result/pre-memmove.ll"
 	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 		-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
@@ -164,11 +172,12 @@ llvm-objcopy-19 --remove-section=.export_symbol \
 	"$raw" "$work/root/opt/kfifo/lifecycle.bpf.o"
 runner_source="$root/experiments/kfifo-lifecycle/lifecycle_runner.c"
 if [ "$size_mode" = persistent16 ] || [ "$size_mode" = persistent16full ] || \
-	[ "$size_mode" = persistent16fulldec ] || [ "$size_mode" = persistent16unit ]; then
+	[ "$size_mode" = persistent16fulldec ] || [ "$size_mode" = persistent16unit ] || \
+	[ "$size_mode" = persistent16split ]; then
 	runner_source="$root/experiments/kfifo-lifecycle/persistent_runner.c"
 fi
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
-	$size_flag $max_flag $map_flag $batch_flag \
+	$size_flag $max_flag $map_flag $batch_flag $split_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
 	"$runner_source" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \

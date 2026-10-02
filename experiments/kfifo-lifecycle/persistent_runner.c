@@ -42,13 +42,13 @@ static int check_state(int map, uint32_t in, uint32_t out,
 }
 #endif
 
-static int run(int program, uint32_t op, uint32_t n, uint32_t base,
+static int run(const int programs[3], uint32_t op, uint32_t n, uint32_t base,
 	       uint32_t expected)
 {
 	struct request request = { .size = 16, .n = n, .base = base, .op = op };
 	union bpf_attr attr = {};
 
-	attr.test.prog_fd = program;
+	attr.test.prog_fd = programs[op == 3 ? 0 : op];
 	attr.test.ctx_in = (uintptr_t)&request;
 	attr.test.ctx_size_in = sizeof(request);
 	if (syscall(__NR_bpf, BPF_PROG_TEST_RUN, &attr, sizeof(attr))) {
@@ -70,7 +70,7 @@ int main(void)
 		.prog_flags = BPF_F_SLEEPABLE | EBPFOS_BPF_F_COMPONENT,
 	};
 	int map = ebpfos_create_array_map(4, 64, 1, 0);
-	int program;
+	int programs[3] = { -1, -1, -1 };
 
 	if (map < 0) {
 		printf("KFIFO_PERSISTENT_MAP_FAIL errno=%d\n", errno);
@@ -78,42 +78,65 @@ int main(void)
 	}
 	opts.map_symbol = "state";
 	opts.map_fd = map;
-	program = ebpfos_load_program("/opt/kfifo/lifecycle.bpf.o",
-				      "syscall/kfifo_lifecycle", &opts);
-	if (program < 0) {
+#ifdef SPLIT_METHODS
+	const char *sections[3] = {
+		"syscall/kfifo_init", "syscall/kfifo_in", "syscall/kfifo_out"
+	};
+	for (int i = 0; i < 3; i++) {
+		programs[i] = ebpfos_load_program("/opt/kfifo/lifecycle.bpf.o",
+						sections[i], &opts);
+		if (programs[i] < 0) {
+			printf("KFIFO_PERSISTENT_LOAD_REJECT section=%s errno=%d\n",
+			       sections[i], errno);
+			for (int j = 0; j < i; j++)
+				close(programs[j]);
+			close(map);
+			return 0;
+		}
+	}
+#else
+	programs[0] = ebpfos_load_program("/opt/kfifo/lifecycle.bpf.o",
+					"syscall/kfifo_lifecycle", &opts);
+	if (programs[0] < 0) {
 		printf("KFIFO_PERSISTENT_LOAD_REJECT errno=%d\n", errno);
 		close(map);
 		return 0;
 	}
+	programs[1] = programs[2] = programs[0];
+#endif
 #ifdef UNIT_REQUEST
-	if (run(program, 0, 0, 0, 15) ||
+	if (run(programs, 0, 0, 0, 15) ||
 	    check_state(map, 0, 0, -1, 0) ||
-	    run(program, 2, 1, 0, 0) ||
-	    run(program, 1, 1, 3, 1) ||
+	    run(programs, 2, 1, 0, 0) ||
+	    run(programs, 1, 1, 3, 1) ||
 	    check_state(map, 1, 0, 0, 3) ||
-	    run(program, 2, 1, 3, 1) ||
+	    run(programs, 2, 1, 3, 1) ||
 	    check_state(map, 1, 1, 0, 3) ||
-	    run(program, 3, 0, 0, 0) ||
+	    run(programs, 3, 0, 0, 0) ||
 	    check_state(map, 0xffffffffU, 0xffffffffU, 0, 3) ||
-	    run(program, 2, 1, 0, 0) ||
-	    run(program, 1, 1, 19, 1) ||
+	    run(programs, 2, 1, 0, 0) ||
+	    run(programs, 1, 1, 19, 1) ||
 	    check_state(map, 0, 0xffffffffU, 15, 19) ||
-	    run(program, 2, 1, 19, 1) ||
+	    run(programs, 2, 1, 19, 1) ||
 	    check_state(map, 0, 0, 15, 19)) {
 #else
-	if (run(program, 0, 0, 0, 15) ||
+	if (run(programs, 0, 0, 0, 15) ||
 #ifdef EXACT_BATCH
-	    run(program, 1, 16, 3, 16) ||
-	    run(program, 2, 16, 3, 16) ||
+	    run(programs, 1, 16, 3, 16) ||
+	    run(programs, 2, 16, 3, 16) ||
 #else
-	    run(program, 1, 12, 3, 12) ||
-	    run(program, 2, 12, 3, 12) ||
+	    run(programs, 1, 12, 3, 12) ||
+	    run(programs, 2, 12, 3, 12) ||
 #endif
-	    run(program, 3, 0, 0, 0) ||
-	    run(program, 1, 16, 19, 16) ||
-	    run(program, 2, 16, 19, 16)) {
+	    run(programs, 3, 0, 0, 0) ||
+	    run(programs, 1, 16, 19, 16) ||
+	    run(programs, 2, 16, 19, 16)) {
 #endif
-		close(program);
+		close(programs[0]);
+#ifdef SPLIT_METHODS
+		close(programs[1]);
+		close(programs[2]);
+#endif
 		close(map);
 		return 1;
 	}
@@ -122,7 +145,11 @@ int main(void)
 #else
 	printf("KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6\n");
 #endif
-	close(program);
+	close(programs[0]);
+#ifdef SPLIT_METHODS
+	close(programs[1]);
+	close(programs[2]);
+#endif
 	close(map);
 	return 0;
 }

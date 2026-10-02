@@ -30,6 +30,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16full-<run> persistent16full
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16fulldec-<run> persistent16fulldec
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16unit-<run> persistent16unit
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16split-<run> persistent16split
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -182,6 +183,21 @@ cross-call state continuity for the restricted one-byte interface. It does
 not establish variable-length copying, automatic descriptor ownership,
 component isolation, or full-object takeover; the ARRAY map only carries
 the data and scalar fields.
+
+The `persistent16split` variant emits three separate BPF entry sections
+for the source-derived `init`, `in`, and `out` methods, with the same
+64-byte map value and one-byte operation contract. The guest loaded the
+init program, then the second load failed with `EBUSY` and the raw kernel
+message `map is exclusively owned by another BPF program`. The in and out
+programs and call sequence did not execute. The object, loader output and
+console are in `results/kfifo-lifecycle-persistent16split-20261003/`.
+Re-running the single-entry control after the runner change passed all
+eight calls and six map checks in
+`results/kfifo-lifecycle-persistent16unit-20261003/`. For this component
+map policy, a generated object with multiple methods needs one owning BPF
+program that dispatches the methods, or a different upstreamable L1
+ownership mechanism. This experiment does not establish which mechanism
+would be appropriate for general objects.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
