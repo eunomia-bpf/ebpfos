@@ -34,12 +34,13 @@ def command(argv, log, env=None, timeout=120):
             return 124
 
 
-def snapshot_plugin(revision, source, output, log):
+def snapshot_plugin(revision, source, output, log, extra_libraries=()):
     path = output.with_suffix(".cpp")
     path.write_bytes(subprocess.check_output(
         ["git", "show", f"{revision}:{source}"], cwd=ROOT))
     flags = subprocess.check_output(
-        ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes"],
+        ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes",
+         *extra_libraries],
         text=True).split()
     if command(["clang++", "-fPIC", "-shared", path, "-o", output,
                 *flags, "-Wl,-z,defs"], log, timeout=180):
@@ -106,7 +107,8 @@ def koperation_classes(entry, folder, plugin, table, classify):
 def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  form_rules, classify, kop_env, normalize_btf_lines=False,
                  prune_dead_data=False, pack_defined_abi=False,
-                 pack_defined_return=False, lower_wide_mul_compare=False):
+                 pack_defined_return=False, lower_wide_mul_compare=False,
+                 checked_output_root=0):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -118,7 +120,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
           "F_ENTRY_SECTION": "syscall"}),
         ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
                      "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
-                     folder / "entry.bc", "-o", folder / "p.bc"],
+                     folder / ("root.bc" if checked_output_root else "entry.bc"),
+                     "-o", folder / "p.bc"],
          {"P_X86_TABLE": str(p_table), **kop_env}),
         ("u_bound", ["opt", "-load-pass-plugin=" + str(plugins["u"]),
                      "-passes=u-bound-imports,verify",
@@ -139,8 +142,21 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                      folder / "abi.bc", "-o", base / "objects" / (ident + ".o")], {}),
     ]
+    if checked_output_root:
+        stages.insert(1, ("root_link", ["llvm-link", folder / "entry.bc",
+                                         plugins["root_map"], "-o",
+                                         folder / "root-linked.bc"], {}))
+        stages.insert(2, ("root", ["opt", "-load-pass-plugin=" +
+                                  str(plugins["root"]),
+                                  "-passes=p-entry-root,verify",
+                                  folder / "root-linked.bc", "-o",
+                                  folder / "root.bc"],
+                          {"P_ROOT_TARGET": row["function"],
+                           "P_ROOT_ARG_INDEX": "first-output",
+                           "P_ROOT_BYTES": str(checked_output_root),
+                           "P_ROOT_INTERNALIZE_TARGET": "1"}))
     if prune_dead_data:
-        stages.insert(2, ("prune_unit", [
+        stages.insert(2 + 2 * bool(checked_output_root), ("prune_unit", [
             "opt", "-load-pass-plugin=" + str(plugins["prune"]),
             "-passes=ebpfos-prune-unit,globaldce,verify", folder / "p.bc",
             "-o", folder / "pruned.bc"], {}))
@@ -317,6 +333,10 @@ def main():
                         help="move direct-only aggregate returns into caller-owned storage")
     parser.add_argument("--lower-wide-mul-compare", action="store_true",
                         help="lower signed 64x64-to-128 comparison arithmetic")
+    parser.add_argument("--checked-output-root", type=int, default=0,
+                        help="bind a fixed-offset write-only entry argument to a checked map value of this size")
+    parser.add_argument("--checked-output-root-revision", default="HEAD",
+                        help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
@@ -337,12 +357,17 @@ def main():
     parser.add_argument("--retry-incomplete", action="store_true",
                         help="on resume, retry cases from a failed guest batch")
     args = parser.parse_args()
+    if args.checked_output_root < 0 or args.checked_output_root > 4096:
+        parser.error("--checked-output-root must be between 0 and 4096")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "objects").mkdir(exist_ok=True)
     revision = subprocess.check_output(
         ["git", "rev-parse", args.pass_revision or "HEAD"], cwd=ROOT,
         text=True).strip()
+    root_revision = (subprocess.check_output(
+        ["git", "rev-parse", args.checked_output_root_revision], cwd=ROOT,
+        text=True).strip() if args.checked_output_root else None)
     inputs = {
         "revision": revision, "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
@@ -356,6 +381,8 @@ def main():
         "pack_defined_abi": args.pack_defined_abi,
         "pack_defined_return": args.pack_defined_return,
         "lower_wide_mul_compare": args.lower_wide_mul_compare,
+        "checked_output_root": args.checked_output_root,
+        "checked_output_root_revision": root_revision,
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
@@ -363,7 +390,8 @@ def main():
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
-                "pack_defined_return", "lower_wide_mul_compare")):
+                "pack_defined_return", "lower_wide_mul_compare",
+                "checked_output_root", "checked_output_root_revision")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -396,6 +424,18 @@ def main():
                         ("u", "tools/componentizer/imports/lower.cpp"),
                         ("abi", "tools/componentizer/arena_abi_pass.cpp")):
         snapshot_plugin(revision, source, plugins[key], out / (key + "-build.log"))
+    if args.checked_output_root:
+        plugins["root"] = out / "root.so"
+        snapshot_plugin(root_revision, "tools/componentizer/plan/entry_root/pass.cpp",
+                        plugins["root"], out / "root-build.log",
+                        ("transformutils",))
+        plugins["root_map"] = out / "root-map.bc"
+        if command(["clang", "-target", "bpf", "-O2", "-g", "-fshort-wchar",
+                    "-DP_ROOT_BYTES=" + str(args.checked_output_root),
+                    "-emit-llvm", "-c", ROOT /
+                    "tools/componentizer/plan/entry_root/map.c", "-o",
+                    plugins["root_map"]], out / "root-map-build.log"):
+            raise RuntimeError("checked output root map build failed")
     if args.prune_dead_data:
         plugins["prune"] = out / "prune.so"
         snapshot_plugin(revision,
@@ -543,7 +583,7 @@ def main():
                         runtime, form_rules, classify, kop_env,
                         args.normalize_btf_lines, args.prune_dead_data,
                         args.pack_defined_abi, args.pack_defined_return,
-                        args.lower_wide_mul_compare)
+                        args.lower_wide_mul_compare, args.checked_output_root)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

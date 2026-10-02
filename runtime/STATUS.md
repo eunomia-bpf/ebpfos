@@ -27,13 +27,13 @@
 - Cleanup fallout is resolved: closure tests no longer import the deleted
   successor runtime, call variants do not require its caller emitter, and
   the provider oracle describes direct publication. Host checks pass.
-- Matching-image BusyBox baseline remains 101 BPF compiled / 12 admitted of
-  1,021. The generic fixed-offset output root moved 2/51 paired scalar
-  invalid-access rejects to stock-verifier admission in four-vCPU KVM;
-  49 remain rejected. All 51 guests reached `F_GUEST_END`. Raw:
-  `results/r-busybox-entry-root-cohort-20261002/`; detailed
-  limitations: `runtime/entry-root-cohort.md`. The full metric is unchanged.
-- Next: derive entry-root extents and ownership from the component contract,
-  rerun the matching-image set, then connect live stateful eventfd or pipe
-  handoff. These map-root loads are diagnostic admission, not takeover;
-  arena compat safety is isolation, not verification.
+- Matching-image BusyBox full set: 101/1,021 BPF compiled, 14/1,021 passed
+  the stock verifier, up from 101/12. The opt-in checked 16-byte output root
+  admitted `calc_wheel_index` and `set_normalized_timespec64` in two real
+  four-vCPU KVM batches; 897 unmapped-x86 first failures remain. Raw:
+  `results/r-busybox-root-main-20261002/current/`; report:
+  `runtime/checked-output-root-main.md`. The paired 51-case audit remains at
+  `results/r-busybox-entry-root-cohort-20261002/`.
+- Next: derive output-root extents and ownership from the component contract
+  before live takeover. Synthetic-entry admission is not execution or Linux
+  object identity; arena compat safety is isolation, not verification.
