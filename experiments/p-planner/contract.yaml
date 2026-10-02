@@ -592,6 +592,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:120
         dynamic_executions: 2
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -601,6 +603,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:217
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -610,6 +614,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:224
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -619,6 +625,8 @@ objects:
         direction: W
         location: kernel/fs/eventfd.c:230
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -628,6 +636,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:236
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -637,6 +647,8 @@ objects:
         direction: W
         location: kernel/fs/eventfd.c:236
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -646,6 +658,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:239
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -655,6 +669,8 @@ objects:
         direction: W
         location: kernel/fs/eventfd.c:239
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -664,6 +680,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:111
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -673,6 +691,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:285
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -682,6 +702,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:250
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -691,6 +713,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:264
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -700,6 +724,8 @@ objects:
         direction: W
         location: kernel/fs/eventfd.c:265
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -709,6 +735,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:272
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -718,6 +746,8 @@ objects:
         direction: W
         location: kernel/fs/eventfd.c:272
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -727,6 +757,8 @@ objects:
         direction: R
         location: kernel/fs/eventfd.c:275
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: task_context
       - source: fs/eventfd.c
@@ -736,6 +768,8 @@ objects:
         direction: W
         location: kernel/fs/eventfd.c:275
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: task_context
       - source: fs/read_write.c
@@ -745,6 +779,8 @@ objects:
         direction: R
         location: kernel/fs/read_write.c:328
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/eventfd.c
@@ -753,6 +789,8 @@ objects:
         field: count
         direction: R
         location: kernel/fs/eventfd.c:73
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
       - source: fs/eventfd.c
@@ -761,6 +799,8 @@ objects:
         field: count
         direction: R
         location: kernel/fs/eventfd.c:74
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
       - source: fs/eventfd.c
@@ -769,6 +809,8 @@ objects:
         field: count
         direction: W
         location: kernel/fs/eventfd.c:74
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
       - source: fs/eventfd.c
@@ -777,6 +819,8 @@ objects:
         field: id
         direction: R
         location: kernel/fs/eventfd.c:84
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
       - source: fs/eventfd.c
@@ -785,6 +829,8 @@ objects:
         field: id
         direction: R
         location: kernel/fs/eventfd.c:85
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: eventfd_counter
       - source: fs/eventfd.c
@@ -793,6 +839,8 @@ objects:
         field: count
         direction: W
         location: kernel/fs/eventfd.c:397
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
       - source: fs/eventfd.c
@@ -801,6 +849,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/eventfd.c:398
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
       - source: fs/eventfd.c
@@ -809,6 +859,8 @@ objects:
         field: id
         direction: W
         location: kernel/fs/eventfd.c:409
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: eventfd_counter
       imports:
@@ -1726,6 +1778,8 @@ objects:
       field: len
       direction: R
       location: kernel/drivers/char/virtio_console.c:871
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: drivers/char/virtio_console.c
@@ -1734,6 +1788,8 @@ objects:
       field: offset
       direction: R
       location: kernel/drivers/char/virtio_console.c:872
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: drivers/char/virtio_console.c
@@ -1742,6 +1798,8 @@ objects:
       field: offset
       direction: R
       location: kernel/drivers/char/virtio_console.c:888
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/coredump.c
@@ -1750,6 +1808,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/coredump.c:595
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1758,6 +1818,8 @@ objects:
       field: readers
       direction: W
       location: kernel/fs/coredump.c:595
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1766,6 +1828,8 @@ objects:
       field: writers
       direction: R
       location: kernel/fs/coredump.c:596
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1774,6 +1838,8 @@ objects:
       field: writers
       direction: W
       location: kernel/fs/coredump.c:596
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1782,6 +1848,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/coredump.c:605
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1790,6 +1858,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/coredump.c:605
+      scope_candidate: prepare_to_wait
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1798,6 +1868,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/coredump.c:605
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1806,6 +1878,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/coredump.c:608
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1814,6 +1888,8 @@ objects:
       field: readers
       direction: W
       location: kernel/fs/coredump.c:608
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1822,6 +1898,8 @@ objects:
       field: writers
       direction: R
       location: kernel/fs/coredump.c:609
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/coredump.c
@@ -1830,6 +1908,8 @@ objects:
       field: writers
       direction: W
       location: kernel/fs/coredump.c:609
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -1838,6 +1918,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:112
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1846,6 +1928,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:112
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1854,6 +1938,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:94
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1862,6 +1948,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:94
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1870,6 +1958,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:202
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -1878,6 +1968,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/splice.c:209
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -1886,6 +1978,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:215
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -1894,6 +1988,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:219
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1902,6 +1998,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:220
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1910,6 +2008,8 @@ objects:
       field: private
       direction: W
       location: kernel/fs/splice.c:221
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1918,6 +2018,8 @@ objects:
       field: ops
       direction: W
       location: kernel/fs/splice.c:222
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1926,6 +2028,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:223
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1934,6 +2038,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/fs/splice.c:226
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -1942,6 +2048,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:228
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1950,6 +2058,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:247
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -1958,6 +2068,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/splice.c:251
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -1966,6 +2078,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:254
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -1974,6 +2088,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/fs/splice.c:258
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -1982,6 +2098,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:259
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -1990,6 +2108,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:272
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -1998,6 +2118,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:332
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2006,6 +2128,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:386
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2014,6 +2138,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:386
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2022,6 +2148,8 @@ objects:
       field: ops
       direction: W
       location: kernel/fs/splice.c:386
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2030,6 +2158,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:386
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2038,6 +2168,8 @@ objects:
       field: private
       direction: W
       location: kernel/fs/splice.c:386
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2046,6 +2178,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:392
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2054,6 +2188,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/fs/splice.c:392
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2062,6 +2198,8 @@ objects:
       field: writers
       direction: R
       location: kernel/fs/splice.c:526
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2070,6 +2208,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:445
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2078,6 +2218,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:452
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2086,6 +2228,8 @@ objects:
       field: offset
       direction: R
       location: kernel/fs/splice.c:467
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2094,6 +2238,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:467
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2102,6 +2248,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:468
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2110,6 +2258,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:468
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2118,6 +2268,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:475
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2126,6 +2278,8 @@ objects:
       field: files
       direction: R
       location: kernel/fs/splice.c:479
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2134,6 +2288,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:671
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2142,6 +2298,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:696
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2150,6 +2308,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:698
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2158,6 +2318,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:706
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2166,6 +2328,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:713
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2174,6 +2338,8 @@ objects:
       field: offset
       direction: R
       location: kernel/fs/splice.c:728
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2182,6 +2348,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:752
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2190,6 +2358,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:753
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2198,6 +2368,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:754
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2206,6 +2378,8 @@ objects:
       field: files
       direction: R
       location: kernel/fs/splice.c:758
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2214,6 +2388,8 @@ objects:
       field: offset
       direction: R
       location: kernel/fs/splice.c:761
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2222,6 +2398,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:761
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2230,6 +2408,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:762
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2238,6 +2418,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:762
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2246,6 +2428,8 @@ objects:
       field: writers
       direction: R
       location: kernel/fs/splice.c:821
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2254,6 +2438,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:843
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2262,6 +2448,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:850
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2270,6 +2458,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:855
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2278,6 +2468,8 @@ objects:
       field: offset
       direction: R
       location: kernel/fs/splice.c:864
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2286,6 +2478,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:877
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2294,6 +2488,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:893
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2302,6 +2498,8 @@ objects:
       field: offset
       direction: R
       location: kernel/fs/splice.c:895
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2310,6 +2508,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:895
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2318,6 +2518,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:896
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2326,6 +2528,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:896
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2334,6 +2538,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:899
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2342,6 +2548,8 @@ objects:
       field: files
       direction: R
       location: kernel/fs/splice.c:907
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2350,6 +2558,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:966
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2358,6 +2568,8 @@ objects:
       field: readers
       direction: W
       location: kernel/fs/splice.c:1056
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2366,6 +2578,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/fs/splice.c:1120
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2374,6 +2588,8 @@ objects:
       field: ring_size
       direction: R
       location: kernel/fs/splice.c:1138
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2382,6 +2598,8 @@ objects:
       field: bufs
       direction: R
       location: kernel/fs/splice.c:1139
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2390,6 +2608,8 @@ objects:
       field: ops
       direction: R
       location: kernel/fs/splice.c:1141
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2398,6 +2618,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/splice.c:1262
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2406,6 +2628,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:1744
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2414,6 +2638,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/splice.c:1749
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2422,6 +2648,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:1756
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2430,6 +2658,8 @@ objects:
       field: writers
       direction: R
       location: kernel/fs/splice.c:1759
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2438,6 +2668,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:1767
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2446,6 +2678,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:1790
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2454,6 +2688,8 @@ objects:
       field: ops
       direction: W
       location: kernel/fs/splice.c:1795
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2462,6 +2698,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:1799
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2470,6 +2708,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/fs/splice.c:1801
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2478,6 +2718,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:1818
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2486,6 +2728,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:1818
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2494,6 +2738,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:1819
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2502,6 +2748,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:1819
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2510,6 +2758,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:1821
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2518,6 +2768,8 @@ objects:
       field: offset
       direction: R
       location: kernel/fs/splice.c:1822
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2526,6 +2778,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:1822
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2534,6 +2788,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:1823
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2542,6 +2798,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:1823
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2550,6 +2808,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/fs/splice.c:1826
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2558,6 +2818,8 @@ objects:
       field: writers
       direction: R
       location: kernel/fs/splice.c:1661
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2566,6 +2828,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/splice.c:1693
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2574,6 +2838,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:1867
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2582,6 +2848,8 @@ objects:
       field: readers
       direction: R
       location: kernel/fs/splice.c:1870
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2590,6 +2858,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/fs/splice.c:1877
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2598,6 +2868,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/fs/splice.c:1885
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: fs/splice.c
@@ -2606,6 +2878,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:1907
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2614,6 +2888,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:1907
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2622,6 +2898,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:1908
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2630,6 +2908,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:1908
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2638,6 +2918,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:1910
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2646,6 +2928,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:1911
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2654,6 +2938,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:1912
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2662,6 +2948,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:1913
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2670,6 +2958,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/fs/splice.c:1916
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: fs/splice.c
@@ -2678,6 +2968,8 @@ objects:
       field: len
       direction: R
       location: kernel/fs/splice.c:496
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2686,6 +2978,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:1447
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2694,6 +2988,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:1447
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2702,6 +2998,8 @@ objects:
       field: ops
       direction: W
       location: kernel/fs/splice.c:1447
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2710,6 +3008,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:1447
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2718,6 +3018,8 @@ objects:
       field: private
       direction: W
       location: kernel/fs/splice.c:1447
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2726,6 +3028,8 @@ objects:
       field: offset
       direction: W
       location: kernel/fs/splice.c:1471
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2734,6 +3038,8 @@ objects:
       field: len
       direction: W
       location: kernel/fs/splice.c:1472
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2742,6 +3048,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:165
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2750,6 +3058,8 @@ objects:
       field: flags
       direction: R
       location: kernel/fs/splice.c:168
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2758,6 +3068,8 @@ objects:
       field: flags
       direction: W
       location: kernel/fs/splice.c:168
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: fs/splice.c
@@ -2766,6 +3078,8 @@ objects:
       field: offset
       direction: R
       location: kernel/fs/splice.c:1493
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/filemap.c
@@ -2774,6 +3088,8 @@ objects:
       field: offset
       direction: W
       location: kernel/mm/filemap.c:3019
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/filemap.c
@@ -2782,6 +3098,8 @@ objects:
       field: len
       direction: W
       location: kernel/mm/filemap.c:3019
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/filemap.c
@@ -2790,6 +3108,8 @@ objects:
       field: ops
       direction: W
       location: kernel/mm/filemap.c:3019
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/filemap.c
@@ -2798,6 +3118,8 @@ objects:
       field: flags
       direction: W
       location: kernel/mm/filemap.c:3019
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/filemap.c
@@ -2806,6 +3128,8 @@ objects:
       field: private
       direction: W
       location: kernel/mm/filemap.c:3019
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/filemap.c
@@ -2814,6 +3138,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/mm/filemap.c:3026
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: mm/filemap.c
@@ -2822,6 +3148,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/mm/filemap.c:3026
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: mm/filemap.c
@@ -2830,6 +3158,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/mm/filemap.c:3073
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: mm/shmem.c
@@ -2838,6 +3168,8 @@ objects:
       field: max_usage
       direction: R
       location: kernel/mm/shmem.c:3541
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_ring
     - module: mm/shmem.c
@@ -2846,6 +3178,8 @@ objects:
       field: offset
       direction: W
       location: kernel/mm/shmem.c:3516
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/shmem.c
@@ -2854,6 +3188,8 @@ objects:
       field: len
       direction: W
       location: kernel/mm/shmem.c:3516
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/shmem.c
@@ -2862,6 +3198,8 @@ objects:
       field: ops
       direction: W
       location: kernel/mm/shmem.c:3516
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/shmem.c
@@ -2870,6 +3208,8 @@ objects:
       field: flags
       direction: W
       location: kernel/mm/shmem.c:3516
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/shmem.c
@@ -2878,6 +3218,8 @@ objects:
       field: private
       direction: W
       location: kernel/mm/shmem.c:3516
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: mm/shmem.c
@@ -2886,6 +3228,8 @@ objects:
       field: '@bit576'
       direction: R
       location: kernel/mm/shmem.c:3522
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_liveness
     - module: mm/shmem.c
@@ -2894,6 +3238,8 @@ objects:
       field: '@bit576'
       direction: W
       location: kernel/mm/shmem.c:3522
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_liveness
     - module: kernel/trace/trace.c
@@ -2902,6 +3248,8 @@ objects:
       field: private
       direction: R
       location: kernel/kernel/trace/trace.c:7221
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: kernel/trace/trace.c
@@ -2910,6 +3258,8 @@ objects:
       field: private
       direction: W
       location: kernel/kernel/trace/trace.c:7224
+      scope_candidate: '-'
+      memory_ssa: def
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     - module: kernel/trace/trace.c
@@ -2918,6 +3268,8 @@ objects:
       field: private
       direction: R
       location: kernel/kernel/trace/trace.c:7230
+      scope_candidate: '-'
+      memory_ssa: use
       classification: handle_call
       transaction_family: pipe_buffer_transfer
     imports:
@@ -3927,6 +4279,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:796
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: task_context
       - source: fs/pipe.c
@@ -3936,6 +4290,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:273
         dynamic_executions: 2
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -3945,6 +4301,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:374
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -3954,6 +4312,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:434
         dynamic_executions: 1
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -3963,6 +4323,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:551
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -3972,6 +4334,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1123
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/pipe.c
@@ -3981,6 +4345,8 @@ objects:
         direction: W
         location: kernel/fs/pipe.c:1127
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -3990,6 +4356,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1130
         dynamic_executions: 0
+        scope_candidate: spin_lock
+        memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/pipe.c
@@ -3999,6 +4367,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1131
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/pipe.c
@@ -4008,6 +4378,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1141
         dynamic_executions: 0
+        scope_candidate: spin_lock
+        memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/pipe.c
@@ -4017,6 +4389,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1142
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/pipe.c
@@ -4026,6 +4400,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1145
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/pipe.c
@@ -4035,6 +4411,8 @@ objects:
         direction: W
         location: kernel/fs/pipe.c:1147
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/pipe.c
@@ -4044,6 +4422,8 @@ objects:
         direction: W
         location: kernel/fs/pipe.c:1151
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4053,6 +4433,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1159
         dynamic_executions: 0
+        scope_candidate: mutex_lock
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4062,6 +4444,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1171
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4071,6 +4455,8 @@ objects:
         direction: W
         location: kernel/fs/pipe.c:1174
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4080,6 +4466,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:1189
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4089,6 +4477,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:751
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4098,6 +4488,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:755
         dynamic_executions: 0
+        scope_candidate: mutex_lock
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4107,6 +4499,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:757
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4116,6 +4510,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:759
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4125,6 +4521,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:621
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4134,6 +4532,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:663
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4143,6 +4543,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:675
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4152,6 +4554,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:677
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4161,6 +4565,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:688
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4170,6 +4576,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:691
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4179,6 +4587,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:695
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4188,6 +4598,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:727
         dynamic_executions: 2
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4197,6 +4609,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:730
         dynamic_executions: 2
+        scope_candidate: mutex_lock
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4206,6 +4620,8 @@ objects:
         direction: R
         location: kernel/fs/pipe.c:732
         dynamic_executions: 2
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/pipe.c
@@ -4215,6 +4631,8 @@ objects:
         direction: W
         location: kernel/fs/pipe.c:715
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: inode_mapping
       - source: fs/splice.c
@@ -4224,6 +4642,8 @@ objects:
         direction: R
         location: kernel/fs/splice.c:675
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: fs/splice.c
@@ -4233,6 +4653,8 @@ objects:
         direction: R
         location: kernel/fs/splice.c:736
         dynamic_executions: 0
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: file_binding
       - source: drivers/char/virtio_console.c
@@ -4241,6 +4663,8 @@ objects:
         field: len
         direction: R
         location: kernel/drivers/char/virtio_console.c:871
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: drivers/char/virtio_console.c
@@ -4249,6 +4673,8 @@ objects:
         field: offset
         direction: R
         location: kernel/drivers/char/virtio_console.c:872
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: drivers/char/virtio_console.c
@@ -4257,6 +4683,8 @@ objects:
         field: offset
         direction: R
         location: kernel/drivers/char/virtio_console.c:888
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/coredump.c
@@ -4265,6 +4693,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/coredump.c:595
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4273,6 +4703,8 @@ objects:
         field: readers
         direction: W
         location: kernel/fs/coredump.c:595
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4281,6 +4713,8 @@ objects:
         field: writers
         direction: R
         location: kernel/fs/coredump.c:596
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4289,6 +4723,8 @@ objects:
         field: writers
         direction: W
         location: kernel/fs/coredump.c:596
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4297,6 +4733,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/coredump.c:605
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4305,6 +4743,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/coredump.c:605
+        scope_candidate: prepare_to_wait
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4313,6 +4753,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/coredump.c:605
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4321,6 +4763,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/coredump.c:608
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4329,6 +4773,8 @@ objects:
         field: readers
         direction: W
         location: kernel/fs/coredump.c:608
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4337,6 +4783,8 @@ objects:
         field: writers
         direction: R
         location: kernel/fs/coredump.c:609
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/coredump.c
@@ -4345,6 +4793,8 @@ objects:
         field: writers
         direction: W
         location: kernel/fs/coredump.c:609
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4353,6 +4803,8 @@ objects:
         field: files
         direction: W
         location: kernel/fs/pipe.c:901
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4361,6 +4813,8 @@ objects:
         field: writers
         direction: W
         location: kernel/fs/pipe.c:902
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4369,6 +4823,8 @@ objects:
         field: readers
         direction: W
         location: kernel/fs/pipe.c:902
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4377,6 +4833,8 @@ objects:
         field: ring_size
         direction: R
         location: kernel/fs/pipe.c:1305
+        scope_candidate: spin_lock
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4385,6 +4843,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/pipe.c:1306
+        scope_candidate: spin_lock
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4393,6 +4853,8 @@ objects:
         field: bufs
         direction: R
         location: kernel/fs/pipe.c:1324
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4401,6 +4863,8 @@ objects:
         field: ring_size
         direction: R
         location: kernel/fs/pipe.c:1327
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4409,6 +4873,8 @@ objects:
         field: bufs
         direction: R
         location: kernel/fs/pipe.c:1329
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4417,6 +4883,8 @@ objects:
         field: bufs
         direction: R
         location: kernel/fs/pipe.c:1331
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4425,6 +4893,8 @@ objects:
         field: bufs
         direction: R
         location: kernel/fs/pipe.c:1339
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4433,6 +4903,8 @@ objects:
         field: bufs
         direction: W
         location: kernel/fs/pipe.c:1340
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4441,6 +4913,8 @@ objects:
         field: ring_size
         direction: W
         location: kernel/fs/pipe.c:1341
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4449,6 +4923,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/pipe.c:1342
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4457,6 +4933,8 @@ objects:
         field: max_usage
         direction: W
         location: kernel/fs/pipe.c:1343
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4465,6 +4943,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/pipe.c:1345
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4473,6 +4953,8 @@ objects:
         field: max_usage
         direction: W
         location: kernel/fs/pipe.c:1348
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4481,6 +4963,8 @@ objects:
         field: nr_accounted
         direction: W
         location: kernel/fs/pipe.c:1349
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4489,6 +4973,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/pipe.c:1443
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4497,6 +4983,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/pipe.c:1385
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4505,6 +4993,8 @@ objects:
         field: user
         direction: R
         location: kernel/fs/pipe.c:1389
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4513,6 +5003,8 @@ objects:
         field: nr_accounted
         direction: R
         location: kernel/fs/pipe.c:1389
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4521,6 +5013,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/pipe.c:1391
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4529,6 +5023,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/pipe.c:1403
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/pipe.c
@@ -4537,6 +5033,8 @@ objects:
         field: user
         direction: R
         location: kernel/fs/pipe.c:1406
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/pipe.c
@@ -4545,6 +5043,8 @@ objects:
         field: nr_accounted
         direction: R
         location: kernel/fs/pipe.c:1406
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4553,6 +5053,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:112
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4561,6 +5063,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:112
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4569,6 +5073,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:94
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4577,6 +5083,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:94
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4585,6 +5093,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:202
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4593,6 +5103,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/splice.c:209
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4601,6 +5113,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/splice.c:215
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -4609,6 +5123,8 @@ objects:
         field: offset
         direction: W
         location: kernel/fs/splice.c:219
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4617,6 +5133,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:220
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4625,6 +5143,8 @@ objects:
         field: private
         direction: W
         location: kernel/fs/splice.c:221
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4633,6 +5153,8 @@ objects:
         field: ops
         direction: W
         location: kernel/fs/splice.c:222
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4641,6 +5163,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:223
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4649,6 +5173,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/splice.c:226
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4657,6 +5183,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:228
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4665,6 +5193,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:247
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4673,6 +5203,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/splice.c:251
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4681,6 +5213,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/splice.c:254
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -4689,6 +5223,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/splice.c:258
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4697,6 +5233,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:259
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4705,6 +5243,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/splice.c:272
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -4713,6 +5253,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/splice.c:332
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -4721,6 +5263,8 @@ objects:
         field: offset
         direction: W
         location: kernel/fs/splice.c:386
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4729,6 +5273,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:386
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4737,6 +5283,8 @@ objects:
         field: ops
         direction: W
         location: kernel/fs/splice.c:386
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4745,6 +5293,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:386
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4753,6 +5303,8 @@ objects:
         field: private
         direction: W
         location: kernel/fs/splice.c:386
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4761,6 +5313,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:392
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4769,6 +5323,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/splice.c:392
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4777,6 +5333,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:445
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4785,6 +5343,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:452
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4793,6 +5353,8 @@ objects:
         field: offset
         direction: R
         location: kernel/fs/splice.c:467
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4801,6 +5363,8 @@ objects:
         field: offset
         direction: W
         location: kernel/fs/splice.c:467
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4809,6 +5373,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:468
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4817,6 +5383,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:468
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4825,6 +5393,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:475
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4833,6 +5403,8 @@ objects:
         field: files
         direction: R
         location: kernel/fs/splice.c:479
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4841,6 +5413,8 @@ objects:
         field: writers
         direction: R
         location: kernel/fs/splice.c:821
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4849,6 +5423,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:843
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4857,6 +5433,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:850
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4865,6 +5443,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:855
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4873,6 +5453,8 @@ objects:
         field: offset
         direction: R
         location: kernel/fs/splice.c:864
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4881,6 +5463,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:877
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4889,6 +5473,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:893
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4897,6 +5483,8 @@ objects:
         field: offset
         direction: R
         location: kernel/fs/splice.c:895
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4905,6 +5493,8 @@ objects:
         field: offset
         direction: W
         location: kernel/fs/splice.c:895
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4913,6 +5503,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:896
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4921,6 +5513,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:896
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4929,6 +5523,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:899
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4937,6 +5533,8 @@ objects:
         field: files
         direction: R
         location: kernel/fs/splice.c:907
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4945,6 +5543,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/splice.c:966
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -4953,6 +5553,8 @@ objects:
         field: readers
         direction: W
         location: kernel/fs/splice.c:1056
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4961,6 +5563,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/splice.c:1120
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -4969,6 +5573,8 @@ objects:
         field: ring_size
         direction: R
         location: kernel/fs/splice.c:1138
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -4977,6 +5583,8 @@ objects:
         field: bufs
         direction: R
         location: kernel/fs/splice.c:1139
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -4985,6 +5593,8 @@ objects:
         field: ops
         direction: R
         location: kernel/fs/splice.c:1141
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -4993,6 +5603,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/splice.c:1262
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5001,6 +5613,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:1744
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5009,6 +5623,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/splice.c:1749
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5017,6 +5633,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:1756
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5025,6 +5643,8 @@ objects:
         field: writers
         direction: R
         location: kernel/fs/splice.c:1759
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5033,6 +5653,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/splice.c:1767
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -5041,6 +5663,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:1790
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5049,6 +5673,8 @@ objects:
         field: ops
         direction: W
         location: kernel/fs/splice.c:1795
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5057,6 +5683,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:1799
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5065,6 +5693,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/splice.c:1801
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5073,6 +5703,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:1818
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5081,6 +5713,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:1818
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5089,6 +5723,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:1819
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5097,6 +5733,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:1819
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5105,6 +5743,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:1821
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5113,6 +5753,8 @@ objects:
         field: offset
         direction: R
         location: kernel/fs/splice.c:1822
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5121,6 +5763,8 @@ objects:
         field: offset
         direction: W
         location: kernel/fs/splice.c:1822
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5129,6 +5773,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:1823
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5137,6 +5783,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:1823
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5145,6 +5793,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/splice.c:1826
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5153,6 +5803,8 @@ objects:
         field: writers
         direction: R
         location: kernel/fs/splice.c:1661
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5161,6 +5813,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/splice.c:1693
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5169,6 +5823,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:1867
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5177,6 +5833,8 @@ objects:
         field: readers
         direction: R
         location: kernel/fs/splice.c:1870
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5185,6 +5843,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/fs/splice.c:1877
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5193,6 +5853,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/fs/splice.c:1885
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: fs/splice.c
@@ -5201,6 +5863,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:1907
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5209,6 +5873,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:1907
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5217,6 +5883,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:1908
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5225,6 +5893,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:1908
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5233,6 +5903,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:1910
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5241,6 +5913,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:1911
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5249,6 +5923,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:1912
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5257,6 +5933,8 @@ objects:
         field: len
         direction: R
         location: kernel/fs/splice.c:1913
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5265,6 +5943,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/fs/splice.c:1916
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: fs/splice.c
@@ -5273,6 +5953,8 @@ objects:
         field: offset
         direction: W
         location: kernel/fs/splice.c:1447
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5281,6 +5963,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:1447
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5289,6 +5973,8 @@ objects:
         field: ops
         direction: W
         location: kernel/fs/splice.c:1447
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5297,6 +5983,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:1447
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5305,6 +5993,8 @@ objects:
         field: private
         direction: W
         location: kernel/fs/splice.c:1447
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5313,6 +6003,8 @@ objects:
         field: offset
         direction: W
         location: kernel/fs/splice.c:1471
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5321,6 +6013,8 @@ objects:
         field: len
         direction: W
         location: kernel/fs/splice.c:1472
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5329,6 +6023,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:165
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5337,6 +6033,8 @@ objects:
         field: flags
         direction: R
         location: kernel/fs/splice.c:168
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5345,6 +6043,8 @@ objects:
         field: flags
         direction: W
         location: kernel/fs/splice.c:168
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: fs/splice.c
@@ -5353,6 +6053,8 @@ objects:
         field: offset
         direction: R
         location: kernel/fs/splice.c:1493
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/filemap.c
@@ -5361,6 +6063,8 @@ objects:
         field: offset
         direction: W
         location: kernel/mm/filemap.c:3019
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/filemap.c
@@ -5369,6 +6073,8 @@ objects:
         field: len
         direction: W
         location: kernel/mm/filemap.c:3019
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/filemap.c
@@ -5377,6 +6083,8 @@ objects:
         field: ops
         direction: W
         location: kernel/mm/filemap.c:3019
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/filemap.c
@@ -5385,6 +6093,8 @@ objects:
         field: flags
         direction: W
         location: kernel/mm/filemap.c:3019
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/filemap.c
@@ -5393,6 +6103,8 @@ objects:
         field: private
         direction: W
         location: kernel/mm/filemap.c:3019
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/filemap.c
@@ -5401,6 +6113,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/mm/filemap.c:3026
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: mm/filemap.c
@@ -5409,6 +6123,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/mm/filemap.c:3026
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: mm/filemap.c
@@ -5417,6 +6133,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/mm/filemap.c:3073
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: mm/shmem.c
@@ -5425,6 +6143,8 @@ objects:
         field: max_usage
         direction: R
         location: kernel/mm/shmem.c:3541
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_ring
       - source: mm/shmem.c
@@ -5433,6 +6153,8 @@ objects:
         field: offset
         direction: W
         location: kernel/mm/shmem.c:3516
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/shmem.c
@@ -5441,6 +6163,8 @@ objects:
         field: len
         direction: W
         location: kernel/mm/shmem.c:3516
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/shmem.c
@@ -5449,6 +6173,8 @@ objects:
         field: ops
         direction: W
         location: kernel/mm/shmem.c:3516
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/shmem.c
@@ -5457,6 +6183,8 @@ objects:
         field: flags
         direction: W
         location: kernel/mm/shmem.c:3516
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/shmem.c
@@ -5465,6 +6193,8 @@ objects:
         field: private
         direction: W
         location: kernel/mm/shmem.c:3516
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: mm/shmem.c
@@ -5473,6 +6203,8 @@ objects:
         field: '@bit576'
         direction: R
         location: kernel/mm/shmem.c:3522
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_liveness
       - source: mm/shmem.c
@@ -5481,6 +6213,8 @@ objects:
         field: '@bit576'
         direction: W
         location: kernel/mm/shmem.c:3522
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_liveness
       - source: kernel/trace/trace.c
@@ -5489,6 +6223,8 @@ objects:
         field: private
         direction: R
         location: kernel/kernel/trace/trace.c:7221
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: kernel/trace/trace.c
@@ -5497,6 +6233,8 @@ objects:
         field: private
         direction: W
         location: kernel/kernel/trace/trace.c:7224
+        scope_candidate: '-'
+        memory_ssa: def
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       - source: kernel/trace/trace.c
@@ -5505,6 +6243,8 @@ objects:
         field: private
         direction: R
         location: kernel/kernel/trace/trace.c:7230
+        scope_candidate: '-'
+        memory_ssa: use
         classification: handle_call
         transaction_family: pipe_buffer_transfer
       imports:

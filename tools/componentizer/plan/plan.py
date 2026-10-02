@@ -358,25 +358,27 @@ def combined_cut(module, plan, data, private, dynamic, solver, definitions, prov
         allocated[key] += 1
         edges.extend(((nodes[(source, fn)], type_nodes[cls], 1 + observed),
                       (type_nodes[cls], nodes[(source, fn)], 1 + observed)))
-        weighted_sites.append((source, fn, cls, field, mode, loc, observed))
+        weighted_sites.append((source, fn, cls, field, mode, loc, scope, mssa, observed))
     graph = f"{2 + len(nodes) + len(type_nodes)} {len(edges)}\n" + "".join(
         f"{a} {b} {weight}\n" for a, b, weight in edges)
     result = subprocess.run([str(solver)], input=graph, text=True, capture_output=True, check=True)
     inside = {int(line.split("\t")[0]) for line in result.stdout.splitlines()
               if line.endswith("\t1")}
     decisions = []
-    for source, fn, cls, field, mode, loc, observed in weighted_sites:
+    for source, fn, cls, field, mode, loc, scope, mssa, observed in weighted_sites:
         if (nodes[(source, fn)] in inside) != (type_nodes[cls] in inside):
             decisions.append({"source": source, "function": fn, "struct": cls,
                               "field": field, "direction": mode, "location": loc,
-                              "dynamic_executions": observed, "classification": "handle_call",
+                              "dynamic_executions": observed, "scope_candidate": scope,
+                              "memory_ssa": mssa, "classification": "handle_call",
                               "transaction_family": family(cls, field)})
     foreign = []
     for source, item in data.items():
-        for fn, cls, field, mode, loc, *_ in item["sites"]:
+        for fn, cls, field, mode, loc, scope, mssa in item["sites"]:
             if cls in private and (source, fn) not in functions:
                 foreign.append({"source": source, "function": fn, "struct": cls,
                                 "field": field, "direction": mode, "location": loc,
+                                "scope_candidate": scope, "memory_ssa": mssa,
                                 "classification": "handle_call",
                                 "transaction_family": family(cls, field)})
     decisions.extend(foreign)
@@ -555,6 +557,7 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
                 if cls in private:
                     foreign.append({"module": other, "function": fn, "struct": cls,
                                     "field": field, "direction": mode, "location": loc,
+                                    "scope_candidate": scope, "memory_ssa": mssa,
                                     "classification": "handle_call",
                                     "transaction_family": family(cls, field)})
     decisions += foreign

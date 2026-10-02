@@ -46,6 +46,8 @@ def main():
         assert result["crossings_before"] == result["crossings_after"] == 3
         assert {row["transaction_family"] for row in result["crossings"]} == {
             "file_binding", "eventfd_counter"}
+        assert all(row["scope_candidate"] == "-" and row["memory_ssa"] == "use"
+                   for row in result["crossings"])
         assert result["imports"][0]["effect_kind"] == "lock"
         assert result["imports"][0]["classification"] == "L1_service"
         assert "provider" not in result["imports"][0]
@@ -61,6 +63,8 @@ def main():
         assert set(combined["transaction_families"]) == {"file_binding", "eventfd_counter"}
         assert sum(group["sites"] for group in combined["transaction_families"].values()) == \
             combined["split"]["handle_call"]
+        assert all(row["scope_candidate"] == "-" and row["memory_ssa"] == "use"
+                   for row in combined["crossings"])
         duplicate = data["fs/duplicate.c"]
         duplicate["functions"].add("noop_llseek")
         duplicate["linkage"]["noop_llseek"] = "external"

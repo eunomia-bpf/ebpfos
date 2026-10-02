@@ -112,6 +112,11 @@ or atomicity proof. Consumers Z, M1, and M2 must
 resolve unmapped imports and validate transaction invariants before compiling
 or admitting a compat component. Arena compat safety is isolation, not
 verification.
+Each exact field crossing in both cuts retains E2's `scope_candidate` and
+`memory_ssa` label, including private-state sites outside the entry closure.
+A scope candidate records an acquire/release dominance pattern; it does not
+establish lock object identity, a held lock on every path, or pointer
+lifetime. Imported calls have no field-site MemorySSA label.
 Known L1 effect kinds take precedence over native export matches when an
 import has both: the export does not turn a lock, wait, wake, signal, fasync
 or network effect into an object handle. These are proposed service kinds,
