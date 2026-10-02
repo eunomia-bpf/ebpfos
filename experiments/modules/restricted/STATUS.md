@@ -26,6 +26,8 @@
   Raw: `results/m3-balloon-stats-20261002/live-final-clean/`.
 - Stats route lifecycle: guest unbind removed route 1; bind registered route 2,
   and QMP stats advanced again. Raw: `results/m3-balloon-lifecycle-20261002/live5/`.
+- Active teardown: unbind removed source-active route 2; bind created native
+  route 3. Raw: `results/m3-balloon-active-teardown-20261002/live-final/`.
 - Restricted providers load on the stock verifier; private map images are
   compilation fixtures, not arena isolation.
 - Next: SCSI request and console input need generic IRQ-safe imports;

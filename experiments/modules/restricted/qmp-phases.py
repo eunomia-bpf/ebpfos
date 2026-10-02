@@ -46,7 +46,7 @@ with socket.socket(socket.AF_UNIX) as connection:
     pending = b""
     seen = set()
     last_update = 0
-    target_count = 5 if mode == "stats" else 4
+    target_count = 7 if mode == "stats" else 4
     while len(seen) < target_count:
         if time.monotonic() > deadline:
             raise TimeoutError(f"guest reached only {sorted(seen)}")

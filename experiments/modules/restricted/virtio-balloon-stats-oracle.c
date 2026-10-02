@@ -79,8 +79,51 @@ static int phase(int fd, int number,
 		return request->active || request->native_entries <= native;
 	if (metric == 2)
 		return request->native_entries != native ||
-			request->faults != faults || !request->hardirq_entries;
-	return request->component_entries != component;
+			request->faults != faults || !request->hardirq_entries ||
+			!request->active;
+	return request->component_entries != component || request->active;
+}
+
+static int rebind(int control, const char *device,
+		  struct ebpfos_restricted_work_request *request)
+{
+	unsigned long long old_id = request->id;
+	int removed = 0;
+
+	printf("M3_STATS_UNBIND device=%s old_id=%llu active=%u\n",
+	       device, old_id, request->active);
+	if (driver_command("unbind", device))
+		return 1;
+	for (int i = 0; i < 500; i++) {
+		struct ebpfos_restricted_work_request probe = {.prog_fd = -1};
+
+		if (ioctl(control, EBPFOS_RESTRICTED_WORK_NEXT, &probe) < 0 &&
+		    errno == ENOENT) {
+			removed = 1;
+			break;
+		}
+		usleep(20000);
+	}
+	if (!removed) {
+		puts("M3_STATS_REMOVE_FAIL");
+		return 1;
+	}
+	printf("M3_STATS_REMOVED old_id=%llu\n", old_id);
+	if (driver_command("bind", device))
+		return 1;
+	for (int i = 0; i < 500; i++) {
+		struct ebpfos_restricted_work_request probe = {.prog_fd = -1};
+
+		if (!ioctl(control, EBPFOS_RESTRICTED_WORK_NEXT, &probe) &&
+		    probe.id > old_id) {
+			*request = probe;
+			printf("M3_STATS_ADDED new_id=%llu\n", request->id);
+			return 0;
+		}
+		usleep(20000);
+	}
+	puts("M3_STATS_ADD_FAIL");
+	return 1;
 }
 
 int main(void)
@@ -139,39 +182,21 @@ int main(void)
 	snprintf(device, sizeof(device), "%s",
 		 strrchr(matches.gl_pathv[0], '/') + 1);
 	globfree(&matches);
-	printf("M3_STATS_UNBIND device=%s\n", device);
-	if (driver_command("unbind", device))
-		return 1;
-	for (int i = 0; i < 500; i++) {
-		struct ebpfos_restricted_work_request probe = {.prog_fd = -1};
-
-		if (ioctl(control, EBPFOS_RESTRICTED_WORK_NEXT, &probe) < 0 &&
-		    errno == ENOENT)
-			goto removed;
-		usleep(20000);
-	}
-	puts("M3_STATS_REMOVE_FAIL");
-	return 1;
-removed:
-	printf("M3_STATS_REMOVED old_id=%llu\n", request.id);
-	if (driver_command("bind", device))
-		return 1;
-	for (int i = 0; i < 500; i++) {
-		struct ebpfos_restricted_work_request probe = {.prog_fd = -1};
-
-		if (!ioctl(control, EBPFOS_RESTRICTED_WORK_NEXT, &probe) &&
-		    probe.id > request.id) {
-			request = probe;
-			goto added;
-		}
-		usleep(20000);
-	}
-	puts("M3_STATS_ADD_FAIL");
-	return 1;
-added:
-	printf("M3_STATS_ADDED new_id=%llu\n", request.id);
-	if (command(control, EBPFOS_RESTRICTED_WORK_STATS, &request) ||
+	if (rebind(control, device, &request) ||
+	    command(control, EBPFOS_RESTRICTED_WORK_STATS, &request) ||
 	    phase(control, 4, &request, 0))
+		return 1;
+	request.prog_fd = bpf_program__fd(program);
+	request.active = 1;
+	if (command(control, EBPFOS_RESTRICTED_WORK_ATTACH, &request) ||
+	    command(control, EBPFOS_RESTRICTED_WORK_SWITCH, &request) ||
+	    command(control, EBPFOS_RESTRICTED_WORK_STATS, &request) ||
+	    phase(control, 5, &request, 2))
+		return 1;
+	sleep(2);
+	if (rebind(control, device, &request) ||
+	    command(control, EBPFOS_RESTRICTED_WORK_STATS, &request) ||
+	    phase(control, 6, &request, 0))
 		return 1;
 	bpf_object__close(source);
 	bpf_object__close(fault);
