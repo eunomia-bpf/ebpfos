@@ -28,3 +28,27 @@ The saved LTO source and guest image differ, and the synthetic entry may skip
 the copy. Admission does not establish source execution, copy-byte
 equivalence, differential testing, or takeover. Arena compat isolation is
 not verification.
+
+## Non-null source-method execution
+
+`run-kvm.sh` links the same lowered `mpi_read_buffer` IR to a BPF syscall
+probe. The probe supplies a one-limb MPI and non-null stack buffers; the guest
+runner compares the returned byte count, sign, return code, copied bytes and
+untouched buffer tail for six limb values and both sufficient and short
+capacity. LLVM 18.1.3 emits the BPF object. In a real four-vCPU KVM guest,
+the stock verifier admits the specialized object and `BPF_PROG_TEST_RUN`
+reports `MPI_COPY_EXEC_PASS cases=12`. This covers zero, one-, two-, three-
+and eight-byte outputs, as well as `-EOVERFLOW` without output writes. The
+run uses the current generic `cmd/ebpfos-elf.c` loader. Raw IR, ELF, console
+and identity: `results/p-memcpy-20261002/kvm-current-loader/`.
+The guest image is the same SHA-256 as above.
+
+The first non-null probe left the source method out of line and the stock
+verifier rejected its indexed stack read (`invalid unbounded variable-offset
+read from stack R6`). Raw failure: `results/p-memcpy-20261002/kvm-exec/`.
+The passing harness marks the extracted method `alwaysinline` only for its
+test link, letting LLVM propagate the probe's one-limb bound; it changes no
+source-method operations and no product lowering rule. This is a specialized
+execution test of the bounded copy, not admission of a general MPI component,
+a native differential test, or takeover. The ordinary whole-LTO synthetic
+entry admission remains the broader codegen/verifier result above.
