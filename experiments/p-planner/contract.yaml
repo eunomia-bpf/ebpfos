@@ -3,8 +3,8 @@ weight: 1 static exact IR site + observed E2 executions
 dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
 type_validation: LLVM/BTF coarse ABI and same-build C declarations checked for native handle imports;
-  direct aggregate and one-hop named pointer-target layouts compared where available; deeper pointers,
-  ownership, lifetime and kfunc callable admission unchecked
+  direct aggregates, scalar typedef chains, and one-hop named pointer targets compared where available;
+  deeper pointers, ownership, lifetime and kfunc callable admission unchecked
 objects:
   eventfd:
     source: fs/eventfd.c
@@ -8918,7 +8918,7 @@ objects:
           provider: void (net_device *, u64 *, u64 *)
         direct_pointee_layouts:
           net_device: aggregate_layout_match
-          u64: nonaggregate_or_missing_layout
+          u64: scalar_typedef_match
         nested_pointer_layouts:
           net_device:
             both_layouts_missing: 20
@@ -9080,7 +9080,7 @@ objects:
             provider: void (net_device *, u64 *, u64 *)
           direct_pointee_layouts:
             net_device: aggregate_layout_match
-            u64: nonaggregate_or_missing_layout
+            u64: scalar_typedef_match
           nested_pointer_layouts:
             net_device:
               both_layouts_missing: 20

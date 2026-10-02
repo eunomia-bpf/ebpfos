@@ -894,9 +894,9 @@ def main():
         import_object_evidence(contracts, args.object_build, args.out, args.raw_out)
         contracts["type_validation"] = (
             "LLVM/BTF coarse ABI and same-build C declarations checked for native handle "
-            "imports; direct aggregate and one-hop named pointer-target layouts compared "
-            "where available; deeper pointers, ownership, lifetime and kfunc callable "
-            "admission unchecked")
+            "imports; direct aggregates, scalar typedef chains, and one-hop named pointer "
+            "targets compared where available; deeper pointers, ownership, lifetime and "
+            "kfunc callable admission unchecked")
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
     with (args.out / "boundary-summary.tsv").open("w") as out:

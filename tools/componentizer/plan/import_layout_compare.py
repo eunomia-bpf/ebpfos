@@ -10,6 +10,8 @@ import subprocess
 
 POINTER = re.compile(r"\b([A-Za-z_]\w*)\s*\*")
 NESTED_POINTER = re.compile(r"\b(?:struct|union)\s+([A-Za-z_]\w*)\s*\*")
+SCALAR_WORDS = {"unsigned", "signed", "char", "short", "int", "long", "_Bool",
+                "float", "double"}
 
 
 def dump(pahole, obj, name, out):
@@ -20,6 +22,28 @@ def dump(pahole, obj, name, out):
                                           result.stdout):
         return None
     return result.stdout
+
+
+def scalar_typedef(pahole, obj, name, out):
+    seen = set()
+    chain = []
+    while name not in seen:
+        seen.add(name)
+        result = subprocess.run([pahole, "-C", name, str(obj)],
+                                capture_output=True, text=True)
+        (out.parent / f"{out.name}.{name}.txt").write_text(result.stdout + result.stderr)
+        match = re.fullmatch(rf"typedef\s+(.+?)\s+{re.escape(name)};",
+                             result.stdout.strip()) if result.returncode == 0 else None
+        if not match:
+            return None
+        target = match[1]
+        chain.append((name, target))
+        if target.split() and all(word in SCALAR_WORDS for word in target.split()):
+            return chain
+        if not re.fullmatch(r"[A-Za-z_]\w*", target):
+            return None
+        name = target
+    return None
 
 
 def main():
@@ -59,7 +83,15 @@ def main():
                     right = dump(args.pahole, provider_obj, pointee,
                                  dumps / f"{tag}.provider.txt")
                     if left is None or right is None:
-                        status = "nonaggregate_or_missing_layout"
+                        consumer_scalar = scalar_typedef(args.pahole, consumer_obj, pointee,
+                                                         dumps / f"{tag}.consumer.typedef")
+                        provider_scalar = scalar_typedef(args.pahole, provider_obj, pointee,
+                                                         dumps / f"{tag}.provider.typedef")
+                        if consumer_scalar and provider_scalar:
+                            status = ("scalar_typedef_match" if consumer_scalar == provider_scalar
+                                      else "scalar_typedef_mismatch")
+                        else:
+                            status = "nonaggregate_or_missing_layout"
                     else:
                         status = ("aggregate_layout_match" if left == right else
                                   "aggregate_layout_mismatch")

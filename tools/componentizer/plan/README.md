@@ -97,7 +97,9 @@ output, and `--out` on a raw results directory.
 in both object files. For matched direct aggregates it also compares one hop
 of named `struct`/`union` pointer members, reporting each unavailable layout
 and retaining the original dumps under `--out`. This is a bounded layout
-check: typedef pointers, deeper pointer targets, pointer provenance, lifetime
+check. Direct scalar typedef pointees are classified only when both object
+DWARF chains end in built-in scalar types; the complete printed chains must
+match. Other typedefs, deeper pointer targets, pointer provenance, lifetime
 and callable admission remain unresolved. Run it with
 `--prototypes` on `import-dwarf-checks.tsv`, the same `--build` directory, and
 a raw `--out` directory.
