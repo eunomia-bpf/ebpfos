@@ -13,7 +13,15 @@ cc -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
 	-l:libbpf.so.1 -lelf -lz
 cc -O2 -static -o "$out/rootfs/bin/exit" "$root/experiments/e1-carrier/exit.c"
 cp /bin/busybox "$out/rootfs/bin/busybox"
-tail -n +2 "$imports" | cut -f4 | sort -u > "$out/rootfs/imports.txt"
+python3 - "$imports" "$out/rootfs/imports.txt" <<'PY'
+import csv
+from pathlib import Path
+import sys
+
+with Path(sys.argv[1]).open(newline="") as stream:
+    names = sorted({row["callee"] for row in csv.DictReader(stream, delimiter="\t")})
+Path(sys.argv[2]).write_text("\n".join(names) + "\n")
+PY
 ldd "$out/rootfs/bin/import-callable" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
 	mkdir -p "$out/rootfs$(dirname "$lib")"
