@@ -68,9 +68,25 @@ int main(int argc, char **argv)
 				errs() << "unexpected initializer argument count\n";
 				return 1;
 			}
-			auto *esize = dyn_cast<ConstantInt>(call->getArgOperand(3));
-			if (!esize || esize->isZero()) {
-				errs() << "nonconstant or zero element size\n";
+			uint64_t maxEsize = 0;
+			StringRef elementKind;
+			if (auto *esize = dyn_cast<ConstantInt>(call->getArgOperand(3))) {
+				maxEsize = esize->getZExtValue();
+				elementKind = "constant";
+			} else {
+				auto range = lvi.getConstantRangeAtUse(
+					call->getArgOperandUse(3), false);
+				if (range.isFullSet() || range.isEmptySet() ||
+				    range.getUnsignedMin().isZero() ||
+				    range.getUnsignedMax().isMaxValue()) {
+					errs() << "unbounded or zero element size at call site\n";
+					return 1;
+				}
+				maxEsize = range.getUnsignedMax().getZExtValue();
+				elementKind = "range_upper_bound";
+			}
+			if (!maxEsize) {
+				errs() << "zero element size\n";
 				return 1;
 			}
 			uint64_t maxBytes = 0;
@@ -106,7 +122,8 @@ int main(int argc, char **argv)
 			result["state_offset"] = offset;
 			result["capacity_upper_bound_bytes"] = maxBytes;
 			result["extent_kind"] = extentKind;
-			result["element_bytes"] = esize->getZExtValue();
+			result["element_bytes"] = maxEsize;
+			result["element_kind"] = elementKind;
 			matches++;
 		}
 	}

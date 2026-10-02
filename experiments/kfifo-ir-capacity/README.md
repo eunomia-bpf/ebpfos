@@ -3,9 +3,9 @@
 This experiment asks whether a byte-capacity assertion for a generated
 state binding can come from a compiled call site instead of a hand-entered
 number. `extract.cpp` reads LLVM 19 IR, finds one named initializer call,
-accepts a constant byte size or a bounded call-site byte range, requires a
-constant element size, and traces its buffer
-argument to a specified offset in the `state` map lookup result. The call
+accepts a constant or bounded call-site range for byte size and element
+size, and traces its buffer argument to a specified offset in the `state`
+map lookup result. The call
 name, map name and expected offset are inputs, not inferred ownership.
 The expected offset comes from the descriptor-binding plan generated from
 DWARF. The extractor emits a byte upper bound as JSON; the
@@ -49,6 +49,9 @@ sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
   results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
   results/kfifo-ir-capacity-layout-migrate-<run> layout \
   results/kfifo-ir-capacity-dynamic-layout-v2-20261002
+sh experiments/kfifo-ir-capacity/run-variable-esize.sh \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-variable-esize-<run>
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -155,6 +158,17 @@ The original same-layout route passed again at
 `results/kfifo-ir-capacity-samelayout-postv2-20261002/`. The experiment
 uses sequential quiescence and a pointer-free copied value; it does not
 establish concurrent cutover, rollback or automatic semantic mapping.
+
+`variable_esize_probe.bpf.c` allows both byte sizes (16, 32) and both
+element widths (1, 2). The host-only run in
+`results/kfifo-ir-capacity-variable-esize-run-20261002/` found a 32-byte
+upper bound and a two-byte element-width upper bound at the original-C
+initializer call. The generated binding accepts `data[32]`; the same
+bound is extracted from the wrapper after header insertion. Removing the
+element-width guard makes the analysis reject an unbounded or zero width.
+The earlier constant-width analyzer had rejected the bounded fixture, so
+this step widens the static subset. It does not yet show verifier loading
+or KVM execution for a variable-width lifecycle.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
