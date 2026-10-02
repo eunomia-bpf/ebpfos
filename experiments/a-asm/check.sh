@@ -16,12 +16,18 @@ LOG=$(mktemp -d)
 fail=0
 
 python3 scan-asm-files.py > "$LOG/s.log" 2>&1 || { echo "FAIL scan-asm-files"; fail=1; }
+python3 scan-asm-files.py --whole-tree > "$LOG/swn.log" 2>&1 || { echo "FAIL scan-asm-files --whole-tree"; fail=1; }
 python3 scan-inline-asm.py > "$LOG/i.log" 2>&1 || { echo "FAIL scan-inline-asm"; fail=1; }
+python3 scan-inline-asm.py --whole-tree > "$LOG/iwn.log" 2>&1 || { echo "FAIL scan-inline-asm --whole-tree"; fail=1; }
 grep -q '^RECONCILE' "$LOG/s.log" || { echo "FAIL .S reconcile"; fail=1; }
+grep -q '^RECONCILE' "$LOG/i.log" || { echo "FAIL inline reconcile"; fail=1; }
 
-# The arch scans must reproduce the committed deliverables exactly.
-for f in s-directives.tsv s-files.tsv SUMMARY-S.md inline-asm.tsv \
-         inline-asm-summary.tsv SUMMARY-C.md; do
+# Every committed scan deliverable (arch and non-arch) must be reproduced
+# byte-for-byte by the scans above, so the whole-tree counts are checked too.
+for f in s-directives.tsv s-files.tsv SUMMARY-S.md \
+         nonarch-s-directives.tsv nonarch-s-files.tsv SUMMARY-nonarch.md \
+         inline-asm.tsv inline-asm-summary.tsv SUMMARY-C.md \
+         nonarch-inline-asm.tsv nonarch-inline-asm-summary.tsv SUMMARY-nonarch-C.md; do
     if ! git -C "$ROOT" diff --quiet -- "experiments/a-asm/$f"; then
         echo "FAIL drift:$f"; fail=1
     fi

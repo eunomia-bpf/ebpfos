@@ -130,6 +130,11 @@ BUFFER_MACROS = {"ALTERNATIVE", "ALTERNATIVE_2", "ANNOTATE_IGNORE_ALTERNATIVE"}
 STRINGIFY_MACROS = {"__stringify", "stringify", "__ASM_STRINGIFY", "ASM_STRINGIFY"}
 TEXT_MACROS = {"LOCK_PREFIX"}  # expands to "lock; "
 
+# Cheap case-sensitive hint: a file whose bytes lack "asm" cannot contain an
+# asm keyword or macro, so it is never read.  Comments/strings only add false
+# positives, never drop a real file; output is identical.
+ASM_HINT = re.compile(rb"asm")
+
 
 def tokenize(path):
     """Return list of (kind, text, line) with kind in ident/str/char/punct/num.
@@ -138,10 +143,12 @@ def tokenize(path):
     quotes (escapes preserved so they can be decoded per template).
     """
     try:
-        with open(path, "r", encoding="utf-8", errors="replace") as fh:
-            src = fh.read()
+        raw = open(path, "rb").read()
     except OSError:
         return []
+    if ASM_HINT.search(raw) is None:
+        return []
+    src = raw.decode("utf-8", "replace")
 
     toks = []
     i = 0
@@ -842,6 +849,8 @@ def emit(scope):
     print()
     print("top unmapped mnemonics (class=misc):",
           ", ".join(m for m, _ in mnemonic_classes["misc"].most_common(20)))
+    print(f"RECONCILE sites={sum(class_sites.values())} "
+          f"distinct_forms={distinct_forms} files={len(file_class)}")
     return total_sites, class_sites
 
 
