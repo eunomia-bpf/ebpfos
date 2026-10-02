@@ -995,6 +995,35 @@ def attach_table_parameter_flow(contracts, report, image, probe):
         raise ValueError(f"table flow roots differ from contract: {set(flows) ^ expected}")
 
 
+def attach_table_return_uses(contracts, report):
+    uses = collections.defaultdict(list)
+    with report.open() as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = (row["callee"], int(row["argument_index"]), row["table"])
+            uses[key].append(row)
+    expected = set()
+    for plan in contracts["objects"].values():
+        for use in plan["entry_table_uses"]:
+            if use["kind"] != "call_arg" or "argument_index" not in use:
+                continue
+            key = (use["sink"], use["argument_index"], plan["table"])
+            expected.add(key)
+            if key not in uses:
+                raise ValueError(f"table return report omitted {key}")
+            use["caller_result_uses"] = {
+                "scope": "immediate caller SSA uses of the result; memory aliases, "
+                         "indirect calls and later registration unresolved",
+                "uses": [{"caller": row["caller"], "kind": row["use_kind"],
+                          "sink": row["sink"],
+                          "sink_argument": int(row["sink_argument"])
+                          if row["sink_argument"] else None,
+                          "destination_offset_bytes": int(row["destination_offset_bytes"])
+                          if row["destination_offset_bytes"] else None}
+                         for row in uses[key]]}
+    if set(uses) != expected:
+        raise ValueError(f"table return roots differ from contract: {set(uses) ^ expected}")
+
+
 def attach_wait_ir_evidence(contracts, provider_report, caller_report, consumer_source):
     with provider_report.open(newline="") as file:
         providers = {row["function"]: row for row in csv.DictReader(file, delimiter="\t")}
@@ -1258,6 +1287,8 @@ def main():
                         help="same-image BTF parameter for direct ops-table call uses")
     parser.add_argument("--table-flow-report", type=pathlib.Path,
                         help="same-build direct-call SSA parameter-to-store report TSV")
+    parser.add_argument("--table-return-report", type=pathlib.Path,
+                        help="same-build direct caller uses of typed table call results TSV")
     parser.add_argument("--wait-provider-ir", type=pathlib.Path,
                         help="same-build provider handoff IR audit TSV")
     parser.add_argument("--wait-caller-ir", type=pathlib.Path,
@@ -1317,6 +1348,8 @@ def main():
     if args.table_flow_report:
         attach_table_parameter_flow(contracts, args.table_flow_report,
                                     args.btf_image, args.btf_member_probe)
+    if args.table_return_report:
+        attach_table_return_uses(contracts, args.table_return_report)
     attach_lock_candidates(contracts, data)
     attach_wait_handoffs(contracts, data, definitions)
     if args.wait_caller_ir:

@@ -119,6 +119,15 @@ objects:
           - anon_inode_getfile_fmode
           - alloc_file_pseudo
           - file_init_path
+      caller_result_uses:
+        scope: immediate caller SSA uses of the result; memory aliases, indirect calls and later registration
+          unresolved
+        uses:
+        - caller: do_eventfd
+          kind: direct_call_argument
+          sink: fd_install
+          sink_argument: 1
+          destination_offset_bytes: null
     closure_functions: 36
     inside_functions:
     - __remove_wait_queue
@@ -1594,6 +1603,15 @@ objects:
           direct_call_path:
           - alloc_file_clone
           - file_init_path
+      caller_result_uses:
+        scope: immediate caller SSA uses of the result; memory aliases, indirect calls and later registration
+          unresolved
+        uses:
+        - caller: create_pipe_files
+          kind: memory_escape
+          sink: caller_argument
+          sink_argument: 0
+          destination_offset_bytes: 0
     - function: create_pipe_files
       kind: call_arg
       sink: alloc_file_pseudo
@@ -1625,6 +1643,25 @@ objects:
           direct_call_path:
           - alloc_file_pseudo
           - file_init_path
+      caller_result_uses:
+        scope: immediate caller SSA uses of the result; memory aliases, indirect calls and later registration
+          unresolved
+        uses:
+        - caller: create_pipe_files
+          kind: direct_call_argument
+          sink: alloc_file_clone
+          sink_argument: 0
+          destination_offset_bytes: null
+        - caller: create_pipe_files
+          kind: direct_call_argument
+          sink: fput
+          sink_argument: 0
+          destination_offset_bytes: null
+        - caller: create_pipe_files
+          kind: memory_escape
+          sink: caller_argument
+          sink_argument: 0
+          destination_offset_bytes: 8
     - function: get_pipe_inode
       kind: store
       sink: struct.inode
