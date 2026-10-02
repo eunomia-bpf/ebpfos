@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-2.0
+#define SEC(name) __attribute__((section(name), used))
+#define __uint(name, value) int (*name)[value]
+typedef unsigned int u32;
+
+struct __kfifo {
+	u32 in, out, mask, esize;
+	void *data;
+};
+struct request {
+	u32 size, n, base, op;
+};
+struct state_value {
+	u32 in, out, mask, esize;
+	unsigned char data[16], source[16], dest[16];
+};
+struct {
+	__uint(type, 2); /* BPF_MAP_TYPE_ARRAY */
+	__uint(max_entries, 1);
+	__uint(key_size, sizeof(u32));
+	__uint(value_size, sizeof(struct state_value));
+} state SEC(".maps");
+static void *(*bpf_map_lookup_elem)(void *map, const void *key) = (void *)1;
+
+extern int __kfifo_init(struct __kfifo *fifo, void *buffer,
+			unsigned int size, unsigned long esize);
+extern u32 __kfifo_in(struct __kfifo *fifo, const void *buf, u32 len);
+extern u32 __kfifo_out(struct __kfifo *fifo, void *buf, u32 len);
+
+SEC("syscall/kfifo_lifecycle")
+int kfifo_lifecycle(struct request *request)
+{
+	u32 key = 0, n = request->n;
+	struct state_value *value = bpf_map_lookup_elem(&state, &key);
+	struct __kfifo fifo;
+	u32 count;
+
+	if (!value || request->size != 16 || n > 16)
+		return -1;
+	if (request->op == 0) {
+		__builtin_memset(value, 0, sizeof(*value));
+		if (__kfifo_init(&fifo, value->data, 16, 1))
+			return -2;
+		value->mask = fifo.mask;
+		value->esize = fifo.esize;
+		return fifo.mask;
+	}
+	if (value->mask != 15 || value->esize != 1 ||
+	    value->in - value->out > 16)
+		return -3;
+	if (request->op == 3) {
+		value->in = 0xfffffff8U;
+		value->out = 0xfffffff8U;
+		return 0;
+	}
+	fifo.in = value->in;
+	fifo.out = value->out;
+	fifo.mask = value->mask;
+	fifo.esize = value->esize;
+	fifo.data = value->data;
+	if (request->op == 1) {
+		for (int i = 0; i < 16; i++)
+			value->source[i] = (unsigned char)(request->base + i);
+		count = __kfifo_in(&fifo, value->source, n);
+	} else if (request->op == 2) {
+		count = __kfifo_out(&fifo, value->dest, n);
+		for (int i = 0; i < 16; i++)
+			if (i < count && value->dest[i] != value->source[i])
+				return -4;
+	} else {
+		return -5;
+	}
+	value->in = fifo.in;
+	value->out = fifo.out;
+	return count;
+}
+
+char LICENSE[] SEC("license") = "GPL";

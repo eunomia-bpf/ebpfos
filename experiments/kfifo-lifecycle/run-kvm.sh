@@ -7,7 +7,7 @@ kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 size_mode=${4:-dynamic}
 case "$size_mode" in
-	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop) ;;
+	dynamic|fixed16|dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16) ;;
 	*) printf 'unsupported size mode: %s\n' "$size_mode" >&2; exit 2 ;;
 esac
 mkdir -p "$result"
@@ -68,8 +68,11 @@ case "$size_mode" in
 	probe_source="$root/experiments/kfifo-lifecycle/dispatch_probe.bpf.c"
 	;;
 	dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop)
-	probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
-	;;
+		probe_source="$root/experiments/kfifo-lifecycle/dispatch_map_probe.bpf.c"
+		;;
+	persistent16)
+		probe_source="$root/experiments/kfifo-lifecycle/persistent_probe.bpf.c"
+		;;
 	*)
 	probe_source="$root/experiments/kfifo-lifecycle/lifecycle_probe.bpf.c"
 	;;
@@ -89,7 +92,7 @@ llvm-link-19 -S "$result/wrapper.ll" \
 	"$result/init-method.ll" "$result/in-method.ll" "$result/out-method.ll" \
 	-o "$result/linked.ll"
 case "$size_mode" in
-	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop)
+	dispatch|dispatch32|dispatch64|dispatch128|dispatch256|dispatch256map|dispatch32mapmove|dispatch64mapmove|dispatch128mapmove|dispatch256mapmove|dispatch128mapshared|dispatch128maploop|persistent16)
 	opt-19 -inline-threshold=10000 \
 		-inline-cold-callsite-threshold=10000 \
 		-passes='default<O2>' -S "$result/linked.ll" \
@@ -103,7 +106,8 @@ esac
 opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
 	-o "$result/final.ll"
-if [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; then
+if { [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; } || \
+	[ "$size_mode" = persistent16 ]; then
 	mv "$result/final.ll" "$result/pre-memmove.ll"
 	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 		-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
@@ -147,10 +151,14 @@ raw="$result/inlined.raw.o"
 llvm-objcopy-19 --remove-section=.export_symbol \
 	--remove-section=.rel.export_symbol \
 	"$raw" "$work/root/opt/kfifo/lifecycle.bpf.o"
+runner_source="$root/experiments/kfifo-lifecycle/lifecycle_runner.c"
+if [ "$size_mode" = persistent16 ]; then
+	runner_source="$root/experiments/kfifo-lifecycle/persistent_runner.c"
+fi
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	$size_flag $max_flag $map_flag \
 	-I"$result/loader" -I"$root/kernel/include/uapi" \
-	"$root/experiments/kfifo-lifecycle/lifecycle_runner.c" \
+	"$runner_source" \
 	"$result/loader/ebpfos-elf.c" "$result/loader/ebpfos-sha256.c" \
 	-o "$work/root/bin/runner"
 cc -O2 -static -Wall -Wextra -Werror \
@@ -188,12 +196,12 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 	-nographic -no-reboot > "$result/console.log" 2>&1
 qemu_status=$?
 set -e
-grep 'KFIFO_LIFECYCLE' "$result/console.log" > "$result/summary.txt" || true
+grep -E 'KFIFO_LIFECYCLE|KFIFO_PERSISTENT' "$result/console.log" > "$result/summary.txt" || true
 printf 'qemu_status=%s\n' "$qemu_status" >> "$result/summary.txt"
 printf 'build_mode=llvm_inline\n' >> "$result/summary.txt"
 printf 'size_mode=%s\n' "$size_mode" >> "$result/summary.txt"
 printf 'codegen_status=0\n' >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
-grep -Eq 'KFIFO_LIFECYCLE_LOAD_REJECT|KFIFO_LIFECYCLE_EXEC_PASS' \
+grep -Eq 'KFIFO_LIFECYCLE_LOAD_REJECT|KFIFO_LIFECYCLE_EXEC_PASS|KFIFO_PERSISTENT_LOAD_REJECT|KFIFO_PERSISTENT_EXEC_PASS' \
 	"$result/console.log"

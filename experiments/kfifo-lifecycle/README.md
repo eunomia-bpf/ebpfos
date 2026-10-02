@@ -26,6 +26,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch256mapmove-<run> dispatch256mapmove
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128mapshared-<run> dispatch128mapshared
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-dispatch128maploop-<run> dispatch128maploop
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16-<run> persistent16
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -141,6 +142,22 @@ The verifier again stopped at 1,000,001 processed instructions. Its raw
 output is in `results/kfifo-lifecycle-dispatch128maploop-20261002/`.
 Those two loops were not the cause of the observed code duplication in this
 build.
+
+The `persistent16` variant keeps the FIFO counters and 16-byte data,
+source and destination buffers in one 64-byte ARRAY map value. Each entry
+reconstructs a stack descriptor pointing to that data and calls the same
+source-derived methods; the planned six guest calls initialize, write,
+read, set counters near unsigned wraparound, write and read again. This
+would exercise byte and counter continuity across calls, but the verifier
+rejected the program **before the first call executed**. In
+`results/kfifo-lifecycle-persistent16-20261002/`, it reported
+`invalid access to map value, value_size=64 off=64 size=1` after 611
+processed instructions in the source-method write copy loop. The log shows
+the derived copy index reached 30 despite the entry's 16-byte request check
+and occupancy check. No limit, buffer padding or bytecode rewrite was used
+to conceal this access. Even if that bound were established, rebuilding the
+descriptor by hand would still fall short of automatic complete-object
+ownership.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
