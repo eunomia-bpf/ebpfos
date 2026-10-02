@@ -169,3 +169,25 @@ after 200 processed instructions, versus 777 for the index form's different
 stack-bound rejection. The kernel image hash was the same. Loop shape alone
 therefore did not establish the missing dynamic copy bound, and no
 persistent-map operation executed.
+
+## Dynamic memmove lowering
+
+LLVM's ordinary optimization of the map-backed lifecycle probe can turn
+expanded copy loops into dynamic `llvm.memmove`. Unlike `memcpy`, `memmove`
+must preserve overlapping ranges. The experiment-only
+`expand-dynamic-memmove` pass handles equal-address-space, dynamic-length
+intrinsics by copying forward when destination is at or below source, and
+backward otherwise. It keeps the intrinsic's full length and volatile flag;
+constant-length or different-address-space calls remain untouched.
+
+```sh
+sh experiments/kfifo-memcpy-lowering/run-memmove-semantics.sh results/kfifo-memmove-semantics-<run>
+```
+
+`results/kfifo-memmove-semantics-20261002/` records 4,352 deterministic
+source/destination/length cases on 32-byte arrays through LLVM's x86 JIT.
+Both the original intrinsic and lowered IR matched an independent copy via
+a temporary array, including overlapping and zero-length cases. This is a
+bounded semantic check of the IR transformation, not a proof of all lengths
+or verifier acceptance. The lifecycle KVM comparisons using this pass are
+documented in `experiments/kfifo-lifecycle/README.md`.

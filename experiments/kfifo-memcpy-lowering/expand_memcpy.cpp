@@ -79,6 +79,72 @@ public:
     return Calls.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
+
+class ExpandDynamicMemmove : public PassInfoMixin<ExpandDynamicMemmove> {
+public:
+  PreservedAnalyses run(Function &F, FunctionAnalysisManager &) {
+    std::vector<MemMoveInst *> Calls;
+    for (BasicBlock &BB : F)
+      for (Instruction &I : BB)
+        if (auto *Move = dyn_cast<MemMoveInst>(&I))
+          if (!isa<ConstantInt>(Move->getLength()) &&
+              Move->getDestAddressSpace() == Move->getSourceAddressSpace())
+            Calls.push_back(Move);
+
+    for (MemMoveInst *Move : Calls) {
+      BasicBlock *Before = Move->getParent();
+      BasicBlock *After = Before->splitBasicBlock(Move, "memmove.after");
+      Before->getTerminator()->eraseFromParent();
+      BasicBlock *Choose = BasicBlock::Create(F.getContext(), "memmove.choose",
+                                              &F, After);
+      BasicBlock *Forward = BasicBlock::Create(F.getContext(), "memmove.forward",
+                                               &F, After);
+      BasicBlock *Backward = BasicBlock::Create(F.getContext(), "memmove.backward",
+                                                &F, After);
+      Value *Length = Move->getLength();
+      Value *Zero = ConstantInt::get(Length->getType(), 0);
+      Value *One = ConstantInt::get(Length->getType(), 1);
+      IRBuilder<> Pre(Before);
+      Pre.CreateCondBr(Pre.CreateICmpEQ(Length, Zero), After, Choose);
+
+      IRBuilder<> Direction(Choose);
+      Value *Last = Direction.CreateSub(Length, One);
+      Direction.CreateCondBr(Direction.CreateICmpUGT(Move->getDest(),
+                                                     Move->getSource()),
+                             Backward, Forward);
+
+      IRBuilder<> Fwd(Forward);
+      PHINode *FwdIndex = Fwd.CreatePHI(Length->getType(), 2,
+                                        "memmove.forward.index");
+      FwdIndex->addIncoming(Zero, Choose);
+      Value *FwdSrc = Fwd.CreateGEP(Fwd.getInt8Ty(), Move->getSource(), FwdIndex);
+      Value *FwdDst = Fwd.CreateGEP(Fwd.getInt8Ty(), Move->getDest(), FwdIndex);
+      LoadInst *FwdByte = Fwd.CreateLoad(Fwd.getInt8Ty(), FwdSrc);
+      FwdByte->setVolatile(Move->isVolatile());
+      StoreInst *FwdStore = Fwd.CreateStore(FwdByte, FwdDst);
+      FwdStore->setVolatile(Move->isVolatile());
+      Value *FwdNext = Fwd.CreateAdd(FwdIndex, One);
+      FwdIndex->addIncoming(FwdNext, Forward);
+      Fwd.CreateCondBr(Fwd.CreateICmpULT(FwdNext, Length), Forward, After);
+
+      IRBuilder<> Rev(Backward);
+      PHINode *RevIndex = Rev.CreatePHI(Length->getType(), 2,
+                                        "memmove.backward.index");
+      RevIndex->addIncoming(Last, Choose);
+      Value *RevSrc = Rev.CreateGEP(Rev.getInt8Ty(), Move->getSource(), RevIndex);
+      Value *RevDst = Rev.CreateGEP(Rev.getInt8Ty(), Move->getDest(), RevIndex);
+      LoadInst *RevByte = Rev.CreateLoad(Rev.getInt8Ty(), RevSrc);
+      RevByte->setVolatile(Move->isVolatile());
+      StoreInst *RevStore = Rev.CreateStore(RevByte, RevDst);
+      RevStore->setVolatile(Move->isVolatile());
+      Value *RevNext = Rev.CreateSub(RevIndex, One);
+      RevIndex->addIncoming(RevNext, Backward);
+      Rev.CreateCondBr(Rev.CreateICmpNE(RevIndex, Zero), Backward, After);
+      Move->eraseFromParent();
+    }
+    return Calls.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+  }
+};
 } // namespace
 
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
@@ -91,6 +157,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                     FPM.addPass(ExpandDynamicMemcpy(false));
                   else if (Name == "expand-dynamic-memcpy-decrement")
                     FPM.addPass(ExpandDynamicMemcpy(true));
+                  else if (Name == "expand-dynamic-memmove")
+                    FPM.addPass(ExpandDynamicMemmove());
                   else
                     return false;
                   return true;
