@@ -26,9 +26,9 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 | page_table | 4 | 3 | 4 | `mov` (2), `invpcid` (1), `invlpg` (1) |
 | msr | 22 | 12 | 7 | `wrmsr` (6), `vmmcall` (5), `rdmsr` (5), `vmcall` (4), `rdgsbase` (1) |
 | atomics | 59 | 18 | 50 | `addl` (6), `cmpxchgl` (4), `cmpxchg8b` (4), `cmpxchg` (4), `xchgl` (4) |
-| barriers | 68 | 34 | 35 | `` (53), `mfence` (4), `pause` (3), `lfence` (3), `sfence` (3) |
+| barriers | 67 | 34 | 34 | `` (53), `mfence` (4), `pause` (3), `lfence` (3), `sfence` (3) |
 | percpu | 12 | 1 | 12 | `movb` (4), `movw` (4), `movl` (4) |
-| fpu_simd | 106 | 10 | 96 | `vmovdqa` (32), `movdqa` (32), `movnti` (22), `fninit` (7), `fnstcw` (3) |
+| fpu_simd | 121 | 11 | 106 | `vmovdqa` (32), `movdqa` (32), `movnti` (22), `fninit` (7), `fnstsw` (3) |
 | io_port | 7 | 4 | 7 | `outb` (4), `outsb` (1), `insb` (1), `inl` (1) |
 | string_ops | 64 | 12 | 20 | `movsl` (12), `movsb` (11), `stosb` (9), `scasb` (8), `lodsb` (7) |
 | syscall | 14 | 5 | 3 | `int` (7), `syscall` (6), `swapgs` (1) |
@@ -39,7 +39,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 | branch | 61 | 22 | 31 | `jne` (19), `jnz` (7), `jbe` (6), `je` (6), `jc` (5) |
 | stack | 92 | 18 | 48 | `pop` (17), `push` (15), `pushl` (13), `pushq` (11), `pushfl` (9) |
 | directive | 108 | 23 | 64 | `.popsection` (17), `.pushsection` (16), `.global` (16), `.byte` (13), `.align` (11) |
-| misc | 118 | 42 | 87 | `cld` (9), `nop` (5), `insn` (5), `fnstsw` (3), `r8` (3) |
+| misc | 104 | 35 | 78 | `cld` (9), `nop` (5), `insn` (5), `r8` (3), `lcallw` (2) |
 | **total** | **1440** | **162** | **936** | |
 
 ## Top files per class
@@ -90,7 +90,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/include/asm/barrier.h` — 4
 * `kernel/arch/x86/include/asm/bitops.h` — 4
 
-### barriers (68 sites, 34 files)
+### barriers (67 sites, 34 files)
 
 * `kernel/arch/x86/include/asm/bitops.h` — 10
 * `kernel/arch/x86/include/asm/local.h` — 5
@@ -102,13 +102,13 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 
 * `kernel/arch/x86/boot/boot.h` — 12
 
-### fpu_simd (106 sites, 10 files)
+### fpu_simd (121 sites, 11 files)
 
 * `kernel/arch/x86/kvm/fpu.h` — 64
 * `kernel/arch/x86/lib/usercopy_32.c` — 16
+* `kernel/arch/x86/kernel/fpu/bugs.c` — 9
+* `kernel/arch/x86/kernel/fpu/core.c` — 7
 * `kernel/arch/x86/lib/usercopy_64.c` — 6
-* `kernel/arch/x86/kernel/fpu/core.c` — 5
-* `kernel/arch/x86/kernel/fpu/init.c` — 4
 
 ### io_port (7 sites, 4 files)
 
@@ -178,11 +178,11 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/kernel/uprobes.c` — 9
 * `kernel/arch/x86/include/asm/runtime-const.h` — 6
 
-### misc (118 sites, 42 files)
+### misc (104 sites, 35 files)
 
 * `kernel/arch/x86/kernel/alternative.c` — 20
 * `kernel/arch/x86/kernel/kprobes/opt.c` — 8
-* `kernel/arch/x86/kernel/fpu/bugs.c` — 6
+* `kernel/arch/x86/include/asm/special_insns.h` — 6
 * `kernel/arch/x86/kernel/uprobes.c` — 6
 * `kernel/arch/x86/pci/pcbios.c` — 6
 

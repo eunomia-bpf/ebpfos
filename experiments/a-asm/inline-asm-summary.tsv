@@ -5,9 +5,9 @@ context_switch	19	5
 page_table	4	3
 msr	22	12
 atomics	59	18
-barriers	68	34
+barriers	67	34
 percpu	12	1
-fpu_simd	106	10
+fpu_simd	121	11
 io_port	7	4
 string_ops	64	12
 syscall	14	5
@@ -17,4 +17,4 @@ data_mov	321	65
 branch	61	22
 stack	92	18
 directive	108	23
-misc	118	42
+misc	104	35

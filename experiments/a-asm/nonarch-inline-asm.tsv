@@ -243,7 +243,7 @@ kernel/drivers/gpu/drm/drm_cache.c	254	fpu_simd	bW92bnRkcWEgMzIoJTApLCAlJXhtbTI=
 kernel/drivers/gpu/drm/drm_cache.c	254	fpu_simd	bW92bnRkcWEgNDgoJTApLCAlJXhtbTM=	3
 kernel/drivers/gpu/drm/drm_cache.c	268	fpu_simd	bW92YXBzICUleG1tMCwgKCUxKQ==	4
 kernel/drivers/gpu/drm/drm_cache.c	268	fpu_simd	bW92bnRkcWEgKCUwKSwgJSV4bW0w	6
-kernel/drivers/gpu/drm/gma500/mmu.c	54	barriers	Y2xmbHVzaCAoJTAp	1
+kernel/drivers/gpu/drm/gma500/mmu.c	54	misc	Y2xmbHVzaCAoJTAp	1
 kernel/drivers/gpu/drm/i915/i915_memcpy.c	47	fpu_simd	bW92YXBzICUleG1tMCwgKCUxKQ==	4
 kernel/drivers/gpu/drm/i915/i915_memcpy.c	47	fpu_simd	bW92YXBzICUleG1tMSwgMTYoJTEp	2
 kernel/drivers/gpu/drm/i915/i915_memcpy.c	47	fpu_simd	bW92YXBzICUleG1tMiwgMzIoJTEp	2
@@ -5305,8 +5305,8 @@ kernel/lib/raid6/sse1.c	75	fpu_simd	cHhvciAlbW01LCVtbTQ=	7
 kernel/lib/raid6/sse1.c	76	fpu_simd	cHhvciAlbW01LCVtbTU=	9
 kernel/lib/raid6/sse1.c	77	fpu_simd	cHhvciAlbW02LCVtbTI=	3
 kernel/lib/raid6/sse1.c	78	fpu_simd	cHhvciAlbW02LCVtbTQ=	3
-kernel/lib/raid6/sse1.c	80	fpu_simd	bW92bnRxICUlbW0yLCUw	2
-kernel/lib/raid6/sse1.c	81	fpu_simd	bW92bnRxICUlbW00LCUw	2
+kernel/lib/raid6/sse1.c	80	misc	bW92bnRxICUlbW0yLCUw	2
+kernel/lib/raid6/sse1.c	81	misc	bW92bnRxICUlbW00LCUw	2
 kernel/lib/raid6/sse1.c	84	barriers	c2ZlbmNl	21
 kernel/lib/raid6/sse1.c	111	data_mov	bW92cSAlMCwlJW1tMA==	4
 kernel/lib/raid6/sse1.c	112	fpu_simd	cHhvciAlbW01LCVtbTU=	9
@@ -5333,10 +5333,10 @@ kernel/lib/raid6/sse1.c	136	fpu_simd	cHhvciAlbW01LCVtbTQ=	7
 kernel/lib/raid6/sse1.c	137	fpu_simd	cHhvciAlbW03LCVtbTY=	4
 kernel/lib/raid6/sse1.c	138	fpu_simd	cHhvciAlbW01LCVtbTU=	9
 kernel/lib/raid6/sse1.c	139	fpu_simd	cHhvciAlbW03LCVtbTc=	4
-kernel/lib/raid6/sse1.c	141	fpu_simd	bW92bnRxICUlbW0yLCUw	2
-kernel/lib/raid6/sse1.c	142	fpu_simd	bW92bnRxICUlbW0zLCUw	1
-kernel/lib/raid6/sse1.c	143	fpu_simd	bW92bnRxICUlbW00LCUw	2
-kernel/lib/raid6/sse1.c	144	fpu_simd	bW92bnRxICUlbW02LCUw	1
+kernel/lib/raid6/sse1.c	141	misc	bW92bnRxICUlbW0yLCUw	2
+kernel/lib/raid6/sse1.c	142	misc	bW92bnRxICUlbW0zLCUw	1
+kernel/lib/raid6/sse1.c	143	misc	bW92bnRxICUlbW00LCUw	2
+kernel/lib/raid6/sse1.c	144	misc	bW92bnRxICUlbW02LCUw	1
 kernel/lib/raid6/sse1.c	147	barriers	c2ZlbmNl	21
 kernel/lib/raid6/sse2.c	48	fpu_simd	bW92ZHFhICUwLCUleG1tMA==	8
 kernel/lib/raid6/sse2.c	49	fpu_simd	cHhvciAleG1tNSwleG1tNQ==	13

@@ -41,22 +41,22 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | page_table | 1 | 0 | 4 | 0 | 5 |
 | msr | 57 | 0 | 22 | 1 | 80 |
 | atomics | 49 | 2 | 59 | 2 | 112 |
-| barriers | 10 | 0 | 68 | 92 | 170 |
+| barriers | 10 | 0 | 67 | 91 | 168 |
 | percpu | 0 | 0 | 12 | 0 | 12 |
-| fpu_simd | 5229 | 2505 | 106 | 1613 | 9453 |
+| fpu_simd | 5229 | 2505 | 121 | 1607 | 9462 |
 | io_port | 4 | 0 | 7 | 9 | 20 |
 | string_ops | 42 | 11 | 64 | 0 | 117 |
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 0 | 503 |
 | alu | 2476 | 1351 | 273 | 856 | 4956 |
-| **primitive subtotal** | **9695** | **4056** | **740** | **2628** | **17119** |
+| **primitive subtotal** | **9695** | **4056** | **754** | **2621** | **17126** |
 | stack | 1252 | 104 | 92 | 43 | 1491 |
 | data_mov | 3113 | 563 | 321 | 405 | 4402 |
 | branch | 805 | 198 | 61 | 38 | 1102 |
 | directive | 3041 | 1561 | 108 | 397 | 5107 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3906 | 5421 | 118 | 2176 | 11621 |
+| misc | 3906 | 5421 | 104 | 2183 | 11614 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
@@ -96,6 +96,12 @@ inline scanner gained `movntdqa`, `movdqa64`/`movdqu64`/`movdqu8`,
 stay here; bare `wait` is `misc`, matching `.S`.  `io_port` holds the
 sized port ops (`inb`/`outb`/`insb`/`outsb`/…); bare `in`/`out` are `misc`
 in both surfaces, so the portable `in`/`out` inline idioms agree with `.S`.
+
+Sized x87 and MMX store-forms that `.S` classifies by prefix (`fldl`, `fildl`,
+`fistpl`, `fnstsw`, `fnclex`, `fdivl`, `fmull`, `fsubp`, `movntiq`,
+`movntil`, …) are also `fpu_simd` inline.  `clflush`/`clflushopt`/`clwb` are
+`misc` in both surfaces (the `.S` barriers rule lists only the fences plus
+`verw`); `verw` is `barriers`, matching `.S`.
 
 `stack` and `context_switch` mean the same thing in both surfaces:
 `push`/`pop`/`pushf`/`leave`/`enter` are `stack` frame ops, while

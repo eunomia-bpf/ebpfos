@@ -374,8 +374,7 @@ def mnemonic_of(instr):
 # ---------------------------------------------------------------------------
 
 BARRIERS = {
-    "lfence", "sfence", "mfence", "clflush", "clflushopt", "clwb",
-    "pause", "serialize",
+    "lfence", "sfence", "mfence", "pause", "serialize", "verw",
 }
 ATOMICS = {
     "lock", "cmpxchg", "cmpxchg8b", "cmpxchg16b", "xadd", "xchg",
@@ -452,12 +451,16 @@ FPU_SIMD = {
     "xrstor64", "xrstors", "xrstors64", "xgetbv", "xsetbv",
     "ldmxcsr", "stmxcsr", "clts", "finit", "fninit", "emms", "fwait",
     "fld", "fst", "fstp", "fadd", "fsub", "fmul", "fdiv",
+    # sized x87 / MMX store-forms that `.S` sends here via its prefix rules
+    "fild", "fist", "fistp", "fildl", "fistpl", "fistl", "fldl", "flds",
+    "fmull", "fdivl", "fdivs", "fsubp", "faddp", "fmulp", "fdivp",
+    "fnclex", "fnstsw", "fnstcw", "fstsw", "fstcw", "movntiq", "movntil",
     "fsincos", "fsqrt", "fptan", "fyl2x", "fchs", "fabs",
     "movaps", "movups", "movapd", "movupd", "movdqa", "movdqu",
     "movdqa64", "movdqu64", "movdqu8", "movntdqa",
     "movss", "movsd", "movhlps", "movlhps", "movhps", "movlps",
     "movhpd", "movlpd", "movmskps", "movmskpd", "movntps", "movntdq",
-    "movnti", "movntq", "movq2dq", "movdq2q",
+    "movnti", "movq2dq", "movdq2q",
     "addps", "addpd", "addss", "addsd", "subps", "subpd", "subss",
     "subsd", "mulps", "mulpd", "mulss", "mulsd", "divps", "divpd",
     "divss", "divsd", "sqrtps", "sqrtpd", "sqrtss", "sqrtsd",

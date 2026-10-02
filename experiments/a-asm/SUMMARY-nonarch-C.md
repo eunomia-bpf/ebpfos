@@ -27,9 +27,9 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | page_table | 0 | 0 | 0 | — |
 | msr | 1 | 1 | 1 | `msr` (1) |
 | atomics | 2 | 2 | 2 | `xchgl` (2) |
-| barriers | 92 | 23 | 46 | `` (70), `sfence` (21), `clflush` (1) |
+| barriers | 91 | 22 | 45 | `` (70), `sfence` (21) |
 | percpu | 0 | 0 | 0 | — |
-| fpu_simd | 1613 | 17 | 665 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
+| fpu_simd | 1607 | 17 | 661 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
 | io_port | 9 | 5 | 6 | `outb` (5), `inb` (2), `inl` (1), `outsl` (1) |
 | string_ops | 0 | 0 | 0 | — |
 | syscall | 0 | 0 | 0 | — |
@@ -40,7 +40,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | branch | 38 | 9 | 13 | `jnz` (16), `jeq` (11), `jz` (4), `jbeq` (3), `je` (1) |
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 397 | 43 | 142 | `.option` (129), `.long` (48), `.align` (44), `.previous` (19), `.p2align` (18) |
-| misc | 2176 | 104 | 997 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
+| misc | 2183 | 105 | 1002 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
 | **total** | **5687** | **149** | **2405** | |
 
 ## Top files per class
@@ -78,7 +78,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/char/toshiba.c` — 1
 * `kernel/usr/include/asm/swab.h` — 1
 
-### barriers (92 sites, 23 files)
+### barriers (91 sites, 22 files)
 
 * `kernel/lib/crypto/mpi/longlong.h` — 26
 * `kernel/include/linux/btf_ids.h` — 7
@@ -86,7 +86,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/lib/raid6/avx512.c` — 6
 * `kernel/lib/raid6/sse2.c` — 6
 
-### fpu_simd (1613 sites, 17 files)
+### fpu_simd (1607 sites, 17 files)
 
 * `kernel/lib/raid6/avx512.c` — 258
 * `kernel/lib/raid6/sse2.c` — 248
@@ -142,7 +142,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/include/linux/btf_ids.h` — 24
 * `kernel/drivers/scsi/mac_esp.c` — 22
 
-### misc (2176 sites, 104 files)
+### misc (2183 sites, 105 files)
 
 * `kernel/lib/raid/xor/alpha/xor.c` — 386
 * `kernel/lib/raid6/rvv.c` — 278
