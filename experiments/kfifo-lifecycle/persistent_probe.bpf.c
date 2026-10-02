@@ -73,7 +73,11 @@ int kfifo_lifecycle(struct request *request)
 			return -6;
 #endif
 		for (int i = 0; i < 16; i++)
+#ifdef VERSION_TWO
+			value->source[i] = (unsigned char)(request->base + i + 1);
+#else
 			value->source[i] = (unsigned char)(request->base + i);
+#endif
 		count = __kfifo_in(&fifo, value->source, n);
 	} else if (request->op == 2) {
 #ifdef UNIT_REQUEST

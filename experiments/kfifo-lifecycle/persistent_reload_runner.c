@@ -15,7 +15,7 @@ struct state_value {
 	uint8_t data[16], source[16], dest[16];
 };
 
-static int load(int map)
+static int load(int map, int replacement)
 {
 	struct ebpfos_program_load_opts opts = {
 		.prog_type = BPF_PROG_TYPE_SYSCALL,
@@ -24,7 +24,14 @@ static int load(int map)
 		.map_fd = map,
 	};
 
-	return ebpfos_load_program("/opt/kfifo/lifecycle.bpf.o",
+	const char *path = "/opt/kfifo/lifecycle.bpf.o";
+#ifdef VERSION_TWO_REPLACEMENT
+	if (replacement)
+		path = "/opt/kfifo/lifecycle_v2.bpf.o";
+#else
+	(void)replacement;
+#endif
+	return ebpfos_load_program(path,
 				   "syscall/kfifo_lifecycle", &opts);
 }
 
@@ -105,7 +112,7 @@ int main(void)
 		printf("KFIFO_RELOAD_MAP_FAIL errno=%d\n", errno);
 		return 1;
 	}
-	program = load(map);
+	program = load(map, 0);
 	if (program < 0) {
 		printf("KFIFO_RELOAD_FIRST_LOAD_REJECT errno=%d\n", errno);
 		close(map);
@@ -133,7 +140,7 @@ int main(void)
 #else
 	close(program);
 #endif
-	program = load(map);
+	program = load(map, 1);
 	if (program < 0) {
 		printf("KFIFO_RELOAD_SECOND_LOAD_REJECT errno=%d\n", errno);
 		close(map);
@@ -144,12 +151,18 @@ int main(void)
 	    run(program, 3, 0, 0, 0) ||
 	    run(program, 1, 1, 23, 1) ||
 	    run(program, 2, 1, 23, 1) ||
+#ifdef VERSION_TWO_REPLACEMENT
+	    check_state(map, 0, 0, 15, 24)) {
+#else
 	    check_state(map, 0, 0, 15, 23)) {
+#endif
 		close(program);
 		close(map);
 		return 1;
 	}
-#ifdef MIGRATE_MAP
+#ifdef VERSION_TWO_REPLACEMENT
+	printf("KFIFO_RELOAD_V2_EXEC_PASS loads=2 calls=6 map_checks=3\n");
+#elif defined(MIGRATE_MAP)
 	printf("KFIFO_RELOAD_MIGRATE_EXEC_PASS loads=2 calls=6 map_checks=3\n");
 #else
 	printf("KFIFO_RELOAD_EXEC_PASS loads=2 calls=6 map_checks=3\n");

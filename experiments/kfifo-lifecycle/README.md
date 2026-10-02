@@ -33,6 +33,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16split-<run> persistent16split
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16reload-<run> persistent16reload
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migrate-<run> persistent16migrate
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratev2-<run> persistent16migratev2
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -219,6 +220,19 @@ manual scalar-and-byte state migration after quiescing the old program.
 It does not establish live concurrent handoff, automatic layout migration,
 pointer relocation or complete-object takeover; the map value contains no
 stored pointer, and the wrapper reconstructs the descriptor by hand.
+
+The `persistent16migratev2` variant loads two **different** BPF objects
+with the same 64-byte state layout. The second wrapper generates each new
+source byte as `base + index + 1`; both objects still contain the same
+source-derived `__kfifo_init/in/out` methods. After copying the first map
+value to a fresh map, the second program read the first program's pending
+byte, then wrote the distinguishable byte 24 and read it back across counter
+wraparound. The KVM guest reported two loads, six calls and three map
+checks in `results/kfifo-lifecycle-persistent16migratev2-20261003/`.
+The two BPF object hashes differ and are recorded there. This establishes
+sequential handoff between compatible, manually built program versions;
+it does not establish automatic schema checking, pointer relocation,
+atomic live replacement or concurrent state consistency.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each
