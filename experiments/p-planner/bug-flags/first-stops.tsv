@@ -1,0 +1,12 @@
+class	first_stop	affected_candidates
+recoverable_warning	bpf_call_abi	9
+recoverable_warning	bpf_return_abi	1
+recoverable_warning	builtin_memcpy	3
+recoverable_warning	unmapped_inline_asm	10
+recoverable_warning	x86_register_constraint	49
+terminal_bug	bpf_call_abi	5
+terminal_bug	unmapped_inline_asm	2
+terminal_bug	x86_register_constraint	2
+warning_record	bpf_call_abi	3
+warning_record	unmapped_inline_asm	2
+warning_record	x86_register_constraint	2

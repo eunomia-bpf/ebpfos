@@ -77,6 +77,9 @@ def operation(row):
     asm = base64.b64decode(row["asm_or_intrinsic_b64"]).decode(errors="replace")
     signature = base64.b64decode(row["signature_b64"]).decode(errors="replace")
     text = asm.lower()
+    if "__bug_table" in asm:
+        return ("bug_trap" if "ud2" in text else "bug_record",
+                "callsite_flags_needed")
     if asm == "tzcnt $1,$0" and signature == "i64 (i64)":
         return "tzcnt64", "ready"
     if asm == "movl $1,$0" and signature == "i32 (ptr)" and \

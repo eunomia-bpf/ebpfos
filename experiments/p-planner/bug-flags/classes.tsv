@@ -1,0 +1,4 @@
+class	asm_calls	affected_candidates
+recoverable_warning	150	72
+terminal_bug	13	9
+warning_record	9	7

@@ -66,6 +66,39 @@ struct Inventory : PassInfoMixin<Inventory> {
   }
 };
 
+// BUG and WARN share an x86 asm form. Record the callsite flag operand:
+// BUGFLAG_WARNING determines whether the trap resumes or terminates.
+struct BugFlags : PassInfoMixin<BugFlags> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    const char *path = std::getenv("P_X86_BUG_RECORD");
+    if (!path) report_fatal_error("P_X86_BUG_RECORD is required");
+    std::error_code error;
+    raw_fd_ostream out(path, error, sys::fs::OF_None);
+    if (error) report_fatal_error(Twine("cannot write bug record: ") + error.message());
+    out << "function\tline\tasm_kind\tflags\n";
+    for (Function &F : M)
+      for (Instruction &I : instructions(F)) {
+        auto *call = dyn_cast<CallBase>(&I);
+        if (!call) continue;
+        auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
+        if (!assembly) continue;
+        StringRef form = assembly->getAsmString();
+        if (!form.contains("__bug_table")) continue;
+        StringRef kind = form.contains("ud2") ? "trap" :
+                         form.contains("lea (2f)") ? "record" : "other";
+        out << F.getName() << '\t' << I.getDebugLoc().getLine() << '\t'
+            << kind << '\t';
+        if (call->arg_size() == 5)
+          if (auto *flags = dyn_cast<ConstantInt>(call->getArgOperand(3))) {
+            out << flags->getZExtValue() << '\n';
+            continue;
+          }
+        out << "dynamic\n";
+      }
+    return PreservedAnalyses::all();
+  }
+};
+
 struct Closure : PassInfoMixin<Closure> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     const char *text = std::getenv("P_X86_ROOTS");
@@ -864,6 +897,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
           [](PassBuilder &PB) { PB.registerPipelineParsingCallback(
               [](StringRef name, ModulePassManager &MPM, ArrayRef<PassBuilder::PipelineElement>) {
                 if (name == "p-x86-inventory") { MPM.addPass(Inventory()); return true; }
+                if (name == "p-x86-bug-flags") { MPM.addPass(BugFlags()); return true; }
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }
                 if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }
                 if (name == "p-x86-aggregate-imports") { MPM.addPass(AggregateImports()); return true; }
