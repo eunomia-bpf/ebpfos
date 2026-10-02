@@ -51,7 +51,7 @@ DIFTTEST_KERNEL="$BUILD/arch/x86/boot/bzImage" \
 DIFTTEST_GUEST_STATIC=1 \
 DIFTTEST_GUEST_ADAPTER=component \
 DIFTTEST_COMPONENT_CFLAGS="-D__EXPORTED_HEADERS__ -DM2_GENERATED_PACKAGE -DM3_PACKAGE_EFFECT_NAMES -DM3_COMPONENT_NET -DM3_DEV_KIND=1 -DM3_PROVIDER=\"veth-provider.bpf.o\" -I$PKG -I$RUN/records -I$ROOT/tools/difftest -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include -I$RUN/headers/include" \
-DIFTTEST_COMPONENT_SRC="$ROOT/experiments/modules/net/difftest-adapter.c $ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
+DIFTTEST_COMPONENT_SRC="$ROOT/experiments/modules/net/difftest-adapter.c $ROOT/cmd/ebpfos-elf.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
 DIFTTEST_COMPONENT_LDFLAGS="-lelf -lz -lzstd" \
 DIFTTEST_GUEST_FILES="$FILES" \
 DIFTTEST_INIT_PRE='/bin/busybox insmod /veth.ko 2>&1 || echo VETH_INSMOD_FAIL; /bin/busybox ip link add ve0 type veth peer name ve1 2>&1 || echo VETH_ADD_FAIL; /bin/busybox ip link set ve0 up' \
