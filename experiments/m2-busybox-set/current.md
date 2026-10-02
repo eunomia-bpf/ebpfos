@@ -2,7 +2,7 @@
 
 **1,071 selected; 140 BPF compiled; 23 stock-verifier admissions.** 880 functions have an unmapped x86 form in their same-IR direct-call closure.
 
-Compiler-pass revision: `1d64a6a61d20eb43e27a9576856bfbdc47266555`; Clang/LLVM: `Ubuntu clang version 18.1.3 (1ubuntu1)` / `Ubuntu LLVM version 18.1.3`. Guest image SHA-256: `bbd04633a1337d65a6346350678e85c765b6eedbe6146c02bd50a96278403fa3`. 2 real four-vCPU KVM batches completed.
+Pinned kernel gitlink: `29dd1b55b9299f6f3fe3331f30119dee5fac432f`; compiler-pass revision: `1d64a6a61d20eb43e27a9576856bfbdc47266555`; Clang/LLVM: `Ubuntu clang version 18.1.3 (1ubuntu1)` / `Ubuntu LLVM version 18.1.3`. Guest image SHA-256: `bbd04633a1337d65a6346350678e85c765b6eedbe6146c02bd50a96278403fa3`. 2 real four-vCPU KVM batches completed.
 The 1,077 names come from the earlier BusyBox function trace; that trace image differs from this LTO/verifier image. Exact-name joins are comparative. A synthetic-entry verifier pass is load admission, not live execution. Arena compat isolation is not verification.
 
 The generic pass stack uses the exact-image KOperation BTF IDs, typed bound imports, BTF line normalization and defined-function ABI packing. The KOperation table is `4ddb4a93282e3536a6b2e972354a15f41659cf8fc3fcebdec879d2b2d342880e` (SHA-256).

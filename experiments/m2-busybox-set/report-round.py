@@ -38,7 +38,11 @@ def main():
         raise RuntimeError(f"incomplete coverage: {len(pending)} pending, "
                            f"{len(incomplete)} interrupted")
     inputs = json.loads((raw / "current/inputs.json").read_text())
-    image_hash = hashlib.sha256(Path(inputs["image"]).read_bytes()).hexdigest()
+    image = Path(inputs["image"])
+    image_hash = hashlib.sha256(image.read_bytes()).hexdigest()
+    gitlink_path = next((parent / "gitlink.txt" for parent in image.parents
+                         if (parent / "gitlink.txt").exists()), None)
+    gitlink = gitlink_path.read_text().strip() if gitlink_path else "unrecorded"
     guests = sorted((raw / "current/guests").glob("*/guest.log"))
     if not guests:
         raise RuntimeError("no real KVM guest logs")
@@ -69,7 +73,8 @@ def main():
     table.append(f"| **Total** | **{total['matched']:,}** | **{total['bpf']:,}** | "
                  f"**{total['verified']:,}** |")
     shared = [
-        f"Compiler-pass revision: `{inputs['revision']}`; Clang/LLVM: "
+        f"Pinned kernel gitlink: `{gitlink}`; compiler-pass revision: "
+        f"`{inputs['revision']}`; Clang/LLVM: "
         f"`{inputs['clang']}` / `{inputs['llc']}`. Guest image SHA-256: "
         f"`{image_hash}`. {len(guests)} real four-vCPU KVM batches completed.",
         "The 1,077 names come from the earlier BusyBox function trace; that "
