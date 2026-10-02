@@ -61,7 +61,11 @@ the `experiments/a-asm` inventory `1460542`). Paused: X (paper draft
   936 forms / 1440 sites. Per-class totals reconcile with per-file and grand
   totals; primitive classes (entry, interrupt, context_switch, page_table,
   msr, atomics, barriers, percpu, fpu_simd, io_port, string_ops, syscall,
-  time, crypto) sum to 8877, mostly from `.S` entry and crypto/FPU.
+  time, crypto) sum to 8877, mostly from `.S` entry and crypto/FPU. The
+  `--whole-tree` scans add the x86 asm outside `arch/x86` that the x86 build
+  also compiles (ISA-split .S and the kernel-image `.c/.h` inline sites);
+  committed as `SUMMARY-nonarch.md` / `SUMMARY-nonarch-C.md` and described in
+  `experiments/a-asm/STATUS.md`.
 - Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
   package (`tools/componentizer/package/build.py` from unchanged
   `drivers/char/mem.c`, `null+zero+full` fops, mask `0xce`) takes over

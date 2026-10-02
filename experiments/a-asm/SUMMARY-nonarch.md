@@ -1,0 +1,209 @@
+# Assembly surface: x86 asm outside `kernel/arch/x86` (.S/.s/.asm)
+
+Scope is everything under `kernel/` that the x86 build compiles, excluding `arch/` and non-x86 source trees (`lib/*/<arch>`, `tools/`, `scripts/`).  Files that are another ISA's firmware/glue (`foreign`) or GPU shader programs (`gpu`) are inventoried but split out of the CPU total.
+
+- Files scanned: **52**
+- Distinct forms: **1156**
+- Total form occurrences: **12008**
+
+`files` = files whose dominant class is that class; `files (any)` = files containing at least one form of that class; `occurrences` = total forms of that class.
+
+## Per-class totals
+
+| class | files | files (any) | occurrences |
+|---|---:|---:|---:|
+| entry | 1 | 25 | 183 |
+| interrupt | 0 | 0 | 0 |
+| context_switch | 0 | 2 | 53 |
+| page_table | 0 | 0 | 0 |
+| msr | 0 | 0 | 0 |
+| atomics | 0 | 1 | 2 |
+| barriers | 0 | 0 | 0 |
+| percpu | 0 | 0 | 0 |
+| fpu_simd | 8 | 23 | 2505 |
+| io_port | 0 | 0 | 0 |
+| string_ops | 0 | 3 | 11 |
+| syscall | 0 | 0 | 0 |
+| time | 0 | 0 | 0 |
+| crypto | 0 | 7 | 44 |
+| stack | 0 | 15 | 116 |
+| data_mov | 2 | 24 | 563 |
+| alu | 0 | 30 | 1244 |
+| branch | 0 | 22 | 198 |
+| misc | 41 | 49 | 7089 |
+| **total** | **52** | **52** | **12008** |
+
+Reconciliation: sum of per-class occurrences (12008) == sum of per-file occurrences (12008) == grand total (12008).
+
+## Top files per class
+
+### entry
+
+| file | occurrences |
+|---|---:|
+| kernel/drivers/char/hw_random/n2-asm.S | 24 |
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 16 |
+| kernel/drivers/memory/ti-emif-sram-pm.S | 15 |
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 12 |
+| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 12 |
+| kernel/lib/crc/x86/crc-pclmul-template.S | 11 |
+| kernel/lib/crypto/x86/aes-aesni.S | 11 |
+| kernel/lib/crypto/x86/ghash-pclmul.S | 11 |
+| kernel/lib/crypto/x86/sha256-ni-asm.S | 11 |
+| kernel/lib/crypto/x86/blake2s-core.S | 8 |
+
+### interrupt
+
+_(none)_
+
+### context_switch
+
+| file | occurrences |
+|---|---:|
+| kernel/drivers/memory/ti-emif-sram-pm.S | 52 |
+| kernel/drivers/scsi/arm/acornscsi-io.S | 1 |
+
+### page_table
+
+_(none)_
+
+### msr
+
+_(none)_
+
+### atomics
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/sha1-avx2-asm.S | 2 |
+
+### barriers
+
+_(none)_
+
+### percpu
+
+_(none)_
+
+### fpu_simd
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 575 |
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 458 |
+| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 448 |
+| kernel/lib/crypto/x86/sha256-ni-asm.S | 163 |
+| kernel/lib/crypto/x86/blake2s-core.S | 153 |
+| kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 66 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 62 |
+| kernel/lib/crypto/x86/sha256-ssse3-asm.S | 59 |
+| kernel/lib/crypto/x86/sm3-avx-asm_64.S | 59 |
+| kernel/lib/crypto/x86/nh-avx2.S | 55 |
+
+### io_port
+
+_(none)_
+
+### string_ops
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 6 |
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 4 |
+| kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 1 |
+
+### syscall
+
+_(none)_
+
+### time
+
+_(none)_
+
+### crypto
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/polyval-pclmul-avx.S | 12 |
+| kernel/lib/crypto/x86/sha256-ni-asm.S | 12 |
+| kernel/lib/crypto/x86/aes-aesni.S | 7 |
+| kernel/lib/crypto/x86/sha1-ni-asm.S | 5 |
+| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 3 |
+| kernel/lib/crypto/x86/ghash-pclmul.S | 3 |
+| kernel/lib/crc/x86/crc32c-3way.S | 2 |
+
+### stack
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/sha1-avx2-asm.S | 12 |
+| kernel/lib/crypto/x86/sha256-avx-asm.S | 12 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 12 |
+| kernel/lib/crypto/x86/sha256-ssse3-asm.S | 12 |
+| kernel/lib/crypto/x86/sha512-avx-asm.S | 12 |
+| kernel/lib/crypto/x86/sha512-avx2-asm.S | 12 |
+| kernel/lib/crypto/x86/sha512-ssse3-asm.S | 12 |
+| kernel/lib/crypto/x86/aes-aesni.S | 6 |
+| kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 6 |
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 4 |
+
+### data_mov
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 58 |
+| kernel/lib/crypto/x86/sha512-avx2-asm.S | 43 |
+| kernel/lib/crypto/x86/sha256-avx-asm.S | 42 |
+| kernel/lib/crypto/x86/sha256-ssse3-asm.S | 42 |
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 39 |
+| kernel/lib/crypto/x86/sm3-avx-asm_64.S | 38 |
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 33 |
+| kernel/lib/crypto/x86/sha1-avx2-asm.S | 29 |
+| kernel/lib/crypto/x86/sha512-avx-asm.S | 28 |
+| kernel/lib/crypto/x86/sha512-ssse3-asm.S | 28 |
+
+### alu
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 161 |
+| kernel/lib/crypto/x86/sha512-avx2-asm.S | 155 |
+| kernel/lib/crypto/x86/sha256-ssse3-asm.S | 126 |
+| kernel/drivers/net/wan/wanxlfw.S | 111 |
+| kernel/lib/crypto/x86/sha256-avx-asm.S | 97 |
+| kernel/lib/crypto/x86/sha512-avx-asm.S | 79 |
+| kernel/lib/crypto/x86/sha512-ssse3-asm.S | 78 |
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 55 |
+| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 55 |
+| kernel/lib/crc/x86/crc32c-3way.S | 32 |
+
+### branch
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 46 |
+| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 46 |
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 24 |
+| kernel/lib/crc/x86/crc32c-3way.S | 16 |
+| kernel/lib/crc/x86/crc-pclmul-template.S | 9 |
+| kernel/lib/crypto/x86/polyval-pclmul-avx.S | 7 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 7 |
+| kernel/lib/crypto/x86/sha256-ni-asm.S | 7 |
+| kernel/lib/crypto/x86/aes-aesni.S | 5 |
+| kernel/lib/crypto/x86/nh-avx2.S | 5 |
+
+### misc
+
+| file | occurrences |
+|---|---:|
+| kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm | 1004 |
+| kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx10.asm | 939 |
+| kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx9.asm | 677 |
+| kernel/drivers/net/wan/wanxlfw.S | 544 |
+| kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx8.asm | 468 |
+| kernel/lib/crypto/x86/sha1-avx2-asm.S | 264 |
+| kernel/lib/crc/x86/crc-pclmul-template.S | 239 |
+| kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 236 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 226 |
+| kernel/lib/crypto/x86/sha512-avx2-asm.S | 206 |
+

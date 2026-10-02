@@ -26,6 +26,7 @@ instructions the script prints.
 
 from __future__ import annotations
 
+import argparse
 import base64
 import os
 import re
@@ -35,6 +36,50 @@ from collections import Counter, defaultdict
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SCAN_ROOT = os.path.join(ROOT, "kernel", "arch", "x86")
 OUT_DIR = os.path.join(ROOT, "experiments", "a-asm")
+KERNEL_DIR = os.path.join(ROOT, "kernel")
+
+# Directories under `kernel/` (outside `arch/`) that are compiled into the
+# kernel image; the non-arch scan is restricted to these.
+KERNEL_IMAGE_DIRS = (
+    "init", "lib", "mm", "fs", "net", "ipc", "security", "block", "crypto",
+    "rust", "io_uring", "sound", "virt", "drivers", "kernel", "usr",
+    "include", "certs",
+)
+
+# Non-x86 source trees skipped by the whole-tree (non-arch) scope.  Their
+# inline asm is other-ISA and never built into the x86 kernel.
+FOREIGN_DIRS = (
+    "arm", "arm64", "mips", "powerpc", "riscv", "s390", "sparc", "sh",
+    "alpha", "ia64", "parisc", "nios2", "xtensa", "csky", "openrisc",
+    "hexagon", "loongarch", "m68k", "microblaze", "arc", "um",
+)
+
+# Inline asm that is another ISA's glue (`foreign`) or a GPU shader fragment
+# (`gpu`), split out so the layer-4 CPU number stays honest.
+NON_X86_DIRS = ("drivers/gpu/drm/amd/", "drivers/gpu/drm/i915/",
+                "drivers/gpu/drm/xe/")
+NON_X86_FILES = (
+    "kernel/drivers/block/swim_asm.S",
+    "kernel/drivers/scsi/arm/acornscsi-io.S",
+    "kernel/drivers/net/wan/wanxlfw.S",
+    "kernel/drivers/memory/ti-emif-sram-pm.S",
+    "kernel/drivers/watchdog/octeon-wdt-nmi.S",
+    "kernel/drivers/soc/bcm/brcmstb/pm/s2-mips.S",
+    "kernel/drivers/soc/bcm/brcmstb/pm/s3-mips.S",
+)
+
+
+def isa_class(rel):
+    if any(rel.startswith(d) for d in NON_X86_DIRS):
+        return "gpu"
+    if rel in NON_X86_FILES:
+        return "foreign"
+    return "x86"
+
+
+def path_has_foreign_dir(rel):
+    parts = rel.split("/")
+    return any(p in FOREIGN_DIRS for p in parts[:-1])
 
 CLASSES = [
     "entry",
@@ -480,13 +525,35 @@ def classify(mnemonic, prefixes, instr):
 # driver
 # ---------------------------------------------------------------------------
 
-def iter_files():
-    for dirpath, dirnames, filenames in os.walk(SCAN_ROOT):
-        dirnames[:] = sorted(d for d in dirnames
-                             if d != "generated" and not d.startswith(".tmp_"))
-        for fn in sorted(filenames):
-            if fn.endswith((".c", ".h")):
-                yield os.path.join(dirpath, fn)
+def iter_files(scope):
+    # Non-arch scope = kernel-image source (`init`, `lib`, `mm`, `fs`, ...)
+    # minus `arch/`; the arch tree is scan 1 and `.build/` is out-of-tree
+    # build output.  `tools/`, `samples/` and `Documentation/` are not built
+    # into the kernel image and are excluded.
+    if scope == "arch":
+        roots = [SCAN_ROOT]
+    else:
+        roots = [os.path.join(KERNEL_DIR, d) for d in KERNEL_IMAGE_DIRS
+                 if os.path.isdir(os.path.join(KERNEL_DIR, d))]
+    for root in roots:
+        for dirpath, dirnames, filenames in os.walk(root):
+            rel = os.path.relpath(dirpath, ROOT)
+            keep = []
+            for d in dirnames:
+                if d == "generated" or d.startswith(".tmp_"):
+                    continue
+                child = os.path.normpath(os.path.join(rel, d))
+                if scope != "arch" and (path_has_foreign_dir(child)
+                                        or ".build" in child.split(os.sep)):
+                    continue
+                keep.append(d)
+            dirnames[:] = sorted(keep)
+            if scope != "arch" and (path_has_foreign_dir(rel)
+                                    or ".build" in rel.split(os.sep)):
+                continue
+            for fn in sorted(filenames):
+                if fn.endswith((".c", ".h")):
+                    yield os.path.join(dirpath, fn)
 
 
 def scan_file(path):
@@ -535,9 +602,11 @@ def scan_file(path):
     return out
 
 
-def emit():
+def emit(scope):
+    nonarch = scope != "arch"
+    prefix = "nonarch-" if nonarch else ""
     sites = []  # (relpath, line, mnemonic, class, form)
-    for path in iter_files():
+    for path in iter_files(scope):
         rel = os.path.relpath(path, ROOT)
         for line, mn, cls, form in scan_file(path):
             sites.append((rel, line, mn, cls, form))
@@ -548,38 +617,54 @@ def emit():
     class_forms = defaultdict(set)
     mnemonic_classes = defaultdict(Counter)
     file_class = defaultdict(Counter)
+    isa_sites = Counter()
     for rel, line, mn, cls, form in sites:
         class_files[cls].add(rel)
         class_forms[cls].add(form)
         mnemonic_classes[cls][mn] += 1
         file_class[rel][cls] += 1
+        if nonarch:
+            isa_sites[isa_class(rel)] += 1
 
     os.makedirs(OUT_DIR, exist_ok=True)
 
     # inline-asm.tsv ------------------------------------------------------
-    with open(os.path.join(OUT_DIR, "inline-asm.tsv"), "w") as fh:
+    with open(os.path.join(OUT_DIR, prefix + "inline-asm.tsv"), "w") as fh:
         fh.write("path\tline\tclass\tform_b64\toccurrences_of_form\n")
         for rel, line, mn, cls, form in sorted(sites):
             b64 = base64.b64encode(form.encode()).decode()
             fh.write(f"{rel}\t{line}\t{cls}\t{b64}\t{form_counts[form]}\n")
 
     # inline-asm-summary.tsv ---------------------------------------------
-    with open(os.path.join(OUT_DIR, "inline-asm-summary.tsv"), "w") as fh:
+    with open(os.path.join(OUT_DIR, prefix + "inline-asm-summary.tsv"), "w") as fh:
         fh.write("class\tsites\tfiles\n")
         for cls in CLASSES:
             if class_sites.get(cls):
                 fh.write(f"{cls}\t{class_sites[cls]}\t{len(class_files[cls])}\n")
 
-    # SUMMARY-C.md --------------------------------------------------------
+    # SUMMARY-C.md / SUMMARY-nonarch-C.md --------------------------------
     total_sites = len(sites)
     distinct_forms = len(form_counts)
     lines = []
-    lines.append("# Inline assembly inventory — kernel/arch/x86 C/H sources\n")
-    lines.append("Layer-4 (machine primitives) inline-asm surface, C sources only.")
-    lines.append("Assembly `.S` surface is inventoried separately in "
-                 "`s-files.tsv` / `s-directives.tsv` (AsmFiles).\n")
+    if not nonarch:
+        lines.append("# Inline assembly inventory — kernel/arch/x86 C/H sources\n")
+        lines.append("Layer-4 (machine primitives) inline-asm surface, C sources only.")
+        lines.append("Assembly `.S` surface is inventoried separately in "
+                     "`s-files.tsv` / `s-directives.tsv` (AsmFiles).\n")
+    else:
+        lines.append("# Inline assembly inventory — x86 C/H outside "
+                     "`kernel/arch/x86`\n")
+        lines.append("Layer-4 inline-asm surface in the kernel-image source "
+                     "under `kernel/` excluding `arch/x86` and non-x86 source "
+                     "trees (`drivers/.../<arch>`, `lib/*/<arch>`).  AMD/Intel "
+                     "GPU directories are split as `gpu`.  Files are scanned "
+                     "textually, so `#ifdef`-guarded other-ISA or GPU asm "
+                     "inside generic `.c/.h` remains in the total as `misc`; "
+                     "the arch-x86-specific byte counts are in the committed "
+                     "`SUMMARY-S.md` / `SUMMARY-C.md`.\n")
     lines.append("## Method\n")
-    lines.append("* Scan root: `kernel/arch/x86`, extensions `.c` and `.h`, "
+    root_txt = "`kernel/arch/x86`" if not nonarch else "`kernel/` (non-arch)"
+    lines.append(f"* Scan root: {root_txt}, extensions `.c` and `.h`, "
                  "excluding `include/generated` and build output.")
     lines.append("* `asm` / `__asm__` / `asm_inline` / `asm goto` statements are "
                  "tokenized (comments stripped); the template is taken before "
@@ -596,6 +681,9 @@ def emit():
     lines.append(f"* classified instruction sites: **{total_sites}**")
     lines.append(f"* distinct instruction forms: **{distinct_forms}**")
     lines.append(f"* classes with at least one site: {len(class_sites)}\n")
+    if nonarch:
+        lines.append(f"* ISA split: x86 {isa_sites['x86']}, "
+                     f"foreign {isa_sites['foreign']}, gpu {isa_sites['gpu']}\n")
     lines.append("## Per-class totals\n")
     lines.append("| class | sites | files | distinct forms | top mnemonics |")
     lines.append("|---|---:|---:|---:|---|")
@@ -625,14 +713,20 @@ def emit():
                  f"{sum(class_sites.values())} = classified instruction sites "
                  f"printed by `scan-inline-asm.py` = {total_sites}. "
                  f"Distinct forms = {distinct_forms}.")
-    lines.append("\nCommand: `python3 experiments/a-asm/scan-inline-asm.py`")
-    with open(os.path.join(OUT_DIR, "SUMMARY-C.md"), "w") as fh:
+    cmd = ("python3 experiments/a-asm/scan-inline-asm.py"
+           + (" --whole-tree" if nonarch else ""))
+    lines.append(f"\nCommand: `{cmd}`")
+    summary_name = "SUMMARY-C.md" if not nonarch else "SUMMARY-nonarch-C.md"
+    with open(os.path.join(OUT_DIR, summary_name), "w") as fh:
         fh.write("\n".join(lines) + "\n")
 
     # printed report ------------------------------------------------------
-    print(f"files scanned with asm: {len(file_class)}")
+    print(f"scope={scope} files scanned with asm: {len(file_class)}")
     print(f"classified instruction sites: {total_sites}")
     print(f"distinct instruction forms: {distinct_forms}")
+    if nonarch:
+        print(f"ISA x86={isa_sites['x86']} foreign={isa_sites['foreign']} "
+              f"gpu={isa_sites['gpu']}")
     print()
     print(f"{'class':<16}{'sites':>8}{'files':>8}{'forms':>8}")
     for cls in CLASSES:
@@ -648,4 +742,8 @@ def emit():
 
 
 if __name__ == "__main__":
-    emit()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--whole-tree", dest="scope", action="store_const",
+                        const="nonarch", default="arch",
+                        help="scan inline asm outside kernel/arch/x86")
+    emit(parser.parse_args().scope)

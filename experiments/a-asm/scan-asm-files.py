@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0
-"""Inventory the assembly surface under kernel/arch/x86.
+"""Inventory the assembly surface layer 4 must cover, from `.S/.s/.asm`.
 
-Walks kernel/arch/x86, skips include/generated and any directory named
+Two scopes are produced by the same classifier:
+
+  arch scan (default)   `kernel/arch/x86` — the arch entry/context/crypto
+                        surface.  Writes `s-files.tsv`, `s-directives.tsv`,
+                        `SUMMARY-S.md`.
+  whole-tree scan       everything under `kernel/` that the x86 build
+                        compiles, skipping other architectures.  This adds
+                        the x86 asm that lives *outside* `arch/x86`
+                        (`lib/crypto/x86`, `lib/crc/x86`, generic `.S`).
+                        Writes `nonarch-s-files.tsv`,
+                        `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md`.
+
+Walks the scan root, skips include/generated and any directory named
 `generated`, skips *.mod*, reads every *.S / *.s / *.asm file.  For each line
 whose first token is an instruction mnemonic / AT&T-suffixed form or an
 assembler directive (leading `.`), the token is mapped to exactly one semantic
-class and counted.  Writes:
+class and counted.
 
-  s-files.tsv       path, dir_group, class, forms, lines, notes
-  s-directives.tsv  form, class, files, occurrences
-  SUMMARY-S.md      per-class totals (files, occurrences) + top files/class
-
-Run:  python3 experiments/a-asm/scan-asm-files.py
+Run:  python3 experiments/a-asm/scan-asm-files.py            # arch scope
+      python3 experiments/a-asm/scan-asm-files.py --whole-tree
 """
 
+import argparse
 import os
 import re
 import sys
@@ -22,7 +32,8 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SCAN_DIR = os.path.join(ROOT, "kernel", "arch", "x86")
+ARCH_DIR = os.path.join(ROOT, "kernel", "arch", "x86")
+KERNEL_DIR = os.path.join(ROOT, "kernel")
 OUT_DIR = HERE
 
 EXTS = (".S", ".s", ".asm")
@@ -40,6 +51,7 @@ CLASS_NAMES = [
     "barriers", "percpu", "fpu_simd", "io_port", "string_ops", "syscall",
     "time", "crypto", "stack", "data_mov", "alu", "branch", "misc",
 ]
+
 
 # Ordered instruction rules: first match wins.  Rules are anchored so that
 # e.g. `call` does not swallow `callq`, `push` does not swallow `pushfq`.
@@ -273,7 +285,7 @@ for _t in (
     SYMBOL_CLASS[_t] = "stack"
 
 
-def dir_group(rel):
+def dir_group_arch(rel):
     """Immediate directory group as used in the deliverable examples
     (`entry`, `entry/vdso`, `kernel`, `lib`, ...)."""
     m = re.match(r"^kernel/arch/x86/?(.*)$", rel)
@@ -287,13 +299,74 @@ def dir_group(rel):
     return parts[0]
 
 
-def find_files():
+def dir_group_plain(rel):
+    """Group by the first two path components below `kernel/`."""
+    rest = rel.removeprefix("kernel/")
+    parts = os.path.dirname(rest).split("/")
+    parts = [p for p in parts if p]
+    return "/".join(parts[:2]) if parts else "."
+
+
+# Non-x86 source trees skipped by the whole-tree (non-arch) scope.  Paths are
+# relative to the repository root.  Other architectures' asm is never built
+# into the x86 kernel, and `tools/`/`scripts/` are host programs.
+FOREIGN_DIRS = (
+    "kernel/arch",
+    "kernel/tools",
+    "kernel/scripts",
+    "kernel/lib/crypto/arm", "kernel/lib/crypto/arm64",
+    "kernel/lib/crypto/mips", "kernel/lib/crypto/powerpc",
+    "kernel/lib/crypto/riscv", "kernel/lib/crypto/s390",
+    "kernel/lib/crypto/sparc",
+    "kernel/lib/crc/arm", "kernel/lib/crc/arm64",
+    "kernel/lib/crc/powerpc", "kernel/lib/crc/sparc",
+    "kernel/lib/raid/xor/powerpc", "kernel/lib/raid/xor/riscv",
+    "kernel/lib/raid/xor/sparc",
+)
+
+# `.S/.s/.asm` under `kernel/` outside `arch/` that are not x86 machine code:
+# other-ISA firmware/glue and GPU (not CPU) shader programs.  They are
+# inventoried but split out so the layer-4 CPU number stays honest.
+NON_X86_FILES = (
+    "kernel/drivers/block/swim_asm.S",             # m68k swim
+    "kernel/drivers/scsi/arm/acornscsi-io.S",      # arm
+    "kernel/drivers/net/wan/wanxlfw.S",            # arm/ppc firmware
+    "kernel/drivers/memory/ti-emif-sram-pm.S",     # arm
+    "kernel/drivers/watchdog/octeon-wdt-nmi.S",    # mips
+    "kernel/drivers/soc/bcm/brcmstb/pm/s2-mips.S",  # mips
+    "kernel/drivers/soc/bcm/brcmstb/pm/s3-mips.S",  # mips
+)
+NON_X86_DIRS = (
+    "kernel/drivers/gpu/drm/amd/",                 # AMD GPU ISA
+    "kernel/drivers/gpu/drm/i915/",                # Intel GPU ISA
+)
+
+
+def isa_class(rel):
+    if any(rel.startswith(d) for d in NON_X86_DIRS):
+        return "gpu"
+    if rel in NON_X86_FILES:
+        return "foreign"
+    return "x86"
+
+
+def find_files(scan_dirs, foreign=()):
     out = []
-    for dirpath, dirnames, filenames in os.walk(SCAN_DIR):
-        dirnames[:] = sorted(d for d in dirnames if d != "generated")
-        for fn in filenames:
-            if fn.endswith(EXTS) and ".mod" not in fn:
-                out.append(os.path.join(dirpath, fn))
+    for base in scan_dirs:
+        for dirpath, dirnames, filenames in os.walk(base):
+            rel = os.path.relpath(dirpath, ROOT)
+            keep = []
+            for d in dirnames:
+                if d == "generated":
+                    continue
+                child = os.path.normpath(os.path.join(rel, d))
+                if any(child == f or child.startswith(f + "/") for f in foreign):
+                    continue
+                keep.append(d)
+            dirnames[:] = sorted(keep)
+            for fn in filenames:
+                if fn.endswith(EXTS) and ".mod" not in fn:
+                    out.append(os.path.join(dirpath, fn))
     return sorted(out)
 
 
@@ -315,9 +388,29 @@ def class_counts(path):
     return per_class, per_tok, lines
 
 
-def main():
+def main(scope):
     os.makedirs(OUT_DIR, exist_ok=True)
-    files = find_files()
+    if scope == "arch":
+        files = find_files([ARCH_DIR])
+        prefix, dir_group = "", dir_group_arch
+        title = "# Assembly surface: `kernel/arch/x86` (.S/.s/.asm)"
+        note = ""
+    else:
+        files = find_files([KERNEL_DIR], FOREIGN_DIRS)
+        prefix, dir_group = "nonarch-", dir_group_plain
+        title = ("# Assembly surface: x86 asm outside `kernel/arch/x86` "
+                 "(.S/.s/.asm)")
+        note = ("Scope is everything under `kernel/` that the x86 build "
+                "compiles, excluding `arch/` and non-x86 source trees "
+                "(`lib/*/<arch>`, `tools/`, `scripts/`).  Files that are "
+                "another ISA's firmware/glue (`foreign`) or GPU shader "
+                "programs (`gpu`) are inventoried but split out of the CPU "
+                "total.\n\n")
+    nonarch = scope != "arch"
+    files_out = os.path.join(OUT_DIR, prefix + "s-files.tsv")
+    forms_out = os.path.join(OUT_DIR, prefix + "s-directives.tsv")
+    summary_out = os.path.join(OUT_DIR, "SUMMARY-S.md" if scope == "arch"
+                               else "SUMMARY-nonarch.md")
 
     file_rows = []
     token_files = defaultdict(set)
@@ -336,30 +429,40 @@ def main():
         ordered = per_class.most_common()
         class_ = ordered[0][0] if ordered else "misc"
         runner = ordered[1][0] if len(ordered) > 1 else "-"
+        isa = isa_class(rel) if nonarch else "x86"
         file_rows.append((
-            rel, dir_group(rel), class_, len(per_tok), lines,
+            rel, dir_group(rel), *((isa,) if nonarch else ()), class_,
+            len(per_tok), lines,
             (f"runner-up={runner}" if runner != "-" else "single-class"),
         ))
 
-    with open(os.path.join(OUT_DIR, "s-files.tsv"), "w", encoding="utf-8") as fh:
-        fh.write("path\tdir_group\tclass\tforms\tlines\tnotes\n")
+    with open(files_out, "w", encoding="utf-8") as fh:
+        fh.write("path\tdir_group\t" + ("isa\t" if nonarch else "")
+                 + "class\tforms\tlines\tnotes\n")
         for row in file_rows:
             fh.write("\t".join(str(x) for x in row) + "\n")
 
     forms = sorted(token_occ)
     dir_rows = [(t, classify(t), len(token_files[t]), token_occ[t]) for t in forms]
     dir_rows.sort(key=lambda x: (-x[3], x[0]))
-    with open(os.path.join(OUT_DIR, "s-directives.tsv"), "w", encoding="utf-8") as fh:
+    with open(forms_out, "w", encoding="utf-8") as fh:
         fh.write("form\tclass\tfiles\toccurrences\n")
         for t, cls, nf, occ in dir_rows:
             fh.write(f"{t}\t{cls}\t{nf}\t{occ}\n")
+
+    # per-ISA split (non-arch scope only): the layer-4 CPU surface is `x86`.
+    isa_occ = Counter()
+    if nonarch:
+        for rel, c in fc.items():
+            isa_occ[isa_class(rel)] += sum(c.values())
 
     total_occ = sum(token_occ.values())
     per_class_occ = Counter()
     per_class_files = defaultdict(set)
     for t, cls, nf, occ in dir_rows:
         per_class_occ[cls] += occ
-    for rel, cls, *_ in ((r[0], r[2]) for r in file_rows):
+    cls_idx = 3 if nonarch else 2
+    for rel, cls in ((r[0], r[cls_idx]) for r in file_rows):
         per_class_files[cls].add(rel)
     # reconcile
     assert total_occ == grand == sum(per_class_occ.values()), (
@@ -374,8 +477,10 @@ def main():
             if n > 0:
                 per_class_files_any[cls].add(rel)
 
-    with open(os.path.join(OUT_DIR, "SUMMARY-S.md"), "w", encoding="utf-8") as fh:
-        fh.write("# Assembly surface: `kernel/arch/x86` (.S/.s/.asm)\n\n")
+    with open(summary_out, "w", encoding="utf-8") as fh:
+        fh.write(title + "\n\n")
+        if note:
+            fh.write(note)
         fh.write(f"- Files scanned: **{len(file_rows)}**\n")
         fh.write(f"- Distinct forms: **{len(dir_rows)}**\n")
         fh.write(f"- Total form occurrences: **{total_occ}**\n\n")
@@ -406,13 +511,20 @@ def main():
                 fh.write(f"| {rel} | {occ} |\n")
             fh.write("\n")
 
-    print(f"files={len(file_rows)} distinct_forms={len(dir_rows)} "
+    print(f"scope={scope} files={len(file_rows)} distinct_forms={len(dir_rows)} "
           f"total_occurrences={total_occ}")
     for cls in CLASS_NAMES:
         print(f"  {cls}: files={len(per_class_files[cls])} "
               f"occ={per_class_occ[cls]}")
+    if nonarch:
+        print(f"  ISA x86={isa_occ['x86']} foreign={isa_occ['foreign']} "
+              f"gpu={isa_occ['gpu']}")
     print(f"RECONCILE per-class-sum={sum(per_class_occ.values())} grand={grand}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--whole-tree", dest="scope", action="store_const",
+                        const="nonarch", default="arch",
+                        help="scan x86 asm outside kernel/arch/x86")
+    main(parser.parse_args().scope)
