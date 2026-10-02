@@ -31,6 +31,7 @@ int kfifo_dynamic(struct request *request)
 	struct state_value *value = bpf_map_lookup_elem(&state, &key);
 	struct __kfifo fifo;
 	u32 size = request->size;
+	int rc;
 
 	if (!value
 #ifndef UNBOUNDED_SIZE
@@ -38,7 +39,14 @@ int kfifo_dynamic(struct request *request)
 #endif
 	    )
 		return -1;
-	return __kfifo_init(&fifo, value->data, size, 2);
+	rc = __kfifo_init(&fifo, value->data, size, 2);
+	if (rc)
+		return rc;
+	value->produced = fifo.in;
+	value->consumed = fifo.out;
+	value->mask = fifo.mask;
+	value->esize = fifo.esize;
+	return fifo.mask;
 }
 
 char LICENSE[] SEC("license") = "GPL";

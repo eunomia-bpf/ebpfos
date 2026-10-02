@@ -16,6 +16,11 @@ sh experiments/kfifo-ir-capacity/run.sh \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-binding-x86-v6-wide-short-20261002 \
   results/kfifo-ir-capacity-<run>
+sh experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-lifecycle-persistent16migraterename-20261003 \
+  results/kfifo-binding-x86-v5-wide3-20261002 \
+  results/kfifo-ir-capacity-dynamic-kvm-<run>
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -30,9 +35,19 @@ The separate `dynamic_probe.bpf.c` supplies a runtime size constrained by
 the entry to either 16 or 32 bytes. LLVM `LazyValueInfo` finds a 32-byte
 unsigned upper bound at the initializer call, and that bound passes the
 32-byte DWARF array check. Compiling the same fixture without the entry
-constraint produces an unbounded range that the extractor rejects. The
-dynamic fixture was analyzed on the host only; it was not loaded or
-executed in KVM.
+constraint produces an unbounded range that the extractor rejects.
+
+The dynamic fixture also ran in four-vCPU KVM at
+`results/kfifo-ir-capacity-dynamic-kvm-20261002/`. The wrapper linked the
+unchanged-C-derived `__kfifo_init` method after the recorded bit-scan
+lowering. The stock verifier admitted it. Calls with 16 and 32 byte
+requests returned masks 7 and 15 for two-byte elements, and two direct
+map lookups checked those masks, zero counters and element size. The
+bounded LLVM upper bound (32 bytes) passed the DWARF array check before
+code generation. The wrapper writes scalar state by hand; the generated
+binding header is diagnostic here and is not used by the executing BPF
+program. This demonstrates dynamic initializer execution with a map-backed
+buffer, not automatic stateful takeover.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
