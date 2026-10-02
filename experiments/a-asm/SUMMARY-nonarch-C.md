@@ -13,7 +13,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * classified instruction sites: **5687**
 * distinct instruction forms: **2405**
-* classes with at least one site: 11
+* classes with at least one site: 12
 
 * ISA split: x86 5687, foreign 0, gpu 0
 
@@ -23,7 +23,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 |---|---:|---:|---:|---|
 | entry | 0 | 0 | 0 | — |
 | interrupt | 2 | 2 | 2 | `hlt` (1), `cli` (1) |
-| context_switch | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
+| context_switch | 22 | 8 | 17 | `str` (22) |
 | page_table | 0 | 0 | 0 | — |
 | msr | 1 | 1 | 1 | `msr` (1) |
 | atomics | 2 | 2 | 2 | `xchgl` (2) |
@@ -36,8 +36,9 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | time | 0 | 0 | 0 | — |
 | crypto | 3 | 1 | 3 | `crc32l` (1), `crc32w` (1), `crc32b` (1) |
 | alu | 381 | 2 | 113 | `adcx` (142), `mulxq` (94), `adox` (69), `adoxq` (24), `adcxq` (15) |
+| stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 397 | 43 | 142 | `.option` (129), `.long` (48), `.align` (44), `.previous` (19), `.p2align` (18) |
-| misc | 3177 | 125 | 1401 | `ldq` (294), `xor` (270), `movq` (263), `vle8` (103), `mov` (90) |
+| misc | 3155 | 125 | 1384 | `ldq` (294), `xor` (270), `movq` (263), `vle8` (103), `mov` (90) |
 | **total** | **5687** | **149** | **2405** | |
 
 ## Top files per class
@@ -47,13 +48,13 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/firmware/efi/libstub/x86-stub.c` — 1
 * `kernel/drivers/pci/hotplug/cpqphp_nvram.c` — 1
 
-### context_switch (43 sites, 7 files)
+### context_switch (22 sites, 8 files)
 
-* `kernel/drivers/pnp/pnpbios/bioscalls.c` — 19
-* `kernel/drivers/cpufreq/speedstep-smi.c` — 6
-* `kernel/lib/zstd/common/cpu.h` — 6
-* `kernel/drivers/char/toshiba.c` — 4
-* `kernel/drivers/crypto/padlock-aes.c` — 4
+* `kernel/drivers/cpufreq/sa1110-cpufreq.c` — 6
+* `kernel/drivers/net/ethernet/i825xx/ether1.c` — 4
+* `kernel/drivers/power/reset/at91-reset.c` — 3
+* `kernel/drivers/power/reset/at91-sama5d2_shdwc.c` — 3
+* `kernel/drivers/clk/pxa/clk-pxa.c` — 2
 
 ### msr (1 sites, 1 files)
 
@@ -97,6 +98,14 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/lib/crypto/x86/curve25519.h` — 369
 * `kernel/lib/crypto/mpi/longlong.h` — 12
 
+### stack (43 sites, 7 files)
+
+* `kernel/drivers/pnp/pnpbios/bioscalls.c` — 19
+* `kernel/drivers/cpufreq/speedstep-smi.c` — 6
+* `kernel/lib/zstd/common/cpu.h` — 6
+* `kernel/drivers/char/toshiba.c` — 4
+* `kernel/drivers/crypto/padlock-aes.c` — 4
+
 ### directive (397 sites, 43 files)
 
 * `kernel/lib/raid6/rvv.c` — 108
@@ -105,7 +114,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/include/linux/btf_ids.h` — 24
 * `kernel/drivers/scsi/mac_esp.c` — 22
 
-### misc (3177 sites, 125 files)
+### misc (3155 sites, 125 files)
 
 * `kernel/lib/raid/xor/alpha/xor.c` — 590
 * `kernel/lib/crypto/x86/curve25519.h` — 315

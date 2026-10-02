@@ -37,7 +37,7 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 |---|---:|---:|---:|---:|---:|
 | entry | 2261 | 183 | 0 | 0 | 2444 |
 | interrupt | 129 | 0 | 26 | 2 | 157 |
-| context_switch | 80 | 53 | 90 | 43 | 266 |
+| context_switch | 80 | 53 | 19 | 22 | 174 |
 | page_table | 1 | 0 | 4 | 0 | 5 |
 | msr | 57 | 0 | 11 | 1 | 69 |
 | atomics | 49 | 2 | 53 | 2 | 106 |
@@ -50,12 +50,12 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 3 | 506 |
 | alu | 2476 | 1351 | 89 | 381 | 4297 |
-| **primitive subtotal** | **10847** | **4149** | **550** | **2113** | **17659** |
-| stack | 1567 | 116 | — | — | 1683 |
+| **primitive subtotal** | **10847** | **4149** | **479** | **2092** | **17567** |
+| stack | 1567 | 116 | 92 | 43 | 1818 |
 | data_mov | 3113 | 563 | — | — | 3676 |
 | branch | 805 | 198 | — | — | 1003 |
 | directive | 3041 | 1561 | 108 | 397 | 5107 |
-| misc | 3906 | 5421 | 782 | 3177 | 13286 |
+| misc | 3906 | 5421 | 761 | 3155 | 13243 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
@@ -67,6 +67,13 @@ sites); `crypto` has no arch inline sites but 3 non-arch inline sites;
 extensions, and C inline `adc`/`sbb`/`mulx`/`adcx`/`adox`/`andn`/`pext`/
 `rorx`/`shlx`/`tzcnt`/… .  Byte/bit-shuffle SIMD (`pshufb`, `palignr`) is
 counted under `fpu_simd`.
+
+`stack` and `context_switch` mean the same thing in both surfaces:
+`push`/`pop`/`pushf`/`leave`/`enter` are `stack` frame ops, while
+`context_switch` is segment/control-register switching (`lgdt`, `lidt`,
+`ltr`, `str`, `lldt`, `lmsw`, `sgdt`, `sidt`, `sldt`, plus the `.S`
+`SWITCH_TO_*`/CR3 macros and Xen entry stubs).  The inline scanner counts
+push/pop as `stack` too, so a mnemonic keeps one class across surfaces.
 
 `directive` counts assembler/layout directives (`.pushsection`, `.set`,
 `.macro`, `.byte`, `.align`, …) and mode directives (`.code16/32/64`,

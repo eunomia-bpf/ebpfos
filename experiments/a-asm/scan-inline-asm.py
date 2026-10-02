@@ -97,6 +97,7 @@ CLASSES = [
     "time",
     "crypto",
     "alu",
+    "stack",
     "directive",
     "misc",
 ]
@@ -386,8 +387,14 @@ ATOMIC_RMW = {"addl", "subl", "incl", "decl", "andl", "orl", "xorl",
 MSR = {"rdmsr", "wrmsr", "rdmsrl", "wrmsrl", "rdmsrq", "wrmsrq",
        "rdmsr_safe", "wrmsr_safe"}
 PAGE_TABLE = {"invlpg", "invpcid", "invlpga", "mov_cr3"}
-CONTEXT_SWITCH = {"push", "pop", "pushf", "popf", "pushfl", "popfl",
-                  "pushfq", "popfq", "pushq", "popq", "pushl", "popl"}
+# Stack-frame ops (matches scan-asm-files.py: push/pop are `stack`,
+# `context_switch` is descriptor/CR3 switching).
+STACK = {"push", "pushw", "pushl", "pushq", "pushf", "pushfl", "pushfq",
+         "pusha", "pushal", "push_cd", "pop", "popw", "popl", "popq",
+         "popf", "popfl", "popfq", "popa", "popal", "pop_cd",
+         "leave", "enter"}
+CONTEXT_SWITCH = {"lgdt", "lgdtl", "lidt", "lidtl", "ltr", "str", "lldt",
+                  "lmsw", "sgdt", "sgdtl", "sidt", "sldt"}
 FPU_SIMD = {
     "fxsave", "fxsave64", "fxrstor", "fxrstor64", "fnsave", "frstor",
     "fsave", "fldenv", "fstenv", "fnstenv", "fldcw", "fnstcw", "fstcw",
@@ -519,6 +526,8 @@ def classify(mnemonic, prefixes, instr):
     # cr3 manipulation is a page-table operation
     if m in ("movl", "movq", "mov") and re.search(r"%+cr3", low):
         return "page_table"
+    if m in STACK:
+        return "stack"
     if m in CONTEXT_SWITCH:
         return "context_switch"
     if _is_simd(m):

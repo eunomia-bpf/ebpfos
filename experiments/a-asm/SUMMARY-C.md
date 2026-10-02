@@ -14,7 +14,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 
 * classified instruction sites: **1440**
 * distinct instruction forms: **936**
-* classes with at least one site: 15
+* classes with at least one site: 16
 
 ## Per-class totals
 
@@ -22,7 +22,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 |---|---:|---:|---:|---|
 | entry | 0 | 0 | 0 | — |
 | interrupt | 26 | 18 | 9 | `int3` (8), `hlt` (7), `int` (4), `sti` (3), `cli` (2) |
-| context_switch | 90 | 17 | 46 | `pop` (17), `push` (15), `pushl` (13), `pushq` (11), `pushfl` (9) |
+| context_switch | 19 | 5 | 12 | `lldt` (4), `lidt` (3), `ltr` (3), `lgdt` (2), `sldt` (2) |
 | page_table | 4 | 3 | 4 | `mov` (2), `invpcid` (1), `invlpg` (1) |
 | msr | 11 | 6 | 2 | `wrmsr` (6), `rdmsr` (5) |
 | atomics | 53 | 16 | 46 | `addl` (6), `cmpxchgl` (4), `cmpxchg8b` (4), `cmpxchg` (4), `xchgl` (4) |
@@ -35,8 +35,9 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 | time | 2 | 2 | 2 | `rdpmc` (1), `rdtsc` (1) |
 | crypto | 0 | 0 | 0 | — |
 | alu | 89 | 15 | 48 | `adcl` (54), `adcq` (19), `sbbl` (5), `mul` (2), `rdrand` (1) |
+| stack | 92 | 18 | 48 | `pop` (17), `push` (15), `pushl` (13), `pushq` (11), `pushfl` (9) |
 | directive | 108 | 23 | 64 | `.popsection` (17), `.pushsection` (16), `.global` (16), `.byte` (13), `.align` (11) |
-| misc | 782 | 128 | 538 | `movl` (148), `mov` (78), `movq` (45), `call` (29), `addl` (27) |
+| misc | 761 | 125 | 524 | `movl` (148), `mov` (78), `movq` (45), `call` (29), `addl` (27) |
 | **total** | **1440** | **162** | **936** | |
 
 ## Top files per class
@@ -49,13 +50,13 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/kernel/uprobes.c` — 2
 * `kernel/arch/x86/boot/compressed/error.c` — 1
 
-### context_switch (90 sites, 17 files)
+### context_switch (19 sites, 5 files)
 
-* `kernel/arch/x86/kernel/uprobes.c` — 11
-* `kernel/arch/x86/kernel/rethook.c` — 10
-* `kernel/arch/x86/boot/cpuflags.c` — 8
-* `kernel/arch/x86/include/asm/apm.h` — 8
-* `kernel/arch/x86/include/asm/sync_core.h` — 8
+* `kernel/arch/x86/include/asm/desc.h` — 12
+* `kernel/arch/x86/boot/pm.c` — 2
+* `kernel/arch/x86/hyperv/hv_crash.c` — 2
+* `kernel/arch/x86/include/asm/kvm_host.h` — 2
+* `kernel/arch/x86/boot/compressed/idt_64.c` — 1
 
 ### page_table (4 sites, 3 files)
 
@@ -136,6 +137,14 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/um/asm/checksum_32.h` — 10
 * `kernel/arch/x86/um/asm/checksum.h` — 9
 
+### stack (92 sites, 18 files)
+
+* `kernel/arch/x86/kernel/uprobes.c` — 11
+* `kernel/arch/x86/kernel/rethook.c` — 10
+* `kernel/arch/x86/boot/cpuflags.c` — 8
+* `kernel/arch/x86/include/asm/apm.h` — 8
+* `kernel/arch/x86/include/asm/sync_core.h` — 8
+
 ### directive (108 sites, 23 files)
 
 * `kernel/arch/x86/kernel/alternative.c` — 16
@@ -144,7 +153,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/kernel/uprobes.c` — 9
 * `kernel/arch/x86/include/asm/runtime-const.h` — 6
 
-### misc (782 sites, 128 files)
+### misc (761 sites, 125 files)
 
 * `kernel/arch/x86/lib/usercopy_32.c` — 87
 * `kernel/arch/x86/lib/string_32.c` — 52
