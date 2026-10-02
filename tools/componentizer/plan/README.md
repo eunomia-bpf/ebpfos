@@ -90,6 +90,9 @@ pointer positions. The contract repeats this as `imports[].type_evidence`.
 the pointee type, pointer provenance, ownership, lifetime, calling context,
 or that the function is admitted as a callable kfunc. Missing or ambiguous BTF
 functions, unsupported aggregate signatures, and mismatches remain explicit.
+`btf_set8_membership.py` separately compares those FUNC IDs with resolved
+static set8 entries in the same `vmlinux`. It reports absence or membership,
+not live callable admission; later module registration is outside this audit.
 `import_dwarf_compare.py` uses the same-build object DWARF to compare C return
 and argument type names between the consumer declaration and provider
 definition, including pointer pointee names and qualifiers. Its per-pair
