@@ -504,6 +504,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                     return true;
                   }
                   if (name != "ebpfos-arena-abi") return false;
+                  passes.addPass(LowerWideMulCompare());
                   passes.addPass(ArenaABI());
                   return true;
                 });
