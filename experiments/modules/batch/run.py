@@ -663,6 +663,9 @@ def main():
             code, guest, runner = fixture_results[fixture["name"]]
             fixture_folder = fixture_folders[fixture["name"]]
             result["evidence"] += ";" + str(fixture_folder.relative_to(ROOT))
+            if args.generated_packages:
+                result["evidence"] += ";" + str(packages[fixture["name"]]
+                                                  .parent.relative_to(ROOT))
             result["package_frontend"] = package_frontends[fixture["name"]]
             package = (packages[fixture["name"]] / "provider.bpf.o"
                        if args.generated_packages else
