@@ -7,6 +7,9 @@ matching-image `f.so`, `p.so`, `u.so`, `abi.so`, and `arena.ll` compiler
 artifacts. The result directory keeps hashes, compiler output, both BPF ELFs,
 and the four-vCPU KVM guest log. The runner requires a scalar invalid-access
 rejection for the control and stock-verifier admission for the root variant.
+`ARG_INDEX=first-output` selects the first null pointer argument whose
+source uses are only fixed-offset stores within `ROOT_BYTES`; it skips
+functions needing an input, nested pointer, or passed-on pointer.
 
 `ROOT_BYTES` is the actual storage extent being tested. The map value is
 diagnostic compat state: it supplies bounded memory, but it does not establish

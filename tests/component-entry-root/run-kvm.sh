@@ -9,7 +9,8 @@ fi
 unit=$1 function=$2 index=$3 bytes=$4 image=$5 passes=$6 table=$7 pairs=$8 result=$9
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 case "$index" in
-	''|*[!0-9]*) echo "argument index must be decimal" >&2; exit 2 ;;
+	first-output) ;;
+	''|*[!0-9]*) echo "argument index must be decimal or first-output" >&2; exit 2 ;;
 esac
 case "$bytes" in
 	''|*[!0-9]*) echo "root bytes must be decimal" >&2; exit 2 ;;
@@ -38,6 +39,7 @@ for arm in control root; do
 		llvm-link-18 "$work/entry.bc" "$work/map.bc" \
 			-o "$work/$arm/linked-entry.bc" > "$result/link-entry.log" 2>&1
 		P_ROOT_TARGET="$function" P_ROOT_ARG_INDEX="$index" \
+			P_ROOT_BYTES="$bytes" \
 			P_ROOT_INTERNALIZE_TARGET=1 \
 			opt -load-pass-plugin="$work/root.so" -passes=p-entry-root,verify \
 			"$work/$arm/linked-entry.bc" -o "$work/$arm/source.bc" \

@@ -31,9 +31,9 @@
   1,021 executed functions. The generic checked entry-root lowering admitted
   two formerly rejected source closures in paired four-vCPU KVM diagnostics:
   `set_normalized_timespec64` and `calc_wheel_index` (control 0/2, root 2/2).
-  Raw: `results/r-busybox-entry-root-20261002/{recheck,timer}/guest.log`.
+  Automatic fixed-offset output selection passed both; a read-only timer
+  argument left the IR unchanged. Raw: `results/r-busybox-entry-root-20261002/`.
   Both `F_GUEST_END` markers precede QEMU exit 0 (no shutdown `ioperm`).
-  The full 1,021-function metric has not been rerun with this binding.
 - Next: derive entry-root extents and ownership from the component contract,
   rerun the matching-image set, then connect live stateful eventfd or pipe
   handoff. These map-root loads are diagnostic admission, not takeover;

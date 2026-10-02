@@ -6,13 +6,46 @@
 #include <llvm/IR/IRBuilder.h>
 #include <llvm/IR/Instructions.h>
 #include <llvm/IR/InstIterator.h>
+#include <llvm/IR/IntrinsicInst.h>
 #include <llvm/IR/Module.h>
 #include <llvm/Passes/PassBuilder.h>
 #include <llvm/Passes/PassPlugin.h>
 #include <llvm/Transforms/Utils/ValueMapper.h>
+#include <llvm/ADT/SmallPtrSet.h>
 #include <cstdlib>
 
 using namespace llvm;
+
+// Accept only writes through constant offsets from the argument. Reading
+// compat state, passing the pointer onward, or following a nested pointer
+// needs an ownership contract; a synthetic output buffer cannot supply one.
+static bool directOutput(Value *value, const DataLayout &layout, int64_t offset,
+                         uint64_t bytes, SmallPtrSetImpl<Value *> &seen,
+                         bool &wrote) {
+  if (!seen.insert(value).second) return false;
+  for (User *user : value->users()) {
+    if (auto *store = dyn_cast<StoreInst>(user)) {
+      if (store->getPointerOperand() != value || offset < 0) return false;
+      TypeSize size = layout.getTypeStoreSize(store->getValueOperand()->getType());
+      if (size.isScalable() || uint64_t(offset) > bytes ||
+          size.getFixedValue() > bytes - uint64_t(offset)) return false;
+      wrote = true;
+    } else if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
+      APInt step(64, 0);
+      int64_t next;
+      if (!gep->accumulateConstantOffset(layout, step) ||
+          __builtin_add_overflow(offset, step.getSExtValue(), &next) ||
+          !directOutput(gep, layout, next,
+                        bytes, seen, wrote)) return false;
+    } else if (auto *cast = dyn_cast<CastInst>(user)) {
+      if (!cast->getType()->isPointerTy() ||
+          !directOutput(cast, layout, offset, bytes, seen, wrote)) return false;
+    } else if (!isa<DbgInfoIntrinsic>(user)) {
+      return false;
+    }
+  }
+  return true;
+}
 
 static void localizeSubprogram(Function &function) {
   DISubprogram *old = function.getSubprogram();
@@ -41,10 +74,6 @@ public:
     const char *indexText = std::getenv("P_ROOT_ARG_INDEX");
     if (!entry || !map || !targetName || !indexText)
       report_fatal_error("entry-root: missing entry, map, target, or argument index");
-    char *end = nullptr;
-    unsigned long index = std::strtoul(indexText, &end, 10);
-    if (!*indexText || *end)
-      report_fatal_error("entry-root: invalid argument index");
     Function *target = module.getFunction(targetName);
     CallInst *call = nullptr;
     for (Instruction &inst : instructions(*entry))
@@ -53,7 +82,34 @@ public:
           if (call) report_fatal_error("entry-root: multiple target calls");
           call = candidate;
         }
-    if (!call || index >= call->arg_size() ||
+    if (!call) report_fatal_error("entry-root: missing target call");
+    unsigned long index;
+    if (StringRef(indexText) == "first-output") {
+      const char *sizeText = std::getenv("P_ROOT_BYTES");
+      if (!sizeText) report_fatal_error("entry-root: missing root extent");
+      char *end = nullptr;
+      uint64_t bytes = std::strtoull(sizeText, &end, 10);
+      if (!*sizeText || *end || !bytes)
+        report_fatal_error("entry-root: invalid root extent");
+      index = call->arg_size();
+      for (unsigned candidate = 0; candidate < call->arg_size(); ++candidate) {
+        if (!isa<ConstantPointerNull>(call->getArgOperand(candidate))) continue;
+        SmallPtrSet<Value *, 16> seen;
+        bool wrote = false;
+        if (directOutput(target->getArg(candidate), module.getDataLayout(),
+                         0, bytes, seen, wrote) && wrote) {
+          index = candidate;
+          break;
+        }
+      }
+      if (index == call->arg_size()) return PreservedAnalyses::all();
+    } else {
+      char *end = nullptr;
+      index = std::strtoul(indexText, &end, 10);
+      if (!*indexText || *end)
+        report_fatal_error("entry-root: invalid argument index");
+    }
+    if (index >= call->arg_size() ||
         !call->getArgOperand(index)->getType()->isPointerTy() ||
         !isa<ConstantPointerNull>(call->getArgOperand(index)))
       report_fatal_error("entry-root: target argument is not a null pointer");
