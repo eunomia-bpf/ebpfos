@@ -100,4 +100,6 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
     grep -q "^M3_LARGE_ZERO_READ phase=native count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
     grep -q "^M3_LARGE_ZERO_READ phase=component count=$LARGE_ZERO_BYTES" "$RUN/guest.log"
+    grep -q '^M3_ZERO_USER_FAULT phase=native ' "$RUN/guest.log"
+    grep -q '^M3_ZERO_USER_FAULT phase=component ' "$RUN/guest.log"
 fi

@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/mman.h>
 #include <sys/uio.h>
 #include <unistd.h>
 #ifdef EBPFOS_STRUCTOPS_BENCH
@@ -159,6 +160,7 @@ static int vectored_exercise(const char *name, int fd)
             if (first[i] || second[i]) return -1;
     return 0;
 }
+#endif
 
 static int large_zero_exercise(int fd, const char *phase)
 {
@@ -177,6 +179,37 @@ static int large_zero_exercise(int fd, const char *phase)
     return 0;
 }
 
+static int fault_zero_exercise(int fd, const char *phase)
+{
+    long page = sysconf(_SC_PAGESIZE);
+    unsigned char *bytes;
+    ssize_t partial, first;
+    int fault_errno;
+
+    if (page <= 0) return -1;
+    bytes = mmap(NULL, (size_t)page * 2, PROT_READ | PROT_WRITE,
+                 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (bytes == MAP_FAILED) return -1;
+    memset(bytes, 0x5a, (size_t)page);
+    if (mprotect(bytes + page, (size_t)page, PROT_NONE)) goto fail;
+    partial = read(fd, bytes, (size_t)page * 2);
+    if (partial != page) goto fail;
+    for (long i = 0; i < page; i++)
+        if (bytes[i]) goto fail;
+    if (mprotect(bytes, (size_t)page, PROT_NONE)) goto fail;
+    errno = 0;
+    first = read(fd, bytes, (size_t)page);
+    fault_errno = errno;
+    printf("M3_ZERO_USER_FAULT phase=%s partial=%zd first=%zd errno=%d\n",
+           phase, partial, first, fault_errno);
+    munmap(bytes, (size_t)page * 2);
+    return first == -1 && fault_errno == EFAULT ? 0 : -1;
+fail:
+    munmap(bytes, (size_t)page * 2);
+    return -1;
+}
+
+#ifdef M3_SOURCE_PROVIDER
 struct null_writer {
     int fd;
     atomic_ulong calls;
@@ -276,7 +309,8 @@ int main(void)
         printf("M3_LIVE_FD name=%s fd=%d inode_route=attached\n",
                names[i], fd);
         if (exercise(names[i], fd) ||
-            (i == 1 && large_zero_exercise(fd, "native")) ||
+            (i == 1 && (large_zero_exercise(fd, "native") ||
+                        fault_zero_exercise(fd, "native"))) ||
             route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0, &request))
             return 1;
         printf("M3_NATIVE_ROUTE name=%s linux_entries=%llu\n", names[i],
@@ -345,7 +379,8 @@ int main(void)
                 printf("M3_TWO_GATE_HANDOFF_PASS name=%s\n", names[i]);
                 if (exercise(names[i], fd) ||
                     (i != 2 && vectored_exercise(names[i], fd)) ||
-                    (i == 1 && large_zero_exercise(fd, "component"))) return 1;
+                    (i == 1 && (large_zero_exercise(fd, "component") ||
+                                fault_zero_exercise(fd, "component")))) return 1;
 #ifdef EBPFOS_STRUCTOPS_BENCH
                 if (i == 0 && bench_null_write(fd, "l1-component")) return 1;
 #endif
