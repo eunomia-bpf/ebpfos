@@ -1,0 +1,4 @@
+component	runtime_memcpy_expanded	opt_verify	new_bpf_elf	next_codegen_stops
+fs/debugfs/file.c:fops_str	1	pass	no	BUG/WARN asm; x86 register constraint
+fs/debugfs/file.c:fops_str_wo	1	pass	no	BUG/WARN asm; x86 register constraint
+drivers/block/brd	2	pass	no	runtime memset; BUG/WARN asm
