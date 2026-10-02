@@ -108,6 +108,10 @@ not a typed runtime signature or atomicity proof. Consumers Z, M1, and M2 must
 resolve unmapped imports and validate transaction invariants before compiling
 or admitting a compat component. Arena compat safety is isolation, not
 verification.
+Known L1 effect kinds take precedence over native export matches when an
+import has both: the export does not turn a lock, wait, wake, signal, fasync
+or network effect into an object handle. These are proposed service kinds,
+not proof that a kfunc binding exists.
 
 `coverage.tsv` has one row for each module and discovered file table; multiple
 reasons may apply. `taxonomy.tsv` ranks reasons by candidate count.

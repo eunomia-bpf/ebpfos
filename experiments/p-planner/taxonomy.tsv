@@ -3,8 +3,8 @@ unknown_private_ownership	329
 unmapped_import	304
 cross_unit_entry_uncut	278
 assembly_origin_unresolved	248
-btf_type_unverified	244
 split_local_closure	242
+btf_type_unverified	241
 unproved_lock_lifetime	213
 non_wait_blocking	5
 unproved_anchor	4

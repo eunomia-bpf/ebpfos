@@ -369,13 +369,13 @@ def combined_cut(module, plan, data, private, dynamic, solver, definitions, prov
                    signature == data[source]["signatures"].get(callee)]
         imp = {"source": source, "caller": fn, "callee": callee, "location": loc,
                "must_lock": must,
-               "classification": "handle_call" if len(matches) == 1 else
-               "L1_service" if effect and effect != "unresolved_indirect" else
+               "classification": "L1_service" if effect and effect != "unresolved_indirect" else
+               "handle_call" if len(matches) == 1 else
                "unmapped_import"}
-        if len(matches) == 1:
-            imp["provider"] = matches[0][0]
-        elif effect and effect != "unresolved_indirect":
+        if effect and effect != "unresolved_indirect":
             imp["effect_kind"] = effect
+        elif len(matches) == 1:
+            imp["provider"] = matches[0][0]
         imports.append(imp)
     split = collections.Counter(row["classification"] for row in decisions + imports)
     split["inlined_helper"] = len(inline)
@@ -506,11 +506,11 @@ def cut(module, table, data, private, dynamic, solver, providers=None, module_mo
                    if source != module and signature and signature == item["signatures"].get(callee)]
         entry = {"caller": fn, "callee": callee, "location": loc,
                  "must_lock": must,
-                 "classification": "handle_call" if len(matches) == 1 else
-                 "L1_service" if effect and effect != "unresolved_indirect" else
+                 "classification": "L1_service" if effect and effect != "unresolved_indirect" else
+                 "handle_call" if len(matches) == 1 else
                  "unmapped_import"}
-        if len(matches) == 1: entry["provider"] = matches[0][0]
-        elif effect and effect != "unresolved_indirect": entry["effect_kind"] = effect
+        if effect and effect != "unresolved_indirect": entry["effect_kind"] = effect
+        elif len(matches) == 1: entry["provider"] = matches[0][0]
         else: unresolved.add(callee)
         imports.append(entry)
     foreign = []

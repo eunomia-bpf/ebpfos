@@ -118,7 +118,8 @@ objects:
     field_crossings_before: 17
     external_imports_before: 8
     split:
-      handle_call: 24
+      L1_service: 3
+      handle_call: 21
       inlined_helper: 29
       unmapped_import: 1
     transaction_families:
@@ -327,8 +328,8 @@ objects:
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:274
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: eventfd_read
       callee: do_wait_intr_irq
       location: kernel/fs/eventfd.c:230
@@ -345,14 +346,14 @@ objects:
       callee: __wake_up_locked_key
       location: kernel/fs/eventfd.c:238
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: eventfd_release
       callee: __wake_up
       location: kernel/fs/eventfd.c:113
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: eventfd_show_fdinfo
       callee: seq_printf
       location: kernel/fs/eventfd.c:292
@@ -510,7 +511,8 @@ objects:
       matched_dynamic_executions: 12
       weighted_cut_cost: 38
       split:
-        handle_call: 33
+        L1_service: 3
+        handle_call: 30
         inlined_helper: 29
         unmapped_import: 1
       crossings:
@@ -760,15 +762,15 @@ objects:
         callee: __wake_up_locked_key
         location: kernel/fs/eventfd.c:238
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/eventfd.c
         caller: eventfd_release
         callee: __wake_up
         location: kernel/fs/eventfd.c:113
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/eventfd.c
         caller: eventfd_show_fdinfo
         callee: seq_printf
@@ -794,8 +796,8 @@ objects:
         callee: __wake_up_locked_key
         location: kernel/fs/eventfd.c:274
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       inlined_helpers:
       - source: fs/eventfd.c
         caller: eventfd_ctx_put
@@ -1191,8 +1193,8 @@ objects:
     field_crossings_before: 184
     external_imports_before: 69
     split:
-      L1_service: 5
-      handle_call: 235
+      L1_service: 42
+      handle_call: 198
       inlined_helper: 95
       unmapped_import: 13
     transaction_families:
@@ -2796,14 +2798,14 @@ objects:
       callee: mutex_lock
       location: kernel/fs/pipe.c:91
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_unlock
       callee: mutex_unlock
       location: kernel/fs/pipe.c:98
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_is_unprivileged_user
       callee: capable
       location: kernel/fs/pipe.c:789
@@ -2871,14 +2873,14 @@ objects:
       callee: mutex_lock
       location: kernel/fs/pipe.c:626
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_ioctl
       callee: mutex_unlock
       location: kernel/fs/pipe.c:635
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_ioctl
       callee: <indirect>
       location: kernel/fs/pipe.c:637
@@ -2888,8 +2890,8 @@ objects:
       callee: mutex_lock
       location: kernel/fs/pipe.c:1154
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: fifo_open
       callee: stream_open
       location: kernel/fs/pipe.c:1157
@@ -2899,44 +2901,44 @@ objects:
       callee: mutex_unlock
       location: kernel/fs/pipe.c:1224
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: fifo_open
       callee: __wake_up
       location: kernel/fs/pipe.c:1229
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: fifo_open
       callee: __wake_up
       location: kernel/fs/pipe.c:1235
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: fifo_open
       callee: mutex_unlock
       location: kernel/fs/pipe.c:1240
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_release
       callee: mutex_lock
       location: kernel/fs/pipe.c:729
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_release
       callee: __wake_up
       location: kernel/fs/pipe.c:737
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: pipe_release
       callee: __wake_up
       location: kernel/fs/pipe.c:738
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: pipe_release
       callee: kill_fasync
       location: kernel/fs/pipe.c:739
@@ -2953,14 +2955,14 @@ objects:
       callee: mutex_unlock
       location: kernel/fs/pipe.c:742
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_fasync
       callee: mutex_lock
       location: kernel/fs/pipe.c:754
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: pipe_fasync
       callee: fasync_helper
       location: kernel/fs/pipe.c:756
@@ -2980,14 +2982,14 @@ objects:
       callee: mutex_unlock
       location: kernel/fs/pipe.c:763
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_read
       callee: mutex_lock
       location: kernel/fs/pipe.c:282
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_read
       callee: <indirect>
       location: kernel/fs/pipe.c:294
@@ -3002,8 +3004,8 @@ objects:
       callee: mutex_unlock
       location: kernel/fs/pipe.c:379
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_read
       callee: init_wait_entry
       location: kernel/fs/pipe.c:388
@@ -3014,8 +3016,8 @@ objects:
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:388
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wait
     - caller: anon_pipe_read
       callee: schedule
       location: kernel/fs/pipe.c:388
@@ -3026,32 +3028,32 @@ objects:
       callee: finish_wait
       location: kernel/fs/pipe.c:388
       must_lock: wait:pipe_inode_info.rd_wait
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wait
     - caller: anon_pipe_read
       callee: mutex_lock
       location: kernel/fs/pipe.c:392
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_read
       callee: mutex_unlock
       location: kernel/fs/pipe.c:396
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_read
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:399
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: anon_pipe_read
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:401
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: anon_pipe_read
       callee: kill_fasync
       location: kernel/fs/pipe.c:402
@@ -3062,14 +3064,14 @@ objects:
       callee: mutex_lock
       location: kernel/fs/pipe.c:458
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_write
       callee: send_sig
       location: kernel/fs/pipe.c:462
       must_lock: mutex:unknown
-      classification: handle_call
-      provider: kernel/signal.c
+      classification: L1_service
+      effect_kind: signal
     - caller: anon_pipe_write
       callee: copy_page_from_iter
       location: kernel/fs/pipe.c:488
@@ -3079,8 +3081,8 @@ objects:
       callee: send_sig
       location: kernel/fs/pipe.c:503
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/signal.c
+      classification: L1_service
+      effect_kind: signal
     - caller: anon_pipe_write
       callee: copy_page_from_iter
       location: kernel/fs/pipe.c:522
@@ -3090,14 +3092,14 @@ objects:
       callee: mutex_unlock
       location: kernel/fs/pipe.c:569
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:571
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: anon_pipe_write
       callee: kill_fasync
       location: kernel/fs/pipe.c:572
@@ -3114,8 +3116,8 @@ objects:
       callee: prepare_to_wait_event
       location: kernel/fs/pipe.c:573
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wait
     - caller: anon_pipe_write
       callee: schedule
       location: kernel/fs/pipe.c:573
@@ -3126,26 +3128,26 @@ objects:
       callee: finish_wait
       location: kernel/fs/pipe.c:573
       must_lock: wait:pipe_inode_info.wr_wait
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wait
     - caller: anon_pipe_write
       callee: mutex_lock
       location: kernel/fs/pipe.c:574
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_write
       callee: mutex_unlock
       location: kernel/fs/pipe.c:581
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/locking/mutex.c
+      classification: L1_service
+      effect_kind: lock
     - caller: anon_pipe_write
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:596
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: anon_pipe_write
       callee: kill_fasync
       location: kernel/fs/pipe.c:597
@@ -3156,8 +3158,8 @@ objects:
       callee: __wake_up_sync_key
       location: kernel/fs/pipe.c:599
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: anon_pipe_get_page
       callee: alloc_pages_noprof
       location: kernel/fs/pipe.c:124
@@ -3174,14 +3176,14 @@ objects:
       callee: __wake_up
       location: kernel/fs/pipe.c:1118
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wake
     - caller: wait_for_partner
       callee: prepare_to_wait
       location: kernel/fs/pipe.c:1105
       must_lock: '-'
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wait
     - caller: wait_for_partner
       callee: schedule
       location: kernel/fs/pipe.c:1107
@@ -3192,8 +3194,8 @@ objects:
       callee: finish_wait
       location: kernel/fs/pipe.c:1108
       must_lock: wait:pipe_inode_info.rd_wait
-      classification: handle_call
-      provider: kernel/sched/build_utility.c
+      classification: L1_service
+      effect_kind: wait
     inlined_helpers:
     - caller: account_pipe_buffers
       helper: atomic_long_add_return
@@ -3662,8 +3664,8 @@ objects:
       matched_dynamic_executions: 20
       weighted_cut_cost: 125
       split:
-        L1_service: 5
-        handle_call: 244
+        L1_service: 42
+        handle_call: 207
         inlined_helper: 119
         unmapped_import: 24
       crossings:
@@ -5306,8 +5308,8 @@ objects:
         callee: mutex_lock
         location: kernel/fs/pipe.c:282
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: <indirect>
@@ -5325,8 +5327,8 @@ objects:
         callee: mutex_unlock
         location: kernel/fs/pipe.c:379
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: init_wait_entry
@@ -5339,8 +5341,8 @@ objects:
         callee: prepare_to_wait_event
         location: kernel/fs/pipe.c:388
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wait
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: schedule
@@ -5353,36 +5355,36 @@ objects:
         callee: finish_wait
         location: kernel/fs/pipe.c:388
         must_lock: wait:pipe_inode_info.rd_wait
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wait
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: mutex_lock
         location: kernel/fs/pipe.c:392
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: mutex_unlock
         location: kernel/fs/pipe.c:396
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: __wake_up_sync_key
         location: kernel/fs/pipe.c:399
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: __wake_up_sync_key
         location: kernel/fs/pipe.c:401
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: anon_pipe_read
         callee: kill_fasync
@@ -5395,15 +5397,15 @@ objects:
         callee: mutex_lock
         location: kernel/fs/pipe.c:458
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: send_sig
         location: kernel/fs/pipe.c:462
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/signal.c
+        classification: L1_service
+        effect_kind: signal
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: copy_page_from_iter
@@ -5415,8 +5417,8 @@ objects:
         callee: send_sig
         location: kernel/fs/pipe.c:503
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/signal.c
+        classification: L1_service
+        effect_kind: signal
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: anon_pipe_get_page
@@ -5440,15 +5442,15 @@ objects:
         callee: mutex_unlock
         location: kernel/fs/pipe.c:569
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
         location: kernel/fs/pipe.c:571
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: kill_fasync
@@ -5468,8 +5470,8 @@ objects:
         callee: prepare_to_wait_event
         location: kernel/fs/pipe.c:573
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wait
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: schedule
@@ -5482,29 +5484,29 @@ objects:
         callee: finish_wait
         location: kernel/fs/pipe.c:573
         must_lock: wait:pipe_inode_info.wr_wait
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wait
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_lock
         location: kernel/fs/pipe.c:574
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: mutex_unlock
         location: kernel/fs/pipe.c:581
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: __wake_up_sync_key
         location: kernel/fs/pipe.c:596
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: anon_pipe_write
         callee: kill_fasync
@@ -5517,15 +5519,15 @@ objects:
         callee: __wake_up_sync_key
         location: kernel/fs/pipe.c:599
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: fifo_open
         callee: mutex_lock
         location: kernel/fs/pipe.c:1154
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: fifo_open
         callee: stream_open
@@ -5537,29 +5539,29 @@ objects:
         callee: mutex_unlock
         location: kernel/fs/pipe.c:1224
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: fifo_open
         callee: __wake_up
         location: kernel/fs/pipe.c:1229
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: fifo_open
         callee: __wake_up
         location: kernel/fs/pipe.c:1235
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: fifo_open
         callee: mutex_unlock
         location: kernel/fs/pipe.c:1240
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: free_pipe_info
         callee: free_uid
@@ -5591,8 +5593,8 @@ objects:
         callee: mutex_lock
         location: kernel/fs/pipe.c:754
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: pipe_fasync
         callee: fasync_helper
@@ -5616,22 +5618,22 @@ objects:
         callee: mutex_unlock
         location: kernel/fs/pipe.c:763
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: mutex_lock
         location: kernel/fs/pipe.c:626
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: mutex_unlock
         location: kernel/fs/pipe.c:635
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: pipe_ioctl
         callee: <indirect>
@@ -5643,29 +5645,29 @@ objects:
         callee: mutex_lock
         location: kernel/fs/pipe.c:91
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: pipe_release
         callee: mutex_lock
         location: kernel/fs/pipe.c:729
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: pipe_release
         callee: __wake_up
         location: kernel/fs/pipe.c:737
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: pipe_release
         callee: __wake_up
         location: kernel/fs/pipe.c:738
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/pipe.c
         caller: pipe_release
         callee: kill_fasync
@@ -5685,22 +5687,22 @@ objects:
         callee: mutex_unlock
         location: kernel/fs/pipe.c:742
         must_lock: mutex:unknown
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: pipe_unlock
         callee: mutex_unlock
         location: kernel/fs/pipe.c:98
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/locking/mutex.c
+        classification: L1_service
+        effect_kind: lock
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: prepare_to_wait
         location: kernel/fs/pipe.c:1105
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wait
       - source: fs/pipe.c
         caller: wait_for_partner
         callee: schedule
@@ -5713,15 +5715,15 @@ objects:
         callee: finish_wait
         location: kernel/fs/pipe.c:1108
         must_lock: wait:pipe_inode_info.rd_wait
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wait
       - source: fs/pipe.c
         caller: wake_up_partner
         callee: __wake_up
         location: kernel/fs/pipe.c:1118
         must_lock: '-'
-        classification: handle_call
-        provider: kernel/sched/build_utility.c
+        classification: L1_service
+        effect_kind: wake
       - source: fs/splice.c
         caller: iter_file_splice_write
         callee: kfree
@@ -6975,7 +6977,8 @@ objects:
     field_crossings_before: 0
     external_imports_before: 5
     split:
-      handle_call: 5
+      L1_service: 1
+      handle_call: 4
       inlined_helper: 6
     transaction_families: {}
     crossings: []
@@ -6990,8 +6993,8 @@ objects:
       callee: consume_skb
       location: kernel/drivers/net/dummy.c:67
       must_lock: '-'
-      classification: handle_call
-      provider: net/core/skbuff.c
+      classification: L1_service
+      effect_kind: net
     - caller: dummy_get_stats64
       callee: dev_lstats_read
       location: kernel/drivers/net/dummy.c:59
@@ -7095,7 +7098,8 @@ objects:
       matched_dynamic_executions: 0
       weighted_cut_cost: 5
       split:
-        handle_call: 5
+        L1_service: 1
+        handle_call: 4
         inlined_helper: 12
       crossings: []
       imports:
@@ -7132,8 +7136,8 @@ objects:
         callee: consume_skb
         location: kernel/drivers/net/dummy.c:67
         must_lock: '-'
-        classification: handle_call
-        provider: net/core/skbuff.c
+        classification: L1_service
+        effect_kind: net
       inlined_helpers:
       - source: drivers/net/dummy.c
         caller: dummy_setup

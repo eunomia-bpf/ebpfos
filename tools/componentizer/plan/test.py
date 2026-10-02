@@ -28,6 +28,8 @@ def main():
         owner["tables"]["eventfd_fops"].append(("struct.file_operations", "2", "noop_llseek"))
         owner["tables"]["other_ops"].append(("struct.file_operations", "1", "other_callback"))
         owner["signatures"]["noop_llseek"] = "i64 (ptr, i64, i32)"
+        owner["signatures"]["mutex_lock"] = "void (ptr)"
+        providers = {"mutex_lock": [("kernel/locking/mutex.c", "void (ptr)")]}
         provider = data["fs/read_write.c"]
         provider["functions"].add("noop_llseek")
         provider["linkage"]["noop_llseek"] = "external"
@@ -39,20 +41,23 @@ def main():
         data["fs/splice.c"]["sites"].append(("splice_read", "eventfd_ctx", "count", "R",
                                               "source/fs/splice.c:3", "-", "use"))
         result = cut("fs/eventfd.c", "eventfd_fops", data, {"eventfd_ctx"},
-                     collections.Counter(), solver)
+                     collections.Counter(), solver, providers)
         assert result["field_crossings_before"] == 2
         assert result["crossings_before"] == result["crossings_after"] == 3
         assert {row["transaction_family"] for row in result["crossings"]} == {
             "file_binding", "eventfd_counter"}
         assert result["imports"][0]["effect_kind"] == "lock"
+        assert result["imports"][0]["classification"] == "L1_service"
+        assert "provider" not in result["imports"][0]
         assert len(result["entry_slots"]) == 2
         assert not result["unresolved_entry_slots"]
         assert result["external_entry_slots"][0]["source"] == "fs/read_write.c"
         combined = combined_cut("fs/eventfd.c", result, data, {"eventfd_ctx"},
-                                collections.Counter(), solver, external_definitions(data), {})
+                                collections.Counter(), solver, external_definitions(data), providers)
         assert combined["closure_functions"] == 2
         assert combined["crossings_before"] == combined["crossings_after"] == 3
         assert combined["weighted_cut_cost"] == 2
+        assert combined["imports"][0]["classification"] == "L1_service"
         duplicate = data["fs/duplicate.c"]
         duplicate["functions"].add("noop_llseek")
         duplicate["linkage"]["noop_llseek"] = "external"
