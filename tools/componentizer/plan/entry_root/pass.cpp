@@ -12,6 +12,7 @@
 #include <llvm/Passes/PassPlugin.h>
 #include <llvm/Transforms/Utils/ValueMapper.h>
 #include <llvm/ADT/SmallPtrSet.h>
+#include <llvm/ADT/SmallVector.h>
 #include <cstdlib>
 
 using namespace llvm;
@@ -91,10 +92,12 @@ public:
           call = candidate;
         }
     if (!call) report_fatal_error("entry-root: missing target call");
+    SmallVector<unsigned, 8> indices;
     unsigned long index;
     if (StringRef(indexText) == "first-output" ||
         StringRef(indexText) == "first-input" ||
-        StringRef(indexText) == "first-bounded") {
+        StringRef(indexText) == "first-bounded" ||
+        StringRef(indexText) == "all-bounded") {
       const char *sizeText = std::getenv("P_ROOT_BYTES");
       if (!sizeText) report_fatal_error("entry-root: missing root extent");
       char *end = nullptr;
@@ -103,7 +106,27 @@ public:
         report_fatal_error("entry-root: invalid root extent");
       index = call->arg_size();
       bool bounded = StringRef(indexText) == "first-bounded";
-      for (unsigned mode = 0; mode < (bounded ? 2U : 1U); ++mode) {
+      bool all = StringRef(indexText) == "all-bounded";
+      unsigned long entries = 1;
+      if (all) {
+        const char *entriesText = std::getenv("P_ROOT_ENTRIES");
+        if (!entriesText) report_fatal_error("entry-root: missing root entries");
+        entries = std::strtoul(entriesText, &end, 10);
+        if (!*entriesText || *end || !entries)
+          report_fatal_error("entry-root: invalid root entries");
+      }
+      if (all) {
+        for (unsigned candidate = 0;
+             candidate < call->arg_size() && candidate < entries; ++candidate) {
+          if (!isa<ConstantPointerNull>(call->getArgOperand(candidate))) continue;
+          SmallPtrSet<Value *, 16> seen;
+          bool wrote = false, read = false;
+          if (directAccess(target->getArg(candidate), module.getDataLayout(),
+                           0, bytes, true, seen, wrote, read) && (wrote || read))
+            indices.push_back(candidate);
+        }
+      }
+      for (unsigned mode = 0; !all && mode < (bounded ? 2U : 1U); ++mode) {
         bool input = StringRef(indexText) == "first-input" ||
                      (bounded && mode == 1);
         for (unsigned candidate = 0; candidate < call->arg_size(); ++candidate) {
@@ -119,41 +142,48 @@ public:
         }
         if (index < call->arg_size()) break;
       }
-      if (index == call->arg_size()) return PreservedAnalyses::all();
+      if (!all && index < call->arg_size()) indices.push_back(index);
+      if (indices.empty()) return PreservedAnalyses::all();
     } else {
       char *end = nullptr;
       index = std::strtoul(indexText, &end, 10);
       if (!*indexText || *end)
         report_fatal_error("entry-root: invalid argument index");
+      indices.push_back(index);
     }
-    if (index >= call->arg_size() ||
-        !call->getArgOperand(index)->getType()->isPointerTy() ||
-        !isa<ConstantPointerNull>(call->getArgOperand(index)))
-      report_fatal_error("entry-root: target argument is not a null pointer");
+    for (unsigned candidate : indices)
+      if (candidate >= call->arg_size() ||
+          !call->getArgOperand(candidate)->getType()->isPointerTy() ||
+          !isa<ConstantPointerNull>(call->getArgOperand(candidate)))
+        report_fatal_error("entry-root: target argument is not a null pointer");
     if (const char *local = std::getenv("P_ROOT_INTERNALIZE_TARGET");
         local && StringRef(local) == "1") {
       target->setLinkage(GlobalValue::InternalLinkage);
       localizeSubprogram(*target);
     }
 
-    BasicBlock *start = call->getParent();
-    BasicBlock *body = start->splitBasicBlock(call, "root.call");
-    start->getTerminator()->eraseFromParent();
-    IRBuilder<> builder(start);
-    builder.SetCurrentDebugLocation(call->getDebugLoc());
-    Type *i32 = builder.getInt32Ty();
-    Type *ptr = builder.getPtrTy();
-    Value *key = builder.CreateAlloca(i32, nullptr, "root.key");
-    builder.CreateStore(builder.getInt32(0), key);
-    FunctionType *helperType = FunctionType::get(ptr, {ptr, ptr}, false);
-    Value *helper = ConstantExpr::getIntToPtr(
-        ConstantInt::get(builder.getInt64Ty(), 1), ptr);
-    Value *root = builder.CreateCall(helperType, helper, {map, key}, "root.value");
-    Value *present = builder.CreateIsNotNull(root);
-    BasicBlock *missing = BasicBlock::Create(module.getContext(), "root.missing", entry);
-    builder.CreateCondBr(present, body, missing);
-    IRBuilder<>(missing).CreateRet(ConstantInt::getSigned(i32, -1));
-    call->setArgOperand(index, root);
+    bool all = StringRef(indexText) == "all-bounded";
+    IRBuilder<> prologue(&*entry->getEntryBlock().getFirstInsertionPt());
+    Value *key = prologue.CreateAlloca(prologue.getInt32Ty(), nullptr, "root.key");
+    for (unsigned candidate : indices) {
+      BasicBlock *start = call->getParent();
+      BasicBlock *body = start->splitBasicBlock(call, "root.call");
+      start->getTerminator()->eraseFromParent();
+      IRBuilder<> builder(start);
+      builder.SetCurrentDebugLocation(call->getDebugLoc());
+      Type *i32 = builder.getInt32Ty();
+      Type *ptr = builder.getPtrTy();
+      builder.CreateStore(builder.getInt32(all ? candidate : 0), key);
+      FunctionType *helperType = FunctionType::get(ptr, {ptr, ptr}, false);
+      Value *helper = ConstantExpr::getIntToPtr(
+          ConstantInt::get(builder.getInt64Ty(), 1), ptr);
+      Value *root = builder.CreateCall(helperType, helper, {map, key}, "root.value");
+      Value *present = builder.CreateIsNotNull(root);
+      BasicBlock *missing = BasicBlock::Create(module.getContext(), "root.missing", entry);
+      builder.CreateCondBr(present, body, missing);
+      IRBuilder<>(missing).CreateRet(ConstantInt::getSigned(i32, -1));
+      call->setArgOperand(candidate, root);
+    }
     return PreservedAnalyses::none();
   }
 };

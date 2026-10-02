@@ -12,6 +12,11 @@ direct, fixed-offset scalar read, allowing bounded stores to the same root;
 call, dynamic offset or escape. These modes leave the module unchanged when
 no argument qualifies. Reads from the diagnostic map are not native Linux
 state; a live component needs an input ownership contract.
+`all-bounded` binds every eligible null argument to a distinct map value,
+using the argument index as the key. Compile `map.c` with
+`P_ROOT_ENTRIES` at least as large as the number of candidate arguments and
+set the same value in the pass environment. Distinct diagnostic roots do not
+establish native pointer aliasing.
 `experiments/p-planner/entry-root/build-current.sh` records one exact build;
 `run-current-kvm.sh` replays it on the saved current kernel image.
 `build-timer-current.sh` uses the same pass for a saved `hrtimer_active`

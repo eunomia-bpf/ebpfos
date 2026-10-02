@@ -122,7 +122,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  prune_dead_data=False, pack_defined_abi=False,
                  pack_defined_return=False, lower_wide_mul_compare=False,
                  machine_imports=False, checked_output_root=0,
-                 constant_callbacks=False, checked_root_mode="first-output"):
+                 constant_callbacks=False, checked_root_mode="first-output",
+                 checked_root_entries=1):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -178,6 +179,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                           {"P_ROOT_TARGET": row["function"],
                            "P_ROOT_ARG_INDEX": checked_root_mode,
                            "P_ROOT_BYTES": str(checked_output_root),
+                           "P_ROOT_ENTRIES": str(checked_root_entries),
                            "P_ROOT_INTERNALIZE_TARGET": "1"}))
     if machine_imports:
         stages.insert(3 if checked_output_root else 1, ("u_machine", [
@@ -374,9 +376,12 @@ def main():
                         dest="checked_output_root", type=int, default=0,
                         help="bind one fixed-offset entry argument to a checked map value of this size")
     parser.add_argument("--checked-root-mode",
-                        choices=("first-output", "first-input", "first-bounded"),
+                        choices=("first-output", "first-input", "first-bounded",
+                                 "all-bounded"),
                         default="first-output",
                         help="select a bounded output or direct-read input argument")
+    parser.add_argument("--checked-root-entries", type=int, default=1,
+                        help="number of independent checked map values")
     parser.add_argument("--checked-output-root-revision", default="HEAD",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -401,6 +406,10 @@ def main():
     args = parser.parse_args()
     if args.checked_output_root < 0 or args.checked_output_root > 4096:
         parser.error("--checked-output-root must be between 0 and 4096")
+    if not 1 <= args.checked_root_entries <= 16:
+        parser.error("--checked-root-entries must be between 1 and 16")
+    if args.checked_root_mode == "all-bounded" and args.checked_root_entries < 2:
+        parser.error("all-bounded needs at least two root entries")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "objects").mkdir(exist_ok=True)
@@ -427,6 +436,7 @@ def main():
         "constant_callbacks": args.constant_callbacks,
         "checked_output_root": args.checked_output_root,
         "checked_root_mode": args.checked_root_mode,
+        "checked_root_entries": args.checked_root_entries,
         "checked_output_root_revision": root_revision,
     }
     input_path = out / "inputs.json"
@@ -438,7 +448,7 @@ def main():
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "checked_output_root",
                 "checked_output_root_revision", "checked_root_mode",
-                "constant_callbacks")):
+                "constant_callbacks", "checked_root_entries")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -482,6 +492,7 @@ def main():
         plugins["root_map"] = out / "root-map.bc"
         if command(["clang", "-target", "bpf", "-O2", "-g", "-fshort-wchar",
                     "-DP_ROOT_BYTES=" + str(args.checked_output_root),
+                    "-DP_ROOT_ENTRIES=" + str(args.checked_root_entries),
                     "-emit-llvm", "-c", ROOT /
                     "tools/componentizer/plan/entry_root/map.c", "-o",
                     plugins["root_map"]], out / "root-map-build.log"):
@@ -648,7 +659,7 @@ def main():
                         args.pack_defined_abi, args.pack_defined_return,
                         args.lower_wide_mul_compare, args.machine_imports,
                         args.checked_output_root, args.constant_callbacks,
-                        args.checked_root_mode)
+                        args.checked_root_mode, args.checked_root_entries)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()
