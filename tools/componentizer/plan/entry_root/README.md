@@ -21,3 +21,20 @@ identity, aliasing, lifetime, synchronization, or equivalence to a native
 caller's argument. The verifier bounds-checks its accesses; it does not
 type-check its contents. Arena compat safety is isolation, not verification.
 This diagnostic must not be used as a component takeover binding.
+
+`pointer_graph.cpp` is a conservative IR report for one pointer argument. It
+follows constant-offset GEPs and pointer loads, records scalar accesses, and
+stops at dynamic offsets, merges and calls. It does not infer aliasing or
+ownership. Build and run it on saved LLVM IR with:
+
+```sh
+clang++-18 -std=c++17 -O2 tools/componentizer/plan/entry_root/pointer_graph.cpp \
+  -o results/<run>/pointer-graph \
+  $(llvm-config-18 --cxxflags --ldflags --libs core irreader support --system-libs)
+results/<run>/pointer-graph SOURCE.bc FUNCTION ARGUMENT_INDEX
+```
+
+A `pointer_load` row is a nested root that needs a typed binding before the
+source can dereference it. The path suffix `+OFFSET*` denotes a pointer load;
+the row's offset is relative to that loaded pointer. Repeated rows are
+distinct IR accesses, even when they share a source line.
