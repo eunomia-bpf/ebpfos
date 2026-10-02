@@ -24,8 +24,14 @@
 - `bad_file_open` lacks a published `open` frame adapter. No callback
   execution or native takeover was performed. Details in
   `P-TYPED-ENTRY-ADMISSION.md`.
+- Same-build BTF/ELF locates all 788 retained writable-root occurrences:
+  592 `.data`, 70 `.rodata`, 69 `.bss`, 56 per-CPU, one ambiguous. The
+  29 state stops remain; root location does not prove ownership. Raw
+  `results/u-imports-typed-entry-20261002/state-roots.tsv`, details in
+  `P-STATE-ROOT-PROVENANCE.md`.
 - No compiled export or native donor bound; static edges are not runtime
   `D_L`. Details in `P-MACHINE-ASM-FRONTIER.md`.
-- Next: admit writable roots and the `open` frame, then bind verified exports;
+- Next: establish ownership and lifetime for writable roots and the `open`
+  frame, then bind verified exports;
   P analyzes executable machine forms. Arena compat supplies isolation,
   not verification. Details in `P-GUEST-C-FEEDBACK.md`.
