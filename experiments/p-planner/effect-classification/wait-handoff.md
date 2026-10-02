@@ -25,3 +25,8 @@ same-build provider. Its listing has `spin_unlock_irq` at
 The pass iterates basic blocks while recording calls, so this listing and its
 debug locations do not establish path order, the same lock operand, or the
 held-lock precondition. Raw rerun: `results/p-wait-order-20261002/`.
+
+A later bounded recompilation of the provider's LLVM IR establishes that
+the three calls occur in one basic block and that unlock and relock receive
+the same SSA pointer; see `wait-lock-identity.md`. Caller-held lock identity
+and a typed wait binding remain open.
