@@ -23,9 +23,19 @@ struct state_value_v2 {
 	uint32_t generation, in, out, mask, esize;
 	uint8_t data[16], source[16], dest[16];
 };
+#ifdef RENAME_REPLACEMENT
+struct state_value_v3 {
+	uint32_t generation, consumed, produced, mask, esize;
+	uint8_t data[16], source[16], dest[16];
+};
+#endif
 #ifdef AUTO_LAYOUT_MIGRATION
 _Static_assert(OLD_VALUE_SIZE == sizeof(struct state_value), "old layout mismatch");
+#ifdef RENAME_REPLACEMENT
+_Static_assert(NEW_VALUE_SIZE == sizeof(struct state_value_v3), "new layout mismatch");
+#else
 _Static_assert(NEW_VALUE_SIZE == sizeof(struct state_value_v2), "new layout mismatch");
+#endif
 #endif
 #endif
 
@@ -78,6 +88,9 @@ static int check_state(int map, uint32_t in, uint32_t out,
 	union bpf_attr attr = {};
 #ifdef LAYOUT_REPLACEMENT
 	struct state_value_v2 changed = {};
+#ifdef RENAME_REPLACEMENT
+	struct state_value_v3 renamed = {};
+#endif
 #else
 	(void)replacement;
 #endif
@@ -88,6 +101,10 @@ static int check_state(int map, uint32_t in, uint32_t out,
 #ifdef LAYOUT_REPLACEMENT
 	if (replacement)
 		attr.value = (uintptr_t)&changed;
+#ifdef RENAME_REPLACEMENT
+	if (replacement)
+		attr.value = (uintptr_t)&renamed;
+#endif
 #endif
 	if (syscall(__NR_bpf, BPF_MAP_LOOKUP_ELEM, &attr, sizeof(attr))) {
 		printf("KFIFO_RELOAD_LOOKUP_FAIL errno=%d\n", errno);
@@ -95,6 +112,15 @@ static int check_state(int map, uint32_t in, uint32_t out,
 	}
 #ifdef LAYOUT_REPLACEMENT
 	if (replacement) {
+#ifdef RENAME_REPLACEMENT
+		if (renamed.generation != 2 || renamed.produced != in ||
+		    renamed.consumed != out || renamed.mask != 15 ||
+		    renamed.esize != 1 || renamed.data[index] != byte) {
+			printf("KFIFO_RELOAD_RENAME_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u\n",
+			       in, renamed.produced, out, renamed.consumed);
+			return 1;
+		}
+#else
 		if (changed.generation != 2 || changed.in != in ||
 		    changed.out != out || changed.mask != 15 ||
 		    changed.esize != 1 || changed.data[index] != byte) {
@@ -102,6 +128,7 @@ static int check_state(int map, uint32_t in, uint32_t out,
 			       in, changed.in, out, changed.out);
 			return 1;
 		}
+#endif
 		return 0;
 	}
 #endif
@@ -230,7 +257,9 @@ int main(void)
 		close(map);
 		return 1;
 	}
-#ifdef AUTO_LAYOUT_MIGRATION
+#ifdef RENAME_REPLACEMENT
+	printf("KFIFO_RELOAD_RENAME_EXEC_PASS loads=2 calls=6 map_checks=3\n");
+#elif defined(AUTO_LAYOUT_MIGRATION)
 	printf("KFIFO_RELOAD_AUTO_EXEC_PASS loads=2 calls=6 map_checks=3\n");
 #elif defined(LAYOUT_REPLACEMENT)
 	printf("KFIFO_RELOAD_LAYOUT_EXEC_PASS loads=2 calls=6 map_checks=3\n");

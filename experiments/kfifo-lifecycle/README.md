@@ -37,6 +37,7 @@ sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratelayout-<run> persistent16migratelayout
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migratequeue-<run> persistent16migratequeue results/kfifo-lifecycle-persistent16migratelayout-20261003
 sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migrateauto-<run> persistent16migrateauto results/kfifo-lifecycle-persistent16migratelayout-20261003
+sh experiments/kfifo-lifecycle/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-lifecycle-persistent16migraterename-<run> persistent16migraterename results/kfifo-lifecycle-persistent16migratelayout-20261003
 ```
 
 The dynamic case accepts FIFO sizes 2–16 from the request. Its optimized
@@ -300,6 +301,21 @@ result. The flat-state KVM sequence passed again with the corrected
 generator at
 `results/kfifo-lifecycle-persistent16migrateauto-validated-20261003/`.
 No pointer-containing object migration is claimed.
+
+The `persistent16migraterename` variant renames and reorders the two
+counter fields in version two: old `in@0` maps to `produced@8`, and old
+`out@4` maps to `consumed@4`. Two explicit `--rename` inputs express those
+semantic correspondences; the generator derives all field sizes and
+offsets from each BPF object's DWARF. The generated JSON plan is in
+`results/kfifo-lifecycle-persistent16migraterename-20261003/`.
+The two-version KVM sequence passed with two loads, six calls and three
+map checks. Omitting the rename inputs failed plan generation with `old
+field has no destination: in -> in`, recorded in `missing-rename.log`.
+The earlier same-name automatic case also passed after this change at
+`results/kfifo-lifecycle-persistent16migrateauto-postrename-20261003/`.
+Field names are not proof of semantic equivalence; this experiment
+requires the rename meanings to be supplied, and still handles only the
+flat pointer-free value.
 
 The guest loader was copied from commit `59f89c7` into each untracked
 result directory to avoid concurrent edits in the shared checkout. Each

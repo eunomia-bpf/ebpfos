@@ -65,6 +65,7 @@ def main():
     parser.add_argument("output_dir", type=Path)
     parser.add_argument("--type", default="state_value")
     parser.add_argument("--init-u32", action="append", default=[])
+    parser.add_argument("--rename", action="append", default=[])
     args = parser.parse_args()
     old_size, old_fields = layout(args.old_object, args.type)
     new_size, new_fields = layout(args.new_object, args.type)
@@ -74,22 +75,35 @@ def main():
         if not separator or name in initializers:
             raise ValueError(f"invalid or repeated initializer: {item}")
         initializers[name] = int(literal, 0)
+    renames = {}
+    for item in args.rename:
+        old_name, separator, new_name = item.partition("=")
+        if not separator or old_name in renames or not new_name:
+            raise ValueError(f"invalid or repeated rename: {item}")
+        renames[old_name] = new_name
+    if set(renames) - set(old_fields):
+        raise ValueError(f"renames for absent old fields: {sorted(set(renames) - set(old_fields))}")
 
     copies = []
+    matched_new = set()
     for name, old in old_fields.items():
-        new = new_fields.get(name)
+        new_name = renames.get(name, name)
+        if new_name in matched_new:
+            raise ValueError(f"multiple old fields map to {new_name}")
+        new = new_fields.get(new_name)
         if new is None:
-            raise ValueError(f"old field has no destination: {name}")
+            raise ValueError(f"old field has no destination: {name} -> {new_name}")
         if (old["type"], old["count"], old["size"]) != (
             new["type"], new["count"], new["size"]
         ):
             raise ValueError(f"field shape changed: {name}")
-        copies.append({"name": name, "old": old["offset"],
+        matched_new.add(new_name)
+        copies.append({"name": name, "new_name": new_name, "old": old["offset"],
                        "new": new["offset"], "size": old["size"]})
 
     additions = []
     for name, new in new_fields.items():
-        if name in old_fields:
+        if name in matched_new:
             if name in initializers:
                 raise ValueError(f"initializer overrides copied field: {name}")
             continue

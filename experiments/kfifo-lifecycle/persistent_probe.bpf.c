@@ -11,10 +11,18 @@ struct request {
 	u32 size, n, base, op;
 };
 struct state_value {
-#ifdef VERSION_TWO_LAYOUT
+#if defined(VERSION_TWO_LAYOUT) || defined(VERSION_THREE_LAYOUT)
 	u32 generation;
 #endif
+#ifdef VERSION_THREE_LAYOUT
+	u32 consumed, produced, mask, esize;
+#define STATE_IN produced
+#define STATE_OUT consumed
+#else
 	u32 in, out, mask, esize;
+#define STATE_IN in
+#define STATE_OUT out
+#endif
 	unsigned char data[16], source[16], dest[16];
 };
 struct {
@@ -40,13 +48,13 @@ int kfifo_lifecycle(struct request *request)
 
 	if (!value || request->size != 16 || n > 16)
 		return -1;
-#ifdef VERSION_TWO_LAYOUT
+#if defined(VERSION_TWO_LAYOUT) || defined(VERSION_THREE_LAYOUT)
 	if (request->op != 0 && value->generation != 2)
 		return -11;
 #endif
 	if (request->op == 0) {
 		__builtin_memset(value, 0, sizeof(*value));
-#ifdef VERSION_TWO_LAYOUT
+#if defined(VERSION_TWO_LAYOUT) || defined(VERSION_THREE_LAYOUT)
 		value->generation = 2;
 #endif
 		if (__kfifo_init(&fifo, value->data, 16, 1))
@@ -56,20 +64,20 @@ int kfifo_lifecycle(struct request *request)
 		return fifo.mask;
 	}
 	if (value->mask != 15 || value->esize != 1 ||
-	    value->in - value->out > 16)
+	    value->STATE_IN - value->STATE_OUT > 16)
 		return -3;
 	if (request->op == 3) {
 #ifdef UNIT_REQUEST
-		value->in = 0xffffffffU;
-		value->out = 0xffffffffU;
+		value->STATE_IN = 0xffffffffU;
+		value->STATE_OUT = 0xffffffffU;
 #else
-		value->in = 0xfffffff8U;
-		value->out = 0xfffffff8U;
+		value->STATE_IN = 0xfffffff8U;
+		value->STATE_OUT = 0xfffffff8U;
 #endif
 		return 0;
 	}
-	fifo.in = value->in;
-	fifo.out = value->out;
+	fifo.in = value->STATE_IN;
+	fifo.out = value->STATE_OUT;
 	fifo.mask = value->mask;
 	fifo.esize = value->esize;
 	fifo.data = value->data;
@@ -107,8 +115,8 @@ int kfifo_lifecycle(struct request *request)
 	} else {
 		return -5;
 	}
-	value->in = fifo.in;
-	value->out = fifo.out;
+	value->STATE_IN = fifo.in;
+	value->STATE_OUT = fifo.out;
 	return count;
 }
 
