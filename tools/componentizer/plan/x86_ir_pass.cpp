@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inventory target-dependent calls in normal x86 Kbuild IR.
 #include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -30,6 +31,29 @@
 using namespace llvm;
 
 namespace {
+static void describeIoPortEffect(Module &M, FunctionCallee callee, bool read) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("port effect requires BTF debug metadata");
+
+  DIBuilder debug(M, true);
+  DIFile *file = unit->getFile();
+  DIType *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
+  DIType *port = debug.createBasicType("unsigned short", 16, dwarf::DW_ATE_unsigned);
+  SmallVector<Metadata *> types = read ? SmallVector<Metadata *>{byte, port} :
+      SmallVector<Metadata *>{nullptr, byte, port};
+  auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
+  auto *subprogram = debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized);
+  effect->setSubprogram(subprogram);
+  debug.finalize();
+}
+
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     const char *path = std::getenv("P_X86_RECORD");
@@ -307,6 +331,26 @@ struct Lower : PassInfoMixin<Lower> {
                      call->getArgOperand(0)->getType()->isPointerTy()) {
             replacement = emitKoperation(builder, load32BtfId,
                 load32BtfId, {call->getArgOperand(0)}, 32);
+          } else if (rule == "effect_io_port_read8" && isa<CallInst>(call) &&
+                     call->arg_size() == 1 && call->getType()->isIntegerTy(8) &&
+                     call->getArgOperand(0)->getType()->isIntegerTy(16)) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_io_port_read8",
+                FunctionType::get(builder.getInt8Ty(), {builder.getInt16Ty()}, false));
+            describeIoPortEffect(M, effect, true);
+            replacement = builder.CreateCall(effect, {call->getArgOperand(0)});
+          } else if (rule == "effect_io_port_write8" && isa<CallInst>(call) &&
+                     call->arg_size() == 2 && call->getType()->isVoidTy() &&
+                     call->getArgOperand(0)->getType()->isIntegerTy(8) &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(16)) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_io_port_write8",
+                FunctionType::get(builder.getVoidTy(),
+                                  {builder.getInt8Ty(), builder.getInt16Ty()}, false));
+            describeIoPortEffect(M, effect, false);
+            builder.CreateCall(effect,
+                {call->getArgOperand(0), call->getArgOperand(1)});
+            call->eraseFromParent(); ++changed; continue;
           } else if (rule == "kop_current_task" && isa<CallInst>(call) &&
                      currentTaskBtfId && call->arg_size() == 1 &&
                      call->getType()->isIntegerTy(64)) {

@@ -114,6 +114,16 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) == \
             b"~{memory},~{dirflag},~{fpsr},~{flags}":
         return "pause", "ready"
+    if (asm == "inb ${1:w}, ${0:b}" and signature == "i8 (i16)" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"={ax},N{dx},~{dirflag},~{fpsr},~{flags}"):
+        return "io_port_read8", "ready"
+    if (asm == "outb ${0:b}, ${1:w}" and signature == "void (i8, i16)" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"{ax},N{dx},~{dirflag},~{fpsr},~{flags}"):
+        return "io_port_write8", "ready"
     if row["family"] == "barriers":
         return ("compiler_barrier", "ready") if not asm and signature == "void ()" else \
             ("memory_barrier", "memory_order_proof_needed")
@@ -369,6 +379,8 @@ def main():
                     "bit64_set_nolock": "kop_bit64_set_nolock",
                     "compiler_barrier": "kop_compiler_barrier",
                     "pause": "kop_pause",
+                    "io_port_read8": "effect_io_port_read8",
+                    "io_port_write8": "effect_io_port_write8",
                     "tzcnt64": "kop_tzcnt64",
                     "load32": "kop_load32",
                     "current_task": "kop_current_task",
