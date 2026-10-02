@@ -109,3 +109,8 @@ generated package can reach `takeover=pass` for), and asserts each is in the
 manifest with an existing evidence `console.log`; it exits non-zero on any
 uncovered or stale row. `check.sh` runs it after the kind self-tests, so
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
+
+Driver guard: `check-drivers.sh` asserts the char/net/veth drivers reference
+only existing source paths and each invokes `kvm-run.sh`; `check.sh` runs it.
+This catches a source removed under the drivers' feet (as `cmd/ebpfos-sha256.c`
+was in `2edf90a1`), which otherwise only fails at KVM-run time.
