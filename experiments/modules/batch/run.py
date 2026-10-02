@@ -401,6 +401,8 @@ def main():
                         default=ROOT / ".build/kernel-x86_64")
     parser.add_argument("--table", type=Path, required=True)
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--package-only", action="store_true",
+                        help="build generated packages without KVM loading")
     parser.add_argument("--prepare-build", action="store_true",
                         help="enable missing listed modules in the shared build")
     parser.add_argument("--generated-packages", action="store_true",
@@ -416,6 +418,8 @@ def main():
     args = parser.parse_args()
     if args.x86_ir and not args.generated_packages:
         parser.error("--x86-ir requires --generated-packages")
+    if args.package_only and (not args.generated_packages or args.compile_only):
+        parser.error("--package-only requires --generated-packages without --compile-only")
     run, build = args.run.resolve(), args.build.resolve()
     if run.exists() and any(run.iterdir()):
         parser.error(f"run directory is not empty: {run}")
@@ -429,7 +433,10 @@ def main():
     if args.prepare_build:
         prepare_build(candidates, build, run)
     config = (build / ".config").read_text()
-    module_order = set((build / "modules.order").read_text().splitlines())
+    order_path = build / "modules.order"
+    if not order_path.exists() and not args.package_only:
+        raise FileNotFoundError(f"shared build lacks {order_path}")
+    module_order = set(order_path.read_text().splitlines()) if order_path.exists() else set()
     vmlinux_symbols = {line.split()[-1] for line in subprocess.check_output(
         ["nm", "-a", str(build / "vmlinux")], text=True).splitlines()
         if line.split()}
@@ -501,7 +508,8 @@ def main():
     packages = {}
     if not args.compile_only:
         if args.generated_packages:
-            check_module_versions(candidates, build)
+            if not args.package_only:
+                check_module_versions(candidates, build)
             btf = run / "btf.raw"
             with btf.open("w") as output:
                 subprocess.run([str(ROOT / "kernel/tools/bpf/bpftool/bpftool"),
@@ -525,6 +533,9 @@ def main():
             if args.generated_packages and package is None:
                 print(f"package {fixture['name']}: unsupported", flush=True)
                 continue
+            if args.package_only:
+                print(f"package {fixture['name']}: ready", flush=True)
+                continue
             kvm_run = run / frontend if args.x86_ir else run
             result = run_fixture(fixture, kvm_run, build, package)
             if args.x86_ir and frontend == "x86" and (
@@ -546,7 +557,8 @@ def main():
         source = source_of(row)
         ok, problem, folder = compiled[source]
         object_path = module_object_path(row["object"]) if row["kind"] == "module" else ""
-        shared = ("m" if object_path in module_order and
+        shared = ("unknown" if row["kind"] == "module" and not order_path.exists()
+                  else "m" if object_path in module_order and
                   (build / (object_path[:-2] + ".ko")).exists() else "excluded"
                   if row["kind"] == "module"
                   else "vmlinux" if row["object"].split(":", 1)[1] in vmlinux_symbols
@@ -619,6 +631,14 @@ def main():
                     else "fixture_build_or_boot")
             elif result["takeover"] == "fail":
                 result["first_failure"] = "kvm_oracle"
+        elif args.package_only and fixture:
+            package = packages[fixture["name"]]
+            result["package_compile"] = "pass" if package else "fail"
+            result["package_frontend"] = package_frontends[fixture["name"]]
+            result["first_failure"] = (result["first_failure"] or "not_kvm_loaded"
+                                       if package else "generated_package_unsupported")
+            result["evidence"] += ";" + str((run / "packages" /
+                fixture["name"]).relative_to(ROOT))
         elif args.generated_packages and not args.compile_only and fixture and packages.get(fixture["name"]) is None:
             result["package_compile"] = "fail"
             result["first_failure"] = "generated_package_unsupported"
@@ -640,7 +660,8 @@ def main():
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"candidates={len(rows)} complete={sum(all(row[key] == 'pass' for key in ('package_compile','load','takeover')) for row in rows)}")
+    print(f"candidates={len(rows)} packages={sum(row['package_compile'] == 'pass' for row in rows)} "
+          f"complete={sum(all(row[key] == 'pass' for key in ('package_compile','load','takeover')) for row in rows)}")
 
 
 if __name__ == "__main__":
