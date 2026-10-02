@@ -36,4 +36,5 @@
   passed native, fault, source and rollback on an open fd across four
   QMP disk hotplugs. Raw: `results/m3-vq-event-drain-20261002/live-final4/`;
   see `virtio-scsi-event-drain-live-summary.md`.
-- Next: SCSI request and console input callbacks; ramfs page cache remains.
+- Next: SCSI request and console input need generic IRQ-safe imports; see
+  `next-callback-boundaries.md`. Ramfs page cache remains.
