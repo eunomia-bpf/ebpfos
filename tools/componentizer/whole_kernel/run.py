@@ -47,6 +47,19 @@ def snapshot_plugin(revision, source, output, log, extra_libraries=()):
         raise RuntimeError(f"cannot build {source}: {log}")
 
 
+def snapshot_splitter(revision, output, log):
+    source = output.with_suffix(".cpp")
+    source.write_bytes(subprocess.check_output(
+        ["git", "show", f"{revision}:tools/componentizer/whole_kernel/split.cpp"],
+        cwd=ROOT))
+    flags = subprocess.check_output(
+        ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "irreader",
+         "bitwriter", "transformutils", "ipo"], text=True).split()
+    if command(["clang++", "-g", "-rdynamic", source, "-o", output,
+                *flags, "-Wl,-z,defs"], log, timeout=180):
+        raise RuntimeError(f"cannot build pinned splitter: {log}")
+
+
 def failure(stage, detail):
     if "TIMEOUT" in detail:
         return stage + "_timeout"
@@ -108,7 +121,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  form_rules, classify, kop_env, normalize_btf_lines=False,
                  prune_dead_data=False, pack_defined_abi=False,
                  pack_defined_return=False, lower_wide_mul_compare=False,
-                 checked_output_root=0):
+                 machine_imports=False, checked_output_root=0):
     ident = row["id"]
     folder = base / "work" / ident
     folder.mkdir(parents=True, exist_ok=True)
@@ -120,7 +133,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
           "F_ENTRY_SECTION": "syscall"}),
         ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
                      "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
-                     folder / ("root.bc" if checked_output_root else "entry.bc"),
+                     folder / ("machine.bc" if machine_imports else
+                               "root.bc" if checked_output_root else "entry.bc"),
                      "-o", folder / "p.bc"],
          {"P_X86_TABLE": str(p_table), **kop_env}),
         ("u_bound", ["opt", "-load-pass-plugin=" + str(plugins["u"]),
@@ -155,8 +169,15 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                            "P_ROOT_ARG_INDEX": "first-output",
                            "P_ROOT_BYTES": str(checked_output_root),
                            "P_ROOT_INTERNALIZE_TARGET": "1"}))
+    if machine_imports:
+        stages.insert(3 if checked_output_root else 1, ("u_machine", [
+            "opt", "-load-pass-plugin=" + str(plugins["machine"]),
+            "-passes=u-machine-imports,verify",
+            folder / ("root.bc" if checked_output_root else "entry.bc"),
+            "-o", folder / "machine.bc"], {}))
     if prune_dead_data:
-        stages.insert(2 + 2 * bool(checked_output_root), ("prune_unit", [
+        stages.insert(3 + 2 * bool(checked_output_root) if machine_imports else
+                      2 + 2 * bool(checked_output_root), ("prune_unit", [
             "opt", "-load-pass-plugin=" + str(plugins["prune"]),
             "-passes=ebpfos-prune-unit,globaldce,verify", folder / "p.bc",
             "-o", folder / "pruned.bc"], {}))
@@ -333,6 +354,8 @@ def main():
                         help="move direct-only aggregate returns into caller-owned storage")
     parser.add_argument("--lower-wide-mul-compare", action="store_true",
                         help="lower signed 64x64-to-128 comparison arithmetic")
+    parser.add_argument("--machine-imports", action="store_true",
+                        help="lower recognized x86 machine imports before P retargeting")
     parser.add_argument("--checked-output-root", type=int, default=0,
                         help="bind a fixed-offset write-only entry argument to a checked map value of this size")
     parser.add_argument("--checked-output-root-revision", default="HEAD",
@@ -381,6 +404,7 @@ def main():
         "pack_defined_abi": args.pack_defined_abi,
         "pack_defined_return": args.pack_defined_return,
         "lower_wide_mul_compare": args.lower_wide_mul_compare,
+        "machine_imports": args.machine_imports,
         "checked_output_root": args.checked_output_root,
         "checked_output_root_revision": root_revision,
     }
@@ -391,13 +415,12 @@ def main():
                ("revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
-                "checked_output_root", "checked_output_root_revision")):
+                "machine_imports", "checked_output_root",
+                "checked_output_root_revision")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
-    if command(["sh", ROOT / "tools/componentizer/whole_kernel/build.sh", splitter],
-               out / "split-build.log", timeout=180):
-        raise RuntimeError("splitter build failed")
+    snapshot_splitter(revision, splitter, out / "split-build.log")
     inventory = out / "inventory"
     if command([splitter, "--input", args.ir.resolve(), "--out", inventory],
                out / "inventory.log", timeout=600):
@@ -424,6 +447,10 @@ def main():
                         ("u", "tools/componentizer/imports/lower.cpp"),
                         ("abi", "tools/componentizer/arena_abi_pass.cpp")):
         snapshot_plugin(revision, source, plugins[key], out / (key + "-build.log"))
+    if args.machine_imports:
+        plugins["machine"] = out / "machine.so"
+        snapshot_plugin(revision, "tools/componentizer/imports/machine.cpp",
+                        plugins["machine"], out / "machine-build.log")
     if args.checked_output_root:
         plugins["root"] = out / "root.so"
         snapshot_plugin(root_revision, "tools/componentizer/plan/entry_root/pass.cpp",
@@ -449,8 +476,18 @@ def main():
     if saved.returncode == 0:
         classifier.write_bytes(saved.stdout)
         classify = runpy.run_path(str(classifier))["operation"]
+    table_path = args.p_table.resolve()
+    if args.machine_imports:
+        script = out / "machine_table.py"
+        script.write_bytes(subprocess.check_output(
+            ["git", "show", revision + ":tools/componentizer/imports/machine_table.py"],
+            cwd=ROOT))
+        table_path = out / "machine-table.tsv"
+        if command(["python3", script, "--input", args.p_table.resolve(),
+                    "--output", table_path], out / "machine-table.log"):
+            raise RuntimeError("machine import table failed")
     form_rules = {}
-    with args.p_table.open() as stream:
+    with table_path.open() as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             form_rules[(row["kind"], row["asm_or_intrinsic_b64"],
                         row["constraints_b64"], row["signature_b64"],
@@ -484,7 +521,7 @@ def main():
                     args.ir.resolve()], out / "preflight.log",
                    {**os.environ, "P_X86_RECORD": str(forms)}, timeout=900):
             raise RuntimeError("P x86 inventory failed")
-        with forms.open() as form_stream, args.p_table.open() as table_stream:
+        with forms.open() as form_stream, table_path.open() as table_stream:
             blocked, direct = blocked_functions(
                 all_rows, form_stream, table_stream, classify)
         with (out / "preflight.tsv").open("w") as stream:
@@ -579,11 +616,12 @@ def main():
                         continue
                     future = pool.submit(
                         compile_unit, row, out, plugins,
-                        args.bound_pairs.resolve(), args.p_table.resolve(),
+                        args.bound_pairs.resolve(), table_path,
                         runtime, form_rules, classify, kop_env,
                         args.normalize_btf_lines, args.prune_dead_data,
                         args.pack_defined_abi, args.pack_defined_return,
-                        args.lower_wide_mul_compare, args.checked_output_root)
+                        args.lower_wide_mul_compare, args.machine_imports,
+                        args.checked_output_root)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

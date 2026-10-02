@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Mark x86 machine forms lowered by u-machine-imports."""
+
+import argparse
+import base64
+import csv
+import re
+
+
+def machine_kind(row):
+    if row["kind"] != "asm" or row["side_effect"] != "1" or row["call_kind"] != "call":
+        return None
+    asm, constraints, signature = (
+        base64.b64decode(row[key]).decode() for key in
+        ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (signature == "i64 (i32, i64, i64)" and
+            constraints == "=r,i,i,i,~{dirflag},~{fpsr},~{flags}" and
+            asm.startswith("# ALT: oldinstr\n771:\n\tmovq $2,$0\n") and
+            "# ALT: replacement\n774:\n\tmovq $3,$0\n" in asm and
+            ".altinstructions" in asm and
+            (feature := re.search(r"\.4byte \((\d+)\*32\+\s*(\d+)\)", asm)) and
+            int(feature[1]) <= 255 and int(feature[2]) < 32):
+        return "u_alternative_move"
+    if signature != "{ i64, i64 } ()":
+        return None
+    if asm == "rdtsc" and constraints == "={ax},={dx},~{dirflag},~{fpsr},~{flags}":
+        return "u_tsc_unordered"
+    if (constraints == "={ax},={dx},~{ecx},~{dirflag},~{fpsr},~{flags}" and
+            asm.startswith("# ALT: oldinstr\n771:\n\t# ALT: oldinstr") and
+            "\n\trdtsc\n" in asm and "\n\tlfence; rdtsc\n" in asm and
+            "\n\trdtscp\n" in asm and ".altinstructions" in asm):
+        return "u_tsc_ordered"
+    return None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    with open(args.input) as source, open(args.output, "w", newline="") as target:
+        reader = csv.DictReader(source, delimiter="\t")
+        writer = csv.DictWriter(target, fieldnames=reader.fieldnames,
+                                delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        changed = 0
+        for row in reader:
+            kind = machine_kind(row)
+            if kind:
+                row["lowering"] = kind
+                changed += 1
+            writer.writerow(row)
+    print(f"machine forms={changed}")
+
+
+if __name__ == "__main__":
+    main()
