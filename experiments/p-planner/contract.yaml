@@ -22,6 +22,12 @@ objects:
       source_unit_closure:
       - noop_llseek
       unresolved_cross_unit_calls: []
+      btf:
+        status: exact_type_ids
+        ops_member: llseek
+        expected_proto_id: 391
+        function_proto_id: 11246
+        type_id_differences: ''
     unresolved_entry_slots: []
     granularity:
       replacement_unit: object_class
@@ -1014,6 +1020,12 @@ objects:
       - pipe_lock
       - pipe_unlock
       - pipe_wait_readable
+      btf:
+        status: exact_type_ids
+        ops_member: splice_write
+        expected_proto_id: 463
+        function_proto_id: 27840
+        type_id_differences: ''
     unresolved_entry_slots: []
     granularity:
       replacement_unit: object_class
@@ -6847,6 +6859,12 @@ objects:
       unresolved_cross_unit_calls:
       - <indirect>
       - dev_addr_mod
+      btf:
+        status: type_ids_differ
+        ops_member: ndo_set_mac_address
+        expected_proto_id: 3310
+        function_proto_id: 21359
+        type_id_differences: arg0:1202:13736
     - slot: '11'
       target: eth_validate_addr
       type: struct.net_device_ops
@@ -6858,6 +6876,12 @@ objects:
       - is_valid_ether_addr
       - is_zero_ether_addr
       unresolved_cross_unit_calls: []
+      btf:
+        status: type_ids_differ
+        ops_member: ndo_validate_addr
+        expected_proto_id: 3295
+        function_proto_id: 21362
+        type_id_differences: arg0:1202:13736
     unresolved_entry_slots: []
     granularity:
       replacement_unit: module
@@ -7172,3 +7196,5 @@ objects:
         provider: net/ethernet/eth.c
         location: kernel/net/ethernet/eth.c:321
       unmapped_imports: []
+btf_scope: same-build ELF BTF; exact return/argument type IDs only; a difference is not a structural incompatibility
+  proof

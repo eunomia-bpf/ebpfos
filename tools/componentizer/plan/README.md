@@ -48,6 +48,26 @@ python3 tools/componentizer/plan/plan.py \
   --raw-out results/p-planner-20261001/plan
 ```
 
+For same-build BTF prototype evidence, compile the small libbpf reader and
+pass the exact `vmlinux` used for the in-Kbuild records:
+
+```sh
+cc -std=gnu11 -O2 -Wall -Wextra -Werror \
+  -I kernel/tools/lib -I kernel/tools/include -I kernel/tools/include/uapi \
+  tools/componentizer/plan/btf_entry_compare.c -o results/p-planner-20261001/btf-entry-compare \
+  -l:libbpf.so.1 -lelf -lz
+# Add to the plan.py invocation above:
+# --btf-checker results/p-planner-20261001/btf-entry-compare \
+# --btf-image results/p-planner-20261001/build/vmlinux
+```
+
+`btf-entry-checks.tsv` compares return and argument BTF type IDs for each
+external ops slot and named function. Matching IDs give an exact prototype
+match within that BTF image. Different IDs are reported without calling them
+incompatible; duplicate BTF type records can describe structurally similar
+types. Missing BTF functions remain explicit. This check does not establish
+pointer ownership, lifetime, or callable kfunc admission.
+
 `contract.yaml` is schema `p-plan-1`. Each `objects.<name>` contains source,
 typed table slots, entry closure, inside/outside functions and structs, a
 before/after count, a `split`, callback entries, and granularity choices.

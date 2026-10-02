@@ -1,0 +1,5 @@
+object	slot	ops_member	function	status	expected_proto_id	function_proto_id	type_id_differences
+eventfd	2	llseek	noop_llseek	exact_type_ids	391	11246	
+pipe	22	splice_write	iter_file_splice_write	exact_type_ids	463	27840	
+dummy	10	ndo_set_mac_address	eth_mac_addr	type_ids_differ	3310	21359	arg0:1202:13736
+dummy	11	ndo_validate_addr	eth_validate_addr	type_ids_differ	3295	21362	arg0:1202:13736

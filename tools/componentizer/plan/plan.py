@@ -655,11 +655,15 @@ def main():
     parser.add_argument("--modules-order", type=pathlib.Path, required=True)
     parser.add_argument("--dynamic", type=pathlib.Path, required=True)
     parser.add_argument("--solver", type=pathlib.Path, required=True)
+    parser.add_argument("--btf-checker", type=pathlib.Path)
+    parser.add_argument("--btf-image", type=pathlib.Path)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--raw-out", type=pathlib.Path, required=True)
     parser.add_argument("--syscall-table", type=pathlib.Path,
                         default=ROOT / "kernel/arch/x86/entry/syscalls/syscall_64.tbl")
     args = parser.parse_args()
+    if bool(args.btf_checker) != bool(args.btf_image):
+        parser.error("--btf-checker and --btf-image must be provided together")
     args.out.mkdir(parents=True, exist_ok=True)
     args.raw_out.mkdir(parents=True, exist_ok=True)
     data = read_ir(args.ir, args.inventory)
@@ -678,6 +682,30 @@ def main():
         plan["combined_cut"] = combined_cut(module, plan, data, PRIVATE[name], dynamic,
                                             args.solver, definitions, providers)
         contracts["objects"][name] = plan
+    if args.btf_checker:
+        contracts["btf_scope"] = ("same-build ELF BTF; exact return/argument type IDs only; "
+                                  "a difference is not a structural incompatibility proof")
+        btf_rows = []
+        for name, plan in contracts["objects"].items():
+            for entry in plan["external_entry_slots"]:
+                ops_type = entry["type"].removeprefix("struct.")
+                result = subprocess.run([str(args.btf_checker), str(args.btf_image), ops_type,
+                                         entry["slot"], entry["target"]],
+                                        text=True, capture_output=True, check=True)
+                status, member, target, expected, actual, differences = result.stdout.rstrip("\n").split("\t")
+                if target != entry["target"]:
+                    raise ValueError(f"BTF checker returned {target} for {entry['target']}")
+                entry["btf"] = {"status": status, "ops_member": member,
+                                "expected_proto_id": int(expected),
+                                "function_proto_id": int(actual),
+                                "type_id_differences": differences.rstrip(",")}
+                btf_rows.append((name, entry["slot"], member, target, status,
+                                 expected, actual, differences.rstrip(",")))
+        with (args.out / "btf-entry-checks.tsv").open("w") as out:
+            writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+            writer.writerow(("object", "slot", "ops_member", "function", "status",
+                             "expected_proto_id", "function_proto_id", "type_id_differences"))
+            writer.writerows(btf_rows)
     with (args.out / "contract.yaml").open("w") as out:
         yaml.safe_dump(contracts, out, sort_keys=False, width=100)
     with (args.out / "boundary-summary.tsv").open("w") as out:
