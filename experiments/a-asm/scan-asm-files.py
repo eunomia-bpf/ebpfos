@@ -50,7 +50,7 @@ CLASS_NAMES = [
     "entry", "interrupt", "context_switch", "page_table", "msr", "atomics",
     "barriers", "percpu", "fpu_simd", "io_port", "string_ops", "syscall",
     "time", "crypto", "stack", "data_mov", "alu", "branch", "directive",
-    "misc",
+    "metadata", "misc",
 ]
 
 
@@ -259,26 +259,28 @@ def first_token(line):
     return tok
 
 # Kernel asm symbol/macro invocations (uppercase identifiers) mapped to a
-# semantic class.  These carry real semantics (function boundaries, stack
-# frames, unwinding/CFI) and would otherwise land in `misc`.
+# semantic class.  Executable entry/call helpers stay `entry`; symbol, frame,
+# unwinding and CFI macros are `metadata` — they carry source-layout and
+# stack-unwind semantics but emit labels/directives, not machine operations.
 SYMBOL_CLASS = {}
+for _t in (
+    "ENTRY", "ENDBR", "JMP_NOSPEC", "CALL_NOSPEC", "CALL", "THUNK", "RET",
+    "RET_IRQ_RESTORE", "CALL_DEPTH_ACCOUNT", "CREDIT_CALL_DEPTH", "UACCESS",
+    "ALTERNATIVE", "ALTERNATIVE_2",
+):
+    SYMBOL_CLASS[_t] = "entry"
 for _t in (
     "SYM_FUNC_START", "SYM_FUNC_START_LOCAL", "SYM_FUNC_START_NOALIGN",
     "SYM_FUNC_START_LOCAL_NOALIGN", "SYM_FUNC_END", "SYM_FUNC_ALIAS",
     "SYM_FUNC_ALIAS_LOCAL", "SYM_FUNC_ALIAS_MEMFUNC", "SYM_CODE_START",
     "SYM_CODE_START_LOCAL", "SYM_CODE_START_LOCAL_NOALIGN",
     "SYM_CODE_START_NOALIGN", "SYM_CODE_END", "SYM_INNER_LABEL",
-    "SYM_INNER_LABEL_ALIGN", "SYM_TYPED_FUNC_START", "SYM_ENTRY", "ENTRY",
+    "SYM_INNER_LABEL_ALIGN", "SYM_TYPED_FUNC_START", "SYM_ENTRY",
     "ENDP", "ENDPROC", "SYM_START", "SYM_PIC_ALIAS",
     "EXPORT_SYMBOL", "EXPORT_SYMBOL_GPL", "EXPORT_SYMBOL_FOR_KVM",
     "ANNOTATE_NOENDBR", "ANNOTATE_RETPOLINE_SAFE", "ANNOTATE_UNRET_SAFE",
     "ANNOTATE_REACHABLE", "ANNOTATE_INTRA_FUNCTION_CALL",
-    "ANNOTATE_NOCFI_SYM", "ENDBR", "ALTERNATIVE", "ALTERNATIVE_2",
-    "JMP_NOSPEC", "CALL_NOSPEC", "CALL", "THUNK", "RET",
-    "RET_IRQ_RESTORE", "CALL_DEPTH_ACCOUNT", "CREDIT_CALL_DEPTH", "UACCESS",
-):
-    SYMBOL_CLASS[_t] = "entry"
-for _t in (
+    "ANNOTATE_NOCFI_SYM",
     "FRAME_BEGIN", "FRAME_END", "UNWIND_HINT_FUNC",
     "UNWIND_HINT_END_OF_STACK", "UNWIND_HINT_REGS", "UNWIND_HINT_IRET_REGS",
     "UNWIND_HINT_IRET_ENTRY", "UNWIND_HINT_ENTRY", "UNWIND_HINT_SAVE",
@@ -288,7 +290,7 @@ for _t in (
     "STACK_FRAME_NON_STANDARD", "STACK_FRAME_NON_STANDARD_FP",
     "STACKLEAK_ERASE",
 ):
-    SYMBOL_CLASS[_t] = "stack"
+    SYMBOL_CLASS[_t] = "metadata"
 
 
 def dir_group_arch(rel):

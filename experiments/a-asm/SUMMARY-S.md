@@ -10,7 +10,7 @@
 
 | class | files | files (any) | occurrences |
 |---|---:|---:|---:|
-| entry | 17 | 125 | 2261 |
+| entry | 1 | 122 | 1109 |
 | interrupt | 0 | 37 | 129 |
 | context_switch | 0 | 23 | 80 |
 | page_table | 0 | 1 | 1 |
@@ -24,11 +24,12 @@
 | syscall | 0 | 5 | 24 |
 | time | 0 | 6 | 26 |
 | crypto | 0 | 14 | 459 |
-| stack | 12 | 91 | 1567 |
-| data_mov | 45 | 114 | 3113 |
-| alu | 18 | 105 | 2476 |
+| stack | 7 | 78 | 1252 |
+| data_mov | 48 | 114 | 3113 |
+| alu | 20 | 105 | 2476 |
 | branch | 0 | 84 | 805 |
 | directive | 18 | 131 | 3041 |
+| metadata | 16 | 116 | 1467 |
 | misc | 23 | 123 | 3906 |
 | **total** | **148** | **148** | **23279** |
 
@@ -40,16 +41,16 @@ Reconciliation: sum of per-class occurrences (23279) == sum of per-file occurren
 
 | file | occurrences |
 |---|---:|
-| kernel/arch/x86/entry/entry_64.S | 132 |
-| kernel/arch/x86/crypto/aesni-intel_asm.S | 127 |
-| kernel/arch/x86/lib/retpoline.S | 95 |
-| kernel/arch/x86/kernel/relocate_kernel_64.S | 69 |
-| kernel/arch/x86/kernel/ftrace_64.S | 66 |
-| kernel/arch/x86/xen/xen-asm.S | 60 |
-| kernel/arch/x86/kernel/head_64.S | 59 |
-| kernel/arch/x86/lib/getuser.S | 55 |
-| kernel/arch/x86/entry/entry_32.S | 52 |
-| kernel/arch/x86/math-emu/reg_round.S | 52 |
+| kernel/arch/x86/crypto/aesni-intel_asm.S | 83 |
+| kernel/arch/x86/entry/entry_64.S | 62 |
+| kernel/arch/x86/math-emu/reg_round.S | 50 |
+| kernel/arch/x86/entry/entry_32.S | 30 |
+| kernel/arch/x86/kernel/relocate_kernel_64.S | 28 |
+| kernel/arch/x86/crypto/aegis128-aesni-asm.S | 26 |
+| kernel/arch/x86/kernel/ftrace_64.S | 26 |
+| kernel/arch/x86/xen/xen-asm.S | 26 |
+| kernel/arch/x86/kernel/head_64.S | 24 |
+| kernel/arch/x86/lib/retpoline.S | 24 |
 
 ### interrupt
 
@@ -209,16 +210,16 @@ _(none)_
 
 | file | occurrences |
 |---|---:|
-| kernel/arch/x86/entry/entry_64.S | 107 |
-| kernel/arch/x86/entry/entry_32.S | 90 |
-| kernel/arch/x86/crypto/aesni-intel_asm.S | 78 |
-| kernel/arch/x86/xen/xen-asm.S | 54 |
+| kernel/arch/x86/entry/entry_32.S | 86 |
+| kernel/arch/x86/entry/entry_64.S | 65 |
+| kernel/arch/x86/crypto/aesni-intel_asm.S | 58 |
 | kernel/arch/x86/math-emu/reg_round.S | 53 |
-| kernel/arch/x86/kernel/relocate_kernel_64.S | 50 |
-| kernel/arch/x86/kvm/vmx/vmenter.S | 46 |
 | kernel/arch/x86/kernel/ftrace_32.S | 44 |
 | kernel/arch/x86/kernel/head_32.S | 44 |
-| kernel/arch/x86/xen/xen-head.S | 36 |
+| kernel/arch/x86/kvm/vmx/vmenter.S | 44 |
+| kernel/arch/x86/kernel/relocate_kernel_64.S | 40 |
+| kernel/arch/x86/xen/xen-asm.S | 36 |
+| kernel/arch/x86/boot/compressed/idt_handlers_64.S | 31 |
 
 ### data_mov
 
@@ -279,6 +280,21 @@ _(none)_
 | kernel/arch/x86/entry/entry_32.S | 83 |
 | kernel/arch/x86/crypto/aegis128-aesni-asm.S | 82 |
 | kernel/arch/x86/entry/entry_64.S | 68 |
+
+### metadata
+
+| file | occurrences |
+|---|---:|
+| kernel/arch/x86/entry/entry_64.S | 112 |
+| kernel/arch/x86/lib/retpoline.S | 83 |
+| kernel/arch/x86/crypto/aesni-intel_asm.S | 64 |
+| kernel/arch/x86/xen/xen-asm.S | 52 |
+| kernel/arch/x86/kernel/relocate_kernel_64.S | 51 |
+| kernel/arch/x86/kernel/head_64.S | 48 |
+| kernel/arch/x86/kernel/ftrace_64.S | 46 |
+| kernel/arch/x86/lib/bhi.S | 40 |
+| kernel/arch/x86/crypto/aria-aesni-avx-asm_64.S | 36 |
+| kernel/arch/x86/crypto/aria-aesni-avx2-asm_64.S | 36 |
 
 ### misc
 

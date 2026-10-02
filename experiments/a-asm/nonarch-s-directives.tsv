@@ -68,13 +68,13 @@ v_movreld_b32	misc	5	41
 addm	misc	4	40
 buffer_load_dword	misc	3	40
 vpor	fpu_simd	6	40
-SYM_FUNC_END	entry	22	39
+SYM_FUNC_END	metadata	22	39
 addl	alu	3	38
 lw	misc	2	38
 movq	data_mov	7	38
 s_sub_u32	misc	9	38
 vperm2i128	fpu_simd	4	38
-SYM_FUNC_START	entry	22	37
+SYM_FUNC_START	metadata	22	37
 RET	entry	22	35
 buffer_store_dword	misc	3	34
 pop	stack	9	34
@@ -154,7 +154,7 @@ UPDATE_HASH	misc	2	15
 li	misc	2	15
 movups	fpu_simd	2	15
 xorl	alu	1	15
-ENDPROC	entry	2	14
+ENDPROC	metadata	2	14
 RotateState	misc	3	14
 bsr	alu	2	14
 s_bitcmp1_b32	misc	3	14
@@ -249,8 +249,8 @@ wave_size	misc	7	7
 .global	directive	4	6
 .incbin	directive	5	6
 DO_4ROUNDS	misc	2	6
-FRAME_BEGIN	stack	3	6
-FRAME_END	stack	3	6
+FRAME_BEGIN	metadata	3	6
+FRAME_END	metadata	3	6
 PSHUFFLE_BYTE_FLIP_MASK	misc	6	6
 W_PRECALC_ROTATE	misc	1	6
 X0	misc	3	6
@@ -524,7 +524,7 @@ SHA1_PIPELINED_MAIN_BODY	misc	2	2
 SQ_WAVE_TRAPSTS_ILLEGAL_INST_MASK	misc	2	2
 SQ_WAVE_TRAPSTS_TRAP_AFTER_INST_MASK	misc	2	2
 SQ_WAVE_TRAPSTS_WAVE_END_MASK	misc	2	2
-SYM_FUNC_START_LOCAL	entry	2	2
+SYM_FUNC_START_LOCAL	metadata	2	2
 T2	misc	2	2
 TMP	misc	2	2
 WK_SIZE	misc	2	2
@@ -701,7 +701,7 @@ y3	misc	2	2
 .pushsection	directive	1	1
 .size	directive	1	1
 .space	directive	1	1
-ANNOTATE_NOENDBR	entry	1	1
+ANNOTATE_NOENDBR	metadata	1	1
 C00	misc	1	1
 CICR	misc	1	1
 CIMR	misc	1	1

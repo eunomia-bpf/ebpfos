@@ -12,7 +12,7 @@ Scope is everything under `kernel/` that the x86 build compiles, excluding `arch
 
 | class | files | files (any) | occurrences |
 |---|---:|---:|---:|
-| entry | 1 | 25 | 183 |
+| entry | 0 | 25 | 90 |
 | interrupt | 0 | 0 | 0 |
 | context_switch | 0 | 2 | 53 |
 | page_table | 0 | 0 | 0 |
@@ -26,12 +26,13 @@ Scope is everything under `kernel/` that the x86 build compiles, excluding `arch
 | syscall | 0 | 0 | 0 |
 | time | 0 | 0 | 0 |
 | crypto | 0 | 7 | 44 |
-| stack | 0 | 15 | 116 |
+| stack | 0 | 12 | 104 |
 | data_mov | 2 | 24 | 563 |
 | alu | 5 | 30 | 1351 |
 | branch | 0 | 22 | 198 |
 | directive | 11 | 35 | 1561 |
-| misc | 25 | 47 | 5421 |
+| metadata | 0 | 24 | 105 |
+| misc | 26 | 47 | 5421 |
 | **total** | **52** | **52** | **12008** |
 
 Reconciliation: sum of per-class occurrences (12008) == sum of per-file occurrences (12008) == grand total (12008).
@@ -42,16 +43,16 @@ Reconciliation: sum of per-class occurrences (12008) == sum of per-file occurren
 
 | file | occurrences |
 |---|---:|
-| kernel/drivers/char/hw_random/n2-asm.S | 24 |
-| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 16 |
-| kernel/drivers/memory/ti-emif-sram-pm.S | 15 |
-| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 12 |
-| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 12 |
-| kernel/lib/crc/x86/crc-pclmul-template.S | 11 |
-| kernel/lib/crypto/x86/aes-aesni.S | 11 |
-| kernel/lib/crypto/x86/ghash-pclmul.S | 11 |
-| kernel/lib/crypto/x86/sha256-ni-asm.S | 11 |
-| kernel/lib/crypto/x86/blake2s-core.S | 8 |
+| kernel/drivers/char/hw_random/n2-asm.S | 16 |
+| kernel/drivers/memory/ti-emif-sram-pm.S | 9 |
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 8 |
+| kernel/lib/crypto/x86/sha256-ni-asm.S | 7 |
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 6 |
+| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 6 |
+| kernel/lib/crypto/x86/ghash-pclmul.S | 5 |
+| kernel/lib/crc/x86/crc-pclmul-template.S | 4 |
+| kernel/lib/crypto/x86/blake2s-core.S | 4 |
+| kernel/lib/crypto/x86/aes-aesni.S | 3 |
 
 ### interrupt
 
@@ -146,7 +147,7 @@ _(none)_
 | kernel/lib/crypto/x86/sha512-ssse3-asm.S | 12 |
 | kernel/lib/crypto/x86/aes-aesni.S | 6 |
 | kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 6 |
-| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 4 |
+| kernel/lib/crypto/x86/sha256-ni-asm.S | 4 |
 
 ### data_mov
 
@@ -207,6 +208,21 @@ _(none)_
 | kernel/lib/crypto/x86/sha512-avx-asm.S | 62 |
 | kernel/lib/crypto/x86/sha512-ssse3-asm.S | 60 |
 | kernel/lib/crypto/x86/aes-aesni.S | 56 |
+
+### metadata
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/chacha-ssse3-x86_64.S | 12 |
+| kernel/lib/crypto/x86/ghash-pclmul.S | 10 |
+| kernel/drivers/char/hw_random/n2-asm.S | 8 |
+| kernel/lib/crypto/x86/aes-aesni.S | 8 |
+| kernel/lib/crypto/x86/polyval-pclmul-avx.S | 8 |
+| kernel/lib/crc/x86/crc-pclmul-template.S | 7 |
+| kernel/drivers/memory/ti-emif-sram-pm.S | 6 |
+| kernel/lib/crypto/x86/chacha-avx2-x86_64.S | 6 |
+| kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S | 6 |
+| kernel/lib/crypto/x86/blake2s-core.S | 4 |
 
 ### misc
 

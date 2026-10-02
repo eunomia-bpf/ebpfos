@@ -2,7 +2,7 @@ path	dir_group	isa	class	forms	lines	notes
 kernel/certs/revocation_certificates.S	certs	x86	directive	10	21	runner-up=misc
 kernel/certs/system_certificates.S	certs	x86	directive	18	46	runner-up=misc
 kernel/drivers/block/swim_asm.S	drivers/block	foreign	misc	48	243	runner-up=directive
-kernel/drivers/char/hw_random/n2-asm.S	drivers/char	x86	entry	11	80	runner-up=misc
+kernel/drivers/char/hw_random/n2-asm.S	drivers/char	x86	misc	11	80	runner-up=entry
 kernel/drivers/firmware/efi/libstub/zboot-header.S	drivers/firmware	x86	directive	31	177	runner-up=misc
 kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_1_10_cleaner_shader.asm	drivers/gpu	gpu	misc	24	125	single-class
 kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_3_0_cleaner_shader.asm	drivers/gpu	gpu	misc	23	124	single-class
@@ -32,7 +32,7 @@ kernel/lib/crypto/x86/blake2s-core.S	lib/crypto	x86	fpu_simd	55	291	runner-up=di
 kernel/lib/crypto/x86/chacha-avx2-x86_64.S	lib/crypto	x86	fpu_simd	49	1021	runner-up=alu
 kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S	lib/crypto	x86	fpu_simd	47	836	runner-up=alu
 kernel/lib/crypto/x86/chacha-ssse3-x86_64.S	lib/crypto	x86	fpu_simd	43	791	runner-up=data_mov
-kernel/lib/crypto/x86/ghash-pclmul.S	lib/crypto	x86	fpu_simd	26	127	runner-up=entry
+kernel/lib/crypto/x86/ghash-pclmul.S	lib/crypto	x86	fpu_simd	26	127	runner-up=metadata
 kernel/lib/crypto/x86/nh-avx2.S	lib/crypto	x86	fpu_simd	29	158	runner-up=alu
 kernel/lib/crypto/x86/nh-sse2.S	lib/crypto	x86	fpu_simd	24	123	runner-up=alu
 kernel/lib/crypto/x86/polyval-pclmul-avx.S	lib/crypto	x86	directive	50	319	runner-up=fpu_simd

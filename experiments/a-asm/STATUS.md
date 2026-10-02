@@ -35,7 +35,7 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 
 | class | .S arch | .S non-arch | inline arch | inline non-arch | total |
 |---|---:|---:|---:|---:|---:|
-| entry | 2261 | 183 | 0 | 0 | 2444 |
+| entry | 1109 | 90 | 0 | 0 | 1199 |
 | interrupt | 129 | 0 | 26 | 2 | 157 |
 | context_switch | 80 | 53 | 19 | 22 | 174 |
 | page_table | 1 | 0 | 4 | 0 | 5 |
@@ -50,17 +50,18 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 3 | 506 |
 | alu | 2476 | 1351 | 89 | 381 | 4297 |
-| **primitive subtotal** | **10847** | **4149** | **479** | **2092** | **17567** |
-| stack | 1567 | 116 | 92 | 43 | 1818 |
+| **primitive subtotal** | **9695** | **4056** | **479** | **2092** | **16322** |
+| stack | 1252 | 104 | 92 | 43 | 1491 |
 | data_mov | 3113 | 563 | — | — | 3676 |
 | branch | 805 | 198 | — | — | 1003 |
 | directive | 3041 | 1561 | 108 | 397 | 5107 |
+| metadata | 1467 | 105 | — | — | 1572 |
 | misc | 3906 | 5421 | 761 | 3155 | 13243 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
 sites); `crypto` has no arch inline sites but 3 non-arch inline sites;
-`entry` appears only in `.S`.
+`entry` appears only in `.S` (no uppercase macros appear in C inline asm).
 
 `alu` covers integer arithmetic in both surfaces: `.S` `add`/`sub`/`mul`/
 `shift`/bit-scan families plus the ADX/BMI/`rdrand`/`rdseed`/`rdfsbase`
@@ -82,6 +83,17 @@ are split out of `misc`/`context_switch`/`page_table` rather than inflating
 the instruction classes.  The directive share is largest in `.S` (3041 arch,
 1561 non-arch) because `.S` files are macro-heavy.
 
+`metadata` holds the kernel asm symbol/frame/CFI macros — function and code
+symbol boundaries (`SYM_FUNC_START`/`_END`, `SYM_CODE_START`/`_END`,
+`SYM_INNER_LABEL`, `ENDP`, `EXPORT_SYMBOL*`), unwind/CFI directives
+(`FRAME_BEGIN`/`END`, `UNWIND_HINT_*`, `CFI_*`, `STACK_FRAME_NON_STANDARD`)
+and code annotations (`ANNOTATE_*`).  They are source-level tokens, not
+machine operations, so they are split out of `entry`/`stack` (arch `entry`
+2261→1109, `stack` 1567→1252; 1467 metadata occurrences) rather than
+inflating those classes.  Executable uppercase entry helpers (`ENTRY`,
+`RET`, `THUNK`, `CALL_NOSPEC`, `ALTERNATIVE`, `JMP_NOSPEC`) stay `entry`
+because they are real operations.
+
 The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
 machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 4
 templates + 4 variants, plus generic `.S`), on top of 1375 foreign and 3519
@@ -92,11 +104,12 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
 ## Notes and limits
 
 - Classification is mnemonic-driven with a per-class rule table in each
-  script.  Directives are their own `directive` class, so `misc` is the
-  genuine residual: generic moves and unmodelled instructions (`movl`,
-  `mov`, `call`, `xor`, …), plus macro names in `.S` that the classifier does
-  not recognise.  The primitive subtotal is the meaningful layer-4 number,
-  not the grand total.
+  script.  Directives are their own `directive` class and asm symbol/frame/
+  CFI macros their own `metadata` class, so `misc` is the genuine residual:
+  generic moves and unmodelled instructions (`movl`, `mov`, `call`, `xor`,
+  …), macro names in `.S` the classifier does not recognise, and inline
+  mnemonics the arch table does not cover.  The primitive subtotal is the
+  meaningful layer-4 number, not the grand total.
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).
