@@ -8,7 +8,7 @@ no longer an admission or verifier restriction.
 | Restriction | Where | Property or result |
 | --- | --- | --- |
 | Root-only admission and publish | `ebpfos/admission.c`, `executor_root.c` | **Keep — privilege.** Only root may hand a live object to BPF or replace its bundle. |
-| Component call ABI, role use and actual program type | `ebpfos/admission.c` | **Keep — typed dispatch.** The root admits either a sleepable syscall provider with a 304-byte frame or a non-sleepable raw-tracepoint provider with a read-only 96-byte frame. |
+| Component call ABI and actual program type | `ebpfos/admission.c` | **Keep — typed dispatch.** The root admits either a sleepable syscall provider with a 304-byte frame or a non-sleepable raw-tracepoint provider with a read-only 96-byte frame. |
 | Typed component frame bounds and input/output permissions | `bpf/syscall.c`, `bpf/verifier.c` | **Keep — memory safety.** The verifier limits component context reads and writes to the 304-byte frame. |
 | Exclusive lease of every state map referenced by a provider | `bpf/syscall.c`, `ebpfos/admission.c` | **Keep — state exclusivity.** Foreign programs, userspace writers/mappings and indirect map aliases cannot mutate leased state. A seal can name every map FD used by the provider. |
 | Zero request flags and inactive map FD fields at seal | Former `ebpfos/admission.c` check | **Removed — none.** Only the active map FD form is read; the actual program map set is still leased. |
@@ -32,6 +32,7 @@ no longer an admission or verifier restriction.
 | Descriptor hashing, named identity/resource/budget metadata, and per-role authority/schema/digest snapshots | `include/uapi/linux/ebpfos.h`; former admission/root code | **Removed — none.** Metadata bytes are reserved in the unchanged 1024-byte wire layout; they no longer affect routing or publication. |
 | Descriptor magic, format version and declared sizes | Former `ebpfos/admission.c` checks | **Removed — none.** The ioctl fixes the 1024-byte layout; the active ABI, program type and frame size still select typed dispatch. |
 | Legacy descriptor domain/use and duplicate route-use checks | Former `ebpfos/admission.c`, `fops_route_dispatch.c`, `irq_route_dispatch.c` checks | **Removed — none.** Admission and both routes already check the actual typed provider program. |
+| Binding-kind tag and duplicate component check at publication | Former `ebpfos/admission.c`, `executor_root.c` | **Removed — none.** Every admission grant already owns a BPF provider checked at seal; there is no other binding constructor. |
 | Digest and never-incremented map-rehash output fields | `include/uapi/linux/ebpfos.h`, `ebpfos/admission.c` | **Removed — none.** Their ioctl slots remain reserved and zeroed; program/map IDs and invocation counters remain live. |
 | Zero-filled output fields and matching input version on read-only admission info requests | Former `ebpfos/admission.c` checks | **Removed — none.** The fixed-size ioctl reads only the admission FD and overwrites every output field, including the layout version. |
 | Self-declared component, predecessor, contract, schema and authority digest requirements | Former descriptor validation | **Removed — none.** These fields are not kernel authentication. Migration may still check its own schema. |
