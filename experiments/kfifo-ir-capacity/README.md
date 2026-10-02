@@ -44,6 +44,11 @@ sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
   results/kfifo-ir-capacity-dynamic-migrate-swap-<run> swap
+sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
+  .build/kernel-x86_64 \
+  results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
+  results/kfifo-ir-capacity-layout-migrate-<run> layout \
+  results/kfifo-ir-capacity-dynamic-layout-v2-20261002
 ```
 
 `results/kfifo-ir-capacity-range-20261002/` records LLVM 19.1.1 tool output,
@@ -135,8 +140,21 @@ fields by four bytes and changing the map value from 116 to 120 bytes.
 passed the same 58-call KVM sequence using a newly generated descriptor
 binding for its moved offsets. The DWARF migration generator produced an
 old-to-new plan with eight field copies and `epoch=2` initialization in
-`results/kfifo-ir-capacity-layout-plan-20261002/`. That plan has not yet
-been tested as a live state migration by this result alone.
+`results/kfifo-ir-capacity-layout-plan-20261002/`. The standalone v2 run
+does not by itself test migration of live state.
+
+The old-to-new plan was then exercised with a pending wrapped queue at
+32-byte capacity. `results/kfifo-ir-capacity-layout-migrate-20261002/`
+records two verifier-loaded programs, one generated migration, 44 calls
+and 24 map lookups; the replacement drained all sixteen pending elements
+in order. Its map value is 120 bytes and its generated descriptor binding
+uses the moved offsets. An old-to-new plan with the same field shapes but
+swapped `produced/consumed` reached the replacement program and failed its
+first read in `results/kfifo-ir-capacity-layout-migrate-swap-20261002/`.
+The original same-layout route passed again at
+`results/kfifo-ir-capacity-samelayout-postv2-20261002/`. The experiment
+uses sequential quiescence and a pointer-free copied value; it does not
+establish concurrent cutover, rollback or automatic semantic mapping.
 
 The source-derived methods in these two wrappers were separately executed
 in four-vCPU KVM: the full target passed 19 calls and 13 map checks in
