@@ -27,11 +27,11 @@
   29 state stops remain; root location does not prove ownership. Raw
   `results/u-imports-typed-entry-20261002/state-roots.tsv`, details in
   `P-STATE-ROOT-PROVENANCE.md`.
-- One-hop same-build C closure compiles `__seq_puts` + `strlen` without
+- One/two-dependency C bundles compile four `seq_file` helpers without
   state/machine operations; reconciled 37-object coverage is 147/346
-  original imports, 771 donor edges, 29 state stops, five codegen fails,
-  three ELFs. Multi-root bundle and in-cut full-IR selection are verified. Raw
-  `results/u-imports-recursive-leaves-37-20261002/coverage-corrected.tsv`;
+  original imports, 768 donor edges, 29 state stops, five codegen fails,
+  three ELFs. Multi-root and in-cut full-IR selection are verified. Raw
+  `results/u-imports-two-deps-20261002/coverage-reconciled.tsv`;
   details in `P-RECURSIVE-LEAF.md`.
 - No compiled export or native donor bound; static edges are not runtime
   `D_L`. Details in `P-MACHINE-ASM-FRONTIER.md`.

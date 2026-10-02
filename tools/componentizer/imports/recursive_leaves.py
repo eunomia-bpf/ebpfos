@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Close one unresolved same-build C dependency of a donor-edge leaf."""
+"""Close direct same-build C dependencies of donor-edge leaves."""
 
 import argparse
 import csv
@@ -43,6 +43,8 @@ def main():
     parser.add_argument("--prior", type=Path, required=True,
                         help="closed-leaves.tsv from the prior discovery")
     parser.add_argument("--plugin", type=Path, required=True)
+    parser.add_argument("--max-direct-dependencies", type=int, default=1,
+                        help="discovery breadth per parent slice")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     build, out = args.build.resolve(), args.out.resolve()
@@ -59,12 +61,14 @@ def main():
         obj = Path(row["object"])
         ir = slices / obj.relative_to(build).with_suffix("") / (row["import"] + ".ll")
         deps = undefined(ir, out / "candidate")
-        if deps is None or len(deps - known) != 1 or not deps & known <= closed:
+        missing = deps - known if deps is not None else set()
+        if (not missing or len(missing) > args.max_direct_dependencies or
+                not deps & known <= closed):
             continue
         if unsafe(ir):
             continue
-        candidates.append((row, ir, next(iter(deps - known))))
-    dependencies = {name for _, _, name in candidates}
+        candidates.append((row, ir, tuple(sorted(missing))))
+    dependencies = {name for _, _, missing in candidates for name in missing}
     commands = compile_commands(build)
     owners = symbol_index(commands, dependencies, linked_objects(build))
     provider_slices = {}
@@ -95,12 +99,14 @@ def main():
             provider_slices[name] = target
     promotions = {}
     statuses = {}
-    for row, parent, dependency in candidates:
-        status = provider_status[dependency]
-        if status == "closed_c":
+    for row, parent, missing in candidates:
+        failed = [name for name in missing if provider_status[name] != "closed_c"]
+        status = provider_status[failed[0]] if failed else "closed_c"
+        if not failed:
             target = out / "closures" / (row["import"] + ".ll")
             target.parent.mkdir(parents=True, exist_ok=True)
-            if not run(["llvm-link", parent, provider_slices[dependency],
+            if not run(["llvm-link", parent,
+                        *(provider_slices[name] for name in missing),
                         "-S", "-o", target], target.with_suffix(".log")):
                 status = "link_failed"
             elif undefined(target, out / "combined") != set() or unsafe(target):
@@ -123,8 +129,9 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         selected = target.with_suffix(".roots.ll")
         env = {**os.environ, "U_PROVIDER_ROOTS": ",".join(sorted(roots))}
-        support = sorted({provider_slices[dep] for row, _, dep in candidates
-                          if row["import"] in roots & promotions.keys()})
+        support = sorted({provider_slices[name] for row, _, missing in candidates
+                          if row["import"] in roots & promotions.keys()
+                          for name in missing})
         ok = (run(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
                    "-passes=u-provider-closure,globaldce,u-global-subprograms,verify",
                    "-S", source, "-o", selected], selected.with_suffix(".log"), env)
@@ -140,8 +147,8 @@ def main():
     with (out / "promotions.tsv").open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("import", "dependency", "status"))
-        for row, _, dependency in candidates:
-            writer.writerow((row["import"], dependency, statuses[row["import"]]))
+        for row, _, missing in candidates:
+            writer.writerow((row["import"], ",".join(missing), statuses[row["import"]]))
     with (out / "closed-leaves.tsv").open("w") as stream:
         writer = csv.DictWriter(stream, fieldnames=prior[0].keys(), delimiter="\t",
                                 lineterminator="\n")
@@ -151,7 +158,7 @@ def main():
             if bundle and row["import"] in bundle[1]:
                 row = dict(row, ir=str(bundle[0]), status="closed_c")
             writer.writerow(row)
-    print(f"one_hop_candidates={len(candidates)} providers={len(dependencies)} "
+    print(f"direct_candidates={len(candidates)} providers={len(dependencies)} "
           f"promoted={sum(statuses[name] == 'closed_c' for name in promotions)}")
 
 

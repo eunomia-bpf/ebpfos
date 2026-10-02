@@ -47,3 +47,23 @@ again gives `proc_root` 116 donor edges and the same state table. An in-cut
 `proc_mounts` replay still compiles its six sibling `seq_file.o` callbacks,
 with 15 resolved original imports, 55 donor edges, and the same state table.
 Raw bundles and focused replays: `results/u-imports-multi-root-20261002/`.
+
+With discovery widened to at most two direct C dependencies, three more
+same-build `seq_file.c` helpers close through `num_to_str` and `strlen`:
+`seq_put_decimal_ll`, `seq_put_decimal_ull`, and
+`seq_put_decimal_ull_width`. The checked multi-root bundle includes all
+three, `__seq_puts`, `seq_putc`, and `seq_write`; it has no unresolved
+symbol, writable state, indirect call, or machine operation. Seventeen
+parents were examined, using 16 provider names; four parents closed,
+including the earlier `__seq_puts` case. Raw:
+`results/u-imports-two-deps-20261002/promotions.tsv` and `bundles/`.
+
+A focused `proc_root` replay removes exactly those four donor edges, 117→113,
+with the same retained state and `unadmitted_state` outcome. They appear in
+no other object's prior donor-edge table. Replacing that one row gives the
+explicitly reconciled 37-object table at
+`results/u-imports-two-deps-20261002/coverage-reconciled.tsv`:
+147/346 original imports compiled in, 768 unbound static donor edges,
+29 state stops, five codegen failures, and three ELFs. This is a static
+compile-in result; no new KVM verifier admission, execution, takeover, or
+runtime `D_L` reduction is claimed.
