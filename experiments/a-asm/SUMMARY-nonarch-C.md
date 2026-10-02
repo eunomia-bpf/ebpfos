@@ -13,7 +13,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * classified instruction sites: **5687**
 * distinct instruction forms: **2405**
-* classes with at least one site: 10
+* classes with at least one site: 11
 
 * ISA split: x86 5687, foreign 0, gpu 0
 
@@ -36,7 +36,8 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | time | 0 | 0 | 0 | — |
 | crypto | 3 | 1 | 3 | `crc32l` (1), `crc32w` (1), `crc32b` (1) |
 | alu | 381 | 2 | 113 | `adcx` (142), `mulxq` (94), `adox` (69), `adoxq` (24), `adcxq` (15) |
-| misc | 3574 | 138 | 1543 | `ldq` (294), `xor` (270), `movq` (263), `.option` (129), `vle8` (103) |
+| directive | 397 | 43 | 142 | `.option` (129), `.long` (48), `.align` (44), `.previous` (19), `.p2align` (18) |
+| misc | 3177 | 125 | 1401 | `ldq` (294), `xor` (270), `movq` (263), `vle8` (103), `mov` (90) |
 | **total** | **5687** | **149** | **2405** | |
 
 ## Top files per class
@@ -96,11 +97,19 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/lib/crypto/x86/curve25519.h` — 369
 * `kernel/lib/crypto/mpi/longlong.h` — 12
 
-### misc (3574 sites, 138 files)
+### directive (397 sites, 43 files)
 
-* `kernel/lib/raid/xor/alpha/xor.c` — 631
-* `kernel/lib/raid6/rvv.c` — 386
+* `kernel/lib/raid6/rvv.c` — 108
+* `kernel/lib/raid/xor/alpha/xor.c` — 41
+* `kernel/drivers/scsi/mac_scsi.c` — 39
+* `kernel/include/linux/btf_ids.h` — 24
+* `kernel/drivers/scsi/mac_esp.c` — 22
+
+### misc (3177 sites, 125 files)
+
+* `kernel/lib/raid/xor/alpha/xor.c` — 590
 * `kernel/lib/crypto/x86/curve25519.h` — 315
+* `kernel/lib/raid6/rvv.c` — 278
 * `kernel/lib/crypto/mpi/longlong.h` — 244
 * `kernel/drivers/video/fbdev/atafb_utils.h` — 218
 

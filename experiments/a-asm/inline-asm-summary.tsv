@@ -12,4 +12,5 @@ string_ops	64	12
 syscall	14	5
 time	2	2
 alu	89	15
-misc	890	133
+directive	108	23
+misc	782	128

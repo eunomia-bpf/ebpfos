@@ -28,9 +28,10 @@ Scope is everything under `kernel/` that the x86 build compiles, excluding `arch
 | crypto | 0 | 7 | 44 |
 | stack | 0 | 15 | 116 |
 | data_mov | 2 | 24 | 563 |
-| alu | 2 | 30 | 1351 |
+| alu | 5 | 30 | 1351 |
 | branch | 0 | 22 | 198 |
-| misc | 39 | 49 | 6982 |
+| directive | 11 | 35 | 1561 |
+| misc | 25 | 47 | 5421 |
 | **total** | **52** | **52** | **12008** |
 
 Reconciliation: sum of per-class occurrences (12008) == sum of per-file occurrences (12008) == grand total (12008).
@@ -192,6 +193,21 @@ _(none)_
 | kernel/lib/crypto/x86/aes-aesni.S | 5 |
 | kernel/lib/crypto/x86/nh-avx2.S | 5 |
 
+### directive
+
+| file | occurrences |
+|---|---:|
+| kernel/lib/crypto/x86/sha1-avx2-asm.S | 203 |
+| kernel/lib/crc/x86/crc-pclmul-template.S | 167 |
+| kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 155 |
+| kernel/lib/crc/x86/crc32c-3way.S | 147 |
+| kernel/drivers/firmware/efi/libstub/zboot-header.S | 121 |
+| kernel/lib/crypto/x86/sha512-avx2-asm.S | 69 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 64 |
+| kernel/lib/crypto/x86/sha512-avx-asm.S | 62 |
+| kernel/lib/crypto/x86/sha512-ssse3-asm.S | 60 |
+| kernel/lib/crypto/x86/aes-aesni.S | 56 |
+
 ### misc
 
 | file | occurrences |
@@ -199,11 +215,11 @@ _(none)_
 | kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm | 1004 |
 | kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx10.asm | 939 |
 | kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx9.asm | 677 |
-| kernel/drivers/net/wan/wanxlfw.S | 544 |
+| kernel/drivers/net/wan/wanxlfw.S | 501 |
 | kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx8.asm | 468 |
-| kernel/lib/crypto/x86/sha1-avx2-asm.S | 255 |
-| kernel/lib/crc/x86/crc-pclmul-template.S | 239 |
-| kernel/lib/crypto/x86/sha1-ssse3-and-avx.S | 236 |
-| kernel/lib/crypto/x86/sha256-avx2-asm.S | 178 |
-| kernel/lib/crc/x86/crc32c-3way.S | 171 |
+| kernel/drivers/block/swim_asm.S | 126 |
+| kernel/lib/crypto/x86/sha256-avx-asm.S | 119 |
+| kernel/lib/crypto/x86/sha256-avx2-asm.S | 114 |
+| kernel/drivers/memory/ti-emif-sram-pm.S | 99 |
+| kernel/drivers/soc/bcm/brcmstb/pm/s2-mips.S | 98 |
 

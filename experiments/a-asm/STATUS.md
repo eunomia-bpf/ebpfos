@@ -37,8 +37,8 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 |---|---:|---:|---:|---:|---:|
 | entry | 2261 | 183 | 0 | 0 | 2444 |
 | interrupt | 129 | 0 | 26 | 2 | 157 |
-| context_switch | 124 | 53 | 90 | 43 | 310 |
-| page_table | 2 | 0 | 4 | 0 | 6 |
+| context_switch | 80 | 53 | 90 | 43 | 266 |
+| page_table | 1 | 0 | 4 | 0 | 5 |
 | msr | 57 | 0 | 11 | 1 | 69 |
 | atomics | 49 | 2 | 53 | 2 | 106 |
 | barriers | 10 | 0 | 68 | 92 | 170 |
@@ -50,11 +50,12 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 3 | 506 |
 | alu | 2476 | 1351 | 89 | 381 | 4297 |
-| **primitive subtotal** | **10892** | **4149** | **550** | **2113** | **17704** |
+| **primitive subtotal** | **10847** | **4149** | **550** | **2113** | **17659** |
 | stack | 1567 | 116 | — | — | 1683 |
 | data_mov | 3113 | 563 | — | — | 3676 |
 | branch | 805 | 198 | — | — | 1003 |
-| misc | 6902 | 6982 | 890 | 3574 | 18348 |
+| directive | 3041 | 1561 | 108 | 397 | 5107 |
+| misc | 3906 | 5421 | 782 | 3177 | 13286 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
 `percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
@@ -67,6 +68,13 @@ extensions, and C inline `adc`/`sbb`/`mulx`/`adcx`/`adox`/`andn`/`pext`/
 `rorx`/`shlx`/`tzcnt`/… .  Byte/bit-shuffle SIMD (`pshufb`, `palignr`) is
 counted under `fpu_simd`.
 
+`directive` counts assembler/layout directives (`.pushsection`, `.set`,
+`.macro`, `.byte`, `.align`, …) and mode directives (`.code16/32/64`,
+`.pgtable`); they are source-level tokens, not machine operations, so they
+are split out of `misc`/`context_switch`/`page_table` rather than inflating
+the instruction classes.  The directive share is largest in `.S` (3041 arch,
+1561 non-arch) because `.S` files are macro-heavy.
+
 The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
 machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 4
 templates + 4 variants, plus generic `.S`), on top of 1375 foreign and 3519
@@ -77,9 +85,11 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
 ## Notes and limits
 
 - Classification is mnemonic-driven with a per-class rule table in each
-  script; `misc` is the residual and is dominated by generic moves and
-  directives (`movl`, `mov`, `.pushsection`, …), so the primitive subtotal is
-  the meaningful layer-4 number, not the grand total.
+  script.  Directives are their own `directive` class, so `misc` is the
+  genuine residual: generic moves and unmodelled instructions (`movl`,
+  `mov`, `call`, `xor`, …), plus macro names in `.S` that the classifier does
+  not recognise.  The primitive subtotal is the meaningful layer-4 number,
+  not the grand total.
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).

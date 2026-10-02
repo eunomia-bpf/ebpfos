@@ -14,7 +14,7 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 
 * classified instruction sites: **1440**
 * distinct instruction forms: **936**
-* classes with at least one site: 14
+* classes with at least one site: 15
 
 ## Per-class totals
 
@@ -35,7 +35,8 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 | time | 2 | 2 | 2 | `rdpmc` (1), `rdtsc` (1) |
 | crypto | 0 | 0 | 0 | — |
 | alu | 89 | 15 | 48 | `adcl` (54), `adcq` (19), `sbbl` (5), `mul` (2), `rdrand` (1) |
-| misc | 890 | 133 | 602 | `movl` (148), `mov` (78), `movq` (45), `call` (29), `addl` (27) |
+| directive | 108 | 23 | 64 | `.popsection` (17), `.pushsection` (16), `.global` (16), `.byte` (13), `.align` (11) |
+| misc | 782 | 128 | 538 | `movl` (148), `mov` (78), `movq` (45), `call` (29), `addl` (27) |
 | **total** | **1440** | **162** | **936** | |
 
 ## Top files per class
@@ -135,13 +136,21 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 * `kernel/arch/x86/um/asm/checksum_32.h` — 10
 * `kernel/arch/x86/um/asm/checksum.h` — 9
 
-### misc (890 sites, 133 files)
+### directive (108 sites, 23 files)
 
-* `kernel/arch/x86/lib/usercopy_32.c` — 92
+* `kernel/arch/x86/kernel/alternative.c` — 16
+* `kernel/arch/x86/include/asm/static_call.h` — 11
+* `kernel/arch/x86/kernel/kprobes/opt.c` — 10
+* `kernel/arch/x86/kernel/uprobes.c` — 9
+* `kernel/arch/x86/include/asm/runtime-const.h` — 6
+
+### misc (782 sites, 128 files)
+
+* `kernel/arch/x86/lib/usercopy_32.c` — 87
 * `kernel/arch/x86/lib/string_32.c` — 52
-* `kernel/arch/x86/kernel/alternative.c` — 50
+* `kernel/arch/x86/kernel/alternative.c` — 34
 * `kernel/arch/x86/math-emu/poly.h` — 32
-* `kernel/arch/x86/kernel/kprobes/opt.c` — 26
+* `kernel/arch/x86/pci/pcbios.c` — 22
 
 ## Reconciliation
 

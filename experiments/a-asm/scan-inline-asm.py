@@ -97,6 +97,7 @@ CLASSES = [
     "time",
     "crypto",
     "alu",
+    "directive",
     "misc",
 ]
 
@@ -487,6 +488,8 @@ def _is_simd(m):
 def classify(mnemonic, prefixes, instr):
     m = mnemonic
     low = instr.lower()
+    if m.startswith("."):
+        return "directive"  # assembler/layout directive, not a machine op
     # percpu: explicit %gs:/%fs: segment override operand
     if "%gs:" in low or "%fs:" in low or "%%gs:" in low or "%%fs:" in low:
         return "percpu"

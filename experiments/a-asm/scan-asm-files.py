@@ -49,7 +49,8 @@ EXTS = (".S", ".s", ".asm")
 CLASS_NAMES = [
     "entry", "interrupt", "context_switch", "page_table", "msr", "atomics",
     "barriers", "percpu", "fpu_simd", "io_port", "string_ops", "syscall",
-    "time", "crypto", "stack", "data_mov", "alu", "branch", "misc",
+    "time", "crypto", "stack", "data_mov", "alu", "branch", "directive",
+    "misc",
 ]
 
 
@@ -216,13 +217,9 @@ SIMD_PREFIXES = (
     "fisttp", "fxrstor",
 )
 
-# Directives handled explicitly; everything else starting with `.` is `misc`.
-DIRECTIVE_CLASS = {
-    ".pgtable": "page_table",
-    ".code16": "context_switch",
-    ".code32": "context_switch",
-    ".code64": "context_switch",
-}
+# Assembler/layout directives are not machine operations and get their own
+# class so `misc` and the instruction classes stay honest.
+DIRECTIVE_CLASS = {}
 
 RULES = [(c, re.compile(p)) for c, p in INSTR_RULES if c != "fpu_simd"]
 FPU_EXPLICIT = re.compile(dict(INSTR_RULES)["fpu_simd"])
@@ -231,7 +228,7 @@ FPU_EXPLICIT = re.compile(dict(INSTR_RULES)["fpu_simd"])
 def classify(tok):
     """Map one first token to exactly one semantic class."""
     if tok.startswith("."):
-        return DIRECTIVE_CLASS.get(tok, "misc")
+        return DIRECTIVE_CLASS.get(tok, "directive")
     low = tok.lower()
     for cls, rx in RULES:
         if rx.match(low):

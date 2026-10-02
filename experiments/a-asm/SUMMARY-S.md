@@ -10,25 +10,26 @@
 
 | class | files | files (any) | occurrences |
 |---|---:|---:|---:|
-| entry | 15 | 125 | 2261 |
+| entry | 17 | 125 | 2261 |
 | interrupt | 0 | 37 | 129 |
-| context_switch | 0 | 36 | 124 |
-| page_table | 0 | 1 | 2 |
+| context_switch | 0 | 23 | 80 |
+| page_table | 0 | 1 | 1 |
 | msr | 0 | 20 | 57 |
 | atomics | 0 | 16 | 49 |
 | barriers | 0 | 6 | 10 |
 | percpu | 0 | 0 | 0 |
-| fpu_simd | 14 | 25 | 5229 |
+| fpu_simd | 15 | 25 | 5229 |
 | io_port | 0 | 2 | 4 |
 | string_ops | 0 | 21 | 42 |
 | syscall | 0 | 5 | 24 |
 | time | 0 | 6 | 26 |
 | crypto | 0 | 14 | 459 |
-| stack | 11 | 91 | 1567 |
-| data_mov | 34 | 114 | 3113 |
-| alu | 17 | 105 | 2476 |
+| stack | 12 | 91 | 1567 |
+| data_mov | 45 | 114 | 3113 |
+| alu | 18 | 105 | 2476 |
 | branch | 0 | 84 | 805 |
-| misc | 57 | 139 | 6902 |
+| directive | 18 | 131 | 3041 |
+| misc | 23 | 123 | 3906 |
 | **total** | **148** | **148** | **23279** |
 
 Reconciliation: sum of per-class occurrences (23279) == sum of per-file occurrences (23279) == grand total (23279).
@@ -70,21 +71,21 @@ Reconciliation: sum of per-class occurrences (23279) == sum of per-file occurren
 | file | occurrences |
 |---|---:|
 | kernel/arch/x86/xen/xen-asm.S | 26 |
-| kernel/arch/x86/boot/compressed/head_64.S | 9 |
-| kernel/arch/x86/realmode/rm/trampoline_64.S | 7 |
-| kernel/arch/x86/boot/startup/efi-mixed.S | 6 |
-| kernel/arch/x86/kernel/acpi/wakeup_32.S | 6 |
-| kernel/arch/x86/kernel/relocate_kernel_64.S | 6 |
 | kernel/arch/x86/platform/olpc/xo1-wakeup.S | 6 |
-| kernel/arch/x86/realmode/rm/reboot.S | 5 |
-| kernel/arch/x86/realmode/rm/trampoline_32.S | 5 |
-| kernel/arch/x86/realmode/rm/wakeup_asm.S | 5 |
+| kernel/arch/x86/boot/compressed/head_64.S | 5 |
+| kernel/arch/x86/kernel/acpi/wakeup_32.S | 5 |
+| kernel/arch/x86/kernel/relocate_kernel_64.S | 5 |
+| kernel/arch/x86/realmode/rm/trampoline_64.S | 4 |
+| kernel/arch/x86/kernel/head_32.S | 3 |
+| kernel/arch/x86/realmode/rm/reboot.S | 3 |
+| kernel/arch/x86/realmode/rm/trampoline_32.S | 3 |
+| kernel/arch/x86/realmode/rm/wakeup_asm.S | 3 |
 
 ### page_table
 
 | file | occurrences |
 |---|---:|
-| kernel/arch/x86/boot/compressed/vmlinux.lds.S | 2 |
+| kernel/arch/x86/boot/compressed/vmlinux.lds.S | 1 |
 
 ### msr
 
@@ -264,18 +265,33 @@ _(none)_
 | kernel/arch/x86/entry/entry_32.S | 22 |
 | kernel/arch/x86/crypto/aes-gcm-vaes-avx512.S | 21 |
 
+### directive
+
+| file | occurrences |
+|---|---:|
+| kernel/arch/x86/crypto/aes-xts-avx-x86_64.S | 256 |
+| kernel/arch/x86/crypto/aes-gcm-vaes-avx2.S | 240 |
+| kernel/arch/x86/crypto/aes-gcm-aesni-x86_64.S | 215 |
+| kernel/arch/x86/crypto/aes-gcm-vaes-avx512.S | 200 |
+| kernel/arch/x86/crypto/aes-ctr-avx-x86_64.S | 161 |
+| kernel/arch/x86/boot/header.S | 147 |
+| kernel/arch/x86/crypto/aesni-intel_asm.S | 93 |
+| kernel/arch/x86/entry/entry_32.S | 83 |
+| kernel/arch/x86/crypto/aegis128-aesni-asm.S | 82 |
+| kernel/arch/x86/entry/entry_64.S | 68 |
+
 ### misc
 
 | file | occurrences |
 |---|---:|
-| kernel/arch/x86/crypto/aria-aesni-avx-asm_64.S | 462 |
-| kernel/arch/x86/crypto/aria-aesni-avx2-asm_64.S | 444 |
-| kernel/arch/x86/crypto/aes-xts-avx-x86_64.S | 337 |
-| kernel/arch/x86/crypto/aes-gcm-vaes-avx2.S | 280 |
-| kernel/arch/x86/crypto/aes-gcm-aesni-x86_64.S | 272 |
-| kernel/arch/x86/crypto/aria-gfni-avx512-asm_64.S | 255 |
-| kernel/arch/x86/crypto/aes-gcm-vaes-avx512.S | 241 |
-| kernel/arch/x86/boot/header.S | 211 |
-| kernel/arch/x86/crypto/aes-ctr-avx-x86_64.S | 208 |
-| kernel/arch/x86/entry/entry_64.S | 171 |
+| kernel/arch/x86/crypto/aria-aesni-avx-asm_64.S | 415 |
+| kernel/arch/x86/crypto/aria-aesni-avx2-asm_64.S | 395 |
+| kernel/arch/x86/crypto/aria-gfni-avx512-asm_64.S | 212 |
+| kernel/arch/x86/kernel/vmlinux.lds.S | 111 |
+| kernel/arch/x86/entry/entry_64.S | 104 |
+| kernel/arch/x86/crypto/serpent-avx2-asm_64.S | 103 |
+| kernel/arch/x86/crypto/serpent-avx-x86_64-asm_64.S | 102 |
+| kernel/arch/x86/crypto/serpent-sse2-x86_64-asm_64.S | 99 |
+| kernel/arch/x86/crypto/camellia-x86_64-asm_64.S | 84 |
+| kernel/arch/x86/crypto/serpent-sse2-i586-asm_32.S | 83 |
 
