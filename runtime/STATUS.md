@@ -30,11 +30,10 @@
   call fields retain their offsets (`6b23aa414`, `f3f3ef546`).
 - Resume callback errors now surface; a committed publication still updates
   the registry epoch. The control KVM test simulates a failed resume.
-- Publication ignores reserved fields and unused role slots; bounded role
-  count and distinct live role IDs still govern dispatch (`1146ea1de`).
 - Role 0 and method 0 route in the two-role KVM test; only handles require a
   nonzero value for the control gate's empty-session sentinel (`e1aa1a7e1`).
-- Live `/dev/null`, `/dev/zero` and `/dev/full` handoff quiesces native and
-  empty root gates before publish/switch; 4-vCPU KVM pass at
-  `results/r-two-gate-native-20261002/` (sequential live-FD calls).
-- Next: stress an in-flight native call and fault rollback at first handoff.
+- Live char handoff quiesces native and empty root gates before publish/switch.
+  A continuous null writer survived failed first publication and retry; native
+  entries resumed after fault then stopped at cutover. 4-vCPU KVM raw:
+  `results/r-native-inflight-v2-20261002/`.
+- Next: observe a held native call at gate engage to prove drain timing.

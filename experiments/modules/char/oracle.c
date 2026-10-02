@@ -3,6 +3,9 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_fops_route.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -170,6 +173,68 @@ static int large_zero_exercise(int fd)
         if (bytes[i]) return -1;
     return 0;
 }
+
+struct null_writer {
+    int fd;
+    atomic_ulong calls;
+    atomic_int stop, failed;
+};
+
+static void *write_null_loop(void *arg)
+{
+    struct null_writer *writer = arg;
+    char byte = 0;
+
+    while (!atomic_load(&writer->stop)) {
+        if (write(writer->fd, &byte, 1) != 1) {
+            atomic_store(&writer->failed, 1);
+            break;
+        }
+        atomic_fetch_add(&writer->calls, 1);
+    }
+    return NULL;
+}
+
+static int wait_null_calls(struct null_writer *writer, unsigned long target)
+{
+    while (atomic_load(&writer->calls) < target) {
+        if (atomic_load(&writer->failed)) return -1;
+        sched_yield();
+    }
+    return 0;
+}
+
+static int fault_first_publish(int route, int control, int fd,
+                               struct ebpfos_fops_route_request *request,
+                               struct null_writer *writer)
+{
+    struct ebpfos_ioc_root_quiesce gate = {
+        .object_id = request->handle, .expected_epoch = 0,
+    };
+    struct ebpfos_ioc_root_publish fault = {
+        .version = 1, .object_id = request->handle,
+        .target_epoch = 1, .role_count = 1,
+        .roles = {{.admission_fd = -1, .role_type = request->role}},
+    };
+    unsigned long calls = atomic_load(&writer->calls);
+    uint64_t native_before;
+
+    if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0, request) ||
+        ioctl(control, EBPFOS_IOC_ROOT_QUIESCE, &gate) ||
+        route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0, request))
+        return -1;
+    native_before = request->linux_entries;
+    if (ioctl(control, EBPFOS_IOC_ROOT_PUBLISH, &fault) != -1 ||
+        ioctl(control, EBPFOS_IOC_ROOT_RESUME) ||
+        route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0, request) ||
+        wait_null_calls(writer, calls + 1000) ||
+        route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0, request) ||
+        request->linux_entries <= native_before)
+        return -1;
+    printf("M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=%lu\n",
+           atomic_load(&writer->calls));
+    return 0;
+}
 #endif
 
 int main(void)
@@ -218,6 +283,8 @@ int main(void)
 #ifdef M3_SOURCE_PROVIDER
         {
             uint64_t native_before = request.linux_entries;
+            struct null_writer writer = {.fd = fd};
+            pthread_t thread;
 
             if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
                            &request) ||
@@ -233,16 +300,28 @@ int main(void)
             }
             printf("M3_FAULT_FALLBACK_PASS name=%s linux_entries=%llu\n",
                    names[i], (unsigned long long)request.linux_entries);
+            if (i == 0 &&
+                (pthread_create(&thread, NULL, write_null_loop, &writer) ||
+                 wait_null_calls(&writer, 1000) ||
+                 fault_first_publish(route, control, fd, &request, &writer))) {
+                perror("M3_FIRST_PUBLISH_ROLLBACK");
+                return 1;
+            }
             {
                 struct ebpfos_ioc_root_quiesce root_gate = {
                     .object_id = request.handle, .expected_epoch = 0,
                 };
 
-                native_before = request.linux_entries;
                 if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0,
                                &request) ||
                     ioctl(control, EBPFOS_IOC_ROOT_QUIESCE, &root_gate) ||
-                    load_and_publish(control, request.handle, request.role) ||
+                    route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_STATS, 0,
+                               &request)) {
+                    perror("M3_HANDOFF_QUIESCE");
+                    return 1;
+                }
+                native_before = request.linux_entries;
+                if (load_and_publish(control, request.handle, request.role) ||
                     route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_SWITCH,
                                EBPFOS_FOPS_ROUTE_F_COMPONENT, &request) ||
                     ioctl(control, EBPFOS_IOC_ROOT_RESUME) ||
@@ -250,6 +329,14 @@ int main(void)
                                &request)) {
                     perror("M3_PUBLISH_OR_SWITCH");
                     return 1;
+                }
+                if (i == 0) {
+                    unsigned long calls = atomic_load(&writer.calls);
+
+                    if (wait_null_calls(&writer, calls + 1000)) return 1;
+                    atomic_store(&writer.stop, 1);
+                    pthread_join(thread, NULL);
+                    if (atomic_load(&writer.failed)) return 1;
                 }
                 printf("M3_TWO_GATE_HANDOFF_PASS name=%s\n", names[i]);
                 if (exercise(names[i], fd) ||

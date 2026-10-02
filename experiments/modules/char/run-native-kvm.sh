@@ -39,7 +39,7 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     SOURCE_FLAGS="$SOURCE_FLAGS -I$ROOT/cmd -I$ROOT/kernel/tools/lib -I$BUILD/tools/bpf/resolve_btfids/libbpf/include"
     SOURCE_LINK="$ROOT/cmd/ebpfos-elf.c $ROOT/cmd/ebpfos-sha256.c $ROOT/kernel/tools/bpf/bpftool/libbpf/libbpf.a -lelf -lz -lzstd"
 fi
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+cc -O2 -static -pthread -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
     $SOURCE_FLAGS -I"$RUN/headers/include" \
     "$ROOT/experiments/modules/char/oracle.c" $SOURCE_LINK \
     -o "$RUN/rootfs/bin/m3-char-oracle"
@@ -55,6 +55,7 @@ export PATH=/bin:/sbin:/usr/bin:/usr/sbin
 busybox mount -t proc proc /proc
 busybox mount -t sysfs sysfs /sys
 busybox mount -t devtmpfs devtmpfs /dev
+busybox dmesg -n 1 2>/dev/null || true
 printf 'M3_CHAR_NATIVE_BEGIN\n'
 uname -a
 /bin/m3-char-oracle
@@ -93,6 +94,7 @@ if [ "${M3_SOURCE_PROVIDER:-0}" = 1 ] || [ -n "${M3_GENERATED_PACKAGE_DIR:-}" ];
     grep -q '^M3_TWO_GATE_HANDOFF_PASS name=null' "$RUN/guest.log"
     grep -q '^M3_TWO_GATE_HANDOFF_PASS name=zero' "$RUN/guest.log"
     grep -q '^M3_TWO_GATE_HANDOFF_PASS name=full' "$RUN/guest.log"
+    grep -q '^M3_FIRST_PUBLISH_ROLLBACK_PASS' "$RUN/guest.log"
     grep -q '^M3_FAULT_FALLBACK_PASS name=zero' "$RUN/guest.log"
     grep -q '^M3_LARGE_ZERO_READ count=16384' "$RUN/guest.log"
 fi

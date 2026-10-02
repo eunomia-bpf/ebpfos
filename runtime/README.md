@@ -108,9 +108,11 @@ publish fault, resume the native route without switching it. The runtime's
 `export_state` receives a null old package to identify the native donor.
 A real 4-vCPU KVM run exercised this order on live-open `/dev/null`,
 `/dev/zero` and `/dev/full` FDs with source-derived providers; each passed
-read/write/seek after takeover without new native route entries. This run
-uses sequential calls around handoff, so it does not test a concurrent native
-call draining at that boundary.
+read/write/seek after takeover without new native route entries. A continuous
+`/dev/null` writer also survived a failed epoch-0 publication: native entries
+resumed after both gates reopened, and stopped increasing after the successful
+retry while over 1,000 further writes completed. The run does not observe a
+call held inside the native route at the instant quiesce begins.
 
 A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
 including real KVM feasibility probes and per-call timing, is in
