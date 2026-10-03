@@ -33,7 +33,8 @@
   details: `runtime/fentry-entry-metric.md`. Fentry was loaded only.
 - Earlier paired metrics: bounded-array +0/+1, entry O2 +3/+9, and dead-entry
   BTF retry +0/+3; details in their `runtime/*-metric.md` files.
-- Same-image 999-function BusyBox set: trailing-zero lowering moves 237/78 to
-  248 BPF/80 stock admissions (+11/+2). Paired four-vCPU KVM raw output:
-  `results/r-cttz-20261003/`; details: `runtime/cttz-metric.md`.
-- Next: typed pointer and memory-access rejections on the newly emitted objects.
+- Same-image 999-function set: trailing-zero lowering moved 237/78 to 248/80;
+  dynamic memset moves 248/80 to 251 BPF/81 stock admissions (+3/+1).
+  Paired four-vCPU KVM raw: `results/r-cttz-20261003/` and
+  `results/r-dynamic-memset-20261003/`; details: `runtime/*-metric.md`.
+- Next: typed pointer and memory-access rejections on emitted objects.

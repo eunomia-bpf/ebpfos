@@ -94,29 +94,29 @@ def canonicalize_bpf_assembly(path):
     return count
 
 
-def retry_cttz_codegen(source, obj, plugin, folder):
-    """Expand a BPF v3 backend cttz stop without changing the verifier input ABI."""
-    lowered = folder / "cttz.bc"
-    if command(["opt", "-load-pass-plugin=" + str(plugin),
-                "-passes=ebpfos-lower-cttz,verify", source, "-o", lowered],
-               folder / "cttz.log", timeout=90):
+def retry_lowered_codegen(source, obj, plugins, passes, label, folder):
+    """Retry unsupported backend intrinsics as explicit ordinary BPF operations."""
+    lowered = folder / (label + ".bc")
+    argv = ["opt"] + ["-load-pass-plugin=" + str(plugin) for plugin in plugins]
+    argv += ["-passes=" + ",".join((*passes, "verify")), source, "-o", lowered]
+    if command(argv, folder / (label + ".log"), timeout=90):
         return 1
     rc = command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                  lowered, "-o", obj], folder / "codegen-cttz.log", timeout=90)
+                  lowered, "-o", obj], folder / ("codegen-" + label + ".log"), timeout=90)
     if rc and "Not supported instr: <MCInst 26>" in \
-            (folder / "codegen-cttz.log").read_text(errors="replace"):
-        assembly = folder / "codegen-cttz.s"
+            (folder / ("codegen-" + label + ".log")).read_text(errors="replace"):
+        assembly = folder / ("codegen-" + label + ".s")
         rc = command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=asm",
                       lowered, "-o", assembly],
-                     folder / "codegen-cttz-asm.log", timeout=90)
+                     folder / ("codegen-" + label + "-asm.log"), timeout=90)
         if not rc:
             count = canonicalize_bpf_assembly(assembly)
             if count:
-                with (folder / "codegen-cttz-asm.log").open("a") as output:
+                with (folder / ("codegen-" + label + "-asm.log")).open("a") as output:
                     output.write(f"canonicalized_mov32={count}\n")
             rc = command(["llvm-mc", "-triple=bpf", "-mcpu=v3",
                           "-filetype=obj", assembly, "-o", obj],
-                         folder / "codegen-cttz-mc.log", timeout=90)
+                         folder / ("codegen-" + label + "-mc.log"), timeout=90)
     return rc
 
 
@@ -158,7 +158,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  entry_pointer_fields=False, entry_pointer_graph=False,
                  entry_graph_arguments=False, entry_inline_target=False,
                  optimize_entry=False, prune_dead_entry=False,
-                 lower_cttz=False):
+                 lower_cttz=False, lower_dynamic_memset=False):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -330,15 +330,31 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                                   "-filetype=obj", assembly, "-o",
                                   base / "objects" / (ident + ".o")],
                                  folder / "codegen-unoptimized-mc.log", timeout=90)
-        if stage == "codegen" and rc and lower_cttz and "cttz" in plugins:
+        if stage == "codegen" and rc:
             backend_logs = [log, folder / "codegen-asm.log",
                             folder / "codegen-unoptimized.log",
                             folder / "codegen-unoptimized-asm.log"]
-            if any(path.exists() and "unimplemented opcode: 191" in
-                   path.read_text(errors="replace") for path in backend_logs):
-                rc = retry_cttz_codegen(
-                    argv[-3], base / "objects" / (ident + ".o"),
-                    plugins["cttz"], folder)
+            backend_text = "\n".join(path.read_text(errors="replace")
+                                     for path in backend_logs if path.exists())
+            has_cttz = "unimplemented opcode: 191" in backend_text
+            has_memset = "built-in function 'memset' is not supported" in backend_text
+            obj = base / "objects" / (ident + ".o")
+            if has_cttz and lower_cttz and "cttz" in plugins:
+                rc = retry_lowered_codegen(
+                    argv[-3], obj, [plugins["cttz"]],
+                    ["ebpfos-lower-cttz"], "cttz", folder)
+                cttz_log = folder / "codegen-cttz.log"
+                if rc and cttz_log.exists():
+                    has_memset |= "built-in function 'memset' is not supported" in \
+                        cttz_log.read_text(errors="replace")
+            if rc and has_memset and lower_dynamic_memset and "memset" in plugins:
+                transforms = ["ebpfos-lower-dynamic-memset"]
+                dependencies = [plugins["memset"]]
+                if has_cttz and lower_cttz and "cttz" in plugins:
+                    transforms.insert(0, "ebpfos-lower-cttz")
+                    dependencies.insert(0, plugins["cttz"])
+                rc = retry_lowered_codegen(
+                    argv[-3], obj, dependencies, transforms, "memset", folder)
         if rc:
             details = log.read_text(errors="replace")
             if stage == "codegen":
@@ -347,7 +363,9 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                                "codegen-unoptimized-asm.log",
                                "codegen-unoptimized-mc.log", "cttz.log",
                                "codegen-cttz.log", "codegen-cttz-asm.log",
-                               "codegen-cttz-mc.log"):
+                               "codegen-cttz-mc.log", "memset.log",
+                               "codegen-memset.log", "codegen-memset-asm.log",
+                               "codegen-memset-mc.log"):
                     extra_log = folder / suffix
                     if extra_log.exists():
                         details += extra_log.read_text(errors="replace")
@@ -558,6 +576,11 @@ def main():
                         help="retry LLVM's unsupported trailing-zero count with ordinary BPF v3 integer operations")
     parser.add_argument("--cttz-revision",
                         help="committed trailing-zero pass revision; defaults to HEAD")
+    parser.add_argument("--lower-dynamic-memset", action=argparse.BooleanOptionalAction,
+                        default=True,
+                        help="retry unsupported variable-length memset as an equivalent byte loop")
+    parser.add_argument("--memset-revision",
+                        help="committed dynamic-memset pass revision; defaults to HEAD")
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -622,6 +645,11 @@ def main():
         cttz_revision = subprocess.check_output(
             ["git", "rev-parse", args.cttz_revision or "HEAD"],
             cwd=ROOT, text=True).strip()
+    memset_revision = None
+    if args.lower_dynamic_memset:
+        memset_revision = subprocess.check_output(
+            ["git", "rev-parse", args.memset_revision or "HEAD"],
+            cwd=ROOT, text=True).strip()
     inputs = {
         "revision": revision, "f_revision": f_revision,
         "abi_revision": abi_revision,
@@ -653,6 +681,8 @@ def main():
         "prune_dead_entry": args.prune_dead_entry,
         "lower_cttz": args.lower_cttz,
         "cttz_revision": cttz_revision,
+        "lower_dynamic_memset": args.lower_dynamic_memset,
+        "memset_revision": memset_revision,
         "checked_output_root_revision": root_revision,
         "global_data_probe": args.entry_mode,
     }
@@ -669,6 +699,8 @@ def main():
         previous.setdefault("abi_revision", previous["revision"])
         previous.setdefault("lower_cttz", False)
         previous.setdefault("cttz_revision", None)
+        previous.setdefault("lower_dynamic_memset", False)
+        previous.setdefault("memset_revision", None)
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "f_revision", "abi_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
@@ -682,6 +714,7 @@ def main():
                 "optimize_entry",
                 "prune_dead_entry",
                 "lower_cttz", "cttz_revision",
+                "lower_dynamic_memset", "memset_revision",
                 "global_data_probe")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
@@ -755,6 +788,12 @@ def main():
         snapshot_plugin(cttz_revision,
                         "tools/componentizer/whole_kernel/lower_cttz.cpp",
                         plugins["cttz"], out / "cttz-build.log")
+    if args.lower_dynamic_memset:
+        plugins["memset"] = out / "memset.so"
+        snapshot_plugin(memset_revision,
+                        "tools/componentizer/whole_kernel/lower_memset.cpp",
+                        plugins["memset"], out / "memset-build.log",
+                        ("transformutils",))
     classifier = out / "koperation_generate.py"
     saved = subprocess.run(["git", "show", revision + ":" +
                             "tools/componentizer/plan/koperation_generate.py"],
@@ -919,7 +958,7 @@ def main():
                         args.entry_mode, args.entry_pointer_fields, args.entry_pointer_graph,
                         args.entry_graph_arguments, args.entry_inline_target,
                         args.optimize_entry, args.prune_dead_entry,
-                        args.lower_cttz)
+                        args.lower_cttz, args.lower_dynamic_memset)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()
