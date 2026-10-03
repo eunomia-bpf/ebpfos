@@ -30,6 +30,68 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Avoiding repeated route diagnostic writes
+
+Kernel `2b45831fd` conditionally updates `last_epoch` and
+`last_provider_id` when a successful call changes their values. These fields
+are ioctl diagnostics, constant for calls through the same published binding.
+Avoiding two shared writes on repeated calls is generic across generated
+routes. Invocation tokens, epoch leases, per-CPU counters, output staging,
+publication and drain are unchanged. Verification is unchanged.
+
+S rebuilt the frozen canonical source/configuration with only this route
+change and the same generated native timer, reusing `.build/kernel-s-perf`.
+The comparison retains **R's original gate** on both sides to isolate the
+new diagnostic-write change; the parent kernel also contains the previously
+verified gate optimization and R's later inout support. This experiment
+therefore measures the isolated change on the frozen twelve-provider variant,
+not every subsequent kernel change together. Baseline image is the
+`13c764f5…` instrumented image below; candidate image SHA-256 is
+`9f3514c5f74b328ad420faa01bed5e86ea1878801e215afc8bf42002a908acee`.
+All guests use four-vCPU KVM and `tsc=reliable clocksource=tsc`.
+
+Runs alternate baseline A, candidate A, candidate B, baseline B. Each retains
+31 call samples, 21 command samples and 124 concurrent CPU batch samples
+following two warmups per group. The direct timer and provider objects are
+identical; all paths return 189 and all twelve providers pass stock admission.
+
+| Run | Native ns/call | Redirected ns/call | Linked ns/call | Concurrent pooled ns/call | Composed BusyBox ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline A | 2.451 | 213.892 | 13.438 | 1,794.966 | 5.404 |
+| Candidate A | 2.451 | 214.712 | 13.750 | 1,537.305 | 5.504 |
+| Candidate B | 2.705 | 216.646 | 13.750 | 1,575.709 | 7.044 |
+| Baseline B | 3.018 | 216.010 | 13.750 | 1,827.227 | 5.629 |
+| Pooled baseline | 2.480 | 214.761 | 13.438 | 1,820.777 | 5.507 |
+| Pooled candidate | 2.563 | 214.917 | 13.750 | 1,548.745 | 5.911 |
+
+Concurrent routing cost moves **−14.9%**, and each candidate's concurrent
+median is below both controls. Single-CPU routing moves **+0.1%** and
+BusyBox **+7.3%**. The change reduces concurrent routing overhead in this
+experiment; it establishes no single-CPU or BusyBox speedup. Shared-host
+scheduling remains variable, and concurrent processes start independently.
+
+All native output, full-width return, forced fallback, re-enable and
+after-drain checks pass. The BusyBox windows exercise **12/12** providers
+with compiled/fallback counts **3,653/0, 3,774/0, 3,670/0, 3,615/0** in
+execution order. PELT has two native fallbacks in baseline A's concurrent
+window and candidate A's ordinary and concurrent call windows; the other
+call windows have zero. These fallbacks are retained in the reported costs.
+Diagnostic queries still show epoch 1 and the selected provider IDs.
+
+Raw: `results/s-composed-perf-20261003/canonical-twelve-diagnostics-{baseline-a,candidate-a,candidate-b,baseline-b}/`;
+`canonical-twelve-diagnostics-comparison.md` contains the pooled comparison.
+[`compare-composed.py`](compare-composed.py) reports individual and pooled
+retained samples and rejects different observed clocks or configured
+workloads/sets. Its mixed HPET/TSC diagnostic reproduced that rejection.
+Raw configs, source-change patch and build logs accompany the candidate runs;
+images/source/IR stay in `.build/` or R's saved source directory.
+
+This change leaves the fixed graph's twelve-set boundary projection at
+**252** (10→12 growth: 156→252) and live participation at 12/12. Latest
+canonical census `f119bb670d1d`,
+`results/m2-canonical-p-f119-20261003`: **260 compiled / 101 stock verified
+of 999**, unchanged (**+0/+0**).
+
 ## Canonical twelve-provider call baseline
 
 R's committed `4f953e33` set adds `irq_fpu_usable` and
