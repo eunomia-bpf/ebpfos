@@ -21,6 +21,7 @@
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
+#include "asm_lifter.h"
 #include <cstdlib>
 #include <cstdio>
 #include <fstream>
@@ -459,6 +460,7 @@ struct Lower : PassInfoMixin<Lower> {
             }
           auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!assembly) continue;
+          if (asm_lifter::lift(call, assembly)) { ++changed; continue; }
           std::string signature;
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);
