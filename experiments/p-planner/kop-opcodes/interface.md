@@ -8,6 +8,9 @@ uses LLVM MC to derive native instruction bytes from that ABI. The manifest
 key is the MC opcode name, not the source assembly string; spelling variants
 that parse to one opcode share one recipe. The generated header carries proof
 instructions, native bytes, and a semantic digest for an L1 descriptor.
+The manifest also records the exact BTF function name and call ABI to use for
+lowering each ready opcode. Lane P resolves that function's ID from the target
+image; it must preserve the operand bindings described below.
 
 `llvm.read_register.i64` and `llvm.write_register.i64` in the measured IR use
 metadata `rsp`. Map them to register-read and register-write machine operations

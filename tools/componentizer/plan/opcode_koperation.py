@@ -52,6 +52,15 @@ TYPED_EFFECTS = {
     "CLWB": ("clwb(*ptr);return=0",
              (("xor %eax, %eax", "XOR32rr"),)),
 }
+KFUNC_ABI = {
+    "PAUSE": ("bpf_ebpfos_kop_compiler_barrier", "void()"),
+    "RDTSC": ("bpf_ebpfos_kop_rdtsc", "u64()"),
+    "RDTSCP": ("bpf_ebpfos_kop_rdtscp", "u64(u32*)"),
+    "CPUID": ("bpf_ebpfos_kop_cpuid", "u64(u32,u32,u64*)"),
+    "CLFLUSH": ("bpf_ebpfos_kop_clflush", "u64(u8*)"),
+    "CLFLUSHOPT": ("bpf_ebpfos_kop_clflushopt", "u64(u8*)"),
+    "CLWB": ("bpf_ebpfos_kop_clwb", "u64(u8*)"),
+}
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}
 
@@ -107,6 +116,8 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
         semantic = item["semantic_id"]
         if not semantic.endswith(item["semantic"]):
             raise ValueError(f"{opcode}: semantic identity disagrees with proof")
+        if opcode not in KFUNC_ABI:
+            raise ValueError(f"{opcode}: no bound KOperation call ABI")
         output.append({**item, "opcode": opcode, "instruction": encoded,
                        "native": native, "proof_insns": PROOFS[item["proof"]],
                        "proof_kind": PROOF_KINDS[item["proof"]],
@@ -163,11 +174,13 @@ def emit_manifest(recipes, path):
     with path.open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("mc_opcode", "abi_asm", "instruction_hex", "native_hex",
-                         "proof", "semantic_sha256"))
+                         "proof", "semantic_sha256", "kfunc_name", "kfunc_abi"))
         for item in recipes:
+            kfunc_name, kfunc_abi = KFUNC_ABI[item["opcode"]]
             writer.writerow((item["opcode"], item["abi_asm"],
                              item["instruction"].hex(), item["native"].hex(),
-                             item["proof"], item["semantic_sha256"].hex()))
+                             item["proof"], item["semantic_sha256"].hex(),
+                             kfunc_name, kfunc_abi))
 
 
 def emit_candidates(path, recipes, output, llvm_mc):

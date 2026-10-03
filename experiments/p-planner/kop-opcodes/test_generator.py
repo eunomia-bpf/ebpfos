@@ -9,7 +9,8 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/componentizer/plan"))
-from opcode_koperation import (emit_candidates, emit_header, intrinsic_assembly, mc_instruction,
+from opcode_koperation import (emit_candidates, emit_header, emit_manifest,
+                               intrinsic_assembly, mc_instruction,
                                validated_recipes)  # noqa: E402
 
 
@@ -31,6 +32,12 @@ class GeneratorTest(unittest.TestCase):
             emit_header(recipes, generated)
             pinned = ROOT / "kernel/kernel/ebpfos/koperation_opcode.generated.h"
             self.assertEqual(generated.read_bytes(), pinned.read_bytes())
+            manifest = pathlib.Path(temporary) / "manifest.tsv"
+            emit_manifest(recipes, manifest)
+            rows = manifest.read_text().splitlines()
+            self.assertIn("kfunc_name\tkfunc_abi", rows[0])
+            self.assertTrue(rows[4].endswith(
+                "bpf_ebpfos_kop_cpuid\tu64(u32,u32,u64*)"))
 
     def test_privileged_opcode_cannot_borrow_pause_proof(self):
         path = pathlib.Path(__file__).with_name("recipes.json")
