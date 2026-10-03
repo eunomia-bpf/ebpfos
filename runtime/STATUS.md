@@ -28,13 +28,13 @@
   42 native fallbacks before publish, then 43 compiled calls at epoch 1 with
   no further fallback. BusyBox printed expected output. Raw:
   `results/r-function-route-20261003/live/console.log`.
-- Paired matching-image census: syscall 163/51; fentry 160/17; union
-  163 BPF/56 verified (+0/+5). Raw: `results/r-fentry-20261003/`;
-  details: `runtime/fentry-entry-metric.md`. Fentry was loaded only.
+- Earlier typed-entry census: 163 BPF/56 admitted (+0/+5); see `runtime/fentry-entry-metric.md`.
 - Earlier paired metrics: bounded-array +0/+1, entry O2 +3/+9, and dead-entry
   BTF retry +0/+3; details in their `runtime/*-metric.md` files.
 - Same-image 999-function set: trailing-zero lowering moved 237/78 to 248/80;
   dynamic memset moves 248/80 to 251 BPF/81 stock admissions (+3/+1).
   Paired four-vCPU KVM raw: `results/r-cttz-20261003/` and
   `results/r-dynamic-memset-20261003/`; details: `runtime/*-metric.md`.
-- Next: typed pointer and memory-access rejections on emitted objects.
+- Generic dual-entry retry moves 251/81 to 251 BPF/82 admissions (+0/+1);
+  raw `results/r-dual-pointer-20261003/`, details `runtime/dual-pointer-current.md`.
+- Next: unresolved pointer provenance and memory-access rejections.

@@ -169,7 +169,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         ("entry", ["opt", "-load-pass-plugin=" + str(plugins["f"]),
                    "-passes=f-unit,verify", current, "-o", folder / "entry.bc"],
          {"F_COMPONENT_MODE": "closure", "F_COMPONENT_FUNCTION": row["function"],
-          "F_ENTRY_SECTION": entry_mode}),
+          "F_ENTRY_SECTION": "syscall" if entry_mode == "dual" else entry_mode,
+          **({"F_DUAL_ENTRY": "1"} if entry_mode == "dual" else {})}),
         ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
                      "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
                      folder / ("machine.bc" if machine_imports else
@@ -383,10 +384,14 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                 else:
                     revised.replace(obj)
             if not result["first_failure"]:
-                result["bpf_codegen"] = "pass"
-                nm = subprocess.run(["llvm-nm", "-u", str(obj)], text=True,
-                                    capture_output=True)
-                (folder / "undefined.txt").write_text(nm.stdout + nm.stderr)
+                if entry_mode == "dual" and b"fentry/" not in obj.read_bytes():
+                    # A stale F or prune pass can silently drop the retry entry.
+                    result["first_failure"] = "dual_entry_missing"
+                else:
+                    result["bpf_codegen"] = "pass"
+                    nm = subprocess.run(["llvm-nm", "-u", str(obj)], text=True,
+                                        capture_output=True)
+                    (folder / "undefined.txt").write_text(nm.stdout + nm.stderr)
         else:
             result["first_failure"] = "missing_bpf_elf"
     if result["first_failure"]:
@@ -475,7 +480,9 @@ def load_batch(rows, out, image, number, case_timeout, libbpf_static,
               "object": str(out / "objects" / (row["id"] + ".o"))}
              for row in rows]
     (folder / "cases.json").write_text(json.dumps(cases) + "\n")
-    env = {**os.environ, "F_USE_L1": "1" if entry_mode == "syscall" else "0",
+    env = {**os.environ,
+           "F_USE_L1": "1" if entry_mode in ("syscall", "dual") else "0",
+           **({"F_DUAL_ENTRY": "1"} if entry_mode == "dual" else {}),
            "F_LIBBPF_STATIC": str(libbpf_static)}
     if case_timeout:
         env["F_CASE_TIMEOUT"] = str(case_timeout)
@@ -584,11 +591,12 @@ def main():
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
-    parser.add_argument("--f-revision", help="committed F entry pass revision; defaults to --pass-revision")
+    parser.add_argument("--f-revision", help="committed F entry pass revision; defaults to HEAD in dual mode, otherwise --pass-revision")
+    parser.add_argument("--prune-revision", help="committed prune pass revision; defaults to HEAD in dual mode, otherwise --pass-revision")
     parser.add_argument("--abi-revision", help="committed arena ABI pass revision; defaults to --pass-revision")
-    parser.add_argument("--entry-mode", choices=("syscall", "fentry"),
+    parser.add_argument("--entry-mode", choices=("syscall", "fentry", "dual"),
                         default="syscall",
-                        help="probe entry ABI: synthetic syscall or target BTF arguments")
+                        help="probe entry ABI: syscall, BTF fentry, or syscall then typed fentry retry")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
                         help="zero means all remaining functions")
@@ -625,8 +633,15 @@ def main():
         ["git", "rev-parse", args.pass_revision or "HEAD"], cwd=ROOT,
         text=True).strip()
     f_revision = subprocess.check_output(
-        ["git", "rev-parse", args.f_revision or revision], cwd=ROOT,
+        ["git", "rev-parse", args.f_revision or
+         ("HEAD" if args.entry_mode == "dual" else revision)], cwd=ROOT,
         text=True).strip()
+    prune_revision = None
+    if args.prune_dead_data:
+        prune_revision = subprocess.check_output(
+            ["git", "rev-parse", args.prune_revision or
+             ("HEAD" if args.entry_mode == "dual" else revision)], cwd=ROOT,
+            text=True).strip()
     abi_revision = subprocess.check_output(
         ["git", "rev-parse", args.abi_revision or revision], cwd=ROOT,
         text=True).strip()
@@ -652,6 +667,7 @@ def main():
             cwd=ROOT, text=True).strip()
     inputs = {
         "revision": revision, "f_revision": f_revision,
+        "prune_revision": prune_revision,
         "abi_revision": abi_revision,
         "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
@@ -697,12 +713,14 @@ def main():
         previous.setdefault("optimize_entry", False)
         previous.setdefault("prune_dead_entry", False)
         previous.setdefault("abi_revision", previous["revision"])
+        previous.setdefault("prune_revision", previous["revision"] if
+                            previous["prune_dead_data"] else None)
         previous.setdefault("lower_cttz", False)
         previous.setdefault("cttz_revision", None)
         previous.setdefault("lower_dynamic_memset", False)
         previous.setdefault("memset_revision", None)
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "f_revision", "abi_revision", "ir", "image", "link_unit", "kop_ids_sha256",
+               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
@@ -780,7 +798,7 @@ def main():
                         plugins["inline"], out / "inline-build.log")
     if args.prune_dead_data:
         plugins["prune"] = out / "prune.so"
-        snapshot_plugin(revision,
+        snapshot_plugin(prune_revision,
                         "tools/componentizer/whole_kernel/prune_unit.cpp",
                         plugins["prune"], out / "prune-build.log")
     if args.lower_cttz:
