@@ -19,7 +19,8 @@ ENCODING = re.compile(r"# encoding: \[([^]]*)\]")
 BYTE = re.compile(r"0x([0-9a-fA-F]{2})")
 PROOFS = {
     "return_zero": ("BPF_MOV64_IMM(BPF_REG_0, 0)",),
-    "typed_effect": (),
+    "typed_effect": ("BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, "
+                     "BPF_PSEUDO_KFUNC_CALL, 0, 0)",),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
                  "typed_effect": {"RDTSC", "RDTSCP", "CPUID",
@@ -144,10 +145,14 @@ def emit_header(recipes, path):
              *[f"\tEBPFOS_KOP_OPCODE_{item['opcode']} = {index},"
                for index, item in enumerate(recipes)],
              "};",
+             "enum ebpfos_kop_opcode_proof_kind {",
+             "\tEBPFOS_KOP_PROOF_RETURN_ZERO = 1,",
+             "\tEBPFOS_KOP_PROOF_TYPED_EFFECT = 2,",
+             "};",
              "struct ebpfos_kop_opcode_spec {",
              "\tconst char *opcode;",
              "\tu8 native_len;",
-    "\tu8 native[48];",
+             "\tu8 native[48];",
              "\tu8 semantic_sha256[SHA256_DIGEST_SIZE];",
              "\tu8 proof_kind;",
              "\tu8 proof_len;",
@@ -161,19 +166,14 @@ def emit_header(recipes, path):
                   f'\t\t.native_len = {len(item["native"])},',
                   f'\t\t.native = {{ {c_bytes(item["native"])} }},',
                   f'\t\t.semantic_sha256 = {{ {c_bytes(item["semantic_sha256"])} }},',
-                  f'\t\t.proof_kind = {item["proof_kind"]},',
+                  f'\t\t.proof_kind = EBPFOS_KOP_PROOF_'
+                  f'{"RETURN_ZERO" if item["proof"] == "return_zero" else "TYPED_EFFECT"},',
                   f'\t\t.proof_len = {len(item["proof_insns"])},']
         if item["proof_insns"]:
             lines.append("\t\t.proof = { " +
                          ", ".join(item["proof_insns"]) + " },")
         lines.append("\t},")
     lines.append("};")
-    for item in recipes:
-        if item["proof"] == "typed_effect":
-            lines.append(
-                f"#define EBPFOS_KOP_OPCODE_{item['opcode']}_PROOF(KFUNC_ID) "
-                "BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, "
-                "BPF_PSEUDO_KFUNC_CALL, 0, KFUNC_ID)")
     path.write_text("\n".join(lines) + "\n")
 
 

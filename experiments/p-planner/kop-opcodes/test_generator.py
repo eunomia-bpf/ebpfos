@@ -28,6 +28,11 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(recipes[5]["native"], bytes.fromhex("660fae3f31c0"))
         self.assertEqual(recipes[6]["native"], bytes.fromhex("660fae3731c0"))
         self.assertEqual(recipes[7]["native"], bytes.fromhex("0f013f31c0"))
+        for recipe in recipes[1:]:
+            self.assertEqual(recipe["proof_kind"], 2)
+            self.assertEqual(recipe["proof_insns"], (
+                "BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, "
+                "BPF_PSEUDO_KFUNC_CALL, 0, 0)",))
         with tempfile.TemporaryDirectory() as temporary:
             generated = pathlib.Path(temporary) / "opcode.h"
             emit_header(recipes, generated)

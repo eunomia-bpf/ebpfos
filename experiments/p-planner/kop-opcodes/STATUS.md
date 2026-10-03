@@ -99,6 +99,15 @@ bounded execution, not a direct measurement of TLB residency. The source asm
 passes an integer address, so P still needs a verifier-visible pointer path
 before this descriptor can affect BusyBox admission.
 
+The generator now places each typed-effect call instruction in its opcode
+spec. L1 binds the registered service BTF ID into that generated proof and
+submits it to the stock verifier. The four-vCPU regression image SHA256 is
+`eb405b8931a1759af4a6c99b17a0b08b70b7eea415665ea46eecaffa83b16c6f`.
+All seven typed opcodes again passed their verifier, one-sequence JIT, and
+four-vCPU bounded execution checks; raw output is
+`results/p-kop-opcodes/generated-proof-kvm/guest.log`. This refactor does not
+change any native opcode bytes or admit a new BusyBox function by itself.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching

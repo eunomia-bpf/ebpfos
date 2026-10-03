@@ -19,6 +19,12 @@ proof before a KOperation can be admitted; treating them as ordinary `MOV64rr`
 or dropping them changes the kernel stack. The pass should report them as
 unmapped opcode semantics until that proof exists.
 
+For typed-effect recipes the generated spec contains an ordinary eBPF
+kfunc-call proof instruction with an empty ID slot. L1 binds only the
+descriptor's registered service BTF ID into that slot before the stock
+verifier checks the call. The same spec supplies the native bytes and semantic
+digest, so each opcode's proof and emission come from one reviewed recipe.
+
 The first recipe is `PAUSE`, which has no architectural state change. Its proof
 sets the unused return register to zero; the bound native emission is LLVM
 MC's `pause` encoding followed by LLVM MC's `xor %eax,%eax`. The existing
