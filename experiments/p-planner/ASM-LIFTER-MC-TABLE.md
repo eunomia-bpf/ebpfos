@@ -52,3 +52,51 @@ The same MC path now binds matching indirect memory output/input constraints and
 Forms 5, 8, 9, and 706 (22 inventory sites) change from `unmapped` to `ir_mc_lift`; all other table rows stay unchanged. Direct unmapped preflight entries fall **877→848** and closure entries **12,316→12,259**. Five selected BusyBox roots clear preflight (**676→671** blocked): `perf_event_task_tick`, `perf_adjust_freq_unthr_context`, `perf_event_task`, `perf_event_comm`, and `__set_task_comm`. All five then fail LLVM 18 BPF codegen in `__irq_work_queue_local` with `Not supported instr: <MCInst 26>`; this is a compiler diagnostic, not verifier evidence.
 
 The complete same-image KVM set changes **259→260 compiled** and **100→100 stock admitted** after BTF retry (ordinary 260/94; retry 82/82 objects and six admissions). The only extra object is `_raw_read_lock`, whose seven-function direct-call closure contains none of these RMW forms; the attributable compiled/admitted movement is **+0/+0**. No verified function is gained or lost. All four guest batches reached `F_GUEST_END` with QEMU exit 0. Raw result and final table: `results/p-asm-lifter-20261003/rmw-full/`. The top unaffected unlifted opcode rows from the prior whole-tree diagnostic remain `CALL64pcrel32` (12 sites, 641 affected selected roots), `MOV32rs` (9, 642), `LEA64r` (8, 66), `MOV64rd` (6, 641), `OR16mr` (5, 642), and `MOV32mr` (5, 642); these are reachable-site counts, not mutually exclusive first failures. LOCK-prefixed and `%gs` memory effects remain unlifted.
+
+## Ordinary memory MOV
+
+The MC lifter now binds an indirect memory operand and a register or immediate
+source for parsed `MOV32mr`, `MOV64mr`, `MOV32mi`, and `MOV64mi32`. It emits a
+volatile, alignment-one LLVM store. A source `~{memory}` clobber becomes empty
+compiler barriers before and after the store; these preserve compiler ordering
+and emit no machine instruction. A segment override, LOCK prefix, metadata
+section, or unsupported operand shape still fails closed. Five native fixtures
+across both widths, register and immediate sources, and an output memory
+constraint match their original x86 templates on 100,000 seeded inputs each.
+The lifted fixtures also pass LLVM 18 BPF codegen; three negative fixtures
+remain inline asm. Fixture: `tools/componentizer/plan/test_asm_memory_move.py`.
+
+The frozen matching-image lowering table changes only forms 828, 909, 924,
+and 926 from `unmapped` to `ir_mc_lift` (68 inventory sites). Direct unmapped
+preflight entries fall **848→827** and closure entries **12,259→12,234**;
+all **671** selected roots previously blocked at preflight remain blocked.
+The whole-tree opcode residue after this step is diagnostic because operand
+substitution is heuristic; sites and affected selected roots are reachable
+counts, not mutually exclusive first failures:
+
+| Unlifted MC opcode | Sites | Affected BusyBox roots |
+| --- | ---: | ---: |
+| `ADD32mr` (`%gs`) | 17 | 645 |
+| `CALL64pcrel32` | 12 | 641 |
+| `MOV32rs` | 9 | 642 |
+| `LEA64r` | 8 | 66 |
+| `MOV64rd` | 6 | 641 |
+| `MOV64rc` | 5 | 641 |
+| `WRPKRUr` | 5 | 16 |
+| `MOV64cr` | 5 | 641 |
+| `OR16mr` (`%gs`) | 5 | 642 |
+| `MOV32mr` (`%gs`) | 5 | 642 |
+
+Full raw residue: `results/p-asm-lifter-20261003/memory-mov-full/unlifted-opcodes.tsv`.
+
+The complete frozen 999-function matching-image run remains **260 BPF
+objects / 100 stock-verifier admissions** after the dead-entry BTF retry,
+versus **260/100** before this rule: **+0 compiled / +0 admitted**. Its
+ordinary pass is 260/94 and the retry selects six further admissions. All
+three ordinary guest batches and the retry batch reached `F_GUEST_END`.
+`uprobe_munmap` compiled in the ordinary pass but its retry object failed
+LLVM 18 BPF assembly here (81/82 retry objects versus 82/82 previously);
+the ten-function closure contains none of the four newly lifted forms, and
+the final compiled/admitted set has no gain or loss. This is a bounded
+compiler comparison, not evidence of live replacement execution. Raw:
+`results/p-asm-lifter-20261003/memory-mov-full/`.
