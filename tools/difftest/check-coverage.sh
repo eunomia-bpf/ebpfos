@@ -103,16 +103,27 @@ with open(manifest, encoding="utf-8") as fh:
         # two routes the guard knows how to bind.
         if r.get("route") not in ("net_device_ops", "file_operations"):
             manifest_wrong_kind.append((src, r.get("route")))
+# The differential's subject must still exist: a renamed source leaves the row
+# (and any stale coverage table naming it) standing as a claim about nothing.
+# Sources are kernel-tree-relative (run.py reads ROOT/kernel/<source>); accept
+# a top-level path too, for a source outside the submodule.
+def _exists(src):
+    return (os.path.isfile(os.path.join(root, "kernel", src))
+            or os.path.isfile(os.path.join(root, src)))
+manifest_src_missing = sorted(
+    src for src in covered if src and not _exists(src))
 
 # A malformed manifest must fail before anything reads a column by name, so
 # the report names the defect instead of dying in a KeyError.
-if manifest_missing or manifest_dupes or manifest_wrong_kind:
+if manifest_missing or manifest_dupes or manifest_wrong_kind or manifest_src_missing:
     if manifest_missing:
         print(f"  MANIFEST_COLUMNS missing {manifest_missing}")
     for src in manifest_dupes:
         print(f"  MANIFEST_DUPLICATE {src}: repeated row (later silently wins)")
     for src, route in manifest_wrong_kind:
         print(f"  MANIFEST_ROUTE {src}: unknown route {route!r} (mask unbound)")
+    for src in manifest_src_missing:
+        print(f"  MANIFEST_SOURCE {src}: manifest source does not exist")
     raise SystemExit(1)
 
 # The admitted-fixture set above mirrors run.py's FIXTURES.  Assert the
