@@ -78,8 +78,11 @@ def isa_class(rel):
 
 
 def path_has_foreign_dir(rel):
-    parts = rel.split("/")
-    return any(p in FOREIGN_DIRS for p in parts[:-1])
+    # Called only with directory paths (the walks prune dirs and only yield
+    # files from kept dirs), so every component — including the last — must be
+    # tested; dropping the last part would let a foreign directory's own
+    # direct `.c/.h` files through (`lib/raid/xor/alpha/xor.c`).
+    return any(p in FOREIGN_DIRS for p in rel.split("/"))
 
 CLASSES = [
     "entry",

@@ -9,19 +9,17 @@ differences are tagged `foreign` (non-x86 asm), `s_gap` (the frozen
 `inline_refine` (inline is deliberately finer).  `mismatch` is
 unclassified and fails the check.
 
-- differences: 15 (foreign=5, inline_refine=6, s_gap=4)
+- differences: 13 (foreign=3, inline_refine=6, s_gap=4)
 - unclassified: 0
 
 | tag | check | mnemonic | .S | inline |
 |---|---|---|---|---|
 | s_gap | bare_token | `bswapl` | misc | data_mov |
 | s_gap | bare_token | `cmovzl` | misc | data_mov |
-| foreign | bare_token | `depd` | fpu_simd | misc |
 | inline_refine | bare_token | `invlpg` | interrupt | page_table |
 | inline_refine | bare_token | `invpcid` | interrupt | page_table |
 | foreign | bare_token | `jbeq` | misc | branch |
 | foreign | bare_token | `jeq` | misc | branch |
-| foreign | bare_token | `ldq` | fpu_simd | misc |
 | s_gap | bare_token | `movs` | misc | string_ops |
 | foreign | bare_token | `msr` | misc | msr |
 | inline_refine | bare_token | `rdpmc` | msr | time |

@@ -1,0 +1,14 @@
+# BusyBox scalar function composition, 2026-10-03
+
+The latest prior matching-image set has **163/1,021 BPF objects and 52/1,021 stock-verifier admissions** in results/m2-busybox-merged-20261003/full/coverage.tsv. This run changes those full-set counts by **+0 compiled / +0 verified**: it tests execution through lane R's function route. The full-set trace and LTO IR came from the earlier image; the route image adds generated stubs, so its four real-argument loads are a separate result, not a new 1,021-function census.
+
+The route accepts integer arguments and results of at most 32 bits. Four of the 52 admitted functions qualify: irq_fpu_usable, ksoftirqd_should_run, __accumulate_pelt_segments, and rcu_is_cpu_rrupt_from_idle. The other 48 need pointer, aggregate, void or wider result, or missing-BTF support and were not substituted. The per-function audit is results/m2-busybox-composed-20261003/eligibility.tsv. The four source bodies were compiled from the saved Clang/LLVM 18.1.3 LTO IR, linked to generated real-argument entries, and loaded through the stock verifier. Their ELF hashes and the generated BTF stubs are in results/m2-busybox-composed-20261003/. Large build IR and the guest image remain in the reused /tmp/m3-busybox-lto-20261002/ variant.
+
+The incremental route image SHA-256 is 475ead7372aa757b53dc07ed4f19305916739febfa80f8396568b8ce1474e93d. In one real four-vCPU, 3-GiB KVM guest, all four providers loaded, sealed, published, and enabled. Native and substituted BusyBox output was identical:
+
+    EBPFOS
+    hello from the initramfs
+
+The first output divergence is **none**. During the substituted command window, route counters recorded 1 compiled call to irq_fpu_usable, 0 to ksoftirqd_should_run, 20 to __accumulate_pelt_segments, and 117 to rcu_is_cpu_rrupt_from_idle: **138 compiled calls** in total. Three enabled functions were exercised. The function tracer recorded **32,434** entries across four CPUs, for **138/32,434 = 0.4255%** compiled calls per traced entry; the native command window had 32,737 entries. All eight CPU trace-buffer reports had zero overruns, commit overruns, and dropped events. The guest disabled and drained every route after comparison. An earlier completed run recorded 140/33,117 (0.4227%) with the same output.
+
+This share measures the command window's ftrace-visible kernel calls, including incidental kernel activity. Inlined functions and BPF-internal calls are outside its denominator. Raw console, image hash, and object hashes: results/m2-busybox-composed-20261003/oracle/ and results/m2-busybox-composed-20261003/objects.sha256. The reusable guest runner is composed-runner.c plus run-composed-kvm.sh. Arena compat isolation is not verification; these four real-argument objects separately passed the stock verifier and executed through the route.

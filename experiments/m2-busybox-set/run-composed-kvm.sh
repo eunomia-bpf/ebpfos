@@ -1,0 +1,65 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+image=$(realpath "${1:?route kernel image required}")
+objects=$(realpath "${2:?real-argument object directory required}")
+out=$(realpath -m "${3:?raw result directory required}")
+mkdir -p "$out"
+work=$(mktemp -d /tmp/m2-composed.XXXXXX)
+trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT HUP INT TERM
+mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt" "$work/root/proc" "$work/root/sys/kernel/tracing"
+cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-I"$root/kernel/tools/lib" -I"$root/kernel/include/uapi" \
+	-o "$work/root/bin/runner" "$root/experiments/m2-busybox-set/composed-runner.c" \
+	-l:libbpf.so.1 -lelf -lz
+cp /usr/bin/busybox "$work/root/bin/busybox"
+ln -s busybox "$work/root/bin/sh"
+for name in irq_fpu_usable ksoftirqd_should_run __accumulate_pelt_segments rcu_is_cpu_rrupt_from_idle; do
+	cp "$objects/$name.o" "$work/root/opt/$name.o"
+done
+printf 'hello from the initramfs\n' > "$work/root/hello"
+ldd "$work/root/bin/runner" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
+while read -r lib; do
+	mkdir -p "$work/root$(dirname "$lib")"
+	cp -L "$lib" "$work/root$lib"
+done
+cat > "$work/root/init" <<'INIT'
+#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t tracefs tracefs /sys/kernel/tracing
+/bin/runner
+status=$?
+echo "COMPOSED_GUEST_EXIT $status"
+/bin/busybox poweroff -f
+INIT
+chmod +x "$work/root/init"
+mknod "$work/root/dev/console" c 5 1
+mknod "$work/root/dev/null" c 1 3
+(cd "$work/root" && find . -print0 | cpio --null -o --format=newc 2>/dev/null) |
+	gzip -1 > "$work/initramfs.gz"
+sha256sum "$image" > "$out/kernel-image.sha256"
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3072M \
+	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
+	-kernel "$image" -initrd "$work/initramfs.gz" \
+	-append 'console=ttyS0 panic=-1 init=/init' \
+	-nographic -no-reboot > "$out/console.log" 2>&1 &
+guest=$!
+for second in $(seq 1 300); do
+	if grep -Fq 'COMPOSED_DONE' "$out/console.log"; then
+		printf 'done_second=%s\n' "$second" > "$out/guest-result.txt"
+		kill "$guest" 2>/dev/null || true
+		wait "$guest" 2>/dev/null || true
+		exit 0
+	fi
+	if grep -Fq 'COMPOSED_FAIL' "$out/console.log" || ! kill -0 "$guest" 2>/dev/null; then
+		break
+	fi
+	sleep 1
+done
+kill "$guest" 2>/dev/null || true
+wait "$guest" 2>/dev/null || true
+tail -80 "$out/console.log"
+exit 1

@@ -1,12 +1,10 @@
 tag	check	mnemonic	left	right	s_sites	inline_sites
 s_gap	bare_token	bswapl	misc	data_mov	0	10
 s_gap	bare_token	cmovzl	misc	data_mov	0	4
-foreign	bare_token	depd	fpu_simd	misc	0	1
 inline_refine	bare_token	invlpg	interrupt	page_table	0	1
 inline_refine	bare_token	invpcid	interrupt	page_table	0	1
 foreign	bare_token	jbeq	misc	branch	0	3
 foreign	bare_token	jeq	misc	branch	0	31
-foreign	bare_token	ldq	fpu_simd	misc	0	822
 s_gap	bare_token	movs	misc	string_ops	0	1
 foreign	bare_token	msr	misc	msr	0	1
 inline_refine	bare_token	rdpmc	msr	time	0	1

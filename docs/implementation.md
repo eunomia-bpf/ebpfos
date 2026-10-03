@@ -75,8 +75,8 @@ Paused: X (paper draft
   (ISA-split .S and the kernel-image `.c/.h` inline sites);
   committed as `SUMMARY-nonarch.md` / `SUMMARY-nonarch-C.md` and described in
   `experiments/a-asm/STATUS.md`. `form-coverage.py` cross-references the
-  inline-asm inventory against P's live lowering table: 37 of 508 inline-asm
-  mnemonics (1040/5511 sites) are named by a table form.
+  inline-asm inventory against P's live lowering table: 37 of 481 inline-asm
+  mnemonics (993/4635 sites) are named by a table form.
   `check.sh` re-runs both arch scans and both `--whole-tree` scans, then the
   cross-surface and form-coverage analyses, and asserts all sixteen committed
   deliverables (the twelve scan outputs plus the four analysis reports) are

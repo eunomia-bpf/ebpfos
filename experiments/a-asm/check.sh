@@ -73,7 +73,7 @@ a, b = sc("s-directives.tsv"), sc("nonarch-s-directives.tsv")
 di, ni = inl("inline-asm-summary.tsv"), inl("nonarch-inline-asm-summary.tsv")
 grand = sum(a.values()) + sum(b.values()) + sum(di.values()) + sum(ni.values())
 prim = sum(a[c] for c in order) + sum(di[c] for c in order)
-assert grand == 42414, grand
+assert grand == 41471, grand
 assert prim == 10595, prim
 rows = list(csv.DictReader(open(os.path.join(here, "cross-surface.tsv")),
                            delimiter="\t"))

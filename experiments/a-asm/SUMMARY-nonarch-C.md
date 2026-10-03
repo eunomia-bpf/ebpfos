@@ -11,23 +11,23 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 ## Totals
 
-* classified instruction sites: **5687**
-* distinct instruction forms: **2405**
+* classified instruction sites: **4744**
+* distinct instruction forms: **2025**
 * classes with at least one site: 14
 
-* ISA split: x86 5687, foreign 0, gpu 0
+* ISA split: x86 4744, foreign 0, gpu 0
 
 ## Per-class totals
 
 | class | sites | files | distinct forms | top mnemonics |
 |---|---:|---:|---:|---|
-| entry | 20 | 9 | 8 | `ret` (8), `call` (7), `jmpl` (2), `jmp` (1), `lret` (1) |
+| entry | 12 | 8 | 7 | `call` (7), `jmpl` (2), `jmp` (1), `lret` (1), `lcall` (1) |
 | interrupt | 13 | 6 | 4 | `cpuid` (7), `wbinvd` (4), `hlt` (1), `cli` (1) |
 | context_switch | 22 | 8 | 17 | `str` (22) |
 | page_table | 0 | 0 | 0 | — |
 | msr | 1 | 1 | 1 | `msr` (1) |
 | atomics | 2 | 2 | 2 | `xchgl` (2) |
-| barriers | 91 | 22 | 45 | `` (70), `sfence` (21) |
+| barriers | 90 | 21 | 44 | `` (69), `sfence` (21) |
 | percpu | 0 | 0 | 0 | — |
 | fpu_simd | 1607 | 17 | 661 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
 | io_port | 9 | 5 | 6 | `outb` (5), `inb` (2), `inl` (1), `outsl` (1) |
@@ -35,23 +35,23 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | syscall | 0 | 0 | 0 | — |
 | time | 0 | 0 | 0 | — |
 | crypto | 0 | 0 | 0 | — |
-| alu | 856 | 17 | 285 | `xor` (270), `adcx` (142), `mulxq` (94), `adox` (69), `add` (63) |
-| data_mov | 405 | 20 | 187 | `movq` (263), `mov` (90), `cmovc` (27), `movl` (16), `bswapl` (3) |
-| branch | 38 | 9 | 13 | `jnz` (16), `jeq` (11), `jz` (4), `jbeq` (3), `je` (1) |
+| alu | 579 | 14 | 202 | `adcx` (142), `mulxq` (94), `adox` (69), `add` (62), `addl` (31) |
+| data_mov | 398 | 19 | 180 | `movq` (263), `mov` (83), `cmovc` (27), `movl` (16), `bswapl` (3) |
+| branch | 34 | 8 | 12 | `jnz` (16), `jeq` (11), `jbeq` (3), `je` (1), `jc` (1) |
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
-| directive | 397 | 43 | 142 | `.option` (129), `.long` (48), `.align` (44), `.previous` (19), `.p2align` (18) |
-| misc | 2183 | 105 | 1002 | `ldq` (294), `vle8` (103), `stq` (64), `vld` (64), `vse8` (64) |
-| **total** | **5687** | **149** | **2405** | |
+| directive | 339 | 36 | 115 | `.option` (120), `.long` (48), `.align` (28), `.previous` (19), `.p2align` (18) |
+| misc | 1595 | 89 | 742 | `vle8` (103), `vld` (64), `vse8` (64), `move` (63), `nop` (52) |
+| **total** | **4744** | **131** | **2025** | |
 
 ## Top files per class
 
-### entry (20 sites, 9 files)
+### entry (12 sites, 8 files)
 
-* `kernel/lib/raid/xor/alpha/xor.c` — 8
 * `kernel/drivers/char/adi.c` — 2
 * `kernel/drivers/pnp/pnpbios/bioscalls.c` — 2
 * `kernel/drivers/video/fbdev/uvesafb.c` — 2
 * `kernel/drivers/video/fbdev/vesafb.c` — 2
+* `kernel/drivers/firmware/efi/libstub/x86-stub.c` — 1
 
 ### interrupt (13 sites, 6 files)
 
@@ -78,7 +78,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/char/toshiba.c` — 1
 * `kernel/usr/include/asm/swab.h` — 1
 
-### barriers (91 sites, 22 files)
+### barriers (90 sites, 21 files)
 
 * `kernel/lib/crypto/mpi/longlong.h` — 26
 * `kernel/include/linux/btf_ids.h` — 7
@@ -102,15 +102,15 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/misc/vmw_balloon.c` — 1
 * `kernel/include/linux/scx200_gpio.h` — 1
 
-### alu (856 sites, 17 files)
+### alu (579 sites, 14 files)
 
 * `kernel/lib/crypto/x86/curve25519.h` — 425
-* `kernel/lib/raid/xor/alpha/xor.c` — 196
-* `kernel/lib/raid/xor/sparc/xor-sparc32.c` — 80
 * `kernel/lib/crypto/mpi/longlong.h` — 42
 * `kernel/lib/raid/xor/x86/xor-mmx.c` — 36
+* `kernel/lib/raid/xor/x86/xor-sse.c` — 36
+* `kernel/drivers/video/fbdev/atafb_utils.h` — 17
 
-### data_mov (405 sites, 20 files)
+### data_mov (398 sites, 19 files)
 
 * `kernel/lib/crypto/x86/curve25519.h` — 258
 * `kernel/lib/raid/xor/x86/xor-mmx.c` — 64
@@ -118,13 +118,13 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/char/toshiba.c` — 12
 * `kernel/lib/raid6/sse1.c` — 12
 
-### branch (38 sites, 9 files)
+### branch (34 sites, 8 files)
 
 * `kernel/drivers/video/fbdev/atafb_utils.h` — 9
 * `kernel/lib/raid/xor/x86/xor-mmx.c` — 8
 * `kernel/lib/raid/xor/x86/xor-sse.c` — 8
-* `kernel/lib/raid/xor/s390/xor.c` — 4
 * `kernel/drivers/scsi/mac_esp.c` — 3
+* `kernel/drivers/firmware/google/gsmi.c` — 2
 
 ### stack (43 sites, 7 files)
 
@@ -134,24 +134,24 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/char/toshiba.c` — 4
 * `kernel/drivers/crypto/padlock-aes.c` — 4
 
-### directive (397 sites, 43 files)
+### directive (339 sites, 36 files)
 
 * `kernel/lib/raid6/rvv.c` — 108
-* `kernel/lib/raid/xor/alpha/xor.c` — 41
 * `kernel/drivers/scsi/mac_scsi.c` — 39
 * `kernel/include/linux/btf_ids.h` — 24
 * `kernel/drivers/scsi/mac_esp.c` — 22
+* `kernel/lib/zstd/decompress/zstd_decompress_block.c` — 15
 
-### misc (2183 sites, 105 files)
+### misc (1595 sites, 89 files)
 
-* `kernel/lib/raid/xor/alpha/xor.c` — 386
 * `kernel/lib/raid6/rvv.c` — 278
 * `kernel/lib/crypto/mpi/longlong.h` — 209
 * `kernel/drivers/video/fbdev/atafb_utils.h` — 192
 * `kernel/lib/raid6/recov_loongarch_simd.c` — 138
+* `kernel/lib/raid6/loongarch_simd.c` — 124
 
 ## Reconciliation
 
-Sum of per-class sites = 5687 = classified instruction sites printed by `scan-inline-asm.py` = 5687. Distinct forms = 2405.
+Sum of per-class sites = 4744 = classified instruction sites printed by `scan-inline-asm.py` = 4744. Distinct forms = 2025.
 
 Command: `python3 experiments/a-asm/scan-inline-asm.py --whole-tree`

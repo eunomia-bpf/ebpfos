@@ -11,7 +11,7 @@ Four scans, each deterministic and self-reconciling:
 | `s-files.tsv`, `s-directives.tsv`, `SUMMARY-S.md` | `scan-asm-files.py` | `.S/.s/.asm` files under `kernel/arch/x86` (148 files, 1809 distinct forms, 23279 form occurrences) |
 | `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md` | `scan-inline-asm.py` | inline asm in `.c/.h` under `kernel/arch/x86` (162 files, 936 distinct forms, 1440 instruction sites) |
 | `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7114 / foreign 1375 / gpu 3519) |
-| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (149 files, 2405 distinct forms, 5687 sites) |
+| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (131 files, 2025 distinct forms, 4744 sites) |
 
 Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
@@ -58,13 +58,13 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 
 | class | .S arch | .S non-arch | inline arch | inline non-arch | total |
 |---|---:|---:|---:|---:|---:|
-| entry | 1109 | 90 | 58 | 20 | 1277 |
+| entry | 1109 | 90 | 58 | 12 | 1269 |
 | interrupt | 129 | 0 | 32 | 13 | 174 |
 | context_switch | 110 | 53 | 19 | 22 | 204 |
 | page_table | 12 | 0 | 4 | 0 | 16 |
 | msr | 57 | 0 | 22 | 1 | 80 |
 | atomics | 49 | 2 | 59 | 2 | 112 |
-| barriers | 113 | 0 | 68 | 91 | 272 |
+| barriers | 113 | 0 | 68 | 90 | 271 |
 | percpu | 1 | 0 | 12 | 0 | 13 |
 | fpu_simd | 5229 | 2505 | 121 | 1607 | 9462 |
 | io_port | 4 | 0 | 7 | 9 | 20 |
@@ -72,15 +72,15 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 0 | 503 |
-| alu | 2476 | 1351 | 273 | 856 | 4956 |
-| **primitive subtotal** | **9840** | **4056** | **755** | **2621** | **17272** |
+| alu | 2476 | 1351 | 273 | 579 | 4679 |
+| **primitive subtotal** | **9840** | **4056** | **755** | **2335** | **16986** |
 | stack | 1303 | 104 | 92 | 43 | 1542 |
-| data_mov | 3113 | 563 | 321 | 405 | 4402 |
-| branch | 805 | 198 | 61 | 38 | 1102 |
-| directive | 3041 | 1561 | 108 | 397 | 5107 |
+| data_mov | 3113 | 563 | 321 | 398 | 4395 |
+| branch | 805 | 198 | 61 | 34 | 1098 |
+| directive | 3041 | 1561 | 108 | 339 | 5049 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3710 | 5421 | 103 | 2183 | 11417 |
-| **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
+| misc | 3710 | 5421 | 103 | 1595 | 10829 |
+| **grand total** | **23279** | **12008** | **1440** | **4744** | **41471** |
 
 `percpu` is one `.S` form (`PER_CPU_VAR`, the `%gs:`/`%fs:`-relative macro)
 plus the C inline `%gs:`/`%fs:` segment-override operands
@@ -156,7 +156,7 @@ because they are real operations.
 The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
 machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 4
 templates + 4 variants, plus generic `.S`), on top of 1375 foreign and 3519
-GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
+GPU occurrences; inline 4744 sites in 131 files (`drivers`, `lib`, `include`,
 ...).  Per-class details are in `SUMMARY-nonarch.md` /
 `SUMMARY-nonarch-C.md`.
 
@@ -200,6 +200,17 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).
+- The `--whole-tree` inline scan excludes other-ISA source dirs by testing
+  every path component (the arch-name allowlist in `FOREIGN_DIRS`).  A
+  component drop (`parts[:-1]`) let a foreign directory's own direct `.c/.h`
+  files through while still pruning nested ones, inflating the x86 inline
+  total by ~940 sites (`lib/raid/xor/alpha`, `lib/raid/xor/sparc`,
+  `lib/raid/xor/s390`, `lib/raid6/loongarch`, ...); the `.S` scan's
+  directory prune compared the child path directly and was unaffected.
+  Inline asm inside a shared directory under `#ifdef CONFIG_<other arch>`
+  (`lib/raid6/rvv.c`, `lib/raid6/loongarch_simd.c`, `drivers/video/fbdev/
+  atafb_utils.h`) is still included: the scan is textual and does not
+  evaluate `#ifdef`, as `SUMMARY-C.md` states.
 - The scans read the **kernel working tree**: a concurrent uncommitted edit
   under `kernel/**/*.{c,h,S}` changes a deliverable with no a-asm change
   being due, so `check.sh` names that cause in its `FAIL drift:` line.  The
@@ -209,8 +220,8 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
   holds the live KOperation inline-asm *forms* and their lowering.  This lane
   is the inventory those forms are drawn from, split by `.S` vs inline.
   `form-coverage.py` regenerates `form-coverage.tsv` /
-  `SUMMARY-form-coverage.md`, the mnemonic-level cross-reference: of the 508
-  distinct inline-asm mnemonics in the inventory, 37 (1040 of 5511 sites) are
-  named by a table form and 471 are not; 8 of the table's 45 mnemonics appear
+  `SUMMARY-form-coverage.md`, the mnemonic-level cross-reference: of the 481
+  distinct inline-asm mnemonics in the inventory, 37 (993 of 4635 sites) are
+  named by a table form and 444 are not; 8 of the table's 45 mnemonics appear
   only inside multi-instruction forms.  Inline sites are the apples-to-apples
   coordinate — a whole `.S` routine is not a KOperation form.
