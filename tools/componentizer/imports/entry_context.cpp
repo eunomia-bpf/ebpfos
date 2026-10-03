@@ -9,6 +9,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include <algorithm>
 #include <functional>
 #include <map>
@@ -85,6 +86,66 @@ public:
     cache[function] = result;
     return result;
   }
+
+  // A caller can balance an unequal exit only when the return value
+  // identifies its effect on every acyclic path. Keep the source body intact.
+  std::optional<std::map<uint64_t, Effect>> returns(Function *function) {
+    auto *type = dyn_cast<IntegerType>(function->getReturnType());
+    if (!type || type->getBitWidth() > 64) return std::nullopt;
+    std::map<uint64_t, Effect> outcomes;
+    std::set<BasicBlock *> active;
+    unsigned paths = 0;
+    std::function<bool(BasicBlock *, BasicBlock *, Effect)> visit =
+        [&](BasicBlock *block, BasicBlock *predecessor, Effect prefix) {
+      if (!active.insert(block).second) return false;
+      for (Instruction &instruction : *block) {
+        auto *call = dyn_cast<CallBase>(&instruction);
+        if (!call) continue;
+        if (!isa<CallInst>(call)) return false;
+        Function *callee = call->getCalledFunction();
+        if (!callee) {
+          Value *operand = call->getCalledOperand();
+          if (!isa<InlineAsm>(operand)) return false;
+          continue;
+        }
+        auto effect = this->function(callee);
+        if (!effect) return false;
+        prefix = then(prefix, *effect);
+      }
+      Instruction *terminator = block->getTerminator();
+      if (auto *ret = dyn_cast<ReturnInst>(terminator)) {
+        Value *value = ret->getReturnValue();
+        if (auto *phi = dyn_cast<PHINode>(value)) {
+          if (!predecessor || phi->getParent() != block) return false;
+          value = nullptr;
+          for (unsigned i = 0; i < phi->getNumIncomingValues(); ++i)
+            if (phi->getIncomingBlock(i) == predecessor) {
+              Value *incoming = phi->getIncomingValue(i);
+              if (value && value != incoming) return false;
+              value = incoming;
+            }
+        }
+        auto *constant = dyn_cast_or_null<ConstantInt>(value);
+        if (!constant || ++paths > 32) return false;
+        uint64_t key = constant->getZExtValue();
+        auto [where, inserted] = outcomes.emplace(key, prefix);
+        if (!inserted) {
+          if (where->second.delta != prefix.delta) return false;
+          where->second.minimum = std::min(where->second.minimum, prefix.minimum);
+        }
+      } else {
+        if (!isa<BranchInst>(terminator) && !isa<SwitchInst>(terminator))
+          return false;
+        for (unsigned i = 0; i < terminator->getNumSuccessors(); ++i)
+          if (!visit(terminator->getSuccessor(i), block, prefix)) return false;
+      }
+      active.erase(block);
+      return true;
+    };
+    if (!visit(&function->getEntryBlock(), nullptr, {}) || outcomes.size() != 2)
+      return std::nullopt;
+    return outcomes;
+  }
 };
 
 static FunctionCallee preempt(Module &module, StringRef name) {
@@ -121,7 +182,40 @@ struct EntryContext : PassInfoMixin<EntryContext> {
     unsigned changed = 0;
     for (CallInst *call : calls) {
       auto effect = effects.function(call->getCalledFunction());
-      if (!effect) continue;
+      if (!effect) {
+        auto outcomes = effects.returns(call->getCalledFunction());
+        if (!outcomes || call->getType() != call->getCalledFunction()->getReturnType())
+          continue;
+        int incoming = 0;
+        for (auto &[value, result] : *outcomes)
+          incoming = std::max(incoming, -result.minimum);
+        std::optional<uint64_t> needsEnable;
+        bool valid = true;
+        for (auto &[value, result] : *outcomes) {
+          int outgoing = incoming + result.delta;
+          if (outgoing < 0 || outgoing > 1 ||
+              (outgoing && needsEnable)) valid = false;
+          if (outgoing) needsEnable = value;
+        }
+        if (!valid || !needsEnable) continue;
+        IRBuilder<> before(call), after(call->getNextNode());
+        before.SetCurrentDebugLocation(call->getDebugLoc());
+        after.SetCurrentDebugLocation(call->getDebugLoc());
+        for (int i = 0; i < incoming; ++i)
+          before.CreateCall(preempt(module, "bpf_preempt_disable"));
+        Instruction *continueAt = call->getNextNode();
+        Value *selected = after.CreateICmpEQ(
+            call, ConstantInt::get(call->getType(), *needsEnable));
+        Instruction *thenTerm = SplitBlockAndInsertIfThen(
+            selected, continueAt, false);
+        IRBuilder<> enabled(thenTerm);
+        enabled.SetCurrentDebugLocation(call->getDebugLoc());
+        enabled.CreateCall(preempt(module, "bpf_preempt_enable"));
+        errs() << "entry_context conditional target="
+               << call->getCalledFunction()->getName() << '\n';
+        ++changed;
+        continue;
+      }
       int incoming = std::max(0, -effect->minimum);
       int outgoing = incoming + effect->delta;
       if (!incoming && !outgoing) continue;

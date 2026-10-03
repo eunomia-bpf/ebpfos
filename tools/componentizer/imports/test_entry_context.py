@@ -18,11 +18,16 @@ FN void produces(void) { bpf_preempt_disable(); }
 FN void balanced(void) { bpf_preempt_disable(); bpf_preempt_enable(); }
 FN void nested(void) { consumes(); consumes(); }
 FN void mixed(int x) { if (x) bpf_preempt_disable(); }
+FN int keyed(int x) {
+  bpf_preempt_disable();
+  if (!x) { bpf_preempt_enable(); return 0; }
+  return 1;
+}
 FN void repeated(int n) { for (int i = 0; i < n; i++) bpf_preempt_disable(); }
 FN void callback(void (*fn)(void)) { fn(); }
 int f_probe_entry(int n, void (*fn)(void)) {
   consumes(); produces(); balanced(); nested(); mixed(n); repeated(n);
-  callback(fn); return 0;
+  callback(fn); return keyed(n);
 }
 """
 
@@ -58,9 +63,10 @@ def main():
         assert calls == [
             "bpf_preempt_disable", "consumes", "produces", "bpf_preempt_enable",
             "balanced", "bpf_preempt_disable", "bpf_preempt_disable", "nested",
-            "mixed", "repeated", "callback",
+            "mixed", "repeated", "callback", "keyed", "bpf_preempt_enable",
         ], calls
-        print("PASS: consuming/producing/nested context; balanced, unequal paths, loops and callbacks unchanged; all source bodies preserved")
+        assert re.search(r"icmp eq i32 [^\n]+, 1", after["f_probe_entry"])
+        print("PASS: uniform and return-keyed context; ambiguous paths, loops and callbacks unchanged; all source bodies preserved")
 
 
 if __name__ == "__main__":
