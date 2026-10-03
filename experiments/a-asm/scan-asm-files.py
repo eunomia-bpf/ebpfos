@@ -354,6 +354,7 @@ NON_X86_FILES = (
 NON_X86_DIRS = (
     "kernel/drivers/gpu/drm/amd/",                 # AMD GPU ISA
     "kernel/drivers/gpu/drm/i915/",                # Intel GPU ISA
+    "kernel/drivers/gpu/drm/xe/",                  # Intel Xe GPU ISA
 )
 
 

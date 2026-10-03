@@ -54,8 +54,9 @@ FOREIGN_DIRS = (
     "hexagon", "loongarch", "m68k", "microblaze", "arc", "um",
 )
 
-# Inline asm that is another ISA's glue (`foreign`) or a GPU shader fragment
-# (`gpu`), split out so the layer-4 CPU number stays honest.
+# Inline asm in another ISA's glue (`foreign`) or a GPU directory (`gpu`).
+# It stays in the per-class table (cross-surface needs the mnemonics) but is
+# tagged by `isa_class`, so the x86 layer-4 number is the x86 subtotal.
 # Prefixed `kernel/` like NON_X86_FILES and the `.S` scanner; `isa_class`
 # receives repo-relative paths, so an unprefixed dir never matches.
 NON_X86_DIRS = ("kernel/drivers/gpu/drm/amd/",
