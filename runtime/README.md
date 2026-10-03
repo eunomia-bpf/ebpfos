@@ -166,3 +166,30 @@ during rollback preparation; no pipe provider is published.
 A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
 including real KVM feasibility probes and per-call timing, is in
 `structops-eval/README.md`.
+
+## Ordinary direct function calls
+
+`tools/componentizer/function_route/generate.py` reads the matching image's
+vmlinux BTF and emits a typed native stub for each selected function. It
+rejects pointers, aggregates, varargs, and results wider than 32 bits until
+those types have an object contract. The generated stub receives the original
+caller's arguments through ftrace IP redirection. It calls the non-sleepable
+L1 root with those arguments in the 12-slot IRQ frame, then returns the
+provider's scalar result. A failed L1 call executes the original function.
+The original source and its direct call sites are unchanged.
+
+`entry.py` links a real-argument raw-tracepoint entry to the lowered source
+function in a matching-image ABI module and removes the former zero-argument
+load probe. Its output still passes through the stock verifier. Root loads,
+seals, and publishes that provider with the existing IRQ ABI. The privileged
+`EBPFOS_IOC_FUNCTION_ROUTE` ioctl enables a pre-registered symbol for a root
+handle and role; disabling it stops new redirections and drains active calls.
+The ioctl returns compiled-call, native-fallback, epoch and provider counters.
+`ebpfosctl route-on SYMBOL HANDLE ROLE` and `ebpfosctl route-off SYMBOL`
+expose those controls and print the counters.
+For replacement, disable and drain the route, quiesce the root, publish or
+abort, resume the root, then re-enable the route. Calls while the root is
+unpublished or unavailable execute natively. The current raw-tracepoint ABI
+reports dispatch failures but has no separate channel for a provider's
+semantic fault, so only pure scalar functions should be substituted until a
+contract and differential oracle cover their behavior.
