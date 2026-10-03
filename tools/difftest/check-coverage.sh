@@ -53,7 +53,12 @@ for path in tables:
     col = ("package_compile" if "package_compile" in headers
            else "compile" if "compile" in headers else None)
     if col is None:
-        if {"source", "kind", "candidate"} <= headers:
+        # A coverage table's other two status columns are `load`/`takeover`
+        # (run.py FIELDS).  A table that kept `source`+`load`+`takeover` but
+        # lost or renamed its compile column is coverage-shaped and must not
+        # vanish, so count it as skipped; identity-only tables (e.g. a
+        # planner discovery.tsv with `source`+`kind`) do not match.
+        if "source" in headers and {"load", "takeover"} <= headers:
             skipped += 1
         continue
     for r in table:
@@ -171,10 +176,13 @@ for src, r in covered.items():
             missing.append((src, ev, "no log"))
             continue
         text = open(log, encoding="utf-8", errors="replace").read()
-        # A bare substring test would accept GUEST_LINUX_RC=01 (exit 1);
-        # require exactly the zero exit status.
-        if not re.search(r"GUEST_LINUX_RC=0(?![0-9])", text):
-            missing.append((src, ev, "no GUEST_LINUX_RC=0 verdict"))
+        # The guest prints its RC exactly once during the authoritative run;
+        # require exactly one zero-RC line, so a replayed/concatenated log
+        # (an earlier passing seed plus a later failing run) cannot satisfy
+        # the check with a stale earlier line.
+        rcs = re.findall(r"GUEST_LINUX_RC=(\d+)(?![0-9])", text)
+        if rcs != ["0"]:
+            missing.append((src, ev, f"GUEST_LINUX_RC != single 0 ({rcs})"))
             continue
         # The guest log does not name the adapter, so require the persisted
         # host verdict to record the differential actually ran against the
@@ -208,13 +216,12 @@ for src, r in covered.items():
             else:
                 want = re.compile(rf"mask={re.escape(r['package_mask'])}"
                                   r"(?![0-9a-fA-F])")
-                line = next((s for s in stats if want.search(s)), None)
-                if line is None:
+                lines = [s for s in stats if want.search(s)]
+                if not lines:
                     mask_fail.append((src, ev, f"mask != {r['package_mask']}"))
-                else:
-                    # The component must actually have dispatched: a native
-                    # fallback would still report the mask, but with linux>0
-                    # and component=0.
+                # Every stats line at this mask must show a full dispatch;
+                # first-match would let a later fallback batch escape.
+                for line in lines:
                     lm = re.search(r"linux=(\d+)", line)
                     cm = re.search(r"component=(\d+)", line)
                     if not lm or not cm or lm.group(1) != "0" \
@@ -241,13 +248,19 @@ for src, r in covered.items():
             # must have dispatched every op, so the count must be zero.  A
             # merely-loaded package would still record the mask.
             if r["route"] == "file_operations":
-                fm = re.search(r"M3_FOPS_STATS linux=(\d+)", text)
-                if not fm:
+                # Every char op is within the component size cap, so the
+                # component must have dispatched all of them: linux=0 on
+                # every M3_FOPS_STATS line (a single later native fallback
+                # would escape a first-match check).  A merely-loaded
+                # package would still record the mask.
+                fstats = re.findall(r"M3_FOPS_STATS linux=(\d+)", text)
+                if not fstats:
                     mask_fail.append((src, ev, "no M3_FOPS_STATS line"))
-                elif fm.group(1) != "0":
-                    mask_fail.append((src, ev,
-                                      f"component did not dispatch "
-                                      f"(linux={fm.group(1)})"))
+                for linux in fstats:
+                    if linux != "0":
+                        mask_fail.append((src, ev,
+                                          f"component did not dispatch "
+                                          f"(linux={linux})"))
 
 # A manifest row whose source no longer reaches full-pass anywhere (e.g. a
 # generation/route regression) would otherwise stand as a stale claim.
