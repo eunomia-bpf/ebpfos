@@ -27,8 +27,8 @@ stock verifier, and run composed in KVM with output identical to native.
 - Pipe-write call path (`experiments/m2-busybox-set/slice.md`): 4/16
   compiled, 3/16 verified.
 - Residue: 676 stop at `unmapped_x86_operation`; 159 compile but are
-  unadmitted (75 `unresolved_external_btf`, 34 pointer type, 31 invalid
-  access, 12 unknown opcode, and seven other first failures).
+  unadmitted (75 `unresolved_external_btf`, 33 pointer type, 31 invalid
+  access, 12 unknown opcode, and eight other first failures).
 
 ## Current plan: lift inline assembly generically
 
