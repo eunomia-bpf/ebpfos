@@ -87,6 +87,8 @@ def main():
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--landing", required=True,
                         help="committed P or U change that triggered this rerun")
+    parser.add_argument("--previous-run", type=Path,
+                        help="preceding full round on this same image and function set")
     args = parser.parse_args()
     run = args.run.resolve()
     manifest, names = selection()
@@ -133,11 +135,30 @@ def main():
     baseline = rows(run / "coverage.tsv")
     baseline_compiled = sum(row["bpf_codegen"] == "pass" for row in baseline)
     baseline_verified = sum(row["verified"] == "pass" for row in baseline)
+    change = ""
+    if args.previous_run:
+        previous_run = args.previous_run.resolve()
+        previous_inputs = json.loads((previous_run / "inputs.json").read_text())
+        if digest(Path(previous_inputs["image"])) != manifest["image_sha256"] or \
+                digest(Path(previous_inputs["ir"])) != manifest["ir_sha256"]:
+            raise SystemExit("previous round used a different image or linked IR")
+        previous = next((previous_run / suffix for suffix in
+                         ("root-retry-merged", "abi-memory-merged", "btf-merged")
+                         if (previous_run / suffix / "coverage.tsv").exists()),
+                        previous_run)
+        prior = rows(previous / "coverage.tsv")
+        if len(prior) != len(names) or {row["function"] for row in prior} != set(names):
+            raise SystemExit("previous round used a different function set")
+        before_compiled = sum(row["bpf_codegen"] == "pass" for row in prior)
+        before_verified = sum(row["verified"] == "pass" for row in prior)
+        change = (f"; vs prior {compiled-before_compiled:+d} compiled / "
+                  f"{verified-before_verified:+d} verified")
     residue = ", ".join(f"{name}={count}" for name, count in failures.most_common())
     leading = ", ".join(f"{name}={count}" for name, count in split.most_common(5))
     line = (f"- `{landing[:12]}`: compiled **{compiled}/999**, stock verified "
             f"**{verified}/999** (ordinary {baseline_compiled}/{baseline_verified}; "
-            f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d}); "
+            f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d})"
+            f"{change}; "
             f"first failures: {residue}; x86 opcode/section "
             f"split: {leading} ([all](residue/{split_path.name})); "
             f"{len(guests)} four-vCPU KVM batches; raw `{run.relative_to(ROOT)}`. "

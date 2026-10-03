@@ -12,6 +12,20 @@ pairs=$3
 table=$4
 raw=$5
 mkdir -p "$raw"
+if [ ! -e "$raw/bound-pairs.tsv" ]; then
+  cp "$pairs" "$raw/bound-pairs.tsv"
+fi
+pairs=$raw/bound-pairs.tsv
+if [ ! -e "$raw/source-p-table.tsv" ]; then
+  cp "$table" "$raw/source-p-table.tsv"
+fi
+table=$raw/source-p-table.tsv
+if [ -n "${M2_KOP_IDS:-}" ]; then
+  if [ ! -e "$raw/koperation-ids.tsv" ]; then
+    cp "$M2_KOP_IDS" "$raw/koperation-ids.tsv"
+  fi
+  M2_KOP_IDS=$raw/koperation-ids.tsv
+fi
 python3 "$root/experiments/m2-busybox-set/canonical.py" \
   --ir "$ir" --image "$image" --functions-out "$raw/functions.txt"
 python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \

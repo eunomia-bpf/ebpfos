@@ -14,16 +14,17 @@ stock verifier, and run composed in KVM with output identical to native.
 
 ## Current numbers (2026-10-03)
 
-- 993-function matching-image set: 254 compile to BPF, 97 pass the stock
-  verifier (2026-10-01 baseline: 145 / 30).
-- Composed run: 4 verified functions with 32-bit integer interfaces replaced
+- Canonical 999-function matching-image set: 260 compile to BPF, 100 pass the
+  stock verifier (`experiments/m2-busybox-set/STATUS.md`). The prior 993-function
+  set used a different image and is not comparable.
+- Earlier composed run: 4 verified functions with 32-bit integer interfaces replaced
   their native versions in a 4-vCPU KVM BusyBox run; output identical to
   native (`experiments/m2-busybox-set/composed-oracle.md`).
 - Pipe-write call path (`experiments/m2-busybox-set/slice.md`): 4/16
   compiled, 3/16 verified.
-- Residue: 714 stop at `unmapped_x86_operation`; 157 compile but are
-  rejected (74 `unresolved_external_btf`, 35 pointer type, 31 invalid
-  access, 11 unknown opcode).
+- Residue: 676 stop at `unmapped_x86_operation`; 160 compile but are
+  unadmitted (76 `unresolved_external_btf`, 35 pointer type, 30 invalid
+  access, 12 unknown opcode, and seven other first failures).
 
 ## Current plan: lift inline assembly generically
 
@@ -41,7 +42,7 @@ pass order:
    selects the variant for the target CPU's feature bits; `__ex_table` becomes
    a fault-tolerant access plus a fixup branch; for fuller configs,
    `__jump_table` reads the key and branches and `__bug_table` becomes a warn
-   call or a trap. Static calls (68 of the 74 missing-BTF rejections) are
+   call or a trap. Static calls (67 of the 76 current missing-BTF first failures) are
    indirect calls through their key and belong to lane I.
 2. Instruction lifter (P): each template is parsed with LLVM's X86 MC parser
    and translated per opcode into IR; LOCK read-modify-write becomes atomics,
