@@ -48,6 +48,15 @@ def machine_kind(row):
             constraints == "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" and
             row["side_effect"] == "1" and row["call_kind"] == "call"):
         return "u_preempt_schedule_thunk"
+    if (row["side_effect"] == "0" and row["call_kind"] == "call" and
+            signature == "{ i64, i64 } (i64, i64)" and
+            constraints ==
+            "={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}" and
+            asm.startswith("# ALT: oldinstr\n771:\n\tcall __sw_hweight64\n") and
+            ".4byte ( 4*32+23)" in asm and
+            "# ALT: replacement\n774:\n\tpopcntq $2, $0\n" in asm and
+            asm.endswith("775:\n.popsection\n")):
+        return "u_hweight64"
     if (asm == "cmpxchgl $3, %gs:$2" and
             signature == "{ i8, i32 } (ptr, i32, i32, ptr)" and
             constraints ==

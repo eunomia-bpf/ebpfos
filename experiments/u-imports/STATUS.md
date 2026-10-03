@@ -1,5 +1,11 @@
 # U status (2026-10-03)
 
+- Exact x86 hweight64 alternative lowering now uses LLVM `ctpop.i64` and
+  removes only paired `rsp` register operations. Complete same-image KVM
+  set: 147 to 147 BPF objects, 21 to 21 stock-verifier admissions. Its ten
+  first-blocked roots retain other unmapped closure forms. Raw evidence:
+  `results/u-busybox-hweight64-20261003/full/`; details:
+  `BUSYBOX-HWEIGHT64.md`.
 - The exact preemption-enable thunk and its paired `rsp` register operations
   are now removed when native `bpf_preempt_enable()` takes over scheduling.
   On the complete 1,021-function matching-image KVM set: 130 to 147 BPF
@@ -19,5 +25,5 @@
   on a separate 1,015-function image; see `BUSYBOX-PERCPU-ADD64.md`.
 - Dynamic per-CPU pointers loaded from mutable SRCU state still lack typed
   native import provenance. Arena compat isolation is not verification.
-- Next: typed native imports for that provenance class; rerun the pipe-write
-  slice and complete same-image set.
+- Next: prioritize a safe unmapped form that is the sole closure blocker
+  for selected BusyBox roots, then rerun the complete same-image set.

@@ -268,6 +268,56 @@ static bool rspRegister(const CallInst *call, StringRef name) {
   return label && label->getString() == "rsp";
 }
 
+static bool hweight64Alt(const InlineAsm &assembly, const CallBase &call) {
+  StringRef source = assembly.getAsmString();
+  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+         call.arg_size() == 2 && call.getType()->isStructTy() &&
+         call.getType()->getStructNumElements() == 2 &&
+         call.getType()->getStructElementType(0)->isIntegerTy(64) &&
+         call.getType()->getStructElementType(1)->isIntegerTy(64) &&
+         call.getArgOperand(0)->getType()->isIntegerTy(64) &&
+         call.getArgOperand(1)->getType()->isIntegerTy(64) &&
+         assembly.getConstraintString() ==
+             "={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}" &&
+         source.starts_with("# ALT: oldinstr\n771:\n\tcall __sw_hweight64\n") &&
+         source.contains(".4byte ( 4*32+23)") &&
+         source.contains("# ALT: replacement\n774:\n\tpopcntq $2, $0\n") &&
+         source.ends_with("775:\n.popsection\n");
+}
+
+static bool lowerHweight64Alt(CallBase *call) {
+  auto *read = dyn_cast<CallInst>(call->getArgOperand(1));
+  if (!rspRegister(read, "llvm.read_register.i64") || !read->hasOneUse())
+    return false;
+  SmallVector<CallInst *, 4> writes;
+  for (User *user : call->users()) {
+    if (isa<DbgInfoIntrinsic>(user)) continue;
+    auto *extract = dyn_cast<ExtractValueInst>(user);
+    if (!extract || extract->getNumIndices() != 1) return false;
+    if (extract->getIndices()[0] != 1) continue;
+    for (User *use : extract->users()) {
+      if (isa<DbgInfoIntrinsic>(use)) continue;
+      auto *write = dyn_cast<CallInst>(use);
+      if (!rspRegister(write, "llvm.write_register.i64") ||
+          write->arg_size() != 2 || write->getArgOperand(1) != extract ||
+          !write->use_empty())
+        return false;
+      writes.push_back(write);
+    }
+  }
+  IRBuilder<> builder(call);
+  Function *ctpop = Intrinsic::getDeclaration(call->getModule(), Intrinsic::ctpop,
+                                               builder.getInt64Ty());
+  Value *count = builder.CreateCall(ctpop, {call->getArgOperand(0)});
+  Value *result = builder.CreateInsertValue(PoisonValue::get(call->getType()),
+                                             count, 0);
+  for (CallInst *write : writes) write->eraseFromParent();
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  read->eraseFromParent();
+  return true;
+}
+
 static void removePreemptScheduleThunk(CallBase *enable) {
   SmallVector<CallInst *, 4> thunks;
   for (User *user : enable->users()) {
@@ -597,6 +647,10 @@ struct MachineImports : PassInfoMixin<MachineImports> {
               call->replaceAllUsesWith(builder.getInt8(0));
             }
             call->eraseFromParent();
+            changed = true;
+            continue;
+          }
+          if (hweight64Alt(*assembly, *call) && lowerHweight64Alt(call)) {
             changed = true;
             continue;
           }

@@ -15,7 +15,7 @@ executed=${6:-"$root/results/m2-busybox-set-20261001/executed-functions.tsv"}
 mkdir -p "$raw"
 python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
   --table "$table" \
-  --rules "$root/experiments/m2-busybox-set/io-port-lowerings.json" \
+  --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
   --output "$raw/p-table.tsv"
 table="$raw/p-table.tsv"
 python3 - "$executed" \
