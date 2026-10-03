@@ -116,10 +116,11 @@ canonical claim) plus every batch coverage table under `results/` for
 `package_compile=load=takeover=pass` rows (excluding the source-derived
 `drivers/block/null_blk/main.c`, which needs no differential), and asserts
 each is in the manifest with an evidence `console.log` that records
-`GUEST_LINUX_RC=0` (a
-passing verdict, not just a present file) and a `difftest/verdict.txt`
-recording `vs component(guest)` — the guest log does not name the adapter, so
-without this a native-vs-native replay could pass.  For `net_device_ops` rows
+`GUEST_LINUX_RC=0` (a passing verdict, not just a present file) and a
+`difftest/verdict.txt` recording `vs component(guest)`, the row's own
+`difftest_kind` and its evidence `out=` — the guest log does not name the
+adapter, so without this a native-vs-native replay (or a copied/mismatched
+verdict) could pass.  For `net_device_ops` rows
 it also binds the row's `package_mask` to the `mask=` the evidence's
 `M3_NET_STATS` records and requires `faults=0`, so a stale or wrong mask
 claim fails.  A full-pass row outside the mirrored fixture set is reported

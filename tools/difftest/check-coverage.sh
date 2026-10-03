@@ -92,10 +92,19 @@ for src, r in covered.items():
         # host verdict to record the differential actually ran against the
         # component (a native-vs-native replay would otherwise pass).
         verdict = os.path.join(root, ev, "difftest", "verdict.txt")
-        if not os.path.isfile(verdict) or \
-                "vs component(guest)" not in open(verdict, encoding="utf-8",
-                                                  errors="replace").read():
+        vtext = (open(verdict, encoding="utf-8", errors="replace").read()
+                 if os.path.isfile(verdict) else "")
+        if "vs component(guest)" not in vtext:
             missing.append((src, ev, "no 'vs component(guest)' host verdict"))
+            continue
+        # The verdict must name this row's kind and its own evidence dir, so a
+        # verdict cannot stand in for a differently-kinded or copied run.
+        if not re.search(rf"DIFTTEST_KVM_PASS {re.escape(r['difftest_kind'])} ",
+                         vtext):
+            missing.append((src, ev, f"verdict kind != {r['difftest_kind']}"))
+            continue
+        if f"out={os.path.join(root, ev, 'difftest')}" not in vtext:
+            missing.append((src, ev, "verdict out != evidence dir"))
             continue
         # net_device_ops evidence carries the observed effect mask and fault
         # count (M3_NET_STATS); bind them to the manifest claim.
