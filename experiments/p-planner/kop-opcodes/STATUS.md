@@ -147,6 +147,15 @@ flag equal to the surrounding native read. Raw output is
 `results/p-kop-opcodes/pushf64-kvm/guest.log`. This is a bounded check of
 those flag bits, not a proof of every RFLAGS bit. P must model the virtual
 stack write before lowering the source `pushf` instruction.
+The exact 999-function rerun at parent `5b3bdc36` used the same pinned
+matching image, IR, bindings, and baseline flags. Three four-vCPU guest
+batches completed with 260 BPF codegen passes and 95 ordinary verifier
+admissions, unchanged from the descriptor-only rerun. Raw output is
+`results/q-kop-post-pushf64-20261003/` and
+`results/p-kop-opcodes/canonical-post-pushf64.log`. The pinned image lacks
+`PUSHF64` and P does not yet lower the source stack sequence to this typed
+operation, so attributable verified-function gain is zero. Composed BusyBox
+execution was not measured in this round.
 
 The bound `MOV64rc` CR3 read has a typed proof service and the exact MC
 `mov %cr3,%rax` bytes (`0f20d8`). Kernel `5e8b63ac0` built image SHA256
