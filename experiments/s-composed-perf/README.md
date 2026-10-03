@@ -30,6 +30,213 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Current canonical route: nine to ten providers
+
+R's `d8f4d282` and `bd99ff9e` moved composition to the canonical-set route
+image and then added constant-table lowering for its PELT provider. S ran
+that exact unchanged image and frozen copies of R's 9- and 10-provider
+objects. Image SHA-256 is
+`33e1beddc37949ce4b92333953e6c33fec992fe38b9ac9b67e4df8b3c5d12542`,
+source base `515e6c58c` plus R's kernel route `058d3fb9f`; its own matching
+LTO IR remains under `/tmp/r-canonical-route-20261003/`. Compiler is
+Clang/LLVM 18.1.3 and admission uses the unchanged stock verifier/budgets.
+These two runs use R's original gate, not S's optimization measured below.
+
+The generic harness accepts `S_BUSYBOX_COMMAND` and `S_BUSYBOX_ONLY=1`,
+so an existing route image can be timed without rebuilding it to add S's
+native call device. Per-call native, redirected and linked paths are
+**unmeasured on this image**; the complete three-path measurements below
+use the saved older-source performance variant and must not be joined to
+this canonical image. The canonical guest uses TSC in every sampled phase,
+rather than the older variant's `kvm-clock`; both are real four-vCPU KVM.
+
+Both current sets run this identical command, with 21 retained samples after
+two warmups, complete output equality and zero exit status:
+
+```
+echo EBPFOS | /bin/busybox cat; /bin/busybox cat /hello; /bin/busybox mknod /testnull c 1 3; /bin/busybox cat /testnull; /bin/busybox rm /testnull
+```
+
+| Canonical route set | Native ms | Composed ms | Drained ms | Command-window compiled / fallback | Providers exercised |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Nine | 5.302 | 5.401 | 5.150 | 2,623 / 0 | 9/9 |
+| Ten | 8.490 | 6.732 | 5.336 | 3,129 / 0 | 10/10 |
+
+The observed composed median moves **5.401 → 6.732 ms (+24.6%)** as R's
+set grows 9→10. Native timing also changes substantially (ten-set native
+min/p95 6.097/18.067 ms), so these sequential shared-host groups establish
+neither a causal growth penalty nor a BusyBox speedup. Tracing is off during
+the ordinary timings. Forced native fallback under the stock function tracer,
+re-enable, and native behavior after drain all pass. The added PELT provider
+contributes 414 successful entries in the ten-set command window;
+`exact_match` contributes 23 in each window. Phase queries and scheduler
+activity contribute to counters. Some optional ELF/BTF metadata warnings
+remain in the raw logs; stock program loading and L1 admission pass.
+
+A new native graph for the **same image and extended command** has 59,192
+visible calls, 989 names, 57,673 observed-parent calls and 1,519 unknown-parent
+roots. All four trace buffers have zero overruns/drops. Under the two actual
+loaded root sets its boundary projection changes **116 → 156 N→C edges**,
+with C→N=0, named C→C=0 and 12 unknown-parent compiled roots in each.
+Thus adding the PELT root adds 40 native/compiled call boundaries on this
+fixed path; its caller remains native. These are graph projections, not
+substitution counters or D_L. Their graph/image/command differs from the
+older 4/6/10/11 curve below, so those curves are not combined.
+
+Raw: `results/s-composed-perf-20261003/{canonical-nine-handler-final,canonical-ten-handler,canonical-native-graph}/`;
+the graph's `boundaries/` contains weighted edges and the set inputs.
+The first command attempt caught a startup harness bug: `cat` ran before
+BusyBox installed its applet links and emptied the command variable. It
+failed the native-output oracle (`canonical-nine-handler/console.log`);
+the final harness uses `/bin/busybox cat` during startup. That failed run is
+not used for timings. The stdout and exit-status checks were retained.
+
+## Thirteen providers on the older-source performance variant
+
+S also followed R's `8b4ba953` / kernel `058d3fb9f` route on the saved
+performance variant, adding automatically generated scalar-output
+`calc_wheel_index` and pointer-identity `exact_match` entries. R's generic
+analyzers derive both contracts from source IR/BTF; no function body was
+written by hand. Both added bodies come from the saved source IR under
+`/tmp/r-busybox-860/`, and use stock admission. This cohort is separate
+from the canonical 999-function route above.
+
+| Thirteen-provider entry, final gate | Native ns/call | Redirected ns/call | Linked compiled ns/call | BusyBox native / composed / drained ms |
+| --- | ---: | ---: | ---: | --- |
+| Handler | 2.480 | 190.869 | 13.750 | 6.069 / 5.762 / 6.299 |
+| Patched entry | 3.066 | 189.297 | 13.750 | 5.327 / 6.418 / 7.162 |
+
+Both runs use the extended command above; all 13 providers load and execute.
+BusyBox-window compiled/fallback totals are **3,813/0** and **4,217/0**,
+with `exact_match` **23/0** in each and the new wheel-index output **33/0**
+and **50/0**. Handler kernel/parallel windows retain **2/6** PELT native
+fallbacks; patched windows retain **0/0**. Every call-result comparison still
+passes (189). Parallel pooled medians are recorded in the raw batches;
+individual CPU medians span 2,391–2,592 ns (handler) and 1,228–2,056 ns
+(patched). All clocks are `kvm-clock`. Call batches/sample counts are the
+same as the eleven-provider measurement below.
+
+This image adds high-resolution timers, module unloading and other runtime
+test options, and its command differs from the eleven-provider command;
+its cost is not a paired attribution to two added providers. There is no
+thirteen-provider original-gate control. Image SHA-256:
+`1ecd5ad9db6d3c54a94c2dca7765e9513227ee82acb8ab8ec7bd9b15b0139c6c`.
+Raw: `results/s-composed-perf-20261003/thirteen-gate-sleeper-{handler,patched}/`.
+
+The final common gate passes **16 normal and 16 pending-abort drains** in
+four-vCPU KVM and the complete **10/10 runtime suite**, including native
+in-flight drain, state rollback, multi-map lease, package replacement and
+hardirq drain/replace/import-fault rollback. IRQ stream counters match:
+376 generated/delivered, zero pending, 58 blocked and zero failures.
+Raw: `gate-sleeper-thirteen-{drain,runtime}/` under the same results base.
+Initial minimal-image test attempts lacked ioperm, devport, modules or
+unloading support; another exposed a duplicate distilled module-BTF type
+(`gate-irq-lowres-diagnostic/`). The final test image enables high-resolution
+timers/module unloading and disables **module debug BTF only**; kernel BTF,
+BPF verification and all verifier limits remain enabled and unchanged.
+The IRQ fixture now prints dmesg on failure so such diagnostics remain
+visible. All earlier incomplete/failed attempts are retained in results.
+
+## Avoiding empty gate wakeups; eleven-provider measurements
+
+`ebpfos_component_gate_exit()` previously locked and visited the wait queue
+on every acquisition release, including an empty queue. The generic L1
+change (kernel `0e7d46a0a`) wakes only when the last acquisition exits and upstream
+`wq_has_sleeper()` reports a waiter. That helper includes the memory barrier
+paired with waiter publication. This changes neither admission nor leases,
+epoch publication, abort or rollback. Each routed call still takes its leases;
+the existing opt-in direct-ftrace entry patch remains optional.
+
+The last acquisition must wake even after an abort clears `draining`:
+a drainer already waiting for acquisitions can sleep again after the abort.
+An earlier uncommitted `draining && acquired == 0` candidate missed that
+case. The experiment-only [gate fixture](gate-regression.c) reproduced the
+lost wake in four-vCPU KVM (`gate-abort-prototype/console.log`:
+`abort=1 waiting=1 finished=0`). Its performance rows named `gate-wake-*`
+and `eleven-gate-wake-*` are superseded prototypes, not results of the final
+change. A per-CPU token trial also failed to improve ordinary call costs and
+was reverted. No token/diagnostic-record changes are included.
+
+R's `29149e2b` / kernel `ca36d432c` adds the write-only struct output
+`set_normalized_timespec64` to the previous ten providers. The two controls
+and two final runs below use identical provider objects, generated stubs,
+source timer, route overlay, configuration and scalar inputs `(1, 128, 64)`;
+only the common gate changes between image pairs. Linux 7.1.8, Clang/LLVM
+18.1.3, real four-vCPU KVM, `kvm-clock` throughout. Large images and IR stay
+in the reused `.build/kernel-s-perf` and source caches outside `results/`.
+The saved source base is `3a117fa64`, with R's route overlay; this measurement
+variant is separate from the canonical census image.
+
+| Eleven-provider image / entry | Native ns/call | Redirected ns/call | Linked compiled ns/call | BusyBox native / composed / drained ms |
+| --- | ---: | ---: | ---: | --- |
+| Original gate, handler | 2.480 | 211.904 | 14.375 | 2.183 / 3.453 / 3.525 |
+| Final gate, handler | 2.480 | 213.506 | 13.750 | 2.892 / 2.849 / 2.145 |
+| Original gate, patched entry | 2.480 | 225.840 | 14.375 | 2.712 / 2.996 / 2.725 |
+| Final gate, patched entry | 2.461 | 194.941 | 13.750 | 3.270 / 8.559 / 2.295 |
+
+Calls have 31 retained samples after two warmups, native/redirected batches
+of 1,024 and linked batches of 32. All native/compiled results equal 189.
+Timings include the unchanged Linux body, loop and amortized clock reads;
+they are not isolated call-instruction latencies. The linked root's unchanged
+stock-verifier closure cost is 348,639 of 1,000,000 instructions; the rejected
+1,024-call linked timer was not made admissible by raising the budget.
+BusyBox has 21 samples after two warmups and validates the entire stdout and
+zero exit status for `echo EBPFOS | cat; cat /hello`. Ordinary timing runs
+have tracing off. Stock-function-tracer fallback, re-enable and drain also
+pass, and the native call cost returns to 2.461 ns after draining.
+
+The observed ordinary handler median changes **+0.8%**, patched entry
+**-13.7%**. Final redirected min/p95 are 194.014/297.998 ns (handler) and
+186.025/229.443 ns (patched). BusyBox handler time changes 3.453 to 2.849 ms,
+while patched time changes 2.996 to 8.559 ms; patched composed min/p95 are
+6.495/9.787 ms. These sequential shared-host groups establish no BusyBox
+speedup or monotonic cost as the live set grows. All samples are retained.
+
+`S_PARALLEL_CALLS=1` now launches four separate call groups pinned to guest
+CPUs 0–3. Each retains 31 batches, with complete return comparisons and a
+separate route-counter window. It records group intervals to confirm actual
+overlap, rather than claiming a synchronized start.
+
+| Entry | Original concurrent ns/call | Final concurrent ns/call | Observed change | Final shared interval ms |
+| --- | ---: | ---: | ---: | ---: |
+| Handler | 1,893.262 | 1,153.042 | -39.1% | 38.674 |
+| Patched entry | 2,193.789 | 1,031.914 | -53.0% | 16.021 |
+
+These medians pool the 124 retained per-CPU batches. The individual CPU
+medians remain in the raw reports; host scheduling and different overlap
+intervals limit attribution of their magnitude. Final parallel windows
+record 137,833/0 and 137,961/0 compiled entries/native fallbacks.
+Final BusyBox windows record **2,233/0** (11/11 providers exercised) and
+**2,678/0** (10/11 exercised; no successful `ksoftirqd_should_run` observed).
+The new normalized-timespec output contributes **181/0** and **201/0**.
+Counters include phase-query and scheduler activity, not only command edges.
+
+Raw reports, provider deltas, configs, generated glue and gate sources:
+`results/s-composed-perf-20261003/{eleven-gate-base-handler,eleven-gate-base-patched,eleven-gate-sleeper-handler,eleven-gate-sleeper-patched}/`.
+Original image SHA-256:
+`d108cc7fbaccba98568086b80c6c3841d6e6c6db31d7b3aeacce7d6b6dcf564e`;
+final measured image:
+`2ac863fd9e3c206033c2c222783851d0d13e870767cf764542b68bf94dee79ae`.
+
+The fixed native graph projection now grows from **123 → 176 → 193 → 199**
+N→C call edges for the 4/6/10/11 root sets; C→N and named C→C edges remain
+zero. This is the same 41,196-call graph with zero trace overruns, not a
+new execution count or D_L. The new provider adds six projected boundary
+calls rather than removing boundaries: its caller remains native. The
+real linked-call timer exercises a compiled source subprogram closure,
+while this BusyBox named-root graph has no C→C edge to eliminate.
+Raw: `direct-final-graph/boundaries-eleven/{boundaries.md,edges.tsv}` under
+the same results base. Direct linking still requires admission of the full
+composed root; separate provider admission does not establish that.
+
+The latest canonical matching-image census is M2's `ddf17dc8df06`,
+`results/m2-canonical-q-ddf17-20261003`: **260 compiled / 101 stock verified
+of 999**, ordinary 260/95 plus six dead-entry admissions. This runtime and
+measurement change moves that census **+0 compiled / +0 verified**. The live
+provider set uses the older matching-source IR and is not added to that
+census. Arena isolation is not verification; fixed-input differentials are
+not proofs of complete semantics.
+
 ## Ten live providers with R's nullable-pointer entry
 
 R's `8839236a` records a ten-provider nullable-pointer run. S followed that

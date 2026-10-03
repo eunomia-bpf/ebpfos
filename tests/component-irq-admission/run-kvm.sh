@@ -110,6 +110,9 @@ if [ "$status" -eq 0 ]; then
 		status=$?
 	fi
 fi
+if [ "$status" -ne 0 ]; then
+	/bin/busybox dmesg
+fi
 sync
 /bin/guest-debug-exit "$status"
 /bin/busybox poweroff -f

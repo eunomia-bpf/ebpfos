@@ -17,6 +17,27 @@
 
 struct sample { uint64_t seed, result, elapsed_ns; };
 static char verifier_log[4 * 1024 * 1024];
+static int pin_bench_cpu(void)
+{
+    const char *setting = getenv("S_BENCH_CPU");
+    long cpu = 1;
+    if (setting) {
+        char *end;
+        errno = 0;
+        cpu = strtol(setting, &end, 10);
+        if (errno || end == setting || *end || cpu < 0 || cpu >= CPU_SETSIZE) {
+            fprintf(stderr, "invalid S_BENCH_CPU: %s\n", setting);
+            return 1;
+        }
+    }
+    cpu_set_t cpus;
+    CPU_ZERO(&cpus);
+    CPU_SET(cpu, &cpus);
+    if (sched_setaffinity(0, sizeof(cpus), &cpus)) {
+        perror("sched_setaffinity"); return 1;
+    }
+    return 0;
+}
 static uint64_t now(void)
 {
     struct timespec t;
@@ -78,6 +99,8 @@ static int bpf_samples(const char *path, const char *label)
 }
 static int busybox_samples(const char *label)
 {
+    const char *command = getenv("S_BUSYBOX_COMMAND");
+    if (!command) command = "echo EBPFOS | cat; cat /hello";
     for (unsigned i = 0; i < 23; i++) {
         FILE *output = tmpfile();
         if (!output) { perror("tmpfile"); return 1; }
@@ -85,8 +108,7 @@ static int busybox_samples(const char *label)
         pid_t child = fork();
         if (child == 0) {
             if (dup2(fileno(output), STDOUT_FILENO) < 0) _exit(127);
-            execl("/bin/busybox", "busybox", "sh", "-c",
-                  "echo EBPFOS | cat; cat /hello", NULL);
+            execl("/bin/busybox", "busybox", "sh", "-c", command, NULL);
             _exit(127);
         }
         if (child < 0) { perror("fork"); fclose(output); return 1; }
@@ -117,13 +139,11 @@ static int kernel_samples(int argc, char **argv)
     request.calls = strtoul(argv[3], NULL, 0);
     request.target = strtoul(argv[4], NULL, 0);
     for (int i = 5; i < argc; i++) request.args[i - 5] = strtoull(argv[i], NULL, 0);
-    cpu_set_t cpus;
-    CPU_ZERO(&cpus);
-    CPU_SET(1, &cpus);
-    if (sched_setaffinity(0, sizeof(cpus), &cpus)) { perror("sched_setaffinity"); return 1; }
+    if (pin_bench_cpu()) return 1;
     int fd = open("/dev/s-composed-bench", O_RDWR);
     if (fd < 0) { perror("open s-composed-bench"); return 1; }
     uint64_t checksum = 0;
+    uint64_t group_start = now();
     for (unsigned i = 0; i < 33; i++) {
         if (ioctl(fd, S_BENCH_CALL, &request)) { perror("S_BENCH_CALL"); close(fd); return 1; }
         if (i && request.checksum != checksum) {
@@ -134,6 +154,9 @@ static int kernel_samples(int argc, char **argv)
                label, i, request.calls, (unsigned long long)request.elapsed_ns,
                (unsigned long long)request.checksum, (unsigned long long)request.result, sched_getcpu(), request.target);
     }
+    printf("S_KERNEL_GROUP mode=%s cpu=%d start_ns=%llu end_ns=%llu\n",
+           label, sched_getcpu(), (unsigned long long)group_start,
+           (unsigned long long)now());
     close(fd);
     return 0;
 }
@@ -165,10 +188,7 @@ static int source_samples(int argc, char **argv)
         bpf_object__close(object); return 1;
     }
     printf("S_BPF source_direct jited_bytes=%u xlated_bytes=%u\n", info.jited_prog_len, info.xlated_prog_len);
-    cpu_set_t cpus;
-    CPU_ZERO(&cpus);
-    CPU_SET(1, &cpus);
-    if (sched_setaffinity(0, sizeof(cpus), &cpus)) { perror("sched_setaffinity"); bpf_object__close(object); return 1; }
+    if (pin_bench_cpu()) { bpf_object__close(object); return 1; }
     uint64_t checksum = 0;
     for (unsigned i = 0; i < 33; i++) {
         LIBBPF_OPTS(bpf_test_run_opts, opts, .ctx_in = &input, .ctx_size_in = sizeof(input));

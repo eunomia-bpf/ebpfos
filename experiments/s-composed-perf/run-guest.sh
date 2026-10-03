@@ -22,6 +22,7 @@ while read -r lib; do
   cp -L "$lib" "$fs$lib"
 done
 printf '%s\n' 'hello from the initramfs' > "$fs/hello"
+printf '%s\n' "${S_BUSYBOX_COMMAND:-echo EBPFOS | cat; cat /hello}" > "$fs/busybox-command"
 if [ "${S_NATIVE_ONLY:-0}" = 1 ]; then
   : > "$fs/native-only"
 else
@@ -34,6 +35,7 @@ busybox mount -t proc proc /proc
 busybox mount -t sysfs sysfs /sys
 busybox mount -t devtmpfs devtmpfs /dev
 busybox --install -s /bin
+export S_BUSYBOX_COMMAND="$(cat /busybox-command)"
 uname -a
 if [ -f /native-only ]; then
   /measure --busybox native
@@ -49,7 +51,7 @@ echo funcgraph-proc > /sys/kernel/tracing/trace_options
 echo funcgraph-tail > /sys/kernel/tracing/trace_options
 echo > /sys/kernel/tracing/trace
 echo 1 > /sys/kernel/tracing/tracing_on
-busybox sh -c 'echo EBPFOS | cat; cat /hello'
+busybox sh -c "$S_BUSYBOX_COMMAND"
 echo 0 > /sys/kernel/tracing/tracing_on
 echo 0 > /proc/sys/kernel/printk
 echo S_GRAPH_STATS_BEGIN
@@ -71,6 +73,7 @@ sha256sum "$image" > "$run/image.sha256"
 clang --version > "$run/clang.txt"
 llc --version > "$run/llvm.txt"
 git -C "$root" rev-parse HEAD > "$run/revision.txt"
+cp "$fs/busybox-command" "$run/busybox-command.txt"
 cp "$build/calls.tsv" "$build/disassembly.txt" "$build/link.log" "$run/"
 set +e
 timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2G \

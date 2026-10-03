@@ -14,7 +14,11 @@ def main():
     parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()
     console = (args.run/'console.log').read_text()
-    for kind in ('NATIVE_CALL', 'DIRECT_CALL', 'NATIVE_BUSYBOX', 'COMPOSED', 'DRAIN_CALL', 'DRAIN_BUSYBOX'):
+    only_path = args.run/'busybox-only.txt'
+    busybox_only = only_path.exists() and only_path.read_text().strip() == '1'
+    kinds = ['NATIVE_BUSYBOX', 'COMPOSED', 'FALLBACK', 'DRAIN_BUSYBOX']
+    if not busybox_only: kinds += ['NATIVE_CALL', 'DIRECT_CALL', 'DRAIN_CALL']
+    for kind in kinds:
         if not re.search(rf'^S_{kind}_RC=0$', console, re.M):
             raise SystemExit(f'incomplete {kind}')
     calls, workloads, sizes = defaultdict(list), defaultdict(list), {}
@@ -47,6 +51,9 @@ def main():
              f'All native/direct/redirected batch checksums give the same per-call result: `{sorted(results)}`.', '',
              '| Mode | Calls/batch | Samples after two warmups | Median ns/call | Min | p95 |',
              '| --- | ---: | ---: | ---: | ---: | ---: |']
+    command_path = args.run/'busybox-command.txt'
+    if command_path.exists():
+        lines.insert(4, f'BusyBox shell command: `{command_path.read_text().strip()}`.')
     for mode, values in calls.items():
         label = mode + (' (stock tracer on)' if mode == 'native_fallback' else '')
         lines.append(f'| {label} | {sizes[mode]} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
@@ -56,18 +63,38 @@ def main():
               'Direct mode calls the compiled source subprogram from a generated BPF caller, '
               'without native redirection. BPF uses a 32-call batch because a 1,024-call '
               'timer exceeded the unchanged verifier limit; its clock overhead is less '
-              'amortized. Timers run on guest CPU 1 in a four-online-vCPU KVM guest.', '',
+              'amortized. Ordinary timers run on guest CPU 1; optional concurrent '
+              'groups select CPUs 0–3 in the same four-online-vCPU KVM guest.', '',
               '| BusyBox set | Samples after two warmups | Median ms/command | Min | p95 |',
               '| --- | ---: | ---: | ---: | ---: |']
     for mode, values in workloads.items():
         label = mode + (' (stock tracer on)' if mode == 'native_fallback' else '')
         lines.append(f'| {label} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
+    if busybox_only:
+        table_start = next(i for i, line in enumerate(lines) if line.startswith('| BusyBox set'))
+        lines = lines[:3] + [f"Live compiled set: `{', '.join((args.run/'compiled-set.txt').read_text().splitlines())}`.",
+                           '', 'Per-call paths are unmeasured in this BusyBox-only run.', ''] + lines[table_start:]
+        if command_path.exists():
+            lines.insert(5, f'BusyBox shell command: `{command_path.read_text().strip()}`.')
     lines += ['', 'BusyBox commands use full-output validation. Native/composed/drained timing runs have tracing off; forced-fallback diagnostics have the stock function tracer on and are not comparable timing rows. Groups are '
               'sequential on a shared host; elapsed-time differences are not a demonstrated speedup.', '',
               '| Window | Compiled entries | Native fallbacks |', '| --- | ---: | ---: |']
-    for before, after, label in [('before_kernel','after_kernel','kernel-call batches'),
-                                 ('before_busybox','after_busybox','23 BusyBox commands + phase-query overhead')]:
+    windows = [('before_busybox','after_busybox','23 BusyBox commands + phase-query overhead')]
+    if not busybox_only: windows.insert(0, ('before_kernel','after_kernel','kernel-call batches'))
+    if 'before_parallel' in stats:
+        windows.append(('before_parallel','after_parallel','four concurrent CPU call groups'))
+    for before, after, label in windows:
         lines.append(f'| {label} | {stats[after][0]-stats[before][0]} | {stats[after][1]-stats[before][1]} |')
+    parallel = re.findall(
+        r'^S_KERNEL_GROUP mode=redirected_cpu(\d+) cpu=(\d+) start_ns=(\d+) end_ns=(\d+)',
+        console, re.M)
+    if parallel:
+        overlap = max(0, min(int(row[3]) for row in parallel) -
+                      max(int(row[2]) for row in parallel))
+        lines += ['', f'Concurrent call groups report CPUs '
+                  f'`{", ".join(row[1] for row in parallel)}`; '
+                  f'their measured intervals share {overlap / 1e6:.3f} ms. '
+                  'They are launched as separate processes; this is not a synchronized-start benchmark.']
     lines += ['', '| Provider | BusyBox compiled entries | Native fallbacks |',
               '| --- | ---: | ---: |']
     exercised = 0
@@ -82,8 +109,9 @@ def main():
     lines += ['', 'Phase-query processes and scheduler activity can contribute to counter deltas. '
               'The live set is listed above; synthetic pointer and aggregate diagnostic admissions '
               'do not establish live-argument admission. Native state/return behavior after drain is '
-              'checked by repeating the same call and command batches. This fixed-input differential '
-              'is not a proof for all PELT inputs; arena compat isolation is not verification.', '',
+              'checked by repeating the command batches' + ('. ' if busybox_only else ' and call batches. ') +
+              'These measurements do not prove equivalence for all live inputs; '
+              'arena compat isolation is not verification.', '',
               'Guest clocksource observations:', '']
     lines += ['- '+match for match in re.findall(r'^S_CLOCKSOURCE .*$', console, re.M)]
     args.report.write_text('\n'.join(lines)+'\n')

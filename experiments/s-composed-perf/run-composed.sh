@@ -3,7 +3,8 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 image=$(realpath "${1:?kernel with generated benchmark and route required}")
 provider=$(realpath "${2:?real-argument provider object required}")
-direct=$(realpath "${3:?timed source-direct object required}")
+direct=${3:?timed source-direct object, or - for BusyBox-only measurements, required}
+if [ "$direct" != - ]; then direct=$(realpath "$direct"); fi
 symbol=${4:?benchmark symbol required}
 run=${5:?raw output directory required}
 build=$root/.build/tools/s-composed-call
@@ -31,29 +32,47 @@ else
   cp "$provider" "$fs/providers/$symbol.o"
 fi
 for object in "$fs/providers/"*.o; do basename "$object" .o; done > "$fs/compiled-set"
-cp "$direct" "$fs/source-direct.o"
+if [ "$direct" != - ]; then cp "$direct" "$fs/source-direct.o"; fi
 printf '%s\n' "$symbol" > "$fs/symbol"
 printf '%s\n' 'hello from the initramfs' > "$fs/hello"
 # Inputs are benchmark configuration, not hand-written target code.
 printf '%s\n' "${S_CALL_ARGS:-1 128 64}" > "$fs/call-args"
 printf '%s\n' "${S_DIRECT_CALLS:-32}" > "$fs/direct-calls"
+printf '%s\n' "${S_PARALLEL_CALLS:-0}" > "$fs/parallel-calls"
+printf '%s\n' "${S_BUSYBOX_ONLY:-0}" > "$fs/busybox-only"
+printf '%s\n' "${S_BUSYBOX_COMMAND:-echo EBPFOS | cat; cat /hello}" > "$fs/busybox-command"
 cat > "$fs/composed.sh" <<'COMPOSED'
 #!/bin/sh
 set -e
 symbol=$(cat /symbol)
 args=$(cat /call-args)
 echo "S_CLOCKSOURCE phase=composed source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
-for name in $(cat /compiled-set); do /publish-run --stats "$name" before_kernel; done
-/measure --kernel-call redirected 1024 0 $args
-for name in $(cat /compiled-set); do /publish-run --stats "$name" after_kernel; done
+if [ "$(cat /busybox-only)" != 1 ]; then
+    for name in $(cat /compiled-set); do /publish-run --stats "$name" before_kernel; done
+    /measure --kernel-call redirected 1024 0 $args
+    for name in $(cat /compiled-set); do /publish-run --stats "$name" after_kernel; done
+fi
 for name in $(cat /compiled-set); do /publish-run --stats "$name" before_busybox; done
 /measure --busybox composed
 for name in $(cat /compiled-set); do /publish-run --stats "$name" after_busybox; done
+if [ "$(cat /parallel-calls)" = 1 ] && [ "$(cat /busybox-only)" != 1 ]; then
+    for name in $(cat /compiled-set); do /publish-run --stats "$name" before_parallel; done
+    pids=
+    for cpu in 0 1 2 3; do
+        S_BENCH_CPU=$cpu /measure --kernel-call redirected_cpu$cpu 1024 0 $args \
+            > /tmp/parallel-$cpu.log 2>&1 &
+        pids="$pids $!"
+    done
+    for pid in $pids; do wait "$pid"; done
+    for cpu in 0 1 2 3; do cat /tmp/parallel-$cpu.log; done
+    for name in $(cat /compiled-set); do /publish-run --stats "$name" after_parallel; done
+fi
 COMPOSED
 chmod +x "$fs/composed.sh"
 cat > "$fs/init" <<'INIT'
 #!/bin/busybox sh
 export PATH=/bin
+export S_BUSYBOX_COMMAND="$(/bin/busybox cat /busybox-command)"
 busybox mount -t devtmpfs devtmpfs /dev
 busybox mount -t proc proc /proc
 busybox mount -t sysfs sysfs /sys
@@ -67,10 +86,12 @@ args=$(cat /call-args)
 symbol=$(cat /symbol)
 echo "S_CALL_TARGET=$symbol args=$args"
 echo "S_CLOCKSOURCE phase=native source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
-/measure --kernel-call native_kernel 1024 0 $args
-echo "S_NATIVE_CALL_RC=$?"
-/measure --source-direct /source-direct.o $(cat /direct-calls) $args
-echo "S_DIRECT_CALL_RC=$?"
+if [ "$(cat /busybox-only)" != 1 ]; then
+    /measure --kernel-call native_kernel 1024 0 $args
+    echo "S_NATIVE_CALL_RC=$?"
+    /measure --source-direct /source-direct.o $(cat /direct-calls) $args
+    echo "S_DIRECT_CALL_RC=$?"
+fi
 echo "S_CLOCKSOURCE phase=after_direct source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
 /measure --busybox native
 echo "S_NATIVE_BUSYBOX_RC=$?"
@@ -83,7 +104,9 @@ args=$(cat /call-args)
 # Exercise coexistence with the stock function tracer and fallback recursion.
 echo function > /sys/kernel/tracing/current_tracer
 echo 1 > /sys/kernel/tracing/tracing_on
-/measure --kernel-call native_fallback 1024 0 $args
+if [ "$(cat /busybox-only)" != 1 ]; then
+    /measure --kernel-call native_fallback 1024 0 $args
+fi
 /measure --busybox native_fallback
 echo 0 > /sys/kernel/tracing/tracing_on
 echo nop > /sys/kernel/tracing/current_tracer
@@ -91,8 +114,10 @@ FALLBACK
 chmod +x /fallback.sh
 S_FORCE_NATIVE_FALLBACK=1 /publish-run /providers --set /bin/sh /fallback.sh
 echo "S_FALLBACK_RC=$?"
-/measure --kernel-call native_after_drain 1024 0 $args
-echo "S_DRAIN_CALL_RC=$?"
+if [ "$(cat /busybox-only)" != 1 ]; then
+    /measure --kernel-call native_after_drain 1024 0 $args
+    echo "S_DRAIN_CALL_RC=$?"
+fi
 /measure --busybox native_after_drain
 echo "S_DRAIN_BUSYBOX_RC=$?"
 echo "S_CLOCKSOURCE phase=drained source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
@@ -112,6 +137,9 @@ llc --version > "$run/llvm.txt"
 git -C "$root" rev-parse HEAD > "$run/revision.txt"
 cp "$fs/compiled-set" "$run/compiled-set.txt"
 cp "$fs/call-args" "$run/call-args.txt"
+cp "$fs/parallel-calls" "$run/parallel-calls.txt"
+cp "$fs/busybox-only" "$run/busybox-only.txt"
+cp "$fs/busybox-command" "$run/busybox-command.txt"
 printf '%s\n' "${S_KERNEL_APPEND:-}" > "$run/kernel-append.txt"
 set +e
 timeout 240 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3G \
@@ -124,8 +152,12 @@ test "$rc" -eq 0
 python3 - "$run" <<'PY'
 from pathlib import Path
 import re, sys
-console = (Path(sys.argv[1])/'console.log').read_text()
-for kind in ('NATIVE_CALL', 'DIRECT_CALL', 'NATIVE_BUSYBOX', 'COMPOSED', 'FALLBACK', 'DRAIN_CALL', 'DRAIN_BUSYBOX'):
+run = Path(sys.argv[1])
+console = (run/'console.log').read_text()
+busybox_only = (run/'busybox-only.txt').read_text().strip() == '1'
+kinds = ['NATIVE_BUSYBOX', 'COMPOSED', 'FALLBACK', 'DRAIN_BUSYBOX']
+if not busybox_only: kinds += ['NATIVE_CALL', 'DIRECT_CALL', 'DRAIN_CALL']
+for kind in kinds:
     if not re.search(rf'^S_{kind}_RC=0$', console, re.M):
         raise SystemExit(f'{kind} failed')
 checksums = set()
@@ -142,16 +174,19 @@ else:
         if checksum % calls:
             raise SystemExit(f'nonconstant scalar return: {checksum}/{calls}')
         checksums.add(checksum // calls)
-if len(checksums) != 1:
+if not busybox_only and len(checksums) != 1:
     raise SystemExit(f'native/direct/redirected scalar divergence: {checksums}')
 stats = {}
 for phase, compiled, fallback in re.findall(r'^S_ROUTE_STATS phase=(\w+) .* compiled=(\d+) fallback=(\d+)', console, re.M):
     old = stats.get(phase, (0, 0))
     stats[phase] = (old[0] + int(compiled), old[1] + int(fallback))
-for begin, end in [('before_kernel','after_kernel'), ('before_busybox','after_busybox')]:
+windows = [('before_busybox','after_busybox')]
+if not busybox_only: windows.insert(0, ('before_kernel','after_kernel'))
+for begin, end in windows:
     if stats[end][0] <= stats[begin][0]:
         raise SystemExit(f'no successful substitutions during {begin}..{end}: {stats}')
     if stats[end][1] != stats[begin][1]:
         print(f'S_ROUTE_FALLBACKS window={begin}..{end} count={stats[end][1]-stats[begin][1]}')
-print('S_COMPOSED_KVM_PASS', sys.argv[1], 'checksum=', next(iter(checksums)), 'route=', stats)
+print('S_COMPOSED_KVM_PASS', sys.argv[1], 'checksum=',
+      'unmeasured' if busybox_only else next(iter(checksums)), 'route=', stats)
 PY
