@@ -96,7 +96,7 @@ need = {"package_compile", "load", "takeover", "source", "kind"}
 field_drift = sorted(need - set(fields)) if fields else sorted(need)
 
 required = ("source", "candidate", "kind", "route", "package_mask",
-            "difftest_kind", "driver", "evidence", "fixture")
+            "difftest_kind", "driver", "evidence", "seeds", "fixture")
 covered = {}
 manifest_dupes, manifest_wrong_kind = [], []
 with open(manifest, encoding="utf-8") as fh:
@@ -160,6 +160,9 @@ if manifest_missing or manifest_dupes or manifest_wrong_kind \
         or manifest_candidate_unbound:
     if manifest_missing:
         print(f"  MANIFEST_COLUMNS missing {manifest_missing}")
+    for src, route in manifest_wrong_kind:
+        print(f"  MANIFEST_ROUTE {src}: unknown route {route!r} "
+              f"(no mask evidence can be bound)")
     for src in manifest_dupes:
         print(f"  MANIFEST_DUPLICATE {src}: repeated row (later silently wins)")
     for src, cand, allowed in manifest_candidate_unbound:
@@ -292,6 +295,22 @@ for src, r in covered.items():
                         mask_fail.append((src, ev,
                                           f"component did not dispatch "
                                           f"(linux={linux})"))
+        # The `seeds` claim (the documented seed set the evidence is bound
+        # to) is otherwise unbound: the gate up to here checks kind/mask/out/
+        # RC, none of which distinguishes two runs of the same seed.  Bind
+        # this dir's trace header to the set, so a documented three-seed
+        # binding cannot be satisfied by three same-seed re-runs.
+        seeds = [s for s in (r.get("seeds") or "").split(",") if s]
+        tr = os.path.join(root, ev, "difftest", "trace.txt")
+        tm = re.search(r"^# difftest \S+ trace v1 seed=(\d+) ",
+                       open(tr, encoding="utf-8", errors="replace").read()
+                       if os.path.isfile(tr) else "")
+        if tm is None:
+            missing.append((src, ev, "no trace.txt seed header"))
+        elif tm.group(1) not in seeds:
+            missing.append((src, ev,
+                            f"trace seed {tm.group(1)} not in manifest seeds "
+                            f"{seeds!r}"))
 
 # A manifest row whose source no longer reaches full-pass anywhere (e.g. a
 # generation/route regression) would otherwise stand as a stale claim.

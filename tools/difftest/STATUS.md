@@ -112,10 +112,12 @@ and `contributor-reverify5-char-20261003` (`difftest.mask` records the loaded
 `M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines prove the
 component dispatched every op rather than the route falling back to native
 `mem.c`), each `verdict.txt` naming `vs component(guest)`.  The `packages.tsv`
-evidence cell for each row also carries the multi-seed re-runs
+`seeds` cell `7,99,1234` and evidence cell carry the multi-seed re-runs
 `contributor-reverify5-{char,dummy,veth}-s{99,1234}-20261003` (seeds 99/500 and
-1234/800, 0 divergences, `GUEST_LINUX_RC=0`, same mask) so the bound evidence
-matches the three-seed claim above.  `kvm-run.sh` now `sleep 1`s before
+1234/800, 0 divergences, `GUEST_LINUX_RC=0`, same mask), and
+`check-coverage.sh` binds each evidence dir's trace seed to that cell, so the
+bound evidence matches the three-seed claim above.  `kvm-run.sh` now `sleep
+1`s before
 `poweroff`: with qemu's `-no-reboot`, the exit could be observed while the
 serial tty buffer still held the tail of the guest log, truncating
 `GUEST_LINUX_RC` and turning a real pass into a false `DIFTTEST_KVM_FAIL`
@@ -133,7 +135,7 @@ them, yields `invalid module format`). veth host runs need
 
 Coverage guard: `packages.tsv` lists the passing generated packages
 (`source`, `candidate`, `kind`, `route`, `package_mask`, `difftest_kind`,
-`driver`, `evidence`, `fixture`); `check-coverage.sh`
+`driver`, `evidence`, `seeds`, `fixture`); `check-coverage.sh`
 scans the committed batch table `experiments/modules/batch/coverage.tsv` (the
 canonical claim) plus every batch coverage table under `results/` for
 full-pass rows, accepting the compile column under either name the runner has
@@ -156,7 +158,11 @@ the matching `M3_NET_STATS` line must report `linux=0`
 `component>0` and `faults=0` (a native fallback would still print the mask,
 with `linux>0` `component=0`) — so a stale, wrong or vacuous mask claim, or a
 run that
-silently fell back to native, fails for every route, not just net.  A
+silently fell back to native, fails for every route, not just net.  The
+`seeds` cell names the seed set the evidence is bound to, and each evidence
+dir's `difftest/trace.txt` header (`# difftest <kind> trace v1 seed=<n>`) must
+name one of them, so a documented multi-seed binding cannot be satisfied by
+re-runs of a single seed.  A
 full-pass row outside the mirrored fixture set is reported
 (`OFF_ADMITTED`) and fails the check rather than being silently dropped,
 while any uncovered source, unrecorded fixture, or manifest row whose source
