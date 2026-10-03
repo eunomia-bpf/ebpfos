@@ -1,16 +1,16 @@
 # U status (2026-10-03)
 
-- Latest matching-image BusyBox result: generic per-CPU byte compare-exchange
-  raises the 993-function set from 156 to 159 BPF compilations and from 58
-  to 59 stock-verifier admissions. `try_grab_folio` is the new admission.
-  Raw: `results/u-busybox-cmpxchg8-20261003/{trace,control,candidate}/`;
-  details: `BUSYBOX-CMPXCHG8.md`; kernel effect: `a3b0d77f4`.
-- Previous complete matching-image set: 156/990 compiled, 58/990 admitted,
-  `results/p-current-20261003/full/`. The new set uses its own matching image
-  and paired control, so the measured change above uses the 993-function pair.
-- The remaining byte-form compilations fail on synthetic entry-pointer
-  accesses; copied function admission does not establish live replacement.
-  Arena compat isolation is not verifier admission.
-- Next: prioritize the pipe-write path in
-  `experiments/m2-busybox-set/slice.md` using a generic compiler rule or
-  KOperation. Retain raw KVM evidence and trim temporary build outputs.
+- Latest matching-image BusyBox set: 160/993 BPF compilations and 60/993
+  stock-verifier admissions, up from 159/59 with three exact IRQ forms
+  allowed past preflight. New admission: `__hrtimer_run_queues`. Raw:
+  `results/u-busybox-irqpairs-20261003/full/`; details: `BUSYBOX-IRQ-PAIRS.md`.
+- The new admission's object is byte-identical with a no-op IRQ pass using
+  the same form table. The generic paired lowering separately passed a real
+  four-vCPU guest verifier probe. The pipe-write slice remains 4/16 BPF,
+  1/16 admitted; per-CPU slowpath asm and the indirect callback remain.
+- Previous U byte compare-exchange result: 159/993 and 59/993, raw
+  `results/u-busybox-cmpxchg8-20261003/candidate/`, kernel `a3b0d77f4`.
+- Synthetic load admission is not live replacement; arena compat isolation
+  is not verifier admission. Next: keep targeting the complete pipe-write
+  path with generic typed imports and per-CPU provenance, using the matching
+  image and stock verifier.

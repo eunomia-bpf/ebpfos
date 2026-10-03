@@ -126,7 +126,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  form_rules, classify, kop_env, normalize_btf_lines=False,
                  prune_dead_data=False, pack_defined_abi=False,
                  pack_defined_return=False, lower_wide_mul_compare=False,
-                 machine_imports=False, checked_output_root=0,
+                 machine_imports=False, irq_pairs=False, checked_output_root=0,
                  constant_callbacks=False, checked_root_mode="first-output",
                  checked_root_entries=1, entry_mode="syscall"):
     ident = row["id"]
@@ -164,9 +164,15 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                        folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                     folder / ("callbacks.bc" if active_callbacks else "abi.bc"),
+                     folder / ("callbacks.bc" if active_callbacks else
+                               "irq.bc" if irq_pairs else "abi.bc"),
                      "-o", base / "objects" / (ident + ".o")], {}),
     ]
+    if irq_pairs:
+        stages.insert(-1, ("irq_pairs", [
+            "opt", "-load-pass-plugin=" + str(plugins["irq"]),
+            "-passes=u-irq-pairs,globaldce,verify", folder / "abi.bc",
+            "-o", folder / "irq.bc"], {}))
     if active_callbacks:
         public_api = "f_probe_entry,f_probe_license,ebpfos_component_arena"
         if checked_output_root:
@@ -176,7 +182,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             # Remove them before libbpf opens the object.
             "opt", "-passes=internalize,ipsccp<func-spec>,globaldce,verify",
             "-internalize-public-api-list=" + public_api,
-            folder / "abi.bc", "-o",
+            folder / ("irq.bc" if irq_pairs else "abi.bc"), "-o",
             folder / "callbacks.bc"], {}))
     if "context" in plugins:
         position = next(i for i, (stage, _, _) in enumerate(stages) if stage == "arena_link")
@@ -221,7 +227,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             assembly = folder / "codegen.s"
             rc = command(["llc", "-mtriple=bpf", "-mcpu=v3",
                           "-filetype=asm",
-                          folder / ("callbacks.bc" if active_callbacks else "abi.bc"),
+                          folder / ("callbacks.bc" if active_callbacks else
+                                    "irq.bc" if irq_pairs else "abi.bc"),
                           "-o", assembly],
                          folder / "codegen-asm.log", timeout=90)
             if not rc:
@@ -404,6 +411,8 @@ def main():
                         help="lower signed 64x64-to-128 comparison arithmetic")
     parser.add_argument("--machine-imports", action="store_true",
                         help="lower recognized x86 machine imports before P retargeting")
+    parser.add_argument("--irq-pairs", action="store_true",
+                        help="lower paired irqsave/restore through stock flag slots")
     parser.add_argument("--entry-context", action="store_true",
                         help="supply inferred caller preemption context to synthetic entries")
     parser.add_argument("--entry-context-revision",
@@ -486,6 +495,7 @@ def main():
         "pack_defined_return": args.pack_defined_return,
         "lower_wide_mul_compare": args.lower_wide_mul_compare,
         "machine_imports": args.machine_imports,
+        "irq_pairs": args.irq_pairs,
         "entry_context": args.entry_context,
         "entry_context_revision": context_revision,
         "constant_callbacks": args.constant_callbacks,
@@ -503,7 +513,7 @@ def main():
                ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
-                "machine_imports", "entry_context", "entry_context_revision", "checked_output_root",
+                "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
                 "checked_output_root_revision", "checked_root_mode",
                 "constant_callbacks", "checked_root_entries",
                 "global_data_probe")):
@@ -543,6 +553,10 @@ def main():
         plugins["machine"] = out / "machine.so"
         snapshot_plugin(revision, "tools/componentizer/imports/machine.cpp",
                         plugins["machine"], out / "machine-build.log")
+    if args.irq_pairs:
+        plugins["irq"] = out / "irq.so"
+        snapshot_plugin(revision, "tools/componentizer/imports/irq_pairs.cpp",
+                        plugins["irq"], out / "irq-build.log", ("transformutils",))
     if args.entry_context:
         plugins["context"] = out / "context.so"
         snapshot_plugin(context_revision, "tools/componentizer/imports/entry_context.cpp",
@@ -581,7 +595,9 @@ def main():
             cwd=ROOT))
         table_path = out / "machine-table.tsv"
         if command(["python3", script, "--input", args.p_table.resolve(),
-                    "--output", table_path], out / "machine-table.log"):
+                    "--output", table_path,
+                    *(["--irq-pairs"] if args.irq_pairs else [])],
+                   out / "machine-table.log"):
             raise RuntimeError("machine import table failed")
     form_rules = {}
     with table_path.open() as stream:
@@ -721,6 +737,7 @@ def main():
                         args.normalize_btf_lines, args.prune_dead_data,
                         args.pack_defined_abi, args.pack_defined_return,
                         args.lower_wide_mul_compare, args.machine_imports,
+                        args.irq_pairs,
                         args.checked_output_root, args.constant_callbacks,
                         args.checked_root_mode, args.checked_root_entries,
                         args.entry_mode)

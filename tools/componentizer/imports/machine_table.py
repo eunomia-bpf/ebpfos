@@ -7,7 +7,7 @@ import csv
 import re
 
 
-def machine_kind(row):
+def machine_kind(row, irq_pairs=False):
     if row["kind"] == "intrinsic" and row["call_kind"] == "call":
         name = base64.b64decode(row["asm_or_intrinsic_b64"]).decode()
         signature = base64.b64decode(row["signature_b64"]).decode()
@@ -22,6 +22,17 @@ def machine_kind(row):
     asm, constraints, signature = (
         base64.b64decode(row[key]).decode() for key in
         ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (irq_pairs and row["call_kind"] == "call" and
+            row["side_effect"] == "1" and
+            constraints == "~{memory},~{dirflag},~{fpsr},~{flags}" and
+            asm in ("cli", "sti") and signature == "void ()"):
+        return "u_irq_pair"
+    if (irq_pairs and row["call_kind"] == "call" and
+            row["side_effect"] == "1" and
+            asm == "# __raw_save_flags\n\tpushf ; pop $0" and
+            constraints == "=r,~{memory},~{dirflag},~{fpsr},~{flags}" and
+            signature == "i64 ()"):
+        return "u_irq_pair"
     if (asm == "" and signature == "void ()" and row["side_effect"] == "1" and
             constraints == "~{memory},~{dirflag},~{fpsr},~{flags}"):
         # LLVM retains the memory clobber and emits no BPF instruction.
@@ -155,6 +166,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--irq-pairs", action="store_true")
     args = parser.parse_args()
     with open(args.input) as source, open(args.output, "w", newline="") as target:
         reader = csv.DictReader(source, delimiter="\t")
@@ -163,7 +175,7 @@ def main():
         writer.writeheader()
         changed = 0
         for row in reader:
-            kind = machine_kind(row)
+            kind = machine_kind(row, args.irq_pairs)
             if kind:
                 row["lowering"] = kind
                 changed += 1
