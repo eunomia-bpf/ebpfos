@@ -66,7 +66,10 @@ for driver, kinds in sorted(by_driver.items()):
     if not os.path.isfile(path):
         continue
     text = open(path, encoding="utf-8").read()
-    if "DIFTTEST_GUEST_ADAPTER=component" not in text:
+    # Require an active assignment, not any mention: a commented-out
+    # `# DIFTTEST_GUEST_ADAPTER=component` would leave the guest native.
+    if not re.search(r"(?m)^\s*DIFTTEST_GUEST_ADAPTER=component(?:\s|$)",
+                     text):
         print(f"DRIVER_FAIL {driver} does not set "
               "DIFTTEST_GUEST_ADAPTER=component")
         bad = 1

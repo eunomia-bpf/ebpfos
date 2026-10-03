@@ -167,8 +167,9 @@ Driver guard: `check-drivers.sh` takes the driver set from the manifest's
 `driver` column (no duplicated list), and asserts every repo path a driver
 names — source or script (`package.py`, `build-source-provider.sh`,
 `kvm-run.sh`) — exists, that the driver invokes `kvm-run.sh`, sets
-`DIFTTEST_GUEST_ADAPTER=component` (so a driver cannot run native against
-native), and declares a `DIFTTEST_KIND` matching the manifest rows it serves;
+`DIFTTEST_GUEST_ADAPTER=component` as an active assignment (not a mention, so
+a commented-out line cannot leave the guest native against native), and
+declares a `DIFTTEST_KIND` matching the manifest rows it serves;
 `check.sh` runs it.  This
 catches a source removed under the drivers' feet (as `cmd/ebpfos-sha256.c` was
 in `2edf90a1`), which otherwise only fails at KVM-run time.
