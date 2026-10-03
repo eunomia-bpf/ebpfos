@@ -97,3 +97,8 @@ independent source mnemonic inventory.
 
 `cpuid`, `hlt`, `mwait`, and `pause` have source inventory rows but no matching
 unmapped BusyBox form in this table. `cpuid` and `pause` have ready descriptors.
+The RDTSC/RDTSCP alternative at rank 37 has three `sole_form_executed`
+functions, making it the first ready opcode form here with an immediate route
+to the primary metric once P binds the alternative's outputs and the matching
+guest image contains the descriptors. The higher ranked interrupt and MSR rows
+have zero `sole_form_executed` functions; they still block composed call graphs.
