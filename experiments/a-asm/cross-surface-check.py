@@ -52,7 +52,7 @@ FOREIGN = {"depd", "ldq", "jbeq", "jeq", "msr", "ldd", "std", "lda", "bis",
            "vle8.v", "vse8.v", "vld", "vst", "vxor.v", "vand.vx", "vshuf.b",
            "mrc", "mcr", "la"}
 S_GAP = {"bswapl", "xchgb", "cmovzl", "movs"}
-INLINE_REFINE = {"rdtsc", "rdpmc", "invlpg", "invpcid", "xgetbv", "xsetbv"}
+INLINE_REFINE = {"rdtsc", "rdtscp", "rdpmc", "invlpg", "invpcid", "xgetbv", "xsetbv"}
 
 
 def load(path, name):
