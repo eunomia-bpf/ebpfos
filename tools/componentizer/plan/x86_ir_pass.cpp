@@ -458,6 +458,15 @@ struct Lower : PassInfoMixin<Lower> {
           StringRef rule = rules[key];
           IRBuilder<> builder(call);
           Value *replacement = nullptr;
+          if (rule == "effect_fpu_wait" && isa<CallInst>(call) &&
+              call->getType()->isVoidTy() && call->arg_empty()) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_fpu_wait",
+                FunctionType::get(builder.getVoidTy(), false));
+            describeVoidEffect(M, effect, false);
+            builder.CreateCall(effect);
+            call->eraseFromParent(); ++changed; continue;
+          }
           if (rule == "ir_prefetch_hint" && isa<CallInst>(call) &&
               call->getType()->isVoidTy() && call->arg_size() == 2 &&
               call->getArgOperand(0)->getType()->isIntegerTy(32) &&
