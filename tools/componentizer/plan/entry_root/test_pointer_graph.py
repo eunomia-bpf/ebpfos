@@ -57,6 +57,9 @@ def main():
     plugin = pathlib.Path(sys.argv[1]).resolve()
     cases = {
         "graph": (SOURCE, True, 16),
+        "negative-child": (SOURCE.replace(
+            "%slot = getelementptr i8, ptr %object, i64 32",
+            "%slot = getelementptr i8, ptr %object, i64 -16"), True, 16),
         "shallow": (SOURCE, False, 16),
         "unknown-context": (CONTEXT_SOURCE, True, 16),
         "mixed-context": (CONTEXT_SOURCE.replace(
@@ -89,12 +92,16 @@ def main():
             for function in before.keys() - {"f_probe_entry"}:
                 assert instructions(before[function]) == instructions(after[function]), (name, function)
             entry = after["f_probe_entry"]
-            nested = name in {"graph", "unknown-context", "mixed-context"}
+            nested = name in {"graph", "negative-child", "unknown-context", "mixed-context"}
             assert entry.count("alloca [") == (2 if nested else 1), name
             if nested:
                 assert "alloca [72 x i8]" in entry, "constant-offset call access must extend the parent"
-                assert "alloca [40 x i8]" in entry, "child layout must follow the direct callee"
-                assert "store ptr %root.object" in entry, "parent must hold the typed stack child"
+                child_bytes = 24 if name == "negative-child" else 40
+                assert f"alloca [{child_bytes} x i8]" in entry, "child layout must follow the direct callee"
+                if name == "negative-child":
+                    assert "getelementptr i8, ptr %root.object" in entry, "negative child needs a prefix"
+                if name != "negative-child":
+                    assert "store ptr %root.object" in entry, "parent must hold the typed stack child"
                 assert entry.count("@llvm.memcpy") == 2, "each object's scalars must stay unknown"
                 assert "store i32 3, ptr %root.key" in entry, "grandchild needs an independent map key"
             elif name == "constant-context":

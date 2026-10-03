@@ -31,10 +31,9 @@
 - Paired matching-image census: syscall 163/51; fentry 160/17; union
   163 BPF/56 verified (+0/+5). Raw: `results/r-fentry-20261003/`;
   details: `runtime/fentry-entry-metric.md`. Fentry was loaded only.
-- Latest complete matching-image control: 993 selected, 221 BPF, 63 admitted;
-  R's typed-entry retry adds three admissions (221/66 union). Generic byte
-  per-CPU write lowering recompiled the only three affected units in 4-vCPU
-  KVM: +3 compiled, +0 admitted. Loaded-pointer per-CPU reads add another
-  +2 compiled, +0 admitted in 4-vCPU KVM; differential union 226/66. Raw:
-  `results/r-percpu-read-20261003/`; details:
-  `runtime/percpu-read-metric.md`. No live BusyBox substitution occurred.
+- Full matching-image graph candidate: 993 selected, 221 BPF compiled, 65
+  stock-verifier admitted, +1/+1 versus the committed 220/64 control. Real
+  4-vCPU KVM: `results/r-negative-root-20261003/full/`; details:
+  `runtime/negative-pointer-graph-metric.md`. Prior R byte/read and typed
+  retries used another pass combination and have not been merged with this
+  census. No live BusyBox substitution occurred.

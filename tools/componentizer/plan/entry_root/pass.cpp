@@ -290,7 +290,9 @@ static std::optional<PointerFields> pointerFields(Value *argument,
 }
 
 struct PointerObject {
+  int64_t minOffset = 0;
   uint64_t bytes = 0;
+  uint64_t bias = 0;
   std::map<int64_t, unsigned> children;
 };
 
@@ -371,10 +373,21 @@ class PointerGraph {
       } else if (auto *compare = dyn_cast<AtomicCmpXchgInst>(&instruction)) {
         pointer = compare->getPointerOperand(); accessType = compare->getCompareOperand()->getType();
       } else if (auto *memory = dyn_cast<MemIntrinsic>(&instruction)) {
-        if (getUnderlyingObject(memory->getRawDest()) == root ||
-            (isa<MemTransferInst>(memory) &&
-             getUnderlyingObject(cast<MemTransferInst>(memory)->getRawSource()) == root))
-          return false;
+        SmallVector<Value *, 2> addresses{memory->getRawDest()};
+        if (auto *transfer = dyn_cast<MemTransferInst>(memory))
+          addresses.push_back(transfer->getRawSource());
+        for (Value *address : addresses) {
+          if (getUnderlyingObject(address) != root) continue;
+          auto *length = dyn_cast<ConstantInt>(memory->getLength());
+          int64_t offset = 0;
+          if (memory->isVolatile() || !length || !length->getValue().isIntN(64) ||
+              GetPointerBaseWithConstantOffset(address, offset, layout) != root ||
+              __builtin_add_overflow(offset, base, &offset) || offset < 0 ||
+              uint64_t(offset) > mapBytes || length->getZExtValue() > mapBytes - uint64_t(offset))
+            return false;
+          objects[object].bytes = std::max(objects[object].bytes,
+                                          uint64_t(offset) + length->getZExtValue());
+        }
       } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
         for (unsigned index = 0; index < call->arg_size(); ++index) {
           Value *argument = call->getArgOperand(index);
@@ -385,7 +398,7 @@ class PointerGraph {
           if (!callee || callee->isDeclaration() || index >= callee->arg_size()) continue;
           int64_t offset = 0;
           if (GetPointerBaseWithConstantOffset(argument, offset, layout) != root ||
-              __builtin_add_overflow(offset, base, &offset) || offset < 0 ||
+              __builtin_add_overflow(offset, base, &offset) ||
               llvm::is_contained(calls, callee)) return false;
           Scalars calleeScalars;
           for (unsigned argument = 0; argument < callee->arg_size(); ++argument)
@@ -401,12 +414,16 @@ class PointerGraph {
       if (!pointer || getUnderlyingObject(pointer) != root) continue;
       int64_t offset = 0;
       if (GetPointerBaseWithConstantOffset(pointer, offset, layout) != root ||
-          __builtin_add_overflow(offset, base, &offset) || offset < 0) return false;
+          __builtin_add_overflow(offset, base, &offset)) return false;
       TypeSize size = layout.getTypeStoreSize(accessType);
-      if (size.isScalable() || uint64_t(offset) > mapBytes ||
-          size.getFixedValue() > mapBytes - uint64_t(offset)) return false;
+      int64_t end = 0;
+      if (size.isScalable() || size.getFixedValue() > mapBytes ||
+          offset < -int64_t(mapBytes) ||
+          __builtin_add_overflow(offset, int64_t(size.getFixedValue()), &end) ||
+          end > int64_t(mapBytes)) return false;
+      objects[object].minOffset = std::min(objects[object].minOffset, offset);
       objects[object].bytes = std::max(objects[object].bytes,
-                                      uint64_t(offset) + size.getFixedValue());
+                                      uint64_t(std::max<int64_t>(end, 0)));
       if (pointerLoad) {
         if (size.getFixedValue() != 8 || offset % 8) return false;
         auto found = objects[object].children.find(offset);
@@ -436,8 +453,14 @@ public:
     calls.push_back(&function);
     bool complete = collect(0, argument, function, 0, std::move(known));
     calls.pop_back();
-    for (auto &object : objects) object.bytes = alignTo(object.bytes, uint64_t(8));
-    return complete && !objects[0].children.empty();
+    for (auto &object : objects) {
+      object.bias = alignTo(uint64_t(-object.minOffset), uint64_t(8));
+      if (object.bias > mapBytes || object.bytes > mapBytes - object.bias)
+        return false;
+      object.bytes = alignTo(object.bytes + object.bias, uint64_t(8));
+      if (object.bytes > mapBytes) return false;
+    }
+    return complete && (!objects[0].children.empty() || objects[0].bias);
   }
 };
 
@@ -461,7 +484,7 @@ static void bindPointerFields(Module &module, Function &entry, Function &target,
     auto stackSize = [](const std::deque<PointerObject> &objects) {
       uint64_t bytes = 0;
       for (const auto &object : objects)
-        if (!object.children.empty()) {
+        if (!object.children.empty() || object.bias) {
           if (object.bytes > 504 - bytes) return uint64_t(505);
           bytes += object.bytes;
         }
@@ -509,12 +532,14 @@ static void bindPointerFields(Module &module, Function &entry, Function &target,
     }
     SmallVector<Value *, 16> bound = values;
     for (unsigned node = 0; node < objects.size(); ++node) {
-      if (objects[node].children.empty()) continue;
+      if (objects[node].children.empty() && !objects[node].bias) continue;
       IRBuilder<> prologue(&*entry.getEntryBlock().getFirstInsertionPt());
       auto *object = prologue.CreateAlloca(ArrayType::get(prologue.getInt8Ty(), objects[node].bytes),
                                           nullptr, "root.object");
       object->setAlignment(Align(8));
-      bound[node] = object;
+      bound[node] = objects[node].bias ?
+          prologue.CreateGEP(prologue.getInt8Ty(), object,
+                             prologue.getInt64(objects[node].bias)) : object;
       IRBuilder<> builder(call);
       builder.SetCurrentDebugLocation(call->getDebugLoc());
       builder.CreateMemCpy(object, Align(8), values[node], Align(8), objects[node].bytes);
@@ -608,6 +633,22 @@ public:
             indices.push_back(candidate);
             break;
           }
+      // A complete diagnostic graph can bind another required argument even
+      // when the direct scalar walk already selected a different root.
+      const char *graphArguments = std::getenv("P_ROOT_GRAPH_ARGUMENTS");
+      const char *graphMode = std::getenv("P_ROOT_POINTER_GRAPH");
+      if (all && graphArguments && StringRef(graphArguments) == "1" &&
+          graphMode && StringRef(graphMode) == "1")
+        for (unsigned candidate = 0;
+             candidate < call->arg_size() && candidate < entries; ++candidate) {
+          if (llvm::is_contained(indices, candidate) ||
+              !isa<ConstantPointerNull>(call->getArgOperand(candidate)) ||
+              !entryDereference(target->getArg(candidate), *target) ||
+              call->arg_size() >= entries) continue;
+          PointerGraph model(module.getDataLayout(), bytes, entries - call->arg_size() + 1);
+          if (model.build(target->getArg(candidate), *target, *call))
+            indices.push_back(candidate);
+        }
       for (unsigned mode = 0; !all && mode < (bounded ? 2U : 1U); ++mode) {
         bool input = StringRef(indexText) == "first-input" ||
                      (bounded && mode == 1);
