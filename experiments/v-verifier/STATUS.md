@@ -1,5 +1,30 @@
 # Verifier rejection lane, 2026-10-03
 
+## Full-set pointer-graph guard trial (discarded)
+
+The stock verifier rejects two compiled functions after reading beyond a
+synthetic stack mirror: `hrtimer_update_next_event` receives a 56-byte
+diagnostic object although a reachable clock-base array access can reach
+offset 2048; `__dequeue_entity` can follow a merged tree pointer beyond a
+40-byte diagnostic child. The emitted BPF objects and paired two-function
+KVM logs are in `results/v-stack-two-baseline-20261003/` and
+`results/v-stack-two-guard4-20261003/`. The candidate kept the checked map
+input when graph inference failed or a child pointer escaped its modeled
+uses. It left the source function bodies and the stock verifier unchanged.
+
+The required 999-function KVM rerun, with the same frozen image/IR and pinned
+compiler except for this entry-root pass trial, is
+`results/v-root-graph-complete999-20261003/`. **Compiled BPF fell from 260
+to 258 and stock-verifier admissions fell from 101 to 93**; there were no
+new admissions. Eight prior admissions were lost, including six that
+subsequently reached missing-BTF externs. First failures moved from
+75/34/31 to 81/23/46 for missing BTF, pointer type, and invalid access,
+respectively; one became a verifier timeout. The trial was discarded and
+the compiler files restored. This result shows that dropping incomplete
+diagnostic mirrors alone cannot supply the missing live object pointers;
+the measured change landed in the compiler is **zero**. The earlier four
+composed BusyBox functions were not rerun or expanded by this trial.
+
 ## Current M2 round and initializer-only native references
 
 The newer `m2-canonical-u-feature-20261003` matching-image KVM round has
