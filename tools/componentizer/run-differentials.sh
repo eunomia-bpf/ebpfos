@@ -9,7 +9,7 @@
 set -eu
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 failed=0
-for test in plan/test_asm_lifter.py sections/test.py imports/test_machine_lower.py; do
+for test in plan/test_asm_lifter.py sections/test.py sections/test_alternative.py imports/test_machine_lower.py; do
 	if python3 "$here/$test"; then
 		:
 	else
