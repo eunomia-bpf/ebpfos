@@ -37,6 +37,7 @@ tables += sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
                            recursive=True))
 rows = []
 canonical = []  # (key, path) full-pass rows in the committed canonical table
+canonical_candidates = {}  # (source, kind) -> {candidate cells seen}
 off_admitted = []
 skipped = 0
 for path in tables:
@@ -73,6 +74,8 @@ for path in tables:
                 off_admitted.append((key, os.path.relpath(path, root)))
             if path == CANONICAL:
                 canonical.append(key)
+                canonical_candidates.setdefault(key, set()).add(
+                    (r.get("candidate") or "").strip())
             rows.append((key, os.path.relpath(path, root)))
 
 # The canonical table is produced by run.py, so its writer's field names are
@@ -124,16 +127,44 @@ manifest_empty = sorted(
     for r in covered.values() for col in required
     if not (r.get(col) or "").strip())
 
+# The `candidate` cell names the batch-run planner candidate(s) whose package
+# the differential exercised.  Bind it to the committed table's full-pass rows
+# for the same source, comparing the `+`-joined name set with the harness-
+# emitted tokens (module candidates are the source path; file_class candidates
+# are `<source>:<method>`) reduced to the trailing method, so a relabeled or
+# emptied candidate is caught instead of standing as an unbound claim.
+def _leaf(name):
+    return name.rsplit(":", 1)[-1]
+
+
+manifest_candidate_unbound = []
+for src, r in covered.items():
+    kind = r.get("kind")
+    key = (src, kind) if kind == "module" else (src, "file_class")
+    srcs = canonical_candidates.get(key)
+    # No full-pass canonical row -> the differential covered nothing; the
+    # coverage section below reports that key separately.
+    if not srcs:
+        continue
+    allowed = {_leaf(s) for cell in srcs for s in cell.split("+")}
+    named = {_leaf(c) for c in
+             (r.get("candidate") or "").split("+") if c}
+    if named and named != allowed:
+        manifest_candidate_unbound.append(
+            (src, (r.get("candidate") or "").strip(), sorted(allowed)))
+
 # A malformed manifest must fail before anything reads a column by name, so
 # the report names the defect instead of dying in a KeyError.
 if manifest_missing or manifest_dupes or manifest_wrong_kind \
-        or manifest_src_missing or manifest_empty:
+        or manifest_src_missing or manifest_empty \
+        or manifest_candidate_unbound:
     if manifest_missing:
         print(f"  MANIFEST_COLUMNS missing {manifest_missing}")
     for src in manifest_dupes:
         print(f"  MANIFEST_DUPLICATE {src}: repeated row (later silently wins)")
-    for src, route in manifest_wrong_kind:
-        print(f"  MANIFEST_ROUTE {src}: unknown route {route!r} (mask unbound)")
+    for src, cand, allowed in manifest_candidate_unbound:
+        print(f"  MANIFEST_CANDIDATE {src}: candidate {cand!r} "
+              f"names no full-pass canonical row (allowed {allowed})")
     for src in manifest_src_missing:
         print(f"  MANIFEST_SOURCE {src}: manifest source does not exist")
     for src, col in manifest_empty:

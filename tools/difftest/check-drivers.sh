@@ -38,11 +38,14 @@ for driver in $drivers; do
 		echo "DRIVER_FAIL $driver does not invoke kvm-run.sh"
 		failed=1
 	fi
-	# Source and script inputs the driver names must exist; .build/ artifacts
-	# and results/ paths are runtime-generated, so only repo sources/scripts.
+	# Source and script inputs the driver names must exist.  `.build/`
+	# artifacts, `results/` paths and compiled `.a` archives are
+	# runtime-generated (libbpf.a is make-built and gitignored under
+	# kernel/tools/bpf/bpftool/), so only committed sources/scripts are
+	# checked here.
 	for ref in $(
 		grep -o '\$ROOT/[A-Za-z0-9_./-]*' "$path" |
-			sed 's#^\$ROOT/##' | grep -E '\.(c|h|a|py|sh)$' || true
+			sed 's#^\$ROOT/##' | grep -E '\.(c|h|py|sh)$' || true
 	); do
 		if [ ! -e "$root/$ref" ]; then
 			echo "DRIVER_FAIL $driver references missing $ref"
