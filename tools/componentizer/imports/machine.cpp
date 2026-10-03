@@ -228,6 +228,21 @@ static bool percpuCmpxchg32(const InlineAsm &assembly, const CallBase &call) {
              "={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuCmpxchg8(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 4 &&
+         call.getType()->isStructTy() &&
+         call.getType()->getStructNumElements() == 2 &&
+         call.getType()->getStructElementType(0)->isIntegerTy(8) &&
+         call.getType()->getStructElementType(1)->isIntegerTy(8) &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(8) &&
+         call.getArgOperand(2)->getType()->isIntegerTy(8) &&
+         call.getArgOperand(3) == call.getArgOperand(0) &&
+         assembly.getAsmString() == "cmpxchgb $3, %gs:$2" &&
+         assembly.getConstraintString() ==
+             "={@ccz},={ax},=*m,q,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuCmpxchg64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 4 &&
          call.getType()->isStructTy() &&
@@ -535,6 +550,35 @@ static Value *thisCpuPointer(IRBuilder<> &builder, GlobalVariable *global) {
   return builder.CreateCall(type, helper, {global});
 }
 
+static Value *thisCpuPointer(IRBuilder<> &builder, Value *target,
+    const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  SmallVector<GEPOperator *, 4> offsets;
+  Value *base = target;
+  while (auto *ge = dyn_cast<GEPOperator>(base)) {
+    offsets.push_back(ge);
+    base = ge->getPointerOperand();
+  }
+  Value *pointer;
+  if (auto *global = percpuGlobal(base, percpu)) {
+    if (global->getName() == "this_cpu_off") return nullptr;
+    pointer = thisCpuPointer(builder, global);
+  } else {
+    // The x86 %gs operand identifies a per-CPU pointer loaded from a native
+    // object. Helper 154 requires the stock verifier to prove MEM_PERCPU.
+    if (!isa<LoadInst>(base)) return nullptr;
+    FunctionType *type = FunctionType::get(builder.getPtrTy(),
+                                           {builder.getPtrTy()}, false);
+    Value *helper = ConstantExpr::getIntToPtr(
+        ConstantInt::get(builder.getInt64Ty(), 154), builder.getPtrTy());
+    pointer = builder.CreateCall(type, helper, {base});
+  }
+  for (GEPOperator *ge : reverse(offsets)) {
+    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
+    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+  }
+  return pointer;
+}
+
 static bool lowerPerCpuAddress(
     CallBase *offsetRead, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
   auto *offsetGlobal = percpuGlobal(offsetRead->getArgOperand(0), percpu);
@@ -584,13 +628,11 @@ static bool lowerPerCpuRead(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
     bool isVolatile) {
   auto *global = percpuGlobal(call->getArgOperand(0), percpu);
-  if (!global || global->getName() == "this_cpu_off") return false;
+  if ((!global || global->getName() == "this_cpu_off") &&
+      !call->getType()->isIntegerTy(8)) return false;
   IRBuilder<> builder(call);
-  Value *pointer = thisCpuPointer(builder, global);
-  if (auto *ge = dyn_cast<GEPOperator>(call->getArgOperand(0))) {
-    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
-    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
-  }
+  Value *pointer = thisCpuPointer(builder, call->getArgOperand(0), percpu);
+  if (!pointer) return false;
   LoadInst *value = builder.CreateLoad(call->getType(), pointer);
   value->setVolatile(isVolatile);
   call->replaceAllUsesWith(value);
@@ -651,6 +693,30 @@ static bool lowerPerCpuCmpxchg(
   Value *result = builder.CreateInsertValue(
       PoisonValue::get(call->getType()), success, 0);
   result = builder.CreateInsertValue(result, builder.CreateExtractValue(pair, 0), 1);
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+
+static bool lowerPerCpuCmpxchg8(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, call->getArgOperand(0), percpu);
+  if (!pointer) return false;
+  FunctionCallee effect = call->getModule()->getOrInsertFunction(
+      "bpf_ebpfos_effect_atomic_cmpxchg8",
+      FunctionType::get(builder.getInt8Ty(),
+                        {builder.getPtrTy(), builder.getInt32Ty(),
+                         builder.getInt8Ty(), builder.getInt8Ty()}, false));
+  cast<Function>(effect.getCallee())->setSection(".ksyms");
+  Value *old = builder.CreateCall(effect,
+      {pointer, builder.getInt32(1), call->getArgOperand(2),
+       call->getArgOperand(1)});
+  Value *success = builder.CreateZExt(
+      builder.CreateICmpEQ(old, call->getArgOperand(2)), builder.getInt8Ty());
+  Value *result = builder.CreateInsertValue(
+      PoisonValue::get(call->getType()), success, 0);
+  result = builder.CreateInsertValue(result, old, 1);
   call->replaceAllUsesWith(result);
   call->eraseFromParent();
   return true;
@@ -726,6 +792,8 @@ static void describeImports(Module &module) {
   DIBuilder debug(module, true);
   DIFile *file = unit->getFile();
   DIType *u32 = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  DIType *u8 = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
+  DIType *ptr = debug.createPointerType(nullptr, 64);
   DIType *u64 = debug.createBasicType("unsigned long long", 64,
                                        dwarf::DW_ATE_unsigned);
   auto describe = [&](StringRef name, ArrayRef<Metadata *> types) {
@@ -738,6 +806,7 @@ static void describeImports(Module &module) {
   };
   describe("bpf_ebpfos_effect_tsc", {u64, u32});
   describe("bpf_ebpfos_effect_cpu_feature", {u32, u32});
+  describe("bpf_ebpfos_effect_atomic_cmpxchg8", {u8, ptr, u32, u8, u8});
   describe("bpf_preempt_disable", {nullptr});
   describe("bpf_preempt_enable", {nullptr});
   debug.finalize();
@@ -826,6 +895,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
                percpuCmpxchg64(*assembly, *call)) &&
               lowerPerCpuCmpxchg(call, percpu,
                   call->getType()->getStructElementType(1)->getIntegerBitWidth())) {
+            changed = true;
+            continue;
+          }
+          if (percpuCmpxchg8(*assembly, *call) &&
+              lowerPerCpuCmpxchg8(call, percpu)) {
             changed = true;
             continue;
           }

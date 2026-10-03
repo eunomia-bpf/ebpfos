@@ -73,6 +73,12 @@ def machine_kind(row):
             "={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
         return "u_percpu_cmpxchg32"
+    if (asm == "cmpxchgb $3, %gs:$2" and
+            signature == "{ i8, i8 } (ptr, i8, i8, ptr)" and
+            constraints ==
+            "={@ccz},={ax},=*m,q,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}" and
+            row["call_kind"] == "call"):
+        return "u_percpu_cmpxchg8"
     if (asm == "cmpxchgq $3, %gs:$2" and
             signature == "{ i8, i64 } (ptr, i64, i64, ptr)" and
             constraints ==
