@@ -25,7 +25,7 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 | F | assistant | Per-function vs closure compilation experiment | Pass rates and ranked rejection reasons for eventfd, pipe, brd |
 | E1 | assistant | L1 effect services; state lease replacing measurement | Persistent-arena provider loads; difftest against Linux in KVM |
 | R | assistant | L1 runtime; removal of self-added restrictions (`runtime/RESTRICTIONS.md`) | `make kvm-test` passes with only the kept rules |
-| S | assistant (assistant model) | Composed-execution performance: direct linking between compiled functions, redirection only at native/compiled boundaries, per-call and end-to-end cost in KVM | Measured call costs and BusyBox time with the composed set |
+| S | assistant (assistant model) | BusyBox executed-function coverage: generic compiler rules for the largest movable blocker class; composed-call performance work delivered | Matching-image set compiled / stock-verifier admitted counts, with paired KVM evidence |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests for every passing generated package (`tools/difftest`); layer-4 assembly inventory (`experiments/a-asm`) | Zero divergences or a fixed defect per package; inventory with per-class totals |
 | H | assistant | Phase-by-phase record of the June–September history (`docs/history/`) | Every phase with goal, real evidence, reason it ended |
 | M3 | assistant | Char devices complete; ramfs page-cache boundary blocked; `null_blk` no-storage completion complete | Live fd and request queue cutovers, fault fallback and return to native in KVM |
@@ -84,9 +84,10 @@ Paused: X (paper draft
   reconciles, that the
   STATUS per-class/subtotal/grand table equals the scans, and that the
   cross-surface table has no unclassified difference.  It also asserts
-  form-coverage *values* (no `?` row and at least one mnemonic in the lowering
-  table) because the byte-diff only proves reproducibility, and
-  `form-coverage.py` now exits non-zero on a missing lowering table or
+  form-coverage *values* — the 481/37/993/4635 headlines and the 8
+  table-only mnemonics' surface split — and the per-summary
+  file/form/site totals, because the byte-diff only proves reproducibility,
+  and `form-coverage.py` exits non-zero on a missing lowering table or
   inventory instead of degrading silently to all-`?` coverage.
 - Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
   package (`tools/componentizer/package/build.py` from unchanged
@@ -190,3 +191,11 @@ Paused: X (paper draft
 - 2026-10-02: the Workspace was down for about 12 hours because cleanup `d46a0ee` deleted the envbuilder Dockerfile; restored in `8da2b81` (spark-manage incident record `incident-logs/2026-10-02-ebpfos-dev-dockerfile-deleted.md`).
 - 2026-10-02 20:26: the workspace volume reached 100% and all assistant runs exited at start; stale build output of stopped lanes was deleted (20G freed) and finished lanes' results are being compressed in place. Disk budget rule in `coordination.md`.
 - 2026-10-03: BusyBox set on the matching image at about 163/1,021 compiled and 50/1,021 verified. Composed run still 0%: verified functions load only as probes; R builds generic per-function substitution on the kernel's ftrace-based redirection (as used by livepatch), then M2 runs the composed oracle.
+- S matching-image caller-context round: the newer 990-function BusyBox trace
+  on image `6660ff9e…` stays at 156 compiled and rises from 58 to 60 stock
+  verifier admissions (+0/+2). Generic locked-memory root selection and
+  preemption effect composition fix diagnostic unlock entries without
+  changing source callee instructions. All 156 objects were loaded afresh
+  in each arm in real four-vCPU KVM; no admissions were lost. This remains
+  synthetic-entry admission, with no live execution or `D_L` increase.
+  See [`entry-context-round.md`](../experiments/m2-busybox-set/entry-context-round.md).

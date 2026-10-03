@@ -98,8 +98,11 @@ fc = list(csv.DictReader(open(os.path.join(here, "form-coverage.tsv")),
 assert fc, "form-coverage.tsv is empty"
 _badcov = [r for r in fc if r["in_lowering_table"] not in ("yes", "no")]
 assert not _badcov, _badcov[:3]
-assert any(r["in_lowering_table"] == "yes" for r in fc), \
-    "no inline mnemonic matches the lowering table"
+_cov = [r for r in fc if r["in_lowering_table"] == "yes"]
+_miss = [r for r in fc if r["in_lowering_table"] == "no"]
+assert len(_cov) == 37 and sum(int(r["inline_sites"]) for r in _cov) == 993
+assert len(_miss) == 444, len(_miss)
+assert sum(int(r["inline_sites"]) for r in fc) == 4635
 
 # The reverse-direction split (table forms the inline corpus lacks, and which
 # of those are on the `.S` surface instead) is prose in STATUS/SUMMARY; pin
