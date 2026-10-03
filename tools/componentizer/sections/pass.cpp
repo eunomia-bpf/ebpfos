@@ -296,6 +296,93 @@ static std::optional<std::string> selectNestedAlternative(
       std::optional<std::string>(selected) : std::nullopt;
 }
 
+// _static_cpu_has()'s ALTERNATIVE_TERNARY has an auxiliary fallback test.
+// When the feature operand is a constant covered by the target CPU vector,
+// the boot-patched text is either empty (fallthrough) or jumps to t_no.
+static bool lowerAuxFeature(CallBrInst *branch, StringRef body,
+                            const std::map<unsigned, bool> &features) {
+  if (!branch->getType()->isVoidTy() || branch->arg_size() != 3 ||
+      branch->getNumIndirectDests() != 2 ||
+      body.count(".pushsection .altinstructions") != 2 ||
+      body.count(".pushsection .altinstr_replacement") != 2 ||
+      body.count(".pushsection .altinstr_aux") != 1 ||
+      body.contains("__ex_table") || body.count("jmp 6f") != 1 ||
+      body.count("jmp ${4:l}") != 2 ||
+      !body.contains("testb $1, ${2:a}") ||
+      !body.contains("jnz ${3:l}")) return false;
+  auto *feature = dyn_cast<ConstantInt>(branch->getArgOperand(0));
+  if (!feature || feature->getValue().ugt(65535)) return false;
+  auto present = features.find(feature->getZExtValue());
+  if (present == features.end()) return false;
+
+  SmallVector<StringRef, 2> entries;
+  size_t cursor = 0;
+  for (unsigned i = 0; i < 2; ++i) {
+    size_t start = body.find(".pushsection .altinstructions", cursor);
+    size_t end = body.find(".popsection", start);
+    if (start == StringRef::npos || end == StringRef::npos) return false;
+    entries.push_back(body.slice(start, end));
+    cursor = end + strlen(".popsection");
+  }
+  auto entryValue = [](StringRef entry) -> std::optional<StringRef> {
+    size_t start = entry.find(".4byte ");
+    if (start == StringRef::npos || entry.count(".4byte ") != 1)
+      return std::nullopt;
+    start += strlen(".4byte ");
+    size_t end = entry.find('\n', start);
+    return end == StringRef::npos ? std::nullopt :
+        std::optional<StringRef>(entry.slice(start, end).trim());
+  };
+  auto inner = entryValue(entries[0]), outer = entryValue(entries[1]);
+  if (!inner || !outer || ConstantExpression(*inner).value() != 117 ||
+      *outer != "${0:c}") return false; // X86_FEATURE_ALWAYS, feature operand
+  size_t first = body.find("# ALT: replacement");
+  size_t second = body.find("# ALT: replacement", first + 1);
+  size_t firstLabel = body.find("774:", first);
+  size_t secondLabel = body.find("774:", second);
+  size_t firstEnd = body.find("\n775:", firstLabel);
+  size_t secondEnd = body.find("\n775:", secondLabel);
+  if (first == StringRef::npos || second == StringRef::npos ||
+      firstLabel == StringRef::npos || secondLabel == StringRef::npos ||
+      firstEnd == StringRef::npos || secondEnd == StringRef::npos ||
+      body.slice(firstLabel + 4, firstEnd).trim() != "jmp ${4:l}" ||
+      !body.slice(secondLabel + 4, secondEnd).trim().empty()) return false;
+
+  BasicBlock *source = branch->getParent();
+  BasicBlock *chosen = present->second ? branch->getDefaultDest() :
+                                          branch->getIndirectDest(1);
+  SmallVector<BasicBlock *, 3> oldDestinations{
+      branch->getDefaultDest(), branch->getIndirectDest(0),
+      branch->getIndirectDest(1)};
+  // Multiple callbr edges may reach the same block. Preserve one incoming
+  // PHI value for the chosen edge only when duplicates have equal values.
+  for (BasicBlock *destination : oldDestinations)
+    for (PHINode &phi : destination->phis()) {
+      Value *value = nullptr;
+      for (unsigned i = 0; i < phi.getNumIncomingValues(); ++i)
+        if (phi.getIncomingBlock(i) == source) {
+          if (value && value != phi.getIncomingValue(i)) return false;
+          value = phi.getIncomingValue(i);
+        }
+    }
+  IRBuilder<> builder(branch);
+  builder.CreateBr(chosen);
+  branch->eraseFromParent();
+  bool keptChosen = false;
+  for (BasicBlock *destination : oldDestinations) {
+    if (destination == chosen && !keptChosen) {
+      keptChosen = true;
+      continue;
+    }
+    for (auto it = destination->begin(); it != destination->end() &&
+                                           isa<PHINode>(*it); ) {
+      PHINode *phi = cast<PHINode>(&*it++);
+      phi->removeIncomingValue(source);
+    }
+  }
+  return true;
+}
+
 // EX_TYPE_UACCESS identifies the exception handler, not the address space:
 // copy_from_kernel_nofault also uses it. A raw scalar load can address either
 // domain, so try both stock nofault readers and take the entry's fixup only
@@ -398,6 +485,11 @@ struct SectionConventions : PassInfoMixin<SectionConventions> {
             }
           if (early) continue;
           std::string body = withoutMetadataSections(old->getAsmString());
+          if (auto *branch = dyn_cast<CallBrInst>(call))
+            if (lowerAuxFeature(branch, body, features)) {
+              changed = true;
+              continue;
+            }
           auto selected = selectAlternative(body, features);
           if (!selected) selected = selectNestedAlternative(body, features);
           if (selected)

@@ -70,6 +70,52 @@ NESTED_TEMPLATE = '''# ALT: oldinstr
 775:
 .popsection
 '''
+AUX_TEMPLATE = '''# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	jmp 6f
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, "aM", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (3*32+21)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, "ax"
+# ALT: replacement
+774:
+	jmp ${{4:l}}
+775:
+.popsection
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, "aM", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ${{0:c}}
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, "ax"
+# ALT: replacement
+774:
+
+775:
+.popsection
+.pushsection .altinstr_aux,"ax"
+6:
+ testb $1, ${{2:a}}
+ jnz ${{3:l}}
+ jmp ${{4:l}}
+.popsection
+'''
 HARNESS = 'extern int variant(void); int main(void) { return variant() != EXPECT; }\n'
 
 
@@ -103,6 +149,40 @@ def run_case(folder, plugin, feature, present, expected,
     subprocess.run([str(folder / "run")], check=True)
 
 
+def run_aux_case(folder, plugin, present):
+    assembly = AUX_TEMPLATE.format()
+    escaped = "".join(f"\\{ord(char):02X}" if char in '\n"\\' else char
+                      for char in assembly)
+    source = ('source_filename = "alt_aux.c"\n'
+              'target triple = "x86_64-unknown-linux-gnu"\n'
+              'define i32 @variant() {\nentry:\n'
+              f'  callbr void asm sideeffect "{escaped}", '
+              '"i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}"'
+              '(i16 151, i32 128, i32 0) '
+              'to label %yes [label %yes, label %no]\n'
+              'yes:\n  ret i32 1\nno:\n  ret i32 0\n}\n')
+    (folder / "aux.ll").write_text(source)
+    (folder / "features.tsv").write_text(
+        "" if present is None else f"151\t{present}\tfeature\n")
+    subprocess.run(["opt", "-load-pass-plugin=" + str(plugin),
+                    "-passes=u-section-conventions,verify", "-S",
+                    str(folder / "aux.ll"), "-o", str(folder / "aux-selected.ll")],
+                   env={**os.environ, "U_SECTION_FEATURES": str(folder / "features.tsv")},
+                   check=True)
+    selected = (folder / "aux-selected.ll").read_text()
+    if present is None:
+        assert 'callbr void asm' in selected
+        return
+    assert 'callbr void asm' not in selected
+    harness = ('extern int variant(void); '
+               f'int main(void) {{ return variant() != {present}; }}\n')
+    (folder / "aux-harness.c").write_text(harness)
+    subprocess.run(["clang", "-w", "-no-pie", str(folder / "aux-selected.ll"),
+                    str(folder / "aux-harness.c"),
+                    "-o", str(folder / "aux-run")], check=True)
+    subprocess.run([str(folder / "aux-run")], check=True)
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="alt-instr-") as temporary:
         folder = Path(temporary)
@@ -123,7 +203,10 @@ def main():
                  NESTED_TEMPLATE, second_present=1)
         run_case(folder, plugin, "(4*32+23)", None, 33,
                  NESTED_TEMPLATE, second_present=1)
-    print("alt_instr single and nested feature selection native execution: match")
+        run_aux_case(folder, plugin, 0)
+        run_aux_case(folder, plugin, 1)
+        run_aux_case(folder, plugin, None)
+    print("alt_instr single, nested, and auxiliary feature selection native execution: match")
 
 
 if __name__ == "__main__":
