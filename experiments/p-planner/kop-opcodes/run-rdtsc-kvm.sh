@@ -51,8 +51,10 @@ grep -q 'CPUID_JIT_NATIVE_HITS=1' "$out/guest.log"
 grep -q 'CPUID_CPU_PASS=3 leaves=4' "$out/guest.log"
 grep -q 'PUSHF64_JIT_NATIVE_HITS=1' "$out/guest.log"
 grep -q 'PUSHF64_CPU_PASS=3 rounds=16' "$out/guest.log"
-grep -q 'READ_CR3_JIT_NATIVE_HITS=1' "$out/guest.log"
-grep -q 'READ_CR3_CPU_PASS=3 rounds=16' "$out/guest.log"
+for number in 0 2 3 4; do
+	grep -q "READ_CR${number}_JIT_NATIVE_HITS=1" "$out/guest.log"
+	grep -q "READ_CR${number}_CPU_PASS=3 rounds=16" "$out/guest.log"
+done
 grep -q 'CLFLUSH_JIT_NATIVE_HITS=1' "$out/guest.log"
 grep -q 'CLFLUSH_CPU_PASS=3 rounds=16' "$out/guest.log"
 grep -q 'CLFLUSHOPT_JIT_NATIVE_HITS=1' "$out/guest.log"

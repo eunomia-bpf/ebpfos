@@ -233,3 +233,22 @@ functions, making it the first ready opcode form here with an immediate route
 to the primary metric once P binds the alternative's outputs and the matching
 guest image contains the descriptors. The higher ranked interrupt and MSR rows
 have zero `sole_form_executed` functions; they still block composed call graphs.
+
+## CR0, CR2, and CR4 read batch
+
+LLVM MC assigns all three reads and the existing CR3 read to `MOV64rc`, with
+distinct `0f20c0`, `0f20d0`, `0f20d8`, and `0f20e0` encodings. The generator
+now keys each reviewed recipe by its bound encoding and a distinct recipe ID.
+Kernel `1a909ae1c` exposes separate typed read services and one KOperation
+per concrete read. It does not admit CR writes. The four-vCPU image SHA256 is
+`c1815258da36fe6d06e3be474ac176a41bda0223b40742d42ca02546b043c175`.
+Raw `results/p-kop-opcodes/read-control-registers-kvm/guest.log` contains the
+stock verifier's successful loads, one native sequence in each JIT image, and
+16 KOperation/service comparisons on each of four vCPUs for CR0, CR2, CR3,
+and CR4. The host build log and compiler identity are beside that guest log.
+These bounded comparisons do not establish arbitrary control-register state
+transitions, and this probe does not compose a BusyBox component.
+
+The BusyBox residue ranks `mov %cr0,$0`, `mov %cr2,$0`, and `mov %cr4,$0` at
+102–104; each reaches 485 executed functions and has zero sole-form functions.
+`MOV64cr` writes remain `semantic_proof_needed` in the candidate table.

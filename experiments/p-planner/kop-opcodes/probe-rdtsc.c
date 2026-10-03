@@ -421,9 +421,9 @@ static int run_pushf64(struct btf *btf)
 	return 0;
 }
 
-static int run_read_cr3(struct btf *btf)
+static int run_read_cr(struct btf *btf, int number, uint8_t modrm)
 {
-	static const uint8_t native[] = {0x0f, 0x20, 0xd8};
+	const uint8_t native[] = {0x0f, 0x20, modrm};
 	struct bpf_insn insns[20];
 	struct bpf_prog_info info = {};
 	union bpf_attr attr = {};
@@ -431,13 +431,17 @@ static int run_read_cr3(struct btf *btf)
 	uint64_t values[2];
 	uint8_t *jit;
 	char log[1 << 20] = {};
+	char kop_name[64], service_name[64], label[16];
 	int kop_id, service_id, map, prog, n = 0, hits = 0;
 
-	kop_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_read_cr3", BTF_KIND_FUNC);
-	service_id = btf__find_by_name_kind(btf, "bpf_ebpfos_x86_read_cr3", BTF_KIND_FUNC);
-	printf("READ_CR3_BTF_IDS=%d,%d\n", kop_id, service_id);
+	snprintf(kop_name, sizeof(kop_name), "bpf_ebpfos_kop_read_cr%d", number);
+	snprintf(service_name, sizeof(service_name), "bpf_ebpfos_x86_read_cr%d", number);
+	snprintf(label, sizeof(label), "READ_CR%d", number);
+	kop_id = btf__find_by_name_kind(btf, kop_name, BTF_KIND_FUNC);
+	service_id = btf__find_by_name_kind(btf, service_name, BTF_KIND_FUNC);
+	printf("%s_BTF_IDS=%d,%d\n", label, kop_id, service_id);
 	if (kop_id <= 0 || service_id <= 0) return 1;
-	map = bpf_map_create(BPF_MAP_TYPE_ARRAY, "kop_cr3", sizeof(key),
+	map = bpf_map_create(BPF_MAP_TYPE_ARRAY, "kop_cr", sizeof(key),
 			     sizeof(values), 1, NULL);
 	if (map < 0) return 1;
 	insns[n++] = INSN(BPF_ST|BPF_MEM|BPF_W,10,0,-4,0);
@@ -468,8 +472,8 @@ static int run_read_cr3(struct btf *btf)
 	attr.log_size = sizeof(log);
 	attr.log_level = 2;
 	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
-	printf("READ_CR3_PROG_LOAD=%d errno=%d\nVERIFIER_READ_CR3_BEGIN\n%s\nVERIFIER_READ_CR3_END\n",
-	       prog, errno, log);
+	printf("%s_PROG_LOAD=%d errno=%d\nVERIFIER_%s_BEGIN\n%s\nVERIFIER_%s_END\n",
+	       label, prog, errno, label, log, label);
 	if (prog < 0) return 1;
 	if (bpf_obj_get_info_by_fd(prog, &info, &info_len) || !info.jited_prog_len)
 		return 1;
@@ -482,7 +486,7 @@ static int run_read_cr3(struct btf *btf)
 	if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) return 1;
 	for (uint32_t i = 0; i + sizeof(native) <= info.jited_prog_len; i++)
 		if (!memcmp(jit + i, native, sizeof(native))) hits++;
-	printf("READ_CR3_JIT_NATIVE_HITS=%d\n", hits);
+	printf("%s_JIT_NATIVE_HITS=%d\n", label, hits);
 	if (hits != 1) return 1;
 	for (int cpu = 0; cpu < 4; cpu++) {
 		cpu_set_t set;
@@ -496,13 +500,13 @@ static int run_read_cr3(struct btf *btf)
 			if (bpf_cmd(BPF_PROG_TEST_RUN, &attr) ||
 			    bpf_map_lookup_elem(map, &key, values) ||
 			    values[0] != values[1]) {
-				printf("READ_CR3_MISMATCH cpu=%d round=%d native=%llx service=%llx\n",
-				       cpu, round, (unsigned long long)values[0],
+				printf("%s_MISMATCH cpu=%d round=%d native=%llx service=%llx\n",
+				       label, cpu, round, (unsigned long long)values[0],
 				       (unsigned long long)values[1]);
 				return 1;
 			}
 		}
-		printf("READ_CR3_CPU_PASS=%d rounds=16\n", cpu);
+		printf("%s_CPU_PASS=%d rounds=16\n", label, cpu);
 	}
 	free(jit);
 	close(prog);
@@ -607,7 +611,10 @@ int main(void)
 	if (run_rdtscp(btf)) return 1;
 	if (run_cpuid(btf)) return 1;
 	if (run_pushf64(btf)) return 1;
-	if (run_read_cr3(btf)) return 1;
+	if (run_read_cr(btf, 0, 0xc0)) return 1;
+	if (run_read_cr(btf, 2, 0xd0)) return 1;
+	if (run_read_cr(btf, 3, 0xd8)) return 1;
+	if (run_read_cr(btf, 4, 0xe0)) return 1;
 	{
 		static const uint8_t clflush[] = {0x0f, 0xae, 0x3f, 0x31, 0xc0};
 		static const uint8_t clflushopt[] = {0x66, 0x0f, 0xae, 0x3f,

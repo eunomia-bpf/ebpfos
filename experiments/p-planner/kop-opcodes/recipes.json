@@ -24,6 +24,33 @@
     "semantic": "u64=CR3;source=cr3;destination=rax"
   },
   {
+    "id": "READ_CR0",
+    "opcode": "MOV64rc",
+    "abi_asm": "mov %cr0, %rax",
+    "encoding_hex": "0f20c0",
+    "proof": "typed_effect",
+    "semantic_id": "kop-read-cr0-v1:u64=CR0;source=cr0;destination=rax",
+    "semantic": "u64=CR0;source=cr0;destination=rax"
+  },
+  {
+    "id": "READ_CR2",
+    "opcode": "MOV64rc",
+    "abi_asm": "mov %cr2, %rax",
+    "encoding_hex": "0f20d0",
+    "proof": "typed_effect",
+    "semantic_id": "kop-read-cr2-v1:u64=CR2;source=cr2;destination=rax",
+    "semantic": "u64=CR2;source=cr2;destination=rax"
+  },
+  {
+    "id": "READ_CR4",
+    "opcode": "MOV64rc",
+    "abi_asm": "mov %cr4, %rax",
+    "encoding_hex": "0f20e0",
+    "proof": "typed_effect",
+    "semantic_id": "kop-read-cr4-v1:u64=CR4;source=cr4;destination=rax",
+    "semantic": "u64=CR4;source=cr4;destination=rax"
+  },
+  {
     "opcode": "RDTSC",
     "abi_asm": "rdtsc",
     "encoding_hex": "0f31",

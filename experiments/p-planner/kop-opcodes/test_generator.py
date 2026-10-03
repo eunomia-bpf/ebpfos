@@ -18,11 +18,14 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 11)
-        by_opcode = {recipe["opcode"]: recipe for recipe in recipes}
+        self.assertEqual(len(recipes), 14)
+        by_opcode = {recipe["id"]: recipe for recipe in recipes}
         self.assertEqual(by_opcode["PAUSE"]["native"], bytes.fromhex("f39031c0"))
         self.assertEqual(by_opcode["PUSHF64"]["native"], bytes.fromhex("9c58"))
         self.assertEqual(by_opcode["MOV64rc"]["native"], bytes.fromhex("0f20d8"))
+        self.assertEqual(by_opcode["READ_CR0"]["native"], bytes.fromhex("0f20c0"))
+        self.assertEqual(by_opcode["READ_CR2"]["native"], bytes.fromhex("0f20d0"))
+        self.assertEqual(by_opcode["READ_CR4"]["native"], bytes.fromhex("0f20e0"))
         self.assertEqual(by_opcode["RDTSC"]["native"],
                          bytes.fromhex("0f3148c1e2204809d0"))
         self.assertTrue(by_opcode["RDTSCP"]["native"].startswith(bytes.fromhex("0f01f9")))
@@ -54,6 +57,9 @@ class GeneratorTest(unittest.TestCase):
             self.assertIn(
                 "X(read_cr3, MOV64rc, true);",
                 generated.read_text())
+            for number in (0, 2, 4):
+                self.assertIn(f"X(read_cr{number}, READ_CR{number}, true);",
+                              generated.read_text())
             self.assertIn(
                 "X(invlpg, INVLPG, true);",
                 generated.read_text())

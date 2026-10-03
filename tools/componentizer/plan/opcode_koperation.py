@@ -24,7 +24,7 @@ PROOFS = {
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
                  "typed_effect": {"PUSHF64", "RDTSC", "RDTSCP", "CPUID",
-                                  "MOV64rc",
+                                  "MOV64rc", "READ_CR0", "READ_CR2", "READ_CR4",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG",
                                   "PREFETCHT0"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
@@ -32,6 +32,9 @@ TYPED_EFFECTS = {
     "PUSHF64": ("u64=RFLAGS;stack-push-by-lifter",
                 (("popq %rax", "POP64r"),)),
     "MOV64rc": ("u64=CR3;source=cr3;destination=rax", ()),
+    "READ_CR0": ("u64=CR0;source=cr0;destination=rax", ()),
+    "READ_CR2": ("u64=CR2;source=cr2;destination=rax", ()),
+    "READ_CR4": ("u64=CR4;source=cr4;destination=rax", ()),
     "RDTSC": ("u64=rdtsc()",
               (("shlq $32, %rdx", "SHL64ri"),
                ("orq %rdx, %rax", "OR64rr"))),
@@ -66,6 +69,9 @@ KFUNC_ABI = {
     "PAUSE": ("bpf_ebpfos_kop_compiler_barrier", "void()"),
     "PUSHF64": ("bpf_ebpfos_kop_pushf64", "u64()"),
     "MOV64rc": ("bpf_ebpfos_kop_read_cr3", "u64()"),
+    "READ_CR0": ("bpf_ebpfos_kop_read_cr0", "u64()"),
+    "READ_CR2": ("bpf_ebpfos_kop_read_cr2", "u64()"),
+    "READ_CR4": ("bpf_ebpfos_kop_read_cr4", "u64()"),
     "RDTSC": ("bpf_ebpfos_kop_rdtsc", "u64()"),
     "RDTSCP": ("bpf_ebpfos_kop_rdtscp", "u64(u32*)"),
     "CPUID": ("bpf_ebpfos_kop_cpuid", "u64(u32,u32,u64*)"),
@@ -80,6 +86,9 @@ KFUNC_ABI = {
 HOST_BINDINGS = {
     "PUSHF64": ("true", False),
     "MOV64rc": ("true", True),
+    "READ_CR0": ("true", True),
+    "READ_CR2": ("true", True),
+    "READ_CR4": ("true", True),
     "RDTSC": ("true", False),
     "RDTSCP": ("EBPFOS_KOP_HOST_RDTSCP", False),
     "CPUID": ("true", False),
@@ -114,27 +123,34 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
     recipes = json.loads(path.read_text())
     if not isinstance(recipes, list):
         raise ValueError("recipes must be a list")
-    seen = set()
+    seen_ids = set()
+    seen_encodings = set()
     output = []
     for item in recipes:
+        recipe_id = item.get("id", item["opcode"])
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", recipe_id):
+            raise ValueError(f"invalid recipe ID {recipe_id!r}")
         opcode, encoded = mc_instruction(item["abi_asm"], llvm_mc)
         if opcode != item["opcode"]:
             raise ValueError(f"{item['opcode']}: MC produced {opcode}")
         if encoded.hex() != item["encoding_hex"]:
             raise ValueError(f"{opcode}: bound encoding changed")
-        if opcode in seen:
-            raise ValueError(f"duplicate opcode {opcode}")
-        seen.add(opcode)
+        if recipe_id in seen_ids:
+            raise ValueError(f"duplicate recipe ID {recipe_id}")
+        if (opcode, encoded) in seen_encodings:
+            raise ValueError(f"duplicate bound encoding {opcode}:{encoded.hex()}")
+        seen_ids.add(recipe_id)
+        seen_encodings.add((opcode, encoded))
         if item["proof"] not in PROOFS:
             raise ValueError(f"{opcode}: no reviewed proof recipe")
-        if opcode not in PROOF_OPCODES[item["proof"]]:
+        if recipe_id not in PROOF_OPCODES[item["proof"]]:
             raise ValueError(f"{opcode}: proof does not model this opcode")
         if item["proof"] == "return_zero":
             if item["semantic"] != "no-architectural-state-change;spin-wait-hint":
                 raise ValueError(f"{opcode}: return_zero proof cannot model {item['semantic']}")
             suffixes = (("xor %eax, %eax", "XOR32rr"),)
         else:
-            expected_semantic, suffixes = TYPED_EFFECTS[opcode]
+            expected_semantic, suffixes = TYPED_EFFECTS[recipe_id]
             if item["semantic"] != expected_semantic:
                 raise ValueError(f"{opcode}: typed effect does not model {item['semantic']}")
         has_bound_opcode = any(assembly == "{opcode}" for assembly, _ in suffixes)
@@ -150,11 +166,11 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
         semantic = item["semantic_id"]
         if not semantic.endswith(item["semantic"]):
             raise ValueError(f"{opcode}: semantic identity disagrees with proof")
-        if opcode not in KFUNC_ABI:
+        if recipe_id not in KFUNC_ABI:
             raise ValueError(f"{opcode}: no bound KOperation call ABI")
-        if item["proof"] == "typed_effect" and opcode not in HOST_BINDINGS:
+        if item["proof"] == "typed_effect" and recipe_id not in HOST_BINDINGS:
             raise ValueError(f"{opcode}: no reviewed host descriptor binding")
-        output.append({**item, "opcode": opcode, "instruction": encoded,
+        output.append({**item, "id": recipe_id, "opcode": opcode, "instruction": encoded,
                        "native": native, "proof_insns": PROOFS[item["proof"]],
                        "proof_kind": PROOF_KINDS[item["proof"]],
                        "semantic_sha256": hashlib.sha256(semantic.encode()).digest()})
@@ -170,7 +186,7 @@ def emit_header(recipes, path):
              "/* Generated by tools/componentizer/plan/opcode_koperation.py. */",
              "/* Include after linux/bpf.h and crypto/sha2.h. */",
              "enum ebpfos_kop_opcode_index {",
-             *[f"\tEBPFOS_KOP_OPCODE_{item['opcode']} = {index},"
+             *[f"\tEBPFOS_KOP_OPCODE_{item['id']} = {index},"
                for index, item in enumerate(recipes)],
              "};",
              "enum ebpfos_kop_opcode_proof_kind {",
@@ -214,16 +230,16 @@ def emit_header(recipes, path):
                 "EBPFOS_KOP_TYPED_PORTABLE_ROWS")
         rows = []
         for item in recipes:
-            opcode = item["opcode"]
-            if opcode not in HOST_BINDINGS:
+            recipe_id = item["id"]
+            if recipe_id not in HOST_BINDINGS:
                 continue
-            available, restricted = HOST_BINDINGS[opcode]
+            available, restricted = HOST_BINDINGS[recipe_id]
             if restricted == x86_only:
-                kfunc_name = KFUNC_ABI[opcode][0]
+                kfunc_name = KFUNC_ABI[recipe_id][0]
                 prefix = "bpf_ebpfos_kop_"
                 if not kfunc_name.startswith(prefix):
-                    raise ValueError(f"{opcode}: unsupported descriptor symbol")
-                rows.append(f"\tX({kfunc_name[len(prefix):]}, {opcode}, {available});")
+                    raise ValueError(f"{recipe_id}: unsupported descriptor symbol")
+                rows.append(f"\tX({kfunc_name[len(prefix):]}, {recipe_id}, {available});")
         if rows:
             lines.append(f"#define {name}(X) \\")
             lines.extend(row + (" \\" if index != len(rows) - 1 else "")
@@ -234,11 +250,11 @@ def emit_header(recipes, path):
 def emit_manifest(recipes, path):
     with path.open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerow(("mc_opcode", "abi_asm", "instruction_hex", "native_hex",
+        writer.writerow(("recipe_id", "mc_opcode", "abi_asm", "instruction_hex", "native_hex",
                          "proof", "semantic_sha256", "kfunc_name", "kfunc_abi"))
         for item in recipes:
-            kfunc_name, kfunc_abi = KFUNC_ABI[item["opcode"]]
-            writer.writerow((item["opcode"], item["abi_asm"],
+            kfunc_name, kfunc_abi = KFUNC_ABI[item["id"]]
+            writer.writerow((item["id"], item["opcode"], item["abi_asm"],
                              item["instruction"].hex(), item["native"].hex(),
                              item["proof"], item["semantic_sha256"].hex(),
                              kfunc_name, kfunc_abi))
@@ -286,7 +302,7 @@ def main():
         emit_candidates(args.candidates, recipes, args.out / "candidate-opcodes.tsv",
                         args.llvm_mc)
     print(f"ready_opcodes={len(recipes)} " +
-          " ".join(item["opcode"] for item in recipes))
+          " ".join(item["id"] for item in recipes))
 
 
 if __name__ == "__main__":

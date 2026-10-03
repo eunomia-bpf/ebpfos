@@ -5,8 +5,10 @@ LLVM IR call signature, and register/operand bindings after section conventions
 are resolved. The KOperation generator accepts one opcode recipe only when it
 has a verifier-visible eBPF proof, a native ABI, and matching semantics. It
 uses LLVM MC to derive native instruction bytes from that ABI. The manifest
-key is the MC opcode name, not the source assembly string; spelling variants
-that parse to one opcode share one recipe. The generated header carries proof
+key is the recipe ID plus the MC opcode name and concrete instruction encoding,
+not the source assembly string; spelling variants with the same bytes share a
+recipe. Different control-register numbers share LLVM's `MOV64rc` opcode class
+but require separate recipe IDs and typed effects. The generated header carries proof
 instructions, native bytes, and a semantic digest for an L1 descriptor.
 Each recipe also pins the concrete MC encoding used by its native ABI; a
 different register or control-register number must receive a separate review
@@ -86,14 +88,17 @@ value to its modeled stack at the original `pushf` position; a standalone
 `pushf` stack effect is not covered by the KOperation alone. `POPF64` still
 needs a verified restore operation and pairing rules before lowering.
 
-The `MOV64rc` recipe is bound specifically to `mov %cr3,%rax` (`0f20d8`),
-with a typed `u64()` CR3 read service and the MC instruction as its entire
-native sequence. Lane P must match both the MC opcode and concrete encoding;
-other control-register numbers and CR writes have different semantics and are
-not ready. The service and native sequence are compared inside one loaded BPF
-program in the four-vCPU oracle.
+The `MOV64rc` CR3 recipe and `READ_CR0`, `READ_CR2`, `READ_CR4` recipes bind
+`mov %crN,%rax` to the respective `0f20c0`, `0f20d0`, `0f20d8`, and `0f20e0`
+encodings. Each has a separate typed `u64()` read service and its MC instruction
+as the entire native sequence. Lane P must match both the MC opcode and concrete
+encoding, bind the destination RAX result to the original output operand, and
+retain any source form's control-register binding. No generic `MOV64rc` rule
+may treat another control-register number as CR3. CR writes remain unready.
+Each service and native sequence is compared inside one loaded BPF program in
+the four-vCPU oracle.
 
-`cli`, `sti`, `popf`, MSR, remaining CR moves, remaining TLB operations,
+`cli`, `sti`, `popf`, MSR, CR writes, remaining TLB operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound
