@@ -42,7 +42,13 @@ contract. The return packs `EBX:EAX`; the checked eight-byte output packs
 The generated native sequence saves and restores RBX and emits the exact MC
 `CPUID` bytes between the argument and result moves.
 
-`cli`, `sti`, `pushf`/`popf`, MSR, CR moves, TLB/cache operations,
+`CLFLUSH` has a typed `(u8 *ptr)` contract, so the stock verifier checks an
+addressable byte at the line address. The generated native sequence emits the
+bound `clflush (%rdi)` bytes and returns zero. L1 checks the CPU feature before
+emitting it. Lane P can bind a memory operand to this pointer when the original
+instruction addresses verifier visible memory.
+
+`cli`, `sti`, `pushf`/`popf`, MSR, CR moves, TLB and remaining cache operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound

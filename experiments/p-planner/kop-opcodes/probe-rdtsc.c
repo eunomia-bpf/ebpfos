@@ -50,6 +50,81 @@ struct cpuid_result {
 	uint64_t ecx_edx;
 };
 
+static int run_clflush(struct btf *btf)
+{
+	static const uint8_t native[] = {0x0f, 0xae, 0x3f, 0x31, 0xc0};
+	struct bpf_insn insns[16];
+	struct bpf_prog_info info = {};
+	union bpf_attr attr = {};
+	uint32_t info_len = sizeof(info), key = 0, jit_len;
+	uint64_t value = 0x5a8f43c219e76bd0ULL, observed;
+	uint8_t *jit;
+	char log[1 << 20] = {};
+	int id, map, prog, n = 0, hits = 0;
+
+	id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_clflush", BTF_KIND_FUNC);
+	printf("CLFLUSH_BTF_ID=%d\n", id);
+	if (id <= 0) return 1;
+	map = bpf_map_create(BPF_MAP_TYPE_ARRAY, "kop_clflush", sizeof(key),
+			     sizeof(value), 1, NULL);
+	if (map < 0 || bpf_map_update_elem(map, &key, &value, 0)) return 1;
+	insns[n++] = INSN(BPF_ST|BPF_MEM|BPF_W,10,0,-4,0);
+	insns[n++] = MOV(2,10);
+	insns[n++] = ADDI(2,-4);
+	insns[n++] = INSN(BPF_LD|BPF_DW|BPF_IMM,1,BPF_PSEUDO_MAP_FD,0,map);
+	insns[n++] = INSN(0,0,0,0,0);
+	insns[n++] = CALL(BPF_FUNC_map_lookup_elem,0);
+	insns[n++] = INSN(BPF_JMP|BPF_JEQ|BPF_K,0,0,4,0);
+	insns[n++] = MOV(1,0);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K,id&15,3,(id>>4)&65535,id>>20);
+	insns[n++] = CALL(id,4);
+	insns[n++] = EXIT;
+	insns[n++] = MOVI(0,0);
+	insns[n++] = EXIT;
+	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.insns = (uintptr_t)insns;
+	attr.insn_cnt = n;
+	attr.license = (uintptr_t)"GPL";
+	attr.log_buf = (uintptr_t)log;
+	attr.log_size = sizeof(log);
+	attr.log_level = 2;
+	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
+	printf("CLFLUSH_PROG_LOAD=%d errno=%d\nVERIFIER_CLFLUSH_BEGIN\n%s\nVERIFIER_CLFLUSH_END\n",
+	       prog, errno, log);
+	if (prog < 0) return 1;
+	if (bpf_obj_get_info_by_fd(prog, &info, &info_len) || !info.jited_prog_len)
+		return 1;
+	jit_len = info.jited_prog_len;
+	jit = calloc(jit_len, 1);
+	if (!jit) return 1;
+	memset(&info, 0, sizeof(info));
+	info.jited_prog_len = jit_len;
+	info.jited_prog_insns = (uintptr_t)jit;
+	if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) return 1;
+	for (uint32_t i = 0; i + sizeof(native) <= info.jited_prog_len; i++)
+		if (!memcmp(jit + i, native, sizeof(native))) hits++;
+	printf("CLFLUSH_JIT_NATIVE_HITS=%d\n", hits);
+	if (hits != 1) return 1;
+	for (int cpu = 0; cpu < 4; cpu++) {
+		cpu_set_t set;
+
+		CPU_ZERO(&set);
+		CPU_SET(cpu, &set);
+		if (sched_setaffinity(0, sizeof(set), &set)) return 1;
+		for (int round = 0; round < 16; round++) {
+			attr = (union bpf_attr){};
+			attr.test.prog_fd = prog;
+			if (bpf_cmd(BPF_PROG_TEST_RUN, &attr) ||
+			    attr.test.retval != 0 ||
+			    bpf_map_lookup_elem(map, &key, &observed) ||
+			    observed != value) return 1;
+		}
+		printf("CLFLUSH_CPU_PASS=%d rounds=16\n", cpu);
+	}
+	return 0;
+}
+
 static int run_cpuid(struct btf *btf)
 {
 	static const uint8_t native[] = {
@@ -347,5 +422,6 @@ int main(void)
 		printf("RDTSC_CPU_PASS=%d rounds=16\n", cpu);
 	}
 	if (run_rdtscp(btf)) return 1;
-	return run_cpuid(btf);
+	if (run_cpuid(btf)) return 1;
+	return run_clflush(btf);
 }

@@ -40,6 +40,31 @@ also passed the prior RDTSC/RDTSCP probes. Raw boot and verifier output is in
 `results/p-kop-opcodes/cpuid-kvm/guest.log`; earlier probe failures caused by
 reusing `bpf_prog_info` output fields are retained beside it.
 
+The exact 999-function canonical set was rerun with the pinned matching image
+and IR and the published baseline compiler flags at parent revision `9a0b2e08`.
+Raw output: `results/q-kop-rdtsc-canonical-20261003/comparable-fixed/` and
+`results/p-kop-opcodes/canonical-comparable-fixed.log`. Three four-vCPU KVM
+batches completed: 258 BPF codegen passes and 94 ordinary stock-verifier
+admissions. The published baseline was 257 and 94; the extra codegen pass was
+`___task_rq_lock`, which failed guest load with `unresolved_external_btf`.
+The same earlier rerun without a stable copy of `bound-pairs.tsv` had 81
+`cannot read generated import bindings` failures and is excluded. The pinned
+image predates RDTSC/RDTSCP/CPUID descriptors, and P does not yet emit them
+from those asm forms, so this rerun measures cohort stability rather than a
+new opcode admission. The canonical six dead-entry retries were not rerun;
+their published combined total is 100.
+
+The `CLFLUSH` batch uses a verifier checked byte pointer and the bound
+`clflush (%rdi); xor %eax,%eax` sequence. Image SHA256 is
+`1a78c6d91cfce237edab70926dc11a18300a3cd0d6ff5a45e9409d4546c3899f`.
+The stock verifier admitted the probe, its JIT image contained one sequence,
+and 16 executions on each of four vCPUs returned zero without changing the
+map value. Raw evidence is in `results/p-kop-opcodes/clflush-kvm/guest.log`;
+the first probe's rejected unreachable branch is retained as
+`guest-unreachable-failure.log`. The value check does not directly observe
+cache residency; the emitted instruction bytes and successful execution are
+the bounded evidence for this effect.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching

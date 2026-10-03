@@ -26,5 +26,12 @@
     "proof": "typed_effect",
     "semantic_id": "kop-cpuid-v1:u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)",
     "semantic": "u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)"
+  },
+  {
+    "opcode": "CLFLUSH",
+    "abi_asm": "clflush (%rdi)",
+    "proof": "typed_effect",
+    "semantic_id": "kop-clflush-v1:clflush(*ptr);return=0",
+    "semantic": "clflush(*ptr);return=0"
   }
 ]
