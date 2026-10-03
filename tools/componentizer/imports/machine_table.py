@@ -50,7 +50,7 @@ def machine_kind(row):
         return "u_alternative_branch"
     if row["call_kind"] != "call":
         return None
-    if (row["side_effect"] == "0" and asm == "movq %gs:$1, $0" and
+    if (row["side_effect"] in ("0", "1") and asm == "movq %gs:$1, $0" and
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
             signature == "i64 (ptr)"):
         return "u_percpu_read64"

@@ -95,7 +95,7 @@ static int alternativeBranchFeature(const InlineAsm &assembly,
 }
 
 static bool percpuRead64(const InlineAsm &assembly, const CallBase &call) {
-  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+  return isa<CallInst>(call) &&
          call.arg_size() == 1 && call.getType()->isIntegerTy(64) &&
          call.getArgOperand(0)->getType()->isPointerTy() &&
          assembly.getAsmString() == "movq %gs:$1, $0" &&
