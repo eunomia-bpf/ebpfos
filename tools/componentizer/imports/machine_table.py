@@ -57,6 +57,10 @@ def machine_kind(row):
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
             signature == "i16 (ptr)"):
         return "u_percpu_read16"
+    if (asm == "movb %gs:$1, $0" and signature == "i8 (ptr)" and
+            row["side_effect"] in ("0", "1") and
+            constraints == "=q,*m,~{dirflag},~{fpsr},~{flags}"):
+        return "u_percpu_read8"
     if row["side_effect"] != "1":
         return None
     if (signature == "i64 (i32, i64, i64)" and

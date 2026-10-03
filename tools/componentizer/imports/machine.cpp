@@ -120,6 +120,15 @@ static bool percpuRead32(const InlineAsm &assembly, const CallBase &call) {
              "=r,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuRead8(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 1 &&
+         call.getType()->isIntegerTy(8) &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "movb %gs:$1, $0" &&
+         assembly.getConstraintString() ==
+             "=q,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuDec64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 2 &&
          call.getType()->isVoidTy() &&
@@ -416,7 +425,8 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           }
           if ((percpuRead64(*assembly, *call) ||
                percpuRead32(*assembly, *call) ||
-               percpuRead16(*assembly, *call)) &&
+               percpuRead16(*assembly, *call) ||
+               percpuRead8(*assembly, *call)) &&
               lowerPerCpuRead(call, percpu, assembly->hasSideEffects())) {
             changed = true;
             continue;
