@@ -215,6 +215,13 @@ def operation(row):
         if (asm == prefix + "andb ${1:b},$0" and constraints ==
                 b"=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"):
             return "atomic_and8", "ready"
+    if (row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            signature == "i8 (ptr, i32, ptr)" and
+            asm == ('.pushsection .smp_locks,"a"\n.balign 4\n'
+                    '.long 671f - .\n.popsection\n671:\n\tlock addl $2, $0') and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}"):
+        return "atomic_add32_sign", "ready"
     if (asm == "inb ${1:w}, ${0:b}" and signature == "i8 (i16)" and
             row.get("side_effect") == "1" and row.get("call_kind") == "call" and
             base64.b64decode(row["constraints_b64"]) ==
@@ -491,6 +498,7 @@ def main():
                                          else "kop_atomic32_cmpxchg_old"),
                     "atomic_xadd32": "kop_atomic32_add",
                     "atomic_add32": "kop_atomic32_add",
+                    "atomic_add32_sign": "kop_atomic32_add_sign",
                     "atomic_sub32": "kop_atomic32_sub",
                     "atomic_and32": "kop_atomic32_and",
                     "atomic_or32": "kop_atomic32_or",

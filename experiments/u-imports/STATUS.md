@@ -1,6 +1,12 @@
 # U status (2026-10-03)
 
-- Latest controlled matching-image BusyBox pair: 239→241/993 BPF objects
+- Latest matching-image BusyBox pair: 241→245/993 BPF compiled (+4),
+  61→61/993 stock admissions. Exact atomic add sign-flag lowering uses the
+  existing 32-bit KOperation. Four new objects stop at verifier access or
+  external BTF failures; pipe-write slice stays 4 compiled, 1 admitted of 16.
+  Raw: `results/u-busybox-addsign-20261003/`; details:
+  `BUSYBOX-ADD32-SIGN.md`.
+- Previous controlled matching-image BusyBox pair: 239→241/993 BPF objects
   (+2), 61→61/993 stock admissions. Generic aligned pointer `xchgq`
   lowering and form recognition permit `_raw_read_lock` and `uprobe_munmap`
   to compile; both stop at unresolved external BTF on guest load. The

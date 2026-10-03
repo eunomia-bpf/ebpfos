@@ -811,6 +811,7 @@ struct Lower : PassInfoMixin<Lower> {
                 expected = call->getArgOperand(flagged ? 3 : 2);
               }
             } else if ((rule == "kop_atomic32_add" ||
+                        rule == "kop_atomic32_add_sign" ||
                         rule == "kop_atomic32_sub") && call->arg_size() == 3 &&
                        call->getArgOperand(1)->getType()->isIntegerTy(32) &&
                        memory->stripPointerCasts() ==
@@ -849,8 +850,13 @@ struct Lower : PassInfoMixin<Lower> {
                 pair = builder.CreateInsertValue(pair, success, 0);
                 replacement = builder.CreateInsertValue(pair, old, 1);
               } else if (op == 3 && call->getType()->isIntegerTy(8)) {
-                replacement = builder.CreateZExt(builder.CreateICmpEQ(
-                    builder.CreateAdd(old, value), zero), builder.getInt8Ty());
+                Value *updated = builder.CreateAdd(old, value);
+                replacement = rule == "kop_atomic32_add_sign" ?
+                    builder.CreateTrunc(builder.CreateLShr(updated,
+                                                           builder.getInt32(31)),
+                                        builder.getInt8Ty()) :
+                    builder.CreateZExt(builder.CreateICmpEQ(updated, zero),
+                                       builder.getInt8Ty());
               } else if (op == 5 && call->getType()->isIntegerTy(8)) {
                 replacement = builder.CreateZExt(builder.CreateICmpEQ(
                     builder.CreateSub(old, builder.getInt32(1)), zero),
