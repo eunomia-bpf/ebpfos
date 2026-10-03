@@ -158,10 +158,11 @@ the matching `M3_NET_STATS` line must report `linux=0`
 with `linux>0` `component=0`) — so a stale, wrong or vacuous mask claim, or a
 run that
 silently fell back to native, fails for every route, not just net.  The
-`seeds` cell names the seed set the evidence is bound to, and each evidence
-dir's `difftest/trace.txt` header (`# difftest <kind> trace v1 seed=<n>`) must
-name one of them, so a documented multi-seed binding cannot be satisfied by
-re-runs of a single seed.  A
+`seeds` cell names the seed set the evidence is bound to; each evidence dir's
+`difftest/trace.txt` header (`# difftest <kind> trace v1 seed=<n>`) must name
+one of them, and every declared seed needs an evidence dir — so a documented
+multi-seed binding cannot be satisfied by re-runs of a single seed, nor by a
+claim wider than the dirs it points at.  A
 full-pass row outside the mirrored fixture set is reported
 (`OFF_ADMITTED`) and fails the check rather than being silently dropped,
 while any uncovered source, unrecorded fixture, or manifest row whose source

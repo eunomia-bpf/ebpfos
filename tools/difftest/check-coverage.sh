@@ -311,6 +311,20 @@ for src, r in covered.items():
             missing.append((src, ev,
                             f"trace seed {tm.group(1)} not in manifest seeds "
                             f"{seeds!r}"))
+    # ...and the converse: every declared seed needs an evidence dir, or a
+    # row could claim three seeds while pointing at two dirs and still pass.
+    seen = set()
+    for ev in r["evidence"].split(";"):
+        p = os.path.join(root, ev, "difftest", "trace.txt")
+        if os.path.isfile(p):
+            m = re.search(r"^# difftest \S+ trace v1 seed=(\d+) ",
+                          open(p, encoding="utf-8", errors="replace").read())
+            if m:
+                seen.add(m.group(1))
+    for s in seeds:
+        if s not in seen:
+            missing.append((src, r["evidence"],
+                            f"declared seed {s} has no evidence dir"))
 
 # A manifest row whose source no longer reaches full-pass anywhere (e.g. a
 # generation/route regression) would otherwise stand as a stale claim.
