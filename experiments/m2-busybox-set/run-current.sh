@@ -68,5 +68,5 @@ python3 "$root/tools/componentizer/whole_kernel/run.py" \
   --constant-callbacks --checked-output-root 4096 \
   --checked-root-mode all-bounded --checked-root-entries 16 \
   --entry-pointer-fields --entry-pointer-graph --entry-graph-arguments \
-  --entry-inline-target \
+  --entry-inline-target --entry-context \
   --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"

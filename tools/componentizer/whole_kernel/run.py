@@ -251,6 +251,13 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
     for stage, argv, extra in stages:
         log = folder / (stage + ".log")
         rc = command(argv, log, {**os.environ, **extra}, timeout=90)
+        if stage == "entry_context" and not rc and not log.stat().st_size:
+            # No caller effect was added. Keep the original module as the
+            # link input, including its source filename and metadata.
+            for next_stage, next_argv, _ in stages:
+                if next_stage == "arena_link":
+                    next_argv[1] = folder / "u.bc"
+                    break
         if stage == "codegen" and rc and "Not supported instr: <MCInst 26>" in \
                 log.read_text(errors="replace"):
             assembly = folder / "codegen.s"
