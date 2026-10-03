@@ -76,7 +76,7 @@ Paused: X (paper draft
   committed as `SUMMARY-nonarch.md` / `SUMMARY-nonarch-C.md` and described in
   `experiments/a-asm/STATUS.md`. `form-coverage.py` cross-references the
   inline-asm inventory against P's live lowering table: 37 of 481 inline-asm
-  mnemonics (993/4635 sites) are named by a table form.
+  mnemonics (993/4636 sites) are named by a table form.
   `check.sh` re-runs both arch scans and both `--whole-tree` scans, then the
   cross-surface and form-coverage analyses, and asserts all sixteen committed
   deliverables (the twelve scan outputs plus the four analysis reports) are
@@ -84,7 +84,7 @@ Paused: X (paper draft
   reconciles, that the
   STATUS per-class/subtotal/grand table equals the scans, and that the
   cross-surface table has no unclassified difference.  It also asserts
-  form-coverage *values* — the 481/37/993/4635 headlines and the 8
+  form-coverage *values* — the 481/37/993/4636 headlines and the 8
   table-only mnemonics' surface split — and the per-summary
   file/form/site totals, because the byte-diff only proves reproducibility,
   and `form-coverage.py` exits non-zero on a missing lowering table or
