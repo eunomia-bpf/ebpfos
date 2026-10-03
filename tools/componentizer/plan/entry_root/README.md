@@ -21,6 +21,10 @@ using the argument index as the key. Compile `map.c` with
 `P_ROOT_ENTRIES` at least as large as the number of candidate arguments and
 set the same value in the pass environment. Distinct diagnostic roots do not
 establish native pointer aliasing.
+If no argument passes the static range walk, this mode can bind the first null
+argument with a conditional direct scalar access and no null check. It leaves
+loaded pointers outside this fallback. The stock verifier checks the actual
+BPF accesses to the map value; this fallback makes no static range claim.
 The whole-kernel load census uses this mode by default with 16 values of
 4096 bytes. Pass `--checked-output-root 0` to measure the unbound entry.
 `experiments/p-planner/entry-root/build-current.sh` records one exact build;

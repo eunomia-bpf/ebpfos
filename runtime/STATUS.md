@@ -14,25 +14,25 @@
   and 3,297 calls through V1 to V2. V3 import faulted, both abort hooks ran,
   V2 remained live, and final counters matched with zero mixed or lost calls.
   Raw: `results/kvm-test-20261002T204038Z/component-replace/console.log`.
-- The two-role API guest injected failure on its second admission after the
-  first sealed. `abort_candidate` closed that grant; epoch stayed 0 and the
-  caller saw `ENOENT`. Fresh providers then sealed and published both roles
-  together at epoch 7. The first retry on the original program FD failed
-  `EALREADY` (errno 114), so a new load is required after an aborted seal; raw:
-  `results/r-two-role-partial-admission-20261002/console.log`.
-  Passing raw: `results/kvm-test-20261002T204038Z/component-two-role-runtime/console.log`.
+- The two-role KVM guest aborted a second-admission failure at epoch 0, then
+  published both roles at epoch 7. An aborted seal requires a fresh program FD.
+  Raw: `results/r-two-role-partial-admission-20261002/console.log` and
+  `results/kvm-test-20261002T204038Z/component-two-role-runtime/console.log`.
 - The CLI two-role guest separately checks `publish-at`. The control guest
   covers six candidate cleanup paths; a committed package is retained if
   resume reports an error. The IRQ stream delivered 393/393 events.
 - Cleanup fallout is resolved: closure tests no longer import the deleted
   successor runtime, call variants do not require its caller emitter, and
   the provider oracle describes direct publication. Host checks pass.
-- Matching-image BusyBox census: checked synthetic entry state gives 130/1,021
-  BPF and 36/1,021 stock-verifier admissions. A postdominating dereference
-  fallback gained `__zone_watermark_ok` over the prior 130/35 cross-root pass,
-  with no losses in paired four-vCPU KVM runs. Raw:
-  `results/m3-entry-cross-root-20261003/full/` and
-  `results/r-entry-combined-full-20261003/`.
-- Next: derive input/output extents and ownership from component contracts
-  before live takeover. Synthetic-entry admission is not execution or Linux
-  object identity; arena compat safety is isolation, not verification.
+- Latest same-image full KVM census: 163/1,021 BPF, 51/1,021 verifier
+  admissions (`results/r-scalar-root-20261003/full/`). The conditional
+  scalar-root rule added `prep_compound_page`: +0 compiled, +1 admitted
+  against `results/r-scalar-root-20261003/control-two/`. A concurrent
+  callback-table fix independently admitted `memfd_check_seals_mmap`.
+- Earlier oracle sequence: BTF normalization exposed scalar access; removing a
+  zero-size ELF alias exposed a missing BTF extern; bounded asm entry exposed
+  unmatched preemption enable. Raw: `results/r-btf-line-run-20261003/`,
+  `results/r-entry-asm-20261003/`. Next: typed foreign roots for invalid access.
+- Volatile per-CPU lowering cleared 20 forms but 11 selected closures stayed
+  blocked (`results/r-percpu64-20261003/`). A real KVM load of the typed
+  `USER_PTR_MAX` ksym found no BTF variable (`results/r-runtime-const-20261003/`).

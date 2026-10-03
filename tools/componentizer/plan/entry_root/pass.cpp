@@ -181,6 +181,32 @@ static bool entryDereference(Value *argument, Function &function,
   return false;
 }
 
+// A conditional direct scalar access can also justify a diagnostic map root.
+// Keep a null-tested argument unbound: its original entry path may return
+// without touching memory. Loaded pointers remain outside this rule.
+static bool conditionalScalarAccess(Value *argument, Function &function) {
+  bool accesses = false;
+  for (Instruction &instruction : instructions(function)) {
+    if (auto *compare = dyn_cast<ICmpInst>(&instruction))
+      if (compare->isEquality())
+        for (unsigned side = 0; side < 2; ++side)
+          if (isa<ConstantPointerNull>(compare->getOperand(1 - side)) &&
+              getUnderlyingObject(compare->getOperand(side)) == argument)
+            return false;
+    Value *pointer = nullptr;
+    if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+      if (!load->getType()->isPointerTy()) pointer = load->getPointerOperand();
+    } else if (auto *store = dyn_cast<StoreInst>(&instruction))
+      pointer = store->getPointerOperand();
+    else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction))
+      pointer = atomic->getPointerOperand();
+    else if (auto *compare = dyn_cast<AtomicCmpXchgInst>(&instruction))
+      pointer = compare->getPointerOperand();
+    if (pointer && getUnderlyingObject(pointer) == argument) accesses = true;
+  }
+  return accesses;
+}
+
 class EntryRootPass : public PassInfoMixin<EntryRootPass> {
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &mam) {
@@ -251,7 +277,8 @@ public:
       if (all && indices.empty())
         for (unsigned candidate = 0; candidate < call->arg_size(); ++candidate)
           if (isa<ConstantPointerNull>(call->getArgOperand(candidate)) &&
-              entryDereference(target->getArg(candidate), *target)) {
+              (entryDereference(target->getArg(candidate), *target) ||
+               conditionalScalarAccess(target->getArg(candidate), *target))) {
             indices.push_back(candidate);
             break;
           }
