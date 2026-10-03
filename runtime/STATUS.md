@@ -31,9 +31,9 @@
 - Source-checked nullable read-only pointers move `rw_verify_area` from 30/7
   compiled/fallback to 37/0 in paired four-vCPU KVM; ten-provider KVM passed
   with nine exercised and 642 calls. Raw: `results/r-null-rw-20261003/`.
-- Complete write-only struct outputs now stage BPF stack words and commit on
-  successful dispatch. Four-vCPU composed run: 11 admitted, 10 exercised,
-  279 compiled calls, identical BusyBox output; new function contributed 6.
-  Raw: `results/r-output-copy-20261003/{bounded-reuse,eleven}/console.log`.
+- Complete write-only struct and scalar outputs stage BPF stack words and
+  commit on success. Four-vCPU composed run: 12 admitted, 11 exercised,
+  270 compiled calls, identical BusyBox output; new scalar output added 4.
+  Raw: `results/r-scalar-output-20261003/{one,twelve}/console.log`.
 - Next: other borrowed-pointer writes and pointer-result provenance remain
   stock-verifier rejections; current canonical 999 set needs its own route image.

@@ -125,7 +125,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
     writebacks = []
     for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
         output = output_contracts.get(symbol)
-        if output and (ret != 'void' or output[0] >= len(args) or
+        if output and ('*' in ret or output[0] >= len(args) or
                        '*' not in args[output[0]] or output[1] not in (8, 16, 24, 32)):
             raise ValueError(f'{symbol}: invalid write-only output contract')
         declarations = ', '.join(f'{arg} a{i}' for i, arg in enumerate(args)) or 'void'

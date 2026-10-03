@@ -163,6 +163,15 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
             out.append('  call void @ebpfos_function_output(i64 %token, i64 0)')
     else:
         out.append(f'  %result = call {calling}{llvm_type(ret)} @{symbol}({", ".join(values)})')
+        if output_contract:
+            for word in range(output_contract[1] // 8):
+                out += [
+                    f'  %outwordptr{word} = getelementptr '
+                    f'[{output_contract[1] // 8} x i64], ptr %outbuf, i64 0, i64 {word}',
+                    f'  %outword{word} = load i64, ptr %outwordptr{word}, align 8',
+                    f'  call void @ebpfos_function_writeback_{word}'
+                    f'(i64 %token, i64 %outword{word})',
+                ]
         if '*' in ret:
             out.append('  call void @ebpfos_function_result_ptr(i64 %token, ptr %result)')
         elif ret not in ('u64', 's64'):

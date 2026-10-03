@@ -18,7 +18,7 @@ from generate import parse_btf, signature
 def contract(ir, symbol, btf):
     ret, args = signature(btf, symbol)
     pointers = [i for i, arg in enumerate(args) if '*' in arg]
-    if ret != 'void' or len(pointers) != 1:
+    if '*' in ret or len(pointers) != 1:
         return None
     index = pointers[0]
     match = re.search(rf'(?m)^define\s+[^\n]*@{re.escape(symbol)}\(([^\n]*)\)[^\n]*\{{', ir)
@@ -29,40 +29,58 @@ def contract(ir, symbol, btf):
         return None
     name = re.search(r'%[\w.$-]+$', params[index])
     typename = re.fullmatch(r'struct (\w+) \*', args[index])
-    if not name or not typename:
+    scalar = args[index] in ('u64 *', 's64 *')
+    if not name or not (typename or scalar):
         return None
-    structs = [t for t in btf.values() if t[0] == 'STRUCT' and t[1] == typename[1]]
-    if len(structs) != 1:
+    structs = [t for t in btf.values() if t[0] == 'STRUCT' and t[1] == typename[1]] if typename else []
+    if typename and len(structs) != 1:
         return None
-    size = int(re.search(r'size=(\d+)', structs[0][2])[1])
+    size = int(re.search(r'size=(\d+)', structs[0][2])[1]) if typename else 8
     if not 8 <= size <= 32 or size % 8:
         return None
     body = ir[match.end():]
     body = body[:re.search(r'(?m)^}\s*$', body).start()]
-    if len(re.findall(r'\bret\s+void\b', body)) != 1:
+    if len(re.findall(r'\bret\s+(?:void|i\d+\s+[^\n,]+)', body)) != 1:
         return None
-    last = body[:body.rfind('ret void')].split('\n\n')[-1]
+    return_at = body.rfind('ret ')
+    last = body[:return_at].split('\n\n')[-1]
     # LLVM labels are line based; use the block containing the sole return.
-    labels = list(re.finditer(r'(?m)^[\w.$-]+:\s', body))
+    labels = [label for label in re.finditer(r'(?m)^[\w.$-]+:\s', body)
+              if label.start() < return_at]
     if labels:
-        last = body[labels[-1].end():]
-    members = structs[0][3]
+        last = body[labels[-1].end():return_at]
+    members = structs[0][3] if typename else []
     offsets = {name[0]: 0}
-    for ptr, base, field in re.findall(
-            rf'(?m)^\s*(%[\w.$-]+) = getelementptr inbounds '
-            rf'%struct\.{re.escape(typename[1])}, ptr (%[\w.$-]+), i64 0, i32 (\d+)',
-            last):
-        if base == name[0]:
-            field = int(field)
-            if field >= len(members) or len(members[field]) != 3 or members[field][2] % 8:
-                return None
-            offsets[ptr] = members[field][2] // 8
+    if typename:
+        for ptr, base, field in re.findall(
+                rf'(?m)^\s*(%[\w.$-]+) = getelementptr inbounds '
+                rf'%struct\.{re.escape(typename[1])}, ptr (%[\w.$-]+), i64 0, i32 (\d+)',
+                last):
+            if base == name[0]:
+                field = int(field)
+                if field >= len(members) or len(members[field]) != 3 or members[field][2] % 8:
+                    return None
+                offsets[ptr] = members[field][2] // 8
     stores = set()
-    for dest in re.findall(r'(?m)^\s*store i64 [^\n]*?, ptr (%[\w.$-]+),', last):
+    for dest in re.findall(r'(?m)^\s*store i64 [^\n]*?, ptr (%[\w.$-]+)(?:,|\s*$)', last):
         if dest in offsets:
             stores.add(offsets[dest])
     if stores != set(range(0, size, 8)):
-        return None
+        if not scalar or size != 8 or not labels:
+            return None
+        if re.search(r'\b(?:switch|indirectbr|invoke|callbr)\b', body):
+            return None
+        target = body[labels[-1].start():].split(':', 1)[0]
+        blocks = re.split(r'(?m)^([\w.$-]+):[^\n]*\n', body)
+        predecessors = []
+        for label, block in zip(blocks[1::2], blocks[2::2]):
+            if re.search(rf'\b(?:br|switch)\b[^\n]*\blabel %{re.escape(target)}\b', block):
+                predecessors.append(block)
+        if not predecessors or any(
+                not re.search(rf'(?m)^\s*br label %{re.escape(target)}\b', block) or
+                not re.search(rf'(?m)^\s*store i64 [^\n]*?, ptr {re.escape(name[0])}(?:,|\s*$)', block)
+                for block in predecessors):
+            return None
     # An entry bound leaves loop-heavy out-of-range calls on the native path.
     # The source loops stay intact and still pass the stock verifier or fail.
     steps = set(int(value) for value in re.findall(r'\badd i64 [^\n]*?, (-\d{4,})\b', body))

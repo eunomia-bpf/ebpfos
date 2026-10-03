@@ -118,6 +118,25 @@ class SourcePrototypeTest(unittest.TestCase):
                5: ['FUNC', 'target', 'type_id=4 linkage=global', []]}
         self.assertIsNone(contract(ir, 'target', btf))
 
+    def test_scalar_result_with_output_written_on_every_predecessor(self):
+        ir = ('define i32 @target(i64 %a, ptr nocapture writeonly %out) {\n'
+              'entry:\n br i1 true, label %yes, label %no\n'
+              'yes:\n store i64 %a, ptr %out\n br label %done\n'
+              'no:\n store i64 0, ptr %out\n br label %done\n'
+              'done:\n ret i32 1\n}\n')
+        btf = {1: ['INT', 'long', 'size=8 encoding=SIGNED', []],
+               2: ['PTR', '', 'type_id=1', []],
+               3: ['INT', 'int', 'size=4 encoding=SIGNED', []],
+               4: ['FUNC_PROTO', '', 'ret_type_id=3 vlen=2',
+                   [('a', 1), ('out', 2)]],
+               5: ['FUNC', 'target', 'type_id=4 linkage=global', []]}
+        output = contract(ir, 'target', btf)
+        self.assertEqual(output, [1, 8])
+        entry = build_entry(ir, 'target', 's32', ['s64', 's64 *'],
+                            output_contract=output)
+        self.assertIn('@ebpfos_function_writeback_0', entry)
+        self.assertIn('@ebpfos_function_output', entry)
+
 
 if __name__ == '__main__':
     unittest.main()

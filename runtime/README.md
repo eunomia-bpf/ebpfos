@@ -207,10 +207,11 @@ output; each candidate still needs a compatible live pointer and effect
 contract. Stock verification permits reads of borrowed BTF pointers but
 rejects direct writes to them.
 
-For a single write-only struct pointer, `output_contract.py` can derive a
-bounded output contract from matching-image BTF and source IR. It requires
-`nocapture writeonly`, a struct of 8–32 bytes, and a final block that writes
-every 64-bit word before the sole return. Pass its JSON file to both
+For a single write-only pointer, `output_contract.py` can derive a bounded
+output contract from matching-image BTF and source IR. It requires
+`nocapture writeonly` and either a struct of 8–32 bytes whose final block
+writes every 64-bit word, or a 64-bit scalar whose every return predecessor
+writes it. Scalar results are supported. Pass the JSON file to both
 `generate.py --output-contracts` and `entry.py --output-contracts`. The entry
 passes BPF stack storage to the unchanged source. Generated kfuncs stage each
 word in the active invocation; L1 copies the complete output to the original
