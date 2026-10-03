@@ -31,10 +31,9 @@
 - Paired matching-image census: syscall 163/51; fentry 160/17; union
   163 BPF/56 verified (+0/+5). Raw: `results/r-fentry-20261003/`;
   details: `runtime/fentry-entry-metric.md`. Fentry was loaded only.
-- Full matching-image paired census: 993 selected, 220 BPF compiled in both
-  arms, 68 to 69 stock-verifier admissions (+0/+1) from bounded diagnostic
-  pointer-array slots. Six real 4-vCPU KVM guests: `results/r-bounded-array-20261003/`;
-  details: `runtime/bounded-array-graph-metric.md`. No live BusyBox substitution occurred.
-- Entry inlining defaults to O2; paired 993 set: 231→234 BPF, 76→85 (+3/+9).
-  Raw: `results/r-entry-optimize-20261003/full/`; details: `runtime/entry-optimize-metric.md`.
-- External-BTF retry on 993 functions: 235/85 → 235/88 (+0/+3); raw `results/r-dead-entry-prune-20261003/`, details `runtime/dead-entry-btf-retry-metric.md`.
+- Earlier paired metrics: bounded-array +0/+1, entry O2 +3/+9, and dead-entry
+  BTF retry +0/+3; details in their `runtime/*-metric.md` files.
+- Same-image 999-function BusyBox set: trailing-zero lowering moves 237/78 to
+  248 BPF/80 stock admissions (+11/+2). Paired four-vCPU KVM raw output:
+  `results/r-cttz-20261003/`; details: `runtime/cttz-metric.md`.
+- Next: typed pointer and memory-access rejections on the newly emitted objects.
