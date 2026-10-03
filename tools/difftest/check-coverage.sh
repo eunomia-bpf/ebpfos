@@ -22,15 +22,21 @@ import csv, glob, os, re, sys
 root, manifest = sys.argv[1], sys.argv[2]
 
 # Sources the batch runner can reach takeover=pass for (FIXTURES in run.py:
-# char/mem.c, net/dummy.c, net/veth.c; null_blk is source-derived below).
-# Deriving them from FIXTURES would reimplement run.py's source_of() against
-# the kernel tree; OFF_ADMITTED below instead enforces this mirror is closed.
+# char/mem.c, net/dummy.c, net/veth.c).  Deriving them from FIXTURES would
+# reimplement run.py's source_of() against the kernel tree; OFF_ADMITTED below
+# instead enforces this mirror is closed.
 ADMITTED = {"drivers/char/mem.c", "drivers/net/dummy.c", "drivers/net/veth.c"}
+# Source-derived takeovers (unmodified source, zero new effects) — these have a
+# full-pass row in the committed table but are not generated packages, so they
+# need no differential (see docs/implementation.md).
+SOURCE_DERIVED = {"drivers/block/null_blk/main.c"}
 
+tables = [os.path.join(root, "experiments", "modules", "batch", "coverage.tsv")]
+tables += sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
+                           recursive=True))
 rows = []
 off_admitted = []
-for path in sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
-                             recursive=True)):
+for path in tables:
     try:
         table = list(csv.DictReader(open(path), delimiter="\t"))
     except OSError:
@@ -41,6 +47,8 @@ for path in sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
         if all(r.get(k) == "pass" for k in
                ("package_compile", "load", "takeover")):
             src, kind = r.get("source"), r.get("kind")
+            if src in SOURCE_DERIVED:
+                continue
             key = (src, kind) if kind == "module" else (src, "file_class")
             if src not in ADMITTED:
                 # A full-pass row outside the mirrored fixture set: never
@@ -63,9 +71,9 @@ for line in open(run_py, encoding="utf-8"):
     if m:
         fixture_names.add(m.group(1))
 # null_blk's `takeover=pass` is source-derived; it is not a generated package.
-SOURCE_DERIVED = {"null_blk"}
+SOURCE_DERIVED_FIXTURES = {"null_blk"}
 manifest_fixtures = {r["fixture"] for r in covered.values()}
-fixture_drift = sorted(fixture_names - SOURCE_DERIVED - manifest_fixtures)
+fixture_drift = sorted(fixture_names - SOURCE_DERIVED_FIXTURES - manifest_fixtures)
 
 uncovered = sorted({key for key, _ in rows if key[0] not in covered})
 missing = []

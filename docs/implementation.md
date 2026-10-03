@@ -110,8 +110,9 @@ Paused: X (paper draft
   (`results/omp-net-veth-difftest-20261002T0222{24,33,46}Z/`). With char,
   dummy and veth all passing, every passing generated package has a
   differential, enforced by `tools/difftest/{packages.tsv,check-coverage.sh}`
-  (run by `check.sh`): the claim is checked against every batch coverage
-  table, not just asserted.
+  (run by `check.sh`): the claim is checked against the committed batch table
+  `experiments/modules/batch/coverage.tsv` and every coverage table under
+  `results/`, not just asserted (source-derived `null_blk` excluded).
   `check-coverage.sh` also parses `run.py`'s `FIXTURES` and rejects any
   non-source-derived fixture without a manifest row, so admitting a new
   fixture cannot silently broaden the claim.  A full-pass row outside the

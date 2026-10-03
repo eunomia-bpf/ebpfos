@@ -111,17 +111,20 @@ them, yields `invalid module format`). veth host runs need
 Coverage guard: `packages.tsv` lists the passing generated packages
 (`source`, `candidate`, `kind`, `route`, `package_mask`, `difftest_kind`,
 `driver`, `evidence`, `fixture`); `check-coverage.sh`
-scans every batch coverage table under `results/` for
-`package_compile=load=takeover=pass` rows, and asserts each is in the
-manifest with an evidence `console.log` that records `GUEST_LINUX_RC=0` (a
+scans the committed batch table `experiments/modules/batch/coverage.tsv` (the
+canonical claim) plus every batch coverage table under `results/` for
+`package_compile=load=takeover=pass` rows (excluding the source-derived
+`drivers/block/null_blk/main.c`, which needs no differential), and asserts
+each is in the manifest with an evidence `console.log` that records
+`GUEST_LINUX_RC=0` (a
 passing verdict, not just a present file) and a `difftest/verdict.txt`
 recording `vs component(guest)` — the guest log does not name the adapter, so
 without this a native-vs-native replay could pass.  For `net_device_ops` rows
 it also binds the row's `package_mask` to the `mask=` the evidence's
 `M3_NET_STATS` records and requires `faults=0`, so a stale or wrong mask
-claim fails.  A
-full-pass row outside the mirrored fixture set is reported (`OFF_ADMITTED`)
-and fails the check rather than being silently dropped, while any uncovered
+claim fails.  A full-pass row outside the mirrored fixture set is reported
+(`OFF_ADMITTED`) and fails the check rather than being silently dropped,
+while any uncovered
 source or unrecorded fixture fails too.  It also parses `run.py`'s `FIXTURES`
 and asserts every non-source-derived fixture (`null_blk` is source-derived,
 not a generated package) has a manifest row, so admitting a new fixture
