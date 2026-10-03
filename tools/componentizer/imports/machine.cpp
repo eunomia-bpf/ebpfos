@@ -140,6 +140,17 @@ static bool percpuInc64(const InlineAsm &assembly, const CallBase &call) {
              "=*m,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuAnd32(const InlineAsm &assembly, const CallBase &call) {
+  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+         call.arg_size() == 3 && call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(32) &&
+         call.getArgOperand(2)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "andl $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool preemptEnableFlagUsers(const CallBase &call) {
   bool sawSchedule = false;
   for (const User *user : call.users()) {
@@ -308,6 +319,22 @@ static bool lowerPerCpuAdd64(
   return true;
 }
 
+static bool lowerPerCpuAnd32(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  auto *global = percpuGlobal(call->getArgOperand(0), percpu);
+  if (!global || global->getName() == "this_cpu_off" ||
+      call->getArgOperand(0)->stripPointerCasts() != global ||
+      call->getArgOperand(2)->stripPointerCasts() != global ||
+      global->getAlign().valueOrOne().value() < 4)
+    return false;
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, global);
+  builder.CreateAtomicRMW(AtomicRMWInst::And, pointer, call->getArgOperand(1),
+                          MaybeAlign(4), AtomicOrdering::SequentiallyConsistent);
+  call->eraseFromParent();
+  return true;
+}
+
 namespace {
 static void describeImports(Module &module) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
@@ -399,6 +426,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
               lowerPerCpuAdd64(call, percpu,
                   percpuInc64(*assembly, *call) ? AtomicRMWInst::Add :
                                                    AtomicRMWInst::Sub)) {
+            changed = true;
+            continue;
+          }
+          if (percpuAnd32(*assembly, *call) &&
+              lowerPerCpuAnd32(call, percpu)) {
             changed = true;
             continue;
           }

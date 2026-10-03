@@ -26,6 +26,10 @@ def machine_kind(row):
     if (asm == "incq %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_inc64"
+    if (row["side_effect"] == "0" and asm == "andl $1, %gs:$0" and
+            signature == "void (ptr, i32, ptr)" and
+            constraints == "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"):
+        return "u_percpu_and32"
     if (row["side_effect"] == "1" and asm == "decl %gs:$0" and
             signature == "i8 (ptr, ptr)" and
             constraints ==
