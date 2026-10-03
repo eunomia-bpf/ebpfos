@@ -108,6 +108,11 @@ echo GUEST_LOG_END
 cat /bin/divergence.txt
 echo "GUEST_LINUX_RC=$guest_rc"
 sync
+# The serial console is asynchronously drained; poweroff can be observed by
+# qemu (which runs with -no-reboot) while the tty buffer still holds the tail
+# of the log above, truncating GUEST_LINUX_RC and turning a real pass into a
+# false DIFTTEST_KVM_FAIL.  Drain the console before powering down.
+/bin/busybox sleep 1
 /bin/busybox poweroff -f
 EOF
 printf '%s\n' "${DIFTTEST_INIT_PRE:-}" > "$out/root/bin/init-pre"

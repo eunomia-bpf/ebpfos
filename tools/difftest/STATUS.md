@@ -107,7 +107,15 @@ content — is what the manifest points at: `contributor-reverify5-dummy-2026100
 and `contributor-reverify5-char-20261003` (`difftest.mask` records the loaded
 `M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines prove the
 component dispatched every op rather than the route falling back to native
-`mem.c`), each `verdict.txt` naming `vs component(guest)`.  The
+`mem.c`), each `verdict.txt` naming `vs component(guest)`.  The `packages.tsv`
+evidence cell for each row also carries the multi-seed re-runs
+`contributor-reverify5-{char,dummy,veth}-s{99,1234}-20261003` (seeds 99/500 and
+1234/800, 0 divergences, `GUEST_LINUX_RC=0`, same mask) so the bound evidence
+matches the three-seed claim above.  `kvm-run.sh` now `sleep 1`s before
+`poweroff`: with qemu's `-no-reboot`, the exit could be observed while the
+serial tty buffer still held the tail of the guest log, truncating
+`GUEST_LINUX_RC` and turning a real pass into a false `DIFTTEST_KVM_FAIL`
+(measured 4/8 at seed 1234/800 before the drain, 0/8 after).  The
 `contributor-reverify4-*` and `contributor-reverify3-*` runs (identical counts) are kept as
 prior re-verifications.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
