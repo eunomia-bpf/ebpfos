@@ -74,6 +74,20 @@ unchanged map data. Raw output is in
 `results/p-kop-opcodes/cache-variants-kvm/guest.log`. As with `CLFLUSH`, this
 is bounded execution evidence, not a direct observation of cache residency.
 
+After the cache batches, the pinned 999-function cohort was rerun with parent
+revision `74a0f8c9` and the same matching image, IR, form table, BTF IDs,
+bindings, and baseline flags. Raw output:
+`results/q-kop-post-clflush-20261003/` and
+`results/p-kop-opcodes/canonical-post-clflush.log`. Three four-vCPU KVM batches
+again produced 258 BPF codegen passes and 94 ordinary verifier admissions.
+Four function-level codegen results changed in opposite directions, leaving
+the totals unchanged; none added a verified function. The later cache-variant
+commits through `e99d7b22` changed only the kernel gitlink, opcode generator,
+probe, docs, and runner wrapper, not the committed compiler passes or pinned
+test inputs. Thus this pinned-image measurement also applies to that batch.
+It still does not measure composed BusyBox execution or an opcode lowering
+gain: the pinned image lacks these new descriptors.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching
