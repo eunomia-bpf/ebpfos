@@ -96,13 +96,16 @@ again at later commits (`c8f35310`/`9672af65`, then `eac36655`) reproduced the
 same descriptors (only `provider.bpf.o` bytes vary between builds; the arch
 frontend does not use the changed `plan/` and `imports/` passes), and the
 differentials were re-run on the `eac36655` output from
-`results/omp-pkg-head-20261003/packages/`.  The manifest's evidence points at
-those runs: `contributor-dummy-head-20261003` (`component=405 linux=0 mask=0x7e`),
-`contributor-veth-head-20261003` (`component=190 linux=0 mask=0x92`), and
-`contributor-char-head-20261003` (`difftest.mask` records the loaded
-`M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines prove the
-component dispatched every op rather than the route falling back to native
-`mem.c`), each `verdict.txt` naming `vs component(guest)`.
+`results/omp-pkg-head-20261003/packages/`.  Those
+`contributor-{dummy,veth,char}-head-20261003` runs were later re-verified after the
+a-asm fixes landed (the same three packages against the committed kernel
+content), and *those* runs are what the manifest points at:
+`contributor-reverify3-dummy-20261003` (`M3_NET_STATS linux=0 component=399
+faults=0 mask=0x7e`), `contributor-reverify3-veth-20261003` (`linux=0 component=190
+faults=0 mask=0x92`) and `contributor-reverify3-char-20261003` (`difftest.mask`
+records the loaded `M3_PACKAGE_MASK 0xce`, and the `M3_FOPS_STATS linux=0`
+lines prove the component dispatched every op rather than the route falling
+back to native `mem.c`), each `verdict.txt` naming `vs component(guest)`.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file

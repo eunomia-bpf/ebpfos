@@ -1,8 +1,9 @@
-# tools/difftest — differential oracle (eventfd, block, char)
+# tools/difftest — differential oracle (pipe, eventfd, block, char, net/veth)
 
 Reusable differential tester for replaceable-component semantics, shared by
-lane Z (`fs/eventfd.c`), lane M1 (`drivers/block/brd.c`) and lane M3
-(`drivers/char/mem.c`). One deterministic trace is replayed through two
+lane Z (`fs/eventfd.c`), lane M1 (`drivers/block/brd.c`), lane M3
+(`drivers/char/mem.c`) and lane M2's netdev track (`drivers/net/{dummy,veth}.c`). One
+deterministic trace is replayed through two
 implementations; the two line-oriented logs are compared byte for byte and
 the first divergence is reported.
 
@@ -17,6 +18,8 @@ is identical to the Linux log for the same trace.
 | `eventfd` | lane Z's compiled `fs/eventfd.c` (adapter: `eventfd_adapter.h`) |
 | `block` | lane M1's compiled `drivers/block/brd.c` (adapter: `block_adapter.h`) |
 | `char` | lane M3's source-derived `drivers/char/mem.c` devices (adapter: `char_adapter.h`) |
+| `net` | lane M2/M3's compiled `drivers/net/dummy.c` behind a live netdev (adapter: `net_adapter.h`) |
+| `veth` | lane M2/M3's compiled `drivers/net/veth.c` on a private `ve0`/`ve1` pair (adapter: `net_adapter.h`) |
 
 Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 
@@ -28,14 +31,17 @@ Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 | `eventfd_adapter.h` | `struct eventfd_adapter` contract |
 | `block_adapter.h` | `struct block_adapter` contract |
 | `char_adapter.h` | `struct char_adapter` contract (`/dev/null`, `/dev/zero`, `/dev/full`) |
+| `net_adapter.h` | `struct net_adapter` contract + shared engine (`dt_net_*`) behind the netdev route |
 | `trace.c` | seeded trace generator (`difftest-trace [kind] [seed] [nops]`) |
 | `replay.c` | replays a trace through one adapter (`difftest-replay --kind …`) |
 | `linux_eventfd_adapter.c` | reference `eventfd(2)` adapter |
 | `linux_block_adapter.c` | reference adapter over `/dev/ram0` (in-kernel brd) |
 | `linux_char_adapter.c` | reference adapter over `/dev/{null,zero,full}` |
+| `linux_net_adapter.c` | reference adapter over a real `dummy0`/veth netdev |
 | `buggy_eventfd_adapter.c` | deliberately wrong: ignores `EFD_SEMAPHORE` |
 | `buggy_block_adapter.c` | deliberately wrong: corrupts every 4th page write |
 | `buggy_char_adapter.c` | deliberately wrong: swallows `ENOSPC`, moving lseek, tail fill |
+| `buggy_net_adapter.c` | deliberately wrong: dummy component with a wrong xmit accounting |
 | `{eventfd,block,char}_adapter_example.c` | templates for lanes Z / M1 / M3 |
 | `run.sh` | generate + replay + diff on the host |
 | `check.sh` | comparator self-test (linux-vs-linux passes, buggy fails) |
@@ -93,6 +99,27 @@ Char traces mix devices, flag sets and reopens. They exercise `/dev/full`'s
 `ENOSPC` write, `/dev/zero` zero-fill reads, `EBADF` on a write through
 `O_RDONLY` / read through `O_WRONLY`, and lseek on all three; `lseek` returns
 0 on all three native devices (`null_lseek`).
+
+`net` (live `dummy0`) / `veth` (private `ve0`/`ve1` pair; `veth` adds `GI`):
+
+```
+O <if>                 select the interface (dummy0, or ve0 for veth)
+IF <if>                select the interface (alias of O)
+AM <aa:bb:cc:dd:ee:ff> set the interface MAC address
+GM                     get the interface MAC address
+SC <on>                set carrier on/off
+GC                     get carrier
+SU <on>                set the interface up/down
+SP <on>                set promiscuous mode on/off
+GF / GI                get iflink (GI = veth peer index; GF = dummy 0)
+TX <len> <nframes>     transmit nframes frames of len bytes
+ST                     get engine-owned tx/rx counters
+```
+
+Every net line echoes the resulting observable, so the first differing field
+is the divergence. `TX`/`ST` use engine-owned counters (`dt_net_tx`,
+`dt_net_get_stats`), not `/proc/net/dev`, whose device counters race
+asynchronous background frames (ARP, IPv6 DAD/NS).
 
 Modeled buffer/device sizes: eventfd counter truncates to 64 bits and wraps;
 block trace stays inside a 4 MiB window of the 32 MiB device.
@@ -172,6 +199,8 @@ tools/difftest/run.sh pipe    7 400 linux buggy
 tools/difftest/run.sh eventfd 7 400 linux buggy
 tools/difftest/run.sh block   7 400 linux linux
 tools/difftest/run.sh char    7 400 linux buggy
+tools/difftest/run.sh net     7 400 linux buggy   # needs a live dummy0
+tools/difftest/run.sh veth    7 400 linux buggy   # needs unshare(CLONE_NEWUSER|CLONE_NEWNET)
 ```
 
 Lane component (`--adapter component`): link an object defining
@@ -188,7 +217,7 @@ For a verifier-loaded component that only runs in a guest:
 
 ```sh
 DIFTTEST_GUEST_STATIC=1 DIFTTEST_COMPONENT_OBJ=my-obj.o \
-  tools/difftest/kvm-run.sh eventfd 7 400        # or: block, char
+  tools/difftest/kvm-run.sh eventfd 7 400        # or: pipe, block, char, net, veth
 ```
 
 `kvm-run.sh` boots a real KVM guest, replays the trace there, and diffs the
@@ -215,3 +244,8 @@ a KVM result. `DIFTTEST_KERNEL` overrides the bzImage (default
 - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
+- `results/omp-reverify3-{char,dummy,veth}-20261003/difftest/verdict.txt` —
+  the three passing generated packages (char mask `0xce`, dummy `0x7e`, veth
+  `0x92`) vs a live component in real KVM, 0 divergences with
+  `GUEST_LINUX_RC=0`; these are the runs `packages.tsv` points at, enforced by
+  `check-coverage.sh` (see `STATUS.md`).
