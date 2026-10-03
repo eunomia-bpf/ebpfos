@@ -152,7 +152,7 @@ def emit_manifest(recipes, path):
 
 
 def emit_candidates(path, recipes, output, llvm_mc):
-    ready = {item["opcode"] for item in recipes}
+    ready = {(item["opcode"], item["instruction"]) for item in recipes}
     candidates = json.loads(path.read_text())
     with output.open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
@@ -163,7 +163,7 @@ def emit_candidates(path, recipes, output, llvm_mc):
                         if "intrinsic" in item else item["bound_assembly"])
             opcode, encoded = mc_instruction(assembly, llvm_mc)
             writer.writerow((item["family"], assembly, opcode,
-                             encoded.hex(), "ready" if opcode in ready else
+                             encoded.hex(), "ready" if (opcode, encoded) in ready else
                              "semantic_proof_needed"))
 
 

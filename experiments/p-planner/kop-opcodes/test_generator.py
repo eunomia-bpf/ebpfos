@@ -9,7 +9,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/componentizer/plan"))
-from opcode_koperation import (emit_header, intrinsic_assembly, mc_instruction,
+from opcode_koperation import (emit_candidates, emit_header, intrinsic_assembly, mc_instruction,
                                validated_recipes)  # noqa: E402
 
 
@@ -49,6 +49,23 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(mc_instruction(write)[0], "MOV64rr")
         with self.assertRaisesRegex(ValueError, "unsupported register"):
             intrinsic_assembly("llvm.write_register.i64", "cr3")
+
+    def test_candidate_requires_bound_encoding(self):
+        opcode, encoded = mc_instruction("mov %rax, %rbx")
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = pathlib.Path(temporary)
+            candidates = folder / "candidates.json"
+            output = folder / "candidates.tsv"
+            candidates.write_text(json.dumps([
+                {"family": "register", "bound_assembly": "mov %rax, %rbx"},
+                {"family": "register", "bound_assembly": "mov %rax, %rcx"},
+            ]))
+            emit_candidates(candidates, [{"opcode": opcode,
+                                          "instruction": encoded}], output,
+                            "llvm-mc")
+            rows = output.read_text().splitlines()
+            self.assertTrue(rows[1].endswith("\tready"))
+            self.assertTrue(rows[2].endswith("\tsemantic_proof_needed"))
 
 
 if __name__ == "__main__":
