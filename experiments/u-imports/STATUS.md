@@ -8,16 +8,19 @@
 - Canonical matching-image 999-function KVM sequence: metadata 258/94,
   alternatives 260/94, exception scalar loads 260/94, nested alternatives
   257/94, auxiliary alternatives 259/94, exception-spanning alternatives
-  260/94 (BPF objects/stock verifier). The last +1 aggregate compile gain
-  had no affected form; causal gain was 0/0. Raw:
-  `results/u-sections-20261003/canonical-exalt/`; summaries:
+  260/94, full guest feature vector 261/94 (BPF objects/stock verifier).
+  The last +1 aggregate compile gain had zero inline-asm sites; causal gain
+  was 0/0. Raw: `results/u-sections-20261003/canonical-fullfeatures/`;
+  summaries:
   `SECTION-CONVENTIONS-ALTERNATIVES.md`, `SECTION-CONVENTIONS-EXCEPTION.md`,
   `SECTION-CONVENTIONS-NESTED-ALTERNATIVES.md`, and
   `SECTION-CONVENTIONS-AUX-ALTERNATIVES.md`, and
-  `SECTION-CONVENTIONS-EXCEPTION-ALTERNATIVES.md`.
+  `SECTION-CONVENTIONS-EXCEPTION-ALTERNATIVES.md`, and
+  `SECTION-CONVENTIONS-GUEST-FEATURES.md`.
 - 1,089/1,693 alternative sites have concrete instruction selection; 450/570
-  auxiliary feature branches have known bits. Unknown bits and complex FPU
-  variants remain. Next: fault-tolerant stores and other extable types
+  auxiliary feature branches had known bits in the old vector. The matching
+  guest capture now records all 768 kernel capability and bug bits, including
+  previously unknown FSRS=0. Next: fault-tolerant stores and other extable types
   with P, prioritizing the BusyBox pipe-write slice. The image disables
   `CONFIG_JUMP_LABEL` and `CONFIG_BUG`.
 - Synthetic-entry admission is not live execution. Arena compatibility
