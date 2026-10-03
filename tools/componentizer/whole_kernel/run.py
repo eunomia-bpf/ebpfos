@@ -131,7 +131,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  checked_root_entries=1, entry_mode="syscall",
                  entry_pointer_fields=False, entry_pointer_graph=False,
                  entry_graph_arguments=False, entry_inline_target=False,
-                 optimize_entry=False):
+                 optimize_entry=False, prune_dead_entry=False):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -201,8 +201,14 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         source = folder / ("inline.bc" if entry_inline_target else
                            "callbacks.bc" if active_callbacks else
                            "irq.bc" if irq_pairs else "abi.bc")
+        public_api = "f_probe_entry,f_probe_fent,f_probe_license,ebpfos_component_arena"
+        if checked_output_root:
+            public_api += ",p_entry_root"
         stages.insert(-1, ("entry_optimize", [
-            "opt", "-passes=default<O2>,verify", source,
+            "opt", "-passes=default<O2>" +
+            (",internalize,globaldce" if prune_dead_entry else "") + ",verify",
+            *(["-internalize-public-api-list=" + public_api]
+              if prune_dead_entry else []), source,
             "-o", folder / "optimized.bc"], {}))
     if "context" in plugins:
         position = next(i for i, (stage, _, _) in enumerate(stages) if stage == "arena_link")
@@ -500,6 +506,8 @@ def main():
     parser.add_argument("--optimize-entry", action=argparse.BooleanOptionalAction,
                         default=None,
                         help="run standard LLVM O2 cleanup after entry inlining (default with --entry-inline-target)")
+    parser.add_argument("--prune-dead-entry", action="store_true",
+                        help="internalize and remove unreachable entry definitions after O2; use only for unresolved external BTF retries")
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -528,6 +536,8 @@ def main():
     args = parser.parse_args()
     if args.optimize_entry is None:
         args.optimize_entry = args.entry_inline_target
+    if args.prune_dead_entry and not args.optimize_entry:
+        parser.error("--prune-dead-entry requires --optimize-entry")
     if args.checked_output_root < 0 or args.checked_output_root > 4096:
         parser.error("--checked-output-root must be between 0 and 4096")
     if not 1 <= args.checked_root_entries <= 16:
@@ -580,6 +590,7 @@ def main():
         "entry_graph_arguments": args.entry_graph_arguments,
         "entry_inline_target": args.entry_inline_target,
         "optimize_entry": args.optimize_entry,
+        "prune_dead_entry": args.prune_dead_entry,
         "checked_output_root_revision": root_revision,
         "global_data_probe": args.entry_mode,
     }
@@ -592,6 +603,7 @@ def main():
         previous.setdefault("entry_graph_arguments", False)
         previous.setdefault("entry_inline_target", False)
         previous.setdefault("optimize_entry", False)
+        previous.setdefault("prune_dead_entry", False)
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
@@ -603,6 +615,7 @@ def main():
                 "entry_graph_arguments",
                 "entry_inline_target",
                 "optimize_entry",
+                "prune_dead_entry",
                 "global_data_probe")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
@@ -833,7 +846,7 @@ def main():
                         args.checked_root_mode, args.checked_root_entries,
                         args.entry_mode, args.entry_pointer_fields, args.entry_pointer_graph,
                         args.entry_graph_arguments, args.entry_inline_target,
-                        args.optimize_entry)
+                        args.optimize_entry, args.prune_dead_entry)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

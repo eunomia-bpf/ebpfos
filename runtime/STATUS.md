@@ -37,4 +37,4 @@
   details: `runtime/bounded-array-graph-metric.md`. No live BusyBox substitution occurred.
 - Entry inlining defaults to O2; paired 993 set: 231→234 BPF, 76→85 (+3/+9).
   Raw: `results/r-entry-optimize-20261003/full/`; details: `runtime/entry-optimize-metric.md`.
-  Next: the remaining pipe-write slice blockers and composed execution.
+- External-BTF retry on 993 functions: 235/85 → 235/88 (+0/+3); raw `results/r-dead-entry-prune-20261003/`, details `runtime/dead-entry-btf-retry-metric.md`.
