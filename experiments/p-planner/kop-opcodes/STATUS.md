@@ -126,6 +126,16 @@ for all seven typed opcodes. Image SHA256:
 `a653686d3eb7e983fad2a8ef1eadea82dc110235f1b653e66e655378a6cf2bdb`.
 Raw output is `results/p-kop-opcodes/generated-descriptors-kvm/guest.log`.
 The encoded instructions and proof services did not change in this refactor.
+The exact 999-function rerun at parent `02c6bcc7` used the same pinned image,
+IR, BTF IDs, form table, bindings, and flags as the prior round. Three
+four-vCPU KVM guest batches completed with 260 BPF codegen passes and 95
+ordinary stock-verifier admissions. Raw output is
+`results/q-kop-post-descriptors-20261003/` and
+`results/p-kop-opcodes/canonical-post-descriptors.log`. The prior pinned round
+had 262 and 94. Concurrent compiler changes occurred between revisions, and
+the pinned image predates the generated descriptor change, so none of these
+admission changes can be attributed to this refactor. The six dead-entry
+retries and composed BusyBox execution were not rerun.
 
 The `PUSHF64` batch adds a typed RFLAGS read using the MC `pushfq` byte and a
 bound `popq %rax` suffix, leaving the physical JIT stack balanced. Kernel
@@ -137,6 +147,15 @@ flag equal to the surrounding native read. Raw output is
 `results/p-kop-opcodes/pushf64-kvm/guest.log`. This is a bounded check of
 those flag bits, not a proof of every RFLAGS bit. P must model the virtual
 stack write before lowering the source `pushf` instruction.
+
+The bound `MOV64rc` CR3 read has a typed proof service and the exact MC
+`mov %cr3,%rax` bytes (`0f20d8`). Kernel `5e8b63ac0` built image SHA256
+`cba9dda95ca475ddfd27ab5266eb23e0a254fb98036694f78f1b47ad02ab2e97`.
+The stock verifier admitted a program that calls the KOperation and its read
+service. The JIT contained the bound native sequence once, and both results
+matched for 16 runs on each of four vCPUs. Raw output is
+`results/p-kop-opcodes/read-cr3-kvm/guest.log`. The recipe binds CR3 and RAX
+specifically; writes and other control registers remain unhandled.
 
 ## BusyBox order of work
 

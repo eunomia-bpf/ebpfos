@@ -24,11 +24,13 @@ PROOFS = {
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
                  "typed_effect": {"PUSHF64", "RDTSC", "RDTSCP", "CPUID",
+                                  "MOV64rc",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
 TYPED_EFFECTS = {
     "PUSHF64": ("u64=RFLAGS;stack-push-by-lifter",
                 (("popq %rax", "POP64r"),)),
+    "MOV64rc": ("u64=CR3;source=cr3;destination=rax", ()),
     "RDTSC": ("u64=rdtsc()",
               (("shlq $32, %rdx", "SHL64ri"),
                ("orq %rdx, %rax", "OR64rr"))),
@@ -60,6 +62,7 @@ TYPED_EFFECTS = {
 KFUNC_ABI = {
     "PAUSE": ("bpf_ebpfos_kop_compiler_barrier", "void()"),
     "PUSHF64": ("bpf_ebpfos_kop_pushf64", "u64()"),
+    "MOV64rc": ("bpf_ebpfos_kop_read_cr3", "u64()"),
     "RDTSC": ("bpf_ebpfos_kop_rdtsc", "u64()"),
     "RDTSCP": ("bpf_ebpfos_kop_rdtscp", "u64(u32*)"),
     "CPUID": ("bpf_ebpfos_kop_cpuid", "u64(u32,u32,u64*)"),
@@ -72,6 +75,7 @@ KFUNC_ABI = {
 # They are not inferred from an instruction's bytes.
 HOST_BINDINGS = {
     "PUSHF64": ("true", False),
+    "MOV64rc": ("true", True),
     "RDTSC": ("true", False),
     "RDTSCP": ("EBPFOS_KOP_HOST_RDTSCP", False),
     "CPUID": ("true", False),
@@ -208,7 +212,11 @@ def emit_header(recipes, path):
                 continue
             available, restricted = HOST_BINDINGS[opcode]
             if restricted == x86_only:
-                rows.append(f"\tX({opcode.lower()}, {opcode}, {available});")
+                kfunc_name = KFUNC_ABI[opcode][0]
+                prefix = "bpf_ebpfos_kop_"
+                if not kfunc_name.startswith(prefix):
+                    raise ValueError(f"{opcode}: unsupported descriptor symbol")
+                rows.append(f"\tX({kfunc_name[len(prefix):]}, {opcode}, {available});")
         if rows:
             lines.append(f"#define {name}(X) \\")
             lines.extend(row + (" \\" if index != len(rows) - 1 else "")

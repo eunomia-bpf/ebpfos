@@ -76,7 +76,14 @@ value to its modeled stack at the original `pushf` position; a standalone
 `pushf` stack effect is not covered by the KOperation alone. `POPF64` still
 needs a verified restore operation and pairing rules before lowering.
 
-`cli`, `sti`, `popf`, MSR, CR moves, remaining TLB operations,
+The `MOV64rc` recipe is bound specifically to `mov %cr3,%rax` (`0f20d8`),
+with a typed `u64()` CR3 read service and the MC instruction as its entire
+native sequence. Lane P must match both the MC opcode and concrete encoding;
+other control-register numbers and CR writes have different semantics and are
+not ready. The service and native sequence are compared inside one loaded BPF
+program in the four-vCPU oracle.
+
+`cli`, `sti`, `popf`, MSR, remaining CR moves, remaining TLB operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound
