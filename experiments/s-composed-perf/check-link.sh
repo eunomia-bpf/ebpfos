@@ -42,3 +42,30 @@ if "$out/link" --root "$out/caller.bc" --provider "$out/bad.ll" --out "$out/bad.
 fi
 rg -q 'incompatible compiled call ABI' "$out/bad.log"
 echo "S_LINK_HOST_PASS $out"
+# Importing s_mix introduces s_leaf from an earlier provider. LLVM's
+# one-pass OnlyNeeded linking alone would leave that declaration unresolved.
+cat > "$out/middle.c" <<'C'
+extern unsigned long long s_leaf(unsigned long long);
+__attribute__((noinline)) unsigned long long s_mix(unsigned long long x)
+{
+    return s_leaf(x);
+}
+C
+clang -target bpf -O2 -g -emit-llvm -c "$out/middle.c" -o "$out/middle.bc"
+clang -target bpf -O2 -g -Ds_mix=s_leaf -emit-llvm -c "$root/experiments/s-composed-perf/callee.c" -o "$out/leaf.bc"
+"$out/link" --root "$out/caller.bc" --provider "$out/leaf.bc" --provider "$out/middle.bc" \
+  --out "$out/transitive.bc" --graph "$out/transitive.tsv" 2> "$out/transitive.log"
+python3 - "$out" <<'PY'
+import csv, sys
+from pathlib import Path
+rows = list(csv.DictReader((Path(sys.argv[1])/'transitive.tsv').open(), delimiter='\t'))
+assert {'caller': 's_mix', 'callee': 's_leaf', 'kind': 'compiled_direct'} in rows
+assert not any(r['kind']=='import_boundary' for r in rows)
+PY
+if "$out/link" --root "$out/caller.bc" --provider "$out/callee.bc" --provider "$out/middle.bc" \
+  --out "$out/ambiguous.bc" --graph "$out/ambiguous.tsv" 2> "$out/ambiguous.log"; then
+  echo 'Ambiguous compiled definition unexpectedly linked' >&2
+  exit 1
+fi
+rg -q 'ambiguous compiled definition' "$out/ambiguous.log"
+echo "S_TRANSITIVE_HOST_PASS $out"
