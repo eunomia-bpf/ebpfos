@@ -19,6 +19,28 @@ def build_entry(ir, symbol, ret, args):
     match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
     if not match:
         raise ValueError(f'{symbol}: definition missing from lowered IR')
+    depth = 0
+    params = []
+    start = match.end()
+    for offset in range(start, len(ir)):
+        char = ir[offset]
+        if char == '(':
+            depth += 1
+        elif char == ')':
+            if not depth:
+                params.append(ir[start:offset].strip())
+                break
+            depth -= 1
+        elif char == ',' and not depth:
+            params.append(ir[start:offset].strip())
+            start = offset + 1
+    else:
+        raise ValueError(f'{symbol}: unterminated source prototype')
+    if params == ['']:
+        params = []
+    if len(params) != len(args):
+        raise ValueError(f'{symbol}: BTF has {len(args)} arguments; '
+                         f'lowered source has {len(params)}')
     calling = match[1] or ''
     def llvm_type(value):
         if value == 'void':
