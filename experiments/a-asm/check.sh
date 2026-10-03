@@ -80,6 +80,16 @@ rows = list(csv.DictReader(open(os.path.join(here, "cross-surface.tsv")),
 bad = [r for r in rows if r["tag"] == "mismatch"]
 assert not bad, bad
 
+# The difference total and per-tag split are prose in STATUS/SUMMARY, so pin
+# them: a rule-table change that silently adds/removes a legitimate
+# difference must fail rather than pass the byte-diff with stale prose.
+_tags = collections.Counter(r["tag"] for r in rows)
+assert len(rows) == 13, len(rows)
+assert (_tags["foreign"], _tags["s_gap"], _tags["inline_refine"]) \
+    == (3, 4, 6), _tags
+_status = open(os.path.join(here, "STATUS.md")).read()
+assert "0 unclassified; 13 legitimate differences" in _status
+
 # The byte-diff loop above only proves form-coverage.tsv regenerates
 # identically; a byte-stable degradation (e.g. the lowering table losing all
 # inline forms) would pass it, so assert the coverage values too.

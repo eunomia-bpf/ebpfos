@@ -192,15 +192,15 @@ scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   mnemonic (prefix-aware, so `lock`-prefixed arithmetic that both surfaces
   route to `atomics` is not a mismatch) and calls both rule tables on each
   bare mnemonic so `.S` rule members never written in a `.S` file are still
-  compared.  Result: 0 unclassified; 15 legitimate differences, each filed as
-  `foreign` (non-x86 asm — `ldq`, `jeq`, `depd`, `msr`), `s_gap` (the frozen
-  `.S` regex omits a size suffix the inline `_base_form` adds — `bswapl`,
-  `cmovzl`, `movs`, `xchgb`) or `inline_refine` (inline is deliberately finer
-  than `.S` — `rdtsc`/`rdpmc` -> `time`, `invlpg`/`invpcid` -> `page_table`,
-  `xgetbv`/`xsetbv` -> `fpu_simd`).  Operand-driven refinements the inline
-  scanner applies and `.S` does not (`int $0x80` -> `syscall`, `mov` on
-  `%cr3` -> `page_table`, on `%fs:`/`%gs:` -> `percpu`) are likewise not
-  defects.
+  compared.  Result: 0 unclassified; 13 legitimate differences (foreign=3,
+  s_gap=4, inline_refine=6), each filed as `foreign` (non-x86 asm — `jbeq`,
+  `jeq`, `msr`), `s_gap` (the frozen `.S` regex omits a size suffix the inline
+  `_base_form` adds — `bswapl`, `cmovzl`, `movs`, `xchgb`) or `inline_refine`
+  (inline is deliberately finer than `.S` — `rdtsc`/`rdpmc` -> `time`,
+  `invlpg`/`invpcid` -> `page_table`, `xgetbv`/`xsetbv` -> `fpu_simd`).
+  Operand-driven refinements the inline scanner applies and `.S` does not
+  (`int $0x80` -> `syscall`, `mov` on `%cr3` -> `page_table`, on
+  `%fs:`/`%gs:` -> `percpu`) are likewise not defects.
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).
