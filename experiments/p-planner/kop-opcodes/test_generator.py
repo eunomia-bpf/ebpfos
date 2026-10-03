@@ -38,6 +38,14 @@ class GeneratorTest(unittest.TestCase):
             emit_header(recipes, generated)
             pinned = ROOT / "kernel/kernel/ebpfos/koperation_opcode.generated.h"
             self.assertEqual(generated.read_bytes(), pinned.read_bytes())
+            self.assertIn(
+                "X(rdtsc, RDTSC, true);",
+                generated.read_text())
+            self.assertIn(
+                "X(invlpg, INVLPG, true);",
+                generated.read_text())
+            self.assertEqual(generated.read_text().count(
+                "X(clflush, CLFLUSH, EBPFOS_KOP_HOST_CLFLUSH);"), 1)
             manifest = pathlib.Path(temporary) / "manifest.tsv"
             emit_manifest(recipes, manifest)
             rows = manifest.read_text().splitlines()

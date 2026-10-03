@@ -8,6 +8,10 @@ uses LLVM MC to derive native instruction bytes from that ABI. The manifest
 key is the MC opcode name, not the source assembly string; spelling variants
 that parse to one opcode share one recipe. The generated header carries proof
 instructions, native bytes, and a semantic digest for an L1 descriptor.
+It also emits a descriptor row for each reviewed typed opcode. L1 expands each
+row into one KOperation using the recipe's proof, native bytes, semantic digest,
+and a host feature guard. The typed service and CPU guard still receive
+explicit review.
 The manifest also records the exact BTF function name and call ABI to use for
 lowering each ready opcode. Lane P resolves that function's ID from the target
 image; it must preserve the operand bindings described below.

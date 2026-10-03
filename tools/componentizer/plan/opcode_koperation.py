@@ -65,6 +65,17 @@ KFUNC_ABI = {
     "CLWB": ("bpf_ebpfos_kop_clwb", "u64(u8*)"),
     "INVLPG": ("bpf_ebpfos_kop_invlpg", "u64(u8*)"),
 }
+# The generated descriptor list uses these reviewed host availability guards.
+# They are not inferred from an instruction's bytes.
+HOST_BINDINGS = {
+    "RDTSC": ("true", False),
+    "RDTSCP": ("EBPFOS_KOP_HOST_RDTSCP", False),
+    "CPUID": ("true", False),
+    "CLFLUSH": ("EBPFOS_KOP_HOST_CLFLUSH", False),
+    "CLFLUSHOPT": ("boot_cpu_has(X86_FEATURE_CLFLUSHOPT)", True),
+    "CLWB": ("boot_cpu_has(X86_FEATURE_CLWB)", True),
+    "INVLPG": ("true", True),
+}
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}
 
@@ -126,6 +137,8 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
             raise ValueError(f"{opcode}: semantic identity disagrees with proof")
         if opcode not in KFUNC_ABI:
             raise ValueError(f"{opcode}: no bound KOperation call ABI")
+        if item["proof"] == "typed_effect" and opcode not in HOST_BINDINGS:
+            raise ValueError(f"{opcode}: no reviewed host descriptor binding")
         output.append({**item, "opcode": opcode, "instruction": encoded,
                        "native": native, "proof_insns": PROOFS[item["proof"]],
                        "proof_kind": PROOF_KINDS[item["proof"]],
@@ -174,6 +187,28 @@ def emit_header(recipes, path):
                          ", ".join(item["proof_insns"]) + " },")
         lines.append("\t},")
     lines.append("};")
+    lines += ["#ifdef CONFIG_X86",
+              "#define EBPFOS_KOP_HOST_RDTSCP boot_cpu_has(X86_FEATURE_RDTSCP)",
+              "#define EBPFOS_KOP_HOST_CLFLUSH boot_cpu_has(X86_FEATURE_CLFLUSH)",
+              "#else",
+              "#define EBPFOS_KOP_HOST_RDTSCP false",
+              "#define EBPFOS_KOP_HOST_CLFLUSH false",
+              "#endif"]
+    for x86_only in (False, True):
+        name = ("EBPFOS_KOP_TYPED_X86_ROWS" if x86_only else
+                "EBPFOS_KOP_TYPED_PORTABLE_ROWS")
+        rows = []
+        for item in recipes:
+            opcode = item["opcode"]
+            if opcode not in HOST_BINDINGS:
+                continue
+            available, restricted = HOST_BINDINGS[opcode]
+            if restricted == x86_only:
+                rows.append(f"\tX({opcode.lower()}, {opcode}, {available});")
+        if rows:
+            lines.append(f"#define {name}(X) \\")
+            lines.extend(row + (" \\" if index != len(rows) - 1 else "")
+                         for index, row in enumerate(rows))
     path.write_text("\n".join(lines) + "\n")
 
 
