@@ -52,7 +52,10 @@ traps, 772) were not lowered at all. Replacement, in pass order:
 |---|---|---|---|
 | P | assistant | Instruction-level inline-asm lifter (plan step 2) | Set rerun after each step; unlifted-opcode table |
 | U | assistant | Section-convention pass (plan step 1) | Set rerun after each convention |
-| M2 | assistant | Measurement: one canonical set, rerun after each P/U landing; largest verifier-rejection class between reruns | One STATUS.md line per rerun |
+| Q | assistant | Per-opcode KOperation generator for instructions with no eBPF meaning, and the x86 intrinsics left in the IR | Each batch executes in KVM; set rerun |
+| I | assistant (assistant model) | Indirect calls lowered to typed dispatch over whole-program candidate targets | Set rerun; candidate-set sizes |
+| V | assistant | Verifier rejections of compiled functions (missing BTF, pointer type, invalid access), fixed in compiler output | Set rerun after each class |
+| M2 | assistant | Measurement: one canonical set, rerun after each P/U/Q/I/V landing | One STATUS.md line per rerun |
 | M3 | assistant | Pipe-write call path (`slice.md`) passing end to end | Slice pass count |
 | R | assistant | Composed route for 64-bit and typed pointer interfaces (stubs from BTF) | Verified functions taking part; BusyBox output identical in KVM |
 | S | assistant (assistant model) | Composed execution performance | Per-call and BusyBox end-to-end cost in KVM |
