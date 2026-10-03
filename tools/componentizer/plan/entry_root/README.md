@@ -113,6 +113,15 @@ are never assumed constant. This avoids constructing child objects on paths
 that the diagnostic caller's arguments cannot reach, while preserving every
 source block and instruction for normal compilation and stock verification.
 
+A complete layout containing only scalar accesses also qualifies as a
+checked map input. This includes an otherwise unbound argument accessed by a
+defined callee or conditionally beside an already selected output. Its byte
+extent must fit the existing map value; it needs neither a stack mirror nor
+child keys. Explicitly null-tested arguments keep the caller's null input.
+Unknown offsets, recursion and empty layouts do not qualify. The source body
+stays intact, and the stock verifier checks every actual memory operation.
+The host regression is `test_scalar_callees.py`.
+
 The complete graph must fit the existing map keys and remaining 504-byte
 caller stack allowance. Dynamic offsets, recursive direct calls,
 unsupported root memory intrinsics or assembly, and oversized graphs fall back

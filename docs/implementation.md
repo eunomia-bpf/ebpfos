@@ -267,3 +267,16 @@ Paused: X (paper draft
   complete the paired census. This remains synthetic admission with no live
   takeover or `D_L` gain. See
   [`opaque-leaf-fallback.md`](../experiments/m2-busybox-set/opaque-leaf-fallback.md).
+
+- S finite scalar caller layouts on the matching 993-function trace (image
+  `1ace4c65…`), combined with committed target inlining `90eb351a`:
+  **230 compiled in both arms, 76→77 stock admitted (+0/+1)**, adding
+  `place_entity` with no lost admissions or objects within the pair. The
+  generic root walk admits nonempty bounded scalar layouts through source
+  callees; they use checked maps without pointer-field stack mirrors.
+  Source bodies, unknown map scalars and verifier limits stay intact. Six
+  four-vCPU KVM guests complete the census. Relative to R's earlier 231-object
+  extraction, both arms share two codegen losses and one gain; those changes
+  are outside the paired rule effect, and all 76 prior admissions remain.
+  This is synthetic admission with no live takeover or `D_L` gain. See
+  [`scalar-callee-roots.md`](../experiments/m2-busybox-set/scalar-callee-roots.md).

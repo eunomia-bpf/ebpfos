@@ -630,7 +630,9 @@ public:
       object.bytes = alignTo(object.bytes + object.bias, uint64_t(8));
       if (object.bytes > mapBytes) return false;
     }
-    return complete && (pointerFieldsSeen || objects[0].bias);
+    // Scalar-only callees also need a checked caller input. Their inferred
+    // extent uses map storage; the stock verifier checks the source accesses.
+    return complete && (pointerFieldsSeen || objects[0].bias || objects[0].bytes);
   }
 };
 
