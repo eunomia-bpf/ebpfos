@@ -47,8 +47,15 @@ fi
 if [ -n "${M2_KOP_IDS:-}" ]; then
   set -- "$@" --kop-ids "$M2_KOP_IDS"
 fi
+if [ -n "${M2_ROOT_REVISION:-}" ]; then
+  set -- "$@" --checked-output-root-revision "$M2_ROOT_REVISION"
+fi
 python3 "$root/tools/componentizer/whole_kernel/run.py" \
   --ir "$ir" --image "$image" --bound-pairs "$pairs" \
   --p-table "$table" --link-unit vmlinux --out "$raw" \
   --function-file "$raw/functions.txt" --pass-revision "$revision" \
+  --normalize-btf-lines --no-prune-dead-data \
+  --pack-defined-abi --pack-defined-return --machine-imports \
+  --constant-callbacks --checked-output-root 4096 \
+  --checked-root-mode all-bounded --checked-root-entries 16 \
   --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"
