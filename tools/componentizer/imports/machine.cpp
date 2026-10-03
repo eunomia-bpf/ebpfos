@@ -257,6 +257,56 @@ static bool preemptEnableFlagUsers(const CallBase &call) {
   return sawSchedule;
 }
 
+static bool rspRegister(const CallInst *call, StringRef name) {
+  if (!call || !call->getCalledFunction() ||
+      call->getCalledFunction()->getName() != name || call->arg_empty())
+    return false;
+  auto *metadata = dyn_cast<MetadataAsValue>(call->getArgOperand(0));
+  auto *node = metadata ? dyn_cast<MDNode>(metadata->getMetadata()) : nullptr;
+  auto *label = node && node->getNumOperands() == 1 ?
+                dyn_cast<MDString>(node->getOperand(0)) : nullptr;
+  return label && label->getString() == "rsp";
+}
+
+static void removePreemptScheduleThunk(CallBase *enable) {
+  SmallVector<CallInst *, 4> thunks;
+  for (User *user : enable->users()) {
+    auto *compare = dyn_cast<ICmpInst>(user);
+    if (!compare || compare->getPredicate() != ICmpInst::ICMP_EQ ||
+        !isa<ConstantInt>(compare->getOperand(1)) ||
+        !cast<ConstantInt>(compare->getOperand(1))->isZero() ||
+        !compare->hasOneUse())
+      continue;
+    auto *branch = dyn_cast<BranchInst>(*compare->user_begin());
+    if (!branch || !branch->isConditional()) continue;
+    for (Instruction &instruction : *branch->getSuccessor(1)) {
+      auto *thunk = dyn_cast<CallInst>(&instruction);
+      auto *assembly = thunk ? dyn_cast<InlineAsm>(thunk->getCalledOperand()) : nullptr;
+      if (assembly && assembly->hasSideEffects() &&
+          assembly->getAsmString() == "call preempt_schedule_thunk" &&
+          assembly->getConstraintString() ==
+              "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" &&
+          thunk->arg_size() == 1 && thunk->getType()->isIntegerTy(64) &&
+          !is_contained(thunks, thunk))
+        thunks.push_back(thunk);
+    }
+  }
+  for (CallInst *thunk : thunks) {
+    auto *read = dyn_cast<CallInst>(thunk->getArgOperand(0));
+    if (!rspRegister(read, "llvm.read_register.i64") ||
+        !read->hasOneUse() || !thunk->hasOneUse())
+      continue;
+    auto *write = dyn_cast<CallInst>(*thunk->user_begin());
+    if (!rspRegister(write, "llvm.write_register.i64") ||
+        write->arg_size() != 2 || write->getArgOperand(1) != thunk ||
+        !write->use_empty())
+      continue;
+    write->eraseFromParent();
+    thunk->eraseFromParent();
+    read->eraseFromParent();
+  }
+}
+
 static int preemptCountKind(const InlineAsm &assembly, const CallBase &call) {
   if (!isa<CallInst>(call) || call.arg_size() != 2 ||
       call.getArgOperand(0) != call.getArgOperand(1))
@@ -542,8 +592,10 @@ struct MachineImports : PassInfoMixin<MachineImports> {
                 name, FunctionType::get(builder.getVoidTy(), false));
             cast<Function>(effect.getCallee())->setSection(".ksyms");
             builder.CreateCall(effect);
-            if (preemptKind)
+            if (preemptKind) {
+              removePreemptScheduleThunk(call);
               call->replaceAllUsesWith(builder.getInt8(0));
+            }
             call->eraseFromParent();
             changed = true;
             continue;

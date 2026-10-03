@@ -8,6 +8,15 @@ import re
 
 
 def machine_kind(row):
+    if row["kind"] == "intrinsic" and row["call_kind"] == "call":
+        name = base64.b64decode(row["asm_or_intrinsic_b64"]).decode()
+        signature = base64.b64decode(row["signature_b64"]).decode()
+        if (name == "llvm.read_register.i64" and
+                signature == "i64 (metadata)"):
+            return "u_preempt_rsp_context"
+        if (name == "llvm.write_register.i64" and
+                signature == "void (metadata, i64)"):
+            return "u_preempt_rsp_context"
     if row["kind"] != "asm" or row["call_kind"] not in ("call", "callbr"):
         return None
     asm, constraints, signature = (
@@ -34,6 +43,11 @@ def machine_kind(row):
             constraints == "=*m,re,~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
         return "u_percpu_write64"
+    if (asm == "call preempt_schedule_thunk" and
+            signature == "i64 (i64)" and
+            constraints == "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" and
+            row["side_effect"] == "1" and row["call_kind"] == "call"):
+        return "u_preempt_schedule_thunk"
     if (asm == "cmpxchgl $3, %gs:$2" and
             signature == "{ i8, i32 } (ptr, i32, i32, ptr)" and
             constraints ==
