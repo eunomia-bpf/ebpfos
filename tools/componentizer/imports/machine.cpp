@@ -17,6 +17,37 @@
 
 using namespace llvm;
 
+static bool unsignedMul32(const InlineAsm &assembly, const CallBase &call) {
+  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+         assembly.getAsmString() == "mull %edx" &&
+         assembly.getConstraintString() ==
+             "={dx},=&{ax},1,0,~{dirflag},~{fpsr},~{flags}" &&
+         call.arg_size() == 2 && call.getType()->isStructTy() &&
+         call.getType()->getStructNumElements() == 2 &&
+         call.getType()->getStructElementType(0)->isIntegerTy(64) &&
+         call.getType()->getStructElementType(1)->isIntegerTy(64) &&
+         call.getArgOperand(0)->getType()->isIntegerTy(64) &&
+         call.getArgOperand(1)->getType()->isIntegerTy(64);
+}
+
+static void lowerUnsignedMul32(CallBase *call) {
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  Type *word = builder.getInt32Ty();
+  Value *acc = builder.CreateZExt(builder.CreateTrunc(call->getArgOperand(0), word),
+                                  builder.getInt64Ty());
+  Value *source = builder.CreateZExt(builder.CreateTrunc(call->getArgOperand(1), word),
+                                     builder.getInt64Ty());
+  Value *product = builder.CreateMul(acc, source);
+  Value *high = builder.CreateLShr(product, builder.getInt64(32));
+  Value *low = builder.CreateAnd(product, builder.getInt64(0xffffffffULL));
+  Value *result = builder.CreateInsertValue(PoisonValue::get(call->getType()),
+                                             high, 0);
+  result = builder.CreateInsertValue(result, low, 1);
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+}
+
 static int tscKind(const InlineAsm &assembly, const CallBase &call) {
   if (!assembly.hasSideEffects() || call.arg_size() ||
       !isa<CallInst>(call) || !call.getType()->isStructTy() ||
@@ -966,6 +997,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           auto *call = dyn_cast<CallBase>(&instruction);
           auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
           if (!assembly) continue;
+          if (unsignedMul32(*assembly, *call)) {
+            lowerUnsignedMul32(call);
+            changed = true;
+            continue;
+          }
           StringRef runtimeSymbol = runtimePointerSymbol(*assembly, *call);
           if (!runtimeSymbol.empty()) {
             lowerRuntimePointer(call, runtimeSymbol);

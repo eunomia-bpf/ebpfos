@@ -22,6 +22,10 @@ def machine_kind(row, irq_pairs=False):
     asm, constraints, signature = (
         base64.b64decode(row[key]).decode() for key in
         ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (row["call_kind"] == "call" and row["side_effect"] == "0" and
+            asm == "mull %edx" and signature == "{ i64, i64 } (i64, i64)" and
+            constraints == "={dx},=&{ax},1,0,~{dirflag},~{fpsr},~{flags}"):
+        return "u_unsigned_mul32"
     if (irq_pairs and row["call_kind"] == "call" and
             row["side_effect"] == "1" and
             constraints == "~{memory},~{dirflag},~{fpsr},~{flags}" and

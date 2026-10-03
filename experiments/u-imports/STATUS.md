@@ -1,10 +1,16 @@
 # U status (2026-10-03)
 
-- Latest controlled matching-image BusyBox pair: 229/993 BPF compilations,
-  61/993 stock-verifier admissions in both runs. The generic variable wide
-  multiply shift rewrote 12 selected roots but changed totals 0/0.
-  `update_rq_clock` newly compiled; its synthetic-entry pointer is rejected
-  by the verifier. Raw: `results/u-busybox-wide-shift-20261003/`;
+- Latest matching-image BusyBox run: 228/993 BPF compilations and 61/993
+  stock-verifier admissions, versus the frozen 229/61 control (-1/0).
+  Generic x86 unsigned `mull %edx` lowering clears 1,802
+  `__const_udelay` preflight closure records, but exposes other forms and
+  adds no admission. `_raw_read_lock` lost codegen on an x86 `incl %gs:`
+  form; its closure contains no `mull`, and the cause is unresolved.
+  Raw: `results/u-busybox-mul32-20261003/full/`; details:
+  `BUSYBOX-MUL32.md`. Pipe-write slice remains 4 compiled, 1 admitted.
+- Prior wide multiply-shift round: 229/993 compiled, 61/993 admitted,
+  0/0 change in its own paired test. Raw:
+  `results/u-busybox-wide-shift-20261003/`;
   details: `BUSYBOX-WIDE-SHIFT.md`.
 - The paired baseline uses the current committed U machine pass. Its 229
   compilations exceed the older pinned-U 161/993 set; admissions remain 61.
@@ -20,5 +26,5 @@
   161/61. Raw: `results/u-busybox-nofault-20261003/full/`; details:
   `BUSYBOX-KERNEL-NOFAULT-READ.md`.
 - Synthetic-entry admissions are not live replacement; arena compatibility
-  provides isolation, not verifier admission. Next: the remaining generic
-  per-CPU and x86 inline-assembly blocker in the pipe-write closure.
+  provides isolation, not verifier admission. Next: the highest-ranked
+  remaining generic x86 form that can move the pipe-write slice or admissions.
