@@ -62,7 +62,8 @@ def main():
                 if args.component_exports:
                     lowering_env['EBPFOS_COMPONENT_EXPORTS'] = str(args.component_exports.resolve())
                 rc = command(['opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
-                              '-passes=ebpfos-indirect-dispatch,verify', current, '-o', revised],
+                              '-load-pass-plugin=' + str(out / 'abi.so'),
+                              '-passes=ebpfos-indirect-dispatch,ebpfos-pack-defined-return,ebpfos-pack-defined-abi,verify', current, '-o', revised],
                              log.with_name('indirect-' + log.name), lowering_env, timeout)
                 if rc:
                     log.write_text('indirect_dispatch_failed; see indirect-' + log.name + '\n')

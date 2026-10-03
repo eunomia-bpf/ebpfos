@@ -12,6 +12,7 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Support/ModRef.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
@@ -82,7 +83,7 @@ struct Candidates : PassInfoMixin<Candidates> {
       for (unsigned i = 0; i < shape->getNumElements(); ++i) {
         Constant *member = value->getAggregateElement(i);
         if (!member) continue;
-        if (auto *target = dyn_cast<Function>(member->stripPointerCasts()))
+        if (auto *target = dyn_cast<Function>(member->stripPointerCastsAndAliases()))
           slots[{shape, i}].insert(target);
         initializer(member);
       }
@@ -103,7 +104,7 @@ struct Candidates : PassInfoMixin<Candidates> {
         if (auto *store = dyn_cast<StoreInst>(&instruction)) {
           Field slot = field(store->getPointerOperand());
           if (!slot.first || !store->getValueOperand()->getType()->isPointerTy()) continue;
-          Value *value = store->getValueOperand()->stripPointerCasts();
+          Value *value = store->getValueOperand()->stripPointerCastsAndAliases();
           if (auto *target = dyn_cast<Function>(value)) slots[slot].insert(target);
           else if (!isa<ConstantPointerNull>(value)) unknown.insert(slot);
         }
@@ -112,8 +113,7 @@ struct Candidates : PassInfoMixin<Candidates> {
       for (Instruction &instruction : instructions(function)) {
         auto *call = dyn_cast<CallInst>(&instruction);
         if (!call || isa<InlineAsm>(call->getCalledOperand()) ||
-            isa<Function>(call->getCalledOperand()->stripPointerCasts()) ||
-            isa<Constant>(call->getCalledOperand()->stripPointerCasts())) continue;
+            isa<Function>(call->getCalledOperand()->stripPointerCastsAndAliases())) continue;
         SmallVector<Function *> targets;
         Field slot = {nullptr, 0};
         if (auto *load = dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts()))
@@ -153,6 +153,215 @@ static void declarationDebug(Module &module, Function *function, DISubroutineTyp
   debug.finalize();
 }
 
+// Assembly declarations can have a valid native ABI but no DISubprogram.
+// Describe only IR's scalar ABI here. Kernel BTF remains authoritative for
+// import resolution and the stock verifier still checks its real prototype.
+static DISubroutineType *abiPrototype(Module &module, FunctionType *type) {
+  DIBuilder debug(module, true);
+  auto describe = [&](Type *value) -> DIType * {
+    if (value->isVoidTy()) return nullptr;
+    if (auto *integer = dyn_cast<IntegerType>(value))
+      return debug.createBasicType("u" + std::to_string(integer->getBitWidth()),
+          integer->getBitWidth(), dwarf::DW_ATE_unsigned);
+    if (auto *pointer = dyn_cast<PointerType>(value))
+      return debug.createPointerType(nullptr,
+          module.getDataLayout().getPointerSizeInBits(pointer->getAddressSpace()));
+    report_fatal_error("native indirect declaration has unsupported aggregate ABI");
+  };
+  SmallVector<Metadata *> signature = {describe(type->getReturnType())};
+  for (Type *parameter : type->params()) signature.push_back(describe(parameter));
+  if (type->isVarArg()) signature.push_back(nullptr);
+  auto *result = debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
+  debug.finalize();
+  return result;
+}
+
+static bool entryProgram(const Function &function) {
+  return function.hasSection() && function.getSection() != ".text" &&
+      function.getSection() != ".ksyms";
+}
+
+// Propagate faults through compiled calls in ordinary IR. Each affected private
+// callee returns {source result, status}; callers stop before any later effects.
+// The normal return/argument packing passes lower this internal ABI to BPF.
+static void propagateFaults(Module &module) {
+  SmallPtrSet<Function *, 32> affected;
+  for (Function &function : module)
+    for (BasicBlock &block : function)
+      if (block.getTerminator()->getMetadata("ebpfos.indirect.fault")) affected.insert(&function);
+  bool changed;
+  do {
+    changed = false;
+    for (Function &function : module)
+      if (!function.isDeclaration() && !affected.contains(&function))
+        for (Instruction &instruction : instructions(function))
+          if (auto *call = dyn_cast<CallBase>(&instruction))
+            if (affected.contains(call->getCalledFunction())) {
+              affected.insert(&function); changed = true; break;
+            }
+  } while (changed);
+  LLVMContext &context = module.getContext();
+  Type *status = Type::getInt32Ty(context);
+  DenseMap<Function *, Function *> replacements;
+  DenseMap<Function *, StructType *> shapes;
+  for (Function *old : affected) {
+    if (entryProgram(*old)) continue;
+    if (old->hasAddressTaken()) report_fatal_error("faulting function address survived native identity lowering");
+    SmallVector<Type *> fields;
+    if (!old->getReturnType()->isVoidTy()) fields.push_back(old->getReturnType());
+    fields.push_back(status);
+    StructType *shape = StructType::get(context, fields);
+    SmallVector<Type *> parameters(old->getFunctionType()->params());
+    std::string name = old->getName().str();
+    old->setName(name + ".indirect.old");
+    Function *copy = Function::Create(FunctionType::get(shape, parameters, old->isVarArg()),
+        GlobalValue::InternalLinkage, name, module);
+    copy->setCallingConv(old->getCallingConv()); copy->setSection(".text");
+    replacements[old] = copy; shapes[copy] = shape;
+  }
+  auto attrs = [&](const AttributeList &source, unsigned count) {
+    SmallVector<AttributeSet> parameters;
+    for (unsigned i = 0; i < count; ++i) {
+      AttrBuilder parameter(context, source.getParamAttrs(i));
+      parameter.removeAttribute(Attribute::Returned);
+      parameter.removeAttribute(Attribute::StructRet);
+      parameters.push_back(AttributeSet::get(context, parameter));
+    }
+    AttrBuilder function(context, source.getFnAttrs());
+    function.removeAttribute(Attribute::NoReturn); function.removeAttribute(Attribute::WillReturn);
+    function.removeAttribute(Attribute::Memory);
+    return AttributeList::get(context, AttributeSet::get(context, function), AttributeSet(), parameters);
+  };
+  for (auto [old, copy] : replacements) {
+    ValueToValueMapTy values;
+    auto destination = copy->arg_begin();
+    for (Argument &argument : old->args()) values[&argument] = &*destination++;
+    SmallVector<ReturnInst *> returns;
+    CloneFunctionInto(copy, old, values, CloneFunctionChangeType::LocalChangesOnly, returns);
+    copy->setAttributes(attrs(old->getAttributes(), old->arg_size()));
+    for (ReturnInst *ret : returns) {
+      IRBuilder<> at(ret);
+      Value *result = Constant::getNullValue(shapes[copy]);
+      unsigned field = 0;
+      if (!old->getReturnType()->isVoidTy()) result = at.CreateInsertValue(result, ret->getReturnValue(), field++);
+      if (ret->getMetadata("ebpfos.indirect.fault"))
+        result = at.CreateInsertValue(result, ConstantInt::getSigned(status, -14), field);
+      at.CreateRet(result); ret->eraseFromParent();
+    }
+    if (DISubprogram *source = copy->getSubprogram()) {
+      DIBuilder debug(module, true);
+      const StructLayout *layout = module.getDataLayout().getStructLayout(shapes[copy]);
+      DIType *integer = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+      SmallVector<Metadata *> members;
+      unsigned index = 0;
+      if (!old->getReturnType()->isVoidTy()) {
+        DIType *original = source->getType()->getTypeArray()[0];
+        members.push_back(debug.createMemberType(source->getScope(), "value", source->getFile(), 0,
+            module.getDataLayout().getTypeAllocSizeInBits(old->getReturnType()), 0, 0,
+            DINode::FlagZero, original));
+        ++index;
+      }
+      members.push_back(debug.createMemberType(source->getScope(), "status", source->getFile(), 0,
+          32, 32, layout->getElementOffsetInBits(index), DINode::FlagZero, integer));
+      DIType *result = debug.createStructType(source->getScope(), "ebpfos_indirect_result",
+          source->getFile(), 0, layout->getSizeInBits(), layout->getAlignment().value() * 8,
+          DINode::FlagZero, nullptr, debug.getOrCreateArray(members));
+      SmallVector<Metadata *> signature = {result};
+      auto original = source->getType()->getTypeArray();
+      for (unsigned i = 1; i < original.size(); ++i) signature.push_back(original[i]);
+      source->replaceType(debug.createSubroutineType(debug.getOrCreateTypeArray(signature)));
+      debug.finalize();
+    }
+  }
+  SmallVector<CallInst *> calls;
+  for (Function &function : module) {
+    if (replacements.count(&function)) continue; // original bodies are removed below
+    for (Instruction &instruction : instructions(function))
+      if (auto *call = dyn_cast<CallInst>(&instruction))
+        if (replacements.count(call->getCalledFunction())) calls.push_back(call);
+  }
+  for (CallInst *call : calls) {
+    Function *target = replacements[call->getCalledFunction()];
+    Function *owner = call->getFunction();
+    IRBuilder<> at(call); at.SetCurrentDebugLocation(call->getDebugLoc());
+    SmallVector<Value *> arguments(call->args());
+    CallInst *invoked = at.CreateCall(target, arguments);
+    invoked->setCallingConv(call->getCallingConv());
+    invoked->setAttributes(attrs(call->getAttributes(), call->arg_size()));
+    unsigned index = 0;
+    if (!call->getType()->isVoidTy()) {
+      call->replaceAllUsesWith(at.CreateExtractValue(invoked, 0)); index = 1;
+    }
+    Value *error = at.CreateExtractValue(invoked, index);
+    BasicBlock *block = call->getParent();
+    BasicBlock *continued = block->splitBasicBlock(call->getNextNode(), "indirect.ok");
+    BasicBlock *failed = BasicBlock::Create(context, "indirect.propagate", owner, continued);
+    block->getTerminator()->eraseFromParent();
+    IRBuilder<> branch(block); branch.CreateCondBr(branch.CreateICmpEQ(error, ConstantInt::get(status, 0)), continued, failed);
+    IRBuilder<> failure(failed);
+    if (entryProgram(*owner)) {
+      if (!owner->getReturnType()->isIntegerTy()) report_fatal_error("indirect fault entry must return integer status");
+      failure.CreateRet(failure.CreateIntCast(error, owner->getReturnType(), true));
+    } else {
+      StructType *shape = shapes.lookup(owner);
+      if (!shape) report_fatal_error("indirect fault propagation missed a compiled caller");
+      Value *result = failure.CreateInsertValue(Constant::getNullValue(shape), error, shape->getNumElements() - 1);
+      failure.CreateRet(result);
+    }
+    call->eraseFromParent();
+  }
+  for (Function &function : module)
+    if (entryProgram(function))
+      for (BasicBlock &block : function)
+        if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator()))
+          if (ret->getMetadata("ebpfos.indirect.fault")) {
+            if (!function.getReturnType()->isIntegerTy()) report_fatal_error("indirect fault entry must return integer status");
+            ret->setOperand(0, ConstantInt::getSigned(function.getReturnType(), -14));
+          }
+  for (auto [old, copy] : replacements) {
+    // Remaining direct references belong only to discarded original bodies.
+    old->dropAllReferences();
+  }
+  for (auto [old, copy] : replacements) old->eraseFromParent();
+}
+
+static GlobalVariable *counterStorage(Module &module, bool bpf) {
+  LLVMContext &context = module.getContext();
+  StringRef name = bpf ? "i_native_calls" : "__ebpfos_indirect_native_calls";
+  if (GlobalVariable *existing = module.getGlobalVariable(name)) return existing;
+  NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = cast<DICompileUnit>(units->getOperand(0));
+  DIBuilder debug(module, true);
+  DIType *word = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
+  Type *shape = Type::getInt64Ty(context);
+  DIType *description = word;
+  if (bpf) {
+    Type *pointer = PointerType::get(context, 0);
+    shape = StructType::get(context, {pointer, pointer, pointer, pointer});
+    DIType *integer = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+    auto number = [&](unsigned value) {
+      DIType *array = debug.createArrayType(32 * value, 32, integer,
+          debug.getOrCreateArray({debug.getOrCreateSubrange(0, value)}));
+      return debug.createPointerType(array, 64);
+    };
+    SmallVector<Metadata *> members;
+    SmallVector<StringRef> names = {"type", "max_entries", "key", "value"};
+    SmallVector<DIType *> types = {number(2), number(1), debug.createPointerType(integer, 64), debug.createPointerType(word, 64)};
+    for (unsigned i = 0; i < names.size(); ++i)
+      members.push_back(debug.createMemberType(unit, names[i], unit->getFile(), 0,
+          64, 64, i * 64, DINode::FlagZero, types[i]));
+    description = debug.createStructType(unit, "ebpfos_indirect_counter_map", unit->getFile(), 0,
+        256, 64, DINode::FlagZero, nullptr, debug.getOrCreateArray(members));
+  }
+  auto *global = new GlobalVariable(module, shape, false, GlobalValue::ExternalLinkage,
+      Constant::getNullValue(shape), name);
+  global->setSection(bpf ? ".maps" : ".bss"); global->setAlignment(Align(8));
+  global->addDebugInfo(debug.createGlobalVariableExpression(unit, name, name,
+      unit->getFile(), 0, description, false, true));
+  debug.finalize();
+  return global;
+}
+
 struct Dispatch : PassInfoMixin<Dispatch> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path = std::getenv("EBPFOS_NATIVE_ADDRESSES");
@@ -189,13 +398,7 @@ struct Dispatch : PassInfoMixin<Dispatch> {
     // Also preserve address identity after constant-callback specialization.
     LLVMContext &context = module.getContext();
     Type *i64 = Type::getInt64Ty(context);
-    DIBuilder debug(module, true);
-    DIType *cookie = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
-    auto *faultType = debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr, cookie}));
-    debug.finalize();
-    Function *fault = cast<Function>(module.getOrInsertFunction("bpf_throw", Type::getVoidTy(context), i64).getCallee());
-    fault->setSection(".ksyms"); fault->addFnAttr(Attribute::NoReturn);
-    if (!fault->getSubprogram()) declarationDebug(module, fault, faultType);
+    GlobalVariable *nativeCalls = nullptr;
     for (CallInst *call : calls) {
       MDNode *metadata = call->getMetadata("ebpfos.indirect.targets");
       SmallVector<Function *> targets;
@@ -225,7 +428,10 @@ struct Dispatch : PassInfoMixin<Dispatch> {
           report_fatal_error("indirect candidate ABI changed before dispatch");
         if (target->isDeclaration()) {
           auto *prototype = dyn_cast_or_null<DISubroutineType>(record->getOperand(1));
-          if (!prototype) report_fatal_error("native indirect target lacks BTF signature: " + name);
+          if (!prototype) {
+            prototype = abiPrototype(module, call->getFunctionType());
+            errs() << "indirect_abi_prototype\t" << name << "\tIR scalar ABI; pointee types unknown\n";
+          }
           if (!target->getSubprogram()) declarationDebug(module, target, prototype);
           target->setSection(".ksyms");
         }
@@ -258,19 +464,43 @@ struct Dispatch : PassInfoMixin<Dispatch> {
         IRBuilder<> invoke(matched); invoke.SetCurrentDebugLocation(call->getDebugLoc());
         SmallVector<Value *> arguments(call->args());
         SmallVector<OperandBundleDef> bundles; call->getOperandBundlesAsDefs(bundles);
+        if (targetKinds[index] == "native_import") {
+          bool bpf = StringRef(module.getTargetTriple()).starts_with("bpf");
+          if (!nativeCalls) nativeCalls = counterStorage(module, bpf);
+          Value *counter = nativeCalls;
+          if (bpf) {
+            IRBuilder<> entry(&*owner->getEntryBlock().getFirstInsertionPt());
+            AllocaInst *key = entry.CreateAlloca(invoke.getInt32Ty(), nullptr, "indirect.counter.key");
+            invoke.CreateStore(invoke.getInt32(0), key);
+            FunctionType *lookup = FunctionType::get(invoke.getPtrTy(), {invoke.getPtrTy(), invoke.getPtrTy()}, false);
+            Value *helper = ConstantExpr::getIntToPtr(invoke.getInt64(1), invoke.getPtrTy());
+            counter = invoke.CreateCall(lookup, helper, {nativeCalls, key});
+            BasicBlock *counted = BasicBlock::Create(context, "indirect.counted", owner, continuation);
+            BasicBlock *missing = BasicBlock::Create(context, "indirect.counter.missing", owner, continuation);
+            invoke.CreateCondBr(invoke.CreateIsNotNull(counter), counted, missing);
+            IRBuilder<> failure(missing);
+            ReturnInst *ret = owner->getReturnType()->isVoidTy() ? failure.CreateRetVoid() :
+                failure.CreateRet(Constant::getNullValue(owner->getReturnType()));
+            ret->setMetadata("ebpfos.indirect.fault", MDNode::get(context, {}));
+            invoke.SetInsertPoint(counted);
+          }
+          invoke.CreateAtomicRMW(AtomicRMWInst::Add, counter,
+              ConstantInt::get(i64, 1), Align(8), AtomicOrdering::Monotonic);
+        }
         CallInst *direct = invoke.CreateCall(target->getFunctionType(), target, arguments, bundles);
         direct->setCallingConv(call->getCallingConv());
         direct->setAttributes(call->getAttributes());
         // The dispatch adds a continuation, so a tail-call marker is no longer valid.
         invoke.CreateBr(continuation);
-        if (result) result->addIncoming(direct, matched);
+        if (result) result->addIncoming(direct, invoke.GetInsertBlock());
         errs() << "indirect_target\t" << owner->getName() << '\t' << target->getName()
                << '\t' << targetKinds[index++] << '\n';
         test = next;
       }
       IRBuilder<> miss(test); miss.SetCurrentDebugLocation(call->getDebugLoc());
-      miss.CreateCall(fault, {ConstantInt::getSigned(i64, -14)});
-      miss.CreateUnreachable();
+      ReturnInst *failed = owner->getReturnType()->isVoidTy() ? miss.CreateRetVoid() :
+          miss.CreateRet(Constant::getNullValue(owner->getReturnType()));
+      failed->setMetadata("ebpfos.indirect.fault", MDNode::get(context, {}));
       if (result) call->replaceAllUsesWith(result);
       call->eraseFromParent();
     }
@@ -287,6 +517,7 @@ struct Dispatch : PassInfoMixin<Dispatch> {
           ConstantInt::get(i64, found->second), function.getType()));
       for (auto edge : directCalls) edge.first->setCalledOperand(edge.second);
     }
+    propagateFaults(module);
     return PreservedAnalyses::none();
   }
 };

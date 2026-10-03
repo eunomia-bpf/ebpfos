@@ -15,6 +15,7 @@ retain the signature set. Null fields do not add candidates.
 Metadata stores symbol names and source debug prototypes, so dead-code pruning
 cannot remove the whole-program candidate inventory. `ebpfos-indirect-dispatch`
 runs after callback specialization and ABI lowering, before the BPF backend.
+The existing return/argument packing passes run again for its private fault ABI.
 Each surviving site becomes an equality chain against native addresses,
 ordinary direct calls, and a result PHI. It uses a matching definition already
 in the unit first, an `EBPFOS_COMPONENT_EXPORTS` binding next, and a declaration
@@ -23,14 +24,25 @@ through existing BTF imports otherwise. `U_BOUND_PAIRS` selects existing
 component-export and native-import edges; native-import edges remain donor
 calls. No callback body is copied merely because its address appears in a table.
 
-A miss calls stock `bpf_throw(-EFAULT)`, rather than returning a fabricated
-callback value or emitting `callx`. Native function references, including
-copied initializer pointers and address comparisons, preserve native identity;
-direct call operands retain the BPF function definition.
+A miss propagates `-EFAULT` to the integer-status program entry. An affected
+private function returns `{source result, status}`; every compiled caller checks
+status before using the result or executing later effects. Existing ABI packing
+lowers these returns to caller frames. No made-up callback result reaches the
+source continuation. Native references, including copied initializer pointers
+and address comparisons, preserve Linux pointer identity; direct call operands
+retain the BPF function definition. Earlier effects are not rolled back.
+
+Native-import branches increment the explicit private `i_native_calls` ARRAY
+map with a 64-bit atomic add. Compiled targets, bound component exports and
+misses do not increment it. A failed counter lookup propagates the same fault.
+Host diagnostics use an ordinary counter global. Assembly declarations without
+source debug prototypes get scalar IR ABI metadata; pointer pointee types remain
+unknown, and actual kernel BTF and the stock verifier still govern admission.
+Aggregate native prototypes without debug metadata fail explicitly.
 
 `EBPFOS_NATIVE_ADDRESSES` is a two-column `symbol HEX_ADDRESS` table supplied by
-the linker/runtime. ELF symbol addresses are valid only for a non-relocatable
-image. A relocating deployment must supply its actual runtime addresses. A
+the linker/runtime. ELF symbol addresses are valid only when the running image preserves its
+linked addresses (for example the canonical non-relocatable image). A relocating deployment must supply its actual runtime addresses. A
 missing target address is an explicit compiler failure. This experiment does
 not implement a runtime resolver. Component exports use a two-column
 `native_symbol export_symbol` table; their actual callable ABI must match.
@@ -39,7 +51,8 @@ Build and host diagnostic:
 
 ```sh
 sh tools/componentizer/indirect/build.sh .build/i-indirect/indirect.so
-python3 tools/componentizer/indirect/test.py --plugin .build/i-indirect/indirect.so
+python3 tools/componentizer/indirect/test.py --plugin .build/i-indirect/indirect.so \
+  --abi-plugin .build/i-indirect/abi.so
 ```
 
 `run.py` adapts a committed whole-kernel census driver. It annotates the original
@@ -47,11 +60,27 @@ LTO once, retains ordinary preflight and compiler stages, and lowers each IR
 codegen input before `llc`. `--canonical` checks the original image/IR against
 the canonical BusyBox set; arguments after `--` go to the existing driver.
 The adapter is experimental orchestration, not a new verifier or interpreter.
+`experiments/i-indirect/rerun.py` instead reuses a completed canonical control's
+frozen compiler plugins, splitter and preflight exclusions. This avoids keeping
+another complete LTO/build tree and permits a paired compiler-only comparison.
+Its native addresses, KOperation IDs and bound-import pairs must match the image.
+
+`experiments/i-indirect/fixture.c` checks a nested compiled caller, two compiled
+callbacks, one actual native KOperation, native-call counting and missed-target
+faults. `run-fixture-kvm.sh IMAGE OBJECT OUTPUT` loads and executes it in four-vCPU
+KVM. Its two compiled callback identity constants (`0x1000`, `0x2000`) are
+synthetic diagnostic values. The native KOperation comparison uses the supplied
+image's real linker address; the guest boots with `nokaslr`. Compile it with
+candidate discovery, change the module triple to BPF, then run dispatch and the
+two ABI packing passes before `llc -mtriple=bpf -mcpu=v3`. A syscall-test-run
+capable image is required for fixture execution.
 
 Host diagnostics do not establish verifier admission or live execution.
 Canonical KVM results belong in `experiments/i-indirect/STATUS.md`. Arena
 compat provides isolation, not verification. The current composed function
-route does not turn a `bpf_throw` status into native fallback, and raw-tracepoint
-providers do not currently have stock `bpf_throw` registered. Therefore this
+route does not turn a nonzero program status into native fallback when a result
+scope is unwritten (`kernel/kernel/ebpfos/function_route.c`). Therefore this
 pass cannot yet claim composed indirect-call takeover or fault rollback on
-that route. Syscall load admission remains an independent measurement.
+that route. The canonical image also returns `-ENOTSUPP` from syscall program
+test-run; its stock-verifier admissions and the separate fixture execution are
+reported independently.

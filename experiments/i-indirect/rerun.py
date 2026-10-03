@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Reuse a frozen canonical compiler pipeline for an indirect-dispatch round.
+
+All canonical names are reported. Existing preflight exclusions are reused:
+indirect dispatch adds declarations and ordinary BPF IR, not new asm bodies.
+The original matching IR is annotated before its usual direct-call extraction.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import inspect
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/componentizer/whole_kernel'))
+
+
+def rows(path):
+    with path.open() as stream:
+        return list(csv.DictReader(stream, delimiter='\t'))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pipeline', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--plugin', type=Path, required=True)
+    parser.add_argument('--addresses', type=Path, required=True)
+    parser.add_argument('--kop-ids', type=Path, required=True)
+    parser.add_argument('--pairs', type=Path, required=True)
+    parser.add_argument('--workers', type=int, default=2)
+    args = parser.parse_args()
+    base, out = args.pipeline.resolve(), args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    work = ROOT / '.build/i-indirect'
+    work.mkdir(parents=True, exist_ok=True)
+    inputs = json.loads((base / 'inputs.json').read_text())
+    subprocess.run([sys.executable, str(ROOT / 'experiments/m2-busybox-set/canonical.py'),
+                    '--ir', inputs['ir'], '--image', inputs['image'],
+                    '--functions-out', str(out / 'functions.txt')], check=True)
+    revision = (base / 'driver-revision.txt').read_text().strip()
+    source = subprocess.check_output(['git', 'show', revision +
+                                     ':tools/componentizer/whole_kernel/run.py'], cwd=ROOT)
+    driver = type(sys)('indirect_census_driver')
+    driver.__file__ = str(ROOT / 'tools/componentizer/whole_kernel/run.py')
+    exec(compile(source, driver.__file__, 'exec'), driver.__dict__)
+    plugins = {}
+    for key in ('f', 'p', 'u', 'abi', 'machine', 'prune', 'root', 'context', 'inline', 'irq'):
+        path = base / (key + '.so')
+        if not path.exists(): continue
+        frozen = work / (key + '.so')
+        shutil.copyfile(path, frozen)
+        plugins[key] = frozen
+    for name in ('root-map.bc', 'arena.ll', 'machine-table.tsv'):
+        shutil.copyfile(base / name, work / name)
+    plugins['root_map'] = work / 'root-map.bc'
+    table, runtime = work / 'machine-table.tsv', work / 'arena.ll'
+    rules = {(x['kind'], x['asm_or_intrinsic_b64'], x['constraints_b64'],
+              x['signature_b64'], x['side_effect'], x['call_kind']): x['lowering']
+             for x in rows(table)}
+    import runpy
+    classify = runpy.run_path(str(base / 'koperation_generate.py'))['operation']
+    kop = {}
+    for line in args.kop_ids.read_text().splitlines():
+        name, ident = line.split('\t')
+        kop['P_X86_KOP_' + name.upper() + '_BTF_ID'] = ident
+    kwargs = {key: value for key, value in inputs.items()
+              if key in inspect.signature(driver.compile_unit).parameters}
+    for key in ('row', 'base', 'plugins', 'bound_pairs', 'p_table', 'runtime',
+                'form_rules', 'classify', 'kop_env'):
+        kwargs.pop(key, None)
+    kwargs['entry_mode'] = inputs['global_data_probe']
+    command = driver.command
+    lowered = set()
+    def dispatch_command(argv, log, env=None, timeout=120):
+        if str(argv[0]) == 'llc' and '-filetype=obj' in argv:
+            current = Path(argv[-3])
+            if current not in lowered and current.exists():
+                revised = current.with_name(current.stem + '-dispatch.bc')
+                rc = command(['opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
+                              '-load-pass-plugin=' + str(plugins['abi']),
+                              '-passes=ebpfos-indirect-dispatch,ebpfos-pack-defined-return,ebpfos-pack-defined-abi,verify', current, '-o', revised],
+                             log.with_name('indirect-' + log.name),
+                             {**(env or os.environ), 'EBPFOS_NATIVE_ADDRESSES': str(args.addresses.resolve()),
+                              'U_BOUND_PAIRS': str(args.pairs.resolve())}, timeout)
+                if rc:
+                    log.write_text('indirect_dispatch_failed; see indirect-' + log.name + '\n')
+                    return rc
+                revised.replace(current)
+                lowered.add(current)
+        return command(argv, log, env, timeout)
+    driver.command = dispatch_command
+    names = set((out / 'functions.txt').read_text().splitlines())
+    inventory = rows(base / 'inventory/functions.tsv')
+    chosen = [row for row in inventory if row['function'] in names]
+    if len(chosen) != len(names): raise RuntimeError('canonical inventory join changed')
+    excluded = {row['id']: row for row in rows(base / 'preflight.tsv')}
+    original = {row['id']: row for row in rows(base / 'coverage.tsv')}
+    results = [dict(original[row['id']]) for row in chosen if row['id'] in excluded]
+    driver.save_coverage(results, out)
+    (out / 'objects').mkdir(exist_ok=True)
+    selected = [row for row in chosen if row['id'] not in excluded]
+    selection = work / 'indirect-selection.txt'
+    selection.write_text(''.join(row['id'] + '\n' for row in selected))
+    annotated = work / 'indirect-lto.bc'
+    with (out / 'indirect-candidates.log').open('w') as log:
+        subprocess.run(['opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
+                        '-passes=ebpfos-indirect-candidates,verify', inputs['ir'],
+                        '-o', str(annotated)], stdout=log, stderr=log, check=True)
+    (out / 'inputs.json').write_text(json.dumps(dict(inputs, indirect_plugin=str(args.plugin.resolve()),
+        native_addresses=str(args.addresses.resolve()), kop_ids=str(args.kop_ids.resolve()),
+        pipeline=str(base)), indent=2) + '\n')
+    stream = work / 'stream'
+    stream.mkdir(exist_ok=True)
+    try:
+        with (out / 'split.log').open('w') as log, ThreadPoolExecutor(max_workers=args.workers) as pool:
+            process = subprocess.Popen([str(base / 'split'), '--input', str(annotated),
+                '--out', str(stream), '--selection-file', str(selection), '--constant-callbacks'],
+                stdout=subprocess.PIPE, stderr=log, text=True)
+            iterator = None
+            pending = []
+            def finish():
+                row, future, unit = pending.pop(0)
+                result = future.result()
+                result['link_unit'] = 'vmlinux'
+                result.pop('unit', None); result.pop('constant_callback_args', None)
+                results.append(result)
+                driver.save_coverage(results, out)
+                Path(unit).unlink(missing_ok=True)
+                print(len(results), row['function'], result['first_failure'], flush=True)
+            for line in process.stdout:
+                if not line.startswith('READY\t'): continue
+                _, ident, unit = line.rstrip().split('\t', 2)
+                if iterator is None:
+                    manifest = (stream / 'functions.tsv').open()
+                    iterator = csv.DictReader(manifest, delimiter='\t')
+                for row in iterator:
+                    if row['id'] == ident: break
+                else: raise RuntimeError('missing streamed unit ' + ident)
+                row = dict(row, unit=unit)
+                future = pool.submit(driver.compile_unit, row, out, plugins, args.pairs.resolve(),
+                    table, runtime, rules, classify, kop, **kwargs)
+                pending.append((row, future, unit))
+                if len(pending) >= args.workers: finish()
+            while pending: finish()
+            if process.wait(): raise RuntimeError('splitter failed')
+            if iterator is not None: manifest.close()
+        ready = [row for row in results if row['bpf_codegen'] == 'pass']
+        for batch, offset in enumerate(range(0, len(ready), 100)):
+            driver.load_batch(ready[offset:offset + 100], out, Path(inputs['image']), batch, 60,
+                ROOT / '.build/libbpf-syscall-probe/build/libbpf.a', kwargs['entry_mode'])
+            driver.save_coverage(results, out)
+        print('DONE canonical=', len(results), 'compiled=', len(ready),
+              'verified=', sum(row['verified'] == 'pass' for row in results), flush=True)
+    finally:
+        annotated.unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    main()
