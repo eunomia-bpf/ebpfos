@@ -229,6 +229,9 @@ static bool supported(StringRef opcode, const MCInst &instruction) {
          (opcode == "MOV" + stem + "ri" &&
           instruction.getOperand(1).isImm())))
       return true;
+    // Register-count shifts encode as SHL32r1_ND (BMI2) or SHL32rCL, never
+    // SHL32rr, so shift counts reach this table only as immediates (ri) or a
+    // fixed 1 (r1); ri8 covers the byte-immediate arithmetic encodings.
     for (StringRef operation : {"ADD", "SUB", "AND", "OR", "XOR",
                                 "SHL", "SHR", "SAR"})
       if ((opcode == operation.str() + stem + "rr" ||
@@ -552,9 +555,120 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
+                           std::string *liftedOpcode = nullptr) {
+  if (!isa<CallInst>(call) || !call->getType()->isVoidTy()) return false;
+  std::vector<BoundOperand> operands;
+  Value *memory = nullptr, *source = nullptr;
+  unsigned argument = 0;
+  bool immediate = false, memoryClobber = false;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{cc}"))
+        return false;
+      memoryClobber |= constraint.Codes.front() == "{memory}";
+      continue;
+    }
+    if (constraint.isMultipleAlternative || argument >= call->arg_size())
+      return false;
+    Value *value = call->getArgOperand(argument++);
+    BoundOperand bound;
+    if (constraint.isIndirect && constraint.Codes.size() == 1 &&
+        constraint.Codes.front() == "m" && !memory &&
+        value->getType()->isPointerTy()) {
+      memory = value;
+      bound.text = "(%r11)";
+    } else if (constraint.Type == InlineAsm::isInput &&
+               !constraint.isIndirect && !source &&
+               value->getType()->isIntegerTy() &&
+               (value->getType()->getIntegerBitWidth() == 32 ||
+                value->getType()->getIntegerBitWidth() == 64) &&
+               ((constraint.Codes.size() == 1 &&
+                 (constraint.Codes.front() == "r" ||
+                  constraint.Codes.front() == "i")) ||
+                (constraint.Codes.size() == 2 &&
+                 constraint.Codes[0] == "r" && constraint.Codes[1] == "i") ||
+                (constraint.Codes.size() == 2 &&
+                 constraint.Codes[0] == "i" && constraint.Codes[1] == "r"))) {
+      source = value;
+      immediate = constraint.Codes.front() != "r" && isa<ConstantInt>(value);
+      if (constraint.Codes.size() == 2 && isa<ConstantInt>(value))
+        immediate = true;
+      if (immediate)
+        bound.text = "$" + std::to_string(cast<ConstantInt>(value)->getSExtValue());
+      else {
+        if (constraint.Codes.size() == 1 && constraint.Codes.front() == "i")
+          return false;
+        bound.text = value->getType()->getIntegerBitWidth() == 32 ?
+            "%r12d" : "%r12";
+      }
+    } else {
+      return false;
+    }
+    operands.push_back(std::move(bound));
+  }
+  if (!memory || !source || argument != call->arg_size() ||
+      operands.size() != 2)
+    return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1)
+    return false;
+  const MCInst &instruction = instructions.front();
+  StringRef opcode = instructionInfo->getName(instruction.getOpcode());
+  unsigned bits = source->getType()->getIntegerBitWidth();
+  std::string stem = "MOV" + std::to_string(bits);
+  if (instruction.getFlags() || instruction.getNumOperands() != 6 ||
+      (opcode != stem + "mr" && opcode != stem + "mi" &&
+       opcode != stem + "mi32") ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
+          "R11" ||
+      !instruction.getOperand(1).isImm() ||
+      instruction.getOperand(1).getImm() != 1 ||
+      !instruction.getOperand(2).isReg() ||
+      instruction.getOperand(2).getReg() != 0 ||
+      !instruction.getOperand(3).isImm() ||
+      instruction.getOperand(3).getImm() != 0 ||
+      !instruction.getOperand(4).isReg() ||
+      instruction.getOperand(4).getReg() != 0)
+    return false;
+  const MCOperand &encoded = instruction.getOperand(5);
+  if (opcode == stem + "mr") {
+    if (immediate || !encoded.isReg() ||
+        StringRef(registerInfo->getName(encoded.getReg())) !=
+            (bits == 32 ? "R12D" : "R12"))
+      return false;
+  } else if (!immediate || !encoded.isImm()) {
+    return false;
+  }
+  if (liftedOpcode) *liftedOpcode = opcode.str();
+  IRBuilder<> builder(call);
+  FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
+  InlineAsm *barrier = InlineAsm::get(barrierType, "", "~{memory}", true);
+  if (memoryClobber) builder.CreateCall(barrier);
+  Value *value = encoded.isImm() ?
+      static_cast<Value *>(builder.getIntN(bits, encoded.getImm())) : source;
+  auto *store = builder.CreateStore(value, memory, true);
+  store->setAlignment(Align(1));
+  if (memoryClobber) builder.CreateCall(barrier);
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftCmpxchg(call, assembly)) return true;
   if (liftMemoryRmw(call, assembly)) return true;
+  if (liftMemoryMove(call, assembly)) return true;
   std::vector<BoundOperand> operands;
   std::map<std::string, Value *> registers;
   if (!bindOperands(*assembly, *call, operands, registers)) return false;
