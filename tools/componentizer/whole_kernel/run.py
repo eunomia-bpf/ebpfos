@@ -308,6 +308,16 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             ("root.bc" if checked_output_root and root_after_lowering else "p.bc"),
             "-o", folder / "pruned.bc"], {}))
     if "sections" in plugins:
+        if machine_imports:
+            machine_position = next(i for i, item in enumerate(stages)
+                                    if item[0] == "u_machine")
+            machine_argv = stages[machine_position][1]
+            early_input = machine_argv[-3]
+            machine_argv[-3] = folder / "sections-early.bc"
+            stages.insert(machine_position, ("u_sections_early", [
+                "opt", "-load-pass-plugin=" + str(plugins["sections"]),
+                "-passes=u-section-conventions,verify", early_input,
+                "-o", folder / "sections-early.bc"], {"U_SECTION_EARLY": "1"}))
         position = next(i for i, item in enumerate(stages) if item[0] == "p_lower")
         source = folder / ("machine.bc" if machine_imports else
                            "root-bound.bc" if checked_output_root and root_after_lowering else
@@ -322,8 +332,21 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                   verified="not_run", first_failure="",
                   koperation_classes="", evidence=str(folder))
     for stage, argv, extra in stages:
+        if stage == "u_sections_early":
+            decoded = subprocess.run(["llvm-dis", "-o", "-", str(argv[-3])],
+                                     capture_output=True)
+            if decoded.returncode == 0 and b"__ex_table" not in decoded.stdout:
+                machine_stage = next(item for item in stages if item[0] == "u_machine")
+                machine_stage[1][-3] = argv[-3]
+                continue
         log = folder / (stage + ".log")
         rc = command(argv, log, {**os.environ, **extra}, timeout=90)
+        if stage == "u_sections_early" and not rc and \
+                "U_SECTION_EX_LOWERED=0" in log.read_text():
+            # Use the original input when no exception entry was lowered.
+            # A no-op opt round trip can perturb BPF backend ordering.
+            machine_stage = next(item for item in stages if item[0] == "u_machine")
+            machine_stage[1][-3] = argv[-3]
         if stage == "entry_context" and not rc and not log.stat().st_size:
             # No caller effect was added. Keep the original module as the
             # link input, including its source filename and metadata.

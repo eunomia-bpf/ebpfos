@@ -2,6 +2,7 @@
 // Interpret x86 metadata-only sections before the instruction lifter runs.
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Metadata.h"
@@ -234,22 +235,107 @@ static std::optional<std::string> selectAlternative(
   return selected.trim().str();
 }
 
+// EX_TYPE_UACCESS identifies the exception handler, not the address space:
+// copy_from_kernel_nofault also uses it. A raw scalar load can address either
+// domain, so try both stock nofault readers and take the entry's fixup only
+// when neither succeeds.
+static std::optional<unsigned> faultLoadWidth(StringRef body) {
+  size_t section = body.find(".pushsection __ex_table");
+  if (section == StringRef::npos || body.count(".pushsection __ex_table") != 1 ||
+      body.contains(".altinstructions")) return std::nullopt;
+  StringRef code = body.take_front(section).trim();
+  if (!code.consume_front("1:")) return std::nullopt;
+  code = code.trim();
+  if (!code.consume_front("mov") || code.empty()) return std::nullopt;
+  unsigned width;
+  switch (code.front()) {
+  case 'b': width = 8; break;
+  case 'w': width = 16; break;
+  case 'l': width = 32; break;
+  case 'q': width = 64; break;
+  default: return std::nullopt;
+  }
+  if (code.drop_front().trim() != "$1,$0") return std::nullopt;
+  StringRef table = body.drop_front(section);
+  size_t end = table.find(".popsection");
+  if (end == StringRef::npos ||
+      !table.drop_front(end + strlen(".popsection")).trim().empty())
+    return std::nullopt;
+  SmallVector<StringRef, 4> words;
+  SmallVector<StringRef, 12> lines;
+  table.take_front(end).split(lines, '\n');
+  for (StringRef line : lines) {
+    line = line.trim();
+    if (line.consume_front(".long")) words.push_back(line.trim());
+  }
+  if (words.size() != 3 || words[0] != "(1b) - ." ||
+      words[1] != "(${2:l}) - ." ||
+      ConstantExpression(words[2]).value() != 3)
+    return std::nullopt;
+  return width;
+}
+
+static bool lowerFaultLoad(CallBrInst *branch, StringRef body) {
+  if (branch->getNumIndirectDests() != 1 || branch->arg_size() != 1 ||
+      !branch->getType()->isIntegerTy() ||
+      !branch->getArgOperand(0)->getType()->isPointerTy()) return false;
+  auto width = faultLoadWidth(body);
+  if (!width || branch->getType()->getIntegerBitWidth() != *width)
+    return false;
+  IRBuilder<> slots(&*branch->getFunction()->getEntryBlock().getFirstInsertionPt());
+  Value *userSlot = slots.CreateAlloca(branch->getType());
+  Value *kernelSlot = slots.CreateAlloca(branch->getType());
+  slots.CreateStore(Constant::getNullValue(branch->getType()), userSlot);
+  slots.CreateStore(Constant::getNullValue(branch->getType()), kernelSlot);
+  IRBuilder<> builder(branch);
+  FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
+      {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
+  Value *source = branch->getArgOperand(0);
+  Value *length = builder.getInt32(*width / 8);
+  Value *user = ConstantExpr::getIntToPtr(builder.getInt64(112), builder.getPtrTy());
+  Value *kernel = ConstantExpr::getIntToPtr(builder.getInt64(113), builder.getPtrTy());
+  Value *userError = builder.CreateCall(helper, user,
+                                       {userSlot, length, source});
+  Value *kernelError = builder.CreateCall(helper, kernel,
+                                         {kernelSlot, length, source});
+  Value *userSucceeded = builder.CreateICmpEQ(userError, builder.getInt64(0));
+  Value *kernelSucceeded = builder.CreateICmpEQ(kernelError, builder.getInt64(0));
+  branch->replaceAllUsesWith(builder.CreateSelect(userSucceeded,
+      builder.CreateLoad(branch->getType(), userSlot),
+      builder.CreateLoad(branch->getType(), kernelSlot)));
+  builder.CreateCondBr(builder.CreateNot(builder.CreateOr(userSucceeded,
+                                                         kernelSucceeded)),
+                       branch->getIndirectDest(0), branch->getDefaultDest());
+  branch->eraseFromParent();
+  return true;
+}
+
 struct SectionConventions : PassInfoMixin<SectionConventions> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
+    unsigned exceptionLoads = 0;
+    bool early = std::getenv("U_SECTION_EARLY") != nullptr;
     const auto features = cpuFeatures();
-    std::string moduleAsm = withoutMetadataSections(module.getModuleInlineAsm());
+    std::string moduleAsm = early ? module.getModuleInlineAsm() :
+        withoutMetadataSections(module.getModuleInlineAsm());
     if (moduleAsm != module.getModuleInlineAsm()) {
       module.setModuleInlineAsm(moduleAsm);
       changed = true;
     }
     for (Function &function : module)
       for (BasicBlock &block : function)
-        for (Instruction &instruction : block) {
+        for (Instruction &instruction : make_early_inc_range(block)) {
           auto *call = dyn_cast<CallBase>(&instruction);
           if (!call) continue;
           auto *old = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!old) continue;
+          if (auto *branch = dyn_cast<CallBrInst>(call))
+            if (lowerFaultLoad(branch, old->getAsmString())) {
+              changed = true;
+              ++exceptionLoads;
+              continue;
+            }
+          if (early) continue;
           std::string body = withoutMetadataSections(old->getAsmString());
           auto selected = selectAlternative(body, features);
           if (selected)
@@ -268,6 +354,7 @@ struct SectionConventions : PassInfoMixin<SectionConventions> {
               old->canThrow()));
           changed = true;
         }
+    if (early) errs() << "U_SECTION_EX_LOWERED=" << exceptionLoads << '\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
