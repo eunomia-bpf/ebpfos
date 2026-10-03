@@ -1,0 +1,346 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+
+#include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Intrinsics.h"
+#include "llvm/MC/MCAsmInfo.h"
+#include "llvm/MC/MCContext.h"
+#include "llvm/MC/MCInst.h"
+#include "llvm/MC/MCInstrInfo.h"
+#include "llvm/MC/MCObjectFileInfo.h"
+#include "llvm/MC/MCRegisterInfo.h"
+#include "llvm/MC/MCStreamer.h"
+#include "llvm/MC/MCSubtargetInfo.h"
+#include "llvm/MC/TargetRegistry.h"
+#include "llvm/MC/MCParser/MCAsmParser.h"
+#include "llvm/MC/MCParser/MCTargetAsmParser.h"
+#include "llvm/Support/MemoryBuffer.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/TargetSelect.h"
+#include "llvm/TargetParser/Triple.h"
+#include <cctype>
+#include <map>
+#include <memory>
+#include <set>
+#include <string>
+#include <vector>
+
+namespace asm_lifter {
+using namespace llvm;
+
+struct RecordingStreamer final : MCStreamer {
+  SmallVector<MCInst> instructions;
+  explicit RecordingStreamer(MCContext &context) : MCStreamer(context) {}
+  bool emitSymbolAttribute(MCSymbol *, MCSymbolAttr) override { return true; }
+  void emitCommonSymbol(MCSymbol *, uint64_t, Align) override {}
+  void emitZerofill(MCSection *, MCSymbol *, uint64_t, Align, SMLoc) override {}
+  void emitInstruction(const MCInst &instruction,
+                       const MCSubtargetInfo &) override {
+    instructions.push_back(instruction);
+  }
+};
+
+struct BoundOperand {
+  std::string text;
+  std::string reg;
+  Value *value = nullptr;
+};
+
+static std::string registerText(unsigned number, unsigned bits) {
+  std::string base = "r" + std::to_string(number);
+  return "%" + base + (bits == 32 ? "d" : "");
+}
+
+static std::string registerKey(StringRef name) {
+  // Constraint-bound scratch registers use only r10-r15. Unknown registers
+  // fail the lift, including implicit fixed-register operands.
+  for (unsigned number = 10; number <= 15; ++number) {
+    std::string prefix = "R" + std::to_string(number);
+    if (name == prefix || name == prefix + "D") return prefix;
+  }
+  return {};
+}
+
+static bool bindOperands(const InlineAsm &assembly, CallBase &call,
+                 std::vector<BoundOperand> &operands,
+                 std::map<std::string, Value *> &registers) {
+  if (!isa<CallInst>(call) || assembly.hasSideEffects() ||
+      !call.getType()->isIntegerTy() ||
+      (call.getType()->getIntegerBitWidth() != 32 &&
+       call.getType()->getIntegerBitWidth() != 64))
+    return false;
+  unsigned bits = call.getType()->getIntegerBitWidth();
+  auto constraints = assembly.ParseConstraints();
+  unsigned outputs = 0, argument = 0, nextRegister = 11;
+  for (const auto &constraint : constraints) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{cc}"))
+        return false;
+      continue;
+    }
+    if (constraint.isIndirect || constraint.isMultipleAlternative ||
+        constraint.Codes.size() != 1)
+      return false;
+    StringRef code = constraint.Codes.front();
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput) {
+      if (++outputs != 1 || (code != "r" && code != "q" && code != "er"))
+        return false;
+      bound.reg = "R10";
+      bound.text = registerText(10, bits);
+    } else if (constraint.Type == InlineAsm::isInput) {
+      if (argument >= call.arg_size()) return false;
+      bound.value = call.getArgOperand(argument++);
+      if (code == "0") {
+        if (operands.empty() || !bound.value->getType()->isIntegerTy(bits))
+          return false;
+        bound = operands.front();
+        bound.value = call.getArgOperand(argument - 1);
+      } else if (code == "r" || code == "q" || code == "er") {
+        if (nextRegister > 15 || !bound.value->getType()->isIntegerTy() ||
+            (bound.value->getType()->getIntegerBitWidth() != 32 &&
+             bound.value->getType()->getIntegerBitWidth() != 64))
+          return false;
+        bound.reg = "R" + std::to_string(nextRegister);
+        bound.text = registerText(nextRegister++,
+            bound.value->getType()->getIntegerBitWidth());
+      } else if (code == "i" || code == "I" || code == "n") {
+        auto *constant = dyn_cast<ConstantInt>(bound.value);
+        if (!constant || constant->getBitWidth() > 64) return false;
+        bound.text = "$" + std::to_string(constant->getSExtValue());
+      } else {
+        return false;
+      }
+      if (!bound.reg.empty()) registers[bound.reg] = bound.value;
+    } else {
+      return false;
+    }
+    operands.push_back(std::move(bound));
+  }
+  return outputs == 1 && argument == call.arg_size();
+}
+
+static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
+                   std::string &expanded) {
+  if (body.contains('.') || body.contains('\\') ||
+      body.contains('%') && body.contains("$${"))
+    return false; // Metadata sections, labels and macro escapes belong upstream.
+  for (size_t i = 0; i < body.size();) {
+    if (body[i] != '$') { expanded += body[i++]; continue; }
+    if (i + 1 < body.size() && body[i + 1] == '$') {
+      expanded += '$'; i += 2; continue;
+    }
+    size_t start = i + 1;
+    bool braced = start < body.size() && body[start] == '{';
+    if (braced) ++start;
+    size_t end = start;
+    while (end < body.size() && std::isdigit(static_cast<unsigned char>(body[end])))
+      ++end;
+    if (end == start) return false;
+    unsigned index = 0;
+    for (size_t digit = start; digit < end; ++digit) {
+      index = index * 10 + (body[digit] - '0');
+      if (index >= operands.size()) return false;
+    }
+    if (index >= operands.size()) return false;
+    char modifier = 0;
+    if (braced) {
+      if (end + 1 < body.size() && body[end] == ':') {
+        modifier = body[end + 1];
+        end += 2;
+      }
+      if (end >= body.size() || body[end++] != '}') return false;
+    }
+    const BoundOperand &operand = operands[index];
+    if (modifier) {
+      if (operand.reg.empty() || (modifier != 'q' && modifier != 'k'))
+        return false;
+      unsigned number = std::stoul(operand.reg.substr(1));
+      expanded += registerText(number, modifier == 'q' ? 64 : 32);
+    } else {
+      expanded += operand.text;
+    }
+    i = end;
+  }
+  return true;
+}
+
+static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
+                  std::unique_ptr<MCRegisterInfo> &registerInfo,
+                  std::unique_ptr<MCInstrInfo> &instructionInfo) {
+  static const bool initialized = [] {
+    InitializeAllTargetInfos();
+    InitializeAllTargetMCs();
+    InitializeAllAsmParsers();
+    return true;
+  }();
+  (void)initialized;
+  Triple triple("x86_64-pc-linux-gnu");
+  std::string error;
+  const Target *target = TargetRegistry::lookupTarget(triple.str(), error);
+  if (!target) return false;
+  MCTargetOptions options;
+  registerInfo.reset(target->createMCRegInfo(triple.str()));
+  auto asmInfo = std::unique_ptr<MCAsmInfo>(
+      target->createMCAsmInfo(*registerInfo, triple.str(), options));
+  instructionInfo.reset(target->createMCInstrInfo());
+  auto subtarget = std::unique_ptr<MCSubtargetInfo>(
+      target->createMCSubtargetInfo(triple.str(), "x86-64", ""));
+  if (!asmInfo || !instructionInfo || !subtarget) return false;
+  SourceMgr source;
+  source.setDiagHandler([](const SMDiagnostic &, void *) {});
+  source.AddNewSourceBuffer(MemoryBuffer::getMemBufferCopy(text), SMLoc());
+  MCContext context(triple, asmInfo.get(), registerInfo.get(), subtarget.get(),
+                    &source, &options);
+  auto objectInfo = std::unique_ptr<MCObjectFileInfo>(
+      target->createMCObjectFileInfo(context, false));
+  context.setObjectFileInfo(objectInfo.get());
+  RecordingStreamer streamer(context);
+  auto parser = std::unique_ptr<MCAsmParser>(
+      createMCAsmParser(source, context, streamer, *asmInfo));
+  auto targetParser = std::unique_ptr<MCTargetAsmParser>(
+      target->createMCAsmParser(*subtarget, *parser, *instructionInfo, options));
+  if (!targetParser) return false;
+  parser->setTargetParser(*targetParser);
+  if (parser->Run(false) || streamer.instructions.empty()) return false;
+  instructions.append(streamer.instructions.begin(), streamer.instructions.end());
+  return true;
+}
+
+static bool supported(StringRef opcode, const MCInst &instruction) {
+  if (instruction.getFlags() || instruction.getNumOperands() < 2) return false;
+  for (unsigned bits : {32U, 64U}) {
+    std::string stem = std::to_string(bits);
+    if ((opcode == "MOV" + stem + "rr" ||
+         opcode == "BSF" + stem + "rr" ||
+         opcode == "BSR" + stem + "rr") &&
+        instruction.getNumOperands() == 2 &&
+        instruction.getOperand(0).isReg() && instruction.getOperand(1).isReg())
+      return true;
+    for (StringRef operation : {"ADD", "SUB", "AND", "OR", "XOR",
+                                "SHL", "SHR", "SAR"})
+      if ((opcode == operation.str() + stem + "rr" ||
+           opcode == operation.str() + stem + "ri" ||
+           opcode == operation.str() + stem + "ri8") &&
+          instruction.getNumOperands() == 3 &&
+          instruction.getOperand(0).isReg() &&
+          instruction.getOperand(1).isReg() &&
+          (instruction.getOperand(2).isReg() ||
+           instruction.getOperand(2).isImm()))
+        return true;
+  }
+  return false;
+}
+
+static Value *bitIndex(IRBuilder<> &builder, Value *input, bool first) {
+  unsigned bits = input->getType()->getIntegerBitWidth();
+  Value *work = input;
+  Value *index = builder.getIntN(bits, 0);
+  for (unsigned step = bits / 2; step; step /= 2) {
+    Value *shifted = builder.CreateLShr(work, step);
+    Value *choose = first ? builder.CreateICmpEQ(
+        builder.CreateAnd(work, ConstantInt::get(input->getType(),
+            APInt::getLowBitsSet(bits, step))), builder.getIntN(bits, 0)) :
+        builder.CreateICmpNE(shifted, builder.getIntN(bits, 0));
+    work = builder.CreateSelect(choose, shifted, work);
+    index = builder.CreateAdd(index, builder.CreateSelect(
+        choose, builder.getIntN(bits, step), builder.getIntN(bits, 0)));
+  }
+  return index;
+}
+
+static bool lift(CallBase *call, InlineAsm *assembly) {
+  std::vector<BoundOperand> operands;
+  std::map<std::string, Value *> registers;
+  if (!bindOperands(*assembly, *call, operands, registers)) return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo)) return false;
+  // Validate the whole stream before mutating IR. Only bound registers may
+  // participate; unsupported opcodes leave the original call untouched.
+  std::set<std::string> initialized;
+  for (const auto &[reg, value] : registers)
+    if (value) initialized.insert(reg);
+  for (const MCInst &instruction : instructions) {
+    StringRef opcode = instructionInfo->getName(instruction.getOpcode());
+    if (!supported(opcode, instruction)) return false;
+    for (const MCOperand &operand : instruction)
+      if (operand.isReg() &&
+          registerKey(registerInfo->getName(operand.getReg())).empty())
+        return false;
+    for (unsigned i = 1; i < instruction.getNumOperands(); ++i) {
+      const MCOperand &operand = instruction.getOperand(i);
+      if (operand.isReg() && !initialized.count(
+          registerKey(registerInfo->getName(operand.getReg()))))
+        return false;
+    }
+    initialized.insert(registerKey(
+        registerInfo->getName(instruction.getOperand(0).getReg())));
+  }
+  if (!initialized.count(operands.front().reg)) return false;
+  IRBuilder<> builder(call);
+  auto read = [&](const MCOperand &operand, unsigned bits) -> Value * {
+    if (operand.isImm())
+      return ConstantInt::get(builder.getIntNTy(bits), operand.getImm());
+    std::string key = registerKey(registerInfo->getName(operand.getReg()));
+    Value *value = registers[key];
+    if (!value) return nullptr;
+    if (value->getType()->getIntegerBitWidth() > bits)
+      return builder.CreateTrunc(value, builder.getIntNTy(bits));
+    if (value->getType()->getIntegerBitWidth() < bits)
+      return builder.CreateZExt(value, builder.getIntNTy(bits));
+    return value;
+  };
+  for (const MCInst &instruction : instructions) {
+    StringRef opcode = instructionInfo->getName(instruction.getOpcode());
+    unsigned bits = opcode.contains("64") ? 64 : 32;
+    Value *left = nullptr, *right = nullptr, *result = nullptr;
+    if (opcode.starts_with("MOV") || opcode.starts_with("BSF") ||
+        opcode.starts_with("BSR")) {
+      right = read(instruction.getOperand(1), bits);
+      if (!right) return false;
+      if (opcode.starts_with("MOV")) result = right;
+      else {
+        Value *index = bitIndex(builder, right, opcode.starts_with("BSF"));
+        Value *old = read(instruction.getOperand(0), bits);
+        result = builder.CreateSelect(builder.CreateICmpEQ(
+            right, builder.getIntN(bits, 0)),
+            old ? old : builder.getIntN(bits, 0), index);
+      }
+    } else {
+      left = read(instruction.getOperand(1), bits);
+      right = read(instruction.getOperand(2), bits);
+      if (!left || !right) return false;
+      if (opcode.starts_with("ADD")) result = builder.CreateAdd(left, right);
+      else if (opcode.starts_with("SUB")) result = builder.CreateSub(left, right);
+      else if (opcode.starts_with("AND")) result = builder.CreateAnd(left, right);
+      else if (opcode.starts_with("OR")) result = builder.CreateOr(left, right);
+      else if (opcode.starts_with("XOR")) result = builder.CreateXor(left, right);
+      else {
+        Value *shift = builder.CreateAnd(right, builder.getIntN(bits, bits - 1));
+        if (opcode.starts_with("SHL")) result = builder.CreateShl(left, shift);
+        else if (opcode.starts_with("SHR")) result = builder.CreateLShr(left, shift);
+        else result = builder.CreateAShr(left, shift);
+      }
+    }
+    std::string destination = registerKey(
+        registerInfo->getName(instruction.getOperand(0).getReg()));
+    registers[destination] = result;
+  }
+  Value *result = registers[operands.front().reg];
+  if (!result) return false;
+  if (result->getType() != call->getType())
+    result = builder.CreateZExtOrTrunc(result, call->getType());
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+} // namespace asm_lifter

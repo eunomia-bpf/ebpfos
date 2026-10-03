@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Compare native x86 inline asm with the same module after MC opcode lifting.
+
+Every fixture is a real inline-asm template the lifter accepts; the native
+module is the identical template with the function renamed, so a mismatch is a
+defect in the lifter, reported with the exact failing input.
+"""
+from pathlib import Path
+import os
+import subprocess
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = ROOT / "tools/componentizer/plan/x86_ir_pass.cpp"
+BODY = r'''
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-pc-linux-gnu"
+define i32 @lift_bsf32(i32 %a, i32 %old) {
+  %v = call i32 asm "bsfl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
+  ret i32 %v
+}
+define i64 @lift_bsr64(i64 %a) {
+  %v = call i64 asm "bsrq $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %a)
+  ret i64 %v
+}
+define i32 @lift_bsr64_tied(i64 %a, i32 %old) {
+  %v = call i32 asm "bsrq $1,${0:q}", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i32 %old)
+  ret i32 %v
+}
+define i32 @lift_bsr32(i32 %a, i32 %old) {
+  %v = call i32 asm "bsrl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
+  ret i32 %v
+}
+define i32 @lift_mov(i32 %a) {
+  %v = call i32 asm "movl $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i64 @lift_movq(i64 %a) {
+  %v = call i64 asm "movq $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %a)
+  ret i64 %v
+}
+define i32 @lift_add(i32 %a, i32 %old) {
+  %v = call i32 asm "addl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
+  ret i32 %v
+}
+define i32 @lift_sub(i32 %a, i32 %old) {
+  %v = call i32 asm "subl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
+  ret i32 %v
+}
+define i32 @lift_and(i32 %a, i32 %old) {
+  %v = call i32 asm "andl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
+  ret i32 %v
+}
+define i32 @lift_or(i32 %a, i32 %old) {
+  %v = call i32 asm "orl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
+  ret i32 %v
+}
+define i32 @lift_xor(i32 %a, i32 %old) {
+  %v = call i32 asm "xorl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
+  ret i32 %v
+}
+define i64 @lift_addq(i64 %a, i64 %old) {
+  %v = call i64 asm "addq $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %old)
+  ret i64 %v
+}
+define i64 @lift_subq(i64 %a, i64 %old) {
+  %v = call i64 asm "subq $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %old)
+  ret i64 %v
+}
+define i64 @lift_andq(i64 %a, i64 %old) {
+  %v = call i64 asm "andq $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %old)
+  ret i64 %v
+}
+define i64 @lift_orq(i64 %a, i64 %old) {
+  %v = call i64 asm "orq $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %old)
+  ret i64 %v
+}
+define i64 @lift_xorq(i64 %a, i64 %old) {
+  %v = call i64 asm "xorq $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %old)
+  ret i64 %v
+}
+define i32 @lift_addi(i32 %a) {
+  %v = call i32 asm "addl $$7,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i32 @lift_subi(i32 %a) {
+  %v = call i32 asm "subl $$7,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i32 @lift_andi(i32 %a) {
+  %v = call i32 asm "andl $$15,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i32 @lift_ori(i32 %a) {
+  %v = call i32 asm "orl $$9,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i32 @lift_xori(i32 %a) {
+  %v = call i32 asm "xorl $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i64 @lift_addqi(i64 %a) {
+  %v = call i64 asm "addq $$7,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a)
+  ret i64 %v
+}
+define i64 @lift_andqi(i64 %a) {
+  %v = call i64 asm "andq $$15,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a)
+  ret i64 %v
+}
+define i32 @lift_shl(i32 %old) {
+  %v = call i32 asm "shll $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %old)
+  ret i32 %v
+}
+define i32 @lift_shr(i32 %old) {
+  %v = call i32 asm "shrl $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %old)
+  ret i32 %v
+}
+define i32 @lift_sar(i32 %old) {
+  %v = call i32 asm "sarl $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %old)
+  ret i32 %v
+}
+define i64 @lift_shlq(i64 %old) {
+  %v = call i64 asm "shlq $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %old)
+  ret i64 %v
+}
+define i64 @lift_shrq(i64 %old) {
+  %v = call i64 asm "shrq $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %old)
+  ret i64 %v
+}
+define i64 @lift_sarq(i64 %old) {
+  %v = call i64 asm "sarq $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %old)
+  ret i64 %v
+}
+define i32 @lift_sequence(i32 %a, i32 %b) {
+  %v = call i32 asm "movl $1,$0; addl $2,$0", "=r,r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %b)
+  ret i32 %v
+}
+'''
+HARNESS = r'''
+#include <stdio.h>
+#define DEC1_32(n) extern unsigned lift_##n(unsigned), native_##n(unsigned);
+#define DEC2_32(n) extern unsigned lift_##n(unsigned,unsigned), native_##n(unsigned,unsigned);
+#define DEC1_64(n) extern unsigned long long lift_##n(unsigned long long), native_##n(unsigned long long);
+#define DEC2_64(n) extern unsigned long long lift_##n(unsigned long long,unsigned long long), native_##n(unsigned long long,unsigned long long);
+DEC2_32(bsf32) DEC2_32(bsr32) DEC1_32(mov) DEC2_32(add) DEC2_32(sub)
+DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
+DEC1_32(ori) DEC1_32(xori) DEC1_32(shl) DEC1_32(shr) DEC1_32(sar) DEC2_32(sequence)
+DEC1_64(bsr64) DEC2_64(bsr64_tied) DEC1_64(movq) DEC2_64(addq) DEC2_64(subq)
+DEC2_64(andq) DEC2_64(orq) DEC2_64(xorq) DEC1_64(addqi) DEC1_64(andqi)
+DEC1_64(shlq) DEC1_64(shrq) DEC1_64(sarq)
+static unsigned long long seed = 0x31a68c9de4b72f05ULL;
+static unsigned long long random_word(void) {
+  seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
+}
+#define CHECK1_32(name) do { unsigned v=(unsigned)random_word(); \
+  unsigned L=lift_##name(v), N=native_##name(v); if (L!=N) { \
+  fprintf(stderr,#name" mismatch: v=0x%08x lift=0x%08x native=0x%08x\n",v,L,N); return 1; } } while (0)
+#define CHECK2_32(name) do { unsigned a=(unsigned)random_word(), b=(unsigned)random_word(); \
+  unsigned L=lift_##name(a,b), N=native_##name(a,b); if (L!=N) { \
+  fprintf(stderr,#name" mismatch: a=0x%08x b=0x%08x lift=0x%08x native=0x%08x\n",a,b,L,N); return 1; } } while (0)
+#define CHECK1_64(name) do { unsigned long long v=random_word(); \
+  unsigned long long L=lift_##name(v), N=native_##name(v); if (L!=N) { \
+  fprintf(stderr,#name" mismatch: v=0x%016llx lift=0x%016llx native=0x%016llx\n",v,L,N); return 1; } } while (0)
+#define CHECK2_64(name) do { unsigned long long a=random_word(), b=random_word(); \
+  unsigned long long L=lift_##name(a,b), N=native_##name(a,b); if (L!=N) { \
+  fprintf(stderr,#name" mismatch: a=0x%016llx b=0x%016llx lift=0x%016llx native=0x%016llx\n",a,b,L,N); return 1; } } while (0)
+int main(void) {
+  for (unsigned i = 0; i < 100000; ++i) {
+    CHECK2_32(bsf32); CHECK2_32(bsr32); CHECK2_32(add); CHECK2_32(sub);
+    CHECK2_32(and); CHECK2_32(or); CHECK2_32(xor); CHECK2_32(sequence);
+    CHECK1_32(mov); CHECK1_32(addi); CHECK1_32(subi); CHECK1_32(andi);
+    CHECK1_32(ori); CHECK1_32(xori); CHECK1_32(shl); CHECK1_32(shr); CHECK1_32(sar);
+    CHECK2_64(addq); CHECK2_64(subq); CHECK2_64(andq); CHECK2_64(orq); CHECK2_64(xorq);
+    CHECK1_64(movq); CHECK1_64(addqi); CHECK1_64(andqi);
+    CHECK1_64(shlq); CHECK1_64(shrq); CHECK1_64(sarq);
+    unsigned long long x = random_word();
+    if (x && lift_bsr64(x) != native_bsr64(x)) {
+      fprintf(stderr,"bsr64 mismatch: v=0x%016llx lift=0x%016llx native=0x%016llx\n",
+              x, lift_bsr64(x), native_bsr64(x));
+      return 1;
+    }
+    unsigned long long old = random_word();
+    if (lift_bsr64_tied(x, (unsigned)old) != native_bsr64_tied(x, (unsigned)old)) {
+      fprintf(stderr,"bsr64_tied mismatch: v=0x%016llx old=0x%08x\n",
+              x, (unsigned)old);
+      return 1;
+    }
+  }
+  puts("30 MC opcode fixtures x 100000 inputs: match");
+}
+'''
+
+
+def run(*args, **kwargs):
+    subprocess.run([str(arg) for arg in args], check=True, **kwargs)
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix="asm-lifter-") as directory:
+        out = Path(directory)
+        plugin = out / "pass.so"
+        flags = subprocess.check_output(
+            ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes", "mc", "mcparser"],
+            text=True).split()
+        run("clang++", "-fPIC", "-shared", SOURCE, "-o", plugin,
+            *flags, "-Wl,-z,defs")
+        (out / "native.ll").write_text(BODY.replace("@lift_", "@native_"))
+        (out / "input.ll").write_text(BODY)
+        (out / "table.tsv").write_text("")
+        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
+            out / "native.ll", "-o", out / "native.o")
+        run("opt", "-load-pass-plugin=" + str(plugin),
+            "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
+            out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        remaining = [line for line in (out / "lifted.ll").read_text().splitlines()
+                     if ' asm "' in line]
+        if remaining:
+            raise RuntimeError("a differential fixture remained inline assembly: " +
+                               remaining[0])
+        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
+            out / "lifted.ll", "-o", out / "lifted.o")
+        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+            out / "lifted.ll", "-o", out / "lifted-bpf.o")
+        (out / "harness.c").write_text(HARNESS)
+        run("clang", "-O2", out / "harness.c", out / "native.o",
+            out / "lifted.o", "-o", out / "compare")
+        run(out / "compare")
+
+
+if __name__ == "__main__":
+    main()
