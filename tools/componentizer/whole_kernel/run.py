@@ -151,7 +151,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                      folder / ("pruned.bc" if prune_dead_data else "p.bc"),
                      "-o", folder / "u.bc"],
          {"U_BOUND_PAIRS": str(bound_pairs)}),
-        ("arena_link", ["llvm-link", folder / "u.bc", runtime,
+        ("arena_link", ["llvm-link", folder / ("context.bc" if "context" in plugins else "u.bc"), runtime,
                         "-o", folder / "linked.bc"], {}),
         ("arena_abi", ["opt", "-load-pass-plugin=" + str(plugins["abi"]),
                        "-passes=" + ("ebpfos-pack-defined-return,"
@@ -178,6 +178,12 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             "-internalize-public-api-list=" + public_api,
             folder / "abi.bc", "-o",
             folder / "callbacks.bc"], {}))
+    if "context" in plugins:
+        position = next(i for i, (stage, _, _) in enumerate(stages) if stage == "arena_link")
+        stages.insert(position, ("entry_context", [
+            "opt", "-load-pass-plugin=" + str(plugins["context"]),
+            "-passes=u-entry-context,verify", folder / "u.bc", "-o",
+            folder / "context.bc"], {}))
     if checked_output_root:
         stages.insert(1, ("root_link", ["llvm-link", folder / "entry.bc",
                                          plugins["root_map"], "-o",
@@ -389,6 +395,10 @@ def main():
                         help="lower signed 64x64-to-128 comparison arithmetic")
     parser.add_argument("--machine-imports", action="store_true",
                         help="lower recognized x86 machine imports before P retargeting")
+    parser.add_argument("--entry-context", action="store_true",
+                        help="supply inferred caller preemption context to synthetic entries")
+    parser.add_argument("--entry-context-revision",
+                        help="committed caller-context pass revision; defaults to --pass-revision")
     parser.add_argument("--constant-callbacks", action="store_true",
                         help="copy constant callback bodies and specialize internal calls")
     parser.add_argument("--checked-output-root", "--checked-root-bytes",
@@ -442,6 +452,11 @@ def main():
     f_revision = subprocess.check_output(
         ["git", "rev-parse", args.f_revision or revision], cwd=ROOT,
         text=True).strip()
+    context_revision = None
+    if args.entry_context:
+        context_revision = subprocess.check_output(
+            ["git", "rev-parse", args.entry_context_revision or revision],
+            cwd=ROOT, text=True).strip()
     root_revision = None
     if args.checked_output_root:
         root_revision = subprocess.check_output(
@@ -462,6 +477,8 @@ def main():
         "pack_defined_return": args.pack_defined_return,
         "lower_wide_mul_compare": args.lower_wide_mul_compare,
         "machine_imports": args.machine_imports,
+        "entry_context": args.entry_context,
+        "entry_context_revision": context_revision,
         "constant_callbacks": args.constant_callbacks,
         "checked_output_root": args.checked_output_root,
         "checked_root_mode": args.checked_root_mode,
@@ -472,11 +489,12 @@ def main():
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
+        previous.setdefault("entry_context", False)
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
-                "machine_imports", "checked_output_root",
+                "machine_imports", "entry_context", "entry_context_revision", "checked_output_root",
                 "checked_output_root_revision", "checked_root_mode",
                 "constant_callbacks", "checked_root_entries",
                 "global_data_probe")):
@@ -516,6 +534,10 @@ def main():
         plugins["machine"] = out / "machine.so"
         snapshot_plugin(revision, "tools/componentizer/imports/machine.cpp",
                         plugins["machine"], out / "machine-build.log")
+    if args.entry_context:
+        plugins["context"] = out / "context.so"
+        snapshot_plugin(context_revision, "tools/componentizer/imports/entry_context.cpp",
+                        plugins["context"], out / "context-build.log")
     if args.checked_output_root:
         plugins["root"] = out / "root.so"
         snapshot_plugin(root_revision, "tools/componentizer/plan/entry_root/pass.cpp",

@@ -25,6 +25,11 @@ If no argument passes the static range walk, this mode can bind the first null
 argument with a conditional direct scalar access and no null check. It leaves
 loaded pointers outside this fallback. The stock verifier checks the actual
 BPF accesses to the map value; this fallback makes no static range claim.
+Required-path locked inline assembly also qualifies when LLVM's indirect
+operand constraints identify memory rooted in the argument. Direct register
+outputs and clobbers do not consume argument operands. This normalizes the
+same root requirement as an LLVM atomic instruction; P's lowering and the
+stock verifier still check the actual operation and its memory access.
 The whole-kernel load census uses this mode by default with 16 values of
 4096 bytes. Pass `--checked-output-root 0` to measure the unbound entry.
 `experiments/p-planner/entry-root/build-current.sh` records one exact build;

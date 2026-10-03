@@ -7,6 +7,7 @@
 #include <llvm/IR/Constants.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/IRBuilder.h>
+#include <llvm/IR/InlineAsm.h>
 #include <llvm/IR/Instructions.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IR/IntrinsicInst.h>
@@ -170,6 +171,25 @@ static bool entryDereference(Value *argument, Function &function,
     else if (auto *copy = dyn_cast<MemTransferInst>(&instruction))
       pointer = copy->getDest();
     if (pointer && getUnderlyingObject(pointer) == argument) return true;
+    if (auto *call = dyn_cast<CallInst>(&instruction))
+      if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
+          assembly && StringRef(assembly->getAsmString()).contains("lock ")) {
+        // LLVM's indirect constraints identify the actual memory arguments;
+        // register outputs do not consume call operands. A locked memory
+        // operation on this required path needs a valid diagnostic root just
+        // like an AtomicRMWInst. P still lowers the operation, and the stock
+        // verifier checks its complete memory proof.
+        unsigned operand = 0;
+        for (const InlineAsm::ConstraintInfo &constraint : assembly->ParseConstraints()) {
+          if (constraint.Type == InlineAsm::isClobber ||
+              (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect))
+            continue;
+          if (operand >= call->arg_size()) break;
+          Value *value = call->getArgOperand(operand++);
+          if (constraint.isIndirect && value->getType()->isPointerTy() &&
+              getUnderlyingObject(value) == argument) return true;
+        }
+      }
     if (depth == 0)
       if (auto *call = dyn_cast<CallInst>(&instruction))
         if (Function *callee = call->getCalledFunction();

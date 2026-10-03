@@ -53,6 +53,20 @@ LLVM BPF codegen. Successful BPF objects are loaded in batches by F's loader
 inside a real four-vCPU KVM guest. Codegen, loader admission and verifier
 acceptance are separate columns. No function executes as a live component in
 this census. Arena compat isolation is not verification.
+`--entry-context` optionally supplies the synthetic caller's preemption
+context after U import lowering. The compiler composes the effects of stock
+`bpf_preempt_disable`/`bpf_preempt_enable` calls through direct callees and
+acyclic control flow with a uniform exit delta. It inserts the required
+disable calls before the extracted source call and balances any remaining
+depth afterward. It leaves source bodies unchanged; loops, recursive calls,
+unknown callbacks and unequal exit deltas receive no context lowering.
+This is compiler effect composition, not a safety proof. The stock verifier
+still checks the resulting program, including context balance. The inferred
+precondition belongs to this diagnostic wrapper; live substitution needs
+the actual native caller's state and ownership contract.
+`--entry-context-revision` can pin this pass separately from
+`--pass-revision` for a paired comparison. The matching-image set result is
+in `experiments/m2-busybox-set/entry-context-round.md`.
 The optional F guest runner watchdog is set to 60 seconds per load by default
 (`--case-timeout 0` disables it). A timed-out verifier attempt is recorded as
 `verifier_timeout`, never as a verifier rejection or acceptance.
