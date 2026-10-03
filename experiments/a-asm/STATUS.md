@@ -31,9 +31,10 @@ and asserts the inventory properties below; it prints `A_ASM_CHECK_PASS`:
   `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`,
   `SUMMARY-nonarch-C.md`) plus the four analysis reports
   (`cross-surface.tsv`, `SUMMARY-cross-surface.md`, `form-coverage.tsv`,
-  `SUMMARY-form-coverage.md`) — are byte-identical after regeneration (the
-  scans and analyses run before the diff, so their outputs are the ones
-  checked);
+  `SUMMARY-form-coverage.md`) — are byte-identical to HEAD after regeneration
+  (the scans and analyses run before the diff, so their outputs are the ones
+  checked; the comparison is against HEAD, not the index, so a staged
+  deliverable cannot hide a committed drift);
 - `cross-surface.tsv` has no `mismatch` rows, only the enumerated legitimate
   cross-surface cases;
 - the four-scan table below equals the scans: every per-class cell matches its

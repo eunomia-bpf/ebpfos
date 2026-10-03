@@ -34,7 +34,10 @@ for f in s-directives.tsv s-files.tsv SUMMARY-S.md \
          nonarch-inline-asm.tsv nonarch-inline-asm-summary.tsv SUMMARY-nonarch-C.md \
          cross-surface.tsv SUMMARY-cross-surface.md \
          form-coverage.tsv SUMMARY-form-coverage.md; do
-    if ! git -C "$ROOT" diff --quiet -- "experiments/a-asm/$f"; then
+    # Compare against HEAD, not the index: a staged-but-uncommitted change
+    # would leave `git diff` (index vs worktree) quiet while the committed
+    # deliverable drifted.
+    if ! git -C "$ROOT" diff --quiet HEAD -- "experiments/a-asm/$f"; then
         echo "FAIL drift:$f"; fail=1
     fi
 done
