@@ -49,6 +49,13 @@ F_CASE_RC 1347__unit__closure 0
     assert not guest_admitted("1347", status.replace("S fd=6", "S fd=-1"))
     assert not guest_admitted("1347", status.replace("F_CASE_RC 1347__unit__closure 0", "F_CASE_RC 1347__unit__closure 1"))
     assert not guest_admitted("1347", "LOAD_RESULT 0\nF_CASE_RC 1347__unit__closure 0\n")
+    # The matching-image boot message also joined a successful RC record.
+    assert guest_admitted("1347", status.replace(
+        "F_CASE_RC 1347__unit__closure 0\n",
+        "F_CASE_RC 1347__unit__closure 0clocksource: Switched to clocksource tsc\n"))
+    assert not guest_admitted("1347", status.replace(
+        "F_CASE_RC 1347__unit__closure 0\n",
+        "F_CASE_RC 1347__unit__closure 0unexpected output\n"))
     print("PASS: printk-split boundaries retain case attribution; split PROGRAM status retains FD and load checks")
 
 

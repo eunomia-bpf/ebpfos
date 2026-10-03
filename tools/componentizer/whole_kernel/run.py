@@ -533,7 +533,7 @@ def guest_admitted(ident, detail):
     return bool("LOAD_RESULT 0" in detail and
                 re.search(r"PROGRAM \S+ PASS fd=\d+", status) and
                 re.search(r"F_CASE_RC " + re.escape(ident) +
-                          r"__unit__closure 0(?:\n|$)", detail))
+                          r"__unit__closure 0(?=\n|$|tsc:|clocksource:)", detail))
 
 
 def guest_failure(detail):
