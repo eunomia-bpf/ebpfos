@@ -130,6 +130,15 @@ assert "2 on the `.S` surface" in _summ and "lead no inline-asm site" in _summ
 assert "8 of the table's 45 mnemonics lead\n  no inline site" in \
     open(os.path.join(here, "STATUS.md")).read()
 
+# The narrative paragraphs quote per-class and file-count figures the table
+# itself does not carry; pin them so a rule/corpus change fails loudly
+# instead of leaving prose that contradicts the guarded table.
+_st = open(os.path.join(here, "STATUS.md")).read()
+assert "non-arch 398 / 34" in _st, "STATUS data_mov/branch prose drifted"
+assert "`stack` 1567→1303" in _st, "STATUS stack prose drifted"
+assert "`lib/crc/x86` 1\ntemplate + 4 variants" in _st, \
+    "STATUS lib/crc/x86 prose drifted"
+
 # The STATUS four-scan table must equal the scans: per-class totals, both
 # subtotals and the grand total, column by column.
 cols = {"s arch": a, "s non": b, "inline arch": di, "inline non": ni}

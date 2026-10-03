@@ -104,7 +104,7 @@ keeps one class across surfaces.  Byte/bit-shuffle SIMD (`pshufb`,
 movement (`mov`/`movz*`/`movs*`/`lea`/`bswap`/`cmov*`), `branch` is control
 transfer and conditional-set (`j*`, `loop*`, `set*`).  Both were `.S`-only
 until the inline scanner adopted the same base-mnemonic sets (inline arch
-`data_mov` 321 / `branch` 61, non-arch 405 / 38); the inline residual `misc`
+`data_mov` 321 / `branch` 61, non-arch 398 / 34); the inline residual `misc`
 drops accordingly and the grand total is unchanged.
 
 `entry`, `interrupt` and `msr` also keep one class across surfaces.  The
@@ -150,14 +150,14 @@ symbol boundaries (`SYM_FUNC_START`/`_END`, `SYM_CODE_START`/`_END`,
 (`FRAME_BEGIN`/`END`, `UNWIND_HINT_*`, `CFI_*`, `STACK_FRAME_NON_STANDARD`)
 and code annotations (`ANNOTATE_*`).  They are source-level tokens, not
 machine operations, so they are split out of `entry`/`stack` (arch `entry`
-2261→1109, `stack` 1567→1252; 1467 metadata occurrences) rather than
+2261→1109, `stack` 1567→1303; 1467 metadata occurrences) rather than
 inflating those classes.  Executable uppercase entry helpers (`ENTRY`,
 `RET`, `THUNK`, `CALL_NOSPEC`, `ALTERNATIVE`, `JMP_NOSPEC`) stay `entry`
 because they are real operations.
 
 The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
-machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 4
-templates + 4 variants, plus generic `.S`), on top of 1375 foreign and 3519
+machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 1
+template + 4 variants,
 GPU occurrences; inline 4744 sites in 131 files (4724 x86 + 20 in the
 `drivers/gpu/drm/{amd,i915,xe}` dirs), so the layer-4 CPU surface is each
 scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
