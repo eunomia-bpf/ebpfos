@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Differential test for the section-convention pass (U).
 
-Two natively-runnable rewrites of the pass are exercised:
+Three rewrites of the pass are exercised:
 
 * metadata stripping (`.smp_locks`, `.discard.*`) while keeping the executable
   text;
 * alternative selection (`.altinstructions` feature vector -> old or new
-  variant, including `ALT_FLAG_NOT` inversion).
+  variant, including `ALT_FLAG_NOT` inversion);
+* exception-table fault loads (`.pushsection __ex_table`), lowered to the two
+  stock nofault readers and a fault edge.
 
-Each runs the *original* template and the *pass-processed* template natively in
-userspace on the same random memory values and compares the observed effect, so
-a strip that drops/reorders an instruction or a selection that picks the wrong
-variant is reported with its failing input.
+The first two run the *original* template and the *pass-processed* template
+natively in userspace on the same random memory values and compare the observed
+effect, so a strip that drops/reorders an instruction or a selection that picks
+the wrong variant is reported with its failing input.  The fault-load rewrite
+binds fixed kernel helper addresses (page 0 is unmappable here), so it is
+asserted on the lowered IR shape instead.
 """
 from pathlib import Path
 import os
@@ -124,6 +128,36 @@ ALT_NATIVE = '\n'.join([
     '}',
     ''])
 
+
+# lowerFaultLoad rewrites a `callbr` scalar load guarded by an `__ex_table`
+# fixup into two calls to the stock nofault readers at fixed kernel helper
+# addresses (112/113) plus a select and the fault edge.  The helpers are called
+# through absolute low addresses, and page 0 is unmappable on the host, so this
+# fixture is checked by lowered shape rather than executed.  The last case has
+# the wrong fixup constant, which `faultLoadWidth` must reject.
+FAULT_WIDTHS = [("b", 8, 1, "=q", "3"), ("w", 16, 2, "=r", "3"),
+                ("l", 32, 4, "=r", "3"), ("q", 64, 8, "=r", "3"),
+                ("l_bad", 32, 4, "=r", "4")]
+
+
+def fault_module():
+    defs = []
+    for suffix, bits, length, out, fixup in FAULT_WIDTHS:
+        asm = (f"1: mov{suffix[0]} $1,$0\\0A.pushsection __ex_table\\0A"
+               f".long (1b) - .\\0A.long (${{2:l}}) - .\\0A.long {fixup}\\0A"
+               f".popsection")
+        defs.append(
+            f'define i{bits} @lift_fault_{suffix}(ptr %src) {{\n'
+            f'entry:\n'
+            f'  %v = callbr i{bits} asm sideeffect "{asm}", '
+            f'"{out},*m,!i,~{{memory}}"(ptr elementtype(i{bits}) %src) '
+            f'to label %ok [label %fault]\n'
+            f'ok:\n  ret i{bits} %v\n'
+            f'fault:\n  ret i{bits} -1\n'
+            f'}}\n')
+    return ('source_filename = "sections.c"\n'
+            'target triple = "x86_64-unknown-linux-gnu"\n' + "\n".join(defs))
+
 HARNESS = r'''
 #include <stdio.h>
 extern void lift_lock_dec(int *), native_lock_dec(int *);
@@ -157,8 +191,10 @@ int main(void) {
     if (check("alt_not", lift_alt_not, native_alt_not)) return 1;
     if (check("alt_unknown", lift_alt_unknown, native_alt_unknown)) return 1;
   }
-  puts("3 section-convention templates + 4 alternative selections "
-       "x 100000 inputs: match");
+   puts("3 section-convention templates + 4 alternative selections "
+        "x 100000 inputs: match");
+  puts("4 exception-table fault loads lowered to the nofault "
+       "helper pair + fault edge: shape match");
 }
 '''
 
@@ -211,6 +247,28 @@ def main():
         assert 'asm sideeffect "addl $$1, $0"' in chunks["lift_alt_absent"]
         assert 'asm sideeffect "subl $$1, $0"' in chunks["lift_alt_not"]
         assert 'asm sideeffect "# ALT: oldinstr' in chunks["lift_alt_unknown"]
+        (folder / "fault.ll").write_text(fault_module())
+        fault = subprocess.run([
+            "opt", "-load-pass-plugin=" + str(plugin),
+            "-passes=u-section-conventions,verify", "-S",
+            str(folder / "fault.ll"), "-o", "-"], text=True, check=True,
+            capture_output=True, env={**os.environ, "U_SECTION_EARLY": "1"})
+        # Every matching width must lower, and the wrong-fixup control must not.
+        assert "U_SECTION_EX_LOWERED=4" in fault.stderr
+        parts = {}
+        for part in fault.stdout.split("define ")[1:]:
+            parts[part.split("(")[0].split()[-1]] = part
+        for suffix, bits, length, out, fixup in FAULT_WIDTHS:
+            chunk = parts[f"@lift_fault_{suffix}"]
+            if fixup != "3":
+                assert "callbr" in chunk and "inttoptr (i64 112" not in chunk
+                continue
+            assert "callbr" not in chunk
+            assert "inttoptr (i64 112 to ptr)" in chunk
+            assert "inttoptr (i64 113 to ptr)" in chunk
+            assert f"i32 {length}, ptr %src)" in chunk
+            assert "select i1" in chunk
+            assert "label %fault, label %ok" in chunk
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             folder / "native.ll", "-o", folder / "native.o")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
