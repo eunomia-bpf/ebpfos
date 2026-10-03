@@ -422,8 +422,139 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
+                          std::string *liftedOpcode = nullptr) {
+  if (!isa<CallInst>(call) || !call->getType()->isVoidTy()) return false;
+  std::vector<BoundOperand> operands;
+  Value *memory = nullptr, *duplicate = nullptr, *source = nullptr;
+  bool sourceImmediate = false;
+  unsigned argument = 0, outputs = 0;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{cc}"))
+        return false;
+      continue;
+    }
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput) {
+      if (++outputs != 1 || !constraint.isIndirect ||
+          constraint.Codes.size() != 1 || constraint.Codes.front() != "m" ||
+          argument >= call->arg_size())
+        return false;
+      memory = call->getArgOperand(argument++);
+      bound.text = "(%r11)";
+    } else if (constraint.Type == InlineAsm::isInput) {
+      if (argument >= call->arg_size()) return false;
+      Value *value = call->getArgOperand(argument++);
+      if (constraint.isIndirect && constraint.Codes.size() == 1 &&
+          constraint.Codes.front() == "m" && !duplicate) {
+        duplicate = value;
+        bound.text = "(%r11)";
+      } else if (!constraint.isIndirect && !source &&
+                 value->getType()->isIntegerTy() &&
+                 (value->getType()->getIntegerBitWidth() == 32 ||
+                  value->getType()->getIntegerBitWidth() == 64) &&
+                 ((constraint.Codes.size() == 2 &&
+                   constraint.Codes[0] == "i" &&
+                   constraint.Codes[1] == "r") ||
+                  (constraint.Codes.size() == 1 &&
+                   constraint.Codes.front() == "r"))) {
+        source = value;
+        auto *constant = dyn_cast<ConstantInt>(value);
+        sourceImmediate = constraint.Codes.size() == 2 && constant &&
+            (constant->getBitWidth() == 32 ||
+             constant->getValue().isSignedIntN(32));
+        if (sourceImmediate)
+          bound.text = "$" + std::to_string(constant->getSExtValue());
+        else {
+          bound.reg = "NEW";
+          bound.text = value->getType()->getIntegerBitWidth() == 32 ?
+              "%r12d" : "%r12";
+        }
+      } else {
+        return false;
+      }
+    } else {
+      return false;
+    }
+    operands.push_back(std::move(bound));
+  }
+  if (outputs != 1 || !memory || !duplicate ||
+      argument != call->arg_size() || !memory->getType()->isPointerTy() ||
+      !duplicate->getType()->isPointerTy() ||
+      memory->stripPointerCasts() != duplicate->stripPointerCasts())
+    return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1)
+    return false;
+  const MCInst &instruction = instructions.front();
+  StringRef opcode = instructionInfo->getName(instruction.getOpcode());
+  unsigned bits = opcode.contains("64") ? 64 : 32;
+  bool increment = opcode == "INC" + std::to_string(bits) + "m";
+  bool decrement = opcode == "DEC" + std::to_string(bits) + "m";
+  bool add = opcode == "ADD" + std::to_string(bits) + "mr" ||
+             opcode == "ADD" + std::to_string(bits) + "mi8" ||
+             opcode == "ADD" + std::to_string(bits) + "mi32";
+  bool sub = opcode == "SUB" + std::to_string(bits) + "mr" ||
+             opcode == "SUB" + std::to_string(bits) + "mi8" ||
+             opcode == "SUB" + std::to_string(bits) + "mi32";
+  if (instruction.getFlags() || !(increment || decrement || add || sub) ||
+      (source != nullptr) != (add || sub) ||
+      instruction.getNumOperands() != (source ? 6U : 5U) ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
+          "R11" ||
+      !instruction.getOperand(1).isImm() ||
+      instruction.getOperand(1).getImm() != 1 ||
+      !instruction.getOperand(2).isReg() ||
+      instruction.getOperand(2).getReg() != 0 ||
+      !instruction.getOperand(3).isImm() ||
+      instruction.getOperand(3).getImm() != 0 ||
+      !instruction.getOperand(4).isReg() ||
+      instruction.getOperand(4).getReg() != 0)
+    return false;
+  if (source) {
+    const MCOperand &encoded = instruction.getOperand(5);
+    if (encoded.isReg()) {
+      if (StringRef(registerInfo->getName(encoded.getReg())) !=
+              (bits == 32 ? "R12D" : "R12") || sourceImmediate)
+        return false;
+    } else if (!encoded.isImm() || !sourceImmediate) {
+      return false;
+    }
+  }
+  if (liftedOpcode) *liftedOpcode = opcode.str();
+  IRBuilder<> builder(call);
+  Type *integer = builder.getIntNTy(bits);
+  auto *old = builder.CreateLoad(integer, memory, true, "asm.old");
+  old->setAlignment(Align(1));
+  Value *amount = builder.getIntN(bits, 1);
+  if (source) {
+    if (instruction.getOperand(5).isImm())
+      amount = builder.getIntN(bits, instruction.getOperand(5).getImm());
+    else
+      amount = builder.CreateZExtOrTrunc(source, integer);
+  }
+  Value *updated = decrement || sub ? builder.CreateSub(old, amount) :
+                                      builder.CreateAdd(old, amount);
+  auto *store = builder.CreateStore(updated, memory, true);
+  store->setAlignment(Align(1));
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftCmpxchg(call, assembly)) return true;
+  if (liftMemoryRmw(call, assembly)) return true;
   std::vector<BoundOperand> operands;
   std::map<std::string, Value *> registers;
   if (!bindOperands(*assembly, *call, operands, registers)) return false;

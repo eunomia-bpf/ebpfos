@@ -100,6 +100,10 @@ static void probe(const std::vector<std::string> &fields) {
     std::cout << id << "\tyes\t" << memoryOpcode << '\n';
     return;
   }
+  if (asm_lifter::liftMemoryRmw(call, assembly, &memoryOpcode)) {
+    std::cout << id << "\tyes\t" << memoryOpcode << '\n';
+    return;
+  }
 
   std::vector<asm_lifter::BoundOperand> bound;
   std::map<std::string, Value *> registers;
