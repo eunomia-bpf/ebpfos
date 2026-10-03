@@ -132,6 +132,13 @@ def operation(row):
                 "callsite_flags_needed")
     if asm == "tzcnt $1,$0" and signature == "i64 (i64)":
         return "tzcnt64", "ready"
+    # x86 `mull` writes zero-extended EDX:EAX from the low 32 bits of both
+    # operands. A 64-bit IR multiply retains the complete 32x32 product.
+    if (asm == "mull %edx" and signature == "{ i64, i64 } (i64, i64)" and
+            row.get("side_effect") == "0" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"={dx},=&{ax},1,0,~{dirflag},~{fpsr},~{flags}"):
+        return "mul32_wide", "ready"
     if asm == "movl $1,$0" and signature == "i32 (ptr)" and \
             base64.b64decode(row["constraints_b64"]) == \
             b"=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}":
@@ -480,6 +487,7 @@ def main():
                     "io_port_read8": "effect_io_port_read8",
                     "io_port_write8": "effect_io_port_write8",
                     "tzcnt64": "kop_tzcnt64",
+                    "mul32_wide": "ir_mul32_wide",
                     "load32": "kop_load32",
                     # This exact GS load has the stock typed current-task helper.
                     "current_task": "current_task",

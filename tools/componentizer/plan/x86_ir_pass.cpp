@@ -986,6 +986,24 @@ struct Lower : PassInfoMixin<Lower> {
                                                        {call->getType()});
             replacement = builder.CreateCall(cttz,
                                               {call->getArgOperand(0), builder.getFalse()});
+          } else if (rule == "ir_mul32_wide" && isa<CallInst>(call) &&
+                     call->arg_size() == 2 &&
+                     call->getType()->isStructTy() &&
+                     call->getType()->getStructNumElements() == 2 &&
+                     call->getType()->getStructElementType(0)->isIntegerTy(64) &&
+                     call->getType()->getStructElementType(1)->isIntegerTy(64) &&
+                     call->getArgOperand(0)->getType()->isIntegerTy(64) &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(64)) {
+            Value *left = builder.CreateAnd(call->getArgOperand(0),
+                                            builder.getInt64(0xffffffff));
+            Value *right = builder.CreateAnd(call->getArgOperand(1),
+                                             builder.getInt64(0xffffffff));
+            Value *product = builder.CreateMul(left, right);
+            Value *result = PoisonValue::get(call->getType());
+            result = builder.CreateInsertValue(result,
+                builder.CreateLShr(product, builder.getInt64(32)), 0);
+            replacement = builder.CreateInsertValue(result,
+                builder.CreateAnd(product, builder.getInt64(0xffffffff)), 1);
           } else if (rule.starts_with("kop_bit_scan") && isa<CallInst>(call) &&
                      !assembly->hasSideEffects() && tzcnt64BtfId &&
                      call->arg_size() ==
