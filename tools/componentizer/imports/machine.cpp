@@ -4,6 +4,7 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
@@ -16,6 +17,41 @@
 #include "llvm/Transforms/Utils/Local.h"
 
 using namespace llvm;
+
+static bool pointerExchange64(const InlineAsm &assembly,
+                              CallBase &call) {
+  if (!assembly.hasSideEffects() || !isa<CallInst>(call) ||
+      assembly.getAsmString() != "xchgq ${0:q}, $1" ||
+      assembly.getConstraintString() !=
+          "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}" ||
+      call.arg_size() != 3 || !call.getType()->isPointerTy() ||
+      !call.getArgOperand(0)->getType()->isPointerTy() ||
+      !call.getArgOperand(1)->getType()->isPointerTy() ||
+      call.getArgOperand(2) != call.getArgOperand(0))
+    return false;
+  Value *pointer = call.getArgOperand(0);
+  if (getKnownAlignment(pointer, call.getModule()->getDataLayout(), &call).value() >= 8)
+    return true;
+  DominatorTree tree(*call.getFunction());
+  for (User *use : pointer->users()) {
+    auto *load = dyn_cast<LoadInst>(use);
+    if (load && load->getFunction() == call.getFunction() &&
+        load->getPointerOperand() == pointer && load->getAlign() >= Align(8) &&
+        tree.dominates(load, &call))
+      return true;
+  }
+  return false;
+}
+
+static void lowerPointerExchange64(CallBase *call) {
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  Value *old = builder.CreateAtomicRMW(AtomicRMWInst::Xchg,
+      call->getArgOperand(0), call->getArgOperand(1), MaybeAlign(8),
+      AtomicOrdering::SequentiallyConsistent);
+  call->replaceAllUsesWith(old);
+  call->eraseFromParent();
+}
 
 static bool unsignedMul32(const InlineAsm &assembly, const CallBase &call) {
   return !assembly.hasSideEffects() && isa<CallInst>(call) &&
@@ -1009,6 +1045,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           auto *call = dyn_cast<CallBase>(&instruction);
           auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
           if (!assembly) continue;
+          if (pointerExchange64(*assembly, *call)) {
+            lowerPointerExchange64(call);
+            changed = true;
+            continue;
+          }
           if (unsignedMul32(*assembly, *call)) {
             lowerUnsignedMul32(call);
             changed = true;

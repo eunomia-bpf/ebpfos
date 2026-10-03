@@ -22,6 +22,11 @@ def machine_kind(row, irq_pairs=False):
     asm, constraints, signature = (
         base64.b64decode(row[key]).decode() for key in
         ("asm_or_intrinsic_b64", "constraints_b64", "signature_b64"))
+    if (row["call_kind"] == "call" and row["side_effect"] == "1" and
+            asm == "xchgq ${0:q}, $1" and signature == "ptr (ptr, ptr, ptr)" and
+            constraints ==
+            "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"):
+        return "u_atomic_pointer_xchg64"
     if (row["call_kind"] == "call" and row["side_effect"] == "0" and
             asm == "mull %edx" and signature == "{ i64, i64 } (i64, i64)" and
             constraints == "={dx},=&{ax},1,0,~{dirflag},~{fpsr},~{flags}"):

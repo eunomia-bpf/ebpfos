@@ -1,6 +1,13 @@
 # U status (2026-10-03)
 
-- Latest controlled matching-image BusyBox pair: 238→241/993 BPF objects
+- Latest controlled matching-image BusyBox pair: 239→241/993 BPF objects
+  (+2), 61→61/993 stock admissions. Generic aligned pointer `xchgq`
+  lowering and form recognition permit `_raw_read_lock` and `uprobe_munmap`
+  to compile; both stop at unresolved external BTF on guest load. The
+  pipe-write slice remains 4 compiled, 1 admitted of 16. Raw:
+  `results/u-busybox-ptr-xchg-20261003/`; details:
+  `BUSYBOX-POINTER-XCHG.md`.
+- Previous controlled matching-image BusyBox pair: 238→241/993 BPF objects
   (+3 net), 61→61/993 stock admissions. A generic loaded-pointer per-CPU
   `incl` rule yields five path-related objects; two x86 codegen losses on
   other forms remain unexplained. New objects stop at missing external BTF for
