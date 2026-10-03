@@ -22,7 +22,8 @@ PROOFS = {
     "typed_effect": (),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
-                 "typed_effect": {"RDTSC", "RDTSCP", "CPUID", "CLFLUSH"}}
+                 "typed_effect": {"RDTSC", "RDTSCP", "CPUID",
+                                  "CLFLUSH", "CLFLUSHOPT", "CLWB"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
 TYPED_EFFECTS = {
     "RDTSC": ("u64=rdtsc()",
@@ -46,6 +47,10 @@ TYPED_EFFECTS = {
                ("popq %rbx", "POP64r"))),
     "CLFLUSH": ("clflush(*ptr);return=0",
                 (("xor %eax, %eax", "XOR32rr"),)),
+    "CLFLUSHOPT": ("clflushopt(*ptr);return=0",
+                   (("xor %eax, %eax", "XOR32rr"),)),
+    "CLWB": ("clwb(*ptr);return=0",
+             (("xor %eax, %eax", "XOR32rr"),)),
 }
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}

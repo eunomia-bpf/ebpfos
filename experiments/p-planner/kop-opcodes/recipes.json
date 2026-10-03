@@ -33,5 +33,19 @@
     "proof": "typed_effect",
     "semantic_id": "kop-clflush-v1:clflush(*ptr);return=0",
     "semantic": "clflush(*ptr);return=0"
+  },
+  {
+    "opcode": "CLFLUSHOPT",
+    "abi_asm": "clflushopt (%rdi)",
+    "proof": "typed_effect",
+    "semantic_id": "kop-clflushopt-v1:clflushopt(*ptr);return=0",
+    "semantic": "clflushopt(*ptr);return=0"
+  },
+  {
+    "opcode": "CLWB",
+    "abi_asm": "clwb (%rdi)",
+    "proof": "typed_effect",
+    "semantic_id": "kop-clwb-v1:clwb(*ptr);return=0",
+    "semantic": "clwb(*ptr);return=0"
   }
 ]

@@ -65,6 +65,15 @@ the first probe's rejected unreachable branch is retained as
 cache residency; the emitted instruction bytes and successful execution are
 the bounded evidence for this effect.
 
+The `CLFLUSHOPT` and `CLWB` batch uses the same verifier checked byte-pointer
+contract with separate MC encodings and CPU feature gates. Image SHA256 is
+`f278f0a25a3e241e1640365653bba653af3c32d2baffc6cf9c70195adb4dfb24`.
+The stock verifier admitted both programs. Each JIT image contained one bound
+native sequence; each ran 16 times on each of four vCPUs with zero return and
+unchanged map data. Raw output is in
+`results/p-kop-opcodes/cache-variants-kvm/guest.log`. As with `CLFLUSH`, this
+is bounded execution evidence, not a direct observation of cache residency.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching

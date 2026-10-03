@@ -50,9 +50,10 @@ struct cpuid_result {
 	uint64_t ecx_edx;
 };
 
-static int run_clflush(struct btf *btf)
+static int run_cache_flush(struct btf *btf, const char *opcode,
+			   const char *function, const uint8_t *native,
+			   size_t native_len)
 {
-	static const uint8_t native[] = {0x0f, 0xae, 0x3f, 0x31, 0xc0};
 	struct bpf_insn insns[16];
 	struct bpf_prog_info info = {};
 	union bpf_attr attr = {};
@@ -62,10 +63,10 @@ static int run_clflush(struct btf *btf)
 	char log[1 << 20] = {};
 	int id, map, prog, n = 0, hits = 0;
 
-	id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_clflush", BTF_KIND_FUNC);
-	printf("CLFLUSH_BTF_ID=%d\n", id);
+	id = btf__find_by_name_kind(btf, function, BTF_KIND_FUNC);
+	printf("%s_BTF_ID=%d\n", opcode, id);
 	if (id <= 0) return 1;
-	map = bpf_map_create(BPF_MAP_TYPE_ARRAY, "kop_clflush", sizeof(key),
+	map = bpf_map_create(BPF_MAP_TYPE_ARRAY, "kop_cache", sizeof(key),
 			     sizeof(value), 1, NULL);
 	if (map < 0 || bpf_map_update_elem(map, &key, &value, 0)) return 1;
 	insns[n++] = INSN(BPF_ST|BPF_MEM|BPF_W,10,0,-4,0);
@@ -90,8 +91,8 @@ static int run_clflush(struct btf *btf)
 	attr.log_size = sizeof(log);
 	attr.log_level = 2;
 	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
-	printf("CLFLUSH_PROG_LOAD=%d errno=%d\nVERIFIER_CLFLUSH_BEGIN\n%s\nVERIFIER_CLFLUSH_END\n",
-	       prog, errno, log);
+	printf("%s_PROG_LOAD=%d errno=%d\nVERIFIER_%s_BEGIN\n%s\nVERIFIER_%s_END\n",
+	       opcode, prog, errno, opcode, log, opcode);
 	if (prog < 0) return 1;
 	if (bpf_obj_get_info_by_fd(prog, &info, &info_len) || !info.jited_prog_len)
 		return 1;
@@ -102,9 +103,9 @@ static int run_clflush(struct btf *btf)
 	info.jited_prog_len = jit_len;
 	info.jited_prog_insns = (uintptr_t)jit;
 	if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) return 1;
-	for (uint32_t i = 0; i + sizeof(native) <= info.jited_prog_len; i++)
-		if (!memcmp(jit + i, native, sizeof(native))) hits++;
-	printf("CLFLUSH_JIT_NATIVE_HITS=%d\n", hits);
+	for (uint32_t i = 0; i + native_len <= info.jited_prog_len; i++)
+		if (!memcmp(jit + i, native, native_len)) hits++;
+	printf("%s_JIT_NATIVE_HITS=%d\n", opcode, hits);
 	if (hits != 1) return 1;
 	for (int cpu = 0; cpu < 4; cpu++) {
 		cpu_set_t set;
@@ -120,8 +121,11 @@ static int run_clflush(struct btf *btf)
 			    bpf_map_lookup_elem(map, &key, &observed) ||
 			    observed != value) return 1;
 		}
-		printf("CLFLUSH_CPU_PASS=%d rounds=16\n", cpu);
+		printf("%s_CPU_PASS=%d rounds=16\n", opcode, cpu);
 	}
+	free(jit);
+	close(prog);
+	close(map);
 	return 0;
 }
 
@@ -423,5 +427,18 @@ int main(void)
 	}
 	if (run_rdtscp(btf)) return 1;
 	if (run_cpuid(btf)) return 1;
-	return run_clflush(btf);
+	{
+		static const uint8_t clflush[] = {0x0f, 0xae, 0x3f, 0x31, 0xc0};
+		static const uint8_t clflushopt[] = {0x66, 0x0f, 0xae, 0x3f,
+						  0x31, 0xc0};
+		static const uint8_t clwb[] = {0x66, 0x0f, 0xae, 0x37,
+					     0x31, 0xc0};
+
+		if (run_cache_flush(btf, "CLFLUSH", "bpf_ebpfos_kop_clflush",
+				    clflush, sizeof(clflush))) return 1;
+		if (run_cache_flush(btf, "CLFLUSHOPT", "bpf_ebpfos_kop_clflushopt",
+				    clflushopt, sizeof(clflushopt))) return 1;
+		return run_cache_flush(btf, "CLWB", "bpf_ebpfos_kop_clwb",
+				       clwb, sizeof(clwb));
+	}
 }
