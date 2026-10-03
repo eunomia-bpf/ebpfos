@@ -165,63 +165,6 @@ static void lowerRuntimePointer(CallBase *call, StringRef name) {
   call->eraseFromParent();
 }
 
-static StringRef runtimeShiftSymbol(const InlineAsm &assembly,
-                                    const CallBase &call) {
-  if (assembly.hasSideEffects() || !isa<CallInst>(call) ||
-      call.arg_size() != 1 || call.getType() != call.getArgOperand(0)->getType() ||
-      !(call.getType()->isIntegerTy(32) || call.getType()->isIntegerTy(64)) ||
-      assembly.getConstraintString() !=
-          "=r,0,~{dirflag},~{fpsr},~{flags}")
-    return {};
-  StringRef text = assembly.getAsmString();
-  StringRef prefix = "shrl $$12,${0:k}\n1:\n.pushsection runtime_shift_";
-  StringRef suffix = ",\"a\"\n\t.long 1b - 1 - .\n.popsection";
-  if (!text.starts_with(prefix) || !text.ends_with(suffix)) return {};
-  StringRef name = text.drop_front(prefix.size()).drop_back(suffix.size());
-  if (name.empty() || !(isAlpha(name.front()) || name.front() == '_') ||
-      !llvm::all_of(name, [](char c) { return isAlnum(c) || c == '_'; }))
-    return {};
-  return name;
-}
-
-static void lowerRuntimeShift(CallBase *call, StringRef name) {
-  Module &module = *call->getModule();
-  IRBuilder<> builder(call);
-  GlobalVariable *global = module.getGlobalVariable(name, true);
-  if (!global)
-    global = new GlobalVariable(module, builder.getInt32Ty(), false,
-                                GlobalValue::ExternalLinkage, nullptr, name);
-  if (!global->getValueType()->isIntegerTy(32))
-    report_fatal_error("runtime shift symbol must be a 32-bit integer");
-  global->setInitializer(nullptr);
-  global->setLinkage(GlobalValue::ExternalLinkage);
-  global->setVisibility(GlobalValue::DefaultVisibility);
-  global->setSection(".ksyms");
-  SmallVector<DIGlobalVariableExpression *, 1> variables;
-  global->getDebugInfo(variables);
-  if (variables.empty()) {
-    NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
-    auto *unit = units && units->getNumOperands() ?
-        dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-    if (!unit) report_fatal_error("runtime shift symbol needs BTF metadata");
-    DIBuilder debug(module, true);
-    DIType *word = debug.createBasicType("unsigned int", 32,
-                                         dwarf::DW_ATE_unsigned);
-    global->addDebugInfo(debug.createGlobalVariableExpression(
-        unit, name, name, unit->getFile(), 0, word, false, false));
-    debug.finalize();
-  }
-  builder.SetCurrentDebugLocation(call->getDebugLoc());
-  // shrl uses the low five count bits and clears the upper half of a 64-bit result.
-  Value *value = builder.CreateTrunc(call->getArgOperand(0), builder.getInt32Ty());
-  Value *shift = builder.CreateAnd(builder.CreateLoad(builder.getInt32Ty(), global),
-                                   builder.getInt32(31));
-  Value *result = builder.CreateZExtOrTrunc(builder.CreateLShr(value, shift),
-                                            call->getType());
-  call->replaceAllUsesWith(result);
-  call->eraseFromParent();
-}
-
 static int alternativeMoveFeature(const InlineAsm &assembly, const CallBase &call) {
   if (!assembly.hasSideEffects() || !isa<CallInst>(call) ||
       call.arg_size() != 3 || !call.getType()->isIntegerTy(64) ||
@@ -1224,12 +1167,6 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           StringRef runtimeSymbol = runtimePointerSymbol(*assembly, *call);
           if (!runtimeSymbol.empty()) {
             lowerRuntimePointer(call, runtimeSymbol);
-            changed = true;
-            continue;
-          }
-          runtimeSymbol = runtimeShiftSymbol(*assembly, *call);
-          if (!runtimeSymbol.empty()) {
-            lowerRuntimeShift(call, runtimeSymbol);
             changed = true;
             continue;
           }

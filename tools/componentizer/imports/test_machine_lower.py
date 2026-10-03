@@ -18,11 +18,6 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 '''
 BODY = r'''
-@d_hash_shift = external global i32
-define i64 @lift_shift(i64 %value) {
-  %result = call i64 asm "shrl $$12,${0:k}\0A1:\0A.pushsection runtime_shift_d_hash_shift,\22a\22\0A\09.long 1b - 1 - .\0A.popsection", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %value)
-  ret i64 %result
-}
 define { i64, i64 } @lift_mul32(i64 %a, i64 %b) {
   %r = call { i64, i64 } asm "mull %edx", "={dx},=&{ax},1,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %b)
   ret { i64, i64 } %r
@@ -51,10 +46,8 @@ FOOTER = r'''
 HARNESS = r'''
 #include <stdio.h>
 #include <stdint.h>
-uint32_t d_hash_shift = 12;
 typedef struct { unsigned long long hi, lo; } pair;
 typedef struct { void *old, *after; } xpair;
-extern unsigned long long lift_shift(unsigned long long), native_shift(unsigned long long);
 extern pair lift_mul32(unsigned long long, unsigned long long);
 extern pair native_mul32(unsigned long long, unsigned long long);
 extern void lift_seed(void *), native_seed(void *);
@@ -63,29 +56,9 @@ static unsigned long long seed = 0x243f6a8885a308d3ULL;
 static unsigned long long random_word(void) {
   seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
 }
-static unsigned long long native_dynamic_shift(unsigned long long value, unsigned char count) {
-  unsigned word = (unsigned)value;
-  __asm__("shrl %%cl, %0" : "+r"(word) : "c"(count) : "cc");
-  return word;
-}
 int main(void) {
   for (unsigned i = 0; i < 200000; ++i) {
     unsigned long long a = random_word(), b = random_word();
-    d_hash_shift = 12;
-    unsigned long long shifted = lift_shift(a), native = native_shift(a);
-    if (shifted != native) {
-      fprintf(stderr, "shift32 mismatch: a=0x%016llx lift=0x%016llx native=0x%016llx\n",
-              a, shifted, native);
-      return 1;
-    }
-    d_hash_shift = (unsigned char)b;
-    shifted = lift_shift(a);
-    native = native_dynamic_shift(a, (unsigned char)b);
-    if (shifted != native) {
-      fprintf(stderr, "dynamic shift32 mismatch: a=0x%016llx count=%u\n",
-              a, d_hash_shift);
-      return 1;
-    }
     pair L = lift_mul32(a, b), N = native_mul32(a, b);
     if (L.hi != N.hi || L.lo != N.lo) {
       fprintf(stderr, "mul32 mismatch: a=0x%016llx b=0x%016llx "
@@ -105,7 +78,7 @@ int main(void) {
       return 1;
     }
   }
-  puts("3 machine-import templates x 200000 inputs: match");
+  puts("2 machine-import templates x 200000 inputs: match");
 }
 '''
 
@@ -138,8 +111,6 @@ def main():
             raise RuntimeError("mul32 template was not lowered to a multiply")
         if "atomicrmw xchg" not in lowered:
             raise RuntimeError("xchg template was not lowered to an atomicrmw")
-        if "lshr i32" not in lowered or 'section ".ksyms"' not in lowered:
-            raise RuntimeError("runtime shift did not read its native symbol")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             folder / "native.ll", "-o", folder / "native.o")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
