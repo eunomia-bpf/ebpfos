@@ -190,3 +190,5 @@ for begin, end in windows:
 print('S_COMPOSED_KVM_PASS', sys.argv[1], 'checksum=',
       'unmeasured' if busybox_only else next(iter(checksums)), 'route=', stats)
 PY
+python3 "$root/experiments/s-composed-perf/summarize-composed.py" \
+  "$run" --report "$run/perf.md"

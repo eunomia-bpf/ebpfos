@@ -30,6 +30,41 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Current nineteen-provider BusyBox timing
+
+R's `a1a5c334` adds guarded scalar inout staging and grows the admitted set
+to nineteen. S froze `.build/r-canonical-route/nineteen-inout/*.o` and ran
+R's exact matching image SHA-256
+`1515a459c0f77f0e6e9c3b86e2b11a3e8579abe8e717ef0b2fd564b8fc7bca40`
+in four-vCPU KVM, with the same extended command and explicit TSC setting.
+This image has no S native call device, so **per-call paths remain unmeasured
+on this image**; the three-path and optimization comparisons below retain
+the frozen twelve-provider variant. The matching nineteen-provider image
+also predates S's conditional diagnostic-write change.
+
+Native/composed/drained BusyBox medians are **6.553 / 6.777 / 6.267 ms**,
+with 21 retained samples each and full output/exit-status equality.
+Composed min/p95 are 5.263/9.686 ms. Stock admission, forced native fallback,
+re-enable and drain checks pass. The command window records **7,768 compiled
+entries / 0 fallbacks**, exercising **17/19** published providers;
+`is_mergeable_anon_vma` and `tracefs_d_revalidate` have zero deltas. R's
+separate traced oracle exercised 18/19; these command/observer windows differ.
+
+Compared with the frozen twelve-provider TSC baseline, composed time moves
+**5.298 → 6.777 ms (+27.9%)** and native 5.004 → 6.553 ms. The route image
+and set changed, and guests run sequentially on a shared host; this is not
+a causal growth penalty or speedup. Projecting the growing root set onto
+the original canonical native graph moves **252 → 353 N→C boundaries**,
+with C→N=0 and named C→C **0→6**. Those six edges can remain inside a compiled
+source closure; this projection does not prove observed linked execution
+in the nineteen-provider timing run.
+
+[`run-composed.sh`](run-composed.sh) now automatically writes `perf.md`
+after its existing execution oracles pass, including BusyBox-only runs.
+Raw: `results/s-composed-perf-20261003/canonical-nineteen-inout/`.
+Latest canonical census `f119bb670d1d` remains **260 compiled / 101 stock
+verified of 999 (+0/+0)**; this performance harness does not change it.
+
 ## Avoiding repeated route diagnostic writes
 
 Kernel `2b45831fd` conditionally updates `last_epoch` and
