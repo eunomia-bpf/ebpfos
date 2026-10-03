@@ -725,14 +725,14 @@ static bool lowerPerCpuCmpxchg8(
 static bool lowerPerCpuCounterChange(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
     AtomicRMWInst::BinOp operation, unsigned width) {
-  auto *global = percpuGlobal(call->getArgOperand(0), percpu);
-  if (!global || global->getName() == "this_cpu_off" ||
-      call->getArgOperand(0)->stripPointerCasts() != global ||
-      call->getArgOperand(1)->stripPointerCasts() != global ||
-      global->getAlign().valueOrOne().value() < width / 8)
-    return false;
+  Value *target = call->getArgOperand(0);
+  if (call->getArgOperand(1) != target) return false;
   IRBuilder<> builder(call);
-  Value *pointer = thisCpuPointer(builder, global);
+  // Preserve field offsets on named or runtime-loaded per-CPU objects.
+  // Helper 154 requires stock-verifier per-CPU pointer provenance, and
+  // the width-specific BPF atomic requires its alignment and write proof.
+  Value *pointer = thisCpuPointer(builder, target, percpu);
+  if (!pointer) return false;
   Value *one = ConstantInt::get(builder.getIntNTy(width), 1);
   builder.CreateAtomicRMW(operation, pointer, one, MaybeAlign(width / 8),
                           AtomicOrdering::SequentiallyConsistent);

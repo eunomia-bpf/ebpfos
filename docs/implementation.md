@@ -199,3 +199,12 @@ Paused: X (paper draft
   in each arm in real four-vCPU KVM; no admissions were lost. This remains
   synthetic-entry admission, with no live execution or `D_L` increase.
   See [`entry-context-round.md`](../experiments/m2-busybox-set/entry-context-round.md).
+- S per-CPU counter-field round on the matching 993-function trace (image
+  `1ace4c65…`): generic counter lowering raises BPF objects 159→215 (+56),
+  with stock admissions unchanged at 59 (+0), and no lost objects or
+  admissions. All objects were loaded afresh in five real four-vCPU KVM
+  guests. New objects expose 55 missing static-tracepoint BTF imports and
+  one typed per-CPU pointer rejection. Corrected an observed serial-log case
+  attribution bug; original logs and tables are retained. This remains
+  synthetic admission with no `D_L` gain. See
+  [`percpu-counter-fields.md`](../experiments/m2-busybox-set/percpu-counter-fields.md).

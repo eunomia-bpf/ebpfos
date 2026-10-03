@@ -274,12 +274,14 @@ def guest_results(log):
     current = None
     for line in log.splitlines():
         begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
-        obj = re.search(r"^OBJECT /objects/(\d+)__unit__closure\.o", line)
+        obj = re.search(r"(?:^OBJECT |^libbpf: (?:loading object from|license of) )"
+                        r"/objects/(\d+)__unit__closure\.o", line)
         if begin:
             current = begin.group(1)
             cases[current] = []
         elif obj and obj.group(1) != current:
-            # Kernel printk can split a serial-console F_CASE_BEGIN line.
+            # Kernel printk can split BEGIN, OBJECT and loading-object lines.
+            # The later libbpf license line can still recover the case boundary.
             current = obj.group(1)
             cases[current] = []
         elif current:
@@ -287,6 +289,13 @@ def guest_results(log):
             if "F_CASE_END " in line:
                 current = None
     return {key: "\n".join(lines) for key, lines in cases.items()}
+
+
+def guest_admitted(ident, detail):
+    return bool("LOAD_RESULT 0" in detail and
+                re.search(r"PROGRAM \S+ PASS fd=\d+", detail) and
+                re.search(r"F_CASE_RC " + re.escape(ident) +
+                          r"__unit__closure 0(?:\n|$)", detail))
 
 
 def guest_failure(detail):
@@ -346,7 +355,7 @@ def load_batch(rows, out, image, number, case_timeout, libbpf_static,
             row["guest_load"] = "fail"
             row["verified"] = "fail"
             row["first_failure"] = "guest_case_missing" if rc == 0 else "guest_run_failed"
-        elif "LOAD_RESULT 0" in detail and re.search(r"PROGRAM \S+ PASS fd=\d+", detail):
+        elif guest_admitted(row["id"], detail):
             row["guest_load"] = "pass"
             row["verified"] = "pass"
         else:
