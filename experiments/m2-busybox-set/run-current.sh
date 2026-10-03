@@ -67,6 +67,9 @@ fi
 if [ -n "${M2_ABI_REVISION:-}" ]; then
   set -- "$@" --abi-revision "$M2_ABI_REVISION"
 fi
+if [ "${M2_SECTION_CONVENTIONS:-0}" = 1 ]; then
+  set -- "$@" --section-conventions
+fi
 if [ -n "$root_revision" ]; then
   set -- "$@" --checked-output-root-revision "$root_revision"
 fi

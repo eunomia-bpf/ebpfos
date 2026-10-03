@@ -17,6 +17,9 @@ stock verifier, and run composed in KVM with output identical to native.
 - Canonical 999-function matching-image set: 260 compile to BPF, 100 pass the
   stock verifier (`experiments/m2-busybox-set/STATUS.md`). The prior 993-function
   set used a different image and is not comparable.
+- Combined U section/P MC-lifter trial on the same set: 258/100. The section
+  pass remains opt-in after two BPF codegen regressions in a same-revision
+  control (`experiments/m2-busybox-set/STATUS.md`).
 - Earlier composed run: 4 verified functions with 32-bit integer interfaces replaced
   their native versions in a 4-vCPU KVM BusyBox run; output identical to
   native (`experiments/m2-busybox-set/composed-oracle.md`).
@@ -42,7 +45,8 @@ pass order:
    selects the variant for the target CPU's feature bits; `__ex_table` becomes
    a fault-tolerant access plus a fixup branch; for fuller configs,
    `__jump_table` reads the key and branches and `__bug_table` becomes a warn
-   call or a trap. Static calls (67 of the 76 current missing-BTF first failures) are
+   call or a trap. Static calls (67 of 76 missing-BTF first failures in the
+   260/100 baseline) are
    indirect calls through their key and belong to lane I.
 2. Instruction lifter (P): each template is parsed with LLVM's X86 MC parser
    and translated per opcode into IR; LOCK read-modify-write becomes atomics,
