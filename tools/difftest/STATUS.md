@@ -136,10 +136,14 @@ It also asserts `run.py`'s `FIELDS` still carries the status columns and fails
 (`FIELDS_DRIFT`/`SKIPPED_TABLES`) if a coverage-shaped table has neither
 compile column, so a field rename cannot silently shrink the scanned claim to
 nothing.  A manifest with a missing column, a duplicated `source` row
-`MANIFEST_ROUTE`, whose mask would go unbound), a `kind` that disagrees with the
-kind the batch run observed (`KIND_MISMATCH`), or any off-admitted, uncovered,
-stale, evidence-less, mask-mismatch, fixture-less, drift or skipped row fails
-the check.
+(`MANIFEST_DUPLICATE`, where the later row silently won), an unknown `route`
+(`MANIFEST_ROUTE`, whose mask would go unbound), or a `kind` that disagrees
+with the kind the batch run observed (`KIND_MISMATCH`) fails; so does any
+off-admitted, uncovered, stale, evidence-less, mask-mismatch, fixture-less,
+drift or skipped row.  Each admitted source must also reach full-pass in the
+committed canonical `coverage.tsv` itself (`CANONICAL_WEAK`), so a partial
+`run.py` regeneration cannot leave a historical `results/` table standing in
+for the claim of record.
 `check.sh` runs it after the kind self-tests, so
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
 

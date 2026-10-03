@@ -31,10 +31,12 @@ ADMITTED = {"drivers/char/mem.c", "drivers/net/dummy.c", "drivers/net/veth.c"}
 # need no differential (see docs/implementation.md).
 SOURCE_DERIVED = {"drivers/block/null_blk/main.c"}
 
-tables = [os.path.join(root, "experiments", "modules", "batch", "coverage.tsv")]
+CANONICAL = os.path.join(root, "experiments", "modules", "batch", "coverage.tsv")
+tables = [CANONICAL]
 tables += sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
                            recursive=True))
 rows = []
+canonical = []  # (key, path) full-pass rows in the committed canonical table
 off_admitted = []
 skipped = 0
 for path in tables:
@@ -64,6 +66,8 @@ for path in tables:
                 # A full-pass row outside the mirrored fixture set: never
                 # silently drop the claim for it.
                 off_admitted.append((key, os.path.relpath(path, root)))
+            if path == CANONICAL:
+                canonical.append(key)
             rows.append((key, os.path.relpath(path, root)))
 
 # The canonical table is produced by run.py, so its writer's field names are
@@ -194,6 +198,13 @@ for src, r in covered.items():
 # generation/route regression) would otherwise stand as a stale claim.
 observed = {k[0] for k, _ in rows}
 stale = sorted(src for src in covered if src not in observed)
+# The canonical table is the claim of record; a partial run.py regeneration
+# rewrites it with the statuses it reached.  Historical tables under results/
+# would otherwise keep the manifest satisfied while the canonical claim
+# silently weakened, so require the canonical table itself to carry each
+# admitted source.
+canonical_srcs = {s for s, _ in canonical}
+canonical_weak = sorted(src for src in ADMITTED if src not in canonical_srcs)
 
 print(f"passing generated candidates (takeover=pass): {len(rows)}")
 print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}"
@@ -213,6 +224,9 @@ if uncovered:
         print(f"  UNCOVERED {src} ({kind})")
 for src in stale:
     print(f"  STALE {src}: manifest row, but no full-pass row corroborates it")
+for src in canonical_weak:
+    print(f"  CANONICAL_WEAK {src}: no full-pass row in the committed "
+          f"coverage.tsv (only a historical results/ table corroborates it)")
 for src, claim, obs in kind_bad:
     print(f"  KIND_MISMATCH {src}: manifest says {claim}, run observed {obs}")
 if missing:
@@ -225,6 +239,6 @@ if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
 if off_admitted or uncovered or stale or missing or mask_fail or fixture_drift \
-        or field_drift or skipped or kind_bad:
+        or field_drift or skipped or kind_bad or canonical_weak:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")

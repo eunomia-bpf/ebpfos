@@ -128,7 +128,9 @@ Paused: X (paper draft
   `run.py`'s field names or a coverage-shaped table change, so the claim
   cannot silently shrink; a manifest with a missing column, a duplicate
   `source` row, an unknown `route` or a `kind` the batch run does not observe
-  fails (`MANIFEST_*`/`KIND_MISMATCH`).
+  fails (`MANIFEST_*`/`KIND_MISMATCH`); each admitted source must reach
+  full-pass in the committed canonical `coverage.tsv` itself, not only a
+  historical `results/` table (`CANONICAL_WEAK`).
 - Differential drivers fixed and re-verified (contributor duty): a source removed in
   `2edf90a1` (`cmd/ebpfos-sha256.c`) left all three char/net/veth drivers
   unable to compile at HEAD; dropping the link input (the load path no longer
