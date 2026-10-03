@@ -38,7 +38,7 @@ TYPED_EFFECTS = {
                ("movl %edi, %eax", "MOV32rr"),
                ("movl %esi, %ecx", "MOV32rr"),
                ("movq %rdx, %r8", "MOV64rr"),
-               ("cpuid", "CPUID"),
+               ("{opcode}", "CPUID"),
                ("shlq $32, %rbx", "SHL64ri"),
                ("orq %rbx, %rax", "OR64rr"),
                ("shlq $32, %rdx", "SHL64ri"),
@@ -107,9 +107,13 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
             expected_semantic, suffixes = TYPED_EFFECTS[opcode]
             if item["semantic"] != expected_semantic:
                 raise ValueError(f"{opcode}: typed effect does not model {item['semantic']}")
-        native = b"" if opcode == "CPUID" else encoded
+        has_bound_opcode = any(assembly == "{opcode}" for assembly, _ in suffixes)
+        native = b"" if has_bound_opcode else encoded
         for assembly, expected_opcode in suffixes:
-            suffix_opcode, suffix = mc_instruction(assembly, llvm_mc)
+            if assembly == "{opcode}":
+                suffix_opcode, suffix = opcode, encoded
+            else:
+                suffix_opcode, suffix = mc_instruction(assembly, llvm_mc)
             if suffix_opcode != expected_opcode:
                 raise ValueError(f"unexpected native ABI instruction: {suffix_opcode}")
             native += suffix
