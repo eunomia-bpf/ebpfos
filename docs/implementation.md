@@ -130,7 +130,8 @@ Paused: X (paper draft
   the newest batch packages on the current build with 0 divergences
   (`results/omp-reverify-{dummy,veth,char}-20261002T2*`). The char driver now
   takes a generated package directly (`M3_PACKAGE_DIR`), and `check-drivers.sh`
-  guards against the same class of breakage.
+  guards against the same class of breakage — it also requires each driver to
+  set the component guest adapter and declare a kind matching its manifest rows.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
