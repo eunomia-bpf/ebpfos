@@ -130,6 +130,16 @@ static bool percpuRead8(const InlineAsm &assembly, const CallBase &call) {
              "=q,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuWrite64(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(64) &&
+         assembly.getAsmString() == "movq $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,re,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuDec64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 2 &&
          call.getType()->isVoidTy() &&
@@ -344,6 +354,30 @@ static bool lowerPerCpuRead(
   return true;
 }
 
+static bool lowerPerCpuWrite64(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
+    bool isVolatile) {
+  Value *target = call->getArgOperand(0);
+  auto *ge = dyn_cast<GEPOperator>(target);
+  Value *base = ge ? ge->getPointerOperand() : target;
+  auto *global = percpuGlobal(base, percpu);
+  if (!global || global->getName() == "this_cpu_off" ||
+      base->stripPointerCasts() != global ||
+      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() < 8)
+    return false;
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, global);
+  if (ge) {
+    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
+    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+  }
+  StoreInst *store = builder.CreateStore(call->getArgOperand(1), pointer);
+  store->setVolatile(isVolatile);
+  store->setAlignment(Align(8));
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lowerPerCpuCounterChange(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
     AtomicRMWInst::BinOp operation, unsigned width) {
@@ -489,6 +523,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
                percpuRead16(*assembly, *call) ||
                percpuRead8(*assembly, *call)) &&
               lowerPerCpuRead(call, percpu, assembly->hasSideEffects())) {
+            changed = true;
+            continue;
+          }
+          if (percpuWrite64(*assembly, *call) &&
+              lowerPerCpuWrite64(call, percpu, assembly->hasSideEffects())) {
             changed = true;
             continue;
           }

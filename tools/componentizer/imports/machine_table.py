@@ -30,6 +30,10 @@ def machine_kind(row):
     if (asm == "incq %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_inc64"
+    if (asm == "movq $1, %gs:$0" and signature == "void (ptr, i64)" and
+            constraints == "=*m,re,~{dirflag},~{fpsr},~{flags}" and
+            row["call_kind"] == "call"):
+        return "u_percpu_write64"
     if (row["side_effect"] == "0" and asm == "andl $1, %gs:$0" and
             signature == "void (ptr, i32, ptr)" and
             constraints == "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"):

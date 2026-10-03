@@ -1,15 +1,16 @@
 # U status (2026-10-03)
 
-- Generic typed per-CPU 32-bit decrement now joins 32- and 64-bit adds and
-  64-bit increment/decrement. On the latest complete 1,021-function
+- Generic typed per-CPU 64-bit store now joins 32-bit decrement and
+  32/64-bit adds. On the latest complete 1,021-function
   matching-image KVM set: 130 to 130 BPF objects, 20 to 20 stock-verifier
   admissions; no losses. Raw evidence:
-  `results/u-busybox-dec32-20261003/full/`; details:
-  `BUSYBOX-PERCPU-DEC32.md`.
-- The new decrement clears the first preflight blocker for 17 selected
-  roots, including `anon_pipe_write`; that function next reaches x86 register
-  operations in `__mutex_unlock_slowpath`. Pipe-write slice remains 1/16
-  compiled and admitted.
+  `results/u-busybox-write64-20261003/full/`; details:
+  `BUSYBOX-PERCPU-WRITE64.md`.
+- The store advances three selected roots' first preflight blocker, while
+  `fpregs_mark_activate` next reaches an unmapped byte atomic. The prior
+  decrement clears the first blocker for 17 roots, including
+  `anon_pipe_write`; see `BUSYBOX-PERCPU-DEC32.md`. Pipe-write slice remains
+  1/16 compiled and admitted.
 - `irq_enter_rcu` is the new object. Its extracted `init_stack` external
   cannot be resolved from guest BTF, so it does not reach verifier analysis.
   The earlier 64-bit add result was 132 to 134 BPF and 19 to 19 admissions
