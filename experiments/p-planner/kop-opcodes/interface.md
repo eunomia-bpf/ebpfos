@@ -27,6 +27,11 @@ with the bound `RSP` operand. They need a stack ownership and continuation
 proof before a KOperation can be admitted; treating them as ordinary `MOV64rr`
 or dropping them changes the kernel stack. The pass should report them as
 unmapped opcode semantics until that proof exists.
+The canonical lowering table already maps the recognized paired preservation
+forms to U's `u_preempt_rsp_context` rule. That rule proves a specific use
+chain; it is not a generic `RSP` read or write KOperation. The generator's
+two `MOV64rr` candidate rows retain the encoded register binding so P can
+distinguish any remaining intrinsic sites from ordinary moves.
 
 For typed-effect recipes the generated spec contains an ordinary eBPF
 kfunc-call proof instruction with an empty ID slot. L1 binds only the
@@ -102,6 +107,10 @@ it, and executes the bound `cli` instruction. Its proof calls the stock
 bound `popfq` instruction after loading the saved flags. Its proof calls the
 stock `bpf_local_irq_restore` kfunc. The stock verifier tracks the slot,
 requires LIFO restoration, and rejects program exit with a live IRQ token.
+The descriptors are registered for TC and sleepable syscall programs; both
+program types passed the four-vCPU oracle. A syscall program must request
+`BPF_F_SLEEPABLE` and cannot call a sleeping operation inside the saved
+IRQ region.
 Lane P may lower only a source save/disable and matching restore region whose
 data flow gives it that same stack token. The existing standalone `PUSHF64`
 read does not create the token. A bare `cli`, `popf` with arbitrary flags, or

@@ -323,4 +323,31 @@ rejected with `BPF_EXIT instruction in main prog cannot be used inside
 bpf_local_irq_save-ed region`. Raw boot, verifier, JIT, and execution
 output is in `results/p-kop-opcodes/irq-pair-kvm/guest.log`; the build log
 is beside it. This is bounded execution evidence, not a composed BusyBox
-takeover. The canonical rerun is pending at this kernel step.
+takeover.
+
+Kernel `b809cfaaf` additionally registers the same paired descriptors for
+sleepable syscall programs, the canonical entry program type. Image SHA256
+is `730acecaa2d0c3a3175fe3bf8157d85d1a22aa18a40ef46b2c861a4ca8195812`.
+The stock verifier admitted both the TC and syscall probes in the real
+four-vCPU guest; each JIT contained one `CLI` and one `POPF64` native sequence,
+and each probe ran 16 times per vCPU with the saved IF restored. Each
+unmatched-save negative probe was rejected. Raw output is in
+`results/p-kop-opcodes/irq-pair-syscall-kvm/guest.log`.
+
+The parent `f740245e` matching-image canonical rerun produced 260/999 BPF
+objects and 94/999 ordinary coverage-parser admissions; the 81-function
+dead-entry retry added six. The raw `choose_idle_cpu` guest case in the
+ordinary run actually loaded and exited successfully, but an RCU stall
+interleaved serial text with the verifier PASS line, so the parser marked
+it `verifier_pointer_type`. An isolated four-vCPU replay of that same
+function at the same revision passed BPF codegen and the stock verifier,
+making the corrected total **260/999 BPF and 101/999 admitted**. The raw
+ordinary run, retry, replay, and their logs are in
+`results/q-kop-post-irq-pair-20261003/`,
+`results/q-kop-post-irq-pair-retry-20261003/`, and
+`results/q-kop-post-irq-pair-choose-idle-20261003/`.
+`results/p-kop-opcodes/irq-pair-function-delta.tsv` records the one parser
+classification difference from the previous comparable Q round. The
+pinned matching guest image has no new IRQ descriptors and P has not emitted
+this pair for the source forms, so this batch added zero verified or composed
+BusyBox functions. Arena compat isolation is not verification.
