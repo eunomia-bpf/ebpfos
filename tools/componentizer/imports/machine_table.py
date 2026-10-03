@@ -43,6 +43,10 @@ def machine_kind(row):
             constraints == "=*m,re,~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
         return "u_percpu_write64"
+    if (asm == "movb $1, %gs:$0" and signature == "void (ptr, i8)" and
+            constraints == "=*m,qi,~{dirflag},~{fpsr},~{flags}" and
+            row["call_kind"] == "call"):
+        return "u_percpu_write8"
     if (asm == "call preempt_schedule_thunk" and
             signature == "i64 (i64)" and
             constraints == "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" and

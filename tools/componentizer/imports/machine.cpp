@@ -140,6 +140,16 @@ static bool percpuWrite64(const InlineAsm &assembly, const CallBase &call) {
              "=*m,re,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuWrite8(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(8) &&
+         assembly.getAsmString() == "movb $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,qi,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuDec64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 2 &&
          call.getType()->isVoidTy() &&
@@ -588,16 +598,17 @@ static bool lowerPerCpuRead(
   return true;
 }
 
-static bool lowerPerCpuWrite64(
+static bool lowerPerCpuWrite(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
-    bool isVolatile) {
+    bool isVolatile, unsigned width) {
   Value *target = call->getArgOperand(0);
   auto *ge = dyn_cast<GEPOperator>(target);
   Value *base = ge ? ge->getPointerOperand() : target;
   auto *global = percpuGlobal(base, percpu);
   if (!global || global->getName() == "this_cpu_off" ||
       base->stripPointerCasts() != global ||
-      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() < 8)
+      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() <
+          width / 8)
     return false;
   IRBuilder<> builder(call);
   Value *pointer = thisCpuPointer(builder, global);
@@ -607,7 +618,7 @@ static bool lowerPerCpuWrite64(
   }
   StoreInst *store = builder.CreateStore(call->getArgOperand(1), pointer);
   store->setVolatile(isVolatile);
-  store->setAlignment(Align(8));
+  store->setAlignment(Align(width / 8));
   call->eraseFromParent();
   return true;
 }
@@ -804,8 +815,10 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if (percpuWrite64(*assembly, *call) &&
-              lowerPerCpuWrite64(call, percpu, assembly->hasSideEffects())) {
+          if ((percpuWrite64(*assembly, *call) ||
+               percpuWrite8(*assembly, *call)) &&
+              lowerPerCpuWrite(call, percpu, assembly->hasSideEffects(),
+                               percpuWrite8(*assembly, *call) ? 8 : 64)) {
             changed = true;
             continue;
           }
