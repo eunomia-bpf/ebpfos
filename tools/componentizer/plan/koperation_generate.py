@@ -152,6 +152,12 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) == \
             b"=r,ir,r,~{cc},~{dirflag},~{fpsr},~{flags}":
         return "compare_mask" + ("32" if "i32" in signature else "64"), "ready"
+    if (asm == "cmp $1,$0\n\tcmova $1,$0" and
+            signature == "ptr (i64, ptr)" and
+            row.get("side_effect") == "0" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=r,r,0,~{dirflag},~{fpsr},~{flags}"):
+        return "unsigned_pointer_clamp", "ready"
     if asm == "pause" and signature == "void ()" and \
             base64.b64decode(row["constraints_b64"]) == \
             b"~{memory},~{dirflag},~{fpsr},~{flags}":
@@ -493,6 +499,7 @@ def main():
                     "current_task": "current_task",
                     "compare_mask32": "kop_compare_mask32",
                     "compare_mask64": "kop_compare_mask64",
+                    "unsigned_pointer_clamp": "ir_unsigned_pointer_clamp",
                     "bit_scan32_first": "kop_bit_scan32_first",
                     "bit_scan32_last": "kop_bit_scan32_last",
                     "bit_scan64_last": "kop_bit_scan64_last",

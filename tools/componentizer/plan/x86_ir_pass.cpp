@@ -1004,6 +1004,17 @@ struct Lower : PassInfoMixin<Lower> {
                 builder.CreateLShr(product, builder.getInt64(32)), 0);
             replacement = builder.CreateInsertValue(result,
                 builder.CreateAnd(product, builder.getInt64(0xffffffff)), 1);
+          } else if (rule == "ir_unsigned_pointer_clamp" &&
+                     isa<CallInst>(call) && call->arg_size() == 2 &&
+                     call->getType()->isPointerTy() &&
+                     call->getArgOperand(0)->getType()->isIntegerTy(64) &&
+                     call->getArgOperand(1)->getType()->isPointerTy()) {
+            Value *limit = call->getArgOperand(0);
+            Value *address = call->getArgOperand(1);
+            Value *above = builder.CreateICmpUGT(
+                builder.CreatePtrToInt(address, builder.getInt64Ty()), limit);
+            replacement = builder.CreateSelect(above,
+                builder.CreateIntToPtr(limit, call->getType()), address);
           } else if (rule.starts_with("kop_bit_scan") && isa<CallInst>(call) &&
                      !assembly->hasSideEffects() && tzcnt64BtfId &&
                      call->arg_size() ==
