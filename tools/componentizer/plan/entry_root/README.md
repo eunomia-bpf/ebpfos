@@ -92,6 +92,12 @@ preserved; stock verification still checks its pointer spills and accesses.
 
 Layout discovery uses actual constant integer arguments at the entry and
 propagates them through direct calls and constant integer expressions.
+Pointer selects controlled by those actual constants also contribute only
+the chosen arm's offset and root to layout discovery. This works across
+direct calls, including interior and negative offsets. An unknown condition
+does not select an arm. The source select stays intact, along with every
+source memory operation; scalar map contents remain unknown. The host
+regression is `test_pointer_select.py`; stock admission still requires KVM.
 Branches and switches with a known condition restrict the discovered layout;
 unknown conditions keep every successor. Loads, globals and pointer values
 are never assumed constant. This avoids constructing child objects on paths

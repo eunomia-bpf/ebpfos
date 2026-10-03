@@ -312,6 +312,33 @@ class PointerGraph {
     return found == known.end() ? nullptr : found->second;
   }
 
+  // Resolve pointer selects only when an actual caller integer is known.
+  // The original select and all source memory operations stay unchanged.
+  static Value *underlying(Value *pointer, const Scalars &known) {
+    for (unsigned depth = 0; depth != 16; ++depth) {
+      Value *object = getUnderlyingObject(pointer);
+      auto *selection = dyn_cast<SelectInst>(object);
+      ConstantInt *condition = selection ? scalar(selection->getCondition(), known) : nullptr;
+      if (!condition) return object;
+      pointer = condition->isZero() ? selection->getFalseValue() : selection->getTrueValue();
+    }
+    return pointer;
+  }
+
+  Value *baseWithOffset(Value *pointer, int64_t &offset, const Scalars &known) {
+    offset = 0;
+    for (unsigned depth = 0; depth != 16; ++depth) {
+      int64_t step = 0;
+      Value *base = GetPointerBaseWithConstantOffset(pointer, step, layout);
+      if (__builtin_add_overflow(offset, step, &offset)) return nullptr;
+      auto *selection = dyn_cast<SelectInst>(base);
+      ConstantInt *condition = selection ? scalar(selection->getCondition(), known) : nullptr;
+      if (!condition) return base;
+      pointer = condition->isZero() ? selection->getFalseValue() : selection->getTrueValue();
+    }
+    return nullptr;
+  }
+
   // Only actual constant integer arguments can prune layout discovery. Map
   // contents remain unknown, and no source block or instruction is changed.
   SmallPtrSet<BasicBlock *, 16> reachable(Function &function, Scalars &known) {
@@ -377,11 +404,11 @@ class PointerGraph {
         if (auto *transfer = dyn_cast<MemTransferInst>(memory))
           addresses.push_back(transfer->getRawSource());
         for (Value *address : addresses) {
-          if (getUnderlyingObject(address) != root) continue;
+          if (underlying(address, known) != root) continue;
           auto *length = dyn_cast<ConstantInt>(memory->getLength());
           int64_t offset = 0;
           if (memory->isVolatile() || !length || !length->getValue().isIntN(64) ||
-              GetPointerBaseWithConstantOffset(address, offset, layout) != root ||
+              baseWithOffset(address, offset, known) != root ||
               __builtin_add_overflow(offset, base, &offset) || offset < 0 ||
               uint64_t(offset) > mapBytes || length->getZExtValue() > mapBytes - uint64_t(offset))
             return false;
@@ -392,12 +419,12 @@ class PointerGraph {
         for (unsigned index = 0; index < call->arg_size(); ++index) {
           Value *argument = call->getArgOperand(index);
           if (!argument->getType()->isPointerTy() ||
-              getUnderlyingObject(argument) != root) continue;
+              underlying(argument, known) != root) continue;
           if (isa<InlineAsm>(call->getCalledOperand())) return false;
           Function *callee = call->getCalledFunction();
           if (!callee || callee->isDeclaration() || index >= callee->arg_size()) continue;
           int64_t offset = 0;
-          if (GetPointerBaseWithConstantOffset(argument, offset, layout) != root ||
+          if (baseWithOffset(argument, offset, known) != root ||
               __builtin_add_overflow(offset, base, &offset) ||
               llvm::is_contained(calls, callee)) return false;
           Scalars calleeScalars;
@@ -411,9 +438,9 @@ class PointerGraph {
           if (!complete) return false;
         }
       }
-      if (!pointer || getUnderlyingObject(pointer) != root) continue;
+      if (!pointer || underlying(pointer, known) != root) continue;
       int64_t offset = 0;
-      if (GetPointerBaseWithConstantOffset(pointer, offset, layout) != root ||
+      if (baseWithOffset(pointer, offset, known) != root ||
           __builtin_add_overflow(offset, base, &offset)) return false;
       TypeSize size = layout.getTypeStoreSize(accessType);
       int64_t end = 0;

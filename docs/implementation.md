@@ -245,3 +245,14 @@ Paused: X (paper draft
   admitted in both arms, so that trial is honestly +0/+0. This remains
   synthetic admission with no live takeover or `D_L` gain. See
   [`required-graph-arguments.md`](../experiments/m2-busybox-set/required-graph-arguments.md).
+
+- S constant pointer-select layout discovery on the matching 993-function
+  trace (image `1ace4c65…`): **221 compiled in both arms, 68→69 stock
+  admitted (+0/+1)**, adding `is_mergeable_anon_vma` with no lost admissions.
+  Actual integer caller context selects an input-layout arm across direct
+  calls; source selects and function bodies stay intact. Six fresh four-vCPU
+  KVM guests complete the full pair. Both arms lose `get_fs_type` codegen
+  relative to the previous 222-object extraction; all previous admissions
+  remain, and that shared difference is not attributed to the rule. This
+  remains synthetic admission with no live takeover or `D_L` gain. See
+  [`pointer-select-context.md`](../experiments/m2-busybox-set/pointer-select-context.md).
