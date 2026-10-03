@@ -80,6 +80,17 @@ rows = list(csv.DictReader(open(os.path.join(here, "cross-surface.tsv")),
 bad = [r for r in rows if r["tag"] == "mismatch"]
 assert not bad, bad
 
+# The byte-diff loop above only proves form-coverage.tsv regenerates
+# identically; a byte-stable degradation (e.g. the lowering table losing all
+# inline forms) would pass it, so assert the coverage values too.
+fc = list(csv.DictReader(open(os.path.join(here, "form-coverage.tsv")),
+                         delimiter="\t"))
+assert fc, "form-coverage.tsv is empty"
+_badcov = [r for r in fc if r["in_lowering_table"] not in ("yes", "no")]
+assert not _badcov, _badcov[:3]
+assert any(r["in_lowering_table"] == "yes" for r in fc), \
+    "no inline mnemonic matches the lowering table"
+
 # The STATUS four-scan table must equal the scans: per-class totals, both
 # subtotals and the grand total, column by column.
 cols = {"s arch": a, "s non": b, "inline arch": di, "inline non": ni}

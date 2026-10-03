@@ -84,7 +84,7 @@ def load_inline():
     for name in ("inline-asm.tsv", "nonarch-inline-asm.tsv"):
         path = os.path.join(OUT_DIR, name)
         if not os.path.exists(path):
-            continue
+            raise SystemExit(f"form-coverage: inventory missing: {path}")
         sources.append(name)
         with open(path) as fh:
             for row in csv.DictReader(fh, delimiter="\t"):
@@ -102,7 +102,7 @@ def load_inline():
 def load_table():
     """(mnemonics, row_count) from the KOperation lowering table."""
     if not os.path.exists(TABLE):
-        return set(), 0
+        raise SystemExit(f"form-coverage: lowering table missing: {TABLE}")
     out = set()
     n = 0
     with open(TABLE) as fh:
@@ -155,9 +155,10 @@ def main():
         fh.write(f"- distinct inline-asm mnemonics: **{len(rows)}**\n")
         fh.write(f"- in the lowering table: **{len(covered)}** "
                  f"mnemonics / {covered_sites} sites\n")
+        pct = 100 * missing_sites // total_sites if total_sites else 0
         fh.write(f"- absent from the lowering table: **{len(missing)}** "
                  f"mnemonics / {missing_sites} of {total_sites} sites "
-                 f"({100 * missing_sites // total_sites}%)\n\n")
+                 f"({pct}%)\n\n")
         fh.write("Absent means no inline-asm form in P's table names the "
                  "mnemonic; it may still be an import (barrier, memory "
                  "clobber), a whole `.S` routine, or unmapped.\n\n")

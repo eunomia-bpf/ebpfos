@@ -138,8 +138,12 @@ def main():
             tag = "inline_refine"
         else:
             tag = "mismatch"
+        # Cap the per-row counts like per_mnemonic does, so a mis-keyed
+        # lookup cannot inflate a row past the grand total unnoticed.
+        bcap = 9000
         rows.append((tag, "bare_token", mn, a, b,
-                     sum(s_all[mn].values()), sum(i_all[mn].values())))
+                     min(bcap, sum(s_all[mn].values())),
+                     min(bcap, sum(i_all[mn].values()))))
 
     with open(os.path.join(HERE, "cross-surface.tsv"), "w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
