@@ -38,9 +38,11 @@ for driver in $drivers; do
 		echo "DRIVER_FAIL $driver does not invoke kvm-run.sh"
 		failed=1
 	fi
+	# Source and script inputs the driver names must exist; .build/ artifacts
+	# and results/ paths are runtime-generated, so only repo sources/scripts.
 	for ref in $(
 		grep -o '\$ROOT/[A-Za-z0-9_./-]*' "$path" |
-			sed 's#^\$ROOT/##' | grep -E '\.(c|h|a)$' || true
+			sed 's#^\$ROOT/##' | grep -E '\.(c|h|a|py|sh)$' || true
 	); do
 		if [ ! -e "$root/$ref" ]; then
 			echo "DRIVER_FAIL $driver references missing $ref"

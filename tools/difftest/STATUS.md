@@ -156,8 +156,9 @@ for the claim of record.
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
 
 Driver guard: `check-drivers.sh` takes the driver set from the manifest's
-`driver` column (no duplicated list), and asserts each driver references only
-existing source paths, invokes `kvm-run.sh`, sets
+`driver` column (no duplicated list), and asserts every repo path a driver
+names — source or script (`package.py`, `build-source-provider.sh`,
+`kvm-run.sh`) — exists, that the driver invokes `kvm-run.sh`, sets
 `DIFTTEST_GUEST_ADAPTER=component` (so a driver cannot run native against
 native), and declares a `DIFTTEST_KIND` matching the manifest rows it serves;
 `check.sh` runs it.  This
