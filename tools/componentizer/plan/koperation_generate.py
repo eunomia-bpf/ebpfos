@@ -92,6 +92,20 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) ==
             b"=r,r,~{dirflag},~{fpsr},~{flags}"):
         return "bit_scan32_first_simple", "ready"
+    # Prefetch alternatives only change cache state. All reachable machine
+    # paths are hints, so dropping the call preserves architectural state.
+    if (row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            signature == "void (i32, ptr)" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"i,*m,~{dirflag},~{fpsr},~{flags}" and
+            asm.startswith("# ALT: oldinstr\n") and
+            asm.count("prefetcht0 $1") == 1 and
+            asm.count("prefetchw $1") == 1):
+        instructions = [line.strip() for line in asm.splitlines()
+                        if line.strip() and not line.lstrip().startswith(("#", "."))
+                        and not re.match(r"^[0-9]+:", line.strip())]
+        if instructions == ["prefetcht0 $1", "prefetchw $1"]:
+            return "prefetch_hint", "ready"
     if "__bug_table" in asm:
         return ("bug_trap" if "ud2" in text else "bug_record",
                 "callsite_flags_needed")
@@ -420,6 +434,7 @@ def main():
                     "bit_scan32_first": "kop_bit_scan32_first",
                     "bit_scan32_last": "kop_bit_scan32_last",
                     "bit_scan64_last": "kop_bit_scan64_last",
+                    "prefetch_hint": "ir_prefetch_hint",
                     "bit_scan32_first_simple": "kop_bit_scan32_first_simple",
                 }
                 row["lowering"] = ready_rules[semantic] if status == "ready" else "unmapped"

@@ -397,6 +397,12 @@ struct Lower : PassInfoMixin<Lower> {
           StringRef rule = rules[key];
           IRBuilder<> builder(call);
           Value *replacement = nullptr;
+          if (rule == "ir_prefetch_hint" && isa<CallInst>(call) &&
+              call->getType()->isVoidTy() && call->arg_size() == 2 &&
+              call->getArgOperand(0)->getType()->isIntegerTy(32) &&
+              call->getArgOperand(1)->getType()->isPointerTy()) {
+            call->eraseFromParent(); ++changed; continue;
+          }
           if (rule == "annotation_nop" && isa<CallInst>(call) && call->use_empty() &&
               all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
             call->eraseFromParent(); ++changed; continue;
