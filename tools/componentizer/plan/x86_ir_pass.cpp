@@ -111,7 +111,8 @@ static void describePkruEffect(Module &M, FunctionCallee callee) {
   debug.finalize();
 }
 
-static void describeAtomic8Effect(Module &M, FunctionCallee callee) {
+static void describeAtomic8Effect(Module &M, FunctionCallee callee,
+                                  bool returnsSign = false) {
   Function *effect = dyn_cast<Function>(callee.getCallee());
   if (!effect || effect->getSubprogram()) return;
   effect->setSection(".ksyms");
@@ -125,7 +126,7 @@ static void describeAtomic8Effect(Module &M, FunctionCallee callee) {
   DIType *size = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
   DIType *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
   auto *type = debug.createSubroutineType(
-      debug.getOrCreateTypeArray({nullptr, ptr, size, byte}));
+      debug.getOrCreateTypeArray({returnsSign ? byte : nullptr, ptr, size, byte}));
   effect->setSubprogram(debug.createFunction(
       file, effect->getName(), effect->getName(), file, 0, type, 0,
       DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
@@ -660,6 +661,21 @@ struct Lower : PassInfoMixin<Lower> {
                 {call->getArgOperand(0), builder.getInt32(1),
                  builder.CreateTrunc(call->getArgOperand(1), builder.getInt8Ty())});
             call->eraseFromParent(); ++changed; continue;
+          } else if (rule == "effect_atomic_xor8_sign" &&
+                     isa<CallInst>(call) && call->arg_size() == 3 &&
+                     call->getType()->isIntegerTy(8) &&
+                     call->getArgOperand(0)->getType()->isPointerTy() &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(8) &&
+                     call->getArgOperand(0) == call->getArgOperand(2)) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_atomic_xor8_sign",
+                FunctionType::get(builder.getInt8Ty(),
+                                  {builder.getPtrTy(), builder.getInt32Ty(),
+                                   builder.getInt8Ty()}, false));
+            describeAtomic8Effect(M, effect, true);
+            replacement = builder.CreateCall(effect,
+                {call->getArgOperand(0), builder.getInt32(1),
+                 call->getArgOperand(1)});
           } else if (rule == "effect_atomic_xchg16" && isa<CallInst>(call) &&
                      call->arg_size() == 3 && call->getType()->isIntegerTy(16) &&
                      call->getArgOperand(0)->getType()->isPointerTy() &&
@@ -1014,13 +1030,21 @@ struct Lower : PassInfoMixin<Lower> {
                 builder.CreateAnd(old, mask), builder.getInt64(0)), builder.getInt8Ty());
           } else if (rule == "atomic_byte_mask" && isa<CallInst>(call) &&
                      call->arg_size() == 3 && call->getType()->isVoidTy() &&
+                     call->getArgOperand(0)->getType()->isPointerTy() &&
+                     call->getArgOperand(1)->getType()->isIntegerTy() &&
                      call->getArgOperand(0)->stripPointerCasts() ==
                          call->getArgOperand(2)->stripPointerCasts()) {
             bool isAnd = StringRef(assembly->getAsmString()).contains("andb");
+            StringRef name = isAnd ? "bpf_ebpfos_effect_atomic_and8" :
+                                     "bpf_ebpfos_effect_atomic_or8";
+            FunctionCallee effect = M.getOrInsertFunction(
+                name, FunctionType::get(builder.getVoidTy(),
+                                        {builder.getPtrTy(), builder.getInt32Ty(),
+                                         builder.getInt8Ty()}, false));
+            describeAtomic8Effect(M, effect);
             Value *mask = builder.CreateTrunc(call->getArgOperand(1), builder.getInt8Ty());
-            builder.CreateAtomicRMW(isAnd ? AtomicRMWInst::And : AtomicRMWInst::Or,
-                                    call->getArgOperand(0), mask, MaybeAlign(1),
-                                    AtomicOrdering::SequentiallyConsistent);
+            builder.CreateCall(effect,
+                {call->getArgOperand(0), builder.getInt32(1), mask});
             call->eraseFromParent(); ++changed; continue;
           } else if (rule == "atomic_xchg" && isa<CallInst>(call) &&
                      call->arg_size() == 3 &&

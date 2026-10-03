@@ -216,6 +216,13 @@ def operation(row):
                 b"=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"):
             return "atomic_and8", "ready"
     if (row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            signature == "i8 (ptr, i8, ptr)" and
+            asm == ('.pushsection .smp_locks,"a"\n.balign 4\n'
+                    '.long 671f - .\n.popsection\n671:\n\tlock xorb $2,$1') and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"={@ccs},=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}"):
+        return "atomic_xor8_sign", "ready"
+    if (row.get("side_effect") == "1" and row.get("call_kind") == "call" and
             signature == "i8 (ptr, i32, ptr)" and
             asm == ('.pushsection .smp_locks,"a"\n.balign 4\n'
                     '.long 671f - .\n.popsection\n671:\n\tlock addl $2, $0') and
@@ -528,6 +535,7 @@ def main():
                     "full_barrier": "effect_mb",
                     "atomic_or8": "effect_atomic_or8",
                     "atomic_and8": "effect_atomic_and8",
+                    "atomic_xor8_sign": "effect_atomic_xor8_sign",
                     "io_port_read8": "effect_io_port_read8",
                     "io_port_write8": "effect_io_port_write8",
                     "tzcnt64": "kop_tzcnt64",
