@@ -34,5 +34,14 @@
     "side_effect": "1",
     "call_kind": "call",
     "lowering": "effect_atomic_and8"
+  },
+  {
+    "kind": "asm",
+    "asm_or_intrinsic": " ud2 ",
+    "constraints": "~{dirflag},~{fpsr},~{flags}",
+    "signature": "void ()",
+    "side_effect": "1",
+    "call_kind": "call",
+    "lowering": "effect_fatal_bug"
   }
 ]
