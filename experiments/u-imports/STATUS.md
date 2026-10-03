@@ -1,14 +1,18 @@
 # U status (2026-10-03)
 
-- Exact aligned per-CPU 64-bit add on a named BTF ksym or one field GEP
-  compiles through the generic machine-import pass. Complete 1,015-function
-  matching-image KVM set: 132 to 134 BPF objects, 19 to 19 stock-verifier
+- Generic typed per-CPU adds now cover 32- and 64-bit forms on aligned,
+  named BTF globals or one field GEP. On the latest complete 1,021-function
+  matching-image KVM set: 129 to 130 BPF objects, 20 to 20 stock-verifier
   admissions; no losses. Raw evidence:
-  `results/u-busybox-add64-20261003/full/`; details:
-  `BUSYBOX-PERCPU-ADD64.md`.
+  `results/u-busybox-add32-20261003/full/`; details:
+  `BUSYBOX-PERCPU-ADD32.md`.
+- `irq_enter_rcu` is the new object. Its extracted `init_stack` external
+  cannot be resolved from guest BTF, so it does not reach verifier analysis.
+  The earlier 64-bit add result was 132 to 134 BPF and 19 to 19 admissions
+  on a separate 1,015-function image; see `BUSYBOX-PERCPU-ADD64.md`.
 - Pipe-write slice remains 1/16 compiled and admitted. Dynamic per-CPU
   pointers loaded from mutable SRCU state still lack typed native import
-  provenance; a direct current-CPU helper rewrite is unsafe there.
-- Next: generated typed native imports for that provenance class, then
-  rerun the slice and complete same-image set. No composed execution yet;
-  arena compat isolation is not verification.
+  provenance. No composed compiled execution yet; arena compat isolation
+  is not verification.
+- Next: generic typed native import provenance for dynamic per-CPU fields,
+  then rerun the slice and complete same-image set.

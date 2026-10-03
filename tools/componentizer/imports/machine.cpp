@@ -151,7 +151,7 @@ static bool percpuInc64(const InlineAsm &assembly, const CallBase &call) {
 }
 
 static bool percpuAdd64(const InlineAsm &assembly, const CallBase &call) {
-  return !assembly.hasSideEffects() && isa<CallInst>(call) && call.arg_size() == 3 &&
+  return isa<CallInst>(call) && call.arg_size() == 3 &&
          call.getType()->isVoidTy() &&
          call.getArgOperand(0)->getType()->isPointerTy() &&
          call.getArgOperand(1)->getType()->isIntegerTy(64) &&
@@ -159,6 +159,17 @@ static bool percpuAdd64(const InlineAsm &assembly, const CallBase &call) {
          assembly.getAsmString() == "addq $1, %gs:$0" &&
          assembly.getConstraintString() ==
              "=*m,re,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
+static bool percpuAdd32(const InlineAsm &assembly, const CallBase &call) {
+  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+         call.arg_size() == 3 && call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(32) &&
+         call.getArgOperand(2) == call.getArgOperand(0) &&
+         assembly.getAsmString() == "addl $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
 static bool percpuAnd32(const InlineAsm &assembly, const CallBase &call) {
@@ -340,8 +351,9 @@ static bool lowerPerCpuAdd64(
   return true;
 }
 
-static bool lowerPerCpuAdd64Value(
-    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+static bool lowerPerCpuAddValue(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
+    unsigned width) {
   Value *target = call->getArgOperand(0);
   auto *ge = dyn_cast<GEPOperator>(target);
   Value *base = ge ? ge->getPointerOperand() : target;
@@ -350,7 +362,8 @@ static bool lowerPerCpuAdd64Value(
   // from component state cannot be passed to the typed current-CPU helper.
   if (!global || global->getName() == "this_cpu_off" ||
       base->stripPointerCasts() != global ||
-      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() < 8)
+      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() <
+          width / 8)
     return false;
   IRBuilder<> builder(call);
   Value *pointer = thisCpuPointer(builder, global);
@@ -359,7 +372,7 @@ static bool lowerPerCpuAdd64Value(
     pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
   }
   builder.CreateAtomicRMW(AtomicRMWInst::Add, pointer,
-                          call->getArgOperand(1), MaybeAlign(8),
+                          call->getArgOperand(1), MaybeAlign(width / 8),
                           AtomicOrdering::SequentiallyConsistent);
   call->eraseFromParent();
   return true;
@@ -481,8 +494,9 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if (percpuAdd64(*assembly, *call) &&
-              lowerPerCpuAdd64Value(call, percpu)) {
+          if ((percpuAdd64(*assembly, *call) || percpuAdd32(*assembly, *call)) &&
+              lowerPerCpuAddValue(call, percpu,
+                  call->getArgOperand(1)->getType()->getIntegerBitWidth())) {
             changed = true;
             continue;
           }

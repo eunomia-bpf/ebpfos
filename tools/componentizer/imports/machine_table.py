@@ -30,11 +30,15 @@ def machine_kind(row):
             signature == "void (ptr, i32, ptr)" and
             constraints == "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_and32"
-    if (row["side_effect"] == "0" and asm == "addq $1, %gs:$0" and
-            signature == "void (ptr, i64, ptr)" and
+    if (asm == "addq $1, %gs:$0" and signature == "void (ptr, i64, ptr)" and
             constraints == "=*m,re,*m,~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
         return "u_percpu_add64"
+    if (row["side_effect"] == "0" and asm == "addl $1, %gs:$0" and
+            signature == "void (ptr, i32, ptr)" and
+            constraints == "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}" and
+            row["call_kind"] == "call"):
+        return "u_percpu_add32"
     if (row["side_effect"] == "1" and asm == "decl %gs:$0" and
             signature == "i8 (ptr, ptr)" and
             constraints ==
