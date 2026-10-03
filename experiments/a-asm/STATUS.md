@@ -184,6 +184,11 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
 - Scope of the default scans is `kernel/arch/x86`; `include/generated` and
   other architectures are out of scope.  `--whole-tree` adds x86 asm outside
   `arch/x86` (still excluding other architectures and build output).
+- The scans read the **kernel working tree**: a concurrent uncommitted edit
+  under `kernel/**/*.{c,h,S}` changes a deliverable with no a-asm change
+  being due, so `check.sh` names that cause in its `FAIL drift:` line.  The
+  committed deliverables track the committed `kernel` gitlink; committing a
+  kernel source change requires regenerating them in the same step.
 - Relation to P's planner table: `experiments/p-planner/x86-asm-table.tsv`
   holds the live KOperation inline-asm *forms* and their lowering.  This lane
   is the inventory those forms are drawn from, split by `.S` vs inline.
