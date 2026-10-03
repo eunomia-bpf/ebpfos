@@ -7,7 +7,16 @@
 #include "llvm/IR/Metadata.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/raw_ostream.h"
+#include <cctype>
+#include <cstdint>
+#include <cstring>
+#include <cstdlib>
+#include <fstream>
+#include <map>
+#include <optional>
+#include <sstream>
 #include <string>
 
 using namespace llvm;
@@ -71,9 +80,164 @@ static std::string withoutMetadataSections(StringRef assembly) {
   return sectionStack.empty() ? out : assembly.str();
 }
 
+// alt_instr::ft_flags is [flags:16][cpuid:16] in alternative.h. The assembly
+// expressions emitted by its macros use ordinary constant arithmetic.
+class ConstantExpression {
+  StringRef input;
+  size_t pos = 0;
+
+  void space() {
+    while (pos < input.size() && std::isspace(input[pos])) ++pos;
+  }
+  bool take(StringRef token) {
+    space();
+    if (!input.substr(pos).starts_with(token)) return false;
+    pos += token.size();
+    return true;
+  }
+  std::optional<uint32_t> atom() {
+    space();
+    if (take("(")) {
+      auto value = bitOr();
+      return value && take(")") ? value : std::nullopt;
+    }
+    size_t start = pos;
+    while (pos < input.size() && std::isdigit(input[pos])) ++pos;
+    if (start == pos) return std::nullopt;
+    uint64_t value = 0;
+    if (input.slice(start, pos).getAsInteger(10, value) || value > UINT32_MAX)
+      return std::nullopt;
+    return static_cast<uint32_t>(value);
+  }
+  std::optional<uint32_t> multiply() {
+    auto value = atom();
+    while (value && take("*")) {
+      auto rhs = atom();
+      if (!rhs || uint64_t(*value) * *rhs > UINT32_MAX) return std::nullopt;
+      value = *value * *rhs;
+    }
+    return value;
+  }
+  std::optional<uint32_t> add() {
+    auto value = multiply();
+    while (value && take("+")) {
+      auto rhs = multiply();
+      if (!rhs || uint64_t(*value) + *rhs > UINT32_MAX) return std::nullopt;
+      value = *value + *rhs;
+    }
+    return value;
+  }
+  std::optional<uint32_t> shift() {
+    auto value = add();
+    while (value && take("<<")) {
+      auto rhs = add();
+      if (!rhs || *rhs >= 32 || *value > (UINT32_MAX >> *rhs))
+        return std::nullopt;
+      value = *value << *rhs;
+    }
+    return value;
+  }
+  std::optional<uint32_t> bitOr() {
+    auto value = shift();
+    while (value && (take("|") || take("$|"))) {
+      auto rhs = shift();
+      if (!rhs) return std::nullopt;
+      value = *value | *rhs;
+    }
+    return value;
+  }
+
+public:
+  explicit ConstantExpression(StringRef text) : input(text) {}
+  std::optional<uint32_t> value() {
+    auto result = bitOr();
+    space();
+    return result && pos == input.size() ? result : std::nullopt;
+  }
+};
+
+static std::map<unsigned, bool> cpuFeatures() {
+  std::map<unsigned, bool> bits{{117, true}}; // X86_FEATURE_ALWAYS
+  const char *path = std::getenv("U_SECTION_FEATURES");
+  if (!path) return bits;
+  std::ifstream file(path);
+  if (!file) report_fatal_error(Twine("cannot read CPU feature vector: ") + path);
+  std::string line;
+  while (std::getline(file, line)) {
+    if (line.empty() || line[0] == '#') continue;
+    std::istringstream row(line);
+    unsigned bit, present;
+    if (!(row >> bit >> present) || present > 1 || bit >= 65536)
+      report_fatal_error("invalid CPU feature vector row");
+    if (bit == 117 && present != 1)
+      report_fatal_error("X86_FEATURE_ALWAYS must be present");
+    bits[bit] = present;
+  }
+  return bits;
+}
+
+// Interpret a single alt_instr entry only when both instruction ranges and
+// its feature value are explicit. Nested entries and symbolic operands are
+// left for a later pass revision, rather than guessing a selected variant.
+static std::optional<std::string> selectAlternative(
+    StringRef body, const std::map<unsigned, bool> &features) {
+  if (body.count(".pushsection .altinstructions") != 1 ||
+      body.count(".pushsection .altinstr_replacement") != 1 ||
+      body.contains(".altinstr_aux") || body.contains("__ex_table"))
+    return std::nullopt;
+  constexpr StringLiteral oldMarker("# ALT: oldinstr\n");
+  if (!body.starts_with(oldMarker)) return std::nullopt;
+  size_t oldLabel = body.find("771:", oldMarker.size());
+  if (oldLabel == StringRef::npos) return std::nullopt;
+  size_t oldStart = body.find('\n', oldLabel);
+  if (oldStart == StringRef::npos) return std::nullopt;
+  size_t oldEnd = body.find("\n772:", oldStart);
+  if (oldEnd == StringRef::npos) return std::nullopt;
+  size_t newComment = body.find("# ALT: replacement", oldEnd);
+  if (newComment == StringRef::npos) return std::nullopt;
+  size_t newLabel = body.find("774:", newComment);
+  if (newLabel == StringRef::npos) return std::nullopt;
+  size_t newStart = body.find('\n', newLabel);
+  if (newStart == StringRef::npos) return std::nullopt;
+  size_t newEnd = body.find("\n775:", newStart);
+  if (newEnd == StringRef::npos) return std::nullopt;
+  size_t finalPop = body.find(".popsection", newEnd);
+  if (finalPop == StringRef::npos ||
+      !body.drop_front(finalPop + strlen(".popsection")).trim().empty())
+    return std::nullopt;
+  if (!body.slice(oldLabel + strlen("771:"), oldStart).trim().empty() ||
+      !body.slice(newLabel + strlen("774:"), newStart).trim().empty() ||
+      !body.slice(newEnd + strlen("\n775:"), finalPop).trim().empty())
+    return std::nullopt;
+  size_t tableStart = body.find(".pushsection .altinstructions", oldEnd);
+  size_t tableEnd = body.find(".popsection", tableStart);
+  if (tableStart == StringRef::npos || tableEnd == StringRef::npos ||
+      tableEnd > newStart) return std::nullopt;
+  StringRef entry = body.slice(tableStart, tableEnd);
+  if (!entry.contains(".long 771b - .") ||
+      !entry.contains(".long 774f - .")) return std::nullopt;
+  size_t valueStart = entry.find(".4byte ");
+  if (valueStart == StringRef::npos) return std::nullopt;
+  valueStart += strlen(".4byte ");
+  size_t valueEnd = entry.find('\n', valueStart);
+  if (valueEnd == StringRef::npos) return std::nullopt;
+  auto encoded = ConstantExpression(entry.slice(valueStart, valueEnd)).value();
+  if (!encoded) return std::nullopt;
+  unsigned bit = *encoded & 0xffff, flags = *encoded >> 16;
+  if (flags & ~1U) return std::nullopt; // only ALT_FLAG_NOT is understood
+  auto present = features.find(bit);
+  if (present == features.end()) return std::nullopt;
+  bool replace = present->second ^ bool(flags & 1);
+  StringRef selected = replace ?
+      body.slice(newStart + 1, newEnd) :
+      body.slice(oldStart + 1, oldEnd);
+  return selected.trim().str();
+}
+
 struct SectionConventions : PassInfoMixin<SectionConventions> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
+    const auto features = cpuFeatures();
     std::string moduleAsm = withoutMetadataSections(module.getModuleInlineAsm());
     if (moduleAsm != module.getModuleInlineAsm()) {
       module.setModuleInlineAsm(moduleAsm);
@@ -87,7 +251,14 @@ struct SectionConventions : PassInfoMixin<SectionConventions> {
           auto *old = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!old) continue;
           std::string body = withoutMetadataSections(old->getAsmString());
+          auto selected = selectAlternative(body, features);
+          if (selected)
+            body = *selected;
           if (body == old->getAsmString()) continue;
+          // Existing whole-form lowerings implement the same operation for
+          // either variant (for example, a prefetch hint). Preserve their
+          // lookup key; the selected body remains available to P's lifter
+          // when no such whole-form rule applies.
           call->setMetadata("u.original.asm", MDNode::get(
               module.getContext(), MDString::get(module.getContext(),
                                                   old->getAsmString())));

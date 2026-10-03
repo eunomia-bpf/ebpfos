@@ -315,7 +315,9 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         stages.insert(position, ("u_sections", [
             "opt", "-load-pass-plugin=" + str(plugins["sections"]),
             "-passes=u-section-conventions,verify", source,
-            "-o", folder / "sections.bc"], {}))
+            "-o", folder / "sections.bc"],
+            ({"U_SECTION_FEATURES": str(plugins["section_features"])}
+             if "section_features" in plugins else {})))
     result = dict(row, bpf_codegen="fail", guest_load="not_run",
                   verified="not_run", first_failure="",
                   koperation_classes="", evidence=str(folder))
@@ -603,6 +605,8 @@ def main():
                         help="LLVM section-convention pass to run before P lowering")
     parser.add_argument("--section-conventions", action="store_true",
                         help="build and run the pinned section-convention pass")
+    parser.add_argument("--section-features", type=Path,
+                        help="guest CPU feature bits for alternative selection")
     parser.add_argument("--p-plugin", type=Path,
                         help="use a locally built P plugin for a paired trial")
     parser.add_argument("--kop-ids", type=Path,
@@ -697,6 +701,14 @@ def main():
     parser.add_argument("--retry-incomplete", action="store_true",
                         help="on resume, retry cases from a failed guest batch")
     args = parser.parse_args()
+    if args.section_features:
+        if not (args.section_conventions or args.section_plugin):
+            parser.error("--section-features needs a section-convention pass")
+        feature_lines = args.section_features.read_text().splitlines()
+        identity = next((line.removeprefix("# image_sha256=") for line in feature_lines
+                         if line.startswith("# image_sha256=")), None)
+        if identity != hashlib.sha256(args.image.read_bytes()).hexdigest():
+            parser.error("section CPU features do not match the guest image")
     if args.optimize_entry is None:
         args.optimize_entry = args.entry_inline_target
     if args.prune_dead_entry and not args.optimize_entry:
@@ -753,6 +765,8 @@ def main():
         "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
         "section_conventions": args.section_conventions,
+        "section_features_sha256": (hashlib.sha256(args.section_features.read_bytes()).hexdigest()
+                                    if args.section_features else None),
         "case_timeout": args.case_timeout,
         "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
         "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
@@ -789,6 +803,7 @@ def main():
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         previous.setdefault("section_conventions", False)
+        previous.setdefault("section_features_sha256", None)
         previous.setdefault("root_after_lowering", False)
         previous.setdefault("entry_context", False)
         previous.setdefault("entry_pointer_fields", False)
@@ -809,7 +824,7 @@ def main():
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
-                "section_conventions",
+                "section_conventions", "section_features_sha256",
                 "checked_output_root_revision", "root_after_lowering", "checked_root_mode",
                 "constant_callbacks", "checked_root_entries", "entry_pointer_fields",
                 "entry_pointer_graph",
@@ -852,6 +867,8 @@ def main():
         plugins["sections"] = out / "sections.so"
         snapshot_plugin(revision, "tools/componentizer/sections/pass.cpp",
                         plugins["sections"], out / "sections-build.log")
+    if args.section_features:
+        plugins["section_features"] = args.section_features.resolve()
     for key, source in (("f", "experiments/f-per-function/unit_pass.cpp"),
                         ("p", "tools/componentizer/plan/x86_ir_pass.cpp"),
                         ("u", "tools/componentizer/imports/lower.cpp"),
