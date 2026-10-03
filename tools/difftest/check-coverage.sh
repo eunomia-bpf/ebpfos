@@ -184,8 +184,20 @@ for src, r in covered.items():
                 mask_fail.append((src, ev, "no M3_NET_STATS line"))
             else:
                 want = f"mask={r['package_mask']}"
-                if not any(want in s for s in stats):
+                line = next((s for s in stats if want in s), None)
+                if line is None:
                     mask_fail.append((src, ev, f"mask != {r['package_mask']}"))
+                else:
+                    # The component must actually have dispatched: a native
+                    # fallback would still report the mask, but with linux>0
+                    # and component=0.
+                    lm = re.search(r"linux=(\d+)", line)
+                    cm = re.search(r"component=(\d+)", line)
+                    if not lm or not cm or lm.group(1) != "0" \
+                            or cm.group(1) == "0":
+                        mask_fail.append((src, ev,
+                                          f"not a full component dispatch "
+                                          f"({line.strip()})"))
                 if not any("faults=0" in s for s in stats):
                     mask_fail.append((src, ev, "faults != 0"))
         else:
