@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /* Bind imports selected by the BTF/AST generator to registered kfuncs. */
 #include "llvm/IR/Module.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Instructions.h"
@@ -25,6 +26,40 @@ public:
     std::string row;
     std::getline(input, row);
     bool changed = false;
+    // The x86 APIC static call is supplied by assembly, so it has no IR
+    // definition or BTF prototype. Bind its native calling convention to
+    // the non-sleeping IPI effect without changing either argument.
+    if (Function *ipi = module.getFunction("__SCT__apic_call_send_IPI")) {
+      FunctionType *type = ipi->getFunctionType();
+      if (ipi->isDeclaration() && type->getReturnType()->isVoidTy() &&
+          type->getNumParams() == 2 && type->getParamType(0)->isIntegerTy(32) &&
+          type->getParamType(1)->isIntegerTy(32)) {
+        ipi->setName("bpf_ebpfos_effect_send_ipi");
+        if (DISubprogram *old = ipi->getSubprogram())
+          ipi->setSubprogram(DISubprogram::get(
+              module.getContext(), old->getScope(), ipi->getName(),
+              ipi->getName(), old->getFile(), old->getLine(),
+              old->getType(), old->getScopeLine(), nullptr, 0, 0,
+              old->getFlags(), old->getSPFlags(), old->getUnit()));
+        else {
+          NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
+          auto *unit = units && units->getNumOperands() ?
+              dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+          if (!unit) report_fatal_error("IPI effect requires BTF debug metadata");
+          DIBuilder debug(module, true);
+          DIFile *file = unit->getFile();
+          DIType *cpu = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+          auto *prototype = debug.createSubroutineType(
+              debug.getOrCreateTypeArray({nullptr, cpu, cpu}));
+          ipi->setSubprogram(debug.createFunction(
+              file, ipi->getName(), ipi->getName(), file, 0, prototype, 0,
+              DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+          debug.finalize();
+        }
+        ipi->setSection(".ksyms");
+        changed = true;
+      }
+    }
     // On 64-bit Linux, get_jiffies_64() reads the same `jiffies` word.
     // Helper 118 retains each source load as a fresh clock read without a
     // native global address or an untyped ksym relocation.

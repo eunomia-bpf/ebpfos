@@ -1,5 +1,9 @@
 # U status (2026-10-03)
 
+- APIC IPI import binding raises the complete matching-image BusyBox set
+  from 156/990 compiled, 44 admitted to 156/990, 45 admitted. Both arms ran
+  in real four-vCPU KVM; raw: `results/u-busybox-ipi-20261003/`; details:
+  `BUSYBOX-IPI.md`. `native_smp_send_reschedule` now stops at pointer type.
 - Generic pruning of unreachable copied native data now runs by default.
   On the complete matching-image KVM set, compilation stays 149 and stock
   admissions rise 21 to 22 (`count`). Raw:
@@ -24,5 +28,5 @@
   1/16 admitted. Raw: `results/u-busybox-preempt-thunk-20261003/final/`.
 - All admissions above are synthetic-entry loads, not live replacement.
   Arena compat isolation is not verification.
-- Next: typed native import binding for live kernel data, measured on the
-  complete same-image set.
+- Next: prioritize the remaining pipe-write slice in
+  `experiments/m2-busybox-set/slice.md` with a generic lowering.
