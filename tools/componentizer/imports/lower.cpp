@@ -2,6 +2,8 @@
 /* Bind imports selected by the BTF/AST generator to registered kfuncs. */
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Instructions.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
@@ -23,6 +25,35 @@ public:
     std::string row;
     std::getline(input, row);
     bool changed = false;
+    // On 64-bit Linux, get_jiffies_64() reads the same `jiffies` word.
+    // Helper 118 retains each source load as a fresh clock read without a
+    // native global address or an untyped ksym relocation.
+    if (GlobalVariable *jiffies = module.getGlobalVariable("jiffies")) {
+      if (jiffies->isDeclaration() && jiffies->getValueType()->isIntegerTy(64)) {
+        SmallVector<LoadInst *, 8> loads;
+        for (User *user : jiffies->users()) {
+          auto *load = dyn_cast<LoadInst>(user);
+          if (!load || load->getPointerOperand() != jiffies ||
+              !load->getType()->isIntegerTy(64)) {
+            loads.clear();
+            break;
+          }
+          loads.push_back(load);
+        }
+        for (LoadInst *load : loads) {
+          IRBuilder<> builder(load);
+          builder.SetCurrentDebugLocation(load->getDebugLoc());
+          FunctionType *type = FunctionType::get(builder.getInt64Ty(), false);
+          Value *helper = ConstantExpr::getIntToPtr(
+              ConstantInt::get(builder.getInt64Ty(), 118), builder.getPtrTy());
+          Value *value = builder.CreateCall(type, helper);
+          load->replaceAllUsesWith(value);
+          load->eraseFromParent();
+          changed = true;
+        }
+        if (!loads.empty() && jiffies->use_empty()) jiffies->eraseFromParent();
+      }
+    }
     while (std::getline(input, row)) {
       size_t first = row.find('\t');
       size_t second = row.find('\t', first + 1);

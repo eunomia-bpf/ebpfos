@@ -1,0 +1,7 @@
+# Native `jiffies` read effect, 2026-10-03
+
+- The generic import pass lowers direct 64-bit loads of the external `jiffies` word to `bpf_jiffies64()` (helper 118) when every use is such a load. It leaves globals with stores or address uses untouched. On this x86-64 kernel, `jiffies` aliases `jiffies_64` and the helper returns `get_jiffies_64()`, which reads `jiffies`.
+- Complete paired BusyBox set on one matching image and IR, with pass revision `568964ca`: **136/1,015 BPF and 21/1,015 stock-verifier admissions in both arms**. Only `calc_global_load` and `calc_global_load_tick` change: both previously stopped at missing `jiffies` BTF; both now reach KVM load. No compiled or admitted row regressed. The pipe-write slice remains 1/16 admitted.
+- `calc_global_load` then fails because this guest skips auto-creation of its component `.bss` map. `calc_global_load_tick` reaches the stock verifier and fails on the null synthetic `rq` argument. Neither is live compiled execution; arena isolation is not verification.
+- Clang/LLVM 18.1.3, guest Linux 7.1.8+, four-vCPU KVM. Image SHA-256 `e6e42c44886d3186652bac733e4a9a252453098a0ec135a7ae0cecdc3fb8f98e`; IR SHA-256 `6c2b8a9352583eaeaba7751fdd3659e63986d1971d6ff81ad3cb57d2b54c2a16`. Raw paired coverage and guest logs: `results/p-jiffies-20261003/`.
+- Next: typed entry arguments and component-state map creation need their own generic contracts before either new object can admit.
