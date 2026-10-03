@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 // Generic IR lowering for BPF's five-argument ABI and bounded stack.
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DIBuilder.h"
@@ -23,12 +24,40 @@
 using namespace llvm;
 
 namespace {
-// Materialize small, private, immutable lookup tables as scalar selections.
-// This keeps their source values available when the target has no global-data
-// maps, while leaving mutable and externally visible objects untouched.
+// Keep the address of an immutable identity marker without importing callback
+// definitions from fields that no instruction can read. Also materialize
+// small, private lookup tables as scalar selections.
 class LowerConstantTables : public PassInfoMixin<LowerConstantTables> {
+  static bool hasFunctionPointer(const Constant *value,
+                                 SmallPtrSetImpl<const Constant *> &seen) {
+    if (!seen.insert(value).second) return false;
+    for (const Use &operand : value->operands()) {
+      const Value *member = operand.get()->stripPointerCasts();
+      if (isa<Function>(member)) return true;
+      if (auto *constant = dyn_cast<Constant>(member))
+        if (hasFunctionPointer(constant, seen)) return true;
+    }
+    return false;
+  }
+
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    bool changed = false;
+    for (GlobalVariable &global : module.globals()) {
+      if (!global.isConstant() || !global.hasInitializer() ||
+          (!global.hasLocalLinkage() && !global.hasHiddenVisibility()) ||
+          global.use_empty()) continue;
+      SmallPtrSet<const Constant *, 16> seen;
+      if (!hasFunctionPointer(global.getInitializer(), seen)) continue;
+      bool identityOnly = all_of(global.users(), [](const User *user) {
+        auto *compare = dyn_cast<ICmpInst>(user);
+        return compare && compare->isEquality() &&
+               compare->getOperand(0)->getType()->isPointerTy();
+      });
+      if (!identityOnly) continue;
+      global.setInitializer(Constant::getNullValue(global.getValueType()));
+      changed = true;
+    }
     SmallVector<LoadInst *, 16> loads;
     for (Function &function : module)
       for (Instruction &instruction : instructions(function)) {
@@ -65,7 +94,18 @@ public:
       load->replaceAllUsesWith(value);
       load->eraseFromParent();
     }
-    return loads.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    // LLVM keeps some now-unused declarations in the symbol table. Their
+    // dead constant users can leave stale BTF imports or data-map entries.
+    for (auto it = module.begin(); it != module.end();) {
+      Function &function = *it++;
+      if (!function.isDeclaration() || function.isIntrinsic()) continue;
+      function.removeDeadConstantUsers();
+      if (!function.use_empty()) continue;
+      function.eraseFromParent();
+      changed = true;
+    }
+    return loads.empty() && !changed ? PreservedAnalyses::all()
+                                     : PreservedAnalyses::none();
   }
 };
 
