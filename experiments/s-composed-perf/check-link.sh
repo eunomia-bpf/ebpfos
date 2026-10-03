@@ -69,3 +69,26 @@ if "$out/link" --root "$out/caller.bc" --provider "$out/callee.bc" --provider "$
 fi
 rg -q 'ambiguous compiled definition' "$out/ambiguous.log"
 echo "S_TRANSITIVE_HOST_PASS $out"
+# One provider can satisfy several declarations in a single LinkOnlyNeeded
+# operation. The second declaration must receive the same ABI validation.
+cat > "$out/collision-root.c" <<'C'
+extern unsigned long long s_mix(unsigned long long);
+extern unsigned s_leaf(unsigned);
+__attribute__((section("syscall"))) int s_collision(unsigned long long *ctx)
+{
+    return s_mix(*ctx) + s_leaf(*ctx);
+}
+C
+cat > "$out/collision-provider.c" <<'C'
+unsigned long long s_mix(unsigned long long x) { return x + 1; }
+unsigned long long s_leaf(unsigned long long x) { return x + 2; }
+C
+clang -target bpf -O2 -emit-llvm -c "$out/collision-root.c" -o "$out/collision-root.bc"
+clang -target bpf -O2 -emit-llvm -c "$out/collision-provider.c" -o "$out/collision-provider.bc"
+if "$out/link" --root "$out/collision-root.bc" --provider "$out/collision-provider.bc" \
+  --out "$out/collision.bc" --graph "$out/collision.tsv" 2> "$out/collision.log"; then
+  echo 'Secondary ABI mismatch unexpectedly linked' >&2
+  exit 1
+fi
+rg -q 'incompatible compiled call ABI: s_leaf' "$out/collision.log"
+echo "S_MULTI_IMPORT_HOST_PASS $out"

@@ -61,16 +61,20 @@ int main(int argc, char **argv) {
         errs() << "ambiguous compiled definition: " << function.getName() << '\n';
         return 1;
       }
-      owner = found->second.front();
-      Function *definition = providers[owner]->getFunction(function.getName());
+      unsigned candidateOwner = found->second.front();
+      Function *definition = providers[candidateOwner]->getFunction(function.getName());
       if (function.getFunctionType() != definition->getFunctionType() ||
           function.getCallingConv() != definition->getCallingConv() ||
           function.getAddressSpace() != definition->getAddressSpace()) {
         errs() << "incompatible compiled call ABI: " << function.getName() << '\n';
         return 1;
       }
-      needed = &function;
-      break;
+      // LinkOnlyNeeded can import several demanded definitions at once.
+      // Validate every current demand before letting it resolve any of them.
+      if (!needed) {
+        needed = &function;
+        owner = candidateOwner;
+      }
     }
     if (!needed) break;
     std::string name = needed->getName().str();
