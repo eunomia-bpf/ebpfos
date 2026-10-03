@@ -18,8 +18,12 @@ python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
   --table "$table" \
   --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
   --output "$raw/p-table.tsv"
+clang++ "$root/tools/componentizer/plan/mc_form_probe.cpp" \
+  -o "$raw/mc-form-probe" \
+  $(llvm-config --cxxflags --ldflags --libs core mc mcparser) -Wl,-z,defs
 python3 "$root/tools/componentizer/plan/koperation_generate.py" \
-  --table "$raw/p-table.tsv" --out "$raw/ready-koperations"
+  --table "$raw/p-table.tsv" --out "$raw/ready-koperations" \
+  --mc-lifter-probe "$raw/mc-form-probe"
 table="$raw/ready-koperations/lowering-table.tsv"
 if [ -f "$raw/coverage.tsv" ]; then
   driver_revision=$(cat "$raw/driver-revision.txt")

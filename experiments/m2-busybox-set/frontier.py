@@ -87,6 +87,8 @@ def main():
     parser.add_argument("--generator", type=Path, default=ROOT /
                         "tools/componentizer/plan/koperation_generate.py",
                         help="KOperation generator from the selected pass revision")
+    parser.add_argument("--mc-lifter-probe", type=Path,
+                        help="MC form probe from the selected pass revision")
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path,
                         help="raw per-function and per-form TSV directory")
@@ -105,7 +107,9 @@ def main():
                              args.out / "whole-form-catalog.tsv")
         subprocess.run([sys.executable, str(args.generator),
                         "--table", str(args.out / "whole-form-catalog.tsv"),
-                        "--out", str(args.out / "generator")], check=True)
+                        "--out", str(args.out / "generator"),
+                        *(["--mc-lifter-probe", str(args.mc_lifter_probe)]
+                          if args.mc_lifter_probe else [])], check=True)
         table_path = args.out / "generator/lowering-table.tsv"
     table = rows(table_path)
     rules = {key(row): row["lowering"] for row in table}

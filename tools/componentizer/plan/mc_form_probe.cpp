@@ -1,0 +1,110 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Classify inventory forms through the same constraint binder and MC lifter as P.
+#include "asm_lifter.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Support/Base64.h"
+#include "llvm/Support/Error.h"
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace llvm;
+
+static std::string decode(StringRef encoded) {
+  std::vector<char> bytes;
+  if (Error error = decodeBase64(encoded, bytes)) {
+    consumeError(std::move(error));
+    return {};
+  }
+  return {bytes.begin(), bytes.end()};
+}
+
+static Type *scalarType(StringRef name, LLVMContext &context) {
+  if (name == "i32") return Type::getInt32Ty(context);
+  if (name == "i64") return Type::getInt64Ty(context);
+  return nullptr;
+}
+
+static void probe(const std::vector<std::string> &fields) {
+  const std::string &id = fields[0];
+  auto reject = [&] { std::cout << id << "\tno\t\n"; };
+  if (fields[4] != "0" || fields[5] != "call") { reject(); return; }
+  std::string body = decode(fields[1]);
+  std::string constraints = decode(fields[2]);
+  std::string signature = decode(fields[3]);
+  size_t open = signature.find(" (");
+  if (open == std::string::npos || signature.back() != ')') {
+    reject(); return;
+  }
+  LLVMContext context;
+  Module module("mc-form-probe", context);
+  Type *result = scalarType(StringRef(signature).take_front(open), context);
+  if (!result) { reject(); return; }
+  StringRef argumentsText = StringRef(signature).drop_front(open + 2).drop_back();
+  SmallVector<Type *> types;
+  if (!argumentsText.empty()) {
+    SmallVector<StringRef> parts;
+    argumentsText.split(parts, ", ");
+    for (StringRef part : parts) {
+      Type *type = scalarType(part, context);
+      if (!type) { reject(); return; }
+      types.push_back(type);
+    }
+  }
+  auto *type = FunctionType::get(result, types, false);
+  auto *function = Function::Create(type, GlobalValue::ExternalLinkage,
+                                    "probe", module);
+  auto *block = BasicBlock::Create(context, "entry", function);
+  IRBuilder<> builder(block);
+  auto *assembly = InlineAsm::get(type, body, constraints, false);
+  SmallVector<Value *> arguments;
+  auto current = function->arg_begin();
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (!constraint.hasArg()) continue;
+    if (current == function->arg_end()) { reject(); return; }
+    Value *value = &*current++;
+    // An immediate is a real compile-time constant at an inventory site.
+    // Use one to test whether the same opcode can be lifted.
+    if (constraint.Type == InlineAsm::isInput &&
+        constraint.Codes.size() == 1 &&
+        (constraint.Codes[0] == "i" || constraint.Codes[0] == "I" ||
+         constraint.Codes[0] == "n"))
+      value = ConstantInt::get(value->getType(), 1);
+    arguments.push_back(value);
+  }
+  if (arguments.size() != types.size()) { reject(); return; }
+  auto *call = builder.CreateCall(assembly, arguments);
+  builder.CreateRet(call);
+
+  std::vector<asm_lifter::BoundOperand> bound;
+  std::map<std::string, Value *> registers;
+  std::string expanded;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!asm_lifter::bindOperands(*assembly, *call, bound, registers) ||
+      !asm_lifter::expand(body, bound, expanded) ||
+      !asm_lifter::parse(expanded, instructions, registerInfo, instructionInfo)) {
+    reject(); return;
+  }
+  std::string opcodes;
+  for (const MCInst &instruction : instructions) {
+    if (!opcodes.empty()) opcodes += ',';
+    opcodes += instructionInfo->getName(instruction.getOpcode());
+  }
+  bool lifted = asm_lifter::lift(call, assembly);
+  std::cout << id << '\t' << (lifted ? "yes" : "no") << '\t'
+            << opcodes << '\n';
+}
+
+int main() {
+  std::string line;
+  while (std::getline(std::cin, line)) {
+    std::vector<std::string> fields;
+    std::stringstream input(line);
+    std::string field;
+    while (std::getline(input, field, '\t')) fields.push_back(field);
+    if (fields.size() == 6) probe(fields);
+  }
+}

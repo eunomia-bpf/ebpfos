@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from canonical import LANE, selection  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
-from run import snapshot_plugin  # noqa: E402
+from run import snapshot_plugin, snapshot_mc_probe  # noqa: E402
 
 
 def command(argv, *, output=None, env=None):
@@ -82,6 +82,8 @@ def main():
     plugin = out / "p.so"
     snapshot_plugin(revision, "tools/componentizer/plan/x86_ir_pass.cpp",
                     plugin, out / "p-build.log")
+    mc_probe = out / "mc-form-probe"
+    snapshot_mc_probe(revision, mc_probe, out / "mc-probe-build.log")
     command(["opt", "-load-pass-plugin=" + str(plugin),
              "-passes=p-x86-inventory", "-disable-output", args.ir.resolve()],
             env={**os.environ, "P_X86_RECORD": str(out / "whole-forms.tsv")})
@@ -93,7 +95,8 @@ def main():
     command([sys.executable, ROOT / "experiments/m2-busybox-set/frontier.py",
              "--executed", out / "selection.tsv", "--census", out,
              "--base-table", ROOT / "experiments/p-planner/x86-asm-table.tsv",
-             "--generator", generator, "--out", frontier,
+             "--generator", generator, "--mc-lifter-probe", mc_probe,
+             "--out", frontier,
              "--report", out / "frontier.md", "--same-image"])
     ids = out / "koperation-ids.tsv"
     with ids.open("w") as stream:

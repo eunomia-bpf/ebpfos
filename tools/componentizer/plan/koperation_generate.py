@@ -11,6 +11,7 @@ import csv
 import hashlib
 import pathlib
 import re
+import subprocess
 
 
 XADD64_SEMANTIC = "kop-xadd64-v1:seqcst:old=atomic_fetch_add_u64(ptr,delta)"
@@ -77,26 +78,6 @@ def operation(row):
     asm = base64.b64decode(row["asm_or_intrinsic_b64"]).decode(errors="replace")
     signature = base64.b64decode(row["signature_b64"]).decode(errors="replace")
     text = asm.lower()
-    if (row.get("side_effect") == "0" and row.get("call_kind") == "call" and
-            base64.b64decode(row["constraints_b64"]) ==
-            b"=r,r,0,~{dirflag},~{fpsr},~{flags}"):
-        scans = {
-            ("bsfl $1,$0", "i32 (i32, i32)"): "bit_scan32_first",
-            ("bsrl $1,$0", "i32 (i32, i32)"): "bit_scan32_last",
-            ("bsrq $1,${0:q}", "i32 (i64, i32)"): "bit_scan64_last",
-        }
-        if (asm, signature) in scans:
-            return scans[(asm, signature)], "ready"
-    if (asm == "bsr $1,$0" and signature == "i64 (i64)" and
-            row.get("side_effect") == "0" and row.get("call_kind") == "call" and
-            base64.b64decode(row["constraints_b64"]) ==
-            b"=r,r,~{dirflag},~{fpsr},~{flags}"):
-        return "bit_scan64_last_simple", "ready"
-    if (asm == "bsfl $1,$0" and signature == "i32 (i32)" and
-            row.get("side_effect") == "0" and row.get("call_kind") == "call" and
-            base64.b64decode(row["constraints_b64"]) ==
-            b"=r,r,~{dirflag},~{fpsr},~{flags}"):
-        return "bit_scan32_first_simple", "ready"
     # Prefetch alternatives only change cache state. All reachable machine
     # paths are hints, so dropping the call preserves architectural state.
     if (row.get("side_effect") == "1" and row.get("call_kind") == "call" and
@@ -328,6 +309,24 @@ def operation(row):
     return "outside", "other_assembly"
 
 
+def mc_liftable_rows(rows, probe):
+    """Ask the pinned MC binder/lifter which forms it can actually replace."""
+    if not probe:
+        return {}
+    fields = ("id", "asm_or_intrinsic_b64", "constraints_b64",
+              "signature_b64", "side_effect", "call_kind")
+    lines = ["\t".join(row[key] for key in fields) for row in rows
+             if row["kind"] == "asm"]
+    result = subprocess.run([str(probe)], input="\n".join(lines) + "\n",
+                            text=True, capture_output=True, check=True)
+    decisions = {}
+    for line in result.stdout.splitlines():
+        ident, lifted, opcodes = line.split("\t", 2)
+        if lifted == "yes":
+            decisions[ident] = opcodes
+    return decisions
+
+
 def c_bytes(data):
     return ", ".join(f"0x{byte:02x}" for byte in data)
 
@@ -467,16 +466,20 @@ def main():
     parser.add_argument("--load32-header", type=pathlib.Path)
     parser.add_argument("--current-task-header", type=pathlib.Path)
     parser.add_argument("--cmp-mask-header", type=pathlib.Path)
+    parser.add_argument("--mc-lifter-probe", type=pathlib.Path,
+                        help="pinned MC form probe built from the same P revision")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with args.table.open() as file:
         rows = list(csv.DictReader(file, delimiter="\t"))
+    mc_forms = mc_liftable_rows(rows, args.mc_lifter_probe)
     totals = collections.Counter()
     with (args.out / "candidates.tsv").open("w") as file:
         writer = csv.writer(file, delimiter="\t", lineterminator="\n")
         writer.writerow(("form_id", "semantic_class", "status", "sites", "components"))
         for row in rows:
-            semantic, status = operation(row)
+            semantic, status = (("mc_ir", "ready") if row["id"] in mc_forms
+                                else operation(row))
             if semantic == "outside":
                 continue
             writer.writerow((row["id"], semantic, status, row["sites"], row["components"]))
@@ -495,6 +498,10 @@ def main():
         writer.writeheader()
         for row in rows:
             row = row.copy()
+            if row["id"] in mc_forms:
+                row["lowering"] = "ir_mc_lift"
+                writer.writerow(row)
+                continue
             semantic, status = operation(row)
             if (row["kind"] == "asm" and
                     (row["lowering"] == "unmapped" or
@@ -550,17 +557,17 @@ def main():
                     "compare_mask32": "kop_compare_mask32",
                     "compare_mask64": "kop_compare_mask64",
                     "unsigned_pointer_clamp": "ir_unsigned_pointer_clamp",
-                    "bit_scan32_first": "kop_bit_scan32_first",
-                    "bit_scan32_last": "kop_bit_scan32_last",
-                    "bit_scan64_last": "kop_bit_scan64_last",
                     "prefetch_hint": "ir_prefetch_hint",
                     "clear_page4k": "ir_clear_page4k",
-                    "bit_scan64_last_simple": "ir_bsr64_simple",
-                    "bit_scan32_first_simple": "kop_bit_scan32_first_simple",
                 }
                 if status == "ready":
                     row["lowering"] = ready_rules[semantic]
             writer.writerow(row)
+    if args.mc_lifter_probe:
+        with (args.out / "mc-lifted-opcodes.tsv").open("w") as file:
+            writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+            writer.writerow(("form_id", "opcodes"))
+            writer.writerows(sorted(mc_forms.items(), key=lambda item: int(item[0])))
     if args.header:
         args.header.parent.mkdir(parents=True, exist_ok=True)
         emit_header(args.header)

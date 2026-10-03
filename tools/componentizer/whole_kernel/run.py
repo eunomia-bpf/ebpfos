@@ -57,6 +57,22 @@ def snapshot_plugin(revision, source, output, log, extra_libraries=()):
         raise RuntimeError(f"cannot build {source}: {log}")
 
 
+def snapshot_mc_probe(revision, output, log):
+    source = output.with_suffix(".cpp")
+    source.write_bytes(subprocess.check_output(
+        ["git", "show", f"{revision}:tools/componentizer/plan/mc_form_probe.cpp"],
+        cwd=ROOT))
+    (output.parent / "asm_lifter.h").write_bytes(subprocess.check_output(
+        ["git", "show", f"{revision}:tools/componentizer/plan/asm_lifter.h"],
+        cwd=ROOT))
+    flags = subprocess.check_output(
+        ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "mc",
+         "mcparser"], text=True).split()
+    if command(["clang++", source, "-o", output, *flags, "-Wl,-z,defs"],
+               log, timeout=180):
+        raise RuntimeError(f"cannot build MC form probe: {log}")
+
+
 def snapshot_splitter(revision, output, log):
     source = output.with_suffix(".cpp")
     source.write_bytes(subprocess.check_output(
