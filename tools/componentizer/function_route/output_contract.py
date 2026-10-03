@@ -89,6 +89,43 @@ def contract(ir, symbol, btf):
     return [index, size, 4 * paired[0]] if paired else [index, size]
 
 
+def scalar_inout_contract(ir, symbol, btf):
+    """Stage a directly accessed scalar argument; other pointer args may be read."""
+    ret, args = signature(btf, symbol)
+    if '*' in ret:
+        return None
+    match = re.search(rf'(?m)^define\s+[^\n]*@{re.escape(symbol)}\(([^\n]*)\)[^\n]*\{{', ir)
+    if not match:
+        return None
+    params = [part.strip() for part in match[1].split(',')]
+    if len(params) != len(args):
+        return None
+    body = ir[match.end():]
+    end = re.search(r'(?m)^}\s*$', body)
+    if not end:
+        return None
+    body = '\n'.join(line for line in body[:end.start()].splitlines()
+                     if '@llvm.dbg.' not in line)
+    # Retrying natively after a changed input is safe only for a source body
+    # without other stores or external effects.
+    if (re.search(r'\b(?:call|invoke|callbr|atomicrmw|cmpxchg)\b', body) or
+            len(re.findall(r'(?m)^\s*store\b', body)) != 1):
+        return None
+    for index, (arg, param) in enumerate(zip(args, params)):
+        scalar = re.fullmatch(r'[us](8|16|32|64) \*', arg)
+        name = re.search(r'%[\w.$-]+$', param)
+        if not scalar or not name or 'nocapture' not in param:
+            continue
+        width = int(scalar[1])
+        variable = re.escape(name[0]) + r'(?![\w.$-])'
+        reads = re.findall(rf'(?m)^\s*%[\w.$-]+ = load i{width}, ptr {variable}(?:,|\s*$)', body)
+        writes = re.findall(rf'(?m)^\s*store i{width} [^\n]*?, ptr {variable}(?:,|\s*$)', body)
+        uses = re.findall(variable, body)
+        if reads and len(writes) == 1 and len(uses) == len(reads) + len(writes):
+            return [index, width // 8, 'copyin']
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--vmlinux', type=Path, required=True)
@@ -100,7 +137,9 @@ def main():
     btf = parse_btf(subprocess.check_output(
         [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux), 'format', 'raw'], text=True))
     ir = subprocess.check_output(['llvm-dis', '-o', '-', str(args.ir)], text=True)
-    found = {name: value for name in args.symbols if (value := contract(ir, name, btf))}
+    found = {name: value for name in args.symbols
+             if (value := contract(ir, name, btf) or
+                 scalar_inout_contract(ir, name, btf))}
     args.output.write_text(json.dumps(found, indent=2) + '\n')
 
 

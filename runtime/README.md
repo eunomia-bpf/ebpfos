@@ -198,9 +198,10 @@ semantics while avoiding an unsupported BPF map relocation. The canonical
 KVM result is in `runtime/composed-canonical.md`.
 Its output still passes through the stock verifier. Root loads,
 seals, and publishes that provider with the existing IRQ ABI.
-`entry.py --nullable-checked-pointers` lets a read-only source body receive
-null through a typed pointer accessor when its IR explicitly checks that
-argument for null. Other pointers keep the nonnull guard and native fallback.
+`entry.py --nullable-checked-pointers` lets a source body receive null through
+a typed pointer accessor when its IR explicitly checks that argument for null.
+The stock verifier must prove every later dereference; output pointers keep
+their nonnull guard and native fallback. Other pointers keep the nonnull guard.
 This is an optional entry variant; the stock verifier must admit it before
 publication. A verifier rejection leaves the guarded variant available.
 The privileged
@@ -241,3 +242,12 @@ native without committing a partial output. If the source has paired
 constant-step loops, the entry bounds signed 64-bit inputs and sends values
 outside that range to native. The stock verifier still checks the loop body.
 The first four-vCPU result is in `runtime/composed-writeback.md`.
+
+For a directly read and written scalar pointer, `output_contract.py` also
+derives a copy-in contract when the source has one nonvolatile store, no other
+stores or external effects, and does not pass the pointer elsewhere. The BTF
+type sets its byte width. `entry.py` copies the typed native value to BPF
+stack storage and stages the result through a generated kfunc. L1 commits it
+only if the native value still matches the copy-in snapshot; otherwise it
+runs the native function. An unchanged result needs no write. The four-vCPU
+BusyBox result is in `runtime/composed-canonical.md`.

@@ -129,8 +129,10 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         output = output_contracts.get(symbol)
         identity = identity_contracts.get(symbol)
         if output and ('*' in ret or output[0] >= len(args) or
-                       '*' not in args[output[0]] or output[1] not in (8, 16, 24, 32)):
+                       '*' not in args[output[0]] or
+                       output[1] not in (1, 2, 4, 8, 16, 24, 32)):
             raise ValueError(f'{symbol}: invalid write-only output contract')
+        copyin = bool(output and len(output) == 3 and output[2] == 'copyin')
         if identity is not None and ('*' not in ret or identity >= len(args) or
                                      args[identity] != 'void *'):
             raise ValueError(f'{symbol}: invalid identity result contract')
@@ -144,7 +146,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         require_full_output = any('*' in arg for arg in args) or (
             ret != 'void' and ('*' in ret or ret.endswith('64')))
         for index, arg in enumerate(args):
-            if '*' in arg and (not output or index != output[0]):
+            if '*' in arg and (not output or index != output[0] or copyin):
                 accessors.append((arg, arg_kfunc(symbol, index), number, index))
         if '*' in ret:
             if identity is None:
@@ -153,7 +155,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
                 identity_results.append((result_kfunc(symbol), number, identity))
         if output:
             writebacks.extend((writeback_kfunc(symbol, word), number, output[0], word)
-                              for word in range(output[1] // 8))
+                              for word in range((output[1] + 7) // 8))
         if direct_ftrace:
             out += trampoline(number)
         out += [
@@ -162,8 +164,8 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             '{',
             f'\tu64 args[12] = {{ {frame_values} }};',
             '\tu64 result;',
-            (f'\tif (ebpfos_function_route_call_writeback(route_{number}, args, '
-             f'{output[0]}, {output[1]}, &result))' if output else
+            (f'\tif (ebpfos_function_route_call_{"inout" if copyin else "writeback"}'
+             f'(route_{number}, args, {output[0]}, {output[1]}, &result))' if output else
              f'\tif (ebpfos_function_route_call(route_{number}, args, '
              f'{str(require_full_output).lower()}, &result))'),
             ('\t\treturn;' if ret == 'void' else

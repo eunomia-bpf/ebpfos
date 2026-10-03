@@ -71,3 +71,50 @@ the same four-vCPU guest with native-identical BusyBox output. The 334 calls
 in this window include 3 and 117 calls to the two added functions. The
 earlier 199-call window is timing-sensitive and is not a call-count baseline.
 Raw: `results/r-canonical-route-20261003/twelve-integrated/console.log`.
+
+## Narrow scalar copy-in route
+
+The next image rebuild used Clang and changed only the generic L1 route and
+BTF-generated stubs; all 93 saved function signatures matched its BTF. Its
+bzImage SHA-256 is `1515a459c0f77f0e6e9c3b86e2b11a3e8579abe8e717ef0b2fd564b8fc7bca40`.
+`output_contract.py` recognized the direct `u32 *` read/write argument in
+`is_valid_gup_args`. The generated entry copies its typed native value to a
+BPF stack scalar, calls the unchanged source body, then stages the result.
+L1 skips an unchanged write and falls back to native if that native scalar
+changed during the call. The source has no other store or external effect,
+so retry is safe. The stock verifier admitted the provider.
+
+The same BusyBox command in a real four-vCPU, 3-GiB KVM guest produced
+identical native and substituted output. All 19 selected providers were
+admitted; 18 received compiled calls. `is_mergeable_anon_vma` had zero calls
+in this command window. There were **509 compiled calls**, zero fallbacks,
+zero trace drops/overruns, and `first_divergence=-1`. Raw:
+`results/r-canonical-route-20261003/nineteen-inout-guard/console.log`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 28 |
+| `__x64_sys_rseq` | 7 |
+| `arch_cpu_idle_exit` | 60 |
+| `calc_wheel_index` | 5 |
+| `can_vma_merge_left` | 52 |
+| `can_vma_merge_right` | 31 |
+| `choose_idle_cpu` | 22 |
+| `d_op_flags` | 10 |
+| `exact_match` | 1 |
+| `inode_just_drop` | 11 |
+| `irq_fpu_usable` | 2 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 21 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 129 |
+| `rw_verify_area` | 60 |
+| `set_normalized_timespec64` | 16 |
+| `sigaction_compat_abi` | 16 |
+| `tracefs_d_revalidate` | 18 |
+
+This moves composed admission **18 to 19 of the 101 canonical admissions**
+and live exercise **17 to 18**. Call totals vary with scheduling between
+guest runs. The latest full-set compilation and standalone verifier census
+remains **260/999 and 101/999** (**+0/+0**); this route change did not rerun
+that census. The other 82 admissions are not claimed as composed.

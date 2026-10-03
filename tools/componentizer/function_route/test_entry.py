@@ -4,7 +4,7 @@
 import unittest
 
 from entry import build_arg_helper, build_entry
-from output_contract import contract
+from output_contract import contract, scalar_inout_contract
 from identity_contract import contract as identity_contract
 
 
@@ -65,7 +65,7 @@ class SourcePrototypeTest(unittest.TestCase):
                             nullable_checked_pointers=True)
         self.assertIn('%nonnull0', entry)
 
-    def test_writing_source_does_not_use_nullable_variant(self):
+    def test_source_checked_write_pointer_reaches_verifier(self):
         ir = ('define void @target(ptr %arg) #1 {\n'
               ' %isnull = icmp eq ptr %arg, null\n'
               ' br i1 %isnull, label %done, label %write\n'
@@ -73,7 +73,27 @@ class SourcePrototypeTest(unittest.TestCase):
               'done:\n ret void\n}\nattributes #1 = { memory(readwrite) }')
         entry = build_entry(ir, 'target', 'void', ['struct x *'],
                             nullable_checked_pointers=True)
-        self.assertIn('%nonnull0', entry)
+        self.assertNotIn('%nonnull0', entry)
+
+    def test_scalar_inout_requires_no_other_effects(self):
+        btf = {1: ['INT', 'unsigned int', 'size=4 encoding=(none)', []],
+               2: ['PTR', '', 'type_id=1', []],
+               3: ['FUNC_PROTO', '', 'ret_type_id=1 vlen=1', [('arg', 2)]],
+               4: ['FUNC', 'target', 'type_id=3 linkage=global', []]}
+        ir = ('define i32 @target(ptr nocapture %arg) {\n'
+              ' %old = load i32, ptr %arg\n'
+              ' %new = add i32 %old, 1\n'
+              ' store i32 %new, ptr %arg\n'
+              ' ret i32 %new\n}\n')
+        output = scalar_inout_contract(ir, 'target', btf)
+        self.assertEqual(output, [0, 4, 'copyin'])
+        entry = build_entry(ir, 'target', 'u32', ['u32 *'], output_contract=output)
+        self.assertIn('%outbuf = alloca i32', entry)
+        self.assertIn('call ptr @ebpfos_function_arg_0', entry)
+        self.assertIn('call void @ebpfos_function_writeback_0', entry)
+        self.assertIsNone(scalar_inout_contract(
+            ir.replace(' ret i32 %new', ' call void @effect()\n ret i32 %new'),
+            'target', btf))
 
     def test_nested_parameter_attributes_do_not_split_arguments(self):
         ir = ('define internal fastcc i32 @target('

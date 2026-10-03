@@ -7,8 +7,9 @@
 - Live calls use kernel per-handle epoch leases and immutable role bundles;
   the userspace registry is a control mirror. Admission leases referenced
   state maps. The pinned kernel's stock verifier checks providers.
-- `make kvm-test` passed 10/10 on real 4-vCPU KVM after identity routing,
-  Ubuntu clang 18.1.3. Raw: `results/kvm-test-20261003T212154Z/`.
+- `make kvm-test` passed 10/10 on real 4-vCPU KVM with the scalar
+  copy-in route kernel, Ubuntu clang 18.1.3. Raw:
+  `results/kvm-test-20261003T224156Z/`.
 - The stateful toy oracle uses `ebpfos_runtime_replace` with real kernel
   admission, gate and publish ioctls. Two continuous loops completed 3,468
   and 3,297 calls through V1 to V2. V3 import faulted, both abort hooks ran,
@@ -29,11 +30,10 @@
   KVM: 13/13 admitted, 12 exercised, 1,167 compiled calls, zero fallbacks,
   identical BusyBox output; `exact_match` added one compiled call. Raw:
   `results/r-pointer-identity-20261003/{fresh-char,thirteen}/console.log`.
-- The canonical-set route image has 93/101 BTF-routable signatures. Generic
-  constant-table and machine-import lowering now admit and exercise 12/101
-  source-closure providers: 334 compiled calls, zero fallbacks, identical
-  BusyBox output in four-vCPU KVM. Per-CPU lowering added two functions.
-  Raw: `results/r-canonical-route-20261003/twelve-integrated/console.log`.
-- The canonical 999-function census stays 260 compiled / 101 verified
-  (+0/+0). Next: compile more source closures; borrowed-pointer writes,
-  by-value structs and missing BTF remain.
+- The canonical route image has 93/101 matching BTF signatures. Scalar
+  copy-in/writeback moved admission from 18 to 19/101 and live exercise
+  from 17 to 18: 509 compiled calls, zero fallbacks, identical BusyBox
+  output in four-vCPU KVM. `is_valid_gup_args` added 21 compiled calls.
+  Raw: `results/r-canonical-route-20261003/nineteen-inout-guard/console.log`.
+- The latest 999-function census stays 260 compiled / 101 verified (+0/+0).
+  Next: other borrowed-pointer writes and unsupported source ABIs.
