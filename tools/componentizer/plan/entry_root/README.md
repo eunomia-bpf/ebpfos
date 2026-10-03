@@ -98,6 +98,15 @@ direct calls, including interior and negative offsets. An unknown condition
 does not select an arm. The source select stays intact, along with every
 source memory operation; scalar map contents remain unknown. The host
 regression is `test_pointer_select.py`; stock admission still requires KVM.
+If the existing graph cannot fit, construction retries without allocating
+child maps for pointer fields with no inferred content accesses. Their bits
+remain unknown copied map data; fields with inferred memory accesses retain
+typed children. Graphs that already fit keep their existing bindings. This
+can save keys and avoid stack copies of objects containing only opaque
+pointer bits. Key and stack allowances stay unchanged. Unmodeled aliases
+and external pointer contracts remain outside this diagnostic inference;
+the stock verifier checks actual accesses in the unchanged source body.
+The host regression is `test_opaque_leaf_fallback.py`.
 Branches and switches with a known condition restrict the discovered layout;
 unknown conditions keep every successor. Loads, globals and pointer values
 are never assumed constant. This avoids constructing child objects on paths

@@ -256,3 +256,14 @@ Paused: X (paper draft
   remain, and that shared difference is not attributed to the rule. This
   remains synthetic admission with no live takeover or `D_L` gain. See
   [`pointer-select-context.md`](../experiments/m2-busybox-set/pointer-select-context.md).
+
+- S opaque-leaf graph fallback on the matching 993-function trace (image
+  `1ace4c65…`), with committed pointer-select, array and caller-context rules:
+  **221 compiled in both arms, 73→74 stock admitted (+0/+1)**, adding
+  `can_vma_merge_right` with no lost admissions. Failed graph construction
+  retries without allocating children for pointer fields with no inferred
+  content accesses; their bits stay unknown. Existing fitting graphs, source
+  bodies, key and stack allowances stay intact. All six four-vCPU KVM guests
+  complete the paired census. This remains synthetic admission with no live
+  takeover or `D_L` gain. See
+  [`opaque-leaf-fallback.md`](../experiments/m2-busybox-set/opaque-leaf-fallback.md).

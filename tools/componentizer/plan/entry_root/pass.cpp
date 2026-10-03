@@ -311,6 +311,8 @@ class PointerGraph {
   Function &rangeFunction;
   uint64_t mapBytes;
   unsigned maxObjects;
+  bool omitOpaqueLeaves;
+  bool pointerFieldsSeen = false;
   using Scalars = DenseMap<Value *, ConstantInt *>;
   std::set<std::tuple<unsigned, Value *, int64_t, std::vector<ConstantInt *>>> seen;
   SmallVector<Function *, 8> calls;
@@ -574,16 +576,31 @@ class PointerGraph {
         objects[object].bytes = std::max(objects[object].bytes,
                                         uint64_t(std::max<int64_t>(end, 0)));
         if (pointerLoad) {
+          pointerFieldsSeen = true;
           if (size.getFixedValue() != 8 || offset % 8) return false;
           auto found = objects[object].children.find(offset);
           unsigned child;
           if (found == objects[object].children.end()) {
-            if (objects.size() >= maxObjects) return false;
+            // One temporary leaf can be inspected at the object limit; it
+            // consumes no key if its contents are never accessed.
+            if (objects.size() >= maxObjects + unsigned(omitOpaqueLeaves)) return false;
             child = objects.size();
             objects.emplace_back();
             objects[object].children[offset] = child;
           } else child = found->second;
           if (!collect(child, pointerLoad, function, 0, known)) return false;
+          if (omitOpaqueLeaves && child + 1 == objects.size() &&
+              !objects[child].bytes && !objects[child].minOffset &&
+              objects[child].children.empty()) {
+            // Keep opaque pointer bits as unknown map bytes. A pointer
+            // whose contents are accessed still needs a typed child.
+            objects[object].children.erase(offset);
+            objects.pop_back();
+            for (auto item = seen.begin(); item != seen.end();)
+              if (std::get<0>(*item) == child) item = seen.erase(item);
+              else ++item;
+          }
+          if (objects.size() > maxObjects) return false;
         }
       }
     }
@@ -593,9 +610,10 @@ class PointerGraph {
 public:
   std::deque<PointerObject> objects;
   PointerGraph(const DataLayout &layout, ScalarEvolution &rangeAnalysis,
-               Function &rangeFunction, uint64_t mapBytes, unsigned maxObjects)
+               Function &rangeFunction, uint64_t mapBytes, unsigned maxObjects,
+               bool omitOpaqueLeaves = false)
       : layout(layout), rangeAnalysis(rangeAnalysis), rangeFunction(rangeFunction),
-        mapBytes(mapBytes), maxObjects(maxObjects) {}
+        mapBytes(mapBytes), maxObjects(maxObjects), omitOpaqueLeaves(omitOpaqueLeaves) {}
   bool build(Value *argument, Function &function, CallInst &entryCall) {
     objects.emplace_back();
     Scalars known;
@@ -612,7 +630,7 @@ public:
       object.bytes = alignTo(object.bytes + object.bias, uint64_t(8));
       if (object.bytes > mapBytes) return false;
     }
-    return complete && (!objects[0].children.empty() || objects[0].bias);
+    return complete && (pointerFieldsSeen || objects[0].bias);
   }
 };
 
@@ -643,11 +661,15 @@ static void bindPointerFields(Module &module, Function &entry, Function &target,
       return bytes;
     };
     if (graph) {
-      PointerGraph model(module.getDataLayout(), se, target, mapBytes,
-                         entries - nextKey + 1);
-      if (model.build(target.getArg(index), target, *call) &&
-          stackSize(model.objects) <= 504 - stackBytes)
-        objects = std::move(model.objects);
+      for (bool omitOpaque : {false, true}) {
+        PointerGraph model(module.getDataLayout(), se, target, mapBytes,
+                           entries - nextKey + 1, omitOpaque);
+        if (model.build(target.getArg(index), target, *call) &&
+            stackSize(model.objects) <= 504 - stackBytes) {
+          objects = std::move(model.objects);
+          break;
+        }
+      }
     }
     // Unknown or oversized graphs keep the established shallow contract.
     if (objects.empty()) {
@@ -801,10 +823,14 @@ public:
               (!entryDereference(target->getArg(candidate), *target) &&
                testsNull(target->getArg(candidate), *target)) ||
               call->arg_size() >= entries) continue;
-          PointerGraph model(module.getDataLayout(), se, *target, bytes,
-                             entries - call->arg_size() + 1);
-          if (model.build(target->getArg(candidate), *target, *call))
-            indices.push_back(candidate);
+          for (bool omitOpaque : {false, true}) {
+            PointerGraph model(module.getDataLayout(), se, *target, bytes,
+                               entries - call->arg_size() + 1, omitOpaque);
+            if (model.build(target->getArg(candidate), *target, *call)) {
+              indices.push_back(candidate);
+              break;
+            }
+          }
         }
       for (unsigned mode = 0; !all && mode < (bounded ? 2U : 1U); ++mode) {
         bool input = StringRef(indexText) == "first-input" ||
