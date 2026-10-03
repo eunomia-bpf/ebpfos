@@ -88,16 +88,14 @@ Raw evidence (untracked, `results/`): `d-difftest-20261001/` (host-check,
 kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`;
 `omp-net-difftest-20261002T0132{57,7}Z/`, `...T013411Z/`, `...T013420Z/`,
 `...T022311Z/`; `omp-net-veth-difftest-20261002T0222{24,33,46}Z/`.
-Fresh re-verification on the current build (after the driver link-input fix):
-all three passing packages re-run from the newest batch packages
-(`results/m3-batch-live-coherent-20261002/packages/`) with 0 divergences,
-`GUEST_LINUX_RC=0` — `contributor-reverify-dummy-20261002T215825Z` (`component=405
-mask=0x7e`), `contributor-reverify-veth-20261002T215943Z` (`component=190 mask=0x92`),
-`contributor-reverify-char-20261002T220021Z` (generated `provider.bpf.o`). The
-manifest's evidence points at the re-run with persisted verdicts:
-`contributor-dummy-refresh-20261003T014542Z` (`component=403 mask=0x7e`),
-`contributor-veth-refresh-20261003T014542Z` (`component=190 mask=0x92`), and
-`contributor-char-refresh-20261003T014542Z` (`difftest.mask` records the loaded
+Re-verification on the current generator: all three passing packages were
+regenerated from unchanged sources with the current package code (the stored
+`provider.bpf.o`/descriptor predate `803a8eb8`, which added `rebind.py`), and
+re-run in real KVM from `results/omp-pkg-regen-20261003/packages/` with 0
+divergences and `GUEST_LINUX_RC=0`. The manifest's evidence points at those
+runs: `contributor-dummy-regen-20261003T030000Z` (`component=399 mask=0x7e`),
+`contributor-veth-regen-20261003T030000Z` (`component=190 mask=0x92`), and
+`contributor-char-regen-20261003T030000Z` (`difftest.mask` records the loaded
 `M3_PACKAGE_MASK 0xce`), each `verdict.txt` naming `vs component(guest)`.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
