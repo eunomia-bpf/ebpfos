@@ -115,6 +115,8 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
         opcode, encoded = mc_instruction(item["abi_asm"], llvm_mc)
         if opcode != item["opcode"]:
             raise ValueError(f"{item['opcode']}: MC produced {opcode}")
+        if encoded.hex() != item["encoding_hex"]:
+            raise ValueError(f"{opcode}: bound encoding changed")
         if opcode in seen:
             raise ValueError(f"duplicate opcode {opcode}")
         seen.add(opcode)

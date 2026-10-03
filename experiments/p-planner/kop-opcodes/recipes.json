@@ -2,6 +2,7 @@
   {
     "opcode": "PAUSE",
     "abi_asm": "pause",
+    "encoding_hex": "f390",
     "proof": "return_zero",
     "semantic_id": "kop-pause-v1:no-architectural-state-change;spin-wait-hint",
     "semantic": "no-architectural-state-change;spin-wait-hint"
@@ -9,6 +10,7 @@
   {
     "opcode": "PUSHF64",
     "abi_asm": "pushfq",
+    "encoding_hex": "9c",
     "proof": "typed_effect",
     "semantic_id": "kop-pushf64-v1:u64=RFLAGS;stack-push-by-lifter",
     "semantic": "u64=RFLAGS;stack-push-by-lifter"
@@ -16,6 +18,7 @@
   {
     "opcode": "MOV64rc",
     "abi_asm": "mov %cr3, %rax",
+    "encoding_hex": "0f20d8",
     "proof": "typed_effect",
     "semantic_id": "kop-read-cr3-v1:u64=CR3;source=cr3;destination=rax",
     "semantic": "u64=CR3;source=cr3;destination=rax"
@@ -23,6 +26,7 @@
   {
     "opcode": "RDTSC",
     "abi_asm": "rdtsc",
+    "encoding_hex": "0f31",
     "proof": "typed_effect",
     "semantic_id": "kop-rdtsc-v1:u64=rdtsc()",
     "semantic": "u64=rdtsc()"
@@ -30,6 +34,7 @@
   {
     "opcode": "RDTSCP",
     "abi_asm": "rdtscp",
+    "encoding_hex": "0f01f9",
     "proof": "typed_effect",
     "semantic_id": "kop-rdtscp-v1:u64=rdtscp();*aux=TSC_AUX",
     "semantic": "u64=rdtscp();*aux=TSC_AUX"
@@ -37,6 +42,7 @@
   {
     "opcode": "CPUID",
     "abi_asm": "cpuid",
+    "encoding_hex": "0fa2",
     "proof": "typed_effect",
     "semantic_id": "kop-cpuid-v1:u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)",
     "semantic": "u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)"
@@ -44,6 +50,7 @@
   {
     "opcode": "CLFLUSH",
     "abi_asm": "clflush (%rdi)",
+    "encoding_hex": "0fae3f",
     "proof": "typed_effect",
     "semantic_id": "kop-clflush-v1:clflush(*ptr);return=0",
     "semantic": "clflush(*ptr);return=0"
@@ -51,6 +58,7 @@
   {
     "opcode": "CLFLUSHOPT",
     "abi_asm": "clflushopt (%rdi)",
+    "encoding_hex": "660fae3f",
     "proof": "typed_effect",
     "semantic_id": "kop-clflushopt-v1:clflushopt(*ptr);return=0",
     "semantic": "clflushopt(*ptr);return=0"
@@ -58,6 +66,7 @@
   {
     "opcode": "CLWB",
     "abi_asm": "clwb (%rdi)",
+    "encoding_hex": "660fae37",
     "proof": "typed_effect",
     "semantic_id": "kop-clwb-v1:clwb(*ptr);return=0",
     "semantic": "clwb(*ptr);return=0"
@@ -65,6 +74,7 @@
   {
     "opcode": "INVLPG",
     "abi_asm": "invlpg (%rdi)",
+    "encoding_hex": "0f013f",
     "proof": "typed_effect",
     "semantic_id": "kop-invlpg-v1:invlpg(*ptr);return=0",
     "semantic": "invlpg(*ptr);return=0"

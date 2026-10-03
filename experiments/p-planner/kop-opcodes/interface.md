@@ -8,6 +8,9 @@ uses LLVM MC to derive native instruction bytes from that ABI. The manifest
 key is the MC opcode name, not the source assembly string; spelling variants
 that parse to one opcode share one recipe. The generated header carries proof
 instructions, native bytes, and a semantic digest for an L1 descriptor.
+Each recipe also pins the concrete MC encoding used by its native ABI; a
+different register or control-register number must receive a separate review
+even when LLVM reports the same opcode class.
 It also emits a descriptor row for each reviewed typed opcode. L1 expands each
 row into one KOperation using the recipe's proof, native bytes, semantic digest,
 and a host feature guard. The typed service and CPU guard still receive

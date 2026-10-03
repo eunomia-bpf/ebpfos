@@ -67,11 +67,22 @@ class GeneratorTest(unittest.TestCase):
     def test_privileged_opcode_cannot_borrow_pause_proof(self):
         path = pathlib.Path(__file__).with_name("recipes.json")
         recipe = json.loads(path.read_text())[0]
-        recipe.update(opcode="CLI", abi_asm="cli")
+        recipe.update(opcode="CLI", abi_asm="cli", encoding_hex="fa")
         with tempfile.TemporaryDirectory() as temporary:
             candidate = pathlib.Path(temporary) / "recipes.json"
             candidate.write_text(json.dumps([recipe]))
             with self.assertRaisesRegex(ValueError, "proof does not model"):
+                validated_recipes(candidate)
+
+    def test_control_register_encoding_is_bound(self):
+        path = pathlib.Path(__file__).with_name("recipes.json")
+        recipe = next(item for item in json.loads(path.read_text())
+                      if item["opcode"] == "MOV64rc")
+        recipe["abi_asm"] = "mov %cr0, %rax"
+        with tempfile.TemporaryDirectory() as temporary:
+            candidate = pathlib.Path(temporary) / "recipes.json"
+            candidate.write_text(json.dumps([recipe]))
+            with self.assertRaisesRegex(ValueError, "bound encoding changed"):
                 validated_recipes(candidate)
 
     def test_rejects_unbound_encoding(self):
