@@ -11,9 +11,12 @@ and both branches.
 
 The latest complete matching-image set before this rule is
 `results/s-busybox-pointer-graph-20261003/candidate-shared/coverage.tsv`:
-**221/993 compiled, 64/993 admitted**. On that set's same LLVM IR, image,
-maps, plugins, and source-derived pointer graph, the rule releases exactly
-five selected roots from x86 preflight. The paired replay compiled all five:
+**221/993 compiled, 63/993 admitted**, counted directly from its candidate
+`coverage.tsv`. Its prose report says 64 admissions, but the raw candidate
+table has one gain and one loss relative to its control. On that set's same
+LLVM IR, image, maps, plugins, and source-derived pointer graph, the rule
+releases exactly five selected roots from x86 preflight. The paired replay
+compiled all five:
 
 | Root | Control BPF | Rule BPF | Rule stock verifier |
 | --- | --- | --- | --- |
@@ -23,14 +26,15 @@ five selected roots from x86 preflight. The paired replay compiled all five:
 The other four stop at existing BPF backend or `memcpy` lowering failures.
 No previously emitted root contains one of the four unmapped forms. Thus the
 exhaustive affected-root replay moves the matching set **221→222 compiled**
-and **64→65 stock admissions**, with no lost root. This is a derived set
-count from the complete baseline plus the paired five-root replay, rather
-than a second 993-root build. The pipe-write slice remains open.
+and **63→64 stock admissions**, with no lost root from this rule. This is a
+derived set count from the complete baseline plus the paired five-root
+replay, rather than a second 993-root build. The pipe-write slice remains open.
 
 Raw evidence is under `results/p-nofault-20261003/pilot/`:
 `affected-roots.tsv`, both `coverage.tsv` files, `candidate-table.tsv`,
-compiler logs, ELF objects, and the candidate guest's `guest.log`,
-`kernel-image.sha256`, and `qemu-exit-code.txt`. The guest used KVM, four
+`merged-counts.json` (from `merge_pilot_coverage.py`), compiler logs, ELF
+objects, and the candidate guest's `guest.log`, `kernel-image.sha256`, and
+`qemu-exit-code.txt`. The guest used KVM, four
 CPUs, and Linux 7.1.8 with its stock verifier; it recorded `PROGRAM
 f_probe_entry PASS`, `F_GUEST_END`, and QEMU exit 0. Image SHA-256 is
 `1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e`.
