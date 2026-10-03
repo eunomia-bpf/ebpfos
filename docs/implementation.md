@@ -123,7 +123,10 @@ Paused: X (paper draft
   and its own evidence `out=` (the guest log does not name the adapter);
   every row's `package_mask` is bound to the evidence — net rows to the
   `M3_NET_STATS mask=`/`faults=0`, the char row to the `difftest.mask` marker
-  the driver derives from the package's `method-mask.h`.
+  the driver derives from the package's `method-mask.h`.  The scan accepts the
+  old `compile` column name, and fails on `FIELDS_DRIFT`/`SKIPPED_TABLES` if
+  `run.py`'s field names or a coverage-shaped table change, so the claim
+  cannot silently shrink.
 - Differential drivers fixed and re-verified (contributor duty): a source removed in
   `2edf90a1` (`cmd/ebpfos-sha256.c`) left all three char/net/veth drivers
   unable to compile at HEAD; dropping the link input (the load path no longer

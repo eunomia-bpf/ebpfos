@@ -36,16 +36,26 @@ tables += sorted(glob.glob(os.path.join(root, "results", "**", "*.tsv"),
                            recursive=True))
 rows = []
 off_admitted = []
+skipped = 0
 for path in tables:
     try:
         table = list(csv.DictReader(open(path), delimiter="\t"))
     except OSError:
         continue
-    if not table or "package_compile" not in table[0]:
+    # The batch runner has named the compile column both `package_compile`
+    # (current) and `compile` (earlier runs); older `*.tsv` hold real full-pass
+    # claims, so accept either rather than skipping them.  A table keyed like a
+    # coverage table that has neither column has been renamed out from under
+    # this scan, so count it instead of letting the claim silently shrink.
+    headers = set(table[0]) if table else set()
+    col = ("package_compile" if "package_compile" in headers
+           else "compile" if "compile" in headers else None)
+    if col is None:
+        if {"source", "kind", "candidate"} <= headers:
+            skipped += 1
         continue
     for r in table:
-        if all(r.get(k) == "pass" for k in
-               ("package_compile", "load", "takeover")):
+        if all(r.get(k) == "pass" for k in (col, "load", "takeover")):
             src, kind = r.get("source"), r.get("kind")
             if src in SOURCE_DERIVED:
                 continue
@@ -55,6 +65,23 @@ for path in tables:
                 # silently drop the claim for it.
                 off_admitted.append((key, os.path.relpath(path, root)))
             rows.append((key, os.path.relpath(path, root)))
+
+# The canonical table is produced by run.py, so its writer's field names are
+# the source of truth.  A rename there must fail here, not silently empty the
+# scan above.  FIELDS spans several lines, so accumulate the tuple.
+run_py = os.path.join(root, "experiments", "modules", "batch", "run.py")
+fields, acc = [], None
+for line in open(run_py, encoding="utf-8"):
+    if acc is None:
+        if line.startswith("FIELDS = ("):
+            acc = line
+    else:
+        acc += line
+    if acc is not None and ")" in acc:
+        fields = re.findall(r'"([^"]+)"', acc)
+        break
+need = {"package_compile", "load", "takeover", "source", "kind"}
+field_drift = sorted(need - set(fields)) if fields else sorted(need)
 
 covered = {}
 for r in csv.DictReader(open(manifest), delimiter="\t"):
@@ -137,7 +164,14 @@ observed = {k[0] for k, _ in rows}
 stale = sorted(src for src in covered if src not in observed)
 
 print(f"passing generated candidates (takeover=pass): {len(rows)}")
-print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}")
+print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}"
+      f"  coverage tables skipped: {skipped}")
+if field_drift:
+    for f in field_drift:
+        print(f"  FIELDS_DRIFT run.py FIELDS lost status column '{f}'")
+if skipped:
+    print(f"  SKIPPED_TABLES {skipped} coverage-shaped table(s) lacked "
+          f"'package_compile'")
 if off_admitted:
     for src, kind in sorted({k for k, _ in off_admitted}):
         print(f"  OFF_ADMITTED {src} ({kind}): full-pass row not in the "
@@ -156,6 +190,7 @@ if mask_fail:
 if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
-if off_admitted or uncovered or stale or missing or mask_fail or fixture_drift:
+if off_admitted or uncovered or stale or missing or mask_fail or fixture_drift \
+        or field_drift or skipped:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")

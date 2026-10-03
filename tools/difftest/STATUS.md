@@ -113,10 +113,11 @@ Coverage guard: `packages.tsv` lists the passing generated packages
 `driver`, `evidence`, `fixture`); `check-coverage.sh`
 scans the committed batch table `experiments/modules/batch/coverage.tsv` (the
 canonical claim) plus every batch coverage table under `results/` for
-`package_compile=load=takeover=pass` rows (excluding the source-derived
-`drivers/block/null_blk/main.c`, which needs no differential), and asserts
-each is in the manifest with an evidence `console.log` that records
-`GUEST_LINUX_RC=0` (a passing verdict, not just a present file) and a
+full-pass rows, accepting the compile column under either name the runner has
+used (`package_compile`, or the earlier `compile`), excluding the
+source-derived `drivers/block/null_blk/main.c` which needs no differential,
+and asserts each is in the manifest with an evidence `console.log` that
+records `GUEST_LINUX_RC=0` (a passing verdict, not just a present file) and a
 `difftest/verdict.txt` recording `vs component(guest)`, the row's own
 `difftest_kind` and its evidence `out=` — the guest log does not name the
 adapter, so without this a native-vs-native replay (or a copied/mismatched
@@ -133,8 +134,11 @@ fails too.  It also parses `run.py`'s `FIXTURES`
 and asserts every non-source-derived fixture (`null_blk` is source-derived,
 not a generated package) has a manifest row, so admitting a new fixture
 without a differential is caught instead of silently broadening the claim.
-It exits non-zero on any off-admitted, uncovered, stale, evidence-less,
-mask-mismatch or fixture-less row.
+It also asserts `run.py`'s `FIELDS` still carries the status columns and fails
+(`FIELDS_DRIFT`/`SKIPPED_TABLES`) if a coverage-shaped table has neither
+compile column, so a field rename cannot silently shrink the scanned claim to
+nothing.  It exits non-zero on any off-admitted, uncovered, stale,
+evidence-less, mask-mismatch, fixture-less, drift or skipped row.
 `check.sh` runs it after the kind self-tests, so
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
 
