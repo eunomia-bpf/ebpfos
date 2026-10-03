@@ -1,5 +1,53 @@
 # Verifier rejection lane, 2026-10-03
 
+## Paired TSC and finite per-CPU index trials (discarded)
+
+I tested a pointer-type first failure on a new matching-image BusyBox trace
+after the pinned 999-function image proved too old to contain the existing
+non-sleeping `bpf_ebpfos_x86_rdtsc` KOperation. An isolated Linux 7.1.8 image
+from kernel `0e7d46a0a` and its linked Clang/LLVM 18.1.3 IR have SHA-256
+`476ab1d55e4df2bceebd6364ddeaa8d8af75f4160ebfdec549e0dc2e0d8ea4f8`
+and `8a6aa8e33cbc4af681b24d599541ce284fd4670d20fd44ba17849405f9db2b4a`.
+The real four-vCPU KVM trace in `results/v-tsc-image-20261003/trace/` has
+**989 exact BusyBox-executed function joins**, 105,919 entries, and no dropped
+events. This is a different cohort from the frozen 999-function canonical
+image, so its counts are not a continuation of that baseline.
+
+The compiler candidate routed only plain `rdtsc` to the existing non-sleeping
+KOperation; ordered reads kept their original effect. A focused LLVM test
+checked both paths. The full same-image comparison used identical IR, image,
+selection, and pinned compiler stages except for that machine-import change:
+
+| 989-function run | BPF objects | Stock-verifier admissions | First missing BTF / pointer type / invalid access |
+| --- | ---: | ---: | ---: |
+| Committed compiler control | 258 | 91 | 81 / 24 / 27 |
+| TSC candidate | 257 | 91 | 81 / 23 / 27 |
+
+Raw objects, coverage and KVM guest logs are in
+`results/v-tsc-committed-control989-20261003/` and
+`results/v-tsc-candidate989-20261003/`. `update_rq_clock` advanced from
+"sleepable within non-preemptible region" to an invalid variable offset into
+a typed `cyc2ns` per-CPU pointer, but still failed verification. The one
+fewer BPF object was `down_read_trylock`, whose full candidate compilation
+reported `llvm_error`; the same candidate compiled that function in an
+isolated rerun at `results/v-tsc-downread-repro-20261003/`. I cannot
+attribute that intermittent compiler result to the TSC rule. **Admissions
+changed by zero.** The trial was discarded; it made no change to composed
+KVM execution. The eight non-`__SCT__` missing-BTF first failures named in
+the 999-function audit below remain the same eight functions and symbols in
+both 989-function arms.
+
+A second generic late-IR trial expanded three volatile loads from a two-entry
+per-CPU array with a proven `index & 1` into separate constant-offset reads.
+For `update_rq_clock`, the stock verifier then reached unbounded arithmetic
+on the synthetic 4096-byte entry-root map and still rejected it. The selected
+KVM run is `results/v-tsc-index-one-20261003/` (**1 BPF / 0 admitted**).
+This trial was also discarded; the synthetic map cannot supply the live native
+pointer or a bound for that later access. Neither trial changed verifier code,
+limits, or kernel source. The frozen 999-function result remains **260 BPF /
+101 admitted** from the prior run; it was not rerun here because no compiler
+rule was retained. No additional composed BusyBox function was measured.
+
 ## Full-set pointer-graph guard trial (discarded)
 
 The stock verifier rejects two compiled functions after reading beyond a
