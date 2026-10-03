@@ -256,6 +256,37 @@ static Value *bitIndex(IRBuilder<> &builder, Value *input, bool first) {
   return index;
 }
 
+static Value *populationCount(IRBuilder<> &builder, Value *value) {
+  unsigned bits = value->getType()->getIntegerBitWidth();
+  auto constant = [&](uint64_t number) { return builder.getIntN(bits, number); };
+  Value *work = builder.CreateSub(value, builder.CreateAnd(
+      builder.CreateLShr(value, 1), constant(0x5555555555555555ULL)));
+  work = builder.CreateAdd(
+      builder.CreateAnd(work, constant(0x3333333333333333ULL)),
+      builder.CreateAnd(builder.CreateLShr(work, 2),
+                        constant(0x3333333333333333ULL)));
+  work = builder.CreateAnd(builder.CreateAdd(work, builder.CreateLShr(work, 4)),
+                           constant(0x0f0f0f0f0f0f0f0fULL));
+  work = builder.CreateMul(work, constant(0x0101010101010101ULL));
+  return builder.CreateLShr(work, bits - 8);
+}
+
+static Value *trailingCount(IRBuilder<> &builder, Value *input) {
+  unsigned bits = input->getType()->getIntegerBitWidth();
+  Value *lowest = builder.CreateAnd(input, builder.CreateNeg(input));
+  return populationCount(builder,
+      builder.CreateSub(lowest, builder.getIntN(bits, 1)));
+}
+
+static Value *leadingCount(IRBuilder<> &builder, Value *input) {
+  unsigned bits = input->getType()->getIntegerBitWidth();
+  Value *filled = input;
+  for (unsigned shift = 1; shift < bits; shift *= 2)
+    filled = builder.CreateOr(filled, builder.CreateLShr(filled, shift));
+  return builder.CreateSub(builder.getIntN(bits, bits),
+                           populationCount(builder, filled));
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
   std::vector<BoundOperand> operands;
   std::map<std::string, Value *> registers;
@@ -311,18 +342,16 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
       right = read(instruction.getOperand(1), bits);
       if (!right) return false;
       if (opcode.starts_with("MOV")) result = right;
+      else if (opcode.starts_with("TZCNT"))
+        result = trailingCount(builder, right);
+      else if (opcode.starts_with("LZCNT"))
+        result = leadingCount(builder, right);
       else {
-        bool first = opcode.starts_with("BSF") || opcode.starts_with("TZCNT");
-        Value *index = bitIndex(builder, right, first);
-        if (opcode.starts_with("LZCNT"))
-          index = builder.CreateSub(builder.getIntN(bits, bits - 1), index);
-        Value *zeroResult = builder.getIntN(bits, bits);
-        if (opcode.starts_with("BSF") || opcode.starts_with("BSR")) {
-          Value *old = read(instruction.getOperand(0), bits);
-          zeroResult = old ? old : builder.getIntN(bits, 0);
-        }
+        Value *index = bitIndex(builder, right, opcode.starts_with("BSF"));
+        Value *old = read(instruction.getOperand(0), bits);
         result = builder.CreateSelect(builder.CreateICmpEQ(
-            right, builder.getIntN(bits, 0)), zeroResult, index);
+            right, builder.getIntN(bits, 0)),
+            old ? old : builder.getIntN(bits, 0), index);
       }
     } else {
       left = read(instruction.getOperand(1), bits);

@@ -387,9 +387,6 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned barrierBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_COMPILER_BARRIER_BTF_ID"))
       barrierBtfId = std::strtoul(id, nullptr, 10);
-    unsigned tzcnt64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_TZCNT64_BTF_ID"))
-      tzcnt64BtfId = std::strtoul(id, nullptr, 10);
     unsigned load32BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_LOAD32_BTF_ID"))
       load32BtfId = std::strtoul(id, nullptr, 10);
@@ -615,12 +612,6 @@ struct Lower : PassInfoMixin<Lower> {
                 (uint64_t(barrierBtfId) << 8) | 2 : barrierBtfId;
             emitKoperation(builder, barrierBtfId, payload, {}, 64);
             call->eraseFromParent(); ++changed; continue;
-          } else if (rule == "kop_tzcnt64" && isa<CallInst>(call) &&
-                     tzcnt64BtfId && call->arg_size() == 1 &&
-                     call->getType()->isIntegerTy(64) &&
-                     call->getArgOperand(0)->getType()->isIntegerTy(64)) {
-            replacement = emitKoperation(builder, tzcnt64BtfId,
-                tzcnt64BtfId, {call->getArgOperand(0)}, 64);
           } else if (rule == "kop_load32" && isa<CallInst>(call) &&
                      load32BtfId && call->arg_size() == 1 &&
                      call->getType()->isIntegerTy(32) &&
@@ -1097,84 +1088,6 @@ struct Lower : PassInfoMixin<Lower> {
                 builder.CreatePtrToInt(address, builder.getInt64Ty()), limit);
             replacement = builder.CreateSelect(above,
                 builder.CreateIntToPtr(limit, call->getType()), address);
-          } else if (rule.starts_with("kop_bit_scan") && isa<CallInst>(call) &&
-                     !assembly->hasSideEffects() && tzcnt64BtfId &&
-                     call->arg_size() ==
-                         (rule == "kop_bit_scan32_first_simple" ? 1 : 2) &&
-                     call->getType()->isIntegerTy(32) &&
-                     (rule == "kop_bit_scan32_first_simple" ||
-                      call->getArgOperand(1)->getType()->isIntegerTy(32))) {
-            bool simple = rule == "kop_bit_scan32_first_simple";
-            bool first = rule == "kop_bit_scan32_first" || simple;
-            unsigned width = rule == "kop_bit_scan64_last" ? 64 : 32;
-            if ((first || rule == "kop_bit_scan32_last" || width == 64) &&
-                call->getArgOperand(0)->getType()->isIntegerTy(width)) {
-              Value *input = call->getArgOperand(0);
-              Value *work = input;
-              if (!first) {
-                static constexpr uint64_t masks[] = {
-                    0x5555555555555555ULL, 0x3333333333333333ULL,
-                    0x0f0f0f0f0f0f0f0fULL, 0x00ff00ff00ff00ffULL,
-                    0x0000ffff0000ffffULL, 0x00000000ffffffffULL};
-                for (unsigned shift = 1, stage = 0; shift < width;
-                     shift *= 2, ++stage) {
-                  Value *mask = ConstantInt::get(input->getType(), masks[stage]);
-                  work = builder.CreateOr(
-                      builder.CreateShl(builder.CreateAnd(work, mask), shift),
-                      builder.CreateAnd(builder.CreateLShr(work, shift), mask));
-                }
-              }
-              if (width == 32)
-                work = builder.CreateZExt(work, builder.getInt64Ty());
-              Value *count = emitKoperation(builder, tzcnt64BtfId,
-                                            tzcnt64BtfId, {work}, 64);
-              Value *index = first ? count :
-                  builder.CreateSub(builder.getInt64(width - 1), count);
-              Value *result = builder.CreateTrunc(index, builder.getInt32Ty());
-              // BSF leaves its output undefined for zero. The untied form
-              // may choose any value there; the tied form preserves Linux's
-              // initial destination value.
-              replacement = simple ? result : builder.CreateSelect(
-                  builder.CreateICmpEQ(input,
-                                       ConstantInt::get(input->getType(), 0)),
-                  call->getArgOperand(1), result);
-            }
-          } else if ((rule == "ir_bsr32" || rule == "ir_bsr64" ||
-                      rule == "ir_bsr64_simple") &&
-                     isa<CallInst>(call) && !assembly->hasSideEffects() &&
-                     call->arg_size() == (rule == "ir_bsr64_simple" ? 1 : 2) &&
-                     call->getType()->isIntegerTy(
-                         rule == "ir_bsr64_simple" ? 64 : 32) &&
-                     call->getArgOperand(0)->getType()->isIntegerTy(
-                         rule == "ir_bsr32" ? 32 : 64) &&
-                     (rule == "ir_bsr64_simple" ||
-                      call->getArgOperand(1)->getType()->isIntegerTy(32))) {
-            Value *input = call->getArgOperand(0);
-            unsigned width = input->getType()->getIntegerBitWidth();
-            Value *work = input;
-            Value *index = ConstantInt::get(input->getType(), 0);
-            for (unsigned shift = width / 2; shift; shift /= 2) {
-              Value *upper = builder.CreateLShr(work, shift);
-              Value *nonzero = builder.CreateICmpNE(
-                  upper, ConstantInt::get(input->getType(), 0));
-              index = builder.CreateSelect(nonzero,
-                  builder.CreateAdd(index, ConstantInt::get(input->getType(), shift)),
-                  index);
-              work = builder.CreateSelect(nonzero, upper, work);
-            }
-            if (rule == "ir_bsr64_simple") {
-              // BSR leaves the destination undefined for zero. Choosing zero
-              // there gives a defined result without changing nonzero inputs.
-              replacement = index;
-            } else {
-              if (width == 64) index = builder.CreateTrunc(index, builder.getInt32Ty());
-              // Linux's tied output starts at -1 for fls/ffs. On zero x86
-              // preserves that register on AMD; Intel calls the result
-              // undefined. Retain the tied value for the Linux zero case.
-              replacement = builder.CreateSelect(
-                  builder.CreateICmpEQ(input, ConstantInt::get(input->getType(), 0)),
-                  call->getArgOperand(1), index);
-            }
           } else if (rule == "user_put_import" && isa<CallInst>(call) &&
                      call->arg_size() == 4 &&
                      call->getArgOperand(2)->getType()->isIntegerTy(64)) {

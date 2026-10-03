@@ -20,6 +20,10 @@ define i32 @lift_bsf32(i32 %a, i32 %old) {
   %v = call i32 asm "bsfl $1,$0", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %old)
   ret i32 %v
 }
+define i32 @lift_bsf32_simple(i32 %a) {
+  %v = call i32 asm "bsfl $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
 define i64 @lift_bsr64(i64 %a) {
   %v = call i64 asm "bsrq $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %a)
   ret i64 %v
@@ -192,6 +196,7 @@ HARNESS = r'''
 #define DEC1_64(n) extern unsigned long long lift_##n(unsigned long long), native_##n(unsigned long long);
 #define DEC2_64(n) extern unsigned long long lift_##n(unsigned long long,unsigned long long), native_##n(unsigned long long,unsigned long long);
 DEC2_32(bsf32) DEC2_32(bsr32) DEC1_32(mov) DEC2_32(add) DEC2_32(sub)
+DEC1_32(bsf32_simple)
 DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
 DEC1_32(ori) DEC1_32(xori) DEC1_32(shl) DEC1_32(shr) DEC1_32(sar) DEC2_32(sequence)
 DEC1_32(addneg) DEC1_32(andneg)
@@ -221,6 +226,7 @@ static unsigned long long random_word(void) {
 int main(void) {
   for (unsigned i = 0; i < 100000; ++i) {
     CHECK2_32(bsf32); CHECK2_32(bsr32); CHECK2_32(add); CHECK2_32(sub);
+    CHECK1_32(bsf32_simple);
     CHECK2_32(and); CHECK2_32(or); CHECK2_32(xor); CHECK2_32(sequence);
     CHECK1_32(mov); CHECK1_32(addi); CHECK1_32(subi); CHECK1_32(andi);
     CHECK1_32(ori); CHECK1_32(xori); CHECK1_32(shl); CHECK1_32(shr); CHECK1_32(sar);
@@ -253,7 +259,7 @@ int main(void) {
     fputs("zero count mismatch\n", stderr);
     return 1;
   }
-  puts("43 MC opcode fixtures x 100000 inputs: match");
+  puts("44 MC opcode fixtures x 100000 inputs: match");
 }
 '''
 
