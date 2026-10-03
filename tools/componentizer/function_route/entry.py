@@ -14,7 +14,7 @@ from pathlib import Path
 from generate import arg_kfunc, parse_btf, result_kfunc, signature
 
 
-def build_entry(ir, symbol, ret, args):
+def build_entry(ir, symbol, ret, args, needed_pointer_args=None):
     escaped = re.escape(symbol)
     match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
     if not match:
@@ -41,6 +41,23 @@ def build_entry(ir, symbol, ret, args):
     if len(params) != len(args):
         raise ValueError(f'{symbol}: BTF has {len(args)} arguments; '
                          f'lowered source has {len(params)}')
+    body_start = ir.find('{', offset) + 1
+    body_end = re.search(r'(?m)^}\s*$', ir[body_start:])
+    if not body_start or not body_end:
+        raise ValueError(f'{symbol}: source body missing')
+    body = ir[body_start:body_start + body_end.start()]
+    executable = '\n'.join(line for line in body.splitlines()
+                           if '@llvm.dbg.' not in line)
+    needed = set()
+    for index, (param, arg) in enumerate(zip(params, args)):
+        if '*' not in arg:
+            continue
+        name = re.search(r'%[\w.$-]+\s*$', param)
+        if name is None or re.search(re.escape(name.group().strip()) + r'(?![\w.$-])',
+                                     executable):
+            needed.add(index)
+    if needed_pointer_args is not None:
+        needed_pointer_args.update(needed)
     calling = match[1] or ''
     def llvm_type(value):
         if value == 'void':
@@ -56,8 +73,7 @@ def build_entry(ir, symbol, ret, args):
         f'declare {calling}{llvm_type(ret)} @{symbol}({decl})',
         'declare void @ebpfos_function_output(i64, i64)',
         *(['declare void @ebpfos_function_result_ptr(i64, ptr)'] if '*' in ret else []),
-        *(f'declare ptr @ebpfos_function_arg_{i}(i64)' for i, arg in enumerate(args)
-          if '*' in arg),
+        *(f'declare ptr @ebpfos_function_arg_{i}(i64)' for i in sorted(needed)),
         'define i32 @ebpfos_function_entry(ptr %ctx) section "raw_tracepoint/ebpfos_function" {',
         'entry:',
         '  %tokenptr = getelementptr i64, ptr %ctx, i64 11',
@@ -65,7 +81,7 @@ def build_entry(ir, symbol, ret, args):
     ]
     values = []
     for index, arg in enumerate(args):
-        if '*' in arg:
+        if index in needed:
             out += [
                 f'  %a{index} = call ptr @ebpfos_function_arg_{index}(i64 %token)',
                 f'  %nonnull{index} = icmp ne ptr %a{index}, null',
@@ -73,6 +89,8 @@ def build_entry(ir, symbol, ret, args):
                 f'arg_ok{index}:',
             ]
             value = f'%a{index}'
+        elif '*' in arg:
+            value = 'null'
         else:
             out += [
                 f'  %p{index} = getelementptr i64, ptr %ctx, i64 {index}',
@@ -99,14 +117,15 @@ def build_entry(ir, symbol, ret, args):
         if '*' not in ret:
             out.append(f'  call void @ebpfos_function_output(i64 %token, i64 {value})')
     out += ['  ret i32 0']
-    if any('*' in arg for arg in args):
+    if needed:
         out += ['fallback:', '  ret i32 1']
     out += ['}', '']
     return '\n'.join(out)
 
 
-def build_arg_helper(symbol, ret, args):
-    pointers = [(i, arg) for i, arg in enumerate(args) if '*' in arg]
+def build_arg_helper(symbol, ret, args, needed_pointer_args=None):
+    pointers = [(i, arg) for i, arg in enumerate(args)
+                if '*' in arg and (needed_pointer_args is None or i in needed_pointer_args)]
     if not pointers and '*' not in ret:
         return None
     out = ['#include "vmlinux.h"']
@@ -171,7 +190,8 @@ def main():
     source = work / 'function-source.bc'
     linked = work / 'function-linked.bc'
     trimmed = work / 'function-trimmed.bc'
-    entry.write_text(build_entry(ir, args.symbol, ret, params))
+    needed_pointer_args = set()
+    entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args))
     source_ir = work / 'function-source.ll'
     source_ir.write_text(export_source_body(ir, args.symbol))
     run('llvm-as', str(source_ir), '-o', str(source))
@@ -179,7 +199,16 @@ def main():
         '-emit-llvm', '-c', str(Path(__file__).with_name('output.c')),
         '-o', str(helper))
     inputs = [source, entry, helper]
-    if (arg_source := build_arg_helper(args.symbol, ret, params)):
+    if not re.search(r'(?m)^@[^\n]*section "license"', ir):
+        license_source = work / 'function-license.c'
+        license_bitcode = work / 'function-license.bc'
+        license_source.write_text(
+            'char ebpfos_function_license[] '
+            '__attribute__((section("license"), used)) = "GPL";\n')
+        run('clang', '-target', 'bpf', '-O2', '-fshort-wchar', '-emit-llvm', '-c',
+            str(license_source), '-o', str(license_bitcode))
+        inputs.append(license_bitcode)
+    if (arg_source := build_arg_helper(args.symbol, ret, params, needed_pointer_args)):
         arg_c = work / 'function-args.c'
         btf_header = work / 'vmlinux.h'
         btf_header.write_text(subprocess.check_output(

@@ -28,13 +28,12 @@
   the strict 43-provider gate fails. The 11 admitted providers pass with ten
   exercised, 699 compiled calls, and identical BusyBox output. Raw:
   `results/r-composed-wide-20261003/{all43-strict,admitted11}/console.log`.
-- Same-image 999-function set: trailing-zero lowering moved 237/78 to 248/80;
-  dynamic memset moves 248/80 to 251 BPF/81 stock admissions (+3/+1).
-  Paired four-vCPU KVM raw: `results/r-cttz-20261003/` and
-  `results/r-dynamic-memset-20261003/`; details: `runtime/*-metric.md`.
 - Generic dual-entry retry moves 251/81 to 251 BPF/82 admissions (+0/+1);
   raw `results/r-dual-pointer-20261003/`, details `runtime/dual-pointer-current.md`.
 - Generated entries check BTF/source argument counts; the `count` signatures
   differed. Four-vCPU control: `results/r-source-abi-20261003/kvm-control/console.log`.
+- Generated wrappers elide unused pointer retrieval. Five-provider, four-vCPU
+  KVM: 5 admitted, 4 exercised, 204 compiled calls; `sigaction_compat_abi`
+  moved 0 to 13 compiled calls. Raw: `results/r-composed-unused-pointer-20261003/five-gpl/`.
 - Next: borrowed-pointer writes and pointer-result provenance remain stock-
   verifier rejections; 32 of 43 candidate objects were not admitted.
