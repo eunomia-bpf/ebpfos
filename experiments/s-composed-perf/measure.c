@@ -3,13 +3,17 @@
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <sched.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
+#include <sys/ioctl.h>
 #include <time.h>
 #include <unistd.h>
+#include "bench.h"
 
 struct sample { uint64_t seed, result, elapsed_ns; };
 static char verifier_log[4 * 1024 * 1024];
@@ -105,11 +109,91 @@ static int busybox_samples(const char *label)
     }
     return 0;
 }
+static int kernel_samples(int argc, char **argv)
+{
+    struct s_bench_request request = {};
+    if (argc < 5 || argc > 17) return 2;
+    const char *label = argv[2];
+    request.calls = strtoul(argv[3], NULL, 0);
+    request.target = strtoul(argv[4], NULL, 0);
+    for (int i = 5; i < argc; i++) request.args[i - 5] = strtoull(argv[i], NULL, 0);
+    cpu_set_t cpus;
+    CPU_ZERO(&cpus);
+    CPU_SET(1, &cpus);
+    if (sched_setaffinity(0, sizeof(cpus), &cpus)) { perror("sched_setaffinity"); return 1; }
+    int fd = open("/dev/s-composed-bench", O_RDWR);
+    if (fd < 0) { perror("open s-composed-bench"); return 1; }
+    uint64_t checksum = 0;
+    for (unsigned i = 0; i < 33; i++) {
+        if (ioctl(fd, S_BENCH_CALL, &request)) { perror("S_BENCH_CALL"); close(fd); return 1; }
+        if (i && request.checksum != checksum) {
+            fprintf(stderr, "nonconstant scalar benchmark result\n"); close(fd); return 1;
+        }
+        checksum = request.checksum;
+        printf("S_KERNEL_SAMPLE mode=%s sample=%u calls=%u body_ns=%llu checksum=%llu cpu=%d target=%u\n",
+               label, i, request.calls, (unsigned long long)request.elapsed_ns,
+               (unsigned long long)request.checksum, sched_getcpu(), request.target);
+    }
+    close(fd);
+    return 0;
+}
+static int source_samples(int argc, char **argv)
+{
+    if (argc < 4 || argc > 16) return 2;
+    unsigned calls = strtoul(argv[3], NULL, 0);
+    struct { uint64_t args[12], checksum, elapsed_ns; } input = {};
+    for (int i = 4; i < argc; i++) input.args[i - 4] = strtoull(argv[i], NULL, 0);
+    struct bpf_object *object = bpf_object__open_file(argv[2], NULL);
+    if (libbpf_get_error(object)) return 1;
+    struct bpf_map *map;
+    bpf_object__for_each_map(map, object) {
+        if (bpf_map__type(map) == (enum bpf_map_type)33 && !bpf_map__map_extra(map) &&
+            bpf_map__set_map_extra(map, 1ULL << 44)) {
+            bpf_object__close(object); return 1;
+        }
+    }
+    struct bpf_program *program = bpf_object__next_program(object, NULL);
+    if (!program) { bpf_object__close(object); return 1; }
+    bpf_program__set_log_level(program, 1);
+    bpf_program__set_log_buf(program, verifier_log, sizeof(verifier_log));
+    int err = bpf_object__load(object);
+    printf("S_VERIFIER_BEGIN source_direct\n%s\nS_VERIFIER_END\n", verifier_log);
+    if (err) { bpf_object__close(object); return 1; }
+    struct bpf_prog_info info = {};
+    uint32_t size = sizeof(info);
+    if (bpf_obj_get_info_by_fd(bpf_program__fd(program), &info, &size) || !info.jited_prog_len) {
+        bpf_object__close(object); return 1;
+    }
+    printf("S_BPF source_direct jited_bytes=%u xlated_bytes=%u\n", info.jited_prog_len, info.xlated_prog_len);
+    cpu_set_t cpus;
+    CPU_ZERO(&cpus);
+    CPU_SET(1, &cpus);
+    if (sched_setaffinity(0, sizeof(cpus), &cpus)) { perror("sched_setaffinity"); bpf_object__close(object); return 1; }
+    uint64_t checksum = 0;
+    for (unsigned i = 0; i < 33; i++) {
+        LIBBPF_OPTS(bpf_test_run_opts, opts, .ctx_in = &input, .ctx_size_in = sizeof(input));
+        err = bpf_prog_test_run_opts(bpf_program__fd(program), &opts);
+        if (err || opts.retval || (i && input.checksum != checksum)) {
+            fprintf(stderr, "SOURCE_RUN rc=%d retval=%u checksum=%llu\n", err, opts.retval,
+                    (unsigned long long)input.checksum);
+            bpf_object__close(object); return 1;
+        }
+        checksum = input.checksum;
+        printf("S_KERNEL_SAMPLE mode=source_direct sample=%u calls=%u body_ns=%llu checksum=%llu cpu=%d target=0\n",
+               i, calls, (unsigned long long)input.elapsed_ns, (unsigned long long)input.checksum, sched_getcpu());
+    }
+    bpf_object__close(object);
+    return 0;
+}
 int main(int argc, char **argv)
 {
     setbuf(stdout, NULL);
     printf("S_CPUS %ld\n", sysconf(_SC_NPROCESSORS_ONLN));
     if (sysconf(_SC_NPROCESSORS_ONLN) != 4) return 1;
+    if (argc >= 2 && !strcmp(argv[1], "--kernel-call"))
+        return kernel_samples(argc, argv);
+    if (argc >= 2 && !strcmp(argv[1], "--source-direct"))
+        return source_samples(argc, argv);
     if (argc == 3 && !strcmp(argv[1], "--busybox"))
         return busybox_samples(argv[2]);
     if (argc != 3) return fprintf(stderr, "usage: %s direct.o inline.o | --busybox label\n", argv[0]), 2;

@@ -70,6 +70,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trace', type=Path, required=True)
     parser.add_argument('--coverage', action='append', default=[], metavar='LABEL=PATH')
+    parser.add_argument('--compiled-file', action='append', default=[], metavar='LABEL=PATH',
+                        help='actual loaded symbol set recorded by a composed guest')
+    parser.add_argument('--cumulative', action='store_true',
+                        help='also project nested unions of the historical admitted sets')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -83,9 +87,19 @@ def main():
         for name, weight in sorted(roots.items()):
             stream.write(f'{name}\t{weight}\n')
     scenarios = [('native', set(), '')]
+    for value in args.compiled_file:
+        label, path = value.split('=', 1)
+        scenarios.append((label, set(Path(path).read_text().split()), path))
+    cumulative = set()
+    sources = []
     for value in args.coverage:
         label, path = value.split('=', 1)
-        scenarios.append((label, selected(Path(path)), path))
+        compiled = selected(Path(path))
+        scenarios.append((label, compiled, path))
+        if args.cumulative:
+            cumulative |= compiled
+            sources.append(path)
+            scenarios.append((label+'_cumulative_projection', cumulative.copy(), ';'.join(sources)))
     if args.coverage:
         path = args.coverage[-1].split('=', 1)[1]
         scenarios.append(('codegen_only_projection', selected(Path(path), 'bpf_codegen'), path))
@@ -109,7 +123,9 @@ def main():
              'uses diagnostic inputs and does not prove live-argument admission. Compiled '
              'closures, inlining and uninstrumented calls can change actual boundaries. '
              'The graph sees dynamic indirect edges but does not establish that they can '
-             'be directly linked. Roots with an unobserved parent are reported separately.', '',
+             'be directly linked. Cumulative rows are nested unions of historical names, '
+             'not admission of that union in one guest. Roots with an unobserved parent '
+             'are reported separately.', '',
              '| Set | Functions in set / visible | N→C | C→N | C→C | Crossing call edges | Compiled roots, unknown parent |',
              '| --- | ---: | ---: | ---: | ---: | ---: | ---: |']
     for row in summary:

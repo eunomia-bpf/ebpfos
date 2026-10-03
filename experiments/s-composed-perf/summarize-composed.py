@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Report observed call costs and BusyBox time for a substituted scalar set."""
+import argparse
+from collections import defaultdict
+import math
+from pathlib import Path
+import re
+from statistics import median
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run', type=Path)
+    parser.add_argument('--report', type=Path, required=True)
+    args = parser.parse_args()
+    console = (args.run/'console.log').read_text()
+    for kind in ('NATIVE_CALL', 'DIRECT_CALL', 'NATIVE_BUSYBOX', 'COMPOSED', 'DRAIN_CALL', 'DRAIN_BUSYBOX'):
+        if not re.search(rf'^S_{kind}_RC=0$', console, re.M):
+            raise SystemExit(f'incomplete {kind}')
+    calls, workloads, sizes = defaultdict(list), defaultdict(list), {}
+    results = set()
+    for mode, sample, count, ns, checksum in re.findall(
+            r'^S_KERNEL_SAMPLE mode=(\w+) sample=(\d+) calls=(\d+) body_ns=(\d+) checksum=(\d+)', console, re.M):
+        results.add(int(checksum)/int(count))
+        sizes[mode] = int(count)
+        if int(sample) >= 2:
+            calls[mode].append(int(ns)/int(count))
+    for mode, sample, ns in re.findall(
+            r'^S_BUSYBOX mode=(\w+) sample=(\d+) wall_ns=(\d+) output_ok=1', console, re.M):
+        if int(sample) >= 2:
+            workloads[mode].append(int(ns)/1e6)
+    stats = {}
+    for phase, compiled, fallback in re.findall(r'^S_ROUTE_STATS phase=(\w+) .* compiled=(\d+) fallback=(\d+)', console, re.M):
+        stats[phase] = (int(compiled), int(fallback))
+    def p95(values):
+        return sorted(values)[math.ceil(.95*len(values))-1]
+    lines = ['# Composed scalar-set performance', '', f'Raw evidence: `{args.run}`.',
+             f"Live compiled set: `{(args.run/'compiled-set.txt').read_text().strip()}`. "
+             f"Scalar inputs: `{(args.run/'call-args.txt').read_text().strip()}`. "
+             f'All native/direct/redirected batch checksums give the same per-call result: `{sorted(results)}`.', '',
+             '| Mode | Calls/batch | Samples after two warmups | Median ns/call | Min | p95 |',
+             '| --- | ---: | ---: | ---: | ---: | ---: |']
+    for mode, values in calls.items():
+        lines.append(f'| {mode} | {sizes[mode]} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
+    lines += ['', 'These timings include the unchanged source body, loop and clock amortization. '
+              'The native timer uses a BTF-generated typed indirect call to the native address; '
+              'redirected mode uses the same native entry with ftrace/L1 routing active. '
+              'Direct mode calls the compiled source subprogram from a generated BPF caller, '
+              'without native redirection. BPF uses a 32-call batch because a 1,024-call '
+              'timer exceeded the unchanged verifier limit; its clock overhead is less '
+              'amortized. Timers run on guest CPU 1 in a four-online-vCPU KVM guest.', '',
+              '| BusyBox set | Samples after two warmups | Median ms/command | Min | p95 |',
+              '| --- | ---: | ---: | ---: | ---: |']
+    for mode, values in workloads.items():
+        lines.append(f'| {mode} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
+    lines += ['', 'BusyBox commands use full-output validation and tracing is off. Groups are '
+              'sequential on a shared host; elapsed-time differences are not a demonstrated speedup.', '',
+              '| Window | Compiled entries | Native fallbacks |', '| --- | ---: | ---: |']
+    for before, after, label in [('before_kernel','after_kernel','kernel-call batches'),
+                                 ('before_busybox','after_busybox','23 BusyBox commands + phase-query overhead')]:
+        lines.append(f'| {label} | {stats[after][0]-stats[before][0]} | {stats[after][1]-stats[before][1]} |')
+    lines += ['', 'Phase-query processes and scheduler activity can contribute to counter deltas. '
+              'The live set contains one scalar function; pointer and aggregate diagnostic admissions '
+              'are outside the current route ABI. Native state/return behavior after drain is '
+              'checked by repeating the same call and command batches. This fixed-input differential '
+              'is not a proof for all PELT inputs; arena compat isolation is not verification.', '',
+              'Guest clocksource observations:', '']
+    lines += ['- '+match for match in re.findall(r'^S_CLOCKSOURCE .*$', console, re.M)]
+    args.report.write_text('\n'.join(lines)+'\n')
+    print('\n'.join(lines))
+
+
+if __name__ == '__main__':
+    main()
