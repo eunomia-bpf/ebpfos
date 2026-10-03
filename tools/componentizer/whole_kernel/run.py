@@ -171,7 +171,9 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         if checked_output_root:
             public_api += ",p_entry_root"
         stages.insert(-1, ("constant_callbacks", [
-            "opt", "-passes=internalize,ipsccp<func-spec>,verify",
+            # Specialization can leave unreachable zero-length subprograms.
+            # Remove them before libbpf opens the object.
+            "opt", "-passes=internalize,ipsccp<func-spec>,globaldce,verify",
             "-internalize-public-api-list=" + public_api,
             folder / "abi.bc", "-o",
             folder / "callbacks.bc"], {}))

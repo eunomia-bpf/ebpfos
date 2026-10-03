@@ -1,5 +1,10 @@
 # U status (2026-10-03)
 
+- Dead code elimination after callback specialization keeps BPF compilation
+  at 156/990 and raises stock admissions from 52 to 53 in paired matching-image
+  four-vCPU KVM runs. `notifier_call_chain` is the new pass. Raw:
+  `results/u-busybox-dead-code-20261003/{control,full}/`; details:
+  `BUSYBOX-DEAD-CODE.md`.
 - APIC IPI import binding raises the complete matching-image BusyBox set
   from 156/990 compiled, 44 admitted to 156/990, 45 admitted. Both arms ran
   in real four-vCPU KVM; raw: `results/u-busybox-ipi-20261003/`; details:
