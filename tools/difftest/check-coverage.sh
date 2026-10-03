@@ -171,7 +171,9 @@ for src, r in covered.items():
             missing.append((src, ev, "no log"))
             continue
         text = open(log, encoding="utf-8", errors="replace").read()
-        if "GUEST_LINUX_RC=0" not in text:
+        # A bare substring test would accept GUEST_LINUX_RC=01 (exit 1);
+        # require exactly the zero exit status.
+        if not re.search(r"GUEST_LINUX_RC=0(?![0-9])", text):
             missing.append((src, ev, "no GUEST_LINUX_RC=0 verdict"))
             continue
         # The guest log does not name the adapter, so require the persisted

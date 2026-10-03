@@ -119,7 +119,8 @@ full-pass rows, accepting the compile column under either name the runner has
 used (`package_compile`, or the earlier `compile`), excluding the
 source-derived `drivers/block/null_blk/main.c` which needs no differential,
 and asserts each is in the manifest with an evidence `console.log` that
-records `GUEST_LINUX_RC=0` (a passing verdict, not just a present file) and a
+records a zero guest exit (`GUEST_LINUX_RC=0`, digit-bounded so `=01` does not
+slip through) and a
 `difftest/verdict.txt` recording `vs component(guest)`, the row's own
 `difftest_kind` and its evidence `out=` — the guest log does not name the
 adapter, so without this a native-vs-native replay (or a copied/mismatched
