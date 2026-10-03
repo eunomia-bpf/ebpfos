@@ -283,8 +283,9 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   SmallVector<Type *> types;
   for (Value *argument : arguments) types.push_back(argument->getType());
   FunctionType *type = FunctionType::get(builder.getIntNTy(bits), types, false);
+  // The embedded BPF call overwrites all argument registers, even with no inputs.
   InlineAsm *operation = InlineAsm::get(type, body,
-      arguments.empty() ? "={r0},~{memory}" :
+      arguments.empty() ? "={r0},~{r1},~{r2},~{r3},~{r4},~{r5},~{memory}" :
       arguments.size() == 3 ? "={r0},{r1},{r2},{r3},~{memory}" :
       arguments.size() == 2 ? "={r0},{r1},{r2},~{memory}" :
                               "={r0},{r1},~{memory}", true);
