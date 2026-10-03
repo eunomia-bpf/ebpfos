@@ -130,7 +130,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  constant_callbacks=False, checked_root_mode="first-output",
                  checked_root_entries=1, entry_mode="syscall",
                  entry_pointer_fields=False, entry_pointer_graph=False,
-                 entry_graph_arguments=False, entry_inline_target=False):
+                 entry_graph_arguments=False, entry_inline_target=False,
+                 optimize_entry=False):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -166,7 +167,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                        folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                     folder / ("inline.bc" if entry_inline_target else
+                     folder / ("optimized.bc" if optimize_entry else
+                               "inline.bc" if entry_inline_target else
                                "callbacks.bc" if active_callbacks else
                                "irq.bc" if irq_pairs else "abi.bc"),
                      "-o", base / "objects" / (ident + ".o")], {}),
@@ -195,6 +197,13 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             "-passes=p-entry-inline,always-inline,verify", source,
             "-o", folder / "inline.bc"],
             {"P_ROOT_TARGET": row["function"]}))
+    if optimize_entry:
+        source = folder / ("inline.bc" if entry_inline_target else
+                           "callbacks.bc" if active_callbacks else
+                           "irq.bc" if irq_pairs else "abi.bc")
+        stages.insert(-1, ("entry_optimize", [
+            "opt", "-passes=default<O2>,verify", source,
+            "-o", folder / "optimized.bc"], {}))
     if "context" in plugins:
         position = next(i for i, (stage, _, _) in enumerate(stages) if stage == "arena_link")
         stages.insert(position, ("entry_context", [
@@ -241,7 +250,9 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             assembly = folder / "codegen.s"
             rc = command(["llc", "-mtriple=bpf", "-mcpu=v3",
                           "-filetype=asm",
-                          folder / ("callbacks.bc" if active_callbacks else
+                          folder / ("optimized.bc" if optimize_entry else
+                                    "inline.bc" if entry_inline_target else
+                                    "callbacks.bc" if active_callbacks else
                                     "irq.bc" if irq_pairs else "abi.bc"),
                           "-o", assembly],
                          folder / "codegen-asm.log", timeout=90)
@@ -254,10 +265,38 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                               "-filetype=obj", assembly, "-o",
                               base / "objects" / (ident + ".o")],
                              folder / "codegen-mc.log", timeout=90)
+        if stage == "codegen" and rc and optimize_entry:
+            # LLVM's BPF backend can reject optimized IR that it accepted
+            # before cleanup. Keep the original lowered module as a compiler
+            # fallback; both variants still face the same stock verifier.
+            original = folder / ("inline.bc" if entry_inline_target else
+                                 "callbacks.bc" if active_callbacks else
+                                 "irq.bc" if irq_pairs else "abi.bc")
+            rc = command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+                          original, "-o", base / "objects" / (ident + ".o")],
+                         folder / "codegen-unoptimized.log", timeout=90)
+            if rc and "Not supported instr: <MCInst 26>" in \
+                    (folder / "codegen-unoptimized.log").read_text(errors="replace"):
+                assembly = folder / "codegen-unoptimized.s"
+                rc = command(["llc", "-mtriple=bpf", "-mcpu=v3",
+                              "-filetype=asm", original, "-o", assembly],
+                             folder / "codegen-unoptimized-asm.log", timeout=90)
+                if not rc:
+                    count = canonicalize_bpf_assembly(assembly)
+                    if count:
+                        with (folder / "codegen-unoptimized-asm.log").open("a") as output:
+                            output.write(f"canonicalized_mov32={count}\n")
+                    rc = command(["llvm-mc", "-triple=bpf", "-mcpu=v3",
+                                  "-filetype=obj", assembly, "-o",
+                                  base / "objects" / (ident + ".o")],
+                                 folder / "codegen-unoptimized-mc.log", timeout=90)
         if rc:
             details = log.read_text(errors="replace")
             if stage == "codegen":
-                for suffix in ("codegen-asm.log", "codegen-mc.log"):
+                for suffix in ("codegen-asm.log", "codegen-mc.log",
+                               "codegen-unoptimized.log",
+                               "codegen-unoptimized-asm.log",
+                               "codegen-unoptimized-mc.log"):
                     extra_log = folder / suffix
                     if extra_log.exists():
                         details += extra_log.read_text(errors="replace")
@@ -458,6 +497,8 @@ def main():
                         help="also bind required arguments with finite diagnostic graphs; implies pointer graph")
     parser.add_argument("--entry-inline-target", action="store_true",
                         help="inline the selected source body into its checked diagnostic entry")
+    parser.add_argument("--optimize-entry", action="store_true",
+                        help="run standard LLVM O2 cleanup on the lowered BPF entry module")
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -535,6 +576,7 @@ def main():
         "entry_pointer_graph": args.entry_pointer_graph,
         "entry_graph_arguments": args.entry_graph_arguments,
         "entry_inline_target": args.entry_inline_target,
+        "optimize_entry": args.optimize_entry,
         "checked_output_root_revision": root_revision,
         "global_data_probe": args.entry_mode,
     }
@@ -546,6 +588,7 @@ def main():
         previous.setdefault("entry_pointer_graph", False)
         previous.setdefault("entry_graph_arguments", False)
         previous.setdefault("entry_inline_target", False)
+        previous.setdefault("optimize_entry", False)
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
@@ -556,6 +599,7 @@ def main():
                 "entry_pointer_graph",
                 "entry_graph_arguments",
                 "entry_inline_target",
+                "optimize_entry",
                 "global_data_probe")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
@@ -785,7 +829,8 @@ def main():
                         args.checked_output_root, args.constant_callbacks,
                         args.checked_root_mode, args.checked_root_entries,
                         args.entry_mode, args.entry_pointer_fields, args.entry_pointer_graph,
-                        args.entry_graph_arguments, args.entry_inline_target)
+                        args.entry_graph_arguments, args.entry_inline_target,
+                        args.optimize_entry)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()
