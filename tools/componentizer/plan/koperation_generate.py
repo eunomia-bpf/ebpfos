@@ -195,6 +195,11 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) ==
             b"~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"):
         return "full_barrier", "ready"
+    if (asm == "mfence" and signature == "void ()" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"~{memory},~{dirflag},~{fpsr},~{flags}"):
+        return "full_barrier", "ready"
     if row["family"] == "barriers":
         return ("compiler_barrier", "ready") if not asm and signature == "void ()" else \
             ("memory_barrier", "memory_order_proof_needed")
