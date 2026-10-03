@@ -116,6 +116,15 @@ AUX_TEMPLATE = '''# ALT: oldinstr
  jmp ${{4:l}}
 .popsection
 '''
+EXCEPTION_TEMPLATE = ('''1:
+''' + TEMPLATE + '''2:
+.pushsection __ex_table, "aM", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 3
+.popsection
+''')
 HARNESS = 'extern int variant(void); int main(void) { return variant() != EXPECT; }\n'
 
 
@@ -143,6 +152,11 @@ def run_case(folder, plugin, feature, present, expected,
     selected = (folder / "selected.ll").read_text()
     assert f'movl $${expected},$0' in selected
     assert 'u.original.asm' in selected
+    if template is EXCEPTION_TEMPLATE:
+        active = next(line for line in selected.splitlines()
+                      if '%x = call i32 asm sideeffect' in line)
+        assert '__ex_table' in active
+        assert '.long (1b) - .' in active and '.long (2b) - .' in active
     (folder / "harness.c").write_text(HARNESS.replace("EXPECT", str(expected)))
     subprocess.run(["clang", "-w", str(folder / "selected.ll"),
                     str(folder / "harness.c"), "-o", str(folder / "run")], check=True)
@@ -203,10 +217,14 @@ def main():
                  NESTED_TEMPLATE, second_present=1)
         run_case(folder, plugin, "(4*32+23)", None, 33,
                  NESTED_TEMPLATE, second_present=1)
+        run_case(folder, plugin, "(4*32+23)", 0, 11,
+                 EXCEPTION_TEMPLATE)
+        run_case(folder, plugin, "(4*32+23)", 1, 22,
+                 EXCEPTION_TEMPLATE)
         run_aux_case(folder, plugin, 0)
         run_aux_case(folder, plugin, 1)
         run_aux_case(folder, plugin, None)
-    print("alt_instr single, nested, and auxiliary feature selection native execution: match")
+    print("alt_instr single, nested, exception-spanning, and auxiliary selection native execution: match")
 
 
 if __name__ == "__main__":

@@ -235,6 +235,30 @@ static std::optional<std::string> selectAlternative(
   return selected.trim().str();
 }
 
+// An outer exception entry may span a single alternative. Keep its from/to
+// labels and data unchanged: boot patching changes the instruction at label
+// 1, while the exception handler still owns the fault edge to label 2.
+static std::optional<std::string> selectAlternativeWithExceptionTable(
+    StringRef body, const std::map<unsigned, bool> &features) {
+  if (!body.ltrim().starts_with("1:") ||
+      body.count(".pushsection __ex_table") != 1 ||
+      body.count(".pushsection .altinstructions") != 1) return std::nullopt;
+  size_t tableStart = body.find(".pushsection __ex_table");
+  StringRef before = body.take_front(tableStart).trim();
+  if (!before.consume_front("1:") || !before.consume_back("2:"))
+    return std::nullopt;
+  StringRef table = body.drop_front(tableStart);
+  size_t tableEnd = table.find(".popsection");
+  if (tableEnd == StringRef::npos ||
+      !table.drop_front(tableEnd + strlen(".popsection")).trim().empty() ||
+      table.count(".long ") != 3 ||
+      !table.contains(".long (1b) - .") ||
+      !table.contains(".long (2b) - .")) return std::nullopt;
+  auto selected = selectAlternative(before.trim(), features);
+  if (!selected) return std::nullopt;
+  return "1:\n\t" + *selected + "\n2:\n" + table.str();
+}
+
 // ALTERNATIVE_2 expands to two descriptors for one text site. The pinned
 // kernel's analyze_patch_site() chooses the last eligible descriptor, so a
 // known second feature can decide the result even when the first is unknown.
@@ -491,6 +515,8 @@ struct SectionConventions : PassInfoMixin<SectionConventions> {
               continue;
             }
           auto selected = selectAlternative(body, features);
+          if (!selected)
+            selected = selectAlternativeWithExceptionTable(body, features);
           if (!selected) selected = selectNestedAlternative(body, features);
           if (selected)
             body = *selected;
