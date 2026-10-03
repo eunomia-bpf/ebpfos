@@ -216,6 +216,13 @@ GPU occurrences; inline 4744 sites in 131 files (`drivers`, `lib`, `include`,
   being due, so `check.sh` names that cause in its `FAIL drift:` line.  The
   committed deliverables track the committed `kernel` gitlink; committing a
   kernel source change requires regenerating them in the same step.
+- The `.S` scan takes the mnemonic from the line's literal first token, so
+  five lines whose instruction begins a cpp token-paste (`\ins\()l`,
+  `\insc\()l` in `arch/x86/lib/atomic64_cx8_32.S`, `\call_insn` in
+  `arch/x86/entry/entry.S`) are not counted.  Their pre-paste tokens
+  (`ins`/`insc`/`call_insn`) are `misc`, and the post-paste forms would be
+  too, so counting them changes no class total by more than a `misc` site.
+  The scan is textual and does not run the C preprocessor.
 - Relation to P's planner table: `experiments/p-planner/x86-asm-table.tsv`
   holds the live KOperation inline-asm *forms* and their lowering.  This lane
   is the inventory those forms are drawn from, split by `.S` vs inline.
