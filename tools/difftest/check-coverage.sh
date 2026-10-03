@@ -118,6 +118,18 @@ for src, r in covered.items():
                     mask_fail.append((src, ev, f"mask != {r['package_mask']}"))
                 if not any("faults=0" in s for s in stats):
                     mask_fail.append((src, ev, "faults != 0"))
+        else:
+            # Non-net routes (char fops) record the mask they loaded in a
+            # marker file; bind it so the manifest claim is not unverified.
+            mpath = os.path.join(root, ev, "difftest.mask")
+            mtext = (open(mpath, encoding="utf-8", errors="replace").read()
+                     if os.path.isfile(mpath) else "")
+            mm = re.search(r"M3_PACKAGE_MASK (\S+)", mtext)
+            if not mm:
+                mask_fail.append((src, ev, "no M3_PACKAGE_MASK marker"))
+            elif mm.group(1) != r["package_mask"]:
+                mask_fail.append((src, ev,
+                                  f"mask {mm.group(1)} != {r['package_mask']}"))
 
 # A manifest row whose source no longer reaches full-pass anywhere (e.g. a
 # generation/route regression) would otherwise stand as a stale claim.

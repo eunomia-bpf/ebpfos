@@ -1,4 +1,4 @@
 source	candidate	kind	route	package_mask	difftest_kind	driver	evidence	fixture
-drivers/char/mem.c	null_fops+zero_fops+full_fops	file_class	file_operations	0xce	char	experiments/modules/char/run-difftest-kvm.sh	results/contributor-char-verdict-20261003T000758Z	char
+drivers/char/mem.c	null_fops+zero_fops+full_fops	file_class	file_operations	0xce	char	experiments/modules/char/run-difftest-kvm.sh	results/contributor-char-mask-20261003T010232Z	char
 drivers/net/dummy.c	drivers/net/dummy	module	net_device_ops	0x7e	net	experiments/modules/net/run-difftest-kvm.sh	results/contributor-dummy-verdict-20261003T000806Z	dummy
 drivers/net/veth.c	drivers/net/veth	module	net_device_ops	0x92	veth	experiments/modules/net/run-difftest-veth-kvm.sh	results/contributor-veth-verdict-20261003T000835Z	veth

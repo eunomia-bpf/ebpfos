@@ -120,10 +120,12 @@ each is in the manifest with an evidence `console.log` that records
 `difftest/verdict.txt` recording `vs component(guest)`, the row's own
 `difftest_kind` and its evidence `out=` — the guest log does not name the
 adapter, so without this a native-vs-native replay (or a copied/mismatched
-verdict) could pass.  For `net_device_ops` rows
-it also binds the row's `package_mask` to the `mask=` the evidence's
-`M3_NET_STATS` records and requires `faults=0`, so a stale or wrong mask
-claim fails.  A full-pass row outside the mirrored fixture set is reported
+verdict) could pass.  It binds each row's `package_mask` to the evidence: for
+`net_device_ops` rows to the `mask=` an `M3_NET_STATS` line records (with
+`faults=0`), and for the char `file_operations` route to the
+`difftest.mask` marker the driver derives from the package's `method-mask.h`
+— so a stale or wrong mask claim fails for every route, not just net.  A
+full-pass row outside the mirrored fixture set is reported
 (`OFF_ADMITTED`) and fails the check rather than being silently dropped,
 while any uncovered source, unrecorded fixture, or manifest row whose source
 no longer reaches full-pass anywhere (`STALE`, a generation/route regression)
