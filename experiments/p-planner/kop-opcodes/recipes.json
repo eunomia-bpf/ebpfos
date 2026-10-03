@@ -5,5 +5,12 @@
     "proof": "return_zero",
     "semantic_id": "kop-pause-v1:no-architectural-state-change;spin-wait-hint",
     "semantic": "no-architectural-state-change;spin-wait-hint"
+  },
+  {
+    "opcode": "RDTSC",
+    "abi_asm": "rdtsc",
+    "proof": "typed_effect",
+    "semantic_id": "kop-rdtsc-v1:u64=rdtsc()",
+    "semantic": "u64=rdtsc()"
   }
 ]

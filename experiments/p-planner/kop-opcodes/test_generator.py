@@ -9,7 +9,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/componentizer/plan"))
-from opcode_koperation import (intrinsic_assembly, mc_instruction,
+from opcode_koperation import (emit_header, intrinsic_assembly, mc_instruction,
                                validated_recipes)  # noqa: E402
 
 
@@ -17,8 +17,15 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 1)
+        self.assertEqual(len(recipes), 2)
         self.assertEqual(recipes[0]["native"], bytes.fromhex("f39031c0"))
+        self.assertEqual(recipes[1]["native"],
+                         bytes.fromhex("0f3148c1e2204809d0"))
+        with tempfile.TemporaryDirectory() as temporary:
+            generated = pathlib.Path(temporary) / "opcode.h"
+            emit_header(recipes, generated)
+            pinned = ROOT / "kernel/kernel/ebpfos/koperation_opcode.generated.h"
+            self.assertEqual(generated.read_bytes(), pinned.read_bytes())
 
     def test_privileged_opcode_cannot_borrow_pause_proof(self):
         path = pathlib.Path(__file__).with_name("recipes.json")
