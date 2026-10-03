@@ -9,7 +9,7 @@ Lowering table: `experiments/p-planner/x86-asm-table.tsv` (688 rows, 45 distinct
 
 Absent means no inline-asm form in P's table names the mnemonic; it may still be an import (barrier, memory clobber), a whole `.S` routine, or unmapped.
 
-Reverse direction: 8 of 45 table mnemonics are not the leading instruction of any inline site (`btq`, `btrq`, `btsq`, `stac`, `ud2`, `xaddl`, `xaddq`, `xchgq`) — they occur only inside multi-instruction forms.
+Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are not 'multi-instruction only' (each leads a table row); they are forms the inline corpus does not contain — 2 on the `.S` surface (`btsq`, `ud2`) and 6 on neither surface (`btq`, `btrq`, `stac`, `xaddl`, `xaddq`, `xchgq`).
 
 ## Coverage by class
 

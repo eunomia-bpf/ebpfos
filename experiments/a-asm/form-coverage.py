@@ -163,10 +163,20 @@ def main():
                  "mnemonic; it may still be an import (barrier, memory "
                  "clobber), a whole `.S` routine, or unmapped.\n\n")
         table_only = sorted(table_mn - set(sites))
+        s_forms = set()
+        for tsv in ("s-directives.tsv", "nonarch-s-directives.tsv"):
+            with open(os.path.join(OUT_DIR, tsv)) as tf:
+                for r in csv.DictReader(tf, delimiter="\t"):
+                    s_forms.add(r["form"])
+        in_s = [m for m in table_only if m in s_forms]
+        nowhere = [m for m in table_only if m not in s_forms]
         fh.write(f"Reverse direction: {len(table_only)} of {len(table_mn)} "
-                 f"table mnemonics are not the leading instruction of any "
-                 f"inline site (`{'`, `'.join(table_only)}`) — they occur only "
-                 f"inside multi-instruction forms.\n\n")
+                 f"table mnemonics lead no inline-asm site.  They are not "
+                 f"'multi-instruction only' (each leads a table row); they are "
+                 f"forms the inline corpus does not contain — "
+                 f"{len(in_s)} on the `.S` surface "
+                 f"(`{'`, `'.join(in_s)}`) and {len(nowhere)} on neither "
+                 f"surface (`{'`, `'.join(nowhere)}`).\n\n")
         fh.write("## Coverage by class\n\n")
         fh.write("| class | covered mnemonics | missing mnemonics | "
                  "covered sites | missing sites |\n")

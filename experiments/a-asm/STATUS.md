@@ -244,6 +244,7 @@ scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   `form-coverage.py` regenerates `form-coverage.tsv` /
   `SUMMARY-form-coverage.md`, the mnemonic-level cross-reference: of the 481
   distinct inline-asm mnemonics in the inventory, 37 (993 of 4635 sites) are
-  named by a table form and 444 are not; 8 of the table's 45 mnemonics appear
-  only inside multi-instruction forms.  Inline sites are the apples-to-apples
+  named by a table form and 444 are not; 8 of the table's 45 mnemonics lead
+  no inline site (2 on the `.S` surface — `btsq`, `ud2` — and 6 on neither).
+  Inline sites are the apples-to-apples
   coordinate — a whole `.S` routine is not a KOperation form.

@@ -101,6 +101,32 @@ assert not _badcov, _badcov[:3]
 assert any(r["in_lowering_table"] == "yes" for r in fc), \
     "no inline mnemonic matches the lowering table"
 
+# The reverse-direction split (table forms the inline corpus lacks, and which
+# of those are on the `.S` surface instead) is prose in STATUS/SUMMARY; pin
+# the counts and the SUMMARY sentence so a corpus change fails loudly.
+import importlib.util
+_spec = importlib.util.spec_from_file_location(
+    "form_coverage", os.path.join(here, "form-coverage.py"))
+_fc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_fc)
+_tmn, _ = _fc.load_table()
+_sites = _fc.load_inline()[0]
+_sforms = set()
+for _t in ("s-directives.tsv", "nonarch-s-directives.tsv"):
+    for _r in csv.DictReader(open(os.path.join(here, _t)), delimiter="\t"):
+        _sforms.add(_r["form"])
+_only = sorted(_tmn - set(_sites))
+_ins = sorted(m for m in _only if m in _sforms)
+_now = sorted(m for m in _only if m not in _sforms)
+assert _only == ["btq", "btrq", "btsq", "stac", "ud2", "xaddl", "xaddq",
+                 "xchgq"], _only
+assert _ins == ["btsq", "ud2"], _ins
+assert len(_now) == 6, _now
+_summ = open(os.path.join(here, "SUMMARY-form-coverage.md")).read()
+assert "2 on the `.S` surface" in _summ and "lead no inline-asm site" in _summ
+assert "8 of the table's 45 mnemonics lead\n  no inline site" in \
+    open(os.path.join(here, "STATUS.md")).read()
+
 # The STATUS four-scan table must equal the scans: per-class totals, both
 # subtotals and the grand total, column by column.
 cols = {"s arch": a, "s non": b, "inline arch": di, "inline non": ni}
