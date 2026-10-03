@@ -11,6 +11,8 @@ The native differential test compiled 32 original inline-asm fixtures and their 
 
 Change: **+0 compiled, +0 admitted**. Raw object, coverage and guest logs: `results/p-asm-lifter-20261003/full/`. The canonical cohort is the matching-image 999, not the older 993. Arena compat isolation is not verification.
 
+The pinned-revision plugin builder now snapshots `asm_lifter.h` beside its P source and links LLVM MC/MCParser; an isolated pinned plugin build passed. This keeps the committed revision buildable by the canonical runner.
+
 The raw reachable non-section MC inventory in `results/p-asm-lifter-20261003/residue/residue.tsv` is **before** existing exact rules and lane U lowering, so its counts are ranking hints, not remaining first failures. Top parseable opcodes are:
 
 | Opcode | Sites | BusyBox roots whose direct-call closure reaches it |

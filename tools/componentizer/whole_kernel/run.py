@@ -43,6 +43,11 @@ def snapshot_plugin(revision, source, output, log, extra_libraries=()):
     path = output.with_suffix(".cpp")
     path.write_bytes(subprocess.check_output(
         ["git", "show", f"{revision}:{source}"], cwd=ROOT))
+    if source == "tools/componentizer/plan/x86_ir_pass.cpp":
+        (output.parent / "asm_lifter.h").write_bytes(subprocess.check_output(
+            ["git", "show", f"{revision}:tools/componentizer/plan/asm_lifter.h"],
+            cwd=ROOT))
+        extra_libraries = (*extra_libraries, "mc", "mcparser")
     flags = subprocess.check_output(
         ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes",
          *extra_libraries],
