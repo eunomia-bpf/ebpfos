@@ -1,35 +1,23 @@
 # U status (2026-10-03)
 
-- Exact per-CPU compare-exchange64 plus paired preemption-thunk PHI lowering
-  raises the complete matching-image KVM set from 147 to 148 BPF objects;
-  stock-verifier admissions stay 21. `try_release_thread_stack_to_cache`
-  now compiles but its atomic write to `bpf_this_cpu_ptr` is rejected as
-  `rdonly_mem`. Raw: `results/u-busybox-cmpxchg64-20261003/final/`;
+- Exact x86 get-user lowering through `bpf_probe_read_user` raises the
+  complete matching-image KVM set from 148 to 149 BPF objects; stock
+  admissions stay 21. `count` reaches libbpf but copied native data needs
+  BTF imports. Raw: `results/u-busybox-getuser-20261003/full/`;
+  details: `BUSYBOX-GET-USER.md`.
+- Typed per-CPU compare-exchange64 plus paired preemption-thunk PHI
+  lowering earlier raised compilation 147 to 148; admissions stayed 21.
+  The new atomic write is rejected on `rdonly_mem`. Raw:
+  `results/u-busybox-cmpxchg64-20261003/final/`;
   details: `BUSYBOX-CMPXCHG64.md`.
-- Exact x86 hweight64 alternative lowering now uses LLVM `ctpop.i64` and
-  removes only paired `rsp` register operations. Complete same-image KVM
-  set: 147 to 147 BPF objects, 21 to 21 stock-verifier admissions. Its ten
-  first-blocked roots retain other unmapped closure forms. Raw evidence:
-  `results/u-busybox-hweight64-20261003/full/`; details:
-  `BUSYBOX-HWEIGHT64.md`.
-- The exact preemption-enable thunk and its paired `rsp` register operations
-  are now removed when native `bpf_preempt_enable()` takes over scheduling.
-  On the complete 1,021-function matching-image KVM set: 130 to 147 BPF
-  objects, 20 to 21 stock-verifier admissions; no losses. Raw evidence:
-  `results/u-busybox-preempt-thunk-20261003/final/`; details:
-  `BUSYBOX-PREEMPT-THUNK.md`.
-- `get_pid_task` is the new admission. The pipe-write slice rises from 1/16
-  to 3/16 BPF compiled (`_raw_spin_trylock`, `_raw_spin_unlock`) and remains
-  1/16 admitted. These are synthetic-entry loads, not live replacement.
-- `call_timer_fn` now passes preflight but a retained x86 per-CPU increment
-  still blocks BPF emission. The earlier decrement clears the first blocker
-  for 17 roots, including `anon_pipe_write`; see `BUSYBOX-PERCPU-DEC32.md`.
-  Pipe-write slice remains 1/16 compiled and admitted.
-- `irq_enter_rcu` is the new object. Its extracted `init_stack` external
-  cannot be resolved from guest BTF, so it does not reach verifier analysis.
-  The earlier 64-bit add result was 132 to 134 BPF and 19 to 19 admissions
-  on a separate 1,015-function image; see `BUSYBOX-PERCPU-ADD64.md`.
-- Dynamic per-CPU pointers loaded from mutable SRCU state still lack typed
-  native import provenance. Arena compat isolation is not verification.
-- Next: prioritize a generic writable typed per-CPU import or another safe
-  sole-closure blocker, then rerun the complete same-image set.
+- The x86 hweight64 alternative now lowers to LLVM `ctpop.i64`; the
+  complete set stayed 147 compiled and 21 admitted because ten affected
+  roots had other unmapped closure forms. Raw:
+  `results/u-busybox-hweight64-20261003/full/`.
+- The paired preemption-enable thunk lowering raised compilation 130 to
+  147 and admission 20 to 21; pipe-write slice reached 3/16 compiled,
+  1/16 admitted. Raw: `results/u-busybox-preempt-thunk-20261003/final/`.
+- All admissions above are synthetic-entry loads, not live replacement.
+  Arena compat isolation is not verification.
+- Next: generic native import binding for copied kernel data or a safe
+  sole-closure machine form, measured on the complete same-image set.

@@ -57,6 +57,12 @@ def machine_kind(row):
             "# ALT: replacement\n774:\n\tpopcntq $2, $0\n" in asm and
             asm.endswith("775:\n.popsection\n")):
         return "u_hweight64"
+    if (row["side_effect"] == "1" and row["call_kind"] == "call" and
+            asm == "call __get_user_${4:c}" and
+            signature == "{ ptr, i64, i64 } (ptr, i64, i64)" and
+            constraints ==
+            "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"):
+        return "u_get_user"
     if (asm == "cmpxchgl $3, %gs:$2" and
             signature == "{ i8, i32 } (ptr, i32, i32, ptr)" and
             constraints ==

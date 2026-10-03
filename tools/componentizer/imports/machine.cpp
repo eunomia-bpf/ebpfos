@@ -333,6 +333,66 @@ static bool lowerHweight64Alt(CallBase *call) {
   return true;
 }
 
+static bool getUserAsm(const InlineAsm &assembly, const CallBase &call) {
+  if (!assembly.hasSideEffects() || !isa<CallInst>(call) ||
+      call.arg_size() != 3 || !call.getType()->isStructTy() ||
+      call.getType()->getStructNumElements() != 3 ||
+      !call.getType()->getStructElementType(0)->isPointerTy() ||
+      !call.getType()->getStructElementType(1)->isIntegerTy(64) ||
+      !call.getType()->getStructElementType(2)->isIntegerTy(64) ||
+      !call.getArgOperand(0)->getType()->isPointerTy() ||
+      !call.getArgOperand(1)->getType()->isIntegerTy(64) ||
+      !call.getArgOperand(2)->getType()->isIntegerTy(64) ||
+      assembly.getAsmString() != "call __get_user_${4:c}" ||
+      assembly.getConstraintString() !=
+          "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}")
+    return false;
+  auto *size = dyn_cast<ConstantInt>(call.getArgOperand(1));
+  return size && (size->equalsInt(1) || size->equalsInt(2) ||
+                  size->equalsInt(4) || size->equalsInt(8));
+}
+
+static bool lowerGetUser(CallBase *call) {
+  auto *read = dyn_cast<CallInst>(call->getArgOperand(2));
+  if (!rspRegister(read, "llvm.read_register.i64") || !read->hasOneUse())
+    return false;
+  SmallVector<CallInst *, 4> writes;
+  for (User *user : call->users()) {
+    if (isa<DbgInfoIntrinsic>(user)) continue;
+    auto *extract = dyn_cast<ExtractValueInst>(user);
+    if (!extract || extract->getNumIndices() != 1) return false;
+    if (extract->getIndices()[0] != 2) continue;
+    for (User *use : extract->users()) {
+      if (isa<DbgInfoIntrinsic>(use)) continue;
+      auto *write = dyn_cast<CallInst>(use);
+      if (!rspRegister(write, "llvm.write_register.i64") ||
+          write->arg_size() != 2 || write->getArgOperand(1) != extract ||
+          !write->use_empty())
+        return false;
+      writes.push_back(write);
+    }
+  }
+  IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  Value *slot = entry.CreateAlloca(entry.getInt64Ty());
+  IRBuilder<> builder(call);
+  builder.CreateStore(builder.getInt64(0), slot);
+  FunctionType *type = FunctionType::get(builder.getInt64Ty(),
+      {builder.getPtrTy(), builder.getInt64Ty(), builder.getPtrTy()}, false);
+  Value *helper = ConstantExpr::getIntToPtr(
+      builder.getInt64(112), builder.getPtrTy());
+  Value *error = builder.CreateCall(type, helper,
+      {slot, call->getArgOperand(1), call->getArgOperand(0)});
+  Value *value = builder.CreateLoad(builder.getInt64Ty(), slot);
+  Value *result = builder.CreateInsertValue(PoisonValue::get(call->getType()),
+                                            builder.CreateIntToPtr(error, builder.getPtrTy()), 0);
+  result = builder.CreateInsertValue(result, value, 1);
+  for (CallInst *write : writes) write->eraseFromParent();
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  read->eraseFromParent();
+  return true;
+}
+
 static void collectPreemptScheduleThunks(
     CallBase *enable, SmallVectorImpl<CallInst *> &thunks) {
   for (User *user : enable->users()) {
@@ -714,6 +774,10 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             continue;
           }
           if (hweight64Alt(*assembly, *call) && lowerHweight64Alt(call)) {
+            changed = true;
+            continue;
+          }
+          if (getUserAsm(*assembly, *call) && lowerGetUser(call)) {
             changed = true;
             continue;
           }
