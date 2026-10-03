@@ -30,6 +30,78 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Canonical twelve-provider call baseline
+
+R's committed `4f953e33` set adds `irq_fpu_usable` and
+`rcu_is_cpu_rrupt_from_idle`, both through generic machine lowering. S froze
+those twelve provider objects and reused the canonical source/configuration
+and one S build directory. The instrumented image adds only the generated
+native call timer; its SHA-256 is
+`13c764f59ab0743158b23f9f701a1fee868dd6f80fdba3533d941f62ec2a53d8`.
+It differs from R's uninstrumented image below. Native function bodies and
+R's original route/gate are unchanged; these timings are not measurements
+of S's previously optimized gate. Clang/LLVM 18.1.3, stock verifier/budgets,
+real four-vCPU KVM, and the same extended BusyBox command below are used.
+
+The generic source timer now supports `S_TIMER_TRIGGER=1`: a stock
+`raw_tracepoint/sys_enter` program calls the generated timed caller, which
+links directly to the unchanged Linux source callee. The caller's clock
+interval excludes the trigger, filtering and map access. This preserves
+R's `CONFIG_NET=n`, where `BPF_PROG_TEST_RUN` returns `-524`. The generated
+caller is a private BPF subprogram with matching static BTF linkage. Its
+full root passes stock verification at **348,386/1,000,000** processed
+instructions (1,372 JIT bytes / 2,216 translated bytes). The timer applies
+R's existing constant-table lowering through `S_ABI_PLUGIN`, retaining the
+source closure's actual global initializer. No replacement callee is written
+by hand. Native timing uses a generated BTF-typed indirect call; these are
+body-plus-loop/clock costs, not isolated CALL instruction latencies.
+
+| Path | Calls/batch | Median ns/call | Min | p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 1,024 | 2.451 | 2.441 | 2.559 |
+| Redirected compiled | 1,024 | 211.393 | 205.278 | 274.841 |
+| Direct compiled caller→callee | 32 | 13.750 | 13.438 | 14.062 |
+
+All 31 retained batches per path return **189**, including the full-width
+checksum check. The direct path avoids redirection and measures **93.5% less
+ns/call** than the redirected path, with different batch sizes/clock
+amortization. Concurrent redirected groups on CPUs 0–3 have a pooled median
+of **1340.882 ns/call** across 124 retained batches; their starts are unsynchronized. All normal
+call, BusyBox, forced native fallback and post-drain output checks pass.
+
+BusyBox native/composed/drained medians are **5.004 / 5.298 / 5.324 ms**
+(21 retained samples each); the command window records **3,575 compiled /
+0 fallback** entries and exercises **12/12** providers. Concurrent calls
+record 137,885 compiled entries and zero fallbacks. Relative to the prior
+ten-provider uninstrumented run, composed command time is **6.732 → 5.298
+ms (−21.3%)**; the image instrumentation and boot clock setting also differ,
+and native times move 8.490 → 5.004 ms. This does not establish a growth
+speedup. The measurement change closes the previously unmeasured canonical
+per-call paths; it does not optimize the route yet.
+
+The original canonical image's fixed native graph projects **116 → 156 →
+252 N→C edges** for the actually loaded 9→10→12 sets. C→N and named C→C
+stay zero; unknown-parent compiled roots stay 12. The twelve-set extension
+adds 96 projected boundaries. This projects root names onto the previously
+traced command, not observed transitions in the instrumented image or D_L.
+
+Raw: `results/s-composed-perf-20261003/canonical-twelve-trigger-tsc/`
+(`perf.md`, console, config, build logs, object hashes and boundary tables).
+The boot explicitly sets `tsc=reliable clocksource=tsc`; every sampled phase
+reports TSC. The retained `canonical-twelve-trigger-static/` run switched to
+HPET and measured native/redirected/linked **19.980 / 235.508 / 613.125 ns**;
+its less-amortized linked clock cost is not joined to the TSC comparison.
+Earlier diagnostics hit missing-global, unsupported test-run, LLVM flag
+mismatch and global-BTF-caller failures. Failed guest outputs remain under
+`canonical-twelve-timed-{original,final}/` and
+`canonical-twelve-trigger-{final,ok,local}/`.
+Only the static and explicit-TSC runs complete all three paths.
+
+Latest canonical census: `52a3e325eea7`,
+`results/m2-canonical-u-52a3-20261003`: **260/999 compiled, 101/999 stock
+verified**, unchanged by this timer (**+0/+0**). Twelve providers execute in
+composition; admission and this measured live subset are distinct counts.
+
 ## Current canonical route: nine to ten providers
 
 R's `d8f4d282` and `bd99ff9e` moved composition to the canonical-set route

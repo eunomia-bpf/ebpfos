@@ -61,7 +61,11 @@ def main():
               'The native timer uses a BTF-generated typed indirect call to the native address; '
               'redirected mode uses the same native entry with ftrace/L1 routing active. '
               'Direct mode calls the compiled source subprogram from a generated BPF caller, '
-              'without native redirection. BPF uses a 32-call batch because a 1,024-call '
+              'without native redirection. Its trigger is ' +
+              (re.search(r'^S_SOURCE_TRIGGER (.+)$', console, re.M).group(1).strip()
+               if re.search(r'^S_SOURCE_TRIGGER (.+)$', console, re.M) else 'unrecorded') +
+              '; the measured interval is inside that caller and excludes trigger/filter/map overhead. '
+              'BPF uses a 32-call batch because a 1,024-call '
               'timer exceeded the unchanged verifier limit; its clock overhead is less '
               'amortized. Ordinary timers run on guest CPU 1; optional concurrent '
               'groups select CPUs 0–3 in the same four-online-vCPU KVM guest.', '',

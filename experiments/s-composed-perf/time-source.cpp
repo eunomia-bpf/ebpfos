@@ -13,6 +13,7 @@ static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Symbol("symbol", cl::Required);
 static cl::opt<std::string> Output("out", cl::Required);
 static cl::opt<unsigned> Calls("calls", cl::init(32));
+static cl::opt<bool> Subprogram("as-subprogram", cl::init(false));
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   LLVMContext context;
@@ -34,7 +35,16 @@ int main(int argc, char **argv) {
   Function *entry = Function::Create(FunctionType::get(Type::getInt32Ty(context),
       {PointerType::getUnqual(context)}, false), GlobalValue::ExternalLinkage,
       "s_source_entry", module.get());
-  entry->setSection("syscall");
+  entry->setSection(Subprogram ? ".text" : "syscall");
+  bool hasLicense = false;
+  for (GlobalVariable &global : module->globals())
+    hasLicense |= global.getSection() == "license";
+  if (!hasLicense) {
+    auto *license = ConstantDataArray::getString(context, "GPL");
+    auto *global = new GlobalVariable(*module, license->getType(), true,
+        GlobalValue::ExternalLinkage, license, "f_probe_license");
+    global->setSection("license");
+  }
   if (!module->getModuleFlag("Debug Info Version"))
     module->addModuleFlag(Module::Warning, "Debug Info Version", DEBUG_METADATA_VERSION);
   DIBuilder debug(*module, true);
@@ -45,7 +55,8 @@ int main(int argc, char **argv) {
       {intType, debug.createPointerType(nullptr, 64)}));
   auto *subprogram = debug.createFunction(file, entry->getName(), entry->getName(),
       file, 1, prototype, 1, DINode::FlagPrototyped,
-      DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
+      DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized |
+      (Subprogram ? DISubprogram::SPFlagLocalToUnit : DISubprogram::SPFlagZero));
   entry->setSubprogram(subprogram);
   // Stripped source debug information must still describe subprograms to
   // libbpf. Add only metadata; no source instruction or signature changes.

@@ -11,9 +11,11 @@
 #include <string.h>
 #include <sys/wait.h>
 #include <sys/ioctl.h>
+#include <sys/syscall.h>
 #include <time.h>
 #include <unistd.h>
 #include "bench.h"
+#include "timer-state.h"
 
 struct sample { uint64_t seed, result, elapsed_ns; };
 static char verifier_log[4 * 1024 * 1024];
@@ -189,19 +191,44 @@ static int source_samples(int argc, char **argv)
     }
     printf("S_BPF source_direct jited_bytes=%u xlated_bytes=%u\n", info.jited_prog_len, info.xlated_prog_len);
     if (pin_bench_cpu()) { bpf_object__close(object); return 1; }
+    struct bpf_map *state_map = bpf_object__find_map_by_name(object, "s_timer_state");
+    int trigger_fd = -1;
+    if (state_map) {
+        trigger_fd = bpf_raw_tracepoint_open("sys_enter", bpf_program__fd(program));
+        if (trigger_fd < 0) { perror("source timer attach"); bpf_object__close(object); return 1; }
+    }
+    printf("S_SOURCE_TRIGGER %s\n", state_map ? "raw_tracepoint/sys_enter" : "BPF_PROG_TEST_RUN");
     uint64_t checksum = 0;
     for (unsigned i = 0; i < 33; i++) {
-        LIBBPF_OPTS(bpf_test_run_opts, opts, .ctx_in = &input, .ctx_size_in = sizeof(input));
-        err = bpf_prog_test_run_opts(bpf_program__fd(program), &opts);
-        if (err || opts.retval || (i && input.checksum != checksum)) {
-            fprintf(stderr, "SOURCE_RUN rc=%d retval=%u checksum=%llu\n", err, opts.retval,
+        uint32_t retval = 0;
+        if (state_map) {
+            unsigned key = 0;
+            struct s_timer_state state = {.owner_pid = getpid(),
+                .syscall_number = SYS_getpid, .armed = 1};
+            memcpy(state.input.args, input.args, sizeof(input.args));
+            err = bpf_map_update_elem(bpf_map__fd(state_map), &key, &state, BPF_ANY);
+            if (!err) {
+                syscall(SYS_getpid);
+                err = bpf_map_lookup_elem(bpf_map__fd(state_map), &key, &state);
+                if (!err && (state.runs != 1 || state.armed)) err = -EIO;
+                memcpy(&input, &state.input, sizeof(input));
+            }
+        } else {
+            LIBBPF_OPTS(bpf_test_run_opts, opts, .ctx_in = &input, .ctx_size_in = sizeof(input));
+            err = bpf_prog_test_run_opts(bpf_program__fd(program), &opts);
+            retval = opts.retval;
+        }
+        if (err || retval || (i && input.checksum != checksum)) {
+            fprintf(stderr, "SOURCE_RUN rc=%d retval=%u checksum=%llu\n", err, retval,
                     (unsigned long long)input.checksum);
+            if (trigger_fd >= 0) close(trigger_fd);
             bpf_object__close(object); return 1;
         }
         checksum = input.checksum;
         printf("S_KERNEL_SAMPLE mode=source_direct sample=%u calls=%u body_ns=%llu checksum=%llu result=%llu cpu=%d target=0\n",
                i, calls, (unsigned long long)input.elapsed_ns, (unsigned long long)input.checksum, (unsigned long long)input.result, sched_getcpu());
     }
+    if (trigger_fd >= 0) close(trigger_fd);
     bpf_object__close(object);
     return 0;
 }
