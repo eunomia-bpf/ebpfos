@@ -83,6 +83,19 @@ def machine_kind(row, irq_pairs=False):
             constraints ==
             "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"):
         return "u_get_user"
+    if (row["side_effect"] == "1" and row["call_kind"] == "callbr" and
+            constraints in ("=r,*m,!i,~{dirflag},~{fpsr},~{flags}",
+                            "=q,*m,!i,~{dirflag},~{fpsr},~{flags}")):
+        head, marker, tail = asm.partition("$1,$0\n")
+        widths = {"\n1:\tmovq ": 64, "\n1:\tmovl ": 32,
+                  "\n1:\tmovw ": 16, "\n1:\tmovb ": 8}
+        width = widths.get(head)
+        if (marker and width and signature == f"i{width} (ptr)" and
+                constraints.startswith("=q" if width == 8 else "=r") and
+                tail == ' .pushsection __ex_table, "aM", @progbits, 12\n'
+                        ' .balign 4\n .long (1b) - .\n'
+                        ' .long (${2:l}) - .\n .long 3 \n .popsection\n'):
+            return "u_kernel_nofault_read"
     if (asm == "cmpxchgl $3, %gs:$2" and
             signature == "{ i8, i32 } (ptr, i32, i32, ptr)" and
             constraints ==

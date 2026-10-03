@@ -395,6 +395,48 @@ static bool getUserAsm(const InlineAsm &assembly, const CallBase &call) {
                   size->equalsInt(4) || size->equalsInt(8));
 }
 
+static unsigned kernelNoFaultReadWidth(const InlineAsm &assembly,
+                                      const CallBase &call) {
+  if (!assembly.hasSideEffects() || !isa<CallBrInst>(call) ||
+      call.arg_size() != 1 || !call.getArgOperand(0)->getType()->isPointerTy() ||
+      cast<CallBrInst>(call).getNumIndirectDests() != 1)
+    return 0;
+  auto text = assembly.getAsmString();
+  auto [head, tail] = StringRef(text).split("$1,$0\n");
+  if (tail != " .pushsection __ex_table, \"aM\", @progbits, 12\n"
+              " .balign 4\n .long (1b) - .\n .long (${2:l}) - .\n"
+              " .long 3 \n .popsection\n")
+    return 0;
+  unsigned width = head == "\n1:\tmovq " ? 64 :
+                   head == "\n1:\tmovl " ? 32 :
+                   head == "\n1:\tmovw " ? 16 :
+                   head == "\n1:\tmovb " ? 8 : 0;
+  if (!width || !call.getType()->isIntegerTy(width) ||
+      assembly.getConstraintString() !=
+          (width == 8 ? "=q,*m,!i,~{dirflag},~{fpsr},~{flags}" :
+                        "=r,*m,!i,~{dirflag},~{fpsr},~{flags}"))
+    return 0;
+  return width;
+}
+
+static void lowerKernelNoFaultRead(CallBrInst *call, unsigned width) {
+  IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  Value *slot = entry.CreateAlloca(call->getType());
+  IRBuilder<> builder(call);
+  builder.CreateStore(ConstantInt::get(call->getType(), 0), slot);
+  FunctionType *type = FunctionType::get(builder.getInt64Ty(),
+      {builder.getPtrTy(), builder.getInt64Ty(), builder.getPtrTy()}, false);
+  Value *helper = ConstantExpr::getIntToPtr(
+      builder.getInt64(113), builder.getPtrTy());
+  Value *error = builder.CreateCall(type, helper,
+      {slot, builder.getInt64(width / 8), call->getArgOperand(0)});
+  Value *value = builder.CreateLoad(call->getType(), slot);
+  call->replaceAllUsesWith(value);
+  builder.CreateCondBr(builder.CreateICmpNE(error, builder.getInt64(0)),
+                       call->getIndirectDest(0), call->getDefaultDest());
+  call->eraseFromParent();
+}
+
 static bool lowerGetUser(CallBase *call) {
   auto *read = dyn_cast<CallInst>(call->getArgOperand(2));
   if (!rspRegister(read, "llvm.read_register.i64") || !read->hasOneUse())
@@ -879,6 +921,12 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             continue;
           }
           if (getUserAsm(*assembly, *call) && lowerGetUser(call)) {
+            changed = true;
+            continue;
+          }
+          unsigned noFaultWidth = kernelNoFaultReadWidth(*assembly, *call);
+          if (noFaultWidth) {
+            lowerKernelNoFaultRead(cast<CallBrInst>(call), noFaultWidth);
             changed = true;
             continue;
           }

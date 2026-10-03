@@ -1,9 +1,12 @@
 # U status (2026-10-03)
 
-- Latest controlled matching-image BusyBox set: 160/993 BPF compilations and
-  60/993 stock-verifier admissions. Generic typed per-CPU OR32 lowered
-  `__wake_up_klogd` IR and moved 50 selected roots to their next blocker,
-  but counts changed 0/0. Raw:
+- Latest controlled matching-image BusyBox set: 161/993 BPF compilations and
+  61/993 stock-verifier admissions, +1/+1 from generic kernel nofault read
+  lowering. New pass: `copy_from_kernel_nofault`. Raw:
+  `results/u-busybox-nofault-20261003/{full,target}/`; details:
+  `BUSYBOX-KERNEL-NOFAULT-READ.md`.
+- Prior typed per-CPU OR32 round moved 50 selected roots to their next
+  blocker but changed counts 0/0. Raw:
   `results/u-busybox-percpu-or32-20261003/{full,target}/`; details:
   `BUSYBOX-PERCPU-OR32.md`.
 - Prior exact notrace preemption thunk round changed counts 0/0; focused
