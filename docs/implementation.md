@@ -160,12 +160,12 @@ Paused: X (paper draft
   declare a single kind matching its manifest rows.
 - Generated-package differentials re-verified at the current HEAD (contributor duty):
   the three passing packages (`char` mask `0xce`, `dummy` `0x7e`, `veth`
-  `0x92`) were re-run through their KVM drivers against the newest batch
-  packages after the a-asm fixes landed, with 0 divergences each and
-  `GUEST_LINUX_RC=0` (`results/omp-reverify3-{char,dummy,veth}-20261003/`);
+  `0x92`) were rebuilt and re-run through their KVM drivers against a private
+  kernel build at the pinned gitlink `612ea4ea0cb4`, with 0 divergences each
+  and `GUEST_LINUX_RC=0` (`results/omp-reverify5-{char,dummy,veth}-20261003/`);
   `tools/difftest/packages.tsv` points at those runs, so the differential
   evidence is bound to the committed kernel content rather than a pre-fix
-  HEAD.
+  HEAD.  The earlier `omp-reverify3/4` runs are kept as prior re-verifications.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).

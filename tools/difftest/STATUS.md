@@ -98,17 +98,18 @@ frontend does not use the changed `plan/` and `imports/` passes), and the
 differentials were re-run on the `eac36655` output from
 `results/omp-pkg-head-20261003/packages/`.  Those
 `contributor-{dummy,veth,char}-head-20261003` runs were later re-verified after the
-a-asm fixes landed, and the freshest re-verification — against the current
-`.build/kernel-x86_64` (kernel `f368cbacc312`, `.build/` one ebpfos-only
-commit behind the pinned gitlink `a3b0d77f`) — is what the manifest points
-at: `contributor-reverify4-dummy-20261003` (`M3_NET_STATS linux=0 component=399
-faults=0 mask=0x7e`), `contributor-reverify4-veth-20261003` (`linux=0 component=190
-faults=0 mask=0x92`) and `contributor-reverify4-char-20261003` (`difftest.mask`
-records the loaded `M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0`
-lines prove the component dispatched every op rather than the route falling
-back to native `mem.c`), each `verdict.txt` naming `vs component(guest)`.
-The `contributor-reverify3-*` runs (identical counts) are kept as the prior
-re-verification.
+a-asm fixes landed, and the freshest re-verification — against a private
+kernel build at the pinned gitlink `612ea4ea0cb4` (the L1 `ebpfos: expose
+x87 wait as generic L1 effect` head), rebuilt and re-packaged at that
+content — is what the manifest points at: `contributor-reverify5-dummy-20261003`
+(`M3_NET_STATS linux=0 component=403 faults=0 mask=0x7e`),
+`contributor-reverify5-veth-20261003` (`linux=0 component=190 faults=0 mask=0x92`)
+and `contributor-reverify5-char-20261003` (`difftest.mask` records the loaded
+`M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines prove the
+component dispatched every op rather than the route falling back to native
+`mem.c`), each `verdict.txt` naming `vs component(guest)`.  The
+`contributor-reverify4-*` and `contributor-reverify3-*` runs (identical counts) are kept as
+prior re-verifications.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
