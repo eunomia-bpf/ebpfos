@@ -129,11 +129,19 @@ for kind in ('NATIVE_CALL', 'DIRECT_CALL', 'NATIVE_BUSYBOX', 'COMPOSED', 'FALLBA
     if not re.search(rf'^S_{kind}_RC=0$', console, re.M):
         raise SystemExit(f'{kind} failed')
 checksums = set()
-for calls, checksum in re.findall(r'^S_KERNEL_SAMPLE .* calls=(\d+) .* checksum=(\d+)', console, re.M):
-    calls, checksum = int(calls), int(checksum)
-    if checksum % calls:
-        raise SystemExit(f'nonconstant scalar return: {checksum}/{calls}')
-    checksums.add(checksum // calls)
+full_results = re.findall(r'^S_KERNEL_SAMPLE .* calls=(\d+) .* checksum=(\d+) result=(\d+)', console, re.M)
+if full_results:
+    for calls, checksum, result in full_results:
+        calls, checksum, result = int(calls), int(checksum), int(result)
+        if (result * calls) & ((1 << 64) - 1) != checksum:
+            raise SystemExit(f'nonconstant full-width result: {result}/{checksum}/{calls}')
+        checksums.add(result)
+else:
+    for calls, checksum in re.findall(r'^S_KERNEL_SAMPLE .* calls=(\d+) .* checksum=(\d+)', console, re.M):
+        calls, checksum = int(calls), int(checksum)
+        if checksum % calls:
+            raise SystemExit(f'nonconstant scalar return: {checksum}/{calls}')
+        checksums.add(checksum // calls)
 if len(checksums) != 1:
     raise SystemExit(f'native/direct/redirected scalar divergence: {checksums}')
 stats = {}

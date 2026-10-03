@@ -130,9 +130,9 @@ static int kernel_samples(int argc, char **argv)
             fprintf(stderr, "nonconstant scalar benchmark result\n"); close(fd); return 1;
         }
         checksum = request.checksum;
-        printf("S_KERNEL_SAMPLE mode=%s sample=%u calls=%u body_ns=%llu checksum=%llu cpu=%d target=%u\n",
+        printf("S_KERNEL_SAMPLE mode=%s sample=%u calls=%u body_ns=%llu checksum=%llu result=%llu cpu=%d target=%u\n",
                label, i, request.calls, (unsigned long long)request.elapsed_ns,
-               (unsigned long long)request.checksum, sched_getcpu(), request.target);
+               (unsigned long long)request.checksum, (unsigned long long)request.result, sched_getcpu(), request.target);
     }
     close(fd);
     return 0;
@@ -141,7 +141,7 @@ static int source_samples(int argc, char **argv)
 {
     if (argc < 4 || argc > 16) return 2;
     unsigned calls = strtoul(argv[3], NULL, 0);
-    struct { uint64_t args[12], checksum, elapsed_ns; } input = {};
+    struct { uint64_t args[12], checksum, elapsed_ns, result; } input = {};
     for (int i = 4; i < argc; i++) input.args[i - 4] = strtoull(argv[i], NULL, 0);
     struct bpf_object *object = bpf_object__open_file(argv[2], NULL);
     if (libbpf_get_error(object)) return 1;
@@ -179,8 +179,8 @@ static int source_samples(int argc, char **argv)
             bpf_object__close(object); return 1;
         }
         checksum = input.checksum;
-        printf("S_KERNEL_SAMPLE mode=source_direct sample=%u calls=%u body_ns=%llu checksum=%llu cpu=%d target=0\n",
-               i, calls, (unsigned long long)input.elapsed_ns, (unsigned long long)input.checksum, sched_getcpu());
+        printf("S_KERNEL_SAMPLE mode=source_direct sample=%u calls=%u body_ns=%llu checksum=%llu result=%llu cpu=%d target=0\n",
+               i, calls, (unsigned long long)input.elapsed_ns, (unsigned long long)input.checksum, (unsigned long long)input.result, sched_getcpu());
     }
     bpf_object__close(object);
     return 0;

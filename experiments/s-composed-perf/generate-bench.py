@@ -24,16 +24,20 @@ def generate(types, symbols):
            '#include <linux/uaccess.h>', '#include "bench.h"', '']
     for index, symbol in enumerate(symbols):
         ret, args = signature(types, symbol)
+        if ret not in {f'{sign}{bits}' for sign in ('u', 's') for bits in (8, 16, 32, 64)}:
+            raise ValueError(f'{symbol}: timer needs an integer return of at most 64 bits')
+        unsigned_ret = 'u' + ret[1:]
         prototype = ', '.join(args) or 'void'
         values = ', '.join(f'({arg})request->args[{i}]' for i, arg in enumerate(args))
         out += [f'static {ret} (*target_{index})({prototype});',
                 f'static noinline notrace void sample_{index}(struct s_bench_request *request)',
-                '{', '\tu64 checksum = 0, start = ktime_get_ns();',
+                '{', '\tu64 checksum = 0, result = 0, start = ktime_get_ns();',
                 '\tu32 i;', '\tfor (i = 0; i < request->calls; i++) {',
-                f'\t\tchecksum += (u32)target_{index}({values});',
+                f'\t\tresult = ({unsigned_ret})target_{index}({values});',
+                '\t\tchecksum += result;',
                 '\t\tif (!(i & 4095)) cond_resched();', '\t}',
                 '\trequest->elapsed_ns = ktime_get_ns() - start;',
-                '\trequest->checksum = checksum;', '}', '']
+                '\trequest->checksum = checksum;', '\trequest->result = result;', '}', '']
     out += ['static long s_bench_ioctl(struct file *file, unsigned int command, unsigned long arg)',
             '{', '\tstruct s_bench_request request;',
             '\tvoid __user *user = (void __user *)arg;',

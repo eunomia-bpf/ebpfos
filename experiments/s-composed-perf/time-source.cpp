@@ -22,7 +22,7 @@ int main(int argc, char **argv) {
   Function *target = module->getFunction(Symbol);
   if (!target || target->isDeclaration() || target->isVarArg() ||
       target->arg_size() > 12 || !target->getReturnType()->isIntegerTy() ||
-      target->getReturnType()->getIntegerBitWidth() > 32) {
+      target->getReturnType()->getIntegerBitWidth() > 64) {
     errs() << "timer requires a defined integer-return scalar function\n";
     return 1;
   }
@@ -35,6 +35,8 @@ int main(int argc, char **argv) {
       {PointerType::getUnqual(context)}, false), GlobalValue::ExternalLinkage,
       "s_source_entry", module.get());
   entry->setSection("syscall");
+  if (!module->getModuleFlag("Debug Info Version"))
+    module->addModuleFlag(Module::Warning, "Debug Info Version", DEBUG_METADATA_VERSION);
   DIBuilder debug(*module, true);
   DIFile *file = debug.createFile("generated-source-timer", ".");
   debug.createCompileUnit(dwarf::DW_LANG_C, file, "LLVM source timer", true, "", 0);
@@ -48,7 +50,12 @@ int main(int argc, char **argv) {
   // Stripped source debug information must still describe subprograms to
   // libbpf. Add only metadata; no source instruction or signature changes.
   for (Function &function : *module) {
-    if (function.isDeclaration() || function.getSubprogram()) continue;
+    if (function.isDeclaration() || &function == entry) continue;
+    // These source definitions are private to this timed root, just as in
+    // the subsequent internalize pass. Keep BTF linkage consistent with IR.
+    function.setLinkage(GlobalValue::InternalLinkage);
+    function.setVisibility(GlobalValue::DefaultVisibility);
+    if (function.getSubprogram()) continue;
     SmallVector<Metadata *, 16> types;
     auto describe = [&](Type *type) -> DIType * {
       if (type->isIntegerTy())
@@ -62,8 +69,18 @@ int main(int argc, char **argv) {
     auto *signature = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
     auto *info = debug.createFunction(file, function.getName(), function.getName(),
         file, 1, signature, 1, DINode::FlagPrototyped,
-        DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
+        DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized |
+        DISubprogram::SPFlagLocalToUnit);
     function.setSubprogram(info);
+    unsigned parameter = 1;
+    for (Argument &argument : function.args()) {
+      if (!argument.hasName()) argument.setName("arg" + std::to_string(parameter));
+      auto *variable = debug.createParameterVariable(info, argument.getName(),
+          parameter++, file, 1, describe(argument.getType()), true);
+      debug.insertDbgValueIntrinsic(&argument, variable, debug.createExpression(),
+          DILocation::get(context, 1, 1, info),
+          &*function.getEntryBlock().getFirstInsertionPt());
+    }
     for (BasicBlock &block : function)
       for (Instruction &instruction : block)
         if (!instruction.getDebugLoc())
@@ -101,7 +118,8 @@ int main(int argc, char **argv) {
   auto *call = builder.CreateCall(target, args);
   call->setCallingConv(target->getCallingConv());
   call->addFnAttr(Attribute::NoInline);
-  Value *added = builder.CreateAdd(sum, builder.CreateZExt(call, builder.getInt64Ty()));
+  Value *result = builder.CreateZExtOrTrunc(call, builder.getInt64Ty());
+  Value *added = builder.CreateAdd(sum, result);
   Value *next = builder.CreateAdd(counter, builder.getInt32(1));
   counter->addIncoming(next, loop);
   sum->addIncoming(added, loop);
@@ -111,6 +129,7 @@ int main(int argc, char **argv) {
   builder.CreateStore(added, builder.CreateGEP(builder.getInt64Ty(), ctx, builder.getInt64(12)));
   builder.CreateStore(builder.CreateSub(end, begin),
       builder.CreateGEP(builder.getInt64Ty(), ctx, builder.getInt64(13)));
+  builder.CreateStore(result, builder.CreateGEP(builder.getInt64Ty(), ctx, builder.getInt64(14)));
   builder.CreateRet(builder.getInt32(0));
   debug.finalize();
   if (verifyModule(*module, &errs())) return 1;

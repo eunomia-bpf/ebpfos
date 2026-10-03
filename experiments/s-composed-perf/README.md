@@ -30,6 +30,96 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Six live providers on R's typed-argument route
+
+R's **`721afbc90`** expands the proven set to six: the four scalar providers
+below plus `arch_cpu_idle_exit` and `rw_verify_area`. S measured that set in
+four-vCPU KVM with the same generic counter/direct mechanisms. The typed
+route source is byte-identical to R's committed route plus S's preceding
+`ad6798b01` changes; this remains a benchmark variant of the saved kernel,
+not a new canonical BusyBox census image. The hrtimer candidate rejected by
+R is excluded from this six-provider set, not counted as live.
+
+The timers now retain the **full last return value** alongside the summed
+checksum, normalize native returns to their declared integer width, and
+accept compiled integer returns up to 64 bits. The comparison checks the
+checksum modulo 2^64 against that full return; dividing a wrapped checksum
+by its batch size loses high bits and can either reject matching returns
+or miss a high-bit difference. Host regressions cover both cases. Source
+subprograms get named parameter debug metadata when stripped, with BTF
+linkage matching their private LLVM linkage. All source instructions and
+calling conventions stay intact.
+
+| Same-image configuration | Native ns/call | Redirected ns/call | Linked compiled ns/call | BusyBox native / composed / drained ms |
+| --- | ---: | ---: | ---: | --- |
+| Six providers, handler | 3.174 | 196.094 | 14.375 | 4.151 / 3.275 / 4.557 |
+| Six providers, patched entry | 2.461 | 190.918 | 13.750 | 2.775 / 3.294 / 7.742 |
+| Four providers, patched entry, same typed-route image | 2.461 | 190.352 | 13.750 | 2.483 / 2.969 / 3.324 |
+
+There are 31 call samples and 21 command samples after two warmups per row.
+Calls run on CPU 1, all phases use `kvm-clock`, the PELT input remains
+`(1,128,64)`, and all full returns are 189. Native/redirected batches have
+1,024 calls; linked batches 32. Costs include source body, loop and clocks.
+Every BusyBox command has exact full output and zero exit. The variable
+native/drained times, including the 7.742 ms drained group, are retained;
+these sequential groups do not demonstrate a BusyBox speedup or monotonic
+set-growth cost. The added L1 full-output/borrow scope also means this table
+is not a controlled comparison to the earlier scalar-route image.
+
+Raw evidence: `results/s-composed-perf-20261003/{wide-six-handler-local,
+wide-six-patched-local,wide-four-patched-local}/`. Image SHA-256
+`86a6b135bbdf3e084aa45b3a9c0fe0b1d214a45e4791e8ade781c281841c9824`.
+The same `.build/kernel-s-perf` and `.build/s-perf-src` were reused, with R's
+typed route/header and generated stubs overlaid; no second S kernel build
+or large result image was created. Raw route/header, generated timer/stubs,
+config, BTF dump, disassembly and provider hashes are in the six patched run.
+
+The six providers pass the **stock verifier** at **3,289 / 4 / 34 / 7 / 22 /
+76** processed instructions, and all use zero maps. The linked timer passes
+at **348,639/1,000,000**, 1,192 JIT bytes. Its BTF describes the callee as a
+static subprogram with named integer arguments. No verifier budget or
+analysis changes. The generic 64-bit timer also compiles a host diagnostic
+returning its 64-bit input; this is not a KVM claim for a 64-bit Linux return
+or for R's rejected hrtimer provider.
+
+Six patched BusyBox-window counters record **1,441 successful compiled calls
+and 71 native fallbacks**, versus **567 / 0** for four providers on that image.
+The 71 fallbacks are all `rw_verify_area`; its typed entry conservatively
+rejects nullable arguments, and the native implementation handles them.
+`rw_verify_area` also has **465 successful compiled calls** in that window,
+and `arch_cpu_idle_exit` has **268**. Counters include the phase-query
+processes and background kernel activity. Native fallback with the function
+tracer active, repeated enable/drain, and native calls/commands after drain
+all pass. Failures are reported rather than dropped from timing evidence.
+
+The fixed native graph below projects **123 → 176 crossing edges** for four
+versus six names, all N→C, with zero C→N or C→C and **1 → 5** roots whose
+parent is unobserved. The full growth curve is **56 → 57 → 123 → 123 → 176**
+for 1/2/3/4/6 names. This is a nominal name projection on one native graph,
+not an observed count of successful substitutions; nullable-argument
+fallbacks, inlining and unknown parents limit it. Tables:
+`direct-final-graph/boundaries-six/`.
+
+The first six-provider attempt (`wide-six-handler/`) hit the same stale PELT
+readonly-data metadata and seal `-EXDEV` documented below. Reusing S's
+already cleaned provider fixes it; that provider's executable source `.text`
+is byte-identical to M2's original PELT provider. The other five supplied
+providers are unchanged. The early timer metadata lacked argument names,
+causing optional BTF loading to fail; the final named/local metadata loads
+normally. Intermediate `wide-six-*-final/` timers labeled a private source
+subprogram global in BTF and are excluded from these final numbers. The
+final local-linkage run retains the ordinary full-closure verifier analysis.
+R's subsequent unused-argument entry optimization (`9a29ceaa`) is not
+included in these frozen providers; it requires its own execution/timing run.
+
+Latest completed canonical result: **257 compiled / 100 stock-verifier
+admitted of 999**, pass/driver `be605af82a13`, recorded as `74a0f8c9e3b2` in
+[M2 STATUS](../m2-busybox-set/STATUS.md), raw
+`results/m2-canonical-latest-pu-20261003`.
+This instrumentation step changes census counts by **0 compiled / 0 admitted**.
+The six real-argument admissions are a separate execution result. Arena
+compat isolation is not verification, and boundary/call counts are not `D_L`.
+
 ## Generic route optimization and set growth
 
 Kernel **`ad6798b01`** replaces globally contended atomic route counters with

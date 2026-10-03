@@ -25,6 +25,9 @@ def main():
         sizes[mode] = int(count)
         if int(sample) >= 2:
             calls[mode].append(int(ns)/int(count))
+    full_results = re.findall(r'^S_KERNEL_SAMPLE .* checksum=\d+ result=(\d+)', console, re.M)
+    if full_results:
+        results = {int(value) for value in full_results}
     for mode, sample, ns in re.findall(
             r'^S_BUSYBOX mode=(\w+) sample=(\d+) wall_ns=(\d+) output_ok=1', console, re.M):
         if int(sample) >= 2:

@@ -7,7 +7,7 @@
 struct s_bench_request {
     __u32 target, calls;
     __u64 args[12];
-    __u64 elapsed_ns, checksum;
+    __u64 elapsed_ns, checksum, result;
 };
 #define S_BENCH_CALL _IOWR('S', 0, struct s_bench_request)
 #endif
