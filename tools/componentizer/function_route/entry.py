@@ -11,14 +11,17 @@ import re
 import subprocess
 from pathlib import Path
 
-from generate import arg_kfunc, parse_btf, result_kfunc, signature, writeback_kfunc
+from generate import (arg_kfunc, arg_word_kfunc, parse_btf, result_kfunc,
+                      signature, writeback_kfunc)
 
 
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
                 nullable_checked_pointers=False, output_contract=None,
                 identity_result_arg=None):
+    copyin_words = bool(output_contract and len(output_contract) == 3 and
+                        output_contract[2] == 'copyin_words')
     copyin = bool(output_contract and len(output_contract) == 3 and
-                  output_contract[2] == 'copyin')
+                  output_contract[2] in ('copyin', 'copyin_words'))
     escaped = re.escape(symbol)
     match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
     if not match:
@@ -92,7 +95,10 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         *(['declare void @ebpfos_function_result_identity(i64, ptr)']
           if identity_result_arg is not None else
           ['declare void @ebpfos_function_result_ptr(i64, ptr)'] if '*' in ret else []),
-        *(f'declare ptr @ebpfos_function_arg_{i}(i64)' for i in sorted(needed)),
+        *(f'declare ptr @ebpfos_function_arg_{i}(i64)' for i in sorted(needed)
+          if not copyin_words or i != output_contract[0]),
+        *([f'declare ptr @ebpfos_function_arg_{output_contract[0]}_word{word}(i64)'
+           for word in range(output_contract[1] // 8)] if copyin_words else []),
         *([f'declare void @ebpfos_function_writeback_{i}(i64, i64)'
            for i in range((output_contract[1] + 7) // 8)] if output_contract else []),
         'define i32 @ebpfos_function_entry(ptr %ctx) section "raw_tracepoint/ebpfos_function" {',
@@ -102,7 +108,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
     ]
     if output_contract:
         index, size = output_contract[:2]
-        buffer_type = f'i{size * 8}' if copyin else f'[{size // 8} x i64]'
+        buffer_type = f'i{size * 8}' if copyin and not copyin_words else f'[{size // 8} x i64]'
         out.append(f'  %outbuf = alloca {buffer_type}, align 8')
         if len(output_contract) == 3 and isinstance(output_contract[2], int):
             bound = output_contract[2]
@@ -125,7 +131,18 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
             '  br i1 %outnonnull, label %out_ok, label %fallback',
             'out_ok:',
         ]
-        if copyin:
+        if copyin_words:
+            for word in range(size // 8):
+                out += [
+                    f'  %input{word} = call ptr @ebpfos_function_arg_{index}_word{word}(i64 %token)',
+                    f'  %inputnonnull{word} = icmp ne ptr %input{word}, null',
+                    f'  br i1 %inputnonnull{word}, label %input_ok{word}, label %fallback',
+                    f'input_ok{word}:',
+                    f'  %initial{word} = load i64, ptr %input{word}, align 8',
+                    f'  %inputslot{word} = getelementptr [{size // 8} x i64], ptr %outbuf, i64 0, i64 {word}',
+                    f'  store i64 %initial{word}, ptr %inputslot{word}, align 8',
+                ]
+        elif copyin:
             scalar_type = f'i{size * 8}'
             out += [
                 f'  %input = call ptr @ebpfos_function_arg_{index}(i64 %token)',
@@ -138,7 +155,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
     def writeback():
         if not output_contract:
             return []
-        if copyin:
+        if copyin and not copyin_words:
             scalar_type = f'i{output_contract[1] * 8}'
             lines = [f'  %outscalar = load {scalar_type}, ptr %outbuf, align {output_contract[1]}']
             if output_contract[1] == 8:
@@ -216,8 +233,11 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
 
 def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
                      output_contract=None, identity_result_arg=None):
+    copyin_words = bool(output_contract and len(output_contract) == 3 and
+                        output_contract[2] == 'copyin_words')
     pointers = [(i, arg) for i, arg in enumerate(args)
-                if '*' in arg and (needed_pointer_args is None or i in needed_pointer_args)]
+                if '*' in arg and (needed_pointer_args is None or i in needed_pointer_args)
+                and (not copyin_words or i != output_contract[0])]
     if not pointers and '*' not in ret and not output_contract:
         return None
     out = ['#include "vmlinux.h"']
@@ -230,6 +250,18 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
             f'  return {name}(token);',
             '}',
         ]
+    if copyin_words:
+        index = output_contract[0]
+        arg = args[index]
+        for word in range(output_contract[1] // 8):
+            name = arg_word_kfunc(symbol, index, word)
+            out += [
+                f'extern {arg} {name}(u64 token) __attribute__((section(".ksyms")));',
+                f'{arg} ebpfos_function_arg_{index}_word{word}(u64 token)',
+                '{',
+                f'  return {name}(token);',
+                '}',
+            ]
     if identity_result_arg is not None:
         name = result_kfunc(symbol)
         out += [

@@ -118,3 +118,52 @@ and live exercise **17 to 18**. Call totals vary with scheduling between
 guest runs. The latest full-set compilation and standalone verifier census
 remains **260/999 and 101/999** (**+0/+0**); this route change did not rerun
 that census. The other 82 admissions are not claimed as composed.
+
+## Fixed word-array copy-in route
+
+The next generated route adds typed per-word accessors for source-checked
+16–32-byte arrays. The `fast_mix` source reads and writes four 64-bit words
+at constant offsets with no other stores or effectful calls. Its unchanged
+body runs on a BPF stack copy; L1 stages all four words and checks the native
+snapshot before commit. The stock verifier admitted the new provider. All
+93 saved signatures still matched the route image's BTF. The four-vCPU,
+3-GiB image SHA-256 is
+`3be3d0c80838e81856fc398a1beb302064e99574aff746ec335079cfe402e9e6`.
+
+The real BusyBox guest produced `EBPFOS\nhello from the initramfs\n` on
+both native and substituted paths, with `first_divergence=-1`. All 20
+selected providers admitted; 18 received compiled calls in this command
+window. There were **450 compiled calls**, zero native fallbacks and zero
+trace drops or overruns. `fast_mix` executed two compiled calls. Raw:
+`results/r-word-array-route-20261003/twenty-exercised/console.log`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 30 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 55 |
+| `calc_wheel_index` | 6 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 21 |
+| `d_op_flags` | 4 |
+| `exact_match` | 0 |
+| `fast_mix` | 2 |
+| `inode_just_drop` | 4 |
+| `irq_fpu_usable` | 1 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 12 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 153 |
+| `rw_verify_area` | 53 |
+| `set_normalized_timespec64` | 6 |
+| `sigaction_compat_abi` | 13 |
+| `tracefs_d_revalidate` | 18 |
+
+Composed admission moves **19 to 20 of 101** canonical verifier admissions;
+live exercise stays at **18** in this command window. Call totals vary with
+guest scheduling. The frozen route cohort's 999-function census was **260 BPF
+objects and 101 stock-verifier admissions**; this route-only change adds
+**+0/+0** to that census and did not rerun it. Newer compiler rounds are
+tracked in `experiments/m2-busybox-set/STATUS.md`. The other 81 admissions
+are not claimed as composed.

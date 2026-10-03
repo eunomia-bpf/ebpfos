@@ -82,6 +82,10 @@ def arg_kfunc(symbol, index):
     return f'bpf_ebpfos_function_arg_{digest}_{index}'
 
 
+def arg_word_kfunc(symbol, index, word):
+    return f'{arg_kfunc(symbol, index)}_word{word}'
+
+
 def result_kfunc(symbol):
     digest = hashlib.sha256(symbol.encode()).hexdigest()[:12]
     return f'bpf_ebpfos_function_result_{digest}'
@@ -122,17 +126,32 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         from direct import HEADERS, trampoline, registration
         out += HEADERS
     accessors = []
+    word_accessors = []
     pointer_results = []
     identity_results = []
     writebacks = []
     for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
         output = output_contracts.get(symbol)
         identity = identity_contracts.get(symbol)
-        if output and ('*' in ret or output[0] >= len(args) or
-                       '*' not in args[output[0]] or
-                       output[1] not in (1, 2, 4, 8, 16, 24, 32)):
+        if output:
+            mode = output[2] if len(output) == 3 else None
+            if (len(output) not in (2, 3) or
+                    not (isinstance(mode, int) or
+                         mode in (None, 'copyin', 'copyin_words')) or
+                    '*' in ret or not 0 <= output[0] < len(args) or
+                    '*' not in args[output[0]] or
+                    output[1] not in (1, 2, 4, 8, 16, 24, 32)):
+                raise ValueError(f'{symbol}: invalid output contract')
+        copyin = bool(output and len(output) == 3 and
+                      output[2] in ('copyin', 'copyin_words'))
+        words = bool(output and len(output) == 3 and output[2] == 'copyin_words')
+        if output and output[2:] == ['copyin'] and output[1] not in (1, 2, 4, 8):
+            raise ValueError(f'{symbol}: invalid scalar copy-in contract')
+        if output and not copyin and output[1] not in (8, 16, 24, 32):
             raise ValueError(f'{symbol}: invalid write-only output contract')
-        copyin = bool(output and len(output) == 3 and output[2] == 'copyin')
+        if words and (output[1] not in (16, 24, 32) or
+                      args[output[0]] not in ('u64 *', 's64 *')):
+            raise ValueError(f'{symbol}: invalid word-array copy-in contract')
         if identity is not None and ('*' not in ret or identity >= len(args) or
                                      args[identity] != 'void *'):
             raise ValueError(f'{symbol}: invalid identity result contract')
@@ -146,7 +165,11 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         require_full_output = any('*' in arg for arg in args) or (
             ret != 'void' and ('*' in ret or ret.endswith('64')))
         for index, arg in enumerate(args):
-            if '*' in arg and (not output or index != output[0] or copyin):
+            if words and index == output[0]:
+                word_accessors.extend((arg, arg_word_kfunc(symbol, index, word),
+                                       number, index, word)
+                                      for word in range(output[1] // 8))
+            elif '*' in arg and (not output or index != output[0] or copyin):
                 accessors.append((arg, arg_kfunc(symbol, index), number, index))
         if '*' in ret:
             if identity is None:
@@ -185,13 +208,21 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             f'late_initcall(register_{number});',
             '',
         ]
-    if accessors or pointer_results or identity_results or writebacks:
+    if accessors or word_accessors or pointer_results or identity_results or writebacks:
         out += ['__bpf_kfunc_start_defs();']
         for arg, name, number, index in accessors:
             out += [
                 f'__bpf_kfunc {arg} {name}(u64 token)',
                 '{',
                 f'\treturn ({arg})ebpfos_function_route_pointer_arg(route_{number}, token, {index});',
+                '}',
+            ]
+        for arg, name, number, index, word in word_accessors:
+            out += [
+                f'__bpf_kfunc {arg} {name}(u64 token)',
+                '{',
+                f'\t{arg} base = ebpfos_function_route_pointer_arg(route_{number}, token, {index});',
+                f'\treturn base ? base + {word} : NULL;',
                 '}',
             ]
         for ret, name, number in pointer_results:
@@ -221,6 +252,8 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             '__bpf_kfunc_end_defs();',
             'BTF_KFUNCS_START(ebpfos_function_arg_ids)',
             *(f'BTF_ID_FLAGS(func, {name}, KF_RET_NULL)' for _, name, _, _ in accessors),
+            *(f'BTF_ID_FLAGS(func, {name}, KF_RET_NULL)'
+              for _, name, _, _, _ in word_accessors),
             *(f'BTF_ID_FLAGS(func, {name})' for _, name, _ in pointer_results),
             *(f'BTF_ID_FLAGS(func, {name})' for name, _, _ in identity_results),
             *(f'BTF_ID_FLAGS(func, {name})' for name, _, _, _ in writebacks),

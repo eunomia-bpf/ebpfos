@@ -7,9 +7,9 @@
 - Live calls use kernel per-handle epoch leases and immutable role bundles;
   the userspace registry is a control mirror. Admission leases referenced
   state maps. The pinned kernel's stock verifier checks providers.
-- `make kvm-test` passed 10/10 on real 4-vCPU KVM with the scalar
+- `make kvm-test` passed 10/10 on real 4-vCPU KVM with the word-array
   copy-in route kernel, Ubuntu clang 18.1.3. Raw:
-  `results/kvm-test-20261003T224156Z/`.
+  `results/kvm-test-20261003T230029Z/`.
 - The stateful toy oracle uses `ebpfos_runtime_replace` with real kernel
   admission, gate and publish ioctls. Two continuous loops completed 3,468
   and 3,297 calls through V1 to V2. V3 import faulted, both abort hooks ran,
@@ -30,10 +30,11 @@
   KVM: 13/13 admitted, 12 exercised, 1,167 compiled calls, zero fallbacks,
   identical BusyBox output; `exact_match` added one compiled call. Raw:
   `results/r-pointer-identity-20261003/{fresh-char,thirteen}/console.log`.
-- The canonical route image has 93/101 matching BTF signatures. Scalar
-  copy-in/writeback moved admission from 18 to 19/101 and live exercise
-  from 17 to 18: 509 compiled calls, zero fallbacks, identical BusyBox
-  output in four-vCPU KVM. `is_valid_gup_args` added 21 compiled calls.
-  Raw: `results/r-canonical-route-20261003/nineteen-inout-guard/console.log`.
-- The latest 999-function census stays 260 compiled / 101 verified (+0/+0).
+- The canonical route image has 93/101 matching BTF signatures. Fixed
+  16–32-byte word-array copy-in moved admission from 19 to 20/101; 18
+  providers were exercised, 450 compiled calls, zero fallbacks, identical
+  BusyBox output in four-vCPU KVM. `fast_mix` ran two compiled calls.
+  Raw: `results/r-word-array-route-20261003/twenty-exercised/console.log`.
+- The frozen route cohort census was 260 compiled / 101 verified (+0/+0
+  from this route-only step); newer M2 rounds have their own set results.
   Next: other borrowed-pointer writes and unsupported source ABIs.

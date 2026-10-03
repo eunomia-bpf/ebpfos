@@ -4,7 +4,8 @@
 import unittest
 
 from entry import build_arg_helper, build_entry
-from output_contract import contract, scalar_inout_contract
+from output_contract import contract, scalar_inout_contract, word_array_inout_contract
+from generate import arg_word_kfunc, generate
 from identity_contract import contract as identity_contract
 
 
@@ -93,6 +94,36 @@ class SourcePrototypeTest(unittest.TestCase):
         self.assertIn('call void @ebpfos_function_writeback_0', entry)
         self.assertIsNone(scalar_inout_contract(
             ir.replace(' ret i32 %new', ' call void @effect()\n ret i32 %new'),
+            'target', btf))
+
+    def test_word_array_copyin_requires_complete_bounded_span(self):
+        btf = {1: ['INT', 'unsigned long long', 'size=8 encoding=(none)', []],
+               2: ['PTR', '', 'type_id=1', []],
+               3: ['FUNC_PROTO', '', 'ret_type_id=0 vlen=2', [('arg', 2), ('seed', 1)]],
+               4: ['FUNC', 'target', 'type_id=3 linkage=global', []]}
+        ir = ('define void @target(ptr nocapture %arg, i64 %seed) {\n'
+              ' %next = getelementptr i64, ptr %arg, i64 1\n'
+              ' %old0 = load i64, ptr %arg\n'
+              ' %old1 = load i64, ptr %next\n'
+              ' %new = call i64 @llvm.fshl.i64(i64 %old1, i64 %old1, i64 13)\n'
+              ' store i64 %new, ptr %arg\n'
+              ' store i64 %seed, ptr %next\n'
+              ' ret void\n}\n')
+        output = word_array_inout_contract(ir, 'target', btf)
+        self.assertEqual(output, [0, 16, 'copyin_words'])
+        entry = build_entry(ir, 'target', 'void', ['u64 *', 'u64'],
+                            output_contract=output)
+        self.assertIn('call ptr @ebpfos_function_arg_0_word1', entry)
+        self.assertIn('call void @ebpfos_function_writeback_1', entry)
+        stubs = generate(None, ['target'], {'target': ['void', ['u64 *', 'u64']]},
+                         output_contracts={'target': output})
+        self.assertIn(arg_word_kfunc('target', 0, 1), stubs)
+        self.assertIn('ebpfos_function_route_call_inout', stubs)
+        self.assertIsNone(word_array_inout_contract(
+            ir.replace(' ret void', ' store i64 %seed, ptr @other\n ret void'),
+            'target', btf))
+        self.assertIsNone(word_array_inout_contract(
+            ir.replace(' ret void', ' call void @effect()\n ret void'),
             'target', btf))
 
     def test_nested_parameter_attributes_do_not_split_arguments(self):

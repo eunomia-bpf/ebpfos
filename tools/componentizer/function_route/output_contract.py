@@ -126,6 +126,71 @@ def scalar_inout_contract(ir, symbol, btf):
     return None
 
 
+def word_array_inout_contract(ir, symbol, btf):
+    """Copy a fixed 2..4-word array that the source reads and writes directly."""
+    ret, args = signature(btf, symbol)
+    if '*' in ret:
+        return None
+    match = re.search(rf'(?m)^define\s+[^\n]*@{re.escape(symbol)}\(([^\n]*)\)[^\n]*\{{', ir)
+    if not match:
+        return None
+    params = [part.strip() for part in match[1].split(',')]
+    if len(params) != len(args):
+        return None
+    body = ir[match.end():]
+    end = re.search(r'(?m)^}\s*$', body)
+    if not end:
+        return None
+    lines = [line for line in body[:end.start()].splitlines()
+             if '@llvm.dbg.' not in line]
+    body = '\n'.join(lines)
+    if re.search(r'\b(?:invoke|callbr|atomicrmw|cmpxchg|fence)\b', body):
+        return None
+    for line in lines:
+        if re.search(r'\bcall\b', line) and not re.search(
+                r'@llvm\.(?:fshl|fshr)\.i(?:8|16|32|64)\(', line):
+            return None
+    for index, (arg, param) in enumerate(zip(args, params)):
+        if arg not in ('u64 *', 's64 *') or 'nocapture' not in param:
+            continue
+        if any('*' in other for other in args[:index] + args[index + 1:]):
+            continue
+        name = re.search(r'%[\w.$-]+$', param)
+        if not name:
+            continue
+        offsets = {name[0]: 0}
+        for line in lines:
+            gep = re.match(r'\s*(%[\w.$-]+) = getelementptr(?: inbounds)? '
+                           r'i64, ptr (%[\w.$-]+), i64 (\d+)(?:,|\s*$)', line)
+            if gep and gep[2] == name[0] and int(gep[3]) < 4:
+                offsets[gep[1]] = int(gep[3])
+        reads, writes = set(), set()
+        valid = True
+        for line in lines:
+            for pointer, word in offsets.items():
+                use = re.escape(pointer) + r'(?![\w.$-])'
+                without_definition = re.sub(r'^\s*' + use + r'\s*=\s*', '', line)
+                if not re.search(use, without_definition):
+                    continue
+                if re.match(r'\s*%[\w.$-]+ = load i64, ptr ' + use + r'(?:,|\s*$)', line):
+                    reads.add(word)
+                elif re.match(r'\s*store i64 [^\n,]+, ptr ' + use + r'(?:,|\s*$)', line):
+                    writes.add(word)
+                elif re.match(r'\s*%[\w.$-]+ = getelementptr(?: inbounds)? '
+                              r'i64, ptr ' + use + r', i64 [0-3](?:,|\s*$)', line):
+                    pass
+                else:
+                    valid = False
+            if re.match(r'\s*store\b', line):
+                store = re.match(r'\s*store i64 [^\n,]+, ptr (%[\w.$-]+)(?:,|\s*$)', line)
+                if not store or store[1] not in offsets:
+                    valid = False
+        size = max(offsets.values()) + 1
+        if valid and 2 <= size <= 4 and reads == writes == set(range(size)):
+            return [index, size * 8, 'copyin_words']
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--vmlinux', type=Path, required=True)
@@ -139,7 +204,8 @@ def main():
     ir = subprocess.check_output(['llvm-dis', '-o', '-', str(args.ir)], text=True)
     found = {name: value for name in args.symbols
              if (value := contract(ir, name, btf) or
-                 scalar_inout_contract(ir, name, btf))}
+                 scalar_inout_contract(ir, name, btf) or
+                 word_array_inout_contract(ir, name, btf))}
     args.output.write_text(json.dumps(found, indent=2) + '\n')
 
 

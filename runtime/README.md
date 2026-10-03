@@ -251,3 +251,11 @@ stack storage and stages the result through a generated kfunc. L1 commits it
 only if the native value still matches the copy-in snapshot; otherwise it
 runs the native function. An unchanged result needs no write. The four-vCPU
 BusyBox result is in `runtime/composed-canonical.md`.
+
+The same copy-in route handles a source-checked span of two to four 64-bit
+words. The scanner requires direct, nonvolatile reads and writes of every
+word, constant offsets, and no other stores or effectful calls. BTF-generated
+accessors return one typed native word at a time; the unchanged source body
+runs on a BPF stack copy. L1 stages the resulting 16–32 bytes and checks the
+native snapshot before committing. The `fast_mix` KVM result is in
+`runtime/composed-canonical.md`.
