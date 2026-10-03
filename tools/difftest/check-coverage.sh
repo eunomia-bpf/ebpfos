@@ -119,6 +119,11 @@ for src, r in covered.items():
                 if not any("faults=0" in s for s in stats):
                     mask_fail.append((src, ev, "faults != 0"))
 
+# A manifest row whose source no longer reaches full-pass anywhere (e.g. a
+# generation/route regression) would otherwise stand as a stale claim.
+observed = {k[0] for k, _ in rows}
+stale = sorted(src for src in covered if src not in observed)
+
 print(f"passing generated candidates (takeover=pass): {len(rows)}")
 print(f"manifest rows: {len(covered)}  run.py fixtures: {len(fixture_names)}")
 if off_admitted:
@@ -128,6 +133,8 @@ if off_admitted:
 if uncovered:
     for src, kind in uncovered:
         print(f"  UNCOVERED {src} ({kind})")
+for src in stale:
+    print(f"  STALE {src}: manifest row, but no full-pass row corroborates it")
 if missing:
     for src, ev, why in missing:
         print(f"  NO_EVIDENCE {src}: {ev}/difftest/console.log ({why})")
@@ -137,6 +144,6 @@ if mask_fail:
 if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
-if off_admitted or uncovered or missing or mask_fail or fixture_drift:
+if off_admitted or uncovered or stale or missing or mask_fail or fixture_drift:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")

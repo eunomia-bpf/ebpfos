@@ -125,13 +125,14 @@ it also binds the row's `package_mask` to the `mask=` the evidence's
 `M3_NET_STATS` records and requires `faults=0`, so a stale or wrong mask
 claim fails.  A full-pass row outside the mirrored fixture set is reported
 (`OFF_ADMITTED`) and fails the check rather than being silently dropped,
-while any uncovered
-source or unrecorded fixture fails too.  It also parses `run.py`'s `FIXTURES`
+while any uncovered source, unrecorded fixture, or manifest row whose source
+no longer reaches full-pass anywhere (`STALE`, a generation/route regression)
+fails too.  It also parses `run.py`'s `FIXTURES`
 and asserts every non-source-derived fixture (`null_blk` is source-derived,
 not a generated package) has a manifest row, so admitting a new fixture
 without a differential is caught instead of silently broadening the claim.
-It exits non-zero on any off-admitted, uncovered, evidence-less, mask-mismatch
-or fixture-less row.
+It exits non-zero on any off-admitted, uncovered, stale, evidence-less,
+mask-mismatch or fixture-less row.
 `check.sh` runs it after the kind self-tests, so
 `DIFTTEST_SELFTEST_PASS` now also means the coverage claim holds.
 
