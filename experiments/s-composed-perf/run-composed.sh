@@ -38,6 +38,7 @@ printf '%s\n' 'hello from the initramfs' > "$fs/hello"
 # Inputs are benchmark configuration, not hand-written target code.
 printf '%s\n' "${S_CALL_ARGS:-1 128 64}" > "$fs/call-args"
 printf '%s\n' "${S_DIRECT_CALLS:-32}" > "$fs/direct-calls"
+printf '%s\n' "${S_KERNEL_CALLS:-1024}" > "$fs/kernel-calls"
 printf '%s\n' "${S_PARALLEL_CALLS:-0}" > "$fs/parallel-calls"
 printf '%s\n' "${S_BUSYBOX_ONLY:-0}" > "$fs/busybox-only"
 printf '%s\n' "${S_BUSYBOX_COMMAND:-echo EBPFOS | cat; cat /hello}" > "$fs/busybox-command"
@@ -46,10 +47,11 @@ cat > "$fs/composed.sh" <<'COMPOSED'
 set -e
 symbol=$(cat /symbol)
 args=$(cat /call-args)
+calls=$(cat /kernel-calls)
 echo "S_CLOCKSOURCE phase=composed source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
 if [ "$(cat /busybox-only)" != 1 ]; then
     for name in $(cat /compiled-set); do /publish-run --stats "$name" before_kernel; done
-    /measure --kernel-call redirected 1024 0 $args
+    /measure --kernel-call redirected "$calls" 0 $args
     for name in $(cat /compiled-set); do /publish-run --stats "$name" after_kernel; done
 fi
 for name in $(cat /compiled-set); do /publish-run --stats "$name" before_busybox; done
@@ -83,11 +85,12 @@ uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.
 busybox sleep 2
 args=$(cat /call-args)
+calls=$(cat /kernel-calls)
 symbol=$(cat /symbol)
 echo "S_CALL_TARGET=$symbol args=$args"
 echo "S_CLOCKSOURCE phase=native source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
 if [ "$(cat /busybox-only)" != 1 ]; then
-    /measure --kernel-call native_kernel 1024 0 $args
+    /measure --kernel-call native_kernel "$calls" 0 $args
     echo "S_NATIVE_CALL_RC=$?"
     /measure --source-direct /source-direct.o $(cat /direct-calls) $args
     echo "S_DIRECT_CALL_RC=$?"
@@ -101,11 +104,12 @@ cat > /fallback.sh <<'FALLBACK'
 #!/bin/sh
 set -e
 args=$(cat /call-args)
+calls=$(cat /kernel-calls)
 # Exercise coexistence with the stock function tracer and fallback recursion.
 echo function > /sys/kernel/tracing/current_tracer
 echo 1 > /sys/kernel/tracing/tracing_on
 if [ "$(cat /busybox-only)" != 1 ]; then
-    /measure --kernel-call native_fallback 1024 0 $args
+    /measure --kernel-call native_fallback "$calls" 0 $args
 fi
 /measure --busybox native_fallback
 echo 0 > /sys/kernel/tracing/tracing_on
@@ -115,7 +119,7 @@ chmod +x /fallback.sh
 S_FORCE_NATIVE_FALLBACK=1 /publish-run /providers --set /bin/sh /fallback.sh
 echo "S_FALLBACK_RC=$?"
 if [ "$(cat /busybox-only)" != 1 ]; then
-    /measure --kernel-call native_after_drain 1024 0 $args
+    /measure --kernel-call native_after_drain "$calls" 0 $args
     echo "S_DRAIN_CALL_RC=$?"
 fi
 /measure --busybox native_after_drain
@@ -137,6 +141,7 @@ llc --version > "$run/llvm.txt"
 git -C "$root" rev-parse HEAD > "$run/revision.txt"
 cp "$fs/compiled-set" "$run/compiled-set.txt"
 cp "$fs/call-args" "$run/call-args.txt"
+cp "$fs/kernel-calls" "$run/kernel-calls.txt"
 cp "$fs/parallel-calls" "$run/parallel-calls.txt"
 cp "$fs/busybox-only" "$run/busybox-only.txt"
 cp "$fs/busybox-command" "$run/busybox-command.txt"

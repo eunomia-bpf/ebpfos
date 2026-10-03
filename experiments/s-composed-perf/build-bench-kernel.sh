@@ -8,6 +8,26 @@ shift 3
 test "$#" -gt 0
 bench=$root/.build/tools/s-kernel-bench
 mkdir -p "$bench"
+if [ "${S_ROUTE_DIRECT_FTRACE:-0}" = 1 ]; then
+  # Regenerate every saved BTF route, including typed pointer/output contracts.
+  # The caller supplies an owned source snapshot, as for the native timer.
+  python3 - "$root" "$source" "$bench" <<'PY'
+import json, os, subprocess, sys
+from pathlib import Path
+root, source, bench = map(Path, sys.argv[1:])
+manifest = Path(os.environ['S_ROUTE_MANIFEST']).resolve()
+command = [sys.executable, str(root/'tools/componentizer/function_route/generate.py'),
+           '--from-manifest', str(manifest), '--direct-ftrace',
+           '--output', str(source/'kernel/ebpfos/function_stubs_generated.c')]
+for variable, option in [('S_ROUTE_OUTPUT_CONTRACTS', '--output-contracts'),
+                         ('S_ROUTE_IDENTITY_CONTRACTS', '--identity-contracts')]:
+    if os.environ.get(variable):
+        command += [option, str(Path(os.environ[variable]).resolve())]
+command += list(json.loads(manifest.read_text()))
+with (bench/'direct-stubs.log').open('w') as log:
+    subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
+PY
+fi
 python3 "$root/experiments/s-composed-perf/generate-bench.py" --vmlinux "$build/vmlinux" \
   --bpftool "$bpftool" --out "$bench/s-bench.c" "$@"
 printf '%s\n' 'obj-y := s-bench.o' "ccflags-y := -I$root/experiments/s-composed-perf" > "$bench/Makefile"

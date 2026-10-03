@@ -65,9 +65,9 @@ def main():
               (re.search(r'^S_SOURCE_TRIGGER (.+)$', console, re.M).group(1).strip()
                if re.search(r'^S_SOURCE_TRIGGER (.+)$', console, re.M) else 'unrecorded') +
               '; the measured interval is inside that caller and excludes trigger/filter/map overhead. '
-              'BPF uses a 32-call batch because a 1,024-call '
-              'timer exceeded the unchanged verifier limit; its clock overhead is less '
-              'amortized. Ordinary timers run on guest CPU 1; optional concurrent '
+              'A 1,024-call BPF timer exceeded the unchanged verifier limit. '
+              'The table records actual batch sizes; clocks are less amortized for smaller batches. '
+              'Ordinary timers run on guest CPU 1; optional concurrent '
               'groups select CPUs 0–3 in the same four-online-vCPU KVM guest.', '',
               '| BusyBox set | Samples after two warmups | Median ms/command | Min | p95 |',
               '| --- | ---: | ---: | ---: | ---: |']

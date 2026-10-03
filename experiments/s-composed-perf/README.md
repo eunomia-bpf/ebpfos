@@ -30,6 +30,86 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Nineteen-provider three-path comparison and patched entries
+
+The generic build helper now accepts `S_ROUTE_DIRECT_FTRACE=1` with a saved
+BTF manifest and output/identity contracts. It automatically emits direct
+entries for **all 93 eligible scalar/pointer signatures**, including the
+scalar inout contract, alongside S's native timer. All 93 signatures match
+the final BTF. No Linux callee is rewritten, and the existing stock ftrace
+patch/unpatch machinery handles native boundaries. Compiled callers still
+link to compiled source subprograms directly, with no native redirection.
+
+S froze R's committed `a1a5c334` nineteen-provider set and copied its saved
+native source/config into the reused S source/build directories. Native
+compiler is Clang 18.1.3 with R's `CONFIG_LTO_NONE=y`; provider objects and
+linked timer are the unchanged LLVM 18.1.3 canonical source closures. R's
+original gate and unconditional diagnostic writes remain in this variant,
+so this comparison isolates entry patching, rather than combining S's earlier
+optimizations. The instrumented image SHA-256 is
+`74b861fefb70d193455dea6e9bb6d91f7693672729556bfbbeb45e72ba4ff652`.
+It adds generated direct entries/native instrumentation to R's nineteen
+image; it is distinct from the uninstrumented image below.
+
+All four real four-vCPU KVM guests use this one image, unchanged provider
+objects, extended BusyBox command and TSC. Runs alternate handler A, patched
+A, patched B, handler B, selecting `function_route.direct_calls=0/1` at boot.
+`S_KERNEL_CALLS=32` now makes all ordinary native/redirected/linked batches
+**32 calls**, with 31 retained samples per path after two warmups. Concurrent
+CPU groups retain 1,024-call batches. Clock/loop/body overhead remains in
+the timings; these are not isolated instruction latencies.
+
+| Run | Native ns/call | Redirected ns/call | Linked ns/call | Composed BusyBox ms |
+| --- | ---: | ---: | ---: | ---: |
+| Handler A | 3.438 | 225.938 | 13.438 | 5.043 |
+| Patched A | 3.438 | 214.375 | 14.062 | 5.806 |
+| Patched B | 5.625 | 215.000 | 14.062 | 5.570 |
+| Handler B | 3.438 | 226.250 | 13.750 | 6.797 |
+| Pooled handler | 3.438 | 226.094 | 13.750 | 6.104 |
+| Pooled patched | 4.062 | 214.688 | 14.062 | 5.585 |
+
+Patched ordinary routing moves **−5.0%**; each patched median is below both
+handler controls. BusyBox moves **−8.5%**, with 42 retained samples per mode,
+but the sequential shared-host groups and native control variation establish
+no causal BusyBox speedup. Concurrent pooled cost moves **1,699.975 →
+1,845.567 ns/call (+8.6%)**. Patched B's group intervals have no overlap
+shared by all four CPUs, so these independently launched groups do not
+establish a concurrent patching benefit. Their raw intervals are retained.
+
+All native/compiled/full-width results equal **189**. The linked root again
+passes stock admission at **348,386/1,000,000** processed instructions
+(1,372 JIT / 2,216 translated bytes); no budget changes. All nineteen
+providers pass stock admission, and each BusyBox window exercises **17/19**
+(`is_mergeable_anon_vma` and `tracefs_d_revalidate` remain zero). In execution
+order the command windows record **7,570/0, 7,534/0, 7,513/0, 7,724/0**
+compiled/fallback entries. Ordinary calls have zero fallbacks; each handler
+concurrent window has two PELT fallbacks, while patched concurrent windows
+have zero. Forced native fallback under the stock function tracer,
+re-enable, native results after drain and complete command output all pass.
+Some optional ELF/BTF metadata warnings remain in the unmodified raw logs.
+
+Raw: `results/s-composed-perf-20261003/canonical-nineteen-direct-{handler-a,patched-a,patched-b,handler-b}/`
+and `canonical-nineteen-direct-comparison.md`. Configs, generated source,
+contracts, compiler logs, object hashes and per-provider deltas accompany
+the runs; images and IR remain outside results. The fixed native graph's
+nineteen-root boundary projection stays **353 N→C / 0 C→N / 6 named C→C**;
+patching reduces handler work at a boundary, not the number of boundaries.
+Latest full census `c56afd5f8a95`,
+`results/m2-canonical-u-c56a-20261003`: **259/999 compiled / 100/999 stock
+verified**. That other lane's round lost one compilation/admission versus
+260/101; this performance change contributes **+0/+0**. The frozen composed
+set derives from R's earlier 101-admission snapshot.
+
+```
+S_ROUTE_DIRECT_FTRACE=1 \
+S_ROUTE_MANIFEST=.build/tools/s-canonical-direct-inputs/signatures.json \
+S_ROUTE_OUTPUT_CONTRACTS=.build/tools/s-canonical-direct-inputs/inout-contracts.json \
+S_ROUTE_IDENTITY_CONTRACTS=.build/tools/s-canonical-direct-inputs/identity-contracts.json \
+sh experiments/s-composed-perf/build-bench-kernel.sh \
+  .build/s-perf-src .build/kernel-s-perf .build/tools/s-bpftool/bpftool \
+  __accumulate_pelt_segments
+```
+
 ## Current nineteen-provider BusyBox timing
 
 R's `a1a5c334` adds guarded scalar inout staging and grows the admitted set
