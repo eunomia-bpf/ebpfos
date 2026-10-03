@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Record one complete canonical BusyBox compiler and KVM verifier census."""
+
+import argparse
+import base64
+from collections import Counter
+import csv
+from functools import cache
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from canonical import LANE, digest, selection
+
+
+ROOT = LANE.parents[1]
+FORM_KEYS = ("kind", "asm_or_intrinsic_b64", "constraints_b64",
+             "signature_b64", "side_effect", "call_kind")
+SECTIONS = ("__jump_table", "__bug_table", ".altinstructions",
+            "__ex_table", ".static_call", ".smp_locks", ".discard")
+
+
+def rows(path):
+    with path.open(newline="") as stream:
+        return list(csv.DictReader(stream, delimiter="\t"))
+
+
+@cache
+def encoded_opcode(line):
+    if not re.fullmatch(r"\.byte\s+(?:0x[0-9a-fA-F]+\s*,\s*)*0x[0-9a-fA-F]+", line):
+        return "unknown"
+    values = re.findall(r"0x[0-9a-fA-F]+", line)
+    decoded = subprocess.run(
+        ["llvm-mc", "-disassemble", "-triple=x86_64"],
+        input=" ".join(values) + "\n", text=True, capture_output=True)
+    if decoded.returncode == 0:
+        op = re.search(r"^\s*([a-z][a-z0-9]*)\b", decoded.stdout, re.M)
+        if op and op.group(1) != "text":
+            return op.group(1)
+    return "unknown"
+
+
+def operation_label(kind, encoded):
+    if kind != "asm":
+        return f"{kind}:unmapped"
+    asm = base64.b64decode(encoded).decode(errors="replace")
+    for section in SECTIONS:
+        if section in asm:
+            return f"section:{section}"
+    for line in asm.splitlines():
+        line = line.split("#", 1)[0].strip()
+        line = re.sub(r"^(?:[\w.]+:)+\s*", "", line)
+        if not line or line.startswith("."):
+            if line.startswith(".byte"):
+                return f"opcode:{encoded_opcode(line)}"
+            continue
+        match = re.match(r"(?:lock\s+|rep\s+)?([a-z][a-z0-9]*)\b", line)
+        if match:
+            return f"opcode:{match.group(1)}"
+    return "opcode:unknown"
+
+
+def x86_residue(run, coverage):
+    rules = {tuple(row[key] for key in FORM_KEYS): row["lowering"]
+             for row in rows(run / "machine-table.tsv")}
+    direct = {}
+    with (run / "whole-forms.tsv").open(newline="") as stream:
+        for kind, asm, constraints, signature, name, effect, call in csv.reader(
+                stream, delimiter="\t"):
+            if kind == "module_asm" or kind == "asm" and not asm:
+                continue
+            if rules.get((kind, asm, constraints, signature, effect, call),
+                         "unmapped") == "unmapped":
+                direct.setdefault(name, operation_label(kind, asm))
+    reasons = {row["id"]: row["reason_function"]
+               for row in rows(run / "preflight.tsv")}
+    result = Counter()
+    for row in coverage:
+        if row["first_failure"] == "unmapped_x86_operation":
+            result[direct.get(reasons.get(row["id"], ""), "unclassified")] += 1
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--landing", required=True,
+                        help="committed P or U change that triggered this rerun")
+    args = parser.parse_args()
+    run = args.run.resolve()
+    manifest, names = selection()
+    inputs = json.loads((run / "inputs.json").read_text())
+    if digest(Path(inputs["image"])) != manifest["image_sha256"] or \
+            digest(Path(inputs["ir"])) != manifest["ir_sha256"]:
+        raise SystemExit("census image or linked IR differs from canonical set")
+    selected = next((run / suffix for suffix in
+                     ("root-retry-merged", "abi-memory-merged", "btf-merged")
+                     if (run / suffix / "coverage.tsv").exists()), run)
+    coverage = rows(selected / "coverage.tsv")
+    if len(coverage) != len(names) or {row["function"] for row in coverage} != set(names):
+        raise SystemExit("census does not cover exactly the canonical functions")
+    if any(row["bpf_codegen"] == "pass" and row["verified"] == "not_run"
+           for row in coverage):
+        raise SystemExit("compiled objects remain untested in the guest")
+    guests = sorted(run.glob("**/guests/*/guest.log"))
+    if not guests:
+        raise SystemExit("no KVM guest batches")
+    for log in guests:
+        data = log.read_text(errors="replace")
+        if "F_GUEST_END" not in data or \
+                (log.parent / "qemu-exit-code.txt").read_text().strip() != "0":
+            raise SystemExit(f"incomplete KVM guest batch: {log}")
+        if (log.parent / "kernel-image.sha256").read_text().split()[0] != \
+                manifest["image_sha256"]:
+            raise SystemExit(f"wrong guest image: {log}")
+
+    landing = subprocess.check_output(
+        ["git", "rev-parse", args.landing + "^{commit}"], cwd=ROOT,
+        text=True).strip()
+    failures = Counter(row["first_failure"] for row in coverage if row["first_failure"])
+    split = x86_residue(run, coverage)
+    if sum(split.values()) != failures["unmapped_x86_operation"]:
+        raise SystemExit("x86 residue split does not add up")
+    split_path = LANE / "residue" / (landing[:12] + ".tsv")
+    split_path.parent.mkdir(exist_ok=True)
+    with split_path.open("w", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("opcode_or_section", "functions"))
+        writer.writerows(sorted(split.items(), key=lambda item: (-item[1], item[0])))
+    compiled = sum(row["bpf_codegen"] == "pass" for row in coverage)
+    verified = sum(row["verified"] == "pass" for row in coverage)
+    baseline = rows(run / "coverage.tsv")
+    baseline_compiled = sum(row["bpf_codegen"] == "pass" for row in baseline)
+    baseline_verified = sum(row["verified"] == "pass" for row in baseline)
+    residue = ", ".join(f"{name}={count}" for name, count in failures.most_common())
+    leading = ", ".join(f"{name}={count}" for name, count in split.most_common(5))
+    line = (f"- `{landing[:12]}`: compiled **{compiled}/999**, stock verified "
+            f"**{verified}/999** (ordinary {baseline_compiled}/{baseline_verified}; "
+            f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d}); "
+            f"first failures: {residue}; x86 opcode/section "
+            f"split: {leading} ([all](residue/{split_path.name})); "
+            f"{len(guests)} four-vCPU KVM batches; raw `{run.relative_to(ROOT)}`. "
+            "Arena compat isolates; it does not verify.\n")
+    status = LANE / "STATUS.md"
+    existing = status.read_text()
+    if f"- `{landing[:12]}`:" in existing:
+        raise SystemExit("this landing already has a STATUS.md round")
+    with status.open("a") as stream:
+        stream.write(line)
+    print(f"landing={landing[:12]} functions=999 bpf={compiled} "
+          f"verified={verified} x86={sum(split.values())}")
+
+
+if __name__ == "__main__":
+    main()

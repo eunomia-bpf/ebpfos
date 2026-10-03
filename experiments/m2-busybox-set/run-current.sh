@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 
-if [ "$#" -lt 5 ] || [ "$#" -gt 6 ]; then
-  echo "usage: $0 LINKED_IR BZIMAGE BOUND_PAIRS KOP_TABLE RAW_OUT [EXECUTED_TSV]" >&2
+if [ "$#" -ne 5 ]; then
+  echo "usage: $0 LINKED_IR BZIMAGE BOUND_PAIRS KOP_TABLE RAW_OUT" >&2
   exit 2
 fi
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
@@ -11,8 +11,9 @@ image=$2
 pairs=$3
 table=$4
 raw=$5
-executed=${6:-"$root/results/m2-busybox-set-20261001/executed-functions.tsv"}
 mkdir -p "$raw"
+python3 "$root/experiments/m2-busybox-set/canonical.py" \
+  --ir "$ir" --image "$image" --functions-out "$raw/functions.txt"
 python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
   --table "$table" \
   --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
@@ -20,21 +21,8 @@ python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
 python3 "$root/tools/componentizer/plan/koperation_generate.py" \
   --table "$raw/p-table.tsv" --out "$raw/ready-koperations"
 table="$raw/ready-koperations/lowering-table.tsv"
-python3 - "$executed" \
-  "$raw/functions.txt" <<'PY'
-import csv
-import sys
-
-with open(sys.argv[1]) as stream:
-    names = sorted(row["function"] for row in csv.DictReader(stream, delimiter="\t")
-                   if row["join"] == "exact")
-if len(names) != len(set(names)):
-    raise SystemExit("duplicate exact trace symbols")
-with open(sys.argv[2], "w") as stream:
-    stream.write("\n".join(names) + "\n")
-print(f"selected={len(names)}")
-PY
 if [ -f "$raw/coverage.tsv" ]; then
+  driver_revision=$(cat "$raw/driver-revision.txt")
   revision=$(python3 - "$raw/inputs.json" <<'PY'
 import json
 import sys
@@ -49,6 +37,8 @@ PY
   )
   set -- --resume --retry-incomplete
 else
+  driver_revision=${M2_DRIVER_REVISION:-$(git -C "$root" rev-parse HEAD)}
+  printf '%s\n' "$driver_revision" > "$raw/driver-revision.txt"
   revision=${M2_PASS_REVISION:-$(git -C "$root" rev-parse HEAD)}
   root_revision=${M2_ROOT_REVISION:-$(git -C "$root" rev-parse HEAD)}
   set --
@@ -66,7 +56,8 @@ run_set() {
   run_output=$1
   run_names=$2
   shift 2
-  python3 "$root/tools/componentizer/whole_kernel/run.py" \
+  python3 "$root/experiments/m2-busybox-set/run-committed-driver.py" \
+    "$driver_revision" \
     --ir "$ir" --image "$image" --bound-pairs "$pairs" \
     --p-table "$table" --link-unit vmlinux --out "$run_output" \
     --function-file "$run_names" --pass-revision "$revision" \

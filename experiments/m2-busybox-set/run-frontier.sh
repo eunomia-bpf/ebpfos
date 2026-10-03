@@ -2,11 +2,25 @@
 set -eu
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
-raw=${1:-"$root/results/m2-busybox-frontier-20261001"}
+if [ "$#" -ne 2 ]; then
+  echo "usage: $0 CANONICAL_CENSUS_DIR RAW_OUT" >&2
+  exit 2
+fi
+census=$1
+raw=$2
 mkdir -p "$raw"
+python3 - "$census/inputs.json" "$root/experiments/m2-busybox-set/canonical.py" <<'PY'
+import json
+import subprocess
+import sys
+
+inputs = json.load(open(sys.argv[1]))
+subprocess.run(["python3", sys.argv[2], "--ir", inputs["ir"],
+                "--image", inputs["image"]], check=True)
+PY
 python3 "$root/experiments/m2-busybox-set/frontier.py" \
-  --executed "$root/results/m2-busybox-set-20261001/executed-functions.tsv" \
-  --census "$root/results/m2-whole-kernel-20261001/vmlinux" \
-  --base-table "$root/experiments/p-planner/x86-asm-table.tsv" \
+  --executed "$root/experiments/m2-busybox-set/canonical-executed.tsv" \
+  --census "$census" \
+  --strict-table "$census/machine-table.tsv" --same-image \
   --out "$raw" \
-  --report "$root/experiments/m2-busybox-set/frontier.md"
+  --report "$raw/frontier.md"
