@@ -45,6 +45,120 @@ struct rdtscp_result {
 	uint32_t padding;
 };
 
+struct cpuid_result {
+	uint64_t eax_ebx;
+	uint64_t ecx_edx;
+};
+
+static int run_cpuid(struct btf *btf)
+{
+	static const uint8_t native[] = {
+		0x53, 0x89, 0xf8, 0x89, 0xf1, 0x49, 0x89, 0xd0,
+		0x0f, 0xa2, 0x48, 0xc1, 0xe3, 0x20, 0x48, 0x09,
+		0xd8, 0x48, 0xc1, 0xe2, 0x20, 0x48, 0x09, 0xd1,
+		0x49, 0x89, 0x08, 0x5b
+	};
+	const uint32_t leaves[][2] = {{0, 0}, {1, 0}, {7, 0}, {7, 1}};
+	struct bpf_prog_info info = {};
+	uint32_t info_len, key = 0;
+	int id, map;
+
+	id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_cpuid", BTF_KIND_FUNC);
+	printf("CPUID_BTF_ID=%d\n", id);
+	if (id <= 0) return 1;
+	map = bpf_map_create(BPF_MAP_TYPE_ARRAY, "kop_cpuid", sizeof(key),
+			     sizeof(struct cpuid_result), 1, NULL);
+	if (map < 0) return 1;
+	for (int cpu = 0; cpu < 4; cpu++) {
+		cpu_set_t set;
+
+		CPU_ZERO(&set);
+		CPU_SET(cpu, &set);
+		if (sched_setaffinity(0, sizeof(set), &set)) return 1;
+		for (unsigned int j = 0; j < sizeof(leaves) / sizeof(leaves[0]); j++) {
+			struct bpf_insn insns[20];
+			union bpf_attr attr = {};
+			struct cpuid_result actual;
+			uint32_t eax = leaves[j][0], ebx, ecx = leaves[j][1], edx;
+			uint8_t *jit;
+			char log[1 << 20] = {};
+			int n = 0, prog, hits = 0;
+
+			insns[n++] = INSN(BPF_ST|BPF_MEM|BPF_W,10,0,-4,0);
+			insns[n++] = MOV(2,10);
+			insns[n++] = ADDI(2,-4);
+			insns[n++] = INSN(BPF_LD|BPF_DW|BPF_IMM,1,BPF_PSEUDO_MAP_FD,0,map);
+			insns[n++] = INSN(0,0,0,0,0);
+			insns[n++] = CALL(BPF_FUNC_map_lookup_elem,0);
+			insns[n++] = INSN(BPF_JMP|BPF_JEQ|BPF_K,0,0,10,0);
+			insns[n++] = MOV(6,0);
+			insns[n++] = MOVI(1,leaves[j][0]);
+			insns[n++] = MOVI(2,leaves[j][1]);
+			insns[n++] = MOV(3,6);
+			insns[n++] = ADDI(3,8);
+			insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K,id&15,3,(id>>4)&65535,id>>20);
+			insns[n++] = CALL(id,4);
+			insns[n++] = INSN(BPF_STX|BPF_MEM|BPF_DW,6,0,0,0);
+			insns[n++] = MOVI(0,0);
+			insns[n++] = EXIT;
+			insns[n++] = MOVI(0,0);
+			insns[n++] = EXIT;
+			attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+			attr.prog_flags = BPF_F_SLEEPABLE;
+			attr.insns = (uintptr_t)insns;
+			attr.insn_cnt = n;
+			attr.license = (uintptr_t)"GPL";
+			attr.log_buf = (uintptr_t)log;
+			attr.log_size = sizeof(log);
+			attr.log_level = 2;
+			prog = bpf_cmd(BPF_PROG_LOAD, &attr);
+			printf("CPUID_PROG_LOAD cpu=%d leaf=%u subleaf=%u fd=%d errno=%d\nVERIFIER_CPUID_BEGIN\n%s\nVERIFIER_CPUID_END\n",
+			       cpu, leaves[j][0], leaves[j][1], prog, errno, log);
+			if (prog < 0) return 1;
+			memset(&info, 0, sizeof(info));
+			info_len = sizeof(info);
+			if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) {
+				printf("CPUID_GET_INFO_ERR=%d\n", errno);
+				return 1;
+			}
+			printf("CPUID_JIT_LEN=%u\n", info.jited_prog_len);
+			if (!info.jited_prog_len) return 1;
+			jit = calloc(info.jited_prog_len, 1);
+			if (!jit) return 1;
+			{
+				uint32_t jit_len = info.jited_prog_len;
+				memset(&info, 0, sizeof(info));
+				info.jited_prog_len = jit_len;
+			}
+			info.jited_prog_insns = (uintptr_t)jit;
+			if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) {
+				printf("CPUID_GET_JIT_ERR=%d\n", errno);
+				return 1;
+			}
+			for (uint32_t i = 0; i + sizeof(native) <= info.jited_prog_len; i++)
+				if (!memcmp(jit + i, native, sizeof(native))) hits++;
+			printf("CPUID_JIT_NATIVE_HITS=%d\n", hits);
+			if (hits != 1) return 1;
+			attr = (union bpf_attr){};
+			attr.test.prog_fd = prog;
+			if (bpf_cmd(BPF_PROG_TEST_RUN, &attr) ||
+			    bpf_map_lookup_elem(map, &key, &actual)) return 1;
+			__asm__ __volatile__("cpuid" : "+a"(eax), "=b"(ebx),
+					     "+c"(ecx), "=d"(edx));
+			if (actual.eax_ebx != ((uint64_t)ebx << 32 | eax) ||
+			    actual.ecx_edx != ((uint64_t)edx << 32 | ecx)) {
+				printf("CPUID_MISMATCH cpu=%d leaf=%u subleaf=%u\n",
+				       cpu, leaves[j][0], leaves[j][1]);
+				return 1;
+			}
+			free(jit);
+			close(prog);
+		}
+		printf("CPUID_CPU_PASS=%d leaves=4\n", cpu);
+	}
+	return 0;
+}
+
 static int run_rdtscp(struct btf *btf)
 {
 	static const uint8_t native[] = {
@@ -232,5 +346,6 @@ int main(void)
 		}
 		printf("RDTSC_CPU_PASS=%d rounds=16\n", cpu);
 	}
-	return run_rdtscp(btf);
+	if (run_rdtscp(btf)) return 1;
+	return run_cpuid(btf);
 }

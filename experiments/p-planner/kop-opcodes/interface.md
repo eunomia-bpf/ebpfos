@@ -36,7 +36,13 @@ split the result into EAX and EDX for the original asm output constraints.
 output for TSC_AUX; lane P binds that pointer, splits the returned counter into
 EAX and EDX, and binds TSC_AUX to ECX. Both opcodes use one descriptor each.
 
-`cli`, `sti`, `pushf`/`popf`, MSR, CPUID, CR moves, TLB/cache operations,
+`CPUID` has one descriptor with a typed `(u32 leaf, u32 subleaf, u64 *out)`
+contract. The return packs `EBX:EAX`; the checked eight-byte output packs
+`EDX:ECX`. Lane P splits those words into the four original register outputs.
+The generated native sequence saves and restores RBX and emits the exact MC
+`CPUID` bytes between the argument and result moves.
+
+`cli`, `sti`, `pushf`/`popf`, MSR, CR moves, TLB/cache operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound

@@ -22,7 +22,7 @@ PROOFS = {
     "typed_effect": (),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
-                 "typed_effect": {"RDTSC", "RDTSCP"}}
+                 "typed_effect": {"RDTSC", "RDTSCP", "CPUID"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
 TYPED_EFFECTS = {
     "RDTSC": ("u64=rdtsc()",
@@ -32,6 +32,18 @@ TYPED_EFFECTS = {
                (("movl %ecx, (%rdi)", "MOV32mr"),
                 ("shlq $32, %rdx", "SHL64ri"),
                 ("orq %rdx, %rax", "OR64rr"))),
+    "CPUID": ("u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)",
+              (("pushq %rbx", "PUSH64r"),
+               ("movl %edi, %eax", "MOV32rr"),
+               ("movl %esi, %ecx", "MOV32rr"),
+               ("movq %rdx, %r8", "MOV64rr"),
+               ("cpuid", "CPUID"),
+               ("shlq $32, %rbx", "SHL64ri"),
+               ("orq %rbx, %rax", "OR64rr"),
+               ("shlq $32, %rdx", "SHL64ri"),
+               ("orq %rdx, %rcx", "OR64rr"),
+               ("movq %rcx, (%r8)", "MOV64mr"),
+               ("popq %rbx", "POP64r"))),
 }
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}
@@ -79,7 +91,7 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
             expected_semantic, suffixes = TYPED_EFFECTS[opcode]
             if item["semantic"] != expected_semantic:
                 raise ValueError(f"{opcode}: typed effect does not model {item['semantic']}")
-        native = encoded
+        native = b"" if opcode == "CPUID" else encoded
         for assembly, expected_opcode in suffixes:
             suffix_opcode, suffix = mc_instruction(assembly, llvm_mc)
             if suffix_opcode != expected_opcode:
@@ -110,7 +122,7 @@ def emit_header(recipes, path):
              "struct ebpfos_kop_opcode_spec {",
              "\tconst char *opcode;",
              "\tu8 native_len;",
-             "\tu8 native[16];",
+    "\tu8 native[48];",
              "\tu8 semantic_sha256[SHA256_DIGEST_SIZE];",
              "\tu8 proof_kind;",
              "\tu8 proof_len;",
@@ -118,7 +130,7 @@ def emit_header(recipes, path):
              "};",
              "static const struct ebpfos_kop_opcode_spec ebpfos_kop_opcode_specs[] = {"]
     for item in recipes:
-        if len(item["native"]) > 16 or len(item["proof_insns"]) > 8:
+        if len(item["native"]) > 48 or len(item["proof_insns"]) > 8:
             raise ValueError(f"{item['opcode']}: descriptor bounds exceeded")
         lines += ["\t{", f'\t\t.opcode = "{item["opcode"]}",',
                   f'\t\t.native_len = {len(item["native"])},',

@@ -19,5 +19,12 @@
     "proof": "typed_effect",
     "semantic_id": "kop-rdtscp-v1:u64=rdtscp();*aux=TSC_AUX",
     "semantic": "u64=rdtscp();*aux=TSC_AUX"
+  },
+  {
+    "opcode": "CPUID",
+    "abi_asm": "cpuid",
+    "proof": "typed_effect",
+    "semantic_id": "kop-cpuid-v1:u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)",
+    "semantic": "u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)"
   }
 ]

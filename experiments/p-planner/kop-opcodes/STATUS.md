@@ -30,6 +30,16 @@ on the pinned CPU. Raw success and the earlier rejected probe with an
 unreachable branch target are in `results/p-kop-opcodes/rdtsc-kvm/`. This is a
 bounded same-CPU differential check, not a proof of all time-source behavior.
 
+The `CPUID` batch uses a typed proof with a verifier checked eight-byte output.
+Image SHA256 is
+`27691871e16d0c3e5e6317a46b93929468dd9c78c726af807e8d406a0287a2ae`.
+The stock verifier accepted all 16 probes (leaves 0, 1, 7:0, 7:1 on each of
+four vCPUs); every JIT image contained one generated native sequence, and all
+four output registers matched a same-CPU userspace CPUID call. The same guest
+also passed the prior RDTSC/RDTSCP probes. Raw boot and verifier output is in
+`results/p-kop-opcodes/cpuid-kvm/guest.log`; earlier probe failures caused by
+reusing `bpf_prog_info` output fields are retained beside it.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching
@@ -52,4 +62,4 @@ independent source mnemonic inventory.
 | `inb` / `outb` | 1 each | 2 / 9 sites |
 
 `cpuid`, `hlt`, `mwait`, and `pause` have source inventory rows but no matching
-unmapped BusyBox form in this table. `pause` already has a ready descriptor.
+unmapped BusyBox form in this table. `cpuid` and `pause` have ready descriptors.
