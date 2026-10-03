@@ -49,5 +49,36 @@ for driver in $drivers; do
 	done
 done
 
+# A driver must run the component adapter (not linux/buggy) and its declared
+# kind must match the manifest rows it serves, so a driver can neither silently
+# compare native-against-native nor be wired to the wrong trace kind.
+python3 - "$here/packages.tsv" "$root" <<'PY' || failed=1
+import csv, os, re, sys
+manifest, root = sys.argv[1], sys.argv[2]
+by_driver = {}
+for r in csv.DictReader(open(manifest), delimiter="\t"):
+    by_driver.setdefault(r["driver"], set()).add(r["difftest_kind"])
+bad = 0
+for driver, kinds in sorted(by_driver.items()):
+    path = os.path.join(root, driver)
+    if not os.path.isfile(path):
+        continue
+    text = open(path, encoding="utf-8").read()
+    if "DIFTTEST_GUEST_ADAPTER=component" not in text:
+        print(f"DRIVER_FAIL {driver} does not set "
+              "DIFTTEST_GUEST_ADAPTER=component")
+        bad = 1
+    m = re.search(r"^DIFTTEST_KIND=(\S+)", text, re.M)
+    if not m:
+        print(f"DRIVER_FAIL {driver} sets no DIFTTEST_KIND")
+        bad = 1
+    elif {m.group(1)} != kinds:
+        print(f"DRIVER_FAIL {driver} declares kind {m.group(1)} but the "
+              f"manifest expects {sorted(kinds)}")
+        bad = 1
+raise SystemExit(bad)
+PY
+
+
 [ "$failed" -eq 0 ] && echo "DIFTTEST_DRIVERS_PASS"
 exit "$failed"

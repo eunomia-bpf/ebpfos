@@ -138,6 +138,9 @@ mask-mismatch or fixture-less row.
 
 Driver guard: `check-drivers.sh` takes the driver set from the manifest's
 `driver` column (no duplicated list), and asserts each driver references only
-existing source paths and invokes `kvm-run.sh`; `check.sh` runs it.  This
+existing source paths, invokes `kvm-run.sh`, sets
+`DIFTTEST_GUEST_ADAPTER=component` (so a driver cannot run native against
+native), and declares a `DIFTTEST_KIND` matching the manifest rows it serves;
+`check.sh` runs it.  This
 catches a source removed under the drivers' feet (as `cmd/ebpfos-sha256.c` was
 in `2edf90a1`), which otherwise only fails at KVM-run time.
