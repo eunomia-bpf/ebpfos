@@ -219,3 +219,17 @@ Paused: X (paper draft
   are lost. This remains synthetic admission, with no live takeover or
   `D_L` gain. See
   [`pointer-field-roots.md`](../experiments/m2-busybox-set/pointer-field-roots.md).
+
+- S nested diagnostic pointer graphs on the matching 993-function trace
+  (image `1ace4c65…`): **220 compiled in both arms, 63→64 stock admitted
+  (+0/+1)**, adding `can_vma_merge_left` with no lost admissions. The
+  generic LLVM rule follows pointer fields and direct compiled callees,
+  using actual constant integer caller arguments for layout discovery;
+  source bodies and unknown map scalars stay intact. Six fresh four-vCPU
+  KVM guests load all 220 objects per arm. Both arms lose one codegen result
+  relative to the earlier 221-object extraction (`_raw_read_lock`, inline
+  assembly); this is not attributed to the rule. An initial graph variant
+  gained one admission and lost another; the final layout preserves the
+  latter without changing the L1 map-ownership gate. This remains synthetic
+  admission with no live takeover or `D_L` gain. See
+  [`pointer-graph-roots.md`](../experiments/m2-busybox-set/pointer-graph-roots.md).

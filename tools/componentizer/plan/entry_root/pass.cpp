@@ -4,6 +4,7 @@
 #include <llvm/Analysis/ScalarEvolution.h>
 #include <llvm/Analysis/PostDominators.h>
 #include <llvm/Analysis/ValueTracking.h>
+#include <llvm/Analysis/ConstantFolding.h>
 #include <llvm/IR/Constants.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/IRBuilder.h>
@@ -21,6 +22,10 @@
 #include <cstdlib>
 #include <map>
 #include <optional>
+#include <deque>
+#include <set>
+#include <tuple>
+#include <vector>
 
 using namespace llvm;
 
@@ -284,32 +289,209 @@ static std::optional<PointerFields> pointerFields(Value *argument,
   return fields;
 }
 
+struct PointerObject {
+  uint64_t bytes = 0;
+  std::map<int64_t, unsigned> children;
+};
+
+// Infer a finite diagnostic input layout from actual loads and direct calls.
+// This does not prove native object ownership or replace verifier analysis.
+class PointerGraph {
+  const DataLayout &layout;
+  uint64_t mapBytes;
+  unsigned maxObjects;
+  using Scalars = DenseMap<Value *, ConstantInt *>;
+  std::set<std::tuple<unsigned, Value *, int64_t, std::vector<ConstantInt *>>> seen;
+  SmallVector<Function *, 8> calls;
+
+  static ConstantInt *scalar(Value *value, const Scalars &known) {
+    if (auto *constant = dyn_cast<ConstantInt>(value)) return constant;
+    auto found = known.find(value);
+    return found == known.end() ? nullptr : found->second;
+  }
+
+  // Only actual constant integer arguments can prune layout discovery. Map
+  // contents remain unknown, and no source block or instruction is changed.
+  SmallPtrSet<BasicBlock *, 16> reachable(Function &function, Scalars &known) {
+    SmallPtrSet<BasicBlock *, 16> blocks;
+    SmallVector<BasicBlock *, 16> pending{&function.getEntryBlock()};
+    while (!pending.empty()) {
+      BasicBlock *block = pending.pop_back_val();
+      if (!blocks.insert(block).second) continue;
+      for (Instruction &instruction : *block) {
+        if (!instruction.getType()->isIntegerTy() ||
+            !(isa<BinaryOperator>(instruction) || isa<CastInst>(instruction) ||
+              isa<CmpInst>(instruction) || isa<SelectInst>(instruction))) continue;
+        SmallVector<Constant *, 4> operands;
+        for (Value *operand : instruction.operands()) {
+          ConstantInt *value = scalar(operand, known);
+          if (!value) break;
+          operands.push_back(value);
+        }
+        if (operands.size() == instruction.getNumOperands())
+          if (auto *value = dyn_cast_or_null<ConstantInt>(
+                  ConstantFoldInstOperands(&instruction, operands, layout)))
+            known[&instruction] = value;
+      }
+      Instruction *terminator = block->getTerminator();
+      if (auto *branch = dyn_cast<BranchInst>(terminator); branch && branch->isConditional()) {
+        if (ConstantInt *condition = scalar(branch->getCondition(), known)) {
+          pending.push_back(branch->getSuccessor(condition->isZero() ? 1 : 0));
+          continue;
+        }
+      } else if (auto *selection = dyn_cast<SwitchInst>(terminator)) {
+        if (ConstantInt *condition = scalar(selection->getCondition(), known)) {
+          pending.push_back(selection->findCaseValue(condition)->getCaseSuccessor());
+          continue;
+        }
+      }
+      for (BasicBlock *successor : successors(block)) pending.push_back(successor);
+    }
+    return blocks;
+  }
+
+  bool collect(unsigned object, Value *root, Function &function, int64_t base,
+               Scalars known) {
+    std::vector<ConstantInt *> context;
+    for (Argument &argument : function.args()) context.push_back(scalar(&argument, known));
+    if (!seen.emplace(object, root, base, context).second) return true;
+    auto blocks = reachable(function, known);
+    for (Instruction &instruction : instructions(function)) {
+      if (!blocks.contains(instruction.getParent())) continue;
+      Value *pointer = nullptr;
+      Type *accessType = nullptr;
+      LoadInst *pointerLoad = nullptr;
+      if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+        pointer = load->getPointerOperand(); accessType = load->getType();
+        if (accessType->isPointerTy()) pointerLoad = load;
+      } else if (auto *store = dyn_cast<StoreInst>(&instruction)) {
+        pointer = store->getPointerOperand(); accessType = store->getValueOperand()->getType();
+      } else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) {
+        pointer = atomic->getPointerOperand(); accessType = atomic->getValOperand()->getType();
+      } else if (auto *compare = dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+        pointer = compare->getPointerOperand(); accessType = compare->getCompareOperand()->getType();
+      } else if (auto *memory = dyn_cast<MemIntrinsic>(&instruction)) {
+        if (getUnderlyingObject(memory->getRawDest()) == root ||
+            (isa<MemTransferInst>(memory) &&
+             getUnderlyingObject(cast<MemTransferInst>(memory)->getRawSource()) == root))
+          return false;
+      } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
+        for (unsigned index = 0; index < call->arg_size(); ++index) {
+          Value *argument = call->getArgOperand(index);
+          if (!argument->getType()->isPointerTy() ||
+              getUnderlyingObject(argument) != root) continue;
+          if (isa<InlineAsm>(call->getCalledOperand())) return false;
+          Function *callee = call->getCalledFunction();
+          if (!callee || callee->isDeclaration() || index >= callee->arg_size()) continue;
+          int64_t offset = 0;
+          if (GetPointerBaseWithConstantOffset(argument, offset, layout) != root ||
+              __builtin_add_overflow(offset, base, &offset) || offset < 0 ||
+              llvm::is_contained(calls, callee)) return false;
+          Scalars calleeScalars;
+          for (unsigned argument = 0; argument < callee->arg_size(); ++argument)
+            if (ConstantInt *value = scalar(call->getArgOperand(argument), known))
+              calleeScalars[callee->getArg(argument)] = value;
+          calls.push_back(callee);
+          bool complete = collect(object, callee->getArg(index), *callee, offset,
+                                  std::move(calleeScalars));
+          calls.pop_back();
+          if (!complete) return false;
+        }
+      }
+      if (!pointer || getUnderlyingObject(pointer) != root) continue;
+      int64_t offset = 0;
+      if (GetPointerBaseWithConstantOffset(pointer, offset, layout) != root ||
+          __builtin_add_overflow(offset, base, &offset) || offset < 0) return false;
+      TypeSize size = layout.getTypeStoreSize(accessType);
+      if (size.isScalable() || uint64_t(offset) > mapBytes ||
+          size.getFixedValue() > mapBytes - uint64_t(offset)) return false;
+      objects[object].bytes = std::max(objects[object].bytes,
+                                      uint64_t(offset) + size.getFixedValue());
+      if (pointerLoad) {
+        if (size.getFixedValue() != 8 || offset % 8) return false;
+        auto found = objects[object].children.find(offset);
+        unsigned child;
+        if (found == objects[object].children.end()) {
+          if (objects.size() >= maxObjects) return false;
+          child = objects.size();
+          objects.emplace_back();
+          objects[object].children[offset] = child;
+        } else child = found->second;
+        if (!collect(child, pointerLoad, function, 0, known)) return false;
+      }
+    }
+    return true;
+  }
+
+public:
+  std::deque<PointerObject> objects;
+  PointerGraph(const DataLayout &layout, uint64_t mapBytes, unsigned maxObjects)
+      : layout(layout), mapBytes(mapBytes), maxObjects(maxObjects) {}
+  bool build(Value *argument, Function &function, CallInst &entryCall) {
+    objects.emplace_back();
+    Scalars known;
+    for (unsigned index = 0; index < function.arg_size(); ++index)
+      if (auto *value = dyn_cast<ConstantInt>(entryCall.getArgOperand(index)))
+        known[function.getArg(index)] = value;
+    calls.push_back(&function);
+    bool complete = collect(0, argument, function, 0, std::move(known));
+    calls.pop_back();
+    for (auto &object : objects) object.bytes = alignTo(object.bytes, uint64_t(8));
+    return complete && !objects[0].children.empty();
+  }
+};
+
 static void bindPointerFields(Module &module, Function &entry, Function &target,
     CallInst *call, GlobalVariable *map, Value *key,
     ArrayRef<unsigned> indices) {
   const char *enabled = std::getenv("P_ROOT_POINTER_FIELDS");
+  const char *graphMode = std::getenv("P_ROOT_POINTER_GRAPH");
   if (!enabled || StringRef(enabled) != "1") return;
+  bool graph = graphMode && StringRef(graphMode) == "1";
   const char *entryText = std::getenv("P_ROOT_ENTRIES");
   const char *byteText = std::getenv("P_ROOT_BYTES");
   if (!entryText || !byteText) return;
   unsigned long entries = std::strtoul(entryText, nullptr, 10);
   uint64_t mapBytes = std::strtoull(byteText, nullptr, 10);
-  // Child keys start beyond the original argument keys, preserving their
-  // independent map values. The stack object must fit the BPF frame budget.
   unsigned nextKey = call->arg_size();
   uint64_t stackBytes = 0;
   for (unsigned index : indices) {
-    auto fields = pointerFields(target.getArg(index), target, module.getDataLayout());
-    if (!fields || fields->bytes > mapBytes ||
-        fields->bytes > 504 - stackBytes || nextKey >= entries ||
-        fields->offsets.size() > entries - nextKey) continue;
-    IRBuilder<> prologue(&*entry.getEntryBlock().getFirstInsertionPt());
-    auto *object = prologue.CreateAlloca(ArrayType::get(prologue.getInt8Ty(), fields->bytes),
-                                        nullptr, "root.object");
-    object->setAlignment(Align(8));
-    stackBytes += fields->bytes;
-    SmallVector<Value *, 4> children;
-    for (int64_t offset : fields->offsets) {
+    if (nextKey >= entries) continue;
+    std::deque<PointerObject> objects;
+    auto stackSize = [](const std::deque<PointerObject> &objects) {
+      uint64_t bytes = 0;
+      for (const auto &object : objects)
+        if (!object.children.empty()) {
+          if (object.bytes > 504 - bytes) return uint64_t(505);
+          bytes += object.bytes;
+        }
+      return bytes;
+    };
+    if (graph) {
+      PointerGraph model(module.getDataLayout(), mapBytes, entries - nextKey + 1);
+      if (model.build(target.getArg(index), target, *call) &&
+          stackSize(model.objects) <= 504 - stackBytes)
+        objects = std::move(model.objects);
+    }
+    // Unknown or oversized graphs keep the established shallow contract.
+    if (objects.empty()) {
+      auto fields = pointerFields(target.getArg(index), target, module.getDataLayout());
+      if (!fields || fields->bytes > mapBytes ||
+          fields->bytes > 504 - stackBytes || fields->offsets.size() > entries - nextKey)
+        continue;
+      objects.emplace_back();
+      objects[0].bytes = fields->bytes;
+      for (int64_t offset : fields->offsets) {
+        unsigned child = objects.size();
+        objects.emplace_back();
+        objects[0].children[offset] = child;
+      }
+    }
+    uint64_t bytes = stackSize(objects);
+    stackBytes += bytes;
+    SmallVector<Value *, 16> values(objects.size(), nullptr);
+    values[0] = call->getArgOperand(index);
+    for (unsigned child = 1; child < objects.size(); ++child) {
       BasicBlock *start = call->getParent();
       BasicBlock *body = start->splitBasicBlock(call, "root.field.call");
       start->getTerminator()->eraseFromParent();
@@ -319,25 +501,35 @@ static void bindPointerFields(Module &module, Function &entry, Function &target,
       FunctionType *helperType = FunctionType::get(builder.getPtrTy(),
           {builder.getPtrTy(), builder.getPtrTy()}, false);
       Value *helper = ConstantExpr::getIntToPtr(builder.getInt64(1), builder.getPtrTy());
-      Value *child = builder.CreateCall(helperType, helper, {map, key}, "root.field");
-      children.push_back(child);
+      Value *value = builder.CreateCall(helperType, helper, {map, key}, "root.field");
+      values[child] = value;
       BasicBlock *missing = BasicBlock::Create(module.getContext(), "root.field.missing", &entry);
-      builder.CreateCondBr(builder.CreateIsNotNull(child), body, missing);
+      builder.CreateCondBr(builder.CreateIsNotNull(value), body, missing);
       IRBuilder<>(missing).CreateRet(builder.getInt32(-1));
+    }
+    SmallVector<Value *, 16> bound = values;
+    for (unsigned node = 0; node < objects.size(); ++node) {
+      if (objects[node].children.empty()) continue;
+      IRBuilder<> prologue(&*entry.getEntryBlock().getFirstInsertionPt());
+      auto *object = prologue.CreateAlloca(ArrayType::get(prologue.getInt8Ty(), objects[node].bytes),
+                                          nullptr, "root.object");
+      object->setAlignment(Align(8));
+      bound[node] = object;
+      IRBuilder<> builder(call);
+      builder.SetCurrentDebugLocation(call->getDebugLoc());
+      builder.CreateMemCpy(object, Align(8), values[node], Align(8), objects[node].bytes);
     }
     IRBuilder<> builder(call);
     builder.SetCurrentDebugLocation(call->getDebugLoc());
-    // Keep scalar inputs unknown, as in the map-root control. Only the
-    // pointer slots are supplied by the caller's diagnostic input contract.
-    builder.CreateMemCpy(object, Align(8), call->getArgOperand(index), Align(8), fields->bytes);
-    for (unsigned i = 0; i < fields->offsets.size(); ++i) {
-      Value *slot = builder.CreateGEP(builder.getInt8Ty(), object,
-                                      builder.getInt64(fields->offsets[i]));
-      builder.CreateAlignedStore(children[i], slot, Align(8));
-    }
-    call->setArgOperand(index, object);
+    for (unsigned node = 0; node < objects.size(); ++node)
+      for (auto [offset, child] : objects[node].children) {
+        Value *slot = builder.CreateGEP(builder.getInt8Ty(), bound[node], builder.getInt64(offset));
+        builder.CreateAlignedStore(bound[child], slot, Align(8));
+      }
+    call->setArgOperand(index, bound[0]);
     errs() << "entry_pointer_fields target=" << target.getName() << " arg=" << index
-           << " bytes=" << fields->bytes << " fields=" << fields->offsets.size() << '\n';
+           << " bytes=" << objects[0].bytes << " fields=" << objects[0].children.size()
+           << " objects=" << objects.size() << " stack_bytes=" << bytes << '\n';
   }
 }
 

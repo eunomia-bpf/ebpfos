@@ -72,6 +72,33 @@ This is a synthetic caller input contract, not a layout or ownership proof for
 live Linux objects. It does not establish native aliasing or lifetime, and
 arena compat isolation remains distinct from verification.
 
+Whole-kernel `--entry-pointer-graph` implies pointer-field construction and
+also sets `P_ROOT_POINTER_GRAPH=1`. It follows constant-offset loads through
+nested child objects and direct calls to defined source functions, including
+interior pointers passed to a callee. Repeated loads of the same field share
+one child. Objects containing pointer fields live on the caller stack;
+scalar-only leaves retain map storage. Each stack object receives its own
+unknown map contents before its child pointers are stored, so the source
+bodies and scalar-dependent branches remain intact. No typed pointer is
+stored into a map value.
+
+Layout discovery uses actual constant integer arguments at the entry and
+propagates them through direct calls and constant integer expressions.
+Branches and switches with a known condition restrict the discovered layout;
+unknown conditions keep every successor. Loads, globals and pointer values
+are never assumed constant. This avoids constructing child objects on paths
+that the diagnostic caller's arguments cannot reach, while preserving every
+source block and instruction for normal compilation and stock verification.
+
+The complete graph must fit the existing map keys and remaining 504-byte
+caller stack allowance. Dynamic or negative offsets, recursive direct calls,
+unknown root memory intrinsics or assembly, and oversized graphs fall back
+to the established shallow contract. Merged pointer paths, returned aliases,
+indirect calls and native object ownership are not inferred. The stock
+verifier still checks initialization, every access, spills, complete frame
+usage, loops and effects. This remains diagnostic input construction; it
+cannot supply a native takeover contract.
+
 `pointer_graph.cpp` is a conservative IR report for one pointer argument. It
 follows constant-offset GEPs and pointer loads, records scalar accesses, and
 stops at dynamic offsets and calls. It follows PHI/select merges only as
