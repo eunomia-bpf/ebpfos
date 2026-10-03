@@ -52,6 +52,13 @@ def machine_kind(row, irq_pairs=False):
             re.fullmatch(r'mov \$1,\$0\n1:\n\.pushsection runtime_ptr_[A-Za-z_][A-Za-z_0-9]*,'
                          r'"a"\n\t\.long 1b - \$\{2:c\} - \.\n\.popsection', asm)):
         return "u_runtime_pointer_symbol"
+    if (row["call_kind"] == "call" and row["side_effect"] == "0" and
+            signature in ("i32 (i32)", "i64 (i64)") and
+            constraints == "=r,0,~{dirflag},~{fpsr},~{flags}" and
+            re.fullmatch(r'shrl \$\$12,\$\{0:k\}\n1:\n\.pushsection '
+                         r'runtime_shift_[A-Za-z_][A-Za-z_0-9]*,'
+                         r'"a"\n\t\.long 1b - 1 - \.\n\.popsection', asm)):
+        return "u_runtime_shift_symbol"
     if (asm == "incl %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_inc32_or_preempt_disable"
