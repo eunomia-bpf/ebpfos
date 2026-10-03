@@ -427,23 +427,35 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
 
 static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                           std::string *liftedOpcode = nullptr) {
-  if (!isa<CallInst>(call) || !call->getType()->isVoidTy()) return false;
+  if (!isa<CallInst>(call) ||
+      (!call->getType()->isVoidTy() && !call->getType()->isIntegerTy(8)))
+    return false;
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr, *source = nullptr;
-  bool sourceImmediate = false;
+  bool sourceImmediate = false, signFlag = false, memoryClobber = false;
   unsigned argument = 0, outputs = 0;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{dirflag}" &&
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
            constraint.Codes.front() != "{fpsr}" &&
            constraint.Codes.front() != "{flags}" &&
            constraint.Codes.front() != "{cc}"))
         return false;
+      memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
+      if (!constraint.isIndirect && constraint.Codes.size() == 1 &&
+          constraint.Codes.front() == "{@ccs}" && outputs == 1 &&
+          call->getType()->isIntegerTy(8)) {
+        signFlag = true;
+        ++outputs;
+        operands.push_back(std::move(bound));
+        continue;
+      }
       if (++outputs != 1 || !constraint.isIndirect ||
           constraint.Codes.size() != 1 || constraint.Codes.front() != "m" ||
           argument >= call->arg_size())
@@ -462,7 +474,8 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                  (value->getType()->getIntegerBitWidth() == 32 ||
                   value->getType()->getIntegerBitWidth() == 64) &&
                  ((constraint.Codes.size() == 2 &&
-                   constraint.Codes[0] == "i" &&
+                   (constraint.Codes[0] == "i" ||
+                    constraint.Codes[0] == "e") &&
                    constraint.Codes[1] == "r") ||
                   (constraint.Codes.size() == 1 &&
                    constraint.Codes.front() == "r"))) {
@@ -486,7 +499,10 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     }
     operands.push_back(std::move(bound));
   }
-  if (outputs != 1 || !memory || !duplicate ||
+  if (outputs != (signFlag ? 2U : 1U) ||
+      signFlag != call->getType()->isIntegerTy(8) ||
+      (memoryClobber && !signFlag) ||
+      !memory || !duplicate ||
       argument != call->arg_size() || !memory->getType()->isPointerTy() ||
       !duplicate->getType()->isPointerTy() ||
       memory->stripPointerCasts() != duplicate->stripPointerCasts())
@@ -537,6 +553,10 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   }
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
+  if (memoryClobber) {
+    FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
+    builder.CreateCall(InlineAsm::get(barrierType, "", "~{memory}", true));
+  }
   Type *integer = builder.getIntNTy(bits);
   auto *old = builder.CreateLoad(integer, memory, true, "asm.old");
   old->setAlignment(Align(1));
@@ -551,6 +571,14 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                                       builder.CreateAdd(old, amount);
   auto *store = builder.CreateStore(updated, memory, true);
   store->setAlignment(Align(1));
+  if (memoryClobber) {
+    FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
+    builder.CreateCall(InlineAsm::get(barrierType, "", "~{memory}", true));
+  }
+  if (signFlag) {
+    Value *negative = builder.CreateICmpSLT(updated, builder.getIntN(bits, 0));
+    call->replaceAllUsesWith(builder.CreateZExt(negative, builder.getInt8Ty()));
+  }
   call->eraseFromParent();
   return true;
 }

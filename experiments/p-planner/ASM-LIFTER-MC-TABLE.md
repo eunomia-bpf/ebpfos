@@ -100,3 +100,34 @@ the ten-function closure contains none of the four newly lifted forms, and
 the final compiled/admitted set has no gain or loss. This is a bounded
 compiler comparison, not evidence of live replacement execution. Raw:
 `results/p-asm-lifter-20261003/memory-mov-full/`.
+
+## Memory arithmetic sign output
+
+The MC memory RMW lifter now binds `={@ccs}` in addition to its matched
+indirect memory operands. Parsed 32/64-bit ADD or SUB updates become volatile
+load/arithmetic/store IR; the returned i8 sign flag is the high bit of the
+result. An empty compiler barrier on each side preserves a source `~{memory}`
+clobber. Unsupported flags, distinct memory pointers, and LOCK prefixes
+remain inline asm. Four original x86 templates and their lifted IR matched
+on 100,000 seeded inputs each, including both widths, register/immediate
+sources, and ADD/SUB; BPF codegen passed. Three negative fixtures stayed
+unlifted. Raw differential output:
+`results/p-asm-lifter-20261003/memory-flag-full/native-differential.log`.
+
+The MC probe changes only form 888 (`ADD64mr`, one source site) from
+`unmapped` to `ir_mc_lift`. Direct unmapped preflight entries fall **827→826**;
+closure entries remain **12,234**, and all **671** selected roots previously
+blocked at preflight remain blocked. `finish_task_switch` and `schedule_tail`
+advance from `perf_swevent_event` to their next blocker,
+`__perf_event_overflow`. The updated unlifted-opcode table is raw at
+`results/p-asm-lifter-20261003/memory-flag-full/unlifted-opcodes.tsv`.
+
+The complete frozen matching-image KVM run is **260/999 compiled and
+100/999 stock-verifier admitted** after the dead-entry BTF retry, equal to
+the prior **260/100**: **+0 compiled / +0 admitted**. Its ordinary pass is
+260/94, and the retry adds six admissions. All four guest batches reached
+`F_GUEST_END`. Two unrelated ordinary object outcomes swapped:
+`___task_rq_lock` lost an object and `get_fs_type` gained one; neither
+direct-call closure contains form 888, and neither was admitted in either
+run. The merged admitted set is unchanged. Raw coverage:
+`results/p-asm-lifter-20261003/memory-flag-full/btf-merged/coverage.tsv`.
