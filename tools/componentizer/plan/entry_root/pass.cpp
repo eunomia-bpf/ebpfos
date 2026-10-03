@@ -2,6 +2,7 @@
 // This is a diagnostic compat-state root, not a live Linux object binding.
 #include <llvm/IR/BasicBlock.h>
 #include <llvm/Analysis/ScalarEvolution.h>
+#include <llvm/Analysis/ValueTracking.h>
 #include <llvm/IR/Constants.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/IRBuilder.h>
@@ -61,13 +62,22 @@ static bool gepRange(GetElementPtrInst &gep, const DataLayout &layout,
 // Loaded pointers, ordinary calls and escapes remain unsupported.
 static bool directAccess(Value *value, const DataLayout &layout,
                          ScalarEvolution &se, int64_t low, int64_t high,
-                         uint64_t bytes, bool allowRead,
+                         uint64_t bytes, bool allowRead, Value *root,
                          SmallPtrSetImpl<Value *> &seen,
                          bool &wrote, bool &read) {
   if (!seen.insert(value).second) return false;
   for (User *user : value->users()) {
     if (auto *store = dyn_cast<StoreInst>(user)) {
-      if (store->getPointerOperand() != value || low < 0 || high < 0) return false;
+      if (store->getPointerOperand() != value) {
+        // An intrusive list can store its own address in another field of
+        // the same bounded object. The destination is checked separately as
+        // another use of root; storing it elsewhere would escape the root.
+        if (store->getValueOperand() != value ||
+            getUnderlyingObject(store->getPointerOperand()) != root)
+          return false;
+        continue;
+      }
+      if (low < 0 || high < 0) return false;
       TypeSize size = layout.getTypeStoreSize(store->getValueOperand()->getType());
       if (size.isScalable() || uint64_t(high) > bytes ||
           size.getFixedValue() > bytes - uint64_t(high)) return false;
@@ -102,10 +112,11 @@ static bool directAccess(Value *value, const DataLayout &layout,
           __builtin_add_overflow(low, loStep, &nextLow) ||
           __builtin_add_overflow(high, hiStep, &nextHigh) ||
           !directAccess(gep, layout, se, nextLow, nextHigh, bytes, allowRead,
+                        root,
                         seen, wrote, read)) return false;
     } else if (auto *cast = dyn_cast<CastInst>(user)) {
       if (!cast->getType()->isPointerTy() ||
-          !directAccess(cast, layout, se, low, high, bytes, allowRead,
+          !directAccess(cast, layout, se, low, high, bytes, allowRead, root,
                         seen, wrote, read)) return false;
     } else if (!isa<DbgInfoIntrinsic>(user)) {
       return false;
@@ -182,7 +193,8 @@ public:
           SmallPtrSet<Value *, 16> seen;
           bool wrote = false, read = false;
           if (directAccess(target->getArg(candidate), module.getDataLayout(),
-                           se, 0, 0, bytes, true, seen, wrote, read) && (wrote || read))
+                           se, 0, 0, bytes, true, target->getArg(candidate),
+                           seen, wrote, read) && (wrote || read))
             indices.push_back(candidate);
         }
       }
@@ -194,7 +206,8 @@ public:
           SmallPtrSet<Value *, 16> seen;
           bool wrote = false, read = false;
           if (directAccess(target->getArg(candidate), module.getDataLayout(),
-                           se, 0, 0, bytes, input, seen, wrote, read) &&
+                           se, 0, 0, bytes, input, target->getArg(candidate),
+                           seen, wrote, read) &&
               (input ? read : wrote)) {
             index = candidate;
             break;

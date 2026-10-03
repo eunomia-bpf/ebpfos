@@ -6,3 +6,5 @@
 - Both guest batches used real four-vCPU KVM, reached `F_GUEST_END`, and QEMU exited 0. Raw coverage, changed rows, compiler log, ELF, guest logs, and input hashes: `results/m3-wide-default-20261002-evidence/`. Control: `results/m2-busybox-percpu16-20261002/full-local/`.
 - This measures synthetic-entry load admission, not live component execution. Arena compat isolation is not verification.
 - Next: prioritize the 16-function pipe-write call tree in `experiments/m2-busybox-set/slice.md`, starting with a generic blocker that can clear several of its 15 uncompiled functions.
+- **Current matching-image result (2026-10-03):** a generic bounded-entry proof for self-referential pointer stores moves the full 1,021-function set from 130 BPF / 31 stock-verifier admissions to **130 BPF / 34 admissions** (+0 / +3), with no lost rows. Raw four-vCPU KVM: `results/m3-entry-root-self-pointer-20261003/full/`; details: `entry-root-self-pointer.md`.
+- **Next:** move the pipe-write slice's unresolved x86/atomic effect forms, then use a real typed native-call route to measure composed execution; synthetic-entry admission alone does not establish it.
