@@ -2,6 +2,7 @@
 /* Lower x86 cycle-counter imports before retargeting the linked IR to BPF. */
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/StringExtras.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -36,6 +37,62 @@ static int tscKind(const InlineAsm &assembly, const CallBase &call) {
       asmText.contains(".altinstructions"))
     return 1;
   return -1;
+}
+
+static StringRef runtimePointerSymbol(const InlineAsm &assembly,
+                                      const CallBase &call) {
+  if (assembly.hasSideEffects() || !isa<CallInst>(call) ||
+      call.arg_size() != 2 || !call.getType()->isIntegerTy(64) ||
+      assembly.getConstraintString() !=
+          "=r,i,i,~{dirflag},~{fpsr},~{flags}")
+    return {};
+  auto *placeholder = dyn_cast<ConstantInt>(call.getArgOperand(0));
+  auto *width = dyn_cast<ConstantInt>(call.getArgOperand(1));
+  if (!placeholder || placeholder->getZExtValue() != 0x0123456789abcdefULL ||
+      !width || width->getZExtValue() != 8)
+    return {};
+  StringRef text = assembly.getAsmString();
+  StringRef prefix = "mov $1,$0\n1:\n.pushsection runtime_ptr_";
+  StringRef suffix =
+      ",\"a\"\n\t.long 1b - ${2:c} - .\n.popsection";
+  if (!text.starts_with(prefix) || !text.ends_with(suffix)) return {};
+  StringRef name = text.drop_front(prefix.size()).drop_back(suffix.size());
+  if (name.empty() || !isAlpha(name.front()) ||
+      !llvm::all_of(name, [](char c) { return isAlnum(c) || c == '_'; }))
+    return {};
+  return name;
+}
+
+static void lowerRuntimePointer(CallBase *call, StringRef name) {
+  Module &module = *call->getModule();
+  IRBuilder<> builder(call);
+  GlobalVariable *global = module.getGlobalVariable(name, true);
+  if (!global)
+    global = new GlobalVariable(module, builder.getInt64Ty(), false,
+                                GlobalValue::ExternalLinkage, nullptr, name);
+  if (!global->getValueType()->isIntegerTy(64))
+    report_fatal_error("runtime pointer symbol has a non-word type");
+  global->setInitializer(nullptr);
+  global->setLinkage(GlobalValue::ExternalLinkage);
+  global->setVisibility(GlobalValue::DefaultVisibility);
+  global->setSection(".ksyms");
+  SmallVector<DIGlobalVariableExpression *, 1> variables;
+  global->getDebugInfo(variables);
+  if (variables.empty()) {
+    NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
+    auto *unit = units && units->getNumOperands() ?
+        dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+    if (!unit) report_fatal_error("runtime pointer symbol needs BTF metadata");
+    DIBuilder debug(module, true);
+    DIType *word = debug.createBasicType("unsigned long", 64,
+                                         dwarf::DW_ATE_unsigned);
+    global->addDebugInfo(debug.createGlobalVariableExpression(
+        unit, name, name, unit->getFile(), 0, word, false, false));
+    debug.finalize();
+  }
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  call->replaceAllUsesWith(builder.CreateLoad(builder.getInt64Ty(), global));
+  call->eraseFromParent();
 }
 
 static int alternativeMoveFeature(const InlineAsm &assembly, const CallBase &call) {
@@ -899,6 +956,12 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           auto *call = dyn_cast<CallBase>(&instruction);
           auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
           if (!assembly) continue;
+          StringRef runtimeSymbol = runtimePointerSymbol(*assembly, *call);
+          if (!runtimeSymbol.empty()) {
+            lowerRuntimePointer(call, runtimeSymbol);
+            changed = true;
+            continue;
+          }
           int preemptKind = preemptCountKind(*assembly, *call);
           if (preemptKind >= 0) {
             IRBuilder<> builder(call);

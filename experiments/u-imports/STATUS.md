@@ -1,6 +1,12 @@
 # U status (2026-10-03)
 
 - Latest controlled matching-image BusyBox set: 161/993 BPF compilations and
+  61/993 stock-verifier admissions, 0/0 change from generic runtime-pointer
+  symbol lowering. Five selected roots reached later blockers; `vfs_read`
+  now stops at LLVM indirect `callx`, `vfs_write` at `__schedule` per-CPU
+  access. Raw: `results/u-busybox-runtime-20261003/{full,target}/`;
+  details: `BUSYBOX-RUNTIME-POINTER.md`.
+- Prior controlled matching-image BusyBox set: 161/993 BPF compilations and
   61/993 stock-verifier admissions, +1/+1 from generic kernel nofault read
   lowering. New pass: `copy_from_kernel_nofault`. Raw:
   `results/u-busybox-nofault-20261003/{full,target}/`; details:
@@ -23,6 +29,5 @@
 - Previous U byte compare-exchange result: 159/993 and 59/993, raw
   `results/u-busybox-cmpxchg8-20261003/candidate/`, kernel `a3b0d77f4`.
 - Synthetic load admission is not live replacement; arena compat isolation
-  is not verifier admission. Next: target the dominant atomic or typed per-CPU
-  blocker in the complete pipe-write path, using the matching image and stock
-  verifier.
+  is not verifier admission. Next: target the dominant typed per-CPU blocker
+  in the complete pipe-write path, using the matching image and stock verifier.
