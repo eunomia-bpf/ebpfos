@@ -1157,6 +1157,7 @@ kernel/kernel/configs.c	23	directive	LnBvcHNlY3Rpb24=	10
 kernel/kernel/configs.c	23	directive	LnB1c2hzZWN0aW9uIC5yb2RhdGEsICJhIg==	2
 kernel/kernel/configs.c	23	misc	a2VybmVsX2NvbmZpZ19kYXRhOg==	1
 kernel/kernel/configs.c	23	misc	a2VybmVsX2NvbmZpZ19kYXRhX2VuZDo=	1
+kernel/kernel/ebpfos/services.c	997	fpu_simd	ZndhaXQ=	1
 kernel/kernel/kheaders.c	19	directive	Lmdsb2JhbCBrZXJuZWxfaGVhZGVyc19kYXRh	1
 kernel/kernel/kheaders.c	19	directive	Lmdsb2JhbCBrZXJuZWxfaGVhZGVyc19kYXRhX2VuZA==	1
 kernel/kernel/kheaders.c	19	directive	LmluY2JpbiAia2VybmVsL2toZWFkZXJzX2RhdGEudGFyLnh6Ig==	1

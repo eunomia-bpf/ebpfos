@@ -350,6 +350,7 @@ NON_X86_FILES = (
     "kernel/drivers/watchdog/octeon-wdt-nmi.S",    # mips
     "kernel/drivers/soc/bcm/brcmstb/pm/s2-mips.S",  # mips
     "kernel/drivers/soc/bcm/brcmstb/pm/s3-mips.S",  # mips
+    "kernel/drivers/char/hw_random/n2-asm.S",       # sparc64 (Niagara2 RNG)
 )
 NON_X86_DIRS = (
     "kernel/drivers/gpu/drm/amd/",                 # AMD GPU ISA

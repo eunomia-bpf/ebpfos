@@ -73,7 +73,7 @@ a, b = sc("s-directives.tsv"), sc("nonarch-s-directives.tsv")
 di, ni = inl("inline-asm-summary.tsv"), inl("nonarch-inline-asm-summary.tsv")
 grand = sum(a.values()) + sum(b.values()) + sum(di.values()) + sum(ni.values())
 prim = sum(a[c] for c in order) + sum(di[c] for c in order)
-assert grand == 41471, grand
+assert grand == 41472, grand
 assert prim == 10595, prim
 rows = list(csv.DictReader(open(os.path.join(here, "cross-surface.tsv")),
                            delimiter="\t"))
@@ -102,7 +102,7 @@ _cov = [r for r in fc if r["in_lowering_table"] == "yes"]
 _miss = [r for r in fc if r["in_lowering_table"] == "no"]
 assert len(_cov) == 37 and sum(int(r["inline_sites"]) for r in _cov) == 993
 assert len(_miss) == 444, len(_miss)
-assert sum(int(r["inline_sites"]) for r in fc) == 4635
+assert sum(int(r["inline_sites"]) for r in fc) == 4636
 
 # The reverse-direction split (table forms the inline corpus lacks, and which
 # of those are on the `.S` surface instead) is prose in STATUS/SUMMARY; pin
@@ -195,7 +195,7 @@ def isa_split(files_tsv, isa_col, occ_col):
     return d
 s_split = isa_split("nonarch-s-files.tsv", "isa", "occurrences")
 assert s_split["x86"] + s_split["foreign"] + s_split["gpu"] == sum(b.values())
-assert s_split["foreign"] == 1375 and s_split["gpu"] == 3519, s_split
+assert s_split["foreign"] == 1438 and s_split["gpu"] == 3519, s_split
 _sS = open(os.path.join(here, "SUMMARY-S.md")).read()
 assert "- Files scanned: **148**" in _sS
 assert "- Distinct forms: **1809**" in _sS
@@ -209,15 +209,15 @@ assert "- Files scanned: **52**" in _nS
 assert "- Distinct forms: **1156**" in _nS
 assert "- Total form occurrences: **12008**" in _nS
 _nC = open(os.path.join(here, "SUMMARY-nonarch-C.md")).read()
-assert "| **total** | **4744** | **131** | **2025** | |" in _nC
-assert "* distinct instruction forms: **2025**" in _nC
-assert "* classified instruction sites: **4744**" in _nC
+assert "| **total** | **4745** | **132** | **2026** | |" in _nC
+assert "* distinct instruction forms: **2026**" in _nC
+assert "* classified instruction sites: **4745**" in _nC
 for f in ("SUMMARY-nonarch.md", "SUMMARY-nonarch-C.md"):
     txt = open(os.path.join(here, f)).read()
     assert "ISA split" in txt, f
-assert "ISA split: `x86` 7114" in open(
+assert "ISA split: `x86` 7051" in open(
     os.path.join(here, "SUMMARY-nonarch.md")).read()
-assert "ISA split: x86 4724" in open(
+assert "ISA split: x86 4725" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
 assert "gpu 20" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
@@ -227,7 +227,7 @@ i_gpu = sum(1 for r in csv.DictReader(
                              "kernel/drivers/gpu/drm/i915/",
                              "kernel/drivers/gpu/drm/xe/")))
 assert i_gpu == 20, i_gpu
-assert sum(ni.values()) - i_gpu == 4724, sum(ni.values())
+assert sum(ni.values()) - i_gpu == 4725, sum(ni.values())
 print(f"RECONCILE grand={grand} arch_primitive={prim} "
       f"cross_surface_differences={len(rows)} status_table_classes={len(table)}")
 PY

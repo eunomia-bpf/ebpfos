@@ -5,7 +5,7 @@ context_switch	22	8
 msr	1	1
 atomics	2	2
 barriers	90	21
-fpu_simd	1607	17
+fpu_simd	1608	18
 io_port	9	5
 alu	579	14
 data_mov	398	19

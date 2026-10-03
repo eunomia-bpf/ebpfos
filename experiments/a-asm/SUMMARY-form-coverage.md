@@ -5,7 +5,7 @@ Lowering table: `experiments/p-planner/x86-asm-table.tsv` (688 rows, 45 distinct
 
 - distinct inline-asm mnemonics: **481**
 - in the lowering table: **37** mnemonics / 993 sites
-- absent from the lowering table: **444** mnemonics / 3642 of 4635 sites (78%)
+- absent from the lowering table: **444** mnemonics / 3643 of 4636 sites (78%)
 
 Absent means no inline-asm form in P's table names the mnemonic; it may still be an import (barrier, memory clobber), a whole `.S` routine, or unmapped.
 
@@ -22,7 +22,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | context_switch | 0 | 10 | 0 | 41 |
 | data_mov | 5 | 11 | 651 | 80 |
 | entry | 1 | 7 | 35 | 21 |
-| fpu_simd | 0 | 50 | 0 | 1408 |
+| fpu_simd | 0 | 50 | 0 | 1409 |
 | interrupt | 3 | 6 | 18 | 34 |
 | io_port | 0 | 6 | 0 | 16 |
 | misc | 1 | 236 | 57 | 1008 |
@@ -169,6 +169,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `bic` | misc | 4 | 3 |
 | `cmpxchg8b` | atomics | 4 | 2 |
 | `cs` | branch/data_mov/entry | 4 | 1 |
+| `fwait` | fpu_simd | 4 | 3 |
 | `jz` | branch | 4 | 4 |
 | `lgr` | misc | 4 | 1 |
 | `lldt` | context_switch | 4 | 2 |
@@ -203,7 +204,6 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `emul` | misc | 3 | 1 |
 | `fnstcw` | fpu_simd | 3 | 3 |
 | `fnstsw` | fpu_simd | 3 | 3 |
-| `fwait` | fpu_simd | 3 | 2 |
 | `ipm` | misc | 3 | 2 |
 | `ja` | branch | 3 | 2 |
 | `jbeq` | branch | 3 | 1 |

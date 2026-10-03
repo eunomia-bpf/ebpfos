@@ -37,7 +37,7 @@ Scope is everything under `kernel/` that the x86 build compiles, excluding `arch
 
 Reconciliation: sum of per-class occurrences (12008) == sum of per-file occurrences (12008) == grand total (12008).
 
-ISA split: `x86` 7114 = layer-4 CPU surface; `foreign` 1375 + `gpu` 3519 = other-ISA/GPU inventoried but not built by the x86 kernel.
+ISA split: `x86` 7051 = layer-4 CPU surface; `foreign` 1438 + `gpu` 3519 = other-ISA/GPU inventoried but not built by the x86 kernel.
 
 ## Top files per class
 

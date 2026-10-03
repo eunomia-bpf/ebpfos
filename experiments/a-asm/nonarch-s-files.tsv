@@ -2,7 +2,7 @@ path	dir_group	isa	class	forms	occurrences	lines	notes
 kernel/certs/revocation_certificates.S	certs	x86	directive	10	12	21	runner-up=misc
 kernel/certs/system_certificates.S	certs	x86	directive	18	28	46	runner-up=misc
 kernel/drivers/block/swim_asm.S	drivers/block	foreign	misc	48	170	243	runner-up=directive
-kernel/drivers/char/hw_random/n2-asm.S	drivers/char	x86	misc	11	63	80	runner-up=entry
+kernel/drivers/char/hw_random/n2-asm.S	drivers/char	foreign	misc	11	63	80	runner-up=entry
 kernel/drivers/firmware/efi/libstub/zboot-header.S	drivers/firmware	x86	directive	31	130	177	runner-up=misc
 kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_1_10_cleaner_shader.asm	drivers/gpu	gpu	misc	24	57	125	single-class
 kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_3_0_cleaner_shader.asm	drivers/gpu	gpu	misc	23	57	124	single-class

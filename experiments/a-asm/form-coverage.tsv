@@ -131,7 +131,7 @@ fnstcw	fpu_simd	3	3	no
 fnstsw	fpu_simd	3	3	no
 fs	string_ops	1	1	no
 fsubp	fpu_simd	1	1	no
-fwait	fpu_simd	3	2	no
+fwait	fpu_simd	4	3	no
 fxsave	fpu_simd	2	2	no
 fxsaveq	misc	1	1	no
 gs	string_ops	1	1	no

@@ -10,8 +10,8 @@ Four scans, each deterministic and self-reconciling:
 |---|---|---|
 | `s-files.tsv`, `s-directives.tsv`, `SUMMARY-S.md` | `scan-asm-files.py` | `.S/.s/.asm` files under `kernel/arch/x86` (148 files, 1809 distinct forms, 23279 form occurrences) |
 | `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md` | `scan-inline-asm.py` | inline asm in `.c/.h` under `kernel/arch/x86` (162 files, 936 distinct forms, 1440 instruction sites) |
-| `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7114 / foreign 1375 / gpu 3519) |
-| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (131 files, 2025 distinct forms, 4744 sites) |
+| `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7051 / foreign 1438 / gpu 3519) |
+| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (132 files, 2026 distinct forms, 4745 sites) |
 
 Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
@@ -68,21 +68,21 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | atomics | 49 | 2 | 59 | 2 | 112 |
 | barriers | 113 | 0 | 68 | 90 | 271 |
 | percpu | 1 | 0 | 12 | 0 | 13 |
-| fpu_simd | 5229 | 2505 | 121 | 1607 | 9462 |
+| fpu_simd | 5229 | 2505 | 121 | 1608 | 9463 |
 | io_port | 4 | 0 | 7 | 9 | 20 |
 | string_ops | 42 | 11 | 64 | 0 | 117 |
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 0 | 503 |
 | alu | 2476 | 1351 | 273 | 579 | 4679 |
-| **primitive subtotal** | **9840** | **4056** | **755** | **2335** | **16986** |
+| **primitive subtotal** | **9840** | **4056** | **755** | **2336** | **16987** |
 | stack | 1303 | 104 | 92 | 43 | 1542 |
 | data_mov | 3113 | 563 | 321 | 398 | 4395 |
 | branch | 805 | 198 | 61 | 34 | 1098 |
 | directive | 3041 | 1561 | 108 | 339 | 5049 |
 | metadata | 1467 | 105 | — | — | 1572 |
 | misc | 3710 | 5421 | 103 | 1595 | 10829 |
-| **grand total** | **23279** | **12008** | **1440** | **4744** | **41471** |
+| **grand total** | **23279** | **12008** | **1440** | **4745** | **41472** |
 
 `percpu` is one `.S` form (`PER_CPU_VAR`, the `%gs:`/`%fs:`-relative macro)
 plus the C inline `%gs:`/`%fs:` segment-override operands
@@ -155,10 +155,10 @@ inflating those classes.  Executable uppercase entry helpers (`ENTRY`,
 `RET`, `THUNK`, `CALL_NOSPEC`, `ALTERNATIVE`, `JMP_NOSPEC`) stay `entry`
 because they are real operations.
 
-The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
-machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 1
-template + 4 variants,
-GPU occurrences; inline 4744 sites in 131 files (4724 x86 + 20 in the
+The non-arch columns are the `--whole-tree` scans: `.S` 7051 x86
+machine-code occurrences in 33 files (`lib/crypto/x86` 20, `lib/crc/x86` 1
+template + 4 variants, plus generic `.S`), on top of 1438 foreign and 3519
+GPU occurrences; inline 4745 sites in 132 files (4725 x86 + 20 in the
 `drivers/gpu/drm/{amd,i915,xe}` dirs), so the layer-4 CPU surface is each
 scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
 `SUMMARY-nonarch-C.md`.
@@ -223,7 +223,7 @@ scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   The inline `NON_X86_DIRS` allowlist was unprefixed (`drivers/...`) while
   `isa_class` receives repo-relative paths, so it never matched: the split
   reported `gpu 0` and 20 `i915_memcpy.c` sites were counted x86.  Now
-  prefixed, the split is `x86 4724 / gpu 20`; `check.sh` asserts both
+  prefixed, the split is `x86 4725 / gpu 20`; `check.sh` asserts both
   subtotals so the split cannot silently drift.
 - The scans read the **kernel working tree**: a concurrent uncommitted edit
   under `kernel/**/*.{c,h,S}` changes a deliverable with no a-asm change
@@ -242,7 +242,7 @@ scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   is the inventory those forms are drawn from, split by `.S` vs inline.
   `form-coverage.py` regenerates `form-coverage.tsv` /
   `SUMMARY-form-coverage.md`, the mnemonic-level cross-reference: of the 481
-  distinct inline-asm mnemonics in the inventory, 37 (993 of 4635 sites) are
+  distinct inline-asm mnemonics in the inventory, 37 (993 of 4636 sites) are
   named by a table form and 444 are not; 8 of the table's 45 mnemonics lead
   no inline site (2 on the `.S` surface — `btsq`, `ud2` — and 6 on neither).
   Inline sites are the apples-to-apples
