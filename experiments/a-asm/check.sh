@@ -38,7 +38,15 @@ for f in s-directives.tsv s-files.tsv SUMMARY-S.md \
     # would leave `git diff` (index vs worktree) quiet while the committed
     # deliverable drifted.
     if ! git -C "$ROOT" diff --quiet HEAD -- "experiments/a-asm/$f"; then
-        echo "FAIL drift:$f"; fail=1
+        # The scans walk the kernel working tree; an uncommitted kernel
+        # source edit changes a deliverable without any a-asm change being
+        # due, so name that cause instead of a bare drift.
+        if [ -n "$(git -C "$ROOT/kernel" status --porcelain -- '*.c' '*.h')" ]; then
+            echo "FAIL drift:$f (uncommitted kernel source; scan reads the working tree)"
+        else
+            echo "FAIL drift:$f"
+        fi
+        fail=1
     fi
 done
 
