@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "asm",
+    "asm_or_intrinsic": "inb ${1:w}, ${0:b}",
+    "constraints": "={ax},N{dx},~{dirflag},~{fpsr},~{flags}",
+    "signature": "i8 (i16)",
+    "side_effect": "1",
+    "call_kind": "call",
+    "lowering": "effect_io_port_read8"
+  },
+  {
+    "kind": "asm",
+    "asm_or_intrinsic": "outb ${0:b}, ${1:w}",
+    "constraints": "{ax},N{dx},~{dirflag},~{fpsr},~{flags}",
+    "signature": "void (i8, i16)",
+    "side_effect": "1",
+    "call_kind": "call",
+    "lowering": "effect_io_port_write8"
+  }
+]
