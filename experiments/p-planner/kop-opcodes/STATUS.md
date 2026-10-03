@@ -187,6 +187,22 @@ value. Raw output, including the shared checkout's dirty-path list, is in
 `results/p-kop-opcodes/prefetcht0-kvm/`. This bounds execution and return
 behavior; it does not directly measure cache residency. Lane P must select
 the active alternative before binding its memory operand.
+The exact 999-function rerun at parent `34af019b` used the pinned matching
+image, IR, bindings, and baseline flags. Its first report said 260 BPF
+codegen passes and 94 verifier admissions across three four-vCPU guests:
+`results/q-kop-post-prefetcht0-20261003/` and
+`results/p-kop-opcodes/canonical-post-prefetcht0.log`. The verifier actually
+accepted `__hrtimer_setup` in guest batch 1, but an asynchronous clocksource
+message split its `F_CASE_RC` marker, so the report classified it as failed.
+The generated object is byte identical to the prior CR3 round. Repeating that
+100-case batch with the same image and initramfs produced one additional
+clean `F_CASE_RC ... 0` for `__hrtimer_setup` and no other admission changes:
+`results/p-kop-opcodes/prefetcht0-canonical-guest1-recheck/guest.log`.
+The reconciled cohort result is **260 BPF, 95 stock-verifier admissions**,
+unchanged from the prior round. The pinned image lacks `PREFETCHT0`, and P has
+not yet lowered the source alternative to this KOperation; attributable
+verified-function gain is zero. The six dead-entry retries and composed
+BusyBox execution were not rerun.
 
 ## BusyBox order of work
 
