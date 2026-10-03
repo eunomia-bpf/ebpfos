@@ -113,5 +113,13 @@
     "proof": "typed_effect",
     "semantic_id": "kop-prefetcht0-v1:prefetcht0(*ptr);return=0",
     "semantic": "prefetcht0(*ptr);return=0"
+  },
+  {
+    "opcode": "PREFETCHW",
+    "abi_asm": "prefetchw (%rdi)",
+    "encoding_hex": "0f0d0f",
+    "proof": "typed_effect",
+    "semantic_id": "kop-prefetchw-v1:prefetchw(*ptr);return=0",
+    "semantic": "prefetchw(*ptr);return=0"
   }
 ]

@@ -26,7 +26,7 @@ PROOF_OPCODES = {"return_zero": {"PAUSE"},
                  "typed_effect": {"PUSHF64", "RDTSC", "RDTSCP", "CPUID",
                                   "MOV64rc", "READ_CR0", "READ_CR2", "READ_CR4",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG",
-                                  "PREFETCHT0"}}
+                                  "PREFETCHT0", "PREFETCHW"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
 TYPED_EFFECTS = {
     "PUSHF64": ("u64=RFLAGS;stack-push-by-lifter",
@@ -64,6 +64,8 @@ TYPED_EFFECTS = {
                (("xor %eax, %eax", "XOR32rr"),)),
     "PREFETCHT0": ("prefetcht0(*ptr);return=0",
                    (("xor %eax, %eax", "XOR32rr"),)),
+    "PREFETCHW": ("prefetchw(*ptr);return=0",
+                  (("xor %eax, %eax", "XOR32rr"),)),
 }
 KFUNC_ABI = {
     "PAUSE": ("bpf_ebpfos_kop_compiler_barrier", "void()"),
@@ -80,6 +82,7 @@ KFUNC_ABI = {
     "CLWB": ("bpf_ebpfos_kop_clwb", "u64(u8*)"),
     "INVLPG": ("bpf_ebpfos_kop_invlpg", "u64(u8*)"),
     "PREFETCHT0": ("bpf_ebpfos_kop_prefetcht0", "u64(u8*)"),
+    "PREFETCHW": ("bpf_ebpfos_kop_prefetchw", "u64(u8*)"),
 }
 # The generated descriptor list uses these reviewed host availability guards.
 # They are not inferred from an instruction's bytes.
@@ -97,6 +100,7 @@ HOST_BINDINGS = {
     "CLWB": ("boot_cpu_has(X86_FEATURE_CLWB)", True),
     "INVLPG": ("true", True),
     "PREFETCHT0": ("true", True),
+    "PREFETCHW": ("boot_cpu_has(X86_FEATURE_3DNOWPREFETCH)", True),
 }
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}

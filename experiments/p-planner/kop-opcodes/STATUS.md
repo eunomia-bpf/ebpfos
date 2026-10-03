@@ -271,3 +271,20 @@ the comparison used here. The pinned guest image lacks the new CR descriptors,
 and P has not lowered these source forms to them; the attributable gain in
 verified or composed BusyBox functions is zero. Arena compat isolation is not
 verification, and no new composed BusyBox takeover was measured.
+
+## PREFETCHW alternative batch
+
+The rank-11 cache-hint alternative reaches 748 executed BusyBox functions.
+The generator now emits the `PREFETCHW` instruction's `0f0d0f` encoding with
+a typed `u8 *` proof service and a host guard matching the kernel's
+`X86_FEATURE_3DNOWPREFETCH` alternative selection. The native sequence ends
+with a zero return. Kernel `c92d3fc5f` built a four-vCPU image with SHA256
+`615659f4efb2e2444fe94c606562d231c5a3e7eb0b033163dfe1d58efbb27f67`.
+The stock verifier admitted the probe; its JIT contained one bound native
+sequence, and 16 executions per vCPU returned zero without changing the map
+value. Raw boot, verifier, JIT, and execution output is in
+`results/p-kop-opcodes/prefetchw-kvm/guest.log`. The shared build also saw
+another lane's uncommitted `kernel/ebpfos/services.c` edit, recorded beside
+the log. The test does not directly observe cache ownership. Intel's
+[SDM Volume 2B](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf)
+describes PREFETCHW as a hint without functional program effect.

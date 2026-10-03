@@ -74,6 +74,14 @@ variant and then bind its memory operand. The hint has no functional program
 effect, as described by Intel's Software Developer's Manual, Volume 1,
 section 10.4.6.3.
 
+`PREFETCHW` is the other variant of that measured alternative. It has its own
+encoding (`0f0d0f`), `u8 *` checked address ABI, and CPU guard matching the
+kernel's `X86_FEATURE_3DNOWPREFETCH` selection. Lane P must use the selected
+alternative's opcode and preserve its memory operand; it cannot replace an
+unselected `PREFETCHW` on a CPU without the feature. The generated JIT sequence
+emits `prefetchw (%rdi)` followed by zero return. The operation is a cache hint
+without functional program effect ([Intel SDM Volume 2B, PREFETCHW](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf)).
+
 `INVLPG` uses the same verified-byte pointer ABI and emits the bound TLB
 invalidation followed by a zero return. The measured asm form takes an `i64`
 address. Lane P must retain or reconstruct pointer provenance through that
