@@ -43,6 +43,36 @@ class SourcePrototypeTest(unittest.TestCase):
         self.assertNotIn('ebpfos_function_arg_0', helper)
         self.assertIn('ebpfos_function_arg_1', helper)
 
+    def test_source_checked_null_pointer_can_reach_source(self):
+        ir = ('define i32 @target(ptr %file, ptr %pos) #1 {\n'
+              ' %f = load i32, ptr %file\n'
+              ' %isnull = icmp eq ptr %pos, null\n'
+              ' br i1 %isnull, label %done, label %read\n'
+              'read:\n %v = load i64, ptr %pos\n br label %done\n'
+              'done:\n %result = phi i32 [ 0, %0 ], [ 1, %read ]\n'
+              ' ret i32 %result\n}\nattributes #1 = { memory(read) }')
+        entry = build_entry(ir, 'target', 's32', ['struct file *', 's64 *'],
+                            nullable_checked_pointers=True)
+        self.assertIn('call ptr @ebpfos_function_arg_1', entry)
+        self.assertNotIn('%nonnull1', entry)
+        self.assertIn('%nonnull0', entry)
+
+    def test_no_source_null_check_retains_fallback(self):
+        ir = 'define i32 @target(ptr %arg) {\n %v = load i32, ptr %arg\n ret i32 %v\n}'
+        entry = build_entry(ir, 'target', 's32', ['struct x *'],
+                            nullable_checked_pointers=True)
+        self.assertIn('%nonnull0', entry)
+
+    def test_writing_source_does_not_use_nullable_variant(self):
+        ir = ('define void @target(ptr %arg) #1 {\n'
+              ' %isnull = icmp eq ptr %arg, null\n'
+              ' br i1 %isnull, label %done, label %write\n'
+              'write:\n store i32 1, ptr %arg\n br label %done\n'
+              'done:\n ret void\n}\nattributes #1 = { memory(readwrite) }')
+        entry = build_entry(ir, 'target', 'void', ['struct x *'],
+                            nullable_checked_pointers=True)
+        self.assertIn('%nonnull0', entry)
+
     def test_nested_parameter_attributes_do_not_split_arguments(self):
         ir = ('define internal fastcc i32 @target('
               'ptr byval(%struct.x) %arg, i64 %n) {\n ret i32 0\n}')

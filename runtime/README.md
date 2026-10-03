@@ -186,7 +186,13 @@ function in a matching-image ABI module and removes the former zero-argument
 load probe. It uses the generated type-specific kfuncs for pointers and
 promotes a local source definition only for linkage to the entry module.
 Its output still passes through the stock verifier. Root loads,
-seals, and publishes that provider with the existing IRQ ABI. The privileged
+seals, and publishes that provider with the existing IRQ ABI.
+`entry.py --nullable-checked-pointers` lets a read-only source body receive
+null through a typed pointer accessor when its IR explicitly checks that
+argument for null. Other pointers keep the nonnull guard and native fallback.
+This is an optional entry variant; the stock verifier must admit it before
+publication. A verifier rejection leaves the guarded variant available.
+The privileged
 `EBPFOS_IOC_FUNCTION_ROUTE` ioctl enables a pre-registered symbol for a root
 handle and role; disabling it stops new redirections and drains active calls.
 The ioctl returns compiled-call, native-fallback, epoch and provider counters.

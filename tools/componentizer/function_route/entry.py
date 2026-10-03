@@ -14,7 +14,8 @@ from pathlib import Path
 from generate import arg_kfunc, parse_btf, result_kfunc, signature
 
 
-def build_entry(ir, symbol, ret, args, needed_pointer_args=None):
+def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
+                nullable_checked_pointers=False):
     escaped = re.escape(symbol)
     match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
     if not match:
@@ -48,7 +49,14 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None):
     body = ir[body_start:body_start + body_end.start()]
     executable = '\n'.join(line for line in body.splitlines()
                            if '@llvm.dbg.' not in line)
+    attr_id = re.search(r'#(\d+)', ir[offset:body_start])
+    attr_line = (re.search(rf'(?m)^attributes #{attr_id[1]} = \{{[^\n]*\}}', ir)
+                 if attr_id else None)
+    source_read_only = bool(attr_line and re.search(
+        r'\b(?:readonly|readnone)\b|\bmemory\(\s*(?:read|none)\b',
+        attr_line.group()))
     needed = set()
+    nullable = set()
     for index, (param, arg) in enumerate(zip(params, args)):
         if '*' not in arg:
             continue
@@ -56,6 +64,12 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None):
         if name is None or re.search(re.escape(name.group().strip()) + r'(?![\w.$-])',
                                      executable):
             needed.add(index)
+            if (name is not None and nullable_checked_pointers and source_read_only
+                    and re.search(
+                    r'\bicmp\s+(?:eq|ne)\s+ptr\s+(?:' +
+                    re.escape(name.group().strip()) + r'\s*,\s*null|null\s*,\s*' +
+                    re.escape(name.group().strip()) + r')\b', executable)):
+                nullable.add(index)
     if needed_pointer_args is not None:
         needed_pointer_args.update(needed)
     calling = match[1] or ''
@@ -82,12 +96,13 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None):
     values = []
     for index, arg in enumerate(args):
         if index in needed:
-            out += [
-                f'  %a{index} = call ptr @ebpfos_function_arg_{index}(i64 %token)',
-                f'  %nonnull{index} = icmp ne ptr %a{index}, null',
-                f'  br i1 %nonnull{index}, label %arg_ok{index}, label %fallback',
-                f'arg_ok{index}:',
-            ]
+            out.append(f'  %a{index} = call ptr @ebpfos_function_arg_{index}(i64 %token)')
+            if index not in nullable:
+                out += [
+                    f'  %nonnull{index} = icmp ne ptr %a{index}, null',
+                    f'  br i1 %nonnull{index}, label %arg_ok{index}, label %fallback',
+                    f'arg_ok{index}:',
+                ]
             value = f'%a{index}'
         elif '*' in arg:
             value = 'null'
@@ -117,7 +132,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None):
         if '*' not in ret:
             out.append(f'  call void @ebpfos_function_output(i64 %token, i64 {value})')
     out += ['  ret i32 0']
-    if needed:
+    if needed - nullable:
         out += ['fallback:', '  ret i32 1']
     out += ['}', '']
     return '\n'.join(out)
@@ -172,6 +187,9 @@ def main():
                         help='BTF signatures saved when the matching stubs were generated')
     parser.add_argument('--abi', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--nullable-checked-pointers', action='store_true',
+                        help='pass null for pointer arguments checked by the source; '
+                             'the stock verifier must still admit the result')
     parser.add_argument('symbol')
     args = parser.parse_args()
     if args.manifest:
@@ -191,7 +209,8 @@ def main():
     linked = work / 'function-linked.bc'
     trimmed = work / 'function-trimmed.bc'
     needed_pointer_args = set()
-    entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args))
+    entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,
+                                 args.nullable_checked_pointers))
     source_ir = work / 'function-source.ll'
     source_ir.write_text(export_source_body(ir, args.symbol))
     run('llvm-as', str(source_ir), '-o', str(source))
