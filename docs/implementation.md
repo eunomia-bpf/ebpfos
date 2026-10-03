@@ -76,7 +76,8 @@ Paused: X (paper draft
   `check.sh` re-runs both arch scans and both `--whole-tree` scans, then the
   cross-surface and form-coverage analyses, and asserts all sixteen committed
   deliverables (the twelve scan outputs plus the four analysis reports) are
-  reproduced byte-for-byte in that order, that each scan reconciles, that the
+  reproduced byte-for-byte against HEAD in that order, that each scan
+  reconciles, that the
   STATUS per-class/subtotal/grand table equals the scans, and that the
   cross-surface table has no unclassified difference.
 - Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
@@ -118,12 +119,14 @@ Paused: X (paper draft
   fixture cannot silently broaden the claim.  A full-pass row outside the
   mirrored fixture set now fails the check (`OFF_ADMITTED`), as does a
   manifest row whose source no longer reaches full-pass anywhere (`STALE`),
-  instead of being silently dropped; evidence must record `GUEST_LINUX_RC=0`
-  and a `verdict.txt` naming `vs component(guest)`, the row's `difftest_kind`
-  and its own evidence `out=` (the guest log does not name the adapter);
-  every row's `package_mask` is bound to the evidence — net rows to the
-  `M3_NET_STATS mask=`/`faults=0`, the char row to the `difftest.mask` marker
-  the driver derives from the package's `method-mask.h`.  The scan accepts the
+  instead of being silently dropped; evidence must record a zero guest exit
+  (`GUEST_LINUX_RC=0`) and a `verdict.txt` naming `vs component(guest)`, the
+  row's `difftest_kind` and its own evidence `out=` (the guest log does not
+  name the adapter); every row's `package_mask` is bound to the evidence — net
+  rows to the `M3_NET_STATS mask=` line, which must also report `linux=0`
+  `component>0` `faults=0`, the char row to the `difftest.mask` marker the
+  driver derives from the package's `method-mask.h` (claim, mask, faults and
+  verdict path are matched as whole tokens).  The scan accepts the
   old `compile` column name, and fails on `FIELDS_DRIFT`/`SKIPPED_TABLES` if
   `run.py`'s field names or a coverage-shaped table change, so the claim
   cannot silently shrink; a manifest with a missing column, a duplicate
@@ -139,7 +142,8 @@ Paused: X (paper draft
   (`results/omp-reverify-{dummy,veth,char}-20261002T2*`). The char driver now
   takes a generated package directly (`M3_PACKAGE_DIR`), and `check-drivers.sh`
   guards against the same class of breakage — it also requires each driver to
-  set the component guest adapter and declare a kind matching its manifest rows.
+  set the component guest adapter (an active assignment, not a mention) and to
+  declare a single kind matching its manifest rows.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).
 - G: quiesce + generated export/import with blocked eventfd reader and pipe writer, abort restores native (`a0d66da`).
