@@ -41,7 +41,7 @@ Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 | `buggy_eventfd_adapter.c` | deliberately wrong: ignores `EFD_SEMAPHORE` |
 | `buggy_block_adapter.c` | deliberately wrong: corrupts every 4th page write |
 | `buggy_char_adapter.c` | deliberately wrong: swallows `ENOSPC`, moving lseek, tail fill |
-| `buggy_net_adapter.c` | deliberately wrong: dummy component with a wrong xmit accounting |
+| `buggy_net_adapter.c` | deliberately wrong: `ndo_set_mac_address` reports success but never commits, so the next get-mac diverges |
 | `{eventfd,block,char}_adapter_example.c` | templates for lanes Z / M1 / M3 |
 | `run.sh` | generate + replay + diff on the host |
 | `check.sh` | comparator self-test (linux-vs-linux passes, buggy fails) |
