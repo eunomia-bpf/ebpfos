@@ -21,6 +21,9 @@ static std::string decode(StringRef encoded) {
 }
 
 static Type *scalarType(StringRef name, LLVMContext &context) {
+  if (name == "void") return Type::getVoidTy(context);
+  if (name == "ptr") return PointerType::get(context, 0);
+  if (name == "i8") return Type::getInt8Ty(context);
   if (name == "i32") return Type::getInt32Ty(context);
   if (name == "i64") return Type::getInt64Ty(context);
   return nullptr;
@@ -29,7 +32,7 @@ static Type *scalarType(StringRef name, LLVMContext &context) {
 static void probe(const std::vector<std::string> &fields) {
   const std::string &id = fields[0];
   auto reject = [&] { std::cout << id << "\tno\t\n"; };
-  if (fields[4] != "0" || fields[5] != "call") { reject(); return; }
+  if (fields[5] != "call") { reject(); return; }
   std::string body = decode(fields[1]);
   std::string constraints = decode(fields[2]);
   std::string signature = decode(fields[3]);
@@ -39,7 +42,14 @@ static void probe(const std::vector<std::string> &fields) {
   }
   LLVMContext context;
   Module module("mc-form-probe", context);
-  Type *result = scalarType(StringRef(signature).take_front(open), context);
+  StringRef resultText = StringRef(signature).take_front(open);
+  Type *result = scalarType(resultText, context);
+  if (resultText == "{ i8, i64 }")
+    result = StructType::get(Type::getInt8Ty(context),
+                             Type::getInt64Ty(context));
+  if (resultText == "{ i8, i32 }")
+    result = StructType::get(Type::getInt8Ty(context),
+                             Type::getInt32Ty(context));
   if (!result) { reject(); return; }
   StringRef argumentsText = StringRef(signature).drop_front(open + 2).drop_back();
   SmallVector<Type *> types;
@@ -57,25 +67,39 @@ static void probe(const std::vector<std::string> &fields) {
                                     "probe", module);
   auto *block = BasicBlock::Create(context, "entry", function);
   IRBuilder<> builder(block);
-  auto *assembly = InlineAsm::get(type, body, constraints, false);
+  auto *assembly = InlineAsm::get(type, body, constraints, fields[4] == "1");
   SmallVector<Value *> arguments;
   auto current = function->arg_begin();
+  Value *firstMemory = nullptr;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (!constraint.hasArg()) continue;
     if (current == function->arg_end()) { reject(); return; }
     Value *value = &*current++;
+    if (constraint.isIndirect && constraint.Codes.size() == 1 &&
+        constraint.Codes[0] == "m") {
+      if (constraint.Type == InlineAsm::isOutput && !firstMemory)
+        firstMemory = value;
+      else if (constraint.Type == InlineAsm::isInput && firstMemory)
+        value = firstMemory;
+    }
     // An immediate is a real compile-time constant at an inventory site.
     // Use one to test whether the same opcode can be lifted.
     if (constraint.Type == InlineAsm::isInput &&
         constraint.Codes.size() == 1 &&
         (constraint.Codes[0] == "i" || constraint.Codes[0] == "I" ||
-         constraint.Codes[0] == "n"))
+         constraint.Codes[0] == "n") && value->getType()->isIntegerTy())
       value = ConstantInt::get(value->getType(), 1);
     arguments.push_back(value);
   }
   if (arguments.size() != types.size()) { reject(); return; }
   auto *call = builder.CreateCall(assembly, arguments);
-  builder.CreateRet(call);
+  if (result->isVoidTy()) builder.CreateRetVoid();
+  else builder.CreateRet(call);
+  std::string memoryOpcode;
+  if (asm_lifter::liftCmpxchg(call, assembly, &memoryOpcode)) {
+    std::cout << id << "\tyes\t" << memoryOpcode << '\n';
+    return;
+  }
 
   std::vector<asm_lifter::BoundOperand> bound;
   std::map<std::string, Value *> registers;

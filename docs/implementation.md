@@ -14,21 +14,20 @@ stock verifier, and run composed in KVM with output identical to native.
 
 ## Current numbers (2026-10-03)
 
-- Canonical 999-function matching-image set: 260 compile to BPF, 100 pass the
-  stock verifier (`experiments/m2-busybox-set/STATUS.md`). The prior 993-function
-  set used a different image and is not comparable.
-- Combined U section/P MC-lifter trial on the same set: 258/100. The section
-  pass remains opt-in after two BPF codegen regressions in a same-revision
-  control (`experiments/m2-busybox-set/STATUS.md`).
-- Newer pinned P/U snapshot with sections off: 257/100; the best measured
-  snapshot remains 260/100. Later P bit-count changes are pending a full rerun.
+- Canonical 999-function matching-image set: the latest pinned P/U/Q round
+  compiles 260 to BPF and admits 101 on the stock verifier
+  (`experiments/m2-busybox-set/STATUS.md`). The prior 993-function set used a
+  different image and is not comparable.
+- U's guest-feature-aware section pass gains one verifier admission over the
+  comparable section-off round (260/101 versus 260/100). The later P/Q round
+  remains 260/101, with no per-function codegen or admission changes.
 - Earlier composed run: 4 verified functions with 32-bit integer interfaces replaced
   their native versions in a 4-vCPU KVM BusyBox run; output identical to
   native (`experiments/m2-busybox-set/composed-oracle.md`).
 - Pipe-write call path (`experiments/m2-busybox-set/slice.md`): 4/16
   compiled, 3/16 verified.
-- Residue: 676 stop at `unmapped_x86_operation`; 160 compile but are
-  unadmitted (76 `unresolved_external_btf`, 35 pointer type, 30 invalid
+- Residue: 676 stop at `unmapped_x86_operation`; 159 compile but are
+  unadmitted (75 `unresolved_external_btf`, 34 pointer type, 31 invalid
   access, 12 unknown opcode, and seven other first failures).
 
 ## Current plan: lift inline assembly generically

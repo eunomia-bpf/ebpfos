@@ -292,7 +292,138 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
                            populationCount(builder, filled));
 }
 
+static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
+                        std::string *liftedOpcode = nullptr) {
+  if (!isa<CallInst>(call)) return false;
+  std::vector<BoundOperand> operands;
+  Value *memory = nullptr, *duplicate = nullptr;
+  Value *expected = nullptr, *desired = nullptr;
+  unsigned argument = 0, output = 0, accumulatorOutput = ~0U;
+  bool flagOutput = false;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{cc}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}"))
+        return false;
+      continue;
+    }
+    if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
+      return false;
+    StringRef code = constraint.Codes.front();
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput) {
+      if (!constraint.isIndirect && code == "{@ccz}" && output == 0) {
+        flagOutput = true;
+      } else if (constraint.isIndirect && code == "m" && !memory) {
+        if (argument >= call->arg_size()) return false;
+        memory = call->getArgOperand(argument++);
+        bound.text = "(%r11)";
+      } else if (!constraint.isIndirect && code == "{ax}" &&
+                 accumulatorOutput == ~0U) {
+        accumulatorOutput = output;
+        bound.reg = "AX";
+      } else {
+        return false;
+      }
+      ++output;
+    } else if (constraint.Type == InlineAsm::isInput) {
+      if (argument >= call->arg_size()) return false;
+      Value *value = call->getArgOperand(argument++);
+      if (constraint.isIndirect && code == "m" && !duplicate) {
+        duplicate = value;
+        bound.text = "(%r11)";
+      } else if (!constraint.isIndirect && code == "r" && !desired) {
+        desired = value;
+        bound.reg = "NEW";
+      } else if (!constraint.isIndirect &&
+                 code == std::to_string(accumulatorOutput) && !expected) {
+        expected = value;
+        bound.reg = "AX";
+      } else {
+        return false;
+      }
+    } else {
+      return false;
+    }
+    operands.push_back(std::move(bound));
+  }
+  if (!memory || !duplicate || !expected || !desired ||
+      argument != call->arg_size() || !memory->getType()->isPointerTy() ||
+      !duplicate->getType()->isPointerTy() ||
+      memory->stripPointerCasts() != duplicate->stripPointerCasts() ||
+      expected->getType() != desired->getType() ||
+      !expected->getType()->isIntegerTy())
+    return false;
+  unsigned bits = expected->getType()->getIntegerBitWidth();
+  if (bits != 32 && bits != 64) return false;
+  if (flagOutput) {
+    auto *result = dyn_cast<StructType>(call->getType());
+    if (output != 3 || accumulatorOutput != 2 || !result ||
+        result->getNumElements() != 2 ||
+        result->getElementType(0) != Type::getInt8Ty(call->getContext()) ||
+        result->getElementType(1) != expected->getType())
+      return false;
+  } else if (output != 2 || accumulatorOutput != 0 ||
+             call->getType() != expected->getType()) {
+    return false;
+  }
+  for (BoundOperand &operand : operands) {
+    if (operand.reg == "AX") operand.text = bits == 32 ? "%eax" : "%rax";
+    if (operand.reg == "NEW") operand.text = bits == 32 ? "%r12d" : "%r12";
+  }
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1)
+    return false;
+  const MCInst &instruction = instructions.front();
+  if (instruction.getFlags() || instruction.getNumOperands() != 6 ||
+      instructionInfo->getName(instruction.getOpcode()) !=
+          "CMPXCHG" + std::to_string(bits) + "rm" ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) != "R11" ||
+      !instruction.getOperand(1).isImm() ||
+      instruction.getOperand(1).getImm() != 1 ||
+      !instruction.getOperand(2).isReg() ||
+      instruction.getOperand(2).getReg() != 0 ||
+      !instruction.getOperand(3).isImm() ||
+      instruction.getOperand(3).getImm() != 0 ||
+      !instruction.getOperand(4).isReg() ||
+      instruction.getOperand(4).getReg() != 0 ||
+      !instruction.getOperand(5).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(5).getReg())) !=
+          (bits == 32 ? "R12D" : "R12"))
+    return false;
+  if (liftedOpcode)
+    *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
+  IRBuilder<> builder(call);
+  auto *pair = builder.CreateAtomicCmpXchg(
+      memory, expected, desired, MaybeAlign(bits / 8),
+      AtomicOrdering::SequentiallyConsistent,
+      AtomicOrdering::SequentiallyConsistent);
+  Value *old = builder.CreateExtractValue(pair, 0);
+  Value *result = old;
+  if (flagOutput) {
+    Value *success = builder.CreateZExt(builder.CreateExtractValue(pair, 1),
+                                        builder.getInt8Ty());
+    result = builder.CreateInsertValue(PoisonValue::get(call->getType()),
+                                       success, 0);
+    result = builder.CreateInsertValue(result, old, 1);
+  }
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
+  if (liftCmpxchg(call, assembly)) return true;
   std::vector<BoundOperand> operands;
   std::map<std::string, Value *> registers;
   if (!bindOperands(*assembly, *call, operands, registers)) return false;

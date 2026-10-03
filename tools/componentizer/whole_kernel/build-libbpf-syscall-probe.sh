@@ -3,6 +3,9 @@ set -eu
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)
 out=${1:-"$root/.build/libbpf-syscall-probe"}
+mkdir -p "$out"
+exec 9>"$out/.build.lock"
+flock -x 9
 mkdir -p "$out/source" "$out/build"
 cp -R "$root/kernel/tools/lib/bpf/." "$out/source/"
 
