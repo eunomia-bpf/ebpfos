@@ -111,6 +111,22 @@ def operation(row):
                         and not re.match(r"^[0-9]+:", line.strip())]
         if instructions == ["prefetcht0 $1", "prefetchw $1"]:
             return "prefetch_hint", "ready"
+    # The x86 clear-pages alternative has three implementations with one
+    # architectural effect: zeroing the destination page range.
+    if (row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            signature == "{ i64, ptr, i64 } (i32, i64, ptr, i64)" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"={cx},={di},={rsp},{ax},0,1,{rsp},~{cc},~{memory},~{dirflag},~{fpsr},~{flags}" and
+            asm.startswith("# ALT: oldinstr\n") and
+            asm.count("call __clear_pages_unrolled") == 1):
+        instructions = []
+        for line in asm.splitlines():
+            line = re.sub(r"^[0-9]+:\s*", "", line.strip())
+            if line and not line.startswith(("#", ".")):
+                instructions.append(line)
+        if instructions == ["call __clear_pages_unrolled",
+                            "shrq $$3, %rcx; rep stosq", "rep stosb"]:
+            return "clear_page4k", "ready"
     if "__bug_table" in asm:
         return ("bug_trap" if "ud2" in text else "bug_record",
                 "callsite_flags_needed")
@@ -440,6 +456,7 @@ def main():
                     "bit_scan32_last": "kop_bit_scan32_last",
                     "bit_scan64_last": "kop_bit_scan64_last",
                     "prefetch_hint": "ir_prefetch_hint",
+                    "clear_page4k": "ir_clear_page4k",
                     "bit_scan64_last_simple": "ir_bsr64_simple",
                     "bit_scan32_first_simple": "kop_bit_scan32_first_simple",
                 }

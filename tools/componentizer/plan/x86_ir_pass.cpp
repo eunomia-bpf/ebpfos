@@ -403,6 +403,58 @@ struct Lower : PassInfoMixin<Lower> {
               call->getArgOperand(1)->getType()->isPointerTy()) {
             call->eraseFromParent(); ++changed; continue;
           }
+          if (rule == "ir_clear_page4k" && isa<CallInst>(call) &&
+              call->arg_size() == 4 && call->getType()->isStructTy() &&
+              call->getType()->getStructNumElements() == 3 &&
+              call->getType()->getStructElementType(0)->isIntegerTy(64) &&
+              call->getType()->getStructElementType(1)->isPointerTy() &&
+              call->getType()->getStructElementType(2)->isIntegerTy(64) &&
+              isa<ConstantInt>(call->getArgOperand(0)) &&
+              cast<ConstantInt>(call->getArgOperand(0))->isZero() &&
+              isa<ConstantInt>(call->getArgOperand(1)) &&
+              cast<ConstantInt>(call->getArgOperand(1))->equalsInt(4096) &&
+              call->getArgOperand(2)->getType()->isPointerTy()) {
+            auto *read = dyn_cast<CallInst>(call->getArgOperand(3));
+            SmallVector<CallInst *> writes;
+            bool matched = stackRegister(read) && read->hasOneUse();
+            for (User *use : call->users()) {
+              auto *extract = dyn_cast<ExtractValueInst>(use);
+              if (!extract || extract->getNumIndices() != 1) {
+                matched = false; break;
+              }
+              if (extract->getIndices()[0] != 2) continue;
+              for (User *writeUse : extract->users()) {
+                auto *write = dyn_cast<CallInst>(writeUse);
+                if (!stackRegister(write) || write->arg_size() != 2 ||
+                    write->getArgOperand(1) != extract || !write->use_empty()) {
+                  matched = false; break;
+                }
+                writes.push_back(write);
+              }
+            }
+            if (matched) {
+              // All CPU alternatives clear this aligned one-page range.
+              Value *address = call->getArgOperand(2);
+              FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
+              InlineAsm *barrier = InlineAsm::get(barrierType, "", "~{memory}", true);
+              builder.CreateCall(barrier);
+              for (uint64_t offset = 0; offset < 4096; offset += 8) {
+                Value *slot = builder.CreateConstGEP1_64(
+                    builder.getInt8Ty(), address, offset);
+                StoreInst *store = builder.CreateAlignedStore(
+                    builder.getInt64(0), slot, Align(8));
+                store->setVolatile(true);
+              }
+              builder.CreateCall(barrier);
+              Value *result = PoisonValue::get(call->getType());
+              result = builder.CreateInsertValue(result, builder.getInt64(0), 0);
+              result = builder.CreateInsertValue(result,
+                  builder.CreateConstGEP1_64(builder.getInt8Ty(), address, 4096), 1);
+              replacement = builder.CreateInsertValue(result, builder.getInt64(0), 2);
+              deadRegisterOps.push_back(read);
+              for (CallInst *write : writes) deadRegisterOps.push_back(write);
+            }
+          }
           if (rule == "annotation_nop" && isa<CallInst>(call) && call->use_empty() &&
               all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
             call->eraseFromParent(); ++changed; continue;
