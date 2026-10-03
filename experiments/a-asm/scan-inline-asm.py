@@ -54,30 +54,18 @@ FOREIGN_DIRS = (
     "hexagon", "loongarch", "m68k", "microblaze", "arc", "um",
 )
 
-# Inline asm in another ISA's glue (`foreign`) or a GPU directory (`gpu`).
-# It stays in the per-class table (cross-surface needs the mnemonics) but is
-# tagged by `isa_class`, so the x86 layer-4 number is the x86 subtotal.
-# Prefixed `kernel/` like NON_X86_FILES and the `.S` scanner; `isa_class`
-# receives repo-relative paths, so an unprefixed dir never matches.
+# Inline asm in a GPU directory (`gpu`), tagged so the x86 layer-4 number is
+# the x86 subtotal.  No `foreign` class: this scanner reads only `.c/.h`, and
+# other-ISA inline in a shared dir is `#ifdef`-guarded text it cannot see.
+# Prefixed `kernel/` like the `.S` scanner; `isa_class` receives
+# repo-relative paths, so an unprefixed dir never matches.
 NON_X86_DIRS = ("kernel/drivers/gpu/drm/amd/",
                 "kernel/drivers/gpu/drm/i915/",
                 "kernel/drivers/gpu/drm/xe/")
-NON_X86_FILES = (
-    "kernel/drivers/block/swim_asm.S",
-    "kernel/drivers/scsi/arm/acornscsi-io.S",
-    "kernel/drivers/net/wan/wanxlfw.S",
-    "kernel/drivers/memory/ti-emif-sram-pm.S",
-    "kernel/drivers/watchdog/octeon-wdt-nmi.S",
-    "kernel/drivers/soc/bcm/brcmstb/pm/s2-mips.S",
-    "kernel/drivers/soc/bcm/brcmstb/pm/s3-mips.S",
-)
-
 
 def isa_class(rel):
     if any(rel.startswith(d) for d in NON_X86_DIRS):
         return "gpu"
-    if rel in NON_X86_FILES:
-        return "foreign"
     return "x86"
 
 
@@ -779,11 +767,10 @@ def emit(scope):
                      "under `kernel/` excluding `arch/x86` and non-x86 source "
                      "trees (`drivers/.../<arch>`, `lib/*/<arch>`).  The "
                      "per-class table sums sites in AMD/Intel GPU "
-                     "directories (`gpu`) and `#ifdef`-guarded other-ISA asm "
-                     "inside generic `.c/.h` (`foreign`); the layer-4 CPU "
-                     "surface is the `ISA split` x86 subtotal.  The "
-                     "arch-x86-only byte counts are in the committed "
-                     "`SUMMARY-S.md` / `SUMMARY-C.md`.\n")
+                     "directories (`gpu`); the layer-4 CPU surface is the "
+                     "`ISA split` x86 subtotal.  The arch-x86-only byte "
+                     "counts are in the committed `SUMMARY-S.md` / "
+                     "`SUMMARY-C.md`.\n")
     lines.append("## Method\n")
     root_txt = "`kernel/arch/x86`" if not nonarch else "`kernel/` (non-arch)"
     lines.append(f"* Scan root: {root_txt}, extensions `.c` and `.h`, "
@@ -805,7 +792,7 @@ def emit(scope):
     lines.append(f"* classes with at least one site: {len(class_sites)}\n")
     if nonarch:
         lines.append(f"* ISA split: x86 {isa_sites['x86']}, "
-                     f"foreign {isa_sites['foreign']}, gpu {isa_sites['gpu']}\n")
+                     f"gpu {isa_sites['gpu']}\n")
     lines.append("## Per-class totals\n")
     lines.append("| class | sites | files | distinct forms | top mnemonics |")
     lines.append("|---|---:|---:|---:|---|")
@@ -847,10 +834,8 @@ def emit(scope):
     print(f"classified instruction sites: {total_sites}")
     print(f"distinct instruction forms: {distinct_forms}")
     if nonarch:
-        print(f"ISA x86={isa_sites['x86']} foreign={isa_sites['foreign']} "
-              f"gpu={isa_sites['gpu']}")
-        assert isa_sites["x86"] + isa_sites["foreign"] + isa_sites["gpu"] \
-            == total_sites
+        print(f"ISA x86={isa_sites['x86']} gpu={isa_sites['gpu']}")
+        assert isa_sites["x86"] + isa_sites["gpu"] == total_sites
     print()
     print(f"{'class':<16}{'sites':>8}{'files':>8}{'forms':>8}")
     for cls in CLASSES:

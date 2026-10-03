@@ -1,6 +1,6 @@
 # Inline assembly inventory — x86 C/H outside `kernel/arch/x86`
 
-Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding `arch/x86` and non-x86 source trees (`drivers/.../<arch>`, `lib/*/<arch>`).  The per-class table sums sites in AMD/Intel GPU directories (`gpu`) and `#ifdef`-guarded other-ISA asm inside generic `.c/.h` (`foreign`); the layer-4 CPU surface is the `ISA split` x86 subtotal.  The arch-x86-only byte counts are in the committed `SUMMARY-S.md` / `SUMMARY-C.md`.
+Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding `arch/x86` and non-x86 source trees (`drivers/.../<arch>`, `lib/*/<arch>`).  The per-class table sums sites in AMD/Intel GPU directories (`gpu`); the layer-4 CPU surface is the `ISA split` x86 subtotal.  The arch-x86-only byte counts are in the committed `SUMMARY-S.md` / `SUMMARY-C.md`.
 
 ## Method
 
@@ -15,7 +15,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * distinct instruction forms: **2025**
 * classes with at least one site: 14
 
-* ISA split: x86 4724, foreign 0, gpu 20
+* ISA split: x86 4724, gpu 20
 
 ## Per-class totals
 
