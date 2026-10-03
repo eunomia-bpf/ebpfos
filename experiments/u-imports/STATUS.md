@@ -1,9 +1,13 @@
 # U status (2026-10-03)
 
 - Latest controlled matching-image BusyBox set: 160/993 BPF compilations and
-  60/993 stock-verifier admissions. Exact notrace preemption thunk lowering
-  changed counts by 0/0; focused `rcu_is_watching` (outside the selected set)
-  compiled and loaded in four-vCPU KVM. Raw:
+  60/993 stock-verifier admissions. Generic typed per-CPU OR32 lowered
+  `__wake_up_klogd` IR and moved 50 selected roots to their next blocker,
+  but counts changed 0/0. Raw:
+  `results/u-busybox-percpu-or32-20261003/{full,target}/`; details:
+  `BUSYBOX-PERCPU-OR32.md`.
+- Prior exact notrace preemption thunk round changed counts 0/0; focused
+  `rcu_is_watching` outside the selected set loaded in four-vCPU KVM. Raw:
   `results/u-busybox-notrace-20261003/{full,target}/`; details:
   `BUSYBOX-NOTRACE-THUNK.md`.
 - Prior IRQ pair round increased the same set from 159/59 to 160/60 through

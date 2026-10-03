@@ -213,6 +213,17 @@ static bool percpuAnd32(const InlineAsm &assembly, const CallBase &call) {
              "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuOr32(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 3 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(32) &&
+         call.getArgOperand(2)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "orl $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuCmpxchg32(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 4 &&
          call.getType()->isStructTy() &&
@@ -771,8 +782,9 @@ static bool lowerPerCpuAddValue(
   return true;
 }
 
-static bool lowerPerCpuAnd32(
-    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+static bool lowerPerCpuBitwise32(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
+    AtomicRMWInst::BinOp operation) {
   auto *global = percpuGlobal(call->getArgOperand(0), percpu);
   if (!global || global->getName() == "this_cpu_off" ||
       call->getArgOperand(0)->stripPointerCasts() != global ||
@@ -781,7 +793,7 @@ static bool lowerPerCpuAnd32(
     return false;
   IRBuilder<> builder(call);
   Value *pointer = thisCpuPointer(builder, global);
-  builder.CreateAtomicRMW(AtomicRMWInst::And, pointer, call->getArgOperand(1),
+  builder.CreateAtomicRMW(operation, pointer, call->getArgOperand(1),
                           MaybeAlign(4), AtomicOrdering::SequentiallyConsistent);
   call->eraseFromParent();
   return true;
@@ -918,8 +930,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if (percpuAnd32(*assembly, *call) &&
-              lowerPerCpuAnd32(call, percpu)) {
+          if ((percpuAnd32(*assembly, *call) ||
+               percpuOr32(*assembly, *call)) &&
+              lowerPerCpuBitwise32(
+                  call, percpu, percpuOr32(*assembly, *call) ?
+                  AtomicRMWInst::Or : AtomicRMWInst::And)) {
             changed = true;
             continue;
           }
