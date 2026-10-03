@@ -211,6 +211,19 @@ def operation(row):
         if "btrq" in text and signature in ("void (ptr, i64)",
                                              "i8 (ptr, i64, ptr)"):
             return "bit64_reset", "ready"
+    if (asm == '.pushsection .smp_locks,"a"\n.balign 4\n'
+               '.long 671f - .\n.popsection\n671:\n\tlock btsl $2, $0' and
+            signature == "i8 (ptr, i32, ptr)" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=*m,={@ccc},I,*m,~{memory},~{dirflag},~{fpsr},~{flags}"):
+        return "bit32_set", "ready"
+    if (asm == "xchgw ${0:w}, $1" and
+            signature == "i16 (ptr, i16, ptr)" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"):
+        return "atomic_xchg16", "ready"
     if row["lowering"] == "atomic_xadd64" and signature == "i64 (ptr, i64, ptr)":
         return "atomic_fetch_add64", "ready"
     match = re.search(r"\b(?:lock\s+)?(cmpxchg|xchg|xadd|add|sub|inc|dec|and|or|xor)([blq])\b", text)
@@ -449,6 +462,8 @@ def main():
                     "bit64_reset": "kop_bit64_reset",
                     "bit64_reset_nolock": "kop_bit64_reset_nolock",
                     "bit64_set_nolock": "kop_bit64_set_nolock",
+                    "bit32_set": "ir_bit32_set",
+                    "atomic_xchg16": "effect_atomic_xchg16",
                     "compiler_barrier": "kop_compiler_barrier",
                     "pause": "kop_pause",
                     "fatal_bug": "effect_fatal_bug",

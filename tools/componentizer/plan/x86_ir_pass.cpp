@@ -112,6 +112,27 @@ static void describeAtomic8Effect(Module &M, FunctionCallee callee) {
   debug.finalize();
 }
 
+static void describeAtomicXchg16Effect(Module &M, FunctionCallee callee) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("word atomic effect requires BTF debug metadata");
+  DIBuilder debug(M, true);
+  DIFile *file = unit->getFile();
+  DIType *word = debug.createBasicType("unsigned short", 16, dwarf::DW_ATE_unsigned);
+  DIType *ptr = debug.createPointerType(nullptr, 64);
+  DIType *size = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  auto *type = debug.createSubroutineType(
+      debug.getOrCreateTypeArray({word, ptr, size, word}));
+  effect->setSubprogram(debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+  debug.finalize();
+}
+
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     const char *path = std::getenv("P_X86_RECORD");
@@ -548,6 +569,37 @@ struct Lower : PassInfoMixin<Lower> {
                 {call->getArgOperand(0), builder.getInt32(1),
                  builder.CreateTrunc(call->getArgOperand(1), builder.getInt8Ty())});
             call->eraseFromParent(); ++changed; continue;
+          } else if (rule == "effect_atomic_xchg16" && isa<CallInst>(call) &&
+                     call->arg_size() == 3 && call->getType()->isIntegerTy(16) &&
+                     call->getArgOperand(0)->getType()->isPointerTy() &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(16) &&
+                     call->getArgOperand(0)->stripPointerCasts() ==
+                         call->getArgOperand(2)->stripPointerCasts()) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_atomic_xchg16",
+                FunctionType::get(builder.getInt16Ty(),
+                                  {builder.getPtrTy(), builder.getInt32Ty(),
+                                   builder.getInt16Ty()}, false));
+            describeAtomicXchg16Effect(M, effect);
+            replacement = builder.CreateCall(effect,
+                {call->getArgOperand(0), builder.getInt32(2),
+                 call->getArgOperand(1)});
+          } else if (rule == "ir_bit32_set" && isa<CallInst>(call) &&
+                     call->arg_size() == 3 && call->getType()->isIntegerTy(8) &&
+                     call->getArgOperand(0)->getType()->isPointerTy() &&
+                     call->getArgOperand(1)->getType()->isIntegerTy(32) &&
+                     call->getArgOperand(0)->stripPointerCasts() ==
+                         call->getArgOperand(2)->stripPointerCasts()) {
+            Value *bit = call->getArgOperand(1);
+            Value *word = builder.CreateGEP(builder.getInt32Ty(),
+                call->getArgOperand(0), builder.CreateAShr(bit, builder.getInt32(5)));
+            Value *mask = builder.CreateShl(builder.getInt32(1),
+                builder.CreateAnd(bit, builder.getInt32(31)));
+            Value *old = builder.CreateAtomicRMW(AtomicRMWInst::Or, word, mask,
+                MaybeAlign(4), AtomicOrdering::SequentiallyConsistent);
+            replacement = builder.CreateZExt(builder.CreateICmpNE(
+                builder.CreateAnd(old, mask), builder.getInt32(0)),
+                builder.getInt8Ty());
           } else if (rule == "effect_io_port_write8" && isa<CallInst>(call) &&
                      call->arg_size() == 2 && call->getType()->isVoidTy() &&
                      call->getArgOperand(0)->getType()->isIntegerTy(8) &&
