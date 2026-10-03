@@ -1,0 +1,9 @@
+[
+  {
+    "opcode": "PAUSE",
+    "abi_asm": "pause",
+    "proof": "return_zero",
+    "semantic_id": "kop-pause-v1:no-architectural-state-change;spin-wait-hint",
+    "semantic": "no-architectural-state-change;spin-wait-hint"
+  }
+]
