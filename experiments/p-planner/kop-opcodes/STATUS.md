@@ -88,6 +88,17 @@ test inputs. Thus this pinned-image measurement also applies to that batch.
 It still does not measure composed BusyBox execution or an opcode lowering
 gain: the pinned image lacks these new descriptors.
 
+`INVLPG` is rank 68 in the residue and reaches 491 executed functions, with
+zero sole-form functions. The new typed pointer proof and bound
+`invlpg (%rdi); xor %eax,%eax` sequence passed the stock verifier in a real
+four-vCPU KVM guest. The JIT contained that sequence once; 16 runs on each
+vCPU returned zero and preserved map data. Image SHA256:
+`cdac923fc6cc1b94521334c93f4d0acbc076b8773fc0fa83b91bb82d5a462316`.
+Raw output is `results/p-kop-opcodes/invlpg-kvm/guest.log`. The test establishes
+bounded execution, not a direct measurement of TLB residency. The source asm
+passes an integer address, so P still needs a verifier-visible pointer path
+before this descriptor can affect BusyBox admission.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching

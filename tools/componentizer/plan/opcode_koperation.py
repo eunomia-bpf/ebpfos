@@ -23,7 +23,7 @@ PROOFS = {
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
                  "typed_effect": {"RDTSC", "RDTSCP", "CPUID",
-                                  "CLFLUSH", "CLFLUSHOPT", "CLWB"}}
+                                  "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
 TYPED_EFFECTS = {
     "RDTSC": ("u64=rdtsc()",
@@ -51,6 +51,8 @@ TYPED_EFFECTS = {
                    (("xor %eax, %eax", "XOR32rr"),)),
     "CLWB": ("clwb(*ptr);return=0",
              (("xor %eax, %eax", "XOR32rr"),)),
+    "INVLPG": ("invlpg(*ptr);return=0",
+               (("xor %eax, %eax", "XOR32rr"),)),
 }
 KFUNC_ABI = {
     "PAUSE": ("bpf_ebpfos_kop_compiler_barrier", "void()"),
@@ -60,6 +62,7 @@ KFUNC_ABI = {
     "CLFLUSH": ("bpf_ebpfos_kop_clflush", "u64(u8*)"),
     "CLFLUSHOPT": ("bpf_ebpfos_kop_clflushopt", "u64(u8*)"),
     "CLWB": ("bpf_ebpfos_kop_clwb", "u64(u8*)"),
+    "INVLPG": ("bpf_ebpfos_kop_invlpg", "u64(u8*)"),
 }
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}

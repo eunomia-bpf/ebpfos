@@ -18,7 +18,7 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 7)
+        self.assertEqual(len(recipes), 8)
         self.assertEqual(recipes[0]["native"], bytes.fromhex("f39031c0"))
         self.assertEqual(recipes[1]["native"],
                          bytes.fromhex("0f3148c1e2204809d0"))
@@ -27,6 +27,7 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(recipes[4]["native"], bytes.fromhex("0fae3f31c0"))
         self.assertEqual(recipes[5]["native"], bytes.fromhex("660fae3f31c0"))
         self.assertEqual(recipes[6]["native"], bytes.fromhex("660fae3731c0"))
+        self.assertEqual(recipes[7]["native"], bytes.fromhex("0f013f31c0"))
         with tempfile.TemporaryDirectory() as temporary:
             generated = pathlib.Path(temporary) / "opcode.h"
             emit_header(recipes, generated)

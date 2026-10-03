@@ -50,9 +50,9 @@ struct cpuid_result {
 	uint64_t ecx_edx;
 };
 
-static int run_cache_flush(struct btf *btf, const char *opcode,
-			   const char *function, const uint8_t *native,
-			   size_t native_len)
+static int run_pointer_effect(struct btf *btf, const char *opcode,
+			      const char *function, const uint8_t *native,
+			      size_t native_len)
 {
 	struct bpf_insn insns[16];
 	struct bpf_prog_info info = {};
@@ -433,12 +433,16 @@ int main(void)
 						  0x31, 0xc0};
 		static const uint8_t clwb[] = {0x66, 0x0f, 0xae, 0x37,
 					     0x31, 0xc0};
+		static const uint8_t invlpg[] = {0x0f, 0x01, 0x3f,
+					       0x31, 0xc0};
 
-		if (run_cache_flush(btf, "CLFLUSH", "bpf_ebpfos_kop_clflush",
+		if (run_pointer_effect(btf, "CLFLUSH", "bpf_ebpfos_kop_clflush",
 				    clflush, sizeof(clflush))) return 1;
-		if (run_cache_flush(btf, "CLFLUSHOPT", "bpf_ebpfos_kop_clflushopt",
+		if (run_pointer_effect(btf, "CLFLUSHOPT", "bpf_ebpfos_kop_clflushopt",
 				    clflushopt, sizeof(clflushopt))) return 1;
-		return run_cache_flush(btf, "CLWB", "bpf_ebpfos_kop_clwb",
-				       clwb, sizeof(clwb));
+		if (run_pointer_effect(btf, "CLWB", "bpf_ebpfos_kop_clwb",
+				       clwb, sizeof(clwb))) return 1;
+		return run_pointer_effect(btf, "INVLPG", "bpf_ebpfos_kop_invlpg",
+					  invlpg, sizeof(invlpg));
 	}
 }

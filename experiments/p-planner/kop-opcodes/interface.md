@@ -52,7 +52,13 @@ L1 checks the relevant CPU feature before emitting it. Lane P can bind a
 memory operand to this pointer when the original instruction addresses
 verifier visible memory.
 
-`cli`, `sti`, `pushf`/`popf`, MSR, CR moves, TLB operations,
+`INVLPG` uses the same verified-byte pointer ABI and emits the bound TLB
+invalidation followed by a zero return. The measured asm form takes an `i64`
+address. Lane P must retain or reconstruct pointer provenance through that
+integer representation; it cannot turn an arbitrary scalar into a checked
+pointer merely to select this KOperation.
+
+`cli`, `sti`, `pushf`/`popf`, MSR, CR moves, remaining TLB operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound

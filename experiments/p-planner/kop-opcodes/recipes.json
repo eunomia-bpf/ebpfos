@@ -47,5 +47,12 @@
     "proof": "typed_effect",
     "semantic_id": "kop-clwb-v1:clwb(*ptr);return=0",
     "semantic": "clwb(*ptr);return=0"
+  },
+  {
+    "opcode": "INVLPG",
+    "abi_asm": "invlpg (%rdi)",
+    "proof": "typed_effect",
+    "semantic_id": "kop-invlpg-v1:invlpg(*ptr);return=0",
+    "semantic": "invlpg(*ptr);return=0"
   }
 ]
