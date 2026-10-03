@@ -129,7 +129,9 @@ verdict) could pass.  It binds each row's `package_mask` to the evidence: for
 `faults=0`), and for the char `file_operations` route to the
 `difftest.mask` marker the driver derives from the package's `method-mask.h`;
 the claim must be a concrete `0x…` hex value (an empty claim would match any
-stats line) and the matching `M3_NET_STATS` line must report `linux=0`
+stats line), `mask=`/`faults=0`/`out=` are matched as whole tokens (so a
+longer `mask=0x7e0`/`faults=01`/decoy path does not satisfy the claim), and
+the matching `M3_NET_STATS` line must report `linux=0`
 `component>0` (a native fallback would still print the mask, with `linux>0`
 `component=0`) — so a stale, wrong or vacuous mask claim, or a run that
 silently fell back to native, fails for every route, not just net.  A

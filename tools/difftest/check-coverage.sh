@@ -191,7 +191,8 @@ for src, r in covered.items():
                          vtext):
             missing.append((src, ev, f"verdict kind != {r['difftest_kind']}"))
             continue
-        if f"out={os.path.join(root, ev, 'difftest')}" not in vtext:
+        if not re.search(rf"out={re.escape(os.path.join(root, ev, 'difftest'))}"
+                         r"(?=\s|$)", vtext):
             missing.append((src, ev, "verdict out != evidence dir"))
             continue
         # net_device_ops evidence carries the observed effect mask and fault
@@ -205,8 +206,9 @@ for src, r in covered.items():
             elif not stats:
                 mask_fail.append((src, ev, "no M3_NET_STATS line"))
             else:
-                want = f"mask={r['package_mask']}"
-                line = next((s for s in stats if want in s), None)
+                want = re.compile(rf"mask={re.escape(r['package_mask'])}"
+                                  r"(?![0-9a-fA-F])")
+                line = next((s for s in stats if want.search(s)), None)
                 if line is None:
                     mask_fail.append((src, ev, f"mask != {r['package_mask']}"))
                 else:
@@ -220,7 +222,7 @@ for src, r in covered.items():
                         mask_fail.append((src, ev,
                                           f"not a full component dispatch "
                                           f"({line.strip()})"))
-                if not any("faults=0" in s for s in stats):
+                if not any(re.search(r"faults=0(?![0-9])", s) for s in stats):
                     mask_fail.append((src, ev, "faults != 0"))
         else:
             # Non-net routes (char fops) record the mask they loaded in a
