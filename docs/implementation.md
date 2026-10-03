@@ -126,7 +126,8 @@ Paused: X (paper draft
   the driver derives from the package's `method-mask.h`.  The scan accepts the
   old `compile` column name, and fails on `FIELDS_DRIFT`/`SKIPPED_TABLES` if
   `run.py`'s field names or a coverage-shaped table change, so the claim
-  cannot silently shrink.
+  cannot silently shrink; a manifest with a missing column, a duplicate
+  `source` row or an unknown `route` fails (`MANIFEST_*`).
 - Differential drivers fixed and re-verified (contributor duty): a source removed in
   `2edf90a1` (`cmd/ebpfos-sha256.c`) left all three char/net/veth drivers
   unable to compile at HEAD; dropping the link input (the load path no longer

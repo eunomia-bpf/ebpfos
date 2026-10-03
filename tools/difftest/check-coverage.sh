@@ -83,9 +83,33 @@ for line in open(run_py, encoding="utf-8"):
 need = {"package_compile", "load", "takeover", "source", "kind"}
 field_drift = sorted(need - set(fields)) if fields else sorted(need)
 
+required = ("source", "candidate", "kind", "route", "package_mask",
+            "difftest_kind", "driver", "evidence", "fixture")
 covered = {}
-for r in csv.DictReader(open(manifest), delimiter="\t"):
-    covered[r["source"]] = r
+manifest_dupes, manifest_wrong_kind = [], []
+with open(manifest, encoding="utf-8") as fh:
+    rd = csv.DictReader(fh, delimiter="\t")
+    manifest_missing = sorted(set(required) - set(rd.fieldnames or []))
+    for r in rd:
+        src = r.get("source")
+        if src in covered:
+            manifest_dupes.append(src)
+        covered[src] = r
+        # The route decides which mask evidence is required; keep it to the
+        # two routes the guard knows how to bind.
+        if r.get("route") not in ("net_device_ops", "file_operations"):
+            manifest_wrong_kind.append((src, r.get("route")))
+
+# A malformed manifest must fail before anything reads a column by name, so
+# the report names the defect instead of dying in a KeyError.
+if manifest_missing or manifest_dupes or manifest_wrong_kind:
+    if manifest_missing:
+        print(f"  MANIFEST_COLUMNS missing {manifest_missing}")
+    for src in manifest_dupes:
+        print(f"  MANIFEST_DUPLICATE {src}: repeated row (later silently wins)")
+    for src, route in manifest_wrong_kind:
+        print(f"  MANIFEST_ROUTE {src}: unknown route {route!r} (mask unbound)")
+    raise SystemExit(1)
 
 # The admitted-fixture set above mirrors run.py's FIXTURES.  Assert the
 # manifest covers every non-source-derived fixture name, so a new fixture
