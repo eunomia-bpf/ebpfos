@@ -184,6 +184,22 @@ def isa_split(files_tsv, isa_col, occ_col):
 s_split = isa_split("nonarch-s-files.tsv", "isa", "occurrences")
 assert s_split["x86"] + s_split["foreign"] + s_split["gpu"] == sum(b.values())
 assert s_split["foreign"] == 1375 and s_split["gpu"] == 3519, s_split
+_sS = open(os.path.join(here, "SUMMARY-S.md")).read()
+assert "- Files scanned: **148**" in _sS
+assert "- Distinct forms: **1809**" in _sS
+assert "- Total form occurrences: **23279**" in _sS
+_sC = open(os.path.join(here, "SUMMARY-C.md")).read()
+assert "| **total** | **1440** | **162** | **936** | |" in _sC
+assert "* distinct instruction forms: **936**" in _sC
+assert "* classified instruction sites: **1440**" in _sC
+_nS = open(os.path.join(here, "SUMMARY-nonarch.md")).read()
+assert "- Files scanned: **52**" in _nS
+assert "- Distinct forms: **1156**" in _nS
+assert "- Total form occurrences: **12008**" in _nS
+_nC = open(os.path.join(here, "SUMMARY-nonarch-C.md")).read()
+assert "| **total** | **4744** | **131** | **2025** | |" in _nC
+assert "* distinct instruction forms: **2025**" in _nC
+assert "* classified instruction sites: **4744**" in _nC
 for f in ("SUMMARY-nonarch.md", "SUMMARY-nonarch-C.md"):
     txt = open(os.path.join(here, f)).read()
     assert "ISA split" in txt, f
