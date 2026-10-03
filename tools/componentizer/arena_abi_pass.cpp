@@ -446,6 +446,50 @@ public:
           continue;
         }
       }
+      if (plainMultiply && plainMultiply->getOpcode() == Instruction::Mul &&
+          plainMultiply->hasOneUse()) {
+        Value *wide = operand64(plainMultiply->getOperand(0));
+        Value *narrow = operand64(plainMultiply->getOperand(1));
+        Value *shiftBy = operand64(shift->getOperand(1));
+        if (wide && narrow && !narrow->getType()->isIntegerTy(32))
+          std::swap(wide, narrow);
+        if (wide && narrow && shiftBy && narrow->getType()->isIntegerTy(32)) {
+          IRBuilder<> builder(truncation);
+          builder.SetCurrentDebugLocation(truncation->getDebugLoc());
+          wide = builder.CreateZExtOrTrunc(wide, builder.getInt64Ty());
+          narrow = builder.CreateZExt(narrow, builder.getInt64Ty());
+          shiftBy = builder.CreateZExtOrTrunc(shiftBy, builder.getInt64Ty());
+          Value *mask = builder.getInt64(0xffffffffULL);
+          Value *p0 = builder.CreateMul(builder.CreateAnd(wide, mask), narrow);
+          Value *p1 = builder.CreateMul(builder.CreateLShr(wide, 32), narrow);
+          Value *middle = builder.CreateAdd(builder.CreateLShr(p0, 32),
+                                             builder.CreateAnd(p1, mask));
+          Value *low = builder.CreateOr(builder.CreateAnd(p0, mask),
+                                        builder.CreateShl(middle, 32));
+          Value *high = builder.CreateAdd(builder.CreateLShr(p1, 32),
+                                          builder.CreateLShr(middle, 32));
+          Value *amount = builder.CreateAnd(shiftBy, builder.getInt64(63));
+          Value *small = builder.CreateOr(
+              builder.CreateLShr(low, amount),
+              builder.CreateShl(high, builder.CreateAnd(
+                  builder.CreateSub(builder.getInt64(64), amount),
+                  builder.getInt64(63))));
+          small = builder.CreateSelect(
+              builder.CreateICmpEQ(shiftBy, builder.getInt64(0)), low, small);
+          Value *large = builder.CreateLShr(high, amount);
+          Value *result = builder.CreateSelect(
+              builder.CreateICmpULT(shiftBy, builder.getInt64(64)), small,
+              builder.CreateSelect(
+                  builder.CreateICmpULT(shiftBy, builder.getInt64(128)),
+                  large, builder.getInt64(0)));
+          truncation->replaceAllUsesWith(
+              builder.CreateTruncOrBitCast(result, truncation->getType()));
+          truncation->eraseFromParent();
+          RecursivelyDeleteTriviallyDeadInstructions(shift);
+          ++lowered;
+          continue;
+        }
+      }
       if (!truncation->getType()->isIntegerTy(64)) continue;
       auto *sum = dyn_cast<BinaryOperator>(shift->getOperand(0));
       if (!sum || sum->getOpcode() != Instruction::Add || !sum->hasOneUse())
