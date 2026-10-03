@@ -79,7 +79,11 @@ Paused: X (paper draft
   reproduced byte-for-byte against HEAD in that order, that each scan
   reconciles, that the
   STATUS per-class/subtotal/grand table equals the scans, and that the
-  cross-surface table has no unclassified difference.
+  cross-surface table has no unclassified difference.  It also asserts
+  form-coverage *values* (no `?` row and at least one mnemonic in the lowering
+  table) because the byte-diff only proves reproducibility, and
+  `form-coverage.py` now exits non-zero on a missing lowering table or
+  inventory instead of degrading silently to all-`?` coverage.
 - Generated-package differential (contributor duty, `a4f0b07`): the auto-generated char
   package (`tools/componentizer/package/build.py` from unchanged
   `drivers/char/mem.c`, `null+zero+full` fops, mask `0xce`) takes over
@@ -119,17 +123,20 @@ Paused: X (paper draft
   fixture cannot silently broaden the claim.  A full-pass row outside the
   mirrored fixture set now fails the check (`OFF_ADMITTED`), as does a
   manifest row whose source no longer reaches full-pass anywhere (`STALE`),
-  instead of being silently dropped; evidence must record a zero guest exit
-  (`GUEST_LINUX_RC=0`) and a `verdict.txt` naming `vs component(guest)`, the
-  row's `difftest_kind` and its own evidence `out=` (the guest log does not
-  name the adapter); every row's `package_mask` is bound to the evidence — net
-  rows to the `M3_NET_STATS mask=` line, which must also report `linux=0`
-  `component>0` `faults=0`, the char row to the `difftest.mask` marker the
-  driver derives from the package's `method-mask.h`, and the char row
-  additionally to `M3_FOPS_STATS linux=0` (the route's native-fallback count,
-  so a merely-loaded package that never dispatched cannot pass); claim, mask,
-  faults and verdict path are matched as whole tokens.  The scan accepts the
-  old `compile` column name, and fails on `FIELDS_DRIFT`/`SKIPPED_TABLES` if
+  instead of being silently dropped; evidence must record exactly one zero
+  guest exit (`GUEST_LINUX_RC=0`, bound to the run, so a replayed log with a
+  stale passing line fails) and a `verdict.txt` naming `vs component(guest)`,
+  the row's `difftest_kind` and its own evidence `out=` (the guest log does
+  not name the adapter); every row's `package_mask` is bound to the evidence —
+  net rows to the `M3_NET_STATS mask=` lines, all of which must report
+  `linux=0 component>0 faults=0`, the char row to the `difftest.mask` marker
+  the driver derives from the package's `method-mask.h`, and the char row
+  additionally to every `M3_FOPS_STATS` line reading `linux=0` (the route's
+  native-fallback count, so neither a merely-loaded package nor a later
+  fallback batch that never dispatched can pass); claim, mask, faults and
+  verdict path are matched as whole tokens.
+  The scan accepts the old `compile` column name, and fails on
+  `FIELDS_DRIFT`/`SKIPPED_TABLES` if
   `run.py`'s field names or a coverage-shaped table change, so the claim
   cannot silently shrink; a manifest with a missing column, a duplicate
   `source` row, an unknown `route` or a `kind` the batch run does not observe
