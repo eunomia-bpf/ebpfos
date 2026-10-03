@@ -208,18 +208,25 @@ static bool entryDereference(Value *argument, Function &function,
   return false;
 }
 
-// A conditional direct scalar access can also justify a diagnostic map root.
-// Keep a null-tested argument unbound: its original entry path may return
-// without touching memory. Loaded pointers remain outside this rule.
-static bool conditionalScalarAccess(Value *argument, Function &function) {
-  bool accesses = false;
+static bool testsNull(Value *argument, Function &function) {
   for (Instruction &instruction : instructions(function)) {
     if (auto *compare = dyn_cast<ICmpInst>(&instruction))
       if (compare->isEquality())
         for (unsigned side = 0; side < 2; ++side)
           if (isa<ConstantPointerNull>(compare->getOperand(1 - side)) &&
               getUnderlyingObject(compare->getOperand(side)) == argument)
-            return false;
+            return true;
+  }
+  return false;
+}
+
+// A conditional direct scalar access can also justify a diagnostic map root.
+// Keep a null-tested argument unbound: its original entry path may return
+// without touching memory. Loaded pointers remain outside this rule.
+static bool conditionalScalarAccess(Value *argument, Function &function) {
+  if (testsNull(argument, function)) return false;
+  bool accesses = false;
+  for (Instruction &instruction : instructions(function)) {
     Value *pointer = nullptr;
     if (auto *load = dyn_cast<LoadInst>(&instruction)) {
       if (!load->getType()->isPointerTy()) pointer = load->getPointerOperand();
@@ -779,8 +786,10 @@ public:
             indices.push_back(candidate);
             break;
           }
-      // A complete diagnostic graph can bind another required argument even
-      // when the direct scalar walk already selected a different root.
+      // A complete diagnostic graph can bind another pointer argument even
+      // when its dereference depends on source data. An explicit null test
+      // retains the caller's null choice; otherwise the graph supplies a
+      // valid non-null diagnostic object without changing the source body.
       const char *graphArguments = std::getenv("P_ROOT_GRAPH_ARGUMENTS");
       const char *graphMode = std::getenv("P_ROOT_POINTER_GRAPH");
       if (all && graphArguments && StringRef(graphArguments) == "1" &&
@@ -789,7 +798,8 @@ public:
              candidate < call->arg_size() && candidate < entries; ++candidate) {
           if (llvm::is_contained(indices, candidate) ||
               !isa<ConstantPointerNull>(call->getArgOperand(candidate)) ||
-              !entryDereference(target->getArg(candidate), *target) ||
+              (!entryDereference(target->getArg(candidate), *target) &&
+               testsNull(target->getArg(candidate), *target)) ||
               call->arg_size() >= entries) continue;
           PointerGraph model(module.getDataLayout(), se, *target, bytes,
                              entries - call->arg_size() + 1);

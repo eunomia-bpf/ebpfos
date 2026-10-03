@@ -54,12 +54,19 @@ def main():
         '  br i1 %missing, label %done, label %copy\ncopy:\n'
         '  %slot = getelementptr i8, ptr %source, i64 8'
     ).replace('  ret i32 %sum\n}', '  ret i32 %sum\ndone:\n  ret i32 %scalar\n}')
+    conditional = SOURCE.replace(
+        '  %slot = getelementptr i8, ptr %source, i64 8',
+        '  %skip = icmp eq i32 %scalar, 0\n'
+        '  br i1 %skip, label %done, label %copy\ncopy:\n'
+        '  %slot = getelementptr i8, ptr %source, i64 8'
+    ).replace('  ret i32 %sum\n}', '  ret i32 %sum\ndone:\n  ret i32 %scalar\n}')
     cases = {
         'required': (SOURCE, True, 2),
         'interior-required': (INTERIOR_SOURCE, True, 1),
         'interior-disabled': (INTERIOR_SOURCE, False, 0),
         'disabled': (SOURCE, False, 1),
         'nullable': (nullable, True, 1),
+        'conditional-pointer': (conditional, True, 2),
         'dynamic-copy': (SOURCE.replace('i64 16, i1 false', 'i64 %length, i1 false'), True, 0),
         'volatile-copy': (SOURCE.replace('i64 16, i1 false', 'i64 16, i1 true'), True, 0),
         'oversized-copy': (SOURCE.replace('i64 16, i1 false', 'i64 512, i1 false'), True, 0),
@@ -88,9 +95,11 @@ def main():
                 assert 'ptr null' not in call, 'a preselected output must not suppress the required interior input'
                 assert 'alloca [32 x i8]' in entry
                 assert 'getelementptr i8, ptr %root.object' in entry
+            elif name == 'conditional-pointer':
+                assert 'ptr null' not in call, 'a complete conditional pointer graph must be bound'
             elif name in {'disabled', 'nullable', 'interior-disabled'}:
                 assert 'ptr null' in call, 'disabled or nullable additional input must stay unbound'
-        print('PASS: copied pointers and both required inputs constructed; source body preserved; '
+        print('PASS: copied and conditional pointers constructed; source body preserved; '
               'nullable inputs and unsupported copy extents retain established contracts')
 
 
