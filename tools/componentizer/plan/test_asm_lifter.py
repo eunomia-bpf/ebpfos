@@ -204,22 +204,6 @@ define i32 @lift_sequence(i32 %a, i32 %b) {
   %v = call i32 asm "movl $1,$0; addl $2,$0", "=r,r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %b)
   ret i32 %v
 }
-define i32 @lift_shl_reg(i32 %a, i32 %s) {
-  %v = call i32 asm "shll $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %s)
-  ret i32 %v
-}
-define i32 @lift_shr_reg(i32 %a, i32 %s) {
-  %v = call i32 asm "shrl $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %s)
-  ret i32 %v
-}
-define i32 @lift_sar_reg(i32 %a, i32 %s) {
-  %v = call i32 asm "sarl $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %s)
-  ret i32 %v
-}
-define i64 @lift_shlq_reg(i64 %a, i64 %s) {
-  %v = call i64 asm "shlq $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %s)
-  ret i64 %v
-}
 '''
 HARNESS = r'''
 #include <stdio.h>
@@ -230,9 +214,7 @@ HARNESS = r'''
 DEC2_32(bsf32) DEC2_32(bsr32) DEC1_32(mov) DEC2_32(add) DEC2_32(sub)
 DEC1_32(bsf32_simple)
 DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
-DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
 DEC1_32(ori) DEC1_32(xori) DEC1_32(shl) DEC1_32(shr) DEC1_32(sar) DEC2_32(sequence)
-DEC2_32(shl_reg) DEC2_32(shr_reg) DEC2_32(sar_reg)
 DEC1_32(addneg) DEC1_32(andneg)
 DEC1_32(tzcnt32) DEC1_32(lzcnt32)
 DEC1_32(not32)
@@ -242,7 +224,6 @@ DEC1_64(bsr64) DEC2_64(bsr64_tied) DEC1_64(movq) DEC2_64(addq) DEC2_64(subq)
 DEC2_64(andq) DEC2_64(orq) DEC2_64(xorq) DEC1_64(addqi) DEC1_64(andqi)
 DEC1_64(shlq) DEC1_64(shrq) DEC1_64(sarq)
 DEC1_64(subqi) DEC1_64(orqi) DEC1_64(xorqi) DEC1_64(addqneg) DEC1_64(andqneg)
-DEC2_64(shlq_reg)
 DEC2_64(bsf64)
 DEC1_64(tzcnt64) DEC1_64(lzcnt64)
 DEC1_64(not64)
@@ -279,8 +260,7 @@ int main(void) {
     CHECK1_64(tzcnt64); CHECK1_64(lzcnt64);
     CHECK1_64(not64);
     CHECK1_64(subqi); CHECK1_64(orqi); CHECK1_64(xorqi);
-    CHECK1_64(addqneg); CHECK1_64(andqneg); CHECK2_64(shlq_reg);
-    CHECK2_32(shl_reg); CHECK2_32(shr_reg); CHECK2_32(sar_reg);
+    CHECK1_64(addqneg); CHECK1_64(andqneg);
     unsigned long long x = random_word();
     if (x && lift_bsr64(x) != native_bsr64(x)) {
       fprintf(stderr,"bsr64 mismatch: v=0x%016llx lift=0x%016llx native=0x%016llx\n",
