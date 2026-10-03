@@ -73,6 +73,34 @@ typed component binding for those edges. Reading arbitrary scalar addresses
 through a probe helper or casting them to a BTF type would conceal the missing
 pointer proof and is not an accepted verifier fix.
 
+## Invalid-access follow-up
+
+The current merged 999-function run has **31** invalid-access first failures:
+27 scalar dereferences and four bounded-map offset failures, extracted from
+raw guest logs by `audit.py` into
+`results/v-preempt-balance-999-20261003/audit/`. For example,
+`recalc_sigpending_tsk` loads `t->signal` from a 4096-byte compatibility map
+at offset 1488; the verifier correctly treats the loaded bits as a scalar and
+rejects the following dereference at offset 80. The source pointer graph has
+an external call escape and a 1552-byte root, so its current finite stack
+mirror cannot supply that native pointer identity. `lookup_constant` has an
+unbounded string traversal and an unbound string argument; it also fails after
+a typed fentry trial (`results/v-lookup-fentry-one-20261003/`).
+
+`mod_node_page_state` first accesses a real field at offset 4160, beyond the
+4096-byte diagnostic map. An experiment with an 8192-byte map
+(`results/v-pgdat-root8192-one-20261003/`) cleared that bounds error but
+then failed because a loaded per-CPU pointer was scalar; it admitted **0/1**.
+`get_task_pid` with a typed fentry argument cleared its initial scalar access
+but then failed on a native `struct pid` refcount write that the verifier
+correctly permits only as a read
+(`results/v-taskpid-fentry-one-20261003/`, **0/1**). No verifier budget or
+semantic rule was changed. The measured movement from these invalid-access
+trials is **0 compiled and 0 admitted**; no invalid-access compiler rule is
+landed. A live typed pointer binding and a corresponding policy-free write
+operation would need to be established before these source operations could
+run as composed components.
+
 ## Historical 993-function audit
 
 Input: the older 993-function selection in
