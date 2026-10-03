@@ -11,7 +11,7 @@ Four scans, each deterministic and self-reconciling:
 | `s-files.tsv`, `s-directives.tsv`, `SUMMARY-S.md` | `scan-asm-files.py` | `.S/.s/.asm` files under `kernel/arch/x86` (148 files, 1809 distinct forms, 23279 form occurrences) |
 | `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md` | `scan-inline-asm.py` | inline asm in `.c/.h` under `kernel/arch/x86` (162 files, 936 distinct forms, 1440 instruction sites) |
 | `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7051 / foreign 1438 / gpu 3519) |
-| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (132 files, 2026 distinct forms, 4745 sites) |
+| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (132 files, 2026 distinct forms, 4745 sites; ISA split x86 3461 / foreign 1264 / gpu 20) |
 
 Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
@@ -158,9 +158,9 @@ because they are real operations.
 The non-arch columns are the `--whole-tree` scans: `.S` 7051 x86
 machine-code occurrences in 33 files (`lib/crypto/x86` 20, `lib/crc/x86` 1
 template + 4 variants, plus generic `.S`), on top of 1438 foreign and 3519
-GPU occurrences; inline 4745 sites in 132 files (4725 x86 + 20 in the
-`drivers/gpu/drm/{amd,i915,xe}` dirs), so the layer-4 CPU surface is each
-scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
+GPU occurrences; inline 4745 sites in 132 files (3461 x86 + 1264 foreign +
+20 in the `drivers/gpu/drm/{amd,i915,xe}` dirs), so the layer-4 CPU surface
+is each scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
 `SUMMARY-nonarch-C.md`.
 
 ## Notes and limits
@@ -210,21 +210,31 @@ scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   total by ~940 sites (`lib/raid/xor/alpha`, `lib/raid/xor/sparc`,
   `lib/raid/xor/s390`, `lib/raid6/loongarch`, ...); the `.S` scan's
   directory prune compared the child path directly and was unaffected.
-  Inline asm inside a shared directory under `#ifdef CONFIG_<other arch>`
-  (`lib/raid6/rvv.c`, `lib/raid6/loongarch_simd.c`, `drivers/video/fbdev/
-  atafb_utils.h`) is still included: the scan is textual and does not
-  evaluate `#ifdef`, as `SUMMARY-C.md` states.
+  Other-ISA `.c/.h` files that live under *generic* directories — selected by
+  `CONFIG_<other arch>` in the Makefiles (`lib/raid6/rvv.c` under
+  CONFIG_RISCV_ISA_V, `loongarch_simd.c`, `drivers/perf/arm_v7_pmu.c`,
+  `drivers/bus/arm-cci.c`, `drivers/clk/pxa/*`, `include/linux/arm-smccc.h`,
+  `vmwgfx_msg_arm64.h`, sparc/pxa/xtensa drivers, ...) — escaped both prunes;
+  their 1264 sites were counted in the x86 subtotal.  `scan-inline-asm.py`
+  now tags them `foreign` per file (`NON_X86_FILES` + the libstub `<arch>`
+  suffix list), the same split the `.S` scanner makes, so the layer-4 CPU
+  surface is the `isa x86` subtotal.  Inline asm inside an x86-compiled
+  *shared* file under `#ifdef CONFIG_<other arch>` is still x86: the scan is
+  textual and does not evaluate `#ifdef`, as `SUMMARY-C.md` states.
 - The `--whole-tree` per-class tables are **not** x86-only: the `.S` table
   sums `foreign` (other-ISA firmware `.S`) + `gpu` (AMD/Intel `.S`), and the
-  inline table sums sites in `drivers/gpu/drm/{amd,i915,xe}`.  They stay in
-  the table because `cross-surface-check.py` needs their mnemonics, and the
-  x86 layer-4 surface is read off as the `isa x86` subtotal (the `.S` files
-  table's `isa` column + `occurrences` column, and the inline ISA split line).
+  inline table sums `foreign` (other-ISA `.c/.h`) + `gpu` sites in
+  `drivers/gpu/drm/{amd,i915,xe}`.  They stay in the table because
+  `cross-surface-check.py` needs their mnemonics, and the x86 layer-4 surface
+  is read off as the `isa x86` subtotal (the `.S` files table's `isa` column
+  + `occurrences` column, and the inline ISA split line).
   The inline `NON_X86_DIRS` allowlist was unprefixed (`drivers/...`) while
   `isa_class` receives repo-relative paths, so it never matched: the split
   reported `gpu 0` and 20 `i915_memcpy.c` sites were counted x86.  Now
-  prefixed, the split is `x86 4725 / gpu 20`; `check.sh` asserts both
-  subtotals so the split cannot silently drift.
+  prefixed, and with the per-file `foreign` tag above, the split is
+  `x86 3461 / foreign 1264 / gpu 20`; `check.sh` re-imports the scanner's
+  `isa_class` and asserts the file split equals these subtotals, so the split
+  cannot silently drift.
 - The scans read the **kernel working tree**: a concurrent uncommitted edit
   under `kernel/**/*.{c,h,S}` changes a deliverable with no a-asm change
   being due, so `check.sh` names that cause in its `FAIL drift:` line.  The

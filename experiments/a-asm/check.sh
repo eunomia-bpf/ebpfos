@@ -217,17 +217,29 @@ for f in ("SUMMARY-nonarch.md", "SUMMARY-nonarch-C.md"):
     assert "ISA split" in txt, f
 assert "ISA split: `x86` 7051" in open(
     os.path.join(here, "SUMMARY-nonarch.md")).read()
-assert "ISA split: x86 4725" in open(
+assert "ISA split: x86 3461" in open(
+    os.path.join(here, "SUMMARY-nonarch-C.md")).read()
+assert "foreign 1264" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
 assert "gpu 20" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
-i_gpu = sum(1 for r in csv.DictReader(
-    open(os.path.join(here, "nonarch-inline-asm.tsv")), delimiter="\t")
-    if r["path"].startswith(("kernel/drivers/gpu/drm/amd/",
-                             "kernel/drivers/gpu/drm/i915/",
-                             "kernel/drivers/gpu/drm/xe/")))
-assert i_gpu == 20, i_gpu
-assert sum(ni.values()) - i_gpu == 4725, sum(ni.values())
+# The inline split is a classification the inline scanner's own `isa_class`
+# defines; re-import it (never hand-copy the list) and assert the file split
+# equals the pinned subtotals, so a drift between a file list and the summary
+# — the defect this guard was added for — fails here rather than silently.
+sys.path.insert(0, here)
+import importlib.util as _ilu
+_s = _ilu.spec_from_file_location(
+    "scan_inline", os.path.join(here, "scan-inline-asm.py"))
+_m = _ilu.module_from_spec(_s)
+_s.loader.exec_module(_m)
+i_split = collections.Counter()
+for _r in csv.DictReader(
+        open(os.path.join(here, "nonarch-inline-asm.tsv")), delimiter="\t"):
+    i_split[_m.isa_class(_r["path"])] += 1
+assert i_split["x86"] == 3461 and i_split["foreign"] == 1264 \
+    and i_split["gpu"] == 20, i_split
+assert sum(i_split.values()) == sum(ni.values())
 print(f"RECONCILE grand={grand} arch_primitive={prim} "
       f"cross_surface_differences={len(rows)} status_table_classes={len(table)}")
 PY

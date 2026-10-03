@@ -54,18 +54,64 @@ FOREIGN_DIRS = (
     "hexagon", "loongarch", "m68k", "microblaze", "arc", "um",
 )
 
-# Inline asm in a GPU directory (`gpu`), tagged so the x86 layer-4 number is
-# the x86 subtotal.  No `foreign` class: this scanner reads only `.c/.h`, and
-# other-ISA inline in a shared dir is `#ifdef`-guarded text it cannot see.
-# Prefixed `kernel/` like the `.S` scanner; `isa_class` receives
-# repo-relative paths, so an unprefixed dir never matches.
+# Inline asm in a GPU directory is tagged `gpu`; a non-x86 single-arch file
+# (wholly another ISA, or an `<arch>`-guarded header) is tagged `foreign`, so
+# the x86 layer-4 number is read off as the `isa x86` subtotal — the same
+# per-file split `scan-asm-files.py` makes.  Inline asm inside a *shared*
+# x86-compiled file under `#ifdef CONFIG_<other arch>` cannot be seen
+# textually and stays x86.  Prefixed `kernel/` like the `.S` scanner;
+# `isa_class` receives repo-relative paths, so an unprefixed dir never
+# matches.
 NON_X86_DIRS = ("kernel/drivers/gpu/drm/amd/",
                 "kernel/drivers/gpu/drm/i915/",
                 "kernel/drivers/gpu/drm/xe/")
 
+# `.c/.h` selected by `CONFIG_<other arch>` in the kernel Makefiles
+# (`lib/raid6/rvv.c` under CONFIG_RISCV_ISA_V, `arm_v7_pmu.c` under
+# CONFIG_ARM_PMU, ...), or an `<arch>`-suffixed header, so the x86 build never
+# compiles them.  Listed per-file like `NON_X86_FILES` in the `.S` scanner; an
+# inline-asm block `#ifdef`-guarded inside an x86-compiled *shared* file is
+# not listed — the textual scan cannot see it and means the tag is imperfect.
+NON_X86_FILES = (
+    "kernel/lib/raid6/rvv.c",                       # RISC-V vector
+    "kernel/lib/raid6/recov_rvv.c",
+    "kernel/lib/raid6/loongarch_simd.c",            # LoongArch SIMD
+    "kernel/lib/raid6/recov_loongarch_simd.c",
+    "kernel/lib/raid6/recov_s390xc.c",              # s390 z/Architecture
+    "kernel/drivers/bus/arm-cci.c",                 # ARM CCI
+    "kernel/drivers/perf/arm_v6_pmu.c",             # ARM PMU
+    "kernel/drivers/perf/arm_v7_pmu.c",
+    "kernel/drivers/perf/arm_xscale_pmu.c",
+    "kernel/drivers/perf/riscv_pmu_sbi.c",          # RISC-V SBI PMU
+    "kernel/drivers/clk/pxa/clk-pxa.c",             # Intel PXA (ARM)
+    "kernel/drivers/clk/pxa/clk-pxa25x.c",
+    "kernel/drivers/clk/pxa/clk-pxa27x.c",
+    "kernel/drivers/clk/pxa/clk-pxa3xx.c",
+    "kernel/drivers/cpufreq/sparc-us2e-cpufreq.c",  # SPARC
+    "kernel/drivers/cpufreq/sparc-us3-cpufreq.c",
+    "kernel/drivers/gpio/gpio-xtensa.c",            # Xtensa
+    "kernel/drivers/misc/lkdtm/powerpc.c",          # powerpc
+    "kernel/drivers/mtd/maps/pxa2xx-flash.c",       # Intel PXA (ARM)
+    "kernel/drivers/usb/gadget/udc/pxa25x_udc.c",   # Intel PXA (ARM)
+    "kernel/drivers/char/agp/parisc-agp.c",         # PA-RISC
+    "kernel/drivers/soc/bcm/brcmstb/pm/pm-mips.c",  # MIPS
+    "kernel/sound/soc/au1x/ac97c.c",                # MIPS Au1x
+    "kernel/sound/soc/au1x/psc-ac97.c",
+    "kernel/include/linux/arm-smccc.h",             # ARM SMCCC
+    "kernel/drivers/gpu/drm/vmwgfx/vmwgfx_msg_arm64.h",  # aarch64
+)
+
+# libstub builds one image per arch from one directory; the `<arch>`-suffixed
+# source is that arch's, not x86's.
+FOREIGN_ARCH_SUFFIXES = ("arm32-stub.c", "arm64.c", "loongarch.c",
+                         "riscv-stub.c")
+
+
 def isa_class(rel):
     if any(rel.startswith(d) for d in NON_X86_DIRS):
         return "gpu"
+    if rel in NON_X86_FILES or rel.rsplit("/", 1)[-1] in FOREIGN_ARCH_SUFFIXES:
+        return "foreign"
     return "x86"
 
 
@@ -792,6 +838,7 @@ def emit(scope):
     lines.append(f"* classes with at least one site: {len(class_sites)}\n")
     if nonarch:
         lines.append(f"* ISA split: x86 {isa_sites['x86']}, "
+                     f"foreign {isa_sites['foreign']}, "
                      f"gpu {isa_sites['gpu']}\n")
     lines.append("## Per-class totals\n")
     lines.append("| class | sites | files | distinct forms | top mnemonics |")
@@ -834,8 +881,10 @@ def emit(scope):
     print(f"classified instruction sites: {total_sites}")
     print(f"distinct instruction forms: {distinct_forms}")
     if nonarch:
-        print(f"ISA x86={isa_sites['x86']} gpu={isa_sites['gpu']}")
-        assert isa_sites["x86"] + isa_sites["gpu"] == total_sites
+        print(f"ISA x86={isa_sites['x86']} foreign={isa_sites['foreign']} "
+              f"gpu={isa_sites['gpu']}")
+        assert (isa_sites["x86"] + isa_sites["foreign"]
+                + isa_sites["gpu"] == total_sites)
     print()
     print(f"{'class':<16}{'sites':>8}{'files':>8}{'forms':>8}")
     for cls in CLASSES:
