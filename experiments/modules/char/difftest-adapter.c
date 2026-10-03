@@ -10,6 +10,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_fops_route.h>
+#include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <sys/ioctl.h>
@@ -226,6 +227,16 @@ static void mc_close(void *st)
 
 	if (!s)
 		return;
+	/* stderr only: the differential compares stdout, so this proof that
+	 * the route dispatched to the component does not perturb the trace.
+	 * linux_entries counts native fallbacks (reset at attach); the trace's
+	 * I/O is all within the component size cap, so it must be zero. */
+	req.fd = s->fd;
+	if (!ioctl(route, EBPFOS_FOPS_ROUTE_IOC_STATS, &req))
+		fprintf(stderr, "M3_FOPS_STATS linux=%llu\n",
+			(unsigned long long)req.linux_entries);
+	else
+		fprintf(stderr, "M3_FOPS_STATS_FAIL errno=%d\n", errno);
 	route_call(s->fd, EBPFOS_FOPS_ROUTE_IOC_DETACH, 0, &req);
 	close(s->fd);
 	free(s);

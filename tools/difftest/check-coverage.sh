@@ -236,6 +236,18 @@ for src, r in covered.items():
             elif mm.group(1) != r["package_mask"]:
                 mask_fail.append((src, ev,
                                   f"mask {mm.group(1)} != {r['package_mask']}"))
+            # The fops route counts native fallbacks (M3_FOPS_STATS); since
+            # the char trace is within the component size cap, the component
+            # must have dispatched every op, so the count must be zero.  A
+            # merely-loaded package would still record the mask.
+            if r["route"] == "file_operations":
+                fm = re.search(r"M3_FOPS_STATS linux=(\d+)", text)
+                if not fm:
+                    mask_fail.append((src, ev, "no M3_FOPS_STATS line"))
+                elif fm.group(1) != "0":
+                    mask_fail.append((src, ev,
+                                      f"component did not dispatch "
+                                      f"(linux={fm.group(1)})"))
 
 # A manifest row whose source no longer reaches full-pass anywhere (e.g. a
 # generation/route regression) would otherwise stand as a stale claim.

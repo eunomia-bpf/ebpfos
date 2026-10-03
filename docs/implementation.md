@@ -125,8 +125,10 @@ Paused: X (paper draft
   name the adapter); every row's `package_mask` is bound to the evidence — net
   rows to the `M3_NET_STATS mask=` line, which must also report `linux=0`
   `component>0` `faults=0`, the char row to the `difftest.mask` marker the
-  driver derives from the package's `method-mask.h` (claim, mask, faults and
-  verdict path are matched as whole tokens).  The scan accepts the
+  driver derives from the package's `method-mask.h`, and the char row
+  additionally to `M3_FOPS_STATS linux=0` (the route's native-fallback count,
+  so a merely-loaded package that never dispatched cannot pass); claim, mask,
+  faults and verdict path are matched as whole tokens.  The scan accepts the
   old `compile` column name, and fails on `FIELDS_DRIFT`/`SKIPPED_TABLES` if
   `run.py`'s field names or a coverage-shaped table change, so the claim
   cannot silently shrink; a manifest with a missing column, a duplicate

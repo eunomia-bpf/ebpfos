@@ -100,7 +100,9 @@ differentials were re-run on the `eac36655` output from
 those runs: `contributor-dummy-head-20261003` (`component=405 linux=0 mask=0x7e`),
 `contributor-veth-head-20261003` (`component=190 linux=0 mask=0x92`), and
 `contributor-char-head-20261003` (`difftest.mask` records the loaded
-`M3_PACKAGE_MASK 0xce`), each `verdict.txt` naming `vs component(guest)`.
+`M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines prove the
+component dispatched every op rather than the route falling back to native
+`mem.c`), each `verdict.txt` naming `vs component(guest)`.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
