@@ -4,6 +4,7 @@
 #include <bpf/libbpf.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <sched.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -133,6 +134,28 @@ static int busybox_samples(const char *label)
     }
     return 0;
 }
+static int await_kernel_start(void)
+{
+    const char *directory = getenv("S_BENCH_SYNC");
+    if (!directory) return 0;
+    char ready[PATH_MAX], go[PATH_MAX];
+    if (snprintf(ready, sizeof(ready), "%s/ready-%d", directory, sched_getcpu()) >= (int)sizeof(ready) ||
+        snprintf(go, sizeof(go), "%s/go", directory) >= (int)sizeof(go)) return 1;
+    int ready_fd = open(ready, O_WRONLY | O_CREAT | O_EXCL, 0600);
+    if (ready_fd < 0) { perror("benchmark ready"); return 1; }
+    close(ready_fd);
+    struct timespec pause = {.tv_nsec = 1000000};
+    for (unsigned attempt = 0; attempt < 10000; attempt++) {
+        if (!access(go, F_OK)) {
+            printf("S_KERNEL_SYNC cpu=%d ready=1 released=1\n", sched_getcpu());
+            return 0;
+        }
+        if (errno != ENOENT) { perror("benchmark release"); return 1; }
+        nanosleep(&pause, NULL);
+    }
+    fprintf(stderr, "benchmark start timed out\n");
+    return 1;
+}
 static int kernel_samples(int argc, char **argv)
 {
     struct s_bench_request request = {};
@@ -144,6 +167,7 @@ static int kernel_samples(int argc, char **argv)
     if (pin_bench_cpu()) return 1;
     int fd = open("/dev/s-composed-bench", O_RDWR);
     if (fd < 0) { perror("open s-composed-bench"); return 1; }
+    if (await_kernel_start()) { close(fd); return 1; }
     uint64_t checksum = 0;
     uint64_t group_start = now();
     for (unsigned i = 0; i < 33; i++) {

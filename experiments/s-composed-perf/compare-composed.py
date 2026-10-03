@@ -34,6 +34,7 @@ def main():
     groups = {'baseline': args.baseline, 'candidate': args.candidate}
     pooled = {name: defaultdict(list) for name in groups}
     clocks = set()
+    synchronized = []
     lines = ['# Composed route comparison', '',
              '| Run | Native ns/call | Redirected ns/call | Linked ns/call | Concurrent pooled ns/call | BusyBox composed ms |',
              '| --- | ---: | ---: | ---: | ---: | ---: |']
@@ -47,6 +48,9 @@ def main():
                     raise SystemExit(f'{run}: different {filename}')
             values, sources = samples(run)
             clocks.update(sources)
+            console = (run / 'console.log').read_text()
+            synchronized.append(len(re.findall(
+                r'^S_KERNEL_SYNC cpu=\d+ ready=1 released=1$', console, re.M)) == 4)
             lines.append('| `' + str(run) + '` | ' + ' | '.join(
                 f'{median(values[key]):.3f}' if values[key] else 'unmeasured'
                 for key in columns) + ' |')
@@ -64,7 +68,10 @@ def main():
         a, b = median(before), median(after)
         lines.append(f'| {key} ({len(before)}/{len(after)} samples) | {a:.3f} | {b:.3f} | {(b/a-1)*100:+.1f}% |')
     lines += ['', 'Units are ns/call, except BusyBox ms/command. Each run drops two warmups. '
-              'Concurrent CPU groups start independently; pooled medians describe their retained batches. '
+              + ('Concurrent CPU groups wait for all four ready processes before a parent release; '
+                 'wakeup skew and changing overlap remain in their retained batches. '
+                 if all(synchronized) else
+                 'Concurrent CPU groups start independently; pooled medians describe their retained batches. ') +
               'Clock/loop amortization and shared-host scheduling remain in the samples. '
               'Repeated sequential guests do not establish a causal BusyBox speedup. '
               'Admission, full return/output checks and fallback/drain evidence are in each run and its perf.md.', '']

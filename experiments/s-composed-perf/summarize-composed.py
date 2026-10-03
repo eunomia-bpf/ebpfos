@@ -98,7 +98,10 @@ def main():
         lines += ['', f'Concurrent call groups report CPUs '
                   f'`{", ".join(row[1] for row in parallel)}`; '
                   f'their measured intervals share {overlap / 1e6:.3f} ms. '
-                  'They are launched as separate processes; this is not a synchronized-start benchmark.']
+                  + ('All four pinned processes reported ready and were released by one parent start marker. '
+                     'The wait is outside the measured interval; wakeup and host scheduling skew remain.'
+                     if len(re.findall(r'^S_KERNEL_SYNC cpu=\d+ ready=1 released=1$', console, re.M)) == 4
+                     else 'They are launched as separate processes; this is not a synchronized-start benchmark.')]
     lines += ['', '| Provider | BusyBox compiled entries | Native fallbacks |',
               '| --- | ---: | ---: |']
     exercised = 0

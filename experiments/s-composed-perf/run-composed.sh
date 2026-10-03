@@ -59,12 +59,22 @@ for name in $(cat /compiled-set); do /publish-run --stats "$name" before_busybox
 for name in $(cat /compiled-set); do /publish-run --stats "$name" after_busybox; done
 if [ "$(cat /parallel-calls)" = 1 ] && [ "$(cat /busybox-only)" != 1 ]; then
     for name in $(cat /compiled-set); do /publish-run --stats "$name" before_parallel; done
+    sync=/tmp/s-bench-start
+    mkdir "$sync"
     pids=
     for cpu in 0 1 2 3; do
-        S_BENCH_CPU=$cpu /measure --kernel-call redirected_cpu$cpu 1024 0 $args \
+        S_BENCH_SYNC=$sync S_BENCH_CPU=$cpu /measure --kernel-call redirected_cpu$cpu 1024 0 $args \
             > /tmp/parallel-$cpu.log 2>&1 &
         pids="$pids $!"
     done
+    # Release only once every pinned process has opened its call device.
+    for cpu in 0 1 2 3; do
+        while [ ! -f "$sync/ready-$cpu" ]; do
+            for pid in $pids; do kill -0 "$pid" || exit 1; done
+            usleep 1000
+        done
+    done
+    touch "$sync/go"
     for pid in $pids; do wait "$pid"; done
     for cpu in 0 1 2 3; do cat /tmp/parallel-$cpu.log; done
     for name in $(cat /compiled-set); do /publish-run --stats "$name" after_parallel; done

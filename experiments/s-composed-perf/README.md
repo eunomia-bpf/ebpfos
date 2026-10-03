@@ -30,6 +30,78 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Coordinated four-CPU starts and the growing twenty-provider set
+
+The independently launched call groups above exposed a real measurement
+problem: one guest had no execution interval shared by all four CPUs. The
+harness now waits until all four pinned processes open their call device
+and report ready, then releases them with one parent marker. Waiting is
+outside every measured interval. The driver records each release and the
+reports distinguish coordinated from independent starts. Wakeup and host
+scheduling skew remain; this is not synchronization on every call/batch.
+
+The same frozen nineteen-provider image/objects and 32-call ordinary batches
+were rerun in handler A, patched A, patched B, handler B order. Every guest
+is real four-vCPU KVM with TSC; each call mode retains 31 samples and each
+command mode retains 21 after two warmups. Concurrent groups retain 124
+1,024-call batch samples per guest.
+
+| Run | Native ns/call | Redirected ns/call | Linked ns/call | Concurrent pooled ns/call | Composed ms | Four-CPU common interval ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handler A | 3.438 | 215.938 | 13.438 | 2,100.819 | 5.369 | 69.967 |
+| Patched A | 3.125 | 216.875 | 13.438 | 2,287.860 | 5.803 | 75.024 |
+| Patched B | 3.438 | 211.250 | 14.062 | 2,312.521 | 5.282 | 74.599 |
+| Handler B | 3.438 | 226.562 | 13.438 | 1,990.245 | 6.138 | 69.544 |
+| Pooled handler | 3.438 | 224.375 | 13.438 | 2,049.250 | 5.614 | — |
+| Pooled patched | 3.438 | 211.250 | 13.750 | 2,294.714 | 5.553 | — |
+
+Start skew is **0.152 / 0.015 / 0.128 / 0.115 ms**, in execution order.
+The harness change replaces the prior zero-overlap case with a measured
+common interval in all guests. Against the previous independently launched
+comparison, pooled concurrent handler/patch costs move **1,699.975 / 1,845.567
+→ 2,049.250 / 2,294.714 ns**; that change reflects the measurement protocol,
+not a runtime optimization. In this coordinated comparison patching reduces
+ordinary cost **5.8%**, increases concurrent cost **12.0%**, and moves BusyBox
+**−1.1%**. It remains opt-in; no concurrent or causal BusyBox speedup is
+claimed. Native controls are equal in the pooled comparison.
+
+Stock admission, full return **189**, native output, forced fallback,
+re-enable and drain checks all pass; the linked root still processes
+348,386/1,000,000 instructions. All nineteen providers load, and every
+BusyBox window exercises 17/19. Their compiled/fallback counts are
+**7,576/0, 7,538/0, 7,598/0, 7,627/0**. Ordinary call windows have zero
+fallbacks; concurrent windows record **2, 8, 3, 0** PELT fallbacks. These
+remain in the timings. Raw:
+`results/s-composed-perf-20261003/canonical-nineteen-sync-{handler-a,patched-a,patched-b,handler-b}/`
+and `canonical-nineteen-sync-comparison.md`.
+
+Meanwhile R's `713d8b64` added bounded word-array copy-in, admitting
+`fast_mix` as a twentieth provider. S froze those twenty objects and the
+exact matching image SHA-256
+`3be3d0c80838e81856fc398a1beb302064e99574aff746ec335079cfe402e9e6`.
+The same extended command in four-vCPU KVM reports native/composed/drained
+**6.550 / 6.762 / 5.969 ms** (21 retained samples), complete output equality
+and passing fallback/drain oracles. All twenty load through the stock
+verifier; the command window exercises **18/20**, with **7,998 compiled /
+0 fallback** entries, including 57 to `fast_mix`. `is_mergeable_anon_vma`
+and `tracefs_d_revalidate` have zero deltas.
+
+Against the prior exact uninstrumented nineteen-provider image run, composed
+time moves **6.777 → 6.762 ms (−0.2%)** and native **6.553 → 6.550 ms**.
+The route/image also changed, so this is a measured growth row, not a causal
+speedup. **Per-call paths are unmeasured on the twenty-provider image**;
+its native timer has not been added. The fixed original native graph
+projects root-set growth **353 → 359 N→C boundaries**, with C→N=0 and named
+C→C=6 unchanged. These are projections, not observed compiled transitions
+or D_L. Raw: `results/s-composed-perf-20261003/canonical-twenty-word/`,
+including `perf.md`, matching image hash/config and boundary tables.
+
+Latest canonical census `c56afd5f8a95` remains **259/999 compiled / 100/999
+stock verified** (`results/m2-canonical-u-c56a-20261003`); this performance
+harness contributes **+0/+0**. The frozen route cohort comes from the earlier
+101-admission snapshot. Images and IR remain outside `results/`, with one
+reused S kernel build directory.
+
 ## Nineteen-provider three-path comparison and patched entries
 
 The generic build helper now accepts `S_ROUTE_DIRECT_FTRACE=1` with a saved
