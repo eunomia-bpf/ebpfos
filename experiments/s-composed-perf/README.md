@@ -30,6 +30,76 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Ten live providers with R's nullable-pointer entry
+
+R's `8839236a` records a ten-provider nullable-pointer run. S followed that
+frozen set: the six below plus `__x64_sys_rseq`, `d_op_flags`,
+`inode_just_drop` and `sigaction_compat_abi`. The report generator now lists
+each provider's BusyBox-window successful-call and fallback deltas and the
+number actually exercised, rather than reporting only aggregate entries.
+
+| Same-image configuration | Native ns/call | Redirected ns/call | Linked compiled ns/call | BusyBox native / composed / drained ms |
+| --- | ---: | ---: | ---: | --- |
+| Ten providers, handler | 2.480 | 195.000 | 13.750 | 3.255 / 3.443 / 2.051 |
+| Ten providers, patched entry | 2.461 | 279.482 | 13.750 | 2.523 / 11.301 / 7.307 |
+
+Both four-vCPU KVM runs pass stock admission, exact command output, native
+fallback under the stock function tracer, re-enable/drain, and return
+comparison (189). Calls remain on CPU 1 with 31 samples, BusyBox has 21
+samples, both after two warmups; every phase uses `kvm-clock`. The call
+fixture and batch sizes remain those below. Costs include body, loop and
+clock overhead. The patched row has redirected min/p95 **188.174/798.057 ns**
+and composed min/p95 **3.971/23.705 ms**. Its drained command group is also
+slow. All samples are retained; these sequential shared-host groups do not
+show a patched-entry or BusyBox speedup, or establish a monotonic growth cost.
+
+All **10/10** providers have positive compiled-call deltas in both BusyBox
+windows: **1,885 / 0** successful entries/fallbacks in handler mode and
+**3,640 / 0** with patched entry. `rw_verify_area` records **589 / 0** in
+each, compared with **465 / 71** in the earlier six-provider patched window.
+These are separate command windows, not a paired attribution of 71 calls.
+The kernel-call windows have **34,596 / 0** and **34,862 / 2** respectively;
+the two patched-window fallbacks are PELT entries and are reported. Phase
+queries and background activity also contribute to counters.
+
+The fixed native graph projects **123 → 176 → 193** crossing edges for
+4/6/10 names, all N→C, with zero C→N/C→C and **1/5/8** unknown-parent
+compiled roots. Full growth: **56 → 57 → 123 → 123 → 176 → 193** for
+1/2/3/4/6/10 names. Tables are in `direct-final-graph/boundaries-ten/`.
+These remain name projections, not successful-substitution counts; none of
+these live named roots has an observed C→C edge in this graph. The linked
+call timer exercises its ordinary compiled PELT subprogram closure.
+
+Raw: `results/s-composed-perf-20261003/{wide-ten-handler,wide-ten-patched}/`.
+Image SHA-256: `b63666e851a0852eb4e649ef5e3272900863bfaaff75b4d98b2b5979780aca78`.
+The same saved-source S variant and build directory were reused; only the
+BTF-generated stub set grew. This is a benchmark variant, not the canonical
+census image. R had removed its temporary object directory, so the four new
+providers and nullable `rw_verify_area` were regenerated with the committed
+generic `entry.py --nullable-checked-pointers` from unchanged source bodies
+in `/tmp/r-busybox-860/lto-vmlinux.o.0.4.opt.bc`. Ordinary `llvm-extract`
+selected those definitions; debug stripping removed metadata. No function
+body instructions, prototypes or calling conventions were edited. Cached
+IR/objects stay in `.build/tools/s-live-ten-build` and `s-live-ten`; raw
+contains generated stubs, BTF signatures, config and input hashes. The five
+other previously supplied providers are unchanged.
+
+Sorted provider stock-verifier instruction counts are **3,289 / 12 / 4 /
+66 / 12 / 34 / 7 / 22 / 74 / 12**, all zero maps. The private linked timer
+still verifies its full closure at **348,639/1,000,000** instructions.
+No budget or verifier-analysis changes. R's older eleven-provider run also
+contained `kernfs_active`; it was absent from R's newer ten-provider frozen
+set and is not claimed in this timing. These ten live-argument admissions
+are separate from synthetic-entry census admissions.
+
+Latest completed ordinary canonical rerun: **262 compiled / 94 admitted
+of 999**, pinned pass `49efde9a`, raw `results/q-kop-post-invlpg-20261003`,
+recorded in [P's opcode report](../p-planner/kop-opcodes/STATUS.md) at
+`bd959d30`. Its dead-entry retry was not included; the last retry-inclusive
+M2 row remains **257 / 100** below. This reporting/instrumentation change
+moves the census by **0 compiled / 0 admitted**. Arena isolation is not
+verification, and neither counters nor boundary projections are `D_L`.
+
 ## Six live providers on R's typed-argument route
 
 R's **`721afbc90`** expands the proven set to six: the four scalar providers
@@ -112,7 +182,7 @@ final local-linkage run retains the ordinary full-closure verifier analysis.
 R's subsequent unused-argument entry optimization (`9a29ceaa`) is not
 included in these frozen providers; it requires its own execution/timing run.
 
-Latest completed canonical result: **257 compiled / 100 stock-verifier
+At this six-provider step, the completed canonical result was **257 compiled / 100 stock-verifier
 admitted of 999**, pass/driver `be605af82a13`, recorded as `74a0f8c9e3b2` in
 [M2 STATUS](../m2-busybox-set/STATUS.md), raw
 `results/m2-canonical-latest-pu-20261003`.
