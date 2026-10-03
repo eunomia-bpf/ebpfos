@@ -373,6 +373,17 @@ static bool percpuOr32(const InlineAsm &assembly, const CallBase &call) {
              "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuOr16(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 3 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(16) &&
+         call.getArgOperand(2)->getType()->isPointerTy() &&
+         assembly.getAsmString() == "orw $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuCmpxchg32(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 4 &&
          call.getType()->isStructTy() &&
@@ -1054,6 +1065,27 @@ static bool lowerPerCpuBitwise32(
   return true;
 }
 
+static bool lowerPerCpuOr16(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  auto *global = percpuGlobal(call->getArgOperand(0), percpu);
+  if (!global || global->getName() == "this_cpu_off" ||
+      call->getArgOperand(0)->stripPointerCasts() != global ||
+      call->getArgOperand(2)->stripPointerCasts() != global ||
+      global->getAlign().valueOrOne().value() < 2)
+    return false;
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, global);
+  FunctionType *type = FunctionType::get(builder.getVoidTy(),
+      {builder.getPtrTy(), builder.getInt32Ty(), builder.getInt16Ty()}, false);
+  FunctionCallee effect = call->getModule()->getOrInsertFunction(
+      "bpf_ebpfos_effect_atomic_or16", type);
+  cast<Function>(effect.getCallee())->setSection(".ksyms");
+  builder.CreateCall(effect,
+      {pointer, builder.getInt32(2), call->getArgOperand(1)});
+  call->eraseFromParent();
+  return true;
+}
+
 namespace {
 static void describeImports(Module &module) {
   NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
@@ -1064,6 +1096,8 @@ static void describeImports(Module &module) {
   DIFile *file = unit->getFile();
   DIType *u32 = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
   DIType *u8 = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
+  DIType *u16 = debug.createBasicType("unsigned short", 16,
+                                      dwarf::DW_ATE_unsigned);
   DIType *ptr = debug.createPointerType(nullptr, 64);
   DIType *u64 = debug.createBasicType("unsigned long long", 64,
                                        dwarf::DW_ATE_unsigned);
@@ -1078,6 +1112,7 @@ static void describeImports(Module &module) {
   describe("bpf_ebpfos_effect_tsc", {u64, u32});
   describe("bpf_ebpfos_effect_cpu_feature", {u32, u32});
   describe("bpf_ebpfos_effect_atomic_cmpxchg8", {u8, ptr, u32, u8, u8});
+  describe("bpf_ebpfos_effect_atomic_or16", {nullptr, ptr, u32, u16});
   describe("bpf_preempt_disable", {nullptr});
   describe("bpf_preempt_enable", {nullptr});
   debug.finalize();
@@ -1219,6 +1254,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
               lowerPerCpuBitwise32(
                   call, percpu, percpuOr32(*assembly, *call) ?
                   AtomicRMWInst::Or : AtomicRMWInst::And)) {
+            changed = true;
+            continue;
+          }
+          if (percpuOr16(*assembly, *call) &&
+              lowerPerCpuOr16(call, percpu)) {
             changed = true;
             continue;
           }
