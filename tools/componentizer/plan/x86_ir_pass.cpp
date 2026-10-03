@@ -827,13 +827,16 @@ struct Lower : PassInfoMixin<Lower> {
                                        ConstantInt::get(input->getType(), 0)),
                   call->getArgOperand(1), result);
             }
-          } else if ((rule == "ir_bsr32" || rule == "ir_bsr64") &&
+          } else if ((rule == "ir_bsr32" || rule == "ir_bsr64" ||
+                      rule == "ir_bsr64_simple") &&
                      isa<CallInst>(call) && !assembly->hasSideEffects() &&
-                     call->arg_size() == 2 &&
-                     call->getType()->isIntegerTy(32) &&
+                     call->arg_size() == (rule == "ir_bsr64_simple" ? 1 : 2) &&
+                     call->getType()->isIntegerTy(
+                         rule == "ir_bsr64_simple" ? 64 : 32) &&
                      call->getArgOperand(0)->getType()->isIntegerTy(
                          rule == "ir_bsr32" ? 32 : 64) &&
-                     call->getArgOperand(1)->getType()->isIntegerTy(32)) {
+                     (rule == "ir_bsr64_simple" ||
+                      call->getArgOperand(1)->getType()->isIntegerTy(32))) {
             Value *input = call->getArgOperand(0);
             unsigned width = input->getType()->getIntegerBitWidth();
             Value *work = input;
@@ -847,13 +850,19 @@ struct Lower : PassInfoMixin<Lower> {
                   index);
               work = builder.CreateSelect(nonzero, upper, work);
             }
-            if (width == 64) index = builder.CreateTrunc(index, builder.getInt32Ty());
-            // Linux's tied output starts at -1 for fls/ffs. On zero x86
-            // preserves that register on AMD; Intel calls the result
-            // undefined. Retain the tied value for the Linux zero case.
-            replacement = builder.CreateSelect(
-                builder.CreateICmpEQ(input, ConstantInt::get(input->getType(), 0)),
-                call->getArgOperand(1), index);
+            if (rule == "ir_bsr64_simple") {
+              // BSR leaves the destination undefined for zero. Choosing zero
+              // there gives a defined result without changing nonzero inputs.
+              replacement = index;
+            } else {
+              if (width == 64) index = builder.CreateTrunc(index, builder.getInt32Ty());
+              // Linux's tied output starts at -1 for fls/ffs. On zero x86
+              // preserves that register on AMD; Intel calls the result
+              // undefined. Retain the tied value for the Linux zero case.
+              replacement = builder.CreateSelect(
+                  builder.CreateICmpEQ(input, ConstantInt::get(input->getType(), 0)),
+                  call->getArgOperand(1), index);
+            }
           } else if (rule == "user_put_import" && isa<CallInst>(call) &&
                      call->arg_size() == 4 &&
                      call->getArgOperand(2)->getType()->isIntegerTy(64)) {

@@ -87,6 +87,11 @@ def operation(row):
         }
         if (asm, signature) in scans:
             return scans[(asm, signature)], "ready"
+    if (asm == "bsr $1,$0" and signature == "i64 (i64)" and
+            row.get("side_effect") == "0" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=r,r,~{dirflag},~{fpsr},~{flags}"):
+        return "bit_scan64_last_simple", "ready"
     if (asm == "bsfl $1,$0" and signature == "i32 (i32)" and
             row.get("side_effect") == "0" and row.get("call_kind") == "call" and
             base64.b64decode(row["constraints_b64"]) ==
@@ -435,6 +440,7 @@ def main():
                     "bit_scan32_last": "kop_bit_scan32_last",
                     "bit_scan64_last": "kop_bit_scan64_last",
                     "prefetch_hint": "ir_prefetch_hint",
+                    "bit_scan64_last_simple": "ir_bsr64_simple",
                     "bit_scan32_first_simple": "kop_bit_scan32_first_simple",
                 }
                 row["lowering"] = ready_rules[semantic] if status == "ready" else "unmapped"

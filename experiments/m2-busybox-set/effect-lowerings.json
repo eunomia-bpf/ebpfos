@@ -43,5 +43,14 @@
     "side_effect": "1",
     "call_kind": "call",
     "lowering": "effect_fatal_bug"
+  },
+  {
+    "kind": "asm",
+    "asm_or_intrinsic": "bsr $1,$0",
+    "constraints": "=r,r,~{dirflag},~{fpsr},~{flags}",
+    "signature": "i64 (i64)",
+    "side_effect": "0",
+    "call_kind": "call",
+    "lowering": "ir_bsr64_simple"
   }
 ]
