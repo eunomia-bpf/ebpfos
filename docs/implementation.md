@@ -161,16 +161,19 @@ Paused: X (paper draft
 - Generated-package differentials re-verified at the current HEAD (contributor duty):
   the three passing packages (`char` mask `0xce`, `dummy` `0x7e`, `veth`
   `0x92`) were rebuilt and re-run through their KVM drivers against a private
-  kernel build at the pinned gitlink `612ea4ea0cb4`, at three seeds
+  kernel build at the pinned gitlink `515e6c58`, at three seeds
   (7/300, 99/500 and 1234/800), with 0 divergences and `GUEST_LINUX_RC=0` each
-  (`results/omp-reverify5-{char,dummy,veth}-20261003/` plus the `-s99-`/
+  (`results/omp-reverify6-{char,dummy,veth}-20261003/` plus the `-s99-`/
   `-s1234-` siblings); `tools/difftest/packages.tsv` points at those runs, so
   the differential evidence is bound to the committed kernel content rather
-  than a pre-fix HEAD.  (`kvm-run.sh` now drains the serial tty before the
+  than a pre-fix HEAD.  The evidence gate binds each run's trace seed to a
+  `seeds` manifest cell (so the three-seed claim cannot be met by same-seed
+  re-runs) and fails unknown manifest routes loudly (`MANIFEST_ROUTE`).
+  (`kvm-run.sh` now drains the serial tty before the
   guest powers down: with `-no-reboot`, qemu could exit while the tty buffer
   still held the tail of the log, truncating `GUEST_LINUX_RC` and turning a
   real pass into a false `DIFTTEST_KVM_FAIL` — observed 4/8 at seed 1234/800
-  before the drain.)  The earlier `omp-reverify3/4` runs are kept as prior
+  before the drain.)  The earlier `omp-reverify3/4/5` runs are kept as prior
   re-verifications.
 - Paper draft rewritten for the current design (`d439246`, `docs/paper/`).
 - Source-derived takeovers in KVM so far: all six post-init `dummy` ops (M2), `/dev/null`, `/dev/zero`, `/dev/full` read/write/llseek (M3, `bc78be7`); veth traffic across takeover/rollback with a hand-written xmit (source xmit pending).

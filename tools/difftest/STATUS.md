@@ -90,30 +90,29 @@ kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`;
 `...T022311Z/`; `omp-net-veth-difftest-20261002T0222{24,33,46}Z/`.  These
 older runs, and `omp-char-generated-20261001T192509Z/`, were compressed in
 place to `results/<dir>.tar.gz` by the 2026-10-02 disk cleanup; the archive
-holds the cited logs (`tar tzf results/<dir>.tar.gz`).  The reverify5 runs
-stay live on disk.
+holds the cited logs (`tar tzf results/<dir>.tar.gz`).  The current
+`contributor-reverify6-*` runs stay live on disk.
 Re-verification on the current generator: all three passing packages were
 regenerated from unchanged sources with the current package code (the stored
 `provider.bpf.o`/descriptor predate `803a8eb8`, which added `rebind.py`), and
 re-run in real KVM with 0 divergences and `GUEST_LINUX_RC=0`.  Regenerating
-again at later commits (`c8f35310`/`9672af65`, then `eac36655`) reproduced the
-same descriptors (only `provider.bpf.o` bytes vary between builds; the arch
-frontend does not use the changed `plan/` and `imports/` passes), and the
-differentials were re-run on the `eac36655` output from
-`results/omp-pkg-head-20261003/packages/`.  Those
-`contributor-{dummy,veth,char}-head-20261003` runs were later re-verified after the
-a-asm fixes landed, and the freshest re-verification — against a private
-kernel build at the pinned gitlink `612ea4ea0cb4` (the L1 `ebpfos: expose
-x87 wait as generic L1 effect` head), rebuilt and re-packaged at that
-content — is what the manifest points at: `contributor-reverify5-dummy-20261003`
-(`M3_NET_STATS linux=0 component=403 faults=0 mask=0x7e`),
-`contributor-reverify5-veth-20261003` (`linux=0 component=190 faults=0 mask=0x92`)
-and `contributor-reverify5-char-20261003` (`difftest.mask` records the loaded
-`M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines prove the
-component dispatched every op rather than the route falling back to native
-`mem.c`), each `verdict.txt` naming `vs component(guest)`.  The `packages.tsv`
-`seeds` cell `7,99,1234` and evidence cell carry the multi-seed re-runs
-`contributor-reverify5-{char,dummy,veth}-s{99,1234}-20261003` (seeds 99/500 and
+again at later commits (`c8f35310`/`9672af65`, `eac36655`, then the current
+gitlink `515e6c58`, whose L1 commit added `bpf_ebpfos_effect_atomic_xor8_sign`)
+reproduced the same descriptors for the unchanged commits (only
+`provider.bpf.o` bytes vary between builds; the arch frontend does not use the
+changed `plan/`/`imports/` passes), and the differentials were re-run on each
+output.  The freshest re-verification — against a private kernel build at the
+pinned gitlink `515e6c58`, rebuilt and re-packaged at that content (the new
+L1 effect shifts the package's effect set, so the descriptor and per-seed
+component counts differ from the earlier runs) — is what the manifest points
+at: `contributor-reverify6-dummy-20261003` (`M3_NET_STATS linux=0 component=393
+faults=0 mask=0x7e`), `contributor-reverify6-veth-20261003` (`linux=0 component=190
+faults=0 mask=0x92`) and `contributor-reverify6-char-20261003` (`difftest.mask`
+records the loaded `M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines
+prove the component dispatched every op rather than the route falling back to
+native `mem.c`), each `verdict.txt` naming `vs component(guest)`.  The
+`packages.tsv` `seeds` cell `7,99,1234` and evidence cell carry the multi-seed
+re-runs `contributor-reverify6-{char,dummy,veth}-s{99,1234}-20261003` (seeds 99/500 and
 1234/800, 0 divergences, `GUEST_LINUX_RC=0`, same mask), and
 `check-coverage.sh` binds each evidence dir's trace seed to that cell, so the
 bound evidence matches the three-seed claim above.  `kvm-run.sh` now `sleep
@@ -122,7 +121,7 @@ bound evidence matches the three-seed claim above.  `kvm-run.sh` now `sleep
 serial tty buffer still held the tail of the guest log, truncating
 `GUEST_LINUX_RC` and turning a real pass into a false `DIFTTEST_KVM_FAIL`
 (measured 4/8 at seed 1234/800 before the drain, 0/8 after).  The
-`contributor-reverify4-*` and `contributor-reverify3-*` runs (identical counts) are kept as
+`contributor-reverify{3,4,5}-*` runs (identical counts at their gitlinks) are kept as
 prior re-verifications.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
