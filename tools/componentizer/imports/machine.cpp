@@ -753,6 +753,65 @@ static Value *thisCpuPointer(IRBuilder<> &builder, GlobalVariable *global) {
   return builder.CreateCall(type, helper, {global});
 }
 
+static bool lowerIndexedPerCpuPointers(
+    Function &function, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  struct Site { IntToPtrInst *cast; GlobalVariable *global; Value *cpu; };
+  SmallVector<Site, 8> sites;
+  for (BasicBlock &block : function)
+    for (Instruction &instruction : block) {
+      auto *cast = dyn_cast<IntToPtrInst>(&instruction);
+      auto *add = cast ? dyn_cast<BinaryOperator>(cast->getOperand(0)) : nullptr;
+      if (!add || add->getOpcode() != Instruction::Add) continue;
+      for (unsigned side = 0; side != 2; ++side) {
+        auto *constant = dyn_cast<ConstantExpr>(add->getOperand(side));
+        auto *load = dyn_cast<LoadInst>(add->getOperand(1 - side));
+        if (!constant || constant->getOpcode() != Instruction::PtrToInt ||
+            !load || load->isVolatile()) continue;
+        auto *global = percpuGlobal(constant->getOperand(0), percpu);
+        auto *index = dyn_cast<GEPOperator>(load->getPointerOperand());
+        if (!global || !index || index->getNumIndices() != 2 ||
+            !isa<GlobalVariable>(index->getPointerOperand()) ||
+            index->getPointerOperand()->getName() != "__per_cpu_offset" ||
+            !isa<ConstantInt>(index->getOperand(1)) ||
+            !llvm::cast<ConstantInt>(index->getOperand(1))->isZero()) continue;
+        Value *cpu = index->getOperand(2);
+        if (auto *extend = dyn_cast<SExtInst>(cpu)) cpu = extend->getOperand(0);
+        else if (auto *extend = dyn_cast<ZExtInst>(cpu)) cpu = extend->getOperand(0);
+        if (!cpu->getType()->isIntegerTy(32)) continue;
+        sites.push_back({cast, global, cpu});
+        break;
+      }
+    }
+  for (const Site &site : sites) {
+    // The verifier types helper 153's result from the BTF per-CPU symbol.
+    // Helper 153 returns null above nr_cpu_ids; check before any pointer use.
+    site.global->setInitializer(nullptr);
+    site.global->setLinkage(GlobalValue::ExternalLinkage);
+    site.global->setVisibility(GlobalValue::DefaultVisibility);
+    site.global->setSection(".ksyms");
+    IRBuilder<> builder(site.cast);
+    FunctionType *type = FunctionType::get(builder.getPtrTy(),
+                                           {builder.getPtrTy(), builder.getInt32Ty()}, false);
+    Value *helper = ConstantExpr::getIntToPtr(
+        ConstantInt::get(builder.getInt64Ty(), 153), builder.getPtrTy());
+    Value *pointer = builder.CreateCall(type, helper, {site.global, site.cpu});
+    BasicBlock *current = site.cast->getParent();
+    BasicBlock *valid = current->splitBasicBlock(site.cast->getNextNode(),
+                                                  "percpu.valid");
+    BasicBlock *invalid = BasicBlock::Create(function.getContext(),
+                                             "percpu.invalid", &function, valid);
+    current->getTerminator()->eraseFromParent();
+    builder.SetInsertPoint(current);
+    builder.CreateCondBr(builder.CreateIsNotNull(pointer), valid, invalid);
+    builder.SetInsertPoint(invalid);
+    if (function.getReturnType()->isVoidTy()) builder.CreateRetVoid();
+    else builder.CreateRet(Constant::getNullValue(function.getReturnType()));
+    site.cast->replaceAllUsesWith(pointer);
+    site.cast->eraseFromParent();
+  }
+  return !sites.empty();
+}
+
 static Value *thisCpuPointer(IRBuilder<> &builder, Value *target,
     const SmallPtrSetImpl<GlobalVariable *> &percpu) {
   SmallVector<GEPOperator *, 4> offsets;
@@ -1028,6 +1087,8 @@ struct MachineImports : PassInfoMixin<MachineImports> {
     for (GlobalVariable &global : module.globals())
       if (global.getSection().starts_with(".data..percpu"))
         percpu.insert(&global);
+    for (Function &function : module)
+      changed |= lowerIndexedPerCpuPointers(function, percpu);
     // Resolve offset arithmetic before turning any per-CPU symbol into a
     // BTF ksym, since the original section identifies the source object.
     for (Function &function : module) {
