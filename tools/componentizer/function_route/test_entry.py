@@ -5,6 +5,7 @@ import unittest
 
 from entry import build_arg_helper, build_entry
 from output_contract import contract
+from identity_contract import contract as identity_contract
 
 
 class SourcePrototypeTest(unittest.TestCase):
@@ -136,6 +137,37 @@ class SourcePrototypeTest(unittest.TestCase):
                             output_contract=output)
         self.assertIn('@ebpfos_function_writeback_0', entry)
         self.assertIn('@ebpfos_function_output', entry)
+
+    def test_returned_void_pointer_uses_checked_identity_result(self):
+        ir = ('define ptr @target(i32 %kind, ptr readnone returned %data) {\n'
+              ' ret ptr %data\n}\n')
+        btf = {1: ['STRUCT', 'item', 'size=8 vlen=1', []],
+               2: ['PTR', '', 'type_id=1', []],
+               3: ['PTR', '', 'type_id=0', []],
+               4: ['INT', 'int', 'size=4 encoding=SIGNED', []],
+               5: ['FUNC_PROTO', '', 'ret_type_id=2 vlen=2',
+                   [('kind', 4), ('data', 3)]],
+               6: ['FUNC', 'target', 'type_id=5 linkage=global', []]}
+        self.assertEqual(identity_contract(ir, 'target', btf), 1)
+        entry = build_entry(ir, 'target', 'struct item *', ['s32', 'void *'],
+                            identity_result_arg=1)
+        self.assertIn('ptr %result)', entry)
+        self.assertIn('@ebpfos_function_result_identity', entry)
+        self.assertNotIn('%nonnull1', entry)
+        helper = build_arg_helper('target', 'struct item *', ['s32', 'void *'],
+                                  {1}, identity_result_arg=1)
+        self.assertIn('ebpfos_function_result_identity', helper)
+
+    def test_identity_contract_rejects_computed_pointer(self):
+        ir = ('define ptr @target(ptr readnone returned %data) {\n'
+              ' %field = getelementptr i8, ptr %data, i64 8\n'
+              ' ret ptr %field\n}\n')
+        btf = {1: ['STRUCT', 'item', 'size=8 vlen=0', []],
+               2: ['PTR', '', 'type_id=1', []],
+               3: ['PTR', '', 'type_id=0', []],
+               4: ['FUNC_PROTO', '', 'ret_type_id=2 vlen=1', [('data', 3)]],
+               5: ['FUNC', 'target', 'type_id=4 linkage=global', []]}
+        self.assertIsNone(identity_contract(ir, 'target', btf))
 
 
 if __name__ == '__main__':

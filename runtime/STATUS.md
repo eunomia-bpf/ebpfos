@@ -14,10 +14,8 @@
   and 3,297 calls through V1 to V2. V3 import faulted, both abort hooks ran,
   V2 remained live, and final counters matched with zero mixed or lost calls.
   Raw: `results/kvm-test-20261002T204038Z/component-replace/console.log`.
-- The two-role KVM guest aborted a second-admission failure at epoch 0, then
-  published both roles at epoch 7. An aborted seal requires a fresh program FD.
-  Raw: `results/r-two-role-partial-admission-20261002/console.log` and
-  `results/kvm-test-20261002T204038Z/component-two-role-runtime/console.log`.
+- The two-role KVM guest recovered from a partial admission failure and
+  published both roles at epoch 7. Raw: `results/r-two-role-partial-admission-20261002/`.
 - Direct routing now carries 64-bit scalars and BTF-typed pointer arguments
   through invocation-scoped kfuncs; full-width output and native fallback
   use the existing non-sleepable L1 route and drain. Pinned kernel objects build.
@@ -25,15 +23,18 @@
   the strict 43-provider gate fails. The 11 admitted providers pass with ten
   exercised, 699 compiled calls, and identical BusyBox output. Raw:
   `results/r-composed-wide-20261003/{all43-strict,admitted11}/console.log`.
-- Generated wrappers elide unused pointer retrieval. Five-provider, four-vCPU
-  KVM: 5 admitted, 4 exercised, 204 compiled calls; `sigaction_compat_abi`
-  moved 0 to 13 compiled calls. Raw: `results/r-composed-unused-pointer-20261003/five-gpl/`.
-- Source-checked nullable read-only pointers move `rw_verify_area` from 30/7
-  compiled/fallback to 37/0 in paired four-vCPU KVM; ten-provider KVM passed
-  with nine exercised and 642 calls. Raw: `results/r-null-rw-20261003/`.
+- Unused pointer retrieval is elided; nullable read-only pointers keep source
+  null checks. Raw: `results/r-composed-unused-pointer-20261003/five-gpl/`
+  and `results/r-null-rw-20261003/`.
 - Complete write-only struct and scalar outputs stage BPF stack words and
   commit on success. Four-vCPU composed run: 12 admitted, 11 exercised,
   270 compiled calls, identical BusyBox output; new scalar output added 4.
   Raw: `results/r-scalar-output-20261003/{one,twelve}/console.log`.
-- Next: other borrowed-pointer writes and pointer-result provenance remain
-  stock-verifier rejections; current canonical 999 set needs its own route image.
+- Source-checked pointer identity results now return via a generated kfunc
+  whose L1 handler compares the value with the original argument. Four-vCPU
+  KVM: 13/13 admitted, 12 exercised, 1,167 compiled calls, zero fallbacks,
+  identical BusyBox output; `exact_match` added one compiled call. Raw:
+  `results/r-pointer-identity-20261003/{fresh-char,thirteen}/console.log`.
+- The canonical 999-function set remains 260 compiled / 101 stock verified
+  (+0/+0 from route work). Next: rebuild the route for its matching image;
+  other borrowed-pointer writes remain stock-verifier rejections.

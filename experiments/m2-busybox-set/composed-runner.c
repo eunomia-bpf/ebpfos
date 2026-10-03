@@ -16,7 +16,9 @@
 #define OBJECT_BASE UINT64_C(0x4d32434f4d500000)
 #define IRQ_ABI_ID UINT64_C(0x454243414c4c0002)
 #define COMPONENT_FLAG (1U << 10)
-#define COMMAND "/bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox cat /hello'"
+#ifndef COMPOSED_COMMAND
+#define COMPOSED_COMMAND "/bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox cat /hello'"
+#endif
 #define TRACE "/sys/kernel/tracing/"
 
 struct provider {
@@ -71,7 +73,7 @@ static int write_text(const char *path, const char *value)
 
 static int command_output(char *output, size_t capacity)
 {
-	FILE *pipe = popen(COMMAND, "r");
+	FILE *pipe = popen(COMPOSED_COMMAND, "r");
 	size_t used = 0;
 	int status;
 	if (!pipe)

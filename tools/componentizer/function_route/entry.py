@@ -15,7 +15,8 @@ from generate import arg_kfunc, parse_btf, result_kfunc, signature, writeback_kf
 
 
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
-                nullable_checked_pointers=False, output_contract=None):
+                nullable_checked_pointers=False, output_contract=None,
+                identity_result_arg=None):
     escaped = re.escape(symbol)
     match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
     if not match:
@@ -66,6 +67,8 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         if name is None or re.search(re.escape(name.group().strip()) + r'(?![\w.$-])',
                                      executable):
             needed.add(index)
+            if index == identity_result_arg:
+                nullable.add(index)
             if (name is not None and nullable_checked_pointers and source_read_only
                     and re.search(
                     r'\bicmp\s+(?:eq|ne)\s+ptr\s+(?:' +
@@ -88,7 +91,9 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         'target triple = "bpf"',
         f'declare {calling}{llvm_type(ret)} @{symbol}({decl})',
         'declare void @ebpfos_function_output(i64, i64)',
-        *(['declare void @ebpfos_function_result_ptr(i64, ptr)'] if '*' in ret else []),
+        *(['declare void @ebpfos_function_result_identity(i64, ptr)']
+          if identity_result_arg is not None else
+          ['declare void @ebpfos_function_result_ptr(i64, ptr)'] if '*' in ret else []),
         *(f'declare ptr @ebpfos_function_arg_{i}(i64)' for i in sorted(needed)),
         *([f'declare void @ebpfos_function_writeback_{i}(i64, i64)'
            for i in range(output_contract[1] // 8)] if output_contract else []),
@@ -173,7 +178,11 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
                     f'(i64 %token, i64 %outword{word})',
                 ]
         if '*' in ret:
-            out.append('  call void @ebpfos_function_result_ptr(i64 %token, ptr %result)')
+            if identity_result_arg is not None:
+                out.append('  call void @ebpfos_function_result_identity'
+                           '(i64 %token, ptr %result)')
+            else:
+                out.append('  call void @ebpfos_function_result_ptr(i64 %token, ptr %result)')
         elif ret not in ('u64', 's64'):
             out.append(f'  %return = zext {llvm_type(ret)} %result to i64')
             value = '%return'
@@ -189,7 +198,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
 
 
 def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
-                     output_contract=None):
+                     output_contract=None, identity_result_arg=None):
     pointers = [(i, arg) for i, arg in enumerate(args)
                 if '*' in arg and (needed_pointer_args is None or i in needed_pointer_args)]
     if not pointers and '*' not in ret and not output_contract:
@@ -204,7 +213,17 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
             f'  return {name}(token);',
             '}',
         ]
-    if '*' in ret:
+    if identity_result_arg is not None:
+        name = result_kfunc(symbol)
+        out += [
+            f'extern void {name}(u64 token, const void *value__ign) '
+            '__attribute__((section(".ksyms")));',
+            'void ebpfos_function_result_identity(u64 token, const void *value)',
+            '{',
+            f'  {name}(token, value);',
+            '}',
+        ]
+    elif '*' in ret:
         name = result_kfunc(symbol)
         out += [
             f'extern void {name}(u64 token, {ret} value__nullable) '
@@ -254,6 +273,8 @@ def main():
                              'the stock verifier must still admit the result')
     parser.add_argument('--output-contracts', type=Path,
                         help='write-only output contracts from output_contract.py')
+    parser.add_argument('--identity-contracts', type=Path,
+                        help='pointer identity results from identity_contract.py')
     parser.add_argument('symbol')
     args = parser.parse_args()
     if args.manifest:
@@ -275,8 +296,11 @@ def main():
     needed_pointer_args = set()
     contracts = json.loads(args.output_contracts.read_text()) if args.output_contracts else {}
     output_contract = contracts.get(args.symbol)
+    identities = json.loads(args.identity_contracts.read_text()) if args.identity_contracts else {}
+    identity_result_arg = identities.get(args.symbol)
     entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,
-                                 args.nullable_checked_pointers, output_contract))
+                                 args.nullable_checked_pointers, output_contract,
+                                 identity_result_arg))
     source_ir = work / 'function-source.ll'
     source_ir.write_text(export_source_body(ir, args.symbol))
     run('llvm-as', str(source_ir), '-o', str(source))
@@ -294,7 +318,7 @@ def main():
             str(license_source), '-o', str(license_bitcode))
         inputs.append(license_bitcode)
     if (arg_source := build_arg_helper(args.symbol, ret, params, needed_pointer_args,
-                                      output_contract)):
+                                      output_contract, identity_result_arg)):
         arg_c = work / 'function-args.c'
         btf_header = work / 'vmlinux.h'
         btf_header.write_text(subprocess.check_output(

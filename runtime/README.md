@@ -207,6 +207,16 @@ output; each candidate still needs a compatible live pointer and effect
 contract. Stock verification permits reads of borrowed BTF pointers but
 rejects direct writes to them.
 
+For a typed pointer result that is exactly a `void *` argument, use
+`identity_contract.py` on the matching-image BTF and source IR, then pass its
+JSON to `generate.py --identity-contracts` and `entry.py --identity-contracts`.
+The analyzer requires the source to return the original `returned readnone`
+argument directly. The generated result kfunc accepts the verifier's pointer
+representation and L1 compares its bits with that original argument in the
+active invocation. A mismatch or missing result executes the native function.
+The source body remains subject to the stock verifier. The four-vCPU proof
+and the current coverage limit are in `runtime/composed-identity.md`.
+
 For a single write-only pointer, `output_contract.py` can derive a bounded
 output contract from matching-image BTF and source IR. It requires
 `nocapture writeonly` and either a struct of 8–32 bytes whose final block

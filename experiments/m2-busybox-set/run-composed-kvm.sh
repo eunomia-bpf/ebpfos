@@ -9,7 +9,12 @@ mkdir -p "$out"
 work=$(mktemp -d /tmp/m2-composed.XXXXXX)
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1], ignore_errors=True)" "$work"' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt" "$work/root/proc" "$work/root/sys/kernel/tracing"
+command_define=''
+if [ -n "${COMPOSED_COMMAND:-}" ]; then
+	command_define="-DCOMPOSED_COMMAND=\"$COMPOSED_COMMAND\""
+fi
 cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	${command_define:+"$command_define"} \
 	-I"$root/kernel/tools/lib" -I"$root/kernel/include/uapi" \
 	-o "$work/root/bin/runner" "$root/experiments/m2-busybox-set/composed-runner.c" \
 	-l:libbpf.so.1 -lelf -lz

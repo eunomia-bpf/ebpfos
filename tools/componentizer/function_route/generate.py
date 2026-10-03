@@ -93,8 +93,9 @@ def writeback_kfunc(symbol, word):
 
 
 def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
-             output_contracts=None):
+             output_contracts=None, identity_contracts=None):
     output_contracts = output_contracts or {}
+    identity_contracts = identity_contracts or {}
     declarations = set()
     if saved_signatures is None:
         signatures = [signature(types, symbol, declarations) for symbol in symbols]
@@ -122,12 +123,17 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         out += HEADERS
     accessors = []
     pointer_results = []
+    identity_results = []
     writebacks = []
     for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
         output = output_contracts.get(symbol)
+        identity = identity_contracts.get(symbol)
         if output and ('*' in ret or output[0] >= len(args) or
                        '*' not in args[output[0]] or output[1] not in (8, 16, 24, 32)):
             raise ValueError(f'{symbol}: invalid write-only output contract')
+        if identity is not None and ('*' not in ret or identity >= len(args) or
+                                     args[identity] != 'void *'):
+            raise ValueError(f'{symbol}: invalid identity result contract')
         declarations = ', '.join(f'{arg} a{i}' for i, arg in enumerate(args)) or 'void'
         values = ', '.join(f'a{i}' for i in range(len(args)))
         call = f'({values})'
@@ -141,7 +147,10 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             if '*' in arg and (not output or index != output[0]):
                 accessors.append((arg, arg_kfunc(symbol, index), number, index))
         if '*' in ret:
-            pointer_results.append((ret, result_kfunc(symbol), number))
+            if identity is None:
+                pointer_results.append((ret, result_kfunc(symbol), number))
+            else:
+                identity_results.append((result_kfunc(symbol), number, identity))
         if output:
             writebacks.extend((writeback_kfunc(symbol, word), number, output[0], word)
                               for word in range(output[1] // 8))
@@ -174,7 +183,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             f'late_initcall(register_{number});',
             '',
         ]
-    if accessors or pointer_results or writebacks:
+    if accessors or pointer_results or identity_results or writebacks:
         out += ['__bpf_kfunc_start_defs();']
         for arg, name, number, index in accessors:
             out += [
@@ -190,6 +199,14 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
                 f'\tebpfos_function_route_pointer_result(route_{number}, token, value__nullable);',
                 '}',
             ]
+        for name, number, index in identity_results:
+            out += [
+                f'__bpf_kfunc void {name}(u64 token, const void *value__ign)',
+                '{',
+                f'\tebpfos_function_route_identity_result(route_{number}, token, '
+                f'{index}, value__ign);',
+                '}',
+            ]
         for name, number, index, word in writebacks:
             out += [
                 f'__bpf_kfunc void {name}(u64 token, u64 value)',
@@ -203,6 +220,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             'BTF_KFUNCS_START(ebpfos_function_arg_ids)',
             *(f'BTF_ID_FLAGS(func, {name}, KF_RET_NULL)' for _, name, _, _ in accessors),
             *(f'BTF_ID_FLAGS(func, {name})' for _, name, _ in pointer_results),
+            *(f'BTF_ID_FLAGS(func, {name})' for name, _, _ in identity_results),
             *(f'BTF_ID_FLAGS(func, {name})' for name, _, _, _ in writebacks),
             'BTF_KFUNCS_END(ebpfos_function_arg_ids)',
             'static int ebpfos_function_arg_filter(const struct bpf_prog *prog, u32 id)',
@@ -240,6 +258,8 @@ def main():
                         help='emit x86-64 direct-ftrace entry trampolines')
     parser.add_argument('--output-contracts', type=Path,
                         help='write-only output contracts from output_contract.py')
+    parser.add_argument('--identity-contracts', type=Path,
+                        help='pointer identity results from identity_contract.py')
     parser.add_argument('symbols', nargs='+')
     args = parser.parse_args()
     if args.from_manifest:
@@ -255,8 +275,9 @@ def main():
         types = parse_btf(raw)
         saved = None
     contracts = json.loads(args.output_contracts.read_text()) if args.output_contracts else {}
+    identities = json.loads(args.identity_contracts.read_text()) if args.identity_contracts else {}
     args.output.write_text(generate(types, args.symbols, saved, args.direct_ftrace,
-                                    contracts))
+                                    contracts, identities))
     if args.manifest:
         signatures = {symbol: (saved[symbol] if saved is not None else
                                signature(types, symbol)) for symbol in args.symbols}
