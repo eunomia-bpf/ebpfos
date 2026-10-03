@@ -6,6 +6,9 @@ named by each coverage row. `audit.py` extracts the named first missing BTF
 symbol or the terminal stock-verifier diagnostic for each of the three
 assigned rejection classes. Raw per-function rows and grouped counts are in
 `results/v-verifier-canonical-20261003/`.
+The guest reports Linux 7.1.8; the matching image SHA-256 is
+`1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e`.
+The compiler reports Ubuntu Clang/LLVM 18.1.3.
 
 The 74 `unresolved_external_btf` rows have **68 first failures at `__SCT__`
 static-call trampolines**, including three packed ABI names. The other six

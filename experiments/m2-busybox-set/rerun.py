@@ -10,6 +10,8 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from canonical import LANE, selection  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
 from run import snapshot_plugin  # noqa: E402
 
@@ -30,11 +32,16 @@ def main():
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--executed", type=Path, default=ROOT /
-                        "results/m2-busybox-frontier-20261001/executed-frontier.tsv")
+                        "experiments/m2-busybox-set/canonical-executed.tsv")
     parser.add_argument("--bound-pairs", type=Path, default=ROOT /
                         "results/u-imports-final-20261001/pairs.tsv")
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
+    manifest, canonical_names = selection()
+    if args.executed.resolve() != (LANE / manifest["functions"]).resolve():
+        parser.error("only the canonical matching-image function table is supported")
+    command([sys.executable, LANE / "canonical.py", "--image", args.image,
+             "--ir", args.ir])
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
@@ -51,6 +58,8 @@ def main():
         names.setdefault(row["function"], []).append(row)
     executed = rows(args.executed)
     selected = [row for row in executed if len(names.get(row["function"], ())) == 1]
+    if len(selected) != len(canonical_names):
+        raise RuntimeError(f"canonical join has {len(selected)}/{len(canonical_names)} functions")
     with (out / "selection.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=("function", "events", "subsystem",
                                                     "join", "first_failure"),
@@ -59,7 +68,7 @@ def main():
         for row in selected:
             writer.writerow({"function": row["function"], "events": row["events"],
                              "subsystem": row["subsystem"], "join": "exact",
-                             "first_failure": row["baseline_failure"]})
+                             "first_failure": row.get("baseline_failure", row.get("first_failure", ""))})
     (out / "functions.txt").write_text("".join(
         row["function"] + "\n" for row in selected))
     with (out / "unmatched.txt").open("w") as stream:
@@ -85,7 +94,7 @@ def main():
              "--executed", out / "selection.tsv", "--census", out,
              "--base-table", ROOT / "experiments/p-planner/x86-asm-table.tsv",
              "--generator", generator, "--out", frontier,
-             "--report", out / "frontier.md"])
+             "--report", out / "frontier.md", "--same-image"])
     ids = out / "koperation-ids.tsv"
     with ids.open("w") as stream:
         command(["sh", ROOT / "tools/componentizer/plan/koperation_image_ids.sh",
