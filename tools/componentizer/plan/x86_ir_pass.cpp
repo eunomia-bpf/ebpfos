@@ -329,9 +329,6 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned atomic32BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_ATOMIC32_BTF_ID"))
       atomic32BtfId = std::strtoul(id, nullptr, 10);
-    unsigned bit64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_BIT64_BTF_ID"))
-      bit64BtfId = std::strtoul(id, nullptr, 10);
     unsigned barrierBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_COMPILER_BARRIER_BTF_ID"))
       barrierBtfId = std::strtoul(id, nullptr, 10);
@@ -344,9 +341,6 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned currentTaskBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_CURRENT_TASK_BTF_ID"))
       currentTaskBtfId = std::strtoul(id, nullptr, 10);
-    unsigned cmpMaskBtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_CMP_MASK_BTF_ID"))
-      cmpMaskBtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -576,14 +570,15 @@ struct Lower : PassInfoMixin<Lower> {
                   currentTaskBtfId, {}, 64);
           } else if ((rule == "kop_compare_mask32" ||
                       rule == "kop_compare_mask64") && isa<CallInst>(call) &&
-                     cmpMaskBtfId && call->arg_size() == 2 &&
+                     call->arg_size() == 2 &&
                      call->getType()->isIntegerTy(64)) {
+            // x86 cmp right,left borrows exactly when right < left.
             unsigned width = rule == "kop_compare_mask32" ? 32 : 64;
             if (call->getArgOperand(0)->getType()->isIntegerTy(width) &&
                 call->getArgOperand(1)->getType()->isIntegerTy(width))
-              replacement = emitKoperation(builder, cmpMaskBtfId,
-                  (uint64_t(cmpMaskBtfId) << 8) | (width == 32 ? 1 : 2),
-                  {call->getArgOperand(0), call->getArgOperand(1)}, 64);
+              replacement = builder.CreateSelect(builder.CreateICmpULT(
+                  call->getArgOperand(1), call->getArgOperand(0)),
+                  builder.getInt64(-1), builder.getInt64(0));
           } else if (rule == "kop_xadd64" && isa<CallInst>(call) && kopBtfId &&
               call->arg_size() == 3 && call->getType()->isIntegerTy(64) &&
               call->getArgOperand(0)->stripPointerCasts() ==
@@ -720,24 +715,55 @@ struct Lower : PassInfoMixin<Lower> {
               }
             }
           } else if (rule.starts_with("kop_bit64_") && isa<CallInst>(call) &&
-                     bit64BtfId && (call->arg_size() == 2 || call->arg_size() == 3) &&
+                     (call->arg_size() == 2 || call->arg_size() == 3) &&
                      call->getArgOperand(1)->getType()->isIntegerTy(64) &&
                      (call->arg_size() == 2 ||
                       call->getArgOperand(0)->stripPointerCasts() ==
                           call->getArgOperand(2)->stripPointerCasts())) {
-            unsigned op = rule == "kop_bit64_test" ? 1 :
-                          rule == "kop_bit64_set" ? 2 :
-                          rule == "kop_bit64_reset" ? 3 :
-                          rule == "kop_bit64_reset_nolock" ? 4 :
-                          rule == "kop_bit64_set_nolock" ? 5 : 0;
-            if (op) {
-              Value *old = emitKoperation(builder, bit64BtfId,
-                  (uint64_t(bit64BtfId) << 8) | op,
-                  {call->getArgOperand(0), call->getArgOperand(1)}, 64);
+            bool test = rule == "kop_bit64_test";
+            bool reset = rule == "kop_bit64_reset" ||
+                         rule == "kop_bit64_reset_nolock";
+            bool set = rule == "kop_bit64_set" ||
+                       rule == "kop_bit64_set_nolock";
+            bool nolock = rule.ends_with("_nolock");
+            if (test || reset || set) {
+              // Match x86's signed word displacement and low six bit index.
+              Value *bit = call->getArgOperand(1);
+              Value *word = builder.CreateGEP(builder.getInt64Ty(),
+                  call->getArgOperand(0),
+                  builder.CreateAShr(bit, builder.getInt64(6)));
+              Value *mask = builder.CreateShl(builder.getInt64(1),
+                  builder.CreateAnd(bit, builder.getInt64(63)));
+              Value *old;
+              if (test || nolock) {
+                FunctionType *barrierType = FunctionType::get(
+                    builder.getVoidTy(), false);
+                InlineAsm *barrier = InlineAsm::get(barrierType, "",
+                                                   "~{memory}", true);
+                builder.CreateCall(barrier);
+                LoadInst *load = builder.CreateAlignedLoad(
+                    builder.getInt64Ty(), word, Align(8));
+                load->setVolatile(true);
+                old = load;
+                if (nolock) {
+                  StoreInst *store = builder.CreateAlignedStore(reset ?
+                      builder.CreateAnd(old, builder.CreateNot(mask)) :
+                      builder.CreateOr(old, mask), word, Align(8));
+                  store->setVolatile(true);
+                }
+                builder.CreateCall(barrier);
+              } else {
+                old = builder.CreateAtomicRMW(reset ? AtomicRMWInst::And :
+                    AtomicRMWInst::Or, word,
+                    reset ? builder.CreateNot(mask) : mask, MaybeAlign(8),
+                    AtomicOrdering::SequentiallyConsistent);
+              }
               if (call->getType()->isVoidTy()) {
                 call->eraseFromParent(); ++changed; continue;
               }
-              replacement = builder.CreateTrunc(old, builder.getInt8Ty());
+              replacement = builder.CreateZExt(builder.CreateICmpNE(
+                  builder.CreateAnd(old, mask), builder.getInt64(0)),
+                  builder.getInt8Ty());
             }
           } else if ((rule == "atomic_xadd32" || rule == "atomic_xadd64") &&
               isa<CallInst>(call) && call->arg_size() == 3 &&
