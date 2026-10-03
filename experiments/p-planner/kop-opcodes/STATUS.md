@@ -288,3 +288,17 @@ another lane's uncommitted `kernel/ebpfos/services.c` edit, recorded beside
 the log. The test does not directly observe cache ownership. Intel's
 [SDM Volume 2B](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf)
 describes PREFETCHW as a hint without functional program effect.
+
+The matching-image 999-function cohort was rerun at parent `48632743` with
+the published CPU feature snapshot and lowering table. Three four-vCPU KVM
+batches produced 260 BPF objects and 95 ordinary stock-verifier admissions.
+The published 81-function dead-entry retry ran in a fourth four-vCPU KVM guest:
+81 BPF objects and six admissions. Thus the full canonical result remains
+**260/999 BPF and 101/999 admitted**, with no codegen, guest-load, admission,
+or first-failure differences from the prior comparable Q round. Raw output is
+under `results/q-kop-post-prefetchw-20261003/`,
+`results/q-kop-post-prefetchw-retry-20261003/`, and the corresponding
+`results/p-kop-opcodes/canonical-post-prefetchw*.log` files. The pinned
+matching guest image predates this descriptor, so no verified BusyBox
+function can be attributed to it. No new composed BusyBox takeover was
+measured. Arena compat isolation is not verification.
