@@ -52,5 +52,14 @@
     "side_effect": "0",
     "call_kind": "call",
     "lowering": "ir_bsr64_simple"
+  },
+  {
+    "kind": "asm",
+    "asm_or_intrinsic": "rdpkru",
+    "constraints": "={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}",
+    "signature": "{ i32, i32 } (i32)",
+    "side_effect": "1",
+    "call_kind": "call",
+    "lowering": "effect_pkru_read"
   }
 ]
