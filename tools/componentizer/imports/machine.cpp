@@ -203,6 +203,21 @@ static bool percpuAnd32(const InlineAsm &assembly, const CallBase &call) {
              "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuCmpxchg32(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 4 &&
+         call.getType()->isStructTy() &&
+         call.getType()->getStructNumElements() == 2 &&
+         call.getType()->getStructElementType(0)->isIntegerTy(8) &&
+         call.getType()->getStructElementType(1)->isIntegerTy(32) &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(32) &&
+         call.getArgOperand(2)->getType()->isIntegerTy(32) &&
+         call.getArgOperand(3) == call.getArgOperand(0) &&
+         assembly.getAsmString() == "cmpxchgl $3, %gs:$2" &&
+         assembly.getConstraintString() ==
+             "={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool preemptEnableFlagUsers(const CallBase &call) {
   bool sawSchedule = false;
   for (const User *user : call.users()) {
@@ -378,6 +393,36 @@ static bool lowerPerCpuWrite64(
   return true;
 }
 
+static bool lowerPerCpuCmpxchg32(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  Value *target = call->getArgOperand(0);
+  auto *ge = dyn_cast<GEPOperator>(target);
+  Value *base = ge ? ge->getPointerOperand() : target;
+  auto *global = percpuGlobal(base, percpu);
+  if (!global || global->getName() == "this_cpu_off" ||
+      base->stripPointerCasts() != global ||
+      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() < 4)
+    return false;
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, global);
+  if (ge) {
+    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
+    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+  }
+  Value *pair = builder.CreateAtomicCmpXchg(
+      pointer, call->getArgOperand(2), call->getArgOperand(1), MaybeAlign(4),
+      AtomicOrdering::SequentiallyConsistent,
+      AtomicOrdering::SequentiallyConsistent);
+  Value *success = builder.CreateZExt(builder.CreateExtractValue(pair, 1),
+                                     builder.getInt8Ty());
+  Value *result = builder.CreateInsertValue(
+      PoisonValue::get(call->getType()), success, 0);
+  result = builder.CreateInsertValue(result, builder.CreateExtractValue(pair, 0), 1);
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lowerPerCpuCounterChange(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
     AtomicRMWInst::BinOp operation, unsigned width) {
@@ -528,6 +573,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           }
           if (percpuWrite64(*assembly, *call) &&
               lowerPerCpuWrite64(call, percpu, assembly->hasSideEffects())) {
+            changed = true;
+            continue;
+          }
+          if (percpuCmpxchg32(*assembly, *call) &&
+              lowerPerCpuCmpxchg32(call, percpu)) {
             changed = true;
             continue;
           }
