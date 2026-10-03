@@ -86,7 +86,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         return 'i' + value[1:]
     decl = ', '.join(llvm_type(arg) for arg in args)
     out = [
-        '; Generated real-argument entry. The native function body is unchanged.',
+        '; Generated real-argument entry; the source body is linked separately.',
         'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"',
         'target triple = "bpf"',
         f'declare {calling}{llvm_type(ret)} @{symbol}({decl})',
@@ -277,6 +277,8 @@ def main():
                         help='pointer identity results from identity_contract.py')
     parser.add_argument('--abi-plugin', type=Path,
                         help='compiler ABI pass plugin for constant-table lowering')
+    parser.add_argument('--machine-plugin', type=Path,
+                        help='generic x86 machine-import pass for source inline assembly')
     parser.add_argument('symbol')
     args = parser.parse_args()
     if args.manifest:
@@ -287,8 +289,13 @@ def main():
             text=True,
         )
         ret, params = signature(parse_btf(btf), args.symbol)
-    ir = subprocess.check_output(['llvm-dis', '-o', '-', str(args.abi)], text=True)
     work = args.output.parent
+    source_abi = args.abi
+    if args.machine_plugin:
+        source_abi = work / 'function-machine.bc'
+        run('opt', '-load-pass-plugin=' + str(args.machine_plugin.resolve()),
+            '-passes=u-machine-imports,verify', str(args.abi), '-o', str(source_abi))
+    ir = subprocess.check_output(['llvm-dis', '-o', '-', str(source_abi)], text=True)
     entry = work / 'function-entry.ll'
     helper = work / 'function-output.bc'
     arg_helper = work / 'function-args.bc'

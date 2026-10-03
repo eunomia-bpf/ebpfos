@@ -16,35 +16,37 @@ generated C compiled, and all 93 saved signatures matched the final image's
 BTF. This is ABI eligibility, not provider admission or live execution.
 
 The closure splitter extracted source and referenced globals from the route
-image's own LTO IR. `entry.py` linked ten of those units to real-argument
-entries. All ten passed the stock verifier and ran in a real four-vCPU,
+image's own LTO IR. `entry.py` linked twelve of those units to real-argument
+entries. All twelve passed the stock verifier and ran in a real four-vCPU,
 3-GiB KVM guest. The workload was the usual BusyBox pipe and file read plus
 creation and read of a fresh `/testnull` character-device inode. Native and
 substituted output was exactly `EBPFOS\nhello from the initramfs\n`, with
 `first_divergence=-1`, zero native fallbacks and zero trace drops/overruns.
-Raw: `results/r-canonical-route-20261003/ten-const/console.log`.
+Raw: `results/r-canonical-route-20261003/twelve-integrated/console.log`.
 
 | Provider | Compiled calls |
 | --- | ---: |
-| `__accumulate_pelt_segments` | 24 |
+| `__accumulate_pelt_segments` | 28 |
 | `__x64_sys_rseq` | 7 |
-| `arch_cpu_idle_exit` | 57 |
-| `calc_wheel_index` | 5 |
+| `arch_cpu_idle_exit` | 63 |
+| `calc_wheel_index` | 8 |
 | `d_op_flags` | 10 |
 | `exact_match` | 1 |
 | `inode_just_drop` | 11 |
-| `rw_verify_area` | 52 |
+| `irq_fpu_usable` | 3 |
+| `rcu_is_cpu_rrupt_from_idle` | 117 |
+| `rw_verify_area` | 54 |
 | `set_normalized_timespec64` | 16 |
 | `sigaction_compat_abi` | 16 |
 
-Thus **10/101 canonical verifier admissions took part**, all ten exercised,
-with **199 compiled calls** in this command window. The canonical compilation
+Thus **12/101 canonical verifier admissions took part**, all twelve exercised,
+with **334 compiled calls** in this command window. The canonical compilation
 and standalone verifier metric stays **260/999 and 101/999** (**+0/+0**).
 Previously the route had only been measured on an older 1,021-function image;
-its 13-provider result is not comparable to this image. The remaining 91
-admissions are not claimed as composed. `irq_fpu_usable` and
-`rcu_is_cpu_rrupt_from_idle` stopped at BPF
-codegen on this direct entry path. Their raw diagnostics are under
+its 13-provider result is not comparable to this image. The remaining 89
+admissions are not claimed as composed. Earlier direct-entry attempts for
+`irq_fpu_usable` and `rcu_is_cpu_rrupt_from_idle` stopped at BPF codegen;
+their raw diagnostics are under
 `results/r-canonical-route-20261003/build-failures/`.
 Arena compat isolation is not verification.
 
@@ -58,3 +60,14 @@ This moves canonical-set composed participation from **9 to 10**, adding one
 exercised function. The earlier nine-provider window had 176 calls and is
 not directly comparable to the new 199-call window. Raw:
 `results/r-canonical-route-20261003/{one-closure,const-table-one,nine-strict,ten-const}/`.
+
+The real-argument compiler can also run the existing generic
+`u-machine-imports` pass on each split source unit before it constructs the
+entry. It converts matched x86 per-CPU reads to helper 154 on BTF per-CPU
+symbols; the stock verifier still checks the resulting access. This moved
+`irq_fpu_usable` and `rcu_is_cpu_rrupt_from_idle` past BPF codegen and stock
+admission, from **10 to 12** composed providers. All twelve were exercised in
+the same four-vCPU guest with native-identical BusyBox output. The 334 calls
+in this window include 3 and 117 calls to the two added functions. The
+earlier 199-call window is timing-sensitive and is not a call-count baseline.
+Raw: `results/r-canonical-route-20261003/twelve-integrated/console.log`.

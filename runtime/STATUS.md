@@ -30,10 +30,10 @@
   identical BusyBox output; `exact_match` added one compiled call. Raw:
   `results/r-pointer-identity-20261003/{fresh-char,thirteen}/console.log`.
 - The canonical-set route image has 93/101 BTF-routable signatures. Generic
-  constant-table lowering moved one source-closure provider past a map
-  relocation: 10/101 admitted and exercised, 199 compiled calls, zero
-  fallbacks, identical BusyBox output in four-vCPU KVM. Raw:
-  `results/r-canonical-route-20261003/ten-const/console.log`.
+  constant-table and machine-import lowering now admit and exercise 12/101
+  source-closure providers: 334 compiled calls, zero fallbacks, identical
+  BusyBox output in four-vCPU KVM. Per-CPU lowering added two functions.
+  Raw: `results/r-canonical-route-20261003/twelve-integrated/console.log`.
 - The canonical 999-function census stays 260 compiled / 101 verified
   (+0/+0). Next: compile more source closures; borrowed-pointer writes,
   by-value structs and missing BTF remain.
