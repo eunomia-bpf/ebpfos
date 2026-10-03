@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Differential test for the section-convention pass (U).
 
-The pass rewrites an inline-asm template by stripping metadata-only sections
-(`.smp_locks`, `.discard.*`) while keeping the executable text.  This runs the
-*original* template and the *pass-processed* template natively in userspace on
-the same random memory values and compares the observed effect, so a strip that
-drops or reorders an executable instruction is reported with its input.
+Two natively-runnable rewrites of the pass are exercised:
+
+* metadata stripping (`.smp_locks`, `.discard.*`) while keeping the executable
+  text;
+* alternative selection (`.altinstructions` feature vector -> old or new
+  variant, including `ALT_FLAG_NOT` inversion).
+
+Each runs the *original* template and the *pass-processed* template natively in
+userspace on the same random memory values and compares the observed effect, so
+a strip that drops/reorders an instruction or a selection that picks the wrong
+variant is reported with its failing input.
 """
 from pathlib import Path
+import os
 import subprocess
 import tempfile
 
@@ -33,11 +40,99 @@ entry:
   ret void
 }
 '''
+
+
+def ir_asm(text):
+    """Escape a template into the LLVM inline-asm string form."""
+    return (text.replace("\\", "\\\\").replace('"', '\\"')
+            .replace("\n", "\\0A").replace("\t", "\\09"))
+
+
+def alt_body(encoded, old, new):
+    """The exact shape `selectAlternative` parses out of an ALTERNATIVE()."""
+    return "\n".join([
+        "# ALT: oldinstr",
+        "771:",
+        "\t" + old,
+        "772:",
+        ".pushsection .altinstructions",
+        " .long 771b - .",
+        " .long 774f - .",
+        ".4byte " + encoded,
+        " .byte 772b-771b",
+        " .byte 775f-774f",
+        ".popsection",
+        ".pushsection .altinstr_replacement",
+        "# ALT: replacement",
+        "774:",
+        "\t" + new,
+        "775:",
+        ".popsection",
+    ])
+
+
+# cpuid 200 present -> new; 201 absent (plain) -> old; 202 absent but the
+# entry carries ALT_FLAG_NOT -> new; 999 unknown -> template left intact.
+ALT_CASES = [
+    ("present", alt_body("200", "addl $$1, $0", "subl $$1, $0")),
+    ("absent", alt_body("201", "addl $$1, $0", "subl $$1, $0")),
+    ("not", alt_body("65536 + 202", "addl $$1, $0", "subl $$1, $0")),
+    ("unknown", alt_body("999", "addl $$1, $0", "subl $$1, $0")),
+]
+
+
+def alt_module(name_prefix):
+    defs = []
+    for case, body in ALT_CASES:
+        defs.append(
+            f'define void @{name_prefix}_alt_{case}(ptr %p) {{\n'
+            f'entry:\n'
+            f'  call void asm sideeffect "{ir_asm(body)}", '
+            f'"=*m,*m,~{{memory}}"(ptr elementtype(i32) %p, '
+            f'ptr elementtype(i32) %p)\n'
+            f'  ret void\n'
+            f'}}\n')
+    return ('source_filename = "sections.c"\n'
+            'target triple = "x86_64-unknown-linux-gnu"\n' + "\n".join(defs))
+
+
+ALT_FIXTURE = alt_module("lift")
+# Native twins: the variant each case must select. The unknown case keeps the
+# mainline (old) text; the replacement section's code is not in the .text path.
+ALT_NATIVE = '\n'.join([
+    'source_filename = "sections.c"',
+    'target triple = "x86_64-unknown-linux-gnu"',
+    'define void @native_alt_present(ptr %p) {',
+    'entry:',
+    '  call void asm sideeffect "subl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
+    '  ret void',
+    '}',
+    'define void @native_alt_absent(ptr %p) {',
+    'entry:',
+    '  call void asm sideeffect "addl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
+    '  ret void',
+    '}',
+    'define void @native_alt_not(ptr %p) {',
+    'entry:',
+    '  call void asm sideeffect "subl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
+    '  ret void',
+    '}',
+    'define void @native_alt_unknown(ptr %p) {',
+    'entry:',
+    '  call void asm sideeffect "addl $$1, $0", "=*m,*m,~{memory}"(ptr elementtype(i32) %p, ptr elementtype(i32) %p)',
+    '  ret void',
+    '}',
+    ''])
+
 HARNESS = r'''
 #include <stdio.h>
 extern void lift_lock_dec(int *), native_lock_dec(int *);
 extern void lift_annotated_inc(int *), native_annotated_inc(int *);
 extern void lift_plain_add(int *), native_plain_add(int *);
+extern void lift_alt_present(int *), native_alt_present(int *);
+extern void lift_alt_absent(int *), native_alt_absent(int *);
+extern void lift_alt_not(int *), native_alt_not(int *);
+extern void lift_alt_unknown(int *), native_alt_unknown(int *);
 static unsigned long long seed = 0x9e3779b97f4a7c15ULL;
 static unsigned long long random_word(void) {
   seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
@@ -57,8 +152,13 @@ int main(void) {
     if (check("lock_dec", lift_lock_dec, native_lock_dec)) return 1;
     if (check("annotated_inc", lift_annotated_inc, native_annotated_inc)) return 1;
     if (check("plain_add", lift_plain_add, native_plain_add)) return 1;
+    if (check("alt_present", lift_alt_present, native_alt_present)) return 1;
+    if (check("alt_absent", lift_alt_absent, native_alt_absent)) return 1;
+    if (check("alt_not", lift_alt_not, native_alt_not)) return 1;
+    if (check("alt_unknown", lift_alt_unknown, native_alt_unknown)) return 1;
   }
-  puts("3 section-convention templates x 100000 inputs: match");
+  puts("3 section-convention templates + 4 alternative selections "
+       "x 100000 inputs: match");
 }
 '''
 
@@ -80,6 +180,11 @@ def main():
         # Native side: the identical template with the function renamed and no
         # pass applied, so any divergence is the pass dropping semantics.
         (folder / "native.ll").write_text(FIXTURE.replace("@lift_", "@native_"))
+        (folder / "alt.ll").write_text(ALT_FIXTURE)
+        (folder / "alt-native.ll").write_text(ALT_NATIVE)
+        features = folder / "features.txt"
+        features.write_text("200 1\n201 0\n202 0\n")
+        env = {**os.environ, "U_SECTION_FEATURES": str(features)}
         lifted = subprocess.check_output([
             "opt", "-load-pass-plugin=" + str(plugin),
             "-passes=u-section-conventions,verify", "-S", str(folder / "fixture.ll"),
@@ -91,13 +196,33 @@ def main():
         assert "!u.original.asm" in lifted
         assert lifted.count(".smp_locks") == 1  # saved original metadata only
         assert lifted.count(".discard.annotate_insn") == 1
+        alt_lifted = subprocess.check_output([
+            "opt", "-load-pass-plugin=" + str(plugin),
+            "-passes=u-section-conventions,verify", "-S", str(folder / "alt.ll"),
+            "-o", "-"], text=True, env=env)
+        (folder / "alt-lifted.ll").write_text(alt_lifted)
+        # Selection must pick the variant the feature vector names.
+        chunks = {}
+        for part in alt_lifted.split("define void @"):
+            name = part.split("(")[0].strip()
+            if name:
+                chunks[name] = part
+        assert 'asm sideeffect "subl $$1, $0"' in chunks["lift_alt_present"]
+        assert 'asm sideeffect "addl $$1, $0"' in chunks["lift_alt_absent"]
+        assert 'asm sideeffect "subl $$1, $0"' in chunks["lift_alt_not"]
+        assert 'asm sideeffect "# ALT: oldinstr' in chunks["lift_alt_unknown"]
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             folder / "native.ll", "-o", folder / "native.o")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             folder / "lifted.ll", "-o", folder / "lifted.o")
+        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
+            folder / "alt-native.ll", "-o", folder / "alt-native.o")
+        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
+            folder / "alt-lifted.ll", "-o", folder / "alt-lifted.o")
         (folder / "harness.c").write_text(HARNESS)
         run("clang", "-O2", folder / "harness.c", folder / "native.o",
-            folder / "lifted.o", "-o", folder / "compare")
+            folder / "lifted.o", folder / "alt-native.o", folder / "alt-lifted.o",
+            "-o", folder / "compare")
         run(folder / "compare")
 
 
