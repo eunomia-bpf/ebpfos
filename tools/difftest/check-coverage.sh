@@ -29,6 +29,11 @@ root, manifest = sys.argv[1], sys.argv[2]
 kernel_rev = subprocess.run(
     ["git", "-C", root, "rev-parse", "HEAD:kernel"],
     capture_output=True, text=True).stdout.strip()
+if not kernel_rev:
+    # Without the gitlink the binding below would be a silent no-op (every
+    # `kernel_rev.startswith(...)` skipped), letting stale evidence pass, so
+    # treat an unresolvable gitlink as a hard failure.
+    raise SystemExit("DIFTTEST_COVERAGE_FAIL cannot resolve HEAD:kernel")
 
 # Sources the batch runner can reach takeover=pass for (FIXTURES in run.py:
 # char/mem.c, net/dummy.c, net/veth.c).  Deriving them from FIXTURES would
@@ -340,8 +345,7 @@ for src, r in covered.items():
         ctext = (open(clog, encoding="utf-8", errors="replace").read()
                  if os.path.isfile(clog) else "")
         km = re.search(r"Linux version \S+-g([0-9a-f]{12,})\b", ctext)
-        if kernel_rev and (km is None
-                           or not kernel_rev.startswith(km.group(1))):
+        if km is None or not kernel_rev.startswith(km.group(1)):
             missing.append((src, ev,
                             f"kernel identity {km.group(1) if km else None} "
                             f"!= gitlink {kernel_rev[:12]}"))
