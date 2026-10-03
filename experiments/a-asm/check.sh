@@ -227,6 +227,8 @@ assert "gpu 20" in open(
 # defines; re-import it (never hand-copy the list) and assert the file split
 # equals the pinned subtotals, so a drift between a file list and the summary
 # — the defect this guard was added for — fails here rather than silently.
+assert "sites (`foreign`)" in _nC and "directories (`gpu`)" in _nC, \
+    "SUMMARY-nonarch-C.md method does not name the foreign/gpu tags"
 sys.path.insert(0, here)
 import importlib.util as _ilu
 _s = _ilu.spec_from_file_location(

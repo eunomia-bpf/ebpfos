@@ -812,11 +812,11 @@ def emit(scope):
         lines.append("Layer-4 inline-asm surface in the kernel-image source "
                      "under `kernel/` excluding `arch/x86` and non-x86 source "
                      "trees (`drivers/.../<arch>`, `lib/*/<arch>`).  The "
-                     "per-class table sums sites in AMD/Intel GPU "
-                     "directories (`gpu`); the layer-4 CPU surface is the "
-                     "`ISA split` x86 subtotal.  The arch-x86-only byte "
-                     "counts are in the committed `SUMMARY-S.md` / "
-                     "`SUMMARY-C.md`.\n")
+                     "per-class table also sums other-ISA file sites "
+                     "(`foreign`) and sites in AMD/Intel GPU directories "
+                     "(`gpu`); the layer-4 CPU surface is the `ISA split` x86 "
+                     "subtotal.  The arch-x86-only byte counts are in the "
+                     "committed `SUMMARY-S.md` / `SUMMARY-C.md`.\n")
     lines.append("## Method\n")
     root_txt = "`kernel/arch/x86`" if not nonarch else "`kernel/` (non-arch)"
     lines.append(f"* Scan root: {root_txt}, extensions `.c` and `.h`, "
