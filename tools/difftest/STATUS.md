@@ -91,12 +91,16 @@ kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`;
 Re-verification on the current generator: all three passing packages were
 regenerated from unchanged sources with the current package code (the stored
 `provider.bpf.o`/descriptor predate `803a8eb8`, which added `rebind.py`), and
-re-run in real KVM from `results/omp-pkg-regen-20261003/packages/` with 0
-divergences and `GUEST_LINUX_RC=0`. The manifest's evidence points at those
-runs: `contributor-dummy-regen-20261003T030000Z` (`component=399 mask=0x7e`),
-`contributor-veth-regen-20261003T030000Z` (`component=190 mask=0x92`), and
-`contributor-char-regen-20261003T030000Z` (`difftest.mask` records the loaded
-`M3_PACKAGE_MASK 0xce`), each `verdict.txt` naming `vs component(guest)`.
+re-run in real KVM with 0 divergences and `GUEST_LINUX_RC=0`.  Regenerating
+again at `c8f35310`/`9672af65` reproduced the same descriptors (only
+`provider.bpf.o` bytes vary between builds; the arch frontend does not use the
+changed `plan/` passes), and the differentials were re-run on that HEAD output
+from `results/omp-pkg-drift-20261003/packages/`.  The manifest's evidence
+points at those runs: `contributor-dummy-drift-20261003T060000Z` (`component=401
+linux=0 mask=0x7e`), `contributor-veth-drift-20261003T060000Z` (`component=190
+linux=0 mask=0x92`), and `contributor-char-drift-20261003T060000Z` (`difftest.mask`
+records the loaded `M3_PACKAGE_MASK 0xce`), each `verdict.txt` naming
+`vs component(guest)`.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
