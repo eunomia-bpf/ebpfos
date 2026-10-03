@@ -249,6 +249,13 @@ def operation(row):
         return "bit64_reset_nolock", "ready"
     if re.fullmatch(r"\s*btsq\s+\$1,\s*\$0", text) and signature == "void (ptr, i64)":
         return "bit64_set_nolock", "ready"
+    if (signature == "i8 (ptr, i64)" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"):
+        if asm == " btrq  $2,$1":
+            return "bit64_reset_nolock", "ready"
+        if asm == " btsq  $2,$1":
+            return "bit64_set_nolock", "ready"
     if row["lowering"] in ("bit_test", "atomic_bit_update"):
         if "btq" in text and signature == "i8 (ptr, i64)":
             return "bit64_test", "ready"

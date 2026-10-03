@@ -1,6 +1,12 @@
 # U status (2026-10-03)
 
-- Latest matching-image BusyBox pair: 241→245/993 BPF compiled (+4),
+- Latest matching-image BusyBox pair: 245→245/993 BPF compiled,
+  61→61/993 stock admissions. Generic old-bit flag classification for
+  non-locking `btsq`/`btrq` lowers both exact xarray forms, but one object
+  gained and one lost; pipe-write slice remains 4/16 compiled, 1/16 admitted.
+  Raw: `results/u-busybox-bitflag-20261003/`; details:
+  `BUSYBOX-BIT64-FLAG.md`.
+- Previous matching-image BusyBox pair: 241→245/993 BPF compiled (+4),
   61→61/993 stock admissions. Exact atomic add sign-flag lowering uses the
   existing 32-bit KOperation. Four new objects stop at verifier access or
   external BTF failures; pipe-write slice stays 4 compiled, 1 admitted of 16.
