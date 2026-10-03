@@ -86,7 +86,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--landing", required=True,
-                        help="committed P or U change that triggered this rerun")
+                        help="committed P, U, Q, I, or V change that triggered this rerun")
     parser.add_argument("--previous-run", type=Path,
                         help="preceding full round on this same image and function set")
     args = parser.parse_args()
@@ -156,8 +156,10 @@ def main():
     residue = ", ".join(f"{name}={count}" for name, count in failures.most_common())
     leading = ", ".join(f"{name}={count}" for name, count in split.most_common(5))
     driver = (run / "driver-revision.txt").read_text().strip()[:12]
+    feature_hash = inputs.get("section_features_sha256")
     identity = (f"pass `{inputs['revision'][:12]}`, driver `{driver}`, "
-                f"sections {'on' if inputs.get('section_conventions') else 'off'}")
+                f"sections {'on' if inputs.get('section_conventions') else 'off'}"
+                + (f", guest features `{feature_hash[:12]}`" if feature_hash else ""))
     line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/999**, stock verified "
             f"**{verified}/999** (ordinary {baseline_compiled}/{baseline_verified}; "
             f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d})"

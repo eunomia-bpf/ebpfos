@@ -26,6 +26,16 @@ if [ -n "${M2_KOP_IDS:-}" ]; then
   fi
   M2_KOP_IDS=$raw/koperation-ids.tsv
 fi
+if [ -n "${M2_SECTION_FEATURES:-}" ]; then
+  if [ "${M2_SECTION_CONVENTIONS:-0}" != 1 ]; then
+    echo "M2_SECTION_FEATURES requires M2_SECTION_CONVENTIONS=1" >&2
+    exit 2
+  fi
+  if [ ! -e "$raw/section-features.tsv" ]; then
+    cp "$M2_SECTION_FEATURES" "$raw/section-features.tsv"
+  fi
+  M2_SECTION_FEATURES=$raw/section-features.tsv
+fi
 python3 "$root/experiments/m2-busybox-set/canonical.py" \
   --ir "$ir" --image "$image" --functions-out "$raw/functions.txt"
 python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
@@ -69,6 +79,9 @@ if [ -n "${M2_ABI_REVISION:-}" ]; then
 fi
 if [ "${M2_SECTION_CONVENTIONS:-0}" = 1 ]; then
   set -- "$@" --section-conventions
+fi
+if [ -n "${M2_SECTION_FEATURES:-}" ]; then
+  set -- "$@" --section-features "$M2_SECTION_FEATURES"
 fi
 if [ -n "$root_revision" ]; then
   set -- "$@" --checked-output-root-revision "$root_revision"
