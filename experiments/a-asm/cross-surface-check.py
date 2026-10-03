@@ -110,6 +110,10 @@ def main():
     # per_mnemonic: only mnemonics present in both corpora.  A site is
     # compared only against sites of the same prefix state, so `lock`-prefixed
     # arithmetic (which both surfaces route to `atomics`) is not a mismatch.
+    # A nonempty class intersection means the `.S` class is one the inline
+    # surface also assigns (the frozen `.S` regex is coarser than the
+    # operand-driven inline rules, e.g. `mov` -> {data_mov, percpu}), so only
+    # a fully disjoint pair is an unclassified disagreement.
     for mn in sorted(set(s_all) & set(i_all)):
         for lock in (False, True):
             sc = set(c for c, l in s_all[mn] if l == lock)
