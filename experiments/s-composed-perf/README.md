@@ -30,6 +30,67 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Twenty-provider three-path timing with a pinned L1 source
+
+The build helper now supports `S_ROUTE_KERNEL_REVISION` and
+`S_ROUTE_GENERATOR`. It updates only the committed L1 route C/header in the
+owned source snapshot and can use a frozen generator while other lanes edit
+the shared compiler. Native Linux bodies and the kernel build cache are
+reused. This closed the twenty-provider image's missing three-path timing.
+
+S overlaid committed kernel `f95274bd0`, used the generator from R's
+`713d8b64` with its word/identity contracts and frozen twenty-provider objects,
+and generated all 93 direct entries. All 93 final BTF signatures match.
+The original gate stays in this variant; R's word route includes S's
+conditional diagnostic stores. Instrumented image SHA-256 is
+`f8aa7120164be63dfa4f9a0e60099bd6a955f9b8e737482796e2c37399b71e60`.
+Native compiler is Clang 18.1.3, `CONFIG_LTO_NONE=y`; provider objects/linked
+timer are unchanged LLVM 18.1.3 canonical source closures. This image adds
+native instrumentation and generated direct entries to R's twenty route.
+
+Four real four-vCPU KVM guests alternate handler A, patched A, patched B,
+handler B on that one image, explicit TSC, the same extended command and
+provider objects. Ordinary batches are 32 calls (62 retained samples per
+mode pooled across two guests); concurrent batches are 1,024 calls (248
+retained samples per mode), with coordinated ready/release starts. All four
+CPU groups share **80.853 / 77.762 / 95.547 / 97.363 ms** in execution order.
+
+| Pooled mode | Handler | Patched entry | Change |
+| --- | ---: | ---: | ---: |
+| Native ns/call | 3.594 | 3.281 | −8.7% |
+| Redirected compiled ns/call | 222.203 | 216.406 | −2.6% |
+| Linked compiled ns/call | 13.750 | 13.750 | 0.0% |
+| Concurrent redirected ns/call | 1,939.711 | 2,207.469 | +13.8% |
+| Composed BusyBox ms | 6.490 | 6.582 | +1.4% |
+
+Patching moves ordinary routing **−2.6%**, but native control variation is
+larger and the individual call medians overlap (handler A 217.500 versus
+patched A 219.375 ns). Concurrent cost rises **13.8%**; patching remains
+opt-in. No causal BusyBox speedup is claimed. Each command mode pools 42
+samples after two warmups per guest. Relative to the nineteen-provider
+coordinated handler baseline, composed time moves **5.614 → 6.490 ms
+(+15.6%)**; the route/set/image and host scheduling changed together.
+
+All twenty providers pass stock admission; every command window exercises
+**18/20**. In execution order BusyBox compiled/fallback deltas are
+**7,670/0, 7,802/0, 8,404/0, 7,823/0**, and every concurrent window has zero
+fallbacks. Full call result **189**, complete native/composed stdout and
+exit status, forced native fallback, re-enable and post-drain checks pass.
+The linked root remains **348,386/1,000,000** verifier instructions,
+1,372 JIT / 2,216 translated bytes. No verifier or budget changes.
+The fixed root-set boundary projection stays **359 N→C / 0 C→N / 6 C→C**.
+
+Raw: `results/s-composed-perf-20261003/canonical-twenty-direct-{handler-a,patched-a,patched-b,handler-b}/`
+and `canonical-twenty-direct-comparison.md`; configs, generated C/contracts,
+build logs, hashes, interval markers and per-provider deltas accompany them.
+Images/IR stay outside results, with one reused S kernel build directory.
+Latest corrected census `c56afd5f8a95` / driver `679355c8`,
+`results/m2-canonical-u-c56a-fixed-20261003`: **260/999 compiled / 101/999
+stock verified (+0/+0 from S)**. M2 corrected the earlier 259/100 report:
+a clocksource printk split a success RC, and an LLVM crash did not reproduce
+in its full rerun. The earlier historical rows above retain the then-reported
+counts; they do not represent a performance-caused loss or gain.
+
 ## Coordinated four-CPU starts and the growing twenty-provider set
 
 The independently launched call groups above exposed a real measurement

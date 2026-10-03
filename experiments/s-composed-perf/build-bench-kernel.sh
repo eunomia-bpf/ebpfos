@@ -8,6 +8,19 @@ shift 3
 test "$#" -gt 0
 bench=$root/.build/tools/s-kernel-bench
 mkdir -p "$bench"
+if [ -n "${S_ROUTE_KERNEL_REVISION:-}" ]; then
+  # Update the L1 route in the owned snapshot without recopying Linux/builds.
+  python3 - "$root" "$source" <<'PY'
+import os, subprocess, sys
+from pathlib import Path
+root, source = map(Path, sys.argv[1:])
+paths = ['kernel/ebpfos/function_route.c', 'include/linux/ebpfos_function_route.h']
+files = {path: subprocess.check_output(['git', '-C', str(root/'kernel'), 'show',
+          os.environ['S_ROUTE_KERNEL_REVISION'] + ':' + path]) for path in paths}
+for path, contents in files.items():
+    (source/path).write_bytes(contents)
+PY
+fi
 if [ "${S_ROUTE_DIRECT_FTRACE:-0}" = 1 ]; then
   # Regenerate every saved BTF route, including typed pointer/output contracts.
   # The caller supplies an owned source snapshot, as for the native timer.
@@ -16,7 +29,8 @@ import json, os, subprocess, sys
 from pathlib import Path
 root, source, bench = map(Path, sys.argv[1:])
 manifest = Path(os.environ['S_ROUTE_MANIFEST']).resolve()
-command = [sys.executable, str(root/'tools/componentizer/function_route/generate.py'),
+generator = os.environ.get('S_ROUTE_GENERATOR', str(root/'tools/componentizer/function_route/generate.py'))
+command = [sys.executable, generator,
            '--from-manifest', str(manifest), '--direct-ftrace',
            '--output', str(source/'kernel/ebpfos/function_stubs_generated.c')]
 for variable, option in [('S_ROUTE_OUTPUT_CONTRACTS', '--output-contracts'),
