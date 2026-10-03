@@ -12,6 +12,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
+#include "llvm/Transforms/Utils/Local.h"
 
 using namespace llvm;
 
@@ -147,6 +148,17 @@ static bool percpuInc64(const InlineAsm &assembly, const CallBase &call) {
          assembly.getAsmString() == "incq %gs:$0" &&
          assembly.getConstraintString() ==
              "=*m,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
+static bool percpuAdd64(const InlineAsm &assembly, const CallBase &call) {
+  return !assembly.hasSideEffects() && isa<CallInst>(call) && call.arg_size() == 3 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(64) &&
+         call.getArgOperand(2) == call.getArgOperand(0) &&
+         assembly.getAsmString() == "addq $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,re,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
 static bool percpuAnd32(const InlineAsm &assembly, const CallBase &call) {
@@ -328,6 +340,31 @@ static bool lowerPerCpuAdd64(
   return true;
 }
 
+static bool lowerPerCpuAdd64Value(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+  Value *target = call->getArgOperand(0);
+  auto *ge = dyn_cast<GEPOperator>(target);
+  Value *base = ge ? ge->getPointerOperand() : target;
+  auto *global = percpuGlobal(base, percpu);
+  // Accept a named per-CPU object or one field GEP from it. A pointer loaded
+  // from component state cannot be passed to the typed current-CPU helper.
+  if (!global || global->getName() == "this_cpu_off" ||
+      base->stripPointerCasts() != global ||
+      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() < 8)
+    return false;
+  IRBuilder<> builder(call);
+  Value *pointer = thisCpuPointer(builder, global);
+  if (ge) {
+    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
+    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+  }
+  builder.CreateAtomicRMW(AtomicRMWInst::Add, pointer,
+                          call->getArgOperand(1), MaybeAlign(8),
+                          AtomicOrdering::SequentiallyConsistent);
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lowerPerCpuAnd32(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
   auto *global = percpuGlobal(call->getArgOperand(0), percpu);
@@ -441,6 +478,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           }
           if (percpuAnd32(*assembly, *call) &&
               lowerPerCpuAnd32(call, percpu)) {
+            changed = true;
+            continue;
+          }
+          if (percpuAdd64(*assembly, *call) &&
+              lowerPerCpuAdd64Value(call, percpu)) {
             changed = true;
             continue;
           }
