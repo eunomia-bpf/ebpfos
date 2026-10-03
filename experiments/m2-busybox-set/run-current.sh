@@ -61,7 +61,7 @@ python3 "$root/tools/componentizer/whole_kernel/run.py" \
   --ir "$ir" --image "$image" --bound-pairs "$pairs" \
   --p-table "$table" --link-unit vmlinux --out "$raw" \
   --function-file "$raw/functions.txt" --pass-revision "$revision" \
-  --normalize-btf-lines --no-prune-dead-data \
+  --normalize-btf-lines --prune-dead-data \
   --pack-defined-abi --pack-defined-return --machine-imports \
   --constant-callbacks --checked-output-root 4096 \
   --checked-root-mode all-bounded --checked-root-entries 16 \
