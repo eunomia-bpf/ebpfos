@@ -38,6 +38,10 @@ public:
     };
 
     enqueue(entry);
+    // The generated typed entry is a second verifier candidate. A native
+    // function's section must not make it a new entry to this unit.
+    if (Function *typed = module.getFunction("f_probe_fent"))
+      if (!typed->isDeclaration()) enqueue(typed);
     for (GlobalVariable &global : module.globals())
       if (global.hasSection() &&
           (global.getSection() == "license" ||

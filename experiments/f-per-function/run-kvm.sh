@@ -15,6 +15,9 @@ gcc -O2 -static -o "$run/rootfs/f-exit" "$root/experiments/e1-carrier/exit.c"
 if [ "${F_USE_L1:-0}" = 1 ]; then
   : > "$run/rootfs/component_mode"
 fi
+if [ "${F_DUAL_ENTRY:-0}" = 1 ]; then
+  : > "$run/rootfs/dual_entry"
+fi
 if [ -n "${F_CASE_TIMEOUT:-}" ]; then
   printf '%s\n' "$F_CASE_TIMEOUT" > "$run/rootfs/case_timeout"
 fi
@@ -50,6 +53,9 @@ printf 'F_GUEST_BEGIN\n'
 /bin/busybox uname -a
 if [ -f /component_mode ]; then
   export E1_COMPONENT=1
+fi
+if [ -f /dual_entry ]; then
+  export E1_DUAL_ENTRY=1
 fi
 for key in $(/bin/busybox cat /cases); do
   printf 'F_CASE_BEGIN %s\n' "$key"

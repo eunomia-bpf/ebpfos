@@ -21,9 +21,6 @@
 - The CLI two-role guest separately checks `publish-at`. The control guest
   covers six candidate cleanup paths; a committed package is retained if
   resume reports an error. The IRQ stream delivered 393/393 events.
-- Earlier image: 163/1,021 BPF, 52/1,021 verifier admissions
-  (`results/m2-busybox-merged-20261003/full/`). Its image differs from the
-  current paired census; `prep_compound_page` rejected in the rebuilt image.
 - Direct function routing uses BTF-generated typed stubs, ftrace IP redirection,
   the non-sleepable L1 root, and a draining disable ioctl. Current subset:
   integer arguments and results at most 32 bits; pointer contracts are next.
@@ -31,9 +28,12 @@
   42 native fallbacks before publish, then 43 compiled calls at epoch 1 with
   no further fallback. BusyBox printed expected output. Raw:
   `results/r-function-route-20261003/live/console.log`.
-- Current paired, matching-image 1,021-function census: syscall 163 BPF/51
-  verified; typed fentry 160 BPF/17 verified; union 163 BPF/56 verified.
-  The generic typed entry adds five verifier admissions and zero BPF objects.
-  Raw: `results/r-fentry-20261003/matched-{syscall-control,merged-full}/`;
-  detail: `runtime/fentry-entry-metric.md`. Fentry probes were loaded only,
-  not attached or routed through L1. Next: M2 composes admitted L1 calls.
+- Paired matching-image census: syscall 163/51; fentry 160/17; union
+  163 BPF/56 verified (+0/+5). Raw: `results/r-fentry-20261003/`;
+  details: `runtime/fentry-entry-metric.md`. Fentry was loaded only.
+- Current matching-image BusyBox set: 993 selected, 215 BPF, 64 admitted
+  by the stock verifier. R's generic typed-entry retry adds +0 compiled and
+  +5 admitted to S's 215/59 control on the same image. The 69 invalid-access
+  retries ran in real 4-vCPU KVM; no fentry was attached or executed live.
+  Raw: `results/r-dual-entry-20261003/invalid-access-69/`;
+  details: `runtime/dual-entry-metric.md`. Next: compose admitted calls.

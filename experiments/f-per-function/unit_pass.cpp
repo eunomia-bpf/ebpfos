@@ -1,18 +1,22 @@
 // SPDX-License-Identifier: GPL-2.0
 // Diagnostic extraction only: no Linux body or BPF instruction is rewritten.
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/ADT/STLExtras.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include "llvm/Transforms/Utils/Local.h"
 
 #include <cstdlib>
+#include <fstream>
 #include <functional>
 #include <optional>
+#include <string>
 #include <vector>
 
 using namespace llvm;
@@ -200,73 +204,96 @@ public:
     target->removeFnAttr(Attribute::AlwaysInline);
     target->addFnAttr(Attribute::NoInline);
     LLVMContext &ctx = module.getContext();
-    auto *entryTy = FunctionType::get(Type::getInt32Ty(ctx),
-                                      {PointerType::get(ctx, 0)}, false);
-    Function *entry = Function::Create(entryTy, GlobalValue::ExternalLinkage,
-                                       "f_probe_entry", module);
     const char *entrySection = std::getenv("F_ENTRY_SECTION");
-    bool typedEntry = entrySection && StringRef(entrySection) == "fentry";
-    entry->setSection(typedEntry ? (Twine("fentry/") + name).str() :
-                      entrySection ? entrySection : "socket");
-    entry->getArg(0)->setName("ctx");
-    if (DISubprogram *original = target->getSubprogram()) {
-      auto *integer = DIBasicType::get(ctx, dwarf::DW_TAG_base_type,
-                                       "int", 32, 32, dwarf::DW_ATE_signed,
-                                       DINode::FlagZero);
-      auto *pointer = DIDerivedType::get(
-          ctx, dwarf::DW_TAG_pointer_type, "", original->getFile(), 0,
-          original->getScope(), nullptr, 64, 64, 0, std::nullopt,
-          DINode::FlagZero);
-      auto *signature = DISubroutineType::get(
-          ctx, DINode::FlagZero, 0, MDTuple::get(ctx, {integer, pointer}));
-      entry->setSubprogram(DISubprogram::getDistinct(
-          ctx, original->getScope(), "f_probe_entry", "f_probe_entry",
-          original->getFile(), original->getLine(), signature,
-          original->getScopeLine(), nullptr, 0, 0, original->getFlags(),
-          DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized,
-          original->getUnit()));
-      auto *parameter = DILocalVariable::get(
-          ctx, entry->getSubprogram(), "ctx", original->getFile(),
-          original->getLine(), pointer, 1, DINode::FlagZero, 0, nullptr);
-      entry->getSubprogram()->replaceRetainedNodes(
-          MDTuple::get(ctx, {parameter}));
+    bool dualRequested = std::getenv("F_DUAL_ENTRY") &&
+                         StringRef(std::getenv("F_DUAL_ENTRY")) == "1";
+    bool dualEntry = dualRequested;
+    if (dualEntry)
+      if (const char *selected = std::getenv("F_DUAL_FUNCTIONS")) {
+        std::ifstream names(selected);
+        if (!names) report_fatal_error("F_DUAL_FUNCTIONS cannot be read");
+        dualEntry = false;
+        for (std::string item; std::getline(names, item); )
+          if (item == name) {
+            dualEntry = true;
+            break;
+          }
+      }
+    SmallVector<Function *, 2> entries;
+    for (unsigned variant = 0; variant < (dualEntry ? 2U : 1U); ++variant) {
+      bool typedEntry = dualEntry ? variant == 1 :
+                        !dualRequested && entrySection &&
+                        StringRef(entrySection) == "fentry";
+      auto *entryTy = FunctionType::get(Type::getInt32Ty(ctx),
+                                        {PointerType::get(ctx, 0)}, false);
+      StringRef entryName = dualEntry ?
+          (typedEntry ? "f_probe_fent" : "f_probe_entry") : "f_probe_entry";
+      Function *entry = Function::Create(entryTy, GlobalValue::ExternalLinkage,
+                                         entryName, module);
+      entries.push_back(entry);
+      entry->setSection(typedEntry ? (Twine("fentry/") + name).str() :
+                        dualRequested ? "syscall" :
+                        entrySection ? entrySection : "socket");
+      entry->getArg(0)->setName("ctx");
+      if (DISubprogram *original = target->getSubprogram()) {
+        auto *integer = DIBasicType::get(ctx, dwarf::DW_TAG_base_type,
+                                         "int", 32, 32, dwarf::DW_ATE_signed,
+                                         DINode::FlagZero);
+        auto *pointer = DIDerivedType::get(
+            ctx, dwarf::DW_TAG_pointer_type, "", original->getFile(), 0,
+            original->getScope(), nullptr, 64, 64, 0, std::nullopt,
+            DINode::FlagZero);
+        auto *signature = DISubroutineType::get(
+            ctx, DINode::FlagZero, 0, MDTuple::get(ctx, {integer, pointer}));
+        entry->setSubprogram(DISubprogram::getDistinct(
+            ctx, original->getScope(), entryName, entryName,
+            original->getFile(), original->getLine(), signature,
+            original->getScopeLine(), nullptr, 0, 0, original->getFlags(),
+            DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized,
+            original->getUnit()));
+        auto *parameter = DILocalVariable::get(
+            ctx, entry->getSubprogram(), "ctx", original->getFile(),
+            original->getLine(), pointer, 1, DINode::FlagZero, 0, nullptr);
+        entry->getSubprogram()->replaceRetainedNodes(
+            MDTuple::get(ctx, {parameter}));
+      }
+      BasicBlock *body = BasicBlock::Create(ctx, "entry", entry);
+      IRBuilder<> builder(body);
+      if (entry->getSubprogram())
+        builder.SetCurrentDebugLocation(DILocation::get(
+            ctx, entry->getSubprogram()->getLine(), 1, entry->getSubprogram()));
+      SmallVector<Value *, 8> args;
+      SmallVector<bool, 8> contextArgs(target->arg_size(), false);
+      if (DISubprogram *subprogram = target->getSubprogram())
+        for (DINode *node : subprogram->getRetainedNodes())
+          if (auto *variable = dyn_cast<DILocalVariable>(node))
+            if (variable->getArg() && variable->getArg() <= target->arg_size() &&
+                hasParameterTag(variable, "arg:ctx"))
+              contextArgs[variable->getArg() - 1] = true;
+      unsigned index = 0;
+      for (Argument &arg : target->args()) {
+        if (typedEntry &&
+            (arg.getType()->isPointerTy() ||
+             (arg.getType()->isIntegerTy() &&
+              cast<IntegerType>(arg.getType())->getBitWidth() <= 64))) {
+          Value *slot = builder.CreateConstGEP1_64(builder.getInt64Ty(),
+                                                   entry->getArg(0), index);
+          Value *word = builder.CreateLoad(builder.getInt64Ty(), slot);
+          args.push_back(arg.getType()->isPointerTy() ?
+                         builder.CreateIntToPtr(word, arg.getType()) :
+                         builder.CreateTruncOrBitCast(word, arg.getType()));
+        } else if (contextArgs[index] &&
+                   arg.getType() == entry->getArg(0)->getType())
+          args.push_back(entry->getArg(0));
+        else if (arg.getType()->isPointerTy())
+          args.push_back(ConstantPointerNull::get(cast<PointerType>(arg.getType())));
+        else
+          args.push_back(Constant::getNullValue(arg.getType()));
+        ++index;
+      }
+      builder.CreateCall(target, args);
+      builder.CreateRet(ConstantInt::get(Type::getInt32Ty(ctx), 0));
     }
-    BasicBlock *body = BasicBlock::Create(ctx, "entry", entry);
-    IRBuilder<> builder(body);
-    if (entry->getSubprogram())
-      builder.SetCurrentDebugLocation(DILocation::get(
-          ctx, entry->getSubprogram()->getLine(), 1, entry->getSubprogram()));
-    SmallVector<Value *, 8> args;
-    SmallVector<bool, 8> contextArgs(target->arg_size(), false);
-    if (DISubprogram *subprogram = target->getSubprogram())
-      for (DINode *node : subprogram->getRetainedNodes())
-        if (auto *variable = dyn_cast<DILocalVariable>(node))
-          if (variable->getArg() && variable->getArg() <= target->arg_size() &&
-              hasParameterTag(variable, "arg:ctx"))
-            contextArgs[variable->getArg() - 1] = true;
-    unsigned index = 0;
-    for (Argument &arg : target->args()) {
-      if (typedEntry &&
-          (arg.getType()->isPointerTy() ||
-           (arg.getType()->isIntegerTy() &&
-            cast<IntegerType>(arg.getType())->getBitWidth() <= 64))) {
-        Value *slot = builder.CreateConstGEP1_64(builder.getInt64Ty(),
-                                                 entry->getArg(0), index);
-        Value *word = builder.CreateLoad(builder.getInt64Ty(), slot);
-        args.push_back(arg.getType()->isPointerTy() ?
-                       builder.CreateIntToPtr(word, arg.getType()) :
-                       builder.CreateTruncOrBitCast(word, arg.getType()));
-      } else if (contextArgs[index] &&
-                 arg.getType() == entry->getArg(0)->getType())
-        args.push_back(entry->getArg(0));
-      else if (arg.getType()->isPointerTy())
-        args.push_back(ConstantPointerNull::get(cast<PointerType>(arg.getType())));
-      else
-        args.push_back(Constant::getNullValue(arg.getType()));
-      ++index;
-    }
-    builder.CreateCall(target, args);
-    builder.CreateRet(ConstantInt::get(Type::getInt32Ty(ctx), 0));
 
     Constant *licenseBytes = ConstantDataArray::getString(ctx, "GPL");
     auto *license = new GlobalVariable(
@@ -282,7 +309,8 @@ public:
         if (!seen.insert(global).second) return;
         if (auto *function = dyn_cast<Function>(global)) {
           if (function->isDeclaration()) return;
-          if (function != target && function != entry && !closure) return;
+          if (function != target && !is_contained(entries, function) && !closure)
+            return;
           keep.push_back(function);
           for (Instruction &instruction : instructions(function))
             for (Value *operand : instruction.operands())
@@ -296,7 +324,7 @@ public:
         for (Value *operand : constant->operands()) visit(operand);
       }
     };
-    visit(entry);
+    for (Function *entry : entries) visit(entry);
     visit(license);
     errs() << "F: " << mode << ' ' << name << " retains " << keep.size()
            << " definitions\n";
