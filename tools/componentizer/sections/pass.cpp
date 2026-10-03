@@ -235,6 +235,67 @@ static std::optional<std::string> selectAlternative(
   return selected.trim().str();
 }
 
+// ALTERNATIVE_2 expands to two descriptors for one text site. The pinned
+// kernel's analyze_patch_site() chooses the last eligible descriptor, so a
+// known second feature can decide the result even when the first is unknown.
+static std::optional<std::string> selectNestedAlternative(
+    StringRef body, const std::map<unsigned, bool> &features) {
+  if (!body.starts_with("# ALT: oldinstr\n") ||
+      body.count(".pushsection .altinstructions") != 2 ||
+      body.count(".pushsection .altinstr_replacement") != 2 ||
+      body.contains(".altinstr_aux") || body.contains("__ex_table"))
+    return std::nullopt;
+  size_t firstLabel = body.find("771:");
+  size_t innerLabel = body.find("771:", firstLabel + strlen("771:"));
+  size_t oldEnd = body.find("\n772:", innerLabel);
+  if (firstLabel == StringRef::npos || innerLabel == StringRef::npos ||
+      oldEnd == StringRef::npos ||
+      !body.slice(firstLabel + strlen("771:"), innerLabel).trim().equals(
+          "# ALT: oldinstr")) return std::nullopt;
+  std::string selected = body.slice(innerLabel + strlen("771:"), oldEnd).trim().str();
+  bool uncertain = false;
+  size_t cursor = oldEnd;
+  for (unsigned entryIndex = 0; entryIndex < 2; ++entryIndex) {
+    size_t tableStart = body.find(".pushsection .altinstructions", cursor);
+    size_t tableEnd = body.find(".popsection", tableStart);
+    size_t replacement = body.find(".pushsection .altinstr_replacement", tableEnd);
+    size_t marker = body.find("# ALT: replacement", replacement);
+    size_t label = body.find("774:", marker);
+    size_t newStart = body.find('\n', label);
+    if (newStart != StringRef::npos) ++newStart;
+    size_t newEnd = body.find("\n775:", newStart);
+    size_t end = body.find(".popsection", newEnd);
+    if (tableStart == StringRef::npos || tableEnd == StringRef::npos ||
+        replacement == StringRef::npos || marker == StringRef::npos ||
+        label == StringRef::npos || newStart == StringRef::npos ||
+        newEnd == StringRef::npos || end == StringRef::npos ||
+        tableStart > tableEnd || tableEnd > replacement || replacement > marker ||
+        marker > label || label > newEnd || newEnd > end) return std::nullopt;
+    StringRef table = body.slice(tableStart, tableEnd);
+    if (!table.contains(".long 771b - .") ||
+        !table.contains(".long 774f - .")) return std::nullopt;
+    size_t valueStart = table.find(".4byte ");
+    if (valueStart == StringRef::npos || table.count(".4byte ") != 1)
+      return std::nullopt;
+    valueStart += strlen(".4byte ");
+    size_t valueEnd = table.find('\n', valueStart);
+    if (valueEnd == StringRef::npos) return std::nullopt;
+    auto encoded = ConstantExpression(table.slice(valueStart, valueEnd)).value();
+    if (!encoded || (*encoded >> 16 & ~1U)) return std::nullopt;
+    unsigned bit = *encoded & 0xffff, flags = *encoded >> 16;
+    auto present = features.find(bit);
+    if (present == features.end()) {
+      uncertain = true;
+    } else if (present->second ^ bool(flags & 1)) {
+      selected = body.slice(newStart, newEnd).trim().str();
+      uncertain = false;
+    }
+    cursor = end + strlen(".popsection");
+  }
+  return !uncertain && body.drop_front(cursor).trim().empty() ?
+      std::optional<std::string>(selected) : std::nullopt;
+}
+
 // EX_TYPE_UACCESS identifies the exception handler, not the address space:
 // copy_from_kernel_nofault also uses it. A raw scalar load can address either
 // domain, so try both stock nofault readers and take the entry's fixup only
@@ -338,6 +399,7 @@ struct SectionConventions : PassInfoMixin<SectionConventions> {
           if (early) continue;
           std::string body = withoutMetadataSections(old->getAsmString());
           auto selected = selectAlternative(body, features);
+          if (!selected) selected = selectNestedAlternative(body, features);
           if (selected)
             body = *selected;
           if (body == old->getAsmString()) continue;
