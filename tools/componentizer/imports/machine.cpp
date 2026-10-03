@@ -218,6 +218,21 @@ static bool percpuCmpxchg32(const InlineAsm &assembly, const CallBase &call) {
              "={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuCmpxchg64(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 4 &&
+         call.getType()->isStructTy() &&
+         call.getType()->getStructNumElements() == 2 &&
+         call.getType()->getStructElementType(0)->isIntegerTy(8) &&
+         call.getType()->getStructElementType(1)->isIntegerTy(64) &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(64) &&
+         call.getArgOperand(2)->getType()->isIntegerTy(64) &&
+         call.getArgOperand(3) == call.getArgOperand(0) &&
+         assembly.getAsmString() == "cmpxchgq $3, %gs:$2" &&
+         assembly.getConstraintString() ==
+             "={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool preemptEnableFlagUsers(const CallBase &call) {
   bool sawSchedule = false;
   for (const User *user : call.users()) {
@@ -318,8 +333,8 @@ static bool lowerHweight64Alt(CallBase *call) {
   return true;
 }
 
-static void removePreemptScheduleThunk(CallBase *enable) {
-  SmallVector<CallInst *, 4> thunks;
+static void collectPreemptScheduleThunks(
+    CallBase *enable, SmallVectorImpl<CallInst *> &thunks) {
   for (User *user : enable->users()) {
     auto *compare = dyn_cast<ICmpInst>(user);
     if (!compare || compare->getPredicate() != ICmpInst::ICMP_EQ ||
@@ -341,7 +356,51 @@ static void removePreemptScheduleThunk(CallBase *enable) {
         thunks.push_back(thunk);
     }
   }
+}
+
+static void removePreemptScheduleThunks(ArrayRef<CallInst *> thunks) {
+  SmallPtrSet<CallInst *, 4> removed;
   for (CallInst *thunk : thunks) {
+    if (removed.contains(thunk) || !thunk->hasOneUse()) continue;
+    auto *phi = dyn_cast<PHINode>(*thunk->user_begin());
+    if (!phi || !phi->hasOneUse()) continue;
+    auto *write = dyn_cast<CallInst>(*phi->user_begin());
+    if (!rspRegister(write, "llvm.write_register.i64") ||
+        write->arg_size() != 2 || write->getArgOperand(1) != phi ||
+        !write->use_empty())
+      continue;
+    SmallVector<CallInst *, 4> group;
+    SmallVector<CallInst *, 4> reads;
+    bool paired = true;
+    for (Value *incoming : phi->incoming_values()) {
+      auto *member = dyn_cast<CallInst>(incoming);
+      if (!member || !is_contained(thunks, member) || !member->hasOneUse() ||
+          member->arg_size() != 1) {
+        paired = false;
+        break;
+      }
+      auto *read = dyn_cast<CallInst>(member->getArgOperand(0));
+      if (!rspRegister(read, "llvm.read_register.i64") ||
+          !read->hasOneUse()) {
+        paired = false;
+        break;
+      }
+      if (!is_contained(group, member)) {
+        group.push_back(member);
+        reads.push_back(read);
+      }
+    }
+    if (!paired) continue;
+    write->eraseFromParent();
+    phi->eraseFromParent();
+    for (CallInst *member : group) {
+      removed.insert(member);
+      member->eraseFromParent();
+    }
+    for (CallInst *read : reads) read->eraseFromParent();
+  }
+  for (CallInst *thunk : thunks) {
+    if (removed.contains(thunk)) continue;
     auto *read = dyn_cast<CallInst>(thunk->getArgOperand(0));
     if (!rspRegister(read, "llvm.read_register.i64") ||
         !read->hasOneUse() || !thunk->hasOneUse())
@@ -493,15 +552,17 @@ static bool lowerPerCpuWrite64(
   return true;
 }
 
-static bool lowerPerCpuCmpxchg32(
-    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
+static bool lowerPerCpuCmpxchg(
+    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
+    unsigned width) {
   Value *target = call->getArgOperand(0);
   auto *ge = dyn_cast<GEPOperator>(target);
   Value *base = ge ? ge->getPointerOperand() : target;
   auto *global = percpuGlobal(base, percpu);
   if (!global || global->getName() == "this_cpu_off" ||
       base->stripPointerCasts() != global ||
-      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() < 4)
+      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() <
+          width / 8)
     return false;
   IRBuilder<> builder(call);
   Value *pointer = thisCpuPointer(builder, global);
@@ -510,7 +571,8 @@ static bool lowerPerCpuCmpxchg32(
     pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
   }
   Value *pair = builder.CreateAtomicCmpXchg(
-      pointer, call->getArgOperand(2), call->getArgOperand(1), MaybeAlign(4),
+      pointer, call->getArgOperand(2), call->getArgOperand(1),
+      MaybeAlign(width / 8),
       AtomicOrdering::SequentiallyConsistent,
       AtomicOrdering::SequentiallyConsistent);
   Value *success = builder.CreateZExt(builder.CreateExtractValue(pair, 1),
@@ -619,7 +681,8 @@ struct MachineImports : PassInfoMixin<MachineImports> {
         percpu.insert(&global);
     // Resolve offset arithmetic before turning any per-CPU symbol into a
     // BTF ksym, since the original section identifies the source object.
-    for (Function &function : module)
+    for (Function &function : module) {
+      SmallVector<CallInst *, 4> preemptThunks;
       for (BasicBlock &block : function)
         for (Instruction &instruction : make_early_inc_range(block)) {
           auto *call = dyn_cast<CallBase>(&instruction);
@@ -643,7 +706,7 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             cast<Function>(effect.getCallee())->setSection(".ksyms");
             builder.CreateCall(effect);
             if (preemptKind) {
-              removePreemptScheduleThunk(call);
+              collectPreemptScheduleThunks(call, preemptThunks);
               call->replaceAllUsesWith(builder.getInt8(0));
             }
             call->eraseFromParent();
@@ -682,8 +745,10 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if (percpuCmpxchg32(*assembly, *call) &&
-              lowerPerCpuCmpxchg32(call, percpu)) {
+          if ((percpuCmpxchg32(*assembly, *call) ||
+               percpuCmpxchg64(*assembly, *call)) &&
+              lowerPerCpuCmpxchg(call, percpu,
+                  call->getType()->getStructElementType(1)->getIntegerBitWidth())) {
             changed = true;
             continue;
           }
@@ -742,6 +807,8 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           call->eraseFromParent();
           changed = true;
         }
+      removePreemptScheduleThunks(preemptThunks);
+    }
     if (changed) describeImports(module);
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }

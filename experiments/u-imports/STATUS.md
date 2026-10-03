@@ -1,5 +1,11 @@
 # U status (2026-10-03)
 
+- Exact per-CPU compare-exchange64 plus paired preemption-thunk PHI lowering
+  raises the complete matching-image KVM set from 147 to 148 BPF objects;
+  stock-verifier admissions stay 21. `try_release_thread_stack_to_cache`
+  now compiles but its atomic write to `bpf_this_cpu_ptr` is rejected as
+  `rdonly_mem`. Raw: `results/u-busybox-cmpxchg64-20261003/final/`;
+  details: `BUSYBOX-CMPXCHG64.md`.
 - Exact x86 hweight64 alternative lowering now uses LLVM `ctpop.i64` and
   removes only paired `rsp` register operations. Complete same-image KVM
   set: 147 to 147 BPF objects, 21 to 21 stock-verifier admissions. Its ten
@@ -25,5 +31,5 @@
   on a separate 1,015-function image; see `BUSYBOX-PERCPU-ADD64.md`.
 - Dynamic per-CPU pointers loaded from mutable SRCU state still lack typed
   native import provenance. Arena compat isolation is not verification.
-- Next: prioritize a safe unmapped form that is the sole closure blocker
-  for selected BusyBox roots, then rerun the complete same-image set.
+- Next: prioritize a generic writable typed per-CPU import or another safe
+  sole-closure blocker, then rerun the complete same-image set.
