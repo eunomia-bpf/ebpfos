@@ -3,9 +3,9 @@
 Inventory: `inline-asm.tsv`, `nonarch-inline-asm.tsv` (inline asm only; a whole `.S` routine is not a KOperation form).
 Lowering table: `experiments/p-planner/x86-asm-table.tsv` (688 rows, 45 distinct mnemonics).
 
-- distinct inline-asm mnemonics: **484**
+- distinct inline-asm mnemonics: **486**
 - in the lowering table: **37** mnemonics / 994 sites
-- absent from the lowering table: **447** mnemonics / 3648 of 4642 sites (78%)
+- absent from the lowering table: **449** mnemonics / 3650 of 4644 sites (78%)
 
 Absent means no inline-asm form in P's table names the mnemonic; it may still be an import (barrier, memory clobber), a whole `.S` routine, or unmapped.
 
@@ -25,7 +25,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | fpu_simd | 0 | 50 | 0 | 1409 |
 | interrupt | 3 | 6 | 19 | 34 |
 | io_port | 0 | 6 | 0 | 16 |
-| misc | 1 | 238 | 57 | 1011 |
+| misc | 1 | 240 | 57 | 1013 |
 | msr | 2 | 5 | 11 | 12 |
 | page_table | 0 | 2 | 0 | 3 |
 | stack | 1 | 12 | 5 | 123 |
@@ -415,6 +415,8 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `outsl` | io_port | 1 | 1 |
 | `popq` | stack | 1 | 1 |
 | `popw` | stack | 1 | 1 |
+| `prefetcht0` | misc | 1 | 1 |
+| `prefetchw` | misc | 1 | 1 |
 | `pushw` | stack | 1 | 1 |
 | `q` | misc | 1 | 1 |
 | `r11` | misc | 1 | 1 |

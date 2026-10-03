@@ -301,6 +301,8 @@ popl	stack	20	7	no
 popq	stack	1	1	no
 popw	stack	1	1	no
 prefetchnta	misc	46	4	no
+prefetcht0	misc	1	1	no
+prefetchw	misc	1	1	no
 prfm	misc	2	1	no
 pshufb	fpu_simd	18	1	no
 psraw	fpu_simd	9	1	no

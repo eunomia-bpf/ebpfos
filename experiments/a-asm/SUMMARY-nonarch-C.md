@@ -11,11 +11,11 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 ## Totals
 
-* classified instruction sites: **4751**
-* distinct instruction forms: **2030**
+* classified instruction sites: **4753**
+* distinct instruction forms: **2032**
 * classes with at least one site: 16
 
-* ISA split: x86 2829, foreign 1902, gpu 20
+* ISA split: x86 2831, foreign 1902, gpu 20
 
 ## Per-class totals
 
@@ -40,8 +40,8 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | branch | 34 | 8 | 12 | `jnz` (16), `jeq` (11), `jbeq` (3), `je` (1), `jc` (1) |
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 339 | 36 | 115 | `.option` (120), `.long` (48), `.align` (28), `.previous` (19), `.p2align` (18) |
-| misc | 1598 | 90 | 744 | `vle8` (103), `vld` (64), `vse8` (64), `move` (63), `nop` (52) |
-| **total** | **4751** | **133** | **2030** | |
+| misc | 1600 | 90 | 746 | `vle8` (103), `vld` (64), `vse8` (64), `move` (63), `nop` (52) |
+| **total** | **4753** | **133** | **2032** | |
 
 ## Top files per class
 
@@ -150,7 +150,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/scsi/mac_esp.c` — 22
 * `kernel/lib/zstd/decompress/zstd_decompress_block.c` — 15
 
-### misc (1598 sites, 90 files)
+### misc (1600 sites, 90 files)
 
 * `kernel/lib/raid6/rvv.c` — 278
 * `kernel/lib/crypto/mpi/longlong.h` — 209
@@ -160,6 +160,6 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 ## Reconciliation
 
-Sum of per-class sites = 4751 = classified instruction sites printed by `scan-inline-asm.py` = 4751. Distinct forms = 2030.
+Sum of per-class sites = 4753 = classified instruction sites printed by `scan-inline-asm.py` = 4753. Distinct forms = 2032.
 
 Command: `python3 experiments/a-asm/scan-inline-asm.py --whole-tree`

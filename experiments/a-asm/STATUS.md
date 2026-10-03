@@ -11,7 +11,7 @@ Four scans, each deterministic and self-reconciling:
 | `s-files.tsv`, `s-directives.tsv`, `SUMMARY-S.md` | `scan-asm-files.py` | `.S/.s/.asm` files under `kernel/arch/x86` (148 files, 1809 distinct forms, 23279 form occurrences) |
 | `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md` | `scan-inline-asm.py` | inline asm in `.c/.h` under `kernel/arch/x86` (162 files, 936 distinct forms, 1440 instruction sites) |
 | `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7051 / foreign 1438 / gpu 3519) |
-| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (133 files, 2030 distinct forms, 4751 sites; ISA split x86 2829 / foreign 1902 / gpu 20) |
+| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (133 files, 2032 distinct forms, 4753 sites; ISA split x86 2831 / foreign 1902 / gpu 20) |
 
 Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
@@ -81,8 +81,8 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | branch | 805 | 198 | 61 | 34 | 1098 |
 | directive | 3041 | 1561 | 108 | 339 | 5049 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3710 | 5421 | 103 | 1598 | 10832 |
-| **grand total** | **23279** | **12008** | **1440** | **4751** | **41478** |
+| misc | 3710 | 5421 | 103 | 1600 | 10834 |
+| **grand total** | **23279** | **12008** | **1440** | **4753** | **41480** |
 
 `percpu` is one `.S` form (`PER_CPU_VAR`, the `%gs:`/`%fs:`-relative macro)
 plus the C inline `%gs:`/`%fs:` segment-override operands
