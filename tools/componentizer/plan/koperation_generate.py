@@ -111,8 +111,6 @@ def operation(row):
     if "__bug_table" in asm:
         return ("bug_trap" if "ud2" in text else "bug_record",
                 "callsite_flags_needed")
-    if asm == "tzcnt $1,$0" and signature == "i64 (i64)":
-        return "tzcnt64", "ready"
     # x86 `mull` writes zero-extended EDX:EAX from the low 32 bits of both
     # operands. A 64-bit IR multiply retains the complete 32x32 product.
     if (asm == "mull %edx" and signature == "{ i64, i64 } (i64, i64)" and
@@ -489,9 +487,8 @@ def main():
         writer.writerow(("semantic_class", "status", "distinct_forms"))
         writer.writerows((name, status, count) for (name, status), count in
                          sorted(totals.items()))
-    # Preserve generic IR rules except the exact 64-bit TZCNT form: its older
-    # IR fallback reaches an unsupported BPF CTTZ_ZERO_UNDEF selection, while
-    # the existing descriptor-backed KOperation preserves TZCNT semantics.
+    # Preserve the inventory's generic IR rules. The MC lifter overrides
+    # only forms whose complete instruction stream it can replace.
     with (args.out / "lowering-table.tsv").open("w") as file:
         writer = csv.DictWriter(file, fieldnames=rows[0].keys(), delimiter="\t",
                                 lineterminator="\n")
@@ -503,10 +500,7 @@ def main():
                 writer.writerow(row)
                 continue
             semantic, status = operation(row)
-            if (row["kind"] == "asm" and
-                    (row["lowering"] == "unmapped" or
-                     (row["lowering"] == "count_trailing_zeros" and
-                      semantic == "tzcnt64" and status == "ready"))):
+            if row["kind"] == "asm" and row["lowering"] == "unmapped":
                 ready_rules = {
                     "atomic_fetch_add64": "kop_xadd64",
                     "atomic_xchg64": "kop_atomic64_xchg",
@@ -549,7 +543,6 @@ def main():
                     "atomic_xor8_sign": "effect_atomic_xor8_sign",
                     "io_port_read8": "effect_io_port_read8",
                     "io_port_write8": "effect_io_port_write8",
-                    "tzcnt64": "kop_tzcnt64",
                     "mul32_wide": "ir_mul32_wide",
                     "load32": "kop_load32",
                     # This exact GS load has the stock typed current-task helper.

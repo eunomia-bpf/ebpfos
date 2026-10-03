@@ -218,7 +218,9 @@ static bool supported(StringRef opcode, const MCInst &instruction) {
     std::string stem = std::to_string(bits);
     if ((opcode == "MOV" + stem + "rr" ||
          opcode == "BSF" + stem + "rr" ||
-         opcode == "BSR" + stem + "rr") &&
+         opcode == "BSR" + stem + "rr" ||
+         opcode == "TZCNT" + stem + "rr" ||
+         opcode == "LZCNT" + stem + "rr") &&
         instruction.getNumOperands() == 2 &&
         instruction.getOperand(0).isReg() && instruction.getOperand(1).isReg())
       return true;
@@ -304,16 +306,23 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
     unsigned bits = opcode.contains("64") ? 64 : 32;
     Value *left = nullptr, *right = nullptr, *result = nullptr;
     if (opcode.starts_with("MOV") || opcode.starts_with("BSF") ||
-        opcode.starts_with("BSR")) {
+        opcode.starts_with("BSR") || opcode.starts_with("TZCNT") ||
+        opcode.starts_with("LZCNT")) {
       right = read(instruction.getOperand(1), bits);
       if (!right) return false;
       if (opcode.starts_with("MOV")) result = right;
       else {
-        Value *index = bitIndex(builder, right, opcode.starts_with("BSF"));
-        Value *old = read(instruction.getOperand(0), bits);
+        bool first = opcode.starts_with("BSF") || opcode.starts_with("TZCNT");
+        Value *index = bitIndex(builder, right, first);
+        if (opcode.starts_with("LZCNT"))
+          index = builder.CreateSub(builder.getIntN(bits, bits - 1), index);
+        Value *zeroResult = builder.getIntN(bits, bits);
+        if (opcode.starts_with("BSF") || opcode.starts_with("BSR")) {
+          Value *old = read(instruction.getOperand(0), bits);
+          zeroResult = old ? old : builder.getIntN(bits, 0);
+        }
         result = builder.CreateSelect(builder.CreateICmpEQ(
-            right, builder.getIntN(bits, 0)),
-            old ? old : builder.getIntN(bits, 0), index);
+            right, builder.getIntN(bits, 0)), zeroResult, index);
       }
     } else {
       left = read(instruction.getOperand(1), bits);

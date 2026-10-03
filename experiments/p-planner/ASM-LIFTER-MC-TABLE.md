@@ -18,3 +18,7 @@ The unlifted opcode inventory below uses the resulting lowering table and the 99
 | MOV32mr | 5 | 642 |
 
 Next: bind memory and segment-relative operands with typed provenance, then lower their MC opcodes with canonical BPF atomics and L1 per-CPU services. The probe deliberately rejects unsupported forms; a table label alone never makes an opcode executable.
+
+## Defined bit counts
+
+The MC lifter also lowers `TZCNT32rr`, `TZCNT64rr`, `LZCNT32rr`, and `LZCNT64rr` to fixed-width IR. Zero yields the operand width, matching native x86. The 64-bit TZCNT inventory form (ID 298) now receives `ir_mc_lift` instead of the old exact-text KOperation label; the preflight clear set remains unchanged. All 43 differential fixtures passed 100,000 random inputs each and the four new bit-count forms passed explicit zero-input checks; BPF codegen passed. The current canonical rerun will test whether replacing the KOperation changes stock-verifier admission.

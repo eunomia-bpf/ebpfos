@@ -24,6 +24,22 @@ define i64 @lift_bsr64(i64 %a) {
   %v = call i64 asm "bsrq $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %a)
   ret i64 %v
 }
+define i32 @lift_tzcnt32(i32 %a) {
+  %v = call i32 asm "tzcntl $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i64 @lift_tzcnt64(i64 %a) {
+  %v = call i64 asm "tzcntq $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %a)
+  ret i64 %v
+}
+define i32 @lift_lzcnt32(i32 %a) {
+  %v = call i32 asm "lzcntl $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i64 @lift_lzcnt64(i64 %a) {
+  %v = call i64 asm "lzcntq $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %a)
+  ret i64 %v
+}
 define i32 @lift_bsr64_tied(i64 %a, i32 %old) {
   %v = call i32 asm "bsrq $1,${0:q}", "=r,r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a, i32 %old)
   ret i32 %v
@@ -179,11 +195,13 @@ DEC2_32(bsf32) DEC2_32(bsr32) DEC1_32(mov) DEC2_32(add) DEC2_32(sub)
 DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
 DEC1_32(ori) DEC1_32(xori) DEC1_32(shl) DEC1_32(shr) DEC1_32(sar) DEC2_32(sequence)
 DEC1_32(addneg) DEC1_32(andneg)
+DEC1_32(tzcnt32) DEC1_32(lzcnt32)
 DEC1_64(bsr64) DEC2_64(bsr64_tied) DEC1_64(movq) DEC2_64(addq) DEC2_64(subq)
 DEC2_64(andq) DEC2_64(orq) DEC2_64(xorq) DEC1_64(addqi) DEC1_64(andqi)
 DEC1_64(shlq) DEC1_64(shrq) DEC1_64(sarq)
 DEC1_64(subqi) DEC1_64(orqi) DEC1_64(xorqi) DEC1_64(addqneg) DEC1_64(andqneg)
 DEC2_64(bsf64)
+DEC1_64(tzcnt64) DEC1_64(lzcnt64)
 static unsigned long long seed = 0x31a68c9de4b72f05ULL;
 static unsigned long long random_word(void) {
   seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
@@ -207,10 +225,12 @@ int main(void) {
     CHECK1_32(mov); CHECK1_32(addi); CHECK1_32(subi); CHECK1_32(andi);
     CHECK1_32(ori); CHECK1_32(xori); CHECK1_32(shl); CHECK1_32(shr); CHECK1_32(sar);
     CHECK1_32(addneg); CHECK1_32(andneg);
+    CHECK1_32(tzcnt32); CHECK1_32(lzcnt32);
     CHECK2_64(addq); CHECK2_64(subq); CHECK2_64(andq); CHECK2_64(orq); CHECK2_64(xorq);
     CHECK1_64(movq); CHECK1_64(addqi); CHECK1_64(andqi);
     CHECK1_64(shlq); CHECK1_64(shrq); CHECK1_64(sarq);
     CHECK2_64(bsf64);
+    CHECK1_64(tzcnt64); CHECK1_64(lzcnt64);
     CHECK1_64(subqi); CHECK1_64(orqi); CHECK1_64(xorqi);
     CHECK1_64(addqneg); CHECK1_64(andqneg);
     unsigned long long x = random_word();
@@ -226,7 +246,14 @@ int main(void) {
       return 1;
     }
   }
-  puts("39 MC opcode fixtures x 100000 inputs: match");
+  if (lift_tzcnt32(0) != native_tzcnt32(0) ||
+      lift_lzcnt32(0) != native_lzcnt32(0) ||
+      lift_tzcnt64(0) != native_tzcnt64(0) ||
+      lift_lzcnt64(0) != native_lzcnt64(0)) {
+    fputs("zero count mismatch\n", stderr);
+    return 1;
+  }
+  puts("43 MC opcode fixtures x 100000 inputs: match");
 }
 '''
 
