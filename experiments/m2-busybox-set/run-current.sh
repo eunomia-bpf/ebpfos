@@ -17,7 +17,9 @@ python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
   --table "$table" \
   --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
   --output "$raw/p-table.tsv"
-table="$raw/p-table.tsv"
+python3 "$root/tools/componentizer/plan/koperation_generate.py" \
+  --table "$raw/p-table.tsv" --out "$raw/ready-koperations"
+table="$raw/ready-koperations/lowering-table.tsv"
 python3 - "$executed" \
   "$raw/functions.txt" <<'PY'
 import csv

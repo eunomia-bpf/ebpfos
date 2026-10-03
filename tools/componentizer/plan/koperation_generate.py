@@ -474,8 +474,7 @@ def main():
         for row in rows:
             row = row.copy()
             semantic, status = operation(row)
-            if row["kind"] == "asm" and row["lowering"] not in (
-                    "annotation_nop", "user_get_import", "user_put_import"):
+            if row["kind"] == "asm" and row["lowering"] == "unmapped":
                 ready_rules = {
                     "atomic_fetch_add64": "kop_xadd64",
                     "atomic_xchg64": "kop_atomic64_xchg",
@@ -532,7 +531,8 @@ def main():
                     "bit_scan64_last_simple": "ir_bsr64_simple",
                     "bit_scan32_first_simple": "kop_bit_scan32_first_simple",
                 }
-                row["lowering"] = ready_rules[semantic] if status == "ready" else "unmapped"
+                if status == "ready":
+                    row["lowering"] = ready_rules[semantic]
             writer.writerow(row)
     if args.header:
         args.header.parent.mkdir(parents=True, exist_ok=True)
