@@ -14,12 +14,12 @@ retain the signature set. Null fields do not add candidates.
 
 Metadata stores symbol names and source debug prototypes, so dead-code pruning
 cannot remove the whole-program candidate inventory. `ebpfos-indirect-dispatch`
-has two measured placements. The default `--dispatch-stage codegen` runs
-after specialization and ABI lowering; the packer runs again on the new fault
-ABI. `--dispatch-stage pre-abi` runs before packing, while source signatures
-remain intact. Normal specialization and optimization then run afterward.
-The latter removes target-ABI mismatches but exposed an arena ownership load
-failure in the pinned image; see the paired results in STATUS.md.
+runs before ABI packing by default (`--dispatch-stage pre-abi`), while source
+signatures remain intact. Normal specialization and optimization run afterward.
+`--dispatch-stage codegen` retains the separately measured earlier placement
+after specialization and packing, with another packer run for the new fault ABI.
+The before-ABI placement removes target-ABI mismatches. Its counter key uses one
+stack slot per function, avoiding the artificial arena spill found in Step 3.
 Each surviving site becomes an equality chain against native addresses,
 ordinary direct calls, and a result PHI. It uses a matching definition already
 in the unit first, an `EBPFOS_COMPONENT_EXPORTS` binding next, and a declaration
@@ -37,7 +37,8 @@ and address comparisons, preserve Linux pointer identity; direct call operands
 retain the BPF function definition. Earlier effects are not rolled back.
 
 Native-import branches increment the explicit private `i_native_calls` ARRAY
-map with a 64-bit atomic add. Compiled targets, bound component exports and
+map with a 64-bit atomic add. Lookup reuses one four-byte key slot per function;
+the synchronous helper consumes key zero before the next branch/site uses it. Compiled targets, bound component exports and
 misses do not increment it. A failed counter lookup propagates the same fault.
 Host diagnostics use an ordinary counter global. Assembly declarations without
 source debug prototypes get scalar IR ABI metadata; pointer pointee types remain

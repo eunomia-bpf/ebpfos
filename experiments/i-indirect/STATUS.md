@@ -1,5 +1,11 @@
 # Indirect-call lane
 
+Latest paired canonical result: **272 compiled / 96 admitted / 999 functions**,
+versus frozen control **257 / 94** (**+15 / +2**), with no control compilation
+or admission losses. **Composed canonical increase: 0.** Dispatch-before-ABI is
+now the default; misses still require integration with the runtime's full-output
+fault contract before generic composed takeover can be claimed.
+
 Whole-LTO discovery and opt-in ordinary IR dispatch are implemented in
 `tools/componentizer/indirect/`. It records whole-LTO candidates, compares
 Linux pointer identities, selects compiled / bound-export / counted native
@@ -141,3 +147,52 @@ Candidate sizes are unchanged: 207 sites, 134 owners, 99 narrowed sites,
 `special_mapping_close`, `__mark_inode_dirty`, `mmap_action_complete`.
 In particular, the new `special_mapping_close` admission demonstrates no
 matching callback execution. Composed canonical increase remains **0**.
+
+
+## Step 4: one synchronous counter key per function
+
+Each BPF function reuses one four-byte lookup-key slot across its native branches
+and sites. This preserves every candidate comparison, direct call, counter
+increment and miss check. It prevents instrumentation from spilling thousands
+of otherwise redundant key slots into an arena before optimization.
+
+The full canonical census is **272 compiled / 96 stock-verifier admissions**:
+**+15 / +2** against the same frozen control, with **no control compilation or
+admission losses**. `__hrtimer_run_queues` no longer contains the added arena
+allocation/free, and admission is recovered. All three four-vCPU matching-image
+KVM batches reached `F_GUEST_END`. All 272 compiled objects contain zero `callx`.
+New admissions remain `__hrtimer_setup` and `special_mapping_close` (the latter
+has zero candidate targets and demonstrates no matching callback execution).
+Raw: `results/i-indirect-20261003/step4/{coverage.tsv,guests/,callx-scan.txt}`.
+
+The current plugin also passes the 2,001-input host diagnostic and all five
+nested real-KVM fixture cases, including the actual native TSC call counted
+exactly once and two misses that stop before the caller writes its result.
+Raw: `host-key-test.log`, `fixture-key-kvm/guest.log`, `fixture-key.o`.
+The fixture uses the separate full-config image identified in Step 2; it is
+independent of the matching-image canonical admission census.
+
+| Paired arm (999 functions) | BPF compilation | Stock-verifier admission |
+| --- | ---: | ---: |
+| Frozen control (`33455a62`) | 257 | 94 |
+| Step 1 (`4e423999`) | 261 | 95 |
+| Step 2 (`3b0686af`) | 267 | 96 |
+| Step 3 (`b5293d9c`, before ABI, separate keys) | 273 | 95 |
+| Step 4 (before ABI, shared key) | 272 | 96 |
+
+Candidate inventory remains 207 sites / 134 owners / 99 narrowed sites /
+60,770 static edges / median 13 / maximum 1,368. Representative sizes are the
+same as the earlier table; all sites are in `step4/canonical-candidate-sizes.tsv`.
+The largest open LLVM ABI sets remain conservative because pointer pointee types
+are opaque. This inventory is not a C type proof or an executed-call count.
+
+Remaining observed failures include 676 original assembly preflight exclusions,
+43 later assembly failures, 80 unresolved BTF imports, 23 libbpf object-opening
+failures (including raw tracepoint data relocations), and four LLVM failures.
+These are retained honestly. Arena compat provides isolation, not verification.
+No canonical composed substitution or canonical runtime native-call count is
+claimed; the additional composed-function count remains **0**.
+
+Completed compiler work is compressed in each step's `work.tar.gz`; raw guest
+logs, coverage and objects remain available. Disposable guest rootfs/initramfs
+files are removed after the measurements.

@@ -34,7 +34,7 @@ def main():
     parser.add_argument('--kop-ids', type=Path, required=True)
     parser.add_argument('--pairs', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=2)
-    parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='codegen',
+    parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='pre-abi',
                         help='codegen runs after specialization; pre-abi uses source signatures')
     args = parser.parse_args()
     base, out = args.pipeline.resolve(), args.out.resolve()

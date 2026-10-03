@@ -24,7 +24,7 @@ def main():
     parser.add_argument('--driver-revision', required=True)
     parser.add_argument('--canonical', action='store_true')
     parser.add_argument('driver_args', nargs=argparse.REMAINDER)
-    parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='codegen',
+    parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='pre-abi',
                         help='codegen runs after specialization; pre-abi uses source signatures')
     args = parser.parse_args()
     driver_args = args.driver_args

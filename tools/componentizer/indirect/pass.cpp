@@ -401,6 +401,7 @@ struct Dispatch : PassInfoMixin<Dispatch> {
     LLVMContext &context = module.getContext();
     Type *i64 = Type::getInt64Ty(context);
     GlobalVariable *nativeCalls = nullptr;
+    DenseMap<Function *, AllocaInst *> counterKeys;
     for (CallInst *call : calls) {
       MDNode *metadata = call->getMetadata("ebpfos.indirect.targets");
       SmallVector<Function *> targets;
@@ -471,8 +472,13 @@ struct Dispatch : PassInfoMixin<Dispatch> {
           if (!nativeCalls) nativeCalls = counterStorage(module, bpf);
           Value *counter = nativeCalls;
           if (bpf) {
-            IRBuilder<> entry(&*owner->getEntryBlock().getFirstInsertionPt());
-            AllocaInst *key = entry.CreateAlloca(invoke.getInt32Ty(), nullptr, "indirect.counter.key");
+            // Lookup consumes the key synchronously. Reuse one slot across
+            // branches/sites instead of forcing a large artificial frame.
+            AllocaInst *&key = counterKeys[owner];
+            if (!key) {
+              IRBuilder<> entry(&*owner->getEntryBlock().getFirstInsertionPt());
+              key = entry.CreateAlloca(invoke.getInt32Ty(), nullptr, "indirect.counter.key");
+            }
             invoke.CreateStore(invoke.getInt32(0), key);
             FunctionType *lookup = FunctionType::get(invoke.getPtrTy(), {invoke.getPtrTy(), invoke.getPtrTy()}, false);
             Value *helper = ConstantExpr::getIntToPtr(invoke.getInt64(1), invoke.getPtrTy());
