@@ -642,9 +642,6 @@ static bool lowerPerCpuAddress(
 static bool lowerPerCpuRead(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
     bool isVolatile) {
-  auto *global = percpuGlobal(call->getArgOperand(0), percpu);
-  if ((!global || global->getName() == "this_cpu_off") &&
-      !call->getType()->isIntegerTy(8)) return false;
   IRBuilder<> builder(call);
   Value *pointer = thisCpuPointer(builder, call->getArgOperand(0), percpu);
   if (!pointer) return false;

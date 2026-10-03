@@ -34,6 +34,7 @@
 - Latest complete matching-image control: 993 selected, 221 BPF, 63 admitted;
   R's typed-entry retry adds three admissions (221/66 union). Generic byte
   per-CPU write lowering recompiled the only three affected units in 4-vCPU
-  KVM: +3 compiled, +0 admitted; differential union 224/66. Raw:
-  `results/r-percpu-write8-20261003/candidate/`; details:
-  `runtime/percpu-write8-metric.md`. No live BusyBox substitution occurred.
+  KVM: +3 compiled, +0 admitted. Loaded-pointer per-CPU reads add another
+  +2 compiled, +0 admitted in 4-vCPU KVM; differential union 226/66. Raw:
+  `results/r-percpu-read-20261003/`; details:
+  `runtime/percpu-read-metric.md`. No live BusyBox substitution occurred.
