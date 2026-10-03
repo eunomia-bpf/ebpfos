@@ -497,8 +497,9 @@ def main():
                         help="also bind required arguments with finite diagnostic graphs; implies pointer graph")
     parser.add_argument("--entry-inline-target", action="store_true",
                         help="inline the selected source body into its checked diagnostic entry")
-    parser.add_argument("--optimize-entry", action="store_true",
-                        help="run standard LLVM O2 cleanup on the lowered BPF entry module")
+    parser.add_argument("--optimize-entry", action=argparse.BooleanOptionalAction,
+                        default=None,
+                        help="run standard LLVM O2 cleanup after entry inlining (default with --entry-inline-target)")
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -525,6 +526,8 @@ def main():
     parser.add_argument("--retry-incomplete", action="store_true",
                         help="on resume, retry cases from a failed guest batch")
     args = parser.parse_args()
+    if args.optimize_entry is None:
+        args.optimize_entry = args.entry_inline_target
     if args.checked_output_root < 0 or args.checked_output_root > 4096:
         parser.error("--checked-output-root must be between 0 and 4096")
     if not 1 <= args.checked_root_entries <= 16:

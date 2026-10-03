@@ -35,6 +35,6 @@
   arms, 68 to 69 stock-verifier admissions (+0/+1) from bounded diagnostic
   pointer-array slots. Six real 4-vCPU KVM guests: `results/r-bounded-array-20261003/`;
   details: `runtime/bounded-array-graph-metric.md`. No live BusyBox substitution occurred.
-- Latest paired 993-function set: 231→234 BPF, 76→85 stock admissions (+3/+9).
+- Entry inlining defaults to O2; paired 993 set: 231→234 BPF, 76→85 (+3/+9).
   Raw: `results/r-entry-optimize-20261003/full/`; details: `runtime/entry-optimize-metric.md`.
   Next: the remaining pipe-write slice blockers and composed execution.

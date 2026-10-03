@@ -1,9 +1,10 @@
 # LLVM entry cleanup, 2026-10-03
 
-`--optimize-entry` runs LLVM's standard `default<O2>` pipeline after
-component ABI lowering and optional entry inlining. If the BPF backend cannot
-emit the optimized module, codegen retries the original lowered module and its
-existing assembly path. Both paths retain the source operations and are loaded
+Entry inlining now enables LLVM's standard `default<O2>` pipeline after
+component ABI lowering; `--no-optimize-entry` retains the paired control path.
+If the BPF backend cannot emit the optimized module, codegen retries the
+original lowered module and its existing assembly path. Both paths retain the
+source operations and are loaded
 through the stock verifier.
 
 The paired matching-image 993-function BusyBox set compiled **231 → 234** BPF
