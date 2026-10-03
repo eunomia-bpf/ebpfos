@@ -275,6 +275,8 @@ def main():
                         help='write-only output contracts from output_contract.py')
     parser.add_argument('--identity-contracts', type=Path,
                         help='pointer identity results from identity_contract.py')
+    parser.add_argument('--abi-plugin', type=Path,
+                        help='compiler ABI pass plugin for constant-table lowering')
     parser.add_argument('symbol')
     args = parser.parse_args()
     if args.manifest:
@@ -329,6 +331,12 @@ def main():
             '-emit-llvm', '-c', str(arg_c), '-o', str(arg_helper))
         inputs.append(arg_helper)
     run('llvm-link', *(str(path) for path in inputs), '-o', str(linked))
+    if args.abi_plugin:
+        lowered = work / 'function-lowered.bc'
+        run('opt', '-load-pass-plugin=' + str(args.abi_plugin.resolve()),
+            '-passes=ebpfos-lower-const-tables,verify', str(linked),
+            '-o', str(lowered))
+        linked = lowered
     run('opt', '-passes=internalize,globaldce,verify',
         '-internalize-public-api-list=ebpfos_function_entry,f_probe_license,p_entry_root,ebpfos_component_arena',
         str(linked), '-o', str(trimmed))

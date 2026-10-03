@@ -192,6 +192,10 @@ distinction between ABI eligibility and live execution are in
 function in a matching-image ABI module and removes the former zero-argument
 load probe. It uses the generated type-specific kfuncs for pointers and
 promotes a local source definition only for linkage to the entry module.
+With `--abi-plugin PATH`, it runs the existing `ebpfos-lower-const-tables`
+pass on the linked source before BPF codegen; this keeps constant lookup
+semantics while avoiding an unsupported BPF map relocation. The canonical
+KVM result is in `runtime/composed-canonical.md`.
 Its output still passes through the stock verifier. Root loads,
 seals, and publishes that provider with the existing IRQ ABI.
 `entry.py --nullable-checked-pointers` lets a read-only source body receive
