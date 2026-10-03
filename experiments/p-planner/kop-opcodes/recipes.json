@@ -78,5 +78,13 @@
     "proof": "typed_effect",
     "semantic_id": "kop-invlpg-v1:invlpg(*ptr);return=0",
     "semantic": "invlpg(*ptr);return=0"
+  },
+  {
+    "opcode": "PREFETCHT0",
+    "abi_asm": "prefetcht0 (%rdi)",
+    "encoding_hex": "0f180f",
+    "proof": "typed_effect",
+    "semantic_id": "kop-prefetcht0-v1:prefetcht0(*ptr);return=0",
+    "semantic": "prefetcht0(*ptr);return=0"
   }
 ]

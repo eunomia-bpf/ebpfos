@@ -15,6 +15,7 @@
   {"family": "cache", "bound_assembly": "clflush (%rdi)"},
   {"family": "cache", "bound_assembly": "clflushopt (%rdi)"},
   {"family": "cache", "bound_assembly": "clwb (%rdi)"},
+  {"family": "cache_hint", "bound_assembly": "prefetcht0 (%rdi)"},
   {"family": "xstate", "bound_assembly": "xsave64 (%rdi)"},
   {"family": "xstate", "bound_assembly": "xrstor64 (%rdi)"},
   {"family": "wait", "bound_assembly": "pause"},

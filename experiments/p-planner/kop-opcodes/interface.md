@@ -65,6 +65,13 @@ L1 checks the relevant CPU feature before emitting it. Lane P can bind a
 memory operand to this pointer when the original instruction addresses
 verifier visible memory.
 
+`PREFETCHT0` uses the same checked `u8 *` address ABI and emits its exact
+cache-hint opcode followed by a zero return. The source form occurs inside an
+alternative-instruction section, so lane P must first select the active
+variant and then bind its memory operand. The hint has no functional program
+effect, as described by Intel's Software Developer's Manual, Volume 1,
+section 10.4.6.3.
+
 `INVLPG` uses the same verified-byte pointer ABI and emits the bound TLB
 invalidation followed by a zero return. The measured asm form takes an `i64`
 address. Lane P must retain or reconstruct pointer provenance through that

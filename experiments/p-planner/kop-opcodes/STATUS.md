@@ -175,6 +175,19 @@ the CR3 KOperation, and P does not yet lower the source CR3 read to it, so
 the attributable verified-function gain is zero. The six dead-entry retries
 and composed BusyBox execution were not rerun.
 
+`PREFETCHT0` occurs in the rank-11 alternative-instruction form, which reaches
+748 executed BusyBox functions but is not a sole-form stop. Its typed `u8 *`
+proof service lets the stock verifier check the addressed byte; the bound
+native sequence is MC `prefetcht0 (%rdi); xor %eax,%eax`. Kernel `4b251da22`
+built image SHA256
+`3fdaac61fc315538bc7af1d9bd1b36543e93893591f70aa54e780211105fb14e`.
+The verifier admitted the probe, the JIT contained the sequence once, and 16
+executions on each of four vCPUs returned zero without changing the map
+value. Raw output, including the shared checkout's dirty-path list, is in
+`results/p-kop-opcodes/prefetcht0-kvm/`. This bounds execution and return
+behavior; it does not directly measure cache residency. Lane P must select
+the active alternative before binding its memory operand.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching
@@ -185,6 +198,7 @@ independent source mnemonic inventory.
 | Machine effect | Largest matching BusyBox form | Source inventory |
 |---|---:|---:|
 | LLVM `read_register` / `write_register` (`rsp`) | 795 each | outside inline asm |
+| cache hint `prefetcht0` | 748 | embedded alternative form |
 | `cli` / `sti` | 701 each | 3 sites each |
 | `pushf` / `popf` | 691 | 5 / 2 sites |
 | `rdtsc` / `rdtscp` alternatives | 644 / 521 | `rdtsc`: 1 site |

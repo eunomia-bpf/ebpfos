@@ -616,6 +616,8 @@ int main(void)
 					     0x31, 0xc0};
 		static const uint8_t invlpg[] = {0x0f, 0x01, 0x3f,
 					       0x31, 0xc0};
+		static const uint8_t prefetcht0[] = {0x0f, 0x18, 0x0f,
+						   0x31, 0xc0};
 
 		if (run_pointer_effect(btf, "CLFLUSH", "bpf_ebpfos_kop_clflush",
 				    clflush, sizeof(clflush))) return 1;
@@ -623,7 +625,10 @@ int main(void)
 				    clflushopt, sizeof(clflushopt))) return 1;
 		if (run_pointer_effect(btf, "CLWB", "bpf_ebpfos_kop_clwb",
 				       clwb, sizeof(clwb))) return 1;
-		return run_pointer_effect(btf, "INVLPG", "bpf_ebpfos_kop_invlpg",
-					  invlpg, sizeof(invlpg));
+		if (run_pointer_effect(btf, "INVLPG", "bpf_ebpfos_kop_invlpg",
+				       invlpg, sizeof(invlpg))) return 1;
+		return run_pointer_effect(btf, "PREFETCHT0",
+					  "bpf_ebpfos_kop_prefetcht0",
+					  prefetcht0, sizeof(prefetcht0));
 	}
 }

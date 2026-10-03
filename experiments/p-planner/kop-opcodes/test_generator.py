@@ -18,7 +18,7 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 10)
+        self.assertEqual(len(recipes), 11)
         by_opcode = {recipe["opcode"]: recipe for recipe in recipes}
         self.assertEqual(by_opcode["PAUSE"]["native"], bytes.fromhex("f39031c0"))
         self.assertEqual(by_opcode["PUSHF64"]["native"], bytes.fromhex("9c58"))
@@ -31,6 +31,8 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(by_opcode["CLFLUSHOPT"]["native"], bytes.fromhex("660fae3f31c0"))
         self.assertEqual(by_opcode["CLWB"]["native"], bytes.fromhex("660fae3731c0"))
         self.assertEqual(by_opcode["INVLPG"]["native"], bytes.fromhex("0f013f31c0"))
+        self.assertEqual(by_opcode["PREFETCHT0"]["native"],
+                         bytes.fromhex("0f180f31c0"))
         for recipe in recipes:
             if recipe["opcode"] == "PAUSE":
                 continue
@@ -54,6 +56,9 @@ class GeneratorTest(unittest.TestCase):
                 generated.read_text())
             self.assertIn(
                 "X(invlpg, INVLPG, true);",
+                generated.read_text())
+            self.assertIn(
+                "X(prefetcht0, PREFETCHT0, true);",
                 generated.read_text())
             self.assertEqual(generated.read_text().count(
                 "X(clflush, CLFLUSH, EBPFOS_KOP_HOST_CLFLUSH);"), 1)
