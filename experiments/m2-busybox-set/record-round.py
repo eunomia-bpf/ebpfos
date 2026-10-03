@@ -155,7 +155,10 @@ def main():
                   f"{verified-before_verified:+d} verified")
     residue = ", ".join(f"{name}={count}" for name, count in failures.most_common())
     leading = ", ".join(f"{name}={count}" for name, count in split.most_common(5))
-    line = (f"- `{landing[:12]}`: compiled **{compiled}/999**, stock verified "
+    driver = (run / "driver-revision.txt").read_text().strip()[:12]
+    identity = (f"pass `{inputs['revision'][:12]}`, driver `{driver}`, "
+                f"sections {'on' if inputs.get('section_conventions') else 'off'}")
+    line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/999**, stock verified "
             f"**{verified}/999** (ordinary {baseline_compiled}/{baseline_verified}; "
             f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d})"
             f"{change}; "
@@ -165,7 +168,7 @@ def main():
             "Arena compat isolates; it does not verify.\n")
     status = LANE / "STATUS.md"
     existing = status.read_text()
-    if f"- `{landing[:12]}`:" in existing:
+    if any(row.startswith(f"- `{landing[:12]}`") for row in existing.splitlines()):
         raise SystemExit("this landing already has a STATUS.md round")
     with status.open("a") as stream:
         stream.write(line)
