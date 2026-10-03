@@ -39,16 +39,23 @@ import sys
 print(json.load(open(sys.argv[1]))["revision"])
 PY
   )
+  root_revision=$(python3 - "$raw/inputs.json" <<'PY'
+import json
+import sys
+print(json.load(open(sys.argv[1]))["checked_output_root_revision"] or "")
+PY
+  )
   set -- --resume --retry-incomplete
 else
   revision=${M2_PASS_REVISION:-$(git -C "$root" rev-parse HEAD)}
+  root_revision=${M2_ROOT_REVISION:-$(git -C "$root" rev-parse HEAD)}
   set --
 fi
 if [ -n "${M2_KOP_IDS:-}" ]; then
   set -- "$@" --kop-ids "$M2_KOP_IDS"
 fi
-if [ -n "${M2_ROOT_REVISION:-}" ]; then
-  set -- "$@" --checked-output-root-revision "$M2_ROOT_REVISION"
+if [ -n "$root_revision" ]; then
+  set -- "$@" --checked-output-root-revision "$root_revision"
 fi
 python3 "$root/tools/componentizer/whole_kernel/run.py" \
   --ir "$ir" --image "$image" --bound-pairs "$pairs" \
