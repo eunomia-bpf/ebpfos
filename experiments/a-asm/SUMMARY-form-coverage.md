@@ -3,9 +3,9 @@
 Inventory: `inline-asm.tsv`, `nonarch-inline-asm.tsv` (inline asm only; a whole `.S` routine is not a KOperation form).
 Lowering table: `experiments/p-planner/x86-asm-table.tsv` (688 rows, 45 distinct mnemonics).
 
-- distinct inline-asm mnemonics: **481**
-- in the lowering table: **37** mnemonics / 993 sites
-- absent from the lowering table: **444** mnemonics / 3643 of 4636 sites (78%)
+- distinct inline-asm mnemonics: **484**
+- in the lowering table: **37** mnemonics / 994 sites
+- absent from the lowering table: **447** mnemonics / 3648 of 4642 sites (78%)
 
 Absent means no inline-asm form in P's table names the mnemonic; it may still be an import (barrier, memory clobber), a whole `.S` routine, or unmapped.
 
@@ -23,15 +23,15 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | data_mov | 5 | 11 | 651 | 80 |
 | entry | 1 | 7 | 35 | 21 |
 | fpu_simd | 0 | 50 | 0 | 1409 |
-| interrupt | 3 | 6 | 18 | 34 |
+| interrupt | 3 | 6 | 19 | 34 |
 | io_port | 0 | 6 | 0 | 16 |
-| misc | 1 | 236 | 57 | 1008 |
+| misc | 1 | 238 | 57 | 1011 |
 | msr | 2 | 5 | 11 | 12 |
-| page_table | 0 | 2 | 0 | 2 |
+| page_table | 0 | 2 | 0 | 3 |
 | stack | 1 | 12 | 5 | 123 |
 | string_ops | 1 | 13 | 9 | 55 |
 | syscall | 0 | 2 | 0 | 7 |
-| time | 0 | 2 | 0 | 2 |
+| time | 0 | 3 | 0 | 3 |
 
 ## Mnemonics absent from the lowering table
 
@@ -196,6 +196,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `andq` | alu/atomics | 3 | 3 |
 | `bsfl` | alu | 3 | 1 |
 | `btl` | atomics | 3 | 3 |
+| `clflush` | misc | 3 | 3 |
 | `cmpb` | alu | 3 | 2 |
 | `csrr` | misc | 3 | 1 |
 | `dc` | misc | 3 | 2 |
@@ -241,7 +242,6 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `btsl` | atomics | 2 | 2 |
 | `c` | misc | 2 | 1 |
 | `cache` | misc | 2 | 1 |
-| `clflush` | misc | 2 | 2 |
 | `clrb` | misc | 2 | 2 |
 | `cmovzl` | data_mov | 2 | 1 |
 | `cmpo` | misc | 2 | 1 |
@@ -262,6 +262,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `fxsave` | fpu_simd | 2 | 2 |
 | `inb` | io_port | 2 | 2 |
 | `inl` | io_port | 2 | 2 |
+| `invlpg` | page_table | 2 | 2 |
 | `jbne` | misc | 2 | 1 |
 | `jnc` | branch | 2 | 2 |
 | `lahf` | misc | 2 | 2 |
@@ -321,7 +322,9 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `btrl` | atomics | 1 | 1 |
 | `bx` | misc | 1 | 1 |
 | `cas` | misc | 1 | 1 |
+| `clflushopt` | misc | 1 | 1 |
 | `clrw` | misc | 1 | 1 |
+| `clwb` | misc | 1 | 1 |
 | `cmovne` | data_mov | 1 | 1 |
 | `cmovz` | data_mov | 1 | 1 |
 | `cpucfg` | misc | 1 | 1 |
@@ -359,7 +362,6 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `inc` | alu | 1 | 1 |
 | `ins` | misc | 1 | 1 |
 | `insb` | io_port | 1 | 1 |
-| `invlpg` | page_table | 1 | 1 |
 | `invpcid` | page_table | 1 | 1 |
 | `iret` | interrupt | 1 | 1 |
 | `iretq` | interrupt | 1 | 1 |
@@ -429,6 +431,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `rdseed` | alu | 1 | 1 |
 | `rdtsc` | time | 1 | 1 |
 | `rdtsclfence` | misc | 1 | 1 |
+| `rdtscp` | time | 1 | 1 |
 | `rdtscrdtscp` | misc | 1 | 1 |
 | `rorl` | alu | 1 | 1 |
 | `sahf` | misc | 1 | 1 |

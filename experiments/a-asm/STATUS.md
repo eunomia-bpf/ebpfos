@@ -11,7 +11,7 @@ Four scans, each deterministic and self-reconciling:
 | `s-files.tsv`, `s-directives.tsv`, `SUMMARY-S.md` | `scan-asm-files.py` | `.S/.s/.asm` files under `kernel/arch/x86` (148 files, 1809 distinct forms, 23279 form occurrences) |
 | `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md` | `scan-inline-asm.py` | inline asm in `.c/.h` under `kernel/arch/x86` (162 files, 936 distinct forms, 1440 instruction sites) |
 | `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7051 / foreign 1438 / gpu 3519) |
-| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (132 files, 2026 distinct forms, 4745 sites; ISA split x86 2823 / foreign 1902 / gpu 20) |
+| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (133 files, 2030 distinct forms, 4751 sites; ISA split x86 2829 / foreign 1902 / gpu 20) |
 
 Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
@@ -61,9 +61,9 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | class | .S arch | .S non-arch | inline arch | inline non-arch | total |
 |---|---:|---:|---:|---:|---:|
 | entry | 1109 | 90 | 58 | 12 | 1269 |
-| interrupt | 129 | 0 | 32 | 13 | 174 |
+| interrupt | 129 | 0 | 32 | 14 | 175 |
 | context_switch | 110 | 53 | 19 | 22 | 204 |
-| page_table | 12 | 0 | 4 | 0 | 16 |
+| page_table | 12 | 0 | 4 | 1 | 17 |
 | msr | 57 | 0 | 22 | 1 | 80 |
 | atomics | 49 | 2 | 59 | 2 | 112 |
 | barriers | 113 | 0 | 68 | 90 | 271 |
@@ -72,17 +72,17 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | io_port | 4 | 0 | 7 | 9 | 20 |
 | string_ops | 42 | 11 | 64 | 0 | 117 |
 | syscall | 24 | 0 | 14 | 0 | 38 |
-| time | 26 | 0 | 2 | 0 | 28 |
+| time | 26 | 0 | 2 | 1 | 29 |
 | crypto | 459 | 44 | 0 | 0 | 503 |
 | alu | 2476 | 1351 | 273 | 579 | 4679 |
-| **primitive subtotal** | **9840** | **4056** | **755** | **2336** | **16987** |
+| **primitive subtotal** | **9840** | **4056** | **755** | **2339** | **16990** |
 | stack | 1303 | 104 | 92 | 43 | 1542 |
 | data_mov | 3113 | 563 | 321 | 398 | 4395 |
 | branch | 805 | 198 | 61 | 34 | 1098 |
 | directive | 3041 | 1561 | 108 | 339 | 5049 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3710 | 5421 | 103 | 1595 | 10829 |
-| **grand total** | **23279** | **12008** | **1440** | **4745** | **41472** |
+| misc | 3710 | 5421 | 103 | 1598 | 10832 |
+| **grand total** | **23279** | **12008** | **1440** | **4751** | **41478** |
 
 `percpu` is one `.S` form (`PER_CPU_VAR`, the `%gs:`/`%fs:`-relative macro)
 plus the C inline `%gs:`/`%fs:` segment-override operands
@@ -191,11 +191,11 @@ is each scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   mnemonic (prefix-aware, so `lock`-prefixed arithmetic that both surfaces
   route to `atomics` is not a mismatch) and calls both rule tables on each
   bare mnemonic so `.S` rule members never written in a `.S` file are still
-  compared.  Result: 0 unclassified; 13 legitimate differences (foreign=3,
-  s_gap=4, inline_refine=6), each filed as `foreign` (non-x86 asm — `jbeq`,
+  compared.  Result: 0 unclassified; 14 legitimate differences (foreign=3,
+  s_gap=4, inline_refine=7), each filed as `foreign` (non-x86 asm — `jbeq`,
   `jeq`, `msr`), `s_gap` (the frozen `.S` regex omits a size suffix the inline
   `_base_form` adds — `bswapl`, `cmovzl`, `movs`, `xchgb`) or `inline_refine`
-  (inline is deliberately finer than `.S` — `rdtsc`/`rdpmc` -> `time`,
+  (inline is deliberately finer than `.S` — `rdtsc`/`rdtscp`/`rdpmc` -> `time`,
   `invlpg`/`invpcid` -> `page_table`, `xgetbv`/`xsetbv` -> `fpu_simd`).
   Operand-driven refinements the inline scanner applies and `.S` does not
   (`int $0x80` -> `syscall`, `mov` on `%cr3` -> `page_table`, on

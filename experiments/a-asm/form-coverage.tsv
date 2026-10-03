@@ -58,10 +58,12 @@ call	entry	35	21	yes
 cas	misc	1	1	no
 clac	barriers	1	1	yes
 cld	misc	9	3	no
-clflush	misc	2	2	no
+clflush	misc	3	3	no
+clflushopt	misc	1	1	no
 cli	interrupt	3	3	yes
 clrb	misc	2	2	no
 clrw	misc	1	1	no
+clwb	misc	1	1	no
 cmova	data_mov	2	2	yes
 cmovc	data_mov	27	1	no
 cmovne	data_mov	1	1	no
@@ -80,7 +82,7 @@ cmpxchgl	atomics	4	2	yes
 cmpxchgq	atomics	2	1	yes
 cmpxchgw	atomics	2	1	no
 cpucfg	misc	1	1	no
-cpuid	interrupt	12	7	yes
+cpuid	interrupt	13	8	yes
 crc32b	misc	1	1	no
 crc32l	misc	1	1	no
 crc32w	misc	1	1	no
@@ -150,7 +152,7 @@ insb	io_port	1	1	no
 insn	misc	5	2	no
 int	interrupt/syscall	11	3	no
 int3	interrupt	8	7	no
-invlpg	page_table	1	1	no
+invlpg	page_table	2	2	no
 invpcid	page_table	1	1	no
 ipm	misc	3	2	no
 iret	interrupt	1	1	no
@@ -336,6 +338,7 @@ rdrand	alu	1	1	no
 rdseed	alu	1	1	no
 rdtsc	time	1	1	no
 rdtsclfence	misc	1	1	no
+rdtscp	time	1	1	no
 rdtscrdtscp	misc	1	1	no
 rdx	misc	2	2	no
 ret	entry/misc	5	4	no

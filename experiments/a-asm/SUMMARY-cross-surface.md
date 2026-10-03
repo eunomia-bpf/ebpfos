@@ -9,7 +9,7 @@ differences are tagged `foreign` (non-x86 asm), `s_gap` (the frozen
 `inline_refine` (inline is deliberately finer).  `mismatch` is
 unclassified and fails the check.
 
-- differences: 13 (foreign=3, inline_refine=6, s_gap=4)
+- differences: 14 (foreign=3, inline_refine=7, s_gap=4)
 - unclassified: 0
 
 | tag | check | mnemonic | .S | inline |
@@ -24,6 +24,7 @@ unclassified and fails the check.
 | foreign | bare_token | `msr` | misc | msr |
 | inline_refine | bare_token | `rdpmc` | msr | time |
 | inline_refine | bare_token | `rdtsc` | msr | time |
+| inline_refine | bare_token | `rdtscp` | msr | time |
 | s_gap | bare_token | `xchgb` | misc | atomics |
 | inline_refine | bare_token | `xgetbv` | misc | fpu_simd |
 | inline_refine | bare_token | `xsetbv` | misc | fpu_simd |
