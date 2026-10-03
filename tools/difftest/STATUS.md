@@ -95,9 +95,9 @@ all three passing packages re-run from the newest batch packages
 mask=0x7e`), `contributor-reverify-veth-20261002T215943Z` (`component=190 mask=0x92`),
 `contributor-reverify-char-20261002T220021Z` (generated `provider.bpf.o`). The
 manifest's evidence points at the re-run with persisted verdicts:
-`contributor-dummy-verdict-20261003T000806Z` (`component=401 mask=0x7e`),
-`contributor-veth-verdict-20261003T000835Z` (`component=190 mask=0x92`), and
-`contributor-char-mask-20261003T010232Z` (`difftest.mask` records the loaded
+`contributor-dummy-refresh-20261003T014542Z` (`component=403 mask=0x7e`),
+`contributor-veth-refresh-20261003T014542Z` (`component=190 mask=0x92`), and
+`contributor-char-refresh-20261003T014542Z` (`difftest.mask` records the loaded
 `M3_PACKAGE_MASK 0xce`), each `verdict.txt` naming `vs component(guest)`.
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
