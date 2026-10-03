@@ -31,10 +31,10 @@
   exercise from 18 to 19: 398 compiled calls, zero fallbacks, identical
   BusyBox output in four-vCPU KVM. `should_flush_tlb` ran twice.
   Raw: `results/r-void-refinement-20261003/twentyone/console.log`.
-- A source-checked scalar struct field store now stages through L1 and
-  commits only after successful dispatch. `bprm_stack_limits` adds four
-  compiled calls. Four-vCPU KVM: 22 admitted, 20 exercised, 399 calls,
+- Repeated source stores to one BTF scalar field stage in call order and
+  commit only after successful dispatch. `d_flags_for_inode` adds six
+  compiled calls. Four-vCPU KVM: 23 admitted, 21 exercised, 637 calls,
   zero fallback, identical BusyBox output. Raw:
-  `results/r-field-writeback-20261003/twentytwo/console.log`.
-- Route gain: 21 to 22 of 101 admitted; 19 to 20 exercised. The frozen
+  `results/r-repeat-field-writeback-20261003/twentythree/console.log`.
+- Route gain: 22 to 23 of 101 admitted; 20 to 21 exercised. The frozen
   999-function census stays 260 compiled / 101 verified (+0/+0).

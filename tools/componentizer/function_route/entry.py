@@ -13,7 +13,7 @@ from pathlib import Path
 
 from generate import (arg_kfunc, arg_word_kfunc, parse_btf, result_kfunc,
                       signature, writeback_kfunc, field_kfunc)
-from field_contract import stage_store
+from field_contract import contract as infer_field_contract, stage_store
 
 
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
@@ -377,6 +377,12 @@ def main():
     pointer_refinements = refinements.get(args.symbol, {})
     fields = json.loads(args.field_contracts.read_text()) if args.field_contracts else {}
     field_contract = fields.get(args.symbol)
+    if field_contract:
+        btf = parse_btf(subprocess.check_output(
+            [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
+             'format', 'raw'], text=True))
+        if infer_field_contract(ir, args.symbol, btf) != field_contract:
+            raise ValueError(f'{args.symbol}: field contract disagrees with source or BTF')
     entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,
                                  args.nullable_checked_pointers, output_contract,
                                  identity_result_arg))

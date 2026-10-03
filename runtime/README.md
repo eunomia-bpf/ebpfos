@@ -268,14 +268,16 @@ runs on a BPF stack copy. L1 stages the resulting 16–32 bytes and checks the
 native snapshot before committing. The `fast_mix` KVM result is in
 `runtime/composed-canonical.md`.
 
-For a source function with one direct scalar store to a field of a
-`nocapture` BTF struct argument, `field_contract.py` derives the argument,
-byte offset, and width from the matching image's IR and BTF. It rejects other
-stores, effectful calls, pointer escapes, and non-byte-aligned fields. Pass its JSON
+For a source function with direct scalar stores to one field of a
+nonescaping BTF struct argument, `field_contract.py` derives the argument,
+byte offset, and width from the matching image's IR and BTF. It accepts
+multiple stores to that field, and rejects other stores, reads after a store,
+effectful calls, pointer escapes, and non-byte-aligned fields. Pass its JSON
 to both `generate.py --field-contracts` and `entry.py --field-contracts`.
-The compiler lowers that store to a generated, route-specific effect kfunc;
+The compiler lowers those stores to a generated, route-specific effect kfunc;
 all source reads and arithmetic remain in the provider and pass the stock
 verifier. L1 stages the field value in the active invocation, commits it to
 the native object after successful dispatch, and runs native on a failed
-call without a partial field write. `bprm_stack_limits` is the first
-four-vCPU BusyBox result in `runtime/composed-canonical.md`.
+call without a partial field write. The `bprm_stack_limits` and
+`d_flags_for_inode` four-vCPU BusyBox results are in
+`runtime/composed-canonical.md`.

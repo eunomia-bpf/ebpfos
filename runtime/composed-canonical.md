@@ -267,3 +267,60 @@ Call totals vary with guest scheduling. The full 999-function census stays
 **260 BPF compiled / 101 stock-verifier admitted** (**+0/+0** from this
 route-only step); it was not rerun. The other 79 admissions are not claimed
 as composed.
+
+## Repeated writes to one typed field
+
+The field-effect scanner now accepts multiple conditional stores to one
+BTF-checked scalar field, provided the source does not read that field after
+a store. It accepts a nonescaping pointer even without a `nocapture` source
+attribute. Duplicate BTF struct records must agree on the field's name,
+offset, width, and enclosing size. The generated compiler lowering stages
+each source store in order; L1 commits the final staged value only after
+successful dispatch. `d_flags_for_inode` has two conditional 16-bit stores
+to the same `struct inode` field and no other write. It passed the stock
+verifier and ran six compiled calls. The 93-image-source scan recognizes
+`bprm_stack_limits`, `d_flags_for_inode`, and `count_mounts`; the latter
+still has a separate global-data relocation failure and was not selected.
+Scan output: `results/r-repeat-field-writeback-20261003/field-contract-scan.txt`.
+
+In real four-vCPU, 3-GiB KVM, native and substituted BusyBox both produced
+`EBPFOS\nhello from the initramfs\n`; `first_divergence=-1`. All 23
+selected providers admitted, 21 were exercised, and there were **637
+compiled calls**, zero native fallbacks, and zero trace drops or overruns.
+The image SHA-256 is
+`5c7738168d2db3246c1ee6abd3df7512e35cd4590b0130333180ec720dd50d13`.
+Raw: `results/r-repeat-field-writeback-20261003/twentythree/console.log`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 26 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 61 |
+| `bprm_stack_limits` | 4 |
+| `calc_wheel_index` | 10 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 23 |
+| `d_flags_for_inode` | 6 |
+| `d_op_flags` | 4 |
+| `exact_match` | 0 |
+| `fast_mix` | 56 |
+| `inode_just_drop` | 4 |
+| `irq_fpu_usable` | 1 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 12 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 264 |
+| `rw_verify_area` | 55 |
+| `set_normalized_timespec64` | 6 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 13 |
+| `tracefs_d_revalidate` | 18 |
+
+Composed admission moves **22 to 23 of 101** canonical stock-verifier
+admissions, and live exercise moves **20 to 21** in this command window.
+`d_flags_for_inode` contributed six calls. The 637-call total is sensitive
+to guest scheduling and is not a controlled delta against the prior
+399-call window. The frozen full-set census stays **260 BPF compiled /
+101 stock-verifier admitted** (**+0/+0** from this route-only step); it was
+not rerun. The other 78 admissions are not claimed as composed.

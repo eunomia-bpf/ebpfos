@@ -37,6 +37,20 @@ class SourcePrototypeTest(unittest.TestCase):
         self.assertIn('ebpfos_function_field_writeback',
                       build_arg_helper('target', 's64', ['struct sample *'],
                                        field_contract=field))
+        twice = ir.replace(' ret i64 %v', ' store i64 7, ptr %q\n ret i64 %v')
+        self.assertEqual(field_contract(twice, 'target', btf), field)
+        self.assertEqual(stage_store(twice, 'target', field).count(
+            'call void @ebpfos_function_field_writeback'), 2)
+        duplicate = dict(btf)
+        duplicate[6] = ['STRUCT', 'sample', 'size=24 vlen=2',
+                        [('first', 3, 0), ('second', 1, 128)]]
+        self.assertEqual(field_contract(twice, 'target', duplicate), field)
+        duplicate[6] = ['STRUCT', 'sample', 'size=24 vlen=2',
+                        [('first', 3, 0), ('second', 1, 64)]]
+        self.assertIsNone(field_contract(twice, 'target', duplicate))
+        self.assertIsNone(field_contract(ir.replace(' ret i64 %v',
+                                                  ' %later = load i64, ptr %q\n ret i64 %v'),
+                                          'target', btf))
         self.assertIsNone(field_contract(ir.replace(' ret i64 %v',
                                                   ' store i64 0, ptr %p\n ret i64 %v'),
                                           'target', btf))
