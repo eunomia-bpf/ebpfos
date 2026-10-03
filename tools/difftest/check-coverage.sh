@@ -176,10 +176,14 @@ for src, r in covered.items():
         # count (M3_NET_STATS); bind them to the manifest claim.
         if r["route"] == "net_device_ops":
             stats = re.findall(r"M3_NET_STATS[^<\n]*", text)
-            want = f"mask={r['package_mask']}"
-            if not stats:
+            # An empty/garbage claim would make `mask=` match any stats line.
+            if not re.fullmatch(r"0x[0-9a-fA-F]+", r["package_mask"]):
+                mask_fail.append((src, ev,
+                                  f"bad mask claim {r['package_mask']!r}"))
+            elif not stats:
                 mask_fail.append((src, ev, "no M3_NET_STATS line"))
             else:
+                want = f"mask={r['package_mask']}"
                 if not any(want in s for s in stats):
                     mask_fail.append((src, ev, f"mask != {r['package_mask']}"))
                 if not any("faults=0" in s for s in stats):
