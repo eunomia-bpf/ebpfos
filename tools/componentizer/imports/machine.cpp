@@ -109,7 +109,8 @@ static int tscKind(const InlineAsm &assembly, const CallBase &call) {
 static StringRef runtimePointerSymbol(const InlineAsm &assembly,
                                       const CallBase &call) {
   if (assembly.hasSideEffects() || !isa<CallInst>(call) ||
-      call.arg_size() != 2 || !call.getType()->isIntegerTy(64) ||
+      call.arg_size() != 2 ||
+      !(call.getType()->isIntegerTy(64) || call.getType()->isPointerTy()) ||
       assembly.getConstraintString() !=
           "=r,i,i,~{dirflag},~{fpsr},~{flags}")
     return {};
@@ -124,7 +125,7 @@ static StringRef runtimePointerSymbol(const InlineAsm &assembly,
       ",\"a\"\n\t.long 1b - ${2:c} - .\n.popsection";
   if (!text.starts_with(prefix) || !text.ends_with(suffix)) return {};
   StringRef name = text.drop_front(prefix.size()).drop_back(suffix.size());
-  if (name.empty() || !isAlpha(name.front()) ||
+  if (name.empty() || !(isAlpha(name.front()) || name.front() == '_') ||
       !llvm::all_of(name, [](char c) { return isAlnum(c) || c == '_'; }))
     return {};
   return name;
@@ -135,10 +136,10 @@ static void lowerRuntimePointer(CallBase *call, StringRef name) {
   IRBuilder<> builder(call);
   GlobalVariable *global = module.getGlobalVariable(name, true);
   if (!global)
-    global = new GlobalVariable(module, builder.getInt64Ty(), false,
+    global = new GlobalVariable(module, call->getType(), false,
                                 GlobalValue::ExternalLinkage, nullptr, name);
-  if (!global->getValueType()->isIntegerTy(64))
-    report_fatal_error("runtime pointer symbol has a non-word type");
+  if (global->getValueType() != call->getType())
+    report_fatal_error("runtime pointer symbol has a mismatched type");
   global->setInitializer(nullptr);
   global->setLinkage(GlobalValue::ExternalLinkage);
   global->setVisibility(GlobalValue::DefaultVisibility);
@@ -153,12 +154,14 @@ static void lowerRuntimePointer(CallBase *call, StringRef name) {
     DIBuilder debug(module, true);
     DIType *word = debug.createBasicType("unsigned long", 64,
                                          dwarf::DW_ATE_unsigned);
+    if (call->getType()->isPointerTy())
+      word = debug.createPointerType(debug.createUnspecifiedType("void"), 64);
     global->addDebugInfo(debug.createGlobalVariableExpression(
         unit, name, name, unit->getFile(), 0, word, false, false));
     debug.finalize();
   }
   builder.SetCurrentDebugLocation(call->getDebugLoc());
-  call->replaceAllUsesWith(builder.CreateLoad(builder.getInt64Ty(), global));
+  call->replaceAllUsesWith(builder.CreateLoad(call->getType(), global));
   call->eraseFromParent();
 }
 

@@ -47,9 +47,9 @@ def machine_kind(row, irq_pairs=False):
         # LLVM retains the memory clobber and emits no BPF instruction.
         return "bpf_compiler_barrier"
     if (row["call_kind"] == "call" and row["side_effect"] == "0" and
-            signature == "i64 (i64, i64)" and
+            signature in ("i64 (i64, i64)", "ptr (i64, i64)") and
             constraints == "=r,i,i,~{dirflag},~{fpsr},~{flags}" and
-            re.fullmatch(r'mov \$1,\$0\n1:\n\.pushsection runtime_ptr_[A-Za-z][A-Za-z_0-9]*,'
+            re.fullmatch(r'mov \$1,\$0\n1:\n\.pushsection runtime_ptr_[A-Za-z_][A-Za-z_0-9]*,'
                          r'"a"\n\t\.long 1b - \$\{2:c\} - \.\n\.popsection', asm)):
         return "u_runtime_pointer_symbol"
     if (asm == "incl %gs:$0" and signature == "void (ptr, ptr)" and
