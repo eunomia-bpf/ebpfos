@@ -111,6 +111,25 @@ static void describePkruEffect(Module &M, FunctionCallee callee) {
   debug.finalize();
 }
 
+static void describeTscEffect(Module &M, FunctionCallee callee) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("TSC effect requires BTF debug metadata");
+  DIBuilder debug(M, true);
+  DIFile *file = unit->getFile();
+  DIType *cycles = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
+  DIType *ordered = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({cycles, ordered}));
+  effect->setSubprogram(debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+  debug.finalize();
+}
+
 static void describeAtomic8Effect(Module &M, FunctionCallee callee) {
   Function *effect = dyn_cast<Function>(callee.getCallee());
   if (!effect || effect->getSubprogram()) return;
@@ -458,6 +477,31 @@ struct Lower : PassInfoMixin<Lower> {
           StringRef rule = rules[key];
           IRBuilder<> builder(call);
           Value *replacement = nullptr;
+          if (rule == "ir_nofault_scalar_load" && isa<CallBrInst>(call) &&
+              call->arg_size() == 1 && call->getArgOperand(0)->getType()->isPointerTy() &&
+              call->getType()->isIntegerTy() &&
+              (call->getType()->getIntegerBitWidth() == 8 ||
+               call->getType()->getIntegerBitWidth() == 16 ||
+               call->getType()->getIntegerBitWidth() == 32 ||
+               call->getType()->getIntegerBitWidth() == 64)) {
+            auto *branch = cast<CallBrInst>(call);
+            if (branch->getNumIndirectDests() == 1) {
+              IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
+              Value *slot = slots.CreateAlloca(call->getType());
+              builder.CreateStore(Constant::getNullValue(call->getType()), slot);
+              FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
+                  {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
+              Value *number = ConstantExpr::getIntToPtr(
+                  builder.getInt64(113), builder.getPtrTy());
+              Value *error = builder.CreateCall(helper, number,
+                  {slot, builder.getInt32(call->getType()->getIntegerBitWidth() / 8),
+                   call->getArgOperand(0)});
+              call->replaceAllUsesWith(builder.CreateLoad(call->getType(), slot));
+              builder.CreateCondBr(builder.CreateICmpNE(error, builder.getInt64(0)),
+                                   branch->getIndirectDest(0), branch->getDefaultDest());
+              branch->eraseFromParent(); ++changed; continue;
+            }
+          }
           if (rule == "effect_fpu_wait" && isa<CallInst>(call) &&
               call->getType()->isVoidTy() && call->arg_empty()) {
             FunctionCallee effect = M.getOrInsertFunction(
@@ -606,6 +650,21 @@ struct Lower : PassInfoMixin<Lower> {
             Value *result = PoisonValue::get(call->getType());
             result = builder.CreateInsertValue(result, builder.CreateCall(effect), 0);
             replacement = builder.CreateInsertValue(result, builder.getInt32(0), 1);
+          } else if (rule == "effect_tsc_ordered_pair" && isa<CallInst>(call) &&
+                     call->arg_empty() && call->getType()->isStructTy() &&
+                     call->getType()->getStructNumElements() == 2 &&
+                     call->getType()->getStructElementType(0)->isIntegerTy(64) &&
+                     call->getType()->getStructElementType(1)->isIntegerTy(64)) {
+            FunctionCallee effect = M.getOrInsertFunction(
+                "bpf_ebpfos_effect_tsc",
+                FunctionType::get(builder.getInt64Ty(), {builder.getInt32Ty()}, false));
+            describeTscEffect(M, effect);
+            Value *cycles = builder.CreateCall(effect, {builder.getInt32(1)});
+            Value *result = PoisonValue::get(call->getType());
+            result = builder.CreateInsertValue(result,
+                builder.CreateAnd(cycles, builder.getInt64(0xffffffff)), 0);
+            replacement = builder.CreateInsertValue(result,
+                builder.CreateLShr(cycles, builder.getInt64(32)), 1);
           } else if ((rule == "effect_atomic_or8" ||
                       rule == "effect_atomic_and8") && isa<CallInst>(call) &&
                      call->arg_size() == 3 && call->getType()->isVoidTy() &&
