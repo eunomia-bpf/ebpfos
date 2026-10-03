@@ -301,6 +301,7 @@ struct PointerObject {
   uint64_t bytes = 0;
   uint64_t bias = 0;
   std::map<int64_t, unsigned> children;
+  std::set<int64_t> words;
 };
 
 // Infer a finite diagnostic input layout from actual loads and direct calls.
@@ -502,6 +503,55 @@ class PointerGraph {
     return blocks;
   }
 
+  void recordWords(unsigned object, int64_t offset, uint64_t bytes) {
+    if (!bytes) return;
+    int64_t end = offset + int64_t(bytes);
+    int64_t first = offset - ((offset % 8 + 8) % 8);
+    for (int64_t word = first; word < end; word += 8)
+      objects[object].words.insert(word);
+  }
+
+  // An internal sparse mirror must have no unmodeled pointer escapes.
+  // Full unknown-map copies initialize its padding; these use restrictions
+  // also keep source accesses within the layout that SROA will optimize.
+  static bool modeledUses(Value *value, SmallPtrSetImpl<Value *> &visited,
+                          unsigned depth = 0) {
+    if (depth > 16) return false;
+    if (!visited.insert(value).second) return true;
+    for (User *user : value->users()) {
+      if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
+        if (!gep->hasAllConstantIndices() ||
+            !modeledUses(gep, visited, depth + 1)) return false;
+      } else if (auto *cast = dyn_cast<CastInst>(user)) {
+        if (!cast->getType()->isPointerTy() ||
+            !modeledUses(cast, visited, depth + 1)) return false;
+      } else if (auto *load = dyn_cast<LoadInst>(user)) {
+        if (load->getPointerOperand() != value ||
+            (load->getType()->isPointerTy() &&
+             !modeledUses(load, visited, depth + 1))) return false;
+      } else if (auto *store = dyn_cast<StoreInst>(user)) {
+        if (store->getPointerOperand() != value ||
+            store->getValueOperand() == value) return false;
+      } else if (auto *atomic = dyn_cast<AtomicRMWInst>(user)) {
+        if (atomic->getPointerOperand() != value) return false;
+      } else if (auto *compare = dyn_cast<AtomicCmpXchgInst>(user)) {
+        if (compare->getPointerOperand() != value) return false;
+      } else if (auto *memory = dyn_cast<MemIntrinsic>(user)) {
+        if (memory->isVolatile() || !isa<ConstantInt>(memory->getLength()))
+          return false;
+      } else if (auto *call = dyn_cast<CallBase>(user)) {
+        if (isa<DbgInfoIntrinsic>(call)) continue;
+        Function *callee = call->getCalledFunction();
+        if (!callee || callee->isDeclaration()) return false;
+        for (unsigned i = 0; i < call->arg_size(); ++i)
+          if (call->getArgOperand(i) == value &&
+              (i >= callee->arg_size() ||
+               !modeledUses(callee->getArg(i), visited, depth + 1))) return false;
+      } else if (!isa<ICmpInst>(user)) return false;
+    }
+    return true;
+  }
+
   bool collect(unsigned object, Value *root, Function &function, int64_t base,
                Scalars known) {
     std::vector<ConstantInt *> context;
@@ -537,6 +587,7 @@ class PointerGraph {
             return false;
           objects[object].bytes = std::max(objects[object].bytes,
                                           uint64_t(offset) + length->getZExtValue());
+          recordWords(object, offset, length->getZExtValue());
         }
       } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
         for (unsigned index = 0; index < call->arg_size(); ++index) {
@@ -572,6 +623,7 @@ class PointerGraph {
             offset < -int64_t(mapBytes) ||
             __builtin_add_overflow(offset, int64_t(size.getFixedValue()), &end) ||
             end > int64_t(mapBytes)) return false;
+        recordWords(object, offset, size.getFixedValue());
         objects[object].minOffset = std::min(objects[object].minOffset, offset);
         objects[object].bytes = std::max(objects[object].bytes,
                                         uint64_t(std::max<int64_t>(end, 0)));
@@ -614,6 +666,10 @@ public:
                bool omitOpaqueLeaves = false)
       : layout(layout), rangeAnalysis(rangeAnalysis), rangeFunction(rangeFunction),
         mapBytes(mapBytes), maxObjects(maxObjects), omitOpaqueLeaves(omitOpaqueLeaves) {}
+  bool canShrink(Value *argument) {
+    SmallPtrSet<Value *, 32> visited;
+    return modeledUses(argument, visited);
+  }
   bool build(Value *argument, Function &function, CallInst &entryCall) {
     objects.emplace_back();
     Scalars known;
@@ -636,41 +692,52 @@ public:
   }
 };
 
-static void bindPointerFields(Module &module, Function &entry, Function &target,
+static bool bindPointerFields(Module &module, Function &entry, Function &target,
     CallInst *call, GlobalVariable *map, Value *key,
     ArrayRef<unsigned> indices, ScalarEvolution &se) {
   const char *enabled = std::getenv("P_ROOT_POINTER_FIELDS");
   const char *graphMode = std::getenv("P_ROOT_POINTER_GRAPH");
-  if (!enabled || StringRef(enabled) != "1") return;
+  if (!enabled || StringRef(enabled) != "1") return false;
   bool graph = graphMode && StringRef(graphMode) == "1";
   const char *entryText = std::getenv("P_ROOT_ENTRIES");
   const char *byteText = std::getenv("P_ROOT_BYTES");
-  if (!entryText || !byteText) return;
+  if (!entryText || !byteText) return false;
   unsigned long entries = std::strtoul(entryText, nullptr, 10);
   uint64_t mapBytes = std::strtoull(byteText, nullptr, 10);
   unsigned nextKey = call->arg_size();
   uint64_t stackBytes = 0;
+  bool usedSparse = false;
   for (unsigned index : indices) {
     if (nextKey >= entries) continue;
     std::deque<PointerObject> objects;
-    auto stackSize = [](const std::deque<PointerObject> &objects) {
+    bool sparse = false;
+    auto stackSize = [](const std::deque<PointerObject> &objects, bool sparse) {
       uint64_t bytes = 0;
       for (const auto &object : objects)
         if (!object.children.empty() || object.bias) {
-          if (object.bytes > 504 - bytes) return uint64_t(505);
-          bytes += object.bytes;
+          uint64_t size = sparse ? object.words.size() * 8 : object.bytes;
+          if (size > 504 - bytes) return uint64_t(505);
+          bytes += size;
         }
       return bytes;
     };
     if (graph) {
-      for (bool omitOpaque : {false, true}) {
-        PointerGraph model(module.getDataLayout(), se, target, mapBytes,
-                           entries - nextKey + 1, omitOpaque);
-        if (model.build(target.getArg(index), target, *call) &&
-            stackSize(model.objects) <= 504 - stackBytes) {
-          objects = std::move(model.objects);
-          break;
+      for (bool compact : {false, true}) {
+        // Sparse mirrors require an internal diagnostic target that can be
+        // inlined before ordinary SROA removes its unused struct padding.
+        if (compact && !target.hasLocalLinkage()) break;
+        for (bool omitOpaque : {false, true}) {
+          PointerGraph model(module.getDataLayout(), se, target, mapBytes,
+                             entries - nextKey + 1, omitOpaque);
+          if (model.build(target.getArg(index), target, *call) &&
+              (!compact || model.canShrink(target.getArg(index))) &&
+              stackSize(model.objects, compact) <= 504 - stackBytes) {
+            objects = std::move(model.objects);
+            sparse = compact;
+            break;
+          }
         }
+        if (!objects.empty()) break;
       }
     }
     // Unknown or oversized graphs keep the established shallow contract.
@@ -687,8 +754,9 @@ static void bindPointerFields(Module &module, Function &entry, Function &target,
         objects[0].children[offset] = child;
       }
     }
-    uint64_t bytes = stackSize(objects);
+    uint64_t bytes = stackSize(objects, sparse);
     stackBytes += bytes;
+    usedSparse |= sparse;
     SmallVector<Value *, 16> values(objects.size(), nullptr);
     values[0] = call->getArgOperand(index);
     for (unsigned child = 1; child < objects.size(); ++child) {
@@ -731,8 +799,10 @@ static void bindPointerFields(Module &module, Function &entry, Function &target,
     call->setArgOperand(index, bound[0]);
     errs() << "entry_pointer_fields target=" << target.getName() << " arg=" << index
            << " bytes=" << objects[0].bytes << " fields=" << objects[0].children.size()
-           << " objects=" << objects.size() << " stack_bytes=" << bytes << '\n';
+           << " objects=" << objects.size() << " stack_bytes=" << bytes
+           << " sparse=" << sparse << '\n';
   }
+  return usedSparse;
 }
 
 class EntryRootPass : public PassInfoMixin<EntryRootPass> {
@@ -893,7 +963,19 @@ public:
       IRBuilder<>(missing).CreateRet(ConstantInt::getSigned(i32, -1));
       call->setArgOperand(candidate, root);
     }
-    bindPointerFields(module, *entry, *target, call, map, key, indices, se);
+    if (bindPointerFields(module, *entry, *target, call, map, key, indices, se)) {
+      target->removeFnAttr(Attribute::NoInline);
+      target->addFnAttr(Attribute::AlwaysInline);
+      mam.invalidate(module, PreservedAnalyses::none());
+      ModulePassManager optimize;
+      PassBuilder builder;
+      if (Error error = builder.parsePassPipeline(optimize,
+              "always-inline,function(sroa,early-cse,instcombine,simplifycfg,dse,sroa,instcombine)")) {
+        consumeError(std::move(error));
+        report_fatal_error("entry-root: could not build standard sparse mirror pipeline");
+      }
+      optimize.run(module, mam);
+    }
     return PreservedAnalyses::none();
   }
 };

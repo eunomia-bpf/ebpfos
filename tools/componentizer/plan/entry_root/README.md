@@ -122,10 +122,30 @@ Unknown offsets, recursion and empty layouts do not qualify. The source body
 stays intact, and the stock verifier checks every actual memory operation.
 The host regression is `test_scalar_callees.py`.
 
+If an internal diagnostic target's finite graph exceeds the dense stack
+estimate, the pass can retry using the union of accessed eight-byte words as
+a selection hint. Pointer uses must stay modeled: constant GEPs, memory
+operations, comparisons and defined calls qualify; returned aliases, pointer
+merges, integer casts and unknown calls do not. This applies only after the
+existing dense and opaque-leaf choices have failed.
+
+The caller still copies each complete logical object from its unknown map
+contents. It does not leave untracked padding uninitialized. The target is
+then inlined and ordinary LLVM scalar replacement, common-expression,
+instruction-combine, CFG and dead-store passes remove unused padding. The
+word count is not a proof of the emitted stack size; the stock verifier still
+checks the actual frame and every remaining operation against its unchanged
+limits. Existing map extents and key allowances stay intact. The host
+regression is `test_sparse_mirrors.py`. Ordinary optimization can also remove
+unobserved writes into private mirrors and their unused input loads. This
+diagnostic contract does not establish native object ownership or live
+replacement semantics.
+
 The complete graph must fit the existing map keys and remaining 504-byte
-caller stack allowance. Dynamic offsets, recursive direct calls,
-unsupported root memory intrinsics or assembly, and oversized graphs fall back
-to the established shallow contract. Merged pointer paths, returned aliases,
+caller stack allowance, using the dense extent or the sparse selection hint.
+Dynamic offsets, recursive direct calls, unsupported root memory intrinsics
+or assembly, and oversized access sets fall back to the established shallow
+contract. Merged pointer paths, returned aliases,
 indirect calls and native object ownership are not inferred. The stock
 verifier still checks initialization, every access, spills, complete frame
 usage, loops and effects. This remains diagnostic input construction; it

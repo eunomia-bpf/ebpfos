@@ -286,3 +286,17 @@ Paused: X (paper draft
   are outside the paired rule effect, and all 76 prior admissions remain.
   This is synthetic admission with no live takeover or `D_L` gain. See
   [`scalar-callee-roots.md`](../experiments/m2-busybox-set/scalar-callee-roots.md).
+
+- S private diagnostic stack mirrors on the matching 993-function trace
+  (image `1ace4c65…`): **232 compiled in both arms, 77→78 stock admitted
+  (+0/+1)**, adding `set_tracefs_inode_owner` with no losses. A generic
+  accessed-word hint selects bounded layouts, followed by full unknown-map
+  initialization and ordinary LLVM inlining/scalar replacement. Unknown
+  scalars remain unknown when used; unobserved private writes and their
+  unused loads can disappear. The verifier checks the actual emitted frame
+  with unchanged limits. Six four-vCPU KVM guests complete the census.
+  Two codegen gains from fresh shared extraction occur in both arms and are
+  outside the paired effect. Three other selected roots remain rejected,
+  including the unchanged map-ownership gate. This is synthetic admission,
+  not evidence of native ownership updates, live takeover or `D_L` gain.
+  See [`sparse-stack-mirrors.md`](../experiments/m2-busybox-set/sparse-stack-mirrors.md).
