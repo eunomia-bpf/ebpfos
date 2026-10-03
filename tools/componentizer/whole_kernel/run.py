@@ -175,7 +175,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             "-passes=u-irq-pairs,globaldce,verify", folder / "abi.bc",
             "-o", folder / "irq.bc"], {}))
     if active_callbacks:
-        public_api = "f_probe_entry,f_probe_license,ebpfos_component_arena"
+        public_api = "f_probe_entry,f_probe_fent,f_probe_license,ebpfos_component_arena"
         if checked_output_root:
             public_api += ",p_entry_root"
         stages.insert(-1, ("constant_callbacks", [
