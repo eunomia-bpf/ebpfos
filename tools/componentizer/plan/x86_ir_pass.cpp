@@ -1319,6 +1319,67 @@ struct Lower : PassInfoMixin<Lower> {
         }
     for (Instruction *operation : deadRegisterOps)
       if (operation->use_empty()) operation->eraseFromParent();
+    // A zero-extended 32x64 product has at most 96 significant bits. Build
+    // its low and high words from two exact 32x32 products so BPF never needs
+    // the unsupported __multi3 libcall for a shifted 64-bit result.
+    for (Function &F : M) {
+      if (F.isDeclaration()) continue;
+      for (Instruction &I : make_early_inc_range(instructions(F))) {
+        auto *result = dyn_cast<TruncInst>(&I);
+        if (!result || !result->getType()->isIntegerTy(64)) continue;
+        auto *shift = dyn_cast<BinaryOperator>(result->getOperand(0));
+        if (!shift || shift->getOpcode() != Instruction::LShr ||
+            !shift->getType()->isIntegerTy(128) || !shift->hasOneUse()) continue;
+        auto *product = dyn_cast<BinaryOperator>(shift->getOperand(0));
+        auto *amount = dyn_cast<ZExtInst>(shift->getOperand(1));
+        if (!product || product->getOpcode() != Instruction::Mul ||
+            !product->hasOneUse() || !amount ||
+            !amount->getSrcTy()->isIntegerTy(32)) continue;
+        auto *left = dyn_cast<ZExtInst>(product->getOperand(0));
+        auto *right = dyn_cast<ZExtInst>(product->getOperand(1));
+        if (!left || !right) continue;
+        Value *small = nullptr, *wide = nullptr;
+        if (left->getSrcTy()->isIntegerTy(32) &&
+            right->getSrcTy()->isIntegerTy(64)) {
+          small = left->getOperand(0); wide = right->getOperand(0);
+        } else if (right->getSrcTy()->isIntegerTy(32) &&
+                   left->getSrcTy()->isIntegerTy(64)) {
+          small = right->getOperand(0); wide = left->getOperand(0);
+        } else continue;
+
+        IRBuilder<> builder(result);
+        Value *factor = builder.CreateZExt(small, builder.getInt64Ty());
+        Value *lowProduct = builder.CreateMul(factor,
+            builder.CreateAnd(wide, builder.getInt64(0xffffffff)));
+        Value *highProduct = builder.CreateMul(factor,
+            builder.CreateLShr(wide, 32));
+        Value *low = builder.CreateAdd(lowProduct,
+            builder.CreateShl(highProduct, 32));
+        Value *high = builder.CreateAdd(builder.CreateLShr(highProduct, 32),
+            builder.CreateZExt(builder.CreateICmpULT(low, lowProduct),
+                               builder.getInt64Ty()));
+        Value *bits = builder.CreateZExt(amount->getOperand(0), builder.getInt64Ty());
+        Value *lowShift = builder.CreateLShr(low,
+            builder.CreateAnd(bits, builder.getInt64(63)));
+        Value *highShift = builder.CreateShl(high,
+            builder.CreateAnd(builder.CreateSub(builder.getInt64(64), bits),
+                              builder.getInt64(63)));
+        Value *below64 = builder.CreateOr(lowShift,
+            builder.CreateSelect(builder.CreateICmpEQ(bits, builder.getInt64(0)),
+                                 builder.getInt64(0), highShift));
+        Value *above64 = builder.CreateLShr(high,
+            builder.CreateAnd(builder.CreateSub(bits, builder.getInt64(64)),
+                              builder.getInt64(63)));
+        Value *value = builder.CreateSelect(builder.CreateICmpULT(bits, builder.getInt64(64)),
+            below64, builder.CreateSelect(builder.CreateICmpULT(bits, builder.getInt64(128)),
+                                         above64, builder.getInt64(0)));
+        result->replaceAllUsesWith(value);
+        result->eraseFromParent();
+        shift->eraseFromParent();
+        product->eraseFromParent();
+        ++changed;
+      }
+    }
     // A short dynamic memcpy can be expanded into guarded byte accesses.
     // The bound comes from the ordinary LLVM range analysis, so this keeps
     // the intrinsic's length and pointer semantics on every defined path.
