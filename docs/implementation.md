@@ -25,6 +25,7 @@ per-subsystem cost of each added generic rule or L1 service, and `D_L`.
 | F | assistant | Per-function vs closure compilation experiment | Pass rates and ranked rejection reasons for eventfd, pipe, brd |
 | E1 | assistant | L1 effect services; state lease replacing measurement | Persistent-arena provider loads; difftest against Linux in KVM |
 | R | assistant | L1 runtime; removal of self-added restrictions (`runtime/RESTRICTIONS.md`) | `make kvm-test` passes with only the kept rules |
+| S | assistant (assistant model) | Composed-execution performance: direct linking between compiled functions, redirection only at native/compiled boundaries, per-call and end-to-end cost in KVM | Measured call costs and BusyBox time with the composed set |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests for every passing generated package (`tools/difftest`); layer-4 assembly inventory (`experiments/a-asm`) | Zero divergences or a fixed defect per package; inventory with per-class totals |
 | H | assistant | Phase-by-phase record of the June–September history (`docs/history/`) | Every phase with goal, real evidence, reason it ended |
 | M3 | assistant | Char devices complete; ramfs page-cache boundary blocked; `null_blk` no-storage completion complete | Live fd and request queue cutovers, fault fallback and return to native in KVM |
