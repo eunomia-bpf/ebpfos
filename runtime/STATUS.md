@@ -31,9 +31,8 @@
 - Paired matching-image census: syscall 163/51; fentry 160/17; union
   163 BPF/56 verified (+0/+5). Raw: `results/r-fentry-20261003/`;
   details: `runtime/fentry-entry-metric.md`. Fentry was loaded only.
-- Full matching-image graph candidate: 993 selected, 221 BPF compiled, 65
-  stock-verifier admitted, +1/+1 versus the committed 220/64 control. Real
-  4-vCPU KVM: `results/r-negative-root-20261003/full/`; details:
-  `runtime/negative-pointer-graph-metric.md`. Prior R byte/read and typed
-  retries used another pass combination and have not been merged with this
-  census. No live BusyBox substitution occurred.
+- Full matching-image paired census: 993 selected, 220 BPF compiled in both
+  arms, 68 to 69 stock-verifier admissions (+0/+1) from bounded diagnostic
+  pointer-array slots. Six real 4-vCPU KVM guests: `results/r-bounded-array-20261003/`;
+  details: `runtime/bounded-array-graph-metric.md`. Next: address the remaining
+  invalid-access class. No live BusyBox substitution occurred.

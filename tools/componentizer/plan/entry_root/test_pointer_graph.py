@@ -52,6 +52,22 @@ CONTEXT_SOURCE = SOURCE.replace(
     "  %a = call i32 @reader(ptr %child, i64 %masked)"
 )
 
+ARRAY_SOURCE = PREFIX + """
+%struct.box = type { i64, [3 x ptr] }
+define i32 @target(ptr %object, i64 %index) {
+  %choice = icmp eq i64 %index, 0
+  %slot.index = select i1 %choice, i64 1, i64 2
+  %slot = getelementptr %struct.box, ptr %object, i64 0, i32 1, i64 %slot.index
+  %child = load ptr, ptr %slot, align 8
+  %value = load i32, ptr %child, align 4
+  ret i32 %value
+}
+define i32 @f_probe_entry(i64 %index) {
+  %value = call i32 @target(ptr null, i64 %index)
+  ret i32 %value
+}
+"""
+
 
 def main():
     plugin = pathlib.Path(sys.argv[1]).resolve()
@@ -60,6 +76,10 @@ def main():
         "negative-child": (SOURCE.replace(
             "%slot = getelementptr i8, ptr %object, i64 32",
             "%slot = getelementptr i8, ptr %object, i64 -16"), True, 16),
+        "bounded-array": (ARRAY_SOURCE, True, 16),
+        "array-oob": (ARRAY_SOURCE.replace(
+            "select i1 %choice, i64 1, i64 2",
+            "select i1 %choice, i64 1, i64 3"), True, 16),
         "shallow": (SOURCE, False, 16),
         "unknown-context": (CONTEXT_SOURCE, True, 16),
         "mixed-context": (CONTEXT_SOURCE.replace(
@@ -92,6 +112,15 @@ def main():
             for function in before.keys() - {"f_probe_entry"}:
                 assert instructions(before[function]) == instructions(after[function]), (name, function)
             entry = after["f_probe_entry"]
+            if name == "bounded-array":
+                assert entry.count("alloca [") == 1, name
+                assert entry.count("store ptr %root.field") == 2, name
+                assert "@llvm.memcpy" in entry, name
+                continue
+            if name == "array-oob":
+                assert "alloca [" not in entry, name
+                assert "@target(ptr %root.value" in entry, name
+                continue
             nested = name in {"graph", "negative-child", "unknown-context", "mixed-context"}
             assert entry.count("alloca [") == (2 if nested else 1), name
             if nested:
@@ -111,8 +140,8 @@ def main():
                 assert "store i32 3, ptr %root.key" not in entry, "unreachable grandchild must consume no key"
             else:
                 assert "alloca [16 x i8]" in entry, "unsupported graphs must preserve the shallow root"
-        print("PASS: direct-call extents, nested spills and constant caller context; every source body preserved; "
-              "dynamic, recursive, oversized and exhausted-key graphs retain shallow binding")
+        print("PASS: bounded array slots, direct-call extents and nested spills; source bodies preserved; "
+              "out-of-bounds, dynamic, recursive, oversized and exhausted-key graphs retain shallow binding")
 
 
 if __name__ == "__main__":

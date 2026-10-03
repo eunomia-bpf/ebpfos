@@ -300,11 +300,125 @@ struct PointerObject {
 // This does not prove native object ownership or replace verifier analysis.
 class PointerGraph {
   const DataLayout &layout;
+  ScalarEvolution &rangeAnalysis;
+  Function &rangeFunction;
   uint64_t mapBytes;
   unsigned maxObjects;
   using Scalars = DenseMap<Value *, ConstantInt *>;
   std::set<std::tuple<unsigned, Value *, int64_t, std::vector<ConstantInt *>>> seen;
   SmallVector<Function *, 8> calls;
+
+  static std::optional<SmallVector<int64_t, 8>> finiteIndices(
+      Value *value, SmallPtrSetImpl<Value *> &visiting, unsigned depth = 0) {
+    if (auto *constant = dyn_cast<ConstantInt>(value)) {
+      if (!constant->getValue().isSignedIntN(64)) return std::nullopt;
+      return SmallVector<int64_t, 8>{constant->getSExtValue()};
+    }
+    if (depth > 8 || !visiting.insert(value).second) return std::nullopt;
+    SmallVector<int64_t, 8> result;
+    auto append = [&](Value *incoming) {
+      auto values = finiteIndices(incoming, visiting, depth + 1);
+      if (!values) return false;
+      for (int64_t index : *values)
+        if (!llvm::is_contained(result, index)) {
+          if (result.size() == 8) return false;
+          result.push_back(index);
+        }
+      return true;
+    };
+    bool complete = false;
+    if (auto *select = dyn_cast<SelectInst>(value))
+      complete = append(select->getTrueValue()) &&
+                 append(select->getFalseValue());
+    else if (auto *phi = dyn_cast<PHINode>(value)) {
+      complete = true;
+      for (Value *incoming : phi->incoming_values())
+        if (!append(incoming)) { complete = false; break; }
+    }
+    visiting.erase(value);
+    if (!complete) return std::nullopt;
+    return result;
+  }
+
+  // Enumerate a small fixed array's possible slots for diagnostic input.
+  // The source GEP remains dynamic; the verifier checks it.
+  std::optional<SmallVector<int64_t, 8>> offsets(
+      Value *pointer, Value *root, Function &function, Type *accessType,
+      const Scalars &known) {
+    int64_t constant = 0;
+    if (baseWithOffset(pointer, constant, known) == root)
+      return SmallVector<int64_t, 8>{constant};
+    auto *gep = dyn_cast<GetElementPtrInst>(pointer);
+    if (!gep || &function != &rangeFunction ||
+        layout.getTypeStoreSize(accessType) != 8) return std::nullopt;
+    int64_t base = 0;
+    if (baseWithOffset(gep->getPointerOperand(), base, known) != root) return std::nullopt;
+    SmallVector<int64_t, 8> result{base};
+    unsigned dynamic = 0;
+    Type *container = gep->getSourceElementType();
+    unsigned position = 0;
+    for (auto it = gep_type_begin(*gep), end = gep_type_end(*gep); it != end; ++it) {
+      SmallVector<int64_t, 8> indices;
+      if (auto *constant = dyn_cast<ConstantInt>(it.getOperand())) {
+        if (!constant->getValue().isSignedIntN(64)) return std::nullopt;
+        indices.push_back(constant->getSExtValue());
+      } else {
+        auto *array = dyn_cast<ArrayType>(container);
+        TypeSize stride = it.getSequentialElementStride(layout);
+        if (it.isStruct() || !array || stride.isScalable() ||
+            stride.getFixedValue() != 8 || ++dynamic != 1 ||
+            std::next(it) != end) return std::nullopt;
+        SmallPtrSet<Value *, 8> visiting;
+        auto exact = finiteIndices(it.getOperand(), visiting);
+        if (exact) indices = std::move(*exact);
+        else {
+          ConstantRange range = rangeAnalysis.getSignedRange(
+              rangeAnalysis.getSCEV(it.getOperand()));
+          if (!range.getSignedMin().isNonNegative() ||
+              !range.getSignedMax().isSignedIntN(64) ||
+              range.getSignedMax().getSExtValue() -
+                  range.getSignedMin().getSExtValue() >= 8)
+            return std::nullopt;
+          for (int64_t index = range.getSignedMin().getSExtValue();
+               index <= range.getSignedMax().getSExtValue(); ++index)
+            indices.push_back(index);
+        }
+        for (int64_t index : indices)
+          if (index < 0 || uint64_t(index) >= array->getNumElements())
+            return std::nullopt;
+      }
+      SmallVector<int64_t, 8> next;
+      for (int64_t prior : result)
+        for (int64_t index : indices) {
+          int64_t step = 0, offset = 0;
+          if (it.isStruct()) {
+            auto *structure = it.getStructType();
+            if (index < 0 || uint64_t(index) >= structure->getNumElements())
+              return std::nullopt;
+            uint64_t field = layout.getStructLayout(structure)->getElementOffset(index);
+            if (field > INT64_MAX) return std::nullopt;
+            step = int64_t(field);
+          } else {
+            TypeSize stride = it.getSequentialElementStride(layout);
+            if (stride.isScalable() || stride.getFixedValue() > INT64_MAX ||
+                __builtin_mul_overflow(index, int64_t(stride.getFixedValue()),
+                                       &step)) return std::nullopt;
+          }
+          if (__builtin_add_overflow(prior, step, &offset) ||
+              next.size() == 8) return std::nullopt;
+          next.push_back(offset);
+        }
+      result = std::move(next);
+      if (position++ == 0) continue;
+      if (it.isStruct())
+        container = cast<StructType>(container)->getElementType(indices.front());
+      else if (auto *array = dyn_cast<ArrayType>(container))
+        container = array->getElementType();
+      else return std::nullopt;
+    }
+    if (dynamic != 1) return std::nullopt;
+    return result;
+  }
 
   static ConstantInt *scalar(Value *value, const Scalars &known) {
     if (auto *constant = dyn_cast<ConstantInt>(value)) return constant;
@@ -439,29 +553,31 @@ class PointerGraph {
         }
       }
       if (!pointer || underlying(pointer, known) != root) continue;
-      int64_t offset = 0;
-      if (baseWithOffset(pointer, offset, known) != root ||
-          __builtin_add_overflow(offset, base, &offset)) return false;
+      auto candidates = offsets(pointer, root, function, accessType, known);
+      if (!candidates) return false;
       TypeSize size = layout.getTypeStoreSize(accessType);
-      int64_t end = 0;
-      if (size.isScalable() || size.getFixedValue() > mapBytes ||
-          offset < -int64_t(mapBytes) ||
-          __builtin_add_overflow(offset, int64_t(size.getFixedValue()), &end) ||
-          end > int64_t(mapBytes)) return false;
-      objects[object].minOffset = std::min(objects[object].minOffset, offset);
-      objects[object].bytes = std::max(objects[object].bytes,
-                                      uint64_t(std::max<int64_t>(end, 0)));
-      if (pointerLoad) {
-        if (size.getFixedValue() != 8 || offset % 8) return false;
-        auto found = objects[object].children.find(offset);
-        unsigned child;
-        if (found == objects[object].children.end()) {
-          if (objects.size() >= maxObjects) return false;
-          child = objects.size();
-          objects.emplace_back();
-          objects[object].children[offset] = child;
-        } else child = found->second;
-        if (!collect(child, pointerLoad, function, 0, known)) return false;
+      for (int64_t offset : *candidates) {
+        int64_t end = 0;
+        if (__builtin_add_overflow(offset, base, &offset) ||
+            size.isScalable() || size.getFixedValue() > mapBytes ||
+            offset < -int64_t(mapBytes) ||
+            __builtin_add_overflow(offset, int64_t(size.getFixedValue()), &end) ||
+            end > int64_t(mapBytes)) return false;
+        objects[object].minOffset = std::min(objects[object].minOffset, offset);
+        objects[object].bytes = std::max(objects[object].bytes,
+                                        uint64_t(std::max<int64_t>(end, 0)));
+        if (pointerLoad) {
+          if (size.getFixedValue() != 8 || offset % 8) return false;
+          auto found = objects[object].children.find(offset);
+          unsigned child;
+          if (found == objects[object].children.end()) {
+            if (objects.size() >= maxObjects) return false;
+            child = objects.size();
+            objects.emplace_back();
+            objects[object].children[offset] = child;
+          } else child = found->second;
+          if (!collect(child, pointerLoad, function, 0, known)) return false;
+        }
       }
     }
     return true;
@@ -469,8 +585,10 @@ class PointerGraph {
 
 public:
   std::deque<PointerObject> objects;
-  PointerGraph(const DataLayout &layout, uint64_t mapBytes, unsigned maxObjects)
-      : layout(layout), mapBytes(mapBytes), maxObjects(maxObjects) {}
+  PointerGraph(const DataLayout &layout, ScalarEvolution &rangeAnalysis,
+               Function &rangeFunction, uint64_t mapBytes, unsigned maxObjects)
+      : layout(layout), rangeAnalysis(rangeAnalysis), rangeFunction(rangeFunction),
+        mapBytes(mapBytes), maxObjects(maxObjects) {}
   bool build(Value *argument, Function &function, CallInst &entryCall) {
     objects.emplace_back();
     Scalars known;
@@ -493,7 +611,7 @@ public:
 
 static void bindPointerFields(Module &module, Function &entry, Function &target,
     CallInst *call, GlobalVariable *map, Value *key,
-    ArrayRef<unsigned> indices) {
+    ArrayRef<unsigned> indices, ScalarEvolution &se) {
   const char *enabled = std::getenv("P_ROOT_POINTER_FIELDS");
   const char *graphMode = std::getenv("P_ROOT_POINTER_GRAPH");
   if (!enabled || StringRef(enabled) != "1") return;
@@ -518,7 +636,8 @@ static void bindPointerFields(Module &module, Function &entry, Function &target,
       return bytes;
     };
     if (graph) {
-      PointerGraph model(module.getDataLayout(), mapBytes, entries - nextKey + 1);
+      PointerGraph model(module.getDataLayout(), se, target, mapBytes,
+                         entries - nextKey + 1);
       if (model.build(target.getArg(index), target, *call) &&
           stackSize(model.objects) <= 504 - stackBytes)
         objects = std::move(model.objects);
@@ -672,7 +791,8 @@ public:
               !isa<ConstantPointerNull>(call->getArgOperand(candidate)) ||
               !entryDereference(target->getArg(candidate), *target) ||
               call->arg_size() >= entries) continue;
-          PointerGraph model(module.getDataLayout(), bytes, entries - call->arg_size() + 1);
+          PointerGraph model(module.getDataLayout(), se, *target, bytes,
+                             entries - call->arg_size() + 1);
           if (model.build(target->getArg(candidate), *target, *call))
             indices.push_back(candidate);
         }
@@ -735,7 +855,7 @@ public:
       IRBuilder<>(missing).CreateRet(ConstantInt::getSigned(i32, -1));
       call->setArgOperand(candidate, root);
     }
-    bindPointerFields(module, *entry, *target, call, map, key, indices);
+    bindPointerFields(module, *entry, *target, call, map, key, indices, se);
     return PreservedAnalyses::none();
   }
 };
