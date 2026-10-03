@@ -110,6 +110,7 @@ static void collectMetadataReferences(
 
 static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
   DenseSet<const GlobalValue *> references = closure.globals;
+  DenseSet<const GlobalValue *> instructionReferences;
   DenseSet<const Metadata *> metadataSeen;
   SmallVector<std::pair<unsigned, MDNode *>, 8> attachments;
   for (const Function *function : closure.functions) {
@@ -124,8 +125,10 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
         if (auto *metadata = dyn_cast<MetadataAsValue>(operand))
           collectMetadataReferences(metadata->getMetadata(), references,
                                     metadataSeen);
-        else
+        else {
           collectReferences(operand, references);
+          collectReferences(operand, instructionReferences);
+        }
       attachments.clear();
       instruction.getAllMetadata(attachments);
       for (auto [kind, node] : attachments)
@@ -143,6 +146,13 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
         collectMetadataReferences(node, references, metadataSeen);
     }
 
+  SmallVector<const GlobalValue *, 32> orderedReferences;
+  SmallVector<const GlobalValue *, 32> orderedClosureGlobals;
+  for (const GlobalValue &global : source.global_values()) {
+    if (references.contains(&global)) orderedReferences.push_back(&global);
+    if (closure.globals.contains(&global)) orderedClosureGlobals.push_back(&global);
+  }
+
   auto result = std::make_unique<Module>(source.getModuleIdentifier() + ".unit",
                                          source.getContext());
   result->setSourceFileName(source.getSourceFileName());
@@ -157,14 +167,16 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
   }
   NamedMDNode *debugCUs = result->getOrInsertNamedMetadata("llvm.dbg.cu");
   SmallPtrSet<const DICompileUnit *, 8> units;
-  for (const Function *function : closure.functions)
-    if (const DISubprogram *debug = function->getSubprogram())
+  for (const Function &function : source) {
+    if (!closure.functions.contains(&function)) continue;
+    if (const DISubprogram *debug = function.getSubprogram())
       if (const DICompileUnit *cu = debug->getUnit())
         if (units.insert(cu).second)
           debugCUs->addOperand(const_cast<DICompileUnit *>(cu));
+  }
 
   ValueToValueMapTy map;
-  for (const GlobalValue *global : references) {
+  for (const GlobalValue *global : orderedReferences) {
     if (auto *function = dyn_cast<Function>(global)) {
       Function *copy = Function::Create(function->getFunctionType(),
                                        function->getLinkage(), function->getName(),
@@ -173,8 +185,24 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
       if (function->hasComdat())
         copy->setComdat(result->getOrInsertComdat(
             function->getComdat()->getName()));
-      if (!closure.globals.contains(function))
+      if (!closure.globals.contains(function)) {
+        // A function reached only by its address is a native identity, not a
+        // BPF subprogram. Keep its source prototype so libbpf can resolve a
+        // typed ksym address against the matching kernel's BTF FUNC.
         copy->setLinkage(GlobalValue::ExternalLinkage);
+        if (const DISubprogram *debug = function->getSubprogram();
+            debug && instructionReferences.contains(function)) {
+          copy->setSection(".ksyms");
+          auto flags = DISubprogram::DISPFlags(
+              debug->getSPFlags() & ~(DISubprogram::SPFlagDefinition |
+                                      DISubprogram::SPFlagLocalToUnit));
+          copy->setSubprogram(DISubprogram::get(
+              source.getContext(), debug->getScope(), copy->getName(),
+              copy->getName(), debug->getFile(), debug->getLine(),
+              debug->getType(), debug->getScopeLine(), nullptr, 0, 0,
+              DINode::FlagPrototyped, flags, nullptr));
+        }
+      }
       map[function] = copy;
     } else if (auto *variable = dyn_cast<GlobalVariable>(global)) {
       auto *copy = new GlobalVariable(
@@ -200,7 +228,7 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
       return nullptr;
     }
   }
-  for (const GlobalValue *global : references)
+  for (const GlobalValue *global : orderedReferences)
     if (auto *alias = dyn_cast<GlobalAlias>(global)) {
       auto *target = dyn_cast<GlobalValue>(alias->getAliasee()->stripPointerCasts());
       if (!target || !map.count(target)) {
@@ -209,7 +237,7 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
       }
       map[alias] = map[target];
     }
-  for (const GlobalValue *global : closure.globals) {
+  for (const GlobalValue *global : orderedClosureGlobals) {
     if (auto *variable = dyn_cast<GlobalVariable>(global)) {
       if (variable->hasInitializer())
         cast<GlobalVariable>(map[variable])->setInitializer(

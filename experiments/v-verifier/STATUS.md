@@ -1,6 +1,50 @@
-# Canonical verifier-rejection audit, 2026-10-03
+# Verifier rejection lane, 2026-10-03
 
-Input: the 993-function matching-image selection in
+## Native function references on the current 999-function cohort
+
+The current matching-image cohort is
+`experiments/m2-busybox-set/canonical-executed.tsv` (999 functions). Its frozen
+IR SHA-256 is `6711fdb806cada815cbcc36441cfd07128a445c75a3a8328a47993f7d574b726`;
+the guest image SHA-256 is
+`65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`.
+The compiler and driver are pinned to `c713839afe03e70862c33df6f2a7b6d8cb1daf1e`,
+with Ubuntu Clang/LLVM 18.1.3 and Linux 7.1.8's stock verifier in real
+four-vCPU KVM batches. M2's frozen bound pairs, KOperation IDs, and lowering
+table were reused.
+
+The splitter previously emitted an address-referenced source function as a
+declaration without its prototype debug type. For a native function with a
+matching FUNC BTF entry, the BPF relocation then had no usable typed symbol.
+The generic rule retains the source prototype as a `.ksyms` declaration for
+functions reached by an instruction address operand but not copied into the
+BPF call closure. It also emits referenced globals and closure bodies in
+source order, so cloning order does not depend on `DenseSet` layout. No
+verifier code or limit changed.
+
+Paired full-set KVM runs, with the same splitter and compiler snapshots except
+for an experiment-only on/off switch for the native reference rule, gave:
+
+| Run | Ordinary BPF / admitted | With M2 dead-entry retry | Missing-BTF residue |
+| --- | ---: | ---: | ---: |
+| Rule off | 259 / 94 | 259 / 100 | 76 |
+| Rule on | 260 / 95 | **260 / 101** | **75** |
+
+Raw output is in `results/v-native-ref-control999-20261003/` and
+`results/v-native-ref-candidate999-20261003/`, including `btf-retry/`,
+`btf-merged/coverage.tsv`, and guest logs. `__hrtimer_setup` is the one new
+admission: libbpf resolves `hrtimer_dummy_timeout` to matching-image FUNC BTF
+ID 36401 and the stock verifier admits the BPF program. The source-order
+change caused LLVM 18.1.3's BPF debug emitter to crash on `down_read_trylock`
+in the rule-off control; with the rule on it compiles but fails pointer-type
+verification. The published M2 baseline was 260 / 100, so the landed rule's
+measured movement is **+0 compiled, +1 admitted** versus that baseline.
+The 75 remaining missing-BTF failures include live static-call symbols that
+need update-preserving binding; I owns indirect calls. Verifier admission is
+not live composed execution, and arena compat isolation is not verification.
+
+## Historical 993-function audit
+
+Input: the older 993-function selection in
 `results/m2-root-layout-20261003/merged/coverage.tsv` and the raw guest logs
 named by each coverage row. `audit.py` extracts the named first missing BTF
 symbol or the terminal stock-verifier diagnostic for each of the three
