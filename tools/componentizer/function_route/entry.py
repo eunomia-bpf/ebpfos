@@ -12,7 +12,8 @@ import subprocess
 from pathlib import Path
 
 from generate import (arg_kfunc, arg_word_kfunc, parse_btf, result_kfunc,
-                      signature, writeback_kfunc)
+                      signature, writeback_kfunc, field_kfunc)
+from field_contract import stage_store
 
 
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
@@ -233,14 +234,14 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
 
 def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
                      output_contract=None, identity_result_arg=None,
-                     pointer_refinements=None):
+                     pointer_refinements=None, field_contract=None):
     pointer_refinements = pointer_refinements or {}
     copyin_words = bool(output_contract and len(output_contract) == 3 and
                         output_contract[2] == 'copyin_words')
     pointers = [(i, arg) for i, arg in enumerate(args)
                 if '*' in arg and (needed_pointer_args is None or i in needed_pointer_args)
                 and (not copyin_words or i != output_contract[0])]
-    if not pointers and '*' not in ret and not output_contract:
+    if not pointers and '*' not in ret and not output_contract and not field_contract:
         return None
     out = ['#include "vmlinux.h"']
     for index, arg in pointers:
@@ -296,6 +297,15 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
                 f'  {name}(token, value);',
                 '}',
             ]
+    if field_contract:
+        name = field_kfunc(symbol)
+        out += [
+            f'extern void {name}(u64 value) __attribute__((section(".ksyms")));',
+            'void ebpfos_function_field_writeback(u64 value)',
+            '{',
+            f'  {name}(value);',
+            '}',
+        ]
     return '\n'.join(out) + '\n'
 
 
@@ -329,6 +339,8 @@ def main():
                         help='pointer identity results from identity_contract.py')
     parser.add_argument('--pointer-refinements', type=Path,
                         help='source-checked void pointer BTF types')
+    parser.add_argument('--field-contracts', type=Path,
+                        help='source-checked scalar struct field writebacks')
     parser.add_argument('--abi-plugin', type=Path,
                         help='compiler ABI pass plugin for constant-table lowering')
     parser.add_argument('--machine-plugin', type=Path,
@@ -363,11 +375,15 @@ def main():
     identity_result_arg = identities.get(args.symbol)
     refinements = json.loads(args.pointer_refinements.read_text()) if args.pointer_refinements else {}
     pointer_refinements = refinements.get(args.symbol, {})
+    fields = json.loads(args.field_contracts.read_text()) if args.field_contracts else {}
+    field_contract = fields.get(args.symbol)
     entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,
                                  args.nullable_checked_pointers, output_contract,
                                  identity_result_arg))
     source_ir = work / 'function-source.ll'
-    source_ir.write_text(export_source_body(ir, args.symbol))
+    source_ir.write_text(export_source_body(
+        stage_store(ir, args.symbol, field_contract) if field_contract else ir,
+        args.symbol))
     run('llvm-as', str(source_ir), '-o', str(source))
     run('clang', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
         '-emit-llvm', '-c', str(Path(__file__).with_name('output.c')),
@@ -384,7 +400,7 @@ def main():
         inputs.append(license_bitcode)
     if (arg_source := build_arg_helper(args.symbol, ret, params, needed_pointer_args,
                                       output_contract, identity_result_arg,
-                                      pointer_refinements)):
+                                      pointer_refinements, field_contract)):
         arg_c = work / 'function-args.c'
         btf_header = work / 'vmlinux.h'
         btf_header.write_text(subprocess.check_output(

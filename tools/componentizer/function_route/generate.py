@@ -96,12 +96,18 @@ def writeback_kfunc(symbol, word):
     return f'bpf_ebpfos_function_writeback_{digest}_{word}'
 
 
+def field_kfunc(symbol):
+    digest = hashlib.sha256(symbol.encode()).hexdigest()[:12]
+    return f'bpf_ebpfos_function_field_{digest}'
+
+
 def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
              output_contracts=None, identity_contracts=None,
-             pointer_refinements=None):
+             pointer_refinements=None, field_contracts=None):
     output_contracts = output_contracts or {}
     identity_contracts = identity_contracts or {}
     pointer_refinements = pointer_refinements or {}
+    field_contracts = field_contracts or {}
     declarations = set()
     if saved_signatures is None:
         signatures = [signature(types, symbol, declarations) for symbol in symbols]
@@ -138,10 +144,16 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
     pointer_results = []
     identity_results = []
     writebacks = []
+    field_writebacks = []
     for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
         output = output_contracts.get(symbol)
         identity = identity_contracts.get(symbol)
         refined = pointer_refinements.get(symbol, {})
+        field = field_contracts.get(symbol)
+        if field and (output or len(field) != 3 or
+                      not 0 <= field[0] < len(args) or '*' not in args[field[0]] or
+                      field[1] < 0 or field[2] not in (1, 2, 4, 8)):
+            raise ValueError(f'{symbol}: invalid field contract')
         for key, value in refined.items():
             index = int(key)
             typename = value.removeprefix('struct ').removesuffix(' *')
@@ -197,6 +209,8 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         if output:
             writebacks.extend((writeback_kfunc(symbol, word), number, output[0], word)
                               for word in range((output[1] + 7) // 8))
+        if field:
+            field_writebacks.append((field_kfunc(symbol), number))
         if direct_ftrace:
             out += trampoline(number)
         out += [
@@ -207,6 +221,8 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             '\tu64 result;',
             (f'\tif (ebpfos_function_route_call_{"inout" if copyin else "writeback"}'
              f'(route_{number}, args, {output[0]}, {output[1]}, &result))' if output else
+             f'\tif (ebpfos_function_route_call_field(route_{number}, args, '
+             f'{field[0]}, {field[1]}, {field[2]}, &result))' if field else
              f'\tif (ebpfos_function_route_call(route_{number}, args, '
              f'{str(require_full_output).lower()}, &result))'),
             ('\t\treturn;' if ret == 'void' else
@@ -226,7 +242,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             f'late_initcall(register_{number});',
             '',
         ]
-    if accessors or word_accessors or pointer_results or identity_results or writebacks:
+    if accessors or word_accessors or pointer_results or identity_results or writebacks or field_writebacks:
         out += ['__bpf_kfunc_start_defs();']
         for arg, name, number, index in accessors:
             out += [
@@ -266,6 +282,13 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
                 f'{index}, {word}, value);',
                 '}',
             ]
+        for name, number in field_writebacks:
+            out += [
+                f'__bpf_kfunc void {name}(u64 value)',
+                '{',
+                f'\tebpfos_function_route_field_writeback(route_{number}, value);',
+                '}',
+            ]
         out += [
             '__bpf_kfunc_end_defs();',
             'BTF_KFUNCS_START(ebpfos_function_arg_ids)',
@@ -275,6 +298,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             *(f'BTF_ID_FLAGS(func, {name})' for _, name, _ in pointer_results),
             *(f'BTF_ID_FLAGS(func, {name})' for name, _, _ in identity_results),
             *(f'BTF_ID_FLAGS(func, {name})' for name, _, _, _ in writebacks),
+            *(f'BTF_ID_FLAGS(func, {name})' for name, _ in field_writebacks),
             'BTF_KFUNCS_END(ebpfos_function_arg_ids)',
             'static int ebpfos_function_arg_filter(const struct bpf_prog *prog, u32 id)',
             '{',
@@ -315,6 +339,8 @@ def main():
                         help='pointer identity results from identity_contract.py')
     parser.add_argument('--pointer-refinements', type=Path,
                         help='source-checked void pointer BTF types')
+    parser.add_argument('--field-contracts', type=Path,
+                        help='source-checked scalar struct field writebacks')
     parser.add_argument('symbols', nargs='+')
     args = parser.parse_args()
     if args.from_manifest:
@@ -332,8 +358,9 @@ def main():
     contracts = json.loads(args.output_contracts.read_text()) if args.output_contracts else {}
     identities = json.loads(args.identity_contracts.read_text()) if args.identity_contracts else {}
     refinements = json.loads(args.pointer_refinements.read_text()) if args.pointer_refinements else {}
+    fields = json.loads(args.field_contracts.read_text()) if args.field_contracts else {}
     args.output.write_text(generate(types, args.symbols, saved, args.direct_ftrace,
-                                    contracts, identities, refinements))
+                                    contracts, identities, refinements, fields))
     if args.manifest:
         signatures = {symbol: (saved[symbol] if saved is not None else
                                signature(types, symbol)) for symbol in args.symbols}

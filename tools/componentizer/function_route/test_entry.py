@@ -8,9 +8,45 @@ from output_contract import contract, scalar_inout_contract, word_array_inout_co
 from generate import arg_word_kfunc, generate
 from pointer_refinement import refinements
 from identity_contract import contract as identity_contract
+from field_contract import contract as field_contract, stage_store
 
 
 class SourcePrototypeTest(unittest.TestCase):
+    def test_single_typed_field_store_stages_through_route(self):
+        btf = {
+            1: ['INT', 'long', 'size=8 bits_offset=0 nr_bits=64 encoding=SIGNED', []],
+            2: ['STRUCT', 'sample', 'size=24 vlen=2',
+                [('first', 1, 0), ('second', 1, 128)]],
+            3: ['PTR', '', 'type_id=2', []],
+            4: ['FUNC_PROTO', '', 'ret_type_id=1 vlen=1', [('a', 3)]],
+            5: ['FUNC', 'target', 'type_id=4 linkage=static', []],
+        }
+        ir = ('%struct.sample = type { i64, i64, i64 }\n'
+              'define i64 @target(ptr nocapture %a) {\n'
+              ' %p = getelementptr inbounds %struct.sample, ptr %a, i64 0, i32 1\n'
+              ' %v = load i64, ptr %p\n'
+              ' %q = getelementptr inbounds %struct.sample, ptr %a, i64 0, i32 1\n'
+              ' store i64 %v, ptr %q, align 8\n'
+              ' ret i64 %v\n}\n')
+        field = field_contract(ir, 'target', btf)
+        self.assertEqual(field, [0, 16, 8])
+        self.assertIn('call void @ebpfos_function_field_writeback(i64 %v)',
+                      stage_store(ir, 'target', field))
+        self.assertIn('ebpfos_function_route_call_field',
+                      generate(btf, ['target'], field_contracts={'target': field}))
+        self.assertIn('ebpfos_function_field_writeback',
+                      build_arg_helper('target', 's64', ['struct sample *'],
+                                       field_contract=field))
+        self.assertIsNone(field_contract(ir.replace(' ret i64 %v',
+                                                  ' store i64 0, ptr %p\n ret i64 %v'),
+                                          'target', btf))
+        self.assertIsNone(field_contract(ir.replace(' ret i64 %v',
+                                                  ' store ptr null, ptr %p\n ret i64 %v'),
+                                          'target', btf))
+        self.assertIsNone(field_contract(ir.replace(' ret i64 %v',
+                                                  ' call void asm sideeffect "", ""()\n ret i64 %v'),
+                                          'target', btf))
+
     def test_btf_argument_count_must_match_source(self):
         ir = 'define internal fastcc i32 @target(ptr %argv) {\n ret i32 0\n}'
         with self.assertRaisesRegex(ValueError, 'BTF has 2 arguments'):

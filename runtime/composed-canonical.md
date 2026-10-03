@@ -216,3 +216,54 @@ timing-sensitive and is not comparable with the prior 450-call window.
 The frozen route cohort's 999-function census stays **260 BPF compiled and
 101 stock-verifier admitted** (**+0/+0** from this route-only step). The
 other 80 admissions are not claimed as composed.
+
+## Source-checked scalar field writeback
+
+A generic source scanner now recognizes one byte-aligned scalar store to a
+field of a BTF-typed, `nocapture` pointer argument when the body has no other
+store or effectful call. The generated provider stages the value through an
+invocation-scoped kfunc. L1 writes the BTF field only after successful
+dispatch; failed calls return to the native function without a partial field
+write. The source arithmetic and its other field reads remain in the compiled
+body. Of the 93 matching-image BTF-routable source functions scanned,
+`bprm_stack_limits` is the one this rule recognizes (field offset 16, size 8).
+Its provider passed the stock verifier and executed four compiled calls.
+
+The four-vCPU, 3-GiB KVM guest produced `EBPFOS\nhello from the initramfs\n`
+on both native and substituted paths, with `first_divergence=-1`. All 22
+selected providers admitted; 20 received compiled calls, totalling **399**,
+with zero native fallbacks and zero trace drops or overruns. The image SHA-256
+is `69d6d8fcf3ec0cc507ccf2fb085787612005d8db1f8f559a78876470fed07688`.
+Raw: `results/r-field-writeback-20261003/twentytwo/console.log`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 18 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 50 |
+| `bprm_stack_limits` | 4 |
+| `calc_wheel_index` | 6 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 19 |
+| `d_op_flags` | 4 |
+| `exact_match` | 0 |
+| `fast_mix` | 1 |
+| `inode_just_drop` | 4 |
+| `irq_fpu_usable` | 2 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 12 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 114 |
+| `rw_verify_area` | 54 |
+| `set_normalized_timespec64` | 6 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 13 |
+| `tracefs_d_revalidate` | 18 |
+
+Composed admission moves **21 to 22 of 101** canonical stock-verifier
+admissions, and live exercise moves **19 to 20** in this command window.
+Call totals vary with guest scheduling. The full 999-function census stays
+**260 BPF compiled / 101 stock-verifier admitted** (**+0/+0** from this
+route-only step); it was not rerun. The other 79 admissions are not claimed
+as composed.

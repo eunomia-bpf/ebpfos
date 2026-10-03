@@ -7,14 +7,11 @@
 - Live calls use kernel per-handle epoch leases and immutable role bundles;
   the userspace registry is a control mirror. Admission leases referenced
   state maps. The pinned kernel's stock verifier checks providers.
-- `make kvm-test` passed 10/10 on real 4-vCPU KVM with the word-array
-  copy-in route kernel, Ubuntu clang 18.1.3. Raw:
-  `results/kvm-test-20261003T230029Z/`.
-- The stateful toy oracle uses `ebpfos_runtime_replace` with real kernel
-  admission, gate and publish ioctls. Two continuous loops completed 3,468
-  and 3,297 calls through V1 to V2. V3 import faulted, both abort hooks ran,
-  V2 remained live, and final counters matched with zero mixed or lost calls.
-  Raw: `results/kvm-test-20261002T204038Z/component-replace/console.log`.
+- `make kvm-test` passed 10/10 on real 4-vCPU KVM with the field
+  writeback route kernel, Ubuntu clang 18.1.3. Raw:
+  `results/kvm-test-20261003T232442Z/`.
+- Stateful toy oracle: V1 to V2 migration and V3 fault rollback passed
+  with zero mixed or lost calls; raw: `results/kvm-test-20261002T204038Z/component-replace/console.log`.
 - Direct routing now carries 64-bit scalars and BTF-typed pointer arguments
   through invocation-scoped kfuncs; full-width output and native fallback
   use the existing non-sleepable L1 route and drain. Pinned kernel objects build.
@@ -25,16 +22,19 @@
   commit on success. Four-vCPU run: 12 admitted, 11 exercised, 270 calls,
   identical BusyBox output; scalar output added 4.
   Raw: `results/r-scalar-output-20261003/{one,twelve}/console.log`.
-- Source-checked pointer identity results now return via a generated kfunc
-  whose L1 handler compares the value with the original argument. Four-vCPU
-  KVM: 13/13 admitted, 12 exercised, 1,167 compiled calls, zero fallbacks,
-  identical BusyBox output; `exact_match` added one compiled call. Raw:
-  `results/r-pointer-identity-20261003/{fresh-char,thirteen}/console.log`.
+- Source-checked pointer identity results return through a generated kfunc.
+  Four-vCPU KVM: 13 admitted, 12 exercised, 1,167 compiled calls, zero
+  fallbacks, identical output. Raw:
+  `results/r-pointer-identity-20261003/thirteen/console.log`.
 - The canonical route image has 93/101 matching BTF signatures. Read-only
   void-pointer refinement moved admission from 20 to 21/101 and live
   exercise from 18 to 19: 398 compiled calls, zero fallbacks, identical
   BusyBox output in four-vCPU KVM. `should_flush_tlb` ran twice.
   Raw: `results/r-void-refinement-20261003/twentyone/console.log`.
-- The frozen route cohort census was 260 compiled / 101 verified (+0/+0
-  from this route-only step); newer M2 rounds have their own set results.
-  Next: other borrowed-pointer writes and unsupported source ABIs.
+- A source-checked scalar struct field store now stages through L1 and
+  commits only after successful dispatch. `bprm_stack_limits` adds four
+  compiled calls. Four-vCPU KVM: 22 admitted, 20 exercised, 399 calls,
+  zero fallback, identical BusyBox output. Raw:
+  `results/r-field-writeback-20261003/twentytwo/console.log`.
+- Route gain: 21 to 22 of 101 admitted; 19 to 20 exercised. The frozen
+  999-function census stays 260 compiled / 101 verified (+0/+0).
