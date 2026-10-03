@@ -140,6 +140,16 @@ static bool percpuDec64(const InlineAsm &assembly, const CallBase &call) {
              "=*m,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuDec32(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1) == call.getArgOperand(0) &&
+         assembly.getAsmString() == "decl %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuInc64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 2 &&
          call.getType()->isVoidTy() &&
@@ -334,19 +344,20 @@ static bool lowerPerCpuRead(
   return true;
 }
 
-static bool lowerPerCpuAdd64(
+static bool lowerPerCpuCounterChange(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
-    AtomicRMWInst::BinOp operation) {
+    AtomicRMWInst::BinOp operation, unsigned width) {
   auto *global = percpuGlobal(call->getArgOperand(0), percpu);
   if (!global || global->getName() == "this_cpu_off" ||
       call->getArgOperand(0)->stripPointerCasts() != global ||
       call->getArgOperand(1)->stripPointerCasts() != global ||
-      global->getAlign().valueOrOne().value() < 8)
+      global->getAlign().valueOrOne().value() < width / 8)
     return false;
   IRBuilder<> builder(call);
   Value *pointer = thisCpuPointer(builder, global);
-  builder.CreateAtomicRMW(operation, pointer, builder.getInt64(1),
-                          MaybeAlign(8), AtomicOrdering::SequentiallyConsistent);
+  Value *one = ConstantInt::get(builder.getIntNTy(width), 1);
+  builder.CreateAtomicRMW(operation, pointer, one, MaybeAlign(width / 8),
+                          AtomicOrdering::SequentiallyConsistent);
   call->eraseFromParent();
   return true;
 }
@@ -481,11 +492,14 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if ((percpuDec64(*assembly, *call) ||
+          if ((percpuDec32(*assembly, *call) ||
+               percpuDec64(*assembly, *call) ||
                percpuInc64(*assembly, *call)) &&
-              lowerPerCpuAdd64(call, percpu,
+              lowerPerCpuCounterChange(
+                  call, percpu,
                   percpuInc64(*assembly, *call) ? AtomicRMWInst::Add :
-                                                   AtomicRMWInst::Sub)) {
+                                                   AtomicRMWInst::Sub,
+                  percpuDec32(*assembly, *call) ? 32 : 64)) {
             changed = true;
             continue;
           }

@@ -23,6 +23,10 @@ def machine_kind(row):
     if (asm == "decq %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_dec64"
+    if (asm == "decl %gs:$0" and signature == "void (ptr, ptr)" and
+            constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}" and
+            row["call_kind"] == "call"):
+        return "u_percpu_dec32"
     if (asm == "incq %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_inc64"
