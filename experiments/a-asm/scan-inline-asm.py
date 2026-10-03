@@ -56,8 +56,11 @@ FOREIGN_DIRS = (
 
 # Inline asm that is another ISA's glue (`foreign`) or a GPU shader fragment
 # (`gpu`), split out so the layer-4 CPU number stays honest.
-NON_X86_DIRS = ("drivers/gpu/drm/amd/", "drivers/gpu/drm/i915/",
-                "drivers/gpu/drm/xe/")
+# Prefixed `kernel/` like NON_X86_FILES and the `.S` scanner; `isa_class`
+# receives repo-relative paths, so an unprefixed dir never matches.
+NON_X86_DIRS = ("kernel/drivers/gpu/drm/amd/",
+                "kernel/drivers/gpu/drm/i915/",
+                "kernel/drivers/gpu/drm/xe/")
 NON_X86_FILES = (
     "kernel/drivers/block/swim_asm.S",
     "kernel/drivers/scsi/arm/acornscsi-io.S",
@@ -773,11 +776,12 @@ def emit(scope):
                      "`kernel/arch/x86`\n")
         lines.append("Layer-4 inline-asm surface in the kernel-image source "
                      "under `kernel/` excluding `arch/x86` and non-x86 source "
-                     "trees (`drivers/.../<arch>`, `lib/*/<arch>`).  AMD/Intel "
-                     "GPU directories are split as `gpu`.  Files are scanned "
-                     "textually, so `#ifdef`-guarded other-ISA or GPU asm "
-                     "inside generic `.c/.h` remains in the total as `misc`; "
-                     "the arch-x86-specific byte counts are in the committed "
+                     "trees (`drivers/.../<arch>`, `lib/*/<arch>`).  The "
+                     "per-class table sums sites in AMD/Intel GPU "
+                     "directories (`gpu`) and `#ifdef`-guarded other-ISA asm "
+                     "inside generic `.c/.h` (`foreign`); the layer-4 CPU "
+                     "surface is the `ISA split` x86 subtotal.  The "
+                     "arch-x86-only byte counts are in the committed "
                      "`SUMMARY-S.md` / `SUMMARY-C.md`.\n")
     lines.append("## Method\n")
     root_txt = "`kernel/arch/x86`" if not nonarch else "`kernel/` (non-arch)"
@@ -844,6 +848,8 @@ def emit(scope):
     if nonarch:
         print(f"ISA x86={isa_sites['x86']} foreign={isa_sites['foreign']} "
               f"gpu={isa_sites['gpu']}")
+        assert isa_sites["x86"] + isa_sites["foreign"] + isa_sites["gpu"] \
+            == total_sites
     print()
     print(f"{'class':<16}{'sites':>8}{'files':>8}{'forms':>8}")
     for cls in CLASSES:

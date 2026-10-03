@@ -45,7 +45,10 @@ Scope of the `--whole-tree` runs: kernel-image source under `kernel/`
 excluding `arch/` (so `arch/x86` is not double-counted), non-x86 source trees
 (`lib/*/<arch>`, `drivers/.../<arch>`) and, for `.c/.h`, `tools/`/`samples/`
 (not built into the image).  Other-ISA firmware `.S` (`foreign`) and AMD/Intel
-GPU shader `.S` (`gpu`) are inventoried but split out of the CPU total.  C/H
+GPU shader `.S` (`gpu`) stay in the per-class table (the cross-surface check
+needs their mnemonics) but are not built by the x86 kernel, so the layer-4 CPU
+surface is the `isa x86` subtotal; each `--whole-tree` summary prints that
+split.  C/H
 files are scanned textually, so `#ifdef`-guarded other-ISA asm inside generic
 files stays in that total as `misc`; the byte-exact x86-arch counts are the
 committed `SUMMARY-S.md` / `SUMMARY-C.md`.
@@ -156,8 +159,9 @@ because they are real operations.
 The non-arch columns are the `--whole-tree` scans: `.S` 7114 x86
 machine-code occurrences in 34 files (`lib/crypto/x86` 20, `lib/crc/x86` 4
 templates + 4 variants, plus generic `.S`), on top of 1375 foreign and 3519
-GPU occurrences; inline 4744 sites in 131 files (`drivers`, `lib`, `include`,
-...).  Per-class details are in `SUMMARY-nonarch.md` /
+GPU occurrences; inline 4744 sites in 131 files (4724 x86 + 20 in the
+`drivers/gpu/drm/{amd,i915,xe}` dirs), so the layer-4 CPU surface is each
+scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
 `SUMMARY-nonarch-C.md`.
 
 ## Notes and limits
@@ -211,6 +215,17 @@ GPU occurrences; inline 4744 sites in 131 files (`drivers`, `lib`, `include`,
   (`lib/raid6/rvv.c`, `lib/raid6/loongarch_simd.c`, `drivers/video/fbdev/
   atafb_utils.h`) is still included: the scan is textual and does not
   evaluate `#ifdef`, as `SUMMARY-C.md` states.
+- The `--whole-tree` per-class tables are **not** x86-only: the `.S` table
+  sums `foreign` (other-ISA firmware `.S`) + `gpu` (AMD/Intel `.S`), and the
+  inline table sums sites in `drivers/gpu/drm/{amd,i915,xe}`.  They stay in
+  the table because `cross-surface-check.py` needs their mnemonics, and the
+  x86 layer-4 surface is read off as the `isa x86` subtotal (the `.S` files
+  table's `isa` column + `occurrences` column, and the inline ISA split line).
+  The inline `NON_X86_DIRS` allowlist was unprefixed (`drivers/...`) while
+  `isa_class` receives repo-relative paths, so it never matched: the split
+  reported `gpu 0` and 20 `i915_memcpy.c` sites were counted x86.  Now
+  prefixed, the split is `x86 4724 / gpu 20`; `check.sh` asserts both
+  subtotals so the split cannot silently drift.
 - The scans read the **kernel working tree**: a concurrent uncommitted edit
   under `kernel/**/*.{c,h,S}` changes a deliverable with no a-asm change
   being due, so `check.sh` names that cause in its `FAIL drift:` line.  The

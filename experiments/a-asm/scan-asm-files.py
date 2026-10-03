@@ -338,8 +338,10 @@ FOREIGN_DIRS = (
 )
 
 # `.S/.s/.asm` under `kernel/` outside `arch/` that are not x86 machine code:
-# other-ISA firmware/glue and GPU (not CPU) shader programs.  They are
-# inventoried but split out so the layer-4 CPU number stays honest.
+# other-ISA firmware/glue and GPU (not CPU) shader programs.  They are kept
+# in the per-class table (the cross-surface check needs their mnemonics) but
+# carry their own `isa` class so the layer-4 CPU number can be read off as
+# the x86 subtotal (`isa_occ["x86"]`).
 NON_X86_FILES = (
     "kernel/drivers/block/swim_asm.S",             # m68k swim
     "kernel/drivers/scsi/arm/acornscsi-io.S",      # arm
@@ -415,10 +417,11 @@ def main(scope):
                  "(.S/.s/.asm)")
         note = ("Scope is everything under `kernel/` that the x86 build "
                 "compiles, excluding `arch/` and non-x86 source trees "
-                "(`lib/*/<arch>`, `tools/`, `scripts/`).  Files that are "
-                "another ISA's firmware/glue (`foreign`) or GPU shader "
-                "programs (`gpu`) are inventoried but split out of the CPU "
-                "total.\n\n")
+                "(`lib/*/<arch>`, `tools/`, `scripts/`).  The per-class "
+                "table sums every inventoried file, so it includes another "
+                "ISA's firmware/glue (`foreign`) and GPU shader programs "
+                "(`gpu`) which the x86 build does not compile; the layer-4 "
+                "CPU surface is the `isa x86` subtotal below.\n\n")
     nonarch = scope != "arch"
     files_out = os.path.join(OUT_DIR, prefix + "s-files.tsv")
     forms_out = os.path.join(OUT_DIR, prefix + "s-directives.tsv")
@@ -445,13 +448,13 @@ def main(scope):
         isa = isa_class(rel) if nonarch else "x86"
         file_rows.append((
             rel, dir_group(rel), *((isa,) if nonarch else ()), class_,
-            len(per_tok), lines,
+            len(per_tok), sum(per_tok.values()), lines,
             (f"runner-up={runner}" if runner != "-" else "single-class"),
         ))
 
     with open(files_out, "w", encoding="utf-8") as fh:
         fh.write("path\tdir_group\t" + ("isa\t" if nonarch else "")
-                 + "class\tforms\tlines\tnotes\n")
+                 + "class\tforms\toccurrences\tlines\tnotes\n")
         for row in file_rows:
             fh.write("\t".join(str(x) for x in row) + "\n")
 
@@ -511,6 +514,11 @@ def main(scope):
         fh.write(f"Reconciliation: sum of per-class occurrences "
                  f"({sum(per_class_occ.values())}) == sum of per-file "
                  f"occurrences ({grand}) == grand total ({total_occ}).\n\n")
+        if nonarch:
+            fh.write(f"ISA split: `x86` {isa_occ['x86']} = layer-4 CPU "
+                     f"surface; `foreign` {isa_occ['foreign']} + `gpu` "
+                     f"{isa_occ['gpu']} = other-ISA/GPU inventoried but "
+                     f"not built by the x86 kernel.\n\n")
         fh.write("## Top files per class\n\n")
         for cls in CLASS_NAMES:
             fh.write(f"### {cls}\n\n")
@@ -532,6 +540,7 @@ def main(scope):
     if nonarch:
         print(f"  ISA x86={isa_occ['x86']} foreign={isa_occ['foreign']} "
               f"gpu={isa_occ['gpu']}")
+        assert isa_occ["x86"] + isa_occ["foreign"] + isa_occ["gpu"] == grand
     print(f"RECONCILE per-class-sum={sum(per_class_occ.values())} grand={grand}")
 
 

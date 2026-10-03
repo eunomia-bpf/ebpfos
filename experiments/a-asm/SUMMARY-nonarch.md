@@ -1,6 +1,6 @@
 # Assembly surface: x86 asm outside `kernel/arch/x86` (.S/.s/.asm)
 
-Scope is everything under `kernel/` that the x86 build compiles, excluding `arch/` and non-x86 source trees (`lib/*/<arch>`, `tools/`, `scripts/`).  Files that are another ISA's firmware/glue (`foreign`) or GPU shader programs (`gpu`) are inventoried but split out of the CPU total.
+Scope is everything under `kernel/` that the x86 build compiles, excluding `arch/` and non-x86 source trees (`lib/*/<arch>`, `tools/`, `scripts/`).  The per-class table sums every inventoried file, so it includes another ISA's firmware/glue (`foreign`) and GPU shader programs (`gpu`) which the x86 build does not compile; the layer-4 CPU surface is the `isa x86` subtotal below.
 
 - Files scanned: **52**
 - Distinct forms: **1156**
@@ -36,6 +36,8 @@ Scope is everything under `kernel/` that the x86 build compiles, excluding `arch
 | **total** | **52** | **52** | **12008** |
 
 Reconciliation: sum of per-class occurrences (12008) == sum of per-file occurrences (12008) == grand total (12008).
+
+ISA split: `x86` 7114 = layer-4 CPU surface; `foreign` 1375 + `gpu` 3519 = other-ISA/GPU inventoried but not built by the x86 kernel.
 
 ## Top files per class
 

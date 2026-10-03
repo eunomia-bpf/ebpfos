@@ -1,53 +1,53 @@
-path	dir_group	isa	class	forms	lines	notes
-kernel/certs/revocation_certificates.S	certs	x86	directive	10	21	runner-up=misc
-kernel/certs/system_certificates.S	certs	x86	directive	18	46	runner-up=misc
-kernel/drivers/block/swim_asm.S	drivers/block	foreign	misc	48	243	runner-up=directive
-kernel/drivers/char/hw_random/n2-asm.S	drivers/char	x86	misc	11	80	runner-up=entry
-kernel/drivers/firmware/efi/libstub/zboot-header.S	drivers/firmware	x86	directive	31	177	runner-up=misc
-kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_1_10_cleaner_shader.asm	drivers/gpu	gpu	misc	24	125	single-class
-kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_3_0_cleaner_shader.asm	drivers/gpu	gpu	misc	23	124	single-class
-kernel/drivers/gpu/drm/amd/amdgpu/gfx_v11_0_3_cleaner_shader.asm	drivers/gpu	gpu	misc	23	118	single-class
-kernel/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2_cleaner_shader.asm	drivers/gpu	gpu	misc	32	153	single-class
-kernel/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_3_cleaner_shader.asm	drivers/gpu	gpu	misc	32	153	single-class
-kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx10.asm	drivers/gpu	gpu	misc	164	1434	single-class
-kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm	drivers/gpu	gpu	misc	170	1556	single-class
-kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx8.asm	drivers/gpu	gpu	misc	85	747	single-class
-kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx9.asm	drivers/gpu	gpu	misc	136	1135	single-class
-kernel/drivers/gpu/drm/i915/gt/shaders/clear_kernel/hsw.asm	drivers/gpu	gpu	data_mov	10	119	runner-up=alu
-kernel/drivers/gpu/drm/i915/gt/shaders/clear_kernel/ivb.asm	drivers/gpu	gpu	data_mov	10	117	runner-up=alu
-kernel/drivers/memory/ti-emif-sram-pm.S	drivers/memory	foreign	misc	28	368	runner-up=context_switch
-kernel/drivers/net/wan/wanxlfw.S	drivers/net	foreign	misc	226	894	runner-up=alu
-kernel/drivers/scsi/arm/acornscsi-io.S	drivers/scsi	foreign	misc	26	135	runner-up=data_mov
-kernel/drivers/soc/bcm/brcmstb/pm/s2-mips.S	drivers/soc	foreign	misc	32	192	runner-up=alu
-kernel/drivers/soc/bcm/brcmstb/pm/s3-mips.S	drivers/soc	foreign	misc	25	138	runner-up=directive
-kernel/drivers/watchdog/octeon-wdt-nmi.S	drivers/watchdog	foreign	misc	16	87	runner-up=directive
-kernel/lib/bootconfig-data.S	lib	x86	directive	5	10	runner-up=misc
-kernel/lib/crc/x86/crc-pclmul-template.S	lib/crc	x86	directive	67	575	runner-up=misc
-kernel/lib/crc/x86/crc16-msb-pclmul.S	lib/crc	x86	misc	1	6	single-class
-kernel/lib/crc/x86/crc32-pclmul.S	lib/crc	x86	misc	1	6	single-class
-kernel/lib/crc/x86/crc32c-3way.S	lib/crc	x86	directive	55	360	runner-up=alu
-kernel/lib/crc/x86/crc64-pclmul.S	lib/crc	x86	misc	1	7	single-class
-kernel/lib/crypto/x86/aes-aesni.S	lib/crypto	x86	directive	51	261	runner-up=fpu_simd
-kernel/lib/crypto/x86/blake2s-core.S	lib/crypto	x86	fpu_simd	55	291	runner-up=directive
-kernel/lib/crypto/x86/chacha-avx2-x86_64.S	lib/crypto	x86	fpu_simd	49	1021	runner-up=alu
-kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S	lib/crypto	x86	fpu_simd	47	836	runner-up=alu
-kernel/lib/crypto/x86/chacha-ssse3-x86_64.S	lib/crypto	x86	fpu_simd	43	791	runner-up=data_mov
-kernel/lib/crypto/x86/ghash-pclmul.S	lib/crypto	x86	fpu_simd	26	127	runner-up=metadata
-kernel/lib/crypto/x86/nh-avx2.S	lib/crypto	x86	fpu_simd	29	158	runner-up=alu
-kernel/lib/crypto/x86/nh-sse2.S	lib/crypto	x86	fpu_simd	24	123	runner-up=alu
-kernel/lib/crypto/x86/polyval-pclmul-avx.S	lib/crypto	x86	directive	50	319	runner-up=fpu_simd
-kernel/lib/crypto/x86/sha1-avx2-asm.S	lib/crypto	x86	directive	71	697	runner-up=misc
-kernel/lib/crypto/x86/sha1-ni-asm.S	lib/crypto	x86	directive	32	152	runner-up=fpu_simd
-kernel/lib/crypto/x86/sha1-ssse3-and-avx.S	lib/crypto	x86	directive	78	551	runner-up=misc
-kernel/lib/crypto/x86/sha256-avx-asm.S	lib/crypto	x86	misc	92	493	runner-up=alu
-kernel/lib/crypto/x86/sha256-avx2-asm.S	lib/crypto	x86	alu	111	770	runner-up=misc
-kernel/lib/crypto/x86/sha256-ni-asm.S	lib/crypto	x86	fpu_simd	63	559	runner-up=directive
-kernel/lib/crypto/x86/sha256-ssse3-asm.S	lib/crypto	x86	alu	89	505	runner-up=misc
-kernel/lib/crypto/x86/sha512-avx-asm.S	lib/crypto	x86	alu	63	420	runner-up=directive
-kernel/lib/crypto/x86/sha512-avx2-asm.S	lib/crypto	x86	alu	94	748	runner-up=misc
-kernel/lib/crypto/x86/sha512-ssse3-asm.S	lib/crypto	x86	alu	62	419	runner-up=directive
-kernel/lib/crypto/x86/sm3-avx-asm_64.S	lib/crypto	x86	misc	45	516	runner-up=fpu_simd
-kernel/rust/kernel/generated_arch_reachable_asm.rs.S	rust/kernel	x86	misc	0	7	single-class
-kernel/rust/kernel/generated_arch_static_branch_asm.rs.S	rust/kernel	x86	misc	0	7	single-class
-kernel/rust/kernel/generated_arch_warn_asm.rs.S	rust/kernel	x86	misc	0	7	single-class
-kernel/usr/initramfs_data.S	usr	x86	misc	21	36	runner-up=directive
+path	dir_group	isa	class	forms	occurrences	lines	notes
+kernel/certs/revocation_certificates.S	certs	x86	directive	10	12	21	runner-up=misc
+kernel/certs/system_certificates.S	certs	x86	directive	18	28	46	runner-up=misc
+kernel/drivers/block/swim_asm.S	drivers/block	foreign	misc	48	170	243	runner-up=directive
+kernel/drivers/char/hw_random/n2-asm.S	drivers/char	x86	misc	11	63	80	runner-up=entry
+kernel/drivers/firmware/efi/libstub/zboot-header.S	drivers/firmware	x86	directive	31	130	177	runner-up=misc
+kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_1_10_cleaner_shader.asm	drivers/gpu	gpu	misc	24	57	125	single-class
+kernel/drivers/gpu/drm/amd/amdgpu/gfx_v10_3_0_cleaner_shader.asm	drivers/gpu	gpu	misc	23	57	124	single-class
+kernel/drivers/gpu/drm/amd/amdgpu/gfx_v11_0_3_cleaner_shader.asm	drivers/gpu	gpu	misc	23	55	118	single-class
+kernel/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2_cleaner_shader.asm	drivers/gpu	gpu	misc	32	77	153	single-class
+kernel/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_3_cleaner_shader.asm	drivers/gpu	gpu	misc	32	77	153	single-class
+kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx10.asm	drivers/gpu	gpu	misc	164	939	1434	single-class
+kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm	drivers/gpu	gpu	misc	170	1004	1556	single-class
+kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx8.asm	drivers/gpu	gpu	misc	85	468	747	single-class
+kernel/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx9.asm	drivers/gpu	gpu	misc	136	677	1135	single-class
+kernel/drivers/gpu/drm/i915/gt/shaders/clear_kernel/hsw.asm	drivers/gpu	gpu	data_mov	10	54	119	runner-up=alu
+kernel/drivers/gpu/drm/i915/gt/shaders/clear_kernel/ivb.asm	drivers/gpu	gpu	data_mov	10	54	117	runner-up=alu
+kernel/drivers/memory/ti-emif-sram-pm.S	drivers/memory	foreign	misc	28	192	368	runner-up=context_switch
+kernel/drivers/net/wan/wanxlfw.S	drivers/net	foreign	misc	226	659	894	runner-up=alu
+kernel/drivers/scsi/arm/acornscsi-io.S	drivers/scsi	foreign	misc	26	104	135	runner-up=data_mov
+kernel/drivers/soc/bcm/brcmstb/pm/s2-mips.S	drivers/soc	foreign	misc	32	110	192	runner-up=alu
+kernel/drivers/soc/bcm/brcmstb/pm/s3-mips.S	drivers/soc	foreign	misc	25	87	138	runner-up=directive
+kernel/drivers/watchdog/octeon-wdt-nmi.S	drivers/watchdog	foreign	misc	16	53	87	runner-up=directive
+kernel/lib/bootconfig-data.S	lib	x86	directive	5	6	10	runner-up=misc
+kernel/lib/crc/x86/crc-pclmul-template.S	lib/crc	x86	directive	67	306	575	runner-up=misc
+kernel/lib/crc/x86/crc16-msb-pclmul.S	lib/crc	x86	misc	1	1	6	single-class
+kernel/lib/crc/x86/crc32-pclmul.S	lib/crc	x86	misc	1	1	6	single-class
+kernel/lib/crc/x86/crc32c-3way.S	lib/crc	x86	directive	55	240	360	runner-up=alu
+kernel/lib/crc/x86/crc64-pclmul.S	lib/crc	x86	misc	1	2	7	single-class
+kernel/lib/crypto/x86/aes-aesni.S	lib/crypto	x86	directive	51	150	261	runner-up=fpu_simd
+kernel/lib/crypto/x86/blake2s-core.S	lib/crypto	x86	fpu_simd	55	240	291	runner-up=directive
+kernel/lib/crypto/x86/chacha-avx2-x86_64.S	lib/crypto	x86	fpu_simd	49	757	1021	runner-up=alu
+kernel/lib/crypto/x86/chacha-avx512vl-x86_64.S	lib/crypto	x86	fpu_simd	47	595	836	runner-up=alu
+kernel/lib/crypto/x86/chacha-ssse3-x86_64.S	lib/crypto	x86	fpu_simd	43	591	791	runner-up=data_mov
+kernel/lib/crypto/x86/ghash-pclmul.S	lib/crypto	x86	fpu_simd	26	69	127	runner-up=metadata
+kernel/lib/crypto/x86/nh-avx2.S	lib/crypto	x86	fpu_simd	29	83	158	runner-up=alu
+kernel/lib/crypto/x86/nh-sse2.S	lib/crypto	x86	fpu_simd	24	69	123	runner-up=alu
+kernel/lib/crypto/x86/polyval-pclmul-avx.S	lib/crypto	x86	directive	50	147	319	runner-up=fpu_simd
+kernel/lib/crypto/x86/sha1-avx2-asm.S	lib/crypto	x86	directive	71	367	697	runner-up=misc
+kernel/lib/crypto/x86/sha1-ni-asm.S	lib/crypto	x86	directive	32	52	152	runner-up=fpu_simd
+kernel/lib/crypto/x86/sha1-ssse3-and-avx.S	lib/crypto	x86	directive	78	365	551	runner-up=misc
+kernel/lib/crypto/x86/sha256-avx-asm.S	lib/crypto	x86	misc	92	369	493	runner-up=alu
+kernel/lib/crypto/x86/sha256-avx2-asm.S	lib/crypto	x86	alu	111	531	770	runner-up=misc
+kernel/lib/crypto/x86/sha256-ni-asm.S	lib/crypto	x86	fpu_simd	63	302	559	runner-up=directive
+kernel/lib/crypto/x86/sha256-ssse3-asm.S	lib/crypto	x86	alu	89	379	505	runner-up=misc
+kernel/lib/crypto/x86/sha512-avx-asm.S	lib/crypto	x86	alu	63	271	420	runner-up=directive
+kernel/lib/crypto/x86/sha512-avx2-asm.S	lib/crypto	x86	alu	94	476	748	runner-up=misc
+kernel/lib/crypto/x86/sha512-ssse3-asm.S	lib/crypto	x86	alu	62	272	419	runner-up=directive
+kernel/lib/crypto/x86/sm3-avx-asm_64.S	lib/crypto	x86	misc	45	217	516	runner-up=fpu_simd
+kernel/rust/kernel/generated_arch_reachable_asm.rs.S	rust/kernel	x86	misc	0	0	7	single-class
+kernel/rust/kernel/generated_arch_static_branch_asm.rs.S	rust/kernel	x86	misc	0	0	7	single-class
+kernel/rust/kernel/generated_arch_warn_asm.rs.S	rust/kernel	x86	misc	0	0	7	single-class
+kernel/usr/initramfs_data.S	usr	x86	misc	21	23	36	runner-up=directive

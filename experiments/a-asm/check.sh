@@ -134,6 +134,36 @@ for cls in sorted(classes):
     assert table[cls][:4] == want, (cls, table[cls][:4], want)
     assert table[cls][4] == sum(want), (cls, table[cls][4])
     assert table[cls][4] == sum(v[cls] for v in cols.values()), cls
+
+# The `--whole-tree` per-class tables include foreign+GPU inventoried files;
+# the layer-4 CPU surface is the x86 subtotal, which the `s-files.tsv` /
+# `nonarch-inline-asm.tsv` ISA markings define.  Guard that split so the
+# summary wording cannot drift away from the files it describes.
+def isa_split(files_tsv, isa_col, occ_col):
+    d = collections.Counter()
+    for r in csv.DictReader(open(os.path.join(here, files_tsv)),
+                            delimiter="\t"):
+        d[r[isa_col]] += int(r[occ_col])
+    return d
+s_split = isa_split("nonarch-s-files.tsv", "isa", "occurrences")
+assert s_split["x86"] + s_split["foreign"] + s_split["gpu"] == sum(b.values())
+assert s_split["foreign"] == 1375 and s_split["gpu"] == 3519, s_split
+for f in ("SUMMARY-nonarch.md", "SUMMARY-nonarch-C.md"):
+    txt = open(os.path.join(here, f)).read()
+    assert "ISA split" in txt, f
+assert "ISA split: `x86` 7114" in open(
+    os.path.join(here, "SUMMARY-nonarch.md")).read()
+assert "ISA split: x86 4724" in open(
+    os.path.join(here, "SUMMARY-nonarch-C.md")).read()
+assert "gpu 20" in open(
+    os.path.join(here, "SUMMARY-nonarch-C.md")).read()
+i_gpu = sum(1 for r in csv.DictReader(
+    open(os.path.join(here, "nonarch-inline-asm.tsv")), delimiter="\t")
+    if r["path"].startswith(("kernel/drivers/gpu/drm/amd/",
+                             "kernel/drivers/gpu/drm/i915/",
+                             "kernel/drivers/gpu/drm/xe/")))
+assert i_gpu == 20, i_gpu
+assert sum(ni.values()) - i_gpu == 4724, sum(ni.values())
 print(f"RECONCILE grand={grand} arch_primitive={prim} "
       f"cross_surface_differences={len(rows)} status_table_classes={len(table)}")
 PY
