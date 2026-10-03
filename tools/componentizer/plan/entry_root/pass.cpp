@@ -63,17 +63,19 @@ static bool gepRange(GetElementPtrInst &gep, const DataLayout &layout,
 static bool directAccess(Value *value, const DataLayout &layout,
                          ScalarEvolution &se, int64_t low, int64_t high,
                          uint64_t bytes, bool allowRead, Value *root,
+                         const SmallPtrSetImpl<Value *> &boundRoots,
                          SmallPtrSetImpl<Value *> &seen,
                          bool &wrote, bool &read) {
   if (!seen.insert(value).second) return false;
   for (User *user : value->users()) {
     if (auto *store = dyn_cast<StoreInst>(user)) {
       if (store->getPointerOperand() != value) {
-        // An intrusive list can store its own address in another field of
-        // the same bounded object. The destination is checked separately as
-        // another use of root; storing it elsewhere would escape the root.
+        // An intrusive list can store a bounded object's address in another
+        // field. The destination must be the same root or an independently
+        // proven root; its byte range is checked during that root's walk.
+        const Value *destination = getUnderlyingObject(store->getPointerOperand());
         if (store->getValueOperand() != value ||
-            getUnderlyingObject(store->getPointerOperand()) != root)
+            (destination != root && !boundRoots.contains(destination)))
           return false;
         continue;
       }
@@ -112,11 +114,12 @@ static bool directAccess(Value *value, const DataLayout &layout,
           __builtin_add_overflow(low, loStep, &nextLow) ||
           __builtin_add_overflow(high, hiStep, &nextHigh) ||
           !directAccess(gep, layout, se, nextLow, nextHigh, bytes, allowRead,
-                        root,
+                        root, boundRoots,
                         seen, wrote, read)) return false;
     } else if (auto *cast = dyn_cast<CastInst>(user)) {
       if (!cast->getType()->isPointerTy() ||
           !directAccess(cast, layout, se, low, high, bytes, allowRead, root,
+                        boundRoots,
                         seen, wrote, read)) return false;
     } else if (!isa<DbgInfoIntrinsic>(user)) {
       return false;
@@ -187,17 +190,29 @@ public:
           report_fatal_error("entry-root: invalid root entries");
       }
       if (all) {
-        for (unsigned candidate = 0;
-             candidate < call->arg_size() && candidate < entries; ++candidate) {
-          if (!isa<ConstantPointerNull>(call->getArgOperand(candidate))) continue;
-          SmallPtrSet<Value *, 16> seen;
-          bool wrote = false, read = false;
-          if (directAccess(target->getArg(candidate), module.getDataLayout(),
-                           se, 0, 0, bytes, true, target->getArg(candidate),
-                           seen, wrote, read) && (wrote || read))
+        SmallPtrSet<Value *, 16> boundRoots;
+        SmallVector<char, 8> selected(call->arg_size(), 0);
+        bool changed;
+        do {
+          changed = false;
+          for (unsigned candidate = 0;
+               candidate < call->arg_size() && candidate < entries; ++candidate) {
+            if (selected[candidate] ||
+                !isa<ConstantPointerNull>(call->getArgOperand(candidate))) continue;
+            Value *root = target->getArg(candidate);
+            SmallPtrSet<Value *, 16> seen;
+            bool wrote = false, read = false;
+            if (!directAccess(root, module.getDataLayout(), se, 0, 0, bytes,
+                              true, root, boundRoots, seen, wrote, read) ||
+                (!wrote && !read)) continue;
             indices.push_back(candidate);
-        }
+            selected[candidate] = 1;
+            boundRoots.insert(root);
+            changed = true;
+          }
+        } while (changed);
       }
+      SmallPtrSet<Value *, 1> noOtherRoots;
       for (unsigned mode = 0; !all && mode < (bounded ? 2U : 1U); ++mode) {
         bool input = StringRef(indexText) == "first-input" ||
                      (bounded && mode == 1);
@@ -207,7 +222,7 @@ public:
           bool wrote = false, read = false;
           if (directAccess(target->getArg(candidate), module.getDataLayout(),
                            se, 0, 0, bytes, input, target->getArg(candidate),
-                           seen, wrote, read) &&
+                           noOtherRoots, seen, wrote, read) &&
               (input ? read : wrote)) {
             index = candidate;
             break;
