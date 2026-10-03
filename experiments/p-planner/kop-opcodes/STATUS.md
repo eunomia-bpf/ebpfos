@@ -108,6 +108,17 @@ four-vCPU bounded execution checks; raw output is
 `results/p-kop-opcodes/generated-proof-kvm/guest.log`. This refactor does not
 change any native opcode bytes or admit a new BusyBox function by itself.
 
+The post-INVLPG canonical rerun pinned parent revision `49efde9a`, the same
+matching image and IR, and the baseline flags. Raw output is
+`results/q-kop-post-invlpg-20261003/` and
+`results/p-kop-opcodes/canonical-post-invlpg.log`. Three four-vCPU KVM batches
+finished: 262/999 BPF codegen passes and 94 ordinary verifier admissions.
+The prior pinned round had 258 and 94. The four net additional codegen passes
+did not load in the guest; no verified BusyBox function was added. That revision
+also includes changes to the P lifter, machine imports, and function routing.
+The canonical image predates INVLPG, so none of its changes can be attributed
+to the new descriptor. Composed BusyBox execution remains unmeasured here.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching
