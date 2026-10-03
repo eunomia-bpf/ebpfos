@@ -194,30 +194,6 @@ def operation(row):
                 base64.b64decode(row['constraints_b64']) ==
                 (output + ',*m,!i,~{dirflag},~{fpsr},~{flags}').encode()):
             return 'nofault_scalar_load', 'ready'
-    if (asm == '# ALT: oldinstr\n771:\n\t# ALT: oldinstr\n771:\n\trdtsc\n'
-               '772:\n# ALT: padding\n'
-               '.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\n'
-               '773:\n.pushsection .altinstructions, "aM", @progbits, 14\n'
-               ' .long 771b - .\n .long 774f - .\n .4byte (20*32+ 2)\n'
-               ' .byte 773b-771b\n .byte 775f-774f\n.popsection\n'
-               '.pushsection .altinstr_replacement, "ax"\n'
-               '912: .pushsection .discard.annotate_data, "M", @progbits, 8; '
-               '.long 912b - ., 1; .popsection\n'
-               '# ALT: replacement\n774:\n\tlfence; rdtsc\n775:\n.popsection\n\n'
-               '772:\n# ALT: padding\n'
-               '.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\n'
-               '773:\n.pushsection .altinstructions, "aM", @progbits, 14\n'
-               ' .long 771b - .\n .long 774f - .\n .4byte ( 1*32+27)\n'
-               ' .byte 773b-771b\n .byte 775f-774f\n.popsection\n'
-               '.pushsection .altinstr_replacement, "ax"\n'
-               '912: .pushsection .discard.annotate_data, "M", @progbits, 8; '
-               '.long 912b - ., 1; .popsection\n'
-               '# ALT: replacement\n774:\n\trdtscp\n775:\n.popsection\n' and
-            signature == "{ i64, i64 } ()" and row.get("side_effect") == "1" and
-            row.get("call_kind") == "call" and
-            base64.b64decode(row["constraints_b64"]) ==
-            b"={ax},={dx},~{ecx},~{dirflag},~{fpsr},~{flags}"):
-        return "tsc_ordered_pair", "ready"
     # EX_TYPE_ZEROPAD retains bytes before a faulting page boundary and
     # supplies zero for the unavailable suffix of the word.
     if (asm == '1:\tmov $1, $0\n2:\n .pushsection __ex_table, "aM", @progbits, 12\n'
@@ -534,7 +510,6 @@ def main():
                     "pkru_read": "effect_pkru_read",
                     "fpu_wait": "effect_fpu_wait",
                     "nofault_scalar_load": "ir_nofault_scalar_load",
-                    "tsc_ordered_pair": "effect_tsc_ordered_pair",
                     "zeropad_load64": "ir_zeropad_load64",
                     "full_barrier": "effect_mb",
                     "atomic_or8": "effect_atomic_or8",
