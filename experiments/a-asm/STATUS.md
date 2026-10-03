@@ -224,6 +224,19 @@ is each scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   surface is the `isa x86` subtotal.  Inline asm inside an x86-compiled
   *shared* file under `#ifdef CONFIG_<other arch>` is still x86: the scan is
   textual and does not evaluate `#ifdef`, as `SUMMARY-C.md` states.
+  **Macro-bodied or register-allocation asm.**  The template is read *before*
+  preprocessing, so an asm body whose whole template is a bare C macro that
+  expands to an instruction string, or a `register … asm("…")` allocation,
+  contributes nothing to the instruction stream.  The 35 arch/x86 `asm`
+  statements whose template has no string literal split into: register
+  bindings (`asm(__sys_reg1)` in `vdso/sys_call.h`, `_ASM_SP` in `asm.h`,
+  `_ASM_BX` in `cpu/resctrl/pseudo_lock.c`), empty barriers
+  (`hyperv/hv_crash.c`, `irq_stack.h`, `smap.h`, `xen/p2m.c`), and macro-only
+  handles (`mshyperv.h` -> `CALL_NOSPEC`, `xen/hypercall.h` -> `__HYPERCALL`,
+  `bug.h` -> `ins`).  Only ~6-8 `__HYPERCALL`/`CALL_NOSPEC` sites are residual
+  real instructions (`ins` and the bindings are not instructions); each yields
+  no site rather than a `misc` one.  Negligible against the 10 595-primitive
+  x86 subtotal, but not a zero.
 - The `--whole-tree` per-class tables are **not** x86-only: the `.S` table
   sums `foreign` (other-ISA firmware `.S`) + `gpu` (AMD/Intel `.S`), and the
   inline table sums `foreign` (other-ISA `.c/.h`) + `gpu` sites in
