@@ -21,8 +21,18 @@ PROOFS = {
     "return_zero": ("BPF_MOV64_IMM(BPF_REG_0, 0)",),
     "typed_effect": (),
 }
-PROOF_OPCODES = {"return_zero": {"PAUSE"}, "typed_effect": {"RDTSC"}}
+PROOF_OPCODES = {"return_zero": {"PAUSE"},
+                 "typed_effect": {"RDTSC", "RDTSCP"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
+TYPED_EFFECTS = {
+    "RDTSC": ("u64=rdtsc()",
+              (("shlq $32, %rdx", "SHL64ri"),
+               ("orq %rdx, %rax", "OR64rr"))),
+    "RDTSCP": ("u64=rdtscp();*aux=TSC_AUX",
+               (("movl %ecx, (%rdi)", "MOV32mr"),
+                ("shlq $32, %rdx", "SHL64ri"),
+                ("orq %rdx, %rax", "OR64rr"))),
+}
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}
 
@@ -66,10 +76,9 @@ def validated_recipes(path, llvm_mc="llvm-mc"):
                 raise ValueError(f"{opcode}: return_zero proof cannot model {item['semantic']}")
             suffixes = (("xor %eax, %eax", "XOR32rr"),)
         else:
-            if item["semantic"] != "u64=rdtsc()":
+            expected_semantic, suffixes = TYPED_EFFECTS[opcode]
+            if item["semantic"] != expected_semantic:
                 raise ValueError(f"{opcode}: typed effect does not model {item['semantic']}")
-            suffixes = (("shlq $32, %rdx", "SHL64ri"),
-                        ("orq %rdx, %rax", "OR64rr"))
         native = encoded
         for assembly, expected_opcode in suffixes:
             suffix_opcode, suffix = mc_instruction(assembly, llvm_mc)

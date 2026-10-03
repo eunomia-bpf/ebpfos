@@ -12,5 +12,12 @@
     "proof": "typed_effect",
     "semantic_id": "kop-rdtsc-v1:u64=rdtsc()",
     "semantic": "u64=rdtsc()"
+  },
+  {
+    "opcode": "RDTSCP",
+    "abi_asm": "rdtscp",
+    "proof": "typed_effect",
+    "semantic_id": "kop-rdtscp-v1:u64=rdtscp();*aux=TSC_AUX",
+    "semantic": "u64=rdtscp();*aux=TSC_AUX"
   }
 ]
