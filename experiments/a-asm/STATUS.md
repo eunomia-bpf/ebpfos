@@ -48,10 +48,9 @@ excluding `arch/` (so `arch/x86` is not double-counted), non-x86 source trees
 GPU shader `.S` (`gpu`) stay in the per-class table (the cross-surface check
 needs their mnemonics) but are not built by the x86 kernel, so the layer-4 CPU
 surface is the `isa x86` subtotal; each `--whole-tree` summary prints that
-split.  C/H
-files are scanned textually, so `#ifdef`-guarded other-ISA asm inside generic
-files stays in that total as `misc`; the byte-exact x86-arch counts are the
-committed `SUMMARY-S.md` / `SUMMARY-C.md`.
+split.  C/H files are scanned textually, so `#ifdef`-guarded other-ISA asm
+inside generic files stays in that total as `misc`; the byte-exact x86-arch
+counts are the committed `SUMMARY-S.md` / `SUMMARY-C.md`.
 
 ## Layer-4 primitive classes (all four scans)
 
