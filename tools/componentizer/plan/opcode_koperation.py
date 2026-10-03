@@ -23,10 +23,12 @@ PROOFS = {
                      "BPF_PSEUDO_KFUNC_CALL, 0, 0)",),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
-                 "typed_effect": {"RDTSC", "RDTSCP", "CPUID",
+                 "typed_effect": {"PUSHF64", "RDTSC", "RDTSCP", "CPUID",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
 TYPED_EFFECTS = {
+    "PUSHF64": ("u64=RFLAGS;stack-push-by-lifter",
+                (("popq %rax", "POP64r"),)),
     "RDTSC": ("u64=rdtsc()",
               (("shlq $32, %rdx", "SHL64ri"),
                ("orq %rdx, %rax", "OR64rr"))),
@@ -57,6 +59,7 @@ TYPED_EFFECTS = {
 }
 KFUNC_ABI = {
     "PAUSE": ("bpf_ebpfos_kop_compiler_barrier", "void()"),
+    "PUSHF64": ("bpf_ebpfos_kop_pushf64", "u64()"),
     "RDTSC": ("bpf_ebpfos_kop_rdtsc", "u64()"),
     "RDTSCP": ("bpf_ebpfos_kop_rdtscp", "u64(u32*)"),
     "CPUID": ("bpf_ebpfos_kop_cpuid", "u64(u32,u32,u64*)"),
@@ -68,6 +71,7 @@ KFUNC_ABI = {
 # The generated descriptor list uses these reviewed host availability guards.
 # They are not inferred from an instruction's bytes.
 HOST_BINDINGS = {
+    "PUSHF64": ("true", False),
     "RDTSC": ("true", False),
     "RDTSCP": ("EBPFOS_KOP_HOST_RDTSCP", False),
     "CPUID": ("true", False),

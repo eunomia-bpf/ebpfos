@@ -18,17 +18,21 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 8)
-        self.assertEqual(recipes[0]["native"], bytes.fromhex("f39031c0"))
-        self.assertEqual(recipes[1]["native"],
+        self.assertEqual(len(recipes), 9)
+        by_opcode = {recipe["opcode"]: recipe for recipe in recipes}
+        self.assertEqual(by_opcode["PAUSE"]["native"], bytes.fromhex("f39031c0"))
+        self.assertEqual(by_opcode["PUSHF64"]["native"], bytes.fromhex("9c58"))
+        self.assertEqual(by_opcode["RDTSC"]["native"],
                          bytes.fromhex("0f3148c1e2204809d0"))
-        self.assertTrue(recipes[2]["native"].startswith(bytes.fromhex("0f01f9")))
-        self.assertIn(bytes.fromhex("0fa2"), recipes[3]["native"])
-        self.assertEqual(recipes[4]["native"], bytes.fromhex("0fae3f31c0"))
-        self.assertEqual(recipes[5]["native"], bytes.fromhex("660fae3f31c0"))
-        self.assertEqual(recipes[6]["native"], bytes.fromhex("660fae3731c0"))
-        self.assertEqual(recipes[7]["native"], bytes.fromhex("0f013f31c0"))
-        for recipe in recipes[1:]:
+        self.assertTrue(by_opcode["RDTSCP"]["native"].startswith(bytes.fromhex("0f01f9")))
+        self.assertIn(bytes.fromhex("0fa2"), by_opcode["CPUID"]["native"])
+        self.assertEqual(by_opcode["CLFLUSH"]["native"], bytes.fromhex("0fae3f31c0"))
+        self.assertEqual(by_opcode["CLFLUSHOPT"]["native"], bytes.fromhex("660fae3f31c0"))
+        self.assertEqual(by_opcode["CLWB"]["native"], bytes.fromhex("660fae3731c0"))
+        self.assertEqual(by_opcode["INVLPG"]["native"], bytes.fromhex("0f013f31c0"))
+        for recipe in recipes:
+            if recipe["opcode"] == "PAUSE":
+                continue
             self.assertEqual(recipe["proof_kind"], 2)
             self.assertEqual(recipe["proof_insns"], (
                 "BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, "
@@ -42,6 +46,9 @@ class GeneratorTest(unittest.TestCase):
                 "X(rdtsc, RDTSC, true);",
                 generated.read_text())
             self.assertIn(
+                "X(pushf64, PUSHF64, true);",
+                generated.read_text())
+            self.assertIn(
                 "X(invlpg, INVLPG, true);",
                 generated.read_text())
             self.assertEqual(generated.read_text().count(
@@ -50,8 +57,8 @@ class GeneratorTest(unittest.TestCase):
             emit_manifest(recipes, manifest)
             rows = manifest.read_text().splitlines()
             self.assertIn("kfunc_name\tkfunc_abi", rows[0])
-            self.assertTrue(rows[4].endswith(
-                "bpf_ebpfos_kop_cpuid\tu64(u32,u32,u64*)"))
+            self.assertTrue(any(row.endswith(
+                "bpf_ebpfos_kop_cpuid\tu64(u32,u32,u64*)") for row in rows))
 
     def test_privileged_opcode_cannot_borrow_pause_proof(self):
         path = pathlib.Path(__file__).with_name("recipes.json")

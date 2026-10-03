@@ -7,6 +7,13 @@
     "semantic": "no-architectural-state-change;spin-wait-hint"
   },
   {
+    "opcode": "PUSHF64",
+    "abi_asm": "pushfq",
+    "proof": "typed_effect",
+    "semantic_id": "kop-pushf64-v1:u64=RFLAGS;stack-push-by-lifter",
+    "semantic": "u64=RFLAGS;stack-push-by-lifter"
+  },
+  {
     "opcode": "RDTSC",
     "abi_asm": "rdtsc",
     "proof": "typed_effect",

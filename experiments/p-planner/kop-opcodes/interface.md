@@ -68,7 +68,15 @@ address. Lane P must retain or reconstruct pointer provenance through that
 integer representation; it cannot turn an arbitrary scalar into a checked
 pointer merely to select this KOperation.
 
-`cli`, `sti`, `pushf`/`popf`, MSR, CR moves, remaining TLB operations,
+`PUSHF64` has one typed `u64()` KOperation. Its generated native sequence is
+the MC `pushfq` byte followed by `popq %rax`, matching the kernel's
+`native_save_fl()` operation and leaving the physical JIT stack balanced.
+The proof calls a typed RFLAGS read service. Lane P must write the returned
+value to its modeled stack at the original `pushf` position; a standalone
+`pushf` stack effect is not covered by the KOperation alone. `POPF64` still
+needs a verified restore operation and pairing rules before lowering.
+
+`cli`, `sti`, `popf`, MSR, CR moves, remaining TLB operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound

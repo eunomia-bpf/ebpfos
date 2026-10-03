@@ -119,6 +119,25 @@ also includes changes to the P lifter, machine imports, and function routing.
 The canonical image predates INVLPG, so none of its changes can be attributed
 to the new descriptor. Composed BusyBox execution remains unmeasured here.
 
+The descriptor generator now emits the live descriptor rows for all reviewed
+typed opcodes instead of keeping individual handwritten descriptor bodies.
+Kernel `d80458d54` passed the stock verifier and four-vCPU bounded execution
+for all seven typed opcodes. Image SHA256:
+`a653686d3eb7e983fad2a8ef1eadea82dc110235f1b653e66e655378a6cf2bdb`.
+Raw output is `results/p-kop-opcodes/generated-descriptors-kvm/guest.log`.
+The encoded instructions and proof services did not change in this refactor.
+
+The `PUSHF64` batch adds a typed RFLAGS read using the MC `pushfq` byte and a
+bound `popq %rax` suffix, leaving the physical JIT stack balanced. Kernel
+`6be7520d1` built image SHA256
+`2fe74a8475adcdc14aafb257b01602cc3d2a3e81e55b65e69f6fb0eedf868a27`.
+The stock verifier admitted the proof; the JIT contained `9c58` once, and 16
+checks on each of four vCPUs found the fixed RFLAGS bit set and the interrupt
+flag equal to the surrounding native read. Raw output is
+`results/p-kop-opcodes/pushf64-kvm/guest.log`. This is a bounded check of
+those flag bits, not a proof of every RFLAGS bit. P must model the virtual
+stack write before lowering the source `pushf` instruction.
+
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching
