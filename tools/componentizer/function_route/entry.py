@@ -232,7 +232,9 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
 
 
 def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
-                     output_contract=None, identity_result_arg=None):
+                     output_contract=None, identity_result_arg=None,
+                     pointer_refinements=None):
+    pointer_refinements = pointer_refinements or {}
     copyin_words = bool(output_contract and len(output_contract) == 3 and
                         output_contract[2] == 'copyin_words')
     pointers = [(i, arg) for i, arg in enumerate(args)
@@ -242,6 +244,7 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
         return None
     out = ['#include "vmlinux.h"']
     for index, arg in pointers:
+        arg = pointer_refinements.get(str(index), arg)
         name = arg_kfunc(symbol, index)
         out += [
             f'extern {arg} {name}(u64 token) __attribute__((section(".ksyms")));',
@@ -324,6 +327,8 @@ def main():
                         help='write-only output contracts from output_contract.py')
     parser.add_argument('--identity-contracts', type=Path,
                         help='pointer identity results from identity_contract.py')
+    parser.add_argument('--pointer-refinements', type=Path,
+                        help='source-checked void pointer BTF types')
     parser.add_argument('--abi-plugin', type=Path,
                         help='compiler ABI pass plugin for constant-table lowering')
     parser.add_argument('--machine-plugin', type=Path,
@@ -356,6 +361,8 @@ def main():
     output_contract = contracts.get(args.symbol)
     identities = json.loads(args.identity_contracts.read_text()) if args.identity_contracts else {}
     identity_result_arg = identities.get(args.symbol)
+    refinements = json.loads(args.pointer_refinements.read_text()) if args.pointer_refinements else {}
+    pointer_refinements = refinements.get(args.symbol, {})
     entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,
                                  args.nullable_checked_pointers, output_contract,
                                  identity_result_arg))
@@ -376,7 +383,8 @@ def main():
             str(license_source), '-o', str(license_bitcode))
         inputs.append(license_bitcode)
     if (arg_source := build_arg_helper(args.symbol, ret, params, needed_pointer_args,
-                                      output_contract, identity_result_arg)):
+                                      output_contract, identity_result_arg,
+                                      pointer_refinements)):
         arg_c = work / 'function-args.c'
         btf_header = work / 'vmlinux.h'
         btf_header.write_text(subprocess.check_output(

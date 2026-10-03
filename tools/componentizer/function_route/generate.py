@@ -97,9 +97,11 @@ def writeback_kfunc(symbol, word):
 
 
 def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
-             output_contracts=None, identity_contracts=None):
+             output_contracts=None, identity_contracts=None,
+             pointer_refinements=None):
     output_contracts = output_contracts or {}
     identity_contracts = identity_contracts or {}
+    pointer_refinements = pointer_refinements or {}
     declarations = set()
     if saved_signatures is None:
         signatures = [signature(types, symbol, declarations) for symbol in symbols]
@@ -109,6 +111,12 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             for name in (ret, *args):
                 declarations.update(f'struct {match};' for match in
                                     re.findall(r'\bstruct ([A-Za-z_]\w*)', name))
+    for refinements in pointer_refinements.values():
+        for refined in refinements.values():
+            match = re.fullmatch(r'struct ([A-Za-z_]\w*) \*', refined)
+            if not match:
+                raise ValueError(f'invalid pointer refinement: {refined}')
+            declarations.add(f'struct {match[1]};')
     out = [
         '// SPDX-License-Identifier: GPL-2.0-only',
         '/* Generated from this image\'s vmlinux BTF. Do not edit. */',
@@ -133,6 +141,15 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
     for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
         output = output_contracts.get(symbol)
         identity = identity_contracts.get(symbol)
+        refined = pointer_refinements.get(symbol, {})
+        for key, value in refined.items():
+            index = int(key)
+            typename = value.removeprefix('struct ').removesuffix(' *')
+            if (not 0 <= index < len(args) or args[index] != 'void *' or
+                    (types is not None and len([t for t in types.values()
+                                                if t[0] == 'STRUCT' and
+                                                t[1] == typename]) != 1)):
+                raise ValueError(f'{symbol}: invalid pointer refinement at {key}')
         if output:
             mode = output[2] if len(output) == 3 else None
             if (len(output) not in (2, 3) or
@@ -170,7 +187,8 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
                                        number, index, word)
                                       for word in range(output[1] // 8))
             elif '*' in arg and (not output or index != output[0] or copyin):
-                accessors.append((arg, arg_kfunc(symbol, index), number, index))
+                accessors.append((refined.get(str(index), arg),
+                                  arg_kfunc(symbol, index), number, index))
         if '*' in ret:
             if identity is None:
                 pointer_results.append((ret, result_kfunc(symbol), number))
@@ -295,6 +313,8 @@ def main():
                         help='write-only output contracts from output_contract.py')
     parser.add_argument('--identity-contracts', type=Path,
                         help='pointer identity results from identity_contract.py')
+    parser.add_argument('--pointer-refinements', type=Path,
+                        help='source-checked void pointer BTF types')
     parser.add_argument('symbols', nargs='+')
     args = parser.parse_args()
     if args.from_manifest:
@@ -311,8 +331,9 @@ def main():
         saved = None
     contracts = json.loads(args.output_contracts.read_text()) if args.output_contracts else {}
     identities = json.loads(args.identity_contracts.read_text()) if args.identity_contracts else {}
+    refinements = json.loads(args.pointer_refinements.read_text()) if args.pointer_refinements else {}
     args.output.write_text(generate(types, args.symbols, saved, args.direct_ftrace,
-                                    contracts, identities))
+                                    contracts, identities, refinements))
     if args.manifest:
         signatures = {symbol: (saved[symbol] if saved is not None else
                                signature(types, symbol)) for symbol in args.symbols}

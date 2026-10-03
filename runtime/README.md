@@ -188,6 +188,14 @@ unsupported BTF signature. The canonical-set composed KVM result and the
 distinction between ABI eligibility and live execution are in
 `runtime/composed-canonical.md`.
 
+For a read-only `void *` argument, `pointer_refinement.py` can infer a single
+concrete struct from direct source IR GEPs and require that struct in the
+matching image's BTF. Passing its JSON to both `generate.py` and `entry.py`
+keeps the native `void *` ABI while giving the provider a typed accessor.
+The source cannot pass the argument elsewhere or use it as another type;
+the stock verifier still checks each dereference. The `should_flush_tlb`
+four-vCPU result is in `runtime/composed-canonical.md`.
+
 `entry.py` links a real-argument raw-tracepoint entry to the lowered source
 function in a matching-image ABI module and removes the former zero-argument
 load probe. It uses the generated type-specific kfuncs for pointers and

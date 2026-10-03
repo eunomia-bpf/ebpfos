@@ -30,11 +30,11 @@
   KVM: 13/13 admitted, 12 exercised, 1,167 compiled calls, zero fallbacks,
   identical BusyBox output; `exact_match` added one compiled call. Raw:
   `results/r-pointer-identity-20261003/{fresh-char,thirteen}/console.log`.
-- The canonical route image has 93/101 matching BTF signatures. Fixed
-  16–32-byte word-array copy-in moved admission from 19 to 20/101; 18
-  providers were exercised, 450 compiled calls, zero fallbacks, identical
-  BusyBox output in four-vCPU KVM. `fast_mix` ran two compiled calls.
-  Raw: `results/r-word-array-route-20261003/twenty-exercised/console.log`.
+- The canonical route image has 93/101 matching BTF signatures. Read-only
+  void-pointer refinement moved admission from 20 to 21/101 and live
+  exercise from 18 to 19: 398 compiled calls, zero fallbacks, identical
+  BusyBox output in four-vCPU KVM. `should_flush_tlb` ran twice.
+  Raw: `results/r-void-refinement-20261003/twentyone/console.log`.
 - The frozen route cohort census was 260 compiled / 101 verified (+0/+0
   from this route-only step); newer M2 rounds have their own set results.
   Next: other borrowed-pointer writes and unsupported source ABIs.

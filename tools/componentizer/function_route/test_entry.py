@@ -6,6 +6,7 @@ import unittest
 from entry import build_arg_helper, build_entry
 from output_contract import contract, scalar_inout_contract, word_array_inout_contract
 from generate import arg_word_kfunc, generate
+from pointer_refinement import refinements
 from identity_contract import contract as identity_contract
 
 
@@ -125,6 +126,33 @@ class SourcePrototypeTest(unittest.TestCase):
         self.assertIsNone(word_array_inout_contract(
             ir.replace(' ret void', ' call void @effect()\n ret void'),
             'target', btf))
+
+    def test_readonly_void_pointer_refines_to_unique_btf_struct(self):
+        btf = {1: ['STRUCT', 'item', 'size=16 vlen=1', [('value', 3, 64)]],
+               2: ['PTR', '', 'type_id=0', []],
+               3: ['INT', 'unsigned long long', 'size=8 encoding=(none)', []],
+               4: ['FUNC_PROTO', '', 'ret_type_id=3 vlen=1', [('arg', 2)]],
+               5: ['FUNC', 'target', 'type_id=4 linkage=global', []]}
+        ir = ('define i64 @target(ptr nocapture readonly %arg) {\n'
+              ' %field = getelementptr inbounds %struct.item, ptr %arg, i64 0, i32 0\n'
+              ' %value = load i64, ptr %field\n'
+              ' ret i64 %value\n}\n')
+        refined = refinements(ir, 'target', btf)
+        self.assertEqual(refined, {'0': 'struct item *'})
+        stubs = generate(None, ['target'], {'target': ['u64', ['void *']]},
+                         pointer_refinements={'target': refined})
+        self.assertIn('struct item * bpf_ebpfos_function_arg_', stubs)
+        helper = build_arg_helper('target', 'u64', ['void *'], {0},
+                                  pointer_refinements=refined)
+        self.assertIn('extern struct item * bpf_ebpfos_function_arg_', helper)
+        self.assertEqual(refinements(
+            ir.replace('readonly ', ''), 'target', btf), {})
+        self.assertEqual(refinements(
+            ir.replace(' ret i64 %value', ' call void @escape(ptr %arg)\n ret i64 %value'),
+            'target', btf), {})
+        self.assertEqual(refinements(
+            ir.replace(' ret i64 %value', ' call void @escape(ptr %field)\n ret i64 %value'),
+            'target', btf), {})
 
     def test_nested_parameter_attributes_do_not_split_arguments(self):
         ir = ('define internal fastcc i32 @target('

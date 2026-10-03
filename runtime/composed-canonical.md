@@ -167,3 +167,52 @@ objects and 101 stock-verifier admissions**; this route-only change adds
 **+0/+0** to that census and did not rerun it. Newer compiler rounds are
 tracked in `experiments/m2-busybox-set/STATUS.md`. The other 81 admissions
 are not claimed as composed.
+
+## Source-checked void pointer refinement
+
+The next generic scanner found that the read-only `void *` argument of
+`should_flush_tlb` is used solely as `struct flush_tlb_info *` in its source
+IR. The matching image has one BTF struct of that name. The generated kfunc
+accessor uses the concrete type while the native stub retains its `void *`
+signature. The stock verifier admitted the provider and it executed through
+L1. All 93 saved function signatures matched the rebuilt image's BTF; its
+bzImage SHA-256 is
+`817e84fa01931ce5ffe7ccd1d45e68568172fd04cca3cb4711f801de4b7c328b`.
+
+The four-vCPU, 3-GiB KVM guest produced `EBPFOS\nhello from the initramfs\n`
+on both native and substituted paths, with `first_divergence=-1`. All 21
+selected providers admitted, 19 received compiled calls, and there were
+**398 compiled calls**, zero fallbacks, and zero trace drops or overruns.
+`should_flush_tlb` contributed two compiled calls. Raw:
+`results/r-void-refinement-20261003/twentyone/console.log`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 14 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 54 |
+| `calc_wheel_index` | 5 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 20 |
+| `d_op_flags` | 4 |
+| `exact_match` | 0 |
+| `fast_mix` | 2 |
+| `inode_just_drop` | 4 |
+| `irq_fpu_usable` | 2 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 12 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 117 |
+| `rw_verify_area` | 53 |
+| `set_normalized_timespec64` | 6 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 13 |
+| `tracefs_d_revalidate` | 18 |
+
+The route moves from **20 to 21 of 101** verified functions admitted and
+from **18 to 19** exercised in this command window. The 398-call total is
+timing-sensitive and is not comparable with the prior 450-call window.
+The frozen route cohort's 999-function census stays **260 BPF compiled and
+101 stock-verifier admitted** (**+0/+0** from this route-only step). The
+other 80 admissions are not claimed as composed.
