@@ -252,3 +252,22 @@ transitions, and this probe does not compose a BusyBox component.
 The BusyBox residue ranks `mov %cr0,$0`, `mov %cr2,$0`, and `mov %cr4,$0` at
 102–104; each reaches 485 executed functions and has zero sole-form functions.
 `MOV64cr` writes remain `semantic_proof_needed` in the candidate table.
+
+The canonical 999-function cohort was rerun at parent `ddf17dc8` with the
+published matching image, IR, CPU feature snapshot, bound pairs, and lowering
+table. Three four-vCPU KVM batches produced 260 BPF objects and 95 ordinary
+stock-verifier admissions. The published 81-function dead-entry retry was
+also rerun in four-vCPU KVM: 81 BPF objects and six admissions. Thus the full
+canonical total remains **260/999 BPF and 101/999 stock-verifier admitted**,
+the same as the `ad788e7a` round. All codegen and admission results match
+function by function; only `update_rq_clock` changed failure label from
+`libbpf_load_failed` to `verifier_pointer_type`. Raw output is under
+`results/q-kop-post-cr-reads-current-20261003/`,
+`results/q-kop-post-cr-reads-retry-20261003/`, and the corresponding
+`results/p-kop-opcodes/canonical-post-cr-reads-{current,retry}.log` files.
+The first diagnostic rerun with the older section-off table is preserved in
+`results/q-kop-post-cr-reads-20261003/`; its ordinary 260/95 result is not
+the comparison used here. The pinned guest image lacks the new CR descriptors,
+and P has not lowered these source forms to them; the attributable gain in
+verified or composed BusyBox functions is zero. Arena compat isolation is not
+verification, and no new composed BusyBox takeover was measured.
