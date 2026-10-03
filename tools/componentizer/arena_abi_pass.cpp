@@ -386,7 +386,7 @@ public:
   }
 };
 
-// Lower ((u64 * u64) + u64) >> shift when only its low 64 result is used.
+// Lower unsigned wide products whose shifted result fits in 64 bits.
 // Keep both product words: a wrapping 64-bit multiply alone loses the carry
 // that a right shift can move back into the result.
 class LowerWideMulShift : public PassInfoMixin<LowerWideMulShift> {
@@ -410,13 +410,43 @@ public:
 
     unsigned lowered = 0;
     for (TruncInst *truncation : truncations) {
-      if (!truncation->getType()->isIntegerTy(64) ||
+      if (!truncation->getType()->isIntegerTy() ||
+          truncation->getType()->getIntegerBitWidth() > 64 ||
           !truncation->getOperand(0)->getType()->isIntegerTy(128))
         continue;
       auto *shift = dyn_cast<BinaryOperator>(truncation->getOperand(0));
       if (!shift || shift->getOpcode() != Instruction::LShr ||
           !shift->hasOneUse())
         continue;
+      auto *plainMultiply = dyn_cast<BinaryOperator>(shift->getOperand(0));
+      auto *amount32 = dyn_cast<ConstantInt>(shift->getOperand(1));
+      if (plainMultiply && plainMultiply->getOpcode() == Instruction::Mul &&
+          plainMultiply->hasOneUse() && amount32 &&
+          amount32->equalsInt(32)) {
+        Value *wide = operand64(plainMultiply->getOperand(0));
+        Value *narrow = operand64(plainMultiply->getOperand(1));
+        if (wide && narrow && !narrow->getType()->isIntegerTy(32))
+          std::swap(wide, narrow);
+        if (wide && narrow && narrow->getType()->isIntegerTy(32)) {
+          IRBuilder<> builder(truncation);
+          builder.SetCurrentDebugLocation(truncation->getDebugLoc());
+          wide = builder.CreateZExtOrTrunc(wide, builder.getInt64Ty());
+          narrow = builder.CreateZExt(narrow, builder.getInt64Ty());
+          Value *low = builder.CreateAnd(wide,
+                                         builder.getInt64(0xffffffffULL));
+          Value *high = builder.CreateLShr(wide, 32);
+          Value *result = builder.CreateAdd(
+              builder.CreateLShr(builder.CreateMul(low, narrow), 32),
+              builder.CreateMul(high, narrow));
+          result = builder.CreateTruncOrBitCast(result, truncation->getType());
+          truncation->replaceAllUsesWith(result);
+          truncation->eraseFromParent();
+          RecursivelyDeleteTriviallyDeadInstructions(shift);
+          ++lowered;
+          continue;
+        }
+      }
+      if (!truncation->getType()->isIntegerTy(64)) continue;
       auto *sum = dyn_cast<BinaryOperator>(shift->getOperand(0));
       if (!sum || sum->getOpcode() != Instruction::Add || !sum->hasOneUse())
         continue;
