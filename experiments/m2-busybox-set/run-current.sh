@@ -76,6 +76,7 @@ run_set() {
     --checked-root-mode all-bounded --checked-root-entries 16 \
     --entry-pointer-fields --entry-pointer-graph --entry-graph-arguments \
     --entry-inline-target --entry-context \
+    --no-lower-cttz --no-lower-dynamic-memset \
     --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"
 }
 run_set "$raw" "$raw/functions.txt" "$@"
@@ -97,5 +98,16 @@ if [ -n "${M2_ABI_RETRY_REVISION:-}" ]; then
       "$@" --abi-revision "$M2_ABI_RETRY_REVISION"
     python3 "$root/experiments/m2-busybox-set/select-abi-memory.py" \
       select "$current" "$raw/abi-memory-retry" "$raw/abi-memory-merged"
+    current=$raw/abi-memory-merged
+  fi
+fi
+if [ -n "${M2_ROOT_RETRY_REVISION:-}" ]; then
+  python3 "$root/experiments/m2-busybox-set/select-root-retry.py" \
+    list "$current" "$raw/root-retry-functions.txt"
+  if [ -s "$raw/root-retry-functions.txt" ]; then
+    run_set "$raw/root-retry" "$raw/root-retry-functions.txt" \
+      "$@" --checked-output-root-revision "$M2_ROOT_RETRY_REVISION"
+    python3 "$root/experiments/m2-busybox-set/select-root-retry.py" \
+      select "$current" "$raw/root-retry" "$raw/root-retry-merged"
   fi
 fi
