@@ -127,11 +127,14 @@ qemu_status=$?
 set -e
 grep -o 'GUEST_LINUX_RC=[0-9]*' "$out/console.log" || true
 if grep -q 'GUEST_LINUX_RC=0' "$out/console.log"; then
+	# Persist the host verdict too: the guest log alone does not record which
+	# adapter ran, so a native-vs-native replay could satisfy a naive check.
 	printf 'DIFTTEST_KVM_PASS %s %s(host) vs %s(guest): 0 divergences seed=%s qemu=%s out=%s\n' \
-		"$kind" linux "$adapter" "$seed" "$qemu_status" "$out"
+		"$kind" linux "$adapter" "$seed" "$qemu_status" "$out" \
+		| tee "$out/verdict.txt"
 	exit 0
 fi
 printf 'DIFTTEST_KVM_FAIL %s adapter=%s seed=%s qemu=%s out=%s\n' \
-	"$kind" "$adapter" "$seed" "$qemu_status" "$out"
+	"$kind" "$adapter" "$seed" "$qemu_status" "$out" | tee "$out/verdict.txt"
 tail -25 "$out/console.log"
 exit 1

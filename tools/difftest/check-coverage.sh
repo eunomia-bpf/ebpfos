@@ -80,6 +80,15 @@ for src, r in covered.items():
         if "GUEST_LINUX_RC=0" not in text:
             missing.append((src, ev, "no GUEST_LINUX_RC=0 verdict"))
             continue
+        # The guest log does not name the adapter, so require the persisted
+        # host verdict to record the differential actually ran against the
+        # component (a native-vs-native replay would otherwise pass).
+        verdict = os.path.join(root, ev, "difftest", "verdict.txt")
+        if not os.path.isfile(verdict) or \
+                "vs component(guest)" not in open(verdict, encoding="utf-8",
+                                                  errors="replace").read():
+            missing.append((src, ev, "no 'vs component(guest)' host verdict"))
+            continue
         # net_device_ops evidence carries the observed effect mask and fault
         # count (M3_NET_STATS); bind them to the manifest claim.
         if r["route"] == "net_device_ops":

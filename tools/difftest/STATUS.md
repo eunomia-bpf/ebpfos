@@ -93,7 +93,12 @@ all three passing packages re-run from the newest batch packages
 (`results/m3-batch-live-coherent-20261002/packages/`) with 0 divergences,
 `GUEST_LINUX_RC=0` — `contributor-reverify-dummy-20261002T215825Z` (`component=405
 mask=0x7e`), `contributor-reverify-veth-20261002T215943Z` (`component=190 mask=0x92`),
-`contributor-reverify-char-20261002T220021Z` (generated `provider.bpf.o`). `M3_PACKAGE_DIR`
+`contributor-reverify-char-20261002T220021Z` (generated `provider.bpf.o`). The
+manifest's evidence now points at the re-run with persisted verdicts:
+`contributor-char-verdict-20261003T000758Z`, `contributor-dummy-verdict-20261003T000806Z`
+(`component=401 mask=0x7e`), `contributor-veth-verdict-20261003T000835Z`
+(`component=190 mask=0x92`), each `verdict.txt` naming `vs component(guest)`.
+`M3_PACKAGE_DIR`
 on the char driver now takes a `build.py` package directly, so this is
 reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
@@ -109,9 +114,12 @@ Coverage guard: `packages.tsv` lists the passing generated packages
 scans every batch coverage table under `results/` for
 `package_compile=load=takeover=pass` rows, and asserts each is in the
 manifest with an evidence `console.log` that records `GUEST_LINUX_RC=0` (a
-passing verdict, not just a present file); for `net_device_ops` rows it also
-binds the row's `package_mask` to the `mask=` the evidence's `M3_NET_STATS`
-records and requires `faults=0`, so a stale or wrong mask claim fails.  A
+passing verdict, not just a present file) and a `difftest/verdict.txt`
+recording `vs component(guest)` — the guest log does not name the adapter, so
+without this a native-vs-native replay could pass.  For `net_device_ops` rows
+it also binds the row's `package_mask` to the `mask=` the evidence's
+`M3_NET_STATS` records and requires `faults=0`, so a stale or wrong mask
+claim fails.  A
 full-pass row outside the mirrored fixture set is reported (`OFF_ADMITTED`)
 and fails the check rather than being silently dropped, while any uncovered
 source or unrecorded fixture fails too.  It also parses `run.py`'s `FIXTURES`
