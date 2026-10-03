@@ -132,6 +132,14 @@ define i64 @lift_sarq(i64 %old) {
   %v = call i64 asm "sarq $$3,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %old)
   ret i64 %v
 }
+define i32 @lift_addneg(i32 %a) {
+  %v = call i32 asm "addl $$-1,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i32 @lift_andneg(i32 %a) {
+  %v = call i32 asm "andl $$-16,$0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
 define i32 @lift_sequence(i32 %a, i32 %b) {
   %v = call i32 asm "movl $1,$0; addl $2,$0", "=r,r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %b)
   ret i32 %v
@@ -146,6 +154,7 @@ HARNESS = r'''
 DEC2_32(bsf32) DEC2_32(bsr32) DEC1_32(mov) DEC2_32(add) DEC2_32(sub)
 DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
 DEC1_32(ori) DEC1_32(xori) DEC1_32(shl) DEC1_32(shr) DEC1_32(sar) DEC2_32(sequence)
+DEC1_32(addneg) DEC1_32(andneg)
 DEC1_64(bsr64) DEC2_64(bsr64_tied) DEC1_64(movq) DEC2_64(addq) DEC2_64(subq)
 DEC2_64(andq) DEC2_64(orq) DEC2_64(xorq) DEC1_64(addqi) DEC1_64(andqi)
 DEC1_64(shlq) DEC1_64(shrq) DEC1_64(sarq)
@@ -171,6 +180,7 @@ int main(void) {
     CHECK2_32(and); CHECK2_32(or); CHECK2_32(xor); CHECK2_32(sequence);
     CHECK1_32(mov); CHECK1_32(addi); CHECK1_32(subi); CHECK1_32(andi);
     CHECK1_32(ori); CHECK1_32(xori); CHECK1_32(shl); CHECK1_32(shr); CHECK1_32(sar);
+    CHECK1_32(addneg); CHECK1_32(andneg);
     CHECK2_64(addq); CHECK2_64(subq); CHECK2_64(andq); CHECK2_64(orq); CHECK2_64(xorq);
     CHECK1_64(movq); CHECK1_64(addqi); CHECK1_64(andqi);
     CHECK1_64(shlq); CHECK1_64(shrq); CHECK1_64(sarq);
@@ -187,7 +197,7 @@ int main(void) {
       return 1;
     }
   }
-  puts("30 MC opcode fixtures x 100000 inputs: match");
+  puts("32 MC opcode fixtures x 100000 inputs: match");
 }
 '''
 
