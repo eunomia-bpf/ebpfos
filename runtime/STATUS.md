@@ -25,7 +25,7 @@
   through invocation-scoped kfuncs; full-width output and native fallback
   use the existing non-sleepable L1 route and drain. Pinned kernel objects build.
 - Real 4-vCPU KVM: 43 real-argument objects, 11 stock-verifier admissions;
-  the strict 43-provider gate fails. The 11 admitted providers pass with nine
+  the strict 43-provider gate fails. The 11 admitted providers pass with ten
   exercised, 699 compiled calls, and identical BusyBox output. Raw:
   `results/r-composed-wide-20261003/{all43-strict,admitted11}/console.log`.
 - Earlier paired metrics: bounded-array +0/+1, entry O2 +3/+9, and dead-entry

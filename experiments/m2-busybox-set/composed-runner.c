@@ -208,7 +208,8 @@ int main(void)
 {
 	char native[256], compiled[256];
 	uint64_t native_calls, traced_calls, component_calls = 0;
-	int ctl, native_length, compiled_length, admitted = 0, mismatch = -1;
+	int ctl, native_length, compiled_length, admitted = 0, exercised = 0;
+	int mismatch = -1;
 	size_t i;
 	if (load_provider_names()) {
 		puts("COMPOSED_FAIL provider manifest");
@@ -252,6 +253,8 @@ int main(void)
 			goto fail;
 		delta = providers[i].route.component_calls - providers[i].before;
 		component_calls += delta;
+		if (delta)
+			exercised++;
 		printf("COMPOSED_PROVIDER symbol=%s compiled_calls=%llu fallback=%llu provider=%u epoch=%llu\n",
 		       providers[i].name, (unsigned long long)delta,
 		       (unsigned long long)providers[i].route.native_fallbacks,
@@ -272,8 +275,9 @@ int main(void)
 		}
 	if (mismatch < 0 && native_length != compiled_length)
 		mismatch = (int)i;
-	printf("COMPOSED_RESULT selected=%zu substituted=%d compiled_calls=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
-	       provider_count, admitted, (unsigned long long)component_calls,
+	printf("COMPOSED_RESULT selected=%zu substituted=%d exercised=%d compiled_calls=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
+	       provider_count, admitted, exercised,
+	       (unsigned long long)component_calls,
 	       (unsigned long long)traced_calls, (unsigned long long)native_calls,
 	       traced_calls ? (double)component_calls / (double)traced_calls : 0.0,
 	       mismatch);
