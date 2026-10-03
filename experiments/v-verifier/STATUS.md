@@ -42,6 +42,37 @@ The 75 remaining missing-BTF failures include live static-call symbols that
 need update-preserving binding; I owns indirect calls. Verifier admission is
 not live composed execution, and arena compat isolation is not verification.
 
+## Indexed per-CPU null edge and pointer-type rejections
+
+The machine-import pass turns an indexed per-CPU address into helper 153 and
+adds a null branch before using the pointer. That compiler-generated branch
+returned immediately even when a source `preempt_disable()` had executed.
+For `set_next_task_idle`, the stock verifier reported `BPF_EXIT instruction in
+main prog cannot be used inside bpf_preempt_disable-ed region` on that edge.
+The generic rule now computes the matched preemption depth through the source
+control-flow graph. If every path to the generated branch has the same known
+depth, the null edge calls `bpf_preempt_enable()` that many times before
+returning. Ambiguous depths retain the old output; valid helper results still
+follow the source path. The one-function KVM trial is in
+`results/v-preempt-null-one-20261003/`.
+
+A full 999-function rerun with the same pinned compiler, image, IR, and M2
+retry is in `results/v-preempt-balance-999-20261003/`. It compiled **260**
+and admitted **101**, unchanged from the native-reference baseline. The
+pointer-type first failures moved **35 to 34**; invalid-access first failures
+moved **30 to 31**. `set_next_task_idle` alone changed class: after the
+balanced null edge, verification reaches a scalar dereference of a pointer
+loaded from per-CPU compatibility storage. No other per-function compiler or
+verifier outcome changed. The measured gain in admitted functions is **0**;
+the previously measured four composed BusyBox functions are unchanged.
+
+The remaining invalid-access cases include pointers loaded from copied data
+maps that become verifier scalars, and null synthetic entry arguments whose
+native typed roots are unavailable. A generic fix needs a value-preserving,
+typed component binding for those edges. Reading arbitrary scalar addresses
+through a probe helper or casting them to a BTF type would conceal the missing
+pointer proof and is not an accepted verifier fix.
+
 ## Historical 993-function audit
 
 Input: the older 993-function selection in

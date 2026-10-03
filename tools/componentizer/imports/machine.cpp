@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0
 /* Lower x86 cycle-counter imports before retargeting the linked IR to BPF. */
 #include "llvm/ADT/STLExtras.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Dominators.h"
+#include "llvm/IR/CFG.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
@@ -15,6 +17,8 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/Local.h"
+
+#include <optional>
 
 using namespace llvm;
 
@@ -751,6 +755,49 @@ static int preemptCountKind(const InlineAsm &assembly, const CallBase &call) {
   return -1;
 }
 
+// An indexed per-CPU helper can fail before the source's preempt_enable().
+// Only synthesize an enable on that generated edge when every path to the
+// helper has the same, explicitly matched preemption depth.
+static std::optional<unsigned> preemptDepthBefore(Instruction *target) {
+  Function &function = *target->getFunction();
+  DenseMap<const BasicBlock *, unsigned> incoming;
+  SmallVector<const BasicBlock *, 16> pending;
+  incoming[&function.getEntryBlock()] = 0;
+  pending.push_back(&function.getEntryBlock());
+  std::optional<unsigned> atTarget;
+  for (size_t index = 0; index < pending.size(); ++index) {
+    const BasicBlock *block = pending[index];
+    unsigned depth = incoming.lookup(block);
+    for (const Instruction &instruction : *block) {
+      if (&instruction == target) atTarget = depth;
+      auto *call = dyn_cast<CallBase>(&instruction);
+      auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
+      int kind = assembly ? preemptCountKind(*assembly, *call) : -1;
+      if (kind < 0 && call && call->getCalledFunction()) {
+        StringRef name = call->getCalledFunction()->getName();
+        if (name == "bpf_preempt_disable") kind = 0;
+        else if (name == "bpf_preempt_enable") kind = 1;
+      }
+      if (kind == 0) {
+        if (++depth > 8) return std::nullopt;
+      } else if (kind == 1) {
+        if (!depth) return std::nullopt;
+        --depth;
+      }
+    }
+    for (const BasicBlock *next : successors(block)) {
+      auto found = incoming.find(next);
+      if (found == incoming.end()) {
+        incoming[next] = depth;
+        pending.push_back(next);
+      } else if (found->second != depth) {
+        return std::nullopt;
+      }
+    }
+  }
+  return atTarget;
+}
+
 static GlobalVariable *percpuGlobal(
     Value *pointer, const SmallPtrSetImpl<GlobalVariable *> &percpu) {
   auto *global = dyn_cast<GlobalVariable>(pointer->stripPointerCasts());
@@ -819,6 +866,7 @@ static bool lowerIndexedPerCpuPointers(
     Value *helper = ConstantExpr::getIntToPtr(
         ConstantInt::get(builder.getInt64Ty(), 153), builder.getPtrTy());
     Value *pointer = builder.CreateCall(type, helper, {site.global, site.cpu});
+    std::optional<unsigned> preemptDepth = preemptDepthBefore(site.cast);
     BasicBlock *current = site.cast->getParent();
     BasicBlock *valid = current->splitBasicBlock(site.cast->getNextNode(),
                                                   "percpu.valid");
@@ -828,6 +876,13 @@ static bool lowerIndexedPerCpuPointers(
     builder.SetInsertPoint(current);
     builder.CreateCondBr(builder.CreateIsNotNull(pointer), valid, invalid);
     builder.SetInsertPoint(invalid);
+    if (preemptDepth)
+      for (unsigned count = 0; count < *preemptDepth; ++count) {
+        FunctionCallee enable = function.getParent()->getOrInsertFunction(
+            "bpf_preempt_enable", FunctionType::get(builder.getVoidTy(), false));
+        cast<Function>(enable.getCallee())->setSection(".ksyms");
+        builder.CreateCall(enable);
+      }
     if (function.getReturnType()->isVoidTy()) builder.CreateRetVoid();
     else builder.CreateRet(Constant::getNullValue(function.getReturnType()));
     site.cast->replaceAllUsesWith(pointer);
