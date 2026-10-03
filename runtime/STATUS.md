@@ -27,11 +27,12 @@
 - Cleanup fallout is resolved: closure tests no longer import the deleted
   successor runtime, call variants do not require its caller emitter, and
   the provider oracle describes direct publication. Host checks pass.
-- Matching-image BusyBox bounded-root set: 123/1,021 BPF, 28/1,021 stock
-  verifier admissions. Bounded memset gained `init_file` over 123/27, with
-  no losses. Both arms completed four-vCPU KVM batches. Raw:
-  `results/r-busybox-root-memset-20261002/full/`; report:
-  `runtime/busybox-root-memset.md`. Pipe-write slice remains 1/16.
+- Matching-image BusyBox census: default bounded synthetic entry state gives
+  130/1,021 BPF and 31/1,021 stock-verifier admissions, versus 130/20 with
+  unbound entries. Eleven admissions gained, none lost, in paired four-vCPU
+  KVM runs. Raw: `results/r-busybox-root-paired-20261003/control/` and
+  `results/r-busybox-root-default-20261003/candidate/`; report:
+  `runtime/busybox-checked-entry-default.md`.
 - Next: derive input/output extents and ownership from component contracts
   before live takeover. Synthetic-entry admission is not execution or Linux
   object identity; arena compat safety is isolation, not verification.

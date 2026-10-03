@@ -1,8 +1,9 @@
 # Diagnostic map root for a synthetic component entry
 
-`pass.cpp` replaces one null pointer argument at `f_probe_entry`'s call to
-`P_ROOT_TARGET` with a checked `bpf_map_lookup_elem` result. Set the zero-based
-`P_ROOT_ARG_INDEX`; the pass fails if that argument is not a null pointer.
+`pass.cpp` replaces eligible null pointer arguments at `f_probe_entry`'s call
+to `P_ROOT_TARGET` with checked `bpf_map_lookup_elem` results. Set the
+zero-based `P_ROOT_ARG_INDEX` or a selection mode; an explicit index fails if
+that argument is not a null pointer.
 Compile `map.c` with `P_ROOT_BYTES` set to the accessible byte extent and
 link it with the source closure before running `p-entry-root,verify`.
 `P_ROOT_ARG_INDEX=first-output` selects the first null pointer argument used
@@ -20,6 +21,8 @@ using the argument index as the key. Compile `map.c` with
 `P_ROOT_ENTRIES` at least as large as the number of candidate arguments and
 set the same value in the pass environment. Distinct diagnostic roots do not
 establish native pointer aliasing.
+The whole-kernel load census uses this mode by default with 16 values of
+4096 bytes. Pass `--checked-output-root 0` to measure the unbound entry.
 `experiments/p-planner/entry-root/build-current.sh` records one exact build;
 `run-current-kvm.sh` replays it on the saved current kernel image.
 `build-timer-current.sh` uses the same pass for a saved `hrtimer_active`

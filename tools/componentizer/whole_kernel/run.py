@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Census each defined function of a pinned Clang LTO link unit."""
+"""Census each defined function of a pinned Clang LTO link unit.
+
+The default load probe binds provably bounded pointer inputs to synthetic map
+state. It measures verifier admission, not live Linux-object execution.
+"""
 
 import argparse
 import base64
@@ -377,16 +381,16 @@ def main():
     parser.add_argument("--constant-callbacks", action="store_true",
                         help="copy constant callback bodies and specialize internal calls")
     parser.add_argument("--checked-output-root", "--checked-root-bytes",
-                        dest="checked_output_root", type=int, default=0,
-                        help="bind one fixed-offset entry argument to a checked map value of this size")
+                        dest="checked_output_root", type=int, default=4096,
+                        help="bytes per bounded synthetic entry value; 0 disables binding")
     parser.add_argument("--checked-root-mode",
                         choices=("first-output", "first-input", "first-bounded",
                                  "all-bounded"),
-                        default="first-output",
+                        default="all-bounded",
                         help="select a bounded output or direct-read input argument")
-    parser.add_argument("--checked-root-entries", type=int, default=1,
+    parser.add_argument("--checked-root-entries", type=int, default=16,
                         help="number of independent checked map values")
-    parser.add_argument("--checked-output-root-revision", default="HEAD",
+    parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
     parser.add_argument("--start", type=int, default=0)
@@ -420,9 +424,11 @@ def main():
     revision = subprocess.check_output(
         ["git", "rev-parse", args.pass_revision or "HEAD"], cwd=ROOT,
         text=True).strip()
-    root_revision = (subprocess.check_output(
-        ["git", "rev-parse", args.checked_output_root_revision], cwd=ROOT,
-        text=True).strip() if args.checked_output_root else None)
+    root_revision = None
+    if args.checked_output_root:
+        root_revision = subprocess.check_output(
+            ["git", "rev-parse", args.checked_output_root_revision or revision],
+            cwd=ROOT, text=True).strip()
     inputs = {
         "revision": revision, "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
