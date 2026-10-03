@@ -26,6 +26,7 @@
 using namespace llvm;
 namespace {
 using Field = std::pair<StructType *, unsigned>;
+static DISubroutineType *abiPrototype(Module &, FunctionType *);
 
 // GEP types survive opaque pointers. Only a final struct member identifies
 // an ops slot; array indices and unknown arithmetic retain the type universe.
@@ -78,21 +79,62 @@ static Field field(Value *pointer) {
 struct Candidates : PassInfoMixin<Candidates> {
   std::map<Field, std::set<Function *>> slots;
   std::set<Field> unknown;
+  std::map<Field, std::set<GlobalVariable *>> keySlots;
+  std::set<Field> knownSlots;
   void initializer(Constant *value) {
     if (auto *shape = dyn_cast<StructType>(value->getType())) {
       for (unsigned i = 0; i < shape->getNumElements(); ++i) {
         Constant *member = value->getAggregateElement(i);
         if (!member) continue;
+        if (member->getType()->isPointerTy()) knownSlots.insert({shape, i});
         if (auto *target = dyn_cast<Function>(member->stripPointerCastsAndAliases()))
           slots[{shape, i}].insert(target);
+        if (auto *key = dyn_cast<GlobalVariable>(member->stripPointerCastsAndAliases()))
+          if (key->getName().starts_with("__SCK__")) keySlots[{shape, i}].insert(key);
         initializer(member);
       }
     } else if (isa<ConstantArray>(value)) {
       for (Value *operand : value->operands()) initializer(cast<Constant>(operand));
     }
   }
+  // Resolve installed values through constants, selects/PHIs, typed table
+  // fields and direct callers. An unresolved edge keeps the signature universe.
+  bool installed(Value *value, bool keys, std::set<Value *> &values,
+                 SmallPtrSetImpl<Value *> &active) {
+    value = value->stripPointerCastsAndAliases();
+    if (isa<ConstantPointerNull>(value)) return true;
+    if ((!keys && isa<Function>(value)) || (keys && isa<GlobalVariable>(value) &&
+        value->getName().starts_with("__SCK__"))) { values.insert(value); return true; }
+    if (!active.insert(value).second) return false;
+    bool complete = false;
+    if (auto *load = dyn_cast<LoadInst>(value)) {
+      Field member = field(load->getPointerOperand());
+      complete = member.first && knownSlots.count(member) && !unknown.count(member);
+      if (keys) for (auto *key : keySlots[member]) values.insert(key);
+      else for (auto *target : slots[member]) values.insert(target);
+    } else if (auto *phi = dyn_cast<PHINode>(value)) {
+      complete = true;
+      for (Value *input : phi->incoming_values()) complete &= installed(input, keys, values, active);
+    } else if (auto *select = dyn_cast<SelectInst>(value)) {
+      complete = installed(select->getTrueValue(), keys, values, active);
+      complete &= installed(select->getFalseValue(), keys, values, active);
+    } else if (auto *arg = dyn_cast<Argument>(value)) {
+      Function *owner = arg->getParent();
+      complete = owner->hasLocalLinkage() && !owner->hasAddressTaken();
+      bool caller = false;
+      for (User *user : owner->users())
+        if (auto *call = dyn_cast<CallBase>(user))
+          if (call->getCalledOperand()->stripPointerCastsAndAliases() == owner) {
+            caller = true;
+            complete &= installed(call->getArgOperand(arg->getArgNo()), keys, values, active);
+          }
+      complete &= caller;
+    }
+    active.erase(value);
+    return complete;
+  }
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    slots.clear(); unknown.clear();
+    slots.clear(); unknown.clear(); keySlots.clear(); knownSlots.clear();
     DenseMap<FunctionType *, SmallVector<Function *>> types;
     for (Function &function : module)
       if (!function.isIntrinsic() && function.hasAddressTaken())
@@ -106,28 +148,123 @@ struct Candidates : PassInfoMixin<Candidates> {
           if (!slot.first || !store->getValueOperand()->getType()->isPointerTy()) continue;
           Value *value = store->getValueOperand()->stripPointerCastsAndAliases();
           if (auto *target = dyn_cast<Function>(value)) slots[slot].insert(target);
+          else if (auto *key = dyn_cast<GlobalVariable>(value); key && key->getName().starts_with("__SCK__"))
+            keySlots[slot].insert(key);
           else if (!isa<ConstantPointerNull>(value)) unknown.insert(slot);
         }
-    unsigned total = 0;
+    std::map<GlobalVariable *, std::set<Function *>> keyTargets;
+    std::set<GlobalVariable *> openKeys;
+    for (GlobalVariable &key : module.globals()) {
+      if (!key.getName().starts_with("__SCK__")) continue;
+      keyTargets[&key];
+      if (!key.hasInitializer()) { openKeys.insert(&key); continue; }
+      Constant *initial = key.getInitializer()->getAggregateElement(0U);
+      auto *target = initial ? dyn_cast<Function>(initial->stripPointerCastsAndAliases()) : nullptr;
+      if (target) keyTargets[&key].insert(target);
+      else if (!initial || !isa<ConstantPointerNull>(initial)) openKeys.insert(&key);
+    }
     for (Function &function : module)
       for (Instruction &instruction : instructions(function)) {
+        auto *store = dyn_cast<StoreInst>(&instruction);
+        if (!store || !store->getValueOperand()->getType()->isPointerTy() ||
+            function.getName() == "__static_call_update") continue;
+        Value *pointer = store->getPointerOperand()->stripPointerCastsAndAliases();
+        auto *directKey = dyn_cast<GlobalVariable>(pointer);
+        Field member = field(store->getPointerOperand());
+        if (!(directKey && keyTargets.count(directKey)) &&
+            !(member.first && member.first->getName() == "struct.static_call_key" && member.second == 0)) continue;
+        std::set<Value *> keys, targets;
+        SmallPtrSet<Value *, 32> active;
+        bool keyComplete = installed(pointer, true, keys, active);
+        bool targetComplete = installed(store->getValueOperand(), false, targets, active);
+        if (!keyComplete) for (auto &[key, unused] : keyTargets) keys.insert(key);
+        for (Value *value : keys) {
+          auto *key = cast<GlobalVariable>(value);
+          for (Value *target : targets) keyTargets[key].insert(cast<Function>(target));
+          if (!targetComplete) openKeys.insert(key);
+        }
+      }
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function)) {
+        auto *call = dyn_cast<CallBase>(&instruction);
+        auto *callee = call ? dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()) : nullptr;
+        if (!callee || callee->getName() != "__static_call_update" || call->arg_size() != 3) continue;
+        std::set<Value *> keys, targets;
+        SmallPtrSet<Value *, 32> active;
+        bool keyComplete = installed(call->getArgOperand(0), true, keys, active);
+        bool targetComplete = installed(call->getArgOperand(2), false, targets, active);
+        if (!keyComplete) for (auto &[key, unused] : keyTargets) keys.insert(key);
+        for (Value *value : keys) {
+          auto *key = cast<GlobalVariable>(value);
+          for (Value *target : targets) keyTargets[key].insert(cast<Function>(target));
+          if (!targetComplete) openKeys.insert(key);
+        }
+      }
+    SmallPtrSet<GlobalVariable *, 32> liveKeys;
+    // Preserve static adapters' inventories as names, not new whole-LTO
+    // definitions: the original splitter numbers definitions in module order.
+    NamedMDNode *staticCalls = module.getOrInsertNamedMetadata("ebpfos.static.calls");
+    for (Function &tramp : module) {
+      if (!tramp.getName().starts_with("__SCT__")) continue;
+      if (tramp.isVarArg()) report_fatal_error("variadic static trampoline is unsupported");
+      auto *key = module.getGlobalVariable("__SCK__" + tramp.getName().drop_front(7).str(), true);
+      if (!key) report_fatal_error("static trampoline has no whole-program key: " + tramp.getName());
+      bool narrowed = !openKeys.count(key) && !keyTargets[key].empty();
+      SmallVector<Function *> targets;
+      for (Function *target : types[tramp.getFunctionType()])
+        if (target->getCallingConv() == tramp.getCallingConv() &&
+            (!narrowed || keyTargets[key].count(target))) targets.push_back(target);
+      llvm::sort(targets, [](Function *a, Function *b) { return a->getName() < b->getName(); });
+      SmallVector<Metadata *> inventory = {MDString::get(module.getContext(),
+          ("static:" + key->getName() + (narrowed ? ":installed" : ":type")).str())};
+      for (Function *target : targets)
+        inventory.push_back(MDNode::get(module.getContext(), {
+            MDString::get(module.getContext(), target->getName()),
+            target->getSubprogram() ? target->getSubprogram()->getType() : nullptr}));
+      staticCalls->addOperand(MDNode::get(module.getContext(), {
+          MDString::get(module.getContext(), tramp.getName()),
+          MDString::get(module.getContext(), key->getName()),
+          MDNode::get(module.getContext(), inventory)}));
+    }
+    unsigned total = 0;
+    for (Function &function : module)
+      for (Instruction &instruction : make_early_inc_range(instructions(function))) {
         auto *call = dyn_cast<CallInst>(&instruction);
-        if (!call || isa<InlineAsm>(call->getCalledOperand()) ||
-            isa<Function>(call->getCalledOperand()->stripPointerCastsAndAliases())) continue;
+        if (!call || isa<InlineAsm>(call->getCalledOperand())) continue;
+        auto *direct = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+        GlobalVariable *key = nullptr;
+        if (direct) {
+          if (!direct->getName().starts_with("__SCT__")) continue;
+          key = module.getGlobalVariable("__SCK__" + direct->getName().drop_front(7).str(), true);
+          if (!key) report_fatal_error("static call has no whole-program key: " + direct->getName());
+          auto *shape = dyn_cast<StructType>(key->getValueType());
+          if (!shape || shape->isOpaque() || !shape->getNumElements() || !shape->getElementType(0)->isPointerTy())
+            report_fatal_error("static call key has no function-pointer first member");
+          IRBuilder<> builder(call);
+          builder.SetCurrentDebugLocation(call->getDebugLoc());
+          auto *current = builder.CreateLoad(builder.getPtrTy(), builder.CreateStructGEP(shape, key, 0), "static.current");
+          current->setVolatile(true); // static_call_query() / READ_ONCE(key->func)
+          current->setMetadata("ebpfos.static.key", MDNode::get(module.getContext(),
+              MDString::get(module.getContext(), key->getName())));
+          call->setCalledOperand(current);
+          liveKeys.insert(key);
+        }
         SmallVector<Function *> targets;
         Field slot = {nullptr, 0};
         if (auto *load = dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts()))
           slot = field(load->getPointerOperand());
-        bool narrowed = slot.first && slots.count(slot) && !unknown.count(slot);
+        bool narrowed = key ? !openKeys.count(key) && !keyTargets[key].empty() :
+            slot.first && slots.count(slot) && !unknown.count(slot);
         for (Function *target : types[call->getFunctionType()]) {
           if (target->getCallingConv() != call->getCallingConv()) continue;
-          if (narrowed && !slots[slot].count(target)) continue;
+          if (narrowed && !(key ? keyTargets[key].count(target) : slots[slot].count(target))) continue;
           targets.push_back(target);
         }
         llvm::sort(targets, [](Function *a, Function *b) { return a->getName() < b->getName(); });
         SmallVector<Metadata *> metadata;
-        metadata.push_back(MDString::get(module.getContext(), narrowed ?
-            (slot.first->getName() + ":" + Twine(slot.second)).str() : "type"));
+        std::string label = key ? ("static:" + key->getName() + (narrowed ? ":installed" : ":type")).str() :
+            narrowed ? (slot.first->getName() + ":" + Twine(slot.second)).str() : "type";
+        metadata.push_back(MDString::get(module.getContext(), label));
         for (Function *target : targets) {
           DISubprogram *source = target->getSubprogram();
           metadata.push_back(MDNode::get(module.getContext(), {
@@ -138,6 +275,16 @@ struct Candidates : PassInfoMixin<Candidates> {
                << '\t' << targets.size() << '\t'
                << cast<MDString>(metadata.front())->getString() << '\n';
       }
+    // A copied initializer would freeze the boot target. Import the actual
+    // mutable Linux key. Dispatch uses the stock fault-safe kernel read helper
+    // because ordinary data keys need not be represented in kernel BTF.
+    for (GlobalVariable *key : liveKeys) {
+      key->setInitializer(nullptr);
+      key->setConstant(false);
+      key->setLinkage(GlobalValue::ExternalLinkage);
+      key->setVisibility(GlobalValue::DefaultVisibility);
+      key->setSection(".ksyms");
+    }
     return PreservedAnalyses::none();
   }
 };
@@ -364,6 +511,40 @@ static GlobalVariable *counterStorage(Module &module, bool bpf) {
   return global;
 }
 
+static void readStaticKey(LoadInst *load, StringRef name,
+    const std::map<std::string, uint64_t> &addresses,
+    DenseMap<Function *, AllocaInst *> &slots) {
+  auto address = addresses.find(name.str());
+  if (address == addresses.end()) report_fatal_error("missing native address for static key: " + name);
+  Function *owner = load->getFunction();
+  AllocaInst *&slot = slots[owner];
+  if (!slot) {
+    IRBuilder<> entry(&*owner->getEntryBlock().getFirstInsertionPt());
+    slot = entry.CreateAlloca(entry.getInt64Ty(), nullptr, "static.key.value");
+    slot->setAlignment(Align(8));
+  }
+  BasicBlock *before = load->getParent();
+  BasicBlock *ready = before->splitBasicBlock(load, "static.key.ready");
+  before->getTerminator()->eraseFromParent();
+  IRBuilder<> builder(before);
+  builder.SetCurrentDebugLocation(load->getDebugLoc());
+  builder.CreateStore(builder.getInt64(0), slot);
+  FunctionType *type = FunctionType::get(builder.getInt64Ty(),
+      {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
+  Value *helper = ConstantExpr::getIntToPtr(builder.getInt64(113), builder.getPtrTy());
+  Value *source = ConstantExpr::getIntToPtr(builder.getInt64(address->second), builder.getPtrTy());
+  Value *error = builder.CreateCall(type, helper, {slot, builder.getInt32(8), source});
+  Value *current = builder.CreateLoad(load->getType(), slot, "static.current");
+  BasicBlock *fault = BasicBlock::Create(owner->getContext(), "static.key.fault", owner, ready);
+  builder.CreateCondBr(builder.CreateICmpEQ(error, builder.getInt64(0)), ready, fault);
+  IRBuilder<> failure(fault);
+  ReturnInst *ret = owner->getReturnType()->isVoidTy() ? failure.CreateRetVoid() :
+      failure.CreateRet(Constant::getNullValue(owner->getReturnType()));
+  ret->setMetadata("ebpfos.indirect.fault", MDNode::get(owner->getContext(), {}));
+  load->replaceAllUsesWith(current);
+  load->eraseFromParent();
+}
+
 struct Dispatch : PassInfoMixin<Dispatch> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path = std::getenv("EBPFOS_NATIVE_ADDRESSES");
@@ -373,6 +554,20 @@ struct Dispatch : PassInfoMixin<Dispatch> {
     std::map<std::string, uint64_t> addresses;
     std::string symbol, hex;
     while (input >> symbol >> hex) addresses[symbol] = std::stoull(hex, nullptr, 16);
+    bool bpf = StringRef(module.getTargetTriple()).starts_with("bpf");
+    DenseMap<Function *, AllocaInst *> keySlots;
+    SmallVector<LoadInst *> keyLoads;
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function))
+        if (auto *load = dyn_cast<LoadInst>(&instruction))
+          if (load->getMetadata("ebpfos.static.key")) keyLoads.push_back(load);
+    if (bpf) for (LoadInst *load : keyLoads)
+      readStaticKey(load, cast<MDString>(load->getMetadata("ebpfos.static.key")->getOperand(0))->getString(),
+                    addresses, keySlots);
+    std::map<std::string, MDNode *> staticCalls;
+    if (NamedMDNode *inventory = module.getNamedMetadata("ebpfos.static.calls"))
+      for (MDNode *record : inventory->operands())
+        staticCalls[cast<MDString>(record->getOperand(0))->getString().str()] = record;
     std::set<std::string> bound;
     if (const char *pairs = std::getenv("U_BOUND_PAIRS")) {
       std::ifstream bindings(pairs);
@@ -402,7 +597,8 @@ struct Dispatch : PassInfoMixin<Dispatch> {
     Type *i64 = Type::getInt64Ty(context);
     GlobalVariable *nativeCalls = nullptr;
     DenseMap<Function *, AllocaInst *> counterKeys;
-    for (CallInst *call : calls) {
+    for (size_t site = 0; site < calls.size(); ++site) {
+      CallInst *call = calls[site];
       MDNode *metadata = call->getMetadata("ebpfos.indirect.targets");
       SmallVector<Function *> targets;
       SmallVector<uint64_t> nativeAddresses;
@@ -429,6 +625,40 @@ struct Dispatch : PassInfoMixin<Dispatch> {
         if (target->getFunctionType() != call->getFunctionType() ||
             target->getCallingConv() != call->getCallingConv())
           report_fatal_error("indirect candidate ABI changed before dispatch");
+        if (target->isDeclaration() && staticCalls.count(name.str()) && resolved == name) {
+          MDNode *inventory = staticCalls.at(name.str());
+          StringRef keyName = cast<MDString>(inventory->getOperand(1))->getString();
+          auto *prototype = dyn_cast_or_null<DISubroutineType>(record->getOperand(1));
+          if (!prototype) prototype = abiPrototype(module, target->getFunctionType());
+          auto *unit = cast<DICompileUnit>(module.getNamedMetadata("llvm.dbg.cu")->getOperand(0));
+          DIBuilder debug(module, true);
+          target->setSubprogram(debug.createFunction(unit->getFile(), name, name, unit->getFile(),
+              0, prototype, 0, DINode::FlagPrototyped,
+              DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized));
+          target->getSubprogram()->replaceUnit(unit); debug.finalize();
+          target->setSection(".text"); target->setDSOLocal(true);
+          for (auto attr : {Attribute::NoReturn, Attribute::WillReturn, Attribute::Memory,
+                            Attribute::NoSync, Attribute::NoFree, Attribute::Speculatable})
+            target->removeFnAttr(attr);
+          BasicBlock *entry = BasicBlock::Create(module.getContext(), "static.adapter", target);
+          IRBuilder<> builder(entry);
+          builder.SetCurrentDebugLocation(DILocation::get(module.getContext(), 0, 0, target->getSubprogram()));
+          GlobalVariable *key = module.getGlobalVariable(keyName, true);
+          if (!key) key = new GlobalVariable(module, builder.getPtrTy(), false,
+              GlobalValue::ExternalLinkage, nullptr, keyName);
+          LoadInst *current = builder.CreateLoad(builder.getPtrTy(), key, "static.current");
+          current->setVolatile(true);
+          SmallVector<Value *> arguments;
+          for (Argument &arg : target->args()) arguments.push_back(&arg);
+          CallInst *invoke = builder.CreateCall(target->getFunctionType(), current, arguments);
+          invoke->setCallingConv(target->getCallingConv());
+          invoke->setMetadata("ebpfos.indirect.targets", cast<MDNode>(inventory->getOperand(2)));
+          if (target->getReturnType()->isVoidTy()) builder.CreateRetVoid();
+          else builder.CreateRet(invoke);
+          if (bpf) readStaticKey(current, keyName, addresses, keySlots);
+          calls.push_back(invoke);
+          kind = "static_adapter";
+        }
         if (target->isDeclaration()) {
           auto *prototype = dyn_cast_or_null<DISubroutineType>(record->getOperand(1));
           if (!prototype) {
@@ -512,6 +742,16 @@ struct Dispatch : PassInfoMixin<Dispatch> {
       if (result) call->replaceAllUsesWith(result);
       call->eraseFromParent();
     }
+    if (bpf) for (GlobalVariable &key : make_early_inc_range(module.globals()))
+      if (key.getName().starts_with("__SCK__")) {
+        auto address = addresses.find(key.getName().str());
+        if (address != addresses.end()) {
+          key.replaceAllUsesWith(ConstantExpr::getIntToPtr(
+              ConstantInt::get(i64, address->second), key.getType()));
+          // LLVM emits BTF externs even without a remaining relocation.
+          if (key.isDeclaration() && key.use_empty()) key.eraseFromParent();
+        }
+      }
     // Address-taking must keep Linux identity even when the body is compiled
     // as a BPF subprogram. Direct call edges retain the actual Function.
     for (Function &function : module) {

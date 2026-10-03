@@ -12,6 +12,26 @@ An unknown pointer store keeps the entire signature set. Debug-variable types
 also recover a first member whose zero-offset GEP disappeared; ambiguous types
 retain the signature set. Null fields do not add candidates.
 
+Static calls use the same dispatch. Whole-LTO discovery maps `__SCT__name` to
+`__SCK__name`, collects its initial function and visible `__static_call_update`
+targets or direct function-field stores, and follows constants, selects/PHIs,
+typed table fields and direct caller arguments. An unresolved update retains
+the matching-type universe. Calls read the key's current function rather than
+copying its initial target. Named metadata preserves adapter inventories without
+adding whole-LTO definitions or changing the splitter's function numbering.
+When an ordinary callback candidate is itself a static trampoline, dispatch
+generates a live-key adapter after extraction. Recursive candidate graphs remain
+ordinary direct-call graphs and remain subject to stock verifier rejection.
+
+Linux static-call keys need not be present as BTF variables. BPF dispatch reads
+their first pointer-sized member with stock `bpf_probe_read_kernel` (helper 113),
+using the supplied native key address. A read failure propagates the same fault
+as a missed target. One eight-byte output slot per function is reused across
+reads. Address references preserve native key identity, and unused key externs
+are removed so they do not leave unresolved BTF imports. Host diagnostics use
+an external volatile key load. Native target calls still use existing typed BTF
+imports and the native-call counter; the key-read helper is not a target call.
+
 Metadata stores symbol names and source debug prototypes, so dead-code pruning
 cannot remove the whole-program candidate inventory. `ebpfos-indirect-dispatch`
 runs before ABI packing by default (`--dispatch-stage pre-abi`), while source
@@ -46,7 +66,8 @@ unknown, and actual kernel BTF and the stock verifier still govern admission.
 Aggregate native prototypes without debug metadata fail explicitly.
 
 `EBPFOS_NATIVE_ADDRESSES` is a two-column `symbol HEX_ADDRESS` table supplied by
-the linker/runtime. ELF symbol addresses are valid only when the running image
+the linker/runtime, including both candidate functions and static-call key data
+symbols. ELF symbol addresses are valid only when the running image
 preserves its linked addresses (for example the canonical non-relocatable image).
 A relocating deployment must supply its actual runtime addresses. A
 missing target address is an explicit compiler failure. This experiment does
@@ -80,6 +101,11 @@ image's real linker address; the guest boots with `nokaslr`. Compile it with
 candidate discovery, change the module triple to BPF, then run dispatch and the
 two ABI packing passes before `llc -mtriple=bpf -mcpu=v3`. A syscall-test-run
 capable image is required for fixture execution.
+Building the fixture with `-DI_STATIC_KEY` and running it with
+`I_STATIC_KEY_RUN=1` also reads the real Linux `pv_steal_clock` key. Its current
+native target is outside the diagnostic's three candidates, so this case must
+fault without calling a target or writing its result. The diagnostic initializer
+is removed by candidate discovery; it does not install a kernel target.
 
 Host diagnostics do not establish verifier admission or live execution.
 Canonical KVM results belong in `experiments/i-indirect/STATUS.md`. Arena

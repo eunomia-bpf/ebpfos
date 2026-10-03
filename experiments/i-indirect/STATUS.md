@@ -1,10 +1,11 @@
 # Indirect-call lane
 
-Latest paired canonical result: **272 compiled / 96 admitted / 999 functions**,
-versus frozen control **257 / 94** (**+15 / +2**), with no control compilation
-or admission losses. **Composed canonical increase: 0.** Dispatch-before-ABI is
-now the default; misses still require integration with the runtime's full-output
-fault contract before generic composed takeover can be claimed.
+Latest paired canonical result: **276 compiled / 109 admitted / 999 functions**,
+versus Step 4 **272 / 96** (**+4 / +13**), and frozen original control **257 / 94**
+(**+19 / +15**). Fourteen admissions are gained and one is lost versus Step 4.
+**Composed canonical increase: 0.** Misses still require integration with the
+runtime's full-output fault contract before generic composed takeover can be
+claimed.
 
 Whole-LTO discovery and opt-in ordinary IR dispatch are implemented in
 `tools/componentizer/indirect/`. It records whole-LTO candidates, compares
@@ -196,3 +197,72 @@ claimed; the additional composed-function count remains **0**.
 Completed compiler work is compressed in each step's `work.tar.gz`; raw guest
 logs, coverage and objects remain available. Disposable guest rootfs/initramfs
 files are removed after the measurements.
+
+
+## Step 5: live static-call keys
+
+`__SCT__` calls now load `__SCK__`'s current function and enter the same typed
+dispatch. Discovery collects initial targets, visible update-call targets and
+direct function-field stores, following constants, selects/PHIs, table members
+and direct caller arguments. Unresolved updates retain the matching-type set.
+Callback candidates that are themselves static trampolines get compiler-generated
+live-key adapters after extraction; no kernel body is hand-rewritten.
+
+Ordinary Linux keys are absent from BTF in the separate fixture image. Dispatch
+therefore uses stock helper 113 to copy the key's first eight-byte member from
+its supplied native address, checking read status before the target dispatch.
+One output slot per function avoids artificial stack growth. Unused key externs
+are removed; target native calls retain the existing typed BTF mechanism and
+explicit native-call counter.
+
+The host diagnostic checks a live key changing between two installed targets,
+an unrelated same-type function and null faulting, and an ordinary callback
+whose pointer names the static trampoline adapter. BPF backend diagnostics find
+no `callx`, no undefined trampoline/key imports, and the stock read helper. Raw:
+`results/i-indirect-20261003/host-static-final-test.log`.
+
+Six loads and executions pass in four-vCPU KVM on the previously documented
+full-config fixture image. The three ordinary successes remain 24, 21 and a
+native TSC value, with native counters 0, 0 and exactly 1. Null/foreign pointers
+and the real `pv_steal_clock` key's unmatched target return `-EFAULT`, leave the
+result unwritten and count no target native calls. The guest's key address
+`ffffffff82a58e10` matches the supplied table. This tests reading a real key and
+faulting, not changing that Linux key or taking over a canonical function. Raw:
+`results/i-indirect-20261003/fixture-static-final-kvm/guest.log`.
+
+Whole-LTO discovery finds 4,029 sites, including 602 static sites. Canonical
+roots have 222 sites / 142 owners / 64,594 candidate edges / median 15 /
+maximum 1,368, with the existing 99 ops-member narrowed sites. The 15 new static
+sites contribute 3,824 edges; all retain the matching-type set because an
+update cannot be resolved. Sizes: APIC EOI 271, APIC send-IPI 16, softirq entry
+and exit 183 each, sched-set-state 121, timer-cancel 965, hrtimer entry 46 and
+exit 965, CSD queue 3, RSS stat 121. Raw per-site sizes:
+`results/i-indirect-20261003/step5/canonical-candidate-sizes.tsv`.
+
+Two abandoned setup diagnostics are excluded: `invalid-static-ids` added
+adapter definitions before extraction and shifted the splitter's numeric IDs;
+`incomplete-static-key-declarations` retained unused BTF key externs. The runner
+now checks each selected ID's name against its frozen canonical control,
+catching the observed selection error. No census result is claimed for either
+partial run. The valid full Step 5 census reports **276 compiled / 109 admitted**, versus
+Step 4 **272 / 96**: **+4 compiled / +13 admitted / +0 composed canonical
+functions**. Three four-vCPU matching-image KVM batches completed. New BPF
+objects: `___task_rq_lock`, `down_read_trylock`,
+`kmem_cache_alloc_from_sheaf_noprof`, `get_fs_type`; no compilation losses.
+Fourteen new admissions include `internal_add_timer`, `generic_fillattr`,
+`d_instantiate`, `inode_update_time`, `__ptrace_may_access`, and `uprobe_munmap`.
+The lost admission is `native_send_call_func_single_ipi`: a raw libbpf bad map
+relocation against a `__tracepoints` global. The 77 `libbpf_open_failed` rows
+include this same unresolved global-data convention; none is counted admitted.
+First failures: unmapped_x86_operation 676, unmapped_inline_asm 42,
+libbpf_open_failed 77, invalid_access 38, pointer_type 36, verifier_reject 8,
+unresolved_external_btf 7, llvm_error 3, backend_select 2, libbpf_load_failed 1.
+Raw: `results/i-indirect-20261003/step5/{coverage.tsv,guests/}`.
+
+The frozen splitter preserves instruction metadata but drops the named static
+adapter inventory. Whole-module host/backend diagnostics retain it; the actual
+extracted units consequently still import some trampoline candidates. This is
+an observed remaining compiler limitation, not a claimed complete lowering.
+The next step moves inventories onto the call instructions and handles direct
+`static_call_query()` loads. Source key read faults and target misses still use
+explicit status propagation. Arena compat isolates; it does not verify.

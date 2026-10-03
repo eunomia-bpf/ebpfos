@@ -162,6 +162,9 @@ def main():
                     if row['id'] == ident: break
                 else: raise RuntimeError('missing streamed unit ' + ident)
                 row = dict(row, unit=unit)
+                if row['function'] != original[ident]['function']:
+                    raise RuntimeError('annotation changed splitter id ' + ident + ': ' +
+                                       original[ident]['function'] + ' -> ' + row['function'])
                 future = pool.submit(driver.compile_unit, row, out, plugins, args.pairs.resolve(),
                     table, runtime, rules, classify, kop, **kwargs)
                 pending.append((row, future, unit))

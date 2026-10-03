@@ -10,13 +10,13 @@
 
 struct state { uint64_t target; uint32_t argument, pad; uint64_t result; };
 static char verifier_log[4 * 1024 * 1024];
-static uint64_t native_address(void) {
+static uint64_t native_address(const char *symbol) {
   FILE *file = fopen("/proc/kallsyms", "r");
   char name[256], type;
   unsigned long long address;
   if (!file) return 0;
   while (fscanf(file, "%llx %c %255s", &address, &type, name) == 3)
-    if (!strcmp(name, "bpf_ebpfos_effect_tsc")) { fclose(file); return address; }
+    if (!strcmp(name, symbol)) { fclose(file); return address; }
   fclose(file); return 0;
 }
 static int initialize_private_map(struct bpf_map *map, const struct state *state) {
@@ -47,8 +47,17 @@ static int initialize_private_map(struct bpf_map *map, const struct state *state
   return error;
 }
 int main(void) {
-  uint64_t native = native_address();
-  const uint64_t targets[] = {0x1000, 0x2000, native, 0, 0xdeadbeef};
+  uint64_t native = native_address("bpf_ebpfos_effect_tsc");
+#ifdef I_STATIC_KEY
+  uint64_t key_address = native_address("__SCK__pv_steal_clock");
+  printf("INDIRECT_STATIC_KEY_ADDRESS %llx\n", (unsigned long long)key_address);
+  if (!key_address) return 1;
+#endif
+  const uint64_t targets[] = {0x1000, 0x2000, native, 0, 0xdeadbeef
+#ifdef I_STATIC_KEY
+    , 0
+#endif
+  };
   if (!native) return 1;
   for (unsigned i = 0; i < sizeof(targets) / sizeof(targets[0]); ++i) {
     LIBBPF_OPTS(bpf_object_open_opts, open, .object_name = "i_fixture");
@@ -56,6 +65,9 @@ int main(void) {
     struct bpf_program *program;
     struct bpf_map *map, *data_map = NULL, *counter_map = NULL;
     struct state state = {.target = targets[i], .argument = 7};
+#ifdef I_STATIC_KEY
+    if (i == 5) state.argument = ~0U;
+#endif
     struct bpf_test_run_opts test = {.sz = sizeof(test)};
     uint64_t calls = 0;
     int data = -1, counter = -1, key = 0, error;
@@ -95,5 +107,8 @@ int main(void) {
     bpf_object__close(object);
   }
   puts("INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2");
+#ifdef I_STATIC_KEY
+  puts("INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1");
+#endif
   return 0;
 }

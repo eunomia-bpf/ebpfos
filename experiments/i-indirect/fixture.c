@@ -3,6 +3,14 @@
 typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef u64 (*callback)(u32);
+#ifdef I_STATIC_KEY
+// Real Linux key; the diagnostic does not install any kernel target.
+struct static_call_key { void *func; unsigned long type; };
+// Candidate discovery removes this diagnostic initializer; dispatch reads the
+// native key with the stock helper. No copy reaches the loaded component.
+struct static_call_key __SCK__pv_steal_clock = { 0, 1 };
+extern u64 __SCT__pv_steal_clock(u32);
+#endif
 struct state { callback target; u32 argument, pad; u64 result; };
 extern u64 bpf_ebpfos_effect_tsc(u32 ordered);
 __attribute__((noinline)) u64 fixture_add(u32 value) { return (u64)value + 17; }
@@ -17,6 +25,12 @@ __attribute__((noinline)) static u64 fixture_invoke(callback target, u32 argumen
 }
 __attribute__((section("syscall"), used)) int fixture(void *context) {
   (void)context;
+#ifdef I_STATIC_KEY
+  if (fixture_state.argument == ~0U) {
+    fixture_state.result = __SCT__pv_steal_clock(0);
+    return 0;
+  }
+#endif
   fixture_state.result = fixture_invoke(fixture_state.target, fixture_state.argument);
   return 0;
 }
