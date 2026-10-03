@@ -258,6 +258,14 @@ static bool percpuCmpxchg64(const InlineAsm &assembly, const CallBase &call) {
              "={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool preemptScheduleThunk(const InlineAsm &assembly) {
+  return assembly.hasSideEffects() &&
+         (assembly.getAsmString() == "call preempt_schedule_thunk" ||
+          assembly.getAsmString() == "call preempt_schedule_notrace_thunk") &&
+         assembly.getConstraintString() ==
+             "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool preemptEnableFlagUsers(const CallBase &call) {
   bool sawSchedule = false;
   for (const User *user : call.users()) {
@@ -288,8 +296,7 @@ static bool preemptEnableFlagUsers(const CallBase &call) {
     bool thunk = any_of(*branch->getSuccessor(1), [](const Instruction &insn) {
       auto *next = dyn_cast<CallBase>(&insn);
       auto *assembly = next ? dyn_cast<InlineAsm>(next->getCalledOperand()) : nullptr;
-      return assembly && assembly->getAsmString() ==
-                             "call preempt_schedule_thunk";
+      return assembly && preemptScheduleThunk(*assembly);
     });
     if (!thunk) return false;
     sawSchedule = true;
@@ -432,10 +439,7 @@ static void collectPreemptScheduleThunks(
     for (Instruction &instruction : *branch->getSuccessor(1)) {
       auto *thunk = dyn_cast<CallInst>(&instruction);
       auto *assembly = thunk ? dyn_cast<InlineAsm>(thunk->getCalledOperand()) : nullptr;
-      if (assembly && assembly->hasSideEffects() &&
-          assembly->getAsmString() == "call preempt_schedule_thunk" &&
-          assembly->getConstraintString() ==
-              "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" &&
+      if (assembly && preemptScheduleThunk(*assembly) &&
           thunk->arg_size() == 1 && thunk->getType()->isIntegerTy(64) &&
           !is_contained(thunks, thunk))
         thunks.push_back(thunk);

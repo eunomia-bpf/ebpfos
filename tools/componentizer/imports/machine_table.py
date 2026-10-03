@@ -63,6 +63,11 @@ def machine_kind(row, irq_pairs=False):
             constraints == "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" and
             row["side_effect"] == "1" and row["call_kind"] == "call"):
         return "u_preempt_schedule_thunk"
+    if (asm == "call preempt_schedule_notrace_thunk" and
+            signature == "i64 (i64)" and
+            constraints == "={rsp},{rsp},~{dirflag},~{fpsr},~{flags}" and
+            row["side_effect"] == "1" and row["call_kind"] == "call"):
+        return "u_preempt_schedule_thunk"
     if (row["side_effect"] == "0" and row["call_kind"] == "call" and
             signature == "{ i64, i64 } (i64, i64)" and
             constraints ==
