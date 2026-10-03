@@ -162,7 +162,11 @@ silently fell back to native, fails for every route, not just net.  The
 `difftest/trace.txt` header (`# difftest <kind> trace v1 seed=<n>`) must name
 one of them, and every declared seed needs an evidence dir — so a documented
 multi-seed binding cannot be satisfied by re-runs of a single seed, nor by a
-claim wider than the dirs it points at.  A
+claim wider than the dirs it points at.  Each evidence dir must also have
+booted the committed kernel: its console's `Linux version …-g<hash>` build
+hash must equal the current `kernel` gitlink, so a gitlink move that no
+re-verification followed fails here instead of leaving evidence green about an
+older kernel.  A
 full-pass row outside the mirrored fixture set is reported
 (`OFF_ADMITTED`) and fails the check rather than being silently dropped,
 while any uncovered source, unrecorded fixture, or manifest row whose source

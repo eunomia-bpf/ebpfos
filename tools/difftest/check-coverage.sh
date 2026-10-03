@@ -18,8 +18,17 @@ manifest="$here/packages.tsv"
 test -r "$manifest"
 
 python3 - "$root" "$manifest" <<'PY'
-import csv, glob, os, re, sys
+import csv, glob, os, re, subprocess, sys
 root, manifest = sys.argv[1], sys.argv[2]
+
+# The differential evidence is a claim about the committed kernel: a run
+# proves something about the gitlink the manifest points at.  If the gitlink
+# moves without a re-verification, every evidence dir silently describes an
+# older kernel while the gate stays green, so resolve the current gitlink and
+# bind the guest kernel identity each evidence console records to it.
+kernel_rev = subprocess.run(
+    ["git", "-C", root, "rev-parse", "HEAD:kernel"],
+    capture_output=True, text=True).stdout.strip()
 
 # Sources the batch runner can reach takeover=pass for (FIXTURES in run.py:
 # char/mem.c, net/dummy.c, net/veth.c).  Deriving them from FIXTURES would
@@ -313,6 +322,12 @@ for src, r in covered.items():
                             f"{seeds!r}"))
     # ...and the converse: every declared seed needs an evidence dir, or a
     # row could claim three seeds while pointing at two dirs and still pass.
+    # The same pass also binds each dir's kernel identity: the guest console
+    # records `Linux version <uts>-g<hash>` with the build's git hash, so the
+    # run must have booted the kernel the manifest claims.  A stale dir (from
+    # before a gitlink move) fails here instead of passing silently; a kernel
+    # built without the commit in its git tree (localversion absent) records
+    # no hash and also fails.
     seen = set()
     for ev in r["evidence"].split(";"):
         p = os.path.join(root, ev, "difftest", "trace.txt")
@@ -321,6 +336,15 @@ for src, r in covered.items():
                           open(p, encoding="utf-8", errors="replace").read())
             if m:
                 seen.add(m.group(1))
+        clog = os.path.join(root, ev, "difftest", "console.log")
+        ctext = (open(clog, encoding="utf-8", errors="replace").read()
+                 if os.path.isfile(clog) else "")
+        km = re.search(r"Linux version \S+-g([0-9a-f]{12,})\b", ctext)
+        if kernel_rev and (km is None
+                           or not kernel_rev.startswith(km.group(1))):
+            missing.append((src, ev,
+                            f"kernel identity {km.group(1) if km else None} "
+                            f"!= gitlink {kernel_rev[:12]}"))
     for s in seeds:
         if s not in seen:
             missing.append((src, r["evidence"],

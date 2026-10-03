@@ -168,7 +168,10 @@ Paused: X (paper draft
   the differential evidence is bound to the committed kernel content rather
   than a pre-fix HEAD.  The evidence gate binds each run's trace seed to a
   `seeds` manifest cell (so the three-seed claim cannot be met by same-seed
-  re-runs) and fails unknown manifest routes loudly (`MANIFEST_ROUTE`).
+  re-runs) and each console's `Linux version …-g<hash>` build hash to the
+  current `kernel` gitlink (so a gitlink move with no re-verification fails
+  the gate instead of leaving stale evidence green), and fails unknown
+  manifest routes loudly (`MANIFEST_ROUTE`).
   (`kvm-run.sh` now drains the serial tty before the
   guest powers down: with `-no-reboot`, qemu could exit while the tty buffer
   still held the tail of the log, truncating `GUEST_LINUX_RC` and turning a
