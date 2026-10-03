@@ -181,6 +181,13 @@ invocation token in the 12-slot IRQ frame. A result kfunc returns the full
 width value, and missing output or failed dispatch executes the native
 function. The original source and its direct call sites are unchanged.
 
+`runtime/select_verified_routes.py` takes a matching-image verifier coverage
+table and that image's `vmlinux` BTF, then lists verified functions whose
+scalar and pointer ABIs the stub generator can represent. It records every
+unsupported BTF signature. The canonical-set composed KVM result and the
+distinction between ABI eligibility and live execution are in
+`runtime/composed-canonical.md`.
+
 `entry.py` links a real-argument raw-tracepoint entry to the lowered source
 function in a matching-image ABI module and removes the former zero-argument
 load probe. It uses the generated type-specific kfuncs for pointers and
