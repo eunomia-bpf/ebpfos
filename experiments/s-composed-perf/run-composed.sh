@@ -57,6 +57,8 @@ export PATH=/bin
 busybox mount -t devtmpfs devtmpfs /dev
 busybox mount -t proc proc /proc
 busybox mount -t sysfs sysfs /sys
+busybox mount -t tracefs tracefs /sys/kernel/tracing
+echo "S_DIRECT_FTRACE requested=$(cat /sys/module/function_route/parameters/direct_calls 2>/dev/null)"
 busybox --install -s /bin
 uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.
@@ -74,6 +76,21 @@ echo "S_CLOCKSOURCE phase=after_direct source=$(cat /sys/devices/system/clocksou
 echo "S_NATIVE_BUSYBOX_RC=$?"
 /publish-run /providers --set /bin/sh /composed.sh
 echo "S_COMPOSED_RC=$?"
+cat > /fallback.sh <<'FALLBACK'
+#!/bin/sh
+set -e
+args=$(cat /call-args)
+# Exercise coexistence with the stock function tracer and fallback recursion.
+echo function > /sys/kernel/tracing/current_tracer
+echo 1 > /sys/kernel/tracing/tracing_on
+/measure --kernel-call native_fallback 1024 0 $args
+/measure --busybox native_fallback
+echo 0 > /sys/kernel/tracing/tracing_on
+echo nop > /sys/kernel/tracing/current_tracer
+FALLBACK
+chmod +x /fallback.sh
+S_FORCE_NATIVE_FALLBACK=1 /publish-run /providers --set /bin/sh /fallback.sh
+echo "S_FALLBACK_RC=$?"
 /measure --kernel-call native_after_drain 1024 0 $args
 echo "S_DRAIN_CALL_RC=$?"
 /measure --busybox native_after_drain
@@ -95,6 +112,7 @@ llc --version > "$run/llvm.txt"
 git -C "$root" rev-parse HEAD > "$run/revision.txt"
 cp "$fs/compiled-set" "$run/compiled-set.txt"
 cp "$fs/call-args" "$run/call-args.txt"
+printf '%s\n' "${S_KERNEL_APPEND:-}" > "$run/kernel-append.txt"
 set +e
 timeout 240 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3G \
   -kernel "$image" -initrd "$build/initramfs.cpio.gz" -nographic -no-reboot \
@@ -107,7 +125,7 @@ python3 - "$run" <<'PY'
 from pathlib import Path
 import re, sys
 console = (Path(sys.argv[1])/'console.log').read_text()
-for kind in ('NATIVE_CALL', 'DIRECT_CALL', 'NATIVE_BUSYBOX', 'COMPOSED', 'DRAIN_CALL', 'DRAIN_BUSYBOX'):
+for kind in ('NATIVE_CALL', 'DIRECT_CALL', 'NATIVE_BUSYBOX', 'COMPOSED', 'FALLBACK', 'DRAIN_CALL', 'DRAIN_BUSYBOX'):
     if not re.search(rf'^S_{kind}_RC=0$', console, re.M):
         raise SystemExit(f'{kind} failed')
 checksums = set()

@@ -119,8 +119,8 @@ def main():
              f'{sum(roots.values()):,} calls whose parent is unobserved.', '',
              'The same native trace is classified under each proposed compiled set. '
              'These are potential call-edge counts, not measured substitutions or D_L. '
-             'Each historical set contains exactly its named admitted roots; their admission '
-             'uses diagnostic inputs and does not prove live-argument admission. Compiled '
+             'Each set classifies only its named roots; live-argument admission must be '
+             'established separately. Compiled '
              'closures, inlining and uninstrumented calls can change actual boundaries. '
              'The graph sees dynamic indirect edges but does not establish that they can '
              'be directly linked. Cumulative rows are nested unions of historical names, '

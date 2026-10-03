@@ -58,7 +58,7 @@ def signature(types, symbol):
     return ret, args
 
 
-def generate(types, symbols):
+def generate(types, symbols, direct_ftrace=False):
     out = [
         '// SPDX-License-Identifier: GPL-2.0-only',
         '/* Generated from this image\'s vmlinux BTF. Do not edit. */',
@@ -73,6 +73,8 @@ def generate(types, symbols):
         values = ', '.join(f'a{i}' for i in range(len(args)))
         call = f'({values})'
         fnptr = f'{ret} (*)({", ".join(args) or "void"})'
+        if direct_ftrace:
+            out += trampoline(number)
         out += [
             f'static struct ebpfos_function_route *route_{number};',
             f'static noinline notrace {ret} stub_{number}({declarations})',
@@ -88,7 +90,8 @@ def generate(types, symbols):
             '}',
             f'static int __init register_{number}(void)',
             '{',
-            f'\treturn ebpfos_function_route_register("{symbol}", stub_{number}, &route_{number});',
+            (registration(symbol, number) if direct_ftrace else
+             f'\treturn ebpfos_function_route_register("{symbol}", stub_{number}, &route_{number});'),
             '}',
             f'late_initcall(register_{number});',
             '',
@@ -101,6 +104,8 @@ def main():
     parser.add_argument('--vmlinux', type=Path, required=True)
     parser.add_argument('--bpftool', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--direct-ftrace', action='store_true',
+                        help='emit x86-64 direct-ftrace entry trampolines')
     parser.add_argument('symbols', nargs='+')
     args = parser.parse_args()
     raw = subprocess.check_output(

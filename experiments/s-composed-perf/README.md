@@ -30,6 +30,118 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Generic route optimization and set growth
+
+Kernel **`ad6798b01`** replaces globally contended atomic route counters with
+per-CPU counters, summed by the existing query ioctl. Gate/epoch handling,
+provider admission, native fallback and the stock verifier are unchanged.
+The default handler path's observed median fell **192.832 → 187.236 ns**
+(−5.596 ns, about 2.9%). This is a short source-call measurement on a shared
+host, not a demonstrated BusyBox speedup.
+
+There is also an **opt-in x86-64 direct-ftrace entry path**. The BTF stub
+generator's `--direct-ftrace` emits the trampoline alongside every generated
+stub; no function body, prototype, per-target hook or target-name rule is
+written by hand. Upstream `register_ftrace_direct` patches the entry call to
+the trampoline, avoiding the C IP-redirection handler when tracing is off.
+The generated code preserves register/stack arguments and recognizes the
+native fallback stub's caller range. `function_route.direct_calls=1` selects
+it at boot; the default remains the existing handler. Publication still goes
+through the normal L1 route on every native/compiled boundary.
+
+| Four-provider configuration | Native ns/call | Redirected ns/call | Linked compiled ns/call | BusyBox native / composed / drained ms |
+| --- | ---: | ---: | ---: | --- |
+| Atomic counters, handler | 2.783 | 192.832 | 13.750 | 2.847 / 3.413 / 2.382 |
+| Atomic counters, patched entry | 2.764 | 193.389 | 13.750 | 2.307 / 2.614 / 2.698 |
+| Per-CPU counters, handler (default) | 2.764 | 187.236 | 13.750 | 2.232 / 2.336 / 2.614 |
+| Per-CPU counters, patched entry | 2.764 | 188.184 | 14.062 | 2.359 / 2.425 / 2.220 |
+
+The first two rows share one image, the last two another; source bodies,
+providers, config and compiler stay the same. Direct entry alone showed
+**no additional speedup**, so it remains opt-in. Each call row has 31 samples
+after two warmups; each command row 21 after two warmups. All call modes
+return 189 for `(1,128,64)`, with native repeated after drain. Timings include
+the source body, loop and clocks, with 1,024 native/redirected calls versus
+32 linked calls; they do not isolate the call instruction. All guests are
+four-vCPU KVM, CPU 1 for calls, `kvm-clock` throughout. Full BusyBox output
+matches exactly. Sequential groups and incidental shared-host activity limit
+comparisons.
+
+Raw rows: `results/s-composed-perf-20261003/{direct-final-handler,
+direct-final-patched,percpu-handler,percpu-patched}/`. Optimized image SHA-256:
+`dfcb3c70903f561a70d8b9b56c503fb08d71978e3bfeaa9455646228c74a4496`.
+Its reusable source/build are `.build/s-perf-src` / `.build/kernel-s-perf`;
+it uses saved kernel `3a117fa64` plus the exact S runtime changes committed
+in `ad6798b01`, not R's pending typed-pointer implementation. The four
+source-derived provider bodies come from M2's original matching LTO IR.
+Raw source overlays, generated stubs/timer, config, build log and hashes are
+in `percpu-patched/`; images and IR remain outside results. All four
+providers and the linked timer pass the unchanged stock verifier as reported
+below. The current four-provider set contains no C→C edges on the observed
+BusyBox graph; the direct compiled-call timing uses a generated compiled
+caller linked to the unchanged PELT source subprogram.
+
+Both runtime modes also pass **disable/re-enable and forced native fallback
+with the stock function tracer active**. The test publishes providers
+normally and selects an absent role, exercising the existing L1 failure
+path. Patched mode recorded 35,907 native fallbacks in that diagnostic phase,
+with unchanged scalar results and BusyBox output. These traced fault timings
+are labeled separately and excluded from performance comparisons. Normal
+patched windows recorded **33,870 kernel-window compiled calls / 305
+BusyBox-window compiled calls**, with zero fallback deltas. Counters include
+phase-query and incidental kernel activity. The host ABI fixture additionally
+checks ten register/stack arguments and a full-width return through the same
+trampoline; it is a host diagnostic, not typed-provider KVM evidence.
+
+The discarded `live-four-direct/` run exposed an odd trampoline address:
+x86 reserves its low bit for a different direct-entry ABI. The generator now
+aligns entries, and registration rejects the observed invalid address form.
+The corrected source produces no objtool warnings. Its unwind hint describes
+the stack after consuming the extra fentry return address. The failed guest
+log is preserved. `live-four-direct-aligned/` and `live-four-direct-fallback/`
+are earlier successful diagnostics; the final rows above supersede their
+timing comparisons. `live-four-handler-paired/` completed guest execution but
+its host wrapper was edited while running and exited with a shell parse
+error; it is excluded from the final rows.
+
+On the optimized image, nested live subsets were also measured:
+
+| Live functions | BusyBox native ms | Composed ms | Drained ms | Redirected ns/call |
+| ---: | ---: | ---: | ---: | ---: |
+| 1: PELT | 3.451 | 3.580 | 3.891 | 208.271 |
+| 2: add `irq_fpu_usable` | 3.287 | 7.694 | 2.526 | 188.516 |
+| 3: add `rcu_is_cpu_rrupt_from_idle` | 2.418 | 2.824 | 3.061 | 187.129 |
+| 4: add `ksoftirqd_should_run` | 2.359 | 2.425 | 2.220 | 188.184 |
+
+Raw subsets: `growth-{1,2,3}/`, then `percpu-patched/`. All command output
+matches, with zero BusyBox-window fallback deltas. One- and three-function
+kernel windows each include two fallbacks; raw counters are retained. The
+large two-function command median is reported as observed; these unpaired
+groups do not establish a monotonic performance trend.
+
+A native function-graph run on the same source/config variant has **41,196
+calls / 1,129 visible names**, no trace overruns/drops. Projecting those exact
+nested live sets onto that one graph gives **56 → 57 → 123 → 123 native/compiled
+crossing call edges**, all N→C, zero C→N or C→C. The four-function set also
+has one compiled root with an unobserved parent. These are graph projections,
+not measured routed boundary counts; inlining, compiled closure members and
+unobserved parents limit attribution. Full output and weighted edges:
+`direct-final-graph/{console.log,trace.txt,boundaries/}`. Sparse compiled
+islands increase boundaries; no direct-link benefit is yet available among
+these four observed roots. Returning edges cross back as well.
+
+To generate direct entries, run the normal BTF generator with
+`--direct-ftrace` and rebuild its generated C. `run-composed.sh` accepts any
+directory of R's real-argument provider objects, so later typed sets can use
+the same timing/validation harness. This step establishes the four-function scalar set. R subsequently published
+six providers in `results/r-composed-wide-20261003/typed-wide-kop/`, adding
+`arch_cpu_idle_exit` and `rw_verify_area`; its wider hrtimer candidate was
+rejected. Those later providers need a separate S timing step on that ABI. Latest canonical census: **257 compiled / 100 stock
+admitted out of 999**, `results/m2-canonical-p9185-20261003`, recorded in
+[M2 STATUS](../m2-busybox-set/STATUS.md). This runtime step changes those
+counts by **0 compiled / 0 admitted**. Arena compat isolation is not
+verification, and none of these boundary or call counts is `D_L`.
+
 ## Four-function live set, 2026-10-03
 
 The harness now accepts a directory of real-argument providers, publishes
@@ -92,7 +204,7 @@ to 999 functions and its full-set measurement is pending in M2. This
 performance step changes census counts by **0 compiled / 0 admitted**;
 four live provider admissions are separate from that census.
 
-## Measurement status
+## Historical one-function measurement status
 
 Lane R's `5a5deabe` supplies the real-argument scalar substitution route.
 All three call modes and BusyBox with the **one-function live set** are now

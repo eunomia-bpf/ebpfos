@@ -32,6 +32,7 @@ struct provider {
 static int enable_provider(int ctl, const char *path, const char *symbol,
                            unsigned index, struct provider *item)
 {
+    uint64_t object_id = HANDLE + index + (getenv("S_FORCE_NATIVE_FALLBACK") ? 0x10000 : 0);
     struct ebpfos_ioc_function_route route = {.enable = 1};
     if (strlen(symbol) >= sizeof(route.symbol)) return 1;
     strcpy(route.symbol, symbol);
@@ -90,12 +91,12 @@ static int enable_provider(int ctl, const char *path, const char *symbol,
     seal.descriptor.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
     if (ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal)) { perror("seal"); return 1; }
     struct ebpfos_ioc_root_publish publish = {
-        .version = 1, .object_id = HANDLE + index, .expected_epoch = 0, .target_epoch = 1,
+        .version = 1, .object_id = object_id, .expected_epoch = 0, .target_epoch = 1,
         .role_count = 1, .roles = {{.role_type = ROLE, .admission_fd = seal.admission_fd}},
     };
     if (ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish)) { perror("publish"); return 1; }
-    route.object_id = HANDLE + index;
-    route.role_type = ROLE;
+    route.object_id = object_id;
+    route.role_type = getenv("S_FORCE_NATIVE_FALLBACK") ? ROLE + 1 : ROLE;
     if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &route)) { perror("route on"); return 1; }
     stats("enabled", &route);
     item->route = route;

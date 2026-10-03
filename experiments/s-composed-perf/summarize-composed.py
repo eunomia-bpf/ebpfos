@@ -36,13 +36,14 @@ def main():
     def p95(values):
         return sorted(values)[math.ceil(.95*len(values))-1]
     lines = ['# Composed scalar-set performance', '', f'Raw evidence: `{args.run}`.',
-             f"Live compiled set: `{(args.run/'compiled-set.txt').read_text().strip()}`. "
+             f"Live compiled set: `{', '.join((args.run/'compiled-set.txt').read_text().splitlines())}`. "
              f"Scalar inputs: `{(args.run/'call-args.txt').read_text().strip()}`. "
              f'All native/direct/redirected batch checksums give the same per-call result: `{sorted(results)}`.', '',
              '| Mode | Calls/batch | Samples after two warmups | Median ns/call | Min | p95 |',
              '| --- | ---: | ---: | ---: | ---: | ---: |']
     for mode, values in calls.items():
-        lines.append(f'| {mode} | {sizes[mode]} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
+        label = mode + (' (stock tracer on)' if mode == 'native_fallback' else '')
+        lines.append(f'| {label} | {sizes[mode]} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
     lines += ['', 'These timings include the unchanged source body, loop and clock amortization. '
               'The native timer uses a BTF-generated typed indirect call to the native address; '
               'redirected mode uses the same native entry with ftrace/L1 routing active. '
@@ -53,8 +54,9 @@ def main():
               '| BusyBox set | Samples after two warmups | Median ms/command | Min | p95 |',
               '| --- | ---: | ---: | ---: | ---: |']
     for mode, values in workloads.items():
-        lines.append(f'| {mode} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
-    lines += ['', 'BusyBox commands use full-output validation and tracing is off. Groups are '
+        label = mode + (' (stock tracer on)' if mode == 'native_fallback' else '')
+        lines.append(f'| {label} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
+    lines += ['', 'BusyBox commands use full-output validation. Native/composed/drained timing runs have tracing off; forced-fallback diagnostics have the stock function tracer on and are not comparable timing rows. Groups are '
               'sequential on a shared host; elapsed-time differences are not a demonstrated speedup.', '',
               '| Window | Compiled entries | Native fallbacks |', '| --- | ---: | ---: |']
     for before, after, label in [('before_kernel','after_kernel','kernel-call batches'),
