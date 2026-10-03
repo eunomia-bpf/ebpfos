@@ -659,20 +659,28 @@ static bool lowerPerCpuWrite(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
     bool isVolatile, unsigned width) {
   Value *target = call->getArgOperand(0);
-  auto *ge = dyn_cast<GEPOperator>(target);
-  Value *base = ge ? ge->getPointerOperand() : target;
-  auto *global = percpuGlobal(base, percpu);
-  if (!global || global->getName() == "this_cpu_off" ||
-      base->stripPointerCasts() != global ||
-      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() <
-          width / 8)
-    return false;
   IRBuilder<> builder(call);
-  Value *pointer = thisCpuPointer(builder, global);
-  if (ge) {
-    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
-    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+  Value *pointer = nullptr;
+  if (width == 8) {
+    // A byte needs no stronger alignment. A loaded per-CPU base is accepted
+    // only if helper 154 and the stock verifier prove its provenance.
+    pointer = thisCpuPointer(builder, target, percpu);
+  } else {
+    auto *ge = dyn_cast<GEPOperator>(target);
+    Value *base = ge ? ge->getPointerOperand() : target;
+    auto *global = percpuGlobal(base, percpu);
+    if (!global || global->getName() == "this_cpu_off" ||
+        base->stripPointerCasts() != global ||
+        getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() <
+            width / 8)
+      return false;
+    pointer = thisCpuPointer(builder, global);
+    if (ge) {
+      SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
+      pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+    }
   }
+  if (!pointer) return false;
   StoreInst *store = builder.CreateStore(call->getArgOperand(1), pointer);
   store->setVolatile(isVolatile);
   store->setAlignment(Align(width / 8));

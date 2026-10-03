@@ -31,9 +31,9 @@
 - Paired matching-image census: syscall 163/51; fentry 160/17; union
   163 BPF/56 verified (+0/+5). Raw: `results/r-fentry-20261003/`;
   details: `runtime/fentry-entry-metric.md`. Fentry was loaded only.
-- Current matching-image BusyBox set: 993 selected, 221 BPF, 66 stock-verifier
-  admissions. Typed-entry retries of 90 pointer-provenance failures add +0
-  compiled and +3 admitted to S's 221/63 control on the same image. Real
-  4-vCPU KVM completed all cases; no fentry was attached or executed live.
-  Raw: `results/r-pointer-provenance-20261003/candidate/`;
-  details: `runtime/pointer-provenance-retry.md`. Next: compose admitted calls.
+- Latest complete matching-image control: 993 selected, 221 BPF, 63 admitted;
+  R's typed-entry retry adds three admissions (221/66 union). Generic byte
+  per-CPU write lowering recompiled the only three affected units in 4-vCPU
+  KVM: +3 compiled, +0 admitted; differential union 224/66. Raw:
+  `results/r-percpu-write8-20261003/candidate/`; details:
+  `runtime/percpu-write8-metric.md`. No live BusyBox substitution occurred.
