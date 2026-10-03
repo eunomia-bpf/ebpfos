@@ -368,8 +368,14 @@ def main():
                         help="matching guest image KOperation BTF IDs, two-column TSV")
     parser.add_argument("--normalize-btf-lines", action="store_true",
                         help="deduplicate same-instruction BTF line records")
-    parser.add_argument("--prune-dead-data", action="store_true",
-                        help="drop native definitions unreachable after P lowering")
+    prune = parser.add_mutually_exclusive_group()
+    prune.add_argument("--prune-dead-data", dest="prune_dead_data",
+                       action="store_true",
+                       help="drop native definitions unreachable after P lowering (default)")
+    prune.add_argument("--no-prune-dead-data", dest="prune_dead_data",
+                       action="store_false",
+                       help="retain unreachable native definitions for a control run")
+    parser.set_defaults(prune_dead_data=True)
     parser.add_argument("--pack-defined-abi", action="store_true",
                         help="pack direct calls to defined functions with over five arguments")
     parser.add_argument("--pack-defined-return", action="store_true",

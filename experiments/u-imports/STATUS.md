@@ -1,5 +1,10 @@
 # U status (2026-10-03)
 
+- Generic pruning of unreachable copied native data now runs by default.
+  On the complete matching-image KVM set, compilation stays 149 and stock
+  admissions rise 21 to 22 (`count`). Raw:
+  `results/u-busybox-prune-20261003/full/`;
+  details: `BUSYBOX-PRUNE-DEFAULT.md`.
 - Exact x86 get-user lowering through `bpf_probe_read_user` raises the
   complete matching-image KVM set from 148 to 149 BPF objects; stock
   admissions stay 21. `count` reaches libbpf but copied native data needs
@@ -19,5 +24,5 @@
   1/16 admitted. Raw: `results/u-busybox-preempt-thunk-20261003/final/`.
 - All admissions above are synthetic-entry loads, not live replacement.
   Arena compat isolation is not verification.
-- Next: generic native import binding for copied kernel data or a safe
-  sole-closure machine form, measured on the complete same-image set.
+- Next: typed native import binding for live kernel data, measured on the
+  complete same-image set.
