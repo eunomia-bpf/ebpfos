@@ -217,12 +217,17 @@ static bool supported(StringRef opcode, const MCInst &instruction) {
   for (unsigned bits : {32U, 64U}) {
     std::string stem = std::to_string(bits);
     if ((opcode == "MOV" + stem + "rr" ||
+         opcode == "MOV" + stem + "ri" ||
+         opcode == "NOT" + stem + "r" ||
          opcode == "BSF" + stem + "rr" ||
          opcode == "BSR" + stem + "rr" ||
          opcode == "TZCNT" + stem + "rr" ||
          opcode == "LZCNT" + stem + "rr") &&
         instruction.getNumOperands() == 2 &&
-        instruction.getOperand(0).isReg() && instruction.getOperand(1).isReg())
+        instruction.getOperand(0).isReg() &&
+        (instruction.getOperand(1).isReg() ||
+         (opcode == "MOV" + stem + "ri" &&
+          instruction.getOperand(1).isImm())))
       return true;
     for (StringRef operation : {"ADD", "SUB", "AND", "OR", "XOR",
                                 "SHL", "SHR", "SAR"})
@@ -336,12 +341,14 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
     StringRef opcode = instructionInfo->getName(instruction.getOpcode());
     unsigned bits = opcode.contains("64") ? 64 : 32;
     Value *left = nullptr, *right = nullptr, *result = nullptr;
-    if (opcode.starts_with("MOV") || opcode.starts_with("BSF") ||
+    if (opcode.starts_with("MOV") || opcode.starts_with("NOT") ||
+        opcode.starts_with("BSF") ||
         opcode.starts_with("BSR") || opcode.starts_with("TZCNT") ||
         opcode.starts_with("LZCNT")) {
       right = read(instruction.getOperand(1), bits);
       if (!right) return false;
       if (opcode.starts_with("MOV")) result = right;
+      else if (opcode.starts_with("NOT")) result = builder.CreateNot(right);
       else if (opcode.starts_with("TZCNT"))
         result = trailingCount(builder, right);
       else if (opcode.starts_with("LZCNT"))

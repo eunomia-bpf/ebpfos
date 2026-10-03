@@ -56,6 +56,22 @@ define i32 @lift_mov(i32 %a) {
   %v = call i32 asm "movl $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a)
   ret i32 %v
 }
+define i32 @lift_not32(i32 %a) {
+  %v = call i32 asm "notl $0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %a)
+  ret i32 %v
+}
+define i64 @lift_not64(i64 %a) {
+  %v = call i64 asm "notq $0", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %a)
+  ret i64 %v
+}
+define i32 @lift_mov_not_constant() {
+  %v = call i32 asm "mov $$~0xfa1e0ff3, $0\0A\09not $0\0A\09", "=&r,~{dirflag},~{fpsr},~{flags}"()
+  ret i32 %v
+}
+define i64 @lift_mov64_imm() {
+  %v = call i64 asm "movabsq $$0x123456789abcdef0, $0", "=r,~{dirflag},~{fpsr},~{flags}"()
+  ret i64 %v
+}
 define i64 @lift_movq(i64 %a) {
   %v = call i64 asm "movq $1,$0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i64 %a)
   ret i64 %v
@@ -188,6 +204,22 @@ define i32 @lift_sequence(i32 %a, i32 %b) {
   %v = call i32 asm "movl $1,$0; addl $2,$0", "=r,r,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %b)
   ret i32 %v
 }
+define i32 @lift_shl_reg(i32 %a, i32 %s) {
+  %v = call i32 asm "shll $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %s)
+  ret i32 %v
+}
+define i32 @lift_shr_reg(i32 %a, i32 %s) {
+  %v = call i32 asm "shrl $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %s)
+  ret i32 %v
+}
+define i32 @lift_sar_reg(i32 %a, i32 %s) {
+  %v = call i32 asm "sarl $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i32 %a, i32 %s)
+  ret i32 %v
+}
+define i64 @lift_shlq_reg(i64 %a, i64 %s) {
+  %v = call i64 asm "shlq $2,$0", "=r,0,r,~{dirflag},~{fpsr},~{flags}"(i64 %a, i64 %s)
+  ret i64 %v
+}
 '''
 HARNESS = r'''
 #include <stdio.h>
@@ -198,15 +230,22 @@ HARNESS = r'''
 DEC2_32(bsf32) DEC2_32(bsr32) DEC1_32(mov) DEC2_32(add) DEC2_32(sub)
 DEC1_32(bsf32_simple)
 DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
+DEC2_32(and) DEC2_32(or) DEC2_32(xor) DEC1_32(addi) DEC1_32(subi) DEC1_32(andi)
 DEC1_32(ori) DEC1_32(xori) DEC1_32(shl) DEC1_32(shr) DEC1_32(sar) DEC2_32(sequence)
+DEC2_32(shl_reg) DEC2_32(shr_reg) DEC2_32(sar_reg)
 DEC1_32(addneg) DEC1_32(andneg)
 DEC1_32(tzcnt32) DEC1_32(lzcnt32)
+DEC1_32(not32)
+extern unsigned lift_mov_not_constant(void), native_mov_not_constant(void);
+extern unsigned long long lift_mov64_imm(void), native_mov64_imm(void);
 DEC1_64(bsr64) DEC2_64(bsr64_tied) DEC1_64(movq) DEC2_64(addq) DEC2_64(subq)
 DEC2_64(andq) DEC2_64(orq) DEC2_64(xorq) DEC1_64(addqi) DEC1_64(andqi)
 DEC1_64(shlq) DEC1_64(shrq) DEC1_64(sarq)
 DEC1_64(subqi) DEC1_64(orqi) DEC1_64(xorqi) DEC1_64(addqneg) DEC1_64(andqneg)
+DEC2_64(shlq_reg)
 DEC2_64(bsf64)
 DEC1_64(tzcnt64) DEC1_64(lzcnt64)
+DEC1_64(not64)
 static unsigned long long seed = 0x31a68c9de4b72f05ULL;
 static unsigned long long random_word(void) {
   seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
@@ -232,13 +271,16 @@ int main(void) {
     CHECK1_32(ori); CHECK1_32(xori); CHECK1_32(shl); CHECK1_32(shr); CHECK1_32(sar);
     CHECK1_32(addneg); CHECK1_32(andneg);
     CHECK1_32(tzcnt32); CHECK1_32(lzcnt32);
+    CHECK1_32(not32);
     CHECK2_64(addq); CHECK2_64(subq); CHECK2_64(andq); CHECK2_64(orq); CHECK2_64(xorq);
     CHECK1_64(movq); CHECK1_64(addqi); CHECK1_64(andqi);
     CHECK1_64(shlq); CHECK1_64(shrq); CHECK1_64(sarq);
     CHECK2_64(bsf64);
     CHECK1_64(tzcnt64); CHECK1_64(lzcnt64);
+    CHECK1_64(not64);
     CHECK1_64(subqi); CHECK1_64(orqi); CHECK1_64(xorqi);
-    CHECK1_64(addqneg); CHECK1_64(andqneg);
+    CHECK1_64(addqneg); CHECK1_64(andqneg); CHECK2_64(shlq_reg);
+    CHECK2_32(shl_reg); CHECK2_32(shr_reg); CHECK2_32(sar_reg);
     unsigned long long x = random_word();
     if (x && lift_bsr64(x) != native_bsr64(x)) {
       fprintf(stderr,"bsr64 mismatch: v=0x%016llx lift=0x%016llx native=0x%016llx\n",
@@ -259,7 +301,15 @@ int main(void) {
     fputs("zero count mismatch\n", stderr);
     return 1;
   }
-  puts("44 MC opcode fixtures x 100000 inputs: match");
+  if (lift_mov_not_constant() != native_mov_not_constant()) {
+    fputs("mov/not constant mismatch\n", stderr);
+    return 1;
+  }
+  if (lift_mov64_imm() != native_mov64_imm()) {
+    fputs("mov64 immediate mismatch\n", stderr);
+    return 1;
+  }
+  puts("MC opcode native differential fixtures: match");
 }
 '''
 
