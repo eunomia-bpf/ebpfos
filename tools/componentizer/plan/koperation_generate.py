@@ -145,6 +145,11 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) ==
             b"{ax},N{dx},~{dirflag},~{fpsr},~{flags}"):
         return "io_port_write8", "ready"
+    if (asm == "lock addl $$0,-4(%rsp)" and signature == "void ()" and
+            row.get("side_effect") == "1" and row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"):
+        return "full_barrier", "ready"
     if row["family"] == "barriers":
         return ("compiler_barrier", "ready") if not asm and signature == "void ()" else \
             ("memory_barrier", "memory_order_proof_needed")
@@ -402,6 +407,7 @@ def main():
                     "pause": "kop_pause",
                     "fatal_bug": "effect_fatal_bug",
                     "pkru_read": "effect_pkru_read",
+                    "full_barrier": "effect_mb",
                     "atomic_or8": "effect_atomic_or8",
                     "atomic_and8": "effect_atomic_and8",
                     "io_port_read8": "effect_io_port_read8",

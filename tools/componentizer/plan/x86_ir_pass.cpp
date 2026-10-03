@@ -54,15 +54,15 @@ static void describeIoPortEffect(Module &M, FunctionCallee callee, bool read) {
   debug.finalize();
 }
 
-static void describeFatalEffect(Module &M, FunctionCallee callee) {
+static void describeVoidEffect(Module &M, FunctionCallee callee, bool noReturn) {
   Function *effect = dyn_cast<Function>(callee.getCallee());
   if (!effect || effect->getSubprogram()) return;
   effect->setSection(".ksyms");
-  effect->addFnAttr(Attribute::NoReturn);
+  if (noReturn) effect->addFnAttr(Attribute::NoReturn);
   NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
   auto *unit = units && units->getNumOperands() ?
       dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("fatal effect requires BTF debug metadata");
+  if (!unit) report_fatal_error("void effect requires BTF debug metadata");
   DIBuilder debug(M, true);
   DIFile *file = unit->getFile();
   auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr}));
@@ -407,7 +407,7 @@ struct Lower : PassInfoMixin<Lower> {
             FunctionCallee effect = M.getOrInsertFunction(
                 "bpf_ebpfos_effect_fatal_bug",
                 FunctionType::get(builder.getVoidTy(), false));
-            describeFatalEffect(M, effect);
+            describeVoidEffect(M, effect, true);
             builder.CreateCall(effect);
             call->eraseFromParent(); ++changed; continue;
           }
@@ -949,10 +949,12 @@ struct Lower : PassInfoMixin<Lower> {
               builder.CreateCondBr(take, branch->getIndirectDest(0), branch->getDefaultDest());
               branch->eraseFromParent(); ++changed; continue;
             }
-          } else if (rule == "full_barrier_import" && isa<CallInst>(call) &&
-                     call->arg_empty()) {
+          } else if ((rule == "effect_mb" || rule == "full_barrier_import") &&
+                     isa<CallInst>(call) && call->arg_empty() &&
+                     call->getType()->isVoidTy()) {
             FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_memory_barrier", FunctionType::get(builder.getVoidTy(), false));
+                "bpf_ebpfos_effect_mb", FunctionType::get(builder.getVoidTy(), false));
+            describeVoidEffect(M, effect, false);
             builder.CreateCall(effect);
             call->eraseFromParent(); ++changed; continue;
           } else if (rule.starts_with("import:") && isa<CallInst>(call)) {
