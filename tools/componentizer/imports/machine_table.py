@@ -60,6 +60,10 @@ def machine_kind(row, irq_pairs=False):
             constraints == "=*m,re,~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
         return "u_percpu_write64"
+    if (asm == "movw $1, %gs:$0" and signature == "void (ptr, i16)" and
+            constraints == "=*m,ri,~{dirflag},~{fpsr},~{flags}" and
+            row["call_kind"] == "call"):
+        return "u_percpu_write16"
     if (asm == "movb $1, %gs:$0" and signature == "void (ptr, i8)" and
             constraints == "=*m,qi,~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
@@ -153,7 +157,7 @@ def machine_kind(row, irq_pairs=False):
         return "u_alternative_branch"
     if row["call_kind"] != "call":
         return None
-    if (row["side_effect"] == "0" and asm == "movq %gs:$1, $0" and
+    if (row["side_effect"] in ("0", "1") and asm == "movq %gs:$1, $0" and
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
             signature == "i64 (ptr)"):
         return "u_percpu_read64"
@@ -161,7 +165,7 @@ def machine_kind(row, irq_pairs=False):
             row["side_effect"] in ("0", "1") and
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_read32"
-    if (row["side_effect"] == "0" and asm == "movw %gs:$1, $0" and
+    if (row["side_effect"] in ("0", "1") and asm == "movw %gs:$1, $0" and
             constraints == "=r,*m,~{dirflag},~{fpsr},~{flags}" and
             signature == "i16 (ptr)"):
         return "u_percpu_read16"

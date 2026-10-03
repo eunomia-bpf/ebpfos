@@ -1,6 +1,11 @@
 # U status (2026-10-03)
 
-- Latest controlled matching-image BusyBox set: 161/993 BPF compilations and
+- Latest matching-image BusyBox set: 161/993 BPF compilations, 61/993
+  stock-verifier admissions, 0/0 change from typed per-CPU width lowering.
+  117 selected roots reached later blockers; five cleared preflight but failed
+  BPF emission. Raw: `results/u-busybox-percpu-widths-20261003/full/`;
+  details: `BUSYBOX-PERCPU-WIDTHS.md`.
+- Prior controlled matching-image BusyBox set: 161/993 BPF compilations and
   61/993 stock-verifier admissions, 0/0 change from generic runtime-pointer
   symbol lowering. Five selected roots reached later blockers; `vfs_read`
   now stops at LLVM indirect `callx`, `vfs_write` at `__schedule` per-CPU

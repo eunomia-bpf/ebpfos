@@ -152,7 +152,7 @@ static int alternativeBranchFeature(const InlineAsm &assembly,
 }
 
 static bool percpuRead64(const InlineAsm &assembly, const CallBase &call) {
-  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+  return isa<CallInst>(call) &&
          call.arg_size() == 1 && call.getType()->isIntegerTy(64) &&
          call.getArgOperand(0)->getType()->isPointerTy() &&
          assembly.getAsmString() == "movq %gs:$1, $0" &&
@@ -161,7 +161,7 @@ static bool percpuRead64(const InlineAsm &assembly, const CallBase &call) {
 }
 
 static bool percpuRead16(const InlineAsm &assembly, const CallBase &call) {
-  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
+  return isa<CallInst>(call) &&
          call.arg_size() == 1 && call.getType()->isIntegerTy(16) &&
          call.getArgOperand(0)->getType()->isPointerTy() &&
          assembly.getAsmString() == "movw %gs:$1, $0" &&
@@ -195,6 +195,16 @@ static bool percpuWrite64(const InlineAsm &assembly, const CallBase &call) {
          assembly.getAsmString() == "movq $1, %gs:$0" &&
          assembly.getConstraintString() ==
              "=*m,re,~{dirflag},~{fpsr},~{flags}";
+}
+
+static bool percpuWrite16(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(16) &&
+         assembly.getAsmString() == "movw $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,ri,~{dirflag},~{fpsr},~{flags}";
 }
 
 static bool percpuWrite8(const InlineAsm &assembly, const CallBase &call) {
@@ -1017,9 +1027,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             continue;
           }
           if ((percpuWrite64(*assembly, *call) ||
+               percpuWrite16(*assembly, *call) ||
                percpuWrite8(*assembly, *call)) &&
               lowerPerCpuWrite(call, percpu, assembly->hasSideEffects(),
-                               percpuWrite8(*assembly, *call) ? 8 : 64)) {
+                               percpuWrite8(*assembly, *call) ? 8 :
+                               percpuWrite16(*assembly, *call) ? 16 : 64)) {
             changed = true;
             continue;
           }
