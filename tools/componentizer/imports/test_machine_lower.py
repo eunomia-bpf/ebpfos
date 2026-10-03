@@ -35,6 +35,34 @@ define { ptr, ptr } @lift_xchg(ptr %v) {
   ret { ptr, ptr } %b
 }
 '''
+HW_ASM = ("# ALT: oldinstr\n771:\n\tcall __sw_hweight64\n"
+          "772:\n# ALT: padding\n"
+          ".skip -(((775f-774f)-(772b-771b)) > 0) "
+          "* ((775f-774f)-(772b-771b)),0x90\n"
+          "773:\n"
+          '.pushsection .altinstructions, "aM", @progbits, 14\n'
+          " .long 771b - .\n .long 774f - .\n .4byte ( 4*32+23)\n"
+          " .byte 773b-771b\n .byte 775f-774f\n"
+          ".popsection\n"
+          '.pushsection .altinstr_replacement, "ax"\n'
+          "# ALT: replacement\n774:\n\tpopcntq $2, $0\n775:\n.popsection\n")
+HW_ESCAPED = "".join(f"\\{ord(c):02X}" if c in '\n"\\' else c for c in HW_ASM)
+# hweight64Alt: the exact ALTERNATIVE expansion the lifter matches, with the
+# `llvm.read_register.i64("rsp")` arg (one write-register user) that
+# lowerHweight64Alt consumes.
+HW_BODY = (
+    'declare i64 @llvm.read_register.i64(metadata)\n'
+    'declare void @llvm.write_register.i64(metadata, i64)\n'
+    'define i64 @lift_hweight64(i64 %w) {\n'
+    '  %rsp = call i64 @llvm.read_register.i64(metadata !{!"rsp"})\n'
+    f'  %h = call {{i64, i64}} asm "{HW_ESCAPED}", '
+    '"={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}"'
+    '(i64 %w, i64 %rsp)\n'
+    '  %lo = extractvalue {i64, i64} %h, 0\n'
+    '  %rsph = extractvalue {i64, i64} %h, 1\n'
+    '  call void @llvm.write_register.i64(metadata !{!"rsp"}, i64 %rsph)\n'
+    '  ret i64 %lo\n'
+    '}\n')
 FOOTER = r'''
 !llvm.dbg.cu = !{!0}
 !0 = distinct !DICompileUnit(language: DW_LANG_C99, file: !1, producer: "fixture", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug)
@@ -52,6 +80,12 @@ extern pair lift_mul32(unsigned long long, unsigned long long);
 extern pair native_mul32(unsigned long long, unsigned long long);
 extern void lift_seed(void *), native_seed(void *);
 extern xpair lift_xchg(void *), native_xchg(void *);
+extern unsigned long long __sw_hweight64(unsigned long long);
+unsigned long long __sw_hweight64(unsigned long long w) {
+  return __builtin_popcountll(w);
+}
+extern unsigned long long lift_hweight64(unsigned long long);
+extern unsigned long long native_hweight64(unsigned long long);
 static unsigned long long seed = 0x243f6a8885a308d3ULL;
 static unsigned long long random_word(void) {
   seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
@@ -78,7 +112,16 @@ int main(void) {
       return 1;
     }
   }
-  puts("2 machine-import templates x 200000 inputs: match");
+  for (unsigned i = 0; i < 200000; ++i) {
+    unsigned long long w = random_word();
+    unsigned long long L = lift_hweight64(w), N = native_hweight64(w);
+    if (L != N || L != (unsigned long long)__builtin_popcountll(w)) {
+      fprintf(stderr, "hweight64 mismatch: w=0x%016llx lift=%llu native=%llu\n",
+              w, L, N);
+      return 1;
+    }
+  }
+  puts("3 machine-import templates x 200000 inputs: match");
 }
 '''
 
@@ -96,11 +139,11 @@ def main():
             text=True).split()
         run("clang++", "-std=c++17", "-fPIC", "-shared", SOURCE, "-o", plugin,
             *flags, "-Wl,-z,defs")
-        (folder / "input.ll").write_text(PREAMBLE + BODY + FOOTER)
+        (folder / "input.ll").write_text(PREAMBLE + BODY + HW_BODY + FOOTER)
         # The native arm is the identical module renamed: a single replacement
         # covers both the functions and the `@lift_slot` global.
         (folder / "native.ll").write_text(
-            (PREAMBLE + BODY + FOOTER).replace("@lift_", "@native_"))
+            (PREAMBLE + BODY + HW_BODY + FOOTER).replace("@lift_", "@native_"))
         run("opt", "-load-pass-plugin=" + str(plugin),
             "-passes=u-machine-imports,verify", "-S", folder / "input.ll",
             "-o", folder / "lifted.ll")
@@ -111,6 +154,8 @@ def main():
             raise RuntimeError("mul32 template was not lowered to a multiply")
         if "atomicrmw xchg" not in lowered:
             raise RuntimeError("xchg template was not lowered to an atomicrmw")
+        if "ctpop" not in lowered:
+            raise RuntimeError("hweight64 template was not lowered to ctpop")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             folder / "native.ll", "-o", folder / "native.o")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
