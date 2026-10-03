@@ -208,3 +208,14 @@ Paused: X (paper draft
   attribution bug; original logs and tables are retained. This remains
   synthetic admission with no `D_L` gain. See
   [`percpu-counter-fields.md`](../experiments/m2-busybox-set/percpu-counter-fields.md).
+
+- S shallow pointer-field caller roots on the matching 993-function trace
+  (image `1ace4c65…`), combined with the committed M3 wide-product rule:
+  **221 compiled in both arms, 59→63 stock admitted (+0/+4)**. One extraction
+  feeds identical unit IR to both arms; all 221 objects per arm are freshly
+  loaded in six four-vCPU KVM guests. The generic diagnostic caller copies
+  unknown scalar data and supplies checked child pointers through stack
+  spills, preserving source callee instructions. No admissions or objects
+  are lost. This remains synthetic admission, with no live takeover or
+  `D_L` gain. See
+  [`pointer-field-roots.md`](../experiments/m2-busybox-set/pointer-field-roots.md).

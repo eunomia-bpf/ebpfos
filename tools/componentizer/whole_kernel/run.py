@@ -128,7 +128,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  pack_defined_return=False, lower_wide_mul_compare=False,
                  machine_imports=False, irq_pairs=False, checked_output_root=0,
                  constant_callbacks=False, checked_root_mode="first-output",
-                 checked_root_entries=1, entry_mode="syscall"):
+                 checked_root_entries=1, entry_mode="syscall",
+                 entry_pointer_fields=False):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -203,7 +204,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                            "P_ROOT_ARG_INDEX": checked_root_mode,
                            "P_ROOT_BYTES": str(checked_output_root),
                            "P_ROOT_ENTRIES": str(checked_root_entries),
-                           "P_ROOT_INTERNALIZE_TARGET": "1"}))
+                           "P_ROOT_INTERNALIZE_TARGET": "1",
+                           "P_ROOT_POINTER_FIELDS": "1" if entry_pointer_fields else "0"}))
     if machine_imports:
         stages.insert(3 if checked_output_root else 1, ("u_machine", [
             "opt", "-load-pass-plugin=" + str(plugins["machine"]),
@@ -429,6 +431,8 @@ def main():
                         help="select a bounded output or direct-read input argument")
     parser.add_argument("--checked-root-entries", type=int, default=16,
                         help="number of independent checked map values")
+    parser.add_argument("--entry-pointer-fields", action="store_true",
+                        help="supply shallow pointer fields in checked diagnostic stack roots")
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -502,6 +506,7 @@ def main():
         "checked_output_root": args.checked_output_root,
         "checked_root_mode": args.checked_root_mode,
         "checked_root_entries": args.checked_root_entries,
+        "entry_pointer_fields": args.entry_pointer_fields,
         "checked_output_root_revision": root_revision,
         "global_data_probe": args.entry_mode,
     }
@@ -509,13 +514,14 @@ def main():
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         previous.setdefault("entry_context", False)
+        previous.setdefault("entry_pointer_fields", False)
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
                 "checked_output_root_revision", "checked_root_mode",
-                "constant_callbacks", "checked_root_entries",
+                "constant_callbacks", "checked_root_entries", "entry_pointer_fields",
                 "global_data_probe")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
@@ -740,7 +746,7 @@ def main():
                         args.irq_pairs,
                         args.checked_output_root, args.constant_callbacks,
                         args.checked_root_mode, args.checked_root_entries,
-                        args.entry_mode)
+                        args.entry_mode, args.entry_pointer_fields)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

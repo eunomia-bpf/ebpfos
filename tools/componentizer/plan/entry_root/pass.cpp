@@ -19,6 +19,8 @@
 #include <llvm/ADT/SmallPtrSet.h>
 #include <llvm/ADT/SmallVector.h>
 #include <cstdlib>
+#include <map>
+#include <optional>
 
 using namespace llvm;
 
@@ -227,6 +229,118 @@ static bool conditionalScalarAccess(Value *argument, Function &function) {
   return accesses;
 }
 
+struct PointerFields {
+  uint64_t bytes = 0;
+  SmallVector<int64_t, 4> offsets;
+};
+
+// Build a diagnostic caller object, not a native ownership binding. Its
+// pointer spills keep the original callee's loads visible to the verifier.
+static std::optional<PointerFields> pointerFields(Value *argument,
+    Function &function, const DataLayout &layout) {
+  PointerFields fields;
+  std::map<int64_t, bool> pointers;
+  for (Instruction &instruction : instructions(function)) {
+    Value *pointer = nullptr;
+    Type *accessType = nullptr;
+    bool pointerLoad = false;
+    if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+      pointer = load->getPointerOperand(); accessType = load->getType();
+      pointerLoad = accessType->isPointerTy();
+    } else if (auto *store = dyn_cast<StoreInst>(&instruction)) {
+      pointer = store->getPointerOperand(); accessType = store->getValueOperand()->getType();
+    } else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) {
+      pointer = atomic->getPointerOperand(); accessType = atomic->getValOperand()->getType();
+    } else if (auto *compare = dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+      pointer = compare->getPointerOperand(); accessType = compare->getCompareOperand()->getType();
+    } else if (auto *memory = dyn_cast<MemIntrinsic>(&instruction)) {
+      if (getUnderlyingObject(memory->getRawDest()) == argument ||
+          (isa<MemTransferInst>(memory) &&
+           getUnderlyingObject(cast<MemTransferInst>(memory)->getRawSource()) == argument))
+        return std::nullopt;
+    } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
+      if (isa<InlineAsm>(call->getCalledOperand()))
+        for (Value *operand : call->args())
+          if (operand->getType()->isPointerTy() &&
+              getUnderlyingObject(operand) == argument) return std::nullopt;
+    }
+    if (!pointer || getUnderlyingObject(pointer) != argument) continue;
+    int64_t offset = 0;
+    if (GetPointerBaseWithConstantOffset(pointer, offset, layout) != argument ||
+        offset < 0) return std::nullopt;
+    TypeSize size = layout.getTypeStoreSize(accessType);
+    if (size.isScalable() || uint64_t(offset) > 504 ||
+        size.getFixedValue() > 504 - uint64_t(offset)) return std::nullopt;
+    fields.bytes = std::max(fields.bytes, uint64_t(offset) + size.getFixedValue());
+    if (pointerLoad) {
+      // A BPF stack pointer spill occupies one aligned eight-byte slot.
+      if (size.getFixedValue() != 8 || offset % 8) return std::nullopt;
+      pointers[offset] = true;
+    }
+  }
+  if (pointers.empty()) return std::nullopt;
+  fields.bytes = alignTo(fields.bytes, uint64_t(8));
+  for (auto [offset, _] : pointers) fields.offsets.push_back(offset);
+  return fields;
+}
+
+static void bindPointerFields(Module &module, Function &entry, Function &target,
+    CallInst *call, GlobalVariable *map, Value *key,
+    ArrayRef<unsigned> indices) {
+  const char *enabled = std::getenv("P_ROOT_POINTER_FIELDS");
+  if (!enabled || StringRef(enabled) != "1") return;
+  const char *entryText = std::getenv("P_ROOT_ENTRIES");
+  const char *byteText = std::getenv("P_ROOT_BYTES");
+  if (!entryText || !byteText) return;
+  unsigned long entries = std::strtoul(entryText, nullptr, 10);
+  uint64_t mapBytes = std::strtoull(byteText, nullptr, 10);
+  // Child keys start beyond the original argument keys, preserving their
+  // independent map values. The stack object must fit the BPF frame budget.
+  unsigned nextKey = call->arg_size();
+  uint64_t stackBytes = 0;
+  for (unsigned index : indices) {
+    auto fields = pointerFields(target.getArg(index), target, module.getDataLayout());
+    if (!fields || fields->bytes > mapBytes ||
+        fields->bytes > 504 - stackBytes || nextKey >= entries ||
+        fields->offsets.size() > entries - nextKey) continue;
+    IRBuilder<> prologue(&*entry.getEntryBlock().getFirstInsertionPt());
+    auto *object = prologue.CreateAlloca(ArrayType::get(prologue.getInt8Ty(), fields->bytes),
+                                        nullptr, "root.object");
+    object->setAlignment(Align(8));
+    stackBytes += fields->bytes;
+    SmallVector<Value *, 4> children;
+    for (int64_t offset : fields->offsets) {
+      BasicBlock *start = call->getParent();
+      BasicBlock *body = start->splitBasicBlock(call, "root.field.call");
+      start->getTerminator()->eraseFromParent();
+      IRBuilder<> builder(start);
+      builder.SetCurrentDebugLocation(call->getDebugLoc());
+      builder.CreateStore(builder.getInt32(nextKey++), key);
+      FunctionType *helperType = FunctionType::get(builder.getPtrTy(),
+          {builder.getPtrTy(), builder.getPtrTy()}, false);
+      Value *helper = ConstantExpr::getIntToPtr(builder.getInt64(1), builder.getPtrTy());
+      Value *child = builder.CreateCall(helperType, helper, {map, key}, "root.field");
+      children.push_back(child);
+      BasicBlock *missing = BasicBlock::Create(module.getContext(), "root.field.missing", &entry);
+      builder.CreateCondBr(builder.CreateIsNotNull(child), body, missing);
+      IRBuilder<>(missing).CreateRet(builder.getInt32(-1));
+    }
+    IRBuilder<> builder(call);
+    builder.SetCurrentDebugLocation(call->getDebugLoc());
+    // Keep scalar inputs unknown, as in the map-root control. Only the
+    // pointer slots are supplied by the caller's diagnostic input contract.
+    builder.CreateMemCpy(object, Align(8), call->getArgOperand(index), Align(8), fields->bytes);
+    for (unsigned i = 0; i < fields->offsets.size(); ++i) {
+      Value *slot = builder.CreateGEP(builder.getInt8Ty(), object,
+                                      builder.getInt64(fields->offsets[i]));
+      builder.CreateAlignedStore(children[i], slot, Align(8));
+    }
+    call->setArgOperand(index, object);
+    errs() << "entry_pointer_fields target=" << target.getName() << " arg=" << index
+           << " bytes=" << fields->bytes << " fields=" << fields->offsets.size() << '\n';
+  }
+}
+
 class EntryRootPass : public PassInfoMixin<EntryRootPass> {
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &mam) {
@@ -361,6 +475,7 @@ public:
       IRBuilder<>(missing).CreateRet(ConstantInt::getSigned(i32, -1));
       call->setArgOperand(candidate, root);
     }
+    bindPointerFields(module, *entry, *target, call, map, key, indices);
     return PreservedAnalyses::none();
   }
 };

@@ -49,6 +49,29 @@ caller's argument. The verifier bounds-checks its accesses; it does not
 type-check its contents. Arena compat safety is isolation, not verification.
 This diagnostic must not be used as a component takeover binding.
 
+Whole-kernel `--entry-pointer-fields` (pass environment
+`P_ROOT_POINTER_FIELDS=1`) optionally constructs a shallow diagnostic object
+for an already selected argument. The pass derives aligned pointer-field
+slots and the direct access extent from the target's LLVM loads, stores and
+atomics. It copies the original map contents into an eight-byte-aligned
+caller stack object, then fills each pointer slot with a separately checked
+map lookup. Scalar contents remain unknown to the verifier. Child keys start
+after all argument keys; set `P_ROOT_ENTRIES` and `P_ROOT_BYTES` in the pass
+environment to match the map. The callee's instructions, pointer loads and
+branches stay unchanged. Pointer spills on the caller stack let the stock
+verifier retain the child pointers' types across those loads.
+
+Dynamic or negative offsets, unaligned pointer slots, insufficient map keys,
+root memory intrinsics or inline assembly, and objects exceeding the remaining
+504-byte stack allowance retain the ordinary map binding. The allowance
+reserves eight bytes for the lookup key; it does not prove the entire emitted
+frame fits. Calls and nested child pointer fields are not summarized. The
+stock verifier still rejects missing initialization, excessive stack usage,
+pointer escape, alias-dependent accesses and unsupported nested pointers.
+This is a synthetic caller input contract, not a layout or ownership proof for
+live Linux objects. It does not establish native aliasing or lifetime, and
+arena compat isolation remains distinct from verification.
+
 `pointer_graph.cpp` is a conservative IR report for one pointer argument. It
 follows constant-offset GEPs and pointer loads, records scalar accesses, and
 stops at dynamic offsets and calls. It follows PHI/select merges only as
