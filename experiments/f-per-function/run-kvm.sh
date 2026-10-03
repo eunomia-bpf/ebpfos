@@ -4,8 +4,13 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 run=${1:?result directory required}
 image=${2:?kernel image required}
 mkdir -p "$run/rootfs/bin" "$run/rootfs/proc" "$run/rootfs/sys" "$run/rootfs/dev" "$run/rootfs/objects"
-gcc -O2 -Wall -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
-  "$root/experiments/f-per-function/load.c" -l:libbpf.so.1 -lelf -lz
+if [ -n "${F_LIBBPF_STATIC:-}" ]; then
+  gcc -O2 -Wall -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
+    "$root/experiments/f-per-function/load.c" "$F_LIBBPF_STATIC" -lelf -lz -lzstd
+else
+  gcc -O2 -Wall -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
+    "$root/experiments/f-per-function/load.c" -l:libbpf.so.1 -lelf -lz
+fi
 gcc -O2 -static -o "$run/rootfs/f-exit" "$root/experiments/e1-carrier/exit.c"
 if [ "${F_USE_L1:-0}" = 1 ]; then
   : > "$run/rootfs/component_mode"

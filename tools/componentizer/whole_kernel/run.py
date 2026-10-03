@@ -313,14 +313,15 @@ def guest_failure(detail):
     return "libbpf_load_failed"
 
 
-def load_batch(rows, out, image, number, case_timeout):
+def load_batch(rows, out, image, number, case_timeout, libbpf_static):
     folder = out / "guests" / str(number)
     folder.mkdir(parents=True, exist_ok=True)
     cases = [{"unit": row["id"], "function": "unit", "mode": "closure",
               "object": str(out / "objects" / (row["id"] + ".o"))}
              for row in rows]
     (folder / "cases.json").write_text(json.dumps(cases) + "\n")
-    env = {**os.environ, "F_USE_L1": "1"}
+    env = {**os.environ, "F_USE_L1": "1",
+           "F_LIBBPF_STATIC": str(libbpf_static)}
     if case_timeout:
         env["F_CASE_TIMEOUT"] = str(case_timeout)
     rc = command(["sh", ROOT / "experiments/f-per-function/run-kvm.sh",
@@ -454,6 +455,7 @@ def main():
         "checked_root_mode": args.checked_root_mode,
         "checked_root_entries": args.checked_root_entries,
         "checked_output_root_revision": root_revision,
+        "global_data_probe": "syscall",
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
@@ -464,7 +466,8 @@ def main():
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "checked_output_root",
                 "checked_output_root_revision", "checked_root_mode",
-                "constant_callbacks", "checked_root_entries")):
+                "constant_callbacks", "checked_root_entries",
+                "global_data_probe")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
@@ -692,6 +695,11 @@ def main():
     if not args.compile_only:
         compiled = [row for row in rows if row["bpf_codegen"] == "pass"
                     and row["verified"] == "not_run"]
+        libbpf_static = ROOT / ".build/libbpf-syscall-probe/build/libbpf.a"
+        if compiled:
+            if command(["sh", ROOT / "tools/componentizer/whole_kernel/build-libbpf-syscall-probe.sh",
+                        libbpf_static.parents[1]], out / "libbpf-build.log", timeout=300):
+                raise RuntimeError("cannot build libbpf with syscall global-data probe")
         guests = out / "guests"
         next_batch = 1 + max((int(path.name) for path in guests.iterdir()
                               if path.is_dir() and path.name.isdigit()),
@@ -699,7 +707,8 @@ def main():
         for offset, start in enumerate(range(0, len(compiled), args.guest_batch)):
             number = next_batch + offset
             load_batch(compiled[start:start + args.guest_batch], out,
-                       args.image.resolve(), number, args.case_timeout)
+                       args.image.resolve(), number, args.case_timeout,
+                       libbpf_static)
             save_coverage(rows, out)
             print(f"guest={number + 1} verified="
                   f"{sum(row['verified'] == 'pass' for row in compiled)}", flush=True)
