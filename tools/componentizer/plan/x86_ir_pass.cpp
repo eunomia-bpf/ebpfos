@@ -403,6 +403,31 @@ struct Lower : PassInfoMixin<Lower> {
               call->getArgOperand(1)->getType()->isPointerTy()) {
             call->eraseFromParent(); ++changed; continue;
           }
+          if (rule == "ir_zeropad_load64" && isa<CallInst>(call) &&
+              call->getType()->isIntegerTy(64) && call->arg_size() == 1 &&
+              call->getArgOperand(0)->getType()->isPointerTy()) {
+            // Read bytes separately: a page-crossing fault leaves the bytes
+            // before the boundary intact and zeroes the unavailable suffix.
+            IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
+            Value *byteSlot = slots.CreateAlloca(builder.getInt8Ty());
+            FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
+                {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
+            Value *number = ConstantExpr::getIntToPtr(
+                builder.getInt64(113), builder.getPtrTy());
+            Value *word = builder.getInt64(0);
+            for (unsigned offset = 0; offset < 8; ++offset) {
+              builder.CreateStore(builder.getInt8(0), byteSlot);
+              Value *source = builder.CreateConstGEP1_64(
+                  builder.getInt8Ty(), call->getArgOperand(0), offset);
+              builder.CreateCall(helper, number,
+                  {byteSlot, builder.getInt32(1), source});
+              Value *byte = builder.CreateZExt(
+                  builder.CreateLoad(builder.getInt8Ty(), byteSlot), builder.getInt64Ty());
+              word = builder.CreateOr(word, builder.CreateShl(byte,
+                  builder.getInt64(8 * offset)));
+            }
+            replacement = word;
+          }
           if (rule == "ir_clear_page4k" && isa<CallInst>(call) &&
               call->arg_size() == 4 && call->getType()->isStructTy() &&
               call->getType()->getStructNumElements() == 3 &&

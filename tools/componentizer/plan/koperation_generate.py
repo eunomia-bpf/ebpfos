@@ -159,6 +159,16 @@ def operation(row):
             base64.b64decode(row["constraints_b64"]) ==
             b"={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}"):
         return "pkru_read", "ready"
+    # EX_TYPE_ZEROPAD retains bytes before a faulting page boundary and
+    # supplies zero for the unavailable suffix of the word.
+    if (asm == '1:\tmov $1, $0\n2:\n .pushsection __ex_table, "aM", @progbits, 12\n'
+               ' .balign 4\n .long (1b) - .\n .long (2b) - .\n'
+               ' .long 20 \n .popsection\n' and
+            signature == "i64 (ptr)" and row.get("side_effect") == "1" and
+            row.get("call_kind") == "call" and
+            base64.b64decode(row["constraints_b64"]) ==
+            b"=r,*m,~{dirflag},~{fpsr},~{flags}"):
+        return "zeropad_load64", "ready"
     if (signature == "void (ptr, i32, ptr)" and
             row.get("side_effect") == "1" and row.get("call_kind") == "call"):
         prefix = ('.pushsection .smp_locks,"a"\n.balign 4\n'
@@ -443,6 +453,7 @@ def main():
                     "pause": "kop_pause",
                     "fatal_bug": "effect_fatal_bug",
                     "pkru_read": "effect_pkru_read",
+                    "zeropad_load64": "ir_zeropad_load64",
                     "full_barrier": "effect_mb",
                     "atomic_or8": "effect_atomic_or8",
                     "atomic_and8": "effect_atomic_and8",
