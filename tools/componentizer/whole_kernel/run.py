@@ -129,7 +129,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  machine_imports=False, irq_pairs=False, checked_output_root=0,
                  constant_callbacks=False, checked_root_mode="first-output",
                  checked_root_entries=1, entry_mode="syscall",
-                 entry_pointer_fields=False, entry_pointer_graph=False):
+                 entry_pointer_fields=False, entry_pointer_graph=False,
+                 entry_graph_arguments=False):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -205,8 +206,9 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                            "P_ROOT_BYTES": str(checked_output_root),
                            "P_ROOT_ENTRIES": str(checked_root_entries),
                            "P_ROOT_INTERNALIZE_TARGET": "1",
-                           "P_ROOT_POINTER_FIELDS": "1" if entry_pointer_fields or entry_pointer_graph else "0",
-                           "P_ROOT_POINTER_GRAPH": "1" if entry_pointer_graph else "0"}))
+                           "P_ROOT_POINTER_FIELDS": "1" if entry_pointer_fields or entry_pointer_graph or entry_graph_arguments else "0",
+                           "P_ROOT_POINTER_GRAPH": "1" if entry_pointer_graph or entry_graph_arguments else "0",
+                           "P_ROOT_GRAPH_ARGUMENTS": "1" if entry_graph_arguments else "0"}))
     if machine_imports:
         stages.insert(3 if checked_output_root else 1, ("u_machine", [
             "opt", "-load-pass-plugin=" + str(plugins["machine"]),
@@ -302,8 +304,15 @@ def guest_results(log):
 
 
 def guest_admitted(ident, detail):
+    # Boot clocksource printk can interrupt a successful PROGRAM record even
+    # inside PASS. Rejoin that status record only; keep verifier text raw.
+    status = detail
+    begin = detail.find("PROGRAM ")
+    end = detail.find("LOAD_RESULT", begin) if begin >= 0 else -1
+    if end >= 0:
+        status = re.sub(r"(?:tsc:|clocksource:)[^\n]*\n", "", detail[begin:end])
     return bool("LOAD_RESULT 0" in detail and
-                re.search(r"PROGRAM \S+ PASS fd=\d+", detail) and
+                re.search(r"PROGRAM \S+ PASS fd=\d+", status) and
                 re.search(r"F_CASE_RC " + re.escape(ident) +
                           r"__unit__closure 0(?:\n|$)", detail))
 
@@ -436,6 +445,8 @@ def main():
                         help="supply shallow pointer fields in checked diagnostic stack roots")
     parser.add_argument("--entry-pointer-graph", action="store_true",
                         help="infer nested diagnostic pointer fields through direct compiled calls")
+    parser.add_argument("--entry-graph-arguments", action="store_true",
+                        help="also bind required arguments with finite diagnostic graphs; implies pointer graph")
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -511,6 +522,7 @@ def main():
         "checked_root_entries": args.checked_root_entries,
         "entry_pointer_fields": args.entry_pointer_fields,
         "entry_pointer_graph": args.entry_pointer_graph,
+        "entry_graph_arguments": args.entry_graph_arguments,
         "checked_output_root_revision": root_revision,
         "global_data_probe": args.entry_mode,
     }
@@ -520,6 +532,7 @@ def main():
         previous.setdefault("entry_context", False)
         previous.setdefault("entry_pointer_fields", False)
         previous.setdefault("entry_pointer_graph", False)
+        previous.setdefault("entry_graph_arguments", False)
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
@@ -528,6 +541,7 @@ def main():
                 "checked_output_root_revision", "checked_root_mode",
                 "constant_callbacks", "checked_root_entries", "entry_pointer_fields",
                 "entry_pointer_graph",
+                "entry_graph_arguments",
                 "global_data_probe")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
@@ -752,7 +766,8 @@ def main():
                         args.irq_pairs,
                         args.checked_output_root, args.constant_callbacks,
                         args.checked_root_mode, args.checked_root_entries,
-                        args.entry_mode, args.entry_pointer_fields, args.entry_pointer_graph)
+                        args.entry_mode, args.entry_pointer_fields, args.entry_pointer_graph,
+                        args.entry_graph_arguments)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

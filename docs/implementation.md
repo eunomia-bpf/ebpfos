@@ -233,3 +233,15 @@ Paused: X (paper draft
   latter without changing the L1 map-ownership gate. This remains synthetic
   admission with no live takeover or `D_L` gain. See
   [`pointer-graph-roots.md`](../experiments/m2-busybox-set/pointer-graph-roots.md).
+
+- S required graph arguments on the matching 993-function trace (image
+  `1ace4c65…`), using the committed signed-offset root layout (`d71f81e0`):
+  **222 compiled in both arms, 65→68 stock admitted (+0/+3)**, adding the
+  three interval-tree/vmap rotation functions with no lost admissions.
+  The census mode preserves existing roots and also binds required inputs
+  with finite LLVM-derived graphs, keeping source bodies intact. All 222
+  objects per arm were loaded afresh in six four-vCPU KVM guests. Corrected
+  an observed split PROGRAM status; an earlier apparent +1 was the same ELF
+  admitted in both arms, so that trial is honestly +0/+0. This remains
+  synthetic admission with no live takeover or `D_L` gain. See
+  [`required-graph-arguments.md`](../experiments/m2-busybox-set/required-graph-arguments.md).

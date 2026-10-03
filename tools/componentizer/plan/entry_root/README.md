@@ -77,10 +77,18 @@ also sets `P_ROOT_POINTER_GRAPH=1`. It follows constant-offset loads through
 nested child objects and direct calls to defined source functions, including
 interior pointers passed to a callee. Repeated loads of the same field share
 one child. Objects containing pointer fields live on the caller stack;
-scalar-only leaves retain map storage. Each stack object receives its own
+scalar-only leaves without negative accesses retain map storage. Each stack object receives its own
 unknown map contents before its child pointers are stored, so the source
 bodies and scalar-dependent branches remain intact. No typed pointer is
 stored into a map value.
+
+A bounded negative constant offset gets an aligned prefix before the passed
+pointer. The entire stack object receives unknown map contents, then the
+caller passes an interior pointer at that prefix. Child slots retain their
+original signed offsets. This does not infer a native container identity.
+Nonvolatile, constant-length memory intrinsics at nonnegative constant
+offsets contribute their complete byte extent. The source copy or fill is
+preserved; stock verification still checks its pointer spills and accesses.
 
 Layout discovery uses actual constant integer arguments at the entry and
 propagates them through direct calls and constant integer expressions.
@@ -91,13 +99,24 @@ that the diagnostic caller's arguments cannot reach, while preserving every
 source block and instruction for normal compilation and stock verification.
 
 The complete graph must fit the existing map keys and remaining 504-byte
-caller stack allowance. Dynamic or negative offsets, recursive direct calls,
-unknown root memory intrinsics or assembly, and oversized graphs fall back
+caller stack allowance. Dynamic offsets, recursive direct calls,
+unsupported root memory intrinsics or assembly, and oversized graphs fall back
 to the established shallow contract. Merged pointer paths, returned aliases,
 indirect calls and native object ownership are not inferred. The stock
 verifier still checks initialization, every access, spills, complete frame
 usage, loops and effects. This remains diagnostic input construction; it
 cannot supply a native takeover contract.
+
+Whole-kernel `--entry-graph-arguments` implies graph construction and sets
+`P_ROOT_GRAPH_ARGUMENTS=1`. In `all-bounded` mode it preserves the existing
+direct and fallback root selections, then also binds each required null
+argument for which a finite graph can be constructed. A required access
+occurs on every returning path through the entry, or through one direct
+callee on such a path. An already selected scalar output therefore cannot
+suppress a required pointer input. Arguments that may return without being
+dereferenced stay outside this additional rule. Every argument still gets
+its own checked map key; graph construction shares the existing key and
+stack allowances, and the stock verifier checks the complete emitted frame.
 
 `pointer_graph.cpp` is a conservative IR report for one pointer argument. It
 follows constant-offset GEPs and pointer loads, records scalar accesses, and

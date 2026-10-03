@@ -35,7 +35,21 @@ F_CASE_END 11531__unit__closure
     assert guest_admitted("11531", cases["11531"])
     assert not guest_admitted("11528", cases["11531"])
     assert not guest_admitted("11528", cases["11528"])
-    print("PASS: printk-split case boundary does not attribute a later pass to an earlier rejection")
+    # Actual matching-image control: the same ELF passed in both arms, but
+    # two boot clocksource messages split the successful PROGRAM status.
+    status = """PROGRAM ftsc: Refined TSC clocksource calibration: 2199.954 MHz
+_probe_entry PASclocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb6074d1bf, max_idle_ns: 440795245422 ns
+S fd=6
+LOAD_RESULT 0
+F_CASE_RC 1347__unit__closure 0
+"""
+    assert guest_admitted("1347", status)
+    assert not guest_admitted("1348", status)
+    assert not guest_admitted("1347", status.replace("LOAD_RESULT 0", "LOAD_RESULT -13"))
+    assert not guest_admitted("1347", status.replace("S fd=6", "S fd=-1"))
+    assert not guest_admitted("1347", status.replace("F_CASE_RC 1347__unit__closure 0", "F_CASE_RC 1347__unit__closure 1"))
+    assert not guest_admitted("1347", "LOAD_RESULT 0\nF_CASE_RC 1347__unit__closure 0\n")
+    print("PASS: printk-split boundaries retain case attribution; split PROGRAM status retains FD and load checks")
 
 
 if __name__ == "__main__":
