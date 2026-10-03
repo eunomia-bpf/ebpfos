@@ -145,8 +145,9 @@ nothing.  A manifest with a missing column, a duplicated `source` row
 (`MANIFEST_DUPLICATE`, where the later row silently won), an unknown `route`
 (`MANIFEST_ROUTE`, whose mask would go unbound), a `source` that no longer
 exists on disk (`MANIFEST_SOURCE`, a renamed subject still propped up by stale
-tables), or a `kind` that disagrees with the kind the batch run observed
-(`KIND_MISMATCH`) fails; so does any
+tables), an empty required cell (`MANIFEST_EMPTY`, e.g. a blank `candidate`
+that names nothing), or a `kind` that disagrees with the kind the batch run
+observed (`KIND_MISMATCH`) fails; so does any
 off-admitted, uncovered, stale, evidence-less, mask-mismatch, fixture-less,
 drift or skipped row.  Each admitted source must also reach full-pass in the
 committed canonical `coverage.tsv` itself (`CANONICAL_WEAK`), so a partial

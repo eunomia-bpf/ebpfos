@@ -112,10 +112,17 @@ def _exists(src):
             or os.path.isfile(os.path.join(root, src)))
 manifest_src_missing = sorted(
     src for src in covered if src and not _exists(src))
+# A present-but-empty cell (e.g. no `candidate`) satisfies the presence check
+# while naming nothing; every required cell must carry a value.
+manifest_empty = sorted(
+    (r.get("source") or "<no source>", col)
+    for r in covered.values() for col in required
+    if not (r.get(col) or "").strip())
 
 # A malformed manifest must fail before anything reads a column by name, so
 # the report names the defect instead of dying in a KeyError.
-if manifest_missing or manifest_dupes or manifest_wrong_kind or manifest_src_missing:
+if manifest_missing or manifest_dupes or manifest_wrong_kind \
+        or manifest_src_missing or manifest_empty:
     if manifest_missing:
         print(f"  MANIFEST_COLUMNS missing {manifest_missing}")
     for src in manifest_dupes:
@@ -124,6 +131,8 @@ if manifest_missing or manifest_dupes or manifest_wrong_kind or manifest_src_mis
         print(f"  MANIFEST_ROUTE {src}: unknown route {route!r} (mask unbound)")
     for src in manifest_src_missing:
         print(f"  MANIFEST_SOURCE {src}: manifest source does not exist")
+    for src, col in manifest_empty:
+        print(f"  MANIFEST_EMPTY {src}: empty {col} column")
     raise SystemExit(1)
 
 # The admitted-fixture set above mirrors run.py's FIXTURES.  Assert the
