@@ -49,7 +49,7 @@ def machine_kind(row, irq_pairs=False):
         return "u_runtime_pointer_symbol"
     if (asm == "incl %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
-        return "u_preempt_disable_if_preempt_count"
+        return "u_percpu_inc32_or_preempt_disable"
     if (asm == "decq %gs:$0" and signature == "void (ptr, ptr)" and
             constraints == "=*m,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_dec64"

@@ -278,6 +278,18 @@ static bool percpuInc64(const InlineAsm &assembly, const CallBase &call) {
              "=*m,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuInc32Loaded(const InlineAsm &assembly,
+                              const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1) == call.getArgOperand(0) &&
+         isa<LoadInst>(call.getArgOperand(0)) &&
+         assembly.getAsmString() == "incl %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,*m,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuAdd64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 3 &&
          call.getType()->isVoidTy() &&
@@ -1083,14 +1095,17 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if ((percpuDec32(*assembly, *call) ||
+          if ((percpuInc32Loaded(*assembly, *call) ||
+               percpuDec32(*assembly, *call) ||
                percpuDec64(*assembly, *call) ||
                percpuInc64(*assembly, *call)) &&
               lowerPerCpuCounterChange(
                   call, percpu,
-                  percpuInc64(*assembly, *call) ? AtomicRMWInst::Add :
+                  (percpuInc32Loaded(*assembly, *call) ||
+                   percpuInc64(*assembly, *call)) ? AtomicRMWInst::Add :
                                                    AtomicRMWInst::Sub,
-                  percpuDec32(*assembly, *call) ? 32 : 64)) {
+                  (percpuInc32Loaded(*assembly, *call) ||
+                   percpuDec32(*assembly, *call)) ? 32 : 64)) {
             changed = true;
             continue;
           }
