@@ -125,6 +125,9 @@ for line in open(run_py, encoding="utf-8"):
     m = re.search(r'\{"name":\s*"([^"]+)"', line)
     if m:
         fixture_names.add(m.group(1))
+# A reformatted fixture dict would match nothing and empty the set, silently
+# disabling the coverage check below; fail loudly instead.
+fixture_parse = not fixture_names
 # null_blk's `takeover=pass` is source-derived; it is not a generated package.
 SOURCE_DERIVED_FIXTURES = {"null_blk"}
 manifest_fixtures = {r["fixture"] for r in covered.values()}
@@ -235,10 +238,12 @@ if missing:
 if mask_fail:
     for src, ev, why in mask_fail:
         print(f"  MASK_MISMATCH {src}: {ev}/difftest/console.log ({why})")
+if fixture_parse:
+    print("  FIXTURE_PARSE no {\"name\": ...} in run.py FIXTURES (format drift)")
 if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
 if off_admitted or uncovered or stale or missing or mask_fail or fixture_drift \
-        or field_drift or skipped or kind_bad or canonical_weak:
+        or field_drift or skipped or kind_bad or canonical_weak or fixture_parse:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")

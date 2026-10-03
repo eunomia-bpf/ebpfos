@@ -131,7 +131,9 @@ no longer reaches full-pass anywhere (`STALE`, a generation/route regression)
 fails too.  It also parses `run.py`'s `FIXTURES`
 and asserts every non-source-derived fixture (`null_blk` is source-derived,
 not a generated package) has a manifest row, so admitting a new fixture
-without a differential is caught instead of silently broadening the claim.
+without a differential is caught instead of silently broadening the claim; a
+reformatted fixture dict that parses to no names fails (`FIXTURE_PARSE`)
+rather than emptying the check.
 It also asserts `run.py`'s `FIELDS` still carries the status columns and fails
 (`FIELDS_DRIFT`/`SKIPPED_TABLES`) if a coverage-shaped table has neither
 compile column, so a field rename cannot silently shrink the scanned claim to
