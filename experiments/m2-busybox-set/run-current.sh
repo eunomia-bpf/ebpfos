@@ -56,6 +56,9 @@ fi
 if [ -n "${M2_KOP_IDS:-}" ]; then
   set -- "$@" --kop-ids "$M2_KOP_IDS"
 fi
+if [ -n "${M2_ABI_REVISION:-}" ]; then
+  set -- "$@" --abi-revision "$M2_ABI_REVISION"
+fi
 if [ -n "$root_revision" ]; then
   set -- "$@" --checked-output-root-revision "$root_revision"
 fi
@@ -79,8 +82,20 @@ run_set "$raw" "$raw/functions.txt" "$@"
 
 python3 "$root/tools/componentizer/whole_kernel/select_btf_retry.py" \
   list "$raw" "$raw/btf-functions.txt"
+current=$raw
 if [ -s "$raw/btf-functions.txt" ]; then
   run_set "$raw/btf-retry" "$raw/btf-functions.txt" --prune-dead-entry "$@"
   python3 "$root/tools/componentizer/whole_kernel/select_btf_retry.py" \
     select "$raw" "$raw/btf-retry" "$raw/btf-merged"
+  current=$raw/btf-merged
+fi
+if [ -n "${M2_ABI_RETRY_REVISION:-}" ]; then
+  python3 "$root/experiments/m2-busybox-set/select-abi-memory.py" \
+    list "$current" "$raw/abi-memory-functions.txt"
+  if [ -s "$raw/abi-memory-functions.txt" ]; then
+    run_set "$raw/abi-memory-retry" "$raw/abi-memory-functions.txt" \
+      "$@" --abi-revision "$M2_ABI_RETRY_REVISION"
+    python3 "$root/experiments/m2-busybox-set/select-abi-memory.py" \
+      select "$current" "$raw/abi-memory-retry" "$raw/abi-memory-merged"
+  fi
 fi
