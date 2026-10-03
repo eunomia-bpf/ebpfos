@@ -20,6 +20,14 @@ extern int e(int);
 __attribute__((noinline)) int component_e(int value) { return value + 31; }
 struct ops one = { a, c }, two = { b, c }, three = { d, c }, four = { e, c };
 int last;
+typedef int (*wide_callback)(int, int, int, int, int, int);
+__attribute__((noinline)) int wide(int a, int b, int c, int d, int e, int f) {
+  return a + b + c + d + e + f;
+}
+wide_callback wide_table = wide;
+__attribute__((section("syscall"), noinline)) int wide_entry(wide_callback target, int value) {
+  return target(value, 2, 3, 4, 5, 6);
+}
 __attribute__((noinline)) int inner(struct ops *table, int value) {
   return table->first(value) + table->second(value);
 }
@@ -45,22 +53,24 @@ extern int last;
 extern unsigned long long __ebpfos_indirect_native_calls;
 int d(int value) { return value + 23; }
 extern int entry(struct ops *, int), open_entry(callback, int), identity(struct ops *);
+extern int wide_entry(int (*)(int, int, int, int, int, int), int);
 int main(void) {
   for (int value = -1000; value <= 1000; ++value) {
     if (entry(&one, value) != 2 * value - 2 ||
         entry(&two, value) != 4 * value - 9 ||
         entry(&three, value) != 2 * value + 14 ||
         entry(&four, value) != 2 * value + 22 ||
-        open_entry((callback)0x3000, value) != value - 9) abort();
+        open_entry((callback)0x3000, value) != value - 9 ||
+        wide_entry((void *)0x6000, value) != value + 20) abort();
   }
   if (!identity(&one) || identity(&two) || __ebpfos_indirect_native_calls != 2001) abort();
   struct ops bad = {(callback)0x3000, (callback)0x3000};
   int previous = last;
   if (entry(&bad, 5) != -14 || last != previous) abort();
   if (open_entry(0, 5) != -14) abort();
-  if (open_entry((callback)0x6000, 5) != -14) abort();
+  if (open_entry((callback)0x7000, 5) != -14) abort();
   if (__ebpfos_indirect_native_calls != 2001) abort();
-  puts("PASS 2001 inputs: compiled, bound export and native targets, native call counter, open callback, pointer identity, propagated faults before caller effects");
+  puts("PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects");
 }
 '''
 
@@ -78,7 +88,7 @@ def main():
         work = Path(name)
         (work / 'source.c').write_text(SOURCE)
         (work / 'host.c').write_text(HOST)
-        (work / 'addresses.tsv').write_text('a 1000\nb 2000\nc 3000\nd 4000\ne 5000\n')
+        (work / 'addresses.tsv').write_text('a 1000\nb 2000\nc 3000\nd 4000\ne 5000\nwide 6000\n')
         (work / 'exports.tsv').write_text('e component_e\n')
         command('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),

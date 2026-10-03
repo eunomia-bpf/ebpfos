@@ -14,8 +14,12 @@ retain the signature set. Null fields do not add candidates.
 
 Metadata stores symbol names and source debug prototypes, so dead-code pruning
 cannot remove the whole-program candidate inventory. `ebpfos-indirect-dispatch`
-runs after callback specialization and ABI lowering, before the BPF backend.
-The existing return/argument packing passes run again for its private fault ABI.
+has two measured placements. The default `--dispatch-stage codegen` runs
+after specialization and ABI lowering; the packer runs again on the new fault
+ABI. `--dispatch-stage pre-abi` runs before packing, while source signatures
+remain intact. Normal specialization and optimization then run afterward.
+The latter removes target-ABI mismatches but exposed an arena ownership load
+failure in the pinned image; see the paired results in STATUS.md.
 Each surviving site becomes an equality chain against native addresses,
 ordinary direct calls, and a result PHI. It uses a matching definition already
 in the unit first, an `EBPFOS_COMPONENT_EXPORTS` binding next, and a declaration
@@ -41,8 +45,9 @@ unknown, and actual kernel BTF and the stock verifier still govern admission.
 Aggregate native prototypes without debug metadata fail explicitly.
 
 `EBPFOS_NATIVE_ADDRESSES` is a two-column `symbol HEX_ADDRESS` table supplied by
-the linker/runtime. ELF symbol addresses are valid only when the running image preserves its
-linked addresses (for example the canonical non-relocatable image). A relocating deployment must supply its actual runtime addresses. A
+the linker/runtime. ELF symbol addresses are valid only when the running image
+preserves its linked addresses (for example the canonical non-relocatable image).
+A relocating deployment must supply its actual runtime addresses. A
 missing target address is an explicit compiler failure. This experiment does
 not implement a runtime resolver. Component exports use a two-column
 `native_symbol export_symbol` table; their actual callable ABI must match.
@@ -56,8 +61,8 @@ python3 tools/componentizer/indirect/test.py --plugin .build/i-indirect/indirect
 ```
 
 `run.py` adapts a committed whole-kernel census driver. It annotates the original
-LTO once, retains ordinary preflight and compiler stages, and lowers each IR
-codegen input before `llc`. `--canonical` checks the original image/IR against
+LTO once and retains ordinary preflight and compiler stages. Its stage option
+selects dispatch before packing or before the BPF backend. `--canonical` checks the original image/IR against
 the canonical BusyBox set; arguments after `--` go to the existing driver.
 The adapter is experimental orchestration, not a new verifier or interpreter.
 `experiments/i-indirect/rerun.py` instead reuses a completed canonical control's
@@ -78,9 +83,10 @@ capable image is required for fixture execution.
 Host diagnostics do not establish verifier admission or live execution.
 Canonical KVM results belong in `experiments/i-indirect/STATUS.md`. Arena
 compat provides isolation, not verification. The current composed function
-route does not turn a nonzero program status into native fallback when a result
-scope is unwritten (`kernel/kernel/ebpfos/function_route.c`). Therefore this
-pass cannot yet claim composed indirect-call takeover or fault rollback on
-that route. The canonical image also returns `-ENOTSUPP` from syscall program
+route falls back when a required full output is unwritten; routes without
+that requirement accept program status as a result
+(`kernel/kernel/ebpfos/function_route.c`). The status/result contract needs
+integration before generic fault fallback or composed takeover can be claimed.
+Source effects before a fault are not rolled back. The canonical image also returns `-ENOTSUPP` from syscall program
 test-run; its stock-verifier admissions and the separate fixture execution are
 reported independently.

@@ -34,6 +34,8 @@ def main():
     parser.add_argument('--kop-ids', type=Path, required=True)
     parser.add_argument('--pairs', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='codegen',
+                        help='codegen runs after specialization; pre-abi uses source signatures')
     args = parser.parse_args()
     base, out = args.pipeline.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -77,7 +79,7 @@ def main():
     kwargs['entry_mode'] = inputs['global_data_probe']
     command = driver.command
     lowered = set()
-    def dispatch_command(argv, log, env=None, timeout=120):
+    def late_dispatch_command(argv, log, env=None, timeout=120):
         if str(argv[0]) == 'llc' and '-filetype=obj' in argv:
             current = Path(argv[-3])
             if current not in lowered and current.exists():
@@ -94,6 +96,23 @@ def main():
                 revised.replace(current)
                 lowered.add(current)
         return command(argv, log, env, timeout)
+    def dispatch_command(argv, log, env=None, timeout=120):
+        if args.dispatch_stage == 'codegen':
+            return late_dispatch_command(argv, log, env, timeout)
+        # Dispatch must see source signatures. The ordinary ABI pass then packs
+        # its new direct edges, including the private fault-result ABI.
+        passes = next((i for i, value in enumerate(argv)
+                       if str(value).startswith('-passes=') and
+                       'ebpfos-arena-abi' in str(value)), None)
+        if str(argv[0]) != 'opt' or passes is None:
+            return command(argv, log, env, timeout)
+        argv = list(argv)
+        argv[passes] = '-passes=ebpfos-indirect-dispatch,' + str(argv[passes])[8:]
+        argv.insert(1, '-load-pass-plugin=' + str(args.plugin.resolve()))
+        lowering_env = dict(env or os.environ,
+                            EBPFOS_NATIVE_ADDRESSES=str(args.addresses.resolve()),
+                            U_BOUND_PAIRS=str(args.pairs.resolve()))
+        return command(argv, log, lowering_env, timeout)
     driver.command = dispatch_command
     names = set((out / 'functions.txt').read_text().splitlines())
     inventory = rows(base / 'inventory/functions.tsv')
@@ -114,7 +133,7 @@ def main():
                         '-o', str(annotated)], stdout=log, stderr=log, check=True)
     (out / 'inputs.json').write_text(json.dumps(dict(inputs, indirect_plugin=str(args.plugin.resolve()),
         native_addresses=str(args.addresses.resolve()), kop_ids=str(args.kop_ids.resolve()),
-        pipeline=str(base)), indent=2) + '\n')
+        pipeline=str(base), dispatch_stage=args.dispatch_stage), indent=2) + '\n')
     stream = work / 'stream'
     stream.mkdir(exist_ok=True)
     try:

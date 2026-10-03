@@ -230,6 +230,8 @@ static void propagateFaults(Module &module) {
     AttrBuilder function(context, source.getFnAttrs());
     function.removeAttribute(Attribute::NoReturn); function.removeAttribute(Attribute::WillReturn);
     function.removeAttribute(Attribute::Memory);
+    function.removeAttribute(Attribute::NoSync); function.removeAttribute(Attribute::NoFree);
+    function.removeAttribute(Attribute::Speculatable);
     return AttributeList::get(context, AttributeSet::get(context, function), AttributeSet(), parameters);
   };
   for (auto [old, copy] : replacements) {

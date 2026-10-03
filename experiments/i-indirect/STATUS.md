@@ -106,3 +106,38 @@ The remaining compilation loss against the control is `uprobe_munmap`
 was packed before dispatch; the next paired step moves dispatch before that
 existing packing stage. Step 1 compiler evidence is compressed in
 `step1/work.tar.gz`; raw guest logs and coverage remain directly available.
+
+
+## Step 3: before-ABI ordering
+
+Dispatch before the ordinary ABI packer removes the explicit target-ABI
+mismatches. The full paired canonical run reports **273 compiled / 95 admitted**
+versus control **257 / 94**. Every control BPF compilation remains; two
+admissions are gained (`__hrtimer_setup`, `special_mapping_close`) and one is
+lost (`__hrtimer_run_queues`). The latter repeats in an isolated matching-image
+KVM retry: `-EBUSY`, "map is exclusively owned by another BPF program",
+`processed 0 insns`. No rejected object is counted as admitted.
+Raw: `results/i-indirect-20261003/step3/{coverage.tsv,guests/}` and
+`step3-isolated-retry/guests/0/guest.log`. All three census guests reached
+`F_GUEST_END`; all 273 compiled objects disassemble without `callx`.
+Step 2's 267 compiled objects also contain zero `callx` instructions.
+The same nested KVM fixture passes with this plugin (`fixture-preabi-kvm/`).
+The host diagnostic additionally covers a six-argument compiled callback.
+
+Before-ABI dispatch exposes 23 libbpf object-opening failures, including raw
+`__tracepoints` relocations, three LLVM/backend failures and two host optimizer
+timeouts. These remain visible, alongside the actual verifier failures.
+`--dispatch-stage codegen` retains the Step 2 arm; `pre-abi` reproduces Step 3.
+The former is the default while the ownership regression remains unresolved.
+
+The ownership regression adds arena allocation/free to an entry that did not
+need them in Step 2. It has 874 native candidate branches, each currently with
+its own four-byte counter lookup key. The existing arena pass spills large
+stack frames before later optimization. The next generic fix reuses one
+lookup-key slot per function; the helper consumes key zero synchronously.
+
+Candidate sizes are unchanged: 207 sites, 134 owners, 99 narrowed sites,
+60,770 edges, median 13, maximum 1,368. Three sites have zero candidates:
+`special_mapping_close`, `__mark_inode_dirty`, `mmap_action_complete`.
+In particular, the new `special_mapping_close` admission demonstrates no
+matching callback execution. Composed canonical increase remains **0**.

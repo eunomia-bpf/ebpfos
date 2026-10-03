@@ -24,6 +24,8 @@ def main():
     parser.add_argument('--driver-revision', required=True)
     parser.add_argument('--canonical', action='store_true')
     parser.add_argument('driver_args', nargs=argparse.REMAINDER)
+    parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='codegen',
+                        help='codegen runs after specialization; pre-abi uses source signatures')
     args = parser.parse_args()
     driver_args = args.driver_args
     if driver_args and driver_args[0] == '--':
@@ -49,7 +51,7 @@ def main():
     exec(compile(source, module.__file__, 'exec'), module.__dict__)
     command = module.command
     lowered = set()
-    def dispatch_command(argv, log, env=None, timeout=120):
+    def late_dispatch_command(argv, log, env=None, timeout=120):
         if str(argv[0]) == 'llc' and '-filetype=obj' in argv:
             current = Path(argv[-3])
             # O2 and the unoptimized codegen fallback can use different IR.
@@ -71,6 +73,25 @@ def main():
                 revised.replace(current)
                 lowered.add(current)
         return command(argv, log, env, timeout)
+    def dispatch_command(argv, log, env=None, timeout=120):
+        if args.dispatch_stage == 'codegen':
+            return late_dispatch_command(argv, log, env, timeout)
+        # Dispatch must see source signatures. The ordinary ABI pass then packs
+        # its new direct edges, including the private fault-result ABI.
+        passes = next((i for i, value in enumerate(argv)
+                       if str(value).startswith('-passes=') and
+                       'ebpfos-arena-abi' in str(value)), None)
+        if str(argv[0]) != 'opt' or passes is None:
+            return command(argv, log, env, timeout)
+        argv = list(argv)
+        argv[passes] = '-passes=ebpfos-indirect-dispatch,' + str(argv[passes])[8:]
+        argv.insert(1, '-load-pass-plugin=' + str(args.plugin.resolve()))
+        lowering_env = dict(env or os.environ,
+                            EBPFOS_NATIVE_ADDRESSES=str(args.native_addresses.resolve()),
+                            U_BOUND_PAIRS=value('--bound-pairs'))
+        if args.component_exports:
+            lowering_env['EBPFOS_COMPONENT_EXPORTS'] = str(args.component_exports.resolve())
+        return command(argv, log, lowering_env, timeout)
     module.command = dispatch_command
     driver_args[driver_args.index('--ir') + 1] = str(annotated)
     sys.argv = [module.__file__, *driver_args]
@@ -80,7 +101,7 @@ def main():
         (out / 'indirect-origin.json').write_text(json.dumps({
             'ir': str(original_ir), 'plugin': str(args.plugin.resolve()),
             'addresses': str(args.native_addresses.resolve()),
-            'driver_revision': args.driver_revision,
+            'driver_revision': args.driver_revision, 'dispatch_stage': args.dispatch_stage,
         }, indent=2) + '\n')
         annotated.unlink(missing_ok=True)
 
