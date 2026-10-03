@@ -15,7 +15,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * distinct instruction forms: **2026**
 * classes with at least one site: 14
 
-* ISA split: x86 3461, foreign 1264, gpu 20
+* ISA split: x86 2823, foreign 1902, gpu 20
 
 ## Per-class totals
 

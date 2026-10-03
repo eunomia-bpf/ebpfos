@@ -98,6 +98,38 @@ NON_X86_FILES = (
     "kernel/sound/soc/au1x/ac97c.c",                # MIPS Au1x
     "kernel/sound/soc/au1x/psc-ac97.c",
     "kernel/include/linux/arm-smccc.h",             # ARM SMCCC
+    # Whole-file other-ISA sources whose *path* carries no arch token; the
+    # arch is only visible in their Kconfig `depends on` (enumerated from
+    # Kconfig, not guessed from the filename).
+    "kernel/crypto/aegis128-neon-inner.c",          # ARM/arm64 NEON
+    "kernel/drivers/ata/pata_ep93xx.c",             # ARM EP93xx
+    "kernel/drivers/char/adi.c",                    # SPARC64
+    "kernel/drivers/cpufreq/pmac32-cpufreq.c",      # powerpc32
+    "kernel/drivers/cpufreq/sa1110-cpufreq.c",      # ARM SA-1110
+    "kernel/drivers/cpufreq/tegra194-cpufreq.c",    # ARM Tegra194/234
+    "kernel/drivers/clk/microchip/clk-core.c",      # MIPS PIC32
+    "kernel/drivers/edac/thunderx_edac.c",          # ARM64
+    "kernel/drivers/firmware/trusted_foundations.c",  # ARM
+    "kernel/drivers/iommu/msm_iommu.c",             # ARM MSM
+    "kernel/drivers/mmc/host/cavium-octeon.c",      # MIPS Octeon
+    "kernel/drivers/mtd/nand/raw/orion_nand.c",     # ARM Orion
+    "kernel/drivers/net/ethernet/8390/xsurf100.c",  # m68k Zorro
+    "kernel/drivers/net/ethernet/amd/atarilance.c",  # m68k Atari
+    "kernel/drivers/net/ethernet/apple/bmac.c",     # powerpc32 PMAC
+    "kernel/drivers/net/ethernet/i825xx/ether1.c",  # ARM Acorn
+    "kernel/drivers/net/ethernet/ibm/ibmveth.c",    # powerpc pseries
+    "kernel/drivers/power/reset/at91-poweroff.c",   # ARM AT91
+    "kernel/drivers/power/reset/at91-reset.c",
+    "kernel/drivers/power/reset/at91-sama5d2_shdwc.c",
+    "kernel/drivers/ps3/ps3-lpm.c",                 # powerpc PS3
+    "kernel/drivers/scsi/mac_esp.c",                # m68k Mac
+    "kernel/drivers/scsi/mac_scsi.c",
+    "kernel/drivers/scsi/mesh.c",                   # powerpc32 PMAC
+    "kernel/drivers/video/fbdev/amifb.c",           # m68k Amiga
+    "kernel/drivers/video/fbdev/atafb_utils.h",     # m68k Atari
+    "kernel/drivers/video/fbdev/fsl-diu-fb.c",      # powerpc
+    "kernel/drivers/video/fbdev/platinumfb.c",      # powerpc32 PMAC
+    "kernel/net/iucv/iucv.c",                       # s390
     "kernel/drivers/gpu/drm/vmwgfx/vmwgfx_msg_arm64.h",  # aarch64
 )
 

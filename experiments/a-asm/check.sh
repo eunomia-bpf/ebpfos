@@ -217,9 +217,9 @@ for f in ("SUMMARY-nonarch.md", "SUMMARY-nonarch-C.md"):
     assert "ISA split" in txt, f
 assert "ISA split: `x86` 7051" in open(
     os.path.join(here, "SUMMARY-nonarch.md")).read()
-assert "ISA split: x86 3461" in open(
+assert "ISA split: x86 2823" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
-assert "foreign 1264" in open(
+assert "foreign 1902" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
 assert "gpu 20" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
@@ -239,7 +239,7 @@ i_split = collections.Counter()
 for _r in csv.DictReader(
         open(os.path.join(here, "nonarch-inline-asm.tsv")), delimiter="\t"):
     i_split[_m.isa_class(_r["path"])] += 1
-assert i_split["x86"] == 3461 and i_split["foreign"] == 1264 \
+assert i_split["x86"] == 2823 and i_split["foreign"] == 1902 \
     and i_split["gpu"] == 20, i_split
 assert sum(i_split.values()) == sum(ni.values())
 print(f"RECONCILE grand={grand} arch_primitive={prim} "
