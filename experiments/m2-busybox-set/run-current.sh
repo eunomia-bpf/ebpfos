@@ -59,14 +59,28 @@ fi
 if [ -n "$root_revision" ]; then
   set -- "$@" --checked-output-root-revision "$root_revision"
 fi
-python3 "$root/tools/componentizer/whole_kernel/run.py" \
-  --ir "$ir" --image "$image" --bound-pairs "$pairs" \
-  --p-table "$table" --link-unit vmlinux --out "$raw" \
-  --function-file "$raw/functions.txt" --pass-revision "$revision" \
-  --normalize-btf-lines --prune-dead-data \
-  --pack-defined-abi --pack-defined-return --machine-imports \
-  --constant-callbacks --checked-output-root 4096 \
-  --checked-root-mode all-bounded --checked-root-entries 16 \
-  --entry-pointer-fields --entry-pointer-graph --entry-graph-arguments \
-  --entry-inline-target --entry-context \
-  --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"
+run_set() {
+  run_output=$1
+  run_names=$2
+  shift 2
+  python3 "$root/tools/componentizer/whole_kernel/run.py" \
+    --ir "$ir" --image "$image" --bound-pairs "$pairs" \
+    --p-table "$table" --link-unit vmlinux --out "$run_output" \
+    --function-file "$run_names" --pass-revision "$revision" \
+    --normalize-btf-lines --prune-dead-data \
+    --pack-defined-abi --pack-defined-return --machine-imports \
+    --constant-callbacks --checked-output-root 4096 \
+    --checked-root-mode all-bounded --checked-root-entries 16 \
+    --entry-pointer-fields --entry-pointer-graph --entry-graph-arguments \
+    --entry-inline-target --entry-context \
+    --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"
+}
+run_set "$raw" "$raw/functions.txt" "$@"
+
+python3 "$root/tools/componentizer/whole_kernel/select_btf_retry.py" \
+  list "$raw" "$raw/btf-functions.txt"
+if [ -s "$raw/btf-functions.txt" ]; then
+  run_set "$raw/btf-retry" "$raw/btf-functions.txt" --prune-dead-entry "$@"
+  python3 "$root/tools/componentizer/whole_kernel/select_btf_retry.py" \
+    select "$raw" "$raw/btf-retry" "$raw/btf-merged"
+fi
