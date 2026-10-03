@@ -23,7 +23,7 @@ PROOFS = {
                      "BPF_PSEUDO_KFUNC_CALL, 0, 0)",),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
-                 "typed_effect": {"PUSHF64", "RDTSC", "RDTSCP", "CPUID",
+                 "typed_effect": {"PUSHF64", "CLI", "POPF64", "RDTSC", "RDTSCP", "CPUID",
                                   "MOV64rc", "READ_CR0", "READ_CR2", "READ_CR4",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG",
                                   "PREFETCHT0", "PREFETCHW"}}
@@ -31,6 +31,15 @@ PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
 TYPED_EFFECTS = {
     "PUSHF64": ("u64=RFLAGS;stack-push-by-lifter",
                 (("popq %rax", "POP64r"),)),
+    "CLI": ("void=save-RFLAGS-and-disable-IF;token=*flags",
+            (("pushfq", "PUSHF64"),
+             ("popq %rax", "POP64r"),
+             ("movq %rax, (%rdi)", "MOV64mr"),
+             ("{opcode}", "CLI"))),
+    "POPF64": ("void=restore-RFLAGS-from-verified-irq-token",
+               (("movq (%rdi), %rax", "MOV64rm"),
+                ("pushq %rax", "PUSH64r"),
+                ("{opcode}", "POPF64"))),
     "MOV64rc": ("u64=CR3;source=cr3;destination=rax", ()),
     "READ_CR0": ("u64=CR0;source=cr0;destination=rax", ()),
     "READ_CR2": ("u64=CR2;source=cr2;destination=rax", ()),
@@ -70,6 +79,8 @@ TYPED_EFFECTS = {
 KFUNC_ABI = {
     "PAUSE": ("bpf_ebpfos_kop_compiler_barrier", "void()"),
     "PUSHF64": ("bpf_ebpfos_kop_pushf64", "u64()"),
+    "CLI": ("bpf_ebpfos_kop_cli_save", "void(unsigned long*)"),
+    "POPF64": ("bpf_ebpfos_kop_popf64_restore", "void(unsigned long*)"),
     "MOV64rc": ("bpf_ebpfos_kop_read_cr3", "u64()"),
     "READ_CR0": ("bpf_ebpfos_kop_read_cr0", "u64()"),
     "READ_CR2": ("bpf_ebpfos_kop_read_cr2", "u64()"),
@@ -88,6 +99,8 @@ KFUNC_ABI = {
 # They are not inferred from an instruction's bytes.
 HOST_BINDINGS = {
     "PUSHF64": ("true", False),
+    "CLI": ("true", True),
+    "POPF64": ("true", True),
     "MOV64rc": ("true", True),
     "READ_CR0": ("true", True),
     "READ_CR2": ("true", True),

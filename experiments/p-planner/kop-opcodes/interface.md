@@ -93,8 +93,19 @@ the MC `pushfq` byte followed by `popq %rax`, matching the kernel's
 `native_save_fl()` operation and leaving the physical JIT stack balanced.
 The proof calls a typed RFLAGS read service. Lane P must write the returned
 value to its modeled stack at the original `pushf` position; a standalone
-`pushf` stack effect is not covered by the KOperation alone. `POPF64` still
-needs a verified restore operation and pairing rules before lowering.
+`pushf` stack effect is not covered by the KOperation alone.
+
+`CLI` and `POPF64` now have a paired IRQ-state contract. The `CLI` KOperation
+receives a fresh, uninitialized eight-byte BPF stack slot, saves RFLAGS into
+it, and executes the bound `cli` instruction. Its proof calls the stock
+`bpf_local_irq_save` kfunc. `POPF64` receives the same slot and emits the
+bound `popfq` instruction after loading the saved flags. Its proof calls the
+stock `bpf_local_irq_restore` kfunc. The stock verifier tracks the slot,
+requires LIFO restoration, and rejects program exit with a live IRQ token.
+Lane P may lower only a source save/disable and matching restore region whose
+data flow gives it that same stack token. The existing standalone `PUSHF64`
+read does not create the token. A bare `cli`, `popf` with arbitrary flags, or
+`sti` is not covered by this pair.
 
 The `MOV64rc` CR3 recipe and `READ_CR0`, `READ_CR2`, `READ_CR4` recipes bind
 `mov %crN,%rax` to the respective `0f20c0`, `0f20d0`, `0f20d8`, and `0f20e0`
@@ -106,7 +117,7 @@ may treat another control-register number as CR3. CR writes remain unready.
 Each service and native sequence is compared inside one loaded BPF program in
 the four-vCPU oracle.
 
-`cli`, `sti`, `popf`, MSR, CR writes, remaining TLB operations,
+Standalone `cli`, `sti`, arbitrary `popf`, MSR, CR writes, remaining TLB operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound

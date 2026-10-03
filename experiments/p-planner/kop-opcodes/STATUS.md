@@ -302,3 +302,25 @@ under `results/q-kop-post-prefetchw-20261003/`,
 matching guest image predates this descriptor, so no verified BusyBox
 function can be attributed to it. No new composed BusyBox takeover was
 measured. Arena compat isolation is not verification.
+
+## Paired IRQ flag opcodes
+
+Kernel `f0143d6a5` adds separate encoding-bound `CLI` and `POPF64`
+KOperations. Their proof calls the kernel's existing `bpf_local_irq_save`
+and `bpf_local_irq_restore` kfuncs with the same BPF stack token. The
+verifier tracks the token and rejects a program that exits before restore.
+The native `CLI` sequence saves RFLAGS then disables interrupts; the
+`POPF64` sequence restores those saved flags. This contract applies only
+to a matched save/disable and restore region, not bare `cli`, arbitrary
+`popf`, or `sti`.
+
+The real four-vCPU KVM image SHA256 is
+`ba05523d4c0ff528a9ae5e3a2e8624b3ab49c6f3b8452cc07454db121c51917c`.
+The stock verifier admitted the matched TC program, its JIT contained
+each bound native sequence once, and 16 executions per vCPU preserved the
+interrupt flag observed before and after the pair. An unmatched save was
+rejected with `BPF_EXIT instruction in main prog cannot be used inside
+bpf_local_irq_save-ed region`. Raw boot, verifier, JIT, and execution
+output is in `results/p-kop-opcodes/irq-pair-kvm/guest.log`; the build log
+is beside it. This is bounded execution evidence, not a composed BusyBox
+takeover. The canonical rerun is pending at this kernel step.

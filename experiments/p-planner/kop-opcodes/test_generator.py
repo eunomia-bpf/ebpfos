@@ -18,10 +18,12 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 15)
+        self.assertEqual(len(recipes), 17)
         by_opcode = {recipe["id"]: recipe for recipe in recipes}
         self.assertEqual(by_opcode["PAUSE"]["native"], bytes.fromhex("f39031c0"))
         self.assertEqual(by_opcode["PUSHF64"]["native"], bytes.fromhex("9c58"))
+        self.assertEqual(by_opcode["CLI"]["native"], bytes.fromhex("9c58488907fa"))
+        self.assertEqual(by_opcode["POPF64"]["native"], bytes.fromhex("488b07509d"))
         self.assertEqual(by_opcode["MOV64rc"]["native"], bytes.fromhex("0f20d8"))
         self.assertEqual(by_opcode["READ_CR0"]["native"], bytes.fromhex("0f20c0"))
         self.assertEqual(by_opcode["READ_CR2"]["native"], bytes.fromhex("0f20d0"))
@@ -56,6 +58,8 @@ class GeneratorTest(unittest.TestCase):
             self.assertIn(
                 "X(pushf64, PUSHF64, true);",
                 generated.read_text())
+            self.assertIn("X(cli_save, CLI, true);", generated.read_text())
+            self.assertIn("X(popf64_restore, POPF64, true);", generated.read_text())
             self.assertIn(
                 "X(read_cr3, MOV64rc, true);",
                 generated.read_text())
