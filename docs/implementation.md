@@ -118,9 +118,10 @@ Paused: X (paper draft
   fixture cannot silently broaden the claim.  A full-pass row outside the
   mirrored fixture set now fails the check (`OFF_ADMITTED`) instead of being
   silently dropped; evidence must record `GUEST_LINUX_RC=0` and a
-  `verdict.txt` naming `vs component(guest)` (the guest log does not name the
-  adapter), and net rows must match their `package_mask` against the
-  evidence's `M3_NET_STATS mask=`/`faults=0`.
+  `verdict.txt` naming `vs component(guest)`, the row's `difftest_kind` and
+  its own evidence `out=` (the guest log does not name the adapter), and net
+  rows must match their `package_mask` against the evidence's
+  `M3_NET_STATS mask=`/`faults=0`.
 - Differential drivers fixed and re-verified (contributor duty): a source removed in
   `2edf90a1` (`cmd/ebpfos-sha256.c`) left all three char/net/veth drivers
   unable to compile at HEAD; dropping the link input (the load path no longer
