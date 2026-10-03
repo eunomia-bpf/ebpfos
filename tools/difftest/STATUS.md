@@ -87,7 +87,11 @@ native fallback.
 Raw evidence (untracked, `results/`): `d-difftest-20261001/` (host-check,
 kvm-eventfd, kvm-block); `m3-char-difftest-{fix2,seed99}/`;
 `omp-net-difftest-20261002T0132{57,7}Z/`, `...T013411Z/`, `...T013420Z/`,
-`...T022311Z/`; `omp-net-veth-difftest-20261002T0222{24,33,46}Z/`.
+`...T022311Z/`; `omp-net-veth-difftest-20261002T0222{24,33,46}Z/`.  These
+older runs, and `omp-char-generated-20261001T192509Z/`, were compressed in
+place to `results/<dir>.tar.gz` by the 2026-10-02 disk cleanup; the archive
+holds the cited logs (`tar tzf results/<dir>.tar.gz`).  The reverify5 runs
+stay live on disk.
 Re-verification on the current generator: all three passing packages were
 regenerated from unchanged sources with the current package code (the stored
 `provider.bpf.o`/descriptor predate `803a8eb8`, which added `rebind.py`), and

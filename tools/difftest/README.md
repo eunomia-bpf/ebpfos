@@ -250,3 +250,7 @@ a KVM result. `DIFTTEST_KERNEL` overrides the bzImage (default
   KVM at three seeds (7/300, 99/500 and 1234/800), 0 divergences with
   `GUEST_LINUX_RC=0`; these are the runs `packages.tsv` points at, enforced by
   `check-coverage.sh` (see `STATUS.md`).
+
+Older cited runs above were compressed in place to `results/<dir>.tar.gz`
+after the 2026-10-02 disk cleanup; the archive holds the cited files
+(`tar tzf results/<dir>.tar.gz`), and the reverify5 runs remain live on disk.
