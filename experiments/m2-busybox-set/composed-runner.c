@@ -20,7 +20,7 @@
 #define TRACE "/sys/kernel/tracing/"
 
 struct provider {
-	const char *name;
+	char name[64];
 	struct bpf_object *object;
 	int admission_fd;
 	struct ebpfos_ioc_function_route route;
@@ -28,13 +28,34 @@ struct provider {
 	int active;
 };
 
-static struct provider providers[] = {
-	{ .name = "irq_fpu_usable", .admission_fd = -1 },
-	{ .name = "ksoftirqd_should_run", .admission_fd = -1 },
-	{ .name = "__accumulate_pelt_segments", .admission_fd = -1 },
-	{ .name = "rcu_is_cpu_rrupt_from_idle", .admission_fd = -1 },
-};
+#define MAX_PROVIDERS 64
+static struct provider providers[MAX_PROVIDERS];
+static size_t provider_count;
 static char verifier_log[4 * 1024 * 1024];
+
+static int load_provider_names(void)
+{
+	FILE *file = fopen("/opt/providers.txt", "r");
+	char line[128];
+
+	if (!file)
+		return -1;
+	while (fgets(line, sizeof(line), file)) {
+		size_t length = strcspn(line, "\r\n");
+
+		if (!length || length >= sizeof(providers[0].name) ||
+		    provider_count == MAX_PROVIDERS) {
+			fclose(file);
+			return -1;
+		}
+		memcpy(providers[provider_count].name, line, length);
+		providers[provider_count].name[length] = 0;
+		providers[provider_count].admission_fd = -1;
+		provider_count++;
+	}
+	fclose(file);
+	return provider_count ? 0 : -1;
+}
 
 static int write_text(const char *path, const char *value)
 {
@@ -122,9 +143,13 @@ static int publish_provider(int ctl, struct provider *item, unsigned index)
 	struct bpf_program *program;
 	struct bpf_map *map;
 	char path[128];
+	size_t name_length = strnlen(item->name, sizeof(item->name));
 	int rc;
 
-	snprintf(path, sizeof(path), "/opt/%s.o", item->name);
+	if (name_length == sizeof(item->name))
+		return -1;
+	snprintf(path, sizeof(path), "/opt/%.*s.o", (int)name_length,
+		 item->name);
 	item->object = bpf_object__open_file(path, NULL);
 	if (libbpf_get_error(item->object)) {
 		item->object = NULL;
@@ -168,7 +193,7 @@ static int publish_provider(int ctl, struct provider *item, unsigned index)
 	publish.roles[0].admission_fd = item->admission_fd;
 	if (ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish))
 		return -1;
-	snprintf(item->route.symbol, sizeof(item->route.symbol), "%s", item->name);
+	memcpy(item->route.symbol, item->name, name_length + 1);
 	item->route.object_id = publish.object_id;
 	item->route.role_type = ROLE;
 	item->route.enable = 1;
@@ -185,6 +210,10 @@ int main(void)
 	uint64_t native_calls, traced_calls, component_calls = 0;
 	int ctl, native_length, compiled_length, admitted = 0, mismatch = -1;
 	size_t i;
+	if (load_provider_names()) {
+		puts("COMPOSED_FAIL provider manifest");
+		return 1;
+	}
 
 	native_length = traced_command(native, sizeof(native), &native_calls);
 	if (native_length < 0) {
@@ -197,14 +226,14 @@ int main(void)
 		puts("COMPOSED_FAIL control");
 		return 1;
 	}
-	for (i = 0; i < sizeof(providers) / sizeof(providers[0]); i++) {
+	for (i = 0; i < provider_count; i++) {
 		if (publish_provider(ctl, &providers[i], i))
 			printf("COMPOSED_UNAVAILABLE symbol=%s errno=%d\n",
 			       providers[i].name, errno);
 		else
 			admitted++;
 	}
-	for (i = 0; i < sizeof(providers) / sizeof(providers[0]); i++) {
+	for (i = 0; i < provider_count; i++) {
 		if (!providers[i].active)
 			continue;
 		if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &providers[i].route))
@@ -215,7 +244,7 @@ int main(void)
 	if (compiled_length < 0)
 		goto fail;
 	printf("COMPOSED_COMPILED_OUTPUT_BEGIN\n%sCOMPOSED_COMPILED_OUTPUT_END\n", compiled);
-	for (i = 0; i < sizeof(providers) / sizeof(providers[0]); i++) {
+	for (i = 0; i < provider_count; i++) {
 		uint64_t delta;
 		if (!providers[i].active)
 			continue;
@@ -229,7 +258,7 @@ int main(void)
 		       providers[i].route.last_provider_id,
 		       (unsigned long long)providers[i].route.last_epoch);
 	}
-	for (i = 0; i < sizeof(providers) / sizeof(providers[0]); i++) {
+	for (i = 0; i < provider_count; i++) {
 		if (!providers[i].active)
 			continue;
 		providers[i].route.enable = 0;
@@ -243,13 +272,13 @@ int main(void)
 		}
 	if (mismatch < 0 && native_length != compiled_length)
 		mismatch = (int)i;
-	printf("COMPOSED_RESULT selected=4 substituted=%d compiled_calls=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
-	       admitted, (unsigned long long)component_calls,
+	printf("COMPOSED_RESULT selected=%zu substituted=%d compiled_calls=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
+	       provider_count, admitted, (unsigned long long)component_calls,
 	       (unsigned long long)traced_calls, (unsigned long long)native_calls,
 	       traced_calls ? (double)component_calls / (double)traced_calls : 0.0,
 	       mismatch);
-	if (mismatch >= 0 || admitted != 4 || !component_calls) {
-		puts("COMPOSED_FAIL divergence or no compiled calls");
+	if (mismatch >= 0 || (size_t)admitted != provider_count || !component_calls) {
+		puts("COMPOSED_FAIL divergence, incomplete admission, or no compiled calls");
 		return 1;
 	}
 	puts("COMPOSED_DONE");

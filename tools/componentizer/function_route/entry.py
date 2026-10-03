@@ -1,78 +1,173 @@
 #!/usr/bin/env python3
-"""Link a real-argument raw-tracepoint entry to an admitted scalar function IR.
+"""Link a real-argument raw-tracepoint entry to an admitted function IR.
 
 Input is the already lowered ABI module for the matching kernel image.  The
 old zero-argument load probe is dead-stripped; the source function is intact.
 """
 
 import argparse
+import json
 import re
 import subprocess
 from pathlib import Path
 
-from generate import parse_btf, signature
+from generate import arg_kfunc, parse_btf, result_kfunc, signature
 
 
 def build_entry(ir, symbol, ret, args):
     escaped = re.escape(symbol)
-    match = re.search(rf'^define\s+.*?\b(fastcc\s+)?i\d+\s+@{escaped}\(', ir, re.M)
+    match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
     if not match:
         raise ValueError(f'{symbol}: definition missing from lowered IR')
     calling = match[1] or ''
-    llvm_type = lambda t: 'i' + t[1:]
+    def llvm_type(value):
+        if value == 'void':
+            return 'void'
+        if '*' in value:
+            return 'ptr'
+        return 'i' + value[1:]
     decl = ', '.join(llvm_type(arg) for arg in args)
     out = [
         '; Generated real-argument entry. The native function body is unchanged.',
         'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"',
         'target triple = "bpf"',
         f'declare {calling}{llvm_type(ret)} @{symbol}({decl})',
+        'declare void @ebpfos_function_output(i64, i64)',
+        *(['declare void @ebpfos_function_result_ptr(i64, ptr)'] if '*' in ret else []),
+        *(f'declare ptr @ebpfos_function_arg_{i}(i64)' for i, arg in enumerate(args)
+          if '*' in arg),
         'define i32 @ebpfos_function_entry(ptr %ctx) section "raw_tracepoint/ebpfos_function" {',
+        'entry:',
+        '  %tokenptr = getelementptr i64, ptr %ctx, i64 11',
+        '  %token = load i64, ptr %tokenptr, align 8',
     ]
     values = []
     for index, arg in enumerate(args):
-        out += [
-            f'  %p{index} = getelementptr i64, ptr %ctx, i64 {index}',
-            f'  %v{index} = load i64, ptr %p{index}, align 8',
-        ]
-        value = f'%v{index}'
-        if arg != 'u64' and arg != 's64':
-            out.append(f'  %a{index} = trunc i64 {value} to {llvm_type(arg)}')
+        if '*' in arg:
+            out += [
+                f'  %a{index} = call ptr @ebpfos_function_arg_{index}(i64 %token)',
+                f'  %nonnull{index} = icmp ne ptr %a{index}, null',
+                f'  br i1 %nonnull{index}, label %arg_ok{index}, label %fallback',
+                f'arg_ok{index}:',
+            ]
             value = f'%a{index}'
+        else:
+            out += [
+                f'  %p{index} = getelementptr i64, ptr %ctx, i64 {index}',
+                f'  %v{index} = load i64, ptr %p{index}, align 8',
+            ]
+            value = f'%v{index}'
+            if arg not in ('u64', 's64'):
+                out.append(f'  %a{index} = trunc i64 {value} to {llvm_type(arg)}')
+                value = f'%a{index}'
         values.append(f'{llvm_type(arg)} {value}')
-    out.append(f'  %result = call {calling}{llvm_type(ret)} @{symbol}({", ".join(values)})')
-    if ret not in ('u32', 's32'):
-        out.append(f'  %return = zext {llvm_type(ret)} %result to i32')
-        result = '%return'
+    if ret == 'void':
+        out.append(f'  call {calling}void @{symbol}({", ".join(values)})')
+        if any('*' in arg for arg in args):
+            out.append('  call void @ebpfos_function_output(i64 %token, i64 0)')
     else:
-        result = '%result'
-    out += [f'  ret i32 {result}', '}', '']
+        out.append(f'  %result = call {calling}{llvm_type(ret)} @{symbol}({", ".join(values)})')
+        if '*' in ret:
+            out.append('  call void @ebpfos_function_result_ptr(i64 %token, ptr %result)')
+        elif ret not in ('u64', 's64'):
+            out.append(f'  %return = zext {llvm_type(ret)} %result to i64')
+            value = '%return'
+        else:
+            value = '%result'
+        if '*' not in ret:
+            out.append(f'  call void @ebpfos_function_output(i64 %token, i64 {value})')
+    out += ['  ret i32 0']
+    if any('*' in arg for arg in args):
+        out += ['fallback:', '  ret i32 1']
+    out += ['}', '']
     return '\n'.join(out)
+
+
+def build_arg_helper(symbol, ret, args):
+    pointers = [(i, arg) for i, arg in enumerate(args) if '*' in arg]
+    if not pointers and '*' not in ret:
+        return None
+    out = ['#include "vmlinux.h"']
+    for index, arg in pointers:
+        name = arg_kfunc(symbol, index)
+        out += [
+            f'extern {arg} {name}(u64 token) __attribute__((section(".ksyms")));',
+            f'{arg} ebpfos_function_arg_{index}(u64 token)',
+            '{',
+            f'  return {name}(token);',
+            '}',
+        ]
+    if '*' in ret:
+        name = result_kfunc(symbol)
+        out += [
+            f'extern void {name}(u64 token, {ret} value__nullable) '
+            '__attribute__((section(".ksyms")));',
+            f'void ebpfos_function_result_ptr(u64 token, {ret} value)',
+            '{',
+            f'  {name}(token, value);',
+            '}',
+        ]
+    return '\n'.join(out) + '\n'
 
 
 def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
+def export_source_body(ir, symbol):
+    # The split unit may retain the selected source body as local linkage.
+    # Its entry lives in a second module, so make this one definition linkable.
+    escaped = re.escape(symbol)
+    pattern = rf'(?m)^(define )(?:(internal|private) )(?=[^\n]*@{escaped}\()'
+    exported, count = re.subn(pattern, r'\1', ir, count=1)
+    return exported if count else ir
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--vmlinux', type=Path, required=True)
     parser.add_argument('--bpftool', type=Path, required=True)
+    parser.add_argument('--manifest', type=Path,
+                        help='BTF signatures saved when the matching stubs were generated')
     parser.add_argument('--abi', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('symbol')
     args = parser.parse_args()
-    btf = subprocess.check_output(
-        [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux), 'format', 'raw'],
-        text=True,
-    )
-    ret, params = signature(parse_btf(btf), args.symbol)
+    if args.manifest:
+        ret, params = json.loads(args.manifest.read_text())[args.symbol]
+    else:
+        btf = subprocess.check_output(
+            [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux), 'format', 'raw'],
+            text=True,
+        )
+        ret, params = signature(parse_btf(btf), args.symbol)
     ir = subprocess.check_output(['llvm-dis', '-o', '-', str(args.abi)], text=True)
     work = args.output.parent
     entry = work / 'function-entry.ll'
+    helper = work / 'function-output.bc'
+    arg_helper = work / 'function-args.bc'
+    source = work / 'function-source.bc'
     linked = work / 'function-linked.bc'
     trimmed = work / 'function-trimmed.bc'
     entry.write_text(build_entry(ir, args.symbol, ret, params))
-    run('llvm-link', str(args.abi), str(entry), '-o', str(linked))
+    source_ir = work / 'function-source.ll'
+    source_ir.write_text(export_source_body(ir, args.symbol))
+    run('llvm-as', str(source_ir), '-o', str(source))
+    run('clang', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
+        '-emit-llvm', '-c', str(Path(__file__).with_name('output.c')),
+        '-o', str(helper))
+    inputs = [source, entry, helper]
+    if (arg_source := build_arg_helper(args.symbol, ret, params)):
+        arg_c = work / 'function-args.c'
+        btf_header = work / 'vmlinux.h'
+        btf_header.write_text(subprocess.check_output(
+            [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
+             'format', 'c'], text=True))
+        arg_c.write_text(arg_source)
+        run('clang', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
+            '-emit-llvm', '-c', str(arg_c), '-o', str(arg_helper))
+        inputs.append(arg_helper)
+    run('llvm-link', *(str(path) for path in inputs), '-o', str(linked))
     run('opt', '-passes=internalize,globaldce,verify',
         '-internalize-public-api-list=ebpfos_function_entry,f_probe_license,p_entry_root,ebpfos_component_arena',
         str(linked), '-o', str(trimmed))

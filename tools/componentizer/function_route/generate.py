@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Generate BTF-typed L1 function stubs for integer-only kernel functions.
-
-The source function is never rewritten.  Unsupported signatures fail closed;
-pointer and aggregate arguments need a typed object contract before routing.
-"""
+"""Generate ABI-matched L1 function stubs from the matching image's BTF."""
 
 import argparse
+import hashlib
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -27,66 +25,125 @@ def parse_btf(text):
     return types
 
 
-def scalar(types, ident, ret=False):
+def type_name(types, ident, declarations, pointer=False):
     seen = set()
     while ident not in seen:
+        if ident == 0:
+            return 'void'
         seen.add(ident)
-        kind, _, attrs, _ = types[ident]
+        kind, name, attrs, _ = types[ident]
         if kind in ('TYPEDEF', 'CONST', 'VOLATILE', 'RESTRICT'):
             ident = int(re.search(r'type_id=(\d+)', attrs)[1])
             continue
-        if kind != 'INT':
-            raise ValueError(f'BTF type {ident} is {kind}, not an integer')
+        if kind == 'PTR':
+            pointee = int(re.search(r'type_id=(\d+)', attrs)[1])
+            if pointee and types[pointee][0] == 'FUNC_PROTO':
+                return 'void *'
+            return type_name(types, pointee, declarations, True) + ' *'
+        if kind in ('STRUCT', 'UNION') and pointer:
+            if name and name != '(anon)' and re.fullmatch(r'[A-Za-z_]\w*', name):
+                declarations.add(f'{kind.lower()} {name};')
+                return f'{kind.lower()} {name}'
+            return 'void'
+        if kind in ('STRUCT', 'UNION'):
+            raise ValueError(f'BTF type {ident} is a by-value {kind}')
+        if kind not in ('INT', 'ENUM', 'ENUM64'):
+            raise ValueError(f'unsupported BTF type {ident}: {kind}')
         size = int(re.search(r'size=(\d+)', attrs)[1])
-        if size not in (1, 2, 4, 8) or (ret and size > 4):
+        if size not in (1, 2, 4, 8):
             raise ValueError(f'unsupported integer size {size}')
-        signed = 'SIGNED' in attrs
+        signed = 'SIGNED' in attrs or kind in ('ENUM', 'ENUM64') and 'UNSIGNED' not in attrs
         return ('s' if signed else 'u') + str(size * 8)
     raise ValueError(f'cyclic BTF type {ident}')
 
 
-def signature(types, symbol):
+def signature(types, symbol, declarations=None):
+    if declarations is None:
+        declarations = set()
     funcs = [t for t in types.values() if t[0] == 'FUNC' and t[1] == symbol]
     if len(funcs) != 1:
         raise ValueError(f'{symbol}: expected one BTF FUNC, found {len(funcs)}')
     proto_id = int(re.search(r'type_id=(\d+)', funcs[0][2])[1])
     kind, _, attrs, params = types[proto_id]
-    if kind != 'FUNC_PROTO' or len(params) > 12:
+    # The final frame word carries the current invocation's output token.
+    if kind != 'FUNC_PROTO' or len(params) > 11:
         raise ValueError(f'{symbol}: unsupported BTF prototype')
-    ret = scalar(types, int(re.search(r'ret_type_id=(\d+)', attrs)[1]), ret=True)
-    args = [scalar(types, ident) for _, ident in params]
+    ret = type_name(types, int(re.search(r'ret_type_id=(\d+)', attrs)[1]), declarations)
+    args = [type_name(types, ident, declarations) for _, ident in params]
     return ret, args
 
 
-def generate(types, symbols, direct_ftrace=False):
+def arg_kfunc(symbol, index):
+    digest = hashlib.sha256(symbol.encode()).hexdigest()[:12]
+    return f'bpf_ebpfos_function_arg_{digest}_{index}'
+
+
+def result_kfunc(symbol):
+    digest = hashlib.sha256(symbol.encode()).hexdigest()[:12]
+    return f'bpf_ebpfos_function_result_{digest}'
+
+
+def generate(types, symbols, saved_signatures=None, direct_ftrace=False):
+    declarations = set()
+    if saved_signatures is None:
+        signatures = [signature(types, symbol, declarations) for symbol in symbols]
+    else:
+        signatures = [saved_signatures[symbol] for symbol in symbols]
+        for ret, args in signatures:
+            for name in (ret, *args):
+                declarations.update(f'struct {match};' for match in
+                                    re.findall(r'\bstruct ([A-Za-z_]\w*)', name))
     out = [
         '// SPDX-License-Identifier: GPL-2.0-only',
         '/* Generated from this image\'s vmlinux BTF. Do not edit. */',
         '#include <linux/compiler.h>',
+        '#include <linux/bpf.h>',
+        '#include <linux/btf_ids.h>',
         '#include <linux/ebpfos_function_route.h>',
         '#include <linux/init.h>',
+        '#include <linux/module.h>',
+        '',
+        *sorted(declarations),
         '',
     ]
-    for number, symbol in enumerate(symbols):
-        ret, args = signature(types, symbol)
+    if direct_ftrace:
+        from direct import HEADERS, trampoline, registration
+        out += HEADERS
+    accessors = []
+    pointer_results = []
+    for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
         declarations = ', '.join(f'{arg} a{i}' for i, arg in enumerate(args)) or 'void'
         values = ', '.join(f'a{i}' for i in range(len(args)))
         call = f'({values})'
         fnptr = f'{ret} (*)({", ".join(args) or "void"})'
+        frame_values = ', '.join(
+            f'(u64)(unsigned long)a{i}' if '*' in arg else f'a{i}'
+            for i, arg in enumerate(args))
+        require_full_output = any('*' in arg for arg in args) or (
+            ret != 'void' and ('*' in ret or ret.endswith('64')))
+        for index, arg in enumerate(args):
+            if '*' in arg:
+                accessors.append((arg, arg_kfunc(symbol, index), number, index))
+        if '*' in ret:
+            pointer_results.append((ret, result_kfunc(symbol), number))
         if direct_ftrace:
             out += trampoline(number)
         out += [
             f'static struct ebpfos_function_route *route_{number};',
             f'static noinline notrace {ret} stub_{number}({declarations})',
             '{',
-            f'\tu64 args[12] = {{ {values} }};',
-            '\tu32 result;',
-            f'\tif (ebpfos_function_route_call(route_{number}, args, &result))',
-            f'\t\treturn ({ret})result;',
-            f'\tresult = (({fnptr})ebpfos_function_route_native(route_{number})){call};',
+            f'\tu64 args[12] = {{ {frame_values} }};',
+            '\tu64 result;',
+            f'\tif (ebpfos_function_route_call(route_{number}, args, '
+            f'{str(require_full_output).lower()}, &result))',
+            ('\t\treturn;' if ret == 'void' else
+             f'\t\treturn ({ret})' + ('(unsigned long)' if '*' in ret else '') + 'result;'),
+            (f'\t(({fnptr})ebpfos_function_route_native(route_{number})){call};'
+             if ret == 'void' else
+             f'\t{ret} native_result = (({fnptr})ebpfos_function_route_native(route_{number})){call};'),
             '\t/* Keep the fallback call site inside this stub for ftrace. */',
             '\tbarrier();',
-            f'\treturn ({ret})result;',
+            ('\treturn;' if ret == 'void' else '\treturn native_result;'),
             '}',
             f'static int __init register_{number}(void)',
             '{',
@@ -96,23 +153,80 @@ def generate(types, symbols, direct_ftrace=False):
             f'late_initcall(register_{number});',
             '',
         ]
+    if accessors or pointer_results:
+        out += ['__bpf_kfunc_start_defs();']
+        for arg, name, number, index in accessors:
+            out += [
+                f'__bpf_kfunc {arg} {name}(u64 token)',
+                '{',
+                f'\treturn ({arg})ebpfos_function_route_pointer_arg(route_{number}, token, {index});',
+                '}',
+            ]
+        for ret, name, number in pointer_results:
+            out += [
+                f'__bpf_kfunc void {name}(u64 token, {ret} value__nullable)',
+                '{',
+                f'\tebpfos_function_route_pointer_result(route_{number}, token, value__nullable);',
+                '}',
+            ]
+        out += [
+            '__bpf_kfunc_end_defs();',
+            'BTF_KFUNCS_START(ebpfos_function_arg_ids)',
+            *(f'BTF_ID_FLAGS(func, {name}, KF_RET_NULL)' for _, name, _, _ in accessors),
+            *(f'BTF_ID_FLAGS(func, {name})' for _, name, _ in pointer_results),
+            'BTF_KFUNCS_END(ebpfos_function_arg_ids)',
+            'static int ebpfos_function_arg_filter(const struct bpf_prog *prog, u32 id)',
+            '{',
+            '\tif (!btf_id_set8_contains(&ebpfos_function_arg_ids, id))',
+            '\t\treturn 0;',
+            '\treturn !prog || !prog->aux || !prog->aux->ebpfos_component ||',
+            '\t       prog->type != BPF_PROG_TYPE_RAW_TRACEPOINT || prog->sleepable;',
+            '}',
+            'static const struct btf_kfunc_id_set ebpfos_function_arg_set = {',
+            '\t.owner = THIS_MODULE,',
+            '\t.set = &ebpfos_function_arg_ids,',
+            '\t.filter = ebpfos_function_arg_filter,',
+            '};',
+            'static int __init ebpfos_function_arg_init(void)',
+            '{',
+            '\treturn register_btf_kfunc_id_set(BPF_PROG_TYPE_RAW_TRACEPOINT,',
+            '\t\t\t\t\t &ebpfos_function_arg_set);',
+            '}',
+            'late_initcall(ebpfos_function_arg_init);',
+        ]
     return '\n'.join(out)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--vmlinux', type=Path, required=True)
-    parser.add_argument('--bpftool', type=Path, required=True)
+    parser.add_argument('--vmlinux', type=Path)
+    parser.add_argument('--bpftool', type=Path)
+    parser.add_argument('--from-manifest', type=Path,
+                        help='BTF signatures saved for this matching source image')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--manifest', type=Path,
+                        help='write the BTF-derived signatures for the entry linker')
     parser.add_argument('--direct-ftrace', action='store_true',
                         help='emit x86-64 direct-ftrace entry trampolines')
     parser.add_argument('symbols', nargs='+')
     args = parser.parse_args()
-    raw = subprocess.check_output(
-        [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux), 'format', 'raw'],
-        text=True,
-    )
-    args.output.write_text(generate(parse_btf(raw), args.symbols))
+    if args.from_manifest:
+        types = None
+        saved = json.loads(args.from_manifest.read_text())
+    else:
+        if not args.vmlinux or not args.bpftool:
+            parser.error('--vmlinux and --bpftool are required without --from-manifest')
+        raw = subprocess.check_output(
+            [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux), 'format', 'raw'],
+            text=True,
+        )
+        types = parse_btf(raw)
+        saved = None
+    args.output.write_text(generate(types, args.symbols, saved, args.direct_ftrace))
+    if args.manifest:
+        signatures = {symbol: (saved[symbol] if saved is not None else
+                               signature(types, symbol)) for symbol in args.symbols}
+        args.manifest.write_text(json.dumps(signatures, indent=2) + '\n')
 
 
 if __name__ == '__main__':

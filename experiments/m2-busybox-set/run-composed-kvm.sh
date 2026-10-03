@@ -7,7 +7,7 @@ objects=$(realpath "${2:?real-argument object directory required}")
 out=$(realpath -m "${3:?raw result directory required}")
 mkdir -p "$out"
 work=$(mktemp -d /tmp/m2-composed.XXXXXX)
-trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT HUP INT TERM
+trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1], ignore_errors=True)" "$work"' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt" "$work/root/proc" "$work/root/sys/kernel/tracing"
 cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/kernel/tools/lib" -I"$root/kernel/include/uapi" \
@@ -15,8 +15,11 @@ cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-l:libbpf.so.1 -lelf -lz
 cp /usr/bin/busybox "$work/root/bin/busybox"
 ln -s busybox "$work/root/bin/sh"
-for name in irq_fpu_usable ksoftirqd_should_run __accumulate_pelt_segments rcu_is_cpu_rrupt_from_idle; do
-	cp "$objects/$name.o" "$work/root/opt/$name.o"
+for object in "$objects"/*.o; do
+	[ -f "$object" ] || { echo 'no provider objects' >&2; exit 1; }
+	name=$(basename "$object" .o)
+	cp "$object" "$work/root/opt/$name.o"
+	printf '%s\n' "$name" >> "$work/root/opt/providers.txt"
 done
 printf 'hello from the initramfs\n' > "$work/root/hello"
 ldd "$work/root/bin/runner" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
@@ -54,7 +57,8 @@ for second in $(seq 1 300); do
 		wait "$guest" 2>/dev/null || true
 		exit 0
 	fi
-	if grep -Fq 'COMPOSED_FAIL' "$out/console.log" || ! kill -0 "$guest" 2>/dev/null; then
+	if grep -Eq 'COMPOSED_FAIL|Kernel panic|BUG: unable to handle page fault' "$out/console.log" ||
+	   ! kill -0 "$guest" 2>/dev/null; then
 		break
 	fi
 	sleep 1

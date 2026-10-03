@@ -7,8 +7,8 @@
 - Live calls use kernel per-handle epoch leases and immutable role bundles;
   the userspace registry is a control mirror. Admission leases referenced
   state maps. The pinned kernel's stock verifier checks providers.
-- `make kvm-test` passed 10/10 on real 4-vCPU KVM with the route change,
-  Ubuntu clang 18.1.3. Raw: `results/kvm-test-20261003T073848Z/`.
+- `make kvm-test` passed 10/10 on real 4-vCPU KVM after the wider route,
+  Ubuntu clang 18.1.3. Raw: `results/kvm-test-20261003T193137Z/`.
 - The stateful toy oracle uses `ebpfos_runtime_replace` with real kernel
   admission, gate and publish ioctls. Two continuous loops completed 3,468
   and 3,297 calls through V1 to V2. V3 import faulted, both abort hooks ran,
@@ -21,14 +21,13 @@
 - The CLI two-role guest separately checks `publish-at`. The control guest
   covers six candidate cleanup paths; a committed package is retained if
   resume reports an error. The IRQ stream delivered 393/393 events.
-- Direct function routing uses BTF-generated typed stubs, ftrace IP redirection,
-  the non-sleepable L1 root, and a draining disable ioctl. Current subset:
-  integer arguments and results at most 32 bits; pointer contracts are next.
-- Real 4-vCPU KVM: `__accumulate_pelt_segments` admitted with real arguments;
-  42 native fallbacks before publish, then 43 compiled calls at epoch 1 with
-  no further fallback. BusyBox printed expected output. Raw:
-  `results/r-function-route-20261003/live/console.log`.
-- Earlier typed-entry census: 163 BPF/56 admitted (+0/+5); see `runtime/fentry-entry-metric.md`.
+- Direct routing now carries 64-bit scalars and BTF-typed pointer arguments
+  through invocation-scoped kfuncs; full-width output and native fallback
+  use the existing non-sleepable L1 route and drain. Pinned kernel objects build.
+- Real 4-vCPU KVM: 43 real-argument objects, 11 stock-verifier admissions;
+  the strict 43-provider gate fails. The 11 admitted providers pass with nine
+  exercised, 699 compiled calls, and identical BusyBox output. Raw:
+  `results/r-composed-wide-20261003/{all43-strict,admitted11}/console.log`.
 - Earlier paired metrics: bounded-array +0/+1, entry O2 +3/+9, and dead-entry
   BTF retry +0/+3; details in their `runtime/*-metric.md` files.
 - Same-image 999-function set: trailing-zero lowering moved 237/78 to 248/80;
@@ -37,4 +36,5 @@
   `results/r-dynamic-memset-20261003/`; details: `runtime/*-metric.md`.
 - Generic dual-entry retry moves 251/81 to 251 BPF/82 admissions (+0/+1);
   raw `results/r-dual-pointer-20261003/`, details `runtime/dual-pointer-current.md`.
-- Next: unresolved pointer provenance and memory-access rejections.
+- Next: live borrowed-pointer writes and pointer-result provenance remain
+  stock-verifier rejections; 32 of 43 candidate objects were not admitted.
