@@ -174,7 +174,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
           **({"F_DUAL_ENTRY": "1"} if entry_mode == "dual" else {})}),
         ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
                      "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
-                     folder / ("machine.bc" if machine_imports else
+                     folder / ("sections.bc" if "sections" in plugins else
+                               "machine.bc" if machine_imports else
                                "root-bound.bc" if checked_output_root and root_after_lowering else
                                "root.bc" if checked_output_root else "entry.bc"),
                      "-o", folder / "p.bc"],
@@ -285,6 +286,15 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             "-passes=ebpfos-prune-unit,globaldce,verify", folder /
             ("root.bc" if checked_output_root and root_after_lowering else "p.bc"),
             "-o", folder / "pruned.bc"], {}))
+    if "sections" in plugins:
+        position = next(i for i, item in enumerate(stages) if item[0] == "p_lower")
+        source = folder / ("machine.bc" if machine_imports else
+                           "root-bound.bc" if checked_output_root and root_after_lowering else
+                           "root.bc" if checked_output_root else "entry.bc")
+        stages.insert(position, ("u_sections", [
+            "opt", "-load-pass-plugin=" + str(plugins["sections"]),
+            "-passes=u-section-conventions,verify", source,
+            "-o", folder / "sections.bc"], {}))
     result = dict(row, bpf_codegen="fail", guest_load="not_run",
                   verified="not_run", first_failure="",
                   koperation_classes="", evidence=str(folder))
@@ -568,6 +578,12 @@ def main():
     parser.add_argument("--bound-pairs", type=Path, required=True)
     parser.add_argument("--p-table", type=Path, default=ROOT /
                         "experiments/p-planner/x86-asm-table-round7.tsv")
+    parser.add_argument("--section-plugin", type=Path,
+                        help="LLVM section-convention pass to run before P lowering")
+    parser.add_argument("--section-conventions", action="store_true",
+                        help="build and run the pinned section-convention pass")
+    parser.add_argument("--p-plugin", type=Path,
+                        help="use a locally built P plugin for a paired trial")
     parser.add_argument("--kop-ids", type=Path,
                         help="matching guest image KOperation BTF IDs, two-column TSV")
     parser.add_argument("--normalize-btf-lines", action="store_true",
@@ -715,6 +731,7 @@ def main():
         "abi_revision": abi_revision,
         "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
+        "section_conventions": args.section_conventions,
         "case_timeout": args.case_timeout,
         "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
         "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
@@ -750,6 +767,7 @@ def main():
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
+        previous.setdefault("section_conventions", False)
         previous.setdefault("root_after_lowering", False)
         previous.setdefault("entry_context", False)
         previous.setdefault("entry_pointer_fields", False)
@@ -770,6 +788,7 @@ def main():
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
+                "section_conventions",
                 "checked_output_root_revision", "root_after_lowering", "checked_root_mode",
                 "constant_callbacks", "checked_root_entries", "entry_pointer_fields",
                 "entry_pointer_graph",
@@ -806,10 +825,19 @@ def main():
         if len(chosen) != len(requested):
             raise ValueError("function-file names fall outside --start/--count")
     plugins = {key: out / (key + ".so") for key in ("f", "p", "u", "abi")}
+    if args.section_plugin:
+        plugins["sections"] = args.section_plugin.resolve()
+    elif args.section_conventions:
+        plugins["sections"] = out / "sections.so"
+        snapshot_plugin(revision, "tools/componentizer/sections/pass.cpp",
+                        plugins["sections"], out / "sections-build.log")
     for key, source in (("f", "experiments/f-per-function/unit_pass.cpp"),
                         ("p", "tools/componentizer/plan/x86_ir_pass.cpp"),
                         ("u", "tools/componentizer/imports/lower.cpp"),
                         ("abi", "tools/componentizer/arena_abi_pass.cpp")):
+        if key == "p" and args.p_plugin:
+            plugins[key] = args.p_plugin.resolve()
+            continue
         snapshot_plugin(f_revision if key == "f" else
                         abi_revision if key == "abi" else revision,
                         source, plugins[key], out / (key + "-build.log"))

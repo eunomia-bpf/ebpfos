@@ -462,7 +462,12 @@ struct Lower : PassInfoMixin<Lower> {
           std::string signature;
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);
-          std::string key = formKey("asm", encodeBase64(assembly->getAsmString()),
+          StringRef originalAsm = assembly->getAsmString();
+          if (MDNode *record = call->getMetadata("u.original.asm"))
+            if (record->getNumOperands() == 1)
+              if (auto *saved = dyn_cast<MDString>(record->getOperand(0)))
+                originalAsm = saved->getString();
+          std::string key = formKey("asm", encodeBase64(originalAsm),
                                     encodeBase64(assembly->getConstraintString()),
                                     encodeBase64(sig.str()),
                                     assembly->hasSideEffects() ? "1" : "0",
