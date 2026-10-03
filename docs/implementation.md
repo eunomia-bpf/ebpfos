@@ -29,16 +29,20 @@ stock verifier, and run composed in KVM with output identical to native.
 
 Lowering matched whole asm template strings, one rule per text such as
 `movl %gs:$1, $0`. The image has thousands of templates over a small
-instruction vocabulary, so each rule moved 0-3 functions, and the two
-conventions that block the most functions (static-key jumps, 824; WARN/BUG
-traps, 772) were not lowered at all. Replacement, in pass order:
+instruction vocabulary, so each rule moved 0-3 functions. The canonical
+minimal image has `CONFIG_JUMP_LABEL=n` and `CONFIG_BUG=n`; its section sites
+are `.smp_locks` 5,892, `.discard.*` 2,406, `.altinstructions` 1,693 and
+`__ex_table` 926 (the static-key 824 / WARN-BUG 772 counts in the frontier
+report came from the 2026-10-01 default-config baseline). Replacement, in
+pass order:
 
 1. Section-convention pass (U), from the entry layouts in the pinned kernel
-   headers: `__jump_table` reads the key and branches; `__bug_table` becomes
-   a warn call or a trap; `.altinstructions` selects the variant for the
-   target CPU's feature bits; `__ex_table` becomes a fault-tolerant access
-   plus a fixup branch; `.smp_locks` and `.discard.*` are dropped; static
-   calls resolve through their key.
+   headers: `.smp_locks` and `.discard.*` are dropped; `.altinstructions`
+   selects the variant for the target CPU's feature bits; `__ex_table` becomes
+   a fault-tolerant access plus a fixup branch; for fuller configs,
+   `__jump_table` reads the key and branches and `__bug_table` becomes a warn
+   call or a trap. Static calls (68 of the 74 missing-BTF rejections) are
+   indirect calls through their key and belong to lane I.
 2. Instruction lifter (P): each template is parsed with LLVM's X86 MC parser
    and translated per opcode into IR; LOCK read-modify-write becomes atomics,
    `%gs:` operands per-CPU base plus offset, fences ordered atomics. Opcodes
