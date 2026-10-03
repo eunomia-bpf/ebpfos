@@ -73,6 +73,26 @@ static void describeVoidEffect(Module &M, FunctionCallee callee, bool noReturn) 
   debug.finalize();
 }
 
+static void describeTimeEffect(Module &M, FunctionCallee callee) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("time effect requires BTF debug metadata");
+  DIBuilder debug(M, true);
+  DIFile *file = unit->getFile();
+  DIType *ptr = debug.createPointerType(nullptr, 64);
+  DIType *word = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  auto *type = debug.createSubroutineType(
+      debug.getOrCreateTypeArray({nullptr, ptr, word, word}));
+  effect->setSubprogram(debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+  debug.finalize();
+}
+
 static void describePkruEffect(Module &M, FunctionCallee callee) {
   Function *effect = dyn_cast<Function>(callee.getCallee());
   if (!effect || effect->getSubprogram()) return;
@@ -369,6 +389,31 @@ struct Lower : PassInfoMixin<Lower> {
         for (Instruction &I : make_early_inc_range(B)) {
           auto *call = dyn_cast<CallBase>(&I);
           if (!call) continue;
+          // The probe entry must still invoke the selected source body.
+          if (auto *callee = call->getCalledFunction();
+              callee && call->getFunction()->getName() != "f_probe_entry" &&
+              isa<CallInst>(call) && call->arg_size() == 1 &&
+              call->getType()->isVoidTy() &&
+              call->getArgOperand(0)->getType()->isPointerTy()) {
+            unsigned mode = 3;
+            if (callee->getName() == "ktime_get_real_ts64") mode = 0;
+            else if (callee->getName() == "ktime_get_real_ts64_mg") mode = 1;
+            else if (callee->getName() == "ktime_get_coarse_real_ts64_mg") mode = 2;
+            if (mode != 3) {
+              IRBuilder<> builder(call);
+              builder.SetCurrentDebugLocation(call->getDebugLoc());
+              FunctionCallee effect = M.getOrInsertFunction(
+                  "bpf_ebpfos_effect_time_real_ts64",
+                  FunctionType::get(builder.getVoidTy(),
+                      {builder.getPtrTy(), builder.getInt32Ty(),
+                       builder.getInt32Ty()}, false));
+              describeTimeEffect(M, effect);
+              builder.CreateCall(effect,
+                  {call->getArgOperand(0), builder.getInt32(16),
+                   builder.getInt32(mode)});
+              call->eraseFromParent(); ++changed; continue;
+            }
+          }
           if (auto *intrinsic = dyn_cast<IntrinsicInst>(call))
             if (intrinsic->getIntrinsicID() == Intrinsic::umul_with_overflow &&
                 call->arg_size() == 2 &&
