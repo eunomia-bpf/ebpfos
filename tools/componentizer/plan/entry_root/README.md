@@ -82,6 +82,16 @@ unknown map contents before its child pointers are stored, so the source
 bodies and scalar-dependent branches remain intact. No typed pointer is
 stored into a map value.
 
+For a small fixed array, a positive affine loop index with SCEV's signed
+nonwrapping guarantee can use the range between its initial and exact final
+values. The loop must have a single exiting block, and the GEP must be inside
+it. Intersecting these endpoint ranges with the ordinary SCEV range preserves
+correlations that the latter can lose. The existing eight-slot limit and
+array bounds still apply; unknown, empty or oversized ranges keep fallback.
+This changes only the diagnostic layout: source GEPs, loops and memory
+operations stay intact, and the stock verifier checks their actual bounds.
+The host regression is `test_loop_indices.py`.
+
 A bounded negative constant offset gets an aligned prefix before the passed
 pointer. The entire stack object receives unknown map contents, then the
 caller passes an interior pointer at that prefix. Child slots retain their

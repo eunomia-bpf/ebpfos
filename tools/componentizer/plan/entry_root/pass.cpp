@@ -2,6 +2,8 @@
 // This is a diagnostic compat-state root, not a live Linux object binding.
 #include <llvm/IR/BasicBlock.h>
 #include <llvm/Analysis/ScalarEvolution.h>
+#include <llvm/Analysis/ScalarEvolutionExpressions.h>
+#include <llvm/Analysis/LoopInfo.h>
 #include <llvm/Analysis/PostDominators.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Analysis/ConstantFolding.h>
@@ -382,9 +384,30 @@ class PointerGraph {
         auto exact = finiteIndices(it.getOperand(), visiting);
         if (exact) indices = std::move(*exact);
         else {
-          ConstantRange range = rangeAnalysis.getSignedRange(
-              rangeAnalysis.getSCEV(it.getOperand()));
-          if (!range.getSignedMin().isNonNegative() ||
+          const SCEV *expression = rangeAnalysis.getSCEV(it.getOperand());
+          ConstantRange range = rangeAnalysis.getSignedRange(expression);
+          // A monotone, nonwrapping affine recurrence stays between its
+          // initial and final values. SCEV's exact exit expression retains
+          // correlations that its context-free index range can lose.
+          if (auto *recurrence = dyn_cast<SCEVAddRecExpr>(expression);
+              recurrence && recurrence->isAffine() &&
+              recurrence->hasNoSignedWrap() &&
+              recurrence->getLoop()->contains(gep->getParent()) &&
+              recurrence->getLoop()->getExitingBlock()) {
+            auto *step = dyn_cast<SCEVConstant>(
+                recurrence->getStepRecurrence(rangeAnalysis));
+            if (step && step->getAPInt().isStrictlyPositive()) {
+              const SCEV *exit = rangeAnalysis.getSCEVAtScope(
+                  expression, recurrence->getLoop()->getParentLoop());
+              if (exit != expression && !isa<SCEVCouldNotCompute>(exit)) {
+                ConstantRange endpoints = rangeAnalysis.getSignedRange(
+                    recurrence->getStart()).unionWith(
+                        rangeAnalysis.getSignedRange(exit), ConstantRange::Signed);
+                range = range.intersectWith(endpoints, ConstantRange::Signed);
+              }
+            }
+          }
+          if (range.isEmptySet() || !range.getSignedMin().isNonNegative() ||
               !range.getSignedMax().isSignedIntN(64) ||
               range.getSignedMax().getSExtValue() -
                   range.getSignedMin().getSExtValue() >= 8)

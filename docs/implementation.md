@@ -300,3 +300,16 @@ Paused: X (paper draft
   including the unchanged map-ownership gate. This is synthetic admission,
   not evidence of native ownership updates, live takeover or `D_L` gain.
   See [`sparse-stack-mirrors.md`](../experiments/m2-busybox-set/sparse-stack-mirrors.md).
+
+- S affine loop endpoints on the matching 993-function trace (image
+  `1ace4c65…`), with standard entry O2 in both arms: **237 compiled in both,
+  87→88 stock admitted (+0/+1)**, adding `rcu_segcblist_accelerate` with no
+  losses. A generic SCEV endpoint range discovers bounded pointer-array
+  slots without changing source loops or memory operations. Eight-slot,
+  map, key, stack and verifier limits stay unchanged. Six four-vCPU KVM
+  guests complete the pair. A kernel RCU-stall dump split one case-return
+  record; original raw logs show identical objects admitted in both arms,
+  and the frozen reader correction removes the false loss. Shared O2 and
+  extraction changes are outside the rule's paired effect. This remains
+  synthetic admission, with no live takeover or `D_L` gain. See
+  [`loop-endpoint-indices.md`](../experiments/m2-busybox-set/loop-endpoint-indices.md).
