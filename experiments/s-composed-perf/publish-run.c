@@ -13,6 +13,7 @@
 #include <sys/ioctl.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <dirent.h>
 #define HANDLE UINT64_C(0x535045524648414e)
 #define ROLE UINT64_C(0x5350455246524f4c)
 static char log_buffer[4 * 1024 * 1024];
@@ -23,22 +24,18 @@ static void stats(const char *phase, struct ebpfos_ioc_function_route *route)
            (unsigned long long)route->native_fallbacks,
            (unsigned long long)route->last_epoch, route->last_provider_id);
 }
-int main(int argc, char **argv)
+struct provider {
+    struct bpf_object *object;
+    struct ebpfos_ioc_function_route route;
+    int admission_fd;
+};
+static int enable_provider(int ctl, const char *path, const char *symbol,
+                           unsigned index, struct provider *item)
 {
-    setbuf(stdout, NULL);
-    if (argc < 4) return 2;
-    int ctl = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
-    if (ctl < 0) { perror("control"); return 1; }
     struct ebpfos_ioc_function_route route = {.enable = 1};
-    if (strlen(argv[2]) >= sizeof(route.symbol)) return 2;
-    strcpy(route.symbol, argv[2]);
-    if (!strcmp(argv[1], "--stats")) {
-        if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &route)) { perror("route stats"); return 1; }
-        stats(argv[3], &route);
-        close(ctl);
-        return 0;
-    }
-    struct bpf_object *object = bpf_object__open_file(argv[1], NULL);
+    if (strlen(symbol) >= sizeof(route.symbol)) return 1;
+    strcpy(route.symbol, symbol);
+    struct bpf_object *object = bpf_object__open_file(path, NULL);
     if (libbpf_get_error(object)) return 1;
     struct bpf_map *map;
     bpf_object__for_each_map(map, object) {
@@ -93,25 +90,78 @@ int main(int argc, char **argv)
     seal.descriptor.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
     if (ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal)) { perror("seal"); return 1; }
     struct ebpfos_ioc_root_publish publish = {
-        .version = 1, .object_id = HANDLE, .expected_epoch = 0, .target_epoch = 1,
+        .version = 1, .object_id = HANDLE + index, .expected_epoch = 0, .target_epoch = 1,
         .role_count = 1, .roles = {{.role_type = ROLE, .admission_fd = seal.admission_fd}},
     };
     if (ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish)) { perror("publish"); return 1; }
-    route.object_id = HANDLE;
+    route.object_id = HANDLE + index;
     route.role_type = ROLE;
     if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &route)) { perror("route on"); return 1; }
     stats("enabled", &route);
-    pid_t child = fork();
-    if (child == 0) { execv(argv[3], &argv[3]); _exit(127); }
-    int status = 0;
-    if (child < 0 || waitpid(child, &status, 0) != child) { perror("command"); return 1; }
-    route.enable = 0;
-    if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &route)) { perror("route drain"); return 1; }
-    stats("drained", &route);
-    close(seal.admission_fd);
+    item->route = route;
+    item->object = object;
+    item->admission_fd = seal.admission_fd;
     free(ids);
     free(fds);
-    close(ctl);
-    bpf_object__close(object);
-    return WIFEXITED(status) ? WEXITSTATUS(status) : 1;
+    return 0;
+}
+static int object_filter(const struct dirent *entry)
+{
+    size_t length = strlen(entry->d_name);
+    return length > 2 && !strcmp(entry->d_name + length - 2, ".o");
+}
+int main(int argc, char **argv)
+{
+    setbuf(stdout, NULL);
+    if (argc < 4) return 2;
+    int ctl = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
+    if (ctl < 0) { perror("control"); return 1; }
+    if (!strcmp(argv[1], "--stats")) {
+        struct ebpfos_ioc_function_route route = {.enable = 1};
+        if (strlen(argv[2]) >= sizeof(route.symbol)) return 2;
+        strcpy(route.symbol, argv[2]);
+        if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &route)) { perror("route stats"); return 1; }
+        stats(argv[3], &route);
+        close(ctl);
+        return 0;
+    }
+    struct dirent **names = NULL;
+    int count = !strcmp(argv[2], "--set") ? scandir(argv[1], &names, object_filter, alphasort) : 1;
+    if (count <= 0) return 1;
+    struct provider *items = calloc(count, sizeof(*items));
+    if (!items) return 1;
+    int active = 0, status = 0, error = 0;
+    for (int i = 0; i < count; i++) {
+        char path[4096], symbol[64];
+        if (names) {
+            size_t length = strlen(names[i]->d_name) - 2;
+            if (length >= sizeof(symbol)) { error = 1; break; }
+            memcpy(symbol, names[i]->d_name, length); symbol[length] = 0;
+            if (snprintf(path, sizeof(path), "%s/%s", argv[1], names[i]->d_name) >= (int)sizeof(path)) {
+                error = 1; break;
+            }
+        } else {
+            if (strlen(argv[1]) >= sizeof(path) || strlen(argv[2]) >= sizeof(symbol)) {
+                error = 1; break;
+            }
+            strcpy(path, argv[1]); strcpy(symbol, argv[2]);
+        }
+        if (enable_provider(ctl, path, symbol, i, &items[i])) { error = 1; break; }
+        active++;
+    }
+    if (!error) {
+        pid_t child = fork();
+        if (child == 0) { execv(argv[3], &argv[3]); _exit(127); }
+        if (child < 0 || waitpid(child, &status, 0) != child) { perror("command"); error = 1; }
+    }
+    for (int i = active - 1; i >= 0; i--) {
+        items[i].route.enable = 0;
+        if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &items[i].route)) { perror("route drain"); error = 1; }
+        stats("drained", &items[i].route);
+        close(items[i].admission_fd);
+        bpf_object__close(items[i].object);
+    }
+    for (int i = 0; names && i < count; i++) free(names[i]);
+    free(names); free(items); close(ctl);
+    return error ? 1 : WIFEXITED(status) ? WEXITSTATUS(status) : 1;
 }

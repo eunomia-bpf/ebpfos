@@ -23,7 +23,14 @@ while read -r lib; do
   mkdir -p "$fs$(dirname "$lib")"
   cp -L "$lib" "$fs$lib"
 done
-cp "$provider" "$fs/provider.o"
+mkdir -p "$fs/providers"
+rm -f "$fs/providers/"*.o
+if [ -d "$provider" ]; then
+  cp "$provider/"*.o "$fs/providers/"
+else
+  cp "$provider" "$fs/providers/$symbol.o"
+fi
+for object in "$fs/providers/"*.o; do basename "$object" .o; done > "$fs/compiled-set"
 cp "$direct" "$fs/source-direct.o"
 printf '%s\n' "$symbol" > "$fs/symbol"
 printf '%s\n' 'hello from the initramfs' > "$fs/hello"
@@ -36,12 +43,12 @@ set -e
 symbol=$(cat /symbol)
 args=$(cat /call-args)
 echo "S_CLOCKSOURCE phase=composed source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
-/publish-run --stats "$symbol" before_kernel
+for name in $(cat /compiled-set); do /publish-run --stats "$name" before_kernel; done
 /measure --kernel-call redirected 1024 0 $args
-/publish-run --stats "$symbol" after_kernel
-/publish-run --stats "$symbol" before_busybox
+for name in $(cat /compiled-set); do /publish-run --stats "$name" after_kernel; done
+for name in $(cat /compiled-set); do /publish-run --stats "$name" before_busybox; done
 /measure --busybox composed
-/publish-run --stats "$symbol" after_busybox
+for name in $(cat /compiled-set); do /publish-run --stats "$name" after_busybox; done
 COMPOSED
 chmod +x "$fs/composed.sh"
 cat > "$fs/init" <<'INIT'
@@ -65,7 +72,7 @@ echo "S_DIRECT_CALL_RC=$?"
 echo "S_CLOCKSOURCE phase=after_direct source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
 /measure --busybox native
 echo "S_NATIVE_BUSYBOX_RC=$?"
-/publish-run /provider.o "$symbol" /bin/sh /composed.sh
+/publish-run /providers --set /bin/sh /composed.sh
 echo "S_COMPOSED_RC=$?"
 /measure --kernel-call native_after_drain 1024 0 $args
 echo "S_DRAIN_CALL_RC=$?"
@@ -86,12 +93,12 @@ sha256sum "$image" > "$run/image.sha256"
 clang --version > "$run/clang.txt"
 llc --version > "$run/llvm.txt"
 git -C "$root" rev-parse HEAD > "$run/revision.txt"
-printf '%s\n' "$symbol" > "$run/compiled-set.txt"
+cp "$fs/compiled-set" "$run/compiled-set.txt"
 cp "$fs/call-args" "$run/call-args.txt"
 set +e
 timeout 240 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3G \
   -kernel "$image" -initrd "$build/initramfs.cpio.gz" -nographic -no-reboot \
-  -append 'console=ttyS0 panic=-1 quiet nokaslr' > "$run/console.log" 2>&1
+  -append "console=ttyS0 panic=-1 quiet nokaslr ${S_KERNEL_APPEND:-}" > "$run/console.log" 2>&1
 rc=$?
 set -e
 printf '%s\n' "$rc" > "$run/qemu-exit.txt"
@@ -113,7 +120,8 @@ if len(checksums) != 1:
     raise SystemExit(f'native/direct/redirected scalar divergence: {checksums}')
 stats = {}
 for phase, compiled, fallback in re.findall(r'^S_ROUTE_STATS phase=(\w+) .* compiled=(\d+) fallback=(\d+)', console, re.M):
-    stats[phase] = (int(compiled), int(fallback))
+    old = stats.get(phase, (0, 0))
+    stats[phase] = (old[0] + int(compiled), old[1] + int(fallback))
 for begin, end in [('before_kernel','after_kernel'), ('before_busybox','after_busybox')]:
     if stats[end][0] <= stats[begin][0]:
         raise SystemExit(f'no successful substitutions during {begin}..{end}: {stats}')

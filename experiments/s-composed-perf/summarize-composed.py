@@ -31,7 +31,8 @@ def main():
             workloads[mode].append(int(ns)/1e6)
     stats = {}
     for phase, compiled, fallback in re.findall(r'^S_ROUTE_STATS phase=(\w+) .* compiled=(\d+) fallback=(\d+)', console, re.M):
-        stats[phase] = (int(compiled), int(fallback))
+        old = stats.get(phase, (0, 0))
+        stats[phase] = (old[0] + int(compiled), old[1] + int(fallback))
     def p95(values):
         return sorted(values)[math.ceil(.95*len(values))-1]
     lines = ['# Composed scalar-set performance', '', f'Raw evidence: `{args.run}`.',
@@ -60,8 +61,8 @@ def main():
                                  ('before_busybox','after_busybox','23 BusyBox commands + phase-query overhead')]:
         lines.append(f'| {label} | {stats[after][0]-stats[before][0]} | {stats[after][1]-stats[before][1]} |')
     lines += ['', 'Phase-query processes and scheduler activity can contribute to counter deltas. '
-              'The live set contains one scalar function; pointer and aggregate diagnostic admissions '
-              'are outside the current route ABI. Native state/return behavior after drain is '
+              'The live set is listed above; synthetic pointer and aggregate diagnostic admissions '
+              'do not establish live-argument admission. Native state/return behavior after drain is '
               'checked by repeating the same call and command batches. This fixed-input differential '
               'is not a proof for all PELT inputs; arena compat isolation is not verification.', '',
               'Guest clocksource observations:', '']

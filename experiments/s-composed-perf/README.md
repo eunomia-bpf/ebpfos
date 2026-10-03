@@ -30,6 +30,68 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Four-function live set, 2026-10-03
+
+The harness now accepts a directory of real-argument providers, publishes
+all of them, accumulates each route's counters, and drains all routes after
+an arbitrary command. This uses R/M2's four proven scalar providers:
+`__accumulate_pelt_segments`, `irq_fpu_usable`, `ksoftirqd_should_run`, and
+`rcu_is_cpu_rrupt_from_idle`. Raw evidence:
+`results/s-composed-perf-20261003/live-four-handler-clean/`.
+
+| Path | Median ns/call | Calls/batch |
+| --- | ---: | ---: |
+| Native | 2.764 | 1,024 |
+| Handler redirected to compiled source | 192.949 | 1,024 |
+| Linked compiled caller to compiled source | 14.062 | 32 |
+| Native after drain | 2.783 | 1,024 |
+
+Each has 31 samples after two warmups, CPU 1 in a four-vCPU KVM guest,
+`kvm-clock` throughout, and the same PELT result **189** for `(1,128,64)`.
+The timer includes the source body, loop and clock amortization; the shorter
+BPF batch has less clock amortization. The complete direct root passed the
+stock verifier at **348,637/1,000,000** processed instructions, 1,182 JIT
+bytes. Four real-argument providers passed at **3,289 / 34 / 7 / 22**
+instructions. Every provider used zero maps; the source bodies and normal
+verification remain intact. Arena compat isolation is not verification.
+
+| BusyBox phase | Median ms/command | Min | p95 |
+| --- | ---: | ---: | ---: |
+| Native | 2.617 | 2.051 | 3.868 |
+| Four-function composed | 3.340 | 2.213 | 5.388 |
+| Native after drain | 3.264 | 2.393 | 4.411 |
+
+Each has 21 samples after two warmups, tracing off, exact full output and
+zero exit. The command window recorded **906 compiled entries / zero
+fallbacks**; its phase-query processes and incidental kernel activity are
+included. Sequential groups on a shared host do not establish the apparent
+0.723 ms slowdown. The historical one-function numbers below used a
+different image/run and are not a paired set-growth comparison.
+
+The reusable build is `.build/kernel-s-perf`, source `.build/s-perf-src`,
+with committed kernel `3a117fa64`, generated timer instrumentation and an
+experimental direct-ftrace overlay disabled in this baseline. Image SHA-256
+`2a6f69d4a0a23c7dddab19eab4f4c108b6a383a187338e4ece432fe4619d800a`.
+The direct entry optimization is verified separately before landing. The
+first discarded run (`live-four-handler/`) retained stale provider data and
+stripped subprogram debug metadata: seal returned `-EXDEV` and libbpf
+rejected missing function info. Ordinary LLVM constant-table lowering and
+DCE remove the unused source table; the regenerated provider's executable
+`.text` is **byte-identical** to M2's original PELT provider. The timer now
+adds subprogram debug metadata when its input has been stripped, changing
+no source instruction. All raw failures remain intact. Providers and IR
+stay in `.build/tools/s-live-four` and `.build/tools/s-provider-entry`.
+
+Reproduction uses `run-composed.sh IMAGE PROVIDER_DIRECTORY DIRECT_TIMER
+__accumulate_pelt_segments RESULT_DIRECTORY`; a single provider file remains
+supported. The latest completed historical 993-function selection is
+**254 compiled / 99 individually stock-verifier admitted**, up **0 / 2**
+from the previous 254/97 through `b1fe7f65`; its combined batch is not
+reloaded or composed. The canonical matching-image cohort has since changed
+to 999 functions and its full-set measurement is pending in M2. This
+performance step changes census counts by **0 compiled / 0 admitted**;
+four live provider admissions are separate from that census.
+
 ## Measurement status
 
 Lane R's `5a5deabe` supplies the real-argument scalar substitution route.

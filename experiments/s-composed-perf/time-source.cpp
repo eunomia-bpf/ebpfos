@@ -45,6 +45,30 @@ int main(int argc, char **argv) {
       file, 1, prototype, 1, DINode::FlagPrototyped,
       DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
   entry->setSubprogram(subprogram);
+  // Stripped source debug information must still describe subprograms to
+  // libbpf. Add only metadata; no source instruction or signature changes.
+  for (Function &function : *module) {
+    if (function.isDeclaration() || function.getSubprogram()) continue;
+    SmallVector<Metadata *, 16> types;
+    auto describe = [&](Type *type) -> DIType * {
+      if (type->isIntegerTy())
+        return debug.createBasicType("integer", type->getIntegerBitWidth(),
+                                     dwarf::DW_ATE_unsigned);
+      if (type->isPointerTy()) return debug.createPointerType(nullptr, 64);
+      return nullptr;
+    };
+    types.push_back(describe(function.getReturnType()));
+    for (Argument &arg : function.args()) types.push_back(describe(arg.getType()));
+    auto *signature = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
+    auto *info = debug.createFunction(file, function.getName(), function.getName(),
+        file, 1, signature, 1, DINode::FlagPrototyped,
+        DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
+    function.setSubprogram(info);
+    for (BasicBlock &block : function)
+      for (Instruction &instruction : block)
+        if (!instruction.getDebugLoc())
+          instruction.setDebugLoc(DILocation::get(context, 1, 1, info));
+  }
   BasicBlock *start = BasicBlock::Create(context, "start", entry);
   BasicBlock *loop = BasicBlock::Create(context, "loop", entry);
   BasicBlock *exit = BasicBlock::Create(context, "exit", entry);
