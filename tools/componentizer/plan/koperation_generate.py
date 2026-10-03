@@ -476,7 +476,8 @@ def main():
                     "io_port_write8": "effect_io_port_write8",
                     "tzcnt64": "kop_tzcnt64",
                     "load32": "kop_load32",
-                    "current_task": "kop_current_task",
+                    # This exact GS load has the stock typed current-task helper.
+                    "current_task": "current_task",
                     "compare_mask32": "kop_compare_mask32",
                     "compare_mask64": "kop_compare_mask64",
                     "bit_scan32_first": "kop_bit_scan32_first",
