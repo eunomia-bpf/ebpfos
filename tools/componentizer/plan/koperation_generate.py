@@ -411,7 +411,8 @@ def main():
         for row in rows:
             row = row.copy()
             semantic, status = operation(row)
-            if row["kind"] == "asm" and row["lowering"] != "annotation_nop":
+            if row["kind"] == "asm" and row["lowering"] not in (
+                    "annotation_nop", "user_get_import", "user_put_import"):
                 ready_rules = {
                     "atomic_fetch_add64": "kop_xadd64",
                     "atomic_xchg64": "kop_atomic64_xchg",

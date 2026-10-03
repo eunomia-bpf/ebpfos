@@ -936,18 +936,17 @@ struct Lower : PassInfoMixin<Lower> {
             }
             if (matched) {
               Value *value = call->getArgOperand(1);
-              if (value->getType()->getIntegerBitWidth() < 64)
-                value = builder.CreateZExt(value, builder.getInt64Ty());
+              IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
+              Value *valueSlot = slots.CreateAlloca(value->getType());
+              builder.CreateStore(value, valueSlot);
               Value *bytes = builder.CreateTrunc(call->getArgOperand(2), builder.getInt32Ty());
-              FunctionCallee effect = M.getOrInsertFunction(
-                  "bpf_ebpfos_effect_put_user",
-                  FunctionType::get(builder.getInt32Ty(),
-                                    {builder.getPtrTy(), builder.getInt64Ty(), builder.getInt32Ty()},
-                                    false));
-              Value *error = builder.CreateCall(effect,
-                  {call->getArgOperand(0), value, bytes});
-              Value *errorPointer = builder.CreateIntToPtr(
-                  builder.CreateSExt(error, builder.getInt64Ty()), builder.getPtrTy());
+              FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
+                  {builder.getPtrTy(), builder.getPtrTy(), builder.getInt32Ty()}, false);
+              Value *number = ConstantExpr::getIntToPtr(
+                  ConstantInt::get(builder.getInt64Ty(), 36), builder.getPtrTy());
+              Value *error = builder.CreateCall(helper, number,
+                  {call->getArgOperand(0), valueSlot, bytes});
+              Value *errorPointer = builder.CreateIntToPtr(error, builder.getPtrTy());
               Value *result = PoisonValue::get(call->getType());
               result = builder.CreateInsertValue(result, errorPointer, 0);
               replacement = builder.CreateInsertValue(result, builder.getInt64(0), 1);
@@ -979,15 +978,13 @@ struct Lower : PassInfoMixin<Lower> {
               Value *valueSlot = slots.CreateAlloca(valueType);
               builder.CreateStore(Constant::getNullValue(valueType), valueSlot);
               Value *bytes = builder.CreateTrunc(call->getArgOperand(1), builder.getInt32Ty());
-              FunctionCallee effect = M.getOrInsertFunction(
-                  "bpf_ebpfos_effect_get_user",
-                  FunctionType::get(builder.getInt32Ty(),
-                                    {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()},
-                                    false));
-              Value *error = builder.CreateCall(effect,
-                  {call->getArgOperand(0), bytes, valueSlot});
-              Value *errorPointer = builder.CreateIntToPtr(
-                  builder.CreateSExt(error, builder.getInt64Ty()), builder.getPtrTy());
+              FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
+                  {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
+              Value *number = ConstantExpr::getIntToPtr(
+                  ConstantInt::get(builder.getInt64Ty(), 112), builder.getPtrTy());
+              Value *error = builder.CreateCall(helper, number,
+                  {valueSlot, bytes, call->getArgOperand(0)});
+              Value *errorPointer = builder.CreateIntToPtr(error, builder.getPtrTy());
               Value *result = PoisonValue::get(call->getType());
               result = builder.CreateInsertValue(result, errorPointer, 0);
               result = builder.CreateInsertValue(result, builder.CreateLoad(valueType, valueSlot), 1);
