@@ -94,13 +94,13 @@ all three passing packages re-run from the newest batch packages
 `GUEST_LINUX_RC=0` — `contributor-reverify-dummy-20261002T215825Z` (`component=405
 mask=0x7e`), `contributor-reverify-veth-20261002T215943Z` (`component=190 mask=0x92`),
 `contributor-reverify-char-20261002T220021Z` (generated `provider.bpf.o`). The
-manifest's evidence now points at the re-run with persisted verdicts:
-`contributor-char-verdict-20261003T000758Z`, `contributor-dummy-verdict-20261003T000806Z`
-(`component=401 mask=0x7e`), `contributor-veth-verdict-20261003T000835Z`
-(`component=190 mask=0x92`), each `verdict.txt` naming `vs component(guest)`.
-`M3_PACKAGE_DIR`
-on the char driver now takes a `build.py` package directly, so this is
-reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
+manifest's evidence points at the re-run with persisted verdicts:
+`contributor-dummy-verdict-20261003T000806Z` (`component=401 mask=0x7e`),
+`contributor-veth-verdict-20261003T000835Z` (`component=190 mask=0x92`), and
+`contributor-char-mask-20261003T010232Z` (`difftest.mask` records the loaded
+`M3_PACKAGE_MASK 0xce`), each `verdict.txt` naming `vs component(guest)`.
+`M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
+so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
 (diagnostic only); char comparison covers the three mem.c nodes only; the
 guest kernel+module must be built in one `make` invocation so their vermagic
