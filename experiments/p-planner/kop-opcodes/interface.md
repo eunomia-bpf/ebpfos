@@ -35,8 +35,15 @@ Generate the initial header and manifest with:
 ```sh
 python3 tools/componentizer/plan/opcode_koperation.py \
   --recipes experiments/p-planner/kop-opcodes/recipes.json \
+  --candidates experiments/p-planner/kop-opcodes/candidates.json \
   --out results/p-kop-opcodes/host
 ```
+
+`candidate-opcodes.tsv` contains MC identities and exemplar encodings for the
+requested instruction families. Those encodings are observations for bound
+operands, not general native emitters. A `semantic_proof_needed` row cannot be
+lowered or loaded as a KOperation. `MOV64rr` appears twice for the `rsp`
+intrinsics because register binding is part of its meaning here.
 
 The generated `PAUSE` bytes and digest match the pinned live descriptor in
 `kernel/kernel/ebpfos/koperation_compiler_barrier.generated.h`. The existing

@@ -9,7 +9,8 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/componentizer/plan"))
-from opcode_koperation import mc_instruction, validated_recipes  # noqa: E402
+from opcode_koperation import (intrinsic_assembly, mc_instruction,
+                               validated_recipes)  # noqa: E402
 
 
 class GeneratorTest(unittest.TestCase):
@@ -32,6 +33,14 @@ class GeneratorTest(unittest.TestCase):
     def test_rejects_unbound_encoding(self):
         with self.assertRaises(ValueError):
             mc_instruction("invlpg (%rax); cli")
+
+    def test_rsp_intrinsics_bind_to_one_mc_opcode(self):
+        read = intrinsic_assembly("llvm.read_register.i64", "rsp")
+        write = intrinsic_assembly("llvm.write_register.i64", "rsp")
+        self.assertEqual(mc_instruction(read)[0], "MOV64rr")
+        self.assertEqual(mc_instruction(write)[0], "MOV64rr")
+        with self.assertRaisesRegex(ValueError, "unsupported register"):
+            intrinsic_assembly("llvm.write_register.i64", "cr3")
 
 
 if __name__ == "__main__":

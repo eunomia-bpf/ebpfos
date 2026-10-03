@@ -21,6 +21,8 @@ PROOFS = {
     "return_zero": ("BPF_MOV64_IMM(BPF_REG_0, 0)",),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"}}
+GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
+         *(f"r{index}" for index in range(8, 16))}
 
 
 def mc_instruction(assembly, llvm_mc="llvm-mc"):
@@ -114,16 +116,47 @@ def emit_manifest(recipes, path):
                              item["proof"], item["semantic_sha256"].hex()))
 
 
+def emit_candidates(path, recipes, output, llvm_mc):
+    ready = {item["opcode"] for item in recipes}
+    candidates = json.loads(path.read_text())
+    with output.open("w") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("family", "bound_assembly", "mc_opcode", "encoding_hex",
+                         "descriptor_status"))
+        for item in candidates:
+            assembly = (intrinsic_assembly(item["intrinsic"], item["register"])
+                        if "intrinsic" in item else item["bound_assembly"])
+            opcode, encoded = mc_instruction(assembly, llvm_mc)
+            writer.writerow((item["family"], assembly, opcode,
+                             encoded.hex(), "ready" if opcode in ready else
+                             "semantic_proof_needed"))
+
+
+def intrinsic_assembly(name, register):
+    """Bind LLVM's physical-register intrinsics to the KOperation register ABI."""
+    if register not in GPR64:
+        raise ValueError(f"unsupported register metadata: {register}")
+    if name == "llvm.read_register.i64":
+        return f"mov %{register}, %rax"
+    if name == "llvm.write_register.i64":
+        return f"mov %rdi, %{register}"
+    raise ValueError(f"unsupported machine intrinsic: {name}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--recipes", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--llvm-mc", default="llvm-mc")
+    parser.add_argument("--candidates", type=pathlib.Path)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     recipes = validated_recipes(args.recipes, args.llvm_mc)
     emit_header(recipes, args.out / "koperation_opcode.generated.h")
     emit_manifest(recipes, args.out / "opcode-manifest.tsv")
+    if args.candidates:
+        emit_candidates(args.candidates, recipes, args.out / "candidate-opcodes.tsv",
+                        args.llvm_mc)
     print(f"ready_opcodes={len(recipes)} " +
           " ".join(item["opcode"] for item in recipes))
 
