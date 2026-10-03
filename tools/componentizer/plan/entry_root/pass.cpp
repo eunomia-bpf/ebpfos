@@ -2,6 +2,7 @@
 // This is a diagnostic compat-state root, not a live Linux object binding.
 #include <llvm/IR/BasicBlock.h>
 #include <llvm/Analysis/ScalarEvolution.h>
+#include <llvm/Analysis/PostDominators.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/IR/Constants.h>
 #include <llvm/IR/DebugInfoMetadata.h>
@@ -146,6 +147,40 @@ static void localizeSubprogram(Function &function) {
                 RF_IgnoreMissingLocals | RF_ReuseAndMutateDistinctMDs);
 }
 
+// Bind a checked root when a direct entry access (or one direct callee)
+// necessarily dereferences that argument on every returning path.
+static bool entryDereference(Value *argument, Function &function,
+                             unsigned depth = 0) {
+  PostDominatorTree postdom;
+  postdom.recalculate(function);
+  for (Instruction &instruction : instructions(function)) {
+    if (!postdom.dominates(instruction.getParent(),
+                           &function.getEntryBlock())) continue;
+    Value *pointer = nullptr;
+    if (auto *load = dyn_cast<LoadInst>(&instruction))
+      pointer = load->getPointerOperand();
+    else if (auto *store = dyn_cast<StoreInst>(&instruction))
+      pointer = store->getPointerOperand();
+    else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction))
+      pointer = atomic->getPointerOperand();
+    else if (auto *compare = dyn_cast<AtomicCmpXchgInst>(&instruction))
+      pointer = compare->getPointerOperand();
+    else if (auto *fill = dyn_cast<MemSetInst>(&instruction))
+      pointer = fill->getDest();
+    else if (auto *copy = dyn_cast<MemTransferInst>(&instruction))
+      pointer = copy->getDest();
+    if (pointer && getUnderlyingObject(pointer) == argument) return true;
+    if (depth == 0)
+      if (auto *call = dyn_cast<CallInst>(&instruction))
+        if (Function *callee = call->getCalledFunction();
+            callee && !callee->isDeclaration())
+          for (unsigned i = 0; i < call->arg_size(); ++i)
+            if (getUnderlyingObject(call->getArgOperand(i)) == argument &&
+                entryDereference(callee->getArg(i), *callee, 1)) return true;
+  }
+  return false;
+}
+
 class EntryRootPass : public PassInfoMixin<EntryRootPass> {
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &mam) {
@@ -213,6 +248,13 @@ public:
         } while (changed);
       }
       SmallPtrSet<Value *, 1> noOtherRoots;
+      if (all && indices.empty())
+        for (unsigned candidate = 0; candidate < call->arg_size(); ++candidate)
+          if (isa<ConstantPointerNull>(call->getArgOperand(candidate)) &&
+              entryDereference(target->getArg(candidate), *target)) {
+            indices.push_back(candidate);
+            break;
+          }
       for (unsigned mode = 0; !all && mode < (bounded ? 2U : 1U); ++mode) {
         bool input = StringRef(indexText) == "first-input" ||
                      (bounded && mode == 1);

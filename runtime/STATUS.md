@@ -27,12 +27,12 @@
 - Cleanup fallout is resolved: closure tests no longer import the deleted
   successor runtime, call variants do not require its caller emitter, and
   the provider oracle describes direct publication. Host checks pass.
-- Matching-image BusyBox census: default bounded synthetic entry state gives
-  130/1,021 BPF and 31/1,021 stock-verifier admissions, versus 130/20 with
-  unbound entries. Eleven admissions gained, none lost, in paired four-vCPU
-  KVM runs. Raw: `results/r-busybox-root-paired-20261003/control/` and
-  `results/r-busybox-root-default-20261003/candidate/`; report:
-  `runtime/busybox-checked-entry-default.md`.
+- Matching-image BusyBox census: checked synthetic entry state gives 130/1,021
+  BPF and 36/1,021 stock-verifier admissions. A postdominating dereference
+  fallback gained `__zone_watermark_ok` over the prior 130/35 cross-root pass,
+  with no losses in paired four-vCPU KVM runs. Raw:
+  `results/m3-entry-cross-root-20261003/full/` and
+  `results/r-entry-combined-full-20261003/`.
 - Next: derive input/output extents and ownership from component contracts
   before live takeover. Synthetic-entry admission is not execution or Linux
   object identity; arena compat safety is isolation, not verification.
