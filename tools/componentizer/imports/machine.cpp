@@ -267,6 +267,16 @@ static bool percpuWrite64(const InlineAsm &assembly, const CallBase &call) {
              "=*m,re,~{dirflag},~{fpsr},~{flags}";
 }
 
+static bool percpuWrite32(const InlineAsm &assembly, const CallBase &call) {
+  return isa<CallInst>(call) && call.arg_size() == 2 &&
+         call.getType()->isVoidTy() &&
+         call.getArgOperand(0)->getType()->isPointerTy() &&
+         call.getArgOperand(1)->getType()->isIntegerTy(32) &&
+         assembly.getAsmString() == "movl $1, %gs:$0" &&
+         assembly.getConstraintString() ==
+             "=*m,ri,~{dirflag},~{fpsr},~{flags}";
+}
+
 static bool percpuWrite16(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 2 &&
          call.getType()->isVoidTy() &&
@@ -1215,11 +1225,13 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             continue;
           }
           if ((percpuWrite64(*assembly, *call) ||
+               percpuWrite32(*assembly, *call) ||
                percpuWrite16(*assembly, *call) ||
                percpuWrite8(*assembly, *call)) &&
               lowerPerCpuWrite(call, percpu, assembly->hasSideEffects(),
                                percpuWrite8(*assembly, *call) ? 8 :
-                               percpuWrite16(*assembly, *call) ? 16 : 64)) {
+                               percpuWrite16(*assembly, *call) ? 16 :
+                               percpuWrite32(*assembly, *call) ? 32 : 64)) {
             changed = true;
             continue;
           }

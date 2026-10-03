@@ -69,6 +69,10 @@ def machine_kind(row, irq_pairs=False):
             constraints == "=*m,re,~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
         return "u_percpu_write64"
+    if (asm == "movl $1, %gs:$0" and signature == "void (ptr, i32)" and
+            constraints == "=*m,ri,~{dirflag},~{fpsr},~{flags}" and
+            row["call_kind"] == "call"):
+        return "u_percpu_write32"
     if (asm == "movw $1, %gs:$0" and signature == "void (ptr, i16)" and
             constraints == "=*m,ri,~{dirflag},~{fpsr},~{flags}" and
             row["call_kind"] == "call"):
