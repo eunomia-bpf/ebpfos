@@ -425,6 +425,109 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+static bool liftXadd(CallBase *call, InlineAsm *assembly,
+                     std::string *liftedOpcode = nullptr) {
+  if (!isa<CallInst>(call) || !call->getType()->isIntegerTy()) return false;
+  unsigned bits = call->getType()->getIntegerBitWidth();
+  if (bits != 32 && bits != 64) return false;
+  std::vector<BoundOperand> operands;
+  Value *memory = nullptr, *duplicate = nullptr, *delta = nullptr;
+  unsigned argument = 0, outputs = 0;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{cc}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}"))
+        return false;
+      continue;
+    }
+    if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
+      return false;
+    StringRef code = constraint.Codes.front();
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput) {
+      if (outputs == 0 && !constraint.isIndirect && code == "r") {
+        bound.text = bits == 32 ? "%r12d" : "%r12";
+      } else if (outputs == 1 && constraint.isIndirect && code == "m" &&
+                 argument < call->arg_size()) {
+        memory = call->getArgOperand(argument++);
+        bound.text = "(%r11)";
+      } else {
+        return false;
+      }
+      ++outputs;
+    } else if (constraint.Type == InlineAsm::isInput) {
+      if (argument >= call->arg_size()) return false;
+      Value *value = call->getArgOperand(argument++);
+      if (!constraint.isIndirect && code == "0" && !delta) {
+        delta = value;
+        bound.text = bits == 32 ? "%r12d" : "%r12";
+      } else if (constraint.isIndirect && code == "m" && !duplicate) {
+        duplicate = value;
+        bound.text = "(%r11)";
+      } else {
+        return false;
+      }
+    } else {
+      return false;
+    }
+    operands.push_back(std::move(bound));
+  }
+  if (outputs != 2 || operands.size() != 4 || !memory || !duplicate ||
+      !delta || argument != call->arg_size() ||
+      !memory->getType()->isPointerTy() ||
+      !duplicate->getType()->isPointerTy() ||
+      memory->stripPointerCasts() != duplicate->stripPointerCasts() ||
+      delta->getType() != call->getType())
+    return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1)
+    return false;
+  const MCInst &instruction = instructions.front();
+  // LLVM 18's X86 parser records LOCK as prefix flag 0x10.
+  constexpr unsigned lockPrefix = 0x10;
+  if ((instruction.getFlags() != 0 &&
+       instruction.getFlags() != lockPrefix) ||
+      instructionInfo->getName(instruction.getOpcode()) !=
+          "XADD" + std::to_string(bits) + "rm" ||
+      instruction.getNumOperands() != 7 ||
+      !instruction.getOperand(0).isReg() ||
+      !instruction.getOperand(1).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
+          (bits == 32 ? "R12D" : "R12") ||
+      instruction.getOperand(0).getReg() !=
+          instruction.getOperand(1).getReg() ||
+      !instruction.getOperand(2).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(2).getReg())) !=
+          "R11" ||
+      !instruction.getOperand(3).isImm() ||
+      instruction.getOperand(3).getImm() != 1 ||
+      !instruction.getOperand(4).isReg() ||
+      instruction.getOperand(4).getReg() != 0 ||
+      !instruction.getOperand(5).isImm() ||
+      instruction.getOperand(5).getImm() != 0 ||
+      !instruction.getOperand(6).isReg() ||
+      instruction.getOperand(6).getReg() != 0)
+    return false;
+  if (liftedOpcode)
+    *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
+  IRBuilder<> builder(call);
+  Value *old = builder.CreateAtomicRMW(
+      AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
+      AtomicOrdering::SequentiallyConsistent);
+  call->replaceAllUsesWith(old);
+  call->eraseFromParent();
+  return true;
+}
+
 static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                           std::string *liftedOpcode = nullptr) {
   if (!isa<CallInst>(call) ||
@@ -695,6 +798,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
 
 static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftCmpxchg(call, assembly)) return true;
+  if (liftXadd(call, assembly)) return true;
   if (liftMemoryRmw(call, assembly)) return true;
   if (liftMemoryMove(call, assembly)) return true;
   std::vector<BoundOperand> operands;

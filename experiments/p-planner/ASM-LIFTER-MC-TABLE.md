@@ -131,3 +131,50 @@ the prior **260/100**: **+0 compiled / +0 admitted**. Its ordinary pass is
 direct-call closure contains form 888, and neither was admitted in either
 run. The merged admitted set is unchanged. Raw coverage:
 `results/p-asm-lifter-20261003/memory-flag-full/btf-merged/coverage.tsv`.
+
+## XADD old-value output
+
+The MC lifter now binds one tied register output/input and one matched
+indirect memory output/input for parsed `XADD32rm` and `XADD64rm`. It validates
+the MC memory addressing operands and permits only no prefix or LLVM 18's
+LOCK prefix. The result is an LLVM sequentially consistent atomic fetch-add,
+whose old value replaces the asm result. `%gs` operands, metadata sections,
+and different memory pointers fail closed. Native original and lifted x86
+functions matched old values and final memory on 100,000 seeded inputs each
+for 32/64-bit locked and unlocked forms; all four lifted fixtures emitted BPF
+ELF. Three negative fixtures remained inline asm. Raw:
+`results/p-asm-lifter-20261003/xadd-full/native-differential.log`.
+
+The MC probe changes only form 10 (`XADD64rm`) from `unmapped` to
+`ir_mc_lift`. Direct unmapped preflight entries fall **826→815** and closure
+entries **12,234→12,214**. All **671** selected roots blocked at preflight
+remain blocked; `alloc_pid` and `pidfs_add_pid` advance to their next
+`extract_entropy` stop. The current unlifted-opcode table is raw at
+`results/p-asm-lifter-20261003/xadd-full/unlifted-opcodes.tsv`.
+
+| Unlifted MC opcode | Sites | Affected BusyBox roots |
+| --- | ---: | ---: |
+| `ADD32mr` (`%gs`) | 17 | 645 |
+| `CALL64pcrel32` | 12 | 641 |
+| `MOV32rs` | 9 | 642 |
+| `LEA64r` | 8 | 66 |
+| `MOV64rd` | 6 | 641 |
+| `MOV64rc` | 5 | 641 |
+| `WRPKRUr` | 5 | 16 |
+| `MOV64cr` | 5 | 641 |
+| `OR16mr` (`%gs`) | 5 | 642 |
+| `MOV32mr` (`%gs`) | 5 | 642 |
+| `XADD32rm` (`%gs`) | 3 | 641 |
+
+These are reachable-site counts, not mutually exclusive first failures.
+The raw inventory also contains 26 empty and 16 unparsed templates, which
+are excluded from this opcode table. The complete frozen matching-image KVM
+run emits **258/999** BPF objects and admits **100/999** with the stock
+verifier after the dead-entry BTF retry, versus **260/100** before XADD:
+**-2 compiled / +0 admitted**. The ordinary run is 258/94; the retry adds
+six admissions. All four guest batches reached `F_GUEST_END`. Four ordinary
+object outcomes changed: `___task_rq_lock` gained one; `_raw_read_lock`,
+`down_read_trylock`, and `get_fs_type` lost one each. None has the lifted
+form in its direct-call closure, so the attributable movement for XADD is
+**+0 compiled / +0 admitted**. The admitted set is unchanged. Raw coverage:
+`results/p-asm-lifter-20261003/xadd-full/btf-merged/coverage.tsv`.
