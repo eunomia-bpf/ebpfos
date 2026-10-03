@@ -486,8 +486,9 @@ def main():
         writer.writerow(("semantic_class", "status", "distinct_forms"))
         writer.writerows((name, status, count) for (name, status), count in
                          sorted(totals.items()))
-    # Preserve generic IR rules; only `ready` KOperation rows gain a
-    # descriptor-backed call. Other inline asm stays visible as a stop.
+    # Preserve generic IR rules except the exact 64-bit TZCNT form: its older
+    # IR fallback reaches an unsupported BPF CTTZ_ZERO_UNDEF selection, while
+    # the existing descriptor-backed KOperation preserves TZCNT semantics.
     with (args.out / "lowering-table.tsv").open("w") as file:
         writer = csv.DictWriter(file, fieldnames=rows[0].keys(), delimiter="\t",
                                 lineterminator="\n")
@@ -495,7 +496,10 @@ def main():
         for row in rows:
             row = row.copy()
             semantic, status = operation(row)
-            if row["kind"] == "asm" and row["lowering"] == "unmapped":
+            if (row["kind"] == "asm" and
+                    (row["lowering"] == "unmapped" or
+                     (row["lowering"] == "count_trailing_zeros" and
+                      semantic == "tzcnt64" and status == "ready"))):
                 ready_rules = {
                     "atomic_fetch_add64": "kop_xadd64",
                     "atomic_xchg64": "kop_atomic64_xchg",
