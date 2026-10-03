@@ -36,3 +36,5 @@
   pointer-array slots. Six real 4-vCPU KVM guests: `results/r-bounded-array-20261003/`;
   details: `runtime/bounded-array-graph-metric.md`. Next: address the remaining
   invalid-access class. No live BusyBox substitution occurred.
+- Latest paired set: 993 functions, BPF 221 to 231, verifier 75 to 76 (+10/+1).
+  Raw: `results/r-entry-inline-20261003/merged/`; details: `runtime/entry-inline-metric.md`.

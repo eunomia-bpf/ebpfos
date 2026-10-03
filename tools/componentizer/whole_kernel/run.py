@@ -130,7 +130,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  constant_callbacks=False, checked_root_mode="first-output",
                  checked_root_entries=1, entry_mode="syscall",
                  entry_pointer_fields=False, entry_pointer_graph=False,
-                 entry_graph_arguments=False):
+                 entry_graph_arguments=False, entry_inline_target=False):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -166,7 +166,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                        folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                     folder / ("callbacks.bc" if active_callbacks else
+                     folder / ("inline.bc" if entry_inline_target else
+                               "callbacks.bc" if active_callbacks else
                                "irq.bc" if irq_pairs else "abi.bc"),
                      "-o", base / "objects" / (ident + ".o")], {}),
     ]
@@ -186,6 +187,14 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             "-internalize-public-api-list=" + public_api,
             folder / ("irq.bc" if irq_pairs else "abi.bc"), "-o",
             folder / "callbacks.bc"], {}))
+    if entry_inline_target:
+        source = folder / ("callbacks.bc" if active_callbacks else
+                           "irq.bc" if irq_pairs else "abi.bc")
+        stages.insert(-1, ("entry_inline", [
+            "opt", "-load-pass-plugin=" + str(plugins["inline"]),
+            "-passes=p-entry-inline,always-inline,verify", source,
+            "-o", folder / "inline.bc"],
+            {"P_ROOT_TARGET": row["function"]}))
     if "context" in plugins:
         position = next(i for i, (stage, _, _) in enumerate(stages) if stage == "arena_link")
         stages.insert(position, ("entry_context", [
@@ -447,6 +456,8 @@ def main():
                         help="infer nested diagnostic pointer fields through direct compiled calls")
     parser.add_argument("--entry-graph-arguments", action="store_true",
                         help="also bind required arguments with finite diagnostic graphs; implies pointer graph")
+    parser.add_argument("--entry-inline-target", action="store_true",
+                        help="inline the selected source body into its checked diagnostic entry")
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
@@ -523,6 +534,7 @@ def main():
         "entry_pointer_fields": args.entry_pointer_fields,
         "entry_pointer_graph": args.entry_pointer_graph,
         "entry_graph_arguments": args.entry_graph_arguments,
+        "entry_inline_target": args.entry_inline_target,
         "checked_output_root_revision": root_revision,
         "global_data_probe": args.entry_mode,
     }
@@ -533,6 +545,7 @@ def main():
         previous.setdefault("entry_pointer_fields", False)
         previous.setdefault("entry_pointer_graph", False)
         previous.setdefault("entry_graph_arguments", False)
+        previous.setdefault("entry_inline_target", False)
         if any(previous.get(name) != inputs[name] for name in
                ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
@@ -542,6 +555,7 @@ def main():
                 "constant_callbacks", "checked_root_entries", "entry_pointer_fields",
                 "entry_pointer_graph",
                 "entry_graph_arguments",
+                "entry_inline_target",
                 "global_data_probe")):
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
@@ -600,6 +614,10 @@ def main():
                     "tools/componentizer/plan/entry_root/map.c", "-o",
                     plugins["root_map"]], out / "root-map-build.log"):
             raise RuntimeError("checked output root map build failed")
+    if args.entry_inline_target:
+        plugins["inline"] = out / "inline.so"
+        snapshot_plugin(revision, "tools/componentizer/plan/entry_inline/pass.cpp",
+                        plugins["inline"], out / "inline-build.log")
     if args.prune_dead_data:
         plugins["prune"] = out / "prune.so"
         snapshot_plugin(revision,
@@ -767,7 +785,7 @@ def main():
                         args.checked_output_root, args.constant_callbacks,
                         args.checked_root_mode, args.checked_root_entries,
                         args.entry_mode, args.entry_pointer_fields, args.entry_pointer_graph,
-                        args.entry_graph_arguments)
+                        args.entry_graph_arguments, args.entry_inline_target)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()
