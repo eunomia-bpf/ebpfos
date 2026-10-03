@@ -3,7 +3,7 @@
 `pass.cpp` replaces eligible null pointer arguments at `f_probe_entry`'s call
 to `P_ROOT_TARGET` with checked `bpf_map_lookup_elem` results. Set the
 zero-based `P_ROOT_ARG_INDEX` or a selection mode; an explicit index fails if
-that argument is not a null pointer.
+that argument is neither null nor a preceding checked lookup from the entry map.
 Compile `map.c` with `P_ROOT_BYTES` set to the accessible byte extent and
 link it with the source closure before running `p-entry-root,verify`.
 `P_ROOT_ARG_INDEX=first-output` selects the first null pointer argument used
@@ -102,6 +102,25 @@ preserved; stock verification still checks its pointer spills and accesses.
 
 Layout discovery uses actual constant integer arguments at the entry and
 propagates them through direct calls and constant integer expressions.
+GEP indices can use those constants even when the source index is a callee
+argument or an instruction. LLVM integer simplification also recognizes
+identities such as `unknown & 0`; it does not assume unknown map bytes are
+constant. LLVM's constant-offset accumulator retains overflow checks, and
+the existing map extents, key count and stack allowance still apply. Source
+GEPs and memory operations remain intact. The host regression is
+`test_constant_gep.py`.
+
+The whole-kernel runner binds basic roots before machine imports and P
+lowering, then enriches those roots with graphs afterward when
+`--root-after-lowering` is enabled. Memory assembly has then become ordinary LLVM
+loads, stores and atomics for layout discovery. The early binding preserves
+root requirements that opaque emitted assembly no longer exposes. A later
+pass reuses the original checked parent lookup rather than creating it again. If
+codegen fails, the compiler retries the established early-root ordering and
+keeps the first attempt's raw diagnostics in `lowered-root-attempt/`.
+`--no-root-after-lowering` selects the old ordering for comparison. This
+changes diagnostic caller construction, not native ownership or verifier
+semantics.
 Pointer selects controlled by those actual constants also contribute only
 the chosen arm's offset and root to layout discovery. This works across
 direct calls, including interior and negative offsets. An unknown condition

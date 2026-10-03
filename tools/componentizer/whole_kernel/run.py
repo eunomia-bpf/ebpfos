@@ -158,7 +158,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  entry_pointer_fields=False, entry_pointer_graph=False,
                  entry_graph_arguments=False, entry_inline_target=False,
                  optimize_entry=False, prune_dead_entry=False,
-                 lower_cttz=False, lower_dynamic_memset=False):
+                 lower_cttz=False, lower_dynamic_memset=False,
+                 root_after_lowering=False):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -167,19 +168,23 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
     current = Path(row["unit"])
     stages = [
         ("entry", ["opt", "-load-pass-plugin=" + str(plugins["f"]),
-                   "-passes=f-unit,verify", current, "-o", folder / "entry.bc"],
+                   "-passes=f-unit,verify",
+                   folder / "sections.bc" if "sections" in plugins else current,
+                   "-o", folder / "entry.bc"],
          {"F_COMPONENT_MODE": "closure", "F_COMPONENT_FUNCTION": row["function"],
           "F_ENTRY_SECTION": "syscall" if entry_mode == "dual" else entry_mode,
           **({"F_DUAL_ENTRY": "1"} if entry_mode == "dual" else {})}),
         ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
                      "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
                      folder / ("machine.bc" if machine_imports else
+                               "root-bound.bc" if checked_output_root and root_after_lowering else
                                "root.bc" if checked_output_root else "entry.bc"),
                      "-o", folder / "p.bc"],
          {"P_X86_TABLE": str(p_table), **kop_env}),
         ("u_bound", ["opt", "-load-pass-plugin=" + str(plugins["u"]),
                      "-passes=u-bound-imports,verify",
-                     folder / ("pruned.bc" if prune_dead_data else "p.bc"),
+                     folder / ("pruned.bc" if prune_dead_data else
+                               "root.bc" if checked_output_root and root_after_lowering else "p.bc"),
                      "-o", folder / "u.bc"],
          {"U_BOUND_PAIRS": str(bound_pairs)}),
         ("arena_link", ["llvm-link", folder / ("context.bc" if "context" in plugins else "u.bc"), runtime,
@@ -201,6 +206,11 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                                "irq.bc" if irq_pairs else "abi.bc"),
                      "-o", base / "objects" / (ident + ".o")], {}),
     ]
+    if "sections" in plugins:
+        stages.insert(0, ("u_sections", [
+            "opt", "-load-pass-plugin=" + str(plugins["sections"]),
+            "-passes=u-section-conventions,verify", current,
+            "-o", folder / "sections.bc"], {}))
     if irq_pairs:
         stages.insert(-1, ("irq_pairs", [
             "opt", "-load-pass-plugin=" + str(plugins["irq"]),
@@ -245,33 +255,42 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             "-passes=u-entry-context,verify", folder / "u.bc", "-o",
             folder / "context.bc"], {}))
     if checked_output_root:
+        root_env = {"P_ROOT_TARGET": row["function"],
+                    "P_ROOT_ARG_INDEX": checked_root_mode,
+                    "P_ROOT_BYTES": str(checked_output_root),
+                    "P_ROOT_ENTRIES": str(checked_root_entries),
+                    "P_ROOT_INTERNALIZE_TARGET": "1",
+                    "P_ROOT_POINTER_FIELDS": "1" if entry_pointer_fields or entry_pointer_graph or entry_graph_arguments else "0",
+                    "P_ROOT_POINTER_GRAPH": "1" if entry_pointer_graph or entry_graph_arguments else "0",
+                    "P_ROOT_GRAPH_ARGUMENTS": "1" if entry_graph_arguments else "0"}
         stages.insert(1, ("root_link", ["llvm-link", folder / "entry.bc",
                                          plugins["root_map"], "-o",
                                          folder / "root-linked.bc"], {}))
-        stages.insert(2, ("root", ["opt", "-load-pass-plugin=" +
-                                  str(plugins["root"]),
-                                  "-passes=p-entry-root,verify",
-                                  folder / "root-linked.bc", "-o",
-                                  folder / "root.bc"],
-                          {"P_ROOT_TARGET": row["function"],
-                           "P_ROOT_ARG_INDEX": checked_root_mode,
-                           "P_ROOT_BYTES": str(checked_output_root),
-                           "P_ROOT_ENTRIES": str(checked_root_entries),
-                           "P_ROOT_INTERNALIZE_TARGET": "1",
-                           "P_ROOT_POINTER_FIELDS": "1" if entry_pointer_fields or entry_pointer_graph or entry_graph_arguments else "0",
-                           "P_ROOT_POINTER_GRAPH": "1" if entry_pointer_graph or entry_graph_arguments else "0",
-                           "P_ROOT_GRAPH_ARGUMENTS": "1" if entry_graph_arguments else "0"}))
+        if root_after_lowering:
+            stages.insert(2, ("root_bind", [
+                "opt", "-load-pass-plugin=" + str(plugins["root"]),
+                "-passes=p-entry-root,verify", folder / "root-linked.bc",
+                "-o", folder / "root-bound.bc"],
+                dict(root_env, P_ROOT_POINTER_FIELDS="0", P_ROOT_POINTER_GRAPH="0",
+                     P_ROOT_GRAPH_ARGUMENTS="0")))
+        stages.insert(4 if root_after_lowering else 2, ("root", [
+            "opt", "-load-pass-plugin=" + str(plugins["root"]),
+            "-passes=p-entry-root,verify",
+            folder / ("p.bc" if root_after_lowering else "root-linked.bc"),
+            "-o", folder / "root.bc"], root_env))
     if machine_imports:
         stages.insert(3 if checked_output_root else 1, ("u_machine", [
             "opt", "-load-pass-plugin=" + str(plugins["machine"]),
             "-passes=u-machine-imports,verify",
-            folder / ("root.bc" if checked_output_root else "entry.bc"),
+            folder / ("root-bound.bc" if checked_output_root and root_after_lowering else
+                      "root.bc" if checked_output_root else "entry.bc"),
             "-o", folder / "machine.bc"], {}))
     if prune_dead_data:
-        stages.insert(3 + 2 * bool(checked_output_root) if machine_imports else
-                      2 + 2 * bool(checked_output_root), ("prune_unit", [
+        position = next(i for i, item in enumerate(stages) if item[0] == "u_bound")
+        stages.insert(position, ("prune_unit", [
             "opt", "-load-pass-plugin=" + str(plugins["prune"]),
-            "-passes=ebpfos-prune-unit,globaldce,verify", folder / "p.bc",
+            "-passes=ebpfos-prune-unit,globaldce,verify", folder /
+            ("root.bc" if checked_output_root and root_after_lowering else "p.bc"),
             "-o", folder / "pruned.bc"], {}))
     result = dict(row, bpf_codegen="fail", guest_load="not_run",
                   verified="not_run", first_failure="",
@@ -400,6 +419,35 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
     # Keep raw diagnostics and emitted object; regenerated IR is disposable.
     for path in folder.glob("*.bc"):
         path.unlink()
+    if (checked_output_root and root_after_lowering and stage == "codegen" and
+            result["bpf_codegen"] != "pass"):
+        # A later binding can prevent O2 from removing unsupported source
+        # assembly. Retry the established ordering, preserving this attempt.
+        attempt = folder / "lowered-root-attempt"
+        attempt.mkdir(exist_ok=True)
+        for path in folder.iterdir():
+            if path.is_file():
+                path.replace(attempt / path.name)
+        retried = compile_unit(
+            row, base, plugins, bound_pairs, p_table, runtime, form_rules,
+            classify, kop_env, normalize_btf_lines=normalize_btf_lines,
+            prune_dead_data=prune_dead_data, pack_defined_abi=pack_defined_abi,
+            pack_defined_return=pack_defined_return,
+            lower_wide_mul_compare=lower_wide_mul_compare,
+            machine_imports=machine_imports, irq_pairs=irq_pairs,
+            checked_output_root=checked_output_root,
+            constant_callbacks=constant_callbacks,
+            checked_root_mode=checked_root_mode,
+            checked_root_entries=checked_root_entries, entry_mode=entry_mode,
+            entry_pointer_fields=entry_pointer_fields,
+            entry_pointer_graph=entry_pointer_graph,
+            entry_graph_arguments=entry_graph_arguments,
+            entry_inline_target=entry_inline_target,
+            optimize_entry=optimize_entry, prune_dead_entry=prune_dead_entry,
+            lower_cttz=lower_cttz, lower_dynamic_memset=lower_dynamic_memset,
+            root_after_lowering=False)
+        retried["evidence"] += ";" + str(attempt)
+        return retried
     return result
 
 
@@ -527,6 +575,12 @@ def main():
     parser.add_argument("--bound-pairs", type=Path, required=True)
     parser.add_argument("--p-table", type=Path, default=ROOT /
                         "experiments/p-planner/x86-asm-table-round7.tsv")
+    parser.add_argument("--section-plugin", type=Path,
+                        help="LLVM section-convention pass to run before P lowering")
+    parser.add_argument("--section-conventions", action="store_true",
+                        help="build and run the pinned section-convention pass")
+    parser.add_argument("--p-plugin", type=Path,
+                        help="use a locally built P plugin for a paired trial")
     parser.add_argument("--kop-ids", type=Path,
                         help="matching guest image KOperation BTF IDs, two-column TSV")
     parser.add_argument("--normalize-btf-lines", action="store_true",
@@ -565,6 +619,9 @@ def main():
                         help="select a bounded output or direct-read input argument")
     parser.add_argument("--checked-root-entries", type=int, default=16,
                         help="number of independent checked map values")
+    parser.add_argument("--root-after-lowering", action=argparse.BooleanOptionalAction,
+                        default=False,
+                        help="bind basic roots early, then discover pointer graphs after x86 memory lowering")
     parser.add_argument("--entry-pointer-fields", action="store_true",
                         help="supply shallow pointer fields in checked diagnostic stack roots")
     parser.add_argument("--entry-pointer-graph", action="store_true",
@@ -671,6 +728,11 @@ def main():
         "abi_revision": abi_revision,
         "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
+        "section_plugin_sha256": (hashlib.sha256(args.section_plugin.read_bytes()).hexdigest()
+                                  if args.section_plugin else None),
+        "section_conventions": args.section_conventions,
+        "p_plugin_sha256": (hashlib.sha256(args.p_plugin.read_bytes()).hexdigest()
+                            if args.p_plugin else None),
         "case_timeout": args.case_timeout,
         "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
         "llc": subprocess.check_output(["llc", "--version"], text=True).splitlines()[0],
@@ -687,6 +749,7 @@ def main():
         "entry_context_revision": context_revision,
         "constant_callbacks": args.constant_callbacks,
         "checked_output_root": args.checked_output_root,
+        "root_after_lowering": args.root_after_lowering,
         "checked_root_mode": args.checked_root_mode,
         "checked_root_entries": args.checked_root_entries,
         "entry_pointer_fields": args.entry_pointer_fields,
@@ -705,6 +768,8 @@ def main():
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
+        previous.setdefault("section_conventions", False)
+        previous.setdefault("root_after_lowering", False)
         previous.setdefault("entry_context", False)
         previous.setdefault("entry_pointer_fields", False)
         previous.setdefault("entry_pointer_graph", False)
@@ -724,7 +789,8 @@ def main():
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
-                "checked_output_root_revision", "checked_root_mode",
+                "section_conventions", "section_plugin_sha256", "p_plugin_sha256",
+                "checked_output_root_revision", "root_after_lowering", "checked_root_mode",
                 "constant_callbacks", "checked_root_entries", "entry_pointer_fields",
                 "entry_pointer_graph",
                 "entry_graph_arguments",
@@ -760,10 +826,19 @@ def main():
         if len(chosen) != len(requested):
             raise ValueError("function-file names fall outside --start/--count")
     plugins = {key: out / (key + ".so") for key in ("f", "p", "u", "abi")}
+    if args.section_plugin:
+        plugins["sections"] = args.section_plugin.resolve()
+    elif args.section_conventions:
+        plugins["sections"] = out / "sections.so"
+        snapshot_plugin(revision, "tools/componentizer/sections/pass.cpp",
+                        plugins["sections"], out / "sections-build.log")
     for key, source in (("f", "experiments/f-per-function/unit_pass.cpp"),
                         ("p", "tools/componentizer/plan/x86_ir_pass.cpp"),
                         ("u", "tools/componentizer/imports/lower.cpp"),
                         ("abi", "tools/componentizer/arena_abi_pass.cpp")):
+        if key == "p" and args.p_plugin:
+            plugins[key] = args.p_plugin.resolve()
+            continue
         snapshot_plugin(f_revision if key == "f" else
                         abi_revision if key == "abi" else revision,
                         source, plugins[key], out / (key + "-build.log"))
@@ -976,7 +1051,8 @@ def main():
                         args.entry_mode, args.entry_pointer_fields, args.entry_pointer_graph,
                         args.entry_graph_arguments, args.entry_inline_target,
                         args.optimize_entry, args.prune_dead_entry,
-                        args.lower_cttz, args.lower_dynamic_memset)
+                        args.lower_cttz, args.lower_dynamic_memset,
+                        args.root_after_lowering)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

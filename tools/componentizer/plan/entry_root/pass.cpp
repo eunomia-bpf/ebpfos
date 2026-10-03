@@ -7,6 +7,7 @@
 #include <llvm/Analysis/PostDominators.h>
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Analysis/ConstantFolding.h>
+#include <llvm/Analysis/InstructionSimplify.h>
 #include <llvm/IR/Constants.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/IRBuilder.h>
@@ -478,6 +479,22 @@ class PointerGraph {
       int64_t step = 0;
       Value *base = GetPointerBaseWithConstantOffset(pointer, step, layout);
       if (__builtin_add_overflow(offset, step, &offset)) return nullptr;
+      // Actual constant caller integers can fix a GEP even when its source
+      // index is an instruction or a callee argument. Keep that GEP intact.
+      if (auto *gep = dyn_cast<GEPOperator>(base)) {
+        APInt delta(layout.getIndexTypeSizeInBits(gep->getType()), 0);
+        if (gep->accumulateConstantOffset(layout, delta,
+              [&](Value &index, APInt &value) {
+                ConstantInt *constant = scalar(&index, known);
+                if (!constant) return false;
+                value = constant->getValue();
+                return true;
+              }) && delta.isSignedIntN(64)) {
+          if (__builtin_add_overflow(offset, delta.getSExtValue(), &offset)) return nullptr;
+          pointer = gep->getPointerOperand();
+          continue;
+        }
+      }
       auto *selection = dyn_cast<SelectInst>(base);
       ConstantInt *condition = selection ? scalar(selection->getCondition(), known) : nullptr;
       if (!condition) return base;
@@ -498,16 +515,15 @@ class PointerGraph {
         if (!instruction.getType()->isIntegerTy() ||
             !(isa<BinaryOperator>(instruction) || isa<CastInst>(instruction) ||
               isa<CmpInst>(instruction) || isa<SelectInst>(instruction))) continue;
-        SmallVector<Constant *, 4> operands;
+        SmallVector<Value *, 4> operands;
         for (Value *operand : instruction.operands()) {
           ConstantInt *value = scalar(operand, known);
-          if (!value) break;
-          operands.push_back(value);
+          operands.push_back(value ? value : operand);
         }
-        if (operands.size() == instruction.getNumOperands())
-          if (auto *value = dyn_cast_or_null<ConstantInt>(
-                  ConstantFoldInstOperands(&instruction, operands, layout)))
-            known[&instruction] = value;
+        if (auto *value = dyn_cast_or_null<ConstantInt>(
+                simplifyInstructionWithOperands(&instruction, operands,
+                                                SimplifyQuery(layout))))
+          known[&instruction] = value;
       }
       Instruction *terminator = block->getTerminator();
       if (auto *branch = dyn_cast<BranchInst>(terminator); branch && branch->isConditional()) {
@@ -846,6 +862,17 @@ public:
           call = candidate;
         }
     if (!call) report_fatal_error("entry-root: missing target call");
+    // A preceding binding pass can preserve raw-assembly root requirements.
+    // Enrich only its checked map lookups, without constructing them again.
+    auto boundLookup = [&](Value *value) {
+      auto *lookup = dyn_cast<CallInst>(value);
+      if (!lookup || lookup->arg_size() != 2 || lookup->getArgOperand(0) != map)
+        return false;
+      auto *address = dyn_cast<ConstantExpr>(lookup->getCalledOperand());
+      auto *number = address && address->getOpcode() == Instruction::IntToPtr ?
+          dyn_cast<ConstantInt>(address->getOperand(0)) : nullptr;
+      return number && number->equalsInt(1);
+    };
     ScalarEvolution &se = mam.getResult<FunctionAnalysisManagerModuleProxy>(module)
                               .getManager().getResult<ScalarEvolutionAnalysis>(*target);
     SmallVector<unsigned, 8> indices;
@@ -894,6 +921,10 @@ public:
           }
         } while (changed);
       }
+      if (all)
+        for (unsigned candidate = 0;
+             candidate < call->arg_size() && candidate < entries; ++candidate)
+          if (boundLookup(call->getArgOperand(candidate))) indices.push_back(candidate);
       SmallPtrSet<Value *, 1> noOtherRoots;
       if (all && indices.empty())
         for (unsigned candidate = 0; candidate < call->arg_size(); ++candidate)
@@ -956,8 +987,9 @@ public:
     for (unsigned candidate : indices)
       if (candidate >= call->arg_size() ||
           !call->getArgOperand(candidate)->getType()->isPointerTy() ||
-          !isa<ConstantPointerNull>(call->getArgOperand(candidate)))
-        report_fatal_error("entry-root: target argument is not a null pointer");
+          (!isa<ConstantPointerNull>(call->getArgOperand(candidate)) &&
+           !boundLookup(call->getArgOperand(candidate))))
+        report_fatal_error("entry-root: target argument is not a null or checked map pointer");
     if (const char *local = std::getenv("P_ROOT_INTERNALIZE_TARGET");
         local && StringRef(local) == "1") {
       target->setLinkage(GlobalValue::InternalLinkage);
@@ -968,6 +1000,7 @@ public:
     IRBuilder<> prologue(&*entry->getEntryBlock().getFirstInsertionPt());
     Value *key = prologue.CreateAlloca(prologue.getInt32Ty(), nullptr, "root.key");
     for (unsigned candidate : indices) {
+      if (boundLookup(call->getArgOperand(candidate))) continue;
       BasicBlock *start = call->getParent();
       BasicBlock *body = start->splitBasicBlock(call, "root.call");
       start->getTerminator()->eraseFromParent();
