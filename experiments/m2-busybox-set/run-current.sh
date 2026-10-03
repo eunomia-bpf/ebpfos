@@ -20,6 +20,22 @@ if [ ! -e "$raw/source-p-table.tsv" ]; then
   cp "$table" "$raw/source-p-table.tsv"
 fi
 table=$raw/source-p-table.tsv
+if [ -f "$raw/coverage.tsv" ]; then
+  source_revision=$(python3 - "$raw/inputs.json" <<'PY'
+import json
+import sys
+print(json.load(open(sys.argv[1]))["revision"])
+PY
+  )
+else
+  source_revision=${M2_PASS_REVISION:-$(git -C "$root" rev-parse HEAD)}
+fi
+for source in asm_lifter.h mc_form_probe.cpp koperation_generate.py; do
+  if [ ! -e "$raw/$source" ]; then
+    git -C "$root" show "$source_revision:tools/componentizer/plan/$source" > "$raw/$source"
+  fi
+done
+printf '%s\n' "$source_revision" > "$raw/compiler-source-revision.txt"
 if [ -n "${M2_KOP_IDS:-}" ]; then
   if [ ! -e "$raw/koperation-ids.tsv" ]; then
     cp "$M2_KOP_IDS" "$raw/koperation-ids.tsv"
@@ -42,10 +58,10 @@ python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
   --table "$table" \
   --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
   --output "$raw/p-table.tsv"
-clang++ "$root/tools/componentizer/plan/mc_form_probe.cpp" \
+clang++ "$raw/mc_form_probe.cpp" \
   -o "$raw/mc-form-probe" \
   $(llvm-config --cxxflags --ldflags --libs core mc mcparser) -Wl,-z,defs
-python3 "$root/tools/componentizer/plan/koperation_generate.py" \
+python3 "$raw/koperation_generate.py" \
   --table "$raw/p-table.tsv" --out "$raw/ready-koperations" \
   --mc-lifter-probe "$raw/mc-form-probe"
 table="$raw/ready-koperations/lowering-table.tsv"
