@@ -12,25 +12,25 @@
 |---|---:|---:|---:|
 | entry | 1 | 122 | 1109 |
 | interrupt | 0 | 37 | 129 |
-| context_switch | 0 | 23 | 80 |
-| page_table | 0 | 1 | 1 |
+| context_switch | 0 | 25 | 110 |
+| page_table | 0 | 5 | 12 |
 | msr | 0 | 20 | 57 |
 | atomics | 0 | 16 | 49 |
-| barriers | 0 | 6 | 10 |
-| percpu | 0 | 0 | 0 |
+| barriers | 0 | 14 | 113 |
+| percpu | 0 | 1 | 1 |
 | fpu_simd | 15 | 25 | 5229 |
 | io_port | 0 | 2 | 4 |
 | string_ops | 0 | 21 | 42 |
 | syscall | 0 | 5 | 24 |
 | time | 0 | 6 | 26 |
 | crypto | 0 | 14 | 459 |
-| stack | 7 | 78 | 1252 |
-| data_mov | 48 | 114 | 3113 |
+| stack | 9 | 78 | 1303 |
+| data_mov | 47 | 114 | 3113 |
 | alu | 20 | 105 | 2476 |
 | branch | 0 | 84 | 805 |
 | directive | 18 | 131 | 3041 |
-| metadata | 16 | 116 | 1467 |
-| misc | 23 | 123 | 3906 |
+| metadata | 15 | 116 | 1467 |
+| misc | 23 | 122 | 3710 |
 | **total** | **148** | **148** | **23279** |
 
 Reconciliation: sum of per-class occurrences (23279) == sum of per-file occurrences (23279) == grand total (23279).
@@ -72,21 +72,25 @@ Reconciliation: sum of per-class occurrences (23279) == sum of per-file occurren
 | file | occurrences |
 |---|---:|
 | kernel/arch/x86/xen/xen-asm.S | 26 |
+| kernel/arch/x86/entry/entry_64.S | 17 |
+| kernel/arch/x86/entry/entry_32.S | 11 |
 | kernel/arch/x86/platform/olpc/xo1-wakeup.S | 6 |
 | kernel/arch/x86/boot/compressed/head_64.S | 5 |
 | kernel/arch/x86/kernel/acpi/wakeup_32.S | 5 |
 | kernel/arch/x86/kernel/relocate_kernel_64.S | 5 |
 | kernel/arch/x86/realmode/rm/trampoline_64.S | 4 |
+| kernel/arch/x86/entry/entry_64_compat.S | 3 |
 | kernel/arch/x86/kernel/head_32.S | 3 |
-| kernel/arch/x86/realmode/rm/reboot.S | 3 |
-| kernel/arch/x86/realmode/rm/trampoline_32.S | 3 |
-| kernel/arch/x86/realmode/rm/wakeup_asm.S | 3 |
 
 ### page_table
 
 | file | occurrences |
 |---|---:|
+| kernel/arch/x86/entry/entry_32.S | 7 |
+| kernel/arch/x86/platform/pvh/head.S | 2 |
 | kernel/arch/x86/boot/compressed/vmlinux.lds.S | 1 |
+| kernel/arch/x86/kernel/head_32.S | 1 |
+| kernel/arch/x86/kernel/head_64.S | 1 |
 
 ### msr
 
@@ -122,16 +126,22 @@ Reconciliation: sum of per-class occurrences (23279) == sum of per-file occurren
 
 | file | occurrences |
 |---|---:|
-| kernel/arch/x86/lib/retpoline.S | 3 |
+| kernel/arch/x86/entry/entry_64.S | 26 |
+| kernel/arch/x86/lib/getuser.S | 21 |
+| kernel/arch/x86/lib/putuser.S | 17 |
+| kernel/arch/x86/kvm/svm/vmenter.S | 10 |
+| kernel/arch/x86/entry/entry_32.S | 9 |
+| kernel/arch/x86/entry/entry_64_compat.S | 9 |
+| kernel/arch/x86/lib/atomic64_cx8_32.S | 7 |
+| kernel/arch/x86/lib/retpoline.S | 4 |
+| kernel/arch/x86/kvm/vmx/vmenter.S | 3 |
 | kernel/arch/x86/kernel/relocate_kernel_64.S | 2 |
-| kernel/arch/x86/lib/copy_user_uncached_64.S | 2 |
-| kernel/arch/x86/entry/vdso/vdso64/vsgx.S | 1 |
-| kernel/arch/x86/kvm/vmx/vmenter.S | 1 |
-| kernel/arch/x86/realmode/rm/trampoline_64.S | 1 |
 
 ### percpu
 
-_(none)_
+| file | occurrences |
+|---|---:|
+| kernel/arch/x86/kernel/vmlinux.lds.S | 1 |
 
 ### fpu_simd
 
@@ -210,15 +220,15 @@ _(none)_
 
 | file | occurrences |
 |---|---:|
-| kernel/arch/x86/entry/entry_32.S | 86 |
-| kernel/arch/x86/entry/entry_64.S | 65 |
+| kernel/arch/x86/entry/entry_32.S | 100 |
+| kernel/arch/x86/entry/entry_64.S | 76 |
 | kernel/arch/x86/crypto/aesni-intel_asm.S | 58 |
 | kernel/arch/x86/math-emu/reg_round.S | 53 |
 | kernel/arch/x86/kernel/ftrace_32.S | 44 |
 | kernel/arch/x86/kernel/head_32.S | 44 |
 | kernel/arch/x86/kvm/vmx/vmenter.S | 44 |
 | kernel/arch/x86/kernel/relocate_kernel_64.S | 40 |
-| kernel/arch/x86/xen/xen-asm.S | 36 |
+| kernel/arch/x86/xen/xen-asm.S | 37 |
 | kernel/arch/x86/boot/compressed/idt_handlers_64.S | 31 |
 
 ### data_mov
@@ -303,11 +313,11 @@ _(none)_
 | kernel/arch/x86/crypto/aria-aesni-avx-asm_64.S | 415 |
 | kernel/arch/x86/crypto/aria-aesni-avx2-asm_64.S | 395 |
 | kernel/arch/x86/crypto/aria-gfni-avx512-asm_64.S | 212 |
-| kernel/arch/x86/kernel/vmlinux.lds.S | 111 |
-| kernel/arch/x86/entry/entry_64.S | 104 |
+| kernel/arch/x86/kernel/vmlinux.lds.S | 110 |
 | kernel/arch/x86/crypto/serpent-avx2-asm_64.S | 103 |
 | kernel/arch/x86/crypto/serpent-avx-x86_64-asm_64.S | 102 |
 | kernel/arch/x86/crypto/serpent-sse2-x86_64-asm_64.S | 99 |
 | kernel/arch/x86/crypto/camellia-x86_64-asm_64.S | 84 |
 | kernel/arch/x86/crypto/serpent-sse2-i586-asm_32.S | 83 |
+| kernel/arch/x86/crypto/aes-xts-avx-x86_64.S | 81 |
 

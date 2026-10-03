@@ -468,7 +468,7 @@ kernel/arch/x86/include/asm/signal.h	51	atomics	YnRzbCAlMSwlMA==	2
 kernel/arch/x86/include/asm/signal.h	68	atomics	YnRybCAlMSwlMA==	1
 kernel/arch/x86/include/asm/signal.h	86	atomics	YnRsICUyLCUx	2
 kernel/arch/x86/include/asm/smap.h	79	barriers	IyBzbWFwX3NhdmU=	1
-kernel/arch/x86/include/asm/smap.h	79	misc	Y2xhYw==	1
+kernel/arch/x86/include/asm/smap.h	79	barriers	Y2xhYw==	1
 kernel/arch/x86/include/asm/smap.h	79	stack	cG9wICUw	4
 kernel/arch/x86/include/asm/smap.h	79	stack	cHVzaGY=	4
 kernel/arch/x86/include/asm/smap.h	90	barriers	IyBzbWFwX3Jlc3RvcmU=	1

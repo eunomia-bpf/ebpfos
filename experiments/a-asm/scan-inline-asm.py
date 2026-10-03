@@ -381,7 +381,10 @@ def mnemonic_of(instr):
 # ---------------------------------------------------------------------------
 
 BARRIERS = {
+    # SMAP toggles match the `.S` barriers rule (`ASM_CLAC`/`ASM_STAC`/`CLAC`/
+    # `STAC`), so an inline `clac`/`stac` keeps the same class across surfaces.
     "lfence", "sfence", "mfence", "pause", "serialize", "verw",
+    "clac", "stac",
 }
 ATOMICS = {
     "lock", "cmpxchg", "cmpxchg8b", "cmpxchg16b", "xadd", "xchg",

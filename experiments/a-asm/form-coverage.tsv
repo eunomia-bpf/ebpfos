@@ -59,7 +59,7 @@ c	misc	2	1	no
 cache	misc	2	1	no
 call	entry	35	21	yes
 cas	misc	1	1	no
-clac	misc	1	1	yes
+clac	barriers	1	1	yes
 cld	misc	9	3	no
 clflush	misc	2	2	no
 cli	interrupt	3	3	yes

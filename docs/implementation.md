@@ -64,9 +64,12 @@ Paused: X (paper draft
   936 forms / 1440 sites. Per-class totals reconcile with per-file and grand
   totals; primitive classes (entry, interrupt, context_switch, page_table,
   msr, atomics, barriers, percpu, fpu_simd, io_port, string_ops, syscall,
-  time, crypto, alu) sum to 10449 on the arch surface (9695 `.S` + 754
+  time, crypto, alu) sum to 10595 on the arch surface (9840 `.S` + 755
   inline; after directives, symbol/frame/CFI macros, stack-frame push/pop,
-  data-movement and branch mnemonics are split into their own classes). The
+  data-movement and branch mnemonics are split into their own classes; the
+  `.S` table is matched case-insensitively so its uppercase executable macro
+  alternatives — `LOCK_PREFIX`, `POP_REGS`, `SAVE_ALL`, `SWITCH_TO_USER_CR3`,
+  `PMDS`/`KERNEL_PAGES`, `CLAC`/`STAC` — are reachable rather than dead). The
   `--whole-tree` scans add the x86 asm outside `arch/x86` that the x86 build
   also compiles
   (ISA-split .S and the kernel-image `.c/.h` inline sites);

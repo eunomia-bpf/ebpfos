@@ -221,7 +221,12 @@ SIMD_PREFIXES = (
 # class so `misc` and the instruction classes stay honest.
 DIRECTIVE_CLASS = {}
 
-RULES = [(c, re.compile(p)) for c, p in INSTR_RULES if c != "fpu_simd"]
+# Rule tables list both the lowercase instruction mnemonic and the uppercase
+# executable macro that expands to it (e.g. `call`/`CALL`, `lock`/`LOCK_PREFIX`),
+# so the reachability of an uppercase-only alternative is real and
+# case-insensitive matching is intended, not accidental.
+RULES = [(c, re.compile(p, re.IGNORECASE))
+         for c, p in INSTR_RULES if c != "fpu_simd"]
 FPU_EXPLICIT = re.compile(dict(INSTR_RULES)["fpu_simd"])
 
 

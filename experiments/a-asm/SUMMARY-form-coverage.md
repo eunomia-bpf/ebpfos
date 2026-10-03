@@ -17,7 +17,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 |---|---:|---:|---:|---:|
 | alu | 12 | 50 | 185 | 935 |
 | atomics | 7 | 12 | 16 | 25 |
-| barriers | 2 | 5 | 18 | 40 |
+| barriers | 3 | 5 | 19 | 40 |
 | branch | 1 | 15 | 23 | 78 |
 | context_switch | 0 | 10 | 0 | 41 |
 | data_mov | 5 | 11 | 658 | 80 |
@@ -25,7 +25,7 @@ Reverse direction: 8 of 45 table mnemonics are not the leading instruction of an
 | fpu_simd | 0 | 50 | 0 | 1408 |
 | interrupt | 3 | 6 | 18 | 34 |
 | io_port | 0 | 6 | 0 | 16 |
-| misc | 2 | 263 | 62 | 1584 |
+| misc | 1 | 263 | 61 | 1584 |
 | msr | 2 | 5 | 11 | 12 |
 | page_table | 0 | 2 | 0 | 2 |
 | stack | 1 | 12 | 5 | 123 |

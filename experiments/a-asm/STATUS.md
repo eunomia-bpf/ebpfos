@@ -60,12 +60,12 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 |---|---:|---:|---:|---:|---:|
 | entry | 1109 | 90 | 58 | 20 | 1277 |
 | interrupt | 129 | 0 | 32 | 13 | 174 |
-| context_switch | 80 | 53 | 19 | 22 | 174 |
-| page_table | 1 | 0 | 4 | 0 | 5 |
+| context_switch | 110 | 53 | 19 | 22 | 204 |
+| page_table | 12 | 0 | 4 | 0 | 16 |
 | msr | 57 | 0 | 22 | 1 | 80 |
 | atomics | 49 | 2 | 59 | 2 | 112 |
-| barriers | 10 | 0 | 67 | 91 | 168 |
-| percpu | 0 | 0 | 12 | 0 | 12 |
+| barriers | 113 | 0 | 68 | 91 | 272 |
+| percpu | 1 | 0 | 12 | 0 | 13 |
 | fpu_simd | 5229 | 2505 | 121 | 1607 | 9462 |
 | io_port | 4 | 0 | 7 | 9 | 20 |
 | string_ops | 42 | 11 | 64 | 0 | 117 |
@@ -73,18 +73,20 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | time | 26 | 0 | 2 | 0 | 28 |
 | crypto | 459 | 44 | 0 | 0 | 503 |
 | alu | 2476 | 1351 | 273 | 856 | 4956 |
-| **primitive subtotal** | **9695** | **4056** | **754** | **2621** | **17126** |
-| stack | 1252 | 104 | 92 | 43 | 1491 |
+| **primitive subtotal** | **9840** | **4056** | **755** | **2621** | **17272** |
+| stack | 1303 | 104 | 92 | 43 | 1542 |
 | data_mov | 3113 | 563 | 321 | 405 | 4402 |
 | branch | 805 | 198 | 61 | 38 | 1102 |
 | directive | 3041 | 1561 | 108 | 397 | 5107 |
 | metadata | 1467 | 105 | — | — | 1572 |
-| misc | 3906 | 5421 | 104 | 2183 | 11614 |
+| misc | 3710 | 5421 | 103 | 2183 | 11417 |
 | **grand total** | **23279** | **12008** | **1440** | **5687** | **42414** |
 
-`percpu` appears only in C inline asm (`kernel/arch/x86/boot/boot.h`, 12
-sites).  `crypto` is the `.S` rule set only (arch 459 + non-arch 44);
-inline `crc32*` is `misc` in both surfaces, matching the `.S` table.
+`percpu` is one `.S` form (`PER_CPU_VAR`, the `%gs:`/`%fs:`-relative macro)
+plus the C inline `%gs:`/`%fs:` segment-override operands
+(`kernel/arch/x86/boot/boot.h`, 12 sites).  `crypto` is the `.S` rule set
+only (arch 459 + non-arch 44); inline `crc32*` is `misc` in both surfaces,
+matching the `.S` table.
 `entry` is `.S` uppercase macros (`ENTRY`/`RET`/`THUNK`/`CALL*`) plus the
 literal inline `call*`/`jmp*`/`ret*` control transfers the C front end emits.
 
@@ -166,6 +168,20 @@ GPU occurrences; inline 5687 sites in 149 files (`drivers`, `lib`, `include`,
   unmodelled instructions, macro names in `.S` the classifier does not
   recognise, and inline mnemonics the arch table does not cover.  The
   primitive subtotal is the meaningful layer-4 number, not the grand total.
+
+  The `.S` rule table lists both the lowercase mnemonic and the uppercase
+  executable macro that expands to it (`call`/`CALL`, `lock`/`LOCK_PREFIX`,
+  `lgdt`/`SWITCH_TO_USER_CR3`, `pop`/`POP_REGS`/`SAVE_ALL`, `mov`/`PMDS`/
+  `KERNEL_PAGES`, the SMAP toggles `clac`/`stac`, …).  Matching is
+  case-insensitive so those alternatives are reachable; matching only the
+  lowercased token (the previous frozen scan) left every uppercase-only
+  alternative dead, silently landing ~196 `.S` sites in `misc` and
+  undercounting `barriers`/`context_switch`/`page_table`/`stack`/`percpu`.
+  When the `.S` table gained `clac`/`stac` (via the `CLAC`/`STAC`
+  alternatives) the cross-surface check surfaced the lone inline `clac`
+  (`kernel/arch/x86/include/asm/smap.h`) as an unclassified disagreement, so
+  the inline `BARRIERS` set gained the lowercase forms to keep the mnemonic in
+  one class across surfaces.
 - Cross-surface check (`cross-surface-check.py`, regenerates
   `cross-surface.tsv` / `SUMMARY-cross-surface.md`, exits non-zero on an
   unclassified disagreement).  It compares the two corpora mnemonic by
