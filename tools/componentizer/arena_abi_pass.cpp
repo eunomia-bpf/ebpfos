@@ -3,9 +3,11 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Constants.h"
+#include "llvm/IR/DataLayout.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -24,6 +26,65 @@
 using namespace llvm;
 
 namespace {
+// BPF cannot select llvm.memcpy or llvm.memset with a runtime length. Keep
+// the exact length and byte operations in a counted loop.
+class LowerDynamicMemory : public PassInfoMixin<LowerDynamicMemory> {
+public:
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    SmallVector<MemIntrinsic *, 16> operations;
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function))
+        if (auto *memory = dyn_cast<MemIntrinsic>(&instruction))
+          if ((isa<MemCpyInst>(memory) || isa<MemSetInst>(memory)) &&
+              !isa<ConstantInt>(memory->getLength()))
+            operations.push_back(memory);
+
+    for (MemIntrinsic *memory : operations) {
+      BasicBlock *before = memory->getParent();
+      Function *function = before->getParent();
+      Value *length = memory->getLength();
+      auto *copy = dyn_cast<MemCpyInst>(memory);
+      Value *source = copy ? copy->getSource() : nullptr;
+      Value *target = copy ? copy->getDest() : cast<MemSetInst>(memory)->getDest();
+      Value *fill = copy ? nullptr : cast<MemSetInst>(memory)->getValue();
+      bool isVolatile = memory->isVolatile();
+      BasicBlock *after = before->splitBasicBlock(memory, "memory.done");
+      before->getTerminator()->eraseFromParent();
+      BasicBlock *body = BasicBlock::Create(module.getContext(), "memory.byte",
+                                           function, after);
+      IRBuilder<> entry(before);
+      entry.SetCurrentDebugLocation(memory->getDebugLoc());
+      entry.CreateCondBr(entry.CreateIsNull(length), after, body);
+
+      IRBuilder<> loop(body);
+      loop.SetCurrentDebugLocation(memory->getDebugLoc());
+      PHINode *index = loop.CreatePHI(length->getType(), 2, "memory.index");
+      index->addIncoming(ConstantInt::get(length->getType(), 0), before);
+      const DataLayout &layout = module.getDataLayout();
+      Value *targetIndex = loop.CreateZExtOrTrunc(
+          index, layout.getIndexType(target->getType()));
+      Value *to = loop.CreateGEP(loop.getInt8Ty(), target, targetIndex);
+      Value *byte = fill;
+      if (copy) {
+        Value *sourceIndex = loop.CreateZExtOrTrunc(
+            index, layout.getIndexType(source->getType()));
+        Value *from = loop.CreateGEP(loop.getInt8Ty(), source, sourceIndex);
+        LoadInst *load = loop.CreateLoad(loop.getInt8Ty(), from);
+        load->setVolatile(isVolatile);
+        byte = load;
+      }
+      StoreInst *write = loop.CreateStore(byte, to);
+      write->setVolatile(isVolatile);
+      Value *next = loop.CreateAdd(index, ConstantInt::get(length->getType(), 1));
+      loop.CreateCondBr(loop.CreateICmpEQ(next, length), after, body);
+      index->addIncoming(next, body);
+      memory->eraseFromParent();
+    }
+    errs() << "EBPFOS_DYNAMIC_MEMORY lowered=" << operations.size() << '\n';
+    return operations.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+  }
+};
+
 // Keep the address of an immutable identity marker without importing callback
 // definitions from fields that no instruction can read. Also materialize
 // small, private lookup tables as scalar selections.
@@ -774,6 +835,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                   if (name != "ebpfos-arena-abi") return false;
                   passes.addPass(LowerWideMulCompare());
                   passes.addPass(LowerWideMulShift());
+                  passes.addPass(LowerDynamicMemory());
                   passes.addPass(ArenaABI());
                   return true;
                 });
