@@ -165,6 +165,15 @@ service. The JIT contained the bound native sequence once, and both results
 matched for 16 runs on each of four vCPUs. Raw output is
 `results/p-kop-opcodes/read-cr3-kvm/guest.log`. The recipe binds CR3 and RAX
 specifically; writes and other control registers remain unhandled.
+The exact 999-function rerun at parent `46f410b0`, including the concrete
+encoding check, used the same pinned matching image, IR, bindings, and flags.
+Three four-vCPU KVM guest batches completed with 260 BPF codegen passes and
+95 ordinary stock-verifier admissions, unchanged from `5b3bdc36`. Raw
+output is `results/q-kop-post-cr3-20261003/` and
+`results/p-kop-opcodes/canonical-post-cr3.log`. That pinned image predates
+the CR3 KOperation, and P does not yet lower the source CR3 read to it, so
+the attributable verified-function gain is zero. The six dead-entry retries
+and composed BusyBox execution were not rerun.
 
 ## BusyBox order of work
 
