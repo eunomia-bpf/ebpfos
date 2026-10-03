@@ -193,9 +193,9 @@ public:
     if (std::getenv("F_ROUTE_POLL")) routePollCallbacks(module);
     tagArenaParameters(*target);
 
-    // Preserve the original body behind one global BPF subprogram. The
-    // synthetic tracepoint is only a load trigger; its null arguments are
-    // deliberately visible to the stock verifier and reported as such.
+    // Preserve the original body behind one global BPF subprogram. A syscall
+    // entry probes null/compat roots; an fentry entry obtains argument types
+    // from the target's same-image BTF and checks the native call shape.
     target->setLinkage(GlobalValue::ExternalLinkage);
     target->removeFnAttr(Attribute::AlwaysInline);
     target->addFnAttr(Attribute::NoInline);
@@ -205,7 +205,9 @@ public:
     Function *entry = Function::Create(entryTy, GlobalValue::ExternalLinkage,
                                        "f_probe_entry", module);
     const char *entrySection = std::getenv("F_ENTRY_SECTION");
-    entry->setSection(entrySection ? entrySection : "socket");
+    bool typedEntry = entrySection && StringRef(entrySection) == "fentry";
+    entry->setSection(typedEntry ? (Twine("fentry/") + name).str() :
+                      entrySection ? entrySection : "socket");
     entry->getArg(0)->setName("ctx");
     if (DISubprogram *original = target->getSubprogram()) {
       auto *integer = DIBasicType::get(ctx, dwarf::DW_TAG_base_type,
@@ -244,7 +246,18 @@ public:
             contextArgs[variable->getArg() - 1] = true;
     unsigned index = 0;
     for (Argument &arg : target->args()) {
-      if (contextArgs[index] && arg.getType() == entry->getArg(0)->getType())
+      if (typedEntry &&
+          (arg.getType()->isPointerTy() ||
+           (arg.getType()->isIntegerTy() &&
+            cast<IntegerType>(arg.getType())->getBitWidth() <= 64))) {
+        Value *slot = builder.CreateConstGEP1_64(builder.getInt64Ty(),
+                                                 entry->getArg(0), index);
+        Value *word = builder.CreateLoad(builder.getInt64Ty(), slot);
+        args.push_back(arg.getType()->isPointerTy() ?
+                       builder.CreateIntToPtr(word, arg.getType()) :
+                       builder.CreateTruncOrBitCast(word, arg.getType()));
+      } else if (contextArgs[index] &&
+                 arg.getType() == entry->getArg(0)->getType())
         args.push_back(entry->getArg(0));
       else if (arg.getType()->isPointerTy())
         args.push_back(ConstantPointerNull::get(cast<PointerType>(arg.getType())));

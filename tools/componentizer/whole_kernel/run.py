@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Census each defined function of a pinned Clang LTO link unit.
 
-The default load probe binds provably bounded pointer inputs to synthetic map
-state. It measures verifier admission, not live Linux-object execution.
+The default syscall load probe binds bounded pointer inputs to synthetic map
+state. Fentry mode uses target-BTF-typed arguments. Both measure verifier
+admission, not live Linux-object execution.
 """
 
 import argparse
@@ -127,7 +128,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  pack_defined_return=False, lower_wide_mul_compare=False,
                  machine_imports=False, checked_output_root=0,
                  constant_callbacks=False, checked_root_mode="first-output",
-                 checked_root_entries=1):
+                 checked_root_entries=1, entry_mode="syscall"):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -138,7 +139,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         ("entry", ["opt", "-load-pass-plugin=" + str(plugins["f"]),
                    "-passes=f-unit,verify", current, "-o", folder / "entry.bc"],
          {"F_COMPONENT_MODE": "closure", "F_COMPONENT_FUNCTION": row["function"],
-          "F_ENTRY_SECTION": "syscall"}),
+          "F_ENTRY_SECTION": entry_mode}),
         ("p_lower", ["opt", "-load-pass-plugin=" + str(plugins["p"]),
                      "-passes=p-x86-lower,p-x86-aggregate-imports,globaldce,verify",
                      folder / ("machine.bc" if machine_imports else
@@ -315,14 +316,15 @@ def guest_failure(detail):
     return "libbpf_load_failed"
 
 
-def load_batch(rows, out, image, number, case_timeout, libbpf_static):
+def load_batch(rows, out, image, number, case_timeout, libbpf_static,
+               entry_mode):
     folder = out / "guests" / str(number)
     folder.mkdir(parents=True, exist_ok=True)
     cases = [{"unit": row["id"], "function": "unit", "mode": "closure",
               "object": str(out / "objects" / (row["id"] + ".o"))}
              for row in rows]
     (folder / "cases.json").write_text(json.dumps(cases) + "\n")
-    env = {**os.environ, "F_USE_L1": "1",
+    env = {**os.environ, "F_USE_L1": "1" if entry_mode == "syscall" else "0",
            "F_LIBBPF_STATIC": str(libbpf_static)}
     if case_timeout:
         env["F_CASE_TIMEOUT"] = str(case_timeout)
@@ -402,6 +404,10 @@ def main():
     parser.add_argument("--checked-output-root-revision",
                         help="committed checked output root pass revision")
     parser.add_argument("--pass-revision", help="one committed F/P/U/arena revision for all link units")
+    parser.add_argument("--f-revision", help="committed F entry pass revision; defaults to --pass-revision")
+    parser.add_argument("--entry-mode", choices=("syscall", "fentry"),
+                        default="syscall",
+                        help="probe entry ABI: synthetic syscall or target BTF arguments")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=0,
                         help="zero means all remaining functions")
@@ -433,13 +439,17 @@ def main():
     revision = subprocess.check_output(
         ["git", "rev-parse", args.pass_revision or "HEAD"], cwd=ROOT,
         text=True).strip()
+    f_revision = subprocess.check_output(
+        ["git", "rev-parse", args.f_revision or revision], cwd=ROOT,
+        text=True).strip()
     root_revision = None
     if args.checked_output_root:
         root_revision = subprocess.check_output(
             ["git", "rev-parse", args.checked_output_root_revision or revision],
             cwd=ROOT, text=True).strip()
     inputs = {
-        "revision": revision, "ir": str(args.ir.resolve()),
+        "revision": revision, "f_revision": f_revision,
+        "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
         "case_timeout": args.case_timeout,
         "clang": subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
@@ -457,13 +467,13 @@ def main():
         "checked_root_mode": args.checked_root_mode,
         "checked_root_entries": args.checked_root_entries,
         "checked_output_root_revision": root_revision,
-        "global_data_probe": "syscall",
+        "global_data_probe": args.entry_mode,
     }
     input_path = out / "inputs.json"
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "ir", "image", "link_unit", "kop_ids_sha256",
+               ("revision", "f_revision", "ir", "image", "link_unit", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "checked_output_root",
@@ -500,7 +510,8 @@ def main():
                         ("p", "tools/componentizer/plan/x86_ir_pass.cpp"),
                         ("u", "tools/componentizer/imports/lower.cpp"),
                         ("abi", "tools/componentizer/arena_abi_pass.cpp")):
-        snapshot_plugin(revision, source, plugins[key], out / (key + "-build.log"))
+        snapshot_plugin(f_revision if key == "f" else revision,
+                        source, plugins[key], out / (key + "-build.log"))
     if args.machine_imports:
         plugins["machine"] = out / "machine.so"
         snapshot_plugin(revision, "tools/componentizer/imports/machine.cpp",
@@ -680,7 +691,8 @@ def main():
                         args.pack_defined_abi, args.pack_defined_return,
                         args.lower_wide_mul_compare, args.machine_imports,
                         args.checked_output_root, args.constant_callbacks,
-                        args.checked_root_mode, args.checked_root_entries)
+                        args.checked_root_mode, args.checked_root_entries,
+                        args.entry_mode)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()
@@ -710,7 +722,7 @@ def main():
             number = next_batch + offset
             load_batch(compiled[start:start + args.guest_batch], out,
                        args.image.resolve(), number, args.case_timeout,
-                       libbpf_static)
+                       libbpf_static, args.entry_mode)
             save_coverage(rows, out)
             print(f"guest={number + 1} verified="
                   f"{sum(row['verified'] == 'pass' for row in compiled)}", flush=True)

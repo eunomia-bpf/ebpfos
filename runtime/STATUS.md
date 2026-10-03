@@ -21,11 +21,9 @@
 - The CLI two-role guest separately checks `publish-at`. The control guest
   covers six candidate cleanup paths; a committed package is retained if
   resume reports an error. The IRQ stream delivered 393/393 events.
-- Latest same-image full KVM census: 163/1,021 BPF, 51/1,021 verifier
-  admissions (`results/r-scalar-root-20261003/full/`). The conditional
-  scalar-root rule added `prep_compound_page`: +0 compiled, +1 admitted
-  against `results/r-scalar-root-20261003/control-two/`. A concurrent
-  callback-table fix independently admitted `memfd_check_seals_mmap`.
+- Earlier image: 163/1,021 BPF, 52/1,021 verifier admissions
+  (`results/m2-busybox-merged-20261003/full/`). Its image differs from the
+  current paired census; `prep_compound_page` rejected in the rebuilt image.
 - Direct function routing uses BTF-generated typed stubs, ftrace IP redirection,
   the non-sleepable L1 root, and a draining disable ioctl. Current subset:
   integer arguments and results at most 32 bits; pointer contracts are next.
@@ -33,6 +31,9 @@
   42 native fallbacks before publish, then 43 compiled calls at epoch 1 with
   no further fallback. BusyBox printed expected output. Raw:
   `results/r-function-route-20261003/live/console.log`.
-- Route infrastructure changes the latest full-set count by +0 compiled,
-  +0 verified: 163/1,021 and 51/1,021 remain the cited same-image census.
-  Next: M2 composes the admitted subset and measures call share.
+- Current paired, matching-image 1,021-function census: syscall 163 BPF/51
+  verified; typed fentry 160 BPF/17 verified; union 163 BPF/56 verified.
+  The generic typed entry adds five verifier admissions and zero BPF objects.
+  Raw: `results/r-fentry-20261003/matched-{syscall-control,merged-full}/`;
+  detail: `runtime/fentry-entry-metric.md`. Fentry probes were loaded only,
+  not attached or routed through L1. Next: M2 composes admitted L1 calls.
