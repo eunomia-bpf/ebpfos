@@ -302,14 +302,25 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   }
   SmallVector<Type *> types;
   for (Value *argument : arguments) types.push_back(argument->getType());
-  FunctionType *type = FunctionType::get(builder.getIntNTy(bits), types, false);
-  // The embedded BPF call overwrites all argument registers, even with no inputs.
-  InlineAsm *operation = InlineAsm::get(type, body,
-      arguments.empty() ? "={r0},~{r1},~{r2},~{r3},~{r4},~{r5},~{memory}" :
-      arguments.size() == 3 ? "={r0},{r1},{r2},{r3},~{memory}" :
-      arguments.size() == 2 ? "={r0},{r1},{r2},~{memory}" :
-                              "={r0},{r1},~{memory}", true);
-  return builder.CreateCall(operation, arguments);
+  Type *result = builder.getIntNTy(bits);
+  SmallVector<Type *> outputs{result};
+  outputs.append(types.begin(), types.end());
+  Type *returnType = arguments.empty() ? result :
+      StructType::get(builder.getContext(), outputs);
+  FunctionType *type = FunctionType::get(returnType, types, false);
+  // A BPF call overwrites r1-r5, including its input registers. Tied outputs
+  // make LLVM spill values live across the call; plain input constraints do not.
+  std::string constraints = "={r0}";
+  for (unsigned i = 1; i <= arguments.size(); ++i)
+    constraints += ",={r" + std::to_string(i) + "}";
+  for (unsigned i = 1; i <= arguments.size(); ++i)
+    constraints += "," + std::to_string(i);
+  for (unsigned i = arguments.size() + 1; i <= 5; ++i)
+    constraints += ",~{r" + std::to_string(i) + "}";
+  constraints += ",~{memory}";
+  InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
+  Value *call = builder.CreateCall(operation, arguments);
+  return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
 }
 
 struct Lower : PassInfoMixin<Lower> {
