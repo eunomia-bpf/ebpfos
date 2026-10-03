@@ -1,5 +1,63 @@
 # Verifier rejection lane, 2026-10-03
 
+## Current M2 round and initializer-only native references
+
+The newer `m2-canonical-u-feature-20261003` matching-image KVM round has
+999 selected functions, **260 BPF objects**, and **101 stock-verifier
+admissions**. Its first-failure classes include 75 missing BTF externs,
+35 pointer-type failures, and 30 invalid accesses. The raw audit is
+`results/v-current-u-feature-audit-20261003/`; `audit.py` now stops at the
+next case marker when a guest log has a complete verifier report but loses
+its end marker (observed for `__d_lookup_unhash`).
+
+Eight of the 75 missing-BTF first failures do not name a `__SCT__` static
+call: `vdso_fault` (`phys_base`), `set_task_cpu`
+(`__traceiter_sched_migrate_task`), `__resched_curr`
+(`__traceiter_sched_wake_idle_without_ipi`), `kick_process`
+(`native_smp_send_reschedule`), `call_timer_fn`
+(`__traceiter_timer_expire_entry`), `splice_folio_into_pipe`
+(`page_cache_pipe_buf_confirm`), `inode_init_always_gfp` (`no_open`), and
+`memory_open` (`null_lseek`). The old six-row count below belongs to a
+different 993-function cohort and an earlier first-failure frontier.
+
+A splitter trial marked function addresses in copied global initializers as
+typed `.ksyms` declarations. All nine selected functions compiled in the
+real KVM trial at `results/v-btf-init-nine-20261003/`; one passed the stock
+verifier, the same one (`__hrtimer_setup`) already admitted in the full
+baseline. `kick_process` moved from missing BTF for
+`native_smp_send_reschedule` to missing BTF for a `__SCT__` static-call
+symbol; **admissions moved 1/9 to 1/9, a gain of zero**. The other seven
+non-static-call first failures persisted. For example, the sliced IR has a
+typed `.ksyms` declaration for `no_open`, but LLVM emits its address only as
+an `R_BPF_64_ABS64` relocation in `.data.rel.ro` and emits no BTF FUNC for
+that declaration. This libbpf loader collects program relocations for
+instructions and does not resolve a native function address embedded in a
+normal data-map initializer. Producing BTF metadata alone would leave that
+table field unbound. The trial splitter change was discarded: a generic fix
+must preserve the table's live native-function identities through a valid
+component binding. `phys_base` is mutable native data and needs a separate
+value-preserving import. No verifier rule or limit was changed.
+
+The 35 pointer-type rows are several distinct native/BPF boundary problems,
+not one failed pointer analysis. For example, `mnt_put_write_access` passes a
+4096-byte compatibility-map pointer loaded from `mnt->mnt_pcp` to
+`bpf_this_cpu_ptr`, which correctly requires a per-CPU pointer; six per-CPU
+allocator rows form unbounded offsets into finite compatibility maps; and
+five rows try to write native kernel pointers that the stock verifier permits
+only to be read. Casting these pointers or widening the map cannot establish
+the missing identity, ownership, or bounds. The invalid-access examples
+below likewise need a typed live-object binding. This follow-up made no
+compiler change, so the measured full-set result remains **260 compiled /
+101 admitted**, with no new composed KVM execution claim.
+
+For four bounded-map first failures, an 8192-byte diagnostic root was tested
+on the same frozen image and IR in a four-function KVM batch at
+`results/v-invalid-bounds-four8192-20261003/`. All four compiled and **none
+verified**. `mod_node_page_state` advanced to a scalar-versus-per-CPU-pointer
+error; `pcpu_block_update_hint_alloc` and both interval-tree insertions still
+had map range failures. This confirms that changing this map's size is not
+a general invalid-access fix. The measured admission change is **zero**.
+
 ## Native function references on the current 999-function cohort
 
 The current matching-image cohort is

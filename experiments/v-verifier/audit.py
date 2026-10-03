@@ -21,7 +21,11 @@ def case_text(log, ident):
         raise ValueError(f"missing {marker}")
     end = log.find(f"F_CASE_END {ident}__unit__closure", start)
     if end < 0:
-        raise ValueError(f"missing case end for {ident}")
+        # A guest log can lose the end marker while retaining the complete
+        # verifier report and the next case. Do not consume the next case.
+        end = log.find("F_CASE_BEGIN ", start + len(marker))
+        if end < 0:
+            end = len(log)
     return log[start:end]
 
 
