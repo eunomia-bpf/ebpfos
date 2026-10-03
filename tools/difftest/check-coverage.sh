@@ -127,6 +127,14 @@ manifest_fixtures = {r["fixture"] for r in covered.values()}
 fixture_drift = sorted(fixture_names - SOURCE_DERIVED_FIXTURES - manifest_fixtures)
 
 uncovered = sorted({key for key, _ in rows if key[0] not in covered})
+# The manifest's kind is a claim, not something a reader should trust: a row
+# mislabelled `file_class` for a full-pass `module` (or vice versa) would pass
+# every other check while pointing the mask binding at the wrong evidence
+# shape.  Bind it to the kind the batch run actually observed.
+observed_kind = {src: kind for (src, kind), _ in rows}
+kind_bad = sorted((src, r["kind"], observed_kind[src])
+                  for src, r in covered.items()
+                  if src in observed_kind and observed_kind[src] != r["kind"])
 missing = []
 mask_fail = []
 for src, r in covered.items():
@@ -205,6 +213,8 @@ if uncovered:
         print(f"  UNCOVERED {src} ({kind})")
 for src in stale:
     print(f"  STALE {src}: manifest row, but no full-pass row corroborates it")
+for src, claim, obs in kind_bad:
+    print(f"  KIND_MISMATCH {src}: manifest says {claim}, run observed {obs}")
 if missing:
     for src, ev, why in missing:
         print(f"  NO_EVIDENCE {src}: {ev}/difftest/console.log ({why})")
@@ -215,6 +225,6 @@ if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
 if off_admitted or uncovered or stale or missing or mask_fail or fixture_drift \
-        or field_drift or skipped:
+        or field_drift or skipped or kind_bad:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")

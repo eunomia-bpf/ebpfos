@@ -127,7 +127,8 @@ Paused: X (paper draft
   old `compile` column name, and fails on `FIELDS_DRIFT`/`SKIPPED_TABLES` if
   `run.py`'s field names or a coverage-shaped table change, so the claim
   cannot silently shrink; a manifest with a missing column, a duplicate
-  `source` row or an unknown `route` fails (`MANIFEST_*`).
+  `source` row, an unknown `route` or a `kind` the batch run does not observe
+  fails (`MANIFEST_*`/`KIND_MISMATCH`).
 - Differential drivers fixed and re-verified (contributor duty): a source removed in
   `2edf90a1` (`cmd/ebpfos-sha256.c`) left all three char/net/veth drivers
   unable to compile at HEAD; dropping the link input (the load path no longer
