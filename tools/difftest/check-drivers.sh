@@ -73,12 +73,17 @@ for driver, kinds in sorted(by_driver.items()):
         print(f"DRIVER_FAIL {driver} does not set "
               "DIFTTEST_GUEST_ADAPTER=component")
         bad = 1
-    m = re.search(r"^DIFTTEST_KIND=(\S+)", text, re.M)
-    if not m:
+    kinds_declared = re.findall(r"(?m)^\s*DIFTTEST_KIND=(\S+)", text)
+    if not kinds_declared:
         print(f"DRIVER_FAIL {driver} sets no DIFTTEST_KIND")
         bad = 1
-    elif {m.group(1)} != kinds:
-        print(f"DRIVER_FAIL {driver} declares kind {m.group(1)} but the "
+    elif len(set(kinds_declared)) != 1:
+        # Multiple assignments make "the" declared kind ambiguous.
+        print(f"DRIVER_FAIL {driver} declares multiple DIFTTEST_KIND values "
+              f"{sorted(set(kinds_declared))}")
+        bad = 1
+    elif {kinds_declared[0]} != kinds:
+        print(f"DRIVER_FAIL {driver} declares kind {kinds_declared[0]} but the "
               f"manifest expects {sorted(kinds)}")
         bad = 1
 raise SystemExit(bad)

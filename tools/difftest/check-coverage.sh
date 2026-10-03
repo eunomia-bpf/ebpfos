@@ -222,8 +222,8 @@ for src, r in covered.items():
                         mask_fail.append((src, ev,
                                           f"not a full component dispatch "
                                           f"({line.strip()})"))
-                if not any(re.search(r"faults=0(?![0-9])", s) for s in stats):
-                    mask_fail.append((src, ev, "faults != 0"))
+                    if not re.search(r"faults=0(?![0-9])", line):
+                        mask_fail.append((src, ev, "faults != 0"))
         else:
             # Non-net routes (char fops) record the mask they loaded in a
             # marker file; bind it so the manifest claim is not unverified.

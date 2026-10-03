@@ -132,8 +132,9 @@ the claim must be a concrete `0x…` hex value (an empty claim would match any
 stats line), `mask=`/`faults=0`/`out=` are matched as whole tokens (so a
 longer `mask=0x7e0`/`faults=01`/decoy path does not satisfy the claim), and
 the matching `M3_NET_STATS` line must report `linux=0`
-`component>0` (a native fallback would still print the mask, with `linux>0`
-`component=0`) — so a stale, wrong or vacuous mask claim, or a run that
+`component>0` and `faults=0` (a native fallback would still print the mask,
+with `linux>0` `component=0`) — so a stale, wrong or vacuous mask claim, or a
+run that
 silently fell back to native, fails for every route, not just net.  A
 full-pass row outside the mirrored fixture set is reported
 (`OFF_ADMITTED`) and fails the check rather than being silently dropped,
@@ -169,7 +170,8 @@ names — source or script (`package.py`, `build-source-provider.sh`,
 `kvm-run.sh`) — exists, that the driver invokes `kvm-run.sh`, sets
 `DIFTTEST_GUEST_ADAPTER=component` as an active assignment (not a mention, so
 a commented-out line cannot leave the guest native against native), and
-declares a `DIFTTEST_KIND` matching the manifest rows it serves;
+declares a single `DIFTTEST_KIND` matching the manifest rows it serves
+(multiple assignments fail);
 `check.sh` runs it.  This
 catches a source removed under the drivers' feet (as `cmd/ebpfos-sha256.c` was
 in `2edf90a1`), which otherwise only fails at KVM-run time.
