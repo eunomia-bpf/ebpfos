@@ -11,6 +11,7 @@ from pathlib import Path
 
 TYPE = re.compile(r"^\[(\d+)\] (\w+) '([^']*)' (.*)$")
 PARAM = re.compile(r"^\s+'([^']*)' type_id=(\d+)$")
+MEMBER = re.compile(r"^\s+'([^']*)' type_id=(\d+) bits_offset=(\d+)")
 
 
 def parse_btf(text):
@@ -22,6 +23,9 @@ def parse_btf(text):
             types[int(ident)] = [kind, name, attrs, []]
         elif types and (match := PARAM.match(line)):
             types[int(ident)][3].append((match[1], int(match[2])))
+        elif types and types[int(ident)][0] in ('STRUCT', 'UNION') and (
+                match := MEMBER.match(line)):
+            types[int(ident)][3].append((match[1], int(match[2]), int(match[3])))
     return types
 
 
@@ -83,7 +87,14 @@ def result_kfunc(symbol):
     return f'bpf_ebpfos_function_result_{digest}'
 
 
-def generate(types, symbols, saved_signatures=None, direct_ftrace=False):
+def writeback_kfunc(symbol, word):
+    digest = hashlib.sha256(symbol.encode()).hexdigest()[:12]
+    return f'bpf_ebpfos_function_writeback_{digest}_{word}'
+
+
+def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
+             output_contracts=None):
+    output_contracts = output_contracts or {}
     declarations = set()
     if saved_signatures is None:
         signatures = [signature(types, symbol, declarations) for symbol in symbols]
@@ -111,7 +122,12 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False):
         out += HEADERS
     accessors = []
     pointer_results = []
+    writebacks = []
     for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
+        output = output_contracts.get(symbol)
+        if output and (ret != 'void' or output[0] >= len(args) or
+                       '*' not in args[output[0]] or output[1] not in (8, 16, 24, 32)):
+            raise ValueError(f'{symbol}: invalid write-only output contract')
         declarations = ', '.join(f'{arg} a{i}' for i, arg in enumerate(args)) or 'void'
         values = ', '.join(f'a{i}' for i in range(len(args)))
         call = f'({values})'
@@ -122,10 +138,13 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False):
         require_full_output = any('*' in arg for arg in args) or (
             ret != 'void' and ('*' in ret or ret.endswith('64')))
         for index, arg in enumerate(args):
-            if '*' in arg:
+            if '*' in arg and (not output or index != output[0]):
                 accessors.append((arg, arg_kfunc(symbol, index), number, index))
         if '*' in ret:
             pointer_results.append((ret, result_kfunc(symbol), number))
+        if output:
+            writebacks.extend((writeback_kfunc(symbol, word), number, output[0], word)
+                              for word in range(output[1] // 8))
         if direct_ftrace:
             out += trampoline(number)
         out += [
@@ -134,8 +153,10 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False):
             '{',
             f'\tu64 args[12] = {{ {frame_values} }};',
             '\tu64 result;',
-            f'\tif (ebpfos_function_route_call(route_{number}, args, '
-            f'{str(require_full_output).lower()}, &result))',
+            (f'\tif (ebpfos_function_route_call_writeback(route_{number}, args, '
+             f'{output[0]}, {output[1]}, &result))' if output else
+             f'\tif (ebpfos_function_route_call(route_{number}, args, '
+             f'{str(require_full_output).lower()}, &result))'),
             ('\t\treturn;' if ret == 'void' else
              f'\t\treturn ({ret})' + ('(unsigned long)' if '*' in ret else '') + 'result;'),
             (f'\t(({fnptr})ebpfos_function_route_native(route_{number})){call};'
@@ -153,7 +174,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False):
             f'late_initcall(register_{number});',
             '',
         ]
-    if accessors or pointer_results:
+    if accessors or pointer_results or writebacks:
         out += ['__bpf_kfunc_start_defs();']
         for arg, name, number, index in accessors:
             out += [
@@ -169,11 +190,20 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False):
                 f'\tebpfos_function_route_pointer_result(route_{number}, token, value__nullable);',
                 '}',
             ]
+        for name, number, index, word in writebacks:
+            out += [
+                f'__bpf_kfunc void {name}(u64 token, u64 value)',
+                '{',
+                f'\tebpfos_function_route_writeback_word(route_{number}, token, '
+                f'{index}, {word}, value);',
+                '}',
+            ]
         out += [
             '__bpf_kfunc_end_defs();',
             'BTF_KFUNCS_START(ebpfos_function_arg_ids)',
             *(f'BTF_ID_FLAGS(func, {name}, KF_RET_NULL)' for _, name, _, _ in accessors),
             *(f'BTF_ID_FLAGS(func, {name})' for _, name, _ in pointer_results),
+            *(f'BTF_ID_FLAGS(func, {name})' for name, _, _, _ in writebacks),
             'BTF_KFUNCS_END(ebpfos_function_arg_ids)',
             'static int ebpfos_function_arg_filter(const struct bpf_prog *prog, u32 id)',
             '{',
@@ -208,6 +238,8 @@ def main():
                         help='write the BTF-derived signatures for the entry linker')
     parser.add_argument('--direct-ftrace', action='store_true',
                         help='emit x86-64 direct-ftrace entry trampolines')
+    parser.add_argument('--output-contracts', type=Path,
+                        help='write-only output contracts from output_contract.py')
     parser.add_argument('symbols', nargs='+')
     args = parser.parse_args()
     if args.from_manifest:
@@ -222,7 +254,9 @@ def main():
         )
         types = parse_btf(raw)
         saved = None
-    args.output.write_text(generate(types, args.symbols, saved, args.direct_ftrace))
+    contracts = json.loads(args.output_contracts.read_text()) if args.output_contracts else {}
+    args.output.write_text(generate(types, args.symbols, saved, args.direct_ftrace,
+                                    contracts))
     if args.manifest:
         signatures = {symbol: (saved[symbol] if saved is not None else
                                signature(types, symbol)) for symbol in args.symbols}

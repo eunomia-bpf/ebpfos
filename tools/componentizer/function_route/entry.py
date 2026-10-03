@@ -11,11 +11,11 @@ import re
 import subprocess
 from pathlib import Path
 
-from generate import arg_kfunc, parse_btf, result_kfunc, signature
+from generate import arg_kfunc, parse_btf, result_kfunc, signature, writeback_kfunc
 
 
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
-                nullable_checked_pointers=False):
+                nullable_checked_pointers=False, output_contract=None):
     escaped = re.escape(symbol)
     match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
     if not match:
@@ -60,6 +60,8 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
     for index, (param, arg) in enumerate(zip(params, args)):
         if '*' not in arg:
             continue
+        if output_contract and index == output_contract[0]:
+            continue
         name = re.search(r'%[\w.$-]+\s*$', param)
         if name is None or re.search(re.escape(name.group().strip()) + r'(?![\w.$-])',
                                      executable):
@@ -88,14 +90,42 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         'declare void @ebpfos_function_output(i64, i64)',
         *(['declare void @ebpfos_function_result_ptr(i64, ptr)'] if '*' in ret else []),
         *(f'declare ptr @ebpfos_function_arg_{i}(i64)' for i in sorted(needed)),
+        *([f'declare void @ebpfos_function_writeback_{i}(i64, i64)'
+           for i in range(output_contract[1] // 8)] if output_contract else []),
         'define i32 @ebpfos_function_entry(ptr %ctx) section "raw_tracepoint/ebpfos_function" {',
         'entry:',
         '  %tokenptr = getelementptr i64, ptr %ctx, i64 11',
         '  %token = load i64, ptr %tokenptr, align 8',
     ]
+    if output_contract:
+        index, size = output_contract[:2]
+        out.append(f'  %outbuf = alloca [{size // 8} x i64], align 8')
+        if len(output_contract) == 3:
+            bound = output_contract[2]
+            for scalar_index, arg in enumerate(args):
+                if arg != 's64':
+                    continue
+                out += [
+                    f'  %boundptr{scalar_index} = getelementptr i64, ptr %ctx, i64 {scalar_index}',
+                    f'  %boundval{scalar_index} = load i64, ptr %boundptr{scalar_index}, align 8',
+                    f'  %boundmin{scalar_index} = icmp sge i64 %boundval{scalar_index}, {-bound}',
+                    f'  %boundmax{scalar_index} = icmp sle i64 %boundval{scalar_index}, {bound}',
+                    f'  %within{scalar_index} = and i1 %boundmin{scalar_index}, %boundmax{scalar_index}',
+                    f'  br i1 %within{scalar_index}, label %bound_ok{scalar_index}, label %fallback',
+                    f'bound_ok{scalar_index}:',
+                ]
+        out += [
+            f'  %outptr = getelementptr i64, ptr %ctx, i64 {index}',
+            '  %outaddr = load i64, ptr %outptr, align 8',
+            '  %outnonnull = icmp ne i64 %outaddr, 0',
+            '  br i1 %outnonnull, label %out_ok, label %fallback',
+            'out_ok:',
+        ]
     values = []
     for index, arg in enumerate(args):
-        if index in needed:
+        if output_contract and index == output_contract[0]:
+            value = '%outbuf'
+        elif index in needed:
             out.append(f'  %a{index} = call ptr @ebpfos_function_arg_{index}(i64 %token)')
             if index not in nullable:
                 out += [
@@ -106,6 +136,8 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
             value = f'%a{index}'
         elif '*' in arg:
             value = 'null'
+        elif output_contract and len(output_contract) == 3 and arg == 's64':
+            value = f'%boundval{index}'
         else:
             out += [
                 f'  %p{index} = getelementptr i64, ptr %ctx, i64 {index}',
@@ -118,6 +150,15 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         values.append(f'{llvm_type(arg)} {value}')
     if ret == 'void':
         out.append(f'  call {calling}void @{symbol}({", ".join(values)})')
+        if output_contract:
+            for word in range(output_contract[1] // 8):
+                out += [
+                    f'  %outwordptr{word} = getelementptr '
+                    f'[{output_contract[1] // 8} x i64], ptr %outbuf, i64 0, i64 {word}',
+                    f'  %outword{word} = load i64, ptr %outwordptr{word}, align 8',
+                    f'  call void @ebpfos_function_writeback_{word}'
+                    f'(i64 %token, i64 %outword{word})',
+                ]
         if any('*' in arg for arg in args):
             out.append('  call void @ebpfos_function_output(i64 %token, i64 0)')
     else:
@@ -132,16 +173,17 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         if '*' not in ret:
             out.append(f'  call void @ebpfos_function_output(i64 %token, i64 {value})')
     out += ['  ret i32 0']
-    if needed - nullable:
+    if needed - nullable or output_contract:
         out += ['fallback:', '  ret i32 1']
     out += ['}', '']
     return '\n'.join(out)
 
 
-def build_arg_helper(symbol, ret, args, needed_pointer_args=None):
+def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
+                     output_contract=None):
     pointers = [(i, arg) for i, arg in enumerate(args)
                 if '*' in arg and (needed_pointer_args is None or i in needed_pointer_args)]
-    if not pointers and '*' not in ret:
+    if not pointers and '*' not in ret and not output_contract:
         return None
     out = ['#include "vmlinux.h"']
     for index, arg in pointers:
@@ -163,6 +205,17 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None):
             f'  {name}(token, value);',
             '}',
         ]
+    if output_contract:
+        for word in range(output_contract[1] // 8):
+            name = writeback_kfunc(symbol, word)
+            out += [
+                f'extern void {name}(u64 token, u64 value) '
+                '__attribute__((section(".ksyms")));',
+                f'void ebpfos_function_writeback_{word}(u64 token, u64 value)',
+                '{',
+                f'  {name}(token, value);',
+                '}',
+            ]
     return '\n'.join(out) + '\n'
 
 
@@ -190,6 +243,8 @@ def main():
     parser.add_argument('--nullable-checked-pointers', action='store_true',
                         help='pass null for pointer arguments checked by the source; '
                              'the stock verifier must still admit the result')
+    parser.add_argument('--output-contracts', type=Path,
+                        help='write-only output contracts from output_contract.py')
     parser.add_argument('symbol')
     args = parser.parse_args()
     if args.manifest:
@@ -209,8 +264,10 @@ def main():
     linked = work / 'function-linked.bc'
     trimmed = work / 'function-trimmed.bc'
     needed_pointer_args = set()
+    contracts = json.loads(args.output_contracts.read_text()) if args.output_contracts else {}
+    output_contract = contracts.get(args.symbol)
     entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,
-                                 args.nullable_checked_pointers))
+                                 args.nullable_checked_pointers, output_contract))
     source_ir = work / 'function-source.ll'
     source_ir.write_text(export_source_body(ir, args.symbol))
     run('llvm-as', str(source_ir), '-o', str(source))
@@ -227,7 +284,8 @@ def main():
         run('clang', '-target', 'bpf', '-O2', '-fshort-wchar', '-emit-llvm', '-c',
             str(license_source), '-o', str(license_bitcode))
         inputs.append(license_bitcode)
-    if (arg_source := build_arg_helper(args.symbol, ret, params, needed_pointer_args)):
+    if (arg_source := build_arg_helper(args.symbol, ret, params, needed_pointer_args,
+                                      output_contract)):
         arg_c = work / 'function-args.c'
         btf_header = work / 'vmlinux.h'
         btf_header.write_text(subprocess.check_output(

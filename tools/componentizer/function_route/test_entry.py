@@ -4,6 +4,7 @@
 import unittest
 
 from entry import build_arg_helper, build_entry
+from output_contract import contract
 
 
 class SourcePrototypeTest(unittest.TestCase):
@@ -78,6 +79,44 @@ class SourcePrototypeTest(unittest.TestCase):
               'ptr byval(%struct.x) %arg, i64 %n) {\n ret i32 0\n}')
         entry = build_entry(ir, 'target', 's32', ['struct x *', 'u64'])
         self.assertIn('define i32 @ebpfos_function_entry', entry)
+
+    def test_complete_writeonly_struct_is_staged_before_commit(self):
+        ir = ('define void @target(ptr nocapture writeonly %out, i64 %n) {\n'
+              ' %left = add i64 %n, -1000000000\n'
+              ' %right = add i64 %n, 1000000000\n'
+              'done:\n'
+              ' %field = getelementptr inbounds %struct.pair, ptr %out, i64 0, i32 1\n'
+              ' store i64 %n, ptr %out, align 8\n'
+              ' store i64 %n, ptr %field, align 8\n'
+              ' ret void\n}\n')
+        btf = {1: ['STRUCT', 'pair', 'size=16 vlen=2',
+                   [('first', 3, 0), ('second', 3, 64)]],
+               2: ['PTR', '', 'type_id=1', []],
+               3: ['INT', 'long', 'size=8 encoding=SIGNED', []],
+               4: ['FUNC_PROTO', '', 'ret_type_id=0 vlen=2',
+                   [('out', 2), ('n', 3)]],
+               5: ['FUNC', 'target', 'type_id=4 linkage=global', []]}
+        output = contract(ir, 'target', btf)
+        self.assertEqual(output, [0, 16, 4000000000])
+        entry = build_entry(ir, 'target', 'void', ['struct pair *', 's64'],
+                            output_contract=output)
+        self.assertIn('%outbuf = alloca [2 x i64]', entry)
+        self.assertIn('call void @target(ptr %outbuf, i64 %boundval1)', entry)
+        self.assertIn('icmp sge i64 %boundval1, -4000000000', entry)
+        self.assertIn('@ebpfos_function_writeback_1', entry)
+        self.assertNotIn('@ebpfos_function_arg_0', entry)
+
+    def test_partial_output_remains_ineligible(self):
+        ir = ('define void @target(ptr nocapture writeonly %out, i64 %n) {\n'
+              'done:\n store i64 %n, ptr %out, align 8\n ret void\n}\n')
+        btf = {1: ['STRUCT', 'pair', 'size=16 vlen=2',
+                   [('first', 3, 0), ('second', 3, 64)]],
+               2: ['PTR', '', 'type_id=1', []],
+               3: ['INT', 'long', 'size=8 encoding=SIGNED', []],
+               4: ['FUNC_PROTO', '', 'ret_type_id=0 vlen=2',
+                   [('out', 2), ('n', 3)]],
+               5: ['FUNC', 'target', 'type_id=4 linkage=global', []]}
+        self.assertIsNone(contract(ir, 'target', btf))
 
 
 if __name__ == '__main__':
