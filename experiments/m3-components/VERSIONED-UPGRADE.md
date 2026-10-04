@@ -36,6 +36,14 @@ installed. G released the export and resumed the gated route; the blocked
 writer completed, and the native read returned all 14 expected bytes.
 `G_PIPE_VERSION_FAULT_RC 0` records this rollback check in the same log.
 
+The owned-array traversal, bound checks, full-array migration, and staged
+owner-pointer update now run in the generic G `gm_relayout_owned` helper.
+The workload supplies the generated per-object migration and identifies its
+selected live buffer by the generated BTF `len` offset. The four-vCPU rerun
+passed both normal and injected-failure cases with the same 16/8 migrated
+entry counts. Raw: `results/m3-pipe-version-relayout-20261004/guest.log` and
+`qemu-exit-code.txt`.
+
 This ties the migration layout to a type in the pinned manifest. The guest
 uses G's migration-enabled kernel variant; the layout hash comparison checks
 the type relationship across the two images. It stages and aborts the owned

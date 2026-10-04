@@ -22,6 +22,10 @@
   Generated migration now binds the old BTF layout to the discovered
   `struct:pipe_buffer` version before code emission. Raw:
   `results/m3-pipe-version-manifest-20261004/`; see `VERSIONED-UPGRADE.md`.
+- G's generic owned-array relayout now migrates the full array and repoints
+  the staged owner. The four-vCPU rerun again passed 16 migrated entries,
+  verifier-admitted probe/mutation, native abort, and an eight-entry injected
+  failure rollback. Raw: `results/m3-pipe-version-relayout-20261004/`.
 - Earlier live eventfd staged migration and rollback also pass in four-vCPU
   KVM: `results/m3-component-version-api-20261004/`.
 - Next: publish a versioned provider and exercise read/write. Current pipe

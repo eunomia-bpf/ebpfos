@@ -47,6 +47,7 @@ cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
   -I"$root/experiments/g-migrate" \
   -I"$root/tools/componentizer/migrate" -I"$baseline/module" -I"$work" \
   "$root/experiments/m3-components/pipe-version-workload.c" \
+  "$root/tools/componentizer/migrate/relayout.c" \
   "$root/tools/componentizer/migrate/live_arena.c" \
   "$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
   -lelf -lz -lzstd -o "$variant/root/bin/g-pipe-version"
