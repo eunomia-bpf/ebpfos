@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()
     console = (args.run/'console.log').read_text()
+    own_entry = bool(re.search(r'^S_OWN_ENTRY requested=(?:Y|1)\s*$', console, re.M))
     only_path = args.run/'busybox-only.txt'
     busybox_only = only_path.exists() and only_path.read_text().strip() == '1'
     kinds = ['NATIVE_BUSYBOX', 'COMPOSED', 'FALLBACK', 'DRAIN_BUSYBOX']
@@ -64,6 +65,10 @@ def main():
     lines += ['', 'These timings include the unchanged source body, loop and clock amortization. '
               'The native timer uses a BTF-generated typed indirect call to the native address; '
               'redirected mode uses the same native entry with ftrace/L1 routing active. '
+              + ('Entry-jump mode uses the stock ftrace patcher to install a jump '
+                 'to the BTF-generated component stub; the ordinary timed path '
+                 'does not enter the ftrace redirection callback. '
+                 if own_entry else '') +
               'Direct mode calls the compiled source subprogram from a generated BPF caller, '
               'without native redirection. Its trigger is ' +
               (re.search(r'^S_SOURCE_TRIGGER (.+)$', console, re.M).group(1).strip()

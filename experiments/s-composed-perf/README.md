@@ -15,6 +15,109 @@ unfinished tracked implementation edit or execution claim. Its obsolete S
 build directory and source copy were deleted; the breadth runs reuse R's
 matching kernel image, frozen outside `results/`.
 
+### Direct entry: stock-patched jump to the BTF stub
+
+R continues interface shape and admission work; S owns the component entry
+path, native caller patching and its call-cost measurements. R can use the
+repaired 25-object set at `.build/tools/s-nullable-breadth/candidate/` or
+rebuild the two nullable entries from the same lowered cut inputs with the
+current `entry.py`. This avoids carrying forward the previous 19 fallbacks.
+
+Kernel `906e29d03`: the generic route now supports
+`function_route.own_entry=1`. The stock x86
+ftrace patcher installs a **jump** to the same BTF-generated C stub used by
+the verifier-checked entry contract. The ordinary path enters that stub
+without invoking the ftrace redirection callback or a register-saving
+trampoline. `enabled_functions` records 25 `direct(jmp)` targets. Generated
+stubs have explicit 16-byte alignment for the stock jump-address encoding.
+Native fallback resumes after the patched fentry slot, preserving the
+original prologue and preventing recursive entry. Admission, leases, result
+scopes, gates and drain remain in the L1 route. There is no new verifier,
+interpreter, JIT or code cache.
+
+This is an intermediate step: native caller instructions still target the
+native function's entry, which now jumps to the component stub. **Patching
+those caller instructions directly remains S's next step.** Indirect native
+calls already reach the same component entry through the jump. Compiled
+callees in one linked BPF closure use ordinary BPF subprogram calls and the
+whole closure must pass stock verification; this does not create calls
+between independently loaded programs or merge their state/epochs.
+
+The continuation lacks ENDBR and a CFI entry preamble. The mode therefore
+rejects hardware IBT enforcement and CFI-enabled kernels at attachment rather
+than disabling their checks. The tested kernel has IBT configured, with no
+hardware IBT enforcement in the four-vCPU KVM guest, and CFI disabled. The
+patched slot must precede the original prologue. R's future stubs should be
+regenerated from their BTF contracts with the current generator.
+
+The private reused build is `.build/kernel-s-entry`, native Linux inputs
+`f696333e3`, canonical full-Clang-LTO configuration, Clang/LLVM 18.1.3. The
+small L1 gate/route sources are based on `94ef8c32f`, with this entry change;
+the image does not include U's subsequent scalar-import registry change.
+All providers use stock-verifier admission and the matching syscall-probe
+libbpf archive. Large images and IR stay outside `results/`. The measured image SHA-256 is
+`317980584057812f9917fdb243423c31c85f5c4c3f52178e19e6789a67f6fd62`.
+
+| Four-vCPU BusyBox window | Callback | Entry jump |
+| --- | ---: | ---: |
+| Composed providers | 25 | 25 |
+| Exercised functions | 22 | 22 |
+| Selected-set load/attach failures | 0 | 0 |
+| Native fallbacks | 0 | 0 |
+| Native-import calls | 0 | 0 |
+| Compiled calls | 810 | 461 |
+| Identical output (`first_divergence=-1`) | yes | yes |
+
+Raw: `results/s-direct-entry-20261004/{redirection-breadth,entry-breadth}/`.
+Compiled totals vary with scheduling. The entry-jump guest reports
+`COMPOSED_DONE`; the harness stops it after that success marker. The extended
+performance runs below also record the completed guest's phase return codes.
+
+The 129-candidate entry-jump diagnostic enables **25**, exercises **23**
+(including background activity), reports **0 fallbacks / 0 native imports**,
+and has byte-identical output. **104 candidates remain unavailable**:
+82 errno 13, 11 errno 22, one errno 28, eight errno 2 and two libbpf errno 4005.
+There are **zero errno-95 failures**. The eight symbol-resolution and two
+native-data-relocation exclusions remain open. This diagnostic intentionally
+fails its complete-admission oracle (`COMPOSED_GUEST_EXIT 1`); it is not a
+passing 129-provider run. Raw: `results/s-direct-entry-20261004/diagnostic129/`.
+
+| Per-call median (ns), same image/set | Callback A | Entry A | Entry B | Callback B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.451 | 2.451 | 2.451 | 2.451 |
+| Linked compiled-to-compiled | 14.062 | 14.062 | 14.062 | 13.438 |
+| Native-to-compiled entry | 165.414 | 140.618 | 148.968 | 156.692 |
+| BusyBox composed command (ms) | 3.208 | 2.849 | 5.734 | 3.101 |
+
+Each guest has four vCPUs; timers are pinned to guest CPU 1. There are 31
+samples after two warmups, 1,024 native/entry calls per batch and 32 linked
+BPF calls per batch. All paths return 189 for inputs `1 128 64`; all checksum
+and full-width return comparisons pass. The linked timer is generated around
+the unchanged source body and passes the stock verifier. All 25 providers
+load in each run, 22 execute in the 23-command window, and ordinary windows
+have zero fallbacks. Forced native fallback with the stock function tracer
+and native execution after drain both pass. These diagnostic fallback calls
+are intentional and are separate from the zero-fallback ordinary windows.
+
+Raw ABBA runs:
+`results/s-direct-entry-20261004/{redirection-cost-a,entry-cost-a,entry-cost-b,redirection-cost-b}/`.
+The mean of the two guest medians moves **161.053 to 144.793 ns/call (-10.1%)**.
+The first callback guest and second entry guest logged a TSC inter-CPU-skew
+warning in final clock diagnostics; the other two did not. All recorded
+phases used `tsc` and each timer stayed on CPU 1. The raw warnings remain;
+these are observed medians, not a stronger clock-accuracy claim. BusyBox
+spread on the shared host does not establish an end-to-end speedup. The older
+151-ns callback result used a different variant; it is not the control here.
+
+Validation: 25 entry-generator tests, the generated ten-argument direct ABI
+fixture, both composed BusyBox guests, and all four full performance/fallback/
+drain guests pass. The main change is the entry path: **25 composed (+0),
+22 exercised (+0), 0 selected load/attach failures, 0 native fallbacks**;
+callback cost drops about 10.1% in the observed per-guest medians. The latest
+pinned cut remains **867 compiled / 167 admitted (+0 / +0)** (U, `c54db761`).
+S's obsolete archived object/initramfs build outputs were removed while raw
+logs/reports were retained; shared disk use returned below 80% during this run.
+
 ### Source-handled null inputs: 19 fallbacks removed
 
 Generated entries now permit source-checked null input pointers by default.

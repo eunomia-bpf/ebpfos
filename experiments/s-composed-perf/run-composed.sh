@@ -12,11 +12,16 @@ mkdir -p "$build" "$run"
 run=$(cd "$run" && pwd)
 fs=$build/rootfs
 mkdir -p "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys" "$fs/tmp"
+libbpf=${COMPOSED_LIBBPF_STATIC:-"$root/.build/libbpf-syscall-probe/build/libbpf.a"}
+if [ ! -f "$libbpf" ]; then
+  sh "$root/tools/componentizer/whole_kernel/build-libbpf-syscall-probe.sh" \
+    "$root/.build/libbpf-syscall-probe" > "$run/libbpf-build.log" 2>&1
+fi
 gcc -O2 -Wall -Wextra -I "$root/kernel/tools/lib" "$root/experiments/s-composed-perf/measure.c" \
-  -o "$fs/measure" -l:libbpf.so.1 -lelf -lz > "$run/driver-build.log" 2>&1
+  -o "$fs/measure" "$libbpf" -lelf -lz -lzstd > "$run/driver-build.log" 2>&1
 gcc -O2 -Wall -Wextra -D__EXPORTED_HEADERS__ -I "$root/kernel/tools/lib" -I "$root/kernel/include/uapi" \
   "$root/experiments/s-composed-perf/publish-run.c" -o "$fs/publish-run" \
-  -l:libbpf.so.1 -lelf -lz > "$run/publisher-build.log" 2>&1
+  "$libbpf" -lelf -lz -lzstd > "$run/publisher-build.log" 2>&1
 cp /usr/bin/busybox "$fs/bin/busybox"
 ln -sf busybox "$fs/bin/sh"
 ldd "$fs/measure" "$fs/publish-run" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\// && $1 !~ /:$/) print $1}' | sort -u |
@@ -54,9 +59,16 @@ symbol=$(cat /symbol)
 args=$(cat /call-args)
 calls=$(cat /kernel-calls)
 echo "S_CLOCKSOURCE phase=composed source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
+echo S_ENTRY_PATCHES_BEGIN
+cat /sys/kernel/tracing/enabled_functions
+echo S_ENTRY_PATCHES_END
 if [ "$(cat /busybox-only)" != 1 ]; then
     for name in $(cat /compiled-set); do /publish-run --stats "$name" before_kernel; done
-    /measure --kernel-call redirected "$calls" 0 $args
+    mode=redirected
+    case "$(cat /sys/module/function_route/parameters/own_entry 2>/dev/null)" in
+        Y|1) mode=entry_jump ;;
+    esac
+    /measure --kernel-call "$mode" "$calls" 0 $args
     for name in $(cat /compiled-set); do /publish-run --stats "$name" after_kernel; done
 fi
 for name in $(cat /compiled-set); do /publish-run --stats "$name" before_busybox; done
@@ -96,6 +108,7 @@ busybox mount -t proc proc /proc
 busybox mount -t sysfs sysfs /sys
 busybox mount -t tracefs tracefs /sys/kernel/tracing
 echo "S_DIRECT_FTRACE requested=$(cat /sys/module/function_route/parameters/direct_calls 2>/dev/null)"
+echo "S_OWN_ENTRY requested=$(cat /sys/module/function_route/parameters/own_entry 2>/dev/null)"
 busybox --install -s /bin
 uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.
@@ -173,6 +186,7 @@ test -e "$fs/dev/null" || mknod "$fs/dev/null" c 1 3
 sha256sum "$image" > "$run/image.sha256"
 clang --version > "$run/clang.txt"
 llc --version > "$run/llvm.txt"
+sha256sum "$libbpf" > "$run/libbpf.sha256"
 git -C "$root" rev-parse HEAD > "$run/revision.txt"
 cp "$fs/compiled-set" "$run/compiled-set.txt"
 cp "$fs/call-args" "$run/call-args.txt"

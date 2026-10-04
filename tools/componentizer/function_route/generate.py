@@ -300,7 +300,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             out += trampoline(number)
         out += [
             f'static struct ebpfos_function_route *route_{number};',
-            f'static noinline notrace {ret} stub_{number}({declarations})',
+            f'static noinline notrace __aligned(16) {ret} stub_{number}({declarations})',
             '{',
             *(['\tstruct ebpfos_route_pair64 pair_result = {};'] if pair_result else []),
             f'\tu64 args[12] = {{ {frame_values} }};',
