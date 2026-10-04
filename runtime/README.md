@@ -315,3 +315,14 @@ boolean passed in an 8-bit ABI register is truncated to LLVM `i1` before
 calling its source body; other type disagreements stop linking. This rule
 preserves the real source call type for `can_vma_merge_right` and
 `is_mergeable_anon_vma`.
+
+BTF `TYPE_TAG` wrappers (including user and per-CPU annotations) do not
+change a C argument's register layout. Stub generation preserves that ABI
+but exposes tagged pointers as opaque `void *` values to BPF argument
+helpers, so they cannot be mistaken for trusted kernel struct pointers. Run
+`tools/componentizer/function_route/select_verified.py --canonical
+experiments/m2-busybox-set/canonical.json --bpftool <bpftool> --output <dir>`
+to audit the pinned image's BTF ABI. Add `--coverage <coverage.tsv> --inputs
+<inputs.json>` only after M2's complete matching-image census; the selector
+then writes the supported verified names to `selected.txt` for one composed
+package run. It rejects an incomplete census or an image/IR mismatch.

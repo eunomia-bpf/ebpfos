@@ -7,11 +7,12 @@ import re
 import subprocess
 from pathlib import Path
 
-from generate import parse_btf, signature
+from generate import parse_btf, signature, tagged_pointer_args
 
 
 def refinements(ir, symbol, btf):
     _, args = signature(btf, symbol)
+    tagged = tagged_pointer_args(btf, symbol)
     definition = re.search(
         rf'(?m)^define\s+[^\n]*@{re.escape(symbol)}\(([^\n]*)\)[^\n]*\{{', ir)
     if not definition:
@@ -27,6 +28,8 @@ def refinements(ir, symbol, btf):
                      if '@llvm.dbg.' not in line)
     result = {}
     for index, (arg, param) in enumerate(zip(args, params)):
+        if index in tagged:
+            continue
         if arg != 'void *' or not re.search(r'\breadonly\b', param):
             continue
         name = re.search(r'%[\w.$-]+$', param)

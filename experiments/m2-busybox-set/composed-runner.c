@@ -27,10 +27,11 @@ struct provider {
 	int admission_fd;
 	struct ebpfos_ioc_function_route route;
 	uint64_t before;
+	uint64_t before_fallbacks;
 	int active;
 };
 
-#define MAX_PROVIDERS 64
+#define MAX_PROVIDERS 128
 static struct provider providers[MAX_PROVIDERS];
 static size_t provider_count;
 static char verifier_log[4 * 1024 * 1024];
@@ -173,8 +174,11 @@ static int publish_provider(int ctl, struct provider *item, unsigned index)
 	verifier_log[0] = 0;
 	rc = bpf_object__load(item->object);
 	if (rc) {
-		printf("COMPOSED_REJECT symbol=%s rc=%d\nVERIFIER_LOG_BEGIN\n%s\nVERIFIER_LOG_END\n",
-		       item->name, rc, verifier_log);
+		size_t length = strnlen(verifier_log, sizeof(verifier_log));
+		const char *tail = verifier_log + (length > 8192 ? length - 8192 : 0);
+
+		printf("COMPOSED_REJECT symbol=%s rc=%d log_bytes=%zu\nVERIFIER_LOG_TAIL_BEGIN\n%s\nVERIFIER_LOG_TAIL_END\n",
+		       item->name, rc, length, tail);
 		return -1;
 	}
 	seal.descriptor.abi_id = IRQ_ABI_ID;
@@ -209,7 +213,7 @@ static int publish_provider(int ctl, struct provider *item, unsigned index)
 int main(void)
 {
 	char native[256], compiled[256];
-	uint64_t native_calls, traced_calls, component_calls = 0;
+	uint64_t native_calls, traced_calls, component_calls = 0, fallbacks = 0;
 	int ctl, native_length, compiled_length, admitted = 0, exercised = 0;
 	int mismatch = -1;
 	size_t i;
@@ -242,6 +246,7 @@ int main(void)
 		if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &providers[i].route))
 			goto fail;
 		providers[i].before = providers[i].route.component_calls;
+		providers[i].before_fallbacks = providers[i].route.native_fallbacks;
 	}
 	compiled_length = traced_command(compiled, sizeof(compiled), &traced_calls);
 	if (compiled_length < 0)
@@ -255,11 +260,14 @@ int main(void)
 			goto fail;
 		delta = providers[i].route.component_calls - providers[i].before;
 		component_calls += delta;
+		fallbacks += providers[i].route.native_fallbacks -
+			providers[i].before_fallbacks;
 		if (delta)
 			exercised++;
 		printf("COMPOSED_PROVIDER symbol=%s compiled_calls=%llu fallback=%llu provider=%u epoch=%llu\n",
 		       providers[i].name, (unsigned long long)delta,
-		       (unsigned long long)providers[i].route.native_fallbacks,
+		       (unsigned long long)(providers[i].route.native_fallbacks -
+			providers[i].before_fallbacks),
 		       providers[i].route.last_provider_id,
 		       (unsigned long long)providers[i].route.last_epoch);
 	}
@@ -277,9 +285,10 @@ int main(void)
 		}
 	if (mismatch < 0 && native_length != compiled_length)
 		mismatch = (int)i;
-	printf("COMPOSED_RESULT selected=%zu substituted=%d exercised=%d compiled_calls=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
+	printf("COMPOSED_RESULT selected=%zu substituted=%d exercised=%d compiled_calls=%llu fallbacks=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
 	       provider_count, admitted, exercised,
 	       (unsigned long long)component_calls,
+	       (unsigned long long)fallbacks,
 	       (unsigned long long)traced_calls, (unsigned long long)native_calls,
 	       traced_calls ? (double)component_calls / (double)traced_calls : 0.0,
 	       mismatch);

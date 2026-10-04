@@ -5,13 +5,30 @@ import unittest
 
 from entry import build_arg_helper, build_entry, inline_source
 from output_contract import contract, scalar_inout_contract, word_array_inout_contract
-from generate import arg_word_kfunc, generate, signature
+from generate import arg_word_kfunc, generate, signature, tagged_pointer_args
 from pointer_refinement import refinements
 from identity_contract import contract as identity_contract
 from field_contract import contract as field_contract, stage_store
 
 
 class SourcePrototypeTest(unittest.TestCase):
+    def test_btf_type_tag_keeps_pointer_call_abi(self):
+        btf = {
+            1: ['STRUCT', 'task_struct', 'size=8 vlen=0', []],
+            2: ['TYPE_TAG', 'user', 'type_id=1', []],
+            3: ['PTR', '', 'type_id=2', []],
+            4: ['FUNC_PROTO', '', 'ret_type_id=0 vlen=1', [('task', 3)]],
+            5: ['FUNC', 'target', 'type_id=4 linkage=global', []],
+        }
+        self.assertEqual(signature(btf, 'target'), ('void', ['void *']))
+        self.assertEqual(tagged_pointer_args(btf, 'target'), {0})
+        self.assertIn('stub_0(void * a0)', generate(btf, ['target']))
+        btf[6] = ['PTR', '', 'type_id=1', []]
+        btf[7] = ['TYPE_TAG', 'rcu', 'type_id=6', []]
+        btf[8] = ['FUNC_PROTO', '', 'ret_type_id=7 vlen=0', []]
+        btf[9] = ['FUNC', 'tagged_result', 'type_id=8 linkage=global', []]
+        self.assertEqual(signature(btf, 'tagged_result'), ('void *', []))
+
     def test_boolean_argument_uses_llvm_i1_at_source_call(self):
         ir = ('define i32 @target(ptr %p, i1 %flag) {\n'
               ' %v = zext i1 %flag to i32\n'
@@ -276,6 +293,13 @@ class SourcePrototypeTest(unittest.TestCase):
         self.assertEqual(refinements(
             ir.replace(' ret i64 %value', ' call void @escape(ptr %field)\n ret i64 %value'),
             'target', btf), {})
+        btf[6] = ['TYPE_TAG', 'user', 'type_id=2', []]
+        btf[4][3] = [('arg', 6)]
+        self.assertEqual(tagged_pointer_args(btf, 'target'), {0})
+        self.assertEqual(refinements(ir, 'target', btf), {})
+        with self.assertRaisesRegex(ValueError, 'tagged pointer'):
+            generate(btf, ['target'], pointer_refinements={
+                'target': {'0': 'struct item *'}})
 
     def test_nested_parameter_attributes_do_not_split_arguments(self):
         ir = ('define internal fastcc i32 @target('

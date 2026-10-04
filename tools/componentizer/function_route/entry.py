@@ -12,7 +12,8 @@ import subprocess
 from pathlib import Path
 
 from generate import (arg_kfunc, arg_word_kfunc, parse_btf, result_kfunc,
-                      signature, writeback_kfunc, field_kfunc)
+                      signature, tagged_pointer_args, writeback_kfunc,
+                      field_kfunc)
 from field_contract import contract as infer_field_contract, stage_store
 
 
@@ -408,14 +409,13 @@ def main():
                         help='generic x86 machine-import pass for source inline assembly')
     parser.add_argument('symbol')
     args = parser.parse_args()
+    btf = parse_btf(subprocess.check_output(
+        [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
+         'format', 'raw'], text=True))
     if args.manifest:
         ret, params = json.loads(args.manifest.read_text())[args.symbol]
     else:
-        btf = subprocess.check_output(
-            [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux), 'format', 'raw'],
-            text=True,
-        )
-        ret, params = signature(parse_btf(btf), args.symbol)
+        ret, params = signature(btf, args.symbol)
     work = args.output.parent
     source_abi = args.abi
     if args.machine_plugin:
@@ -438,10 +438,12 @@ def main():
     pointer_refinements = refinements.get(args.symbol, {})
     fields = json.loads(args.field_contracts.read_text()) if args.field_contracts else {}
     field_contract = fields.get(args.symbol)
+    tagged = tagged_pointer_args(btf, args.symbol)
+    if ((output_contract and output_contract[0] in tagged) or
+            (field_contract and field_contract[0] in tagged) or
+            any(int(index) in tagged for index in pointer_refinements)):
+        raise ValueError(f'{args.symbol}: tagged pointer cannot use a typed access contract')
     if field_contract:
-        btf = parse_btf(subprocess.check_output(
-            [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
-             'format', 'raw'], text=True))
         if infer_field_contract(ir, args.symbol, btf) != field_contract:
             raise ValueError(f'{args.symbol}: field contract disagrees with source or BTF')
     entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,

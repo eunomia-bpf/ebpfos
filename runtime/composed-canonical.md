@@ -621,3 +621,66 @@ before BPF codegen; `exact_lock` reached the verifier with an untyped
 static-call target. Raw guest logs:
 `results/r-exact-lock-20261004/twentysix/console.log` and
 `results/r-send-call-ipi-20261004/twentysix/console.log`.
+
+## Canonical 1,031-function cohort, 2026-10-04
+
+M2's complete standard closure census on pinned Linux `f696333e3` compiled
+265/1,031 and passed the stock verifier for **101/1,031** BusyBox-executed
+functions (`results/m2-canonical-f696-20261004/standard-b691/btf-merged/`).
+`select_verified.py` joined that complete census to the pinned BTF and found
+**97/101 route-representable ABIs**. Four verified functions lack a BTF
+signature this route can represent: `count`, `crng_fast_key_erasure`,
+`entity_lag`, and `sane_fdtable_size`. Tagged pointer support raises whole-set
+BTF ABI eligibility from 974 to 1,002 of 1,031, but no currently verified
+function has a tagged pointer argument, so that rule adds zero to this run.
+
+The route built **76/97** real-argument provider objects from the exact
+canonical linked IR. The remaining 21 stopped in route compilation or source
+effect-contract validation. The first four-vCPU guest tried all 76 together:
+22 loaded and enabled; 54 had a recorded load or route rejection. Its native
+and composed BusyBox outputs matched, but the runner correctly returned failure
+for incomplete admission (`results/r-f696-composed-20261004/diagnostic76/`).
+A second four-vCPU, 3-GiB guest ran all 22 admitted objects together on the
+canonical command `busybox sh -c 'echo EBPFOS | cat; cat /hello'` and passed:
+**22/22 substituted, 18 exercised, 458 compiled calls, 19 native fallbacks,
+first output divergence -1, guest exit 0**. Both outputs were exactly
+`EBPFOS\nhello from the initramfs\n`. Raw console and image hash:
+`results/r-f696-composed-20261004/final22/`.
+
+| Compiled function | Calls | Native fallbacks |
+| --- | ---: | ---: |
+| `__accumulate_pelt_segments` | 20 | 0 |
+| `__x64_sys_rseq` | 4 | 0 |
+| `arch_cpu_idle_exit` | 59 | 0 |
+| `calc_wheel_index` | 4 | 0 |
+| `can_vma_merge_left` | 30 | 0 |
+| `can_vma_merge_right` | 18 | 0 |
+| `choose_idle_cpu` | 17 | 0 |
+| `d_op_flags` | 4 | 0 |
+| `exact_match` | 0 | 0 |
+| `fast_mix` | 2 | 0 |
+| `inode_just_drop` | 4 | 0 |
+| `irq_fpu_usable` | 1 | 0 |
+| `is_mergeable_anon_vma` | 0 | 0 |
+| `is_valid_gup_args` | 0 | 12 |
+| `kernfs_active` | 20 | 0 |
+| `ksoftirqd_should_run` | 0 | 0 |
+| `rcu_is_cpu_rrupt_from_idle` | 138 | 0 |
+| `rw_verify_area` | 47 | 7 |
+| `set_normalized_timespec64` | 6 | 0 |
+| `sigaction_compat_abi` | 13 | 0 |
+| `timestamp_truncate` | 53 | 0 |
+| `tracefs_d_revalidate` | 18 | 0 |
+
+The route image is rebuilt from the pinned `f696333e3` source and the
+byte-identical canonical config with 97 BTF-generated stubs. All 97 saved
+provider ABI signatures match its BTF. Its SHA-256 is
+`8f8837d9a4ca2292547962beb502f3a3de8f5b38a7c08cefdc9793363a9e849d`,
+which differs from the unstubbed canonical image; therefore this is an
+exact-source/IR route experiment, not a byte-identical-image rerun of M2's
+verifier census. Every provider in the final result passed the route image's
+stock verifier. The 999-function cohort's 25/23 result used another image and
+workload and is not a comparable baseline. This step establishes **22**
+composed functions on the 1,031-function cohort; the whole-set compile and
+verifier counts remain 265/101 (+0/+0). Arena compat isolates components;
+it is not a verification mechanism.

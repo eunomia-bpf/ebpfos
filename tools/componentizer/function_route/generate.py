@@ -36,6 +36,14 @@ def type_name(types, ident, declarations, pointer=False):
             return 'void'
         seen.add(ident)
         kind, name, attrs, _ = types[ident]
+        if kind == 'TYPE_TAG':
+            target = int(re.search(r'type_id=(\d+)', attrs)[1])
+            wrapped = type_name(types, target, declarations, pointer)
+            # Tags such as user, percpu, and rcu affect pointer provenance.
+            # Keep their register ABI, but never describe them to a BPF
+            # argument kfunc as a trusted typed kernel object.
+            return ('void' if pointer else 'void *') if (
+                pointer or '*' in wrapped) else wrapped
         if kind in ('TYPEDEF', 'CONST', 'VOLATILE', 'RESTRICT'):
             ident = int(re.search(r'type_id=(\d+)', attrs)[1])
             continue
@@ -95,6 +103,33 @@ def signature(types, symbol, declarations=None):
     if len(args) > (10 if ret == 'struct ebpfos_route_pair64' else 11):
         raise ValueError(f'{symbol}: unsupported BTF prototype')
     return ret, args
+
+
+def tagged_pointer_args(types, symbol):
+    """Expanded argument indexes whose BTF pointer carries a type tag."""
+    funcs = [t for t in types.values() if t[0] == 'FUNC' and t[1] == symbol]
+    if len(funcs) != 1:
+        return set()
+    proto = types[int(re.search(r'type_id=(\d+)', funcs[0][2])[1])]
+    indexes = set()
+    index = 0
+    for _, ident in proto[3]:
+        tagged = False
+        seen = set()
+        current = ident
+        while current and current not in seen:
+            seen.add(current)
+            kind, _, attrs, _ = types[current]
+            tagged |= kind == 'TYPE_TAG'
+            if kind not in ('PTR', 'TYPEDEF', 'CONST', 'VOLATILE',
+                            'RESTRICT', 'TYPE_TAG'):
+                break
+            current = int(re.search(r'type_id=(\d+)', attrs)[1])
+        name = type_name(types, ident, set())
+        if tagged and '*' in name:
+            indexes.add(index)
+        index += 2 if name == 'struct ebpfos_route_pair64' else 1
+    return indexes
 
 
 def arg_kfunc(symbol, index):
@@ -172,6 +207,11 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         identity = identity_contracts.get(symbol)
         refined = pointer_refinements.get(symbol, {})
         field = field_contracts.get(symbol)
+        tagged = tagged_pointer_args(types, symbol) if types is not None else set()
+        if ((output and output[0] in tagged) or
+                (field and field[0] in tagged) or
+                any(int(index) in tagged for index in refined)):
+            raise ValueError(f'{symbol}: tagged pointer cannot use a typed access contract')
         if pair_result and (output or identity is not None or field or len(args) > 10):
             raise ValueError(f'{symbol}: pair result cannot share an output contract')
         if field and (output or len(field) != 3 or
