@@ -5,7 +5,6 @@ work=${M3_VERSION_WORK:-"$root/.build/m3-g-migrate"}
 run=${M3_PIPE_VERSION_RUN:-"$root/results/m3-pipe-version-canonical-20261004"}
 build=${M3_VERSION_BUILD:-"$root/.build/kernel-x86_64"}
 bpftool=${M3_BPFTOOL:-"$root/.build/tools/s-bpftool/bpftool"}
-canon=${M3_CANONICAL:-/workspaces/canonical/20261004-f696333e3}
 baseline="$work/arena-baseline"
 mkdir -p "$work" "$run"
 
@@ -35,25 +34,9 @@ python3 "$root/tools/componentizer/migrate/version_gen.py" \
   --new-btf "$work/pipe-buffer-v2.btf" --old-type pipe_buffer \
   --new-type pipe_buffer_v2 --observe-field len \
   --owner-type pipe_inode_info \
+  --component-manifest "$root/experiments/m3-components/manifest.json.gz" \
   --out "$work/pipe-buffer-upgrade.h" \
   --bpf-out "$work/pipe-buffer-upgrade-bpf.h" > "$run/versions.json"
-python3 - "$root" "$bpftool" "$canon/vmlinux.btf" "$run/versions.json" \
-  "$run/canonical-match.json" <<'PY'
-import json
-from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(sys.argv[1]) / "tools/componentizer/discovery"))
-from generate import load_btf
-versions = load_btf(sys.argv[2], sys.argv[3])[0]
-expected = json.loads(Path(sys.argv[4]).read_text())["from"]
-actual = {entry["version"] for entry in versions.get("pipe_buffer", [])}
-if actual != {expected}:
-    raise SystemExit(f"canonical pipe_buffer layout differs: {actual} != {expected}")
-Path(sys.argv[5]).write_text(json.dumps({"type": "pipe_buffer",
-                                        "canonical_version": expected,
-                                        "arena_version": expected,
-                                        "equal": True}, sort_keys=True) + "\n")
-PY
 
 variant="$work/pipe-version-run"
 mkdir -p "$variant/root"

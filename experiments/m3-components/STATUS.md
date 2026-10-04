@@ -19,7 +19,9 @@
   owner reachability, read and mutated length/new field. A writer stayed gated;
   abort resumed native bytes plus its byte in four-vCPU KVM. A generated
   migration error after eight entries also rolled back before publication.
-  Raw: `results/m3-pipe-version-fault-20261004/`; see `VERSIONED-UPGRADE.md`.
+  Generated migration now binds the old BTF layout to the discovered
+  `struct:pipe_buffer` version before code emission. Raw:
+  `results/m3-pipe-version-manifest-20261004/`; see `VERSIONED-UPGRADE.md`.
 - Earlier live eventfd staged migration and rollback also pass in four-vCPU
   KVM: `results/m3-component-version-api-20261004/`.
 - Next: publish a versioned provider and exercise read/write. Current pipe

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from version_gen import migration, owner_pointer, type_shape
+from version_gen import bind_component, migration, owner_pointer, type_shape
 
 
 def fixture(path, name, added, callback_arg, parameter_name):
@@ -44,6 +44,17 @@ def main():
                                       "new_offset": 8, "size": 8}
         assert "#define GM_OBSERVED_OFFSET 8" in source
         assert "memcpy((char *)target + 0, (const char *)source + 0, 8)" in source
+        component = {"components": [{"id": "struct:state", "object_type": "state",
+                                     "owned_type_version": report["from"]}]}
+        assert bind_component(report.copy(), "state", component)["component"] == \
+            "struct:state"
+        component["components"][0]["owned_type_version"] = "wrong-layout"
+        try:
+            bind_component(report.copy(), "state", component)
+        except ValueError as error:
+            assert "layout differs" in str(error)
+        else:
+            raise AssertionError("mismatched component layout accepted")
         owner_types = {
             1: {"kind": "STRUCT", "name": "state", "size": 16},
             2: {"kind": "PTR", "type_id": 1},

@@ -7,6 +7,7 @@ generation; such changes need an explicit migration policy.
 """
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -229,6 +230,18 @@ def migration(bpftool, old_path, new_path, old_name, new_name,
                                          "offset": owner[1]} if owner else None}
 
 
+def bind_component(report, old_name, manifest):
+    components = [item for item in manifest["components"]
+                  if item["object_type"] == old_name]
+    if len(components) != 1:
+        raise ValueError(f"{old_name}: expected one discovered component, found {len(components)}")
+    component = components[0]
+    if component["owned_type_version"] != report["from"]:
+        raise ValueError(f"{old_name}: live BTF layout differs from component version")
+    report["component"] = component["id"]
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bpftool", type=Path, required=True)
@@ -239,6 +252,8 @@ def main():
     parser.add_argument("--observe-field",
                         help="copied 64-bit integer to read from the upgraded object")
     parser.add_argument("--owner-type", help="struct containing one pointer to the old type")
+    parser.add_argument("--component-manifest", type=Path,
+                        help="require the old BTF layout to match its discovered component")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--bpf-out", type=Path,
                         help="macro-only header for a BPF consumer of one added field")
@@ -246,6 +261,10 @@ def main():
     source, report = migration(args.bpftool, args.old_btf, args.new_btf,
                                args.old_type, args.new_type, args.observe_field,
                                args.owner_type)
+    if args.component_manifest:
+        opener = gzip.open if args.component_manifest.suffix == ".gz" else open
+        with opener(args.component_manifest, "rt") as stream:
+            bind_component(report, args.old_type, json.load(stream))
     args.out.write_text(source)
     if args.bpf_out:
         if len(report["added"]) != 1:

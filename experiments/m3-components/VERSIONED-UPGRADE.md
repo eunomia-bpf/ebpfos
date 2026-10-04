@@ -5,6 +5,9 @@
 The pinned canonical BTF and G's pipe arena BTF give `pipe_buffer` the same
 layout version,
 `1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77`.
+The migration generator binds this hash to the discovered
+`struct:pipe_buffer` component before emitting code; a different live BTF
+layout is rejected.
 `run-pipe-version-kvm.sh` generates `pipe_buffer_v2` by adding an eight-byte
 `component_epoch` field at byte 40. The generated migration copies all six
 old BTF fields, including the four-byte `len` field, into the 48-byte layout;
@@ -23,8 +26,8 @@ incremented both in the staged copy; read-back returned the updated XOR. A
 write to the same pipe stayed blocked behind the route gate. After abort, the
 native pipe returned the original 13 bytes followed by that writer's byte.
 The guest reported `G_PIPE_VERSION_RC 0` and `G_GUEST_EXIT status=0`. Raw:
-`results/m3-pipe-version-fault-20261004/guest.log`, `versions.json`,
-`canonical-match.json`, and `qemu-exit-code.txt`.
+`results/m3-pipe-version-manifest-20261004/guest.log`, `versions.json`,
+and `qemu-exit-code.txt`.
 
 The same guest ran an injected failure on a fresh live pipe. After migrating
 eight of 16 entries, the generated migration rejected a one-byte-short

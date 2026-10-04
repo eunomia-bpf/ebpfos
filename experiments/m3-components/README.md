@@ -132,11 +132,11 @@ outputs stay in `.build/m3-g-migrate/`. The generated result is in
 
 Run `sh experiments/m3-components/run-pipe-version-kvm.sh` to migrate the
 owned `pipe_buffer` array from a quiesced pipe. The runner checks that the old
-arena BTF layout hash equals the `pipe_buffer` hash in the pinned canonical
-BTF, generates the added-field migration, and stages the array with the
+arena BTF layout hash equals the discovered component's owned type version
+in the pinned canonical manifest, generates the added-field migration, and stages the array with the
 `pipe_inode_info.bufs` pointer updated. Admitted BPF checks that the selected
 buffer is reachable through the owner and mutates it while a pipe write is gated;
 abort resumes the native pipe and verifies its bytes. The same guest injects
 a generated migration failure after eight entries and checks native recovery.
-Raw output stays in `results/m3-pipe-version-fault-20261004/`. This trial does not publish a
+Raw output stays in `results/m3-pipe-version-manifest-20261004/`. This trial does not publish a
 replacement pipe provider.
