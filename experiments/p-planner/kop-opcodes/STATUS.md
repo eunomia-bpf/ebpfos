@@ -745,3 +745,58 @@ canonical BPF compilations, verifier admissions, or composed functions. In
 the one-root development-image diagnostic, removing the premature preflight
 and applying existing dead-entry cleanup changes 0/1 to 1/1 compiled and
 admitted; no new opcode descriptor landed in this step.
+
+## Balanced PUSHF64/POP64r source binding (2026-10-04)
+
+Compiler commit `a501c028` recognizes an exactly balanced LLVM MC
+`PUSHF64` then `POP64r` sequence into the bound output register and emits
+the existing nullary RFLAGS-read KOperation. It accepts the hub's
+`# __raw_save_flags; pushf; pop $0` source form by opcode and operands, not
+by template text. A third `nop` instruction and an image without the
+descriptor ID remain unmapped in the focused test. Image ID discovery checks
+that both the descriptor and its proof service have the `u64()` BTF
+signature; the pinned canonical image supplies ID 29738 and the development
+image supplies ID 61509. The standalone `pushf` stack effect remains unready.
+
+The source-lifted three-instruction BPF program passed the stock verifier in
+the development image's real four-vCPU KVM guest (image SHA256
+`ede72757d21621a5537a2f1d833591ce9ff628a6dab70b1b4a712fccb8a64a8f`).
+The JIT contained one bound `pushfq; popq %rax` sequence, and 16 return-value
+checks passed on each of four vCPUs. Raw verifier, JIT and execution output:
+`results/p-kop-opcodes/pushf-binding-20261004/kvm-current/guest.log`.
+The pinned canonical image admitted the same image-bound program and emitted
+one native sequence, but `BPF_PROG_TEST_RUN` for its syscall program returned
+`ENOTSUPP` (errno 524); its raw failed execution probe is retained in
+`kvm-canonical/guest.log`. Native execution is claimed only for the
+development-image guest.
+
+The complete ordinary 1,031-root canonical matching-image rerun at
+`a501c028` produced **265 BPF objects and 95 stock-verifier admissions**
+in three four-vCPU KVM batches, equal to the published ordinary standard
+phase. Raw output: `results/q-kop-pushf-canonical-20261004/standard/`.
+Source preflight still runs before MC lowering and marks 737 roots blocked;
+this ordinary run therefore cannot observe the new balanced-pair binding
+for those roots. The previous six dead-entry retries were not repeated, so
+the published completed standard total of 101 admissions is not a fresh
+result from this rerun.
+
+For a focused per-function native-callee cut without premature preflight,
+38 canonical roots whose own bodies contain that balanced pair were compiled
+under the same pinned IR, image and features. Five emitted BPF objects and
+four passed stock-verifier load in one four-vCPU guest. The immediate parent
+`8db4ee88` failed to compile `kernel_fpu_end`; `a501c028` compiled it and
+its object contains the canonical PUSHF64 ID. The newly compiled root then
+failed verifier load at `R0 cannot write into rdonly_mem` on a per-CPU bool
+store, independent of the flags read. The other four passing objects were
+already codegen passes at an older pre-binding revision. Raw paired output:
+`results/p-kop-opcodes/pushf-binding-20261004/cut-parent-one/`,
+`cut-new/` and its `guests/0/guest.log`.
+
+`switch_mm_irqs_off` still fails codegen on other inline assembly, including
+per-CPU forms and a CR3 write with no verifier-checked page-table authority.
+The selected INVLPGB/TLBSYNC and PKRU operations remain absent on this CPU;
+STAC/CLAC remain unready for lack of a stock-verifier AC scope. **Measured
+movement attributable to this landing: one additional BPF-compiled root in
+the focused canonical cut, zero additional stock-verifier admissions, zero
+additional composed BusyBox functions, and zero first-reason hub roots
+unblocked in the ordinary standard closure.**
