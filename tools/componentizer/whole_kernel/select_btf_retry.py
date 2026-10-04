@@ -21,6 +21,11 @@ def coverage(folder):
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
+def source_ir(folder, inputs):
+    origin = folder / "indirect-origin.json"
+    return json.loads(origin.read_text())["ir"] if origin.exists() else inputs["ir"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("list", "select"))
@@ -44,7 +49,9 @@ def main():
     retry_dir = args.other
     original = json.loads((args.baseline / "inputs.json").read_text())
     retried = json.loads((retry_dir / "inputs.json").read_text())
-    for key in ("ir", "image", "link_unit", "revision", "f_revision"):
+    if source_ir(args.baseline, original) != source_ir(retry_dir, retried):
+        parser.error("retry source ir differs from baseline")
+    for key in ("image", "link_unit", "revision", "f_revision"):
         if original.get(key) != retried.get(key):
             parser.error(f"retry {key} differs from baseline")
     if not retried.get("prune_dead_entry", retried.get("dead_symbol_prune", False)):

@@ -18,6 +18,11 @@ The pinned first standard baseline used `M2_PASS_REVISION=b691a797`,
 `p_source_table` values as the first four positional `run-current.sh` inputs,
 followed by a fresh raw output directory. A lane I round additionally sets
 `M2_TYPED_DISPATCH_PLUGIN` and the manifest's `native_addresses` path.
+A per-function cut round sets `M2_CUT_NATIVE_CALLEES=1` and
+`M2_NATIVE_ADDRESSES` to that same matching-image path, with
+`M2_DRIVER_REVISION=0679b774` or a later commit containing U's cut. The
+typed plugin is optional in cut mode; the committed driver otherwise builds
+the indirect pass from `M2_PASS_REVISION`.
 
 The recipes below document earlier measurement cohorts and their historical
 inputs.
