@@ -30,11 +30,10 @@
   exercise from 18 to 19: 398 compiled calls, zero fallbacks, identical
   BusyBox output in four-vCPU KVM. `should_flush_tlb` ran twice.
   Raw: `results/r-void-refinement-20261003/twentyone/console.log`.
-- By-value single-integer BTF wrappers add two ABI-eligible names (95 to 97
-  on this image). Four-vCPU trials rejected both new providers; existing 24
-  admitted and 22 exercised, with native-identical output in the 25-name
-  trial. Raw: `results/r-byval-scalar-20261004/`.
-- Blocker sequence for this oracle: single-vCPU boot from missing ACPI
-  (fixed); missing `.data..ro_after_init` map for `mprotect_folio_pte_batch`;
-  nullable RCU `cred` dereference for `in_group_p`. Stop this oracle attempt.
-- Route +0/+0; full set 260 compiled / 101 verified (+0/+0); image non-LTO.
+- Two-register BTF struct arguments and results use the existing L1
+  writeback route. `timestamp_truncate` adds 95 compiled calls. Four-vCPU
+  KVM: 25 admitted, 23 exercised, 682 calls, zero fallbacks, identical
+  BusyBox output. Raw: `results/r-pair-result-20261004/twentyfive/console.log`.
+- Route gain: 24 to 25 admitted, 22 to 23 exercised; BTF eligibility 97 to
+  99 on this image. Full standard set 260 compiled / 101 verified (+0/+0);
+  separate lane I set 276 / 109. This diagnostic image is non-LTO.

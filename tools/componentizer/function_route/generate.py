@@ -59,6 +59,10 @@ def type_name(types, ident, declarations, pointer=False):
                 field = type_name(types, members[0][1], declarations)
                 if field in (f'u{size * 8}', f's{size * 8}'):
                     return field
+            if size == 16 and len(members) == 2 and [m[2] for m in members] == [0, 64]:
+                fields = [type_name(types, m[1], declarations) for m in members]
+                if all(field in ('u64', 's64') for field in fields):
+                    return 'struct ebpfos_route_pair64'
         if kind in ('STRUCT', 'UNION'):
             raise ValueError(f'BTF type {ident} is a by-value {kind}')
         if kind not in ('INT', 'ENUM', 'ENUM64'):
@@ -79,11 +83,17 @@ def signature(types, symbol, declarations=None):
         raise ValueError(f'{symbol}: expected one BTF FUNC, found {len(funcs)}')
     proto_id = int(re.search(r'type_id=(\d+)', funcs[0][2])[1])
     kind, _, attrs, params = types[proto_id]
-    # The final frame word carries the current invocation's output token.
-    if kind != 'FUNC_PROTO' or len(params) > 11:
+    # The final frame word carries the invocation token; a pair result also
+    # reserves frame word 10 for its temporary return buffer.
+    if kind != 'FUNC_PROTO':
         raise ValueError(f'{symbol}: unsupported BTF prototype')
     ret = type_name(types, int(re.search(r'ret_type_id=(\d+)', attrs)[1]), declarations)
-    args = [type_name(types, ident, declarations) for _, ident in params]
+    args = []
+    for _, ident in params:
+        name = type_name(types, ident, declarations)
+        args.extend(('u64', 'u64') if name == 'struct ebpfos_route_pair64' else (name,))
+    if len(args) > (10 if ret == 'struct ebpfos_route_pair64' else 11):
+        raise ValueError(f'{symbol}: unsupported BTF prototype')
     return ret, args
 
 
@@ -144,6 +154,7 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         '#include <linux/module.h>',
         '',
         *sorted(declarations),
+        'struct ebpfos_route_pair64 { u64 word0; u64 word1; };',
         '',
     ]
     if direct_ftrace:
@@ -157,9 +168,12 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
     field_writebacks = []
     for number, (symbol, (ret, args)) in enumerate(zip(symbols, signatures)):
         output = output_contracts.get(symbol)
+        pair_result = ret == 'struct ebpfos_route_pair64'
         identity = identity_contracts.get(symbol)
         refined = pointer_refinements.get(symbol, {})
         field = field_contracts.get(symbol)
+        if pair_result and (output or identity is not None or field or len(args) > 10):
+            raise ValueError(f'{symbol}: pair result cannot share an output contract')
         if field and (output or len(field) != 3 or
                       not 0 <= field[0] < len(args) or '*' not in args[field[0]] or
                       field[1] < 0 or field[2] not in (1, 2, 4, 8)):
@@ -198,9 +212,13 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         values = ', '.join(f'a{i}' for i in range(len(args)))
         call = f'({values})'
         fnptr = f'{ret} (*)({", ".join(args) or "void"})'
-        frame_values = ', '.join(
+        frame_words = [
             f'(u64)(unsigned long)a{i}' if '*' in arg else f'a{i}'
-            for i, arg in enumerate(args))
+            for i, arg in enumerate(args)]
+        if pair_result:
+            frame_words += ['0'] * (10 - len(frame_words))
+            frame_words.append('(u64)(unsigned long)&pair_result')
+        frame_values = ', '.join(frame_words)
         require_full_output = any('*' in arg for arg in args) or (
             ret != 'void' and ('*' in ret or ret.endswith('64')))
         for index, arg in enumerate(args):
@@ -219,6 +237,9 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
         if output:
             writebacks.extend((writeback_kfunc(symbol, word), number, output[0], word)
                               for word in range((output[1] + 7) // 8))
+        if pair_result:
+            writebacks.extend((writeback_kfunc(symbol, word), number, 10, word)
+                              for word in range(2))
         if field:
             field_writebacks.append((field_kfunc(symbol), number))
         if direct_ftrace:
@@ -227,15 +248,18 @@ def generate(types, symbols, saved_signatures=None, direct_ftrace=False,
             f'static struct ebpfos_function_route *route_{number};',
             f'static noinline notrace {ret} stub_{number}({declarations})',
             '{',
+            *(['\tstruct ebpfos_route_pair64 pair_result = {};'] if pair_result else []),
             f'\tu64 args[12] = {{ {frame_values} }};',
             '\tu64 result;',
-            (f'\tif (ebpfos_function_route_call_{"inout" if copyin else "writeback"}'
+            (f'\tif (ebpfos_function_route_call_writeback'
+             f'(route_{number}, args, 10, 16, &result))' if pair_result else
+             f'\tif (ebpfos_function_route_call_{"inout" if copyin else "writeback"}'
              f'(route_{number}, args, {output[0]}, {output[1]}, &result))' if output else
              f'\tif (ebpfos_function_route_call_field(route_{number}, args, '
              f'{field[0]}, {field[1]}, {field[2]}, &result))' if field else
              f'\tif (ebpfos_function_route_call(route_{number}, args, '
              f'{str(require_full_output).lower()}, &result))'),
-            ('\t\treturn;' if ret == 'void' else
+            ('\t\treturn pair_result;' if pair_result else '\t\treturn;' if ret == 'void' else
              f'\t\treturn ({ret})' + ('(unsigned long)' if '*' in ret else '') + 'result;'),
             (f'\t(({fnptr})ebpfos_function_route_native(route_{number})){call};'
              if ret == 'void' else

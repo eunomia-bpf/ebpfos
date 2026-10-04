@@ -291,3 +291,12 @@ argument or result register, matching the linked LLVM prototype. Larger,
 multi-field, pointer-field, and union values remain unsupported. ABI
 eligibility alone does not imply stock-verifier admission; the KVM trial is
 recorded in `runtime/composed-canonical.md`.
+
+For a by-value BTF struct of exactly two 64-bit integer fields at offsets
+zero and eight, the x86-64 stub carries each argument word in its own register.
+For such a result, L1 stages both words through the existing writeback kfuncs
+into a stub-local return value and commits them only after a successful call.
+The linker uses LLVM's inliner because the BPF backend cannot emit an aggregate
+subprogram return; the original source body and its verifier-visible
+instructions remain intact. The four-vCPU `timestamp_truncate` result is in
+`runtime/composed-canonical.md`.

@@ -19,14 +19,21 @@ from field_contract import contract as infer_field_contract, stage_store
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
                 nullable_checked_pointers=False, output_contract=None,
                 identity_result_arg=None):
+    pair_result = ret == 'struct ebpfos_route_pair64'
+    if pair_result and (output_contract or identity_result_arg is not None):
+        raise ValueError(f'{symbol}: pair result cannot share an output contract')
     copyin_words = bool(output_contract and len(output_contract) == 3 and
                         output_contract[2] == 'copyin_words')
     copyin = bool(output_contract and len(output_contract) == 3 and
                   output_contract[2] in ('copyin', 'copyin_words'))
     escaped = re.escape(symbol)
-    match = re.search(rf'^define\s+.*?\b(fastcc\s+)?(?:i\d+|ptr|void)\s+@{escaped}\(', ir, re.M)
+    match = re.search(
+        rf'^define\s+.*?(fastcc\s+)?(\{{ i64, i64 \}}|i\d+|ptr|void)\s+@{escaped}\(',
+        ir, re.M)
     if not match:
         raise ValueError(f'{symbol}: definition missing from lowered IR')
+    if pair_result and match[2] != '{ i64, i64 }':
+        raise ValueError(f'{symbol}: BTF pair disagrees with source return')
     depth = 0
     params = []
     start = match.end()
@@ -83,6 +90,8 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
     def llvm_type(value):
         if value == 'void':
             return 'void'
+        if value == 'struct ebpfos_route_pair64':
+            return '{ i64, i64 }'
         if '*' in value:
             return 'ptr'
         return 'i' + value[1:]
@@ -101,7 +110,9 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         *([f'declare ptr @ebpfos_function_arg_{output_contract[0]}_word{word}(i64)'
            for word in range(output_contract[1] // 8)] if copyin_words else []),
         *([f'declare void @ebpfos_function_writeback_{i}(i64, i64)'
-           for i in range((output_contract[1] + 7) // 8)] if output_contract else []),
+           for i in range((output_contract[1] + 7) // 8)] if output_contract else
+          [f'declare void @ebpfos_function_writeback_{i}(i64, i64)'
+           for i in range(2)] if pair_result else []),
         'define i32 @ebpfos_function_entry(ptr %ctx) section "raw_tracepoint/ebpfos_function" {',
         'entry:',
         '  %tokenptr = getelementptr i64, ptr %ctx, i64 11',
@@ -212,7 +223,15 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
     else:
         out.append(f'  %result = call {calling}{llvm_type(ret)} @{symbol}({", ".join(values)})')
         out += writeback()
-        if '*' in ret:
+        if pair_result:
+            out += [
+                '  %resultword0 = extractvalue { i64, i64 } %result, 0',
+                '  %resultword1 = extractvalue { i64, i64 } %result, 1',
+                '  call void @ebpfos_function_writeback_0(i64 %token, i64 %resultword0)',
+                '  call void @ebpfos_function_writeback_1(i64 %token, i64 %resultword1)',
+                '  call void @ebpfos_function_output(i64 %token, i64 0)',
+            ]
+        elif '*' in ret:
             if identity_result_arg is not None:
                 out.append('  call void @ebpfos_function_result_identity'
                            '(i64 %token, ptr %result)')
@@ -223,7 +242,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
             value = '%return'
         else:
             value = '%result'
-        if '*' not in ret:
+        if not pair_result and '*' not in ret:
             out.append(f'  call void @ebpfos_function_output(i64 %token, i64 {value})')
     out += ['  ret i32 0']
     if needed - nullable or output_contract:
@@ -236,12 +255,13 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
                      output_contract=None, identity_result_arg=None,
                      pointer_refinements=None, field_contract=None):
     pointer_refinements = pointer_refinements or {}
+    pair_result = ret == 'struct ebpfos_route_pair64'
     copyin_words = bool(output_contract and len(output_contract) == 3 and
                         output_contract[2] == 'copyin_words')
     pointers = [(i, arg) for i, arg in enumerate(args)
                 if '*' in arg and (needed_pointer_args is None or i in needed_pointer_args)
                 and (not copyin_words or i != output_contract[0])]
-    if not pointers and '*' not in ret and not output_contract and not field_contract:
+    if not pointers and '*' not in ret and not output_contract and not field_contract and not pair_result:
         return None
     out = ['#include "vmlinux.h"']
     for index, arg in pointers:
@@ -286,8 +306,8 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
             f'  {name}(token, value);',
             '}',
         ]
-    if output_contract:
-        for word in range((output_contract[1] + 7) // 8):
+    if output_contract or pair_result:
+        for word in range(2 if pair_result else (output_contract[1] + 7) // 8):
             name = writeback_kfunc(symbol, word)
             out += [
                 f'extern void {name}(u64 token, u64 value) '
@@ -320,6 +340,17 @@ def export_source_body(ir, symbol):
     pattern = rf'(?m)^(define )(?:(internal|private) )(?=[^\n]*@{escaped}\()'
     exported, count = re.subn(pattern, r'\1', ir, count=1)
     return exported if count else ir
+
+
+def inline_pair_source(ir, symbol):
+    """Let LLVM inline a two-register return unsupported as a BPF subcall."""
+    escaped = re.escape(symbol)
+    pattern = rf'(?m)^define[^\n]*@{escaped}\([^\n]*\)'
+    inlined, count = re.subn(pattern, lambda match: match[0] + ' alwaysinline', ir,
+                             count=1)
+    if count != 1:
+        raise ValueError(f'{symbol}: source definition missing for aggregate inline')
+    return inlined
 
 
 def main():
@@ -387,9 +418,12 @@ def main():
                                  args.nullable_checked_pointers, output_contract,
                                  identity_result_arg))
     source_ir = work / 'function-source.ll'
-    source_ir.write_text(export_source_body(
+    source_body = export_source_body(
         stage_store(ir, args.symbol, field_contract) if field_contract else ir,
-        args.symbol))
+        args.symbol)
+    if ret == 'struct ebpfos_route_pair64':
+        source_body = inline_pair_source(source_body, args.symbol)
+    source_ir.write_text(source_body)
     run('llvm-as', str(source_ir), '-o', str(source))
     run('clang', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
         '-emit-llvm', '-c', str(Path(__file__).with_name('output.c')),
@@ -423,7 +457,9 @@ def main():
             '-passes=ebpfos-lower-const-tables,verify', str(linked),
             '-o', str(lowered))
         linked = lowered
-    run('opt', '-passes=internalize,globaldce,verify',
+    passes = ('always-inline,' if ret == 'struct ebpfos_route_pair64' else '') + \
+             'internalize,globaldce,verify'
+    run('opt', '-passes=' + passes,
         '-internalize-public-api-list=ebpfos_function_entry,f_probe_license,p_entry_root,ebpfos_component_arena',
         str(linked), '-o', str(trimmed))
     compiled = subprocess.run(

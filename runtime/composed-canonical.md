@@ -437,3 +437,64 @@ Measured composed participation stayed **24/101 admitted and 22 exercised**
 stock verified** (**+0/+0**). Total calls are scheduling and command-window
 dependent. This diagnostic kernel was non-LTO while provider source units
 came from the prior LTO image, so it is not a matching-image LTO result.
+
+## Two-register aggregate arguments and results
+
+The BTF ABI generator now accepts a 16-byte struct with exactly two 64-bit
+integer fields at offsets zero and eight. Its argument words occupy separate
+x86-64 registers. A returned pair uses a stub-local temporary in frame word
+10; the existing L1 writeback route stages both words and copies them only
+after successful dispatch. The BPF entry calls the original source body,
+inlined by LLVM because the BPF backend cannot emit aggregate subprogram
+returns. The generic x86 pass lowered the source's signed remainder into
+ordinary unsigned arithmetic before BPF codegen. No verifier budget or
+kernel source behavior changed.
+
+`timestamp_truncate` compiled, passed the guest's stock verifier, and made
+**95 compiled calls**. In a real four-vCPU, 3-GiB KVM guest, all **25**
+selected providers admitted and **23** were exercised; they made **682**
+compiled calls, with zero native fallbacks and trace drops/overruns. Native
+and substituted BusyBox output matched exactly, `first_divergence=-1`, and
+`COMPOSED_GUEST_EXIT 0`. Raw:
+`results/r-pair-result-20261004/twentyfive/console.log`. Image SHA-256:
+`48c1ad14c63425a9b955b22a653733802a7d52a830d831d52143714eb2739326`.
+All 96 generated stub signatures matched the final image BTF. The 101-name
+cohort's BTF ABI eligibility on this diagnostic image moved **97 to 99**.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 34 |
+| `__x64_sys_rseq` | 8 |
+| `arch_cpu_idle_exit` | 67 |
+| `bprm_stack_limits` | 8 |
+| `calc_wheel_index` | 7 |
+| `can_vma_merge_left` | 58 |
+| `can_vma_merge_right` | 34 |
+| `choose_idle_cpu` | 25 |
+| `d_flags_for_inode` | 16 |
+| `d_op_flags` | 12 |
+| `exact_match` | 0 |
+| `fast_mix` | 2 |
+| `inode_just_drop` | 12 |
+| `irq_fpu_usable` | 2 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 24 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 126 |
+| `rw_verify_area` | 70 |
+| `set_normalized_timespec64` | 14 |
+| `shmem_file_open` | 11 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 17 |
+| `timestamp_truncate` | 95 |
+| `tracefs_d_revalidate` | 18 |
+
+Composed admission moved **24 to 25 of 101** and live exercise **22 to 23**.
+The 682-call total is workload and scheduling dependent and is not a
+controlled delta from the previous 893-call failed trial. The latest complete
+standard-driver census remains **260/999 compiled and 101/999 verified**
+(**+0/+0** from this route-only change); lane I's separate compiler
+configuration reports **276/999 and 109/999** and has not been composed with
+these stubs. This image is non-LTO with provider IR from an earlier LTO image,
+so it is not a strict matching-image LTO result. The remaining 76 verified
+functions are not claimed as composed.

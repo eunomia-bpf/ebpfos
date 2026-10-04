@@ -12,6 +12,36 @@ from field_contract import contract as field_contract, stage_store
 
 
 class SourcePrototypeTest(unittest.TestCase):
+    def test_two_register_struct_argument_and_result(self):
+        btf = {
+            1: ['INT', 'long', 'size=8 bits_offset=0 nr_bits=64 encoding=SIGNED', []],
+            2: ['STRUCT', 'pair', 'size=16 vlen=2',
+                [('first', 1, 0), ('second', 1, 64)]],
+            3: ['STRUCT', 'inode', 'size=8 vlen=1', [('value', 1, 0)]],
+            4: ['PTR', '', 'type_id=3', []],
+            5: ['FUNC_PROTO', '', 'ret_type_id=2 vlen=2', [('pair', 2), ('inode', 4)]],
+            6: ['FUNC', 'target', 'type_id=5 linkage=global', []],
+        }
+        ret, args = signature(btf, 'target')
+        self.assertEqual((ret, args), ('struct ebpfos_route_pair64',
+                                      ['u64', 'u64', 'struct inode *']))
+        ir = ('define { i64, i64 } @target(i64 %first, i64 %second, ptr %inode) {\n'
+              ' %a = insertvalue { i64, i64 } poison, i64 %first, 0\n'
+              ' %b = insertvalue { i64, i64 } %a, i64 %second, 1\n'
+              ' ret { i64, i64 } %b\n}\n')
+        entry = build_entry(ir, 'target', ret, args)
+        self.assertIn('call { i64, i64 } @target(i64 %v0, i64 %v1, ptr null)', entry)
+        self.assertIn('extractvalue { i64, i64 } %result, 1', entry)
+        self.assertIn('ebpfos_function_writeback_1', entry)
+        helper = build_arg_helper('target', ret, args)
+        self.assertIn('ebpfos_function_writeback_1', helper)
+        stub = generate(btf, ['target'])
+        self.assertIn('args, 10, 16, &result', stub)
+        self.assertIn('return pair_result;', stub)
+        btf[2][3][1] = ('second', 1, 32)
+        with self.assertRaisesRegex(ValueError, 'by-value STRUCT'):
+            signature(btf, 'target')
+
     def test_single_integer_member_by_value_uses_scalar_register(self):
         btf = {
             1: ['INT', 'unsigned int', 'size=4 bits_offset=0 nr_bits=32 encoding=(none)', []],
