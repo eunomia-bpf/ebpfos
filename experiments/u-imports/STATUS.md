@@ -21,9 +21,14 @@
   permission falls **276 to 271**, exclusive map stays **20**, and
   KOperation permission stays **0**. See `CUT-TYPED-REGISTRATION.md`, raw
   `results/u-pointer-kfunc-20261004/`.
+- Closing libbpf's writable arena preparation mapping before component
+  load preserves the kernel's exclusive map lease. On the newer restored
+  1,031-function cut, a paired full KVM run moves **869 / 190 to 869 / 205**
+  with map lease first barriers **25 to 0**. See `MAP-LEASE.md`, raw
+  `results/u-map-lease-20261004/`.
 - Next: source-backed ownership and size contracts for deferred imports,
-  missing-BTF native callees, and the 20 map lease cases. No new compiled
-  export became admissible this round. Latest separate composed route:
+  missing-BTF native callees, and provider propagation from the 15 newly
+  admitted functions. Latest separate composed route:
   23 substituted / 20 exercised; runtime `D_L` was not rerun.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.

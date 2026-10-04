@@ -49,6 +49,12 @@ remain deferred. The generated IDs share the one syscall-hook set with the
 first denied imports without changing the kernel's capacity. Results are in
 `CUT-KFUNC-REGISTRATION.md` and `CUT-TYPED-REGISTRATION.md`.
 
+For component arena maps, the libbpf loader releases its writable
+initialization mapping before program load so the kernel can grant an
+exclusive map lease. See `MAP-LEASE.md` for the paired KVM result. To
+compare frozen static libbpf variants with `load_cut_set.py`, set
+`F_LIBBPF_STATIC` to the archive path.
+
 For BTF-visible native calls wider than five arguments, rerun the cut with
 `run.py --wide-abi-fallback` and select only guest-admitted retry objects with
 `experiments/u-imports/select_wide_retry.py`. The compiler keeps the wide

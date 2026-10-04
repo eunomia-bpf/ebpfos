@@ -64,8 +64,9 @@ def main():
                 raise RuntimeError(f"guest {number} used a different kernel image")
         else:
             (folder / "cases.json").write_text(json.dumps(cases) + "\n")
-            env = {**os.environ, "F_USE_L1": "1", "F_CASE_TIMEOUT": "60",
-                   "F_LIBBPF_STATIC": str((ROOT / ".build/libbpf-syscall-probe/build/libbpf.a"))}
+            env = {**os.environ, "F_USE_L1": "1", "F_CASE_TIMEOUT": "60"}
+            env.setdefault("F_LIBBPF_STATIC", str(
+                ROOT / ".build/libbpf-syscall-probe/build/libbpf.a"))
             with (folder / "driver.log").open("w") as log:
                 subprocess.run(["sh", str(ROOT / "experiments/f-per-function/run-kvm.sh"),
                                 str(folder), str(args.image.resolve())], cwd=ROOT,
