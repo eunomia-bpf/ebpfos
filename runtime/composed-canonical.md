@@ -817,3 +817,62 @@ On the same cohort, composed participation moved **23 to 25 (+2)**. Call
 totals vary with guest scheduling. The two new functions contributed 48
 compiled calls in this window. The route image uses the stock verifier;
 arena compatibility provides isolation, not verification.
+
+## Matching libbpf global-data probe
+
+The composed runner now links the same syscall-probe libbpf archive as U's
+cut verifier loader. The pinned guest has `CONFIG_NET=n`, so libbpf's usual
+socket-filter probe falsely reports that global-data maps are unsupported.
+With system libbpf, a 129-object diagnostic selected 25 and rejected global
+data references as maps that were never created. With the matching libbpf,
+those objects reached the stock verifier; for example `copy_fs_struct`
+advanced from a missing `.bss` map to the denied native
+`kmem_cache_alloc_noprof` call. The full 129-object diagnostic still enabled
+25. Raw: `results/r-f696-cut-route-20261004/round5-static-diagnostic129/`.
+
+A provider-expanded trial rebuilt the 27 newly admitted roots against the
+current 167-admitted callee set. Seven new variants plus the existing 25 were
+tried together, but none of the seven passed the route image's stock verifier.
+Raw: `results/r-f696-cut-route-20261004/round5-provider-all-diagnostic/`.
+The final 25-provider four-vCPU KVM rerun passed with **25 composed, 21
+exercised, 778 compiled calls, 19 native fallbacks, zero native-import calls**
+and byte-identical BusyBox output (`first_divergence=-1`, guest exit 0).
+The libbpf archive SHA-256 is
+`358c6193ad6fa84466e9c19fe7032622d2e9cdd5dd1d7047b39f36a5d144f0c5`.
+Raw: `results/r-f696-cut-route-20261004/round5-static-final25/`.
+
+| Compiled function | Calls | Native fallbacks |
+| --- | ---: | ---: |
+| `__accumulate_pelt_segments` | 22 | 0 |
+| `__x64_sys_rseq` | 4 | 0 |
+| `arch_cpu_idle_exit` | 71 | 0 |
+| `bprm_stack_limits` | 4 | 0 |
+| `calc_wheel_index` | 13 | 0 |
+| `can_vma_merge_left` | 30 | 0 |
+| `can_vma_merge_right` | 18 | 0 |
+| `choose_idle_cpu` | 26 | 0 |
+| `d_flags_for_inode` | 6 | 0 |
+| `d_op_flags` | 4 | 0 |
+| `exact_match` | 0 | 0 |
+| `fast_mix` | 76 | 0 |
+| `inode_just_drop` | 4 | 0 |
+| `irq_fpu_usable` | 1 | 0 |
+| `is_mergeable_anon_vma` | 0 | 0 |
+| `is_valid_gup_args` | 0 | 12 |
+| `kernfs_active` | 20 | 0 |
+| `ksoftirqd_should_run` | 0 | 0 |
+| `rcu_is_cpu_rrupt_from_idle` | 336 | 0 |
+| `rw_verify_area` | 49 | 7 |
+| `set_normalized_timespec64` | 6 | 0 |
+| `shmem_file_open` | 5 | 0 |
+| `sigaction_compat_abi` | 13 | 0 |
+| `timestamp_truncate` | 52 | 0 |
+| `tracefs_d_revalidate` | 18 | 0 |
+
+The three diagnostic blockers in order were skipped global-data maps,
+stock-verifier pointer or denied-import errors after the loader correction,
+and route codegen or verifier errors in the expanded-provider variants.
+No verifier settings changed. The latest pinned selected cut remains
+**867 compiled / 167 admitted**; this loader correction changed neither
+count, and composed participation remains **25 (+0)**. The call count differs
+from the earlier 710-call window because guest scheduling varies.

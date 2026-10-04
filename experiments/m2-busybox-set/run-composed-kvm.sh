@@ -6,6 +6,16 @@ image=$(realpath "${1:?route kernel image required}")
 objects=$(realpath "${2:?real-argument object directory required}")
 out=$(realpath -m "${3:?raw result directory required}")
 mkdir -p "$out"
+libbpf=${COMPOSED_LIBBPF_STATIC:-"$root/.build/libbpf-syscall-probe/build/libbpf.a"}
+if [ ! -f "$libbpf" ]; then
+	[ -z "${COMPOSED_LIBBPF_STATIC:-}" ] || {
+		echo "missing composed libbpf archive: $libbpf" >&2
+		exit 1
+	}
+	sh "$root/tools/componentizer/whole_kernel/build-libbpf-syscall-probe.sh" \
+		"$root/.build/libbpf-syscall-probe" > "$out/libbpf-build.log" 2>&1
+fi
+libbpf=$(realpath "$libbpf")
 work=$(mktemp -d /tmp/m2-composed.XXXXXX)
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1], ignore_errors=True)" "$work"' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt" "$work/root/proc" "$work/root/sys/kernel/tracing"
@@ -17,7 +27,7 @@ cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	${command_define:+"$command_define"} \
 	-I"$root/kernel/tools/lib" -I"$root/kernel/include/uapi" \
 	-o "$work/root/bin/runner" "$root/experiments/m2-busybox-set/composed-runner.c" \
-	-l:libbpf.so.1 -lelf -lz
+	"$libbpf" -lelf -lz -lzstd
 cp /usr/bin/busybox "$work/root/bin/busybox"
 ln -s busybox "$work/root/bin/sh"
 for object in "$objects"/*.o; do
@@ -49,6 +59,7 @@ mknod "$work/root/dev/null" c 1 3
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc 2>/dev/null) |
 	gzip -1 > "$work/initramfs.gz"
 sha256sum "$image" > "$out/kernel-image.sha256"
+sha256sum "$libbpf" > "$out/libbpf.sha256"
 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3072M \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 	-kernel "$image" -initrd "$work/initramfs.gz" \
