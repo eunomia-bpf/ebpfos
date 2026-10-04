@@ -40,6 +40,24 @@ more, compiled 2/4 and admitted none. Their retained guest logs are under
 trials used the same effective pinned compiler inputs. No runtime-checked
 fallback is counted as verification.
 
+The table now records each typed trial's *next* class and message. Among the
+95 initial (a) rows, typed entry reaches **22 further (a), 41 (b), 24 (c),
+and eight codegen failures**; 22 + 41 is the 63 import/loader-clear cases
+above. The largest residual (a) cluster is ten scalar dereferences: six
+kernel pointers loaded from diagnostic BPF data, three pointer-to-pointer
+output arguments, and one `void *` source field. A compiler cast cannot turn
+any of those scalar values into a verifier-trusted kernel pointer. Nine more
+are container/offset accesses: three `vfsmount` owner accesses, three
+variable-index accesses, and three negative-offset embedded nodes. The
+matching LTO IR for `path_get` and `mnt_put_write_access` has a byte GEP at
+`vfsmount + 56` while the debug type still names `struct mount *`; typed
+entry reaches the stock verifier's `access beyond struct vfsmount` decision.
+The stock [`bpf_rdonly_cast`](../../kernel/kernel/bpf/verifier.c) produces an
+untrusted pointer and does not prove the enclosing allocation exists, so
+using it to force an admission would not satisfy the static-proof rule. The
+remaining two (a) rows lose per-CPU provenance and one has unbounded
+map-pointer arithmetic. None of these typed retries was selected.
+
 The two additional emitted-form cases exposed by correct map identities,
 `lookup_open` (R11) and `evict` (`callx`), were retried with the existing
 generic static-stack and indirect-dispatch passes. Both retries stopped at

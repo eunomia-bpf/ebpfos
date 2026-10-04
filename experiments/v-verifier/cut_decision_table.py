@@ -95,6 +95,8 @@ def classify(kind, message, origin):
     if re.search(r"ptr_\w+ invalid (?:negative access|variable offset)", message) or \
             "access beyond struct" in message:
         return "a", "typed_container_offset", "container-of or byte-offset struct access", "V"
+    if "invalid mem access 'rcu_ptr_or_null_'" in message:
+        return "b", "nullable_rcu_dereference", "source relies on a nonnull RCU pointer without a proved guard", "V"
     if "only read is supported" in message or "rdonly" in message or \
             "!read_ok" in message:
         return "b", "native_readonly_access", "source writes or reads beyond stock pointer permissions", "V"
@@ -129,19 +131,22 @@ def classify(kind, message, origin):
 def entry_effect(ident, message, typed, typed_coverage):
     attempt = typed_coverage.get(ident)
     if attempt is None:
-        return "not_measured", "-"
+        return "not_measured", "-", "-", "-"
     if attempt["bpf_codegen"] != "pass":
-        return "typed_entry_compile_failed", "-"
+        return "typed_entry_compile_failed", "-", "codegen", "typed_entry_compile_failed"
     result = typed.get(ident)
     if result is None:
-        return "typed_entry_log_not_extracted", "-"
+        return "typed_entry_log_not_extracted", "-", "diagnostic", "typed_entry_log_missing"
     detail = result["fentry_error"] or "-"
     if attempt["verified"] == "pass":
-        return "typed_entry_admitted", detail
+        return "typed_entry_admitted", detail, "admitted", "admitted"
     if detail == "-":
-        return "typed_entry_failed_diagnostic_missing", detail
-    return ("same_rejection_no_admission" if detail == message else
-            "changed_rejection_no_admission"), detail
+        return "typed_entry_failed_diagnostic_missing", detail, "diagnostic", "typed_entry_log_missing"
+    kind = result.get("terminal_kind") or (
+        "libbpf_load" if detail.startswith(("libbpf:", "LOAD_RESULT")) else "verifier")
+    next_decision, next_cluster, _, _ = classify(kind, detail, "")
+    return (("same_rejection_no_admission" if detail == message else
+             "changed_rejection_no_admission"), detail, next_decision, next_cluster)
 
 
 def typed_guest_diagnostics(coverage):
@@ -158,8 +163,8 @@ def typed_guest_diagnostics(coverage):
         guest = guests[-1]
         if guest not in logs:
             logs[guest] = guest.read_text(errors="replace")
-        _, message = terminal(case_text(logs[guest], ident))
-        details[ident] = {"fentry_error": message}
+        kind, message = terminal(case_text(logs[guest], ident))
+        details[ident] = {"fentry_error": message, "terminal_kind": kind}
     return details
 
 
@@ -193,18 +198,20 @@ def main():
         kind, message = terminal(case_text(logs[guest], ident))
         decision, cluster, source_pattern, owner = classify(
             kind, message, origins.get(ident, ""))
-        effect, typed_message = entry_effect(
-            ident, message, typed, typed_coverage) if decision == "a" else ("-", "-")
+        effect, typed_message, typed_decision, typed_cluster = entry_effect(
+            ident, message, typed, typed_coverage) if decision == "a" else ("-", "-", "-", "-")
         rows.append((ident, load["function"], selected[ident]["source"],
                      decision, owner, cluster, source_pattern, kind, message,
-                     effect, typed_message, str(log_path)))
+                     effect, typed_message, typed_decision, typed_cluster,
+                     str(log_path)))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("id", "function", "source", "decision", "owner",
                          "cluster", "source_pattern", "terminal_kind",
                          "terminal_message", "typed_entry_effect",
-                         "typed_entry_terminal", "guest_log"))
+                         "typed_entry_terminal", "typed_next_decision",
+                         "typed_next_cluster", "guest_log"))
         writer.writerows(rows)
     print("rows=" + str(len(rows)),
           " ".join(f"{key}={count}" for key, count in
