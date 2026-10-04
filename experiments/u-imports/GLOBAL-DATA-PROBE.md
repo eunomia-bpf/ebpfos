@@ -36,7 +36,7 @@ new (`kmem_cache_alloc_noprof`, `vfree`, `put_pid`). Earlier retrying the eight
 roots yielded zero admitted because of later pointer, BTF, ABI or native
 permission barriers. Compiled-export binding remains conditional on a fresh
 stock-verifier admission. Runtime `D_L` was not measured in this round; the
-latest separate composed route remains 25 substituted / 21 exercised.
+separate composed route was 26 substituted / 23 exercised at reporting time.
 
 Raw coverage, both first-failure tables, KVM consoles, object staging,
 archive identity, and provider targets:

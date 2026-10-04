@@ -18,10 +18,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--coverage", type=Path, required=True)
     parser.add_argument("--load", type=Path, required=True)
+    parser.add_argument("--source-audit", type=Path, required=True,
+                        help="admitted object audit; only retained source bodies are exports")
     parser.add_argument("--decisions", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--targets-out", type=Path,
                         help="write admitted callees to bind per retry root")
+    parser.add_argument("--previous-targets", type=Path, action="append", default=[],
+                        help="retain source-bearing provider bindings from earlier retries")
     parser.add_argument("--binding-table", type=Path,
                         help="raw cut bindings for newly admitted provider edges")
     parser.add_argument("--prior-load", type=Path,
@@ -30,8 +34,13 @@ def main():
     if bool(args.binding_table) != bool(args.prior_load):
         parser.error("--binding-table and --prior-load must be supplied together")
     compiled = {row["id"]: row for row in read(args.coverage)}
+    source_bodies = {row["id"] for row in read(args.source_audit)
+                     if row["status"] == "source_body"}
     admitted = {row["id"] for row in read(args.load)
                 if row["verified"] == "pass"}
+    if source_bodies - admitted:
+        parser.error("source audit contains a source body without guest admission")
+    admitted &= source_bodies
     exports = {}
     for ident in admitted:
         row = compiled[ident]
@@ -44,6 +53,11 @@ def main():
         match = DENIED.search(row["terminal_message"])
         if match and len(exports.get(match.group(1), ())) == 1:
             frontier.setdefault(row["id"], set()).add(match.group(1))
+    for table in args.previous_targets:
+        for row in read(table):
+            if (row["id"] in compiled and row["id"] not in admitted and
+                    len(exports.get(row["callee"], ())) == 1):
+                frontier.setdefault(row["id"], set()).add(row["callee"])
     if args.binding_table:
         prior = {row["id"] for row in read(args.prior_load)
                  if row["verified"] == "pass"}
