@@ -30,6 +30,77 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Twenty-one-provider timing with inferred pointer contracts
+
+The build helper now passes `S_ROUTE_POINTER_REFINEMENTS` to the generic
+route generator. This lets the same automatic direct-entry generation use
+R's source-inferred pointee contracts, including its new `should_flush_tlb`
+provider, while preserving the native ABI. No replacement body is written
+by hand. The frozen cohort is R's committed `ac217ac1`, twenty-one objects
+from `twentyone-refined`; R has continued growing the set since this run.
+
+The source snapshot, native bodies, config and L1 route `f95274bd0` are
+unchanged from the twenty-provider variant below. Only the generated stubs
+are updated using the committed `ac217ac1` generator and its saved
+word/identity/pointer contracts. All 93 native BTF signatures match.
+Instrumented image SHA-256:
+`f0684469cafd3522bb5e630fd826b11b7987f2694233ac85008b91cf6d491f8d`.
+Native Clang 18.1.3 / `CONFIG_LTO_NONE=y`, LLVM 18.1.3 provider/source timer,
+original gate and conditional diagnostic stores are unchanged. The single
+S kernel build directory is reused; images and IR remain outside results.
+
+Four real four-vCPU KVM guests run handler A, patched A, patched B, handler B
+on this image with TSC, identical objects and the extended BusyBox command
+below. Ordinary native/redirected/linked batches each contain 32 calls;
+concurrent batches contain 1,024 calls with coordinated four-process starts.
+Pooled modes retain 62 ordinary, 248 concurrent and 42 command samples
+after two warmups per guest. Per-call timings include the unchanged Linux
+PELT source body, loop and clock amortization; they are not an isolated
+machine CALL instruction's latency.
+
+| Pooled mode | Handler | Patched entry | Change |
+| --- | ---: | ---: | ---: |
+| Native ns/call | 3.281 | 3.438 | +4.8% |
+| Redirected compiled ns/call | 216.875 | 210.938 | −2.7% |
+| Linked compiled ns/call | 15.312 | 13.750 | −10.2% |
+| Concurrent redirected ns/call | 1,189.571 | 1,173.955 | −1.3% |
+| Composed BusyBox ms | 9.209 | 11.174 | +21.3% |
+
+Ordinary redirected cost moves **−2.7%**, but native control variation is
+larger. Linked timing occurs before route publication, so its variation is
+also a control, not an effect of entry patching. The four CPU groups share
+**377.544 / 4,103.998 / 75.353 / 1,608.810 ms** in execution order; native
+BusyBox medians vary **9.755 / 20.233 / 7.750 / 7.527 ms**. Shared-host
+scheduling materially affects these runs. Patching remains opt-in; neither
+the concurrent reduction nor a BusyBox speedup is established causally.
+As the frozen set grows 20→21, handler composed time moves **6.490→9.209 ms
+(+41.9%)**, with a changed image/set and substantially different scheduling.
+
+All twenty-one providers pass stock admission; each BusyBox window exercises
+**19/21**, up from 18/20. `should_flush_tlb` has **14 / 18 / 34 / 12**
+compiled entries. BusyBox compiled/fallback deltas are **8,744/0, 8,653/0,
+10,495/0, 8,860/0**; `is_mergeable_anon_vma` and `tracefs_d_revalidate`
+remain unexercised. Ordinary call windows have zero fallbacks; concurrent
+PELT windows record **40 / 2 / 0 / 2**, retained in the timings. Full return
+**189**, complete stdout/exit status, forced fallback, re-enable and
+post-drain checks pass. The linked root still processes
+**348,386/1,000,000** verifier instructions (1,372 JIT / 2,216 translated
+bytes); verifier semantics and budgets are unchanged.
+
+On the fixed original native graph (59,192 calls / 989 names), the projected
+native→compiled edges move **359→368**, compiled→native stays **0**, and
+compiled→compiled stays **6**. These are root-set projections on a separate
+native trace, not measured compiled transitions or D_L; direct closures,
+inlining and unobserved calls can change actual boundaries.
+
+Raw: `results/s-composed-perf-20261003/canonical-twentyone-direct-{handler-a,patched-a,patched-b,handler-b}/`
+and `canonical-twentyone-direct-comparison.md`, including configs, generated
+stubs/contracts, object/image hashes, native timer, interval markers and
+per-provider deltas. Latest matching-image full-set result: pass
+`c7172f31fc4a`, driver `679355c8`,
+`results/m2-canonical-u-c717-20261003`: **260/999 compiled / 101/999 stock
+verified; this S change moves those counts +0/+0**.
+
 ## Twenty-provider three-path timing with a pinned L1 source
 
 The build helper now supports `S_ROUTE_KERNEL_REVISION` and

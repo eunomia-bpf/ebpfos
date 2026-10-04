@@ -34,7 +34,8 @@ command = [sys.executable, generator,
            '--from-manifest', str(manifest), '--direct-ftrace',
            '--output', str(source/'kernel/ebpfos/function_stubs_generated.c')]
 for variable, option in [('S_ROUTE_OUTPUT_CONTRACTS', '--output-contracts'),
-                         ('S_ROUTE_IDENTITY_CONTRACTS', '--identity-contracts')]:
+                         ('S_ROUTE_IDENTITY_CONTRACTS', '--identity-contracts'),
+                         ('S_ROUTE_POINTER_REFINEMENTS', '--pointer-refinements')]:
     if os.environ.get(variable):
         command += [option, str(Path(os.environ[variable]).resolve())]
 command += list(json.loads(manifest.read_text()))
