@@ -650,12 +650,21 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
       instruction.getOperand(4).getReg() != 0 ||
       !instruction.getOperand(5).isImm() ||
       instruction.getOperand(5).getImm() != 0 ||
-      !instruction.getOperand(6).isReg() ||
-      instruction.getOperand(6).getReg() != 0)
+      !instruction.getOperand(6).isReg())
+    return false;
+  bool gs = instruction.getOperand(6).getReg() != 0;
+  if (gs && (StringRef(registerInfo->getName(
+          instruction.getOperand(6).getReg())) != "GS" ||
+      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
+          < bits / 8))
     return false;
   if (liftedOpcode)
     *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
   IRBuilder<> builder(call);
+  if (gs) {
+    memory = gsCurrentCpuPointer(builder, memory);
+    if (!memory) return false;
+  }
   Value *old = builder.CreateAtomicRMW(
       AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
       AtomicOrdering::SequentiallyConsistent);

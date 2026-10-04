@@ -321,3 +321,45 @@ inputs are missing. Its latest complete measured result is **258/999 BPF
 compiled and 100/999 stock-verifier admitted**, before this rule. Compiled
 and admitted movement from this landing is therefore **unknown**; 245
 advanced first failures are not 245 compiled objects or verifier admissions.
+
+## GS XADD after the hub cut (2026-10-04)
+
+The existing parsed `XADD32rm`/`XADD64rm` rule now accepts `%gs` when the
+memory operand is naturally aligned and comes from a named per-CPU global or
+field. It uses helper 154 for the current-CPU address and one sequentially
+consistent BPF atomic fetch-add. Unknown pointers and other segment
+registers remain inline asm. Original native x86 and U-before-P lifted IR
+matched old values and memory contents on 100,000 seeded inputs each for
+32-bit, 64-bit, and field-offset cases; BPF ELF codegen passed. The original
+unsegmented XADD fixtures and guarded negative forms also passed. Raw:
+`results/p-asm-lifter-20261004/gs-xadd/native-differential.log`.
+
+The MC probe conditionally accepts form 764 (`xaddl` through `%gs`, 66 source
+sites). In a paired static replay of the canonical machine table *after* the
+locked-CMPXCHG change, direct unmapped functions fall **802→749** and blocked
+closure functions **12,191→11,923**. The **63** selected roots whose first
+reason was `bpf_selem_unlink_nofail` advance: 62 next name
+`flush_tlb_kernel_range`, one names `switch_mm_irqs_off`; **0** selected
+roots become preflight-clear. Across the whole inventory, 268 closures clear.
+The probe supplies a synthetic named per-CPU operand, so this is an opcode
+capability estimate; each actual IR site must pass P's provenance and
+alignment checks. Raw replay and residue:
+`results/p-asm-lifter-20261004/gs-xadd/`.
+
+After both hub rules, the remaining first reasons among selected roots are
+`___d_drop` (70) and `__d_lookup` (12), whose executable instructions are
+embedded in U-owned `runtime_ptr_*` and `runtime_shift_*` sections;
+`refill_sheaf` (17), whose `CMPXCHG16B` needs a per-opcode KOperation; and
+`extract_entropy` (17), whose `RDSEED`/`RDRAND` also lack a direct BPF
+instruction. Q owns per-opcode KOperations; P leaves these forms unchanged.
+Q's control-register/TLB hubs are `switch_mm_irqs_off` (172),
+`flush_tlb_kernel_range` (155), and `flush_tlb_mm_range` (29) after the two
+replays.
+
+The remaining diagnostic opcode residue begins with `CALL64pcrel32` (12
+sites, 641 selected roots), `MOV32rs` (9, 642), `LEA64r` (8, 66),
+`MOV64rd` (6, 641), `MOV64rc` (5, 641), and `%gs` `OR16mr` (5, 642).
+These are reachable sites and nonexclusive closure counts, not first
+failures. The matching image and IR are still absent, so the latest complete
+canonical result remains **258/999 BPF compiled / 100/999 stock admitted**;
+this step's compiled and admitted movement is **unknown**.

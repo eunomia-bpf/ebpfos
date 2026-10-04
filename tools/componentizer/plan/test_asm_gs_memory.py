@@ -24,6 +24,9 @@ void lift_add64(u64 x) { asm volatile("addq %1, %%gs:%0" : "+m"(named64) : "re"(
 void lift_add64_plain(u64 x) { asm("addq %1, %%gs:%0" : "+m"(named64) : "re"(x)); }
 void lift_add64_one(void) { asm volatile("addq $1, %%gs:%0" : "+m"(named64)); }
 void lift_add_field(u32 x) { asm volatile("addl %1, %%gs:%0" : "+m"(named_pair.second) : "ri"(x)); }
+u32 lift_xadd32(u32 x) { asm volatile("xaddl %0, %%gs:%1" : "+r"(x), "+m"(named)); return x; }
+u64 lift_xadd64(u64 x) { asm volatile("xaddq %0, %%gs:%1" : "+r"(x), "+m"(named64)); return x; }
+u32 lift_xadd_field(u32 x) { asm volatile("xaddl %0, %%gs:%1" : "+r"(x), "+m"(named_pair.second)); return x; }
 void lift_store(u32 x) { asm volatile("movl %1, %%gs:%0" : "=m"(named) : "ri"(x)); }
 void lift_store_plain(u32 x) { asm("movl %1, %%gs:%0" : "=m"(named) : "ri"(x)); }
 void lift_store_one(void) { asm volatile("movl $1, %%gs:%0" : "=m"(named)); }
@@ -51,6 +54,9 @@ extern void native_add64(uint64_t), lift_add64(uint64_t);
 extern void native_add64_plain(uint64_t), lift_add64_plain(uint64_t);
 extern void native_add64_one(void), lift_add64_one(void);
 extern void native_add_field(uint32_t), lift_add_field(uint32_t);
+extern uint32_t native_xadd32(uint32_t), lift_xadd32(uint32_t);
+extern uint64_t native_xadd64(uint64_t), lift_xadd64(uint64_t);
+extern uint32_t native_xadd_field(uint32_t), lift_xadd_field(uint32_t);
 extern void native_store(uint32_t), lift_store(uint32_t);
 extern void native_store_plain(uint32_t), lift_store_plain(uint32_t);
 extern void native_store_one(void), lift_store_one(void);
@@ -75,6 +81,10 @@ int main(void) {
   for (unsigned i = 0; i < 100000; ++i) {
     uint32_t initial = (uint32_t)random_word(), delta = (uint32_t)random_word();
     CHECK(add, (delta)); CHECK(add_plain, (delta)); CHECK(add_one, ());
+    cell = initial; uint32_t native_old = native_xadd32(delta);
+    uint32_t native_value = cell;
+    cell = initial; uint32_t lifted_old = lift_xadd32(delta);
+    if (native_old != lifted_old || cell != native_value) return 12;
     CHECK(store, (delta)); CHECK(store_plain, (delta)); CHECK(store_one, ());
     cell = initial; uint32_t original = native_read();
     cell = initial; uint32_t lifted = lift_read();
@@ -87,6 +97,10 @@ int main(void) {
     cell = initial; native_add_field(delta); uint32_t original = cell;
     cell = initial; lift_add_field(delta);
     if (cell != original) return 11;
+    cell = initial; uint32_t native_old = native_xadd_field(delta);
+    original = cell;
+    cell = initial; uint32_t lifted_old = lift_xadd_field(delta);
+    if (native_old != lifted_old || cell != original) return 13;
   }
   uint64_t cell64 = 0;
   gs_base = (uintptr_t)&cell64 - (uintptr_t)&named64;
@@ -96,6 +110,10 @@ int main(void) {
     cell64 = initial; native_add64(delta); uint64_t original = cell64;
     cell64 = initial; lift_add64(delta);
     if (cell64 != original) return 7;
+    cell64 = initial; uint64_t native_old = native_xadd64(delta);
+    original = cell64;
+    cell64 = initial; uint64_t lifted_old = lift_xadd64(delta);
+    if (native_old != lifted_old || cell64 != original) return 14;
     cell64 = initial; native_add64_plain(delta); original = cell64;
     cell64 = initial; lift_add64_plain(delta);
     if (cell64 != original) return 9;
@@ -104,7 +122,7 @@ int main(void) {
     if (cell64 != original) return 8;
   }
   if (syscall(SYS_arch_prctl, ARCH_SET_GS, old_gs)) return 5;
-  puts("GS ADD32/64, field ADD32, MOV32 and existing read: 100000 native differential inputs each");
+  puts("GS ADD32/64, XADD32/64, fields, MOV32 and read: 100000 native differential inputs each");
 }
 '''
 
@@ -144,7 +162,7 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "u.ll",
             "-o", out / "lowered.ll", env=env)
         lowered = (out / "lowered.ll").read_text()
-        if lowered.count("inttoptr (i64 154 to ptr)") != 11 or \
+        if lowered.count("inttoptr (i64 154 to ptr)") != 14 or \
                 lowered.count(" asm sideeffect ") != 3 or \
                 lowered.count('!ebpfos.percpu_ksym') != 3 or any(
                     not re.search(rf'@{name} = external[^\n]*section "\.ksyms"',
