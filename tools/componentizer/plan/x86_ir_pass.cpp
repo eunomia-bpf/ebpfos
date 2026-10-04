@@ -159,6 +159,7 @@ static void describeAtomicXchg16Effect(Module &M, FunctionCallee callee) {
 static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly);
+static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly);
 
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
@@ -183,6 +184,12 @@ struct Inventory : PassInfoMixin<Inventory> {
     unsigned rdseed64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
       rdseed64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned readCrBtfIds[5] = {};
+    for (unsigned number : {0, 2, 3, 4}) {
+      std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
+      if (const char *id = std::getenv(name.c_str()))
+        readCrBtfIds[number] = std::strtoul(id, nullptr, 10);
+    }
     SmallVector<StringRef> moduleLines;
     StringRef(M.getModuleInlineAsm()).split(moduleLines, '\n');
     uint64_t rowIndex = 0;
@@ -213,7 +220,9 @@ struct Inventory : PassInfoMixin<Inventory> {
                   << (assembly->hasSideEffects() ? 1 : 0) << '\t'
                   << (isa<CallBrInst>(call) ? "callbr" : "call") << '\n';
             out << entry.str();
-            if (ready && ((pushf64BtfId &&
+            int crNumber = matchReadCrKoperation(call, assembly);
+            if (ready && ((crNumber >= 0 && readCrBtfIds[crNumber]) ||
+                          (pushf64BtfId &&
                            matchPushfPopKoperation(call, assembly)) ||
                           (invlpgBtfId &&
                            matchInvlpgKoperation(call, assembly)) ||
@@ -496,6 +505,68 @@ static bool liftInvlpgKoperation(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// LLVM uses MOV64rc for every control-register read. The bound source CR
+// register, not the opcode name alone, selects one reviewed descriptor.
+static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
+      !call->getType()->isIntegerTy(64) || call->arg_size() != 0)
+    return -1;
+  auto constraints = assembly->ParseConstraints();
+  bool output = false;
+  for (const auto &constraint : constraints) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}"))
+        return -1;
+    } else if (constraint.Type == InlineAsm::isOutput && !output &&
+               !constraint.isIndirect && !constraint.isMultipleAlternative &&
+               constraint.Codes.size() == 1 &&
+               (constraint.Codes.front() == "r" ||
+                constraint.Codes.front() == "q" ||
+                constraint.Codes.front() == "er")) {
+      output = true;
+    } else {
+      return -1;
+    }
+  }
+  if (!output) return -1;
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(),
+                          {{"%rax", "RAX", nullptr}}, expanded))
+    return -1;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
+      instructions.size() != 1 ||
+      opcodes->getName(instructions[0].getOpcode()) != "MOV64rc" ||
+      instructions[0].getFlags() || instructions[0].getNumOperands() != 2 ||
+      !instructions[0].getOperand(0).isReg() ||
+      !instructions[0].getOperand(1).isReg() ||
+      StringRef(registers->getName(instructions[0].getOperand(0).getReg())) !=
+          "RAX")
+    return -1;
+  StringRef source(registers->getName(instructions[0].getOperand(1).getReg()));
+  for (int number : {0, 2, 3, 4})
+    if (source == ("CR" + std::to_string(number))) return number;
+  return -1;
+}
+
+static bool liftReadCrKoperation(CallBase *call, InlineAsm *assembly,
+                                const unsigned *btfIds) {
+  int number = matchReadCrKoperation(call, assembly);
+  if (number < 0 || !btfIds[number]) return false;
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  Value *value = emitKoperation(builder, btfIds[number], btfIds[number], {}, 64);
+  call->replaceAllUsesWith(value);
+  call->eraseFromParent();
+  return true;
+}
+
 // RDSEED64r returns a scalar and CF. The byte output gives the stock
 // verifier a concrete writable location for CF while MC binds the source
 // instruction's destination register to the descriptor's RAX ABI.
@@ -646,6 +717,12 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned rdseed64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
       rdseed64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned readCrBtfIds[5] = {};
+    for (unsigned number : {0, 2, 3, 4}) {
+      std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
+      if (const char *id = std::getenv(name.c_str()))
+        readCrBtfIds[number] = std::strtoul(id, nullptr, 10);
+    }
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -714,6 +791,9 @@ struct Lower : PassInfoMixin<Lower> {
             ++changed; continue;
           }
           if (liftInvlpgKoperation(call, assembly, invlpgBtfId)) {
+            ++changed; continue;
+          }
+          if (liftReadCrKoperation(call, assembly, readCrBtfIds)) {
             ++changed; continue;
           }
           if (liftRdseed64Koperation(call, assembly, rdseed64BtfId)) {

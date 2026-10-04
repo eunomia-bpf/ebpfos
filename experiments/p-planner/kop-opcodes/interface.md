@@ -178,6 +178,11 @@ retain any source form's control-register binding. No generic `MOV64rc` rule
 may treat another control-register number as CR3. CR writes remain unready.
 Each service and native sequence is compared inside one loaded BPF program in
 the four-vCPU oracle.
+The source binder now accepts one MC `MOV64rc` with destination `RAX` and
+source `CR0`, `CR2`, `CR3`, or `CR4`, plus one scalar output and no inputs.
+It selects the matching descriptor ID only when the image exposes both the
+nullary KOperation and typed proof service. Extra MC instructions, other
+control registers, and images without the matching ID remain unmapped.
 
 For the closure hubs, P's `mov $0,%cr3` is `MOV64cr` with concrete CR3 bytes
 `0f22d8`; CR4 is `0f22e0`. The source `.byte 0x0f,0x01,0xfe` and

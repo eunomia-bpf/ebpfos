@@ -25,6 +25,12 @@ if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_invlpg u64-scalar) &
    "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_invlpg u64-scalar >/dev/null; then
   printf 'invlpg\t%s\n' "$id"
 fi
+for number in 0 2 3 4; do
+  if id=$("$scratch/btf-id" "$scratch/vmlinux" "bpf_ebpfos_kop_read_cr$number" u64-nullary) &&
+     "$scratch/btf-id" "$scratch/vmlinux" "bpf_ebpfos_x86_read_cr$number" u64-nullary >/dev/null; then
+    printf 'read_cr%s\t%s\n' "$number" "$id"
+  fi
+done
 if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_rdseed64 u64-u8-pointer) &&
    "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_rdseed64 u64-u8-pointer >/dev/null; then
   printf 'rdseed64\t%s\n' "$id"
