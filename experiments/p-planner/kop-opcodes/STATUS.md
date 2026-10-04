@@ -1175,3 +1175,21 @@ unconditional CLI/STI region also retains its separate initial-IF proof
 requirement. This is a one-root diagnostic, not a canonical rerun.
 **Measured movement: zero additional canonical roots unblocked, BPF
 compilations, stock-verifier admissions, or composed functions.**
+
+## Opcode candidate source-proof labels (2026-10-04)
+
+The generated MC candidate table now marks each descriptor with an additional
+source requirement as `source_proof_required` instead of `ready`. This applies
+to standalone PUSHF64, CLI, POPF64, STI, scalar-address INVLPG, and the
+adjacent CR3 reload pair. It prevents a bound encoding alone from advertising
+an unproved source lowering, especially the unconditional CLI/STI region in
+`flush_tlb_mm_range` and arbitrary CR3 writes in `switch_mm_irqs_off`.
+The 39 generated candidates contain 19 `semantic_proof_needed`, six
+`source_proof_required`, and 14 `ready` rows. Nine generator and selected
+inventory checks pass; the generated live descriptor header remains byte
+identical to the pinned kernel header. Raw table:
+`results/q-candidate-source-proof-20261004/candidate-opcodes.tsv`.
+No native sequence, BPF object, or descriptor changed, so there was no new
+four-vCPU opcode batch or canonical rerun. **Measured movement: zero
+additional canonical roots unblocked, BPF compilations, stock-verifier
+admissions, or composed functions.**

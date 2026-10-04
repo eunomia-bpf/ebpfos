@@ -375,8 +375,9 @@ def emit_candidates(path, recipes, output, llvm_mc):
                 if decoded != opcode:
                     raise ValueError(f"source MC opcode {decoded} disagrees with {opcode}")
             recipe = ready.get((opcode, encoded))
-            status = ("source_proof_required" if recipe and recipe["id"] == "RELOAD_CR3"
-                      else "ready" if recipe else "semantic_proof_needed")
+            status = ("semantic_proof_needed" if not recipe else
+                      "source_proof_required" if recipe["id"] in SOURCE_REQUIREMENTS
+                      else "ready")
             writer.writerow((item["family"], "intrinsic" if intrinsic else "asm",
                              source_name,
                              item["register"] if intrinsic else "", assembly, opcode,

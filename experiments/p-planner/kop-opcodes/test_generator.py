@@ -237,6 +237,8 @@ class GeneratorTest(unittest.TestCase):
                          ["matched_irq_save_restore_region", "same_verified_irq_token",
                           "modeled_stack_push",
                           "same_verified_irq_token_and_initial_IF_enabled"])
+        self.assertTrue(all(row["descriptor_status"] == "source_proof_required"
+                            for row in rows[:4]))
         self.assertEqual([row["source_name"] for row in rows[4:]],
                          ["llvm.read_register.i64", "llvm.write_register.i64"])
         self.assertTrue(all(row["bound_register"] == "rsp" for row in rows[4:]))

@@ -301,8 +301,11 @@ python3 tools/componentizer/plan/opcode_koperation.py \
 `candidate-opcodes.tsv` contains MC identities and exemplar encodings for the
 requested instruction families. Those encodings are observations for bound
 operands, not general native emitters. A `semantic_proof_needed` row cannot be
-lowered or loaded as a KOperation. A `ready` descriptor row still requires
-the listed `source_requirement` before P may lower the source operation:
+lowered or loaded as a KOperation. A `source_proof_required` row has a live
+descriptor but remains unready until P establishes its listed source contract.
+This includes CLI/STI, POPF64, standalone PUSHF64, scalar-address INVLPG, and
+the adjacent CR3 reload pair. A `ready` descriptor row requires only the
+bound opcode and ABI before P may lower the source operation:
 `CLI` needs a matched IRQ region, `POPF64` needs its verifier-tracked token,
 and standalone `PUSHF64` needs a modeled stack push. The `source_kind`, `source_name`,
 and `bound_register` columns keep the two `rsp` intrinsics distinct from
