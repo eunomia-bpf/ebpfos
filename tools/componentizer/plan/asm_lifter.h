@@ -909,12 +909,15 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   bool decrement = opcode == "DEC" + std::to_string(bits) + "m";
   bool add = opcode == "ADD" + std::to_string(bits) + "mr" ||
              opcode == "ADD" + std::to_string(bits) + "mi8" ||
+             opcode == "ADD32mi" ||
              opcode == "ADD" + std::to_string(bits) + "mi32";
   bool sub = opcode == "SUB" + std::to_string(bits) + "mr" ||
              opcode == "SUB" + std::to_string(bits) + "mi8" ||
+             opcode == "SUB32mi" ||
              opcode == "SUB" + std::to_string(bits) + "mi32";
   bool bitOr = opcode == "OR" + std::to_string(bits) + "mr" ||
                opcode == "OR" + std::to_string(bits) + "mi8" ||
+               opcode == "OR32mi" ||
                opcode == "OR" + std::to_string(bits) + "mi32";
   bool binary = add || sub || bitOr;
   if (instruction.getFlags() || !(increment || decrement || binary) ||
