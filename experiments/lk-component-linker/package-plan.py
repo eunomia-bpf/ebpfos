@@ -75,7 +75,7 @@ def verify_image(paths, image_btf, bpftool):
         interfaces = json.loads(contract.read_text())
         imports = interfaces['imports']
         local = raw(path / 'component.o')
-        for exported in interfaces['exports']:
+        for exported in interfaces.get('members', interfaces['exports']):
             symbol = exported['symbol']
             if bridges.function_type(local, symbol) != bridges.function_type(native, symbol):
                 raise ValueError(f'{symbol}: actual export/image BTF function type mismatch')

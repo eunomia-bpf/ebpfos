@@ -16,6 +16,9 @@ struct package {
     char symbols[64][64], entries[64][128];
     int statics[64];
     unsigned count;
+    char source_symbols[64][64];
+    int source_static[64];
+    unsigned source_count;
     uint64_t object_id, epoch, imports_before;
     uint64_t before[64], fallback_before[64];
     struct ebpfos_ioc_function_route routes[64];
@@ -123,20 +126,23 @@ static int timed_workload(int ctl, const char *phase, const char *native, int na
 }
 static void activate(struct package *package)
 {
-    member_count = package->count; current_object = package->object_id;
+    entry_count = package->count; current_object = package->object_id;
     memcpy(symbols, package->symbols, sizeof(symbols));
     memcpy(entry_names, package->entries, sizeof(entry_names));
-    memcpy(member_static, package->statics, sizeof(member_static));
+    memcpy(entry_static, package->statics, sizeof(entry_static));
+    source_count = package->source_count;
+    memcpy(source_symbols, package->source_symbols, sizeof(source_symbols));
+    memcpy(source_static, package->source_static, sizeof(source_static));
 }
 static int read_packages(void)
 {
     FILE *list = fopen("/packages.tsv", "r");
-    char line[450], entries_path[128], timing_path[128], policy[32];
+    char line[600], entries_path[128], timing_path[128], members_path[128], policy[32];
     if (!list || !fgets(line, sizeof(line), list)) return -1;
     while (fgets(line, sizeof(line), list)) {
         if (package_count == 64) return -1;
         struct package *package = &packages[package_count];
-        int columns = sscanf(line, "%127s %127s %127s", package->path, entries_path, timing_path);
+        int columns = sscanf(line, "%127s %127s %127s %127s", package->path, entries_path, timing_path, members_path);
         if (columns < 2) return -1;
         FILE *entries = fopen(entries_path, "r");
         if (!entries || !fgets(line, sizeof(line), entries)) return -1;
@@ -152,7 +158,14 @@ static int read_packages(void)
             package->count++;
         }
         fclose(entries);
-        if (columns == 3 && strcmp(timing_path, "-")) {
+        entry_count = package->count;
+        memcpy(symbols, package->symbols, sizeof(symbols));
+        memcpy(entry_static, package->statics, sizeof(entry_static));
+        if (read_sources(columns == 4 ? members_path : NULL)) return -1;
+        package->source_count = source_count;
+        memcpy(package->source_symbols, source_symbols, sizeof(source_symbols));
+        memcpy(package->source_static, source_static, sizeof(source_static));
+        if (columns >= 3 && strcmp(timing_path, "-")) {
             FILE *timings = fopen(timing_path, "r");
             if (!timings || !fgets(line, sizeof(line), timings)) return -1;
             while (fgets(line, sizeof(line), timings)) {
@@ -176,7 +189,7 @@ static int read_packages(void)
 static int collection_phase(int ctl, const char *name, const char *native, int native_size)
 {
     unsigned exercised = 0, source_exercised = 0, linked_exercised = 0;
-    unsigned programs = provider_count, admitted = provider_count;
+    unsigned programs = provider_count, admitted = provider_count, exports = provider_count;
     uint64_t calls = 0, fallbacks = 0, imports = 0, traced;
     for (unsigned p = 0; p < package_count; p++) {
         struct package *package = &packages[p];
@@ -207,7 +220,7 @@ static int collection_phase(int ctl, const char *name, const char *native, int n
         struct bundle *bundle = package->active;
         unsigned hit[64] = {};
         activate(package);
-        programs += bundle->count; admitted += package->count;
+        programs += bundle->count; exports += package->count; admitted += package->source_count;
         struct provider counter = {.object = bundle->object};
         uint64_t after;
         if (native_import_count(&counter, &after)) return -1;
@@ -224,7 +237,7 @@ static int collection_phase(int ctl, const char *name, const char *native, int n
             printf("LK_COMPOSED phase=%s symbol=%s calls=%llu fallbacks=%llu epoch=%llu provider=%u\n",
                    name, symbols[i], (unsigned long long)delta, (unsigned long long)fallback,
                    (unsigned long long)route->last_epoch, route->last_provider_id);
-            hit[i] = !!delta; exercised += !!delta; calls += delta; fallbacks += fallback;
+            hit[source_index(symbols[i])] |= !!delta; exercised += !!delta; calls += delta; fallbacks += fallback;
         }
         for (unsigned i = 0; i < bundle->trace_count; i++) {
             struct member_trace *trace = &bundle->traces[i];
@@ -232,7 +245,7 @@ static int collection_phase(int ctl, const char *name, const char *native, int n
             uint64_t delta = after - trace->before;
             hit[trace->member] |= !!delta;
             printf("LK_SUBPROGRAM phase=%s entry=%s member=%s calls=%llu\n", name,
-                   entry_names[trace->entry], symbols[trace->member], (unsigned long long)delta);
+                   entry_names[trace->entry], source_symbols[trace->member], (unsigned long long)delta);
         }
         uint64_t values[libbpf_num_possible_cpus()];
         for (unsigned t = 0; t < package->timing_count; t++) {
@@ -241,10 +254,10 @@ static int collection_phase(int ctl, const char *name, const char *native, int n
             uint64_t delta = after - timing->before_calls;
             printf("LK_TIMED_MEMBER phase=%s owner=%s target=%s calls=%llu\n",
                    name, timing->owner, timing->target, (unsigned long long)delta);
-            for (unsigned i = 0; i < package->count; i++)
-                if (!strcmp(symbols[i], timing->target)) hit[i] |= !!delta;
+            for (unsigned i = 0; i < source_count; i++)
+                if (!strcmp(source_symbols[i], timing->target)) hit[i] |= !!delta;
         }
-        for (unsigned i = 0; i < package->count; i++) linked_exercised += hit[i];
+        for (unsigned i = 0; i < source_count; i++) linked_exercised += hit[i];
     }
     source_exercised = linked_exercised;
     for (unsigned i = 0; i < provider_count; i++) {
@@ -270,7 +283,7 @@ static int collection_phase(int ctl, const char *name, const char *native, int n
     int equal = native_size >= 0 && native_size == size && !memcmp(native, composed, size);
     printf("LK_OUTPUT phase=%s native=%d composed=%d equal=%d\n%s", name, native_size, size, equal, composed);
     printf("LK_PHASE phase=%s programs=%u admitted_members=%u substituted=%u exercised=%u calls=%llu fallbacks=%llu native_imports=%llu\n",
-           name, programs, admitted, admitted, exercised, (unsigned long long)calls,
+           name, programs, admitted, exports, exercised, (unsigned long long)calls,
            (unsigned long long)fallbacks, (unsigned long long)imports);
     printf("LK_SOURCE_EXECUTION phase=%s linked_exercised=%u source_exercised=%u\n",
            name, linked_exercised, source_exercised);
@@ -289,12 +302,14 @@ int main(int argc, char **argv)
     int ctl = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
     if (ctl < 0) return 1;
     int admit_only = argc == 4 && !strcmp(argv[3], "--admit-only");
-    unsigned loaded = 0, members = 0;
+    unsigned loaded = 0, members = 0, exports = 0;
     for (unsigned p = 0; p < package_count; p++) {
         struct package *package = &packages[p];
         activate(package);
-        if (bundle_load(ctl, package->path, package->active, !admit_only)) return 1;
-        loaded += package->active->count; members += package->count;
+        if (bundle_load(ctl, package->path, package->active, !admit_only)) {
+            puts("LK_BUNDLE_REJECT"); return 1;
+        }
+        loaded += package->active->count; members += package->source_count; exports += package->count;
     }
     if (admit_only) {
         printf("LK_ADMITTED programs=%u members=%u\n", loaded, members); return 0;
@@ -362,7 +377,7 @@ int main(int argc, char **argv)
         close(providers[i].admission_fd); bpf_object__close(providers[i].object);
     }
     printf("LK_DONE programs_loaded=%u linked_admitted_members=%u substituted=%u\n",
-           loaded, members, members + (unsigned)provider_count);
+           loaded, members, exports + (unsigned)provider_count);
     printf("LK_OBSERVERS programs_loaded=%u\n", observer_loads);
     close(ctl); return 0;
 }

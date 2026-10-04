@@ -35,6 +35,10 @@ from run import canonicalize_bpf_assembly  # noqa: E402
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--members", type=Path, required=True)
+    entry_selection = parser.add_mutually_exclusive_group()
+    entry_selection.add_argument("--exports", type=Path, help="component entries, separately from internal members")
+    entry_selection.add_argument("--derive-exports", action="store_true",
+                                 help="derive entries from native linkage, address uses and outside callers")
     parser.add_argument("--component", help="M3 candidate id; explicit subsets remain diagnostics")
     parser.add_argument("--manifest", type=Path,
                         default=ROOT / "experiments/m3-components/manifest.json.gz")
@@ -56,12 +60,24 @@ def main():
     build_lock = (work / "build.lock").open("w")
     fcntl.flock(build_lock, fcntl.LOCK_EX)
     args.out.mkdir(parents=True, exist_ok=True)
-    for name in ("component.o", "entries.tsv", "timings.tsv"):
+    for name in ("component.o", "entries.tsv", "members.tsv", "timings.tsv"):
         (args.out / name).unlink(missing_ok=True)
     members = sorted(set(args.members.read_text().split()))
     static_members = set(args.static_members.read_text().split()) if args.static_members else set()
     if not static_members <= set(members):
         raise ValueError("static members outside selected component")
+    exports = sorted(set(args.exports.read_text().split())) if args.exports else members
+    if args.derive_exports:
+        subprocess.run([str(ROOT / '.build/lk-component-linker/link'), '--input',
+                        str(args.canonical / 'linked-ir.bc'), '--members', str(args.members.resolve()),
+                        '--out', str(work / 'unused.bc'), '--graph', str(work / 'unused.tsv'),
+                        '--inventory', str(args.out / 'entry-census.tsv')], check=True)
+        with (args.out / 'entry-census.tsv').open() as census:
+            exports = [r['function'] for r in csv.DictReader(census, delimiter='\t')
+                       if r['external_linkage'] == '1' or r['address_taken'] == '1'
+                       or r['outside_callers'] or not r['inside_callers']]
+    if not exports or not set(exports) <= set(members):
+        raise ValueError('component entries must be nonempty selected members')
     if args.component:
         opener = gzip.open if args.manifest.suffix == ".gz" else open
         with opener(args.manifest, "rt") as manifest_file:
@@ -74,7 +90,7 @@ def main():
             "candidate_members": len(component["member_functions"]),
             "selected_members": members,
             "complete_candidate": set(members) == set(component["member_functions"]),
-            "exports": [e for e in component["exports"] if e["symbol"] in members],
+            "exports": [e for e in component["exports"] if e["symbol"] in exports],
             "owned_type_version": component["owned_type_version"],
             "read_type_versions": component["read_type_versions"],
             "write_type_versions": component["write_type_versions"],
@@ -103,7 +119,8 @@ def main():
         return {"symbol": symbol, "btf": records}
 
     abi_contract = {"scope": "selected source interfaces; ownership remains diagnostic",
-                    "exports": [interface(symbol) for symbol in members], "imports": []}
+                    "exports": [interface(symbol) for symbol in exports],
+                    "members": [interface(symbol) for symbol in members], "imports": []}
     import_options = []
     if args.component_imports:
         bindings = json.loads(args.component_imports.read_text())
@@ -142,7 +159,7 @@ def main():
     opt("lower", "sections.bc", "p.so", "p-x86-lower,p-x86-aggregate-imports")
     ir = subprocess.check_output(["llvm-dis", work / "lower.bc", "-o", "-"], text=True)
     wrappers, helpers, entries = [], ['#include "vmlinux.h"'], []
-    for symbol in members:
+    for symbol in exports:
         ret, params = signatures[symbol]
         output = contracts["output"].get(symbol)
         identity = contracts["identity"].get(symbol)
@@ -231,7 +248,9 @@ def main():
     (work / "normalized.o").replace(args.out / "component.o")
     (args.out / "entries.tsv").write_text("symbol\tentry\tpolicy\n" + "".join(
         f"{symbol}\t{entry}\t{'static' if symbol in static_members else 'global'}\n"
-        for symbol, entry in zip(members, entries)))
+        for symbol, entry in zip(exports, entries)))
+    (args.out / "members.tsv").write_text("symbol\tpolicy\n" + "".join(
+        f"{symbol}\t{'static' if symbol in static_members else 'global'}\n" for symbol in members))
     # Keep only the current final module for diagnostics, not each stage.
     for path in work.glob("*.bc"):
         if path.name != "component.bc":

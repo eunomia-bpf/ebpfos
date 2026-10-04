@@ -22,6 +22,11 @@ cp /usr/bin/busybox "$fs/bin/busybox"
 ln -sf busybox "$fs/bin/sh"
 cp "$component/component.o" "$fs/component.o"
 cp "$component/entries.tsv" "$fs/entries.tsv"
+if [ -f "$component/members.tsv" ]; then
+  cp "$component/members.tsv" "$fs/members.tsv"
+else
+  awk 'BEGIN {print "symbol\tpolicy"} NR>1 {print $1 "\t" $3}' "$component/entries.tsv" > "$fs/members.tsv"
+fi
 if [ -n "${LK_PACKAGE_LIST:-}" ]; then
   python3 - "$LK_PACKAGE_LIST" "$fs" "$run" "$root" <<'PY'
 from pathlib import Path
@@ -32,36 +37,49 @@ spec = importlib.util.spec_from_file_location('lk_packages', root / 'experiments
 planner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(planner)
 plan = planner.plan(packages)
-if plan['bindings']:
-    image_btf = os.environ.get('LK_IMPORT_BTF')
-    if not image_btf:
-        raise ValueError('LK_IMPORT_BTF is required to match actual typed component imports')
+image_btf = os.environ.get('LK_IMPORT_BTF')
+if plan['bindings'] and not image_btf:
+    raise ValueError('LK_IMPORT_BTF is required to match actual typed component imports')
+if image_btf:
     planner.verify_image(packages, Path(image_btf), root / '.build/tools/s-bpftool/bpftool')
 (run / 'bindings.json').write_text(json.dumps(plan, indent=2) + '\n')
 packages = [packages[i] for i in plan['load_order']]
-all_entries, paths, hashes = [], ['object\tentries\ttimings\n'], []
+all_entries, all_members, paths, hashes = [], [], ['object\tentries\ttimings\tmembers\n'], []
 for i, package in enumerate(packages):
     obj, entries = fs / f'package-{i}.o', fs / f'package-{i}.tsv'
     shutil.copyfile(package / 'component.o', obj)
     shutil.copyfile(package / 'entries.tsv', entries)
     all_entries += list(csv.DictReader(entries.open(), delimiter='\t'))
+    members = fs / f'package-{i}-members.tsv'
+    if (package / 'members.tsv').exists():
+        shutil.copyfile(package / 'members.tsv', members)
+        all_members += list(csv.DictReader(members.open(), delimiter='\t'))
+    else:
+        rows = list(csv.DictReader(entries.open(), delimiter='\t'))
+        with members.open('w') as table:
+            writer = csv.DictWriter(table, fieldnames=('symbol','policy'), delimiter='\t')
+            writer.writeheader(); writer.writerows({k: r[k] for k in ('symbol','policy')} for r in rows)
+        all_members += [{k: r[k] for k in ('symbol','policy')} for r in rows]
     timings_path = '-'
     if (package / 'timings.tsv').exists():
         timings = fs / f'package-{i}-timings.tsv'
         shutil.copyfile(package / 'timings.tsv', timings)
         timings_path = f'/{timings.name}'
-    paths.append(f'/{obj.name}\t/{entries.name}\t{timings_path}\n')
+    paths.append(f'/{obj.name}\t/{entries.name}\t{timings_path}\t/{members.name}\n')
     hashes.append(f'{hashlib.sha256(obj.read_bytes()).hexdigest()}  {package}/component.o\n')
 (fs / 'packages.tsv').write_text(''.join(paths))
 with (fs / 'entries.tsv').open('w') as table:
     writer = csv.DictWriter(table, fieldnames=('symbol','entry','policy'), delimiter='\t')
     writer.writeheader(); writer.writerows(all_entries)
+with (fs / 'members.tsv').open('w') as table:
+    writer = csv.DictWriter(table, fieldnames=('symbol','policy'), delimiter='\t')
+    writer.writeheader(); writer.writerows(all_members)
 (run / 'package-objects.sha256').write_text(''.join(hashes))
 PY
 fi
 rm -rf "$fs/opt"
 if [ -n "${LK_LEGACY_OBJECTS:-}" ]; then
-  python3 - "$LK_LEGACY_OBJECTS" "$fs/entries.tsv" "$fs/opt" <<'PY'
+  python3 - "$LK_LEGACY_OBJECTS" "$fs/members.tsv" "$fs/opt" <<'PY'
 from pathlib import Path
 import csv, shutil, sys
 source, entries, out = map(Path, sys.argv[1:])
@@ -95,7 +113,7 @@ cat > "$fs/init" <<INIT
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t tracefs tracefs /sys/kernel/tracing
 /bin/busybox uname -a
-LK_TRACE_MEMBERS=${LK_TRACE_MEMBERS:-0} LK_TIMING_REPEATS=${LK_TIMING_REPEATS:-0} /bin/runner /component.o /entries.tsv $runner_args
+LK_MEMBERS=/members.tsv LK_TRACE_MEMBERS=${LK_TRACE_MEMBERS:-0} LK_TIMING_REPEATS=${LK_TIMING_REPEATS:-0} /bin/runner /component.o /entries.tsv $runner_args
 echo "LK_GUEST_RC=\$?"
 /bin/busybox dmesg | /bin/busybox grep -iE 'clocksource|tsc.*(unstable|calibrat|reliable)'
 while true; do /bin/busybox sleep 1; done

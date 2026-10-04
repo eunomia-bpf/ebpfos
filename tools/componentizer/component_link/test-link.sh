@@ -14,6 +14,19 @@ char test_license[] __attribute__((section("license"), used)) = "GPL";
 C
 clang -O2 -g -fvisibility=hidden -emit-llvm -c "$build/input.c" -o "$build/input.bc"
 printf '%s\n' first second shared > "$build/members.txt"
+cat > "$build/entry-census.c" <<'C'
+static __attribute__((noinline)) unsigned long shared(unsigned long x) { return x + 7; }
+static __attribute__((noinline)) unsigned long callback(unsigned long x) { return x + 3; }
+static __attribute__((noinline)) unsigned long outside_target(unsigned long x) { return x + 5; }
+unsigned long (*registered_callback)(unsigned long) = callback;
+unsigned long first(unsigned long x) { return shared(x) + 1; }
+unsigned long second(unsigned long x) { return shared(x) + 2; }
+unsigned long outside(unsigned long x) { return outside_target(x); }
+C
+clang -O2 -g -emit-llvm -c "$build/entry-census.c" -o "$build/entry-census.bc"
+printf '%s\n' first second shared callback outside_target > "$build/census-members.txt"
+"$build/link" --input "$build/entry-census.bc" --members "$build/census-members.txt" \
+  --out "$build/unused.bc" --graph "$build/unused.tsv" --inventory "$build/entry-census.tsv"
 clang -O2 -emit-llvm -c "$build/input.c" -o "$build/untyped.bc"
 if "$build/link" --input "$build/untyped.bc" --members "$build/members.txt" \
   --scalar-diagnostic --out "$build/untyped-out.bc" --graph "$build/untyped.tsv" \
@@ -69,6 +82,12 @@ llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/stubs.bc" -o "$build/stubs.o"
 python3 - "$build" <<'PY'
 import csv, pathlib, re, sys
 folder = pathlib.Path(sys.argv[1])
+census = {r['function']: r for r in csv.DictReader((folder/'entry-census.tsv').open(), delimiter='\t')}
+exports = {name for name, r in census.items() if r['external_linkage']=='1' or
+           r['address_taken']=='1' or r['outside_callers'] or not r['inside_callers']}
+assert exports == {'first', 'second', 'callback', 'outside_target'}
+assert census['shared']['inside_callers'] == 'first,second'
+assert census['outside_target']['outside_callers'] == 'outside'
 calls = list(csv.DictReader((folder/'calls.tsv').open(), delimiter='\t'))
 assert {r['caller'] for r in calls if r['callee']=='shared' and r['kind']=='compiled_direct' and r['caller']!='lk_diagnostic'} == {'first', 'second'}
 assembly = (folder/'disassembly.txt').read_text()

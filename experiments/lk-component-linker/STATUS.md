@@ -5,6 +5,70 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Entries separated from internal members
+
+`route.py --derive-exports` now uses a full native-IR census of linkage,
+address-taking and inside/outside callers. `--exports FILE` accepts the component
+plan's explicit entries. The VMA helper is local and called only by its two
+selected callers, so it stays an internal member. The VMA object has **two
+entry programs and three source members**. `members.tsv` carries all member
+policies; `entries.tsv` carries published entries. The loader measures every
+member's kernel BTF/JIT copies and admission, including internal members.
+Legacy exclusion uses all selected members, avoiding a second helper provider.
+Global-rejection retries also consume internal member policies.
+
+Four-vCPU KVM on R's original generated-route image, SHA
+`7721ca26035a9993ff6684103c07ca28356210ecf96ddbe8ed32fe138dca463d`,
+loads the uninstrumented linked objects beside 20 unchanged R providers:
+
+- **24 active / 30 cumulative component programs**, versus 25 active before
+  entry separation; 18 cumulative diagnostic fentry observers are separate.
+- **25 admitted source functions**: 5/5 selected linked members plus 20 cached
+  providers, freshly admitted in this guest. Selected policy stays 1 global /
+  4 static, and selected initial verification is **9.277 ms** (one observation).
+- **23 confirmed source functions initially**, including all five linked
+  members. Across initial/replaced/stale-refused/rollback phases the totals
+  are 23/23/22/24, reflecting incidental activity; no composed-count gain is
+  claimed. The helper has four left-entry calls and one right-entry call in
+  every phase. All five selected members execute every phase.
+- Zero source native imports/fallbacks, identical 32-byte output, successful
+  stale refusal and stateless rollback without reinstalling entry routes.
+- The helper has **two JIT copies / 1,243 bytes**; all selected source copies
+  are **6/5**, duplication **1.2**, with 2,229 source JIT bytes.
+
+The same corrected copy placement also runs on the recorded `kvm-clock` image
+from the timing section: **4 active / 10 cumulative programs**, 5/5 admitted
+and composed sources, zero observers, 4,000 untraced samples over 800 commands.
+Corrected medians are **60 ns left / 50 ns right**, versus **1,170 / 960 ns**
+for the preceding same-image L1 dynamic run. Two copies versus one cost
+1,243 versus 626 source JIT bytes. `placement.py` still selects copying for
+this measured helper. One negative sample and all outliers are retained.
+These are instrumented call-plus-body estimates, with timer perturbation;
+S's 13.4–14.1 / 141–149 ns references remain a different image/body/path.
+Selected initial verification in this timing run is 122.892 ms (single, noisy
+observation), not a repeatable verifier-time speedup or slowdown claim.
+
+Source-interface BTF/types and M3 interface versions match each actual loading
+image, including internal members. Host entry-discovery tests retain callbacks
+and outside-called local functions while omitting the internal shared member;
+link/import/retry/report tests and warning-clean C builds pass. No Linux body,
+stock verifier, verifier budget or kernel checkout is changed.
+The updated loader also passes a fresh L1 dynamic regression: five active /
+eight cumulative programs, 5/5 admitted and composed sources, zero observers,
+zero fallback/imports and equal output. The helper provider changes 3→11→15
+at epochs 1→2→3 while the caller program IDs remain 5/6 at epoch 1. This
+regression retains the earlier objects and covers the entry/member metadata
+change; no new call-cost estimate is taken.
+
+Raw: `results/lk-entries-20261004/{copy-kvm-clock,r-composed,dynamic-regression}/`,
+object builds, `entry-census.tsv`, host checks and `placement.json`.
+The first regression attempt found the old export directory had been compressed
+for disk cleanup; it stopped before KVM. The retry extracts only its object and
+two metadata tables into the owned cache; that diagnostic is retained. The five selected members
+also admit in R's typed per-function baseline; U's older cut 3/5 remains a
+different entry model. Full matching-image 1,031-function linked admission and
+composed counts, arbitrary cyclic graphs and stateful upgrade remain unfinished.
+
 ## Measured source-call placement
 
 Four-vCPU KVM compares the existing source calls to `is_mergeable_anon_vma`

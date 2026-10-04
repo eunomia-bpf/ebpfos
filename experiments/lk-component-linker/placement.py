@@ -31,7 +31,8 @@ def compare(copy, dynamic, member):
             'source_body_copies': {'per_entry_copy': len(copies[0]), 'dynamic_entry': len(copies[1])},
             'source_jit_bytes': {'per_entry_copy': sum(row['jited_bytes'] for row in copies[0]),
                                  'dynamic_entry': sum(row['jited_bytes'] for row in copies[1])},
-            'scope': 'measured source member only; diagnostic export entry still included',
+            'scope': 'measured source member only',
+            'copy_has_member_entry': any(row['entry'] == f'lk_{member}_entry' for row in copies[0]),
             'limit': timing[0]['limit'],
             'references_ns': {'s_in_program': [13.4, 14.1], 's_native_boundary': [141, 149]},
             'references_same_image_or_body': False}

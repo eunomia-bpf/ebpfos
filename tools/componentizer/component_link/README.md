@@ -33,7 +33,11 @@ generates a syscall carrier with selector plus five scalar arguments and a
 scalar output. `--scalar-entries` generates a separate diagnostic entry per
 selected member. Both refuse pointers, aggregate signatures, varargs, or more
 than five arguments; it is not a live Linux-object route. `--inventory` reports
-which requested members this diagnostic can call without altering signatures.
+which requested members this diagnostic can call without altering signatures,
+and native linkage/address-taking/inside and outside direct callers. These
+fields let the real-argument route generator distinguish component entries
+from internal members before extraction. Entry selection is independent of
+measured global/static member verification policy.
 Do not infer ownership from successful linking or synthetic invocation.
 
 One component object holds one program per entry. A global member is verified

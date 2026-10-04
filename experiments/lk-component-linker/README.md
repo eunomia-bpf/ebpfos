@@ -38,6 +38,36 @@ cohort or complete ownership package. Entries keep their real arguments;
 `bundle-report.py` leaves unmeasured call costs null. Native import addresses
 must come from the loading image for components with outside callees.
 
+Entry selection is separate from membership. `route.py --exports FILE` consumes
+an explicit entry list from the component plan. `--derive-exports` instead records
+`entry-census.tsv` from the full native IR: nonlocal linkage, address-taking or
+outside-component callers retain an entry. A selected root without selected
+callers also retains an entry. A local member called only by selected members
+has no entry of its own. Without either option the historical diagnostic mode
+still generates one entry per member.
+
+`members.tsv` records every source member and its global/static policy;
+`entries.tsv` records only published entries. The loader checks each member's
+actual kernel BTF and JIT copies even when it has no entry. Legacy providers
+are excluded by all selected members, so an internal member does not accidentally
+load again as a per-function provider. Source execution remains the union of
+entry and member hits. `retry-policy.py` consumes adjacent `members.tsv` when
+localizing an internal global rejection; it preserves metadata across retry.
+
+The corrected VMA copy example is:
+
+```sh
+python3 experiments/lk-component-linker/route.py \
+  --members .build/lk-component-linker/vma-members.txt \
+  --static-members .build/lk-component-linker/vma-members.txt \
+  --derive-exports --out results/lk-vma-two-entries
+```
+
+Use the observed static policy only after its recorded global failures. The
+full native census identifies two outside-called callers and their internal
+shared helper. An object still needs stock KVM admission; an entry-free
+internal function is not independently published.
+
 For a shared-callee admission group, compile `can_vma_merge_left`,
 `can_vma_merge_right`, and `is_mergeable_anon_vma` as members. The global variant
 fails on the measured image. Retry the member named by the raw rejection:

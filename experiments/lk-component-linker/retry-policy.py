@@ -10,6 +10,7 @@ import fcntl
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -42,6 +43,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--console", type=Path, required=True)
     parser.add_argument("--entries", type=Path, required=True)
+    parser.add_argument("--members", type=Path,
+                        help="source member policies (defaults to entries' adjacent members.tsv)")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -51,16 +54,22 @@ def main():
     fcntl.flock(lock, fcntl.LOCK_EX)
     with args.entries.open() as table:
         entries = list(csv.DictReader(table, delimiter="\t"))
-    member = rejected_member(args.console.read_text(), entries)
+    member_path = args.members or args.entries.parent / 'members.tsv'
+    if member_path.exists():
+        with member_path.open() as table:
+            members = list(csv.DictReader(table, delimiter='\t'))
+    else:
+        members = [{k: row[k] for k in ('symbol', 'policy')} for row in entries]
+    member = rejected_member(args.console.read_text(), members)
     args.out.mkdir(parents=True, exist_ok=True)
     ir = subprocess.check_output(["llvm-dis", args.input, "-o", "-"], text=True)
     entry_names = {row["entry"] for row in entries}
-    source_names = {row["symbol"] for row in entries}
+    source_names = {row["symbol"] for row in members}
     definitions = set(re.findall(r"^define .*?@([\w.$]+)\(", ir, re.M))
     if not source_names | entry_names <= definitions:
         raise ValueError("prepared module does not contain every selected entry/member")
     static = (definitions - source_names - entry_names) | {member}
-    static |= {row["symbol"] for row in entries if row["policy"] == "static"}
+    static |= {row["symbol"] for row in members if row["policy"] == "static"}
     (work / "retry-members.txt").write_text("\n".join(sorted(definitions - entry_names)) + "\n")
     (work / "retry-static.txt").write_text("\n".join(sorted(static)) + "\n")
 
@@ -93,6 +102,15 @@ def main():
     with (args.out / "entries.tsv").open("w") as table:
         writer = csv.DictWriter(table, fieldnames=("symbol", "entry", "policy"), delimiter="\t")
         writer.writeheader(); writer.writerows(entries)
+    for row in members:
+        row['policy'] = 'static' if row['symbol'] in static else 'global'
+    with (args.out / 'members.tsv').open('w') as table:
+        writer = csv.DictWriter(table, fieldnames=('symbol', 'policy'), delimiter='\t')
+        writer.writeheader(); writer.writerows(members)
+    for name in ('interfaces.json', 'component-contract.json', 'component-imports.json', 'timings.tsv'):
+        path = args.entries.parent / name
+        if path.exists() and path.resolve() != (args.out / name).resolve():
+            shutil.copyfile(path, args.out / name)
     (args.out / "policy-decision.json").write_text(json.dumps({
         "raw_rejection": str(args.console), "caller_context_retry": member,
         "admission": "not_run", "entries": entries,

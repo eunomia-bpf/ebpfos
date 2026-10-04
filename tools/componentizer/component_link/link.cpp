@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
     std::error_code ec;
     raw_fd_ostream inventory(Inventory, ec);
     if (ec) { errs() << ec.message() << '\n'; return 1; }
-    inventory << "function\tscalar_diagnostic\tcallees\tasm_sites\n";
+    inventory << "function\tscalar_diagnostic\tcallees\tasm_sites\texternal_linkage\taddress_taken\toutside_callers\tinside_callers\n";
     for (const std::string &member : names) {
       Function *function = source->getFunction(member);
       if (!function || function->isDeclaration()) {
@@ -84,7 +84,25 @@ int main(int argc, char **argv) {
         inventory << callee;
         first = false;
       }
-      inventory << '\t' << assembly << '\n';
+      std::set<std::string> outside, inside;
+      for (const User *user : function->users())
+        if (const auto *call = dyn_cast<CallBase>(user)) {
+          if (call->getCalledOperand() != function) continue;
+          auto caller = call->getFunction()->getName().str();
+          (names.count(caller) ? inside : outside).insert(caller);
+        }
+      inventory << '\t' << assembly << '\t' << !function->hasLocalLinkage()
+                << '\t' << function->hasAddressTaken();
+      for (const auto *callers : {&outside, &inside}) {
+        inventory << '\t';
+        first = true;
+        for (const auto &caller : *callers) {
+          if (!first) inventory << ',';
+          inventory << caller;
+          first = false;
+        }
+      }
+      inventory << '\n';
     }
     return 0;
   }

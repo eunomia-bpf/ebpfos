@@ -3,6 +3,32 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Entry/member update: [STATUS.md](STATUS.md) and
+`results/lk-entries-20261004/r-composed/` record **24 active programs / 25 admitted
+source functions / 23 initially confirmed composed sources** on R's original
+route image, with zero fallback/native imports and identical BusyBox output.
+The VMA helper has no own entry: three members, two entries, two helper copies.
+Selected policy stays 1 global/4 static, duplication is 1.2. All five selected
+sources execute every epoch. Later totals 23/22/24 are incidental activity,
+not a claimed gain. Twenty cached providers remain unchanged; the loader
+excludes legacy objects by `members.tsv`, not just exported entries.
+
+**R/M3:** consume `members.tsv` for admission/source membership and
+`entries.tsv` for publication/roles. `--exports FILE` accepts planned entries;
+`--derive-exports` records native linkage/address-taking/outside callers.
+An internal member stays visible to stock fentry or timing-member counters.
+Actual-image prototype/type-version checks include internal source interfaces.
+
+**S/U:** corrected same-image call-plus-helper medians remain **50–60 ns copy
+versus 960–1,170 ns L1** with two copies versus one (1,243 versus 626 JIT bytes).
+This selects copying for this helper, includes its body/setup, and leaves
+common entry optimization with S. Replacement of an outside exporter still
+rebinds its handle without importer reload, as the earlier dynamic run shows.
+The updated loader's dynamic regression preserves caller IDs 5/6 at epoch 1
+while helper provider 3→11→15 follows epochs 1→2→3, with 5/5 selected source
+execution and zero fallback/imports. Full matching-image 1,031 linked census
+and cyclic execution remain unfinished.
+
 Measured placement update: [STATUS.md](STATUS.md) records actual BusyBox
 shared-helper calls, 50 ns corrected median per-entry versus 960–1,170 ns via
 L1 including the body, on a same-image four-vCPU `kvm-clock` run. Copy is selected
