@@ -27,6 +27,12 @@
   `CUT-KFUNC-REGISTRATION.md`. The latest composed route result remains
   23 substituted / 20 exercised on its separate image; no new composed
   count or runtime D_L was measured here.
+- Opt-in wide-ABI retry keeps available callee bodies for calls with over
+  five arguments, then selects only compiled and guest-admitted retries.
+  On the pinned cohort plus the matching-source generated-registration image,
+  the cut moves 855/142 to 855/144; provider-selected objects move 867/171
+  to 867/173, with no lost admissions. Raw:
+  `results/u-abi-fallback-20261004/`; summary: `WIDE-ABI-RETRY.md`.
 - Next: resolve pointer-bearing imports through tracked lifetime contracts,
   packed ABI externs, and missing BTF fallbacks; then composed execution.
 - Synthetic-entry admission is not live execution; arena isolation is not verification.

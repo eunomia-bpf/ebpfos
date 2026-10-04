@@ -45,6 +45,7 @@ static cl::opt<std::string> SelectionFile("selection-file", cl::init(""));
 static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<bool> CutNativeCallees("cut-native-callees", cl::init(false));
+static cl::opt<bool> WideAbiFallback("wide-abi-fallback", cl::init(false));
 static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
 static cl::opt<std::string> DeniedNativeImports("denied-native-imports", cl::init(""));
@@ -128,6 +129,7 @@ struct Closure {
   DenseSet<const Function *> missingBtf;
   DenseSet<const Function *> compiledExports;
   DenseSet<const Function *> deniedFallbacks;
+  DenseSet<const Function *> abiFallbacks;
   const std::map<std::string, uint64_t> *nativeAddresses = nullptr;
   const std::set<std::string> *nativeBtfFunctions = nullptr;
   const std::set<std::string> *verifiedProviders = nullptr;
@@ -161,8 +163,16 @@ struct Closure {
           report_fatal_error("denied native import lacks a source body");
         deniedFallbacks.insert(function);
       } else if (nativeBtfFunctions->count(function->getName().str())) {
-        nativeImports.insert(function);
-        return;
+        if (WideAbiFallback && !function->isDeclaration() &&
+            function->arg_size() > 5) {
+          // The BPF call ABI packs these arguments. A native import would
+          // become an unresolvable synthetic __ebpfos_packed_* extern; keep
+          // its available body so the ABI pass lowers both sides together.
+          abiFallbacks.insert(function);
+        } else {
+          nativeImports.insert(function);
+          return;
+        }
       } else {
         missingBtf.insert(function);
       }
@@ -423,6 +433,8 @@ int main(int argc, char **argv) {
     report_fatal_error("cut-native-callees requires matching-image native addresses");
   if (CutNativeCallees && NativeBtfFunctions.empty())
     report_fatal_error("cut-native-callees requires matching-image BTF functions");
+  if (WideAbiFallback && !CutNativeCallees)
+    report_fatal_error("wide-abi-fallback requires cut-native-callees");
   if (!CutNativeCallees && !ProviderCoverage.empty())
     report_fatal_error("provider-coverage requires cut-native-callees");
   if (!CutNativeCallees && !DeniedNativeImports.empty())
@@ -489,6 +501,7 @@ int main(int argc, char **argv) {
             StringRef name = functions[callee]->getName();
             return nativeAddresses.count(name.str()) &&
                    nativeBtfFunctions.count(name.str()) &&
+                   (!WideAbiFallback || functions[callee]->arg_size() <= 5) &&
                    !verifiedProviders.count(name.str()) &&
                    !deniedNativeImports.count(name.str());
           }), calleeIds.end());
@@ -553,6 +566,13 @@ int main(int argc, char **argv) {
       std::sort(imports.begin(), imports.end());
       for (const std::string &name : imports)
         bindings << index << '\t' << name << "\tcompiled_denied_kfunc\t"
+                 << utohexstr(nativeAddresses.at(name)) << '\n';
+      imports.clear();
+      for (const Function *callee : closure.abiFallbacks)
+        imports.push_back(callee->getName().str());
+      std::sort(imports.begin(), imports.end());
+      for (const std::string &name : imports)
+        bindings << index << '\t' << name << "\tcompiled_abi_fallback\t"
                  << utohexstr(nativeAddresses.at(name)) << '\n';
     }
     manifest << index << '\t' << function->getName() << '\t' << file << '\t'

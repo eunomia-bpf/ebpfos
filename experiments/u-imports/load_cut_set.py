@@ -33,7 +33,7 @@ def main():
     bindings = {}
     if (args.cut / "bindings.tsv").exists():
         with (args.cut / "bindings.tsv").open() as stream:
-            bindings = {row["function"]: row["object"] for row in
+            bindings = {row["id"]: row["object"] for row in
                         csv.DictReader(stream, delimiter="\t")}
     args.out.mkdir(parents=True, exist_ok=True)
     output = []
@@ -43,7 +43,7 @@ def main():
         folder.mkdir(exist_ok=True)
         cases = []
         for row in batch:
-            obj = bindings.get(row["function"]) or str(
+            obj = bindings.get(row["id"]) or str(
                 (args.cut / "objects" / (row["id"] + ".o")).resolve())
             cases.append({"unit": row["id"], "function": "unit",
                           "mode": "closure", "object": obj})

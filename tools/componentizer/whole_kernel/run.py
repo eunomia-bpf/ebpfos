@@ -771,6 +771,8 @@ def main():
                         help="unique symbol/address pairs from the matching non-relocatable guest image")
     parser.add_argument("--cut-native-callees", action="store_true",
                         help="import direct callees with matching-image addresses and BTF")
+    parser.add_argument("--wide-abi-fallback", action="store_true",
+                        help="retry wide native imports with their available source bodies")
     parser.add_argument("--indirect-plugin", type=Path,
                         help="locally built typed import dispatcher for a paired cut trial")
     parser.add_argument("--splitter", type=Path,
@@ -799,6 +801,8 @@ def main():
         parser.error("--cut-native-callees requires --native-addresses")
     if args.cut_native_callees and not (args.pack_defined_abi and args.pack_defined_return):
         parser.error("--cut-native-callees requires packed defined-call arguments and returns")
+    if args.wide_abi_fallback and not args.cut_native_callees:
+        parser.error("--wide-abi-fallback requires --cut-native-callees")
     if (args.indirect_plugin or args.component_exports or args.provider_coverage or
             args.denied_native_imports) and \
             not args.cut_native_callees:
@@ -870,6 +874,7 @@ def main():
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
         "native_addresses": str(args.native_addresses.resolve()) if args.native_addresses else None,
         "cut_native_callees": args.cut_native_callees,
+        "wide_abi_fallback": args.wide_abi_fallback,
         "component_exports": str(args.component_exports.resolve()) if args.component_exports else None,
         "provider_coverage_sha256": (hashlib.sha256(args.provider_coverage.read_bytes()).hexdigest()
                                      if args.provider_coverage else None),
@@ -918,6 +923,7 @@ def main():
         previous.setdefault("section_conventions", False)
         previous.setdefault("native_addresses", None)
         previous.setdefault("cut_native_callees", False)
+        previous.setdefault("wide_abi_fallback", False)
         previous.setdefault("component_exports", None)
         previous.setdefault("provider_coverage_sha256", None)
         previous.setdefault("denied_native_imports_sha256", None)
@@ -939,7 +945,7 @@ def main():
         previous.setdefault("lower_dynamic_memset", False)
         previous.setdefault("memset_revision", None)
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "cut_native_callees", "component_exports", "provider_coverage_sha256", "denied_native_imports_sha256", "kop_ids_sha256",
+               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "cut_native_callees", "wide_abi_fallback", "component_exports", "provider_coverage_sha256", "denied_native_imports_sha256", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
@@ -969,6 +975,7 @@ def main():
                   if args.native_addresses else []),
                 *(["--cut-native-callees", "--native-btf-functions", native_btf]
                   if native_btf else []),
+                *(["--wide-abi-fallback"] if args.wide_abi_fallback else []),
                 *(["--provider-coverage", args.provider_coverage.resolve()]
                   if args.provider_coverage else []),
                 *(["--denied-native-imports", args.denied_native_imports.resolve()]
@@ -1164,6 +1171,7 @@ def main():
                    if args.native_addresses else []),
                  *(["--cut-native-callees", "--native-btf-functions", str(native_btf)]
                    if native_btf else []),
+                 *(["--wide-abi-fallback"] if args.wide_abi_fallback else []),
                  *(["--provider-coverage", str(args.provider_coverage.resolve())]
                    if args.provider_coverage else []),
                  *(["--denied-native-imports", str(args.denied_native_imports.resolve())]

@@ -44,6 +44,12 @@ zero-argument scalar imports. The bounded current-branch set is included by
 `kernel/kernel/ebpfos/imports-generated.c`; its stock-verifier KVM results
 and the matching-source variant are in `CUT-KFUNC-REGISTRATION.md`.
 
+For BTF-visible native calls wider than five arguments, rerun the cut with
+`run.py --wide-abi-fallback` and select only guest-admitted retry objects with
+`experiments/u-imports/select_wide_retry.py`. The compiler keeps the wide
+callee body so its existing ABI pass lowers both sides of the call. Results
+and the static native-site effect are in `WIDE-ABI-RETRY.md`.
+
 The current inventory is `results/u-imports-final-20261001/`. Its import set
 differs from the 117-name baseline because the arch port and dummy argument
 packing changed concurrently. The four-unit admission retry is in
