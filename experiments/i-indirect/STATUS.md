@@ -641,3 +641,56 @@ Measured movement: **-10 compiled / -7 admitted / +0 composed gain** against
 Step 11's 857/140, or **-8 / -7 / +0** against the original 855/140 cut.
 Composed BusyBox was not rerun. Arena compatibility isolates; it does not
 verify. This combined prototype is not selected as a coverage improvement.
+
+
+## Step 13: isolate and revert the native-data prototype; retain an admission
+
+The isolated native-data round keeps every Step 11 driver/lowering/ABI source
+byte-identical, including b691a797 ABI, and changes only the dispatch plugin.
+It does not add whole-LTO callback discovery. Linker-defined native data gets
+source-typed BTF imports; uses that only compare, return or store addresses
+keep the matching-image native address without a BTF VAR dependency. Host
+diagnostics check live contents, hidden visibility, GEP/select/address stores
+and native identity. Raw: `results/i-cut-20261004/data-address/`, with source
+and binary snapshots, `compiler-comparison.json`, `host-test.py`,
+`host-test.log`, `argv.json`, `summary.json` and all nine KVM guest logs.
+
+Result: **857 compiled / 140 admitted**. No compilation or admission outcome
+changed. Open failures fall **68 to 1**: 63 missing external BTF variables,
+two invalid accesses and two pointer-type failures. The remaining open error
+is the control ABI's empty `free_slab` entry; the corrected ABI in Step 12
+removes it, with that combined round's losses reported above. The isolated
+round has singleton cut-import candidate sets; the Step 12 whole-LTO sizes
+remain 218 sites / 142 owners / 64,658 edges, median 16, max 1,370, with
+fifteen static-call sites of 3--965 candidates.
+
+The native-data rule did not gain an admission. Its uncommitted pass, tests
+and README edits were reverted; their tested sources are retained with the
+raw experiment. The updated diagnostic dispatcher passed six real four-vCPU loads
+and executions, including a counted native call and live-static-key fault,
+on the preserved diagnostic image (not a canonical composed gain):
+`results/i-cut-20261004/data-address-fixture/`.
+
+Step 12's `special_mapping_close` admission has no native-data import. Its
+whole-LTO ops-field candidate set is empty: the known field has no installed
+function target. The generated nonmatching-pointer path is the ordinary
+fault fallback. The stock-admitted object is retained at
+`results/i-cut-20261004/typed-data/objects/12044.o`, with its actual successful
+case in `guests/4/guest.log`.
+
+The generic selection reader now uses the adapter's recorded original LTO
+input, like `record-round.py`, instead of trying to hash the removed annotated
+intermediate. It also accepts the frozen driver's earlier coverage schema,
+which predates the compiled-export count. Reconciliation preserves all 198
+existing admissions and chooses only the new successful object. The complete
+1,031-row selection audits **868 compiled / 199 admitted** from 40 completed
+exact-image KVM batches; it is a selection of tested objects, not a fresh
+load of the selected combination. Raw: `results/i-cut-20261004/selected199/`,
+`results/i-cut-20261004/selection.log`. The unadmitted `put_fs_context` compile
+gain is not selected.
+
+Measured movement: isolated data rule **+0 compiled / +0 admitted / +0
+composed gain** versus Step 11, and it was reverted. Tested-object selection
+**+0 compiled / +1 admitted / +0 composed gain** versus the coordinator's
+868/198 selection. Composed BusyBox was not rerun; no new composed
+participation is claimed. Arena compatibility isolates; it does not verify.

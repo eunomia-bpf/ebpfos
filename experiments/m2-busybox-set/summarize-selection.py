@@ -33,9 +33,13 @@ def source_run(obj):
 
 def audited_cases(run, manifest):
     inputs = json.loads((run / "inputs.json").read_text())
+    # The dispatch adapter records its original whole-LTO input separately
+    # from the annotated compiler intermediate, as record-round.py does.
+    origin = run / "indirect-origin.json"
+    original_ir = json.loads(origin.read_text())["ir"] if origin.exists() else inputs["ir"]
     if not inputs.get("cut_native_callees") or \
             digest(Path(inputs["image"])) != manifest["image_sha256"] or \
-            digest(Path(inputs["ir"])) != manifest["ir_sha256"]:
+            digest(Path(original_ir)) != manifest["ir_sha256"]:
         raise SystemExit(f"noncanonical cut source: {run}")
     denied = set()
     tested = set()
@@ -100,13 +104,14 @@ def reconcile(coverage, bindings, runs, output, manifest):
             if row["bpf_codegen"] != "pass" or ident not in cases.tested or \
                     not obj.is_file():
                 raise SystemExit(f"guest-admitted candidate lacks BPF object: {obj}")
-            updated = row.copy()
+            # Frozen cut drivers predate the compiled-export count column.
+            updated = {key: row.get(key, "") for key in coverage[0]}
             updated.update(guest_load="pass", verified="pass", first_failure="")
             by_id[ident] = updated
             bound[ident] = {**bound[ident], "variant": "guest_admitted",
                             "bpf_codegen": "pass", "verified": "pass",
                             "native_call_sites": row["native_calls"],
-                            "compiled_exports": row["compiled_exports"],
+                            "compiled_exports": row.get("compiled_exports", "0"),
                             "object": str(obj)}
             changes.append(f"{row['function']}:{run.name}")
     output.mkdir(parents=True, exist_ok=False)
