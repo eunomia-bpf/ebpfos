@@ -19,6 +19,7 @@ extern bool s_root_count;
 extern bool s_outline_scope;
 extern bool s_runtime_select;
 extern bool s_front_count;
+extern bool s_all_scope_fields;
 extern bool s_outline_irq;
 DECLARE_STATIC_KEY_FALSE(s_scope_enabled);
 void s_scope_hold(const char *symbol);

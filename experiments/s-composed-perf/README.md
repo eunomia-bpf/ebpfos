@@ -17,6 +17,105 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Initialize output controls only for active contracts (2026-10-04)
+
+The common typed entry now initializes word-output and field-output metadata
+only when their contract size is nonzero. Both size gates, the argument
+pointer, route identity, global nonce and full-result completion flag remain
+initialized on every invocation. Word accessors already reject size zero
+before reading their mask/index; field accessors and native commit already
+require field size. Positive word/field contracts retain initialization and
+complete-output validation. No verifier, generated provider body, argument
+frame contents, BTF contract, root lease, stock callbacks or fallback rule
+changes. This is one generic L1 rule, not a per-function executor.
+
+**R/LK split:** R owns provider/interface breadth; S owns this common typed
+entry and IRQ/root path. LK import bridges use it too, but this carrier is a
+native call through the stock-patched callee entry slot, not a measured BPF
+importer. The native CALL itself remains unchanged. The previous IRQ-dispatch
+step is parent `c3d122d0`, kernel `2df0b3b54`.
+
+Same-image private `s_all_scope_fields=1` restores unconditional metadata
+initialization, `=0` uses size-gated initialization; all other controls zero.
+The four-vCPU KVM image is `.build/tools/s-gated-scope/bzImage`, SHA-256
+`f684ddb0258e023dc376f3af6772cff93bb29c12b652afaed52400bae6ed24e8`.
+It reuses canonical `f696333e3` native code, Clang/LLVM 18.1.3, Os/full LTO,
+INIT_STACK_ALL_ZERO, the owned build directory and R's generated 144-route
+stubs. All 26 real-argument provider objects are frozen from R's matching
+wide-arithmetic selection, including `vruntime_eligible`. This is not a build
+of every concurrent kernel HEAD change. No large image or IR is in `results/`.
+
+Raw `results/s-gated-scope-entry-20261004/` ABBA completed directories:
+`full-a`, `gated-a3`, `gated-b`, `full-b-retry1`.
+
+| Stage, calibrated estimate ns | Full A | Gated A | Gated B | Full B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.953 | 2.188 | 2.168 | 1.895 |
+| Route gate and epoch lease | 7.334 | 7.764 | 9.375 | 9.776 |
+| Argument frame and scope staging | 9.629 | 9.619 | 9.707 | 9.551 |
+| Program entry and invocation acquisition | 8.106 | 8.399 | 8.340 | 8.477 |
+| Compiled body including result kfunc | 8.184 | 8.779 | 8.613 | 7.979 |
+| Return including invocation and scope release | 10.781 | 11.270 | 10.987 | 11.465 |
+
+| Ordinary per-call median ns | Full A | Gated A | Gated B | Full B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 3.076 | 2.773 | 2.745 |
+| Linked | 13.750 | 14.062 | 13.438 | 13.438 |
+| Native-to-compiled entry | 69.680 | 69.112 | 68.146 | 68.722 |
+| BusyBox native command, ms | 3.263 | 2.766 | 2.806 | 2.849 |
+| BusyBox composed command, ms | 2.915 | 2.925 | 3.197 | 3.069 |
+
+Mean medians: **69.201 → 68.629 ns (-0.83%)**, improving **0.568 / 0.576 ns**
+in both orders. This is a small gain, not an approach to the linked-call
+cost yet. Optimized stage means: jump **2.178**, gate/epoch **8.570**, staging
+**9.663**, program entry **8.370**, body/result **8.696**, return **11.129**
+ns. The **nonadditive** serialized/calibrated probes do not resolve this
+sub-nanosecond gain: same-image control staging is 9.590 ns. The preceding
+image's 11.383 ns staging is not a causal comparison. Return is now the
+largest estimated group. Pointer accessors/writeback are unmeasured by the
+scalar timer; positive field and word outputs execute in the live set.
+
+All measured phases report TSC. All completed guests retain remote-watchdog
+read timeouts; Gated A/B and Full B also retain late TSC-instability warnings.
+No clock/watchdog checks were bypassed. `gated-a` is excluded because reboot
+printk split a drained sample's result field; the checksum check rejected the
+partial line. `gated-a2` and `full-b` timed out waiting for TSC before any
+measurements and are also excluded. Call-plus-profile fallback totals are
+**0/0/4/2**; every ordinary BusyBox window has zero fallbacks and identical
+full stdout. No BusyBox speedup is established on the shared host.
+
+`breadth/`: **26 composed / 23 exercised / 464 compiled calls /
+0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1 / guest exit 0**. Provider count grew **25 → 26** because
+of R's `398e936e` wide-arithmetic route, not this L1 change. This change moves
+compiler/admission/provider counts by **+0/+0/+0**. Exercise-count variation
+from M2's latest 24 exercised / 500 calls is an observation, not a lost
+provider. The separate audited cut remains **891 compiled / 115 source-bearing
+admissions / 106 probe-only admissions**; its count gap to 26 composed is 89,
+with 12 names overlapping and 103 source-bearing cut names still uncomposed.
+Its 222 legacy loader successes include one empty object, excluded from 221
+actual program admissions. Source-attributed ranges after specialization are
+not proof of a complete body for all arguments ([M2 STATUS](../m2-busybox-set/STATUS.md)).
+
+`drain-replace/` uses `acpi_pm` for correctness only. Root drain holds
+**200.017 ms**, waits **199.978 ms**, and passes closed-root native fallback
+and control-close resume. Complete-scope drain holds **200.025 ms** after
+nested root lease release and before result commit; disable waits
+**452.253 ms**, then native-after-disable and re-enable/full-result 189 pass.
+Epochs 2/3, stale epoch-4 ESTALE, simultaneous full-result calls on CPUs 0–3,
+forced fallback and post-drain BusyBox stdout pass. Ordinary BusyBox has
+zero fallbacks; the concurrent replacement window has **6 transition
+fallbacks**, reported separately.
+
+`incomplete/` passes missing full-result / missing word-output fallback:
+**120 / 185 native calls**, zero compiled commits and identical stdout.
+`lazy-root/` passes enable-before-publication and drain: **34 compiled /
+39 intentional native calls**. `native-drain/` reruns the unchanged blocked
+pipe drain/state rollback: `first=A second=B entries=2 waited=1`,
+`buffered=1 restored=B gates=3`, guest exit 0. Gate-abort's latest unchanged
+check remains the root-RCU step below. No RCU stall, sleep-in-atomic or
+lockdep warning was observed. These bounded tests are not general proofs.
+
 The subsequent per-CPU nonce-range trial was rejected: on the matching R
 26-provider image, global-counter ABBA medians 69.356/68.723 ns versus
 range-allocation 69.904/69.903 ns regressed **69.040 → 69.904 ns (+1.25%)**,

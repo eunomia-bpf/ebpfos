@@ -60,6 +60,11 @@ def main():
         ('fallback:\n\trcu_read_unlock();',
          'fallback:\n\tif (s_front_count) ebpfos_component_gate_exit(&route->gate);\ns_unentered:\n\trcu_read_unlock();'),
     ])
+    scope_source = changes[base / 'function_route.c']
+    scope_source = scope_source.replace('if (field_size)\n', 'if (s_all_scope_fields || field_size)\n')
+    scope_source = scope_source.replace('if (field_size) {\n', 'if (s_all_scope_fields || field_size) {\n')
+    scope_source = scope_source.replace('if (writeback_size)\n', 'if (s_all_scope_fields || writeback_size)\n')
+    changes[base / 'function_route.c'] = scope_source
     # Restore the former nine-argument C call boundary as a same-image
     # control. Inlined entry wrappers can fold their constant interface
     # fields; this direct noinline wrapper keeps every field dynamic.
