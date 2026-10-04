@@ -12,7 +12,9 @@ import re
 import subprocess
 
 
-def object_for(row):
+def object_for(row, objects=None):
+    if objects is not None:
+        return objects / (row['id'] + '.o')
     evidence = Path(row['evidence'].split(';', 1)[0])
     if evidence.parent.name != 'work' or evidence.name != row['id']:
         return None
@@ -31,7 +33,7 @@ def probe_status(disassembly):
         return 'no_syscall_entry'
     lines = entry[1].splitlines()
     instructions = [line.strip() for line in lines
-                    if re.match(r'^\s*[0-9a-f]+:\s', line)]
+                    if re.match(r'^\s*[0-9a-f]+:\t[0-9a-f]{2} ', line)]
     calls = [line for line in instructions if re.search(r'\bcall\b', line)]
     # The observed dead entry only looks up p_entry_root, discards the
     # lookup result, writes -1 to r0, and exits. No source call is reachable.
@@ -42,6 +44,24 @@ def probe_status(disassembly):
             re.search(r'\bw0 = -0x1\b', instructions[-2]) and
             re.search(r'\bexit\b', instructions[-1])):
         return 'probe_only'
+    # A repeated root-map probe can retain no source instructions while
+    # branching on whether its diagnostic map lookups succeeded. Accept only
+    # constant/register moves, stack keys, those lookups, and the return.
+    operations = [line.split('\t')[-1] for line in instructions]
+    allowed = (
+        r'[wr]\d+ = (?:-?0x[0-9a-f]+(?: ll)?|[wr]\d+)',
+        r'r\d+ \+= -0x[0-9a-f]+',
+        r'\*\(u32 \*\)\(r10 - 0x[0-9a-f]+\) = [wr]\d+',
+        r'call 0x1',
+        r'if r0 == 0x0 goto [^\n]+',
+        r'exit',
+    )
+    if (1 <= len(calls) <= 3 and len(instructions) <= 25 and
+            entry[1].count('R_BPF_64_64\tp_entry_root') == len(calls) and
+            all(re.fullmatch(r'call 0x1', line.split('\t')[-1]) for line in calls) and
+            all(any(re.fullmatch(pattern, operation) for pattern in allowed)
+                for operation in operations)):
+        return 'probe_only'
     return 'unclassified'
 
 
@@ -49,6 +69,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--coverage', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--objects', type=Path,
+                        help='published cut object directory, named by function ID')
     parser.add_argument('--objdump', default='llvm-objdump')
     args = parser.parse_args()
     with args.coverage.open() as stream:
@@ -60,7 +82,7 @@ def main():
         writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
         writer.writerow(('id', 'function', 'status', 'object'))
         for row in selected:
-            obj = object_for(row)
+            obj = object_for(row, args.objects)
             if obj is None or not obj.is_file():
                 status = 'object_missing'
             else:
