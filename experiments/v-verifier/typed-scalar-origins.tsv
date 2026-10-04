@@ -1,0 +1,14 @@
+id	function	origin	source_pattern
+3414	assign_work	non_struct_pointer_argument	struct work_struct **nextp output argument
+3503	wq_worker_sleeping	void_pointer_field	task_struct.worker_private via kthread_data then cast to struct worker *
+4491	set_task_max_allowed_capacity	kernel_pointer_in_bpf_data	global pointer loaded from a BPF data map
+5885	rcu_gp_slow	kernel_pointer_in_bpf_data	global pointer loaded from a BPF data map
+6624	update_vsyscall	kernel_pointer_in_bpf_data	global pointer loaded from a BPF data map
+10714	uprobe_start_dup_mmap	kernel_pointer_in_bpf_data	dup_mmap_sem.read_count loaded from a BPF data map
+10715	uprobe_end_dup_mmap	kernel_pointer_in_bpf_data	dup_mmap_sem.read_count loaded from a BPF data map
+11108	__page_cache_release	non_struct_pointer_argument	struct lruvec **lruvecp output argument
+11628	pcpu_next_md_free_region	non_struct_pointer_argument	int *bit_off output argument
+11642	pcpu_next_fit_region	non_struct_pointer_argument	int *bit_off output argument
+13548	find_filesystem	kernel_pointer_in_bpf_data	file_systems pointer loaded from a BPF data map
+13573	namespace_unlock	kernel_pointer_in_bpf_data	emptied_ns pointer loaded from a BPF data map
+19069	devtmpfs_get_tree	kernel_pointer_in_bpf_data	mnt pointer loaded from a BPF data map

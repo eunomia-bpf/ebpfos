@@ -107,3 +107,32 @@ is not a committed compiler rule. The selected cohort remains **867
 compiled / 167 admitted**, with **72 (a) candidates / 53 (b) observed
 first barriers** and 575 outside the two type classes. Composed execution
 was not rerun.
+
+## Remaining scalar origins after typed entry
+
+The [13-row source-pattern table](typed-scalar-origins.tsv) identifies every
+typed-entry first failure that still reported a scalar pointer or a scalar
+where a per-CPU pointer was required. Eight load a kernel pointer through
+a BPF data-map copy of a global, four receive a pointer-to-pointer or
+`int *` output argument that the fentry verifier supplies as a scalar, and
+one reads `task_struct.worker_private`, a `void *` field whose following
+`struct worker *` cast carries no verifier trust. These are provenance
+origins, not missing C spelling. `pcpu_next_md_free_region()` is a direct
+example: BTF identifies its `pcpu_chunk *` first argument, but the second
+`int *bit_off` argument is scalar at the stock verifier entry and its first
+load is rejected.
+
+The stock verifier's kernel-BTF access rule in
+`kernel/kernel/bpf/verifier.c` also reports `only read is supported` for
+ordinary writes through `PTR_TO_BTF_ID` unless the program type supplies
+a dedicated `btf_struct_access` operation or the object was allocated by
+the BPF program. This explains why recovering the fentry `mm_struct` type
+in `arch_uprobe_clear_state()` exposes a read-only write rejection. A
+compiler cast cannot make the native object writable under that rule.
+Among the 72 first-failure (a) candidates, the typed-entry trial found
+**zero confirmed type-only admissions**: 71 compiled and all 71 hit a
+further stock-verifier or loader barrier. This does not prove no future
+generic compilation rule can admit one, but it rules out treating BTF
+metadata alone as the missing rule for this measured cluster. The cohort
+remains **867 compiled / 167 admitted**, with **72 (a) first-failure
+candidates / 53 (b) observed first barriers**, plus 575 other failures.
