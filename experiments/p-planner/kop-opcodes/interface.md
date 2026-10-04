@@ -248,6 +248,12 @@ file omitted them, while the Q image-derived ID table includes both. The
 source PUSHF/POP pair in `switch_mm_irqs_off` is already marked ready, and
 the function stops on other forms. The TLB opcode candidates remain unready
 for other CPU feature vectors; a selected-away site needs no opcode binding.
+The source also has `lockdep_assert_irqs_enabled()` before this CLI/STI
+region, but the pinned image disables `CONFIG_DEBUG_LOCK_ALLOC` and its
+extracted IR has no check. Treating that source assertion as a verifier
+proof would silently change behavior for an IF-clear entry. The 18
+BusyBox-executed first-reason roots through this hub therefore remain an
+upper bound until a genuine checked entry condition exists.
 
 For those two raw-byte TLB forms, the generator now decodes the **source
 bytes** through LLVM MC, checks that they form exactly one instruction, and

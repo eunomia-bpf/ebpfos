@@ -1105,3 +1105,20 @@ landed; the pinned canonical image still lacks STI. There was therefore no
 new canonical rerun or composed BusyBox substitution. **Measured movement:
 zero additional canonical roots unblocked, BPF compilations, stock-verifier
 admissions, or composed functions.**
+
+## TLB IRQ entry-condition check (2026-10-04)
+
+The Linux source places `lockdep_assert_irqs_enabled()` immediately before
+the local `CLI` / `flush_tlb_func` / `STI` region in
+`flush_tlb_mm_range`. In the pinned canonical image,
+`CONFIG_DEBUG_LOCK_ALLOC` is disabled. The extracted function body has one
+CLI, one STI, and no lockdep call or saved-IF guard. The raw source, config,
+IR, and preflight join are summarized in
+`results/q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt`.
+There are 47 first-reason roots in the 1,031-function preflight, including
+18 BusyBox-executed roots. The source assertion is absent from the compiled
+body, so it does not give the stock verifier a checked IF=1 precondition.
+The paired CLI/STI recipe still cannot safely bind this hub. No opcode batch
+landed and no new KVM or canonical run occurred. **Measured movement: zero
+additional roots unblocked, BPF compilations, verifier admissions, or
+composed BusyBox functions.**
