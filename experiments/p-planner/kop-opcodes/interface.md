@@ -224,3 +224,12 @@ ordinary `MOV64rr` instructions and from each other. The intrinsics remain
 unready without a stack ownership and continuation proof.
 
 Execution evidence and the ranked BusyBox residue are in `STATUS.md`.
+
+The `flush_tlb_one_user` development-image trial exposes a pass-order
+requirement for P's opcode inventory: classify the IR **after** section
+conventions choose the guest CPU's active alternative. The raw source has an
+INVPCID form, but the measured four-vCPU guest has feature bit 298 clear;
+without source preflight, its selected body compiles and calls the scalar
+INVLPG descriptor. Preflight on the unspecialized source reports a false
+`unmapped_x86_operation` stop. The one-root stock-verifier admission and
+the separate native-execution fixture are recorded in `STATUS.md`.

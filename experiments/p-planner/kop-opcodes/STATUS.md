@@ -712,3 +712,36 @@ differ. Thus 114/43 is a fresh full-cohort diagnostic, not a paired regression
 against 265/101. **Attributable movement from this opcode landing is zero
 canonical roots unblocked, zero new BPF compilations or verifier admissions,
 and zero new composed BusyBox functions.**
+
+## Selected TLB root versus source preflight (2026-10-04)
+
+The current development image has the scalar-address INVLPG ABI (SHA256
+`ede72757d21621a5537a2f1d833591ce9ff628a6dab70b1b4a712fccb8a64a8f`)
+and reports `X86_FEATURE_INVPCID=0` in a four-vCPU KVM guest. On that image,
+the source-level preflight stops `flush_tlb_one_user` at
+`unmapped_x86_operation` before section selection: 0/1 BPF compiled.
+Its source inventory includes INVLPG, an alternative section, two per-CPU
+reads, and INVPCID. Raw inputs and outputs are under
+`results/p-kop-opcodes/invlpg-current-root-20261004/`.
+
+With the same pinned IR, image, features, ID table, source table, and compiler
+revision `e0d36628`, omitting source preflight yields 1/1 BPF compiled.
+The selected body calls the MC-bound INVLPG KOperation. The first four-vCPU
+guest stops at libbpf open because dead closure data retains the unresolved
+`init_top_pgt` external BTF symbol; its raw log is in `no-preflight/guests/0/`.
+The existing `--entry-inline-target --prune-dead-entry` retry removes that
+unused data. Its four-vCPU guest then admits 1/1 on the stock verifier, with
+`call bpf_ebpfos_x86_invlpg#61525` in the verifier log and `PROGRAM
+f_probe_entry PASS`. Raw output is in `pruned/guests/0/guest.log`. This is
+load admission for a synthetic entry, not source-root execution or composed
+BusyBox substitution; the separate source-lifted INVLPG fixture above is the
+four-vCPU native-execution evidence.
+
+The source preflight must classify selected IR after section conventions, or
+it will keep reporting this root as blocked even when the active body compiles.
+The pinned canonical image still has the older INVLPG proof ABI, so this
+development-image trial changes **zero canonical roots**, adds **zero**
+canonical BPF compilations, verifier admissions, or composed functions. In
+the one-root development-image diagnostic, removing the premature preflight
+and applying existing dead-entry cleanup changes 0/1 to 1/1 compiled and
+admitted; no new opcode descriptor landed in this step.
