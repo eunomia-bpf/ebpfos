@@ -124,7 +124,15 @@ run_set() {
     --entry-inline-target --entry-context \
     --no-lower-cttz --no-lower-dynamic-memset \
     --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"
-  if [ -n "${M2_TYPED_DISPATCH_PLUGIN:-}" ]; then
+  if [ "${M2_CUT_NATIVE_CALLEES:-0}" = 1 ]; then
+    : "${M2_NATIVE_ADDRESSES:?M2_NATIVE_ADDRESSES is required with M2_CUT_NATIVE_CALLEES}"
+    set -- "$@" --native-addresses "$M2_NATIVE_ADDRESSES" --cut-native-callees
+    if [ -n "${M2_TYPED_DISPATCH_PLUGIN:-}" ]; then
+      set -- "$@" --indirect-plugin "$M2_TYPED_DISPATCH_PLUGIN"
+    fi
+    python3 "$root/experiments/m2-busybox-set/run-committed-driver.py" \
+      "$driver_revision" "$@"
+  elif [ -n "${M2_TYPED_DISPATCH_PLUGIN:-}" ]; then
     : "${M2_NATIVE_ADDRESSES:?M2_NATIVE_ADDRESSES is required with M2_TYPED_DISPATCH_PLUGIN}"
     python3 "$root/tools/componentizer/indirect/run.py" \
       --plugin "$M2_TYPED_DISPATCH_PLUGIN" \
