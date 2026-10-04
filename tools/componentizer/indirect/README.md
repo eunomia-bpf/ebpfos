@@ -17,8 +17,13 @@ Static calls use the same dispatch. Whole-LTO discovery maps `__SCT__name` to
 targets or direct function-field stores, and follows constants, selects/PHIs,
 typed table fields and direct caller arguments. An unresolved update retains
 the matching-type universe. Calls read the key's current function rather than
-copying its initial target. Named metadata preserves adapter inventories without
-adding whole-LTO definitions or changing the splitter's function numbering.
+copying its initial target. Direct `static_call_query()` function-field reads,
+including comparisons and returned pointers, use the same live-key read.
+Call-instruction metadata preserves adapter inventories across extraction
+without adding whole-LTO definitions or changing function numbering. Each site
+carries the transitive adapter graph reachable from its candidates, avoiding
+copies of unrelated catalogs and debug types. The
+whole-module named inventory is supplementary; extraction need not preserve it.
 When an ordinary callback candidate is itself a static trampoline, dispatch
 generates a live-key adapter after extraction. Recursive candidate graphs remain
 ordinary direct-call graphs and remain subject to stock verifier rejection.
@@ -106,6 +111,7 @@ Building the fixture with `-DI_STATIC_KEY` and running it with
 native target is outside the diagnostic's three candidates, so this case must
 fault without calling a target or writing its result. The diagnostic initializer
 is removed by candidate discovery; it does not install a kernel target.
+Add `-DI_STATIC_QUERY` to exercise the direct query path instead of `__SCT__`.
 
 Host diagnostics do not establish verifier admission or live execution.
 Canonical KVM results belong in `experiments/i-indirect/STATUS.md`. Arena

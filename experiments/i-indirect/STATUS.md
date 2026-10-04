@@ -1,6 +1,6 @@
 # Indirect-call lane
 
-Latest paired canonical result: **276 compiled / 109 admitted / 999 functions**,
+Latest completed paired canonical result (Step 5): **276 compiled / 109 admitted / 999 functions**,
 versus Step 4 **272 / 96** (**+4 / +13**), and frozen original control **257 / 94**
 (**+19 / +15**). Fourteen admissions are gained and one is lost versus Step 4.
 **Composed canonical increase: 0.** Misses still require integration with the
@@ -266,3 +266,58 @@ an observed remaining compiler limitation, not a claimed complete lowering.
 The next step moves inventories onto the call instructions and handles direct
 `static_call_query()` loads. Source key read faults and target misses still use
 explicit status propagation. Arena compat isolates; it does not verify.
+
+
+## Step 6: preserve extracted adapters and direct key queries
+
+Reachable adapter catalogs now travel on call instructions. The frozen splitter preserves
+that metadata, so actual extracted units generate live-key adapters for
+trampoline candidates instead of importing assembler trampolines. The diagnostic
+explicitly drops the custom named inventory and still checks both host execution
+and BPF codegen, including a transitive relay adapter; raw
+`results/i-indirect-20261004/host-extracted-query-test.log`. Each site carries the
+complete reachable adapter graph rather than unrelated whole-LTO catalogs.
+Native source identity
+comparisons remain against the supplied Linux addresses. Recursive candidate
+graphs remain explicit direct calls for the stock verifier.
+
+Direct key function-field loads (`static_call_query()` and the configuration
+without native static-call trampolines) also use the checked native-key read,
+including pointer comparisons and returned pointers. A call through such a
+loaded pointer uses that key's installed candidates or matching-type fallback.
+The host diagnostic changes the live key between installed targets and checks
+unrelated/null target faults through both direct-query and trampoline calls,
+as well as returned pointers and pointer comparisons without an indirect call.
+
+The direct-query fixture passes the same six stock-verifier loads and real
+four-vCPU KVM executions, including the actual Linux `pv_steal_clock` key
+address and an unmatched-target fault. Native-call counters remain 0, 0, 1, 0,
+0, 0. Repeated after catalog reduction on 2026-10-04; raw:
+`results/i-indirect-20261004/fixture-extracted-query-kvm/guest.log`.
+This does not change the Linux key or add a composed canonical function.
+
+Whole-LTO discovery before the restart still reported 222 canonical sites / 142
+owners / 64,594 edges / 15 static sites / maximum 1,368. Static candidate sets
+were 3--965; the saved per-site list is
+`results/i-indirect-20261004/last-canonical-candidate-sizes.tsv`. Catalog reduction
+changes descriptor reachability, not the candidate selection rule. The fixture
+has three candidates per call; the host installed-key sets have two targets
+and a one-target transitive relay.
+
+The first Step 6 census stopped at 712/999 rows before any verifier batches,
+with early-pass timeouts while full catalogs were attached to every call. Its
+partial outcomes are retained under
+`results/i-indirect-20261003/incomplete-step6-full-catalog/`; no full-set result
+is claimed. The 2026-10-04 rerun attempt stops before compilation: the workspace
+restart removed `/tmp/p-atomicxor8-20261003/`, including both original pinned
+image and LTO IR. Raw error:
+`results/i-indirect-20261004/canonical-rerun-attempt.log`. Available workspace
+images do not match the canonical image hash. The prior image and IR must be
+restored, or the measurement lane must establish a new matching-image cohort,
+before a valid full-set delta can be reported.
+
+Measured movement this run: **no new canonical measurement; last completed
+result remains 276 compiled / 109 admitted / 999, +0 composed canonical
+functions**. Six fixture loads and executions pass in four-vCPU KVM; these are
+compiler diagnostics and do not add canonical functions. Arena compat provides
+isolation, not verification.

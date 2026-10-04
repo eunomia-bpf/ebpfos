@@ -22,10 +22,28 @@ struct ops one = { a, c }, two = { b, c }, three = { d, c }, four = { e, c };
 struct static_call_key { callback func; unsigned long type; };
 struct static_call_key __SCK__fixture = { a, 1 };
 extern int __SCT__fixture(int);
+struct static_call_key __SCK__relay = { __SCT__fixture, 1 };
+extern int __SCT__relay(int);
+callback relay_table = __SCT__relay;
 extern void __static_call_update(struct static_call_key *, void *, void *);
 void install_static(void) { __static_call_update(&__SCK__fixture, __SCT__fixture, b); }
 __attribute__((section("syscall"), noinline)) int static_entry(int value) {
   return __SCT__fixture(value);
+}
+__attribute__((section("syscall"), noinline)) int query_entry(int value) {
+  return __SCK__fixture.func(value);
+}
+__attribute__((section("syscall"), noinline)) int relay_entry(int value) {
+  return __SCT__relay(value);
+}
+__attribute__((noinline)) callback query_current(void) {
+  return __SCK__fixture.func;
+}
+__attribute__((section("syscall"), noinline)) int query_identity_entry(void) {
+  return query_current() == a;
+}
+__attribute__((section("syscall"), noinline)) unsigned long query_address_entry(void) {
+  return (unsigned long)query_current();
 }
 int last;
 typedef int (*wide_callback)(int, int, int, int, int, int);
@@ -58,8 +76,13 @@ typedef int (*callback)(int);
 struct ops { callback first, second; };
 struct static_call_key { callback func; unsigned long type; };
 struct static_call_key __SCK__fixture = { (callback)0x1000, 1 };
+struct static_call_key __SCK__relay = { (callback)0x8000, 1 };
 void __static_call_update(void *key, void *tramp, void *func) { abort(); }
 extern int static_entry(int);
+extern int query_entry(int);
+extern int relay_entry(int);
+extern int query_identity_entry(void);
+extern unsigned long query_address_entry(void);
 extern struct ops one, two, three, four;
 extern int last;
 extern unsigned long long __ebpfos_indirect_native_calls;
@@ -83,15 +106,27 @@ int main(void) {
   if (open_entry((callback)0x7000, 5) != -14) abort();
   if (__ebpfos_indirect_native_calls != 2001) abort();
   if (static_entry(5) != 12) abort();
+  if (query_entry(5) != 12) abort();
+  if (!query_identity_entry() || query_address_entry() != 0x1000) abort();
   if (open_entry((callback)0x8000, 5) != 12) abort();
+  if (relay_entry(5) != 12 || open_entry((callback)0xa000, 5) != 12) abort();
   __SCK__fixture.func = (callback)0x2000;
   if (static_entry(5) != 15) abort();
+  if (query_entry(5) != 15) abort();
+  if (query_identity_entry() || query_address_entry() != 0x2000) abort();
+  if (relay_entry(5) != 15 || open_entry((callback)0xa000, 5) != 15) abort();
   __SCK__fixture.func = (callback)0x3000;
   if (static_entry(5) != -14) abort();
+  if (query_entry(5) != -14) abort();
+  if (query_identity_entry() || query_address_entry() != 0x3000) abort();
+  if (relay_entry(5) != -14) abort();
   __SCK__fixture.func = 0;
+  if (query_identity_entry() || query_address_entry()) abort();
   if (static_entry(5) != -14) abort();
+  if (query_entry(5) != -14) abort();
   if (__ebpfos_indirect_native_calls != 2001) abort();
   puts("PASS static call: live key changed target; installed set excludes unrelated same-type function; null faults");
+  puts("PASS extracted transitive static adapter: relay follows live target and propagates fault");
   puts("PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects");
 }
 '''
@@ -110,19 +145,25 @@ def main():
         work = Path(name)
         (work / 'source.c').write_text(SOURCE)
         (work / 'host.c').write_text(HOST)
-        (work / 'addresses.tsv').write_text('a 1000\nb 2000\nc 3000\nd 4000\ne 5000\nwide 6000\n__SCT__fixture 8000\n__SCK__fixture 9000\n')
+        (work / 'addresses.tsv').write_text('a 1000\nb 2000\nc 3000\nd 4000\ne 5000\nwide 6000\n__SCT__fixture 8000\n__SCK__fixture 9000\n__SCT__relay a000\n__SCK__relay b000\n')
         (work / 'exports.tsv').write_text('e component_e\n')
         command('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
                 '-passes=ebpfos-indirect-candidates,verify', work / 'source.bc', '-o', work / 'annotated.bc')
+        # Reproduce the observed extractor behavior: custom named metadata is
+        # dropped, while instruction metadata survives the extracted closure.
+        ir = subprocess.check_output(['llvm-dis', str(work / 'annotated.bc'), '-o', '-'], text=True)
+        (work / 'extracted.ll').write_text('\n'.join(line for line in ir.splitlines()
+            if not line.startswith('!ebpfos.static.calls =')) + '\n')
+        command('llvm-as', work / 'extracted.ll', '-o', work / 'extracted.bc')
         import os
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
-                '-passes=ebpfos-indirect-dispatch,verify', work / 'annotated.bc', '-o', work / 'lowered.bc',
+                '-passes=ebpfos-indirect-dispatch,verify', work / 'extracted.bc', '-o', work / 'lowered.bc',
                 env={**os.environ, 'EBPFOS_NATIVE_ADDRESSES': str(work / 'addresses.tsv'),
                      'EBPFOS_COMPONENT_EXPORTS': str(work / 'exports.tsv')})
         command('clang', work / 'lowered.bc', work / 'host.c', '-o', work / 'host')
         command(work / 'host')
-        command('opt', '-mtriple=bpf', '-passes=verify', work / 'annotated.bc', '-o', work / 'bpf.bc')
+        command('opt', '-mtriple=bpf', '-passes=verify', work / 'extracted.bc', '-o', work / 'bpf.bc')
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
                 '-passes=ebpfos-indirect-dispatch,verify', work / 'bpf.bc', '-o', work / 'bpf-lowered.bc',
                 env={**os.environ, 'EBPFOS_NATIVE_ADDRESSES': str(work / 'addresses.tsv'),
@@ -135,7 +176,7 @@ def main():
         if 'callx' in obj:
             raise RuntimeError('indirect BPF call survived')
         undefined = subprocess.check_output(['llvm-nm', '-u', str(work / 'lowered.o')], text=True)
-        if '__SCT__fixture' in undefined or '__SCK__fixture' in undefined:
+        if '__SCT__' in undefined or '__SCK__' in undefined:
             raise RuntimeError('static trampoline/key BTF relocation survived')
         if 'call 113' not in obj and 'call 0x71' not in obj:
             raise RuntimeError('fault-safe live key read missing')

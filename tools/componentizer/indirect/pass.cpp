@@ -226,6 +226,21 @@ struct Candidates : PassInfoMixin<Candidates> {
           MDString::get(module.getContext(), key->getName()),
           MDNode::get(module.getContext(), inventory)}));
     }
+    std::map<std::string, MDNode *> staticRecords;
+    for (MDNode *record : staticCalls->operands())
+      staticRecords[cast<MDString>(record->getOperand(0))->getString().str()] = record;
+    // static_call_query() and !HAVE_STATIC_CALL already load key->func.
+    // Mark those reads too, including comparisons/returns without a call.
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function))
+        if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+          auto *key = dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCastsAndAliases());
+          if (!key || !keyTargets.count(key) || !load->getType()->isPointerTy()) continue;
+          load->setVolatile(true);
+          load->setMetadata("ebpfos.static.key", MDNode::get(module.getContext(),
+              MDString::get(module.getContext(), key->getName())));
+          liveKeys.insert(key);
+        }
     unsigned total = 0;
     for (Function &function : module)
       for (Instruction &instruction : make_early_inc_range(instructions(function))) {
@@ -233,6 +248,9 @@ struct Candidates : PassInfoMixin<Candidates> {
         if (!call || isa<InlineAsm>(call->getCalledOperand())) continue;
         auto *direct = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
         GlobalVariable *key = nullptr;
+        if (auto *load = dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts()))
+          if (MDNode *name = load->getMetadata("ebpfos.static.key"))
+            key = module.getGlobalVariable(cast<MDString>(name->getOperand(0))->getString(), true);
         if (direct) {
           if (!direct->getName().starts_with("__SCT__")) continue;
           key = module.getGlobalVariable("__SCK__" + direct->getName().drop_front(7).str(), true);
@@ -271,6 +289,24 @@ struct Candidates : PassInfoMixin<Candidates> {
               MDString::get(module.getContext(), target->getName()), source ? source->getType() : nullptr}));
         }
         call->setMetadata("ebpfos.indirect.targets", MDNode::get(module.getContext(), metadata));
+        // The extractor preserves instruction metadata. Carry exactly the
+        // reachable adapter graph; attaching the whole catalog to every site
+        // needlessly clones unrelated debug type graphs during extraction.
+        SmallVector<std::string> pending;
+        for (Function *target : targets) pending.push_back(target->getName().str());
+        std::set<std::string> visited;
+        SmallVector<Metadata *> adapters;
+        while (!pending.empty()) {
+          std::string name = pending.pop_back_val();
+          if (!visited.insert(name).second || !staticRecords.count(name)) continue;
+          MDNode *record = staticRecords.at(name);
+          adapters.push_back(record);
+          auto *candidates = cast<MDNode>(record->getOperand(2));
+          for (unsigned i = 1; i < candidates->getNumOperands(); ++i)
+            pending.push_back(cast<MDString>(cast<MDNode>(candidates->getOperand(i))->getOperand(0))->getString().str());
+        }
+        if (!adapters.empty())
+          call->setMetadata("ebpfos.static.inventory", MDNode::get(module.getContext(), adapters));
         errs() << "indirect_candidates\t" << function.getName() << '\t' << total++
                << '\t' << targets.size() << '\t'
                << cast<MDString>(metadata.front())->getString() << '\n';
@@ -568,6 +604,13 @@ struct Dispatch : PassInfoMixin<Dispatch> {
     if (NamedMDNode *inventory = module.getNamedMetadata("ebpfos.static.calls"))
       for (MDNode *record : inventory->operands())
         staticCalls[cast<MDString>(record->getOperand(0))->getString().str()] = record;
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function))
+        if (MDNode *inventory = instruction.getMetadata("ebpfos.static.inventory"))
+          for (const MDOperand &operand : inventory->operands()) {
+            auto *record = cast<MDNode>(operand);
+            staticCalls[cast<MDString>(record->getOperand(0))->getString().str()] = record;
+          }
     std::set<std::string> bound;
     if (const char *pairs = std::getenv("U_BOUND_PAIRS")) {
       std::ifstream bindings(pairs);

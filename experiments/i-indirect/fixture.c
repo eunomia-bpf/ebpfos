@@ -27,7 +27,11 @@ __attribute__((section("syscall"), used)) int fixture(void *context) {
   (void)context;
 #ifdef I_STATIC_KEY
   if (fixture_state.argument == ~0U) {
+#ifdef I_STATIC_QUERY
+    fixture_state.result = ((callback)__SCK__pv_steal_clock.func)(0);
+#else
     fixture_state.result = __SCT__pv_steal_clock(0);
+#endif
     return 0;
   }
 #endif
