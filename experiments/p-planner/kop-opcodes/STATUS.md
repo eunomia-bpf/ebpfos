@@ -876,3 +876,28 @@ in `results/q-kop-rdseed-canonical-20261004/run.log`. Composed BusyBox
 execution was not rerun. **Attributable movement from RDSEED: zero canonical
 roots unblocked, zero additional BPF objects or verifier admissions, and no
 new composed execution demonstrated.**
+
+## Current hub priority refresh (2026-10-04)
+
+The latest complete pinned standard-closure preflight and its 1,031-root
+coverage have first-reason counts of `switch_mm_irqs_off` **1**,
+`flush_tlb_kernel_range` **1**, `flush_tlb_mm_range` **18**,
+`handle_mm_fault` **3**, and `arch_set_user_pkey_access` **3**. Only the
+switch, mm-range and fault hubs are themselves executed roots. The exact
+counted rows are in
+`results/p-kop-opcodes/hub-priority-refresh-20261004/first-reasons.tsv`;
+the earlier 112/33/29 ranking belongs to the older whole-closure cohort.
+
+After guest-feature selection, both flush bodies have no live INVLPGB or
+TLBSYNC instruction, and the pkey function is `ret i32 -22` with no live
+PKRU instruction. The switch body still computes two CR3 values from
+`mm->pgd` and writes them. A scalar-argument proof would admit arbitrary
+page-table values, so it cannot authorize that native write. The fault body
+still has two STAC/CLAC pairs; the stock verifier does not couple AC state
+to its IRQ, preemption, or reference tracking. No new descriptor was
+registered or machine instruction executed in this audit. The unchanged
+generator passes all nine tests. **Movement attributable to this audit:
+zero roots unblocked, zero additional BPF compilations, verifier admissions,
+or composed BusyBox functions.** The last comparable standard-closure run
+remains 267/1,031 compiled and 101/1,031 admitted; no new KVM batch or
+canonical rerun was due because no executable recipe landed.
