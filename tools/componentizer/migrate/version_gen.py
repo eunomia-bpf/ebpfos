@@ -109,7 +109,29 @@ def check_field_ranges(fields, struct_size, layout):
         occupied.append((name, offset + size))
 
 
-def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=None):
+def owner_pointer(types, owner_name, child_name):
+    owner = one_struct(types, owner_name)
+    matches = []
+    for member in owner["members"]:
+        pointer = types[member["type_id"]]
+        while pointer["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPEDEF", "TYPE_TAG"}:
+            pointer = types[pointer["type_id"]]
+        if pointer["kind"] != "PTR":
+            continue
+        target = types[pointer["type_id"]]
+        while target["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPEDEF", "TYPE_TAG"}:
+            target = types[target["type_id"]]
+        if target["kind"] == "STRUCT" and target["name"] == child_name:
+            if member["bits_offset"] % 8:
+                raise ValueError("unaligned owner pointer")
+            matches.append((member["name"], member["bits_offset"] // 8))
+    if len(matches) != 1:
+        raise ValueError(f"{owner_name}: expected one pointer to {child_name}, found {len(matches)}")
+    return matches[0]
+
+
+def migration(bpftool, old_path, new_path, old_name, new_name,
+              observe_field=None, owner_type=None):
     old_types, new_types = types_in(bpftool, old_path), types_in(bpftool, new_path)
     old, new = one_struct(old_types, old_name), one_struct(new_types, new_name)
     old_versions, _, _ = load_btf(bpftool, old_path)
@@ -164,6 +186,7 @@ def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=Non
             raise ValueError("observed field must be a copied four- or eight-byte integer")
         observed = {"name": observe_field, "old_offset": copied[1],
                     "new_offset": copied[2], "size": copied[3]}
+    owner = owner_pointer(old_types, owner_type, old_name) if owner_type else None
     lines = [
         "/* Generated from matching BTF layouts; do not edit. */",
         "#pragma once", "#include <errno.h>", "#include <stddef.h>",
@@ -182,6 +205,9 @@ def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=Non
                   f'#define GM_OBSERVED_OLD_OFFSET {observed["old_offset"]}',
                   f'#define GM_OBSERVED_OFFSET {observed["new_offset"]}',
                   f'#define GM_OBSERVED_SIZE {observed["size"]}']
+    if owner:
+        lines += [f'#define GM_OWNER_TYPE "{owner_type}"',
+                  f'#define GM_OWNER_POINTER_OFFSET {owner[1]}']
     lines += [
         "static inline int gm_migrate_generated(const void *source, size_t source_size,",
         "                                       void *target, size_t target_size)",
@@ -198,7 +224,9 @@ def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=Non
     return "\n".join(lines), {"from": next(iter(old_hashes)),
                                "to": next(iter(new_hashes)), "copied": len(copies),
                                "added": added_fields, "old_size": old["size"],
-                               "new_size": new["size"], "observed": observed}
+                               "new_size": new["size"], "observed": observed,
+                               "owner": {"type": owner_type, "field": owner[0],
+                                         "offset": owner[1]} if owner else None}
 
 
 def main():
@@ -210,19 +238,24 @@ def main():
     parser.add_argument("--new-type", required=True)
     parser.add_argument("--observe-field",
                         help="copied 64-bit integer to read from the upgraded object")
+    parser.add_argument("--owner-type", help="struct containing one pointer to the old type")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--bpf-out", type=Path,
                         help="macro-only header for a BPF consumer of one added field")
     args = parser.parse_args()
     source, report = migration(args.bpftool, args.old_btf, args.new_btf,
-                               args.old_type, args.new_type, args.observe_field)
+                               args.old_type, args.new_type, args.observe_field,
+                               args.owner_type)
     args.out.write_text(source)
     if args.bpf_out:
         if len(report["added"]) != 1:
             raise ValueError("BPF header needs exactly one added field")
         _, offset, size = report["added"][0]
         args.bpf_out.write_text(f"#define GM_ADDED_OFFSET {offset}\n"
-                                f"#define GM_ADDED_SIZE {size}\n" +
+                                f"#define GM_ADDED_SIZE {size}\n"
+                                f"#define GM_NEW_SIZE {report['new_size']}\n" +
+                                (f"#define GM_OWNER_POINTER_OFFSET {report['owner']['offset']}\n"
+                                 if report["owner"] else "") +
                                 (f'#define GM_OBSERVED_OFFSET {report["observed"]["new_offset"]}\n'
                                  f'#define GM_OBSERVED_SIZE {report["observed"]["size"]}\n'
                                  if report["observed"] else ""))

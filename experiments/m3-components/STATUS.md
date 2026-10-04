@@ -14,11 +14,11 @@
   distinct BTF signatures carry object versions. 570/1,031 BusyBox functions
   map to a candidate, 233 to multiple candidates, and 461 to none.
 - `pipe_buffer` has the same BTF layout hash in the pinned canonical image and
-  G's arena image. A generated add-field migration copied a live pipe buffer
-  at G's quiesce point. Stock-verifier BPF read and mutated its staged length
-  and new field. A concurrent writer stayed gated; abort resumed native pipe
-  bytes plus the writer's byte in four-vCPU KVM. Raw:
-  `results/m3-pipe-version-canonical-20261004/`; see `VERSIONED-UPGRADE.md`.
+  G's arena image. A generated add-field migration copied all 16 live buffer
+  entries and repointed the staged pipe owner. Stock-verifier BPF confirmed
+  owner reachability, read and mutated length/new field. A writer stayed gated;
+  abort resumed native bytes plus its byte in four-vCPU KVM. Raw:
+  `results/m3-pipe-version-graph-20261004/`; see `VERSIONED-UPGRADE.md`.
 - Earlier live eventfd staged migration and rollback also pass in four-vCPU
   KVM: `results/m3-component-version-api-20261004/`.
 - Next: publish a versioned provider and exercise read/write. Current pipe

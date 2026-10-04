@@ -34,6 +34,7 @@ python3 "$root/tools/componentizer/migrate/version_gen.py" \
   --bpftool "$bpftool" --old-btf "$baseline/pipe-arena.btf" \
   --new-btf "$work/pipe-buffer-v2.btf" --old-type pipe_buffer \
   --new-type pipe_buffer_v2 --observe-field len \
+  --owner-type pipe_inode_info \
   --out "$work/pipe-buffer-upgrade.h" \
   --bpf-out "$work/pipe-buffer-upgrade-bpf.h" > "$run/versions.json"
 python3 - "$root" "$bpftool" "$canon/vmlinux.btf" "$run/versions.json" \

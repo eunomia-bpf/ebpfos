@@ -1,6 +1,6 @@
 # Versioned live state trials
 
-## Canonical `pipe_buffer` child object
+## Canonical `pipe_buffer` owned array
 
 The pinned canonical BTF and G's pipe arena BTF give `pipe_buffer` the same
 layout version,
@@ -12,21 +12,25 @@ the new version is
 `0e6f4ba29d916c367d3fd53af2391b54b0bdd3ece37642afd07957b0388c111e`.
 
 In a four-vCPU KVM guest, G quiesced a live pipe and exported its graph. The
-workload selected the one live `pipe_buffer` whose copied `len` was 13, staged
-the generated migration in the arena, and set the new field to 305419896.
-Stock-verifier-admitted BPF read the copied length and new field, then
+workload selected the one live `pipe_buffer` whose copied `len` was 13,
+migrated all 16 entries to a new 48-byte-stride array, and repointed the
+staged `pipe_inode_info.bufs` field. The owner pointer offset (152) was
+derived from BTF and checked against G's generated ownership schema. The
+new field in the selected entry was set to 305419896.
+Stock-verifier-admitted BPF checked that the selected entry was reachable
+through the staged owner, read the copied length and new field, then
 incremented both in the staged copy; read-back returned the updated XOR. A
 write to the same pipe stayed blocked behind the route gate. After abort, the
 native pipe returned the original 13 bytes followed by that writer's byte.
 The guest reported `G_PIPE_VERSION_RC 0` and `G_GUEST_EXIT status=0`. Raw:
-`results/m3-pipe-version-canonical-20261004/guest.log`, `versions.json`,
+`results/m3-pipe-version-graph-20261004/guest.log`, `versions.json`,
 `canonical-match.json`, and `qemu-exit-code.txt`.
 
 This ties the migration layout to a type in the pinned manifest. The guest
 uses G's migration-enabled kernel variant; the layout hash comparison checks
-the type relationship across the two images. It stages and aborts the child
-object, without publishing a replacement pipe provider or changing the whole
-exported pipe graph to the new layout.
+the type relationship across the two images. It stages and aborts the owned
+array as a connected graph. It does not publish a replacement pipe provider
+or migrate every external reference to the array.
 
 ## Earlier eventfd trial
 

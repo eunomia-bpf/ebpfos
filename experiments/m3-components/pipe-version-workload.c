@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Migrate one live G-exported pipe_buffer at quiesce, then abort to native. */
+/* Migrate a live G-exported pipe buffer array at quiesce, then abort to native. */
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <errno.h>
@@ -20,6 +20,11 @@
 
 #define BLOB_BYTES 4096
 #define HANDLE 1003
+#define OWNER_HANDLE 1004
+
+struct owned_array {
+	uint32_t start, count, selected, pointer_offset;
+};
 
 struct queued_write {
 	int fd;
@@ -71,7 +76,7 @@ static const struct gm_type *root_for_owned(const char *child_name)
 static int select_buffer(const unsigned char *blob,
 			 const struct g_export_request *request,
 			 uint32_t expected_length,
-			 uint32_t *selected)
+			 struct owned_array *array)
 {
 	const struct gm_type *root = root_for_owned(GM_OLD_TYPE);
 	uint32_t root_relative, found = 0;
@@ -88,12 +93,15 @@ static int select_buffer(const unsigned char *blob,
 
 		if (field->kind != GM_OWNED || field->child >= GM_NTYPES ||
 		    strcmp(gm_types[field->child].name, GM_OLD_TYPE)) continue;
+		if (strcmp(root->name, GM_OWNER_TYPE) ||
+		    field->arena_offset != GM_OWNER_POINTER_OFFSET) return -1;
 		child = &gm_types[field->child];
 		if (child->arena_size != GM_OLD_SIZE || field->arena_size != 8 ||
 		    field->arena_count_size != 4) return -1;
 		absolute = slot(blob + root_relative + field->arena_offset, 8);
 		count = slot(blob + root_relative + field->arena_count_offset, 4);
-		if (absolute < request->origin || count > BLOB_BYTES / GM_OLD_SIZE)
+		if (absolute < request->origin || !count ||
+		    count > BLOB_BYTES / GM_NEW_SIZE)
 			return -1;
 		relative = absolute - request->origin;
 		if (relative > request->used ||
@@ -102,7 +110,9 @@ static int select_buffer(const unsigned char *blob,
 			uint32_t position = relative + j * GM_OLD_SIZE;
 			if (slot(blob + position + GM_OBSERVED_OLD_OFFSET,
 				 GM_OBSERVED_SIZE) == expected_length) {
-				*selected = position;
+				*array = (struct owned_array){.start = relative,
+					.count = count, .selected = j,
+					.pointer_offset = root_relative + field->arena_offset};
 				found++;
 			}
 		}
@@ -166,7 +176,8 @@ int main(void)
 	struct queued_write call = {};
 	pthread_t writer;
 	unsigned char *original = NULL, *upgraded = NULL;
-	uint32_t origin, selected, destination, root_offset, used;
+	struct owned_array array = {};
+	uint32_t origin, destination, root_offset, child_offset, used;
 	uint64_t epoch = 0x12345678, zero = 0;
 	char received[sizeof(payload)] = {};
 	int route = -1, migrate = -1, pipefd[2] = {-1, -1}, rc = 1;
@@ -203,24 +214,35 @@ int main(void)
 	request = (struct g_export_request){.fd = pipefd[0], .type = 1,
 		.origin = origin, .capacity = BLOB_BYTES, .data = (uintptr_t)original};
 	if (ioctl(migrate, G_EXPORT, &request) ||
-	    select_buffer(original, &request, sizeof(payload) - 1, &selected)) goto out;
+	    select_buffer(original, &request, sizeof(payload) - 1, &array)) goto out;
 	if (request.used > BLOB_BYTES - 7) goto out;
 	destination = (request.used + 7) & ~7u;
-	if (destination > BLOB_BYTES || GM_NEW_SIZE > BLOB_BYTES - destination)
+	if (destination > BLOB_BYTES ||
+	    array.count * GM_NEW_SIZE > BLOB_BYTES - destination)
 		goto out;
 	memcpy(upgraded, original, request.used);
-	if (gm_migrate_generated(original + selected, GM_OLD_SIZE,
-				  upgraded + destination, GM_NEW_SIZE) ||
-	    memcmp(upgraded + destination + GM_ADDED_OFFSET,
+	for (uint32_t i = 0; i < array.count; i++)
+		if (gm_migrate_generated(original + array.start + i * GM_OLD_SIZE,
+					 GM_OLD_SIZE,
+					 upgraded + destination + i * GM_NEW_SIZE,
+					 GM_NEW_SIZE)) goto out;
+	child_offset = destination + array.selected * GM_NEW_SIZE;
+	if (memcmp(upgraded + child_offset + GM_ADDED_OFFSET,
 		   &zero, sizeof(zero))) goto out;
-	memcpy(upgraded + destination + GM_ADDED_OFFSET, &epoch, sizeof(epoch));
-	used = destination + GM_NEW_SIZE;
-	root_offset = origin + destination;
-	if (gm_live_arena_install(&live, HANDLE, origin, upgraded, used, root_offset) ||
+	memcpy(upgraded + child_offset + GM_ADDED_OFFSET, &epoch, sizeof(epoch));
+	uint64_t array_pointer = origin + destination;
+	memcpy(upgraded + array.pointer_offset, &array_pointer, sizeof(array_pointer));
+	used = destination + array.count * GM_NEW_SIZE;
+	root_offset = request.root_offset;
+	if (gm_live_arena_install(&live, OWNER_HANDLE, origin, upgraded, used,
+				  root_offset) ||
+	    gm_live_arena_install(&live, HANDLE, origin, upgraded, used,
+				  origin + child_offset) ||
 	    gm_live_arena_unmap(&live) || verify_probe(&live, epoch, sizeof(payload) - 1))
 		goto out;
-	printf("G_PIPE_VERSION_STAGE from=%s to=%s length=%zu root=%u\n",
-	       GM_FROM_VERSION, GM_TO_VERSION, sizeof(payload) - 1, root_offset);
+	printf("G_PIPE_VERSION_STAGE from=%s to=%s length=%zu owner=%u child=%u migrated=%u\n",
+	       GM_FROM_VERSION, GM_TO_VERSION, sizeof(payload) - 1, root_offset,
+	       origin + child_offset, array.count);
 	if (atomic_load(&call.done)) goto out;
 	if (ioctl(migrate, G_RELEASE) ||
 	    route_call(route, pipefd[0], EBPFOS_FOPS_ROUTE_IOC_RESUME, 0) ||

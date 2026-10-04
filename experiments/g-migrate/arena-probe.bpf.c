@@ -82,17 +82,39 @@ static __attribute__((always_inline)) void set_observed(u8 __arena *root, u64 va
 	*(u64 __arena *)(root + GM_OBSERVED_OFFSET) = value;
 #endif
 }
-SEC("syscall") int g_version_probe(void *ctx)
+
+static __attribute__((always_inline)) u8 __arena *version_root(void)
 {
 	u64 handle = 1003;
 	u32 *offset = map_lookup(&z_component_roots, &handle);
+
+	if (!offset || !*offset)
+		return 0;
+#ifdef GM_OWNER_POINTER_OFFSET
+	u64 owner_handle = 1004;
+	u32 *owner_offset = map_lookup(&z_component_roots, &owner_handle);
+	u64 start;
+
+	if (!owner_offset || !*owner_offset)
+		return 0;
+	start = *(u64 __arena *)(arena_address(*owner_offset) +
+				 GM_OWNER_POINTER_OFFSET);
+	if (*offset < start || *offset - start >= 4096 ||
+	    (*offset - start) % GM_NEW_SIZE)
+		return 0;
+#endif
+	return arena_address(*offset);
+}
+
+SEC("syscall") int g_version_probe(void *ctx)
+{
 	u8 __arena *root;
 	u64 added, copied;
 
 	asm volatile("" : : "r"(&arena) : "memory");
-	if (!offset || !*offset)
+	root = version_root();
+	if (!root)
 		return 0;
-	root = arena_address(*offset);
 	added = *(u64 __arena *)(root + GM_ADDED_OFFSET);
 	copied = observed(root);
 	return (u32)(added ^ copied);
@@ -100,15 +122,13 @@ SEC("syscall") int g_version_probe(void *ctx)
 
 SEC("syscall") int g_version_mutate(void *ctx)
 {
-	u64 handle = 1003;
-	u32 *offset = map_lookup(&z_component_roots, &handle);
 	u8 __arena *root;
 	u64 added, copied;
 
 	asm volatile("" : : "r"(&arena) : "memory");
-	if (!offset || !*offset)
+	root = version_root();
+	if (!root)
 		return 0;
-	root = arena_address(*offset);
 	added = *(u64 __arena *)(root + GM_ADDED_OFFSET) + 1;
 	copied = observed(root) + 1;
 	*(u64 __arena *)(root + GM_ADDED_OFFSET) = added;

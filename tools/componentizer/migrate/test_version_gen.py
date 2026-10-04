@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from version_gen import migration, type_shape
+from version_gen import migration, owner_pointer, type_shape
 
 
 def fixture(path, name, added, callback_arg, parameter_name):
@@ -44,6 +44,14 @@ def main():
                                       "new_offset": 8, "size": 8}
         assert "#define GM_OBSERVED_OFFSET 8" in source
         assert "memcpy((char *)target + 0, (const char *)source + 0, 8)" in source
+        owner_types = {
+            1: {"kind": "STRUCT", "name": "state", "size": 16},
+            2: {"kind": "PTR", "type_id": 1},
+            3: {"kind": "STRUCT", "name": "owner", "size": 16,
+                "members": [{"name": "items", "type_id": 2,
+                             "bits_offset": 64}]},
+        }
+        assert owner_pointer(owner_types, "owner", "state") == ("items", 8)
         old32, safe32 = root / "old32.json", root / "safe32.json"
         for source_path, target_path in ((old, old32), (safe, safe32)):
             layout = json.loads(source_path.read_text())

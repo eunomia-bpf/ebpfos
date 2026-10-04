@@ -121,11 +121,12 @@ and writes small raw logs to `results/m3-component-version-gate-20261004/`; buil
 outputs stay in `.build/m3-g-migrate/`. The generated result is in
 `VERSIONED-UPGRADE.md`.
 
-Run `sh experiments/m3-components/run-pipe-version-kvm.sh` to migrate one
-live `pipe_buffer` child from a quiesced pipe. The runner checks that the old
+Run `sh experiments/m3-components/run-pipe-version-kvm.sh` to migrate the
+owned `pipe_buffer` array from a quiesced pipe. The runner checks that the old
 arena BTF layout hash equals the `pipe_buffer` hash in the pinned canonical
-BTF, generates the added-field migration, and stages the child in the arena.
-Admitted BPF reads and mutates it while a concurrent pipe write is gated;
+BTF, generates the added-field migration, and stages the array with the
+`pipe_inode_info.bufs` pointer updated. Admitted BPF checks that the selected
+buffer is reachable through the owner and mutates it while a pipe write is gated;
 abort resumes the native pipe and verifies its bytes. Raw output stays in
-`results/m3-pipe-version-canonical-20261004/`. This trial does not publish a
+`results/m3-pipe-version-graph-20261004/`. This trial does not publish a
 replacement pipe provider.
