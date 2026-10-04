@@ -1,34 +1,15 @@
 # BusyBox matching-image set (canonical)
 
-**One cohort:** 999 exact-joined BusyBox-executed functions, 107,108 traced calls. The 4-vCPU KVM image SHA-256 is `65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`; matching linked IR SHA-256 is `6711fdb806cada815cbcc36441cfd07128a445c75a3a8328a47993f7d574b726`. Linux 7.1.8 `515e6c58c`, Clang/LLVM 18.1.3. The fixed names and image/IR identities are in [canonical-executed.tsv](canonical-executed.tsv) and [canonical.json](canonical.json); trace: `results/p-atomicxor8-20261003/trace/trace.txt`. The older 993-function cohort is not comparable.
+**Current cohort:** 1,031 distinct BusyBox-executed functions and 109,968 traced calls, all exact joins to the linked IR from the same four-vCPU KVM image. Linux `f696333e3`, Clang/LLVM 18.1.3. The fixed [function table](canonical-executed.tsv) and [input manifest](canonical.json) pin the guest image SHA-256 `7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f` and linked IR SHA-256 `c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda`. Raw trace and four-CPU no-loss checks: `results/m2-canonical-f696-20261004/trace/`.
 
-The original linked IR is currently missing; the exact image survives under `.build/m2-busybox-canonical/`. The standard-driver `677feac1` run stopped after 800 compiler cases and before KVM, so it contributes no full-set result. Previous complete rounds and first-failure splits: [round history](../../docs/history/m2-busybox-set-rounds-before-closure-cut.md). Arena compat provides isolation, not verification. Verifier admission of synthetic entries is not live replacement.
+Image, linked IR, `vmlinux`, linker map, BTF, config, guest feature bits, and unique native symbol addresses persist under `/workspaces/canonical/20261004-f696333e3/` with hashes in its `artifacts.json`. The config enables full Clang LTO, BTF, ftrace, and the L1 substrate. `canonical.py` verifies the image and IR bytes before a compiler run. Arena compat provides isolation, not verification; synthetic-entry admission is not live replacement.
 
-## Latest complete full-set rounds
+**Previous cohort:** 999 functions / 107,108 calls on Linux `515e6c58c`; standard closure compiled 260 and the stock verifier admitted 101, while lane I's separate typed-dispatch run compiled 276 and admitted 109. These counts have a different image and denominator and must not be compared with the new cohort. Previous rows, first-failure residue and hub rankings are archived in [the 999-function history](../../docs/history/m2-busybox-set-999-cohort.md).
 
-| Landing / mode | BPF compiled | Stock verifier admitted | First failures and raw evidence |
+## New-cohort full-set rounds
+
+| Landing / mode | BPF compiled | Stock verifier admitted | First failures and hub table |
 | --- | ---: | ---: | --- |
-| `c7172f31fc4a` standard closure, guest features `f8c954dc7b4d` | 260/999 | 101/999 | x86 671, external BTF 75, inline asm 61, pointer type 34, invalid access 31, unknown opcode 12, reject 6, LLVM 3, call ABI 2, libbpf open 1, memcpy 1, backend 1; x86 [split](residue/c7172f31fc4a.tsv), [75-hub table](hubs/c7172f31fc4a.tsv) (54 own / 617 callee); `results/m2-canonical-u-c717-20261003` |
-| `677feac12fd3` lane I typed dispatch on frozen control | 276/999 | 109/999 | x86 676, libbpf open 77, inline asm 42, invalid access 38, pointer type 36, reject 8, external BTF 7, LLVM 3, backend 2, libbpf load 1; x86 [split](residue/9185fb2a113a.tsv), [79-hub table](hubs/9185fb2a113a.tsv) from its frozen control preflight (56 own / 620 callee); `results/i-indirect-20261003/step5` |
+| First standard closure baseline | pending | pending | Exact-image trace and IR join complete; compiler and four-vCPU verifier run next. |
 
-`run-current.sh` selects lane I's typed-dispatch pass when `M2_TYPED_DISPATCH_PLUGIN` and `M2_NATIVE_ADDRESSES` point to a built pass and addresses for the matching image; the default remains the standard compiler. The existing [lane I canonical runner](../../experiments/i-indirect/rerun.py) measured 276/109 on the same 999 names. That separate compiler configuration is not a delta against the standard 260/101 row. The earlier `5a34635d` typed-dispatch round reported 272 compiled / 96 admitted on its pinned control. The newly wired `run-current.sh` option has no full rerun yet because the original linked IR is missing.
-
-## Direct-call closure hubs (full-feature preflight)
-
-The full-feature preflight at `results/m2-canonical-fullfeatures-20261003/preflight.tsv` covers all 999 canonical roots. **671** first stop at an unmapped x86 operation: **53** in the root body and **618** solely through an extracted direct-call callee. The run's compiler census was interrupted before KVM; this table measures preflight blockers, not new admissions. Each root appears once under its first blocking callee. `form_class` is the first unmapped form in that callee, using the same labeling as the round residue. Full 74-hub table: [TSV](hubs/fullfeatures-preflight.tsv); generator: [hub-table.py](hub-table.py).
-
-| Blocking callee | Roots blocked | Form class |
-| --- | ---: | --- |
-| `prb_reserve` | 245 | `atomic_cmpxchg64:descriptor_needed` |
-| `switch_mm_irqs_off` | 112 | `section:.altinstructions` |
-| `___d_drop` | 63 | `opcode:shrl` |
-| `flush_tlb_kernel_range` | 33 | `opcode:invlpgb` |
-| `flush_tlb_mm_range` | 29 | `opcode:invlpgb` |
-| `extract_entropy` | 17 | `opcode:rdseed` |
-| `refill_sheaf` | 15 | `section:.smp_locks` |
-| `__d_lookup` | 12 | `opcode:shrl` |
-| `bpf_selem_unlink_nofail` | 11 | `percpu_access:typed_pointer_proof_needed` |
-| `handle_mm_fault` | 9 | `section:.altinstructions` |
-| `strncpy_from_user` | 9 | `section:.altinstructions` |
-
-When U lands its closure cut, record a same-image canonical pair for each round: whole closure and per-function cut, plus native calls per root. The missing original linked IR currently prevents a fresh 999-function KVM rerun.
+`run-current.sh` can select lane I's typed-dispatch pass with `M2_TYPED_DISPATCH_PLUGIN` and matching-image `M2_NATIVE_ADDRESSES`. When U lands the per-function cut, record closure and cut modes on this same cohort, including native calls per root. Each completed round gets a first-failure split and a hub table ranked by roots blocked.

@@ -19,16 +19,17 @@ under `/tmp`.
 
 ## Current numbers (2026-10-04)
 
-- Canonical 999-function matching-image set: the latest completed pinned U
-  round (`c7172f31`) compiles 260 to BPF and admits 101 on the stock verifier
-  (`experiments/m2-busybox-set/STATUS.md`). The prior 993-function set used a
-  different image and is not comparable.
-- Lane I's completed opt-in live static-call-key pipeline (`677feac1`) uses
-  the same 999 functions and image: 276 BPF objects and 109 stock-verifier
-  admissions, +4/+13 versus its own Step 4. Its frozen base compiler differs
-  from the preceding standard-driver round; no composed-function gain is
-  claimed.
-- U's guest-feature-aware section pass gains one verifier admission over the
+- The new canonical matching-image set has 1,031 BusyBox-executed functions
+  and 109,968 calls, all exact-joined to the linked IR from Linux `f696333e3`.
+  Its image, IR, map and BTF are pinned under
+  `/workspaces/canonical/20261004-f696333e3/`; the first compiler and stock
+  verifier baseline is pending (`experiments/m2-busybox-set/STATUS.md`).
+- The previous 999-function cohort compiled 260 to BPF and admitted 101 on
+  the stock verifier in the standard pipeline (`c7172f31`). Lane I's separate
+  typed-dispatch pipeline compiled 276 and admitted 109 (`677feac1`). These
+  counts are not comparable with the new image and function set; no composed
+  function gain was claimed from either admission census.
+- On the previous cohort, U's guest-feature-aware section pass gained one verifier admission over the
   comparable section-off round (260/101 versus 260/100). Later P/U/Q rounds
   through `c7172f31` remain 260/101; P changed five first-failure classes
   without changing codegen or admission.
@@ -39,7 +40,7 @@ under `/tmp`.
   native vs 6.777 ms with 19 providers composed.
 - Pipe-write call path (`experiments/m2-busybox-set/slice.md`): 4/16
   compiled, 3/16 verified.
-- Standard-driver residue: 671 stop at `unmapped_x86_operation`; 159 compile but are
+- Previous-cohort standard-driver residue: 671 stop at `unmapped_x86_operation`; 159 compile but are
   unadmitted (75 `unresolved_external_btf`, 34 pointer type, 31 invalid
   access, 12 unknown opcode, and seven other first failures).
 
@@ -47,7 +48,7 @@ under `/tmp`.
 
 `split.cpp` puts each root's whole same-LTO-unit direct-call closure into its
 unit, so one unlowered form anywhere in the closure stops the root. In
-`results/m2-canonical-fullfeatures-20261003`, of 671 roots stopped at
+`results/m2-canonical-fullfeatures-20261003` on the previous cohort, of 671 roots stopped at
 `unmapped_x86_operation` only 53 have the form in their own body; 618 are
 blocked only by a callee. A few hub callees block most roots: `prb_reserve`
 245 (64-bit cmpxchg), `switch_mm_irqs_off` 112, `___d_drop` 63, the two TLB

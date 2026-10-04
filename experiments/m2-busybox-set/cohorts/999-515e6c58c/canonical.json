@@ -1,0 +1,10 @@
+{
+  "functions": "canonical-executed.tsv",
+  "count": 999,
+  "trace_events": 107108,
+  "trace": "results/p-atomicxor8-20261003/trace/trace.txt",
+  "image": "/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage",
+  "image_sha256": "65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80",
+  "ir": "/tmp/p-atomicxor8-20261003/vmlinux-save.o.0.4.opt.bc",
+  "ir_sha256": "6711fdb806cada815cbcc36441cfd07128a445c75a3a8328a47993f7d574b726"
+}
