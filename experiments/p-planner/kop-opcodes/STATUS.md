@@ -915,3 +915,20 @@ would not supply verifier-checked pointer provenance. The image-bound
 No recipe or lowering changed, so there was no new four-vCPU opcode batch
 or canonical rerun. **Movement: zero roots unblocked, zero additional BPF
 compilations, verifier admissions, or composed BusyBox functions.**
+
+## Hub ordering under the per-function cut (2026-10-04)
+
+The pinned-image cut diagnostic in
+`results/p-asm-lifter-20261004/xchg/canonical-cut/coverage.tsv` uses
+`cut_native_callees=true` and records its base driver revision as
+`b691a797`. It reports `switch_mm_irqs_off`, `flush_tlb_one_user`, and
+`flush_tlb_mm_range` as `unmapped_inline_asm`, each with
+`percpu_access:typed_pointer_proof_needed` among the remaining forms.
+`handle_mm_fault` first reports `backend_select`, with atomic and per-CPU
+forms still present. This is a cut-mode diagnostic from P's run, not a new
+Q compilation or verifier result. A new CR3, TLB or AC descriptor by itself
+would clear none of these four first failures in that run. The old
+112/33/29 whole-closure counts are therefore upper bounds, not expected
+gains from the next system-opcode landing. **Movement attributable to this
+lane run: zero roots unblocked, zero additional BPF compilations, verifier
+admissions, or composed BusyBox functions.**
