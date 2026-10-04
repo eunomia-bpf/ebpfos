@@ -330,6 +330,49 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target) {
   return pointer;
 }
 
+static bool liftDeadLea(CallBase *call, InlineAsm *assembly,
+                        std::string *liftedOpcode = nullptr) {
+  if (!isa<CallInst>(call) || assembly->hasSideEffects() ||
+      !call->getType()->isIntegerTy(64))
+    return false;
+  for (User *user : call->users())
+    if (!user->isDroppable()) return false;
+  std::vector<BoundOperand> operands;
+  std::map<std::string, Value *> registers;
+  if (!bindOperands(*assembly, *call, operands, registers)) return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1)
+    return false;
+  const MCInst &instruction = instructions.front();
+  if (instruction.getFlags() ||
+      instructionInfo->getName(instruction.getOpcode()) != "LEA64r" ||
+      instruction.getNumOperands() != 6 ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
+          "R10" ||
+      !instruction.getOperand(1).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(1).getReg())) !=
+          "RIP" ||
+      !instruction.getOperand(2).isImm() ||
+      instruction.getOperand(2).getImm() != 1 ||
+      !instruction.getOperand(3).isReg() ||
+      instruction.getOperand(3).getReg() != 0 ||
+      !instruction.getOperand(4).isImm() ||
+      instruction.getOperand(4).getImm() != 0 ||
+      !instruction.getOperand(5).isReg() ||
+      instruction.getOperand(5).getReg() != 0)
+    return false;
+  if (liftedOpcode) *liftedOpcode = "LEA64r";
+  call->dropDroppableUses();
+  call->eraseFromParent();
+  return true;
+}
+
 static bool liftWideMultiply(CallBase *call, InlineAsm *assembly,
                              std::string *liftedOpcode = nullptr) {
   auto *resultType = dyn_cast<StructType>(call->getType());
@@ -987,6 +1030,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
 }
 
 static bool lift(CallBase *call, InlineAsm *assembly) {
+  if (liftDeadLea(call, assembly)) return true;
   if (liftWideMultiply(call, assembly)) return true;
   if (liftCmpxchg(call, assembly)) return true;
   if (liftXadd(call, assembly)) return true;

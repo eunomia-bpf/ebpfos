@@ -136,8 +136,16 @@ static void probe(const std::vector<std::string> &fields) {
   if (arguments.size() != types.size()) { reject(); return; }
   auto *call = builder.CreateCall(assembly, arguments);
   if (result->isVoidTy()) builder.CreateRetVoid();
+  // The inventory does not record value uses. Probe a no-input scalar as
+  // dead; the production pass checks every actual use before dropping LEA.
+  else if (result->isIntegerTy(64) && arguments.empty())
+    builder.CreateRet(PoisonValue::get(result));
   else builder.CreateRet(call);
   std::string memoryOpcode;
+  if (asm_lifter::liftDeadLea(call, assembly, &memoryOpcode)) {
+    std::cout << id << "\tyes\t" << memoryOpcode << '\n';
+    return;
+  }
   if (asm_lifter::liftWideMultiply(call, assembly, &memoryOpcode)) {
     std::cout << id << "\tyes\t" << memoryOpcode << '\n';
     return;
