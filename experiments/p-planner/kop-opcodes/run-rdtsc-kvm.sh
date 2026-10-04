@@ -63,6 +63,10 @@ for label in IRQ_STI_TC IRQ_STI_SYSCALL; do
 	grep -q "${label}_UNMATCHED_PROG_LOAD=-1" "$out/guest.log"
 	grep -q "${label}_RESTORE_ONLY_PROG_LOAD=-1" "$out/guest.log"
 done
+grep -q 'IRQ_GUARDED_JIT_NATIVE_HITS=1,1,1' "$out/guest.log"
+grep -q 'IRQ_GUARDED_CPU_PASS=3 rounds=16' "$out/guest.log"
+grep -q 'IRQ_GUARDED_UNMATCHED_PROG_LOAD=-1' "$out/guest.log"
+grep -q 'BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region' "$out/guest.log"
 for number in 0 2 3 4; do
 	grep -q "READ_CR${number}_JIT_NATIVE_HITS=1" "$out/guest.log"
 	grep -q "READ_CR${number}_CPU_PASS=3 rounds=16" "$out/guest.log"

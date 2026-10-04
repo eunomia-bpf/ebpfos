@@ -746,6 +746,134 @@ static int run_irq_pair(struct btf *btf, enum bpf_prog_type prog_type,
 	return prog >= 0;
 }
 
+static int run_guarded_irq_pair(struct btf *btf)
+{
+	static const uint8_t cli_native[] = {0x9c, 0x58, 0x48, 0x89, 0x07, 0xfa};
+	static const uint8_t popf_native[] = {0x48, 0x8b, 0x07, 0x50, 0x9d};
+	static const uint8_t sti_native[] = {0xfb, 0xb8, 0, 0, 0, 0};
+	struct bpf_insn insns[24];
+	struct bpf_prog_info info = {};
+	union bpf_attr attr = {};
+	uint32_t info_len = sizeof(info), jit_len;
+	uint8_t *jit;
+	char log[1 << 20] = {};
+	int flags_id, cli_id, popf_id, sti_id, prog, n = 0;
+	int cli_hits = 0, popf_hits = 0, sti_hits = 0;
+
+	flags_id = btf__find_by_name_kind(btf, "bpf_ebpfos_x86_pushf64", BTF_KIND_FUNC);
+	cli_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_cli_save", BTF_KIND_FUNC);
+	popf_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_popf64_restore", BTF_KIND_FUNC);
+	sti_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_sti_restore", BTF_KIND_FUNC);
+	printf("IRQ_GUARDED_BTF_IDS=%d,%d,%d,%d\n", flags_id, cli_id,
+	       popf_id, sti_id);
+	if (flags_id <= 0 || cli_id <= 0 || popf_id <= 0 || sti_id <= 0)
+		return 1;
+	insns[n++] = CALL(flags_id, BPF_PSEUDO_KFUNC_CALL);
+	insns[n++] = MOV(6, 0);
+	insns[n++] = MOV(1, 10);
+	insns[n++] = ADDI(1, -8);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K, cli_id&15, 3,
+			  (cli_id>>4)&65535, cli_id>>20);
+	insns[n++] = CALL(cli_id, 4);
+	/* The IF-clear branch consumes the verifier token with POPF64. */
+	insns[n++] = INSN(BPF_JMP|BPF_JSET|BPF_K, 6, 0, 5, 0x200);
+	insns[n++] = MOV(1, 10);
+	insns[n++] = ADDI(1, -8);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K, popf_id&15, 3,
+			  (popf_id>>4)&65535, popf_id>>20);
+	insns[n++] = CALL(popf_id, 4);
+	insns[n++] = INSN(BPF_JMP|BPF_JA, 0, 0, 4, 0);
+	/* The IF-set branch uses the bound STI opcode. */
+	insns[n++] = MOV(1, 10);
+	insns[n++] = ADDI(1, -8);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K, sti_id&15, 3,
+			  (sti_id>>4)&65535, sti_id>>20);
+	insns[n++] = CALL(sti_id, 4);
+	insns[n++] = CALL(flags_id, BPF_PSEUDO_KFUNC_CALL);
+	insns[n++] = INSN(BPF_ALU64|BPF_AND|BPF_K, 0, 0, 0, 0x200);
+	insns[n++] = INSN(BPF_ALU64|BPF_AND|BPF_K, 6, 0, 0, 0x200);
+	insns[n++] = INSN(BPF_JMP|BPF_JEQ|BPF_X, 0, 6, 2, 0);
+	insns[n++] = MOVI(0, 1);
+	insns[n++] = EXIT;
+	insns[n++] = MOVI(0, 0);
+	insns[n++] = EXIT;
+	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.insns = (uintptr_t)insns;
+	attr.insn_cnt = n;
+	attr.license = (uintptr_t)"GPL";
+	attr.log_buf = (uintptr_t)log;
+	attr.log_size = sizeof(log);
+	attr.log_level = 2;
+	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
+	printf("IRQ_GUARDED_PROG_LOAD=%d errno=%d\nVERIFIER_IRQ_GUARDED_BEGIN\n%s\nVERIFIER_IRQ_GUARDED_END\n",
+	       prog, prog < 0 ? errno : 0, log);
+	if (prog < 0)
+		return 1;
+	if (bpf_obj_get_info_by_fd(prog, &info, &info_len) || !info.jited_prog_len)
+		return 1;
+	jit_len = info.jited_prog_len;
+	jit = calloc(jit_len, 1);
+	if (!jit)
+		return 1;
+	memset(&info, 0, sizeof(info));
+	info.jited_prog_len = jit_len;
+	info.jited_prog_insns = (uintptr_t)jit;
+	if (bpf_obj_get_info_by_fd(prog, &info, &info_len))
+		return 1;
+	for (uint32_t i = 0; i + sizeof(cli_native) <= info.jited_prog_len; i++)
+		if (!memcmp(jit + i, cli_native, sizeof(cli_native))) cli_hits++;
+	for (uint32_t i = 0; i + sizeof(popf_native) <= info.jited_prog_len; i++)
+		if (!memcmp(jit + i, popf_native, sizeof(popf_native))) popf_hits++;
+	for (uint32_t i = 0; i + sizeof(sti_native) <= info.jited_prog_len; i++)
+		if (!memcmp(jit + i, sti_native, sizeof(sti_native))) sti_hits++;
+	printf("IRQ_GUARDED_JIT_NATIVE_HITS=%d,%d,%d\n", cli_hits,
+	       popf_hits, sti_hits);
+	free(jit);
+	if (cli_hits != 1 || popf_hits != 1 || sti_hits != 1)
+		return 1;
+	for (int cpu = 0; cpu < 4; cpu++) {
+		cpu_set_t set;
+
+		CPU_ZERO(&set);
+		CPU_SET(cpu, &set);
+		if (sched_setaffinity(0, sizeof(set), &set) || !(read_flags() & 0x200))
+			return 1;
+		for (int round = 0; round < 16; round++) {
+			attr = (union bpf_attr){};
+			attr.test.prog_fd = prog;
+			if (bpf_cmd(BPF_PROG_TEST_RUN, &attr) || attr.test.retval) {
+				printf("IRQ_GUARDED_MISMATCH cpu=%d round=%d retval=%u errno=%d\n",
+				       cpu, round, attr.test.retval, errno);
+				return 1;
+			}
+		}
+		printf("IRQ_GUARDED_CPU_PASS=%d rounds=16\n", cpu);
+	}
+	close(prog);
+	/* An IF-clear exit without POPF must leave a live token and be rejected. */
+	insns[9] = MOVI(0, 0);
+	insns[10] = MOVI(0, 0);
+	memset(log, 0, sizeof(log));
+	attr = (union bpf_attr){};
+	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.insns = (uintptr_t)insns;
+	attr.insn_cnt = n;
+	attr.license = (uintptr_t)"GPL";
+	attr.log_buf = (uintptr_t)log;
+	attr.log_size = sizeof(log);
+	attr.log_level = 2;
+	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
+	printf("IRQ_GUARDED_UNMATCHED_PROG_LOAD=%d errno=%d\nVERIFIER_IRQ_GUARDED_UNMATCHED_BEGIN\n%s\nVERIFIER_IRQ_GUARDED_UNMATCHED_END\n",
+	       prog, prog < 0 ? errno : 0, log);
+	if (prog >= 0) {
+		close(prog);
+		return 1;
+	}
+	return 0;
+}
+
 int main(void)
 {
 	static const uint8_t native[] = {
@@ -847,6 +975,7 @@ int main(void)
 	if (run_irq_pair(btf, BPF_PROG_TYPE_SYSCALL, "IRQ_SYSCALL", false)) return 1;
 	if (run_irq_pair(btf, BPF_PROG_TYPE_SCHED_CLS, "IRQ_STI_TC", true)) return 1;
 	if (run_irq_pair(btf, BPF_PROG_TYPE_SYSCALL, "IRQ_STI_SYSCALL", true)) return 1;
+	if (run_guarded_irq_pair(btf)) return 1;
 	if (run_read_cr(btf, 0, 0xc0)) return 1;
 	if (run_read_cr(btf, 2, 0xd0)) return 1;
 	if (run_read_cr(btf, 3, 0xd8)) return 1;

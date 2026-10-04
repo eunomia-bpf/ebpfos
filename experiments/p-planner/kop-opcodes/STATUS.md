@@ -1077,3 +1077,28 @@ descriptor. No opcode or compiler lowering landed from this audit, and no
 new KVM or canonical batch ran. **Measured movement: zero additional roots
 unblocked, BPF compilations, stock-verifier admissions, or composed
 functions.**
+
+## Conditional IRQ-token KVM probe (2026-10-04)
+
+The opcode probe now branches on a saved RFLAGS IF bit after the generated
+CLI KOperation. Its IF-set path calls the generated STI KOperation; its
+IF-clear path calls the generated POPF64 KOperation so the stock verifier
+sees an IRQ-token restore on both exits. On development image SHA256
+`ede72757d21621a5537a2f1d833591ce9ff628a6dab70b1b4a712fccb8a64a8f`,
+the stock verifier admitted this sleepable syscall program. Its JIT contains
+each of the three bound native sequences once, and the IF-set path passed
+16 runs on each of four vCPUs. Replacing the IF-clear POPF64 call with
+ordinary moves produced a stock-verifier rejection:
+`BPF_EXIT instruction in main prog cannot be used inside
+bpf_local_irq_save-ed region`. Raw positive and negative verifier logs,
+native-byte counts, vCPU rounds, image hash, and boot output are in
+`results/p-kop-opcodes/guarded-irq-kvm-20261004/guest.log`.
+
+This probe proves the verifier's path accounting and bounded native
+execution for the guarded design. The IF-clear native path did not execute
+in this guest, and inserting POPF64 on that path into a source body still
+needs a semantic equivalence proof. No source lowering or new descriptor
+landed; the pinned canonical image still lacks STI. There was therefore no
+new canonical rerun or composed BusyBox substitution. **Measured movement:
+zero additional canonical roots unblocked, BPF compilations, stock-verifier
+admissions, or composed functions.**

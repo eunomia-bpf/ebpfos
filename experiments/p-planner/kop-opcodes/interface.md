@@ -183,6 +183,14 @@ have no same-body STI. `flush_tlb_mm_range` has no saved-IF guard, so this
 conditional pattern does not authorize its unconditional STI. The syntactic
 IR inventory and extracted functions are under
 `results/q-pushf-pinned-cut-20261004/`.
+The two-branch opcode probe confirms that the stock verifier accepts a
+saved-IF branch only when both outcomes restore its IRQ token. Generated
+CLI, STI, and POPF64 sequences appear once each in the JIT; the IF-set path
+ran in four-vCPU KVM. Omitting the IF-clear restore is rejected at program
+exit. This is a verifier/encoding fixture, not authorization to insert a
+POPF64 into a Linux source path: that transformation still needs an
+equivalence proof for all observable flags, and the IF-clear branch did not
+execute in the fixture.
 
 The `MOV64rc` CR3 recipe and `READ_CR0`, `READ_CR2`, `READ_CR4` recipes bind
 `mov %crN,%rax` to the respective `0f20c0`, `0f20d0`, `0f20d8`, and `0f20e0`
