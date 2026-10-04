@@ -158,6 +158,7 @@ static void describeAtomicXchg16Effect(Module &M, FunctionCallee callee) {
 
 static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
+static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly);
 
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
@@ -179,6 +180,9 @@ struct Inventory : PassInfoMixin<Inventory> {
     unsigned invlpgBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_INVLPG_BTF_ID"))
       invlpgBtfId = std::strtoul(id, nullptr, 10);
+    unsigned rdseed64BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
+      rdseed64BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<StringRef> moduleLines;
     StringRef(M.getModuleInlineAsm()).split(moduleLines, '\n');
     uint64_t rowIndex = 0;
@@ -212,7 +216,9 @@ struct Inventory : PassInfoMixin<Inventory> {
             if (ready && ((pushf64BtfId &&
                            matchPushfPopKoperation(call, assembly)) ||
                           (invlpgBtfId &&
-                           matchInvlpgKoperation(call, assembly))))
+                           matchInvlpgKoperation(call, assembly)) ||
+                          (rdseed64BtfId &&
+                           matchRdseed64Koperation(call, assembly))))
               *ready << rowIndex << '\t' << entry.str();
             ++rowIndex;
           } else if (Function *callee = call->getCalledFunction()) {
@@ -490,6 +496,79 @@ static bool liftInvlpgKoperation(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// RDSEED64r returns a scalar and CF. The byte output gives the stock
+// verifier a concrete writable location for CF while MC binds the source
+// instruction's destination register to the descriptor's RAX ABI.
+static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
+      call->arg_size() != 0)
+    return false;
+  auto *result = dyn_cast<StructType>(call->getType());
+  if (!result || result->getNumElements() != 2 ||
+      !result->getElementType(0)->isIntegerTy(8) ||
+      !result->getElementType(1)->isIntegerTy(64))
+    return false;
+  auto constraints = assembly->ParseConstraints();
+  unsigned outputs = 0;
+  for (const auto &constraint : constraints) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{memory}"))
+        return false;
+      continue;
+    }
+    if (constraint.Type != InlineAsm::isOutput || constraint.isIndirect ||
+        constraint.isMultipleAlternative || constraint.Codes.size() != 1)
+      return false;
+    StringRef code = constraint.Codes.front();
+    if ((outputs == 0 && code != "{@ccc}") ||
+        (outputs == 1 && code != "r") || outputs > 1)
+      return false;
+    ++outputs;
+  }
+  if (outputs != 2) return false;
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(),
+                          {{"", "", nullptr}, {"%rax", "RAX", nullptr}},
+                          expanded))
+    return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
+      instructions.size() != 1 ||
+      opcodes->getName(instructions[0].getOpcode()) != "RDSEED64r" ||
+      instructions[0].getFlags() || instructions[0].getNumOperands() != 1 ||
+      !instructions[0].getOperand(0).isReg() ||
+      StringRef(registers->getName(instructions[0].getOperand(0).getReg())) !=
+          "RAX")
+    return false;
+  return true;
+}
+
+static bool liftRdseed64Koperation(CallBase *call, InlineAsm *assembly,
+                                  unsigned btfId) {
+  if (!btfId || !matchRdseed64Koperation(call, assembly))
+    return false;
+  IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  Value *successAddress = entry.CreateAlloca(entry.getInt8Ty());
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  builder.CreateStore(builder.getInt8(0), successAddress);
+  Value *value = emitKoperation(builder, btfId, btfId,
+                                {successAddress}, 64);
+  Value *success = builder.CreateLoad(builder.getInt8Ty(), successAddress);
+  Value *result = PoisonValue::get(call->getType());
+  result = builder.CreateInsertValue(result, success, 0);
+  result = builder.CreateInsertValue(result, value, 1);
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+
 struct Lower : PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
     const char *path = std::getenv("P_X86_TABLE");
@@ -564,6 +643,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned pushf64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
       pushf64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned rdseed64BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
+      rdseed64BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -632,6 +714,9 @@ struct Lower : PassInfoMixin<Lower> {
             ++changed; continue;
           }
           if (liftInvlpgKoperation(call, assembly, invlpgBtfId)) {
+            ++changed; continue;
+          }
+          if (liftRdseed64Koperation(call, assembly, rdseed64BtfId)) {
             ++changed; continue;
           }
           if (asm_lifter::lift(call, assembly)) { ++changed; continue; }

@@ -17,6 +17,17 @@ static bool scalar_u64(struct btf *btf, int id)
 	return type && btf_kind(type) == BTF_KIND_INT && type->size == 8;
 }
 
+static bool pointer_u8(struct btf *btf, int id)
+{
+	const struct btf_type *type = btf__type_by_id(btf, id);
+
+	if (!type || btf_kind(type) != BTF_KIND_PTR)
+		return false;
+	id = btf__resolve_type(btf, type->type);
+	type = id > 0 ? btf__type_by_id(btf, id) : NULL;
+	return type && btf_kind(type) == BTF_KIND_INT && type->size == 1;
+}
+
 int main(int argc, char **argv)
 {
 	struct btf *btf;
@@ -33,14 +44,17 @@ int main(int argc, char **argv)
 		return 1;
 	if (argc == 4) {
 		bool nullary = !strcmp(argv[3], "u64-nullary");
-		if (!nullary && strcmp(argv[3], "u64-scalar"))
+		bool u8_output = !strcmp(argv[3], "u64-u8-pointer");
+		if (!nullary && !u8_output && strcmp(argv[3], "u64-scalar"))
 			return 2;
 		func = btf__type_by_id(btf, id);
 		proto = func ? btf__type_by_id(btf, func->type) : NULL;
 		if (!proto || btf_kind(proto) != BTF_KIND_FUNC_PROTO ||
 		    btf_vlen(proto) != (nullary ? 0 : 1) ||
 		    !scalar_u64(btf, proto->type) ||
-		    (!nullary && !scalar_u64(btf, btf_params(proto)[0].type)))
+		    (!nullary && !(u8_output ?
+			pointer_u8(btf, btf_params(proto)[0].type) :
+			scalar_u64(btf, btf_params(proto)[0].type))))
 			return 1;
 	}
 	printf("%d\n", id);

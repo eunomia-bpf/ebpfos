@@ -21,7 +21,7 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 18)
+        self.assertEqual(len(recipes), 19)
         by_opcode = {recipe["id"]: recipe for recipe in recipes}
         self.assertEqual(by_opcode["PAUSE"]["native"], bytes.fromhex("f39031c0"))
         self.assertEqual(by_opcode["PUSHF64"]["native"], bytes.fromhex("9c58"))
@@ -35,6 +35,8 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(by_opcode["RDTSC"]["native"],
                          bytes.fromhex("0f3148c1e2204809d0"))
         self.assertTrue(by_opcode["RDTSCP"]["native"].startswith(bytes.fromhex("0f01f9")))
+        self.assertEqual(by_opcode["RDSEED64"]["native"],
+                         bytes.fromhex("480fc7f80f9207"))
         self.assertIn(bytes.fromhex("0fa2"), by_opcode["CPUID"]["native"])
         self.assertEqual(by_opcode["CLFLUSH"]["native"], bytes.fromhex("0fae3f31c0"))
         self.assertEqual(by_opcode["CLFLUSHOPT"]["native"], bytes.fromhex("660fae3f31c0"))
@@ -75,6 +77,9 @@ class GeneratorTest(unittest.TestCase):
                 "X(invlpg, INVLPG, true);",
                 generated.read_text())
             self.assertIn(
+                "X(rdseed64, RDSEED64, EBPFOS_KOP_HOST_RDSEED);",
+                generated.read_text())
+            self.assertIn(
                 "X(prefetcht0, PREFETCHT0, true);",
                 generated.read_text())
             self.assertIn(
@@ -89,6 +94,7 @@ class GeneratorTest(unittest.TestCase):
                         csv.DictReader(stream, delimiter="\t")}
             self.assertEqual(rows["CPUID"]["kfunc_name"], "bpf_ebpfos_kop_cpuid")
             self.assertEqual(rows["CPUID"]["kfunc_abi"], "u64(u32,u32,u64*)")
+            self.assertEqual(rows["RDSEED64"]["kfunc_abi"], "u64(u8*)")
             self.assertEqual(rows["INVLPG"]["kfunc_abi"], "u64(u64)")
             self.assertEqual(rows["INVLPG"]["source_requirement"],
                              "address_scalar_preserved")

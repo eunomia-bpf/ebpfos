@@ -25,3 +25,7 @@ if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_invlpg u64-scalar) &
    "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_invlpg u64-scalar >/dev/null; then
   printf 'invlpg\t%s\n' "$id"
 fi
+if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_rdseed64 u64-u8-pointer) &&
+   "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_rdseed64 u64-u8-pointer >/dev/null; then
+  printf 'rdseed64\t%s\n' "$id"
+fi

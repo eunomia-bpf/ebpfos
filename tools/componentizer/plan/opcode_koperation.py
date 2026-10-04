@@ -23,7 +23,7 @@ PROOFS = {
                      "BPF_PSEUDO_KFUNC_CALL, 0, 0)",),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
-                 "typed_effect": {"PUSHF64", "CLI", "POPF64", "STI", "RDTSC", "RDTSCP", "CPUID",
+                 "typed_effect": {"PUSHF64", "CLI", "POPF64", "STI", "RDTSC", "RDTSCP", "RDSEED64", "CPUID",
                                   "MOV64rc", "READ_CR0", "READ_CR2", "READ_CR4",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG",
                                   "PREFETCHT0", "PREFETCHW"}}
@@ -54,6 +54,8 @@ TYPED_EFFECTS = {
                (("movl %ecx, (%rdi)", "MOV32mr"),
                 ("shlq $32, %rdx", "SHL64ri"),
                 ("orq %rdx, %rax", "OR64rr"))),
+    "RDSEED64": ("u64=rdseed();*success=CF",
+                 (("setc (%rdi)", "SETCCm"),)),
     "CPUID": ("u64=(EBX:EAX);*out=(EDX:ECX);in=(leaf,subleaf)",
               (("pushq %rbx", "PUSH64r"),
                ("movl %edi, %eax", "MOV32rr"),
@@ -91,6 +93,7 @@ KFUNC_ABI = {
     "READ_CR4": ("bpf_ebpfos_kop_read_cr4", "u64()"),
     "RDTSC": ("bpf_ebpfos_kop_rdtsc", "u64()"),
     "RDTSCP": ("bpf_ebpfos_kop_rdtscp", "u64(u32*)"),
+    "RDSEED64": ("bpf_ebpfos_kop_rdseed64", "u64(u8*)"),
     "CPUID": ("bpf_ebpfos_kop_cpuid", "u64(u32,u32,u64*)"),
     "CLFLUSH": ("bpf_ebpfos_kop_clflush", "u64(u8*)"),
     "CLFLUSHOPT": ("bpf_ebpfos_kop_clflushopt", "u64(u8*)"),
@@ -112,6 +115,7 @@ HOST_BINDINGS = {
     "READ_CR4": ("true", True),
     "RDTSC": ("true", False),
     "RDTSCP": ("EBPFOS_KOP_HOST_RDTSCP", False),
+    "RDSEED64": ("EBPFOS_KOP_HOST_RDSEED", False),
     "CPUID": ("true", False),
     "CLFLUSH": ("EBPFOS_KOP_HOST_CLFLUSH", False),
     "CLFLUSHOPT": ("boot_cpu_has(X86_FEATURE_CLFLUSHOPT)", True),
@@ -283,9 +287,11 @@ def emit_header(recipes, path):
     lines.append("};")
     lines += ["#ifdef CONFIG_X86",
               "#define EBPFOS_KOP_HOST_RDTSCP boot_cpu_has(X86_FEATURE_RDTSCP)",
+              "#define EBPFOS_KOP_HOST_RDSEED boot_cpu_has(X86_FEATURE_RDSEED)",
               "#define EBPFOS_KOP_HOST_CLFLUSH boot_cpu_has(X86_FEATURE_CLFLUSH)",
               "#else",
               "#define EBPFOS_KOP_HOST_RDTSCP false",
+              "#define EBPFOS_KOP_HOST_RDSEED false",
               "#define EBPFOS_KOP_HOST_CLFLUSH false",
               "#endif"]
     for x86_only in (False, True):

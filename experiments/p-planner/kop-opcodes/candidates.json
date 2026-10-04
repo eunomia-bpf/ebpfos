@@ -5,6 +5,7 @@
   {"family": "irq_flags", "bound_assembly": "sti"},
   {"family": "tsc", "bound_assembly": "rdtsc"},
   {"family": "tsc", "bound_assembly": "rdtscp"},
+  {"family": "entropy", "bound_assembly": "rdseed %rax"},
   {"family": "msr", "bound_assembly": "rdmsr"},
   {"family": "msr", "bound_assembly": "wrmsr"},
   {"family": "cpuid", "bound_assembly": "cpuid"},

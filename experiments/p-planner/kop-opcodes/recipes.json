@@ -91,6 +91,15 @@
     "semantic": "u64=rdtscp();*aux=TSC_AUX"
   },
   {
+    "id": "RDSEED64",
+    "opcode": "RDSEED64r",
+    "abi_asm": "rdseed %rax",
+    "encoding_hex": "480fc7f8",
+    "proof": "typed_effect",
+    "semantic_id": "kop-rdseed64-v1:u64=rdseed();*success=CF",
+    "semantic": "u64=rdseed();*success=CF"
+  },
+  {
     "opcode": "CPUID",
     "abi_asm": "cpuid",
     "encoding_hex": "0fa2",

@@ -80,6 +80,13 @@ split the result into EAX and EDX for the original asm output constraints.
 output for TSC_AUX; lane P binds that pointer, splits the returned counter into
 EAX and EDX, and binds TSC_AUX to ECX. Both opcodes use one descriptor each.
 
+`RDSEED64r` has a separate `u64(u8 *success)` typed effect. The bound MC
+instruction writes RAX and CF; the generated `SETCCm` suffix stores CF into a
+verifier checked byte. P matches the decoded `RDSEED64r` with its destination
+bound to RAX, then reconstructs the source `{ i8, i64 }` output from the byte
+and return value. A source form containing another instruction stays unmapped.
+The descriptor is available only when `X86_FEATURE_RDSEED` is present.
+
 `CPUID` has one descriptor with a typed `(u32 leaf, u32 subleaf, u64 *out)`
 contract. The return packs `EBX:EAX`; the checked eight-byte output packs
 `EDX:ECX`. Lane P splits those words into the four original register outputs.
