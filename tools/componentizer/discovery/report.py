@@ -61,6 +61,10 @@ def render(manifest, out):
           manifest["cross_component_imports"])
     table(out / "unresolved-imports.tsv", ("importer", "exporter", "symbol", "reason"),
           manifest["unresolved_cross_component_imports"])
+    table(out / "external-slots.tsv", ("component", "symbol", "ops_tables"),
+          ((c["id"], fn, ",".join(t["symbol"] for t in c["ops_tables"]
+                                   if fn in t["slot_functions"]))
+           for c in components for fn in c["external_slot_functions"]))
     table(out / "unassigned-ops.tsv", ("table", "reason", "candidate_types"),
           ((item["table"], item["reason"], ",".join(item.get("types", [])) or "<none>")
            for item in manifest["unassigned_ops_tables"]))
@@ -170,6 +174,9 @@ def render(manifest, out):
         f"  **{summary['assigned_tables_with_typed_descriptor_owner']}** are self-typed static descriptors",
         "  with a real initializer binding and no competing typed owner.",
         "  Remaining links use writer overlap.",
+        f"  **{summary['external_slot_functions']}** callback symbols are IR declarations",
+        f"  across **{summary['external_slot_component_links']}** component links;",
+        "  they are imports, not local members or exports (`external-slots.tsv`).",
         f"  **{shared_tables}** tables have multiple typed field targets and no single assignment.",
         f"  **{typed_conflicts}** tables have a typed field target conflicting with writer overlap.",
         f"- BTF-typed cross-component import edges: **{summary['cross_component_import_edges']}**;",

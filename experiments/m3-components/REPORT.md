@@ -42,6 +42,9 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
   **242** are self-typed static descriptors
   with a real initializer binding and no competing typed owner.
   Remaining links use writer overlap.
+  **1** callback symbols are IR declarations
+  across **1** component links;
+  they are imports, not local members or exports (`external-slots.tsv`).
   **11** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
 - BTF-typed cross-component import edges: **14012**;

@@ -236,6 +236,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                   "static_bindings": set(),
                                   "retention_refs": set()})
     signatures = {}
+    function_kinds = defaultdict(set)
     callback_sites = Counter()
     for row in records(ops, "PPLAN"):
         kind = row[0]
@@ -243,6 +244,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
             sources[row[2]] = canonical_source(row[3])
         elif kind == "signature" and len(row) == 5:
             signatures[row[2]] = row[3]
+            function_kinds[row[2]].add(row[4])
         elif kind == "table" and len(row) == 6:
             _, _, table, typ, index, fn = row
             tables[table]["type"] = typ
@@ -505,6 +507,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
         assignments[winners[0]].append(table)
         assignment_basis[table] = "writer_overlap"
 
+    declarations = {fn for fn, kinds in function_kinds.items()
+                    if kinds == {"import"}}
     components = []
     for struct in sorted(set(writers) | set(assignments)):
         writer_set = writers.get(struct, set())
@@ -512,6 +516,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
         member_set = set(writer_set)
         for table in assignments[struct]:
             member_set |= tables[table]["slots"] | tables[table]["stores"]
+        external_slots = member_set & declarations
+        member_set -= declarations
         source_counts = Counter(sources.get(fn, "<unknown>") for fn in writer_set)
         version = type_version(struct)
         accesses = {
@@ -527,6 +533,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
                           writer_sources[0] != "<unknown>" else "shared_or_unresolved"),
             "writer_sources": source_counts, "owned_type_version": version,
             "writer_functions": sorted(writer_set), "member_functions": sorted(member_set),
+            "external_slot_functions": sorted(external_slots),
             "field_accesses": {field: access for field, access in accesses.items()
                                if not re.fullmatch(r"@bit\d+", field)},
             "offset_accesses": {field: access for field, access in accesses.items()
@@ -561,7 +568,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                  for fn in sorted(member_set)]
         component["imports"] = [{"symbol": fn, "btf": btf_functions.get(fn, []),
                                   "ir_signature": signatures.get(fn)}
-                                 for fn in sorted(set().union(*(calls[fn] for fn in member_set))
+                                 for fn in sorted((set().union(*(calls[fn] for fn in member_set))
+                                                   | external_slots)
                                                   - member_set)
                                  if fn and not fn.startswith("llvm.")]
         components.append(component)
@@ -677,6 +685,10 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "typedef_struct_aliases": sum(
             "layout_btf_id" in entry for entries in versions.values() for entry in entries),
         "cross_component_import_edges": len(cross),
+        "external_slot_functions": len(set().union(
+            *(set(c["external_slot_functions"]) for c in components))),
+        "external_slot_component_links": sum(len(c["external_slot_functions"])
+                                              for c in components),
         "unresolved_cross_component_import_edges": len(unresolved_cross),
         "callback_registration_sites": sum(
             item["occurrences"] for item in callback_registrations),
@@ -697,7 +709,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-7", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-8", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,

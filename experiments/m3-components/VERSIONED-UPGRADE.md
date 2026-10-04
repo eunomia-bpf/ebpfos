@@ -1,6 +1,6 @@
 # Versioned live pipe state trial
 
-Generated from `results/m3-stable-type-version-20261004/kvm/versions.json` and `guest.log`.
+Generated from `results/m3-external-slots-20261004/kvm/versions.json` and `guest.log`.
 
 The discovered `struct:pipe_buffer` keeps its logical BTF name,
 `pipe_buffer`, across the upgrade. The old layout hash is
@@ -25,7 +25,7 @@ returns all **14** original bytes including the queued writer's byte.
 On a fresh live pipe, an injected short target fails after **8**
 migrated entries with `EINVAL` before candidate installation; native
 rollback again returns **14** bytes. Both trial return codes and the
-guest exit status are zero. Raw output is in `results/m3-stable-type-version-20261004/kvm`; large build
+guest exit status are zero. Raw output is in `results/m3-external-slots-20261004/kvm`; large build
 artifacts remain in `.build/m3-g-migrate/`.
 
 This is connected state staging and rollback, not published provider

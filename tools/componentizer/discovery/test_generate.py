@@ -519,6 +519,23 @@ def main():
         state = next(c for c in mismatched["components"] if c["object_type"] == "state")
         table = next(t for t in state["ops_tables"] if t["symbol"] == "state_ops")
         assert table["btf_type"] != "state_ops"
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\tsignature\tunit\tread_state\ti32 (%state)\timport\n"
+                         "PPLAN\ttable\tunit\tstate_ops\tstruct.state_ops\t1\tread_state\n")
+        declared = generate(ownership, ops, root / "old.json", bpftool, busybox)
+        state = next(c for c in declared["components"] if c["object_type"] == "state")
+        assert "read_state" in state["external_slot_functions"]
+        assert "read_state" not in state["member_functions"]
+        assert "read_state" not in {e["symbol"] for e in state["exports"]}
+        assert "read_state" in {e["symbol"] for e in state["imports"]}
+        # A declaration from another unit cannot remove a linked definition.
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\tsignature\tunit\tread_state\ti32 (%state)\tdefinition\n"
+                         "PPLAN\tsignature\tother_unit\tread_state\ti32 (%state)\timport\n")
+        defined = generate(ownership, ops, root / "old.json", bpftool, busybox)
+        state = next(c for c in defined["components"] if c["object_type"] == "state")
+        assert "read_state" in state["member_functions"]
+        assert "read_state" not in state["external_slot_functions"]
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

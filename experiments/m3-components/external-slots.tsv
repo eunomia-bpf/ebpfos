@@ -1,0 +1,2 @@
+component	symbol	ops_tables
+struct:ftrace_iterator	ftrace_stub	global_ops

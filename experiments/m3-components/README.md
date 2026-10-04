@@ -87,6 +87,10 @@ its indexed callback fields match all available BTF function types. A BTF-typed
 binding field can disambiguate matching layouts when every observed store or
 initializer site names the same table type and its indexed slots are function
 pointers; missing or conflicting sites leave the type unresolved.
+Callbacks present only as IR declarations are component imports, even when
+they occupy a bound table slot. They are not source members or local exports;
+`external-slots.tsv` records their table references. A definition in one input
+unit takes precedence over declarations from other units.
 When BTF represents a callback slot as `void *`, the IR's nominal table type
 can identify the layout only if every occupied slot is a BTF pointer and at
 least one other slot has an exact BTF callback signature. Typed binding fields
