@@ -21,6 +21,16 @@ if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_pushf64 u64-nullary)
    "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_pushf64 u64-nullary >/dev/null; then
   printf 'pushf64\t%s\n' "$id"
 fi
+# IRQ descriptors are useful only with the stock verifier's matching token
+# operations. Keep each opcode absent when its exact ABI is missing.
+if "$scratch/btf-id" "$scratch/vmlinux" bpf_local_irq_save void-u64-pointer >/dev/null &&
+   "$scratch/btf-id" "$scratch/vmlinux" bpf_local_irq_restore void-u64-pointer >/dev/null; then
+  for operation in cli_save popf64_restore sti_restore; do
+    if id=$("$scratch/btf-id" "$scratch/vmlinux" "bpf_ebpfos_kop_$operation" void-u64-pointer); then
+      printf '%s\t%s\n' "$operation" "$id"
+    fi
+  done
+fi
 if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_invlpg u64-scalar) &&
    "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_invlpg u64-scalar >/dev/null; then
   printf 'invlpg\t%s\n' "$id"

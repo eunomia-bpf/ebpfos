@@ -1034,3 +1034,26 @@ four-vCPU PUSHF fixture remains the execution evidence for the recipe.
 **Measured movement among the 33 targeted canonical roots: zero unblocked,
 zero additional BPF compilations or stock-verifier admissions, and zero
 additional composed functions.** The full 1,031-root cut was not rerun.
+
+## IRQ descriptor availability and next cut frontier (2026-10-04)
+
+Image-ID discovery now checks the exact `void(unsigned long *)` BTF ABI for
+the stock `bpf_local_irq_save`/`restore` token operations and for each
+opcode descriptor. On the pinned matching image it reports `cli_save` 29727
+and `popf64_restore` 29735, but no `sti_restore`. This changes only the ID
+table generator; it does not bind a source instruction or install a new
+descriptor. The script's pinned-image output is reproducible with
+`tools/componentizer/plan/koperation_image_ids.sh`.
+
+The preceding 33-root focused cut rerun advanced 16 roots from PUSHF to CLI.
+Their source-body inventory is in
+`results/q-pushf-pinned-cut-20261004/cli-followup.tsv`: none has POPF in
+the same body, 14 have STI, and two have no same-body STI. The stock-verifier
+IRQ token can therefore not be paired with the pinned image's POPF
+descriptor for these 16 roots. The missing STI descriptor also prevents a
+matching-image executable batch, and each CLI/STI source region still needs
+a verifier-visible entry-IF proof before its restore semantics match.
+No source operation was newly bound, no BPF object was produced, and no new
+KVM run or canonical rerun was warranted for this availability change.
+**Measured movement from this step: zero additional roots unblocked, BPF
+compilations, stock-verifier admissions, or composed BusyBox functions.**

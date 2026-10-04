@@ -160,6 +160,12 @@ Lane P may lower only a source save/disable and matching restore region whose
 data flow gives it that same stack token. The existing standalone `PUSHF64`
 read does not create the token. A bare `cli`, `popf` with arbitrary flags, or
 `sti` is not covered by this pair.
+The image-ID table advertises `cli_save`, `popf64_restore`, and `sti_restore`
+individually only when the descriptor and both stock IRQ token kfuncs have
+the exact `void(unsigned long *)` BTF ABI. A listed ID is availability, not a
+source-region proof. The pinned canonical image lists the first two but has
+no STI descriptor; the 16 next-CLI roots in the focused cut have no same-body
+POPF, so those IDs cannot currently clear their stop.
 
 `STI` is a second restore recipe for a matched `CLI`/`STI` region when source
 control flow establishes IF was enabled on entry (as in the local IRQ
