@@ -4,6 +4,86 @@ Repository rules: [AGENTS.md](../../AGENTS.md). Architecture:
 [design.md](../../docs/design.md). This experiment measures composed calls,
 native/compiled path transitions and BusyBox command time in four-vCPU KVM.
 
+## Current split: composed breadth
+
+Coordinator reassignment, 2026-10-04: R owns additional interface shapes;
+S owns non-verifier object-load/attach exclusions and native fallbacks.
+The main oracle is stock-admitted providers actually executing in place of
+native functions, with byte-identical BusyBox output in four-vCPU KVM.
+Performance work is stopped; its interrupted private full-LTO build has no
+unfinished tracked implementation edit or execution claim. Its obsolete S
+build directory and source copy were deleted; the breadth runs reuse R's
+matching kernel image, frozen outside `results/`.
+
+### Source-handled null inputs: 19 fallbacks removed
+
+Generated entries now permit source-checked null input pointers by default.
+The original source body and its null checks remain intact. A helper returning
+null for a **nonzero** native argument still selects native fallback: the entry
+checks both the raw argument and helper result. Recognizing a source null check
+is not a safety proof; the complete generated entry must pass the unchanged
+stock verifier. Non-nullable inputs and staged output guards are unchanged.
+
+The two rebuilt entries use the same lowered cut inputs, BTF and contracts as
+R's current 25-provider set. The other 23 provider objects and the route kernel
+image are unchanged. The image SHA-256 is
+`569d3ebf972907c6c9b2b01a45779693a98ba06a6e17e891efed5bd9ec2b422a`;
+Linux native inputs remain pinned to `f696333e3`, clang/LLVM 18 BPF v3.
+The kernel uses the stock verifier and the libbpf syscall-probe archive from
+R's `56526faa` runner fix. No kernel change is required.
+
+| Four-vCPU KVM BusyBox result | Before | Both entries rebuilt | Change |
+| --- | ---: | ---: | ---: |
+| Enabled composed providers | 25 | 25 | 0 |
+| Functions actually exercised compiled | 21 | 22 | +1 |
+| `rw_verify_area` compiled calls | 49 | 56 | +7 |
+| `rw_verify_area` native fallbacks | 7 | 0 | -7 |
+| `is_valid_gup_args` compiled calls | 0 | 12 | +12 |
+| `is_valid_gup_args` native fallbacks | 12 | 0 | -12 |
+| All provider native fallbacks | 19 | 0 | -19 |
+| Native-import calls | 0 | 0 | 0 |
+| All provider compiled calls | 480 | 767 | +287, scheduling-dependent |
+| Byte-identical BusyBox output | yes | yes | unchanged |
+
+Raw: `results/s-composed-breadth-20261004/nullable-input/{baseline,both}/`.
+The intermediate `candidate/` rebuilt only `rw_verify_area`: 56 compiled calls,
+zero fallbacks there, and 12 total fallbacks. Its exercised total includes a
+background `ksoftirqd_should_run` call and is not a new-function gain.
+The final gain is `is_valid_gup_args` executing 12 calls compiled instead of
+falling back. All three guests reported `first_divergence=-1` and exit 0.
+A repeat also had 22 exercised functions and zero fallbacks, but kernel printk
+split `COMPOSED_DONE` on the serial console; the host harness missed completion.
+The harness now also recognizes the runner's explicit zero exit status, emitted
+only after the composed/output checks pass. The repeat with this correction is
+under `repeat-fixed/`: 25 enabled, 22 exercised, 473 compiled calls, zero
+fallbacks/imports, `first_divergence=-1`, guest exit 0. The original interleaved
+log remains under `repeat/`.
+The 25 host tests pass, including execution of a generated entry that checks
+legitimate null, nonzero failed lookup, and successful nonzero lookup.
+
+The latest pinned 1,031-function per-function cut remains **867 compiled /
+167 stock-verifier admitted** (U, `c54db761`): **+0 / +0** from this route fix.
+Enabled composition remains **25 (+0)**; actual compiled participation moves
+**21 to 22 (+1)** in the comparable BusyBox windows.
+
+### Non-verifier load exclusions
+
+The recorded errno-95 example is libbpf rejecting static `i_native_calls` map
+linkage (`results/r-f696-cut-route-20261004/stage-sample/`), already repaired
+by I's generic counter-export change (`3aca4844`). R's loader correction
+(`56526faa`) also makes global-data candidates reach the stock verifier on the
+`CONFIG_NET=n` guest. S claims no gain for either prior change.
+
+The latest 129-object diagnostic has no errno-95 exclusions. The remaining
+non-verifier causes are eight missing-BTF external-data/static-call resolutions
+(`phys_base`, `jiffies`, `__per_cpu_start`, `__SCT__apic_call_send_IPI`) and two
+unsupported native-data-section relocations (`__tracepoints` and
+`__rt_sched_class`). These remain unresolved; copying native global state into
+ordinary BPF maps would not preserve native state or pointer identity.
+Raw failures: `results/r-f696-cut-route-20261004/round5-static-diagnostic129/`.
+Other candidates now fail stock verification rather than object linkage;
+the zero-argument census admission does not imply real-argument entry admission.
+
 ## Linking
 
 [`compose/link.cpp`](../../tools/componentizer/compose/link.cpp) resolves

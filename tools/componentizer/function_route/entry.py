@@ -19,7 +19,7 @@ from field_contract import contract as infer_field_contract, stage_store
 
 
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
-                nullable_checked_pointers=False, output_contract=None,
+                nullable_checked_pointers=True, output_contract=None,
                 identity_result_arg=None):
     pair_result = ret == 'struct ebpfos_route_pair64'
     if pair_result and (output_contract or identity_result_arg is not None):
@@ -211,7 +211,19 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
             value = '%outbuf'
         elif index in needed:
             out.append(f'  %a{index} = call ptr @ebpfos_function_arg_{index}(i64 %token)')
-            if index not in nullable:
+            if index in nullable:
+                # A null native argument may reach the unchanged source's
+                # null check. A failed lookup of a nonzero argument may not.
+                out += [
+                    f'  %rawptr{index} = getelementptr i64, ptr %ctx, i64 {index}',
+                    f'  %rawarg{index} = load i64, ptr %rawptr{index}, align 8',
+                    f'  %rawnull{index} = icmp eq i64 %rawarg{index}, 0',
+                    f'  %lookupok{index} = icmp ne ptr %a{index}, null',
+                    f'  %argvalid{index} = or i1 %rawnull{index}, %lookupok{index}',
+                    f'  br i1 %argvalid{index}, label %arg_ok{index}, label %fallback',
+                    f'arg_ok{index}:',
+                ]
+            else:
                 out += [
                     f'  %nonnull{index} = icmp ne ptr %a{index}, null',
                     f'  br i1 %nonnull{index}, label %arg_ok{index}, label %fallback',
@@ -264,7 +276,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         if not pair_result and '*' not in ret:
             out.append(f'  call void @ebpfos_function_output(i64 %token, i64 {value})')
     out += ['  ret i32 0']
-    if needed - nullable or output_contract:
+    if needed or output_contract:
         out += ['fallback:', '  ret i32 1']
     out += ['}', '']
     return '\n'.join(out)
@@ -393,7 +405,7 @@ def main():
                         help='BTF signatures saved when the matching stubs were generated')
     parser.add_argument('--abi', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--nullable-checked-pointers', action='store_true',
+    parser.add_argument('--nullable-checked-pointers', action='store_true', default=True,
                         help='pass null for pointer arguments checked by the source; '
                              'the stock verifier must still admit the result')
     parser.add_argument('--output-contracts', type=Path,

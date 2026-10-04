@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Guard against routing a BTF name to the wrong lowered source body."""
 
+import ctypes
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from entry import build_arg_helper, build_entry, export_source_body, inline_source
 from output_contract import contract, scalar_inout_contract, word_array_inout_contract
@@ -235,6 +239,50 @@ class SourcePrototypeTest(unittest.TestCase):
         entry = build_entry(ir, 'target', 's32', ['struct x *'],
                             nullable_checked_pointers=True)
         self.assertIn('%nonnull0', entry)
+
+    def test_nullable_entry_distinguishes_null_from_failed_lookup(self):
+        # Execute the generated entry: a failed lookup must not silently
+        # turn a nonzero argument into a source-level null argument.
+        ir = ('define i32 @target(ptr %arg) {\n'
+              ' %isnull = icmp eq ptr %arg, null\n'
+              ' br i1 %isnull, label %empty, label %read\n'
+              'empty:\n ret i32 42\n'
+              'read:\n %v = load i32, ptr %arg\n ret i32 %v\n}\n')
+        entry = build_entry(ir, 'target', 's32', ['s32 *'])
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / 'entry.ll').write_text(entry)
+            (work / 'source.ll').write_text(ir)
+            (work / 'helpers.c').write_text('''
+                void *lookup;
+                unsigned long output;
+                void *ebpfos_function_arg_0(unsigned long token) { return lookup; }
+                void ebpfos_function_output(unsigned long token, unsigned long value)
+                { output = value; }
+            ''')
+            subprocess.run(['clang', '-target', 'x86_64-unknown-linux-gnu',
+                            '-Wno-override-module', '-O2', '-shared', '-fPIC',
+                            str(work / 'entry.ll'), str(work / 'source.ll'),
+                            str(work / 'helpers.c'), '-o', str(work / 'entry.so')],
+                           check=True, capture_output=True)
+            library = ctypes.CDLL(str(work / 'entry.so'))
+            call = library.ebpfos_function_entry
+            call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
+            call.restype = ctypes.c_int
+            lookup = ctypes.c_void_p.in_dll(library, 'lookup')
+            output = ctypes.c_ulong.in_dll(library, 'output')
+            ctx = (ctypes.c_uint64 * 12)()
+            ctx[11] = 123
+            self.assertEqual(call(ctx), 0)
+            self.assertEqual(output.value, 42)
+            value = ctypes.c_int32(97)
+            ctx[0] = ctypes.addressof(value)
+            output.value = 999
+            self.assertEqual(call(ctx), 1)
+            self.assertEqual(output.value, 999)
+            lookup.value = ctypes.addressof(value)
+            self.assertEqual(call(ctx), 0)
+            self.assertEqual(output.value, 97)
 
     def test_source_checked_write_pointer_reaches_verifier(self):
         ir = ('define void @target(ptr %arg) #1 {\n'

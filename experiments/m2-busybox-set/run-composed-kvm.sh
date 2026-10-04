@@ -67,7 +67,9 @@ qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3072M \
 	-nographic -no-reboot > "$out/console.log" 2>&1 &
 guest=$!
 for second in $(seq 1 300); do
-	if grep -Fq 'COMPOSED_DONE' "$out/console.log"; then
+	# Kernel printk can split the runner's DONE line on the serial console.
+	# Its zero exit status also means every composed/output check passed.
+	if grep -Eq 'COMPOSED_DONE|COMPOSED_GUEST_EXIT 0[[:space:]]*$' "$out/console.log"; then
 		printf 'done_second=%s\n' "$second" > "$out/guest-result.txt"
 		kill "$guest" 2>/dev/null || true
 		wait "$guest" 2>/dev/null || true
