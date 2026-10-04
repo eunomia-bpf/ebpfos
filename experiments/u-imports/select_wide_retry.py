@@ -26,20 +26,18 @@ def main():
     admitted = {row["id"] for row in rows(args.retry_load)
                 if row["verified"] == "pass"}
     args.out.mkdir(parents=True, exist_ok=True)
-    with (args.out / "coverage.tsv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, base[0].keys(), delimiter="\t",
-                                lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(base)
     selected = 0
+    chosen = []
     with (args.out / "bindings.tsv").open("w", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("id", "function", "choice", "object"))
         for row in base:
-            if row["bpf_codegen"] != "pass":
-                continue
             use_retry = (row["id"] in admitted and row["id"] in retry and
                          retry[row["id"]]["bpf_codegen"] == "pass")
+            choice = retry[row["id"]] if use_retry else row
+            chosen.append(choice)
+            if choice["bpf_codegen"] != "pass":
+                continue
             obj = ((args.retry / "objects" / (row["id"] + ".o"))
                    if use_retry else base_bindings.get(
                        row["id"], args.base / "objects" / (row["id"] + ".o")))
@@ -49,7 +47,12 @@ def main():
             writer.writerow((row["id"], row["function"],
                              "wide_retry" if use_retry else "base", obj))
             selected += use_retry
-    print(f"compiled={sum(row['bpf_codegen'] == 'pass' for row in base)} "
+    with (args.out / "coverage.tsv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, base[0].keys(), delimiter="\t",
+                                lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(chosen)
+    print(f"compiled={sum(row['bpf_codegen'] == 'pass' for row in chosen)} "
           f"wide_retries={selected}")
 
 
