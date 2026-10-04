@@ -1140,3 +1140,20 @@ entry IF is unknown. It does not establish that no other stock-verifier
 proof exists. No source lowering or new descriptor landed, so the canonical
 set was not rerun. **Measured movement: zero additional canonical roots
 unblocked, BPF compilations, verifier admissions, or composed functions.**
+
+## Kernel-range TLB fallback cut diagnostic (2026-10-04)
+
+A one-root run of `flush_tlb_kernel_range` used the pinned 1,031-root
+matching image and IR, its four-vCPU feature vector, image-derived KOperation
+IDs, section conventions, and a native-callee cut. It deliberately omitted
+source preflight to test the active fallback. Raw flags, compiler identity,
+forms, and failure logs are in
+`results/q-flush-kernel-selected-20261004/run/`. The result was **0/1 BPF
+compiled**: coverage reports `percpu_access:typed_pointer_proof_needed`,
+and Clang reports `couldn't allocate input reg for constraint '{ax}'`.
+There was no BPF object to load or execute in KVM. This is a one-root
+diagnostic, not a full canonical rerun; it does not establish that all TLB
+alternatives were removed from the final IR. A new TLB KOperation alone
+would not clear the observed first failure. **Measured movement: zero
+additional canonical roots unblocked, BPF compilations, verifier admissions,
+or composed functions.**
