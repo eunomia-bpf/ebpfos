@@ -103,6 +103,8 @@ that exact guest image before invoking `run-current.sh`. This selects the
 typed-dispatch adapter before the ordinary ABI pass for both the initial and
 BTF-retry batches. `record-round.py` checks the original linked IR recorded by
 the adapter; ordinary rounds continue through the standard driver.
+For an indirect-adapter round, `native_calls` includes expanded candidate
+edges, so `record-round.py` omits the ordinary static native-site sum.
 
 For a full-set selection assembled from guest-tested cut variants,
 `summarize-selection.py` audits every chosen object's exact-image guest case.

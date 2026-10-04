@@ -212,7 +212,9 @@ def main():
                     f"{sum(int(row['native_calls']) for row in coverage if row['bpf_codegen'] == 'pass')} "
                     f"in compiled objects, "
                     f"{sum(int(row['native_calls']) for row in coverage if row['verified'] == 'pass')} "
-                    f"in admitted objects; " if cut else "")
+                    f"in admitted objects; "
+                    if cut and not (run / "indirect-origin.json").exists()
+                    else "")
     line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/{len(names)}**, stock verified "
             f"**{verified}/{len(names)}** (ordinary {baseline_compiled}/{baseline_verified}; "
             f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d})"
