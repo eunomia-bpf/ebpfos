@@ -8,6 +8,7 @@ Components with writers in multiple source files remain explicitly ambiguous.
 import argparse
 from collections import Counter, defaultdict
 import csv
+from functools import lru_cache
 import gzip
 import hashlib
 import json
@@ -26,6 +27,17 @@ def load_btf(bpftool, path):
                                    str(path), "format", "raw"])
     types = {item["id"]: item for item in json.loads(raw)["types"]}
 
+    def pointer_nominal(type_id):
+        item = types.get(type_id, {})
+        kind, name = item.get("kind"), item.get("name", "")
+        if kind in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
+            target = pointer_nominal(item["type_id"])
+            return f"{kind.lower()} {name}({target})" if target is not None else None
+        if kind in {"STRUCT", "UNION", "ENUM", "ENUM64"} and name not in {"", "(anon)"}:
+            return f"{kind.lower()} {name}"
+        return None
+
+    @lru_cache(maxsize=None)
     def shape(type_id, visiting=frozenset()):
         if not type_id:
             return "void"
@@ -37,22 +49,21 @@ def load_btf(bpftool, path):
         if kind == "TYPEDEF":
             return f"typedef {name}({shape(item['type_id'], visiting)})"
         if kind == "PTR":
-            target = types.get(item["type_id"], {})
-            if target.get("kind") in {"STRUCT", "UNION", "ENUM", "ENUM64"} and \
-                    target.get("name") not in {None, "", "(anon)"}:
-                return f"ptr({target['kind'].lower()} {target['name']})"
+            nominal = pointer_nominal(item["type_id"])
+            if nominal is not None:
+                return f"ptr({nominal})"
             return f"ptr({shape(item['type_id'], visiting)})"
         if kind == "ARRAY":
             return f"array[{item['nr_elems']}]({shape(item['type_id'], visiting)})"
         if kind in {"STRUCT", "UNION"}:
-            if name not in {"", "(anon)"}:
-                return f"{kind.lower()} {name}"
             if type_id in visiting:
-                return "recursive-anon"
+                return f"recursive-{kind.lower()} {name}"
             fields = [(m["name"], shape(m["type_id"], visiting | {type_id}),
                        m["bits_offset"], m.get("bitfield_size", 0))
                       for m in item.get("members", [])]
-            return json.dumps([kind, item["size"], fields], separators=(",", ":"))
+            layout = json.dumps([kind, name, item["size"], fields],
+                                separators=(",", ":"))
+            return f"{kind.lower()} {name} layout={hashlib.sha256(layout.encode()).hexdigest()}"
         if kind == "FUNC_PROTO":
             params = [shape(p["type_id"], visiting)
                       for p in item.get("params", [])]

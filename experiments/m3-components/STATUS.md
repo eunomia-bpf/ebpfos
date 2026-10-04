@@ -13,6 +13,9 @@
   migration rejects callback type changes; 225 canonical struct versions changed
   under the corrected enum hashing, with component counts unchanged. Raw diff:
   `results/m3-component-discovery-20261004/enum-version-diff.tsv`.
+- Inline child layouts now affect containing type versions. 1,736 canonical
+  type hashes changed; pointer pointees retain separate versions. Raw diff:
+  `results/m3-component-discovery-20261004/nested-version-diff.tsv`.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
   G's quiesce point. Stock-verifier BPF read the new field; abort resumed the
   native route with count 17 in a four-vCPU KVM guest. Raw:

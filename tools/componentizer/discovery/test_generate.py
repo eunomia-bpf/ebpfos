@@ -83,6 +83,26 @@ def main():
         enum_new.write_text(json.dumps(enum_types))
         assert load_btf(bpftool, enum_old)[0]["state"][0]["version"] != \
             load_btf(bpftool, enum_new)[0]["state"][0]["version"]
+        nested = {"types": [
+            {"id": 1, "kind": "INT", "name": "int", "size": 4,
+             "encoding": "SIGNED"},
+            {"id": 2, "kind": "STRUCT", "name": "child", "size": 4,
+             "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
+            {"id": 3, "kind": "STRUCT", "name": "parent", "size": 4,
+             "members": [{"name": "child", "type_id": 2, "bits_offset": 0}]},
+            {"id": 4, "kind": "CONST", "name": "(anon)", "type_id": 2},
+            {"id": 5, "kind": "PTR", "name": "(anon)", "type_id": 4},
+            {"id": 6, "kind": "STRUCT", "name": "parent_ptr", "size": 8,
+             "members": [{"name": "child", "type_id": 5, "bits_offset": 0}]},
+        ]}
+        nested_old, nested_new = root / "nested-old.json", root / "nested-new.json"
+        nested_old.write_text(json.dumps(nested))
+        nested["types"][1]["members"][0]["name"] = "renamed_value"
+        nested_new.write_text(json.dumps(nested))
+        assert load_btf(bpftool, nested_old)[0]["parent"][0]["version"] != \
+            load_btf(bpftool, nested_new)[0]["parent"][0]["version"]
+        assert load_btf(bpftool, nested_old)[0]["parent_ptr"][0]["version"] == \
+            load_btf(bpftool, nested_new)[0]["parent_ptr"][0]["version"]
         assert old["summary"]["component_candidates"] == 3
         assert old["summary"]["busybox_in_one_or_more_components"] == 3
         assert old["summary"]["cross_component_import_edges"] == 1
