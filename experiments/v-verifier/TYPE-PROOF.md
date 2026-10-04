@@ -80,3 +80,30 @@ in the selected table: its isolated KVM log at
 `PROGRAM f_probe_entry PASS` and `LOAD_RESULT 0`; the published cohort
 count above is left at its recorded 167 pending a clean whole-cohort
 selection.
+
+## BTF VAR provenance check
+
+I compared all 100 data-symbol references in the 124 typed-entry BPF
+objects with VAR records in the exact guest `vmlinux` BTF. They have 79
+distinct names, but only two have matching VAR entries:
+`__percpu_rwsem_rc_dup_mmap_sem` and `rcu_tasks__percpu`. The 77 others,
+including `file_systems`, `dup_mmap_sem`, `rcu_state`, and `emptied_ns`,
+have no VAR entry that a typed extern import can bind. The raw inventory
+is `results/v-type-proof-20261004/btf-var-pilot/{data-uses,data-btf}.tsv`.
+
+For the two `uprobe_*_dup_mmap` roots, I tested an experimental native-data
+import of the BTF-visible per-CPU VAR, using the pinned cut splitter and
+the same fentry ABI. Libbpf resolved the VAR to guest BTF id 24985, and
+both objects compiled and ran through the four-vCPU KVM load test. Both
+were rejected at the original `type=scalar expected=percpu_ptr_` access:
+the actual pointer came from `dup_mmap_sem.read_count`, whose containing
+global is still copied into BPF map data. The source initializer points
+that field at the imported VAR, but the containing global is mutable and
+has no BTF VAR record. Replacing every later field load with its initial
+value would require proof that the field never changes; the initializer
+alone is insufficient. Raw plugin, objects, coverage and guest log are in
+`results/v-type-proof-20261004/btf-var-pilot/`. This diagnostic import
+is not a committed compiler rule. The selected cohort remains **867
+compiled / 167 admitted**, with **72 (a) candidates / 53 (b) observed
+first barriers** and 575 outside the two type classes. Composed execution
+was not rerun.
