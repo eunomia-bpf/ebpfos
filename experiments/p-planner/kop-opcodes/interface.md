@@ -174,6 +174,15 @@ verifier IRQ token and emits MC `sti` followed by a flag-preserving zero
 return. Its source requirement is
 `same_verified_irq_token_and_initial_IF_enabled`. P must keep a bare `sti`
 or a region with unknown initial IF as a stop.
+The pinned IR's next-CLI frontier includes 14 functions with a saved-RFLAGS
+bit-9 mask before a later STI. A matching pass must prove the actual SSA/CFG
+guard for each STI and consume the verifier's IRQ-save token on *both* branch
+outcomes; merely replacing the guarded STI leaves the IF-clear path with a
+live token and fails stock verification. The two remaining next-CLI functions
+have no same-body STI. `flush_tlb_mm_range` has no saved-IF guard, so this
+conditional pattern does not authorize its unconditional STI. The syntactic
+IR inventory and extracted functions are under
+`results/q-pushf-pinned-cut-20261004/`.
 
 The `MOV64rc` CR3 recipe and `READ_CR0`, `READ_CR2`, `READ_CR4` recipes bind
 `mov %crN,%rax` to the respective `0f20c0`, `0f20d0`, `0f20d8`, and `0f20e0`

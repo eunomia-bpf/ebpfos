@@ -1057,3 +1057,23 @@ No source operation was newly bound, no BPF object was produced, and no new
 KVM run or canonical rerun was warranted for this availability change.
 **Measured movement from this step: zero additional roots unblocked, BPF
 compilations, stock-verifier admissions, or composed BusyBox functions.**
+
+## Saved-IF guard audit for the next CLI roots (2026-10-04)
+
+The pinned linked IR was extracted for all 16 next-CLI functions. Fourteen
+have a `PUSHF64` result, a CLI, a mask of saved RFLAGS bit 9, and a later
+STI. The two others have no same-body STI. The extracted IR and syntactic
+counts are in `results/q-pushf-pinned-cut-20261004/irq-next-16.ll` and
+`irq-guard-inventory.tsv`. `flush_tlb_mm_range`, the 18-root closure hub,
+has CLI and unconditional STI but no saved-IF mask in its body. The mask
+inventory identifies candidates; it does not establish CFG dominance or
+the required relation between a mask and each STI.
+
+For a guarded region, binding STI on the IF-set path alone would leave the
+stock verifier's IRQ-save token live on the IF-clear path. A generic lowering
+must provide a semantically valid token discharge on every exit and prove
+the saved-IF guard before using STI. The pinned image also lacks the STI
+descriptor. No opcode or compiler lowering landed from this audit, and no
+new KVM or canonical batch ran. **Measured movement: zero additional roots
+unblocked, BPF compilations, stock-verifier admissions, or composed
+functions.**
