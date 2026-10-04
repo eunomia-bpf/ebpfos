@@ -18,17 +18,13 @@
   components and two BusyBox assignments. Raw comparison:
   `results/m3-component-discovery-20261004/typedef-alias-refinement.json`.
   No replacement or execution claim from discovery.
-- Type hashes include enum values and callback signatures. Generic add-field
-  migration rejects callback type changes; 225 canonical struct versions changed
-  under the corrected enum hashing, with component counts unchanged. Raw diff:
-  `results/m3-component-discovery-20261004/enum-version-diff.tsv`.
-- Inline child layouts now affect containing type versions. 1,736 canonical
-  type hashes changed; pointer pointees retain separate versions. Raw diff:
-  `results/m3-component-discovery-20261004/nested-version-diff.tsv`.
-- BTF integer bit offsets/widths now affect field type versions and migration
-  compatibility. 3,007 struct-entry hashes and 1,209 owned component hashes
-  changed under this hash correction; candidate counts stayed fixed. Raw diff:
-  `results/m3-component-discovery-20261004/int-version-diff.tsv`.
+- Callback inventory now keeps 103 direct registration sites (91 distinct),
+  61 with exact BTF parameter matches and seven crossing component candidates;
+  42 remain mismatched/unresolved. Raw:
+  `results/m3-component-discovery-20261004/ops-callback-arg/`.
+- Type hashes include enum values, callback signatures, inline child layouts,
+  and integer bit widths/offsets; pointers retain separate pointee versions.
+  Generic add-field migration rejects callback changes and unsafe field ranges.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
   G's quiesce point. Stock-verifier BPF read and mutated copied `count` and the
   new field; read-back saw both increments, then abort resumed native count 17

@@ -152,6 +152,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                   "call_users": set(),
                                   "static_bindings": set()})
     signatures = {}
+    callback_sites = Counter()
     for row in records(ops, "PPLAN"):
         kind = row[0]
         if kind == "function_source" and len(row) == 4:
@@ -174,6 +175,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
         elif kind == "table_static_store" and len(row) == 8:
             tables[row[2]]["static_store_sites"].add(
                 (row[7], row[3], int(row[4]), int(row[5]), int(row[6])))
+        elif kind == "callback_arg" and len(row) == 6:
+            callback_sites[(row[2], row[3], int(row[4]), row[5])] += 1
     writers = defaultdict(set)
     for fn, structs in writes.items():
         for struct in structs:
@@ -315,6 +318,30 @@ def generate(ownership, ops, btf, bpftool, busybox):
             for item in component["exports"]}
         for fn in component["member_functions"]:
             memberships[fn].append(component["id"])
+    callback_registrations = []
+    for (registrar, api, index, callback), occurrences in sorted(callback_sites.items()):
+        callback_types = {entry["prototype"] for entry in btf_functions.get(callback, [])}
+        api_types = btf_functions.get(api, [])
+        expected = set()
+        for entry in api_types:
+            signature = json.loads(entry["prototype"])
+            if signature[0] == "fn" and index < len(signature[2]):
+                expected.add(signature[2][index])
+        matched = sorted(prototype for prototype in callback_types
+                         if f"ptr({prototype})" in expected)
+        status = ("missing_api_btf" if not api_types else
+                  "missing_callback_btf" if not callback_types else
+                  "missing_api_argument" if not expected else
+                  "ambiguous_api_btf" if len(expected) != 1 else
+                  "ambiguous_callback_btf" if len(callback_types) != 1 else
+                  "typed" if len(matched) == 1 else "btf_type_mismatch")
+        callback_registrations.append({
+            "registrar": registrar, "api": api, "argument_index": index,
+            "callback": callback, "occurrences": occurrences, "status": status,
+            "btf_callback_type": matched[0] if len(matched) == 1 else None,
+            "registrar_components": sorted(memberships[registrar]),
+            "callback_components": sorted(memberships[callback]),
+        })
     cross, unresolved_cross = set(), set()
     for component in components:
         for item in component["imports"]:
@@ -368,6 +395,17 @@ def generate(ownership, ops, btf, bpftool, busybox):
             "layout_btf_id" in entry for entries in versions.values() for entry in entries),
         "cross_component_import_edges": len(cross),
         "unresolved_cross_component_import_edges": len(unresolved_cross),
+        "callback_registration_sites": sum(
+            item["occurrences"] for item in callback_registrations),
+        "distinct_callback_registrations": len(callback_registrations),
+        "typed_callback_registration_sites": sum(
+            item["occurrences"] for item in callback_registrations
+            if item["status"] == "typed"),
+        "cross_component_callback_registration_sites": sum(
+            item["occurrences"] for item in callback_registrations
+            if item["status"] == "typed" and
+            set(item["registrar_components"]) - set(item["callback_components"]) and
+            item["callback_components"]),
         "member_functions_per_component": {c["id"]: len(c["member_functions"])
                                            for c in components},
         "busybox_functions": len(executed),
@@ -379,6 +417,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
     return {"schema": "ebpfos-component-discovery-2", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
+            "callback_registrations": callback_registrations,
             "unassigned_ops_tables": ambiguous_tables,
             "cross_component_imports": sorted(cross), "busybox": busybox_rows,
             "unresolved_cross_component_imports": sorted(unresolved_cross),

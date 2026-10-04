@@ -32,6 +32,10 @@ def fixture(directory, extra_field):
         {"id": 9, "kind": "STRUCT", "name": "state_ops", "size": 8,
          "members": []},
         {"id": 10, "kind": "PTR", "name": "(anon)", "type_id": 9},
+        {"id": 11, "kind": "PTR", "name": "(anon)", "type_id": 3},
+        {"id": 12, "kind": "FUNC_PROTO", "name": "(anon)", "ret_type_id": 1,
+         "params": [{"name": "callback", "type_id": 11}]},
+        {"id": 13, "kind": "FUNC", "name": "register_state", "type_id": 12},
     ]}))
     return path
 
@@ -75,6 +79,9 @@ def main():
             "PPLAN\ttable_use\tunit\tread_state\tstate_ops\tcall_arg\tregister_ops\t0\t-1\t-1\n"
             "PPLAN\ttable_use\tunit\tread_state\tunbound_ops\tcall_arg\tunknown_use\t0\t-1\t-1\n"
             "PPLAN\ttable_binding\tunit\tstate_ops\tstate_descriptor\n")
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\tcallback_arg\tunit\twrite_state\t"
+                         "register_state\t0\twrite_other\n")
         busybox = root / "busybox.tsv"
         busybox.write_text("function\nwrite_state\nread_state\nwrite_other\nwrite_missing\n")
         old = generate(ownership, ops, fixture(root, False), bpftool, busybox)
@@ -175,6 +182,23 @@ def main():
         assert old["summary"]["component_candidates"] == 3
         assert old["summary"]["busybox_in_one_or_more_components"] == 3
         assert old["summary"]["cross_component_import_edges"] == 1
+        assert old["summary"]["typed_callback_registration_sites"] == 1
+        assert old["summary"]["cross_component_callback_registration_sites"] == 1
+        registration = old["callback_registrations"][0]
+        assert registration["status"] == "typed"
+        assert registration["registrar_components"] == ["struct:state"]
+        assert registration["callback_components"] == ["struct:other"]
+        ambiguous_api = json.loads((root / "old.json").read_text())
+        ambiguous_api["types"].extend([
+            {"id": 14, "kind": "FUNC_PROTO", "name": "(anon)",
+             "ret_type_id": 1, "params": [{"name": "callback", "type_id": 10}]},
+            {"id": 15, "kind": "FUNC", "name": "register_state", "type_id": 14},
+        ])
+        ambiguous_path = root / "ambiguous-api.json"
+        ambiguous_path.write_text(json.dumps(ambiguous_api))
+        ambiguous_manifest = generate(ownership, ops, ambiguous_path, bpftool, busybox)
+        assert ambiguous_manifest["callback_registrations"][0]["status"] == \
+            "ambiguous_api_btf"
         assert old["summary"]["unresolved_cross_component_import_edges"] == 1
         assert old["cross_component_imports"][0][:3] == \
             ("struct:state", "struct:other", "write_other")

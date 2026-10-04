@@ -24,6 +24,10 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   **8** tables have multiple typed field targets and no single assignment.
 - BTF-typed cross-component import edges: **13938**;
   unresolved type edges: **176**.
+- Direct callback registration sites: **103**
+  across **91** distinct registrar/API/argument/callback tuples;
+  BTF-typed: **61**;
+  typed sites crossing component candidates: **7**.
 - BusyBox functions assigned to at least one candidate: **576/1031**;
   assigned to multiple: **235**;
   unassigned: **455**.
@@ -55,7 +59,8 @@ reader/writer set, component member,
 typed export/import, read/write type-version set, associated ops table,
 cross-component import edge and BusyBox assignment. `components.tsv`,
 `field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,
-`shared-types.tsv` and `busybox.tsv` are generated views.
+`callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`
+are generated views.
 `registration-stores.tsv` and `initializer-stores.tsv` record IR targets
 and resolved BTF fields.
 `table-evidence.tsv` separates direct

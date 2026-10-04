@@ -159,12 +159,18 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
                   !name.contains("init_work") && !name.contains("notifier"))
                 continue;
               bool found = false;
-              for (const Use &arg : C->args())
+              unsigned arg_index = 0;
+              for (const Use &arg : C->args()) {
                 if (const auto *target = dyn_cast<Function>(arg.get()->stripPointerCasts())) {
                   out << "PPLAN\tcallback\t" << source << '\t' << F.getName()
                       << '\t' << name << '\t' << target->getName() << '\n';
+                  out << "PPLAN\tcallback_arg\t" << source << '\t' << F.getName()
+                      << '\t' << name << '\t' << arg_index << '\t'
+                      << target->getName() << '\n';
                   found = true;
                 }
+                ++arg_index;
+              }
               if (!found && (name.contains("register") || name.contains("request_irq") ||
                              name.contains("init_timer") || name.contains("init_work") ||
                              name.contains("notifier")))

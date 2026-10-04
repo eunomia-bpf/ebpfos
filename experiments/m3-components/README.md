@@ -46,6 +46,11 @@ Cross-component imports match an exported symbol and its BTF function type.
 The generated `unresolved-imports.tsv` keeps candidate edges without a BTF
 type separate; `cross-imports.tsv` includes the matched prototype. Parameter
 names are omitted from function types because they do not change the call ABI.
+Direct callback arguments to registration calls are inventoried separately.
+`callback-registrations.tsv` matches the callback's BTF function type to the
+registration API's BTF parameter at the observed argument position and reports
+candidate components on both sides. Registration alone does not assign an
+object owner; absent or mismatched BTF types remain explicit.
 Enum names, values and encoding are included in field type versions.
 Integer bit offsets and widths are included alongside size and encoding.
 An inline child struct contributes its layout to the containing type version.

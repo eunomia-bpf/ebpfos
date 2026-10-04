@@ -43,6 +43,15 @@ def render(manifest, out):
           manifest["cross_component_imports"])
     table(out / "unresolved-imports.tsv", ("importer", "exporter", "symbol", "reason"),
           manifest["unresolved_cross_component_imports"])
+    table(out / "callback-registrations.tsv",
+          ("registrar", "api", "argument_index", "callback", "occurrences", "status",
+           "btf_callback_type", "registrar_components", "callback_components"),
+          ((item["registrar"], item["api"], item["argument_index"],
+            item["callback"], item["occurrences"], item["status"],
+            item["btf_callback_type"] or "<unresolved>",
+            ",".join(item["registrar_components"]) or "<unassigned>",
+            ",".join(item["callback_components"]) or "<unassigned>")
+           for item in manifest["callback_registrations"]))
     table(out / "table-evidence.tsv",
           ("component", "table", "btf_type", "btf_version", "kind", "site"),
           ((c["id"], t["symbol"], t["btf_type"], t["btf_type_version"], kind, site)
@@ -114,6 +123,10 @@ def render(manifest, out):
         f"  **{shared_tables}** tables have multiple typed field targets and no single assignment.",
         f"- BTF-typed cross-component import edges: **{summary['cross_component_import_edges']}**;",
         f"  unresolved type edges: **{summary['unresolved_cross_component_import_edges']}**.",
+        f"- Direct callback registration sites: **{summary['callback_registration_sites']}**",
+        f"  across **{summary['distinct_callback_registrations']}** distinct registrar/API/argument/callback tuples;",
+        f"  BTF-typed: **{summary['typed_callback_registration_sites']}**;",
+        f"  typed sites crossing component candidates: **{summary['cross_component_callback_registration_sites']}**.",
         f"- BusyBox functions assigned to at least one candidate: **{summary['busybox_in_one_or_more_components']}/{summary['busybox_functions']}**;",
         f"  assigned to multiple: **{summary['busybox_in_multiple_components']}**;",
         f"  unassigned: **{summary['busybox_functions'] - summary['busybox_in_one_or_more_components']}**.",
@@ -134,7 +147,8 @@ def render(manifest, out):
         "typed export/import, read/write type-version set, associated ops table,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
         "`field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
-        "`shared-types.tsv` and `busybox.tsv` are generated views.",
+        "`callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`",
+        "are generated views.",
         "`registration-stores.tsv` and `initializer-stores.tsv` record IR targets",
         "and resolved BTF fields.",
         "`table-evidence.tsv` separates direct",
