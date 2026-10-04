@@ -84,21 +84,22 @@ only the bootloader and the semantic oracle.
 │     atomic epoch publication · state export/import/migrate · │
 │     drain · rollback                                          │
 ├──────────────────────────────┬───────────────────────────────┤
-│ L2  Compat components         │ L3  Clean components          │
-│     generated from Linux C    │     verifier-strict restricted│
-│     arena-SFI BPF             │     C / Rust → canonical BPF  │
-│     safety = isolation        │     safety = verification     │
-│     correctness = diff tests  │     correctness = diff tests  │
-│                               │     (+ proofs where cheap)    │
+│ L2  Compiled components       │ L3  Clean components          │
+│     Linux C, one BPF program  │     verifier-strict restricted│
+│     per function, data in     │     C / Rust → canonical BPF  │
+│     place, BTF-typed access   │     safety = verification     │
+│     safety = stock verifier   │     correctness = diff tests  │
+│     correctness = diff tests  │     (+ proofs where cheap)    │
 └──────────────────────────────┴───────────────────────────────┘
-        ▲ componentizer: Linux source + runtime state →
-          ownership graph → boundaries → handles → contracts +
-          migration functions → compat component packages
+        ▲ componentizer: whole-kernel LTO IR → per-function units +
+          imports → lifted machine operations / KOperations →
+          components by ownership and ops tables → type versions +
+          migration functions → component packages
 ```
 
-Run-time story: Linux boots and supplies every object. The componentizer's
-compat components take ownership of objects one class at a time behind L1.
-Clean components then hot-replace compat components through the same
+Run-time story: Linux boots and supplies every object. Compiled components
+take over the implementation of objects one class at a time behind L1.
+Clean components then hot-replace compiled components through the same
 replacement path. The host-dependency metric
 
 \[
@@ -119,25 +120,32 @@ then requests compare-and-publish or abort. The stock verifier checks every
 program; root controls publication. Application behavior and migration
 invariants are checked by contract oracles, not by declared image identity.
 
-### L2 — compat components and the arena trade-off
+### L2 — compiled components: data in place, static proof
 
-Compat components keep Linux semantics by compiling the Linux code of one
-object class to BPF whose private heap is one BPF arena. The arena is the
-isolation boundary, so the trade-off must be stated honestly:
+Compiled components are Linux C compiled per function to BPF that the stock
+verifier accepts. They work on Linux's objects in place: same memory, same
+layout (the matching build's BTF), same locks and RCU. Accesses to kernel
+objects are BTF-typed pointer accesses that the verifier proves, the same
+model tracing and `struct_ops` programs use for kernel structs; type
+information the lowering loses (pointers through integers, byte offsets
+instead of fields, container-of casts) is carried or recovered from BTF.
 
-| Arena property | Consequence | Mitigation |
-|---|---|---|
-| Untyped pointers, any ALU, accesses confined to the arena | Safety is isolation (SFI), not verification; in-component UAF/type confusion is undetected | Differential testing against Linux; clean components replace compat ones |
-| Faulting access to an unpopulated page loads 0 / drops the store | Bugs become silent wrong values | Populate eagerly; enable arena fault reporting; diff tests compare full results |
-| 32-bit offsets, objects outside the arena not addressable | Linux objects owned elsewhere must be handles | This is exactly the componentizer's boundary cut |
-| One arena per program, ≤ 4 GiB | No shared heap across components | Matches component isolation; shared core objects stay in a substrate component behind handles |
-| Arena is designed to be user-mappable | Private kernel state could be exposed | Never map a component arena into user space |
-| No `bpf_spin_lock`/RCU inside the arena | Linux locking must be re-provided | Runtime supplies arena locks and an epoch-based RCU replacement |
-| vmalloc pages, not DMA-able | Drivers/MMU cannot hand arena memory to hardware | Hardware-facing effects go through typed KOperation primitives |
-| 512 B stack, 8 call frames | Not solved by the arena | Measure in E1; upstreamable substrate change (arena stack) or componentizer splitting |
+Runtime checks are not a main path. An arena check only proves that an
+access stays inside the arena, so code verified against an arena cannot be
+rebound to kernel memory afterwards. The arena is used for component-private
+state that Linux never shares, and as a diagnostic mode that separates
+memory-typing failures from all others. A runtime-checked fallback for code
+the verifier cannot prove is explicit, counted apart from verified functions,
+and falls back to native on failure instead of returning substitute values.
+Per-call copy-in with staged writeback (the current route for pointer
+outputs) is a transition, replaced by direct typed access.
 
-Whether eBPF is the right carrier for compat code is an open question decided
-by experiment E1, not assumed.
+Attach mechanisms (fentry, freplace, ftrace redirection, `struct_ops`) are
+only the vehicle for loading and verification. At run time a compiled
+function is entered through its own entry: compiled-to-compiled calls are
+linked directly, and native call sites into a compiled function call its
+entry directly. The entry stub is generated from the same BTF contract the
+verifier checked, so the proof still holds.
 
 ### L3 — clean components
 
@@ -148,14 +156,13 @@ the current plan produces every component by automatic compilation (L2).
 
 ### Componentizer
 
-Input: Linux source (via clang/LLVM) plus a snapshot of live kernel state.
-Output: a compat component package plus its contract. Steps: object
-inventory → ownership/access graph (which code reads/writes which struct
-fields) → boundary selection minimizing cross-boundary accesses → rewrite of
-cross-boundary pointers into handle calls → lock/RCU mapping → state schema,
-export/import and migration functions → arena-SFI BPF build. The share of
-cross-boundary accesses converted to handles is the measurable progress of
-problem 2.
+Input: Linux source through the upstream Clang LTO build, plus the running
+kernel's state for migration. Output: per-function BPF objects with their
+import bindings, components grouped from them, contracts, type versions and
+migration functions. Steps: whole-kernel IR → one unit per function, callees
+as imports → machine operations lifted per instruction or bound to
+KOperations → stock verifier → components by ownership and ops tables → type
+versions and BTF-generated migration functions → component packages.
 
 Toolchain form: the componentizer is a set of LLVM passes run inside the
 normal Kbuild, the way KASAN/KCSAN/KCFI instrument the whole kernel today. It
@@ -165,13 +172,11 @@ generation, no matching of specific IR or instruction shapes, no regex over C
 source on the product path; Python is limited to orchestration, reports and
 tests. Experiment harnesses may cut corners but must say so.
 
-Two front ends are measured on the same candidates: a separate `ebpf` arch
-layer, and normal x86 Kbuild IR (layouts identical to the running kernel)
-with machine operations lowered through the KOperation table before the BPF
-backend. On 139 candidates the arch layer reached BPF codegen for 0 after four
-rounds of generic headers, the x86 IR for 37; neither has an object admitted
-by the verifier yet. The front end is chosen by verified and differentially
-tested coverage, not codegen reach (analysis in `algorithm.md`).
+The front end is the normal x86 Kbuild IR (layouts identical to the running
+kernel); a separate `ebpf` arch layer reached BPF codegen for 0 of 139
+candidates and was dropped (analysis in `algorithm.md`). Inline assembly is
+parsed with LLVM's X86 MC layer and lifted per instruction; instructions with
+no eBPF meaning become one KOperation per opcode.
 
 ### Automatic within a defined subset
 
@@ -180,35 +185,54 @@ is undecidable in general, shared core objects belong to no subsystem, and
 synchronization is only partly inferable. The componentizer is fully automatic
 within a measured subset. An object class or module is in the subset when its
 private state is reachable from one anchor (ops table or `private_data`), all
-its imports fall in the L1 service catalog or existing handle interfaces, it
-has no inline assembly of its own, its locks guard only owned state or go
+its imports fall in the L1 service catalog or existing handle interfaces, its
+machine operations lift or bind to KOperations, its locks guard only owned state or go
 through lock services, and it blocks only through wait-queue patterns. The
 coverage of this subset over all modules and object classes of a kernel build,
 and the per-subsystem cost of every service added to grow it, are the
 headline measurements of problem 2.
 
-### Discovery, composition and granularity
+### Component model: units, data and versions
 
-Components are discovered from registered ops tables (BTF function-pointer
-structs and their initializers), module boundaries (exported symbols), the
-syscall table and callback registrations (timers, workqueues, notifiers, IRQ
-handlers). Composition is automatic: each component's imports are matched by
-symbol and BTF type to other components' exports or to L1 services, forming
-the component graph `G`.
+Three units:
 
-Granularity has three levels: the unit of replacement is one object class's
-implementation or one module; the unit of verification is one BPF program per
-entry (ops slot) with its subprogram closure; the unit of publication is the
-package of all entries of a class, published and rolled back atomically. The
-planner starts at class/module level, splits by entry when verifier limits are
-exceeded, and merges classes that share heavily mutated state.
+- **Compilation and verification unit: one function.** Each function is its
+  own BPF program. A callee that exists natively is an import, bound to the
+  callee's compiled export when that verifies, otherwise a counted native call
+  (`D_L`); indirect and static calls go through typed dispatch over their
+  whole-program candidate set. Progress accumulates per function, not per
+  call tree.
+- **Component, the unit of replacement and upgrade: one object type, the
+  functions that own or write it, and the ops tables it registers.**
+  Components are discovered automatically from field-level ownership (which
+  functions write which struct fields, as in E2 and KSplit) and from
+  registered ops tables, exported symbols, the syscall table and callback
+  registrations. Interfaces are BTF function types, ops-table types and
+  struct types; composition matches imports to exports by symbol and BTF type.
+- **Publication unit: the component package**, admitted, published and rolled
+  back atomically ([`component-model.md`](component-model.md)).
 
-Package glue (call-frame wrappers, packaging, route method masks) must be
-generated from the ops-table BTF and the planner contract, never written per
-target. Upstream `struct_ops` already lets BPF implement kernel ops tables
-with BTF-typed trusted arguments; generating one `struct_ops` registration per
-ops-table type is the candidate route mechanism to evaluate against the L1
-route.
+Data placement: Linux objects stay in Linux memory in native layout and are
+shared, never copied per call. Compiled code reaches them through BTF-typed
+pointers. Component-private state lives in maps or an arena. An object that
+crosses a component boundary is a typed pointer with owned or borrowed
+semantics, mapped onto the verifier's reference tracking (acquire/release).
+
+Versions are per type. A struct's version is the hash of its BTF layout
+(field names, types and offsets); each component records the type versions
+it reads and writes. Binding checks them: equal versions share memory in
+place with zero copies; different versions are refused, or an upgrade runs a
+BTF-generated migration `\mu` once at the quiesce point of the replacement
+model, like a schema migration, never a per-call conversion.
+
+Relation to the WebAssembly component model: interfaces (BTF in place of
+WIT), resource handles with own/borrow semantics, versioned packages and
+composition by interface carry over. Shared-nothing memory and per-call
+lift/lower do not: kernel objects are deep, shared across CPUs and
+synchronized by locks and RCU, and a native call costs a few nanoseconds, so
+copying at every boundary would change both performance and concurrency
+semantics. Safety comes from the verifier's static proof, not from memory
+isolation.
 
 ### Whole-kernel coverage (operator requirements, docs/user-instruction.md)
 
@@ -230,10 +254,10 @@ Every running kernel part ends as eBPF; no native base is retained.
   isolated donor compiler service (reported as donor-assisted); then the
   Linux verifier and JIT sources are compiled into eBPF components and the
   donor is unmapped and reclaimed.
-- Writable state comes only from admitted arena or map roots; state
-  reification moves live kernel state into successor arenas with
-  BTF-generated migration. The verifier confines every arena access; it does
-  not type-check arena contents, so differential tests cover semantics.
+- Linux objects stay in place in native layout; compiled code reaches them
+  through BTF-typed pointers proved by the stock verifier. A layout change
+  goes through a BTF-generated migration at the quiesce point; component-
+  private state lives in maps or an arena.
 - IRQ, softirq, timer and NMI code runs as non-sleepable eBPF programs with
   imports filtered by execution context.
 - An inventory classifies every function, block, entry and state object as
@@ -246,8 +270,9 @@ The toolchain works like whole-program compilation for a new target rather
 than per-driver porting: the upstream Clang LTO build yields whole-kernel IR
 with layouts identical to the running kernel; symbols resolve inside the whole
 program first; every function is lowered and verified as its own unit; the
-main metric is the share of all kernel functions that compile to eBPF and pass
-the stock verifier; failures are clustered by pattern and fixed once in the
+main metric is the number of executed functions that run composed in place of
+native with identical output, with compile and verifier counts as supporting
+numbers; failures are clustered by pattern and fixed once in the
 compiler; components are cut along existing interfaces only after their
 functions verify, then differentially tested and replaced at run time.
 
@@ -282,7 +307,8 @@ curve over rounds is the measure of progress.
   isolate Linux drivers and generates the interface; the ownership analysis
   follows its field-level approach.
 - **KFlex** (SOSP'24) pairs eBPF verification with a runtime-enforced heap;
-  the arena compat tier is the same carrier idea on upstream BPF arena.
+  eBPFOS instead proves typed accesses to in-place kernel data statically and
+  keeps the arena for component-private state.
 - **PROTEOS** (ASPLOS'13) and **Theseus** (OSDI'20) show live update with state
   transfer in OSes built for it; eBPFOS applies object-level live replacement
   inside a running monolithic Linux.
@@ -292,9 +318,9 @@ code into components plus live, rollback-safe replacement of individual
 objects under unmodified applications, with Linux as the semantic oracle for
 verifier-strict replacements.
 
-Compat components keep Linux's own synchronization: locks stay kernel-side and
-are reached through L1 lock-handle services, never as lock structs in arena
-memory. Synchronization contracts are inferred only where they are needed —
+Compiled components keep Linux's own synchronization on the same objects:
+lock code compiled from C, with its atomic operations lifted or bound to
+KOperations, interoperates with the native code that remains. Synchronization contracts are inferred only where they are needed —
 the quiesce set for state transfer at cutover and the contract a clean
 replacement must honour.
 
@@ -302,12 +328,11 @@ replacement must honour.
 
 Each runs in a real 4-vCPU KVM guest where execution matters.
 
-- **E1 carrier feasibility.** Compile one whole Linux object class (pipe, then
-  tmpfs regular file) to arena BPF with `may_goto` loops on the stock
-  verifier. Output: the complete blocker list. If only stack/call-depth
-  remain, propose the upstreamable substrate change; if many classes of
-  blocker remain, eBPF is the wrong carrier for compat code and the design
-  changes.
+- **E1 carrier feasibility.** The BusyBox executed-function set
+  (`experiments/m2-busybox-set`) measures how many functions compile, pass the
+  stock verifier and run composed, with failures clustered by cause; the
+  share of verifier rejections that are lost type information versus code the
+  verifier cannot prove decides how far static proof carries.
 - **E2 ownership analysis.** For the same object class, compute the
   cross-subsystem access graph (struct fields × functions × subsystems).
   Output: number and kind of boundary crossings that must become handles;
