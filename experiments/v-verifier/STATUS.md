@@ -1,13 +1,91 @@
-# Verifier rejection lane, 2026-10-03
+# Verifier rejection lane, 2026-10-04
 
-## Current integrated cut decision table (2026-10-04)
+## Current completed cut decision table (2026-10-04)
+
+U's latest completed selection of the pinned 1,031-function per-function cut
+has **872 compiled / 205 stock-verifier diagnostic admissions / 667
+compiled but rejected** in nine matching-image KVM batches. The
+[current decision table](cut-decision-table-u-latest.tsv) records every
+rejection, its exact terminal guest or loader message, source path and
+pattern, owner, and typed-entry comparison. First barriers are **(a) 56
+source/BTF type or provenance lost at lowering or diagnostic entry / (b) 32
+source operations the stock verifier cannot prove with full types / (c) 579
+import, ELF, map, compiler-generated arena, or emitted-form barriers**.
+These are first barriers; removing one can expose another. The table is
+reproducible with [cut_decision_table.py](cut_decision_table.py), U's
+`results/u-provider-lease-20261004/selected-safe/{coverage,bindings}.tsv`,
+the full guest logs in `selected-safe-guest/`, and V's typed trial under
+`results/v-cut-typed-20261004/u-latest/`. The image SHA-256 is
+`c6bd1e7993ab1808310c0ecbf0e6808dc64b66d1489ab461e1a00e4508f39eb8`;
+the frozen static libbpf archive SHA-256 is
+`a4b7a53989d2d236ba5f45fc6f44c77de1ae4f617d320b75712e380b5f37c092`.
+
+| First barrier | Source or emitted pattern | Rows | Typed-entry outcome |
+| --- | --- | ---: | --- |
+| a / V | Scalar dereference: diagnostic map-backed pointer or pointer erased by source/global transfer | 43 | All 43 changed terminal message; none admitted. |
+| a / V | Per-CPU pointer provenance lost at entry or transfer | 4 | All four changed; none admitted. |
+| a / V | Unbounded map-pointer arithmetic on diagnostic argument | 4 | All four changed; none admitted. |
+| a / V | Unknown effect pointer type | 3 | All three changed; none admitted. |
+| a / V | Embedded container or typed field offset | 2 | Both changed; none admitted. |
+| b / V | Read-only authority, bounds/loop, or pointer-integer operation | 32 | Full types do not prove these first operations. |
+| c / I | Static map linkage, missing extern BTF, invalid map FD, native-data relocation, unsupported call ABI, or loader diagnostic | 429 | Import, loader, or incomplete diagnostic. |
+| c / U | Native kfunc permission | 105 | Import denied before source proof. |
+| c / V | Invalid BPF form or compiler-generated arena scalar | 31 | 26 opcode/R11/terminal form and five arena scratch-pointer accesses. |
+| c / I | Other verifier or interleaved diagnostic | 4 | See exact terminal messages in table. |
+| c / I | Other libbpf open failure | 10 | Stopped at object open. |
+
+The table's **56 (a)** rows all compiled in a matching-image BTF-typed
+fentry trial; **0/56 admitted**. Their next barriers are **seven (a), 25
+(b), and 24 (c)**. The same trial also included five rows that were initially
+misclassified as (a): the rejected register comes from compiler-generated
+`bpf_arena_alloc_pages` scratch storage, which the stock verifier treats as
+a scalar, often followed by 32-bit truncation. It compiled all **61/61**
+objects and admitted **0/61**. Those five are now **(c), owned by V**;
+source/BTF pointer recovery cannot prove an arena scalar address. In the
+earlier integrated run, eight analogous rows move from (a) to (c).
+These decisions use the verifier's register trace, not the mere presence of
+an arena call; `proc_self_get_link` also calls the allocator, but its first
+scalar failure instead comes from a BPF data-map value and remains (a).
+Arena compat isolation is not counted as static verification.
+
+Among the import/loader-clear typed trials, seven still reach an (a)
+diagnostic: three scalar pointer transfers and four container/offset
+accesses. The two `pcpu_next_*` scalar cases are `int *` output arguments
+that remain scalar in fentry context, `wq_worker_sleeping` reads a `void *`
+field, and the four container cases include negative embedded-node access
+and `vfsmount`-to-`mount` owner access beyond BTF's `vfsmount` boundary.
+The verifier did not admit any of these. A pointer annotation or
+`bpf_rdonly_cast` cannot establish the required ownership or writable
+provenance, so no type-recovery retry was selected. The typed comparison is
+diagnostic: it uses the same pinned IR and actual guest feature capture, but
+the original selected objects were compiled with U's separate native cut
+driver and deleted provider-coverage input. Raw case logs are retained in
+`results/v-cut-typed-20261004/u-latest/load/guest-0/guest.log` (all 61
+cases complete). The guest printed `F_GUEST_END`; the harness returned
+nonzero after its `f-exit` path panicked, so this is a complete focused
+verifier diagnostic, not a full-cohort rerun or a composed execution claim.
+
+The 26 current first invalid-form rows comprise 13 R11, nine `callx`,
+and four entries whose last instruction is not exit/jump. They are distinct
+from the original 30 cases V tested below; U's newer selection and earlier
+import/loader barriers change which form surfaces first. The previous
+static-stack and indirect-dispatch retries admitted two original diagnostic
+cases without establishing composed execution. No new generic type rule
+passed stock verification in this run. **Measured movement from V's
+earlier integrated result is 867/187 with corrected (a)/(b)/(c)
+87/50/543 to U's newer selected result 872/205 and 56/32/579; the
+different image, loader, and selection mean this is a cohort frontier, not
+an effect attributable to V's table correction.** No new composed BusyBox
+count was measured.
+
+## Earlier V integrated cut decision table (2026-10-04)
 
 The pinned 1,031-function cut has **867 compiled / 187 stock-verifier
 diagnostic admissions / 680 rejected** in nine completed four-vCPU KVM
 batches. Its [per-function decision table](cut-decision-table-integrated.tsv)
 records every rejected function, exact terminal guest message, source
 pattern, first-barrier class, and BTF-typed-entry effect. The first-barrier
-split is **(a) 95 lost type/provenance / (b) 50 source proof / (c) 535
+split is **(a) 87 lost type/provenance / (b) 50 source proof / (c) 543
 import, loader, map, or emitted-form**. Of (c), 297 are denied native
 kfuncs, 85 emitted forms, 68 native-data relocations, and 29 missing extern
 BTF names. The forms are 64 indirect `callx`, 18 invalid R11, and three
@@ -26,11 +104,13 @@ the base object with `unknown opcode 8d` and admits the retry. Its optimized
 diagnostic entry does not execute the source indirect call, so this is an
 admission, not a composed execution result.
 
-All **95** (a) rows were tested with the matching-image BTF-typed entry:
-**87 compiled / 0 admitted**. The first diagnostic changed for 80, stayed
-the same for seven, and eight failed codegen. The typed entry reached a
+The original **95** candidate rows were tested with the matching-image
+BTF-typed entry: **87 compiled / 0 admitted**. Eight were subsequently
+identified as compiler-generated arena scalar accesses (c), leaving **87
+true (a)** rows: **82 compiled / 0 admitted**, with 75 changed diagnostics,
+seven unchanged, and five codegen failures. The typed entry reached a
 subsequent verifier access or operation decision without an import or
-loader stop for **63** rows: 51 scalar dereferences, seven per-CPU pointer
+loader stop for **60** corrected (a) rows: 48 scalar dereferences, seven per-CPU pointer
 cases, four map-pointer arithmetic cases, and one container-offset case.
 None passed. The four scalar cases newly exposed by correct map identities
 compiled 3/4 and admitted none; the later integrated loader exposed four
@@ -41,8 +121,8 @@ trials used the same effective pinned compiler inputs. No runtime-checked
 fallback is counted as verification.
 
 The table now records each typed trial's *next* class and message. Among the
-95 initial (a) rows, typed entry reaches **22 further (a), 41 (b), 24 (c),
-and eight codegen failures**; 22 + 41 is the 63 import/loader-clear cases
+87 corrected initial (a) rows, typed entry reaches **22 further (a), 38 (b),
+22 (c), and five codegen failures**; 22 + 38 is the 60 import/loader-clear cases
 above. The largest residual (a) cluster is ten scalar dereferences: six
 kernel pointers loaded from diagnostic BPF data, three pointer-to-pointer
 output arguments, and one `void *` source field. A compiler cast cannot turn
@@ -79,7 +159,7 @@ completed full-cohort rerun. Raw objects, pass log, and guest output are in
 `r11-shmem-pair-load/`. With this case and the earlier `lookup_open` codegen
 failure, all 18 current R11 first failures have a static-stack trial. No
 retry was selected; the completed integrated cohort stays **867/187**, with
-**(a)/(b)/(c) 95/50/535** first barriers.
+**(a)/(b)/(c) 87/50/543** first barriers.
 
 The 867/187 count uses one frozen integrated libbpf archive. A full load
 that used a shared archive while it was being rebuilt also printed 187;

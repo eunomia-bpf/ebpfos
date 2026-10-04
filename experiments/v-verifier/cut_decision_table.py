@@ -85,6 +85,9 @@ def classify(kind, message, origin):
     if "not registered as a KOperation" in message:
         return "c", "koperation_permission", "effect import has no allowed KOperation contract", "U"
     if "invalid mem access 'scalar'" in message:
+        if origin == "compiler_arena_pointer":
+            return "c", "generated_arena_scalar", (
+                "compiler-generated arena scratch address remains scalar after allocation"), "V"
         return "a", "scalar_dereference", origin or "diagnostic map-backed pointer root", "V"
     if re.search(r"type=(?:scalar|map_value) expected=percpu", message):
         return "a", "percpu_pointer_provenance", origin or "per-CPU pointer copied into map or scalar entry", "V"
@@ -128,7 +131,7 @@ def classify(kind, message, origin):
     return "c", "other_verifier_or_interleaved", "non-type or interleaved verifier diagnostic", "I"
 
 
-def entry_effect(ident, message, typed, typed_coverage):
+def entry_effect(ident, message, typed, typed_coverage, origin):
     attempt = typed_coverage.get(ident)
     if attempt is None:
         return "not_measured", "-", "-", "-"
@@ -144,7 +147,7 @@ def entry_effect(ident, message, typed, typed_coverage):
         return "typed_entry_failed_diagnostic_missing", detail, "diagnostic", "typed_entry_log_missing"
     kind = result.get("terminal_kind") or (
         "libbpf_load" if detail.startswith(("libbpf:", "LOAD_RESULT")) else "verifier")
-    next_decision, next_cluster, _, _ = classify(kind, detail, "")
+    next_decision, next_cluster, _, _ = classify(kind, detail, origin)
     return (("same_rejection_no_admission" if detail == message else
              "changed_rejection_no_admission"), detail, next_decision, next_cluster)
 
@@ -199,7 +202,7 @@ def main():
         decision, cluster, source_pattern, owner = classify(
             kind, message, origins.get(ident, ""))
         effect, typed_message, typed_decision, typed_cluster = entry_effect(
-            ident, message, typed, typed_coverage) if decision == "a" else ("-", "-", "-", "-")
+            ident, message, typed, typed_coverage, origins.get(ident, "")) if decision == "a" else ("-", "-", "-", "-")
         rows.append((ident, load["function"], selected[ident]["source"],
                      decision, owner, cluster, source_pattern, kind, message,
                      effect, typed_message, typed_decision, typed_cluster,

@@ -12,3 +12,12 @@ id	function	origin	source_pattern
 13548	find_filesystem	kernel_pointer_in_bpf_data	file_systems pointer loaded from a BPF data map
 13573	namespace_unlock	kernel_pointer_in_bpf_data	emptied_ns pointer loaded from a BPF data map
 19069	devtmpfs_get_tree	kernel_pointer_in_bpf_data	mnt pointer loaded from a BPF data map
+5887	rcu_watching_snap_save	compiler_arena_pointer	R7 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+11143	truncate_inode_pages_range	compiler_arena_pointer	R7 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+12314	vma_expand	compiler_arena_pointer	R8 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+12359	relocate_vma_down	compiler_arena_pointer	R6 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+12836	file_init_path	compiler_arena_pointer	R2 derives from scalar bpf_arena_alloc_pages return
+13404	clear_inode	compiler_arena_pointer	R8 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+13623	make_visible	compiler_arena_pointer	R1 derives from scalar bpf_arena_alloc_pages return
+14055	inode_io_list_del	compiler_arena_pointer	R6 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+14751	kernfs_iop_permission	compiler_arena_pointer	R8 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
