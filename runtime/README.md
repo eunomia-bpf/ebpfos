@@ -335,3 +335,13 @@ reported as used by each loaded program and reports native-import calls
 separately from whole-function fallbacks. A one-register by-value wrapper or
 union whose alternatives are pointers uses the same native pointer register
 and an opaque BPF accessor; forward-declared pointees remain opaque.
+
+For a completed cut census, run `runtime/select_verified_routes.py
+--coverage <selected/coverage.tsv> --vmlinux <matching-vmlinux>
+--bpftool <bpftool> --objects <flat-route-object-dir> --out <selection>`.
+The `objects/` directory then contains every verified name with both a
+representable BTF signature and a compiled route object. After one guest
+diagnostic, add `--enabled-log <console.log>` with the same arguments to
+produce `admitted-objects/` for the all-admitted composed run. The diagnostic
+must still be read for stock-verifier and load failures; selecting an object
+does not claim admission.

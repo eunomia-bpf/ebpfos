@@ -62,7 +62,7 @@ for second in $(seq 1 300); do
 		wait "$guest" 2>/dev/null || true
 		exit 0
 	fi
-	if grep -Eq 'COMPOSED_FAIL|Kernel panic|BUG: unable to handle page fault' "$out/console.log" ||
+	if grep -Eq 'COMPOSED_FAIL|COMPOSED_GUEST_EXIT [1-9]|Kernel panic|BUG: unable to handle page fault' "$out/console.log" ||
 	   ! kill -0 "$guest" 2>/dev/null; then
 		break
 	fi

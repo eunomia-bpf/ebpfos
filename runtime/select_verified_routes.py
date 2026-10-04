@@ -4,6 +4,7 @@
 import argparse
 import csv
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -19,6 +20,10 @@ def main():
     parser.add_argument('--vmlinux', type=Path, required=True)
     parser.add_argument('--bpftool', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--objects', type=Path, action='append', default=[],
+                        help='directories containing route-compiled <function>.o files')
+    parser.add_argument('--enabled-log', type=Path,
+                        help='composed guest log used to select loaded providers')
     args = parser.parse_args()
     types = parse_btf(subprocess.check_output(
         [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
@@ -39,8 +44,39 @@ def main():
         stream.write('function\treason\n')
         for name, reason in unsupported:
             stream.write(f'{name}\t{reason}\n')
+    objects = {}
+    for name in selected:
+        for directory in args.objects:
+            candidate = directory / (name + '.o')
+            if candidate.is_file():
+                objects[name] = candidate.resolve()
+                break
+    if args.objects:
+        folder = args.out / 'objects'
+        folder.mkdir(exist_ok=True)
+        for name, path in objects.items():
+            link = folder / (name + '.o')
+            if not link.is_symlink():
+                link.symlink_to(path)
+            elif link.resolve() != path:
+                raise ValueError(f'{name}: object link changed')
+    enabled = set()
+    if args.enabled_log:
+        enabled = set(re.findall(r'(?m)^COMPOSED_ENABLED symbol=(\S+)',
+                                 args.enabled_log.read_text(errors='replace')))
+        if enabled - objects.keys():
+            raise ValueError('guest enabled an object outside this verified selection')
+        folder = args.out / 'admitted-objects'
+        folder.mkdir(exist_ok=True)
+        for name in enabled:
+            link = folder / (name + '.o')
+            if not link.is_symlink():
+                link.symlink_to(objects[name])
+            elif link.resolve() != objects[name]:
+                raise ValueError(f'{name}: admitted object link changed')
     print(f'verified={len(verified)} btf_routable={len(selected)} '
-          f'unsupported={len(unsupported)}')
+          f'unsupported={len(unsupported)} route_objects={len(objects)} '
+          f'guest_enabled={len(enabled)}')
 
 
 if __name__ == '__main__':

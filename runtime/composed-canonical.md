@@ -752,3 +752,68 @@ The remaining 87 built route objects failed admission or loading in the
 diagnostic; examples include pointer-type errors, unavailable native-import
 kfuncs, and missing global-data maps. They are not counted as composed.
 Arena compatibility provides isolation, not verification.
+
+## Provider-expanded cut, 2026-10-04
+
+U's latest completed selected cut census compiled **867/1,031** and passed
+the stock verifier for **167/1,031** functions. Round5 has the same 167
+admitted names as round4. Both use the pinned `f696333e3` image and linked
+IR as the first cut. Relative to the first cut, compilation moved 855 to
+867 (+12) and stock admission moved 140 to 167 (+27). These are U's census
+gains, not changes caused by the route. Raw selection:
+`results/u-closure-20261004/selected-round5/`.
+
+The route selector found 164/167 BTF-representable signatures. It found 129
+real-argument route objects, including 19 newly built from the same pinned
+linked IR. Six new objects were rebuilt with U's admitted callee definitions
+bound into their per-function units; this preserved the source call graph
+and removed unresolved native-call sites. The generated route image has 129
+stubs, 195 argument accessor IDs, and matching BTF signatures for all 129.
+Its SHA-256 is
+`569d3ebf972907c6c9b2b01a45779693a98ba06a6e17e891efed5bd9ec2b422a`.
+Generated stubs change the image hash from the unstubbed census image.
+
+The four-vCPU diagnostic tried all 129 objects together. The stock guest
+enabled 25, including newly admitted `can_vma_merge_left` and
+`can_vma_merge_right`; 104 failed loading or admission. The runner returned
+failure for this incomplete selection. Raw:
+`results/r-f696-cut-route-20261004/round4-provider-diagnostic129/`.
+The final four-vCPU, 3-GiB KVM guest ran all 25 enabled objects together:
+**25 composed, 21 exercised, 710 compiled calls, 19 native fallbacks, zero
+native-import calls**, and byte-identical BusyBox output
+(`first_divergence=-1`, `COMPOSED_GUEST_EXIT 0`). Both outputs were
+`EBPFOS\nhello from the initramfs\n`. Raw:
+`results/r-f696-cut-route-20261004/round4-final25/`.
+
+| Compiled function | Calls | Native fallbacks |
+| --- | ---: | ---: |
+| `__accumulate_pelt_segments` | 21 | 0 |
+| `__x64_sys_rseq` | 4 | 0 |
+| `arch_cpu_idle_exit` | 64 | 0 |
+| `bprm_stack_limits` | 4 | 0 |
+| `calc_wheel_index` | 11 | 0 |
+| `can_vma_merge_left` | 30 | 0 |
+| `can_vma_merge_right` | 18 | 0 |
+| `choose_idle_cpu` | 26 | 0 |
+| `d_flags_for_inode` | 6 | 0 |
+| `d_op_flags` | 4 | 0 |
+| `exact_match` | 0 | 0 |
+| `fast_mix` | 56 | 0 |
+| `inode_just_drop` | 4 | 0 |
+| `irq_fpu_usable` | 2 | 0 |
+| `is_mergeable_anon_vma` | 0 | 0 |
+| `is_valid_gup_args` | 0 | 12 |
+| `kernfs_active` | 20 | 0 |
+| `ksoftirqd_should_run` | 0 | 0 |
+| `rcu_is_cpu_rrupt_from_idle` | 297 | 0 |
+| `rw_verify_area` | 49 | 7 |
+| `set_normalized_timespec64` | 6 | 0 |
+| `shmem_file_open` | 5 | 0 |
+| `sigaction_compat_abi` | 13 | 0 |
+| `timestamp_truncate` | 52 | 0 |
+| `tracefs_d_revalidate` | 18 | 0 |
+
+On the same cohort, composed participation moved **23 to 25 (+2)**. Call
+totals vary with guest scheduling. The two new functions contributed 48
+compiled calls in this window. The route image uses the stock verifier;
+arena compatibility provides isolation, not verification.
