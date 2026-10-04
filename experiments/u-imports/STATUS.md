@@ -21,6 +21,10 @@
   Native-permission first barriers fell **105 to 87**; exclusive map and
   KOperation barriers stayed **0**. See `DENIED-TARGETS.md`; raw
   `results/u-denied-targets-20261004/`.
+- The 18 newly admitted functions exposed provider edges in 17 rejected
+  roots; 12 retry objects gave **0 new admissions**. The full KVM cut remains
+  **872 / 223**, native permission **87**, map and KOperation **0**. See
+  `PROVIDER-FEEDBACK.md`; raw `results/u-provider-feedback-20261004/`.
 - The 223 admitted objects have 1,077 static native dispatch sites. Latest
   separate composed BusyBox route remains 23 substituted / 20 exercised;
   runtime `D_L` was not rerun. Next: missing extern BTF and static-map

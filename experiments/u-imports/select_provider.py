@@ -12,12 +12,12 @@ def rows(path):
         return {row["function"]: row for row in csv.DictReader(stream, delimiter="\t")}
 
 
-def binding_objects(path):
+def prior_bindings(path):
     table = path / "bindings.tsv"
     if not table.exists():
         return {}
     with table.open(newline="") as stream:
-        return {row["function"]: row["object"] for row in
+        return {row["function"]: row for row in
                 csv.DictReader(stream, delimiter="\t")}
 
 
@@ -51,7 +51,7 @@ def main():
             parser.error(f"{key} differs between cut rounds")
     base = rows(args.base)
     provider = rows(args.provider)
-    prior_objects = binding_objects(args.base)
+    prior = prior_bindings(args.base)
     if not provider or not set(provider) <= set(base) or any(
             base[name]["id"] != provider[name]["id"] for name in provider):
         parser.error("provider round has unknown functions or mismatched IDs")
@@ -59,14 +59,17 @@ def main():
     decisions = []
     for name in sorted(base, key=lambda name: int(base[name]["id"])):
         old, new = base[name], provider.get(name)
+        use_candidate = False
         if new is None:
-            source, row = "native", old
+            row = old
         elif new["verified"] == "pass":
-            source, row = args.candidate_label, new
+            row, use_candidate = new, True
         elif old["bpf_codegen"] != "pass" and new["bpf_codegen"] == "pass":
-            source, row = args.candidate_label, new
+            row, use_candidate = new, True
         else:
-            source, row = "native", old
+            row = old
+        source = (args.candidate_label if use_candidate else
+                  prior.get(name, {}).get("variant", "native"))
         chosen.append(row)
         decisions.append({"id": row["id"], "function": name,
                           "variant": source,
@@ -75,8 +78,8 @@ def main():
                           "native_call_sites": row["native_calls"],
                           "compiled_exports": row.get("compiled_exports", "0") or "0",
                           "object": ((str(args.provider.resolve() / "objects" /
-                                          (row["id"] + ".o")) if source == args.candidate_label
-                                      else prior_objects.get(name) or
+                                          (row["id"] + ".o")) if use_candidate
+                                      else prior.get(name, {}).get("object") or
                                       str(args.base.resolve() / "objects" /
                                           (row["id"] + ".o")))
                                      if row["bpf_codegen"] == "pass" else "")})
