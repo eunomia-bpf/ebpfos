@@ -22,23 +22,37 @@ def types_in(bpftool, path):
     return {item["id"]: item for item in json.loads(raw)["types"]}
 
 
-def type_shape(types, type_id):
+def type_shape(types, type_id, visiting=frozenset()):
     if not type_id:
         return ("void",)
     item = types[type_id]
     kind = item["kind"]
+    if type_id in visiting:
+        return ("recursive", kind, item.get("name"))
+    visiting = visiting | {type_id}
     if kind == "PTR":
         target = types.get(item["type_id"], {})
-        return ("ptr", target.get("kind"), target.get("name"))
+        if target.get("kind") in {"STRUCT", "UNION"} and \
+                target.get("name") not in {None, "", "(anon)"}:
+            return ("ptr", target["kind"], target["name"])
+        return ("ptr", type_shape(types, item["type_id"], visiting))
     if kind in {"CONST", "VOLATILE", "RESTRICT", "TYPEDEF", "TYPE_TAG"}:
-        return (kind, item.get("name"), type_shape(types, item["type_id"]))
+        return (kind, item.get("name"), type_shape(types, item["type_id"], visiting))
     if kind == "ARRAY":
-        return (kind, item["nr_elems"], type_shape(types, item["type_id"]))
+        return (kind, item["nr_elems"], type_shape(types, item["type_id"], visiting))
     if kind in {"STRUCT", "UNION"}:
         return (kind, item["name"], item["size"],
                 tuple((m["name"], m["bits_offset"], m.get("bitfield_size", 0),
-                       type_shape(types, m["type_id"]))
+                       type_shape(types, m["type_id"], visiting))
                       for m in item.get("members", [])))
+    if kind == "FUNC_PROTO":
+        return (kind, type_shape(types, item["ret_type_id"], visiting),
+                tuple(type_shape(types, p["type_id"], visiting)
+                      for p in item.get("params", [])))
+    if kind in {"ENUM", "ENUM64"}:
+        return (kind, item.get("name"), item.get("size"), item.get("encoding"),
+                tuple((value["name"], value["val"])
+                      for value in item.get("values", [])))
     return (kind, item.get("name"), item.get("size"), item.get("encoding"))
 
 

@@ -41,6 +41,7 @@ Cross-component imports match an exported symbol and its BTF function type.
 The generated `unresolved-imports.tsv` keeps candidate edges without a BTF
 type separate; `cross-imports.tsv` includes the matched prototype. Parameter
 names are omitted from function types because they do not change the call ABI.
+Enum names, values and encoding are included in field type versions.
 
 ## BTF versioned live-state trial
 

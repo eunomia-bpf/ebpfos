@@ -9,6 +9,10 @@
   BTF function types; 188 candidate edges lack a BTF type and stay unresolved.
 - 570/1,031 BusyBox functions map to at least one candidate; 236 map to more
   than one; 461 remain unassigned. No replacement or execution claim.
+- Type hashes include enum values and callback signatures. Generic add-field
+  migration rejects callback type changes; 225 canonical struct versions changed
+  under the corrected enum hashing, with component counts unchanged. Raw diff:
+  `results/m3-component-discovery-20261004/enum-version-diff.tsv`.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
   G's quiesce point. Stock-verifier BPF read the new field; abort resumed the
   native route with count 17 in a four-vCPU KVM guest. Raw:

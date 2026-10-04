@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Exercise BTF add-field migration and callback-type rejection."""
+
+import json
+from pathlib import Path
+import tempfile
+
+from version_gen import migration, type_shape
+
+
+def fixture(path, name, added, callback_arg, parameter_name):
+    members = [{"name": "callback", "type_id": 4, "bits_offset": 0}]
+    if added:
+        members.append({"name": "generation", "type_id": 2, "bits_offset": 64})
+    path.write_text(json.dumps({"types": [
+        {"id": 1, "kind": "INT", "name": "int", "size": 4,
+         "encoding": "SIGNED"},
+        {"id": 2, "kind": "INT", "name": "unsigned long", "size": 8,
+         "encoding": "UNSIGNED"},
+        {"id": 3, "kind": "FUNC_PROTO", "name": "(anon)",
+         "ret_type_id": 1, "params": [{"name": parameter_name,
+                                       "type_id": callback_arg}]},
+        {"id": 4, "kind": "PTR", "name": "(anon)", "type_id": 3},
+        {"id": 5, "kind": "STRUCT", "name": name,
+         "size": 16 if added else 8, "members": members},
+    ]}))
+
+
+def main():
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        bpftool = root / "bpftool"
+        bpftool.write_text('#!/bin/sh\ncat "$5"\n')
+        bpftool.chmod(0o755)
+        old, safe, changed = (root / name for name in
+                              ("old.json", "safe.json", "changed.json"))
+        fixture(old, "state", False, 1, "original_name")
+        fixture(safe, "state_v2", True, 1, "renamed_parameter")
+        fixture(changed, "state_v2", True, 2, "original_name")
+        source, report = migration(bpftool, old, safe, "state", "state_v2")
+        assert report["copied"] == 1 and report["added"] == [("generation", 8, 8)]
+        assert "memcpy((char *)target + 0, (const char *)source + 0, 8)" in source
+        try:
+            migration(bpftool, old, changed, "state", "state_v2")
+        except ValueError as error:
+            assert "changed field type callback" in str(error)
+        else:
+            raise AssertionError("changed callback signature was copied")
+        enum_old = {1: {"kind": "ENUM", "name": "mode", "size": 4,
+                        "encoding": "UNSIGNED",
+                        "values": [{"name": "ACTIVE", "val": 1}]}}
+        enum_new = {1: {**enum_old[1], "values": [{"name": "ACTIVE", "val": 2}]}}
+        assert type_shape(enum_old, 1) != type_shape(enum_new, 1)
+    print("BTF migration accepts parameter rename and rejects callback type change: OK")
+
+
+if __name__ == "__main__":
+    main()

@@ -44,6 +44,8 @@ cross-component import edge and BusyBox assignment. `components.tsv`,
 `cross-imports.tsv`, `unresolved-imports.tsv`, `shared-types.tsv` and
 `busybox.tsv` are generated views. Cross-component binding requires
 a matching BTF function prototype; unresolved edges are kept separate.
+BTF field types include callback signatures and enum values in layout hashes;
+parameter names do not affect a callable type.
 
 Exact IR writes are candidate ownership evidence. A single source file,
 table-slot overlap or BTF type match does not prove exclusive ownership,

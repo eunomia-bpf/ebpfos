@@ -58,6 +58,11 @@ def load_btf(bpftool, path):
                       for p in item.get("params", [])]
             return json.dumps(["fn", shape(item["ret_type_id"], visiting), params],
                               separators=(",", ":"))
+        if kind in {"ENUM", "ENUM64"}:
+            values = [(value["name"], value["val"])
+                      for value in item.get("values", [])]
+            return json.dumps([kind, name, item.get("size"), item.get("encoding"), values],
+                              separators=(",", ":"))
         return f"{kind.lower()} {name} size={item.get('size', 0)} encoding={item.get('encoding', '')}"
 
     versions = defaultdict(list)

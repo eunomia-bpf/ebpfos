@@ -71,6 +71,18 @@ def main():
             load_btf(bpftool, renamed_path)[0]
         assert load_btf(bpftool, root / "old.json")[1] == \
             load_btf(bpftool, renamed_path)[1]
+        enum_types = {"types": [
+            {"id": 1, "kind": "ENUM", "name": "mode", "size": 4,
+             "encoding": "UNSIGNED", "values": [{"name": "ACTIVE", "val": 1}]},
+            {"id": 2, "kind": "STRUCT", "name": "state", "size": 4,
+             "members": [{"name": "mode", "type_id": 1, "bits_offset": 0}]},
+        ]}
+        enum_old, enum_new = root / "enum-old.json", root / "enum-new.json"
+        enum_old.write_text(json.dumps(enum_types))
+        enum_types["types"][0]["values"][0]["val"] = 2
+        enum_new.write_text(json.dumps(enum_types))
+        assert load_btf(bpftool, enum_old)[0]["state"][0]["version"] != \
+            load_btf(bpftool, enum_new)[0]["state"][0]["version"]
         assert old["summary"]["component_candidates"] == 3
         assert old["summary"]["busybox_in_one_or_more_components"] == 3
         assert old["summary"]["cross_component_import_edges"] == 1
