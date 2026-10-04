@@ -67,13 +67,19 @@ kernel memory. The largest initial (a) family, the 63 scalar dereferences,
 compiled 59 and admitted **zero**. Its typed entry is a useful provenance
 diagnostic, but no verified replacement object exists. A cast of a scalar
 loaded from BPF data cannot create kernel pointer provenance, and fentry's
-typed read-only kernel pointer does not confer write authority. Among typed
-entries that reached a subsequent verifier decision without an import or
-loader first barrier, scalar dereference contributed 43 rows, per-CPU
-provenance seven, map-backed pointer arithmetic four, and container offset
-one; **none was admitted**. The unknown-effect-pointer row moved to a denied
-import, so that class has no import-clear test yet. No composed run or
-runtime-checked admission is claimed.
+typed read-only kernel pointer does not confer write authority. The
+import/loader-clear subset of that same typed KVM run is:
+
+| Initial (a) cluster | Typed entries reaching a subsequent verifier access or operation decision | Admitted |
+| --- | ---: | ---: |
+| Scalar dereference | 43 | 0 |
+| Per-CPU provenance | 7 | 0 |
+| Map-backed pointer arithmetic | 4 | 0 |
+| Container offset | 1 | 0 |
+| Unknown effect pointer | 0; its sole row reached a denied import | 0 |
+
+These are first subsequent barriers, not proof that no still-later import
+exists. No composed run or runtime-checked admission is claimed.
 
 ## Static stack snapshots: one new stock-verifier admission
 
@@ -122,6 +128,20 @@ The dispatch trial also used the original image's address table because the
 generated-registration image retains no symbol table. Its admission does
 not establish correct in-place dispatch or composed execution. No runtime
 check was counted as admission.
+
+## Helper-ended entries after BTF-typed entry
+
+The other three original emitted-form rows end after helper call 158
+(`bpf_get_current_task_btf`) without a BPF `exit`. Appending an exit to
+that dead diagnostic path would create a substitute result, so I tested
+the existing generic BTF-typed entry on all three. The matching-image KVM
+trial in `results/v-cut-forms-20261004/no-exit-fentry/` compiled **1/3**
+and admitted **0/1**. `restore_altstack` now has valid terminal exits and
+retains its source subprogram, but the stock verifier rejects its
+`_copy_from_user` import. `unshare_files` and `prepare_creds` expose LLVM
+codegen errors with their typed bodies. No retry was selected. The full
+cohort remains **867 compiled / 175 admitted**, with **(a) 79 / (b) 43 /
+(c) 570** first barriers. No composed run was performed.
 
 ## Current cut-mode type-proof boundary (2026-10-04)
 
