@@ -473,7 +473,20 @@ The ABI change alone unblocks **0** roots in the current compiler pipeline:
 Lane P has not bound the scalar source form to this recipe, and the
 `switch_mm_irqs_off` / TLB-flush hub bodies still contain other unready
 machine instructions. The 112 and 62 previous-cohort root counts are
-upper bounds for those hubs, not gains from this batch. A new 1,031-function
-canonical image and linked IR are available, but that image predates this
-kernel ABI change; it cannot exercise the new descriptor. A comparable
-canonical rerun on that image is pending.
+upper bounds for those hubs, not gains from this batch.
+
+The new 1,031-function canonical matching-image set was rerun at
+`fff43dcd` with the standard feature snapshot and lowering table. Three
+four-vCPU KVM batches admitted 95 ordinary programs; the defined 84-case
+BTF retry admitted six more. **265/1,031 compiled and 101/1,031 passed the
+stock verifier**, unchanged from the `b691a797` baseline, with zero
+function-level codegen, admission, or first-failure changes. Target-hub
+preflight membership also stayed identical: `switch_mm_irqs_off` 1,
+`flush_tlb_kernel_range` 39, `flush_tlb_mm_range` 47,
+`handle_mm_fault` 13, and `arch_set_user_pkey_access` 10 roots (membership
+counts can overlap). Raw output is under
+`results/q-invlpg-scalar-canonical-20261004/standard/`, with the exact
+function comparison in
+`results/p-kop-opcodes/invlpg-address-kvm/canonical-compare.txt`.
+This matching image predates the new INVLPG ABI and does not exercise the
+new descriptor. No new composed BusyBox function was measured.
