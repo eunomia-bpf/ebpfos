@@ -104,6 +104,14 @@ typed-dispatch adapter before the ordinary ABI pass for both the initial and
 BTF-retry batches. `record-round.py` checks the original linked IR recorded by
 the adapter; ordinary rounds continue through the standard driver.
 
+For a full-set selection assembled from guest-tested cut variants,
+`summarize-selection.py` audits every chosen object's exact-image guest case.
+Pass `--reconcile-from RUN --output RAW_OUT` to select an additional variant
+only when that case logged both `LOAD_RESULT 0` and a zero case return. This
+recovers successful loads whose `PROGRAM PASS` line was interrupted by console
+output; the output holds a new coverage and binding table and reuses the
+already tested objects.
+
 ## Matching-image LTO execution set
 
 `same-image.md` removes the trace-to-LTO configuration mismatch. Build a
