@@ -52,5 +52,19 @@ for test in $tests; do
 		failed=1
 	fi
 done
+# plan/test_call_abi_pack.py builds a whole fixture module, runs the original
+# and the frame-packed IR under lli, and emits BPF ELF; it needs its plugin
+# compiled first (the command documented in plan/README.md).
+abi_pack=$(mktemp -d "${TMPDIR:-/tmp}/p-abi-pack.XXXXXX")
+if clang++ -fPIC -shared -O2 -Wall -Wextra -Werror -Wno-unused-parameter \
+	"$here/plan/call_abi_pack.cpp" -o "$abi_pack/call-abi-pack.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs \
+	&& python3 "$here/plan/test_call_abi_pack.py" --plugin "$abi_pack/call-abi-pack.so"; then
+	:
+else
+	echo "DIFFERENTIAL_FAIL plan/test_call_abi_pack.py"
+	failed=1
+fi
+rm -rf "$abi_pack"
 [ "$failed" -eq 0 ] && echo "DIFFERENTIALS_PASS"
 exit "$failed"
