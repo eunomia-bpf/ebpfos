@@ -194,7 +194,7 @@ headline measurements of problem 2.
 
 ### Component model: units, data and versions
 
-Three units:
+Units:
 
 - **Compilation and verification unit: one function.** Each function is its
   own BPF program. A callee that exists natively is an import, bound to the
@@ -211,7 +211,17 @@ Three units:
   struct types; composition matches imports to exports by symbol and BTF type.
 - **Publication unit: the component package**, admitted, published and rolled
   back atomically ([`component-model.md`](component-model.md)).
-
+- **Link and load unit: the component, not the function.** Per-function
+  compilation is for diagnostics, caching and incremental progress; loading
+  one program per function would fragment the kernel into thousands of
+  programs and copy callee bodies into every caller. A component's member
+  functions are statically linked into one BPF object as global functions,
+  each verified once against its BTF signature. Calls across components are
+  dynamically linked at load time by symbol, BTF type and type versions,
+  using the stock global-function replacement mechanism, and loaded in
+  dependency order (cycles: stubs first, patched after). Replacing a component
+  relinks its importers under L1 epochs with rollback. Calls into native code
+  remain counted transitions until the callee is compiled.
 Data placement: Linux objects stay in Linux memory in native layout and are
 shared, never copied per call. Compiled code reaches them through BTF-typed
 pointers. Component-private state lives in maps or an arena. An object that
