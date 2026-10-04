@@ -829,5 +829,5 @@ ready sidecar, and coverage output are in
 `results/q-kop-ready-canonical-20261004/standard/`; the console summary is
 `results/q-kop-ready-canonical-20261004/run.log`. The rerun did not measure
 composed BusyBox execution. **Measured movement: zero newly compiled roots,
-zero newly verifier-admitted roots, zero newly composed functions, and zero
-newly unblocked canonical roots.**
+zero newly verifier-admitted roots, and zero newly unblocked canonical roots.
+No new composed execution was demonstrated.**
