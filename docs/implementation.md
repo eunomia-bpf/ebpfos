@@ -57,6 +57,16 @@ returning substitute values.
   unadmitted (75 `unresolved_external_btf`, 34 pointer type, 31 invalid
   access, 12 unknown opcode, and seven other first failures).
 
+- LK (`74dd5061`): source-IR component linker and contract/dependency planner;
+  four-vCPU KVM verifies three synthetic global members once each in one
+  carrier and binds one stock freplace export into two importers. The pinned
+  two-member cohort probe compiles 2/2 but admits 0/2 versus the per-function
+  2/2 baseline: global CPU arguments expose a real CPU-mask bounds rejection.
+  Stock freplace refuses extension-to-extension attachment and link update;
+  arbitrary dynamic graphs and epoch-safe relinking are not implemented.
+  No linked BusyBox composed gain is claimed
+  ([report](../experiments/lk-component-linker/STATUS.md)).
+
 ## First: cut closures at native callees
 
 `split.cpp` puts each root's whole same-LTO-unit direct-call closure into its
