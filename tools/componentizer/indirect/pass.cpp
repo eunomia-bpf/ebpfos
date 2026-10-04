@@ -259,6 +259,14 @@ struct Candidates : PassInfoMixin<Candidates> {
       for (Instruction &instruction : make_early_inc_range(instructions(function))) {
         auto *call = dyn_cast<CallInst>(&instruction);
         if (!call || isa<InlineAsm>(call->getCalledOperand())) continue;
+        // On a BPF module, a constant positive helper ID already emits an
+        // immediate CALL. It is not a kernel function-pointer dispatch site.
+        if (StringRef(module.getTargetTriple()).starts_with("bpf"))
+          if (auto *callee = dyn_cast<ConstantExpr>(call->getCalledOperand()))
+            if (callee->getOpcode() == Instruction::IntToPtr)
+              if (auto *number = dyn_cast<ConstantInt>(callee->getOperand(0)))
+                if (!number->isZero() && number->getValue().getActiveBits() <= 31)
+                  continue;
         auto *direct = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
         GlobalVariable *key = nullptr;
         std::set<GlobalVariable *> callKeys;

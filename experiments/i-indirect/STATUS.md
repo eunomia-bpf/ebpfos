@@ -1,10 +1,12 @@
 # Indirect-call lane
 
-Latest cut loader step (2026-10-04, Step 14): **867 compiled / 174 admitted**
-on the pinned 1,031-function cohort and matching-source generated-registration
-image. Generic map export emission removes all **119** static-map first
-failures. Admissions and composed count do not increase; later barriers
-include **68** bad native-data relocations and **29** missing extern BTF names.
+Latest valid cut loader step (2026-10-04, Step 15): **867 compiled / 174
+admitted**, unchanged against its paired selection, on the pinned
+1,031-function cohort and matching-source registration image. Static-map
+first failures move **119 → 0**; bad native-data relocations are **68** and
+missing extern BTF names **29**. Distinct private map identities are verified
+in KVM. The linkage-only Step 14 attempt is invalidated below. Composed gain:
+**0**.
 
 Latest completed paired canonical result (Step 5): **276 compiled / 109 admitted / 999 functions**,
 versus Step 4 **272 / 96** (**+4 / +13**), and frozen original control **257 / 94**
@@ -701,7 +703,13 @@ composed gain** versus Step 11, and it was reverted. Tested-object selection
 868/198 selection. Composed BusyBox was not rerun; no new composed
 participation is claimed. Arena compatibility isolates; it does not verify.
 
-## Step 14: generic map export emission in cut mode
+## Step 14: initial map export emission (invalid map identity)
+
+The later two-map diagnostic found that this attempt preserved section-symbol
+relocations with map-offset addends. Libbpf selects maps by symbol offset, so
+those references all bound to the first map. The 867/174 run below is raw
+evidence of that invalid attempt, not a value-preserving compiler result.
+Step 15 corrects the relocations and reruns the paired cohort.
 
 The 119 `unsupported map linkage static` rows in V's published cut table
 all named `i_native_calls`. Their objects predate the driver's counter
@@ -759,3 +767,71 @@ and does not contribute canonical BusyBox functions.
 Measured movement for this step: **+0 compiled / +0 admitted / +0 composed**
 against the paired 867/174 cut. No composed BusyBox run was performed.
 Arena compatibility supplies isolation, not verification.
+
+
+## Step 15: correct private map relocations, then rerun the whole cut
+
+The two-map regression exposed a real bug in Step 14: globalizing symbols
+and BTF VAR linkage alone leaves LLVM's local-map SECTION relocations intact.
+LLVM puts the map offset in an LDIMM64 relocation addend, but libbpf chooses
+a map from the referenced symbol's section offset and does not use that
+addend for map selection. Both lookups therefore bound to the first map.
+The first 867/174 run is retained as an invalid attempt, not accepted evidence
+for value preservation.
+
+The generic emitter now converts each executable SECTION-relative map
+relocation to the corresponding map OBJECT symbol. It transfers the map
+offset to the symbol reference and clears the LDIMM64 relocation placeholder.
+This is ordinary symbolic relocation emission: opcodes, registers, memory
+access offsets, calls, branches, map contents and BTF type layouts are
+unchanged. No source control flow is hidden from the stock verifier. Maps
+remain in their original section and unused maps remain removable.
+The normalizer also repairs objects already globalized by the initial rule.
+
+Host regression confirms two distinct OBJECT relocations, unchanged
+instruction structure and map contents, unused-map removal and idempotence.
+The matching-registration KVM diagnostic now explicitly reports map 0
+`arbitrary_a` at offset 0 and map 1 `arbitrary_b` at offset 32, and admits
+the program. Raw: `results/i-loader-20261004/arbitrary-maps-fixed-guest/`.
+The execution fixture adds a private guard map before the generated counter;
+this catches counter aliasing that the original one-map fixture could not.
+All six loads and executions pass on the separate execution-enabled image:
+results 24/21, one counted native call, null/foreign faults, and an unmatched
+live static key fault. Raw: `dispatch-multi-map-fixture/guest.log`. Its
+synthetic callbacks are diagnostics and do not add canonical functions.
+
+Candidate discovery now preserves BPF immediate helper calls. Such calls
+already emit immediate CALL instructions; treating helper 1 as a kernel
+callback would incorrectly replace the fixture's map lookup with a fault.
+This applies only to BPF modules and leaves the native whole-LTO candidate
+universe unchanged. The host dispatch test still checks all 2,001 inputs,
+bound providers, packed ABIs and live static-call updates, and separately
+checks that the BPF helper receives no callback metadata. Fixture candidate
+sets remain **3 / 3**. Raw: `host-dispatch-test.log`.
+
+The corrected rule was applied to the same 867 frozen objects and all were
+loaded in nine completed matching-registration KVM batches. Shared cleanup
+archived provider inputs during the first attempt; the exact archived objects
+were recovered into this run's own directory and the full load restarted.
+The interrupted four-batch run is retained in `map-relocations-partial-guest/`
+and excluded from the final census. Final raw: `map-relocations/`,
+`map-relocations-guest/`, `map-relocations-decision-table.tsv`, and
+`map-relocations-summary.json` under `results/i-loader-20261004/`.
+
+Result: **867 compiled / 174 admitted**, with exactly the same admitted
+functions as the paired updated V selection. **119 → 0** static-map errors;
+**53 → 68** bad native-data relocations (15 newly exposed); **29 → 29**
+missing extern BTF names. The former 119 rows now stop at 54 instruction/form
+errors, 20 denied imports, 15 native-data relocations, eight scalar
+dereferences, seven loader diagnostics, six bounds/loop failures, four
+unsupported call ABIs, three map leases, one read-only access, and one
+interleaved verifier diagnostic. The image remains SHA-256
+`290bfa776d8feb92106ecd7426152d8d6f0d9b8bd373e8afb63cc213b984bab6`,
+with stock verifier limit 1,000,000 and Clang/LLVM 18.1.3 BPF objects.
+This is matching-source registration-image evidence, not an original-image
+claim. Source candidate sets are unchanged by ELF relocation emission.
+
+Measured movement: **+0 compiled / +0 admitted / +0 composed** against the
+paired 867/174 cut. V's earlier +1 from 173 is independent. No composed
+BusyBox execution or new workload D_L result is claimed. Arena compatibility
+provides isolation, not verification.

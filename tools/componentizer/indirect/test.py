@@ -210,10 +210,21 @@ def main():
         (work / 'map.c').write_text('''
 struct map { int (*type)[2]; int (*max_entries)[1]; int *key; int *value; };
 struct map second_map __attribute__((section(".maps"))) = {};
+__attribute__((section("syscall"))) int helper_entry(void *ctx) {
+  int key = 0;
+  void *(*lookup)(void *, const void *) = (void *)1;
+  return lookup(&second_map, &key) != 0;
+}
 ''')
         command('clang', '-target', 'bpf', '-g', '-O2', '-emit-llvm', '-c',
                 work / 'map.c', '-o', work / 'map.bc')
-        command('llvm-link', work / 'bpf.bc', work / 'map.bc', '-o', work / 'bpf-maps.bc')
+        command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
+                '-passes=ebpfos-indirect-candidates,verify', work / 'map.bc',
+                '-o', work / 'helper.bc')
+        helper_ir = subprocess.check_output(['llvm-dis', str(work / 'helper.bc'), '-o', '-'], text=True)
+        if 'ebpfos.indirect.targets' in helper_ir:
+            raise RuntimeError('BPF immediate helper call classified as a kernel callback')
+        command('llvm-link', work / 'bpf.bc', work / 'helper.bc', '-o', work / 'bpf-maps.bc')
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
                 '-passes=ebpfos-indirect-dispatch,verify', work / 'bpf-maps.bc', '-o', work / 'bpf-lowered.bc',
                 env={**os.environ, 'EBPFOS_NATIVE_ADDRESSES': str(work / 'addresses.tsv'),
@@ -224,7 +235,7 @@ struct map second_map __attribute__((section(".maps"))) = {};
         # Match the census's callback specialization. Loader maps are exports
         # in the public API list, including the generated counter.
         command('opt', '-passes=internalize,ipsccp<func-spec>,globaldce,verify',
-                '-internalize-public-api-list=entry,open_entry,wide_entry,pack_args_entry,pack_result_entry,static_entry,query_entry,selected_query_entry,relay_entry,query_identity_entry,query_address_entry,i_native_calls,second_map',
+                '-internalize-public-api-list=entry,open_entry,wide_entry,pack_args_entry,pack_result_entry,static_entry,query_entry,selected_query_entry,relay_entry,query_identity_entry,query_address_entry,helper_entry,i_native_calls,second_map',
                 work / 'packed.bc', '-o', work / 'specialized.bc')
         command('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'specialized.bc', '-o', work / 'lowered.o')
         obj = subprocess.check_output(['llvm-objdump', '-d', str(work / 'lowered.o')], text=True)

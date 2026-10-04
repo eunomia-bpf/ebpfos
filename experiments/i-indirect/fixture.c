@@ -3,6 +3,12 @@
 typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef u64 (*callback)(u32);
+#ifdef I_EXTRA_MAP
+// Exercise distinct private map symbols after optimizer internalization.
+struct fixture_map { int (*type)[2]; int (*max_entries)[1]; int *key; u64 *value; };
+static struct fixture_map fixture_guard __attribute__((section(".maps"))) = {};
+static u64 *(*fixture_lookup)(void *, const void *) = (void *)1;
+#endif
 #ifdef I_STATIC_KEY
 // Real Linux key; the diagnostic does not install any kernel target.
 struct static_call_key { void *func; unsigned long type; };
@@ -35,6 +41,11 @@ __attribute__((noinline)) static u64 fixture_invoke(callback target, u32 argumen
 }
 __attribute__((section("syscall"), used)) int fixture(void *context) {
   (void)context;
+#ifdef I_EXTRA_MAP
+  int key = 0;
+  u64 *guard = fixture_lookup(&fixture_guard, &key);
+  if (!guard || *guard) return -14;
+#endif
 #ifdef I_STATIC_KEY
   if (fixture_state.argument == ~0U) {
 #ifdef I_STATIC_QUERY_ONLY

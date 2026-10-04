@@ -40,15 +40,27 @@ def check(work):
     _, after = sections((work / "exported.o").read_bytes())
     assert len([name for name in after if name == ".maps"]) == 1
     for name, (header, contents) in before.items():
-        if header[2] & 4 or name == ".maps":
+        if name == ".maps":
             assert after[name][1] == contents, name
+        if header[2] & 4:
+            revised = after[name][1]
+            for offset in range(0, len(contents), 8):
+                assert contents[offset:offset + 4] == revised[offset:offset + 4]
+                if contents[offset + 4:offset + 8] != revised[offset + 4:offset + 8]:
+                    assert contents[offset] == 0x18 or contents[offset - 8] == 0x18
+                    assert revised[offset + 4:offset + 8] == bytes(4)
     symbols = subprocess.check_output(["llvm-nm", str(work / "exported.o")], text=True)
     for name in exported:
         assert any(line.split()[-2:] == ["D", name] for line in symbols.splitlines())
     assert "unused_map" not in symbols
+    relocations = subprocess.check_output(
+        ["llvm-readelf", "-r", str(work / "exported.o")], text=True)
+    code_relocations = relocations.split("Relocation section '.relsyscall'", 1)[1].split("\n\n", 1)[0]
+    assert "arbitrary_a" in code_relocations and "arbitrary_b" in code_relocations
+    assert ".maps" not in code_relocations
     assert normalize(work / "exported.o", work / "twice.o") == []
     assert (work / "exported.o").read_bytes() == (work / "twice.o").read_bytes()
-    print("PASS arbitrary internalized maps: public ELF/BTF linkage; unchanged code/data; unused map removed; idempotent")
+    print("PASS arbitrary internalized maps: public ELF/BTF linkage; distinct symbolic map relocations; unchanged instruction structure/data; unused map removed; idempotent")
 
 
 if __name__ == "__main__":

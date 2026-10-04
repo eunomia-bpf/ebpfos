@@ -74,7 +74,12 @@ After every successful codegen path, `normalize_map_exports.py` exports all
 live map definitions in `.maps`/`maps` through ELF symbol binding and BTF VAR
 storage linkage. LLVM internalization can make these definitions local;
 libbpf requires allocated global map linkage. The rule does not retain unused
-maps or change map contents, BTF types, executable instructions or sections.
+maps or change map contents, BTF type layouts or sections.
+Local map references also need exported OBJECT relocations: LLVM emits a
+SECTION reference with a map-offset addend, whereas libbpf selects a map from
+the symbol's section offset. The emitter transfers this addend to the map
+symbol and clears the LDIMM64 relocation placeholder. Instruction structure,
+calls and branches remain unchanged; distinct maps keep distinct identities.
 It can also repair frozen objects before a paired guest census. The regression
 is `python3 tools/componentizer/whole_kernel/test_map_exports.py`.
 `--entry-context` optionally supplies the synthetic caller's preemption

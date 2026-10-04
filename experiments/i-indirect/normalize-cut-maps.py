@@ -36,11 +36,19 @@ def main():
         if names:
             _, before = sections(source.read_bytes())
             _, after = sections(output.read_bytes())
-            # Experiment diagnostic: detect accidental changes to the code or
-            # map contents while repairing ELF/BTF export metadata.
+            # Map relocation addends move from LDIMM64 placeholders to their
+            # map symbols. All instruction structure and other immediates stay.
             for name, (header, contents) in before.items():
-                if header[2] & 4 or name in (".maps", "maps"):
+                if name in (".maps", "maps"):
                     assert after[name][1] == contents, (row["id"], name)
+                if header[2] & 4:
+                    revised = after[name][1]
+                    assert len(revised) == len(contents)
+                    for position in range(0, len(contents), 8):
+                        assert contents[position:position + 4] == revised[position:position + 4]
+                        if contents[position + 4:position + 8] != revised[position + 4:position + 8]:
+                            assert contents[position] == 0x18 or contents[position - 8] == 0x18
+                            assert revised[position + 4:position + 8] == bytes(4)
             binding["object"] = str(output)
             binding["choice"] = "map_exports"
             exports.append((row["id"], row["function"], ",".join(names)))
