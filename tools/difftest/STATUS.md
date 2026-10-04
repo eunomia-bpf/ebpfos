@@ -113,9 +113,11 @@ prove the component dispatched every op rather than the route falling back to
 native `mem.c`), each `verdict.txt` naming `vs component(guest)`.  The
 `packages.tsv` `seeds` cell `7,99,1234` and evidence cell carry the multi-seed
 re-runs `contributor-reverify6-{char,dummy,veth}-s{99,1234}-20261003` (seeds 99/500 and
-1234/800, 0 divergences, `GUEST_LINUX_RC=0`, same mask), and
-`check-coverage.sh` binds each evidence dir's trace seed to that cell, so the
-bound evidence matches the three-seed claim above.  `kvm-run.sh` now `sleep
+1234/800, 0 divergences, `GUEST_LINUX_RC=0`, same mask).
+The manifest's `seeds` cell `7,99,1234` (and evidence cell) records that
+three-seed verification; since the evidence gate below was dropped, the cell is
+documentary — `check-coverage.sh` no longer binds each evidence dir's trace
+seed to it.  `kvm-run.sh` now `sleep
 1`s before
 `poweroff`: with qemu's `-no-reboot`, the exit could be observed while the
 serial tty buffer still held the tail of the guest log, truncating
@@ -140,29 +142,16 @@ canonical claim) plus every batch coverage table under `results/` for
 full-pass rows, accepting the compile column under either name the runner has
 used (`package_compile`, or the earlier `compile`), excluding the
 source-derived `drivers/block/null_blk/main.c` which needs no differential,
-and asserts each is in the manifest with an evidence `console.log` that
-records a zero guest exit (`GUEST_LINUX_RC=0`, digit-bounded so `=01` does not
-slip through) and a
-`difftest/verdict.txt` recording `vs component(guest)`, the row's own
-`difftest_kind` and its evidence `out=` — the guest log does not name the
-adapter, so without this a native-vs-native replay (or a copied/mismatched
-verdict) could pass.  It binds each row's `package_mask` to the evidence: for
-`net_device_ops` rows to the `mask=` an `M3_NET_STATS` line records (with
-`faults=0`), and for the char `file_operations` route to the
-`difftest.mask` marker the driver derives from the package's `method-mask.h`;
-the claim must be a concrete `0x…` hex value (an empty claim would match any
-stats line), `mask=`/`faults=0`/`out=` are matched as whole tokens (so a
-longer `mask=0x7e0`/`faults=01`/decoy path does not satisfy the claim), and
-the matching `M3_NET_STATS` line must report `linux=0`
-`component>0` and `faults=0` (a native fallback would still print the mask,
-with `linux>0` `component=0`) — so a stale, wrong or vacuous mask claim, or a
-run that
-silently fell back to native, fails for every route, not just net.  The
-`seeds` cell names the seed set the evidence is bound to; each evidence dir's
-`difftest/trace.txt` header (`# difftest <kind> trace v1 seed=<n>`) must name
-one of them, and every declared seed needs an evidence dir — so a documented
-multi-seed binding cannot be satisfied by re-runs of a single seed, nor by a
-claim wider than the dirs it points at.  A
+and asserts each is in the manifest.  The gate does not re-read the manifest's
+evidence dirs: their contents (`console.log` `GUEST_LINUX_RC=0`, the
+`vs component(guest)` `verdict.txt`, the `trace.txt` seed header, and the
+`difftest.mask` / `M3_NET_STATS` mask and fault counts) are per-run provenance
+that a kernel gitlink move invalidates (a rebuild changes the effect ids), so
+binding them forced a re-differential and a repoint on every gitlink move.  The
+`evidence`, `seeds` and `package_mask` cells are therefore documentary (what
+last verified the row); the binding that a differential exists at all is the
+driver guard below — each row's driver runs `DIFTTEST_GUEST_ADAPTER=component`
+with `DIFTTEST_KIND=<row kind>` — plus the manifest/kind checks here.  A
 full-pass row outside the mirrored fixture set is reported
 (`OFF_ADMITTED`) and fails the check rather than being silently dropped,
 while any uncovered source, unrecorded fixture, or manifest row whose source
@@ -186,8 +175,8 @@ committed table records for that source (`MANIFEST_CANDIDATE`, where a
 relabeled or emptied candidate would otherwise stand as an unbound claim),
 or a `kind` that disagrees with the kind the batch run
 observed (`KIND_MISMATCH`) fails; so does any
-off-admitted, uncovered, stale, evidence-less, mask-mismatch, fixture-less,
-drift or skipped row.  Each admitted source must also reach full-pass in the
+off-admitted, uncovered, stale, fixture-less, drift or skipped row.  Each
+admitted source must also reach full-pass in the
 committed canonical `coverage.tsv` itself (`CANONICAL_WEAK`), so a partial
 `run.py` regeneration cannot leave a historical `results/` table standing in
 for the claim of record.

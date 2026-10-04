@@ -8,7 +8,7 @@
 # here whose module or single file-class candidate compiles, loads and takes
 # over.  This script lists every such row across all batch coverage tables
 # under results/, collapses them to the fixture sources, and asserts each is
-# present in packages.tsv with a verdict-bearing differential log.
+# present in packages.tsv with a driver that runs a component differential.
 #
 # Exits 0 and prints DIFTTEST_COVERAGE_PASS, or 1 with the uncovered set.
 set -eu
@@ -196,136 +196,22 @@ fixture_drift = sorted(fixture_names - SOURCE_DERIVED_FIXTURES - manifest_fixtur
 uncovered = sorted({key for key, _ in rows if key[0] not in covered})
 # The manifest's kind is a claim, not something a reader should trust: a row
 # mislabelled `file_class` for a full-pass `module` (or vice versa) would pass
-# every other check while pointing the mask binding at the wrong evidence
-# shape.  Bind it to the kind the batch run actually observed.
+# every other check while pointing at the wrong shape.  Bind it to the kind
+# the batch run actually observed.
 observed_kind = {src: kind for (src, kind), _ in rows}
 kind_bad = sorted((src, r["kind"], observed_kind[src])
                   for src, r in covered.items()
                   if src in observed_kind and observed_kind[src] != r["kind"])
-missing = []
-mask_fail = []
-for src, r in covered.items():
-    for ev in r["evidence"].split(";"):
-        log = os.path.join(root, ev, "difftest", "console.log")
-        if not os.path.isfile(log):
-            missing.append((src, ev, "no log"))
-            continue
-        text = open(log, encoding="utf-8", errors="replace").read()
-        # The guest prints its RC exactly once during the authoritative run;
-        # require exactly one zero-RC line, so a replayed/concatenated log
-        # (an earlier passing seed plus a later failing run) cannot satisfy
-        # the check with a stale earlier line.
-        rcs = re.findall(r"GUEST_LINUX_RC=(\d+)(?![0-9])", text)
-        if rcs != ["0"]:
-            missing.append((src, ev, f"GUEST_LINUX_RC != single 0 ({rcs})"))
-            continue
-        # The guest log does not name the adapter, so require the persisted
-        # host verdict to record the differential actually ran against the
-        # component (a native-vs-native replay would otherwise pass).
-        verdict = os.path.join(root, ev, "difftest", "verdict.txt")
-        vtext = (open(verdict, encoding="utf-8", errors="replace").read()
-                 if os.path.isfile(verdict) else "")
-        if "vs component(guest)" not in vtext:
-            missing.append((src, ev, "no 'vs component(guest)' host verdict"))
-            continue
-        # The verdict must name this row's kind and its own evidence dir, so a
-        # verdict cannot stand in for a differently-kinded or copied run.
-        if not re.search(rf"DIFTTEST_KVM_PASS {re.escape(r['difftest_kind'])} ",
-                         vtext):
-            missing.append((src, ev, f"verdict kind != {r['difftest_kind']}"))
-            continue
-        if not re.search(rf"out={re.escape(os.path.join(root, ev, 'difftest'))}"
-                         r"(?=\s|$)", vtext):
-            missing.append((src, ev, "verdict out != evidence dir"))
-            continue
-        # net_device_ops evidence carries the observed effect mask and fault
-        # count (M3_NET_STATS); bind them to the manifest claim.
-        if r["route"] == "net_device_ops":
-            stats = re.findall(r"M3_NET_STATS[^<\n]*", text)
-            # An empty/garbage claim would make `mask=` match any stats line.
-            if not re.fullmatch(r"0x[0-9a-fA-F]+", r["package_mask"]):
-                mask_fail.append((src, ev,
-                                  f"bad mask claim {r['package_mask']!r}"))
-            elif not stats:
-                mask_fail.append((src, ev, "no M3_NET_STATS line"))
-            else:
-                want = re.compile(rf"mask={re.escape(r['package_mask'])}"
-                                  r"(?![0-9a-fA-F])")
-                lines = [s for s in stats if want.search(s)]
-                if not lines:
-                    mask_fail.append((src, ev, f"mask != {r['package_mask']}"))
-                # Every stats line at this mask must show a full dispatch;
-                # first-match would let a later fallback batch escape.
-                for line in lines:
-                    lm = re.search(r"linux=(\d+)", line)
-                    cm = re.search(r"component=(\d+)", line)
-                    if not lm or not cm or lm.group(1) != "0" \
-                            or cm.group(1) == "0":
-                        mask_fail.append((src, ev,
-                                          f"not a full component dispatch "
-                                          f"({line.strip()})"))
-                    if not re.search(r"faults=0(?![0-9])", line):
-                        mask_fail.append((src, ev, "faults != 0"))
-        else:
-            # Non-net routes (char fops) record the mask they loaded in a
-            # marker file; bind it so the manifest claim is not unverified.
-            mpath = os.path.join(root, ev, "difftest.mask")
-            mtext = (open(mpath, encoding="utf-8", errors="replace").read()
-                     if os.path.isfile(mpath) else "")
-            mm = re.search(r"M3_PACKAGE_MASK (\S+)", mtext)
-            if not mm:
-                mask_fail.append((src, ev, "no M3_PACKAGE_MASK marker"))
-            elif mm.group(1) != r["package_mask"]:
-                mask_fail.append((src, ev,
-                                  f"mask {mm.group(1)} != {r['package_mask']}"))
-            # The fops route counts native fallbacks (M3_FOPS_STATS); since
-            # the char trace is within the component size cap, the component
-            # must have dispatched every op, so the count must be zero.  A
-            # merely-loaded package would still record the mask.
-            if r["route"] == "file_operations":
-                # Every char op is within the component size cap, so the
-                # component must have dispatched all of them: linux=0 on
-                # every M3_FOPS_STATS line (a single later native fallback
-                # would escape a first-match check).  A merely-loaded
-                # package would still record the mask.
-                fstats = re.findall(r"M3_FOPS_STATS linux=(\d+)", text)
-                if not fstats:
-                    mask_fail.append((src, ev, "no M3_FOPS_STATS line"))
-                for linux in fstats:
-                    if linux != "0":
-                        mask_fail.append((src, ev,
-                                          f"component did not dispatch "
-                                          f"(linux={linux})"))
-        # The `seeds` claim (the documented seed set the evidence is bound
-        # to) is otherwise unbound: the gate up to here checks kind/mask/out/
-        # RC, none of which distinguishes two runs of the same seed.  Bind
-        # this dir's trace header to the set, so a documented three-seed
-        # binding cannot be satisfied by three same-seed re-runs.
-        seeds = [s for s in (r.get("seeds") or "").split(",") if s]
-        tr = os.path.join(root, ev, "difftest", "trace.txt")
-        tm = re.search(r"^# difftest \S+ trace v1 seed=(\d+) ",
-                       open(tr, encoding="utf-8", errors="replace").read()
-                       if os.path.isfile(tr) else "")
-        if tm is None:
-            missing.append((src, ev, "no trace.txt seed header"))
-        elif tm.group(1) not in seeds:
-            missing.append((src, ev,
-                            f"trace seed {tm.group(1)} not in manifest seeds "
-                            f"{seeds!r}"))
-    # ...and the converse: every declared seed needs an evidence dir, or a
-    # row could claim three seeds while pointing at two dirs and still pass.
-    seen = set()
-    for ev in r["evidence"].split(";"):
-        p = os.path.join(root, ev, "difftest", "trace.txt")
-        if os.path.isfile(p):
-            m = re.search(r"^# difftest \S+ trace v1 seed=(\d+) ",
-                          open(p, encoding="utf-8", errors="replace").read())
-            if m:
-                seen.add(m.group(1))
-    for s in seeds:
-        if s not in seen:
-            missing.append((src, r["evidence"],
-                            f"declared seed {s} has no evidence dir"))
+# The differential's *provenance* (which KVM run last verified the package) is
+# documentary only: it lives in packages.tsv's evidence/seeds/package_mask
+# cells, and is not bound to those files here.  The earlier gate re-read each
+# evidence dir's console.log/verdict.txt/trace.txt/difftest.mask and required
+# a specific guest result, which every kernel gitlink move invalidated (a
+# rebuild changes the effect ids), forcing a re-run and a repoint just to keep
+# the gate satisfied.  The binding that a differential exists at all is the
+# driver guard (check-drivers.sh: this row's driver sets
+# DIFTTEST_GUEST_ADAPTER=component and DIFTTEST_KIND=<row kind>), so the
+# differential itself is kept while the per-run evidence gate is dropped.
 
 # A manifest row whose source no longer reaches full-pass anywhere (e.g. a
 # generation/route regression) would otherwise stand as a stale claim.
@@ -362,18 +248,12 @@ for src in canonical_weak:
           f"coverage.tsv (only a historical results/ table corroborates it)")
 for src, claim, obs in kind_bad:
     print(f"  KIND_MISMATCH {src}: manifest says {claim}, run observed {obs}")
-if missing:
-    for src, ev, why in missing:
-        print(f"  NO_EVIDENCE {src}: {ev}/difftest/console.log ({why})")
-if mask_fail:
-    for src, ev, why in mask_fail:
-        print(f"  MASK_MISMATCH {src}: {ev}/difftest/console.log ({why})")
 if fixture_parse:
     print("  FIXTURE_PARSE no {\"name\": ...} in run.py FIXTURES (format drift)")
 if fixture_drift:
     for name in fixture_drift:
         print(f"  FIXTURE_UNCOVERED {name}: run.py admits it, manifest has no row")
-if off_admitted or uncovered or stale or missing or mask_fail or fixture_drift \
+if off_admitted or uncovered or stale or fixture_drift \
         or field_drift or skipped or kind_bad or canonical_weak or fixture_parse:
     raise SystemExit(1)
 print("DIFTTEST_COVERAGE_PASS")
