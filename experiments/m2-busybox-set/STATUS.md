@@ -10,7 +10,7 @@ Image, linked IR, `vmlinux`, linker map, BTF, config, guest feature bits, and un
 
 | Landing / mode | BPF compiled | Stock verifier admitted | First failures and hub table |
 | --- | ---: | ---: | --- |
-| First standard closure baseline | pending | pending | Exact-image trace and IR join complete; compiler and four-vCPU verifier run next. |
+| `b691a797` standard closure, ordinary phase | 265/1031 | 95/1031 | All 1,031 functions and three four-vCPU KVM batches complete. First failures: x86 737, external BTF 84, pointer type 34, invalid access 33, inline asm 23, unknown opcode 12, reject 6, LLVM 2, call ABI 2, libbpf open 1, memcpy 1, backend 1. [Hub table](hubs/b691a797-closure.tsv); raw `results/m2-canonical-f696-20261004/standard-b691`. The defined 84-function dead-entry retry is running, so this is the ordinary-phase result. |
 
 ## Current-cohort closure hubs (preflight)
 

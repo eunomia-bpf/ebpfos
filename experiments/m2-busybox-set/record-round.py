@@ -165,8 +165,8 @@ def main():
     identity = (f"pass `{inputs['revision'][:12]}`, driver `{driver}`, "
                 f"sections {'on' if inputs.get('section_conventions') else 'off'}"
                 + (f", guest features `{feature_hash[:12]}`" if feature_hash else ""))
-    line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/999**, stock verified "
-            f"**{verified}/999** (ordinary {baseline_compiled}/{baseline_verified}; "
+    line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/{len(names)}**, stock verified "
+            f"**{verified}/{len(names)}** (ordinary {baseline_compiled}/{baseline_verified}; "
             f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d})"
             f"{change}; "
             f"first failures: {residue}; x86 opcode/section "
@@ -179,7 +179,7 @@ def main():
         raise SystemExit("this landing already has a STATUS.md round")
     with status.open("a") as stream:
         stream.write(line)
-    print(f"landing={landing[:12]} functions=999 bpf={compiled} "
+    print(f"landing={landing[:12]} functions={len(names)} bpf={compiled} "
           f"verified={verified} x86={sum(split.values())}")
 
 
