@@ -59,20 +59,23 @@ static __attribute__((noinline)) u32 digest(u64 handle)
 
 #ifdef G_VERSION_PROBE
 #include "eventfd-upgrade-bpf.h"
-#if GM_ADDED_SIZE != 8
-#error "version probe expects an eight-byte added field"
+#if GM_ADDED_SIZE != 8 || GM_OBSERVED_SIZE != 8
+#error "version probe expects eight-byte added and copied fields"
 #endif
 SEC("syscall") int g_version_probe(void *ctx)
 {
 	u64 handle = 1003;
 	u32 *offset = map_lookup(&z_component_roots, &handle);
 	u8 __arena *root;
+	u64 added, copied;
 
 	asm volatile("" : : "r"(&arena) : "memory");
 	if (!offset || !*offset)
 		return 0;
 	root = arena_address(*offset);
-	return (u32)*(u64 __arena *)(root + GM_ADDED_OFFSET);
+	added = *(u64 __arena *)(root + GM_ADDED_OFFSET);
+	copied = *(u64 __arena *)(root + GM_OBSERVED_OFFSET);
+	return (u32)(added ^ copied);
 }
 #else
 SEC("syscall") int g_arena_probe(void *ctx)

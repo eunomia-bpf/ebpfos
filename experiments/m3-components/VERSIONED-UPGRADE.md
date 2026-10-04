@@ -9,10 +9,10 @@ field. Object sizes are 48 and 56 bytes.
 `experiments/m3-components/run-version-kvm.sh` ran a real four-vCPU KVM guest
 with G's eventfd route gate. The live eventfd was quiesced and exported through
 `G_EXPORT`; migration staged 56 -> 64 arena bytes at root 4104.
-A program admitted by the stock verifier read the added field from
-the staged arena and returned **305419896**, matching the value written after
-migration. The candidate was discarded, the route resumed native execution,
-and a read returned the original eventfd count **17**. The guest exited
+A program admitted by the stock verifier read both copied `count` = **17**
+and the added field = **305419896** from the staged arena. It returned their
+32-bit XOR, **305419881**. The candidate was discarded, the route resumed native
+execution, and a read returned the original eventfd count **17**. The guest exited
 successfully through the debug-exit device. Raw:
 `results/m3-component-version-20261004/guest.log`, `versions.json`, and `qemu-exit-code.txt`.
 

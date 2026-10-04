@@ -68,18 +68,22 @@ int main(void)
 	struct g_export_request request = {};
 	unsigned char *original = NULL, *upgraded = NULL;
 	uint32_t origin = 0, relative, used;
-	uint64_t epoch = 0x12345678, zero = 0, count = 0;
+	uint64_t epoch = 0x12345678, initial_count = 17, zero = 0, count = 0;
+	uint64_t copied_count = 0, migrated_count = 0;
 	int route = -1, migrate = -1, fd = -1, rc = 1;
 	int attached = 0, quiesced = 0;
 
-	if (GM_ADDED_SIZE != sizeof(epoch)) return 2;
+	if (GM_ADDED_SIZE != sizeof(epoch) ||
+	    GM_OBSERVED_SIZE != sizeof(copied_count) ||
+	    GM_OBSERVED_OLD_OFFSET + GM_OBSERVED_SIZE > GM_OLD_SIZE ||
+	    GM_OBSERVED_OFFSET + GM_OBSERVED_SIZE > GM_NEW_SIZE) return 2;
 	if (gm_live_arena_open(&live, 4)) return 1;
 	if (gm_live_arena_reserve(&live, BLOB_BYTES, &origin)) goto out;
 	original = malloc(BLOB_BYTES);
 	upgraded = calloc(1, BLOB_BYTES);
 	route = open("/dev/ebpfos-route", O_RDWR);
 	migrate = open("/dev/g-migrate", O_RDWR);
-	fd = eventfd(17, 0);
+	fd = eventfd(initial_count, 0);
 	if (!original || !upgraded || route < 0 || migrate < 0 || fd < 0) goto out;
 	if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_ATTACH,
 		       EBPFOS_FOPS_ROUTE_F_EXTENDED)) goto out;
@@ -94,16 +98,26 @@ int main(void)
 	/* This root has no owned children in G's generated eventfd graph. */
 	if (relative + GM_OLD_SIZE != request.used ||
 	    relative + GM_NEW_SIZE > BLOB_BYTES) goto out;
+	memcpy(&copied_count, original + relative + GM_OBSERVED_OLD_OFFSET,
+	       sizeof(copied_count));
+	if (copied_count != initial_count) goto out;
 	memcpy(upgraded, original, relative);
 	if (gm_migrate_generated(original + relative, GM_OLD_SIZE,
 				  upgraded + relative, GM_NEW_SIZE)) goto out;
 	if (memcmp(upgraded + relative + GM_ADDED_OFFSET,
 		   &zero, sizeof(zero))) goto out;
+	memcpy(&migrated_count, upgraded + relative + GM_OBSERVED_OFFSET,
+	       sizeof(migrated_count));
+	if (migrated_count != initial_count) goto out;
 	memcpy(upgraded + relative + GM_ADDED_OFFSET, &epoch, sizeof(epoch));
+	printf("G_VERSION_SOURCE field=%s value=%llu epoch=%llu\n",
+	       GM_OBSERVED_NAME, (unsigned long long)migrated_count,
+	       (unsigned long long)epoch);
 	used = relative + GM_NEW_SIZE;
 	if (gm_live_arena_install(&live, HANDLE, origin, upgraded,
 				  used, request.root_offset) ||
-	    gm_live_arena_unmap(&live) || verify_probe(&live, (uint32_t)epoch))
+	    gm_live_arena_unmap(&live) ||
+	    verify_probe(&live, (uint32_t)(epoch ^ migrated_count)))
 		goto out;
 	printf("G_VERSION_STAGE old=%s new=%s old_bytes=%u new_bytes=%u root=%u\n",
 	       GM_FROM_VERSION, GM_TO_VERSION, request.used, used,
@@ -112,7 +126,7 @@ int main(void)
 	if (ioctl(migrate, G_RELEASE)) goto out;
 	if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0)) goto out;
 	quiesced = 0;
-	if (read(fd, &count, sizeof(count)) != sizeof(count) || count != 17)
+	if (read(fd, &count, sizeof(count)) != sizeof(count) || count != initial_count)
 		goto out;
 	printf("G_VERSION_ROLLBACK native_count=%llu candidate_discarded=1\n",
 	       (unsigned long long)count);

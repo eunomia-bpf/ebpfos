@@ -21,8 +21,8 @@
   type hashes changed; pointer pointees retain separate versions. Raw diff:
   `results/m3-component-discovery-20261004/nested-version-diff.tsv`.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
-  G's quiesce point. Stock-verifier BPF read the new field; abort resumed the
-  native route with count 17 in a four-vCPU KVM guest. Raw:
+  G's quiesce point. Stock-verifier BPF read copied `count` and the new field;
+  abort resumed the native route with count 17 in a four-vCPU KVM guest. Raw:
   `results/m3-component-version-20261004/`. See `VERSIONED-UPGRADE.md`.
 - Next: bind the versioned state to a full eventfd provider package and prove
   read/write after publication; the current trial stages and aborts only.

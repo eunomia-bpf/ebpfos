@@ -23,19 +23,24 @@ def main():
     guest = (args.run / "guest.log").read_text()
     if (args.run / "qemu-exit-code.txt").read_text().strip() != "1":
         raise ValueError("QEMU did not exit through the guest success device")
+    source = one(r"^G_VERSION_SOURCE field=(\w+) value=(\d+) epoch=(\d+)", guest)
+    field, copied, epoch = source[0], int(source[1]), int(source[2])
+    if not versions["observed"] or field != versions["observed"]["name"]:
+        raise ValueError("guest observed a different copied BTF field")
     retval, expected = map(int, one(r"^G_VERSION_PROBE retval=(\d+) expected=(\d+)", guest))
-    if retval != expected:
-        raise ValueError("BPF probe returned a different added-field value")
+    if retval != expected or expected != ((copied ^ epoch) & 0xffffffff):
+        raise ValueError("BPF probe did not read the copied and added fields")
     stage = one(r"^G_VERSION_STAGE old=([0-9a-f]+) new=([0-9a-f]+) "
                 r"old_bytes=(\d+) new_bytes=(\d+) root=(\d+)", guest)
     if stage[0] != versions["from"] or stage[1] != versions["to"]:
         raise ValueError("guest staged different BTF versions")
     count, discarded = map(int, one(r"^G_VERSION_ROLLBACK native_count=(\d+) "
                                     r"candidate_discarded=(\d+)", guest))
-    if count != 17 or discarded != 1 or \
+    if count != copied or discarded != 1 or \
             one(r"^G_VERSION_RC (\d+)", guest) != "0" or \
             one(r"^G_GUEST_EXIT status=(\d+)", guest) != "0":
         raise ValueError("guest did not complete native rollback")
+    one(r"^G_QUIESCE_ORACLE_OK", guest)
     name, offset, size = versions["added"][0]
     args.out.write_text(f"""# Versioned live eventfd state trial
 
@@ -48,10 +53,10 @@ field. Object sizes are {versions['old_size']} and {versions['new_size']} bytes.
 `experiments/m3-components/run-version-kvm.sh` ran a real four-vCPU KVM guest
 with G's eventfd route gate. The live eventfd was quiesced and exported through
 `G_EXPORT`; migration staged {stage[2]} -> {stage[3]} arena bytes at root {stage[4]}.
-A program admitted by the stock verifier read the added field from
-the staged arena and returned **{retval}**, matching the value written after
-migration. The candidate was discarded, the route resumed native execution,
-and a read returned the original eventfd count **{count}**. The guest exited
+A program admitted by the stock verifier read both copied `{field}` = **{copied}**
+and the added field = **{epoch}** from the staged arena. It returned their
+32-bit XOR, **{retval}**. The candidate was discarded, the route resumed native
+execution, and a read returned the original eventfd count **{count}**. The guest exited
 successfully through the debug-exit device. Raw:
 `{args.run}/guest.log`, `versions.json`, and `qemu-exit-code.txt`.
 

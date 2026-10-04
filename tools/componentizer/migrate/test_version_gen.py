@@ -9,9 +9,10 @@ from version_gen import migration, type_shape
 
 
 def fixture(path, name, added, callback_arg, parameter_name):
-    members = [{"name": "callback", "type_id": 4, "bits_offset": 0}]
+    members = [{"name": "callback", "type_id": 4, "bits_offset": 0},
+               {"name": "count", "type_id": 2, "bits_offset": 64}]
     if added:
-        members.append({"name": "generation", "type_id": 2, "bits_offset": 64})
+        members.append({"name": "generation", "type_id": 2, "bits_offset": 128})
     path.write_text(json.dumps({"types": [
         {"id": 1, "kind": "INT", "name": "int", "size": 4,
          "encoding": "SIGNED"},
@@ -22,7 +23,7 @@ def fixture(path, name, added, callback_arg, parameter_name):
                                        "type_id": callback_arg}]},
         {"id": 4, "kind": "PTR", "name": "(anon)", "type_id": 3},
         {"id": 5, "kind": "STRUCT", "name": name,
-         "size": 16 if added else 8, "members": members},
+         "size": 24 if added else 16, "members": members},
     ]}))
 
 
@@ -37,9 +38,18 @@ def main():
         fixture(old, "state", False, 1, "original_name")
         fixture(safe, "state_v2", True, 1, "renamed_parameter")
         fixture(changed, "state_v2", True, 2, "original_name")
-        source, report = migration(bpftool, old, safe, "state", "state_v2")
-        assert report["copied"] == 1 and report["added"] == [("generation", 8, 8)]
+        source, report = migration(bpftool, old, safe, "state", "state_v2", "count")
+        assert report["copied"] == 2 and report["added"] == [("generation", 16, 8)]
+        assert report["observed"] == {"name": "count", "old_offset": 8,
+                                      "new_offset": 8, "size": 8}
+        assert "#define GM_OBSERVED_OFFSET 8" in source
         assert "memcpy((char *)target + 0, (const char *)source + 0, 8)" in source
+        try:
+            migration(bpftool, old, safe, "state", "state_v2", "callback")
+        except ValueError as error:
+            assert "copied eight-byte integer" in str(error)
+        else:
+            raise AssertionError("pointer field selected as observed scalar")
         try:
             migration(bpftool, old, changed, "state", "state_v2")
         except ValueError as error:

@@ -31,7 +31,8 @@ cc -O2 -Wall -Wextra -Werror -I"$root/kernel/tools/lib" \
 python3 "$root/tools/componentizer/migrate/version_gen.py" \
   --bpftool "$bpftool" --old-btf "$baseline/eventfd-arena.btf" \
   --new-btf "$work/eventfd-arena-v2.btf" --old-type eventfd_ctx \
-  --new-type eventfd_ctx_v2 --out "$work/eventfd-upgrade.h" \
+  --new-type eventfd_ctx_v2 --observe-field count \
+  --out "$work/eventfd-upgrade.h" \
   --bpf-out "$work/eventfd-upgrade-bpf.h" > "$run/versions.json"
 
 variant="$work/version-run"
@@ -77,9 +78,6 @@ rc=$?
 set -e
 printf '%s\n' "$rc" > "$run/qemu-exit-code.txt"
 test "$rc" -eq 1
-grep -q '^G_VERSION_PROBE retval=305419896 expected=305419896' "$run/guest.log"
-grep -q '^G_VERSION_STAGE old=' "$run/guest.log"
-grep -q '^G_VERSION_ROLLBACK native_count=17 candidate_discarded=1' "$run/guest.log"
-grep -q '^G_VERSION_RC 0' "$run/guest.log"
-grep -q '^G_GUEST_EXIT status=0' "$run/guest.log"
+python3 "$root/tools/componentizer/migrate/version_report.py" \
+  --run "$run" --out "$work/version-check.md"
 printf 'G_VERSION_RUN=%s QEMU_RC=%s\n' "$run" "$rc"

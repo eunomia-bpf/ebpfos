@@ -78,7 +78,14 @@ def one_struct(types, name):
     return found[0]
 
 
-def migration(bpftool, old_path, new_path, old_name, new_name):
+def integer_base(types, type_id):
+    item = types[type_id]
+    while item["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPEDEF", "TYPE_TAG"}:
+        item = types[item["type_id"]]
+    return item
+
+
+def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=None):
     old_types, new_types = types_in(bpftool, old_path), types_in(bpftool, new_path)
     old, new = one_struct(old_types, old_name), one_struct(new_types, new_name)
     old_versions, _ = load_btf(bpftool, old_path)
@@ -119,6 +126,14 @@ def migration(bpftool, old_path, new_path, old_name, new_name):
             raise ValueError(f"added bitfield {name} needs a migration policy")
         added_fields.append((name, member["bits_offset"] // 8,
                              size_of(new_types, member["type_id"])))
+    observed = None
+    if observe_field is not None:
+        copied = next((entry for entry in copies if entry[0] == observe_field), None)
+        if copied is None or copied[3] != 8 or \
+                integer_base(old_types, old_members[observe_field]["type_id"])["kind"] != "INT":
+            raise ValueError("observed field must be a copied eight-byte integer")
+        observed = {"name": observe_field, "old_offset": copied[1],
+                    "new_offset": copied[2], "size": copied[3]}
     lines = [
         "/* Generated from matching BTF layouts; do not edit. */",
         "#pragma once", "#include <errno.h>", "#include <stddef.h>",
@@ -126,6 +141,16 @@ def migration(bpftool, old_path, new_path, old_name, new_name):
         f'#define GM_FROM_VERSION "{next(iter(old_hashes))}"',
         f'#define GM_TO_VERSION "{next(iter(new_hashes))}"',
         f"#define GM_OLD_SIZE {old['size']}", f"#define GM_NEW_SIZE {new['size']}",
+    ]
+    if len(added_fields) == 1:
+        _, offset, size = added_fields[0]
+        lines += [f"#define GM_ADDED_OFFSET {offset}", f"#define GM_ADDED_SIZE {size}"]
+    if observed:
+        lines += [f'#define GM_OBSERVED_NAME "{observed["name"]}"',
+                  f'#define GM_OBSERVED_OLD_OFFSET {observed["old_offset"]}',
+                  f'#define GM_OBSERVED_OFFSET {observed["new_offset"]}',
+                  f'#define GM_OBSERVED_SIZE {observed["size"]}']
+    lines += [
         "static inline int gm_migrate_generated(const void *source, size_t source_size,",
         "                                       void *target, size_t target_size)",
         "{",
@@ -135,17 +160,13 @@ def migration(bpftool, old_path, new_path, old_name, new_name):
         "    if (a < b + GM_NEW_SIZE && b < a + GM_OLD_SIZE) return -EINVAL;",
         "    memset(target, 0, GM_NEW_SIZE);",
     ]
-    if len(added_fields) == 1:
-        name, offset, size = added_fields[0]
-        lines[10:10] = [f"#define GM_ADDED_OFFSET {offset}",
-                        f"#define GM_ADDED_SIZE {size}"]
     for name, src, dst, size in copies:
         lines.append(f"    memcpy((char *)target + {dst}, (const char *)source + {src}, {size}); /* {name} */")
     lines += ["    return 0;", "}", ""]
     return "\n".join(lines), {"from": next(iter(old_hashes)),
                                "to": next(iter(new_hashes)), "copied": len(copies),
                                "added": added_fields, "old_size": old["size"],
-                               "new_size": new["size"]}
+                               "new_size": new["size"], "observed": observed}
 
 
 def main():
@@ -155,19 +176,24 @@ def main():
     parser.add_argument("--new-btf", type=Path, required=True)
     parser.add_argument("--old-type", required=True)
     parser.add_argument("--new-type", required=True)
+    parser.add_argument("--observe-field",
+                        help="copied 64-bit integer to read from the upgraded object")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--bpf-out", type=Path,
                         help="macro-only header for a BPF consumer of one added field")
     args = parser.parse_args()
     source, report = migration(args.bpftool, args.old_btf, args.new_btf,
-                               args.old_type, args.new_type)
+                               args.old_type, args.new_type, args.observe_field)
     args.out.write_text(source)
     if args.bpf_out:
         if len(report["added"]) != 1:
             raise ValueError("BPF header needs exactly one added field")
         _, offset, size = report["added"][0]
         args.bpf_out.write_text(f"#define GM_ADDED_OFFSET {offset}\n"
-                                f"#define GM_ADDED_SIZE {size}\n")
+                                f"#define GM_ADDED_SIZE {size}\n" +
+                                (f'#define GM_OBSERVED_OFFSET {report["observed"]["new_offset"]}\n'
+                                 f'#define GM_OBSERVED_SIZE {report["observed"]["size"]}\n'
+                                 if report["observed"] else ""))
     print(json.dumps(report, sort_keys=True))
 
 
