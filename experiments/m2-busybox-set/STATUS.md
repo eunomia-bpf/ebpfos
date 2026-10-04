@@ -12,4 +12,21 @@ Image, linked IR, `vmlinux`, linker map, BTF, config, guest feature bits, and un
 | --- | ---: | ---: | --- |
 | First standard closure baseline | pending | pending | Exact-image trace and IR join complete; compiler and four-vCPU verifier run next. |
 
+## Current-cohort closure hubs (preflight)
+
+The first standard round's preflight has **737** roots stopped at an unmapped x86 operation: **94** in the root body and **643** solely through a direct-call callee. Each root appears once under its first blocking callee; these are compiler preflight stops, not verifier outcomes. Full [119-hub table](hubs/b691a797-closure.tsv), from `results/m2-canonical-f696-20261004/standard-b691/preflight.tsv`.
+
+| Blocking callee | Roots blocked | First form class |
+| --- | ---: | --- |
+| `_raw_spin_unlock_irqrestore` | 236 | `opcode:sti` |
+| `queue_delayed_work_on` | 54 | `opcode:pushf` |
+| `vprintk_emit` | 36 | `opcode:pushf` |
+| `___slab_alloc` | 34 | `opcode:pushf` |
+| `_raw_spin_unlock_irq` | 34 | `opcode:sti` |
+| `call_rcu` | 34 | `opcode:pushf` |
+| `queue_work_on` | 32 | `opcode:pushf` |
+| `__schedule` | 18 | `opcode:cli` |
+| `flush_tlb_mm_range` | 18 | `opcode:invlpgb` |
+| `get_page_from_freelist` | 11 | `opcode:pushf` |
+
 `run-current.sh` can select lane I's typed-dispatch pass with `M2_TYPED_DISPATCH_PLUGIN` and matching-image `M2_NATIVE_ADDRESSES`. When U lands the per-function cut, record closure and cut modes on this same cohort, including native calls per root. Each completed round gets a first-failure split and a hub table ranked by roots blocked.
