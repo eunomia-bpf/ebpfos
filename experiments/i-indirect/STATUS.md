@@ -410,3 +410,64 @@ Measured movement: **no new canonical delta; the last completed paired result
 remains 276 compiled / 109 admitted / 999, +0 composed canonical functions**.
 This step strengthens the execution evidence for live queries and compiled
 candidate selection. Arena compat provides isolation, not verification.
+
+## Step 9: selected static-key queries
+
+A reproduced gap left `READ_ONCE(key->func)` unmarked when the key address
+was a select rather than one global. Discovery kept copied key initializers;
+dispatch replaced their addresses but emitted an ordinary kernel-pointer
+dereference. The old pass from `810dae37` rejects the final fixture's first
+load with `R1 invalid mem access 'scalar'` in real KVM. Raw:
+`results/i-indirect-20261004/step9/before-final-kvm/guest.log`.
+
+Discovery now follows its existing finite key resolver through selects, PHIs,
+typed table fields and direct caller arguments for these reads too. Metadata
+preserves all possible key names and the dynamically selected address across
+extraction. Dispatch uses that address with the same checked stock helper 113.
+A call unions the installed target sets of its possible keys; an unresolved
+update to any key retains the matching-type universe. Host diagnostics exercise
+two selected keys, an updated target and rejection of an unrelated same-type
+native target without incrementing the counter. The selected call has three
+installed candidates, versus two for the single fixture key. The existing
+transitive adapter and 2,001-input diagnostics still pass. Raw: `host-test.log`
+in the Step 9 directory. No kernel code or verifier semantics changed.
+
+The final selected-key fixture has eight stock-verifier loads and executions
+passing in four-vCPU KVM. Selection reads actual `__SCK__pv_steal_clock`
+(current `kvm_steal_clock`, `ffffffff81277db0`) and
+`__SCK__apic_call_native_eoi` (current `native_apic_msr_eoi`,
+`ffffffff81271690`). Selecting an unreadable key address propagates `-EFAULT`
+and leaves the result unpublished. The compiled callbacks return 24 and 21;
+the native TSC callback is counted once. Counters are 0, 0, 1, 0, 0, 0, 0, 0.
+Raw: `results/i-indirect-20261004/step9/selected-key-read-fault-kvm/guest.log`.
+This is one fixture object with repeated admissions/executions, not eight
+canonical functions. A six-case direct-static-call regression also passes
+(`static-key-kvm/guest.log`); its unmatched real key target faults.
+
+The diagnostic uses the preserved full-config Linux
+`7.1.8-00253-ge2aef8187f19-dirty` image, GCC 13.3.0 / GNU ld 2.42, #85,
+Oct 3 20:06:34. The LLVM compiler is Clang/LLVM 18.1.3; verifier complexity
+remains 1,000,000. Neither final object contains callx or a static-key/trampoline
+BTF import. An earlier seven-case run completed its case assertions but had
+console interleaving in the final exit marker (`selected-key-kvm`); the clean
+repeat (`selected-key-final-kvm`) and final eight-case run are the counted
+diagnostics.
+
+The exact canonical image has been recovered at
+`.build/m2-busybox-canonical/image.bzImage`, SHA-256
+`65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`.
+The lane's rerun helper now uses M2's shared hash-checked cache. The canonical
+retry stops before compilation because the matching linked IR is still absent
+from both its original location and `linked-ir.bc` in the cache. Raw:
+`results/i-indirect-20261004/step9/canonical-rerun-attempt.log`.
+
+Candidate sizes: three per site in the KVM fixtures; three installed targets
+for the host's selected-key call. The last full canonical discovery remains
+222 sites / 142 owners / 64,594 edges / maximum 1,368; static sets 3--965.
+New full-set candidate sizes cannot be measured without the matching IR.
+
+Measured movement: **the selected-key diagnostic moves from stock rejection
+to eight passing loads/executions; this step's canonical delta is unmeasured.
+The last completed paired census remains 276 compiled / 109 admitted / 999,
++0 composed canonical functions**. Arena compat provides isolation, not
+verification.

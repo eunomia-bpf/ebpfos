@@ -21,6 +21,7 @@ __attribute__((noinline)) int component_e(int value) { return value + 31; }
 struct ops one = { a, c }, two = { b, c }, three = { d, c }, four = { e, c };
 struct static_call_key { callback func; unsigned long type; };
 struct static_call_key __SCK__fixture = { a, 1 };
+struct static_call_key __SCK__other = { c, 1 };
 extern int __SCT__fixture(int);
 struct static_call_key __SCK__relay = { __SCT__fixture, 1 };
 extern int __SCT__relay(int);
@@ -32,6 +33,11 @@ __attribute__((section("syscall"), noinline)) int static_entry(int value) {
 }
 __attribute__((section("syscall"), noinline)) int query_entry(int value) {
   return __SCK__fixture.func(value);
+}
+__attribute__((section("syscall"), noinline)) int selected_query_entry(int value, int which) {
+  struct static_call_key *key = which ? &__SCK__other : &__SCK__fixture;
+  callback current = *(callback volatile *)&key->func;
+  return current(value);
 }
 __attribute__((section("syscall"), noinline)) int relay_entry(int value) {
   return __SCT__relay(value);
@@ -76,10 +82,12 @@ typedef int (*callback)(int);
 struct ops { callback first, second; };
 struct static_call_key { callback func; unsigned long type; };
 struct static_call_key __SCK__fixture = { (callback)0x1000, 1 };
+struct static_call_key __SCK__other = { (callback)0x3000, 1 };
 struct static_call_key __SCK__relay = { (callback)0x8000, 1 };
 void __static_call_update(void *key, void *tramp, void *func) { abort(); }
 extern int static_entry(int);
 extern int query_entry(int);
+extern int selected_query_entry(int, int);
 extern int relay_entry(int);
 extern int query_identity_entry(void);
 extern unsigned long query_address_entry(void);
@@ -107,12 +115,17 @@ int main(void) {
   if (__ebpfos_indirect_native_calls != 2001) abort();
   if (static_entry(5) != 12) abort();
   if (query_entry(5) != 12) abort();
+  if (selected_query_entry(5, 0) != 12 || selected_query_entry(5, 1) != -4) abort();
   if (!query_identity_entry() || query_address_entry() != 0x1000) abort();
   if (open_entry((callback)0x8000, 5) != 12) abort();
   if (relay_entry(5) != 12 || open_entry((callback)0xa000, 5) != 12) abort();
   __SCK__fixture.func = (callback)0x2000;
   if (static_entry(5) != 15) abort();
   if (query_entry(5) != 15) abort();
+  if (selected_query_entry(5, 0) != 15 || selected_query_entry(5, 1) != -4) abort();
+  __SCK__other.func = (callback)0x4000;
+  if (selected_query_entry(5, 1) != -14 || __ebpfos_indirect_native_calls != 2001) abort();
+  __SCK__other.func = (callback)0x3000;
   if (query_identity_entry() || query_address_entry() != 0x2000) abort();
   if (relay_entry(5) != 15 || open_entry((callback)0xa000, 5) != 15) abort();
   __SCK__fixture.func = (callback)0x3000;
@@ -127,6 +140,7 @@ int main(void) {
   if (__ebpfos_indirect_native_calls != 2001) abort();
   puts("PASS static call: live key changed target; installed set excludes unrelated same-type function; null faults");
   puts("PASS extracted transitive static adapter: relay follows live target and propagates fault");
+  puts("PASS selected live keys: union of installed target sets; each selected key supplies its current pointer");
   puts("PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects");
 }
 '''
@@ -145,7 +159,7 @@ def main():
         work = Path(name)
         (work / 'source.c').write_text(SOURCE)
         (work / 'host.c').write_text(HOST)
-        (work / 'addresses.tsv').write_text('a 1000\nb 2000\nc 3000\nd 4000\ne 5000\nwide 6000\n__SCT__fixture 8000\n__SCK__fixture 9000\n__SCT__relay a000\n__SCK__relay b000\n')
+        (work / 'addresses.tsv').write_text('a 1000\nb 2000\nc 3000\nd 4000\ne 5000\nwide 6000\n__SCT__fixture 8000\n__SCK__fixture 9000\n__SCT__relay a000\n__SCK__relay b000\n__SCK__other c000\n')
         # Only e has a supplied provider body. An unavailable d export must
         # retain its original native import and count the executed calls.
         (work / 'exports.tsv').write_text('e component_e\nd unavailable_component_d\n')

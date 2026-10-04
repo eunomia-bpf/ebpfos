@@ -36,6 +36,8 @@ def main():
     parser.add_argument('--component-exports', type=Path,
                         help='native-to-provider bindings with bodies supplied in extracted IR')
     parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--cache-dir', type=Path, default=ROOT / '.build/m2-busybox-canonical',
+                        help='reuse the shared hash-checked canonical image and IR')
     parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='pre-abi',
                         help='codegen runs after specialization; pre-abi uses source signatures')
     args = parser.parse_args()
@@ -46,7 +48,10 @@ def main():
     inputs = json.loads((base / 'inputs.json').read_text())
     subprocess.run([sys.executable, str(ROOT / 'experiments/m2-busybox-set/canonical.py'),
                     '--ir', inputs['ir'], '--image', inputs['image'],
+                    '--cache-dir', str(args.cache_dir.resolve()),
                     '--functions-out', str(out / 'functions.txt')], check=True)
+    inputs['ir'] = str(args.cache_dir.resolve() / 'linked-ir.bc')
+    inputs['image'] = str(args.cache_dir.resolve() / 'image.bzImage')
     revision = (base / 'driver-revision.txt').read_text().strip()
     source = subprocess.check_output(['git', 'show', revision +
                                      ':tools/componentizer/whole_kernel/run.py'], cwd=ROOT)

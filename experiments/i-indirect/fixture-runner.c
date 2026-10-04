@@ -65,6 +65,9 @@ int main(void) {
 #ifdef I_STATIC_KERNEL_TARGET
     , compiled_address
 #endif
+#ifdef I_STATIC_SELECTED_QUERY
+    , 1, UINT64_MAX
+#endif
   };
   if (!native) return 1;
   for (unsigned i = 0; i < sizeof(targets) / sizeof(targets[0]); ++i) {
@@ -75,6 +78,9 @@ int main(void) {
     struct state state = {.target = targets[i], .argument = 7};
 #ifdef I_STATIC_KEY
     if (i == 5) state.argument = ~0U;
+#endif
+#ifdef I_STATIC_SELECTED_QUERY
+    if (i >= 6) state.argument = ~0U;
 #endif
     struct bpf_test_run_opts test = {.sz = sizeof(test)};
     uint64_t calls = 0;
@@ -117,6 +123,9 @@ int main(void) {
 #endif
 #ifdef I_STATIC_QUERY_ONLY
     query_success = i == 5;
+#ifdef I_STATIC_SELECTED_QUERY
+    query_success |= i == 6;
+#endif
     if (query_success)
       printf("INDIRECT_STATIC_QUERY_CURRENT address=%llx native_default=%llx kvm=%llx\n",
           (unsigned long long)state.result,
@@ -128,7 +137,13 @@ int main(void) {
 #ifdef I_STATIC_QUERY_ONLY
     // This KVM fixture installs kvm_steal_clock at boot. Checking the updated
     // target catches a copied boot initializer masquerading as a live query.
-    if (query_success && state.result != native_address("kvm_steal_clock")) return 1;
+    if (i == 5 && state.result != native_address("kvm_steal_clock")) return 1;
+#ifdef I_STATIC_SELECTED_QUERY
+    if (i == 6 && state.result != native_address("native_apic_mem_eoi") &&
+        state.result != native_address("native_apic_msr_eoi")) return 1;
+    if (i == 6) printf("INDIRECT_SELECTED_QUERY_CURRENT key=apic_call_native_eoi address=%llx\n",
+        (unsigned long long)state.result);
+#endif
 #endif
     if (i >= 3 && !compiled_success && !query_success &&
         ((int32_t)test.retval != -14 || state.result || calls)) return 1;
@@ -144,6 +159,9 @@ int main(void) {
 #endif
 #ifdef I_STATIC_KERNEL_TARGET
   puts("INDIRECT_COMPILED_KERNEL_TARGET_PASS target=native_steal_clock result=0 native_calls=0");
+#endif
+#ifdef I_STATIC_SELECTED_QUERY
+  puts("INDIRECT_SELECTED_QUERY_PASS keys=2 unreadable_key_fault=1");
 #endif
   return 0;
 }

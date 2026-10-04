@@ -230,16 +230,29 @@ struct Candidates : PassInfoMixin<Candidates> {
     for (MDNode *record : staticCalls->operands())
       staticRecords[cast<MDString>(record->getOperand(0))->getString().str()] = record;
     // static_call_query() and !HAVE_STATIC_CALL already load key->func.
-    // Mark those reads too, including comparisons/returns without a call.
+    // Mark those reads too, including comparisons/returns without a call and
+    // a finite selection of keys. Keep the selected address for the live read.
     for (Function &function : module)
       for (Instruction &instruction : instructions(function))
         if (auto *load = dyn_cast<LoadInst>(&instruction)) {
-          auto *key = dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCastsAndAliases());
-          if (!key || !keyTargets.count(key) || !load->getType()->isPointerTy()) continue;
+          if (!load->getType()->isPointerTy()) continue;
+          std::set<Value *> keys;
+          SmallPtrSet<Value *, 32> active;
+          Value *pointer = load->getPointerOperand()->stripPointerCastsAndAliases();
+          if (!installed(pointer, true, keys, active) || keys.empty()) continue;
+          SmallVector<StringRef> keyNames;
+          for (Value *value : keys) {
+            auto *key = cast<GlobalVariable>(value);
+            keyNames.push_back(key->getName());
+            liveKeys.insert(key);
+          }
+          llvm::sort(keyNames);
+          SmallVector<Metadata *> names;
+          for (StringRef name : keyNames) names.push_back(MDString::get(module.getContext(), name));
           load->setVolatile(true);
-          load->setMetadata("ebpfos.static.key", MDNode::get(module.getContext(),
-              MDString::get(module.getContext(), key->getName())));
-          liveKeys.insert(key);
+          load->setMetadata("ebpfos.static.key", MDNode::get(module.getContext(), names));
+          if (!isa<GlobalVariable>(pointer))
+            load->setMetadata("ebpfos.static.dynamic", MDNode::get(module.getContext(), {}));
         }
     unsigned total = 0;
     for (Function &function : module)
@@ -248,9 +261,11 @@ struct Candidates : PassInfoMixin<Candidates> {
         if (!call || isa<InlineAsm>(call->getCalledOperand())) continue;
         auto *direct = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
         GlobalVariable *key = nullptr;
+        std::set<GlobalVariable *> callKeys;
         if (auto *load = dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts()))
-          if (MDNode *name = load->getMetadata("ebpfos.static.key"))
-            key = module.getGlobalVariable(cast<MDString>(name->getOperand(0))->getString(), true);
+          if (MDNode *names = load->getMetadata("ebpfos.static.key"))
+            for (const MDOperand &name : names->operands())
+              callKeys.insert(module.getGlobalVariable(cast<MDString>(name)->getString(), true));
         if (direct) {
           if (!direct->getName().starts_with("__SCT__")) continue;
           key = module.getGlobalVariable("__SCK__" + direct->getName().drop_front(7).str(), true);
@@ -266,22 +281,35 @@ struct Candidates : PassInfoMixin<Candidates> {
               MDString::get(module.getContext(), key->getName())));
           call->setCalledOperand(current);
           liveKeys.insert(key);
+          callKeys.insert(key);
         }
         SmallVector<Function *> targets;
         Field slot = {nullptr, 0};
         if (auto *load = dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts()))
           slot = field(load->getPointerOperand());
-        bool narrowed = key ? !openKeys.count(key) && !keyTargets[key].empty() :
-            slot.first && slots.count(slot) && !unknown.count(slot);
+        std::set<Function *> installedTargets;
+        bool narrowed = !callKeys.empty();
+        for (GlobalVariable *candidateKey : callKeys) {
+          narrowed &= !openKeys.count(candidateKey) && !keyTargets[candidateKey].empty();
+          installedTargets.insert(keyTargets[candidateKey].begin(), keyTargets[candidateKey].end());
+        }
+        if (callKeys.empty()) narrowed = slot.first && slots.count(slot) && !unknown.count(slot);
         for (Function *target : types[call->getFunctionType()]) {
           if (target->getCallingConv() != call->getCallingConv()) continue;
-          if (narrowed && !(key ? keyTargets[key].count(target) : slots[slot].count(target))) continue;
+          if (narrowed && !(callKeys.empty() ? slots[slot].count(target) : installedTargets.count(target))) continue;
           targets.push_back(target);
         }
         llvm::sort(targets, [](Function *a, Function *b) { return a->getName() < b->getName(); });
         SmallVector<Metadata *> metadata;
-        std::string label = key ? ("static:" + key->getName() + (narrowed ? ":installed" : ":type")).str() :
-            narrowed ? (slot.first->getName() + ":" + Twine(slot.second)).str() : "type";
+        std::string label;
+        if (!callKeys.empty()) {
+          SmallVector<StringRef> names;
+          for (GlobalVariable *candidateKey : callKeys) names.push_back(candidateKey->getName());
+          llvm::sort(names);
+          label = "static:";
+          for (StringRef name : names) { if (label != "static:") label += '|'; label += name; }
+          label += narrowed ? ":installed" : ":type";
+        } else label = narrowed ? (slot.first->getName() + ":" + Twine(slot.second)).str() : "type";
         metadata.push_back(MDString::get(module.getContext(), label));
         for (Function *target : targets) {
           DISubprogram *source = target->getSubprogram();
@@ -549,7 +577,7 @@ static GlobalVariable *counterStorage(Module &module, bool bpf) {
 
 static void readStaticKey(LoadInst *load, StringRef name,
     const std::map<std::string, uint64_t> &addresses,
-    DenseMap<Function *, AllocaInst *> &slots) {
+    DenseMap<Function *, AllocaInst *> &slots, Value *source = nullptr) {
   auto address = addresses.find(name.str());
   if (address == addresses.end()) report_fatal_error("missing native address for static key: " + name);
   Function *owner = load->getFunction();
@@ -568,7 +596,7 @@ static void readStaticKey(LoadInst *load, StringRef name,
   FunctionType *type = FunctionType::get(builder.getInt64Ty(),
       {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
   Value *helper = ConstantExpr::getIntToPtr(builder.getInt64(113), builder.getPtrTy());
-  Value *source = ConstantExpr::getIntToPtr(builder.getInt64(address->second), builder.getPtrTy());
+  if (!source) source = ConstantExpr::getIntToPtr(builder.getInt64(address->second), builder.getPtrTy());
   Value *error = builder.CreateCall(type, helper, {slot, builder.getInt32(8), source});
   Value *current = builder.CreateLoad(load->getType(), slot, "static.current");
   BasicBlock *fault = BasicBlock::Create(owner->getContext(), "static.key.fault", owner, ready);
@@ -597,9 +625,13 @@ struct Dispatch : PassInfoMixin<Dispatch> {
       for (Instruction &instruction : instructions(function))
         if (auto *load = dyn_cast<LoadInst>(&instruction))
           if (load->getMetadata("ebpfos.static.key")) keyLoads.push_back(load);
-    if (bpf) for (LoadInst *load : keyLoads)
+    if (bpf) for (LoadInst *load : keyLoads) {
+      for (const MDOperand &name : load->getMetadata("ebpfos.static.key")->operands())
+        if (!addresses.count(cast<MDString>(name)->getString().str()))
+          report_fatal_error("missing native address for static key: " + cast<MDString>(name)->getString());
       readStaticKey(load, cast<MDString>(load->getMetadata("ebpfos.static.key")->getOperand(0))->getString(),
-                    addresses, keySlots);
+                    addresses, keySlots, load->getMetadata("ebpfos.static.dynamic") ? load->getPointerOperand() : nullptr);
+    }
     std::map<std::string, MDNode *> staticCalls;
     if (NamedMDNode *inventory = module.getNamedMetadata("ebpfos.static.calls"))
       for (MDNode *record : inventory->operands())

@@ -19,6 +19,9 @@ typed table fields and direct caller arguments. An unresolved update retains
 the matching-type universe. Calls read the key's current function rather than
 copying its initial target. Direct `static_call_query()` function-field reads,
 including comparisons and returned pointers, use the same live-key read.
+When the read selects among resolvable keys, it reads the selected native
+address and unions their installed target sets. An unresolved update to any
+of those keys keeps the full matching-type set.
 Call-instruction metadata preserves adapter inventories across extraction
 without adding whole-LTO definitions or changing function numbering. Each site
 carries the transitive adapter graph reachable from its candidates, avoiding

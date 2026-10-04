@@ -9,6 +9,9 @@ struct static_call_key { void *func; unsigned long type; };
 // Candidate discovery removes this diagnostic initializer; dispatch reads the
 // native key with the stock helper. No copy reaches the loaded component.
 struct static_call_key __SCK__pv_steal_clock = { 0, 1 };
+#ifdef I_STATIC_SELECTED_QUERY
+struct static_call_key __SCK__apic_call_native_eoi = { 0, 1 };
+#endif
 extern u64 __SCT__pv_steal_clock(u32);
 #ifdef I_STATIC_KERNEL_TARGET
 // Body supplied by automatic C compilation and ordinary IR composition.
@@ -35,7 +38,14 @@ __attribute__((section("syscall"), used)) int fixture(void *context) {
 #ifdef I_STATIC_KEY
   if (fixture_state.argument == ~0U) {
 #ifdef I_STATIC_QUERY_ONLY
+#ifdef I_STATIC_SELECTED_QUERY
+    struct static_call_key *key = fixture_state.target ?
+        &__SCK__apic_call_native_eoi : &__SCK__pv_steal_clock;
+    if ((u64)fixture_state.target == ~0ULL) key = (void *)0;
+    fixture_state.result = (u64)*(void *volatile *)&key->func;
+#else
     fixture_state.result = (u64)__SCK__pv_steal_clock.func;
+#endif
 #elif defined(I_STATIC_QUERY)
     fixture_state.result = ((callback)__SCK__pv_steal_clock.func)(0);
 #else
