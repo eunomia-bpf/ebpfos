@@ -176,7 +176,12 @@ struct Inventory : PassInfoMixin<Inventory> {
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);
           if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) {
-            out << "asm\t" << encodeBase64(assembly->getAsmString()) << '\t'
+            StringRef lookupAsm = assembly->getAsmString();
+            if (MDNode *record = call->getMetadata("u.original.asm"))
+              if (record->getNumOperands() == 1)
+                if (auto *saved = dyn_cast<MDString>(record->getOperand(0)))
+                  lookupAsm = saved->getString();
+            out << "asm\t" << encodeBase64(lookupAsm) << '\t'
                 << encodeBase64(assembly->getConstraintString()) << '\t'
                 << encodeBase64(sig.str()) << '\t' << F.getName() << '\t'
                 << (assembly->hasSideEffects() ? 1 : 0) << '\t'

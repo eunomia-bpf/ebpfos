@@ -577,3 +577,33 @@ compiler lowering landed, so no new KVM opcode batch or canonical rerun was
 performed. **The measured movement is zero roots unblocked and zero newly
 composed functions; the last canonical result remains 265/1,031 BPF compiled
 and 101/1,031 stock-verifier admitted.**
+
+## Feature-selected TLB preflight diagnostic
+
+The pinned four-vCPU guest feature vector has `X86_FEATURE_INVLPGB` bit 419
+clear. In the matching linked IR, `flush_tlb_kernel_range` reaches its
+`INVLPGB64` and `TLBSYNC` sites only through a `cpu_feature_enabled()`
+alternative. U's existing section pass plus `simplifycfg,adce` removes those
+sites on the pinned feature vector. P inventory now preserves the
+`u.original.asm` lookup key after selection, matching P lower's existing
+behavior; a focused inventory test passes.
+
+Paired host preflights used the same 20,895-function graph and machine
+lowering table. Feature selection reduced directly unmapped functions from
+1,130 to 1,103 and blocked closures from 12,590 to 12,578. Among the 1,031
+canonical roots, blocked roots changed from 737 to 736: `choose_new_asid` was
+the only newly clear root, with none newly blocked. The first-reason TLB hub
+counts changed from `flush_tlb_kernel_range` 1 to 0 and
+`flush_tlb_mm_range` 18 to 19 as other blockers became first. This is a
+preflight diagnostic, not a compiler result. Raw forms, paired preflights and
+root delta are in `results/p-kop-opcodes/feature-selected-preflight-20261004/`.
+
+The normal one-function compiler run with preflight disabled then stopped
+`choose_new_asid` at `unmapped_inline_asm` (`percpu_access:
+typed_pointer_proof_needed`); it produced no BPF object and did not reach
+the verifier or KVM execution. Raw output is in
+`results/p-kop-opcodes/feature-selected-single-20261004/`. No KOperation
+descriptor landed, and the standard driver still preflights the unselected
+whole IR. **Measured BPF/admission/composed gain is zero; the last full-set
+canonical result remains 265/1,031 compiled and 101/1,031 stock-verifier
+admitted.**

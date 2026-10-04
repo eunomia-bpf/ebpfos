@@ -25,6 +25,14 @@ bindings described below. The manifest's concrete encoding is the descriptor
 ABI exemplar; a source instruction with different register allocation must
 be normalized through its MC operands to that ABI, never matched by text.
 
+When U selects a CPU alternative, P's inventory now records the
+`u.original.asm` lookup key that P's lowering pass already uses. A preflight
+over feature-selected IR must run CFG cleanup before inventory and use the
+same machine lowering table as compilation. The current standard driver
+still inventories the original whole IR, so its first-reason hub counts can
+include instructions on unreachable guest-feature branches. This metadata
+alignment is not a KOperation recipe or an admission result.
+
 `llvm.read_register.i64` and `llvm.write_register.i64` in the measured IR use
 metadata `rsp`. Map them to register-read and register-write machine operations
 with the bound `RSP` operand. They need a stack ownership and continuation
