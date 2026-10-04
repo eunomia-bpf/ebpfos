@@ -6,6 +6,25 @@ if [ "$#" -ne 5 ]; then
   exit 2
 fi
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+manifest=$root/experiments/m2-busybox-set/canonical.json
+canonical_input() {
+  python3 - "$manifest" "$1" <<'PY'
+import json
+import sys
+print(json.load(open(sys.argv[1]))[sys.argv[2]])
+PY
+}
+M2_CUT_NATIVE_CALLEES=${M2_CUT_NATIVE_CALLEES:-1}
+case $M2_CUT_NATIVE_CALLEES in
+  0|1) ;;
+  *) echo "M2_CUT_NATIVE_CALLEES must be 0 or 1" >&2; exit 2 ;;
+esac
+M2_NATIVE_ADDRESSES=${M2_NATIVE_ADDRESSES:-$(canonical_input native_addresses)}
+M2_KOP_IDS=${M2_KOP_IDS:-$(canonical_input koperation_ids)}
+M2_SECTION_CONVENTIONS=${M2_SECTION_CONVENTIONS:-1}
+if [ "$M2_SECTION_CONVENTIONS" = 1 ]; then
+  M2_SECTION_FEATURES=${M2_SECTION_FEATURES:-$(canonical_input feature_bits)}
+fi
 ir=$1
 image=$2
 pairs=$3

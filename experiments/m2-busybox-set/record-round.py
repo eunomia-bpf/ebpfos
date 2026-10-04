@@ -31,6 +31,29 @@ def original_ir(run, inputs):
     return json.loads(origin.read_text())["ir"] if origin.exists() else inputs["ir"]
 
 
+def denied_native_imports(guest_logs):
+    """Count load cases rejected for an unregistered native kfunc."""
+    denied = set()
+    for log in guest_logs:
+        current = None
+        for line in log.read_text(errors="replace").splitlines():
+            begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
+            object_line = re.search(
+                r"(?:^OBJECT |^libbpf: (?:loading object from|license of) )"
+                r"/objects/(\d+)__unit__closure\.o", line)
+            if begin:
+                current = begin.group(1)
+            elif object_line and object_line.group(1) != current:
+                current = object_line.group(1)
+            if "calling kernel function " in line and " is not allowed" in line:
+                if current is None:
+                    raise SystemExit(f"native import denial has no case: {log}")
+                denied.add(current)
+            if "F_CASE_END " in line:
+                current = None
+    return len(denied)
+
+
 @cache
 def encoded_opcode(line):
     if not re.fullmatch(r"\.byte\s+(?:0x[0-9a-fA-F]+\s*,\s*)*0x[0-9a-fA-F]+", line):
@@ -121,6 +144,7 @@ def main():
         if (log.parent / "kernel-image.sha256").read_text().split()[0] != \
                 manifest["image_sha256"]:
             raise SystemExit(f"wrong guest image: {log}")
+    import_rejections = denied_native_imports(guests)
 
     landing = subprocess.check_output(
         ["git", "rev-parse", args.landing + "^{commit}"], cwd=ROOT,
@@ -163,15 +187,24 @@ def main():
     driver_file = run / "driver-revision.txt"
     driver = driver_file.read_text().strip()[:12] if driver_file.exists() else "unrecorded"
     feature_hash = inputs.get("section_features_sha256")
-    identity = (f"pass `{inputs['revision'][:12]}`, driver `{driver}`, "
+    cut = inputs.get("cut_native_callees", False)
+    identity = (f"{'per-function cut' if cut else 'whole closure'}, "
+                f"pass `{inputs['revision'][:12]}`, driver `{driver}`, "
                 f"sections {'on' if inputs.get('section_conventions') else 'off'}"
                 + (f", guest features `{feature_hash[:12]}`" if feature_hash else ""))
+    native_sites = (f"static native sites: "
+                    f"{sum(int(row['native_calls']) for row in coverage if row['bpf_codegen'] == 'pass')} "
+                    f"in compiled objects, "
+                    f"{sum(int(row['native_calls']) for row in coverage if row['verified'] == 'pass')} "
+                    f"in admitted objects; " if cut else "")
     line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/{len(names)}**, stock verified "
             f"**{verified}/{len(names)}** (ordinary {baseline_compiled}/{baseline_verified}; "
             f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d})"
             f"{change}; "
             f"first failures: {residue}; x86 opcode/section "
             f"split: {leading} ([all](residue/{split_path.name})); "
+            f"denied native imports: {import_rejections} load cases; "
+            f"{native_sites}"
             f"{len(guests)} four-vCPU KVM batches; raw `{run.relative_to(ROOT)}`. "
             "Arena compat isolates; it does not verify.\n")
     status = LANE / "STATUS.md"
@@ -181,7 +214,8 @@ def main():
     with status.open("a") as stream:
         stream.write(line)
     print(f"landing={landing[:12]} functions={len(names)} bpf={compiled} "
-          f"verified={verified} x86={sum(split.values())}")
+          f"verified={verified} x86={sum(split.values())} "
+          f"denied_native_imports={import_rejections}")
 
 
 if __name__ == "__main__":

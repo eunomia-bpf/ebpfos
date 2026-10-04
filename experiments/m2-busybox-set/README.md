@@ -11,18 +11,16 @@ is archived under `cohorts/999-515e6c58c/`; its counts have a different
 denominator. `canonical.py` checks the current image and IR before each
 `run-current.sh` census.
 
-The pinned first standard baseline used `M2_PASS_REVISION=b691a797`,
-`M2_DRIVER_REVISION=b691a797`, `M2_ROOT_REVISION=b691a797`,
-`M2_SECTION_CONVENTIONS=1`, and the manifest's `feature_bits` and
-`koperation_ids` paths. Pass the manifest's `ir`, `image`, `bound_pairs` and
-`p_source_table` values as the first four positional `run-current.sh` inputs,
-followed by a fresh raw output directory. A lane I round additionally sets
-`M2_TYPED_DISPATCH_PLUGIN` and the manifest's `native_addresses` path.
-A per-function cut round sets `M2_CUT_NATIVE_CALLEES=1` and
-`M2_NATIVE_ADDRESSES` to that same matching-image path, with
-`M2_DRIVER_REVISION=0679b774` or a later commit containing U's cut. The
-typed plugin is optional in cut mode; the committed driver otherwise builds
-the indirect pass from `M2_PASS_REVISION`.
+`run-current.sh` now uses the per-function native-callee cut by default. It
+reads the matching-image native addresses, guest feature bits and KOperation
+IDs from `canonical.json`, and enables section conventions. Pass the manifest's
+`ir`, `image`, `bound_pairs` and `p_source_table` paths as its first four
+arguments, followed by a fresh raw output directory. Pin `M2_PASS_REVISION`,
+`M2_DRIVER_REVISION` and `M2_ROOT_REVISION` to one committed revision for a
+reproducible round. Set `M2_CUT_NATIVE_CALLEES=0` for the whole-closure
+comparison; the first closure baseline pinned all three revisions to
+`b691a797`. An optional `M2_TYPED_DISPATCH_PLUGIN` selects a built lane I
+pass; the cut otherwise builds it from `M2_PASS_REVISION`.
 
 The recipes below document earlier measurement cohorts and their historical
 inputs.
