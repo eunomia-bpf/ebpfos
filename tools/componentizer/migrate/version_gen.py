@@ -159,9 +159,9 @@ def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=Non
     observed = None
     if observe_field is not None:
         copied = next((entry for entry in copies if entry[0] == observe_field), None)
-        if copied is None or copied[3] != 8 or \
+        if copied is None or copied[3] not in {4, 8} or \
                 integer_base(old_types, old_members[observe_field]["type_id"])["kind"] != "INT":
-            raise ValueError("observed field must be a copied eight-byte integer")
+            raise ValueError("observed field must be a copied four- or eight-byte integer")
         observed = {"name": observe_field, "old_offset": copied[1],
                     "new_offset": copied[2], "size": copied[3]}
     lines = [
@@ -170,6 +170,8 @@ def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=Non
         "#include <stdint.h>", "#include <string.h>",
         f'#define GM_FROM_VERSION "{next(iter(old_hashes))}"',
         f'#define GM_TO_VERSION "{next(iter(new_hashes))}"',
+        f'#define GM_OLD_TYPE "{old_name}"',
+        f'#define GM_NEW_TYPE "{new_name}"',
         f"#define GM_OLD_SIZE {old['size']}", f"#define GM_NEW_SIZE {new['size']}",
     ]
     if len(added_fields) == 1:

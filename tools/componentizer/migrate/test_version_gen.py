@@ -44,10 +44,18 @@ def main():
                                       "new_offset": 8, "size": 8}
         assert "#define GM_OBSERVED_OFFSET 8" in source
         assert "memcpy((char *)target + 0, (const char *)source + 0, 8)" in source
+        old32, safe32 = root / "old32.json", root / "safe32.json"
+        for source_path, target_path in ((old, old32), (safe, safe32)):
+            layout = json.loads(source_path.read_text())
+            layout["types"][4]["members"][1]["type_id"] = 1
+            target_path.write_text(json.dumps(layout))
+        _, narrow_report = migration(bpftool, old32, safe32,
+                                     "state", "state_v2", "count")
+        assert narrow_report["observed"]["size"] == 4
         try:
             migration(bpftool, old, safe, "state", "state_v2", "callback")
         except ValueError as error:
-            assert "copied eight-byte integer" in str(error)
+            assert "copied four- or eight-byte integer" in str(error)
         else:
             raise AssertionError("pointer field selected as observed scalar")
         try:

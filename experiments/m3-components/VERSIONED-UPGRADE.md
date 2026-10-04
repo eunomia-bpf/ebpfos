@@ -1,4 +1,34 @@
-# Versioned live eventfd state trial
+# Versioned live state trials
+
+## Canonical `pipe_buffer` child object
+
+The pinned canonical BTF and G's pipe arena BTF give `pipe_buffer` the same
+layout version,
+`1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77`.
+`run-pipe-version-kvm.sh` generates `pipe_buffer_v2` by adding an eight-byte
+`component_epoch` field at byte 40. The generated migration copies all six
+old BTF fields, including the four-byte `len` field, into the 48-byte layout;
+the new version is
+`0e6f4ba29d916c367d3fd53af2391b54b0bdd3ece37642afd07957b0388c111e`.
+
+In a four-vCPU KVM guest, G quiesced a live pipe and exported its graph. The
+workload selected the one live `pipe_buffer` whose copied `len` was 13, staged
+the generated migration in the arena, and set the new field to 305419896.
+Stock-verifier-admitted BPF read the copied length and new field, then
+incremented both in the staged copy; read-back returned the updated XOR. A
+write to the same pipe stayed blocked behind the route gate. After abort, the
+native pipe returned the original 13 bytes followed by that writer's byte.
+The guest reported `G_PIPE_VERSION_RC 0` and `G_GUEST_EXIT status=0`. Raw:
+`results/m3-pipe-version-canonical-20261004/guest.log`, `versions.json`,
+`canonical-match.json`, and `qemu-exit-code.txt`.
+
+This ties the migration layout to a type in the pinned manifest. The guest
+uses G's migration-enabled kernel variant; the layout hash comparison checks
+the type relationship across the two images. It stages and aborts the child
+object, without publishing a replacement pipe provider or changing the whole
+exported pipe graph to the new layout.
+
+## Earlier eventfd trial
 
 The generated BTF layout adds `component_epoch` at byte 48 (8 bytes) to
 `eventfd_ctx_v2`. The old arena layout version is `da60cf81c63c87ccd6fde849388784cf50516954fa5910648ad2950f73eda19d`;

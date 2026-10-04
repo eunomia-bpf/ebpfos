@@ -104,7 +104,7 @@ appears in exactly one candidate object's field, every observed direct
 registrar writes that object type, and every typed callback takes that object
 as its first argument. Conflicting typed stores still prevent this inference.
 
-## BTF versioned live-state trial
+## BTF versioned live-state trials
 
 Run `sh experiments/m3-components/run-version-kvm.sh`. It reuses G's existing
 eventfd route-gate fixture, generating `eventfd_ctx_v2` by adding one field
@@ -120,3 +120,12 @@ write completes, and checks the original count. The runner uses four vCPUs
 and writes small raw logs to `results/m3-component-version-gate-20261004/`; build
 outputs stay in `.build/m3-g-migrate/`. The generated result is in
 `VERSIONED-UPGRADE.md`.
+
+Run `sh experiments/m3-components/run-pipe-version-kvm.sh` to migrate one
+live `pipe_buffer` child from a quiesced pipe. The runner checks that the old
+arena BTF layout hash equals the `pipe_buffer` hash in the pinned canonical
+BTF, generates the added-field migration, and stages the child in the arena.
+Admitted BPF reads and mutates it while a concurrent pipe write is gated;
+abort resumes the native pipe and verifies its bytes. Raw output stays in
+`results/m3-pipe-version-canonical-20261004/`. This trial does not publish a
+replacement pipe provider.

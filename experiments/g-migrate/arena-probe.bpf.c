@@ -58,10 +58,30 @@ static __attribute__((noinline)) u32 digest(u64 handle)
 }
 
 #ifdef G_VERSION_PROBE
-#include "eventfd-upgrade-bpf.h"
-#if GM_ADDED_SIZE != 8 || GM_OBSERVED_SIZE != 8
-#error "version probe expects eight-byte added and copied fields"
+#ifndef G_VERSION_HEADER
+#define G_VERSION_HEADER "eventfd-upgrade-bpf.h"
 #endif
+#include G_VERSION_HEADER
+#if GM_ADDED_SIZE != 8 || (GM_OBSERVED_SIZE != 4 && GM_OBSERVED_SIZE != 8)
+#error "version probe expects an eight-byte addition and four/eight-byte copied field"
+#endif
+static __attribute__((always_inline)) u64 observed(u8 __arena *root)
+{
+#if GM_OBSERVED_SIZE == 4
+	return *(u32 __arena *)(root + GM_OBSERVED_OFFSET);
+#else
+	return *(u64 __arena *)(root + GM_OBSERVED_OFFSET);
+#endif
+}
+
+static __attribute__((always_inline)) void set_observed(u8 __arena *root, u64 value)
+{
+#if GM_OBSERVED_SIZE == 4
+	*(u32 __arena *)(root + GM_OBSERVED_OFFSET) = (u32)value;
+#else
+	*(u64 __arena *)(root + GM_OBSERVED_OFFSET) = value;
+#endif
+}
 SEC("syscall") int g_version_probe(void *ctx)
 {
 	u64 handle = 1003;
@@ -74,7 +94,7 @@ SEC("syscall") int g_version_probe(void *ctx)
 		return 0;
 	root = arena_address(*offset);
 	added = *(u64 __arena *)(root + GM_ADDED_OFFSET);
-	copied = *(u64 __arena *)(root + GM_OBSERVED_OFFSET);
+	copied = observed(root);
 	return (u32)(added ^ copied);
 }
 
@@ -90,9 +110,9 @@ SEC("syscall") int g_version_mutate(void *ctx)
 		return 0;
 	root = arena_address(*offset);
 	added = *(u64 __arena *)(root + GM_ADDED_OFFSET) + 1;
-	copied = *(u64 __arena *)(root + GM_OBSERVED_OFFSET) + 1;
+	copied = observed(root) + 1;
 	*(u64 __arena *)(root + GM_ADDED_OFFSET) = added;
-	*(u64 __arena *)(root + GM_OBSERVED_OFFSET) = copied;
+	set_observed(root, copied);
 	return (u32)(added ^ copied);
 }
 #else
