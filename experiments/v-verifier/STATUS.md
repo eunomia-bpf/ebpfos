@@ -1,8 +1,67 @@
 # Verifier rejection lane, 2026-10-03
 
-## Invalid map-export diagnostic and later barriers (2026-10-04)
+## Current integrated cut decision table (2026-10-04)
 
-The current **valid** V selected cut is **867 compiled / 175 diagnostic
+The pinned 1,031-function cut has **867 compiled / 187 stock-verifier
+diagnostic admissions / 680 rejected** in nine completed four-vCPU KVM
+batches. Its [per-function decision table](cut-decision-table-integrated.tsv)
+records every rejected function, exact terminal guest message, source
+pattern, first-barrier class, and BTF-typed-entry effect. The first-barrier
+split is **(a) 95 lost type/provenance / (b) 50 source proof / (c) 535
+import, loader, map, or emitted-form**. Of (c), 297 are denied native
+kfuncs, 85 emitted forms, 68 native-data relocations, and 29 missing extern
+BTF names. The forms are 64 indirect `callx`, 18 invalid R11, and three
+helper-ended entries. The matching-source registration image is SHA-256
+`290bfa776d8feb92106ecd7426152d8d6f0d9b8bd373e8afb63cc213b984bab6`;
+the frozen integrated static libbpf archive is SHA-256
+`cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
+Raw cases and guest logs are in
+`results/v-cut-forms-20261004/corrected-map-callx-integrated-load/`.
+
+This selection combines I's corrected map-symbol relocations (`bf5f1c62`)
+with V's previously verified indirect-dispatch retry for
+`special_mapping_close`. The focused same-guest pair in
+`results/v-cut-forms-20261004/special_mapping_close-pair-load/` rejects
+the base object with `unknown opcode 8d` and admits the retry. Its optimized
+diagnostic entry does not execute the source indirect call, so this is an
+admission, not a composed execution result.
+
+All **95** (a) rows were tested with the matching-image BTF-typed entry:
+**87 compiled / 0 admitted**. The first diagnostic changed for 80, stayed
+the same for seven, and eight failed codegen. The typed entry reached a
+subsequent verifier access or operation decision without an import or
+loader stop for **63** rows: 51 scalar dereferences, seven per-CPU pointer
+cases, four map-pointer arithmetic cases, and one container-offset case.
+None passed. The four scalar cases newly exposed by correct map identities
+compiled 3/4 and admitted none; the later integrated loader exposed four
+more, compiled 2/4 and admitted none. Their retained guest logs are under
+`results/v-cut-forms-20261004/type-after-corrected-map-fentry/`,
+`type-after-lease-fentry/`, and `type-after-integrated-fentry/`. All typed
+trials used the same effective pinned compiler inputs. No runtime-checked
+fallback is counted as verification.
+
+The two additional emitted-form cases exposed by correct map identities,
+`lookup_open` (R11) and `evict` (`callx`), were retried with the existing
+generic static-stack and indirect-dispatch passes. Both retries stopped at
+P-owned inline-assembly codegen before emitting an object; neither was
+selected. The original 30 emitted-form cases and their two admitted
+diagnostic retries are documented below. No composed BusyBox run or new
+workload `D_L` result was measured.
+
+The 867/187 count uses one frozen integrated libbpf archive. A full load
+that used a shared archive while it was being rebuilt also printed 187;
+that run is diagnostic and excluded. A separate matched loader pair on
+these same 867 objects used U's frozen control and arena-release archives:
+**160 admitted, (a)/(b)/(c) 53/30/624 → 172 admitted, 58/30/607**,
+with 12 gains and no losses. Those two archives skip a native-data map
+section used by this selection, causing 164 and 170 invalid-map-fd first
+failures respectively; they are evidence for the arena-lease delta, not
+the current type-proof frontier. Raw: `results/v-cut-forms-20261004/`
+`corrected-map-callx-{control,lease}-load/`.
+
+## Earlier invalid map-export diagnostic (2026-10-04)
+
+Before the corrected map and loader steps, V's selected cut was **867 compiled / 175 diagnostic
 admissions / 692 rejected**, with first barriers **(a) 79 / (b) 43 / (c)
 570**; its complete decision table is below. I's later 867/174 map-export
 load was invalidated: section-symbol relocations bound private maps to the
@@ -71,10 +130,10 @@ no executable R11 instruction. A four-case matching-image KVM load admitted
 dereference, and one indirect `callx`. Raw objects and guest output are in
 `results/v-cut-forms-20261004/r11-after-map/` and
 `results/v-cut-forms-20261004/r11-after-map-load/`. No verified retry was
-selected. The last valid full cohort remains **867/175**, with
+selected. At that step, the valid full cohort remained **867/175**, with
 **(a) 79 / (b) 43 / (c) 570**; no composed BusyBox run was performed.
 
-## Decision table for V's valid selected cut (2026-10-04)
+## Decision table for V's earlier selected cut (2026-10-04)
 
 The original publish-before-trial census was **867 compiled / 173 admitted /
 694 rejected** on U's provider-selected, wide-ABI-retried cut. After the

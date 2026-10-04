@@ -110,6 +110,8 @@ def classify(kind, message, origin):
         return "b", "preemption_scope", "source effect scope", "V"
     if "map is exclusively owned" in message:
         return "c", "map_ownership", "BPF map ownership or lifetime", "U"
+    if re.search(r"fd \d+ is not pointing to valid bpf_map", message):
+        return "c", "invalid_map_fd", "map relocation or loader supplied an invalid map FD", "I"
     if "known opcode" in message:
         return "c", "invalid_bpf_form", "indirect function pointer emitted as BPF callx", "V"
     if "R11 is invalid" in message:
