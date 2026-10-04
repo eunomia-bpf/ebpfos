@@ -120,12 +120,53 @@ def reconcile(coverage, bindings, runs, output, manifest):
     print("reconciled=" + ",".join(changes))
 
 
+def audit_full_load(folder, coverage, manifest):
+    expected = {row["id"]: row for row in coverage
+                if row["bpf_codegen"] == "pass"}
+    loaded = table(folder / "coverage.tsv")
+    if len(loaded) != len(expected) or {row["id"] for row in loaded} != set(expected):
+        raise SystemExit("full guest load does not cover every compiled object")
+    guests = {}
+    for row in loaded:
+        ident = row["id"]
+        if row["function"] != expected[ident]["function"] or \
+                row["verified"] != expected[ident]["verified"]:
+            raise SystemExit(f"full guest load differs at {ident}")
+        number = row["guest"]
+        if number not in guests:
+            guest = folder / f"guest-{number}"
+            data = (guest / "guest.log").read_text(errors="replace")
+            if (guest / "kernel-image.sha256").read_text().split()[0] != \
+                    manifest["image_sha256"] or \
+                    (guest / "qemu-exit-code.txt").read_text().strip() != "0" or \
+                    "F_GUEST_END" not in data or \
+                    "smp: Brought up 1 node, 4 CPUs" not in data:
+                raise SystemExit(f"incomplete or wrong-image four-CPU load: {guest}")
+            guests[number] = data
+        if row["verified"] == "pass":
+            data = guests[number]
+            begin = data.find(f"F_CASE_BEGIN {ident}__unit__closure")
+            end = data.find(f"F_CASE_END {ident}__unit__closure", begin + 1)
+            if begin < 0 or end < 0:
+                raise SystemExit(f"admitted case has incomplete markers: {ident}")
+            case = data[begin:end]
+            if not re.search(r"^LOAD_RESULT 0\s*$", case, re.M) or \
+                    not re.search(rf"^F_CASE_RC {ident}__unit__closure 0\s*$",
+                                  case, re.M):
+                raise SystemExit(f"admitted case lacks successful load: {ident}")
+    print(f"full_load_guests={len(guests)} full_load_objects={len(loaded)} "
+          f"full_load_admitted={sum(row['verified'] == 'pass' for row in loaded)} "
+          "full_load_mismatches=0")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("selection", type=Path)
     parser.add_argument("--x86-residue", type=Path)
     parser.add_argument("--reconcile-from", type=Path, action="append", default=[])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--full-load", type=Path,
+                        help="fresh complete KVM load of every selected object")
     args = parser.parse_args()
     manifest, names = selection()
     coverage = table(args.selection / "coverage.tsv")
@@ -174,6 +215,8 @@ def main():
     if any(row["bpf_codegen"] == "pass" and row["verified"] == "not_run"
            for row in coverage):
         raise SystemExit("compiled object lacks a guest verdict")
+    if args.full_load:
+        audit_full_load(args.full_load, coverage, manifest)
     print(f"functions={len(names)} compiled={compiled} admitted={admitted} "
           f"selected_import_denials={chosen} "
           f"source_guest_batches={sum(source.batches for source in cases.values())} "

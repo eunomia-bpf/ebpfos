@@ -111,6 +111,9 @@ only when that case logged both `LOAD_RESULT 0` and a zero case return. This
 recovers successful loads whose `PROGRAM PASS` line was interrupted by console
 output; the output holds a new coverage and binding table and reuses the
 already tested objects.
+Pass `--full-load RAW_LOAD` when the selected objects have also been loaded
+together in fresh pinned-image KVM batches; it compares every compiled
+root's verdict and independently checks the successful guest cases.
 
 ## Matching-image LTO execution set
 
