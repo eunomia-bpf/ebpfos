@@ -386,7 +386,8 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
 }
 
 static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target,
-                                  bool allowOffsetRead = false) {
+                                  bool allowOffsetRead = false,
+                                  bool allowDynamic = false) {
   SmallVector<GEPOperator *, 4> offsets;
   Value *base = target->stripPointerCasts();
   while (auto *ge = dyn_cast<GEPOperator>(base)) {
@@ -394,19 +395,24 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target,
     base = ge->getPointerOperand()->stripPointerCasts();
   }
   auto *global = dyn_cast<GlobalVariable>(base);
-  if (!global ||
-      (!global->getSection().starts_with(".data..percpu") &&
-      !global->getMetadata("ebpfos.percpu_ksym")) ||
-      (global->getName() == "this_cpu_off" && !allowOffsetRead))
+  if (global) {
+    if ((!global->getSection().starts_with(".data..percpu") &&
+         !global->getMetadata("ebpfos.percpu_ksym")) ||
+        (global->getName() == "this_cpu_off" && !allowOffsetRead))
+      return nullptr;
+    // U runs first. It marks globals already converted for its own imports;
+    // convert any remaining named per-CPU global before emitting helper 154.
+    global->setInitializer(nullptr);
+    global->setLinkage(GlobalValue::ExternalLinkage);
+    global->setVisibility(GlobalValue::DefaultVisibility);
+    global->setSection(".ksyms");
+    global->setMetadata("ebpfos.percpu_ksym",
+                        MDNode::get(global->getContext(), {}));
+  } else if (!allowDynamic || !base->getType()->isPointerTy()) {
     return nullptr;
-  // U runs first. It marks globals already converted for its own imports;
-  // convert any remaining named per-CPU global before emitting helper 154.
-  global->setInitializer(nullptr);
-  global->setLinkage(GlobalValue::ExternalLinkage);
-  global->setVisibility(GlobalValue::DefaultVisibility);
-  global->setSection(".ksyms");
-  global->setMetadata("ebpfos.percpu_ksym",
-                      MDNode::get(global->getContext(), {}));
+  }
+  // For a dynamic per-CPU operand the stock verifier must prove the helper's
+  // ARG_PTR_TO_PERCPU_BTF_ID input. No cast can manufacture that provenance.
   FunctionType *type = FunctionType::get(builder.getPtrTy(),
                                          {builder.getPtrTy()}, false);
   Value *helper = ConstantExpr::getIntToPtr(
@@ -1049,7 +1055,10 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(
           instruction.getOperand(4).getReg())) != "GS")
     return false;
-  if (gs && (
+  Value *memoryBase = memory->stripPointerCasts();
+  while (auto *ge = dyn_cast<GEPOperator>(memoryBase))
+    memoryBase = ge->getPointerOperand()->stripPointerCasts();
+  if (gs && isa<GlobalVariable>(memoryBase) && (
       getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
           < bits / 8))
     return false;
@@ -1066,7 +1075,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory);
+    memory = gsCurrentCpuPointer(builder, memory, false, true);
     if (!memory) return false;
   }
   if (memoryClobber) {

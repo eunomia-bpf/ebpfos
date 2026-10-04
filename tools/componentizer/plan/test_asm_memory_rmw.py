@@ -137,7 +137,10 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if (out / "negative-lifted.ll").read_text().count(' asm ') != 4:
+        negative = (out / "negative-lifted.ll").read_text()
+        if negative.count(' asm ') != 3 or \
+                'define void @segment_memory' not in negative or \
+                'inttoptr (i64 154 to ptr)' not in negative:
             raise RuntimeError("a guarded memory RMW form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")

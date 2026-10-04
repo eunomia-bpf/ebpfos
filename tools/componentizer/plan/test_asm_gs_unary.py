@@ -12,6 +12,7 @@ typedef unsigned long long u64;
 u32 named __attribute__((section(".data..percpu")));
 u64 named64 __attribute__((section(".data..percpu")));
 void lift_inc32(void) { asm volatile("incl %%gs:%0" : "+m"(named)); }
+void lift_dynamic(u32 *p) { asm volatile("incl %%gs:%0" : "+m"(*p)); }
 void lift_dec32(void) { asm volatile("decl %%gs:%0" : "+m"(named)); }
 u32 lift_dec_eq(void) {
   unsigned char z;
@@ -24,7 +25,6 @@ void lift_dec64(void) { asm volatile("decq %%gs:%0" : "+m"(named64)); }
 NEGATIVE_SOURCE = r'''
 typedef unsigned int u32;
 u32 named __attribute__((section(".data..percpu")));
-void lift_unknown(u32 *p) { asm volatile("incl %%gs:%0" : "+m"(*p)); }
 void lift_other_segment(void) { asm volatile("incl %%fs:%0" : "+m"(named)); }
 '''
 HARNESS = r'''
@@ -37,6 +37,7 @@ HARNESS = r'''
 extern uint32_t named;
 extern uint64_t named64;
 extern void native_inc32(void), lift_inc32(void);
+extern void native_dynamic(uint32_t *), lift_dynamic(uint32_t *);
 extern void native_dec32(void), lift_dec32(void);
 extern uint32_t native_dec_eq(void), lift_dec_eq(void);
 extern void native_inc64(void), lift_inc64(void);
@@ -62,6 +63,9 @@ int main(void) {
     if ((uint32_t)cell != expected) { fprintf(stderr, #name " %u\n", i); return 4; } \
   } while (0)
     CHECK32(inc32); CHECK32(dec32);
+    cell = initial; native_dynamic(&named); uint32_t dynamic_expected = cell;
+    cell = initial; lift_dynamic(&named);
+    if ((uint32_t)cell != dynamic_expected) return 9;
     cell = initial; uint32_t native_flag = native_dec_eq();
     uint32_t expected = cell;
     cell = initial; uint32_t lifted_flag = lift_dec_eq();
@@ -110,8 +114,9 @@ def main():
             out / "lifted.ll", env={**os.environ, "P_X86_TABLE":
                                     str(out / "table.tsv")})
         lifted = (out / "lifted.ll").read_text()
-        if lifted.count("atomicrmw add") != 2 or \
+        if lifted.count("atomicrmw add") != 3 or \
                 lifted.count("atomicrmw sub") != 3 or \
+                "define dso_local void @lift_dynamic" not in lifted or \
                 "icmp eq i32" not in lifted or \
                 'section ".ksyms"' not in lifted:
             raise RuntimeError("per-CPU unary lowering missing")
@@ -122,8 +127,8 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll", env={**os.environ, "P_X86_TABLE":
                                              str(out / "table.tsv")})
-        if (out / "negative-lifted.ll").read_text().count(" asm sideeffect ") != 2:
-            raise RuntimeError("untyped pointer or other segment was lifted")
+        if (out / "negative-lifted.ll").read_text().count(" asm sideeffect ") != 1:
+            raise RuntimeError("other segment was lifted")
         (out / "native-lifted.ll").write_text(
             lifted.replace("inttoptr (i64 154 to ptr)",
                            "@test_this_cpu_ptr") +
