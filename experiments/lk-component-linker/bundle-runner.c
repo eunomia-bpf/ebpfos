@@ -7,15 +7,83 @@
 #include <time.h>
 
 #define LK_OBJECT UINT64_C(0x4c4b434f4d504f4e)
+static uint64_t current_object = LK_OBJECT;
+struct member_trace {
+    int map_fd, prog_fd, link_fd;
+    unsigned member, entry;
+    uint64_t before;
+};
 struct bundle {
     struct bpf_object *object;
     struct bpf_program *programs[64];
     int grants[64];
     unsigned count;
+    struct member_trace *traces;
+    unsigned trace_count;
 };
 static char symbols[64][64], entry_names[64][128];
 static int member_static[64];
 static unsigned member_count;
+static int trace_members;
+static unsigned observer_loads;
+static int trace_count(const struct member_trace *trace, uint64_t *result)
+{
+    int cpus = libbpf_num_possible_cpus();
+    if (cpus <= 0) return -1;
+    uint64_t values[cpus];
+    unsigned key = 0;
+    if (bpf_map_lookup_elem(trace->map_fd, &key, values)) return -1;
+    *result = 0;
+    for (int i = 0; i < cpus; i++) *result += values[i];
+    return 0;
+}
+static int trace_member(struct bundle *bundle, unsigned entry, unsigned member,
+                        int target_fd, unsigned type_id)
+{
+    struct member_trace trace = {.member = member, .entry = entry, .prog_fd = -1, .link_fd = -1};
+    trace.map_fd = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "lk_member_hits", 4, 8, 1, NULL);
+    if (trace.map_fd < 0) return -1;
+    // Stock fentry observes calls to each JIT copy, including static members.
+    // It reads no arguments and writes only its own diagnostic map.
+    struct bpf_insn insns[] = {
+        {.code = BPF_LD | BPF_DW | BPF_IMM, .dst_reg = BPF_REG_1,
+         .src_reg = BPF_PSEUDO_MAP_FD, .imm = trace.map_fd}, {},
+        {.code = BPF_ST | BPF_W | BPF_MEM, .dst_reg = BPF_REG_10, .off = -4},
+        {.code = BPF_ALU64 | BPF_MOV | BPF_X, .dst_reg = BPF_REG_2, .src_reg = BPF_REG_10},
+        {.code = BPF_ALU64 | BPF_ADD | BPF_K, .dst_reg = BPF_REG_2, .imm = -4},
+        {.code = BPF_JMP | BPF_CALL, .imm = BPF_FUNC_map_lookup_elem},
+        {.code = BPF_JMP | BPF_JEQ | BPF_K, .dst_reg = BPF_REG_0, .off = 2},
+        {.code = BPF_ALU64 | BPF_MOV | BPF_K, .dst_reg = BPF_REG_1, .imm = 1},
+        {.code = BPF_STX | BPF_DW | BPF_ATOMIC, .dst_reg = BPF_REG_0,
+         .src_reg = BPF_REG_1, .imm = BPF_ADD},
+        {.code = BPF_ALU64 | BPF_MOV | BPF_K, .dst_reg = BPF_REG_0},
+        {.code = BPF_JMP | BPF_EXIT},
+    };
+    memset(verifier_log, 0, sizeof(verifier_log));
+    LIBBPF_OPTS(bpf_prog_load_opts, opts, .expected_attach_type = BPF_TRACE_FENTRY,
+        .attach_prog_fd = target_fd, .attach_btf_id = type_id,
+        .log_buf = verifier_log, .log_size = sizeof(verifier_log), .log_level = 6);
+    trace.prog_fd = bpf_prog_load(BPF_PROG_TYPE_TRACING, "lk_member_trace", "GPL", insns,
+                                sizeof(insns) / sizeof(insns[0]), &opts);
+    printf("LK_TRACE_LOAD entry=%s member=%s fd=%d\n%s\nLK_TRACE_END\n",
+           entry_names[entry], symbols[member], trace.prog_fd, verifier_log);
+    if (trace.prog_fd < 0) goto fail;
+    observer_loads++;
+    trace.link_fd = bpf_link_create(trace.prog_fd, 0, BPF_TRACE_FENTRY, NULL);
+    if (trace.link_fd < 0) goto fail;
+    struct member_trace *traces = realloc(bundle->traces,
+        (bundle->trace_count + 1) * sizeof(*traces));
+    if (!traces) goto fail;
+    bundle->traces = traces;
+    bundle->traces[bundle->trace_count++] = trace;
+    return 0;
+fail:
+    printf("LK_TRACE_REJECT entry=%s member=%s errno=%d\n", entry_names[entry], symbols[member], errno);
+    if (trace.link_fd >= 0) close(trace.link_fd);
+    if (trace.prog_fd >= 0) close(trace.prog_fd);
+    close(trace.map_fd);
+    return -1;
+}
 static uint64_t monotonic_ns(void)
 {
     struct timespec t;
@@ -24,6 +92,10 @@ static uint64_t monotonic_ns(void)
 }
 static void bundle_close(struct bundle *bundle)
 {
+    for (unsigned i = 0; i < bundle->trace_count; i++) {
+        close(bundle->traces[i].link_fd); close(bundle->traces[i].prog_fd); close(bundle->traces[i].map_fd);
+    }
+    free(bundle->traces);
     for (unsigned i = 0; i < bundle->count; i++)
         if (bundle->grants[i] >= 0) close(bundle->grants[i]);
     bpf_object__close(bundle->object);
@@ -54,7 +126,8 @@ static int bundle_load(int ctl, const char *path, struct bundle *bundle, int sea
     }
     uint64_t start = monotonic_ns();
     int rc = bpf_object__load(bundle->object);
-    printf("LK_BUNDLE_LOAD programs=%u rc=%d wall_ns=%llu\n", bundle->count, rc,
+    printf("LK_BUNDLE_LOAD component=%llu programs=%u rc=%d wall_ns=%llu\n",
+           (unsigned long long)current_object, bundle->count, rc,
            (unsigned long long)(monotonic_ns() - start));
     for (unsigned i = 0; i < bundle->count; i++) {
         printf("LK_VERIFIER_BEGIN entry=%s\n%s\nLK_VERIFIER_END\n",
@@ -74,24 +147,28 @@ static int bundle_load(int ctl, const char *path, struct bundle *bundle, int sea
         printf("LK_PROGRAM symbol=%s entry=%s id=%u functions=%u jited_bytes=%u\n",
                symbols[i], entry_names[i], header.id, header.nr_func_info, header.jited_prog_len);
         struct bpf_func_info *functions = calloc(header.nr_func_info, sizeof(*functions));
+        unsigned *lengths = calloc(header.nr_jited_func_lens, sizeof(*lengths));
         struct bpf_prog_info info = {.nr_func_info = header.nr_func_info,
-            .func_info_rec_size = sizeof(*functions), .func_info = (uintptr_t)functions};
-        if (!functions || bpf_obj_get_info_by_fd(fd, &info, &size)) return -1;
+            .func_info_rec_size = sizeof(*functions), .func_info = (uintptr_t)functions,
+            .nr_jited_func_lens = header.nr_jited_func_lens, .jited_func_lens = (uintptr_t)lengths};
+        if (!functions || !lengths || bpf_obj_get_info_by_fd(fd, &info, &size)) return -1;
         struct btf *btf = btf__load_from_kernel_by_id(header.btf_id);
         if (!btf || libbpf_get_error(btf)) return -1;
         for (unsigned j = 0; j < info.nr_func_info; j++) {
             const struct btf_type *type = btf__type_by_id(btf, functions[j].type_id);
-            printf("LK_FUNCTION entry=%s member=%s policy=%s\n", entry_names[i],
+            printf("LK_FUNCTION entry=%s member=%s policy=%s jited_bytes=%u\n", entry_names[i],
                    btf__name_by_offset(btf, type->name_off),
-                   btf_vlen(type) == BTF_FUNC_GLOBAL ? "global" : "static");
+                   btf_vlen(type) == BTF_FUNC_GLOBAL ? "global" : "static",
+                   j < info.nr_jited_func_lens ? lengths[j] : 0);
             for (unsigned k = 0; k < member_count; k++) {
                 if (strcmp(symbols[k], btf__name_by_offset(btf, type->name_off))) continue;
                 // Hidden ELF linkage previously caused libbpf to demote globals.
                 if ((btf_vlen(type) != BTF_FUNC_GLOBAL) != member_static[k]) return -1;
                 copies[k]++;
+                if (trace_members && trace_member(bundle, i, k, fd, functions[j].type_id)) return -1;
             }
         }
-        btf__free(btf); free(functions);
+        btf__free(btf); free(functions); free(lengths);
         bundle->programs[i] = program;
         if (!seal) continue;
         unsigned *map_ids = calloc(header.nr_map_ids, sizeof(*map_ids));
@@ -132,7 +209,7 @@ static int bundle_load(int ctl, const char *path, struct bundle *bundle, int sea
 }
 static int publish(int ctl, struct bundle *bundle, uint64_t expected, uint64_t epoch)
 {
-    struct ebpfos_ioc_root_publish request = {.version = 1, .object_id = LK_OBJECT,
+    struct ebpfos_ioc_root_publish request = {.version = 1, .object_id = current_object,
         .expected_epoch = expected, .target_epoch = epoch, .role_count = member_count};
     for (unsigned i = 0; i < member_count; i++) {
         request.roles[i].role_type = ROLE + i;
@@ -150,6 +227,8 @@ static int phase(int ctl, struct ebpfos_ioc_function_route *routes, struct bundl
     uint64_t import_before, import_after;
     struct provider counter = {.object = bundle->object};
     unsigned exercised = 0;
+    for (unsigned i = 0; i < bundle->trace_count; i++)
+        if (trace_count(&bundle->traces[i], &bundle->traces[i].before)) return -1;
     for (unsigned i = 0; i < member_count; i++) {
         if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &routes[i])) return -1;
         before[i] = routes[i].component_calls;
@@ -179,6 +258,22 @@ static int phase(int ctl, struct ebpfos_ioc_function_route *routes, struct bundl
         exercised += !!delta; calls += delta; fallbacks += fallback;
     }
     uint64_t imports = import_after - import_before;
+    unsigned member_exercised[64] = {};
+    for (unsigned i = 0; i < bundle->trace_count; i++) {
+        struct member_trace *trace = &bundle->traces[i];
+        uint64_t after;
+        if (trace_count(trace, &after)) return -1;
+        uint64_t delta = after - trace->before;
+        printf("LK_SUBPROGRAM phase=%s entry=%s member=%s calls=%llu\n", name,
+               entry_names[trace->entry], symbols[trace->member], (unsigned long long)delta);
+        member_exercised[trace->member] |= !!delta;
+    }
+    if (bundle->trace_count) {
+        unsigned count = 0;
+        for (unsigned i = 0; i < member_count; i++) count += member_exercised[i];
+        printf("LK_MEMBER_EXECUTION phase=%s exercised=%u observer_programs=%u\n",
+               name, count, bundle->trace_count);
+    }
     for (unsigned i = 0; i < provider_count; i++) {
         struct provider *item = &providers[i];
         uint64_t after;
@@ -206,9 +301,13 @@ static int phase(int ctl, struct ebpfos_ioc_function_route *routes, struct bundl
            (unsigned long long)imports);
     return equal && exercised && !fallbacks ? 0 : -1;
 }
-int main(int argc, char **argv)
+#ifndef LK_BUNDLE_MAIN
+#define LK_BUNDLE_MAIN main
+#endif
+int LK_BUNDLE_MAIN(int argc, char **argv)
 {
     if (argc < 3 || argc > 4) return 1;
+    trace_members = getenv("LK_TRACE_MEMBERS") && !strcmp(getenv("LK_TRACE_MEMBERS"), "1");
     printf("LK_CPUS %ld\n", sysconf(_SC_NPROCESSORS_ONLN));
     FILE *manifest = fopen(argv[2], "r");
     char line[300], policy[32];
@@ -277,6 +376,7 @@ int main(int argc, char **argv)
     }
     printf("LK_DONE programs_loaded=%u linked_admitted_members=%u substituted=%u\n",
            loaded, member_count, member_count + (unsigned)provider_count);
+    printf("LK_OBSERVERS programs_loaded=%u\n", observer_loads);
     bundle_close(&initial); close(ctl);
     return 0;
 }

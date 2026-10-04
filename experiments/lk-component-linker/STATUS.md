@@ -5,7 +5,71 @@ real-argument multi-entry compilation, and atomic L1 package publication with
 stateless replacement and rollback. No kernel or verifier changes. General BPF
 imports through L1 and the full linked cohort census remain unfinished.
 
-## L1 linked BusyBox package
+## Two linked objects with a measured shared source member
+
+The latest four-vCPU run loads the earlier two-export package together with
+`can_vma_merge_left`, `can_vma_merge_right`, and their shared callee
+`is_mergeable_anon_vma`. The latter three form an explicit call-graph diagnostic
+group; M3 leaves them unassigned. They do not establish exclusive component
+ownership. All five source members execute from **two linked objects** beside
+20 unchanged R per-function providers.
+
+`retry-policy.py` consumes an actual global rejection and changes only that
+member's linkage/BTF linkage to static. It reuses the lowered module, preserves
+source instructions/signatures, and requires a subsequent stock KVM admission.
+It refuses failures outside selected global members. The VMA retries record
+three distinct global argument rejections: left caller, shared callee, right
+caller. Their static forms pass. Overall policy: **1 global / 4 static**.
+
+Stock fentry observers attach to each source-member JIT copy, read no arguments
+and update private diagnostic maps. They confirm **four shared-callee calls in
+the left entry and one in the right**, while its own export entry has zero calls.
+The observer programs are counted separately and their verifier logs are raw
+evidence. This fixes an observed entry-only measurement blind spot. The earlier
+per-function R providers also copied this callee into their callers; discovering
+its execution is a counting correction, not a new compiler admission or
+execution gain over that baseline.
+
+| Latest collection measurement | Result |
+| --- | --- |
+| Initially published component programs | 25: 5 linked entries + 20 per-function providers |
+| Cumulative successful component loads during epochs | 31, including 2 stale unpublished programs |
+| Cumulative observer loads / all BPF loads | 13 / 44 |
+| Linked source admissions | 5/5; R's real-argument per-function providers also admit these 5 |
+| Older paired cut admissions for these members | 3/5; it lacks R's typed-entry recovery |
+| Source copies / overall duplication factor | 7 / 1.4 |
+| Shared source member duplication | 3: left entry, right entry, its own export entry |
+| Shared member JIT bytes | 626 + 617 + 626 = 1,869; total source-member bytes 2,855 |
+| Initial linked verification, entry order | 711 / 709 / 4,267 / 3,353 / 842 us |
+| Initial package load wall times | 57,685,931 / 15,965,411 ns (separate from verification) |
+| Initial BusyBox | 25 substituted, 22 entry routes exercised, 23 confirmed source functions; 866 entry calls |
+| Replacement / stale-refused / rollback confirmed source functions | 23 / 22 / 24; five linked members in every phase |
+| Fallbacks / counted native imports | 0 / 0 in every phase; all outputs equal native, 32 bytes |
+| Source copy-call / L1 dynamic-call costs | Not measured; dynamic placement is pending |
+
+The package loader now supports a list of independent objects/entry tables.
+It replaces the first package through epochs 1→2→3 while the second package and
+20 legacy providers retain their program IDs and epoch 1. Stale publication
+fails with `ESTALE`. Replacements use identical source bytes, fresh programs
+and grants; no state migration or cross-component BPF call is demonstrated.
+The first collection attempt failed during provider checks. Inspection found
+that its packager retained legacy exports from the first package; it now
+excludes the combined export set. The corrected run passes; the failed run
+remains under `linked-five-composed/`.
+
+Raw: `results/lk-shared-cohort-20261004/linked-five-final/console.log` and
+`summary.json`; standalone three-member epoch run: `vma-static-composed/`;
+global rejection/retry chain: `vma-global-kvm/`, `vma-left-static-kvm/`,
+`vma-left-helper-static-kvm/`; final object/layout: `vma-static/`.
+Same Clang/LLVM 18.1.3 and R generated-route image as the earlier package below.
+This is **five selected members of the pinned 1,031-function cohort**, not a
+full linked census or a new matching-image aggregate. Copy placement is the
+verified choice for this group; a measured copy-versus-L1-placement decision
+still needs the dynamic caller path. Observer-enabled execution is not a call
+cost measurement. S's 13.4–14.1 ns / 141–149 ns remain different-path references.
+Arena compat isolation is not verification.
+
+## Earlier L1 linked BusyBox package
 
 `inode_just_drop` and `tracefs_d_revalidate`, both in the pinned 1,031-function
 cohort, compile together into one object with two RAW_TRACEPOINT entry programs.

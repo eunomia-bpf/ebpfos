@@ -18,10 +18,11 @@ def summarize(console, coverage):
     text = console.read_text()
     lines = text.splitlines()
     loads, phases, current, done = [], [], None, None
+    entry_hits, subprogram_hits, observers = {}, {}, 0
     entry = None
     for line in lines:
         if line.startswith("LK_BUNDLE_LOAD "):
-            current = {**fields(line), "verification_us": {}, "members": []}
+            current = {**fields(line), "verification_us": {}, "members": [], "functions": []}
             loads.append(current)
         elif line.startswith("LK_VERIFIER_BEGIN "):
             entry = fields(line)["entry"]
@@ -31,13 +32,28 @@ def summarize(console, coverage):
             current["verification_us"][entry] = int(line.split()[2])
         elif line.startswith("LK_MEMBER "):
             current["members"].append(fields(line))
+        elif line.startswith("LK_FUNCTION "):
+            current["functions"].append(fields(line))
+        elif line.startswith("LK_COMPOSED "):
+            row = fields(line)
+            if row["calls"]:
+                entry_hits.setdefault(row["phase"], set()).add(row["symbol"])
+        elif line.startswith("LK_SUBPROGRAM "):
+            row = fields(line)
+            if row["calls"]:
+                subprogram_hits.setdefault(row["phase"], set()).add(row["member"])
         elif line.startswith("LK_PHASE "):
             phases.append(fields(line))
         elif line.startswith("LK_DONE "):
             done = fields(line)
+        elif line.startswith("LK_OBSERVERS "):
+            observers = fields(line)["programs_loaded"]
     if not done or "LK_GUEST_RC=0" not in text:
         raise ValueError("bundle run did not complete successfully; preserve raw rejection")
-    members = loads[0]["members"]
+    initial = {}
+    for load in loads:
+        initial.setdefault(load.get("component", "single"), load)
+    members = [member for load in initial.values() for member in load["members"]]
     with coverage.open() as table:
         rows = list(csv.DictReader(table, delimiter="\t"))
     # Paired census column names are part of the published coverage format.
@@ -45,14 +61,28 @@ def summarize(console, coverage):
     paired = [row for row in rows if row["function"] in selected]
     if {row["function"] for row in paired} != selected:
         raise ValueError("selected functions missing from paired cohort")
+    for phase in phases:
+        entries = entry_hits.get(phase["phase"], set())
+        subprograms = subprogram_hits.get(phase["phase"], set())
+        phase["observed_linked_members"] = len(entries | subprograms)
+        phase["additional_observed_subprograms"] = sorted(subprograms - entries)
+        phase["confirmed_source_functions"] = phase["exercised"] + len(subprograms - entries)
+    source_copies = [function for load in initial.values() for function in load["functions"]
+                     if function["member"] in selected]
     return {
         "raw_console": str(console), "cpus": int(re.search(r"^LK_CPUS (\d+)$", text, re.M)[1]),
         "programs_loaded": done["programs_loaded"],
+        "observer_programs_loaded": observers,
+        "all_programs_loaded": done["programs_loaded"] + observers,
+        "linked_component_objects": len(initial),
         "active_component_programs": phases[0]["programs"],
         "linked_members": len(members),
         "global_members": sum(item["policy"] == "global" for item in members),
         "static_members": sum(item["policy"] == "static" for item in members),
         "linked_body_copies": sum(item["loaded_copies"] for item in members),
+        "source_member_copies": members,
+        "source_body_jit_bytes": sum(item.get("jited_bytes", 0) for item in source_copies),
+        "source_jit_copies": source_copies,
         "linked_duplication_factor": sum(item["loaded_copies"] for item in members) / len(members),
         "paired_per_function_admitted": sum(row["guest_load"] == "pass" for row in paired),
         "paired_cohort_functions": len(rows),

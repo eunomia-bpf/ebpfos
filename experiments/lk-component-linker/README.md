@@ -38,6 +38,33 @@ cohort or complete ownership package. Entries keep their real arguments;
 `bundle-report.py` leaves unmeasured call costs null. Native import addresses
 must come from the loading image for components with outside callees.
 
+For a shared-callee admission group, compile `can_vma_merge_left`,
+`can_vma_merge_right`, and `is_mergeable_anon_vma` as members. The global variant
+fails on the measured image. Retry the member named by the raw rejection:
+
+```sh
+python3 experiments/lk-component-linker/retry-policy.py \
+  --console results/lk-vma-global-kvm/console.log \
+  --entries results/lk-vma-global/entries.tsv \
+  --input .build/lk-component-linker/route/component.bc \
+  --out results/lk-vma-retry
+```
+
+Each retry is compiled, not admitted until KVM runs again. Pass the latest
+rejection/entry table to the next retry; the prepared module is replaced in
+place. In the measured sequence the left member, shared member, and right
+member each need static linkage. No source instruction is rewritten.
+
+To load several objects in one guest, write one component result directory per
+line in a package-list file and pass `LK_PACKAGE_LIST=FILE` to the same runner.
+It copies all objects and entry tables, excludes all linked exports from the
+legacy provider set, publishes independent L1 packages and replaces the first
+package when `epochs` is selected. `LK_TRACE_MEMBERS=1` adds stock fentry
+observers for selected source subprograms; their programs/maps are separate
+diagnostics and are counted in the report. Source execution is the union of
+entry hits and observed subprogram hits, so a shared member is counted once.
+These observer-enabled runs do not measure call cost.
+
 Earlier freplace/admission fixtures:
 
 ```sh

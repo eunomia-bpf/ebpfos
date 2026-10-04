@@ -10,17 +10,42 @@ fs=$build/rootfs
 mkdir -p "$run" "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys/kernel/tracing"
 exec 9> "$build/build.lock"
 flock 9
+runner_source=$root/experiments/lk-component-linker/bundle-runner.c
+if [ -n "${LK_PACKAGE_LIST:-}" ]; then
+  runner_source=$root/experiments/lk-component-linker/collection-runner.c
+fi
 cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
   -I "$root/kernel/tools/lib" -I "$root/kernel/include/uapi" \
-  "$root/experiments/lk-component-linker/bundle-runner.c" \
+  "$runner_source" \
   "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd -o "$fs/bin/runner"
 cp /usr/bin/busybox "$fs/bin/busybox"
 ln -sf busybox "$fs/bin/sh"
 cp "$component/component.o" "$fs/component.o"
 cp "$component/entries.tsv" "$fs/entries.tsv"
+if [ -n "${LK_PACKAGE_LIST:-}" ]; then
+  python3 - "$LK_PACKAGE_LIST" "$fs" "$run" <<'PY'
+from pathlib import Path
+import csv, hashlib, shutil, sys
+source, fs, run = map(Path, sys.argv[1:])
+packages = [Path(line) for line in source.read_text().splitlines() if line]
+all_entries, paths, hashes = [], ['object\tentries\n'], []
+for i, package in enumerate(packages):
+    obj, entries = fs / f'package-{i}.o', fs / f'package-{i}.tsv'
+    shutil.copyfile(package / 'component.o', obj)
+    shutil.copyfile(package / 'entries.tsv', entries)
+    all_entries += list(csv.DictReader(entries.open(), delimiter='\t'))
+    paths.append(f'/{obj.name}\t/{entries.name}\n')
+    hashes.append(f'{hashlib.sha256(obj.read_bytes()).hexdigest()}  {package}/component.o\n')
+(fs / 'packages.tsv').write_text(''.join(paths))
+with (fs / 'entries.tsv').open('w') as table:
+    writer = csv.DictWriter(table, fieldnames=('symbol','entry','policy'), delimiter='\t')
+    writer.writeheader(); writer.writerows(all_entries)
+(run / 'package-objects.sha256').write_text(''.join(hashes))
+PY
+fi
 rm -rf "$fs/opt"
 if [ -n "${LK_LEGACY_OBJECTS:-}" ]; then
-  python3 - "$LK_LEGACY_OBJECTS" "$component/entries.tsv" "$fs/opt" <<'PY'
+  python3 - "$LK_LEGACY_OBJECTS" "$fs/entries.tsv" "$fs/opt" <<'PY'
 from pathlib import Path
 import csv, shutil, sys
 source, entries, out = map(Path, sys.argv[1:])
@@ -54,7 +79,7 @@ cat > "$fs/init" <<INIT
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t tracefs tracefs /sys/kernel/tracing
 /bin/busybox uname -a
-/bin/runner /component.o /entries.tsv $runner_args
+LK_TRACE_MEMBERS=${LK_TRACE_MEMBERS:-0} /bin/runner /component.o /entries.tsv $runner_args
 echo "LK_GUEST_RC=\$?"
 while true; do /bin/busybox sleep 1; done
 INIT

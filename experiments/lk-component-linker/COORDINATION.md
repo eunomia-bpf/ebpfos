@@ -10,6 +10,29 @@ across replacement, stale refusal and rollback. See [STATUS.md](STATUS.md) for
 the two linked exports running beside R's 23 unchanged providers. This is a
 partial stateless package; arbitrary BPF imports and the full cohort remain open.
 
+The latest collection replaces five cached R export objects with two linked
+objects and leaves 20 per-function providers unchanged. `LK_PACKAGE_LIST`
+selects the object directories. Global/static policy is 1/4; shared VMA member
+`is_mergeable_anon_vma` has three JIT copies and five observed internal calls.
+`retry-policy.py` localizes each measured global rejection before retrying static
+linkage. M3 leaves the VMA group unassigned: this is a call-graph diagnostic.
+
+**R:** entry-route counters miss compiled subprograms. Here the shared member's
+own export has zero calls, yet stock fentry observes 4 calls in the left entry
+and 1 in the right. `LK_TRACE_MEMBERS=1` observes every selected source JIT copy
+without inspecting arguments; `LK_SUBPROGRAM` gives per-copy hits. Initial
+collection: 22 exercised entry routes / 23 confirmed source functions, including
+all five linked members. The cached per-function callers already copied this
+callee, so this is a measurement correction, not a claimed new execution gain.
+Observer programs (13 cumulative) stay separate from component programs (31).
+
+**S/U:** need the typed non-sleepable L1 caller to compare the shared member's
+three per-entry copies with one dynamically reached entry. Current R image
+does not register `is_mergeable_anon_vma` as a native kfunc; routing a native
+import to its published handle cannot be tested by silently declaring it.
+The existing executor-root kfunc is syscall/sleepable with a different frame.
+Copy-call and dynamic-call costs remain unmeasured. No freplace chain is planned.
+
 - **M3:** consume `manifest.json.gz` directly. Its overlapping ownership
   candidates cannot yet be independent replacement packages. Report ambiguous
   memberships; do not silently select an owner. Binding must compare symbol,
