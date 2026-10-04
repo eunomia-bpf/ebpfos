@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -46,6 +47,15 @@ def main():
             bindings = {row["id"]: row["object"] for row in
                         csv.DictReader(stream, delimiter="\t")}
     args.out.mkdir(parents=True, exist_ok=True)
+    # Other lanes rebuild the shared archive during long censuses. Keep one
+    # loader implementation for every batch in this paired measurement.
+    frozen_libbpf = args.out.resolve() / "libbpf.a"
+    if not args.reuse_logs:
+        loader = Path(os.environ.get("F_LIBBPF_STATIC", str(
+            ROOT / ".build/libbpf-syscall-probe/build/libbpf.a")))
+        shutil.copy2(loader, frozen_libbpf)
+        (args.out / "libbpf.sha256").write_text(
+            hashlib.sha256(frozen_libbpf.read_bytes()).hexdigest() + "\n")
     output = []
     for number, start in enumerate(range(0, len(compiled), args.batch)):
         batch = compiled[start:start + args.batch]
@@ -65,8 +75,7 @@ def main():
         else:
             (folder / "cases.json").write_text(json.dumps(cases) + "\n")
             env = {**os.environ, "F_USE_L1": "1", "F_CASE_TIMEOUT": "60"}
-            env.setdefault("F_LIBBPF_STATIC", str(
-                ROOT / ".build/libbpf-syscall-probe/build/libbpf.a"))
+            env["F_LIBBPF_STATIC"] = str(frozen_libbpf)
             with (folder / "driver.log").open("w") as log:
                 subprocess.run(["sh", str(ROOT / "experiments/f-per-function/run-kvm.sh"),
                                 str(folder), str(args.image.resolve())], cwd=ROOT,
@@ -74,6 +83,8 @@ def main():
         raw = (folder / "guest.log").read_text(errors="replace")
         if "F_GUEST_BEGIN" not in raw or "F_GUEST_END" not in raw:
             raise RuntimeError(f"guest {number} did not complete its cases")
+        shutil.rmtree(folder / "rootfs", ignore_errors=True)
+        (folder / "initramfs.cpio.gz").unlink(missing_ok=True)
         parsed = guest_results(raw)
         for row in batch:
             ident = row["id"]

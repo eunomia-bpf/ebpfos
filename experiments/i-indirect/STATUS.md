@@ -835,3 +835,91 @@ Measured movement: **+0 compiled / +0 admitted / +0 composed** against the
 paired 867/174 cut. V's earlier +1 from 173 is independent. No composed
 BusyBox execution or new workload D_L result is claimed. Arena compatibility
 provides isolation, not verification.
+
+## Step 16: dispatch under the cut, with a frozen integrated loader
+
+The 70 roots first stopped by `callx` or static-call trampoline imports were
+retried with whole-LTO candidate metadata before the per-function cut, and
+dispatch before ABI packing. This uses the pinned `f696333e3` IR, LLVM 18.1.3,
+the b691 componentizer passes, the 846a3c8d ABI correction, the a73 driver and
+the corrected common map emitter from bf5f1c62. The driver preflight shortcut
+was disabled because that older P pass does not emit the newer driver's form
+inventory; all 70 roots actually reached compilation. No verifier rule or
+budget changed. Frozen input tables and compiler arguments are under
+`results/i-loader-20261004/frozen-inputs/` and `dispatch-*-argv.json`.
+
+The initial retry emitted **63/70** objects. The actual-image symbol capture
+had five console-spliced records, blocking two compilations before codegen.
+`runtime-addresses-kvm.py` now suppresses unrelated console printk only during
+the symbol inventory, on a no-KASLR guest, and records the actual image's
+symbols. This is a linker-input diagnostic, not BPF verification. The repaired
+inventory lets `apic_ack_irq` compile; `__common_interrupt` instead reaches an
+unsupported backend instruction in `_raw_spin_unlock`. Combined retry result:
+**64/70 compiled / 1 admitted**. `apic_ack_irq` stops on missing extern BTF for
+`__fentry__`. The other five compiler failures are `sched_tick` (inline asm),
+`__split_vma` (LLVM return-address opcode), `new_slab` (branch distance), and
+`anon_pipe_read`/`serial8250_tx_chars` (BPF stack). Failed attempts are retained.
+Every one of the 64 emitted objects was disassembled: **zero `callx` and zero
+undefined `__SCT__` imports**. Raw: `dispatch-retry/`, `dispatch-retry-guest/`,
+`dispatch-inventory-retry/`, and `dispatch-inventory-retry-guest/`. Unselected
+large objects are retained in `dispatch-retry/objects.tar.gz`; the selected
+object remains unpacked. Disposable assembly and annotated whole-LTO IR were
+deleted after compilation.
+
+Candidate inventory for these roots: **101 sites in 67 owners, 27,219 target
+edges, median 18 and maximum 1,370 candidates per site**. This includes failed
+compilations. Field narrowing stays conservative; unknown writes retain the
+matching type set. The only admitted retry, `special_mapping_close`, has a
+known-empty `struct.vm_special_mapping:4` slot (zero candidates). Its optimized
+diagnostic entry does not execute the source indirect call. That admission is
+not composed callback execution. The separate six-case execution fixture in
+Step 15 still tests compiled, bound and counted native calls, current static
+keys and unmatched-pointer faults. Raw candidate sizes:
+`dispatch-candidate-sizes.tsv`.
+
+The full selected 1,031-function cohort keeps every compiler result and
+replaces only the admitted retry object. Both the corrected-map control and
+this selection were loaded in **nine completed four-vCPU KVM batches each**
+with one frozen libbpf archive. Result: **867 compiled / 186 admitted →
+867 compiled / 187 admitted**, gaining only `special_mapping_close`, losing
+none. This matches V's independently published integrated 187 selection;
+it is not an additional admission beyond that selection. U's arena preparation
+mapping release accounts for 12 admissions beyond the older 174 control;
+those are not attributed to dispatch. A preceding run used the shared archive
+and is diagnostic, excluded from this paired comparison.
+
+Image SHA-256 remains
+`290bfa776d8feb92106ecd7426152d8d6f0d9b8bd373e8afb63cc213b984bab6`;
+frozen libbpf SHA-256 is
+`cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
+The image is the matching-source 18-scalar-registration variant, not the
+original canonical image. Stock verifier limit remains 1,000,000.
+`load_cut_set.py` now copies its chosen static archive once before loading so
+shared rebuilds cannot change the loader between batches, and deletes each
+completed batch's rootfs/initramfs.
+
+Assigned first barriers: **static-map linkage 119 → 0; bad native-data
+relocations 53 → 68; missing extern BTF 29 → 29**. Fifteen data failures were
+previously hidden behind map linkage. The full logs directly classify 67 data
+rows; a single unchanged-object repeat confirms `attach_entity_load_avg` as
+the 68th after its census diagnostic was console-spliced. The table records
+that repeat explicitly. No native-data failure was repaired in this step.
+Raw: `integrated-control-guest/`, `integrated-dispatch-guest/`,
+`native-relo-diagnostic-guest/`, `integrated-dispatch-decision-table.tsv`, and
+`integrated-dispatch-summary.json`, all under `results/i-loader-20261004/`.
+
+Native-data diagnosis: standard upstream pahole v1.28's optional `global_var`
+feature increases the original matching ELF's BTF VAR inventory from 234 to
+8,935 and supplies tracepoints, scheduler tables and static keys. It still
+omits assembly-defined `phys_base` and `init_top_pgt`; the latter has an
+unsized array declaration in the linked IR. This is **host metadata evidence
+only**, in `native-btf-inputs/`; no image with that feature has been run.
+Live bindings need these real VARs, rather than copying native sections into
+local data maps. The nine missing packed-function names likewise need actual
+ABI providers. These barriers remain unresolved.
+
+Measured dispatch movement against its paired control: **+0 compiled /
++1 admitted / +0 composed**. The inventory repair adds one emitted targeted
+retry and zero admissions, without changing selected cohort counts. There
+was no composed BusyBox run or new workload D_L result. Arena compatibility
+provides isolation, not verification.
