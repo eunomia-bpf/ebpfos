@@ -27,7 +27,7 @@ counted as admission.
 
 | Class / owner | First terminal message family and source pattern | Rows | BTF-typed entry effect on (a) |
 | --- | --- | ---: | --- |
-| a / V | `invalid mem access 'scalar'`; diagnostic map-backed pointer root (54), kernel pointer stored in BPF data (6), `void *` field (1), output pointer argument (1) | 62 | First rejection changed in 52, unchanged in 4; 5 typed diagnostics missing, 1 typed compile failure. **0 admitted.** |
+| a / V | `invalid mem access 'scalar'`; diagnostic map-backed pointer root (54), kernel pointer stored in BPF data (6), `void *` field (1), output pointer argument (1) | 62 | First rejection changed in 54, unchanged in 4; 4 typed compile failures. **0 admitted.** |
 | a / V | `type=scalar/map_value expected=percpu_ptr_`; per-CPU pointer provenance, including 2 pointers stored in BPF data | 8 | First rejection changed in 6, unchanged in 2. **0 admitted.** |
 | a / V | `math between map_value pointer ...`; byte arithmetic on a diagnostic map-backed argument | 6 | First rejection changed in 5, unchanged in 1. **0 admitted.** |
 | a / V | effect argument `pointer type UNKNOWN`; pointer type lost at effect binding | 1 | First rejection changed; **0 admitted.** |
@@ -47,15 +47,25 @@ counted as admission.
 | c / I | unsupported native call ABI or argument type | 16 | — |
 | c / I | libbpf open error without a more specific terminal | 6 | — |
 
-The BTF-typed comparison is the prior generic fentry trial in
-`results/v-type-proof-20261004/fentry-ten/`, on the **original exact image**.
-It tests whether replacing synthetic map-backed arguments with BTF-typed
-trusted arguments changes the *first diagnostic*; it is not a matched-image
-admission delta for this U image and does not model native write authority.
-The fentry trial admitted **0/124 compiled** among its 125 type roots. The
-largest (a) family is the 62 scalar dereferences. The next trial must retain
-real pointer provenance at the entry or through lowering; casting a scalar
-out of BPF map data cannot create it.
+The BTF-typed comparison now uses a **matching-image, four-vCPU KVM trial**
+of all 78 (a) rows in `results/v-cut-typed-20261004/scalar-fentry/`. It
+compiled **74/78 and admitted 0/74**. The generic fentry entry uses the
+target's BTF arguments instead of synthetic map-backed arguments. It changed
+the first diagnostic for 67 rows, left seven unchanged, and failed to compile
+four. This comparison uses the same pinned IR and guest image but a separate
+cut-capable compiler pass revision (`1ab88fc3`, F pass `91f7e75`); it does
+not establish a one-variable admission delta against U's selected objects.
+It also does not model native write authority. Among the 74 typed BPF
+objects, the next first barriers were 20 (a), 33 (b), and 21 (c); 26 of
+the (b) rows say `only read is supported` or reject a write to read-only
+kernel memory. The largest initial (a) family, the 62 scalar dereferences,
+compiled 58 and admitted **zero**. Its typed entry is a useful provenance
+diagnostic, but no verified replacement object exists. A cast of a scalar
+loaded from BPF data cannot create kernel pointer provenance, and fentry's
+typed read-only kernel pointer does not confer write authority. This trial
+therefore leaves the selected result at **867 compiled / 173 admitted** and
+the first-barrier split at **(a) 78 / (b) 43 / (c) 573**. No composed run or
+runtime-checked admission is claimed.
 
 ## Current cut-mode type-proof boundary (2026-10-04)
 

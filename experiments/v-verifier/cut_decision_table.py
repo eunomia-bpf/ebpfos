@@ -139,18 +139,39 @@ def entry_effect(ident, message, typed, typed_coverage):
             "changed_rejection_no_admission"), detail
 
 
+def typed_guest_diagnostics(coverage):
+    """Read terminal diagnostics directly from the matching-image typed run."""
+    logs = {}
+    details = {}
+    for ident, row in coverage.items():
+        if row["bpf_codegen"] != "pass":
+            continue
+        guests = [Path(part) for part in row["evidence"].split(";")
+                  if part.endswith("guest.log")]
+        if not guests:
+            continue
+        guest = guests[-1]
+        if guest not in logs:
+            logs[guest] = guest.read_text(errors="replace")
+        _, message = terminal(case_text(logs[guest], ident))
+        details[ident] = {"fentry_error": message}
+    return details
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection", type=Path, required=True)
     parser.add_argument("--load", type=Path, required=True)
-    parser.add_argument("--typed", type=Path, required=True)
+    parser.add_argument("--typed", type=Path,
+                        help="older pre-extracted typed diagnostics; omit to parse the typed guest logs")
     parser.add_argument("--typed-coverage", type=Path, required=True)
     parser.add_argument("--origins", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     selected = {row["id"]: row for row in read_tsv(args.selection)}
-    typed = {row["id"]: row for row in read_tsv(args.typed)}
     typed_coverage = {row["id"]: row for row in read_tsv(args.typed_coverage)}
+    typed = ({row["id"]: row for row in read_tsv(args.typed)} if args.typed else
+             typed_guest_diagnostics(typed_coverage))
     origins = {row["id"]: row["origin"] for row in read_tsv(args.origins)}
     logs = {}
     rows = []
