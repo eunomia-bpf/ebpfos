@@ -8,5 +8,9 @@
   no unique exact-writer overlap. 15,193 candidate cross-component import edges.
 - 570/1,031 BusyBox functions map to at least one candidate; 236 map to more
   than one; 461 remain unassigned. No replacement or execution claim.
-- Next: generate a versioned add-field migration from two BTF layouts, apply
-  it at G's eventfd quiesce point in a four-vCPU KVM guest, and exercise rollback.
+- Generated add-field migration from two BTF layouts staged a live eventfd at
+  G's quiesce point. Stock-verifier BPF read the new field; abort resumed the
+  native route with count 17 in a four-vCPU KVM guest. Raw:
+  `results/m3-component-version-20261004/`. See `VERSIONED-UPGRADE.md`.
+- Next: bind the versioned state to a full eventfd provider package and prove
+  read/write after publication; the current trial stages and aborts only.

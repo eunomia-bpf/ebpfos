@@ -57,11 +57,30 @@ static __attribute__((noinline)) u32 digest(u64 handle)
 	return sum;
 }
 
+#ifdef G_VERSION_PROBE
+#include "eventfd-upgrade-bpf.h"
+#if GM_ADDED_SIZE != 8
+#error "version probe expects an eight-byte added field"
+#endif
+SEC("syscall") int g_version_probe(void *ctx)
+{
+	u64 handle = 1003;
+	u32 *offset = map_lookup(&z_component_roots, &handle);
+	u8 __arena *root;
+
+	asm volatile("" : : "r"(&arena) : "memory");
+	if (!offset || !*offset)
+		return 0;
+	root = arena_address(*offset);
+	return (u32)*(u64 __arena *)(root + GM_ADDED_OFFSET);
+}
+#else
 SEC("syscall") int g_arena_probe(void *ctx)
 {
 	/* Bind the arena map before the upstream address-space cast. */
 	asm volatile("" : : "r"(&arena) : "memory");
 	return digest(1001) ^ digest(1002);
 }
+#endif
 
 char g_arena_license[] SEC("license") = "GPL";

@@ -1,0 +1,132 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Stage a BTF-versioned live eventfd in G's arena, admit it, then abort. */
+#include <bpf/bpf.h>
+#include <bpf/libbpf.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/ebpfos_fops_route.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/eventfd.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+#include "live.h"
+#include "live_arena.h"
+#include "eventfd-upgrade.h"
+
+#define BLOB_BYTES 4096
+#define HANDLE 1003
+
+static int route_call(int control, int fd, unsigned long command, uint32_t flags)
+{
+	struct ebpfos_fops_route_request request = {
+		.fd = fd, .handle = HANDLE, .role = 1, .flags = flags,
+	};
+	return ioctl(control, command, &request);
+}
+
+static int verify_probe(struct gm_live_arena *live, uint32_t expected)
+{
+	struct bpf_object *object;
+	struct bpf_program *program;
+	struct bpf_map *arena, *roots;
+	struct bpf_test_run_opts test = {.sz = sizeof(test)};
+	static char log[256 * 1024];
+	int rc = -1;
+
+	object = bpf_object__open_file("/version-probe.bpf.o", NULL);
+	if (libbpf_get_error(object)) return -1;
+	arena = bpf_object__find_map_by_name(object, "arena");
+	roots = bpf_object__find_map_by_name(object, "z_component_roots");
+	program = bpf_object__find_program_by_name(object, "g_version_probe");
+	if (!arena || !roots || !program ||
+	    bpf_map__set_map_extra(arena, 1ULL << 44) ||
+	    bpf_map__reuse_fd(arena, live->arena_fd) ||
+	    bpf_map__reuse_fd(roots, live->roots_fd)) goto out;
+	bpf_program__set_log_level(program, 1);
+	bpf_program__set_log_buf(program, log, sizeof(log));
+	if (bpf_object__load(object)) {
+		printf("G_VERSION_LOAD_FAIL errno=%d log=%s\n", errno, log);
+		goto out;
+	}
+	if (bpf_prog_test_run_opts(bpf_program__fd(program), &test)) {
+		printf("G_VERSION_RUN_FAIL errno=%d\n", errno);
+		goto out;
+	}
+	printf("G_VERSION_PROBE retval=%u expected=%u\n", test.retval, expected);
+	rc = test.retval == expected ? 0 : -1;
+out:
+	bpf_object__close(object);
+	return rc;
+}
+
+int main(void)
+{
+	struct gm_live_arena live;
+	struct g_export_request request = {};
+	unsigned char *original = NULL, *upgraded = NULL;
+	uint32_t origin = 0, relative, used;
+	uint64_t epoch = 0x12345678, zero = 0, count = 0;
+	int route = -1, migrate = -1, fd = -1, rc = 1;
+	int attached = 0, quiesced = 0;
+
+	if (GM_ADDED_SIZE != sizeof(epoch)) return 2;
+	if (gm_live_arena_open(&live, 4)) return 1;
+	if (gm_live_arena_reserve(&live, BLOB_BYTES, &origin)) goto out;
+	original = malloc(BLOB_BYTES);
+	upgraded = calloc(1, BLOB_BYTES);
+	route = open("/dev/ebpfos-route", O_RDWR);
+	migrate = open("/dev/g-migrate", O_RDWR);
+	fd = eventfd(17, 0);
+	if (!original || !upgraded || route < 0 || migrate < 0 || fd < 0) goto out;
+	if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_ATTACH,
+		       EBPFOS_FOPS_ROUTE_F_EXTENDED)) goto out;
+	attached = 1;
+	if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0)) goto out;
+	quiesced = 1;
+	request = (struct g_export_request){.fd = fd, .origin = origin,
+		.capacity = BLOB_BYTES, .data = (uintptr_t)original};
+	if (ioctl(migrate, G_EXPORT, &request)) goto out;
+	if (request.root_offset < origin) goto out;
+	relative = request.root_offset - origin;
+	/* This root has no owned children in G's generated eventfd graph. */
+	if (relative + GM_OLD_SIZE != request.used ||
+	    relative + GM_NEW_SIZE > BLOB_BYTES) goto out;
+	memcpy(upgraded, original, relative);
+	if (gm_migrate_generated(original + relative, GM_OLD_SIZE,
+				  upgraded + relative, GM_NEW_SIZE)) goto out;
+	if (memcmp(upgraded + relative + GM_ADDED_OFFSET,
+		   &zero, sizeof(zero))) goto out;
+	memcpy(upgraded + relative + GM_ADDED_OFFSET, &epoch, sizeof(epoch));
+	used = relative + GM_NEW_SIZE;
+	if (gm_live_arena_install(&live, HANDLE, origin, upgraded,
+				  used, request.root_offset) ||
+	    gm_live_arena_unmap(&live) || verify_probe(&live, (uint32_t)epoch))
+		goto out;
+	printf("G_VERSION_STAGE old=%s new=%s old_bytes=%u new_bytes=%u root=%u\n",
+	       GM_FROM_VERSION, GM_TO_VERSION, request.used, used,
+	       request.root_offset);
+	/* Abort candidate publication; the authoritative native object is retained. */
+	if (ioctl(migrate, G_RELEASE)) goto out;
+	if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0)) goto out;
+	quiesced = 0;
+	if (read(fd, &count, sizeof(count)) != sizeof(count) || count != 17)
+		goto out;
+	printf("G_VERSION_ROLLBACK native_count=%llu candidate_discarded=1\n",
+	       (unsigned long long)count);
+	rc = 0;
+out:
+	if (rc) printf("G_VERSION_FAIL errno=%d\n", errno);
+	if (migrate >= 0) ioctl(migrate, G_RELEASE);
+	if (quiesced) route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0);
+	if (attached) route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_DETACH, 0);
+	if (fd >= 0) close(fd);
+	if (migrate >= 0) close(migrate);
+	if (route >= 0) close(route);
+	gm_live_arena_close(&live);
+	free(original);
+	free(upgraded);
+	return rc;
+}
