@@ -1,0 +1,16 @@
+opcode_or_section	functions
+opcode:pushf	32
+section:.altinstructions	21
+opcode:cli	9
+section:__ex_table	6
+opcode:sti	5
+opcode:shrl	4
+percpu_access:typed_pointer_proof_needed	2
+opcode:wrpkru	2
+atomic_xchg32:descriptor_needed	1
+opcode:lar	1
+opcode:movl	1
+opcode:rdseed	1
+opcode:invlpgb	1
+opcode:invlpg	1
+opcode:fnclex	1

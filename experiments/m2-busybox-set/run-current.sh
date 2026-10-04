@@ -5,7 +5,15 @@ if [ "$#" -ne 5 ]; then
   echo "usage: $0 LINKED_IR BZIMAGE BOUND_PAIRS KOP_TABLE RAW_OUT" >&2
   exit 2
 fi
-root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+root=${M2_RUN_CURRENT_ROOT:-$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)}
+# The shared checkout can change while a guest runs. Keep this shell's input
+# stable so a later edit cannot move its read position into a different block.
+if [ "${M2_RUN_CURRENT_SNAPSHOT:-0}" != 1 ]; then
+  mkdir -p "$5"
+  cp "$0" "$5/run-current.sh"
+  M2_RUN_CURRENT_ROOT=$root M2_RUN_CURRENT_SNAPSHOT=1 \
+    exec sh "$5/run-current.sh" "$@"
+fi
 manifest=$root/experiments/m2-busybox-set/canonical.json
 canonical_input() {
   python3 - "$manifest" "$1" <<'PY'
@@ -75,10 +83,8 @@ cache_dir=$root/.build/m2-busybox-canonical
 python3 "$root/experiments/m2-busybox-set/canonical.py" \
   --ir "$ir" --image "$image" --cache-dir "$cache_dir" \
   --functions-out "$raw/functions.txt"
-if [ ! -f "$raw/coverage.tsv" ] || [ ! -f "$ir" ] || [ ! -f "$image" ]; then
-  ir=$cache_dir/linked-ir.bc
-  image=$cache_dir/image.bzImage
-fi
+ir=$cache_dir/linked-ir.bc
+image=$cache_dir/image.bzImage
 python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
   --table "$table" \
   --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
