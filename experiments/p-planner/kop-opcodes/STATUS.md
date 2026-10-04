@@ -831,3 +831,48 @@ ready sidecar, and coverage output are in
 composed BusyBox execution. **Measured movement: zero newly compiled roots,
 zero newly verifier-admitted roots, and zero newly unblocked canonical roots.
 No new composed execution was demonstrated.**
+
+## RDSEED64 value and carry-flag batch (2026-10-04)
+
+The older full-features preflight ranked `extract_entropy` at 17 first-reason
+roots. Its source has one `rdseed $1` call returning `{ i8, i64 }`. The new
+`RDSEED64` recipe binds LLVM MC `RDSEED64r` (`480fc7f8`) and `SETCCm`
+(`0f9207`) to a typed `u64(u8 *success)` proof call. The stock verifier checks
+that the success byte is writable; the native instruction returns its value
+in RAX and stores CF through the same pointer. P matches the decoded opcode
+and RAX destination, reconstructs the source pair, and leaves an extra `nop`
+form unmapped. `X86_FEATURE_RDSEED` guards native emission. Kernel commit
+`1d059800e` and parent commit `eaeef4d0` contain the descriptor and binder;
+`fad45aed` makes the binding fixture's BPF entry scalar.
+
+Image SHA256 is
+`168e7243bcf68f7aac4be060c4f3f0a7f2c24416e947aedbb9b40d6d9b6c8cdf`.
+Its real four-vCPU KVM guest admitted the positive program through the stock
+verifier, found the bound native sequence once in the JIT, and completed 16
+runs on each CPU (64 successful RDSEED outcomes observed). A byte output at
+offset 16 of a 16-byte map value was rejected as `invalid access to map
+value, value_size=16 off=16 size=1`. Raw positive and negative verifier logs,
+guest boot, image, hashes, compiler and shared-checkout status are under
+`results/p-kop-opcodes/rdseed64-kvm-20261004/committed/` and its parent
+directory. The source-lifted positive fixture also compiled to a BPF object
+with the image's descriptor ID 61513; that object was not separately loaded
+in KVM. These checks bound observed execution and pointer safety, not the
+distribution of random output values.
+
+The complete pinned matching-image 1,031-root standard-closure rerun at
+`eaeef4d0` produced 267 BPF objects and 95 ordinary stock-verifier
+admissions in three four-vCPU guest batches. The 84-case dead-entry retry
+admitted six more, giving 101/1,031 total. The prior comparable run had
+265/101. The two additional codegen passes were `free_to_pcs` and
+`alloc_from_pcs`, both previously stopped at per-CPU asm; neither uses
+RDSEED or gained verifier admission. The pinned canonical image lacks the
+RDSEED descriptor ID. Preflight still blocks 737 roots, including the same
+first-reason `switch_mm_irqs_off` and TLB counts; its current
+`extract_entropy` first-reason count is one, and other forms keep that root
+blocked even in a counterfactual inventory with the new ID. Raw coverage,
+preflight, guest logs and input hashes are in
+`results/q-kop-rdseed-canonical-20261004/standard/` with the console summary
+in `results/q-kop-rdseed-canonical-20261004/run.log`. Composed BusyBox
+execution was not rerun. **Attributable movement from RDSEED: zero canonical
+roots unblocked, zero additional BPF objects or verifier admissions, and no
+new composed execution demonstrated.**
