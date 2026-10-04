@@ -15,7 +15,11 @@ verifier-admitted counts are supporting numbers. Each function is its own
 unit: callees that exist natively are imports (compiled export when
 available, otherwise a counted native call), so progress accumulates per
 function instead of per call tree. Canonical inputs live on the PVC, never
-under `/tmp`.
+under `/tmp`. Admission comes from static proof by the stock verifier: type
+information our lowering loses is carried or recovered from BTF. Runtime
+checks are not a main path; any runtime-checked fallback is explicit, counted
+apart from verified functions, and falls back to native on failure instead of
+returning substitute values.
 
 ## Current numbers (2026-10-04)
 
