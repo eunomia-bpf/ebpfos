@@ -676,3 +676,39 @@ The latest composed run observed 25 substituted providers, 21 exercised.
 **Movement attributable to this lane step: zero roots unblocked, zero new
 compiled, admitted, or composed BusyBox functions.** No executable opcode
 batch landed, so there was no new four-vCPU KVM or canonical rerun.
+
+## MC-bound scalar INVLPG lowering (2026-10-04)
+
+Compiler commit `e0d36628` binds a single LLVM MC `INVLPG` instruction
+whose memory operand is exactly the source `i64` base address to the reviewed
+scalar-address KOperation. It rejects displacement, segment, index and other
+opcode forms. Image ID discovery now checks that both the descriptor and its
+stock-verifier proof service have the `u64(u64)` BTF signature. The pinned
+canonical image has the older pointer proof ABI, so its generated ID table
+omits `invlpg`; the current development image supplies ID 61504. Raw ID
+tables, positive/negative MC fixtures, and emitted BPF object are in
+`results/p-kop-opcodes/invlpg-binding-20261004/`.
+
+On the current image (SHA256
+`ede72757d21621a5537a2f1d833591ce9ff628a6dab70b1b4a712fccb8a64a8f`),
+the source-lifted program passed the stock verifier in a real four-vCPU KVM
+guest. Its JIT contained one bound `0f013f31c0` INVLPG sequence, and 16
+executions on each vCPU returned zero. Raw log:
+`results/p-kop-opcodes/invlpg-binding-20261004/kvm-current/guest.log`.
+The initial attempt with the pinned canonical image was rejected with
+`R1 type=scalar expected=fp`; its raw log is beside the successful run. This
+observed ABI mismatch motivated the image-signature guard. Neither run
+measures TLB residency.
+
+The 1,031-function canonical matching-image set was rerun at `e0d36628`;
+raw output is `results/q-kop-invlpg-canonical-20261004/`. Its generated
+canonical-image ID table omits INVLPG, and `flush_tlb_one_user` remains an
+`unmapped_x86_operation` stop. This rerun produced 114 BPF objects and 43
+stock-verifier admissions in two four-vCPU guests. Its generated lowering
+table SHA256 is `9e3f19b459d370648d65713d8eeb86032c77a4f16182a141bccae9988309b153`,
+versus `4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f`
+for the published standard closure; the pass revision and driver flags also
+differ. Thus 114/43 is a fresh full-cohort diagnostic, not a paired regression
+against 265/101. **Attributable movement from this opcode landing is zero
+canonical roots unblocked, zero new BPF compilations or verifier admissions,
+and zero new composed BusyBox functions.**
