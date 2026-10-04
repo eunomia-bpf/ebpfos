@@ -17,6 +17,10 @@ for operation in xadd64 atomic64 atomic32 bit64 compiler_barrier tzcnt64 \
 done
 # This opcode descriptor is optional on older images; a missing BTF symbol
 # leaves its source operation visible to preflight as unmapped.
+if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_pushf64 u64-nullary) &&
+   "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_pushf64 u64-nullary >/dev/null; then
+  printf 'pushf64\t%s\n' "$id"
+fi
 if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_invlpg u64-scalar) &&
    "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_invlpg u64-scalar >/dev/null; then
   printf 'invlpg\t%s\n' "$id"

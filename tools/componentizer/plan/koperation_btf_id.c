@@ -32,14 +32,15 @@ int main(int argc, char **argv)
 	if (id <= 0)
 		return 1;
 	if (argc == 4) {
-		if (strcmp(argv[3], "u64-scalar"))
+		bool nullary = !strcmp(argv[3], "u64-nullary");
+		if (!nullary && strcmp(argv[3], "u64-scalar"))
 			return 2;
 		func = btf__type_by_id(btf, id);
 		proto = func ? btf__type_by_id(btf, func->type) : NULL;
 		if (!proto || btf_kind(proto) != BTF_KIND_FUNC_PROTO ||
-		    btf_vlen(proto) != 1 ||
+		    btf_vlen(proto) != (nullary ? 0 : 1) ||
 		    !scalar_u64(btf, proto->type) ||
-		    !scalar_u64(btf, btf_params(proto)[0].type))
+		    (!nullary && !scalar_u64(btf, btf_params(proto)[0].type)))
 			return 1;
 	}
 	printf("%d\n", id);

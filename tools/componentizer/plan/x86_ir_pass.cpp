@@ -330,6 +330,61 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
 }
 
+// A balanced PUSHF64/POP64r pair returns RFLAGS without changing the source
+// stack. Bind the decoded pair, not its assembly spelling, to the nullary
+// RFLAGS-read KOperation. A standalone push still needs a stack model.
+static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,
+                                  unsigned btfId) {
+  if (!btfId || !isa<CallInst>(call) || !assembly->hasSideEffects() ||
+      !call->getType()->isIntegerTy(64) || call->arg_size() != 0)
+    return false;
+  auto constraints = assembly->ParseConstraints();
+  bool output = false;
+  for (const auto &constraint : constraints) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}"))
+        return false;
+    } else if (constraint.Type == InlineAsm::isOutput && !output &&
+               !constraint.isIndirect && !constraint.isMultipleAlternative &&
+               constraint.Codes.size() == 1 &&
+               (constraint.Codes.front() == "r" ||
+                constraint.Codes.front() == "q" ||
+                constraint.Codes.front() == "er")) {
+      output = true;
+    } else {
+      return false;
+    }
+  }
+  if (!output) return false;
+  asm_lifter::BoundOperand bound{"%r11", "R11", nullptr};
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(), {bound}, expanded))
+    return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
+      instructions.size() != 2 ||
+      opcodes->getName(instructions[0].getOpcode()) != "PUSHF64" ||
+      opcodes->getName(instructions[1].getOpcode()) != "POP64r" ||
+      instructions[0].getFlags() || instructions[0].getNumOperands() != 0 ||
+      instructions[1].getFlags() || instructions[1].getNumOperands() != 1 ||
+      !instructions[1].getOperand(0).isReg() ||
+      StringRef(registers->getName(instructions[1].getOperand(0).getReg())) !=
+          "R11")
+    return false;
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  Value *flags = emitKoperation(builder, btfId, btfId, {}, 64);
+  call->replaceAllUsesWith(flags);
+  call->eraseFromParent();
+  return true;
+}
+
 // Bind an address-only INVLPG through its MC identity and memory operands.
 // The KOperation proof accepts the original scalar linear address; no host
 // pointer dereference or fabricated BPF pointer is involved.
@@ -463,6 +518,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned invlpgBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_INVLPG_BTF_ID"))
       invlpgBtfId = std::strtoul(id, nullptr, 10);
+    unsigned pushf64BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
+      pushf64BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -527,6 +585,9 @@ struct Lower : PassInfoMixin<Lower> {
             }
           auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!assembly) continue;
+          if (liftPushfPopKoperation(call, assembly, pushf64BtfId)) {
+            ++changed; continue;
+          }
           if (liftInvlpgKoperation(call, assembly, invlpgBtfId)) {
             ++changed; continue;
           }

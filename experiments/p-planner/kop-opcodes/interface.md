@@ -122,6 +122,12 @@ the MC `pushfq` byte followed by `popq %rax`, matching the kernel's
 The proof calls a typed RFLAGS read service. Lane P must write the returned
 value to its modeled stack at the original `pushf` position; a standalone
 `pushf` stack effect is not covered by the KOperation alone.
+The compiler can directly bind a source sequence of exactly MC `PUSHF64`
+followed by `POP64r` into its bound output register: that balanced pair has
+no surviving source stack effect. The nullary descriptor and proof service
+must both have `u64()` BTF signatures in the boot image. An extra opcode,
+different pop target, or missing image ID leaves the source operation visible
+as unmapped.
 
 `CLI` and `POPF64` now have a paired IRQ-state contract. The `CLI` KOperation
 receives a fresh, uninitialized eight-byte BPF stack slot, saves RFLAGS into
@@ -218,7 +224,7 @@ operands, not general native emitters. A `semantic_proof_needed` row cannot be
 lowered or loaded as a KOperation. A `ready` descriptor row still requires
 the listed `source_requirement` before P may lower the source operation:
 `CLI` needs a matched IRQ region, `POPF64` needs its verifier-tracked token,
-and `PUSHF64` needs a modeled stack push. The `source_kind`, `source_name`,
+and standalone `PUSHF64` needs a modeled stack push. The `source_kind`, `source_name`,
 and `bound_register` columns keep the two `rsp` intrinsics distinct from
 ordinary `MOV64rr` instructions and from each other. The intrinsics remain
 unready without a stack ownership and continuation proof.
