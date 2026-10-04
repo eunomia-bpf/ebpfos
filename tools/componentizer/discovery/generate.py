@@ -120,7 +120,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
         elif kind == "call" and len(row) == 4:
             calls[row[2]].add(row[3])
     sources = {}
-    tables = defaultdict(lambda: {"type": "", "slots": set(), "registrars": set()})
+    tables = defaultdict(lambda: {"type": "", "slots": set(),
+                                  "stores": set(), "call_users": set(),
+                                  "static_bindings": set()})
     signatures = {}
     for row in records(ops, "PPLAN"):
         kind = row[0]
@@ -133,7 +135,12 @@ def generate(ownership, ops, btf, bpftool, busybox):
             tables[table]["type"] = typ
             tables[table]["slots"].add(fn)
         elif kind == "table_use" and len(row) == 9:
-            tables[row[3]]["registrars"].add(row[2])
+            if row[4] == "store":
+                tables[row[3]]["stores"].add(row[2])
+            elif row[4] == "call_arg":
+                tables[row[3]]["call_users"].add(row[2])
+        elif kind == "table_binding" and len(row) == 4:
+            tables[row[2]]["static_bindings"].add(row[3])
     writers = defaultdict(set)
     for fn, structs in writes.items():
         for struct in structs:
@@ -143,14 +150,24 @@ def generate(ownership, ops, btf, bpftool, busybox):
         matches = {entry["version"] for entry in versions.get(name, [])}
         return next(iter(matches)) if len(matches) == 1 else None
 
+    def ops_interface(table):
+        ir_type = tables[table]["type"]
+        name = ir_type.removeprefix("struct.") if ir_type.startswith("struct.") else ir_type
+        return {"ir_type": ir_type, "btf_type": name if name in versions else None,
+                "btf_type_version": type_version(name),
+                "btf_type_ids": [entry["btf_id"] for entry in versions.get(name, [])]}
+
     unversioned = sorted(struct for struct in writers if type_version(struct) is None)
     writers = {struct: members for struct, members in writers.items()
                if type_version(struct) is not None}
 
     assignments, ambiguous_tables = defaultdict(list), []
     for table, item in sorted(tables.items()):
-        participants = item["slots"] | item["registrars"]
-        scores = {struct: len(participants & members) + len(item["registrars"] & members)
+        if not item["stores"] and not item["static_bindings"]:
+            ambiguous_tables.append({"table": table, "reason": "no_observed_binding"})
+            continue
+        participants = item["slots"] | item["stores"]
+        scores = {struct: len(participants & members) + len(item["stores"] & members)
                   for struct, members in writers.items() if participants & members}
         if not scores:
             ambiguous_tables.append({"table": table, "reason": "no_exact_writer_overlap"})
@@ -168,7 +185,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         writer_sources = sorted({sources.get(fn, "<unknown>") for fn in writer_set})
         member_set = set(writer_set)
         for table in assignments[struct]:
-            member_set |= tables[table]["slots"] | tables[table]["registrars"]
+            member_set |= tables[table]["slots"] | tables[table]["stores"]
         source_counts = Counter(sources.get(fn, "<unknown>") for fn in writer_set)
         version = type_version(struct)
         component = {
@@ -177,9 +194,11 @@ def generate(ownership, ops, btf, bpftool, busybox):
                          writer_sources[0] != "<unknown>" else "shared_or_unresolved",
             "writer_sources": source_counts, "owned_type_version": version,
             "writer_functions": sorted(writer_set), "member_functions": sorted(member_set),
-            "ops_tables": [{"symbol": table, "btf_type": tables[table]["type"],
+            "ops_tables": [{"symbol": table, **ops_interface(table),
                             "slot_functions": sorted(tables[table]["slots"]),
-                            "registration_functions": sorted(tables[table]["registrars"])}
+                            "registration_functions": sorted(tables[table]["stores"]),
+                            "call_argument_users": sorted(tables[table]["call_users"]),
+                            "static_bindings": sorted(tables[table]["static_bindings"])}
                            for table in sorted(assignments[struct])],
         }
         component["read_type_versions"] = {name: type_version(name)
@@ -231,6 +250,18 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "shared_types_no_single_owner": [c["object_type"] for c in components
                                          if c["ownership"] != "single_source_candidate"],
         "unassigned_ops_tables": len(ambiguous_tables),
+        "tables_without_binding_evidence": sum(
+            item["reason"] == "no_observed_binding" for item in ambiguous_tables),
+        "assigned_tables_with_direct_store": sum(
+            bool(tables[t]["stores"]) for group in assignments.values() for t in group),
+        "assigned_tables_with_static_binding": sum(
+            bool(tables[t]["static_bindings"]) for group in assignments.values() for t in group),
+        "assigned_tables_with_binding_evidence": sum(
+            bool(tables[t]["stores"] or tables[t]["static_bindings"])
+            for group in assignments.values() for t in group),
+        "assigned_tables_with_btf_type": sum(
+            ops_interface(t)["btf_type_version"] is not None
+            for group in assignments.values() for t in group),
         "unversioned_ir_writer_types": unversioned,
         "cross_component_import_edges": len(cross),
         "unresolved_cross_component_import_edges": len(unresolved_cross),
@@ -242,7 +273,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-1", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-2", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "unassigned_ops_tables": ambiguous_tables,

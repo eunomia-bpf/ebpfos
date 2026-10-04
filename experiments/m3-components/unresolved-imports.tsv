@@ -1,7 +1,5 @@
 importer	exporter	symbol	reason
 struct:ZSTD_DCtx_s	struct:arch_pebs_cap	ZSTD_findFrameSizeInfo	missing_btf_type
-struct:acpi_dev_match_info	struct:perf_regs	acpi_osc_handshake	missing_btf_type
-struct:acpi_dev_match_info	struct:upid	acpi_osc_handshake	missing_btf_type
 struct:acpi_device	struct:acpi_power_resource	acpi_power_off.17457	missing_btf_type
 struct:acpi_device	struct:device	__device_attach	missing_btf_type
 struct:acpi_device	struct:kobject	__device_attach	missing_btf_type
@@ -32,12 +30,9 @@ struct:file	struct:mnt_namespace	alloc_mnt_ns	missing_btf_type
 struct:file	struct:ns_common	alloc_mnt_ns	missing_btf_type
 struct:file	struct:page	shmem_get_folio_gfp	missing_btf_type
 struct:file	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
-struct:file	struct:task_struct	alloc_mnt_ns	missing_btf_type
 struct:fs_context	struct:task_struct	do_change_type	missing_btf_type
 struct:fs_struct	struct:mnt_namespace	alloc_mnt_ns	missing_btf_type
 struct:fs_struct	struct:ns_common	alloc_mnt_ns	missing_btf_type
-struct:fs_struct	struct:task_struct	alloc_mnt_ns	missing_btf_type
-struct:ftrace_func_map	struct:seq_file	ftrace_probe_print	missing_btf_type
 struct:ftrace_hash	struct:ftrace_ops	ftrace_run_modify_code	missing_btf_type
 struct:ftrace_ops_hash	struct:ftrace_ops	ftrace_run_modify_code	missing_btf_type
 struct:futex_pi_state	struct:task_struct	put_task_struct.7152	missing_btf_type
@@ -65,7 +60,6 @@ struct:list_head	struct:perf_output_handle	perf_event_exit_event	missing_btf_typ
 struct:list_head	struct:perf_read_event	perf_event_exit_event	missing_btf_type
 struct:list_head	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
 struct:list_head	struct:task_struct	__ww_mutex_die	missing_btf_type
-struct:list_head	struct:task_struct	alloc_mnt_ns	missing_btf_type
 struct:list_head	struct:task_struct	bpf_enable_instrumentation.9756	missing_btf_type
 struct:list_head	struct:task_struct	put_task_struct.7152	missing_btf_type
 struct:lzma_header	struct:rc	process_bit0	missing_btf_type
@@ -73,10 +67,8 @@ struct:ma_state	struct:vm_area_struct	vma_end_read.13169	missing_btf_type
 struct:mm_walk	struct:pebs_record_nhm	smaps_page_accumulate	missing_btf_type
 struct:mount	struct:mnt_namespace	alloc_mnt_ns	missing_btf_type
 struct:mount	struct:ns_common	alloc_mnt_ns	missing_btf_type
-struct:mount	struct:task_struct	alloc_mnt_ns	missing_btf_type
 struct:mountpoint	struct:mnt_namespace	alloc_mnt_ns	missing_btf_type
 struct:mountpoint	struct:ns_common	alloc_mnt_ns	missing_btf_type
-struct:mountpoint	struct:task_struct	alloc_mnt_ns	missing_btf_type
 struct:multi_stop_data	struct:cpu_stop_done	stop_cpus	missing_btf_type
 struct:multi_stop_data	struct:cpu_stop_work	queue_stop_cpus_work	missing_btf_type
 struct:mutex	struct:srcu_data	init_srcu_struct_fields	missing_btf_type
@@ -90,9 +82,6 @@ struct:perf_event	struct:perf_event_context	perf_event_read	missing_btf_type
 struct:perf_event	struct:perf_event_header	perf_event_exit_event	missing_btf_type
 struct:perf_event	struct:perf_output_handle	perf_event_exit_event	missing_btf_type
 struct:perf_event	struct:perf_read_event	perf_event_exit_event	missing_btf_type
-struct:perf_event	struct:srcu_data	init_srcu_struct_fields	missing_btf_type
-struct:perf_event	struct:srcu_struct	init_srcu_struct_fields	missing_btf_type
-struct:perf_event	struct:srcu_usage	init_srcu_struct_fields	missing_btf_type
 struct:perf_event	struct:task_struct	hw_breakpoint_parse	missing_btf_type
 struct:perf_event	struct:task_struct	put_task_struct.11372	missing_btf_type
 struct:perf_event_attr	struct:task_struct	hw_breakpoint_parse	missing_btf_type
@@ -146,6 +135,8 @@ struct:syscore	struct:task_struct	__ww_mutex_die	missing_btf_type
 struct:task_struct	struct:arch_pebs_cap	__x64_sys_uretprobe	missing_btf_type
 struct:task_struct	struct:ebpfos_fops_route	ebpfos_fops_route_switch	missing_btf_type
 struct:task_struct	struct:list_head	flush_sigqueue_mask	missing_btf_type
+struct:task_struct	struct:mnt_namespace	alloc_mnt_ns	missing_btf_type
+struct:task_struct	struct:ns_common	alloc_mnt_ns	missing_btf_type
 struct:task_struct	struct:pebs_basic	__x64_sys_uprobe	missing_btf_type
 struct:task_struct	struct:perf_event	inherit_event	missing_btf_type
 struct:task_struct	struct:perf_event_context	inherit_event	missing_btf_type
@@ -161,7 +152,6 @@ struct:task_struct	struct:sigpending	flush_sigqueue_mask	missing_btf_type
 struct:task_struct	struct:vm_area_struct	vma_end_read.13217	missing_btf_type
 struct:timecounter	struct:page	shmem_get_folio_gfp	missing_btf_type
 struct:timecounter	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
-struct:trace_array	struct:seq_file	ftrace_probe_print	missing_btf_type
 struct:trace_probe	struct:fetch_insn	parse_probe_arg	missing_btf_type
 struct:trace_probe	struct:traceprobe_parse_context	parse_probe_arg	missing_btf_type
 struct:upid	struct:buffer_data_page	alloc_cpu_data	missing_btf_type
@@ -172,7 +162,6 @@ struct:vdso_exception_table_entry	struct:perf_event	visit_groups_merge	missing_b
 struct:vdso_exception_table_entry	struct:perf_event_pmu_context	visit_groups_merge	missing_btf_type
 struct:vfsmount	struct:mnt_namespace	alloc_mnt_ns	missing_btf_type
 struct:vfsmount	struct:ns_common	alloc_mnt_ns	missing_btf_type
-struct:vfsmount	struct:task_struct	alloc_mnt_ns	missing_btf_type
 struct:vm_fault	struct:page	shmem_get_folio_gfp	missing_btf_type
 struct:vm_fault	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
 struct:vm_fault	struct:vm_area_struct	vma_end_read.13217	missing_btf_type

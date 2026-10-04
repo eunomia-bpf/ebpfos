@@ -13,6 +13,8 @@
 #include "llvm/Support/Path.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/ADT/DenseSet.h"
+#include "llvm/ADT/SmallVector.h"
+#include <algorithm>
 #include <cstdlib>
 #include <string>
 
@@ -47,6 +49,34 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
               << type->getName() << '\t' << i << '\t' << F->getName() << '\n';
         }
       }
+    }
+    for (GlobalVariable &destination : M.globals()) {
+      if (!destination.hasInitializer()) continue;
+      SmallVector<const Constant *, 16> pending{destination.getInitializer()};
+      DenseSet<const Constant *> seen;
+      DenseSet<const GlobalVariable *> bound;
+      SmallVector<const GlobalVariable *, 8> bindings;
+      while (!pending.empty()) {
+        const Constant *value = pending.pop_back_val();
+        if (!seen.insert(value).second) continue;
+        for (const Use &operand : value->operands()) {
+          const Value *raw = operand.get();
+          const Value *stripped = raw->stripPointerCasts();
+          if (const auto *table = dyn_cast<GlobalVariable>(stripped)) {
+            if (table != &destination && tables.contains(table) &&
+                bound.insert(table).second)
+              bindings.push_back(table);
+          }
+          if (const auto *nested = dyn_cast<Constant>(raw)) pending.push_back(nested);
+        }
+      }
+      std::sort(bindings.begin(), bindings.end(),
+                [](const GlobalVariable *a, const GlobalVariable *b) {
+                  return a->getName() < b->getName();
+                });
+      for (const GlobalVariable *table : bindings)
+        out << "PPLAN\ttable_binding\t" << source << '\t' << table->getName()
+            << '\t' << destination.getName() << '\n';
     }
     for (Function &F : M) {
       std::string signature;

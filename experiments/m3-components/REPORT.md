@@ -7,14 +7,18 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   writer candidates: **812**; shared or
   unresolved types: **415**.
 - Functions per component: median **4**;
-  maximum **957**. Every component's count is in `components.tsv`.
-- Associated ops tables: **633**; unassigned or tied tables:
-  **1987**.
-- BTF-typed cross-component import edges: **15005**;
-  unresolved type edges: **188**.
-- BusyBox functions assigned to at least one candidate: **570/1031**;
-  assigned to multiple: **236**;
-  unassigned: **461**.
+  maximum **943**. Every component's count is in `components.tsv`.
+- Binding-evidenced ops-table candidates: **435**; unassigned or tied tables:
+  **2185**.
+  Of the bound candidates, **101** have a direct
+  store and **343** occur in a global initializer;
+  **520** table definitions have no observed binding.
+  **435** bound candidates have a unique BTF type version.
+- BTF-typed cross-component import edges: **14607**;
+  unresolved type edges: **177**.
+- BusyBox functions assigned to at least one candidate: **565/1031**;
+  assigned to multiple: **229**;
+  unassigned: **466**.
 - IR writer type names without a unique matching BTF layout: **35**;
   excluded from component candidates.
 
@@ -22,27 +26,30 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 
 | Object type | Member functions | Ops tables | Ownership |
 | --- | ---: | ---: | --- |
-| `list_head` | 957 | 11 | shared_or_unresolved |
-| `task_struct` | 700 | 19 | shared_or_unresolved |
-| `inode` | 262 | 37 | shared_or_unresolved |
-| `pt_regs` | 261 | 5 | shared_or_unresolved |
-| `seq_file` | 219 | 39 | shared_or_unresolved |
-| `perf_event` | 170 | 9 | shared_or_unresolved |
-| `file` | 162 | 26 | shared_or_unresolved |
-| `rq` | 151 | 4 | shared_or_unresolved |
-| `ma_state` | 120 | 3 | shared_or_unresolved |
-| `trace_array` | 93 | 11 | shared_or_unresolved |
+| `list_head` | 943 | 6 | shared_or_unresolved |
+| `task_struct` | 695 | 17 | shared_or_unresolved |
+| `pt_regs` | 259 | 1 | shared_or_unresolved |
+| `inode` | 248 | 32 | shared_or_unresolved |
+| `perf_event` | 152 | 2 | shared_or_unresolved |
+| `rq` | 138 | 3 | shared_or_unresolved |
+| `seq_file` | 135 | 3 | shared_or_unresolved |
+| `file` | 130 | 8 | shared_or_unresolved |
+| `ma_state` | 115 | 0 | shared_or_unresolved |
 | `bpf_insn` | 88 | 22 | shared_or_unresolved |
-| `vm_area_struct` | 88 | 5 | shared_or_unresolved |
-| `wait_queue_entry` | 80 | 1 | shared_or_unresolved |
-| `cpu_hw_events` | 79 | 1 | shared_or_unresolved |
+| `vm_area_struct` | 82 | 2 | shared_or_unresolved |
 | `kobject` | 79 | 1 | shared_or_unresolved |
+| `cpu_hw_events` | 78 | 1 | shared_or_unresolved |
+| `wait_queue_entry` | 78 | 0 | shared_or_unresolved |
+| `page` | 77 | 0 | shared_or_unresolved |
 
 `manifest.json.gz` holds every BTF struct layout hash, component member,
 typed export/import, read/write type-version set, associated ops table,
 cross-component import edge and BusyBox assignment. `components.tsv`,
 `cross-imports.tsv`, `unresolved-imports.tsv`, `shared-types.tsv` and
-`busybox.tsv` are generated views. Cross-component binding requires
+`busybox.tsv` are generated views. `table-evidence.tsv` separates direct
+stores and static bindings from call-argument references. The latter
+are not treated as registration functions or component members.
+Cross-component binding requires
 a matching BTF function prototype; unresolved edges are kept separate.
 BTF field types include callback signatures and enum values in layout hashes;
 parameter names do not affect a callable type.

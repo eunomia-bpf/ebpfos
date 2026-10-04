@@ -27,6 +27,8 @@ def fixture(directory, extra_field):
         {"id": 7, "kind": "FUNC", "name": "write_other", "type_id": 3},
         {"id": 8, "kind": "STRUCT", "name": "missing", "size": 4,
          "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
+        {"id": 9, "kind": "STRUCT", "name": "state_ops", "size": 8,
+         "members": []},
     ]}))
     return path
 
@@ -58,7 +60,11 @@ def main():
             "PPLAN\tfunction_source\tunit\twrite_other\t/src/driver/other.c\n"
             "PPLAN\tfunction_source\tunit\twrite_missing\t/src/driver/missing.c\n"
             "PPLAN\ttable\tunit\tstate_ops\tstruct.state_ops\t0\twrite_state\n"
-            "PPLAN\ttable_use\tunit\twrite_state\tstate_ops\tstore\tstruct.state\t0\t0\t8\n")
+            "PPLAN\ttable\tunit\tunbound_ops\tstruct.state_ops\t0\twrite_state\n"
+            "PPLAN\ttable_use\tunit\twrite_state\tstate_ops\tstore\tstruct.state\t0\t0\t8\n"
+            "PPLAN\ttable_use\tunit\tread_state\tstate_ops\tcall_arg\tregister_ops\t0\t-1\t-1\n"
+            "PPLAN\ttable_use\tunit\tread_state\tunbound_ops\tcall_arg\tunknown_use\t0\t-1\t-1\n"
+            "PPLAN\ttable_binding\tunit\tstate_ops\tstate_descriptor\n")
         busybox = root / "busybox.tsv"
         busybox.write_text("function\nwrite_state\nread_state\nwrite_other\nwrite_missing\n")
         old = generate(ownership, ops, fixture(root, False), bpftool, busybox)
@@ -114,6 +120,16 @@ def main():
         component = next(c for c in old["components"] if c["object_type"] == "state")
         assert component["writer_functions"] == ["write_state"]
         assert component["ops_tables"][0]["symbol"] == "state_ops"
+        assert component["ops_tables"][0]["registration_functions"] == ["write_state"]
+        assert component["ops_tables"][0]["call_argument_users"] == ["read_state"]
+        assert component["ops_tables"][0]["static_bindings"] == ["state_descriptor"]
+        assert component["ops_tables"][0]["btf_type"] == "state_ops"
+        assert component["ops_tables"][0]["btf_type_version"]
+        assert component["member_functions"] == ["write_state"]
+        assert old["summary"]["assigned_tables_with_binding_evidence"] == 1
+        assert old["summary"]["tables_without_binding_evidence"] == 1
+        assert {t["table"] for t in old["unassigned_ops_tables"]
+                if t["reason"] == "no_observed_binding"} == {"unbound_ops"}
         new_component = next(c for c in new["components"] if c["object_type"] == "state")
         assert component["owned_type_version"] != new_component["owned_type_version"]
         assert new["type_versions"]["state"][0]["fields"][1][0] == "generation"

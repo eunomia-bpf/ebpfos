@@ -30,12 +30,21 @@ def render(manifest, out):
             len(c["ops_tables"]), len(c["read_type_versions"]),
             len(c["write_type_versions"])) for c in components))
     table(out / "busybox.tsv", ("function", "component_count", "components"),
-          ((row["function"], len(row["components"]), ",".join(row["components"]))
+          ((row["function"], len(row["components"]),
+            ",".join(row["components"]) or "<unassigned>")
            for row in manifest["busybox"]))
     table(out / "cross-imports.tsv", ("importer", "exporter", "symbol", "btf_prototype"),
           manifest["cross_component_imports"])
     table(out / "unresolved-imports.tsv", ("importer", "exporter", "symbol", "reason"),
           manifest["unresolved_cross_component_imports"])
+    table(out / "table-evidence.tsv",
+          ("component", "table", "btf_type", "btf_version", "kind", "site"),
+          ((c["id"], t["symbol"], t["btf_type"], t["btf_type_version"], kind, site)
+           for c in components for t in c["ops_tables"]
+           for kind, sites in (("direct_store", t["registration_functions"]),
+                               ("static_binding", t["static_bindings"]),
+                               ("call_argument_reference", t["call_argument_users"]))
+           for site in sites))
     table(out / "shared-types.tsv",
           ("component", "object_type", "version", "writer_sources", "writers"),
           ((c["id"], c["object_type"], c["owned_type_version"],
@@ -53,8 +62,12 @@ def render(manifest, out):
         f"  unresolved types: **{len(summary['shared_types_no_single_owner'])}**.",
         f"- Functions per component: median **{statistics.median(sizes):g}**;",
         f"  maximum **{max(sizes)}**. Every component's count is in `components.tsv`.",
-        f"- Associated ops tables: **{assigned}**; unassigned or tied tables:",
+        f"- Binding-evidenced ops-table candidates: **{assigned}**; unassigned or tied tables:",
         f"  **{summary['unassigned_ops_tables']}**.",
+        f"  Of the bound candidates, **{summary['assigned_tables_with_direct_store']}** have a direct",
+        f"  store and **{summary['assigned_tables_with_static_binding']}** occur in a global initializer;",
+        f"  **{summary['tables_without_binding_evidence']}** table definitions have no observed binding.",
+        f"  **{summary['assigned_tables_with_btf_type']}** bound candidates have a unique BTF type version.",
         f"- BTF-typed cross-component import edges: **{summary['cross_component_import_edges']}**;",
         f"  unresolved type edges: **{summary['unresolved_cross_component_import_edges']}**.",
         f"- BusyBox functions assigned to at least one candidate: **{summary['busybox_in_one_or_more_components']}/{summary['busybox_functions']}**;",
@@ -76,7 +89,10 @@ def render(manifest, out):
         "typed export/import, read/write type-version set, associated ops table,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
         "`cross-imports.tsv`, `unresolved-imports.tsv`, `shared-types.tsv` and",
-        "`busybox.tsv` are generated views. Cross-component binding requires",
+        "`busybox.tsv` are generated views. `table-evidence.tsv` separates direct",
+        "stores and static bindings from call-argument references. The latter",
+        "are not treated as registration functions or component members.",
+        "Cross-component binding requires",
         "a matching BTF function prototype; unresolved edges are kept separate.",
         "BTF field types include callback signatures and enum values in layout hashes;",
         "parameter names do not affect a callable type.",
