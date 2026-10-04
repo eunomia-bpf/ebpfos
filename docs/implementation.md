@@ -19,6 +19,12 @@ under `/tmp`.
 
 ## Current numbers (2026-10-04)
 
+- Per-function cut (U, `0679b774`) on the re-pinned 1,031-function cohort
+  (`/workspaces/canonical/20261004-f696333e3/`): 855 compile to BPF and 140
+  pass the stock verifier, versus 265 / 95 when each unit carries its whole
+  call closure. The wall is now admission: 324 native imports are not
+  registered kfuncs, 369 pointer-type, 178 libbpf-open, 63 invalid-access
+  first failures (`experiments/u-imports/CLOSURE-CUT.md`).
 - The new canonical matching-image set has 1,031 BusyBox-executed functions
   and 109,968 calls, all exact-joined to the linked IR from Linux `f696333e3`.
   Its image, IR, map and BTF are pinned under
