@@ -374,3 +374,17 @@ result at `5efc7423` was not rerun. The attributable gain from this opcode
 batch is zero BPF, zero verifier-admitted, and zero composed BusyBox
 functions in the pinned ordinary cohort. Its guest image predates the new
 descriptors and the lowering did not emit this pair.
+
+The pinned image bytes were later found at
+`.build/m3-slice-runtime/original-bzImage` and
+`.build/m2-busybox-canonical/image.bzImage`; both have the canonical image
+SHA256 `65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`.
+The matching linked IR is still missing. A rebuild from kernel gitlink
+`515e6c58c`, Clang 18.1.3, and the recorded full-LTO config produced IR
+SHA256 `9293eb77c7054a2a29ef5ba6124c707648bbfb421684adb77a8a663345559c94`
+and image SHA256 `355e6f2554ae28c810b6139453d66f2ce5aa1e071982c230355d92cddef9c8d0`.
+These differ from the pinned IR and image, so the rebuild cannot be used for
+the canonical matching-image retry. Its build inputs and hashes are in
+`results/p-kop-opcodes/q-canonical-restore-inputs.txt`; raw build output is
+`results/p-kop-opcodes/q-canonical-restore-build.log`. The earlier four-vCPU
+ordinary result and the last completed combined result above stand unchanged.
