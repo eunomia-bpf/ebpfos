@@ -299,6 +299,46 @@ def main():
         assert table["btf_type"] == "context_ops"
         assert table["assignment_basis"] == "callback_field_registration"
         assert resolved["summary"]["assigned_tables_with_callback_field_owner"] == 1
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tuntyped_callback_table\tstruct.folded\t"
+                         "0\tmissing_callback\n"
+                         "PPLAN\ttable_binding\tunit\tuntyped_callback_table\tcontext_global\n"
+                         "PPLAN\ttable_static_store\tunit\tuntyped_callback_table\t"
+                         "struct.context\t0\t0\t8\tcontext_global\n")
+        inferred = generate(ownership, ops, opaque_path, bpftool, busybox)
+        context = next(c for c in inferred["components"] if c["object_type"] == "context")
+        table = next(t for t in context["ops_tables"]
+                     if t["symbol"] == "untyped_callback_table")
+        assert table["btf_type"] == "context_ops"
+        assert table["assignment_basis"] == "typed_initializer"
+        opaque["types"].append(
+            {"id": 27, "kind": "STRUCT", "name": "ambiguous_ops", "size": 16,
+             "members": [{"name": "first", "type_id": 24, "bits_offset": 0},
+                         {"name": "second", "type_id": 24, "bits_offset": 64}]})
+        ambiguous_field_path = root / "ambiguous-field.json"
+        ambiguous_field_path.write_text(json.dumps(opaque))
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tambiguous_static\tstruct.folded\t"
+                         "0\tcontext_cb1\n"
+                         "PPLAN\ttable\tunit\tambiguous_static\tstruct.folded\t"
+                         "1\tcontext_cb2\n"
+                         "PPLAN\ttable_binding\tunit\tambiguous_static\tcontext_global\n"
+                         "PPLAN\ttable_static_store\tunit\tambiguous_static\t"
+                         "struct.context\t0\t0\t8\tcontext_global\n")
+        disambiguated = generate(ownership, ops, ambiguous_field_path, bpftool, busybox)
+        context = next(c for c in disambiguated["components"]
+                       if c["object_type"] == "context")
+        table = next(t for t in context["ops_tables"]
+                     if t["symbol"] == "ambiguous_static")
+        assert table["btf_type"] == "context_ops"
+        assert table["assignment_basis"] == "typed_initializer"
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable_static_store\tunit\tambiguous_static\t"
+                         "struct.other\t1\t8\t16\tother_global\n")
+        conflicting = generate(ownership, ops, ambiguous_field_path, bpftool, busybox)
+        table = next(t for c in conflicting["components"] for t in c["ops_tables"]
+                     if t["symbol"] == "ambiguous_static")
+        assert table["btf_type"] is None and table["btf_type_version"] is None
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

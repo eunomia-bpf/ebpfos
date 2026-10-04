@@ -65,10 +65,13 @@ exact dereferences recorded by E2 appear in the component's read/write sets.
 Ops tables enter a component only when the IR shows a direct table-pointer
 store or a global initializer binding. Call-argument references remain
 separate evidence. The `table-evidence.tsv` view names each binding site and
-the table's BTF type version when callback slots identify one; these links
+the table's BTF type version when callback slots or binding fields identify one; these links
 are still discovery candidates. IR table type names can be provisional after
-whole-program type folding, so the generator resolves a BTF table layout only
-when its indexed callback fields match all available BTF function types.
+whole-program type folding, so the generator resolves a BTF table layout when
+its indexed callback fields match all available BTF function types. A BTF-typed
+binding field can disambiguate matching layouts when every observed store or
+initializer site names the same table type and its indexed slots are function
+pointers; missing or conflicting sites leave the type unresolved.
 Unresolved tables retain no claimed BTF type version.
 LLVM's `llvm.used` and `llvm.compiler.used` globals only retain definitions;
 their references are reported separately, and typed initializer sites beneath

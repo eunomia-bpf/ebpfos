@@ -1514,7 +1514,6 @@ i8042_driver	no_observed_binding	<none>
 i8042_kbd_bind_notifier_block	no_observed_binding	<none>
 i8042_pnp_aux_driver	no_observed_binding	<none>
 i8042_pnp_kbd_driver	no_observed_binding	<none>
-i8237_syscore_ops	no_exact_writer_overlap	<none>
 i8253_clockevent	no_exact_writer_overlap	<none>
 i8259A_chip	no_exact_writer_overlap	<none>
 init_hw_perf_events.perf_event_nmi_handler_na	no_exact_writer_overlap	<none>
@@ -1581,7 +1580,6 @@ lowest_nonlinear_perf	no_exact_writer_overlap	<none>
 lowest_perf	no_exact_writer_overlap	<none>
 machine_ops	no_observed_binding	<none>
 max_perf_pct	no_observed_binding	<none>
-mc_syscore_ops	no_exact_writer_overlap	<none>
 mem_class	no_observed_binding	<none>
 memory_fops	no_observed_binding	<none>
 microcode_amd_ops	no_observed_binding	<none>
@@ -2089,7 +2087,6 @@ turbo_pct	no_observed_binding	<none>
 type_attr	no_exact_writer_overlap	<none>
 type_attr.5714	no_exact_writer_overlap	<none>
 uevent_seqnum_attr	no_exact_writer_overlap	<none>
-umwait_syscore_ops	no_exact_writer_overlap	<none>
 univ8250_driver_ops	tied_writer_overlap	list_head,uart_8250_port
 update_ftrace_direct_mod.tmp_ops	no_observed_binding	<none>
 uprobe_events_ops	no_observed_binding	<none>

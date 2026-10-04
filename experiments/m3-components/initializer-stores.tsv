@@ -234,10 +234,13 @@ struct:seq_file	proc_mountstats_operations	writer_overlap	tgid_base_stuff	struct
 struct:stacktrace_cookie	task_file_seq_info	writer_overlap	task_file_reg_info	struct.bpf_iter_reg	9	120	128	<unresolved>	<unresolved>	<unresolved>
 struct:stacktrace_cookie	task_seq_info	writer_overlap	task_reg_info	struct.bpf_iter_reg	9	120	128	<unresolved>	<unresolved>	<unresolved>
 struct:stacktrace_cookie	task_vma_seq_info	writer_overlap	task_vma_reg_info	struct.bpf_iter_reg	9	120	128	<unresolved>	<unresolved>	<unresolved>
+struct:syscore	i8237_syscore_ops	typed_initializer	i8237_syscore	struct.syscore	1	16	32	syscore	a974695199957425ed8d532fd3658053ccb3cfb7cc2e64f4fe0628048965a262	ops
 struct:syscore	i8259_syscore_ops	typed_initializer	i8259_syscore	struct.syscore	1	16	32	syscore	a974695199957425ed8d532fd3658053ccb3cfb7cc2e64f4fe0628048965a262	ops
 struct:syscore	ioapic_syscore_ops	typed_initializer	ioapic_syscore	struct.syscore	1	16	32	syscore	a974695199957425ed8d532fd3658053ccb3cfb7cc2e64f4fe0628048965a262	ops
+struct:syscore	mc_syscore_ops	typed_initializer	mc_syscore	struct.syscore	1	16	32	syscore	a974695199957425ed8d532fd3658053ccb3cfb7cc2e64f4fe0628048965a262	ops
 struct:syscore	printk_syscore_ops	typed_initializer	printk_syscore	struct.syscore	1	16	32	syscore	a974695199957425ed8d532fd3658053ccb3cfb7cc2e64f4fe0628048965a262	ops
 struct:syscore	timekeeping_syscore_ops	typed_initializer	timekeeping_syscore	struct.syscore	1	16	32	syscore	a974695199957425ed8d532fd3658053ccb3cfb7cc2e64f4fe0628048965a262	ops
+struct:syscore	umwait_syscore_ops	typed_initializer	umwait_syscore	struct.syscore	1	16	32	syscore	a974695199957425ed8d532fd3658053ccb3cfb7cc2e64f4fe0628048965a262	ops
 struct:task_struct	proc_fdinfo_inode_operations	writer_overlap	tgid_base_stuff	struct.pid_entry	3	16	40	<unresolved>	<unresolved>	<unresolved>
 struct:task_struct	proc_fdinfo_inode_operations	writer_overlap	tid_base_stuff	struct.pid_entry	3	16	40	<unresolved>	<unresolved>	<unresolved>
 struct:task_struct	proc_map_files_inode_operations	writer_overlap	tgid_base_stuff	struct.pid_entry	3	16	40	<unresolved>	<unresolved>	<unresolved>

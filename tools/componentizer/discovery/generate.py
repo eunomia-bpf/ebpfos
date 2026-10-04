@@ -231,6 +231,35 @@ def generate(ownership, ops, btf, bpftool, busybox):
             for index, field in enumerate(layout["fields"]):
                 btf_slots[(index, field[1])].add(name)
 
+    def table_type_from_field(item, site):
+        _, ir_type, index, offset, size = site
+        if not item["slot_sites"] or not ir_type.startswith("struct.") or \
+                index < 0 or offset < 0 or size < 0:
+            return None
+        struct = ir_type.removeprefix("struct.")
+        if type_version(struct) is None:
+            return None
+        matches = set()
+        for layout in versions[struct]:
+            if layout["size"] != size or index >= len(layout["fields"]):
+                continue
+            field = layout["fields"][index]
+            if field[2] != offset * 8 or not field[1].startswith("ptr("):
+                continue
+            pointee = re.fullmatch(r"ptr\((?:const \(anon\)\()?struct ([\w.]+)\)+",
+                                   field[1])
+            if not pointee:
+                continue
+            name = pointee[1]
+            if type_version(name) is None:
+                continue
+            if all(all(slot < len(table_layout["fields"]) and
+                       table_layout["fields"][slot][1].startswith('ptr(["fn"')
+                       for slot, _ in item["slot_sites"])
+                   for table_layout in versions[name]):
+                matches.add(name)
+        return next(iter(matches)) if len(matches) == 1 else None
+
     resolved_table_types = {}
     for table, item in tables.items():
         known = [(index, fn) for index, fn in item["slot_sites"]
@@ -246,7 +275,18 @@ def generate(ownership, ops, btf, bpftool, busybox):
         nominal = item["type"].removeprefix("struct.")
         winner = (nominal if nominal in winners else
                   next(iter(winners)) if len(winners) == 1 else None)
-        resolved_table_types[table] = winner if best and best == len(known) else None
+        sites = item["store_sites"] | item["static_store_sites"]
+        field_types = [table_type_from_field(item, site) for site in sites]
+        field_type = (field_types[0] if field_types and field_types[0] is not None
+                      and all(name == field_types[0] for name in field_types)
+                      else None)
+        if best and best == len(known):
+            resolved_table_types[table] = (field_type if field_type in winners
+                                           else winner)
+        elif not known:
+            resolved_table_types[table] = field_type
+        else:
+            resolved_table_types[table] = None
 
     def ops_interface(table):
         ir_type = tables[table]["type"]
