@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Join whole-IR E2/P inventories with matching-image BTF into candidate components.
+
+An exact IR write is ownership evidence, not an ownership or lifetime proof.
+Components with writers in multiple source files remain explicitly ambiguous.
+"""
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+def canonical_source(path):
+    match = re.search(r"(?:^|/)(?:kernel-src|src)/(.*)", path)
+    return match.group(1) if match else path
+
+
+def load_btf(bpftool, path):
+    raw = subprocess.check_output([str(bpftool), "-j", "btf", "dump", "file",
+                                   str(path), "format", "raw"])
+    types = {item["id"]: item for item in json.loads(raw)["types"]}
+
+    def shape(type_id, visiting=frozenset()):
+        if not type_id:
+            return "void"
+        item = types[type_id]
+        kind = item["kind"]
+        name = item.get("name", "")
+        if kind in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "DECL_TAG"}:
+            return f"{kind.lower()}({shape(item['type_id'], visiting)})"
+        if kind == "TYPEDEF":
+            return f"typedef {name}({shape(item['type_id'], visiting)})"
+        if kind == "PTR":
+            target = types.get(item["type_id"], {})
+            if target.get("kind") in {"STRUCT", "UNION", "ENUM", "ENUM64"} and \
+                    target.get("name") not in {None, "", "(anon)"}:
+                return f"ptr({target['kind'].lower()} {target['name']})"
+            return f"ptr({shape(item['type_id'], visiting)})"
+        if kind == "ARRAY":
+            return f"array[{item['nr_elems']}]({shape(item['type_id'], visiting)})"
+        if kind in {"STRUCT", "UNION"}:
+            if name not in {"", "(anon)"}:
+                return f"{kind.lower()} {name}"
+            if type_id in visiting:
+                return "recursive-anon"
+            fields = [(m["name"], shape(m["type_id"], visiting | {type_id}),
+                       m["bits_offset"], m.get("bitfield_size", 0))
+                      for m in item.get("members", [])]
+            return json.dumps([kind, item["size"], fields], separators=(",", ":"))
+        if kind == "FUNC_PROTO":
+            params = [(p["name"], shape(p["type_id"], visiting))
+                      for p in item.get("params", [])]
+            return json.dumps(["fn", shape(item["ret_type_id"], visiting), params],
+                              separators=(",", ":"))
+        return f"{kind.lower()} {name} size={item.get('size', 0)} encoding={item.get('encoding', '')}"
+
+    versions = defaultdict(list)
+    for item in types.values():
+        if item["kind"] != "STRUCT" or item["name"] in {"", "(anon)"}:
+            continue
+        fields = [[m["name"], shape(m["type_id"]), m["bits_offset"],
+                   m.get("bitfield_size", 0)] for m in item.get("members", [])]
+        layout = {"name": item["name"], "size": item["size"], "fields": fields}
+        digest = hashlib.sha256(json.dumps(layout, sort_keys=True,
+                                           separators=(",", ":")).encode()).hexdigest()
+        versions[item["name"]].append({"btf_id": item["id"], "version": digest,
+                                        "size": item["size"], "fields": fields})
+    functions = defaultdict(list)
+    for item in types.values():
+        if item["kind"] == "FUNC":
+            functions[item["name"]].append({"btf_id": item["id"],
+                                             "prototype": shape(item["type_id"])})
+    return versions, functions
+
+
+def records(directory, marker):
+    for path in sorted(directory.glob("*.tsv")):
+        with path.open() as stream:
+            for row in csv.reader(stream, delimiter="\t"):
+                if len(row) >= 3 and row[0] == marker:
+                    yield row[1:]
+
+
+def generate(ownership, ops, btf, bpftool, busybox):
+    versions, btf_functions = load_btf(bpftool, btf)
+    reads, writes = defaultdict(set), defaultdict(set)
+    fields = defaultdict(lambda: defaultdict(set))
+    calls = defaultdict(set)
+    for row in records(ownership, "E2IR"):
+        kind = row[0]
+        if kind == "access" and len(row) == 10 and row[6] == "exact":
+            _, _, fn, struct, field, mode, _, *_ = row
+            if "R" in mode:
+                reads[fn].add(struct)
+            if "W" in mode:
+                writes[fn].add(struct)
+            fields[struct][fn].add((field, mode))
+        elif kind == "call" and len(row) == 4:
+            calls[row[2]].add(row[3])
+    sources = {}
+    tables = defaultdict(lambda: {"type": "", "slots": set(), "registrars": set()})
+    signatures = {}
+    for row in records(ops, "PPLAN"):
+        kind = row[0]
+        if kind == "function_source" and len(row) == 4:
+            sources[row[2]] = canonical_source(row[3])
+        elif kind == "signature" and len(row) == 5:
+            signatures[row[2]] = row[3]
+        elif kind == "table" and len(row) == 6:
+            _, _, table, typ, _, fn = row
+            tables[table]["type"] = typ
+            tables[table]["slots"].add(fn)
+        elif kind == "table_use" and len(row) == 9:
+            tables[row[3]]["registrars"].add(row[2])
+    writers = defaultdict(set)
+    for fn, structs in writes.items():
+        for struct in structs:
+            writers[struct].add(fn)
+
+    def type_version(name):
+        matches = {entry["version"] for entry in versions.get(name, [])}
+        return next(iter(matches)) if len(matches) == 1 else None
+
+    unversioned = sorted(struct for struct in writers if type_version(struct) is None)
+    writers = {struct: members for struct, members in writers.items()
+               if type_version(struct) is not None}
+
+    assignments, ambiguous_tables = defaultdict(list), []
+    for table, item in sorted(tables.items()):
+        participants = item["slots"] | item["registrars"]
+        scores = {struct: len(participants & members) + len(item["registrars"] & members)
+                  for struct, members in writers.items() if participants & members}
+        if not scores:
+            ambiguous_tables.append({"table": table, "reason": "no_exact_writer_overlap"})
+            continue
+        best = max(scores.values())
+        winners = [struct for struct, score in scores.items() if score == best]
+        if len(winners) != 1:
+            ambiguous_tables.append({"table": table, "reason": "tied_writer_overlap",
+                                     "types": sorted(winners)})
+            continue
+        assignments[winners[0]].append(table)
+
+    components = []
+    for struct, writer_set in sorted(writers.items()):
+        writer_sources = sorted({sources.get(fn, "<unknown>") for fn in writer_set})
+        member_set = set(writer_set)
+        for table in assignments[struct]:
+            member_set |= tables[table]["slots"] | tables[table]["registrars"]
+        source_counts = Counter(sources.get(fn, "<unknown>") for fn in writer_set)
+        version = type_version(struct)
+        component = {
+            "id": f"struct:{struct}", "object_type": struct,
+            "ownership": "single_source_candidate" if len(writer_sources) == 1 and
+                         writer_sources[0] != "<unknown>" else "shared_or_unresolved",
+            "writer_sources": source_counts, "owned_type_version": version,
+            "writer_functions": sorted(writer_set), "member_functions": sorted(member_set),
+            "ops_tables": [{"symbol": table, "btf_type": tables[table]["type"],
+                            "slot_functions": sorted(tables[table]["slots"]),
+                            "registration_functions": sorted(tables[table]["registrars"])}
+                           for table in sorted(assignments[struct])],
+        }
+        component["read_type_versions"] = {name: type_version(name)
+            for name in sorted(set().union(*(reads[fn] for fn in member_set)))}
+        component["write_type_versions"] = {name: type_version(name)
+            for name in sorted(set().union(*(writes[fn] for fn in member_set)))}
+        component["exports"] = [{"symbol": fn, "btf": btf_functions.get(fn, []),
+                                  "ir_signature": signatures.get(fn)}
+                                 for fn in sorted(member_set)]
+        component["imports"] = [{"symbol": fn, "btf": btf_functions.get(fn, []),
+                                  "ir_signature": signatures.get(fn)}
+                                 for fn in sorted(set().union(*(calls[fn] for fn in member_set))
+                                                  - member_set)
+                                 if fn and not fn.startswith("llvm.")]
+        components.append(component)
+
+    memberships = defaultdict(list)
+    for component in components:
+        for fn in component["member_functions"]:
+            memberships[fn].append(component["id"])
+    cross = set()
+    for component in components:
+        for item in component["imports"]:
+            for destination in memberships[item["symbol"]]:
+                if destination != component["id"]:
+                    cross.add((component["id"], destination, item["symbol"]))
+    with busybox.open() as stream:
+        executed = [row["function"] for row in csv.DictReader(stream, delimiter="\t")]
+    busybox_rows = [{"function": fn, "components": sorted(memberships[fn])}
+                    for fn in executed]
+    summary = {
+        "component_candidates": len(components),
+        "single_source_candidates": sum(c["ownership"] == "single_source_candidate"
+                                        for c in components),
+        "shared_types_no_single_owner": [c["object_type"] for c in components
+                                         if c["ownership"] != "single_source_candidate"],
+        "unassigned_ops_tables": len(ambiguous_tables),
+        "unversioned_ir_writer_types": unversioned,
+        "cross_component_import_edges": len(cross),
+        "member_functions_per_component": {c["id"]: len(c["member_functions"])
+                                           for c in components},
+        "busybox_functions": len(executed),
+        "busybox_in_one_or_more_components": sum(bool(row["components"])
+                                                   for row in busybox_rows),
+        "busybox_in_multiple_components": sum(len(row["components"]) > 1
+                                              for row in busybox_rows),
+    }
+    return {"schema": "ebpfos-component-discovery-1", "source": "pinned linked IR and BTF",
+            "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
+            "type_versions": dict(sorted(versions.items())), "components": components,
+            "unassigned_ops_tables": ambiguous_tables,
+            "cross_component_imports": sorted(cross), "busybox": busybox_rows,
+            "summary": summary}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ownership", type=Path, required=True)
+    parser.add_argument("--ops", type=Path, required=True)
+    parser.add_argument("--btf", type=Path, required=True)
+    parser.add_argument("--bpftool", type=Path, required=True)
+    parser.add_argument("--busybox", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    output = generate(args.ownership, args.ops, args.btf, args.bpftool, args.busybox)
+    payload = (json.dumps(output, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    if args.out.suffix == ".gz":
+        with args.out.open("wb") as stream:
+            with gzip.GzipFile(fileobj=stream, mode="wb", filename="", mtime=0) as zipped:
+                zipped.write(payload)
+    else:
+        args.out.write_bytes(payload)
+    print(json.dumps({k: v for k, v in output["summary"].items()
+                      if k not in {"member_functions_per_component",
+                                   "shared_types_no_single_owner"}}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

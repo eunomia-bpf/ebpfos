@@ -2,6 +2,7 @@
 // Record typed callback tables and inline assembly beside E2's in-Kbuild IR.
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DataLayout.h"
+#include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InlineAsm.h"
@@ -53,6 +54,12 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
       F.getFunctionType()->print(sig);
       out << "PPLAN\tsignature\t" << source << '\t' << F.getName() << '\t'
           << sig.str() << '\t' << (F.isDeclaration() ? "import" : "definition") << '\n';
+      if (DISubprogram *subprogram = F.getSubprogram()) {
+        DIFile *file = subprogram->getFile();
+        if (file)
+          out << "PPLAN\tfunction_source\t" << source << '\t' << F.getName()
+              << '\t' << file->getDirectory() << '/' << file->getFilename() << '\n';
+      }
       if (!F.isDeclaration()) {
         for (BasicBlock &B : F) {
           for (Instruction &I : B) {

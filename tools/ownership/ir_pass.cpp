@@ -47,13 +47,19 @@ std::string className(Type *T) {
   StringRef name = S->getName();
   if (name.starts_with("struct.")) name = name.drop_front(7);
   if (name.starts_with("union.")) name = name.drop_front(6);
+  if (std::getenv("E2_WHOLE_IR")) return name.str();
   for (const char *c : classes)
     if (name == c || name.starts_with((Twine(c) + ".").str())) return c;
   return {};
 }
 
 std::string className(StringRef name) {
+  bool structure = name.starts_with("struct.") || name.starts_with("union.");
   if (name.starts_with("struct.")) name = name.drop_front(7);
+  if (std::getenv("E2_WHOLE_IR")) {
+    if (name.starts_with("union.")) name = name.drop_front(6);
+    return structure ? name.str() : std::string();
+  }
   for (const char *c : classes)
     if (name == c || name.starts_with((Twine(c) + ".").str())) return c;
   return {};
@@ -229,6 +235,7 @@ class OwnershipPass : public PassInfoMixin<OwnershipPass> {
 public:
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
     bool instrument = std::getenv("E2_INSTRUMENT") != nullptr;
+    bool whole = std::getenv("E2_WHOLE_IR") != nullptr;
     std::unique_ptr<raw_fd_ostream> file;
     raw_ostream *output = &errs();
     if (const char *dir = std::getenv("E2_OWNERSHIP_DIR")) {
@@ -398,7 +405,7 @@ public:
             mssa = isa<MemoryDef>(MA) ? "def" : isa<MemoryUse>(MA) ? "use" : "phi";
           if (ptr) {
             std::string guarded = scope(active);
-            for (const auto &[acquire, kind] : acquires) {
+            if (!whole) for (const auto &[acquire, kind] : acquires) {
               if (!DT.dominates(acquire, &I)) continue;
               for (const auto &[release, releaseKind] : releases) {
                 if (releaseKind != kind ||
@@ -431,6 +438,7 @@ public:
                 bool exact = ptr->stripPointerCasts() == field.pointer;
                 for (const Field *flow : forwarded[ptr->stripPointerCasts()])
                   if (flow == &field) exact = true;
+                if (whole && !exact) continue;
                 AliasResult alias = AA.alias(ptr, size, field.pointer, field.size);
                 if (!exact && alias == AliasResult::NoAlias) continue;
                 auto key = std::make_pair(field.cls, field.name);
@@ -508,7 +516,7 @@ public:
                 << location(I) << '\t' << lockset(mustHeld) << '\n';
             out << "E2IR\tcall\t" << clean(M.getSourceFileName()) << '\t'
                 << clean(F.getName()) << '\t' << clean(name) << '\n';
-            for (const Field &field : fields) {
+            if (!whole) for (const Field &field : fields) {
               bool related = false;
               for (const Use &arg : C->args()) {
                 if (arg.get()->getType()->isPointerTy() &&

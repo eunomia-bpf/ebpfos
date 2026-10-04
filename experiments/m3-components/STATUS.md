@@ -1,0 +1,12 @@
+# M3 component model status (2026-10-04)
+
+- Whole linked-IR E2/P discovery and matching-BTF version hashes work on the
+  pinned canonical image. Generated manifest and report are in this directory;
+  raw analyzer output is `results/m3-component-discovery-20261004/`.
+- 1,227 versioned candidate components; 812 have exact writers in one source
+  file and 415 are shared/unresolved. 633 ops tables associated; 1,987 have
+  no unique exact-writer overlap. 15,193 candidate cross-component import edges.
+- 570/1,031 BusyBox functions map to at least one candidate; 236 map to more
+  than one; 461 remain unassigned. No replacement or execution claim.
+- Next: generate a versioned add-field migration from two BTF layouts, apply
+  it at G's eventfd quiesce point in a four-vCPU KVM guest, and exercise rollback.
