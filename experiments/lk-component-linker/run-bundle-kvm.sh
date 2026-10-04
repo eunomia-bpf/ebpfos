@@ -81,4 +81,6 @@ wait "$guest" 2>/dev/null || true
 trap - EXIT HUP INT TERM
 rg -q '^LK_CPUS 4' "$run/console.log"
 rg -q '^LK_GUEST_RC=0' "$run/console.log"
+rm -rf "$fs"
+rm -f "$build/initramfs.gz"
 echo "LK_BUNDLE_KVM_PASS $run"

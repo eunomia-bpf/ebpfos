@@ -181,6 +181,9 @@ def main():
     for path in work.glob("*.bc"):
         if path.name != "component.bc":
             path.unlink()
+    for pattern in ("*.ll", "*.s"):
+        for path in work.glob(pattern):
+            path.unlink()
     print(json.dumps({"members": members, "entries": len(entries),
                       "global_members": len(members) - len(static_members),
                       "static_members": len(static_members), "object": str(args.out / "component.o")}))
