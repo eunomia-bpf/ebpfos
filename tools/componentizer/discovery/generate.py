@@ -177,8 +177,11 @@ def generate(ownership, ops, btf, bpftool, busybox):
             else:
                 tables[row[2]]["static_bindings"].add(row[3])
         elif kind == "table_static_store" and len(row) == 8:
-            tables[row[2]]["static_store_sites"].add(
-                (row[7], row[3], int(row[4]), int(row[5]), int(row[6])))
+            if row[7] in {"llvm.used", "llvm.compiler.used"}:
+                tables[row[2]]["retention_refs"].add(row[7])
+            else:
+                tables[row[2]]["static_store_sites"].add(
+                    (row[7], row[3], int(row[4]), int(row[5]), int(row[6])))
         elif kind == "callback_arg" and len(row) == 6:
             callback_sites[(row[2], row[3], int(row[4]), row[5])] += 1
     writers = defaultdict(set)

@@ -79,7 +79,9 @@ def main():
             "PPLAN\ttable_use\tunit\tread_state\tstate_ops\tcall_arg\tregister_ops\t0\t-1\t-1\n"
             "PPLAN\ttable_use\tunit\tread_state\tunbound_ops\tcall_arg\tunknown_use\t0\t-1\t-1\n"
             "PPLAN\ttable_binding\tunit\tstate_ops\tstate_descriptor\n"
-            "PPLAN\ttable_binding\tunit\tunbound_ops\tllvm.compiler.used\n")
+            "PPLAN\ttable_binding\tunit\tunbound_ops\tllvm.compiler.used\n"
+            "PPLAN\ttable_static_store\tunit\tunbound_ops\tstruct.state\t"
+            "0\t0\t4\tllvm.compiler.used\n")
         with (ops / "unit.tsv").open("a") as stream:
             stream.write("PPLAN\tcallback_arg\tunit\twrite_state\t"
                          "register_state\t0\twrite_other\n")

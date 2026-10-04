@@ -9,6 +9,8 @@
 - Compiler-retention metadata no longer counts as runtime binding: 266 tables
   have only such references; 22 prior owner guesses dropped, including two
   BusyBox functions. Raw: `results/m3-component-discovery-20261004/retention-reclassified.tsv`.
+  Filtering 751 retention initializer sites changed no owner assignments; raw:
+  `results/m3-component-retention-sites-20261004/comparison.json`.
 - Generic initializer field matching found 5,256 IR sites; 776 table owners
   now follow an exact BTF field there, alongside 86 from direct stores. Relative
   to the prior manifest, 564 tables gained owners, two lost ambiguous owners,
@@ -35,5 +37,4 @@
   after abort resumed native count 17 in four-vCPU KVM. BTF generation rejects
   overlapping/out-of-bounds fields. Raw: `results/m3-component-version-gate-20261004/`.
   See `VERSIONED-UPGRADE.md`.
-- Next: bind the versioned state to a full eventfd provider package and prove
-  read/write after publication; the current trial stages and aborts only.
+- Next: publish a versioned provider and prove read/write; current trial stages and aborts.
