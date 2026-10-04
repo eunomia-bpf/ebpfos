@@ -42,12 +42,14 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         btf = out / "btf.txt"
         btf.write_text("native\n")
 
-        def extract(label, cut, btf_file=btf):
+        def extract(label, cut, btf_file=btf, provider_coverage=None):
             folder = out / label
             args = [split, "--input", ir, "--out", folder, "--count=1"]
             if cut:
                 args += ["--cut-native-callees", "--native-addresses", addresses,
                          "--native-btf-functions", btf_file]
+            if provider_coverage:
+                args += ["--provider-coverage", provider_coverage]
             run(*args)
             rows = list(csv.DictReader((folder / "functions.tsv").open(), delimiter="\t"))
             text = run("llvm-dis", folder / "units/0.bc", "-o", "-").stdout
@@ -92,6 +94,18 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         assert (fallback["closure_defs"], fallback["native_imports"],
                 fallback["missing_btf_fallbacks"]) == ("3", "0", "1")
         assert "define internal i32 @native" in compiled
+
+        coverage = out / "provider-coverage.tsv"
+        coverage.write_text("function\tbpf_codegen\tverified\n"
+                            "native\tpass\tpass\n")
+        provider, bound, provider_folder = extract("provider", True, empty_btf,
+                                                   coverage)
+        assert (provider["closure_defs"], provider["native_imports"],
+                provider["missing_btf_fallbacks"],
+                provider["compiled_exports"]) == ("3", "0", "0", "1")
+        assert "define internal i32 @native" in bound
+        assert "!ebpfos.indirect.targets" not in bound
+        assert "native\tcompiled_export" in (provider_folder / "bindings.tsv").read_text()
 
         source.write_text("int root(int x) { return x ? root(x - 1) : 0; }\n")
         run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",

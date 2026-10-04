@@ -326,3 +326,12 @@ to audit the pinned image's BTF ABI. Add `--coverage <coverage.tsv> --inputs
 <inputs.json>` only after M2's complete matching-image census; the selector
 then writes the supported verified names to `selected.txt` for one composed
 package run. It rejects an incomplete census or an image/IR mismatch.
+
+For U's per-function cut, `entry.py --indirect-plugin <pass.so>
+--native-addresses <matching-addresses.tsv>` lowers typed imported calls
+before BPF codegen. It packs the resulting defined-call ABI and keeps the
+native-import counter map. The composed guest loader seals exactly the maps
+reported as used by each loaded program and reports native-import calls
+separately from whole-function fallbacks. A one-register by-value wrapper or
+union whose alternatives are pointers uses the same native pointer register
+and an opaque BPF accessor; forward-declared pointees remain opaque.

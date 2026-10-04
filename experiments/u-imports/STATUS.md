@@ -15,7 +15,7 @@
   `SECTION-CONVENTIONS-ALTERNATIVES.md`, `SECTION-CONVENTIONS-EXCEPTION.md`,
   `SECTION-CONVENTIONS-NESTED-ALTERNATIVES.md`, and
   `SECTION-CONVENTIONS-AUX-ALTERNATIVES.md`, and
-  `SECTION-CONVENTIONS-EXCEPTION-ALTERNATIVES.md`, and
+  `SECTION-CONVENTIONS-EXCEPTION-ALTERNATIVES.md` and
   `SECTION-CONVENTIONS-GUEST-FEATURES.md`.
 - 1,089/1,693 alternative sites have concrete instruction selection; 450/570
   auxiliary feature branches had known bits in the old vector. The matching
@@ -25,15 +25,16 @@
   before and after in exact-image four-vCPU KVM. Raw:
   `results/u-sections-20261003/canonical-conditional/`; summary:
   `SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md`.
-- On the new pinned 1,031-function cohort, closure compiled/admitted 265/95;
-  the per-function native cut compiled/admitted 855/140 in exact-image
-  four-vCPU KVM (+590/+45). The cut emits 3,428 static native callsites in
-  compiled objects, 266 in admitted objects; per-root data:
-  `results/u-closure-20261004/canonical-cut/native-call-sites.tsv`.
-  The stock verifier rejects ordinary BTF-visible functions as unregistered
-  kfuncs (324 cut cases). Summary: `CLOSURE-CUT.md`.
-- Next: resolve native import eligibility and compiled-export composition;
-  then lower remaining exception-table classes with P. Runtime D_L needs
-  composed execution.
+- On the pinned 1,031-function cohort, ordinary closure is 265/95 on first
+  pass (265/101 with M2 retry); the per-function native cut is 855/140.
+  Binding admitted providers and selecting a passing object per root yields
+  866/160 (+11/+20). Raw four-vCPU KVM: `results/u-closure-20261004/`
+  (`canonical-cut`, `canonical-provider`); selected per-root counts and native
+  callsites in `selected/`.
+  Summary: `CLOSURE-PROVIDERS.md`. Static provider composition re-verifies
+  the combined body; it is not cross-program dispatch. Runtime D_L still
+  needs composed execution and the native-call counter.
+- Next: propagate the twenty new admissions through remaining provider
+  edges, then resume remaining exception-table classes with P.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.

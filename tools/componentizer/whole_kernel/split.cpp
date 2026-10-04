@@ -3,6 +3,7 @@
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -45,6 +46,7 @@ static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<bool> CutNativeCallees("cut-native-callees", cl::init(false));
 static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(""));
+static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
   std::map<std::string, uint64_t> addresses;
@@ -77,13 +79,46 @@ static std::set<std::string> readNativeBtfFunctions() {
   return names;
 }
 
+static std::set<std::string> readVerifiedProviders() {
+  std::set<std::string> names;
+  if (ProviderCoverage.empty()) return names;
+  std::ifstream input(ProviderCoverage);
+  if (!input) report_fatal_error("cannot read provider coverage");
+  std::string line;
+  if (!std::getline(input, line)) report_fatal_error("empty provider coverage");
+  SmallVector<StringRef, 32> header;
+  StringRef(line).split(header, '\t');
+  auto column = [&](StringRef name) {
+    auto found = std::find(header.begin(), header.end(), name);
+    if (found == header.end())
+      report_fatal_error(Twine("provider coverage lacks ") + name);
+    return unsigned(found - header.begin());
+  };
+  unsigned function = column("function");
+  unsigned compiled = column("bpf_codegen");
+  unsigned verified = column("verified");
+  unsigned columns = header.size();
+  header.clear();
+  while (std::getline(input, line)) {
+    SmallVector<StringRef, 32> cells;
+    StringRef(line).split(cells, '\t');
+    if (cells.size() != columns)
+      report_fatal_error("malformed provider coverage row");
+    if (cells[compiled] == "pass" && cells[verified] == "pass")
+      names.insert(cells[function].str());
+  }
+  return names;
+}
+
 struct Closure {
   DenseSet<const GlobalValue *> globals;
   DenseSet<const Function *> functions;
   DenseSet<const Function *> nativeImports;
   DenseSet<const Function *> missingBtf;
+  DenseSet<const Function *> compiledExports;
   const std::map<std::string, uint64_t> *nativeAddresses = nullptr;
   const std::set<std::string> *nativeBtfFunctions = nullptr;
+  const std::set<std::string> *verifiedProviders = nullptr;
   unsigned constantCallbackArgs = 0;
 
   void visitData(Value *value) {
@@ -105,11 +140,15 @@ struct Closure {
     if (functions.contains(function)) return;
     if (!root && nativeAddresses &&
         nativeAddresses->count(function->getName().str())) {
-      if (nativeBtfFunctions->count(function->getName().str())) {
+      if (!function->isDeclaration() && verifiedProviders &&
+          verifiedProviders->count(function->getName().str())) {
+        compiledExports.insert(function);
+      } else if (nativeBtfFunctions->count(function->getName().str())) {
         nativeImports.insert(function);
         return;
+      } else {
+        missingBtf.insert(function);
       }
-      missingBtf.insert(function);
     }
     functions.insert(function);
     if (function->isDeclaration()) return;
@@ -361,10 +400,13 @@ int main(int argc, char **argv) {
   if (!source) { error.print(argv[0], errs()); return 1; }
   auto nativeAddresses = readNativeAddresses();
   auto nativeBtfFunctions = readNativeBtfFunctions();
+  auto verifiedProviders = readVerifiedProviders();
   if (CutNativeCallees && nativeAddresses.empty())
     report_fatal_error("cut-native-callees requires matching-image native addresses");
   if (CutNativeCallees && NativeBtfFunctions.empty())
     report_fatal_error("cut-native-callees requires matching-image BTF functions");
+  if (!CutNativeCallees && !ProviderCoverage.empty())
+    report_fatal_error("provider-coverage requires cut-native-callees");
   errs() << "parse_seconds=" << std::chrono::duration<double>(
       std::chrono::steady_clock::now() - startTime).count() << '\n';
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
@@ -394,7 +436,7 @@ int main(int argc, char **argv) {
   raw_fd_ostream bindings(Out + "/bindings.tsv", ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }
   bindings << "id\tcallee\tbinding\tnative_address\n";
-  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tnative_imports\tmissing_btf_fallbacks\tconstant_callback_args\tunit\n";
+  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tnative_imports\tmissing_btf_fallbacks\tcompiled_exports\tconstant_callback_args\tunit\n";
   for (unsigned index = 0; index < functions.size(); ++index) {
     Function *function = functions[index];
     unsigned internalCalls = 0, donorCalls = 0, indirectCalls = 0, asmSites = 0;
@@ -426,7 +468,8 @@ int main(int argc, char **argv) {
           [&](unsigned callee) {
             StringRef name = functions[callee]->getName();
             return nativeAddresses.count(name.str()) &&
-                   nativeBtfFunctions.count(name.str());
+                   nativeBtfFunctions.count(name.str()) &&
+                   !verifiedProviders.count(name.str());
           }), calleeIds.end());
     std::string edges;
     for (unsigned callee : calleeIds) {
@@ -437,6 +480,7 @@ int main(int argc, char **argv) {
     if (CutNativeCallees) {
       closure.nativeAddresses = &nativeAddresses;
       closure.nativeBtfFunctions = &nativeBtfFunctions;
+      closure.verifiedProviders = &verifiedProviders;
     }
     bool selected = SelectionFile.empty()
                         ? (Count && index >= Start && index - Start < Count)
@@ -474,6 +518,13 @@ int main(int argc, char **argv) {
       for (const std::string &name : imports)
         bindings << index << '\t' << name << "\tcompiled_missing_btf\t"
                  << utohexstr(nativeAddresses.at(name)) << '\n';
+      imports.clear();
+      for (const Function *callee : closure.compiledExports)
+        imports.push_back(callee->getName().str());
+      std::sort(imports.begin(), imports.end());
+      for (const std::string &name : imports)
+        bindings << index << '\t' << name << "\tcompiled_export\t"
+                 << utohexstr(nativeAddresses.at(name)) << '\n';
     }
     manifest << index << '\t' << function->getName() << '\t' << file << '\t'
              << internalCalls << '\t' << edges << '\t' << donorCalls << '\t'
@@ -481,6 +532,7 @@ int main(int argc, char **argv) {
              << closure.globals.size() << '\t'
              << closure.nativeImports.size() << '\t'
              << closure.missingBtf.size() << '\t'
+             << closure.compiledExports.size() << '\t'
              << closure.constantCallbackArgs << '\t'
              << unit << '\n';
     if (selected) {

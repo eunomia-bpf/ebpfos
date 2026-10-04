@@ -7,6 +7,7 @@ old zero-argument load probe is dead-stripped; the source function is intact.
 
 import argparse
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -356,7 +357,7 @@ def export_source_body(ir, symbol):
     # Its entry lives in a second module, so make this one definition linkable.
     escaped = re.escape(symbol)
     pattern = rf'(?m)^(define )(?:(internal|private) )(?=[^\n]*@{escaped}\()'
-    exported, count = re.subn(pattern, r'\1', ir, count=1)
+    exported, count = re.subn(pattern, r'\1dso_local ', ir, count=1)
     return exported if count else ir
 
 
@@ -405,10 +406,16 @@ def main():
                         help='source-checked scalar struct field writebacks')
     parser.add_argument('--abi-plugin', type=Path,
                         help='compiler ABI pass plugin for constant-table lowering')
+    parser.add_argument('--indirect-plugin', type=Path,
+                        help='lower cut-mode typed native imports before BPF codegen')
+    parser.add_argument('--native-addresses', type=Path,
+                        help='matching-image native addresses for cut-mode imports')
     parser.add_argument('--machine-plugin', type=Path,
                         help='generic x86 machine-import pass for source inline assembly')
     parser.add_argument('symbol')
     args = parser.parse_args()
+    if bool(args.indirect_plugin) != bool(args.native_addresses):
+        parser.error('--indirect-plugin and --native-addresses are required together')
     btf = parse_btf(subprocess.check_output(
         [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
          'format', 'raw'], text=True))
@@ -484,16 +491,32 @@ def main():
             '-emit-llvm', '-c', str(arg_c), '-o', str(arg_helper))
         inputs.append(arg_helper)
     run('llvm-link', *(str(path) for path in inputs), '-o', str(linked))
+    if args.indirect_plugin:
+        lowered = work / 'function-imports.bc'
+        subprocess.run(
+            ['opt', '-mtriple=bpf',
+             '-load-pass-plugin=' + str(args.indirect_plugin.resolve()),
+             '-passes=ebpfos-indirect-dispatch,verify', str(linked),
+             '-o', str(lowered)], check=True,
+            env={**os.environ,
+                 'EBPFOS_NATIVE_ADDRESSES': str(args.native_addresses.resolve())})
+        linked = lowered
     if args.abi_plugin:
         lowered = work / 'function-lowered.bc'
+        passes = ('ebpfos-pack-defined-return,ebpfos-pack-defined-abi,'
+                  if args.indirect_plugin else '') + 'ebpfos-lower-const-tables,verify'
         run('opt', '-load-pass-plugin=' + str(args.abi_plugin.resolve()),
-            '-passes=ebpfos-lower-const-tables,verify', str(linked),
+            '-passes=' + passes, str(linked),
             '-o', str(lowered))
         linked = lowered
     passes = ('always-inline,' if inline else '') + \
              'internalize,globaldce,verify'
+    public_api = ('ebpfos_function_entry,f_probe_license,p_entry_root,'
+                  'ebpfos_component_arena')
+    if args.indirect_plugin:
+        public_api += ',i_native_calls'
     run('opt', '-passes=' + passes,
-        '-internalize-public-api-list=ebpfos_function_entry,f_probe_license,p_entry_root,ebpfos_component_arena',
+        '-internalize-public-api-list=' + public_api,
         str(linked), '-o', str(trimmed))
     compiled = subprocess.run(
         ['llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',

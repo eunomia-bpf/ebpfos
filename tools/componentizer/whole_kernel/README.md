@@ -32,6 +32,13 @@ globals, without cloning the entire linked module. A direct callee defined in
 the same LTO link unit is included; external declarations are donor edges and
 indirect calls are counted separately. Module-level x86 assembly is excluded from a
 function slice; calls into assembly-defined symbols remain donor edges.
+With `--cut-native-callees`, a direct callee with an exact matching-image
+address and BTF `FUNC` name becomes a typed, counted native import. A callee
+without BTF stays compiled in the unit. `--provider-coverage` optionally
+reads an earlier matching-image cut result and links bodies of admitted
+callees as compiled providers; the combined unit must pass the stock verifier
+again. This is static provider composition, not a call between independently
+loaded BPF programs. `bindings.tsv` records each choice per root.
 Native lifetime sections on selected definitions are mapped to BPF `.text`,
 `.data` or `.rodata`. This only changes object placement: the instructions,
 initializers and direct-call structure are preserved. Other Linux data

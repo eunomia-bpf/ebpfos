@@ -3,7 +3,7 @@
 
 import unittest
 
-from entry import build_arg_helper, build_entry, inline_source
+from entry import build_arg_helper, build_entry, export_source_body, inline_source
 from output_contract import contract, scalar_inout_contract, word_array_inout_contract
 from generate import arg_word_kfunc, generate, signature, tagged_pointer_args
 from pointer_refinement import refinements
@@ -12,6 +12,11 @@ from field_contract import contract as field_contract, stage_store
 
 
 class SourcePrototypeTest(unittest.TestCase):
+    def test_promoted_local_definition_is_valid_for_bpf_import_pass(self):
+        ir = 'define internal fastcc i32 @target() {\n ret i32 0\n}\n'
+        self.assertIn('define dso_local fastcc i32 @target()',
+                      export_source_body(ir, 'target'))
+
     def test_btf_type_tag_keeps_pointer_call_abi(self):
         btf = {
             1: ['STRUCT', 'task_struct', 'size=8 vlen=0', []],
@@ -94,6 +99,30 @@ class SourcePrototypeTest(unittest.TestCase):
         self.assertIn('stub_0(u32 a0)', generate(btf, ['target']))
         btf[2][2] = 'size=8 vlen=1'
         with self.assertRaisesRegex(ValueError, 'by-value STRUCT'):
+            signature(btf, 'target')
+
+    def test_one_register_pointer_union_uses_opaque_pointer(self):
+        btf = {
+            1: ['STRUCT', 'page', 'size=8 vlen=0', []],
+            2: ['PTR', '', 'type_id=1', []],
+            3: ['UNION', '(anon)', 'size=8 vlen=2',
+                [('page', 2, 0), ('folio', 2, 0)]],
+            4: ['FUNC_PROTO', '', 'ret_type_id=0 vlen=1', [('arg', 3)]],
+            5: ['FUNC', 'target', 'type_id=4 linkage=global', []],
+            6: ['INT', 'long', 'size=8 bits_offset=0 nr_bits=64 encoding=SIGNED', []],
+        }
+        self.assertEqual(signature(btf, 'target'), ('void', ['void *']))
+        self.assertIn('stub_0(void * a0)', generate(btf, ['target']))
+        btf[7] = ['STRUCT', 'wrapped_pointer', 'size=8 vlen=1',
+                  [('choice', 3, 0)]]
+        btf[4][3] = [('arg', 7)]
+        self.assertEqual(signature(btf, 'target'), ('void', ['void *']))
+        btf[8] = ['FWD', 'opaque_page', 'fwd_kind=struct', []]
+        btf[9] = ['PTR', '', 'type_id=8', []]
+        btf[3][3][1] = ('folio', 9, 0)
+        self.assertEqual(signature(btf, 'target'), ('void', ['void *']))
+        btf[3][3][1] = ('scalar', 6, 0)
+        with self.assertRaisesRegex(ValueError, 'by-value UNION'):
             signature(btf, 'target')
 
     def test_single_typed_field_store_stages_through_route(self):

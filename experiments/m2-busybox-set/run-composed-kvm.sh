@@ -52,7 +52,7 @@ sha256sum "$image" > "$out/kernel-image.sha256"
 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3072M \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 	-kernel "$image" -initrd "$work/initramfs.gz" \
-	-append 'console=ttyS0 panic=-1 init=/init' \
+	-append "console=ttyS0 panic=-1 init=/init ${COMPOSED_KERNEL_ARGS:-}" \
 	-nographic -no-reboot > "$out/console.log" 2>&1 &
 guest=$!
 for second in $(seq 1 300); do

@@ -52,11 +52,23 @@ def type_name(types, ident, declarations, pointer=False):
             if pointee and types[pointee][0] == 'FUNC_PROTO':
                 return 'void *'
             return type_name(types, pointee, declarations, True) + ' *'
+        if kind == 'FWD' and pointer:
+            return 'void'
         if kind in ('STRUCT', 'UNION') and pointer:
             if name and name != '(anon)' and re.fullmatch(r'[A-Za-z_]\w*', name):
                 declarations.add(f'{kind.lower()} {name};')
                 return f'{kind.lower()} {name}'
             return 'void'
+        if kind == 'UNION':
+            size = int(re.search(r'size=(\d+)', attrs)[1])
+            members = types[ident][3]
+            if (size == 8 and members and all(bits == 0 and
+                    '*' in type_name(types, member, declarations)
+                    for _, member, bits in members)):
+                # SysV passes a one-register union of pointer alternatives
+                # in the same register as a pointer. Keep its provenance
+                # opaque to the BPF argument helper.
+                return 'void *'
         if kind == 'STRUCT':
             # A one-integer-field struct occupies the same register as its
             # field in the x86-64 ABI. Check the complete BTF layout before
@@ -67,6 +79,8 @@ def type_name(types, ident, declarations, pointer=False):
                 field = type_name(types, members[0][1], declarations)
                 if field in (f'u{size * 8}', f's{size * 8}'):
                     return field
+                if size == 8 and '*' in field:
+                    return 'void *'
             if size == 16 and len(members) == 2 and [m[2] for m in members] == [0, 64]:
                 fields = [type_name(types, m[1], declarations) for m in members]
                 if all(field in ('u64', 's64') for field in fields):

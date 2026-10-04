@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <linux/bpf.h>
 #include <linux/ebpfos.h>
@@ -28,10 +29,11 @@ struct provider {
 	struct ebpfos_ioc_function_route route;
 	uint64_t before;
 	uint64_t before_fallbacks;
+	uint64_t before_native_imports;
 	int active;
 };
 
-#define MAX_PROVIDERS 128
+#define MAX_PROVIDERS 256
 static struct provider providers[MAX_PROVIDERS];
 static size_t provider_count;
 static char verifier_log[4 * 1024 * 1024];
@@ -134,6 +136,16 @@ static int traced_command(char *output, size_t capacity, uint64_t *entries)
 	return length;
 }
 
+static int native_import_count(struct provider *item, uint64_t *count)
+{
+	struct bpf_map *map = bpf_object__find_map_by_name(item->object,
+							"i_native_calls");
+	uint32_t key = 0;
+
+	*count = 0;
+	return map && bpf_map_lookup_elem(bpf_map__fd(map), &key, count) ? -1 : 0;
+}
+
 static int publish_provider(int ctl, struct provider *item, unsigned index)
 {
 	struct ebpfos_ioc_admission_seal seal = {
@@ -145,6 +157,10 @@ static int publish_provider(int ctl, struct provider *item, unsigned index)
 	};
 	struct bpf_program *program;
 	struct bpf_map *map;
+	struct bpf_prog_info info = {};
+	uint32_t map_ids[64] = {};
+	uint32_t info_len = sizeof(info);
+	int map_fds[64], map_count = 0;
 	char path[128];
 	size_t name_length = strnlen(item->name, sizeof(item->name));
 	int rc;
@@ -181,6 +197,24 @@ static int publish_provider(int ctl, struct provider *item, unsigned index)
 		       item->name, rc, length, tail);
 		return -1;
 	}
+	info.nr_map_ids = 64;
+	info.map_ids = (uintptr_t)map_ids;
+	if (bpf_obj_get_info_by_fd(bpf_program__fd(program), &info, &info_len) ||
+	    info.nr_map_ids > 64) {
+		printf("COMPOSED_STAGE symbol=%s step=prog_maps errno=%d count=%u\n",
+		       item->name, errno, info.nr_map_ids);
+		return -1;
+	}
+	for (map_count = 0; map_count < (int)info.nr_map_ids; map_count++) {
+		map_fds[map_count] = bpf_map_get_fd_by_id(map_ids[map_count]);
+		if (map_fds[map_count] < 0) {
+			printf("COMPOSED_STAGE symbol=%s step=map_fd errno=%d id=%u\n",
+			       item->name, errno, map_ids[map_count]);
+			while (map_count)
+				close(map_fds[--map_count]);
+			return -1;
+		}
+	}
 	seal.descriptor.abi_id = IRQ_ABI_ID;
 	memcpy(seal.descriptor.magic, EBPFOS_COMPONENT_DESC_V1_MAGIC, 8);
 	seal.descriptor.format_version = EBPFOS_ADMISSION_FORMAT_VERSION;
@@ -192,19 +226,33 @@ static int publish_provider(int ctl, struct provider *item, unsigned index)
 	seal.descriptor.context_size = 12 * sizeof(uint64_t);
 	seal.descriptor.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
 	seal.prog_fd = bpf_program__fd(program);
-	if (ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal))
+	seal.map_count = map_count;
+	seal.map_fds = (uintptr_t)map_fds;
+	rc = ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal);
+	while (map_count)
+		close(map_fds[--map_count]);
+	if (rc)
+		printf("COMPOSED_STAGE symbol=%s step=seal errno=%d maps=%u\n",
+		       item->name, errno, info.nr_map_ids);
+	if (rc)
 		return -1;
 	item->admission_fd = seal.admission_fd;
 	publish.object_id = OBJECT_BASE + index;
 	publish.roles[0].admission_fd = item->admission_fd;
-	if (ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish))
+	if (ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish)) {
+		printf("COMPOSED_STAGE symbol=%s step=publish errno=%d\n",
+		       item->name, errno);
 		return -1;
+	}
 	memcpy(item->route.symbol, item->name, name_length + 1);
 	item->route.object_id = publish.object_id;
 	item->route.role_type = ROLE;
 	item->route.enable = 1;
-	if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &item->route))
+	if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &item->route)) {
+		printf("COMPOSED_STAGE symbol=%s step=route errno=%d\n",
+		       item->name, errno);
 		return -1;
+	}
 	item->active = 1;
 	printf("COMPOSED_ENABLED symbol=%s\n", item->name);
 	return 0;
@@ -214,6 +262,7 @@ int main(void)
 {
 	char native[256], compiled[256];
 	uint64_t native_calls, traced_calls, component_calls = 0, fallbacks = 0;
+	uint64_t native_import_calls = 0;
 	int ctl, native_length, compiled_length, admitted = 0, exercised = 0;
 	int mismatch = -1;
 	size_t i;
@@ -247,27 +296,34 @@ int main(void)
 			goto fail;
 		providers[i].before = providers[i].route.component_calls;
 		providers[i].before_fallbacks = providers[i].route.native_fallbacks;
+		if (native_import_count(&providers[i],
+					&providers[i].before_native_imports))
+			goto fail;
 	}
 	compiled_length = traced_command(compiled, sizeof(compiled), &traced_calls);
 	if (compiled_length < 0)
 		goto fail;
 	printf("COMPOSED_COMPILED_OUTPUT_BEGIN\n%sCOMPOSED_COMPILED_OUTPUT_END\n", compiled);
 	for (i = 0; i < provider_count; i++) {
-		uint64_t delta;
+		uint64_t delta, imports;
 		if (!providers[i].active)
 			continue;
 		if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &providers[i].route))
 			goto fail;
+		if (native_import_count(&providers[i], &imports))
+			goto fail;
 		delta = providers[i].route.component_calls - providers[i].before;
 		component_calls += delta;
+		native_import_calls += imports - providers[i].before_native_imports;
 		fallbacks += providers[i].route.native_fallbacks -
 			providers[i].before_fallbacks;
 		if (delta)
 			exercised++;
-		printf("COMPOSED_PROVIDER symbol=%s compiled_calls=%llu fallback=%llu provider=%u epoch=%llu\n",
+		printf("COMPOSED_PROVIDER symbol=%s compiled_calls=%llu fallback=%llu native_imports=%llu provider=%u epoch=%llu\n",
 		       providers[i].name, (unsigned long long)delta,
 		       (unsigned long long)(providers[i].route.native_fallbacks -
 			providers[i].before_fallbacks),
+		       (unsigned long long)(imports - providers[i].before_native_imports),
 		       providers[i].route.last_provider_id,
 		       (unsigned long long)providers[i].route.last_epoch);
 	}
@@ -285,10 +341,11 @@ int main(void)
 		}
 	if (mismatch < 0 && native_length != compiled_length)
 		mismatch = (int)i;
-	printf("COMPOSED_RESULT selected=%zu substituted=%d exercised=%d compiled_calls=%llu fallbacks=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
+	printf("COMPOSED_RESULT selected=%zu substituted=%d exercised=%d compiled_calls=%llu fallbacks=%llu native_imports=%llu trace_calls=%llu native_trace_calls=%llu share=%.6f first_divergence=%d\n",
 	       provider_count, admitted, exercised,
 	       (unsigned long long)component_calls,
 	       (unsigned long long)fallbacks,
+	       (unsigned long long)native_import_calls,
 	       (unsigned long long)traced_calls, (unsigned long long)native_calls,
 	       traced_calls ? (double)component_calls / (double)traced_calls : 0.0,
 	       mismatch);

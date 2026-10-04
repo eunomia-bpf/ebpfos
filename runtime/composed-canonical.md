@@ -684,3 +684,71 @@ workload and is not a comparable baseline. This step establishes **22**
 composed functions on the 1,031-function cohort; the whole-set compile and
 verifier counts remain 265/101 (+0/+0). Arena compat isolates components;
 it is not a verification mechanism.
+
+## Per-function cut on the pinned 1,031-function cohort
+
+U's matching-image cut census compiled **855/1,031** functions and admitted
+**140/1,031** with the stock verifier, compared with 265/95 for its whole
+closure baseline (`results/u-closure-20261004/canonical-cut/`). This route
+joined all 140 admitted names to the pinned image's BTF: 138 have a supported
+ABI, including one-register pointer unions and pointer wrappers. The other
+two, `entity_lag` and `slab_alloc_node`, have no BTF `FUNC`. The route
+compiler built 110 real-argument objects from the matching linked IR and
+per-function cut units. This is an additional route compile step, separate
+from U's 855-object census.
+
+The first generated image had 138 stubs and 213 argument kfunc IDs. The
+guest reported `R_ARG_KFUNC_INIT rc=-7 count=213`; no verifier permission was
+changed. Regenerating from the 110 successfully built objects gives 166 IDs,
+within the stock kernel's existing registration limit. A four-vCPU diagnostic
+guest attempted all 110 together: 23 loaded and enabled, 21 received compiled
+calls, and the BusyBox outputs matched. The runner returned failure for the
+87 incomplete admissions as intended. Its 900-call count is specific to that
+timing window. Raw: `results/r-f696-cut-route-20261004/diagnostic110/`.
+
+The final four-vCPU, 3-GiB KVM guest ran all 23 admitted cut-route objects
+together on `busybox sh -c 'echo EBPFOS | cat; cat /hello'`. It passed with
+**23 substituted, 20 exercised, 369 compiled calls, 19 whole-function native
+fallbacks, zero native-import calls, and byte-identical output**
+(`first_divergence=-1`, `COMPOSED_GUEST_EXIT 0`). Both outputs were
+`EBPFOS\nhello from the initramfs\n`. Counts vary with guest scheduling.
+Raw console and image hash: `results/r-f696-cut-route-20261004/final23/`.
+
+| Compiled function | Calls | Native fallbacks |
+| --- | ---: | ---: |
+| `__accumulate_pelt_segments` | 17 | 0 |
+| `__x64_sys_rseq` | 4 | 0 |
+| `arch_cpu_idle_exit` | 45 | 0 |
+| `bprm_stack_limits` | 4 | 0 |
+| `calc_wheel_index` | 4 | 0 |
+| `choose_idle_cpu` | 16 | 0 |
+| `d_flags_for_inode` | 6 | 0 |
+| `d_op_flags` | 4 | 0 |
+| `exact_match` | 0 | 0 |
+| `fast_mix` | 2 | 0 |
+| `inode_just_drop` | 4 | 0 |
+| `irq_fpu_usable` | 2 | 0 |
+| `is_mergeable_anon_vma` | 4 | 0 |
+| `is_valid_gup_args` | 0 | 12 |
+| `kernfs_active` | 20 | 0 |
+| `ksoftirqd_should_run` | 0 | 0 |
+| `rcu_is_cpu_rrupt_from_idle` | 96 | 0 |
+| `rw_verify_area` | 47 | 7 |
+| `set_normalized_timespec64` | 6 | 0 |
+| `shmem_file_open` | 5 | 0 |
+| `sigaction_compat_abi` | 13 | 0 |
+| `timestamp_truncate` | 52 | 0 |
+| `tracefs_d_revalidate` | 18 | 0 |
+
+The route image uses pinned `f696333e3` source/config and the same linked IR
+as the census, with generated stubs. Its SHA-256 is
+`f5afd4361a1c7c68bac661e9838523f8d316b8595fc7bcb11181aa77c526a1bb`;
+it is not byte-identical to U's unstubbed census image. All 23 passed the
+stock verifier on this route image. Relative to this cohort's previous
+composed run, participation rose **22 to 23**. The U cut itself moved the
+separately measured source compilation and stock admission metrics **265 to
+855** and **95 to 140**; the route code here did not change those counts.
+The remaining 87 built route objects failed admission or loading in the
+diagnostic; examples include pointer-type errors, unavailable native-import
+kfuncs, and missing global-data maps. They are not counted as composed.
+Arena compatibility provides isolation, not verification.

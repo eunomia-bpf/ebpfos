@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Select a reverified provider binding or the prior native-cut object."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+
+def rows(path):
+    with (path / "coverage.tsv").open(newline="") as stream:
+        return {row["function"]: row for row in csv.DictReader(stream, delimiter="\t")}
+
+
+def write_table(path, fields, data):
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fields, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(data)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", type=Path, required=True)
+    parser.add_argument("--provider", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    base_input = json.loads((args.base / "inputs.json").read_text())
+    provider_input = json.loads((args.provider / "inputs.json").read_text())
+    for key in ("ir", "image", "link_unit"):
+        if base_input[key] != provider_input[key]:
+            parser.error(f"{key} differs between cut rounds")
+    base = rows(args.base)
+    provider = rows(args.provider)
+    if set(base) != set(provider) or any(base[name]["id"] != provider[name]["id"]
+                                         for name in base):
+        parser.error("cut rounds contain different functions or IDs")
+    chosen = []
+    decisions = []
+    for name in sorted(base, key=lambda name: int(base[name]["id"])):
+        old, new = base[name], provider[name]
+        if new["verified"] == "pass":
+            source, row = "provider", new
+        elif old["verified"] == "pass":
+            source, row = "native", old
+        elif new["bpf_codegen"] == "pass":
+            source, row = "provider", new
+        else:
+            source, row = "native", old
+        chosen.append(row)
+        decisions.append({"id": row["id"], "function": name,
+                          "variant": source,
+                          "bpf_codegen": row["bpf_codegen"],
+                          "verified": row["verified"],
+                          "native_call_sites": row["native_calls"],
+                          "compiled_exports": row.get("compiled_exports", "0") or "0",
+                          "object": (str((args.provider if source == "provider" else args.base)
+                                         .resolve() / "objects" / (row["id"] + ".o"))
+                                     if row["bpf_codegen"] == "pass" else "")})
+    args.out.mkdir(parents=True, exist_ok=True)
+    fields = list(next(iter(provider.values())))
+    write_table(args.out / "coverage.tsv", fields, chosen)
+    write_table(args.out / "bindings.tsv", list(decisions[0]), decisions)
+    print(f"functions={len(chosen)} bpf={sum(row['bpf_codegen'] == 'pass' for row in chosen)} "
+          f"verified={sum(row['verified'] == 'pass' for row in chosen)} "
+          f"provider_variant={sum(row['variant'] == 'provider' for row in decisions)}")
+
+
+if __name__ == "__main__":
+    main()
