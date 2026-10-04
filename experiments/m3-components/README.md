@@ -13,8 +13,9 @@ evidence but are not called named fields in the report. Offsets beyond every
 matching BTF object size are retained in `out-of-bounds-offsets.tsv` and do
 not establish object ownership.
 An exact offset matching one named, non-bitfield BTF member becomes a field
-access; `resolved-offsets.tsv` records that evidence. Ambiguous offsets and
-anonymous members remain in `offset-accesses.tsv`.
+access, including a member nested under anonymous structs or unions;
+`resolved-offsets.tsv` records that evidence. Offsets with competing BTF
+members and anonymous members with no unique named target stay unresolved.
 
 Reproduce with LLVM 18 and the local matching-image `bpftool`:
 

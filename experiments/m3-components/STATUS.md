@@ -14,9 +14,9 @@
   `results/m3-component-opaque-registration-20261004/comparison.json`.
 - BTF byte offsets reveal `idle_sched_class` writes two object types, so it
   loses its sole owner. Raw: `results/m3-component-offset-field-match-20261004/comparison.json`.
-- 38 exact IR offsets resolve to named BTF fields, adding 25 named accesses:
-  7,921 named fields and 262 unresolved in-bounds offsets remain. Raw:
-  `results/m3-component-named-offsets-20261004/comparison.json`.
+- Anonymous BTF aggregates resolve 48 more exact IR offsets, adding 40 named
+  field accesses: 7,961 named and 222 unresolved in-bounds offsets. Raw:
+  `results/m3-component-anonymous-fields-20261004/comparison.json`.
 - 61 out-of-bounds offsets remain excluded; the bounds fix removed one
   component and three BusyBox assignments.
 - 14,730 cross-component imports have matching BTF function types; 174 remain

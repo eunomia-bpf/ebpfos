@@ -113,6 +113,31 @@ def load_btf(bpftool, path):
                 versions[item["name"]].append(
                     struct_version(target, item["name"], item["id"], alias=True))
 
+    def named_members(item, base=0, visiting=frozenset()):
+        if item["id"] in visiting:
+            return []
+        result = []
+        for member in item.get("members", []):
+            offset = base + member["bits_offset"]
+            if member["name"] in {"", "(anon)"}:
+                child = types[member["type_id"]]
+                while child["kind"] in {"CONST", "VOLATILE", "RESTRICT",
+                                       "TYPE_TAG", "TYPEDEF"}:
+                    child = types[child["type_id"]]
+                if child["kind"] in {"STRUCT", "UNION"}:
+                    result.extend(named_members(child, offset, visiting | {item["id"]}))
+            else:
+                result.append((offset, member["name"], shape(member["type_id"]),
+                               member.get("bitfield_size", 0)))
+        return result
+
+    offset_members = defaultdict(lambda: defaultdict(set))
+    for name, layouts in versions.items():
+        for layout in layouts:
+            root = types[layout.get("layout_btf_id", layout["btf_id"])]
+            for offset, field, field_type, bitfield_size in named_members(root):
+                offset_members[name][offset].add((field, field_type, bitfield_size))
+
     def interface_types(type_id, visiting=frozenset()):
         if not type_id or type_id in visiting:
             return set()
@@ -145,7 +170,7 @@ def load_btf(bpftool, path):
                                                  for name in sorted(referenced)
                                                  if (hashes := {entry["version"] for entry
                                                                in versions.get(name, [])})}})
-    return versions, functions
+    return versions, functions, offset_members
 
 
 def records(directory, marker):
@@ -157,7 +182,7 @@ def records(directory, marker):
 
 
 def generate(ownership, ops, btf, bpftool, busybox):
-    versions, btf_functions = load_btf(bpftool, btf)
+    versions, btf_functions, offset_members = load_btf(bpftool, btf)
     reads, writes = defaultdict(set), defaultdict(set)
     fields = defaultdict(lambda: defaultdict(lambda: {"readers": set(), "writers": set()}))
     out_of_bounds = defaultdict(lambda: {"readers": set(), "writers": set()})
@@ -175,10 +200,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
                     if "W" in mode:
                         out_of_bounds[(struct, field)]["writers"].add(fn)
                     continue
-                matches = {(member[0], member[1], member[3])
-                           for entry in versions.get(struct, [])
-                           for member in entry["fields"]
-                           if member[2] == int(field[4:])}
+                matches = offset_members[struct][int(field[4:])]
                 if len(matches) == 1:
                     name, _, bitfield_size = next(iter(matches))
                     if name not in {"", "(anon)"} and not bitfield_size:

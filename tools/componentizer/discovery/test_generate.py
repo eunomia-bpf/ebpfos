@@ -256,6 +256,26 @@ def main():
         assert new["resolved_named_offset_accesses"] == [{
             "object_type": "state", "bit_offset": 32, "btf_field": "generation",
             "readers": [], "writers": ["write_state"]}]
+        anonymous = json.loads((root / "new.json").read_text())
+        anonymous["types"].append({
+            "id": 30, "kind": "STRUCT", "name": "(anon)", "size": 4,
+            "members": [{"name": "generation", "type_id": 1, "bits_offset": 0}]})
+        anonymous["types"][1]["members"][1] = {
+            "name": "(anon)", "type_id": 30, "bits_offset": 32}
+        anonymous_path = root / "anonymous.json"
+        anonymous_path.write_text(json.dumps(anonymous))
+        nested_offset = generate(ownership, ops, anonymous_path, bpftool, busybox)
+        nested_state = next(c for c in nested_offset["components"]
+                            if c["object_type"] == "state")
+        assert nested_state["field_accesses"]["generation"]["writers"] == ["write_state"]
+        anonymous["types"][-1]["kind"] = "UNION"
+        anonymous["types"][-1]["members"].append(
+            {"name": "alias", "type_id": 1, "bits_offset": 0})
+        anonymous_path.write_text(json.dumps(anonymous))
+        nested_ambiguous = generate(ownership, ops, anonymous_path, bpftool, busybox)
+        ambiguous_state = next(c for c in nested_ambiguous["components"]
+                               if c["object_type"] == "state")
+        assert ambiguous_state["offset_accesses"]["@bit32"]["writers"] == ["write_state"]
         overlapping = json.loads((root / "new.json").read_text())
         overlapping["types"][1]["members"].append(
             {"name": "alias", "type_id": 1, "bits_offset": 32})

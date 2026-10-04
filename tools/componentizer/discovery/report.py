@@ -136,7 +136,7 @@ def render(manifest, out):
         f"  maximum **{max(sizes)}**. Every component's count is in `components.tsv`.",
         f"- Struct fields with exact recorded accesses: **{exact_fields}**;",
         f"  **{multisource_fields}** fields have writers in multiple source files.",
-        f"  **{summary['resolved_named_offset_accesses']}** exact IR offsets resolve to a unique named BTF field;",
+        f"  **{summary['resolved_named_offset_accesses']}** exact IR offsets resolve to a unique named BTF field, including anonymous aggregates;",
         "  `resolved-offsets.tsv` records those matches.",
         f"  **{offset_accesses}** exact E2 offsets lack a BTF field name and are listed",
         "  separately in `offset-accesses.tsv`; they remain type-level writer evidence.",
