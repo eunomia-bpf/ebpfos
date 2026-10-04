@@ -49,6 +49,16 @@ def type_name(types, ident, declarations, pointer=False):
                 declarations.add(f'{kind.lower()} {name};')
                 return f'{kind.lower()} {name}'
             return 'void'
+        if kind == 'STRUCT':
+            # A one-integer-field struct occupies the same register as its
+            # field in the x86-64 ABI. Check the complete BTF layout before
+            # spelling that register as a scalar in the generated stub.
+            size = int(re.search(r'size=(\d+)', attrs)[1])
+            members = types[ident][3]
+            if size in (1, 2, 4, 8) and len(members) == 1 and members[0][2] == 0:
+                field = type_name(types, members[0][1], declarations)
+                if field in (f'u{size * 8}', f's{size * 8}'):
+                    return field
         if kind in ('STRUCT', 'UNION'):
             raise ValueError(f'BTF type {ident} is a by-value {kind}')
         if kind not in ('INT', 'ENUM', 'ENUM64'):

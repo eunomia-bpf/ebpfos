@@ -5,13 +5,27 @@ import unittest
 
 from entry import build_arg_helper, build_entry
 from output_contract import contract, scalar_inout_contract, word_array_inout_contract
-from generate import arg_word_kfunc, generate
+from generate import arg_word_kfunc, generate, signature
 from pointer_refinement import refinements
 from identity_contract import contract as identity_contract
 from field_contract import contract as field_contract, stage_store
 
 
 class SourcePrototypeTest(unittest.TestCase):
+    def test_single_integer_member_by_value_uses_scalar_register(self):
+        btf = {
+            1: ['INT', 'unsigned int', 'size=4 bits_offset=0 nr_bits=32 encoding=(none)', []],
+            2: ['STRUCT', '(anon)', 'size=4 vlen=1', [('value', 1, 0)]],
+            3: ['TYPEDEF', 'wrapped', 'type_id=2', []],
+            4: ['FUNC_PROTO', '', 'ret_type_id=1 vlen=1', [('arg', 3)]],
+            5: ['FUNC', 'target', 'type_id=4 linkage=global', []],
+        }
+        self.assertEqual(signature(btf, 'target'), ('u32', ['u32']))
+        self.assertIn('stub_0(u32 a0)', generate(btf, ['target']))
+        btf[2][2] = 'size=8 vlen=1'
+        with self.assertRaisesRegex(ValueError, 'by-value STRUCT'):
+            signature(btf, 'target')
+
     def test_single_typed_field_store_stages_through_route(self):
         btf = {
             1: ['INT', 'long', 'size=8 bits_offset=0 nr_bits=64 encoding=SIGNED', []],

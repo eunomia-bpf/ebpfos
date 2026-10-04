@@ -380,3 +380,60 @@ this does **not** establish a matching-image LTO result. The frozen full-set
 census remains **260/999 compiled, 101/999 stock-verifier admitted**
 (**+0/+0** from this route-only step); it was not rerun. The remaining 77
 verified functions are not claimed as composed.
+
+## Single-integer by-value BTF wrappers
+
+The BTF stub generator now flattens only a by-value struct whose one integer
+member starts at offset zero and fills the entire 1-, 2-, 4-, or 8-byte
+record. The linked LLVM prototypes of `in_group_p` and
+`mprotect_folio_pte_batch` respectively take `i32` and `i64` for those
+arguments. On this route image, BTF eligibility for the 101 stock-verified
+names increased **95 to 97**; the earlier canonical LTO route image had
+93 eligible names. The generated 95-stub kernel image built with SHA-256
+`ab6ef71ecf692ce99e1d17edc436859e5b44048b9ba3d244f28260d9741b7ce6`.
+
+Two real four-vCPU KVM trials did not admit either new provider. The
+`mprotect_folio_pte_batch` object compiled but load failed because its
+`.data..ro_after_init` BPF map was not created. `in_group_p` compiled after
+the existing generic x86 lowering pass handled its per-CPU read, but the
+stock verifier rejected an RCU nullable `cred` dereference. Raw logs:
+`results/r-byval-scalar-20261004/{twentyfive,twentyfive-in-group}/console.log`.
+The latter trial selected 25 providers, admitted 24, exercised 22, and made
+893 compiled calls with zero fallbacks. Native and substituted BusyBox output
+matched (`first_divergence=-1`), but the **25-provider oracle failed** on
+incomplete admission (`COMPOSED_GUEST_EXIT 1`). The new provider contributed
+zero compiled calls.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 38 |
+| `__x64_sys_rseq` | 8 |
+| `arch_cpu_idle_exit` | 82 |
+| `bprm_stack_limits` | 8 |
+| `calc_wheel_index` | 11 |
+| `can_vma_merge_left` | 58 |
+| `can_vma_merge_right` | 34 |
+| `choose_idle_cpu` | 31 |
+| `d_flags_for_inode` | 16 |
+| `d_op_flags` | 12 |
+| `exact_match` | 0 |
+| `fast_mix` | 84 |
+| `in_group_p` | 0, admission rejected |
+| `inode_just_drop` | 12 |
+| `irq_fpu_usable` | 2 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 24 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 321 |
+| `rw_verify_area` | 70 |
+| `set_normalized_timespec64` | 14 |
+| `shmem_file_open` | 11 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 17 |
+| `tracefs_d_revalidate` | 18 |
+
+Measured composed participation stayed **24/101 admitted and 22 exercised**
+(**+0/+0**); the full frozen census stayed **260/999 compiled and 101/999
+stock verified** (**+0/+0**). Total calls are scheduling and command-window
+dependent. This diagnostic kernel was non-LTO while provider source units
+came from the prior LTO image, so it is not a matching-image LTO result.

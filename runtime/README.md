@@ -283,3 +283,11 @@ the native object after successful dispatch, and runs native on a failed
 call without a partial field write. The `bprm_stack_limits` and
 `d_flags_for_inode`, and `shmem_file_open` four-vCPU BusyBox results are in
 `runtime/composed-canonical.md`.
+
+`generate.py` also accepts a by-value BTF struct containing exactly one
+integer field at offset zero when the field fills the complete 1-, 2-, 4-,
+or 8-byte struct. The generated x86-64 stub carries that field in its scalar
+argument or result register, matching the linked LLVM prototype. Larger,
+multi-field, pointer-field, and union values remain unsupported. ABI
+eligibility alone does not imply stock-verifier admission; the KVM trial is
+recorded in `runtime/composed-canonical.md`.

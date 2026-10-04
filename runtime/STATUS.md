@@ -30,11 +30,11 @@
   exercise from 18 to 19: 398 compiled calls, zero fallbacks, identical
   BusyBox output in four-vCPU KVM. `should_flush_tlb` ran twice.
   Raw: `results/r-void-refinement-20261003/twentyone/console.log`.
-- Empty inline-asm memory barriers now pass the scalar-field contract scan;
-  executable assembly remains rejected. `shmem_file_open` adds 10 compiled
-  calls. Four-vCPU KVM: 24 admitted, 22 exercised, 816 calls, zero fallback,
-  identical BusyBox output. Raw:
-  `results/r-empty-barrier-20261004/twentyfour-acpi/console.log`.
-- Route gain: 23 to 24 admitted, 21 to 22 exercised. This diagnostic image
-  was non-LTO with BTF-matched signatures; it is not a matching-image LTO
-  result. Frozen 999-function census: 260 compiled / 101 verified (+0/+0).
+- By-value single-integer BTF wrappers add two ABI-eligible names (95 to 97
+  on this image). Four-vCPU trials rejected both new providers; existing 24
+  admitted and 22 exercised, with native-identical output in the 25-name
+  trial. Raw: `results/r-byval-scalar-20261004/`.
+- Blocker sequence for this oracle: single-vCPU boot from missing ACPI
+  (fixed); missing `.data..ro_after_init` map for `mprotect_folio_pte_batch`;
+  nullable RCU `cred` dereference for `in_group_p`. Stop this oracle attempt.
+- Route +0/+0; full set 260 compiled / 101 verified (+0/+0); image non-LTO.
