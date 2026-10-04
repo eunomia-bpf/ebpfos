@@ -70,12 +70,16 @@ def main():
         ('\tif (!frame || !epoch || !provider_id || !status)',
          '\tif (s_zero_scope) memset(&lease, 0, sizeof(lease));\n\tif (!frame || !epoch || !provider_id || !status)'),
         ('\tbinding = lease.binding;', '\ts_stage_mark(5);\n\tbinding = lease.binding;'),
-        ('\tstart = bpf_trampoline_enter(provider)', '\ts_stage_mark(6);\n\tstart = bpf_trampoline_enter(provider)'),
+        ('\tstart = binding->prog_enter(provider, &run_ctx);',
+         '\ts_stage_mark(6);\n\tstart = (s_runtime_select ? bpf_trampoline_enter(provider) : binding->prog_enter)(provider, &run_ctx);'),
         ('\t*status = bpf_prog_run(provider, frame);', '\ts_stage_mark(7);\n\t*status = bpf_prog_run(provider, frame);\n\ts_stage_mark(8);'),
         ('out:\n\tebpfos_executor_root_lease_end', 'out:\n\ts_stage_mark(9);\n\tebpfos_executor_root_lease_end'),
         ('\tebpfos_executor_root_lease_end(&lease);\n\treturn error;',
          '\tebpfos_executor_root_lease_end(&lease);\n\ts_stage_mark(10);\n\treturn error;'),
     ])
+    changes[base / 'irq_route_dispatch.c'] = changes[base / 'irq_route_dispatch.c'].replace(
+        'binding->prog_exit(provider,',
+        '(s_runtime_select ? bpf_trampoline_exit(provider) : binding->prog_exit)(provider,')
     changes[base / 'executor_root.c'] = patch(base / 'executor_root.c', [
         ('\t/* Only a successful acquisition makes lease_end own anything. */',
          '\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\t/* Only a successful acquisition makes lease_end own anything. */'),

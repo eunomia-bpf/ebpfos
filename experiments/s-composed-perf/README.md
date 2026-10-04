@@ -17,6 +17,97 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Select stock runtime callbacks at binding admission (2026-10-04)
+
+Kernel `ccfc2c001` resolves `bpf_trampoline_enter()` and
+`bpf_trampoline_exit()` once when constructing an admitted immutable binding.
+The non-sleepable L1 dispatch invokes those selected **stock** callbacks;
+it no longer repeats their program-type selection before entry and return.
+Both ordinary and failure paths retain stock recursion detection, saved run
+context, dynamic BPF statistics, and the exact binding invocation/retirement
+word. There is no generated executor, JIT modification or executable cache.
+The binding's loaded program/type/sleepability are immutable; publication
+supplies a new binding with its own selected callbacks. The supported types
+remain the admission-checked RAW_TRACEPOINT/non-sleepable and
+SYSCALL/sleepable types. The sleepable dispatch is unchanged.
+
+**R/LK split:** R owns interface shapes and additional matching providers.
+S owns the shared non-sleepable IRQ entry and its native carrier measurement.
+LK's cross-component callers use this same IRQ dispatch; every invocation
+still leases the current root bundle/role. Only stock callback selection is
+moved to admission, with no separately cached root program or epoch. This
+carrier experiment does not measure an actual BPF cross-component caller.
+
+Same-image private control `s_runtime_select=1` restores per-call stock
+selection, `=0` uses the binding callbacks; all other controls are zero.
+Four-vCPU KVM image SHA-256:
+`e3c1ec3c073b82fd71f0e15f0a944643d0ad3a33344d454956a497a2ae9194cc`.
+Source is the same owned canonical `f696333e3` native snapshot plus the R/S L1
+changes, using the canonical compiler/configuration and unchanged native/BPF
+bodies. Raw ABBA:
+`results/s-bound-callback-entry-20261004/{runtime-tsc-a2,bound-tsc-a,bound-tsc-b,runtime-tsc-b}/`.
+
+| Stage, calibrated estimate ns | Runtime A | Bound A | Bound B | Runtime B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.826 | 1.875 | 2.041 | 1.836 |
+| Route gate and epoch lease | 11.260 | 11.201 | 12.666 | 11.270 |
+| Argument frame and scope staging | 8.799 | 8.946 | 9.112 | 8.819 |
+| Program entry and invocation acquisition | 8.321 | 7.334 | 7.842 | 8.389 |
+| Compiled body including result kfunc | 9.717 | 8.028 | 9.561 | 9.092 |
+| Return including invocation and route-gate release | 15.010 | 14.434 | 14.912 | 14.932 |
+
+| Ordinary per-call median ns | Runtime A | Bound A | Bound B | Runtime B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 2.754 | 2.744 | 2.754 |
+| Linked | 13.438 | 13.438 | 13.438 | 13.438 |
+| Native-to-compiled entry | 78.400 | 71.477 | 71.965 | 77.824 |
+| BusyBox composed command, ms | 9.565 | 3.392 | 5.598 | 4.506 |
+
+Mean medians: **78.112 → 71.721 ns (-8.2%)**, with both pairs improving.
+Entry estimate **8.355 → 7.588 ns**, return **14.971 → 14.673 ns**;
+return remains the largest estimated group. Probe-adjusted intervals are
+**nonadditive** estimates, not an exact partition of the ordinary timer or
+an explanation of its full improvement. Pointer accessors/writeback are
+unmeasured on the scalar timed target. All measured phase observations are
+TSC. All four retain late TSC-instability warnings; Runtime A/B also retain
+remote watchdog-read timeouts. BusyBox elapsed differences on this shared
+host establish no command speedup. All four ordinary BusyBox windows have
+zero native fallbacks and identical full stdout. The call-plus-profile
+windows separately retain 4/4/6/2 stock-recursion fallbacks.
+
+`breadth/`: **25 composed / 22 exercised / 2,446 compiled calls /
+0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1 / guest exit 0**. Composed count remains **+0**; call
+counts include scheduling activity and do not establish a coverage gain.
+The newest M2 selected-221 census is separately **888 compiled / 221 stock
+admitted**; this runtime step changes neither count (+0/+0). M2's separate
+selected-221 composed oracle remains 25 substituted / 22 exercised / 817
+calls / zero fallbacks. Its 25 enabled object bytes match the prior set
+(`results/m2-composed-selected221-20261004/oracle/`); route-image admission
+is separate from the pinned-image census.
+
+`drain-replace/` holds a real non-sleepable root lease for **200.018 ms**,
+waits **208.101 ms** in quiesce, rejects a second quiesce, verifies closed-root
+native fallback and control-close resume, then passes epochs 2/3, stale
+candidate epoch-4 ESTALE and full-result checks on CPUs 0–3. Forced fallback,
+native execution after drain and full BusyBox stdout all pass. Ordinary
+BusyBox fallbacks are zero; the concurrent replacement window retains
+**24 fallbacks**, with intentional closed-root calls outside that window.
+This correctness run uses `acpi_pm`, not the comparison clock.
+`incomplete/` passes missing-result and missing-word-output fallback: 119
+and 183 native calls, zero compiled commits, identical stdout. `lazy-root/`
+passes enable-before-publish and drain (43 compiled / 38 intentional native
+calls). The previous blocked-pipe state rollback and
+gate-abort tests remain the latest evidence for those unchanged mechanisms.
+
+The first `runtime-a/` boot used HPET and `bound-a/` changed clocks;
+they are clock diagnostics, excluded from the TSC comparison. A coordinator
+continuation interrupted the host harness after `runtime-tsc-a/` completed
+guest markers but before recording its transport exit; its retained samples
+are excluded as well. The complete replacement ABBA starts at
+`runtime-tsc-a2/`. No watchdog or verifier checks were disabled. One owned
+source/build directory is reused, with images and large IR outside results.
+
 ### Specialize the generic scope entry shapes (2026-10-04)
 
 Kernel `b00c2f03a` forces `ebpfos_function_route_call_inner()` inline into
