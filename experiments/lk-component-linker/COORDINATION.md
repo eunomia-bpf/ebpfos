@@ -3,6 +3,16 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Measured placement update: [STATUS.md](STATUS.md) records actual BusyBox
+shared-helper calls, 50 ns corrected median per-entry versus 960–1,170 ns via
+L1 including the body, on a same-image four-vCPU `kvm-clock` run. Copy is selected
+for this member. The helper has 3 copies versus 1 (diagnostic own entry still
+present); selected duplication is 1.4 versus 1.0. Timing image config differs
+from the canonical image; 5/5 selected sources admit (1 global/4 static) and
+execute in all four epochs, with 5 active programs and zero fallback/imports.
+S owns common entry cost; R should consume internal member hits, not just
+export counters. Full 1,031 linked admission/composed count remains unfinished.
+
 Current integration (L1, 2026-10-04): typed cross-component imports now run
 through a generated bridge to the existing native L1 entry stub. See
 [STATUS.md](STATUS.md): helper provider 3→57→63 at epochs 1→2→3, while its
@@ -23,8 +33,8 @@ native fallback. `route.py --component-imports bridges.json` consumes them
 before native lowering. The measured borrowed VMA pointer and bool prototype
 passes stock verification; pointer results/tagged pointers need additional
 lifetime contracts and are refused here. S still owns common entry cost.
-Source copy-call and L1 dynamic-call costs remain unmeasured; three→one helper
-copies does not yet select a permanent placement policy.
+The measured placement above selects copying for this member and path; it does
+not select a permanent policy for unmeasured members.
 
 **M3:** `interfaces.json` takes exact native BTF function records and checks
 their interface layout versions against M3's global type-version inventory,

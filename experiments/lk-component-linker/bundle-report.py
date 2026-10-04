@@ -42,6 +42,10 @@ def summarize(console, coverage):
             row = fields(line)
             if row["calls"]:
                 subprogram_hits.setdefault(row["phase"], set()).add(row["member"])
+        elif line.startswith("LK_TIMED_MEMBER "):
+            row = fields(line)
+            if row["calls"]:
+                subprogram_hits.setdefault(row["phase"], set()).add(row["target"])
         elif line.startswith("LK_PHASE "):
             phases.append(fields(line))
         elif line.startswith("LK_DONE "):

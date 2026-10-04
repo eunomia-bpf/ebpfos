@@ -7,6 +7,7 @@ counted native imports. Ownership is supplied by the caller's M3/call-graph
 plan, not inferred from successful compilation.
 """
 import argparse
+import csv
 import fcntl
 import gzip
 import json
@@ -21,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools/componentizer/function_route"))
 from entry import build_entry, build_arg_helper  # noqa: E402
 from field_contract import contract, stage_store  # noqa: E402
 from generate import parse_btf, tagged_pointer_args  # noqa: E402
+from timing import collectors  # noqa: E402
 import importlib.util
 discovery_spec = importlib.util.spec_from_file_location(
     "lk_discovery", ROOT / "tools/componentizer/discovery/generate.py")
@@ -39,6 +41,7 @@ def main():
     parser.add_argument("--static-members", type=Path)
     parser.add_argument("--component-imports", type=Path,
                         help="typed L1 bridge records from import-bridges.py")
+    parser.add_argument("--time-calls", help="diagnostic clock pairs around existing calls to this source symbol")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cut", type=Path, default=ROOT / ".build/lk-component-linker/cut")
     parser.add_argument("--canonical", type=Path, default=Path("/workspaces/canonical/20261004-f696333e3"))
@@ -53,7 +56,7 @@ def main():
     build_lock = (work / "build.lock").open("w")
     fcntl.flock(build_lock, fcntl.LOCK_EX)
     args.out.mkdir(parents=True, exist_ok=True)
-    for name in ("component.o", "entries.tsv"):
+    for name in ("component.o", "entries.tsv", "timings.tsv"):
         (args.out / name).unlink(missing_ok=True)
     members = sorted(set(args.members.read_text().split()))
     static_members = set(args.static_members.read_text().split()) if args.static_members else set()
@@ -173,6 +176,19 @@ def main():
     run("source", "llvm-as", work / "source.ll", "-o", work / "source.bc")
     (work / "vmlinux.h").write_text(subprocess.check_output(
         [args.bpftool, "btf", "dump", "file", args.canonical / "vmlinux", "format", "c"], text=True))
+    if args.time_calls:
+        target = next((r['bridge'] for r in bindings if r['symbol'] == args.time_calls),
+                      args.time_calls) if args.component_imports else args.time_calls
+        with (args.out / 'source-calls.tsv').open() as graph:
+            timed_owners = sorted({row['caller'] for row in csv.DictReader(graph, delimiter='\t')
+                                   if row['callee'] == target and row['caller'] in members})
+        collector_code, timing_records = collectors(timed_owners, args.time_calls)
+        helpers.append(collector_code)
+        (work / "collectors.tsv").write_text(''.join(
+            f"{r['owner']}\t{r['collector']}\n" for r in timing_records))
+        (args.out / "timings.tsv").write_text('owner\ttarget\tcount_map\tsample_map\tcapacity\n' + ''.join(
+            '\t'.join(str(r[key]) for key in ('owner','target','count_map','sample_map','capacity')) + '\n'
+            for r in timing_records))
     (work / "helpers.c").write_text("\n".join(helpers) +
         '\nchar lk_license[] __attribute__((section("license"), used)) = "GPL";\n')
     for name, source in (("helpers", work / "helpers.c"),
@@ -181,6 +197,10 @@ def main():
             "-c", source, "-o", work / (name + ".bc"))
     run("link", "llvm-link", work / "source.bc", *wrappers, work / "helpers.bc",
         work / "output.bc", "-o", work / "linked.bc")
+    if args.time_calls:
+        run("timing", ROOT / ".build/lk-component-linker/time-calls", "--input", work / "linked.bc",
+            "--target", target, "--collectors", work / "collectors.tsv", "--out", work / "timed.bc")
+        (work / "timed.bc").replace(work / "linked.bc")
     opt("imports", "linked.bc", "indirect.so", "ebpfos-indirect-dispatch")
     opt("abi", "imports.bc", "abi.so",
         "ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-const-tables")

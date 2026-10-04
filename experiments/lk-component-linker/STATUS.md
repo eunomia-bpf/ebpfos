@@ -5,6 +5,57 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Measured source-call placement
+
+Four-vCPU KVM compares the existing source calls to `is_mergeable_anon_vma`
+inside `can_vma_merge_left/right`, with actual BusyBox VMA arguments. Generic
+LLVM instrumentation brackets each original call and records a consecutive
+clock-pair control in private per-CPU maps. It does not replay the helper or
+change its body. Corrected samples retain negatives and outliers. These costs
+include the helper body and argument/register setup; timer perturbation remains.
+They are not pure call-instruction costs or a same-body comparison with S.
+
+| Measured placement | Per-entry copy | L1 shared entry |
+| --- | ---: | ---: |
+| Active / cumulative component programs | 5 / 11 | 5 / 8 |
+| Observer programs | 0 | 0 |
+| Selected source admissions, global / static | 5/5, 1 / 4 | 5/5, 1 / 4 |
+| Shared member copies / source JIT bytes | 3 / 1,869 | 1 / 626 |
+| All selected copies / duplication factor | 7 / 1.4 | 5 / 1.0 |
+| Corrected median, left caller | 50 ns | 1,170 ns |
+| Corrected median, right caller | 50 ns | 960 ns |
+| Initial stock verification, single observation | 16.948 ms | 4.010 ms |
+| Confirmed composed source functions, every phase | 5/5 | 5/5 |
+
+`placement.py` chooses **per-entry copying for this measured member**: its
+median is faster in both callers, at a cost of 1,243 additional source JIT bytes.
+The copy run still includes an unused diagnostic helper export entry; separating
+entries from internal members is the next linker correction. No placement is
+inferred for unmeasured members.
+
+Each placement executes 800 untraced copies of R's exact BusyBox command over
+initial/replaced/stale-refused/rollback phases: 4,000 samples, pinned guest CPU 1,
+no truncation, zero fallbacks/native imports, identical 32-byte output. Primary
+source-execution counters remain separate from repeated timing commands.
+`LK_TIMED_MEMBER` also confirms internal helper execution without observers.
+
+Both final runs record `kvm-clock` before and after every phase. The owned build
+was reused with standard `CONFIG_HYPERVISOR_GUEST/PARAVIRT/KVM_GUEST` enabled;
+its SHA is `32968e7f0b9c192101387a5e5d25786eac042498750fc1d5d1d1a745c310db3b`.
+Clang/LLVM 18.1.3 and the unchanged stock verifier compile/admit these five
+selected source functions. Earlier non-PV runs had unstable clock-pair costs;
+the diagnostic recorded `tsc`, and the PV guest reports inter-CPU TSC skew.
+Those raw samples remain diagnostics. This feature-config image is not the
+canonical matching image; the other 20 cached R providers were excluded from
+these timing runs. The earlier 25-provider run below still confirms 23 source
+functions; neither result completes the pinned 1,031-function linked census.
+
+Raw: `results/lk-call-cost-20261004/{copy-kvm-clock,dynamic-kvm-clock}/`,
+`placement.json`, kernel configs/build log, earlier noisy runs and host checks.
+S's requested 13.4–14.1 ns in-program and 141–149 ns native references use a
+different image/body/path. Source-body preservation, private collector maps,
+missing/duplicate samples and image/clock mismatch refusals pass host tests.
+
 ## Typed L1 import with one shared member copy
 
 `import-bridges.py` generates a kfunc for a selected export from native BTF and

@@ -91,7 +91,7 @@ ELF/image function types and M3 versions, then orders dependencies. Replacement
 changes the first package's handle while importer programs remain loaded.
 Source interface files are diagnostic contracts, not ownership proofs.
 See `results/lk-l1-imports-20261004/{composed-copy,composed-final}/` for the
-same-image three-copy versus one-copy evidence. Costs remain unmeasured.
+same-image three-copy versus one-copy evidence. Source-call timing follows below.
 
 Earlier freplace/admission fixtures:
 
@@ -149,3 +149,33 @@ compilation only. Admission comes from the
 separate real KVM log; it does not execute Linux implementations from the
 synthetic scalar carrier. It deletes IR/assembly intermediates and retains
 one lowered module/object for the current variant.
+
+For source-call timing, build the generic instrumenter:
+
+```sh
+clang++ $(llvm-config --cxxflags) -std=c++17 \
+  experiments/lk-component-linker/time-calls.cpp \
+  $(llvm-config --ldflags --system-libs --libs core irreader support) \
+  -o .build/lk-component-linker/time-calls
+```
+
+Add `--time-calls is_mergeable_anon_vma` when building the copy/caller component.
+Use the same generated-bridge image with standard KVM paravirtual clock config
+for both placements, omit cached providers built for another config, and set
+`LK_TIMING_REPEATS=200 LK_TRACE_MEMBERS=0` on `run-bundle-kvm.sh`. This samples
+existing calls made by R's exact command with real arguments, on guest CPU 1.
+Keep `summary.json` from `bundle-report.py`, then run:
+
+```sh
+python3 experiments/lk-component-linker/timing-report.py \
+  results/lk-copy/console.log --out results/lk-copy/timing-summary.json
+python3 experiments/lk-component-linker/timing-report.py \
+  results/lk-dynamic/console.log --out results/lk-dynamic/timing-summary.json
+python3 experiments/lk-component-linker/placement.py \
+  --copy results/lk-copy --dynamic results/lk-dynamic \
+  --member is_mergeable_anon_vma --out results/lk-placement.json
+```
+
+Placement requires a matching image, recorded stable clock and complete sample
+ranges. No negative sample or outlier is discarded. Report these as instrumented
+call-plus-body estimates; S's scalar reference is a separate measurement.

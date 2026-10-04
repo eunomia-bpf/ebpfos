@@ -39,13 +39,18 @@ if plan['bindings']:
     planner.verify_image(packages, Path(image_btf), root / '.build/tools/s-bpftool/bpftool')
 (run / 'bindings.json').write_text(json.dumps(plan, indent=2) + '\n')
 packages = [packages[i] for i in plan['load_order']]
-all_entries, paths, hashes = [], ['object\tentries\n'], []
+all_entries, paths, hashes = [], ['object\tentries\ttimings\n'], []
 for i, package in enumerate(packages):
     obj, entries = fs / f'package-{i}.o', fs / f'package-{i}.tsv'
     shutil.copyfile(package / 'component.o', obj)
     shutil.copyfile(package / 'entries.tsv', entries)
     all_entries += list(csv.DictReader(entries.open(), delimiter='\t'))
-    paths.append(f'/{obj.name}\t/{entries.name}\n')
+    timings_path = '-'
+    if (package / 'timings.tsv').exists():
+        timings = fs / f'package-{i}-timings.tsv'
+        shutil.copyfile(package / 'timings.tsv', timings)
+        timings_path = f'/{timings.name}'
+    paths.append(f'/{obj.name}\t/{entries.name}\t{timings_path}\n')
     hashes.append(f'{hashlib.sha256(obj.read_bytes()).hexdigest()}  {package}/component.o\n')
 (fs / 'packages.tsv').write_text(''.join(paths))
 with (fs / 'entries.tsv').open('w') as table:
@@ -90,8 +95,9 @@ cat > "$fs/init" <<INIT
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t tracefs tracefs /sys/kernel/tracing
 /bin/busybox uname -a
-LK_TRACE_MEMBERS=${LK_TRACE_MEMBERS:-0} /bin/runner /component.o /entries.tsv $runner_args
+LK_TRACE_MEMBERS=${LK_TRACE_MEMBERS:-0} LK_TIMING_REPEATS=${LK_TIMING_REPEATS:-0} /bin/runner /component.o /entries.tsv $runner_args
 echo "LK_GUEST_RC=\$?"
+/bin/busybox dmesg | /bin/busybox grep -iE 'clocksource|tsc.*(unstable|calibrat|reliable)'
 while true; do /bin/busybox sleep 1; done
 INIT
 chmod +x "$fs/init"

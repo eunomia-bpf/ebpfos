@@ -1,8 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Load separately verified component objects, execute R's command once per phase.
+#define _GNU_SOURCE
 #define LK_BUNDLE_MAIN lk_single_bundle_main
 #include "bundle-runner.c"
+#include <sched.h>
 
+struct call_timing {
+    char owner[64], target[64], counter[16], samples[16];
+    unsigned capacity;
+    uint64_t before_calls;
+    uint64_t *before;
+};
 struct package {
     char path[128];
     char symbols[64][64], entries[64][128];
@@ -13,9 +21,106 @@ struct package {
     struct ebpfos_ioc_function_route routes[64];
     struct bundle initial, replaced, rollback, *active;
     int upgraded;
+    struct call_timing timings[64];
+    unsigned timing_count;
 };
 static struct package packages[64];
 static unsigned package_count;
+static unsigned timing_repeats;
+static int clocksource(const char *phase, const char *position)
+{
+    char source[64];
+    FILE *file = fopen("/sys/devices/system/clocksource/clocksource0/current_clocksource", "r");
+    if (!file) return -1;
+    int ok = fscanf(file, "%63s", source) == 1;
+    fclose(file);
+    if (!ok) return -1;
+    printf("LK_CLOCKSOURCE phase=%s position=%s source=%s\n", phase, position, source);
+    return 0;
+}
+static int timing_counts(struct package *package, struct call_timing *timing,
+                         uint64_t *values, uint64_t *total)
+{
+    struct bpf_map *map = bpf_object__find_map_by_name(package->active->object, timing->counter);
+    unsigned zero = 0;
+    if (!map || bpf_map_lookup_elem(bpf_map__fd(map), &zero, values)) return -1;
+    *total = 0;
+    for (int cpu = 0; cpu < libbpf_num_possible_cpus(); cpu++) *total += values[cpu];
+    return 0;
+}
+static int timed_workload(int ctl, const char *phase, const char *native, int native_size)
+{
+    if (!timing_repeats) return 0;
+    if (clocksource(phase, "before")) return -1;
+    int cpus = libbpf_num_possible_cpus();
+    cpu_set_t previous, selected;
+    CPU_ZERO(&selected); CPU_SET(1, &selected);
+    if (sched_getaffinity(0, sizeof(previous), &previous) ||
+        sched_setaffinity(0, sizeof(selected), &selected)) return -1;
+    uint64_t ignored, after[cpus];
+    for (unsigned p = 0; p < package_count; p++) {
+        struct package *package = &packages[p];
+        struct provider counter = {.object = package->active->object};
+        if (native_import_count(&counter, &package->imports_before)) return -1;
+        for (unsigned i = 0; i < package->count; i++) {
+            if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &package->routes[i])) return -1;
+            package->fallback_before[i] = package->routes[i].native_fallbacks;
+        }
+        for (unsigned t = 0; t < packages[p].timing_count; t++)
+            if (timing_counts(&packages[p], &packages[p].timings[t],
+                              packages[p].timings[t].before, &ignored)) return -1;
+    }
+    for (unsigned i = 0; i < provider_count; i++) {
+        if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &providers[i].route) ||
+            native_import_count(&providers[i], &providers[i].before_native_imports)) return -1;
+        providers[i].before_fallbacks = providers[i].route.native_fallbacks;
+    }
+    for (unsigned repeat = 0; repeat < timing_repeats; repeat++) {
+        char output[256];
+        int size = command_output(output, sizeof(output));
+        if (size != native_size || memcmp(output, native, size)) return -1;
+    }
+    uint64_t fallbacks = 0, imports = 0;
+    for (unsigned p = 0; p < package_count; p++) {
+        struct package *package = &packages[p];
+        struct provider counter = {.object = package->active->object};
+        if (native_import_count(&counter, &ignored)) return -1;
+        imports += ignored - package->imports_before;
+        for (unsigned i = 0; i < package->count; i++) {
+            if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &package->routes[i])) return -1;
+            fallbacks += package->routes[i].native_fallbacks - package->fallback_before[i];
+        }
+        for (unsigned t = 0; t < package->timing_count; t++) {
+            struct call_timing *timing = &package->timings[t];
+            struct bpf_map *map = bpf_object__find_map_by_name(package->active->object, timing->samples);
+            struct { uint64_t elapsed, control; } values[cpus];
+            if (!map || timing_counts(package, timing, after, &ignored)) return -1;
+            for (int cpu = 0; cpu < cpus; cpu++) {
+                printf("LK_TIME_RANGE phase=%s owner=%s target=%s cpu=%d begin=%llu end=%llu capacity=%u\n",
+                       phase, timing->owner, timing->target, cpu,
+                       (unsigned long long)timing->before[cpu], (unsigned long long)after[cpu], timing->capacity);
+                for (uint64_t index = timing->before[cpu]; index < after[cpu] && index < timing->capacity; index++) {
+                    unsigned key = index;
+                    if (bpf_map_lookup_elem(bpf_map__fd(map), &key, values)) return -1;
+                    printf("LK_TIME_SAMPLE phase=%s owner=%s target=%s cpu=%d index=%llu elapsed_ns=%llu control_ns=%llu\n",
+                           phase, timing->owner, timing->target, cpu, (unsigned long long)index,
+                           (unsigned long long)values[cpu].elapsed, (unsigned long long)values[cpu].control);
+                }
+            }
+        }
+    }
+    for (unsigned i = 0; i < provider_count; i++) {
+        if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &providers[i].route) ||
+            native_import_count(&providers[i], &ignored)) return -1;
+        imports += ignored - providers[i].before_native_imports;
+        fallbacks += providers[i].route.native_fallbacks - providers[i].before_fallbacks;
+    }
+    if (sched_setaffinity(0, sizeof(previous), &previous)) return -1;
+    if (clocksource(phase, "after")) return -1;
+    printf("LK_TIMED_WORKLOAD phase=%s commands=%u cpu=1 tracing=0 observers=0 output_equal=1 fallbacks=%llu native_imports=%llu\n",
+           phase, timing_repeats, (unsigned long long)fallbacks, (unsigned long long)imports);
+    return fallbacks ? -1 : 0;
+}
 static void activate(struct package *package)
 {
     member_count = package->count; current_object = package->object_id;
@@ -26,12 +131,13 @@ static void activate(struct package *package)
 static int read_packages(void)
 {
     FILE *list = fopen("/packages.tsv", "r");
-    char line[300], entries_path[128], policy[32];
+    char line[450], entries_path[128], timing_path[128], policy[32];
     if (!list || !fgets(line, sizeof(line), list)) return -1;
     while (fgets(line, sizeof(line), list)) {
         if (package_count == 64) return -1;
         struct package *package = &packages[package_count];
-        if (sscanf(line, "%127s %127s", package->path, entries_path) != 2) return -1;
+        int columns = sscanf(line, "%127s %127s %127s", package->path, entries_path, timing_path);
+        if (columns < 2) return -1;
         FILE *entries = fopen(entries_path, "r");
         if (!entries || !fgets(line, sizeof(line), entries)) return -1;
         while (fgets(line, sizeof(line), entries)) {
@@ -46,6 +152,19 @@ static int read_packages(void)
             package->count++;
         }
         fclose(entries);
+        if (columns == 3 && strcmp(timing_path, "-")) {
+            FILE *timings = fopen(timing_path, "r");
+            if (!timings || !fgets(line, sizeof(line), timings)) return -1;
+            while (fgets(line, sizeof(line), timings)) {
+                if (package->timing_count == 64) return -1;
+                struct call_timing *timing = &package->timings[package->timing_count++];
+                if (sscanf(line, "%63s %63s %15s %15s %u", timing->owner, timing->target,
+                           timing->counter, timing->samples, &timing->capacity) != 5) return -1;
+                timing->before = calloc(libbpf_num_possible_cpus(), sizeof(uint64_t));
+                if (!timing->before) return -1;
+            }
+            fclose(timings);
+        }
         if (!package->count) return -1;
         package->object_id = LK_OBJECT + package_count;
         package->epoch = 1; package->active = &package->initial;
@@ -63,6 +182,10 @@ static int collection_phase(int ctl, const char *name, const char *native, int n
         struct package *package = &packages[p];
         struct provider counter = {.object = package->active->object};
         if (native_import_count(&counter, &package->imports_before)) return -1;
+        uint64_t values[libbpf_num_possible_cpus()];
+        for (unsigned t = 0; t < package->timing_count; t++)
+            if (timing_counts(package, &package->timings[t], values,
+                              &package->timings[t].before_calls)) return -1;
         for (unsigned i = 0; i < package->count; i++) {
             if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &package->routes[i])) return -1;
             package->before[i] = package->routes[i].component_calls;
@@ -111,6 +234,16 @@ static int collection_phase(int ctl, const char *name, const char *native, int n
             printf("LK_SUBPROGRAM phase=%s entry=%s member=%s calls=%llu\n", name,
                    entry_names[trace->entry], symbols[trace->member], (unsigned long long)delta);
         }
+        uint64_t values[libbpf_num_possible_cpus()];
+        for (unsigned t = 0; t < package->timing_count; t++) {
+            struct call_timing *timing = &package->timings[t];
+            if (timing_counts(package, timing, values, &after)) return -1;
+            uint64_t delta = after - timing->before_calls;
+            printf("LK_TIMED_MEMBER phase=%s owner=%s target=%s calls=%llu\n",
+                   name, timing->owner, timing->target, (unsigned long long)delta);
+            for (unsigned i = 0; i < package->count; i++)
+                if (!strcmp(symbols[i], timing->target)) hit[i] |= !!delta;
+        }
         for (unsigned i = 0; i < package->count; i++) linked_exercised += hit[i];
     }
     source_exercised = linked_exercised;
@@ -148,6 +281,11 @@ int main(int argc, char **argv)
     if (argc < 3 || argc > 4 || read_packages()) return 1;
     printf("LK_CPUS %ld\n", sysconf(_SC_NPROCESSORS_ONLN));
     trace_members = getenv("LK_TRACE_MEMBERS") && !strcmp(getenv("LK_TRACE_MEMBERS"), "1");
+    if (getenv("LK_TIMING_REPEATS")) {
+        char *end;
+        timing_repeats = strtoul(getenv("LK_TIMING_REPEATS"), &end, 10);
+        if (*end || (timing_repeats && trace_members)) return 1;
+    }
     int ctl = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
     if (ctl < 0) return 1;
     int admit_only = argc == 4 && !strcmp(argv[3], "--admit-only");
@@ -181,24 +319,28 @@ int main(int argc, char **argv)
         for (unsigned i = 0; i < provider_count; i++) if (publish_provider(ctl, &providers[i], i)) return 1;
     }
     loaded += provider_count;
-    if (collection_phase(ctl, "initial", native, native_size)) return 1;
+    if (collection_phase(ctl, "initial", native, native_size) ||
+        timed_workload(ctl, "initial", native, native_size)) return 1;
     if (argc == 4 && !strcmp(argv[3], "--epochs")) {
         struct package *package = &packages[0];
         struct bundle stale;
         activate(package);
         if (bundle_load(ctl, package->path, &package->replaced, 1) || publish(ctl, &package->replaced, 1, 2)) return 1;
         loaded += package->replaced.count; package->active = &package->replaced; package->epoch = 2;
-        if (collection_phase(ctl, "replaced", native, native_size)) return 1;
+        if (collection_phase(ctl, "replaced", native, native_size) ||
+            timed_workload(ctl, "replaced", native, native_size)) return 1;
         activate(package);
         if (bundle_load(ctl, package->path, &stale, 1)) return 1;
         loaded += stale.count;
         if (publish(ctl, &stale, 0, 3) != -1 || errno != ESTALE) return 1;
         bundle_close(&stale);
-        if (collection_phase(ctl, "stale-rejected", native, native_size)) return 1;
+        if (collection_phase(ctl, "stale-rejected", native, native_size) ||
+            timed_workload(ctl, "stale-rejected", native, native_size)) return 1;
         activate(package);
         if (bundle_load(ctl, package->path, &package->rollback, 1) || publish(ctl, &package->rollback, 2, 3)) return 1;
         loaded += package->rollback.count; package->active = &package->rollback; package->epoch = 3;
-        if (collection_phase(ctl, "rollback", native, native_size)) return 1;
+        if (collection_phase(ctl, "rollback", native, native_size) ||
+            timed_workload(ctl, "rollback", native, native_size)) return 1;
         package->upgraded = 1;
         puts("LK_EPOCH_PASS importer_routes_reloaded=0");
     }
@@ -209,6 +351,7 @@ int main(int argc, char **argv)
             if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &package->routes[i])) return 1;
         }
         bundle_close(&package->initial);
+        for (unsigned t = 0; t < package->timing_count; t++) free(package->timings[t].before);
         if (package->upgraded) {
             bundle_close(&package->rollback); bundle_close(&package->replaced);
         }
