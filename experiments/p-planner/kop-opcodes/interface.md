@@ -196,6 +196,17 @@ recipe needs verifier-visible validity and authority for the new page table,
 not only a scalar argument. Hardware feature alternatives must be selected
 before P asks for a KOperation.
 
+The `RELOAD_CR3` recipe covers only a narrower `MOV64cr`: its sole operand
+must be the result of an adjacent same-block MC `MOV64rc` from CR3, with no
+other non-debug use. The compiler consumes that pair and emits one nullary
+KOperation. Its generated native sequence reads the running CPU's CR3 into
+RAX immediately before the bound `MOV64cr`, then returns zero. The stock
+verifier checks the nullary typed effect service. The candidate table marks
+an isolated `mov %rax,%cr3` as `source_proof_required`; it is not ready merely
+because the encoding matches. P may share the MC predicate, but must retain
+the SSA and adjacency proof. This does not authorize either CR3 write in
+`switch_mm_irqs_off`, whose operands are built from `mm->pgd`.
+
 On the pinned four-vCPU guest feature vector, section selection and CFG
 cleanup remove the `INVLPGB64`/`TLBSYNC` sites from both TLB flush hubs and
 the PKRU sites from `handle_mm_fault` and `arch_set_user_pkey_access`.

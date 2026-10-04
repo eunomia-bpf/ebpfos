@@ -24,7 +24,7 @@ PROOFS = {
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
                  "typed_effect": {"PUSHF64", "CLI", "POPF64", "STI", "RDTSC", "RDTSCP", "RDSEED64", "CPUID",
-                                  "MOV64rc", "READ_CR0", "READ_CR2", "READ_CR4",
+                                  "MOV64rc", "READ_CR0", "READ_CR2", "READ_CR4", "RELOAD_CR3",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG",
                                   "PREFETCHT0", "PREFETCHW"}}
 PROOF_KINDS = {"return_zero": 1, "typed_effect": 2}
@@ -47,6 +47,10 @@ TYPED_EFFECTS = {
     "READ_CR0": ("u64=CR0;source=cr0;destination=rax", ()),
     "READ_CR2": ("u64=CR2;source=cr2;destination=rax", ()),
     "READ_CR4": ("u64=CR4;source=cr4;destination=rax", ()),
+    "RELOAD_CR3": ("write-current-CR3;return=0",
+                   (("mov %cr3, %rax", "MOV64rc"),
+                    ("{opcode}", "MOV64cr"),
+                    ("xor %eax, %eax", "XOR32rr"))),
     "RDTSC": ("u64=rdtsc()",
               (("shlq $32, %rdx", "SHL64ri"),
                ("orq %rdx, %rax", "OR64rr"))),
@@ -91,6 +95,7 @@ KFUNC_ABI = {
     "READ_CR0": ("bpf_ebpfos_kop_read_cr0", "u64()"),
     "READ_CR2": ("bpf_ebpfos_kop_read_cr2", "u64()"),
     "READ_CR4": ("bpf_ebpfos_kop_read_cr4", "u64()"),
+    "RELOAD_CR3": ("bpf_ebpfos_kop_reload_cr3", "u64()"),
     "RDTSC": ("bpf_ebpfos_kop_rdtsc", "u64()"),
     "RDTSCP": ("bpf_ebpfos_kop_rdtscp", "u64(u32*)"),
     "RDSEED64": ("bpf_ebpfos_kop_rdseed64", "u64(u8*)"),
@@ -113,6 +118,7 @@ HOST_BINDINGS = {
     "READ_CR0": ("true", True),
     "READ_CR2": ("true", True),
     "READ_CR4": ("true", True),
+    "RELOAD_CR3": ("true", True),
     "RDTSC": ("true", False),
     "RDTSCP": ("EBPFOS_KOP_HOST_RDTSCP", False),
     "RDSEED64": ("EBPFOS_KOP_HOST_RDSEED", False),
@@ -132,6 +138,7 @@ SOURCE_REQUIREMENTS = {
     "POPF64": "same_verified_irq_token",
     "STI": "same_verified_irq_token_and_initial_IF_enabled",
     "INVLPG": "address_scalar_preserved",
+    "RELOAD_CR3": "adjacent_CR3_read_value_only",
 }
 
 
@@ -368,10 +375,12 @@ def emit_candidates(path, recipes, output, llvm_mc):
                 if decoded != opcode:
                     raise ValueError(f"source MC opcode {decoded} disagrees with {opcode}")
             recipe = ready.get((opcode, encoded))
+            status = ("source_proof_required" if recipe and recipe["id"] == "RELOAD_CR3"
+                      else "ready" if recipe else "semantic_proof_needed")
             writer.writerow((item["family"], "intrinsic" if intrinsic else "asm",
                              source_name,
                              item["register"] if intrinsic else "", assembly, opcode,
-                             encoded.hex(), "ready" if recipe else "semantic_proof_needed",
+                             encoded.hex(), status,
                              (SOURCE_REQUIREMENTS.get(recipe["id"], "bind_recipe_abi")
                               if recipe else ("stack_ownership_and_continuation_proof"
                                               if intrinsic else "semantic_proof_needed"))))

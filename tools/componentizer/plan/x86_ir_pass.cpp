@@ -160,6 +160,7 @@ static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly);
 static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly);
+static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly);
 
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
@@ -190,6 +191,9 @@ struct Inventory : PassInfoMixin<Inventory> {
       if (const char *id = std::getenv(name.c_str()))
         readCrBtfIds[number] = std::strtoul(id, nullptr, 10);
     }
+    unsigned reloadCr3BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_RELOAD_CR3_BTF_ID"))
+      reloadCr3BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<StringRef> moduleLines;
     StringRef(M.getModuleInlineAsm()).split(moduleLines, '\n');
     uint64_t rowIndex = 0;
@@ -221,7 +225,18 @@ struct Inventory : PassInfoMixin<Inventory> {
                   << (isa<CallBrInst>(call) ? "callbr" : "call") << '\n';
             out << entry.str();
             int crNumber = matchReadCrKoperation(call, assembly);
-            if (ready && ((crNumber >= 0 && readCrBtfIds[crNumber]) ||
+            bool reloadWrite = false;
+            bool reloadRead = reloadCr3BtfId &&
+                              matchReloadCr3Koperation(call, assembly);
+            if (reloadCr3BtfId) {
+              auto *prior = dyn_cast_or_null<CallBase>(
+                  call->getPrevNonDebugInstruction());
+              if (prior)
+                if (auto *priorAsm = dyn_cast<InlineAsm>(prior->getCalledOperand()))
+                  reloadWrite = matchReloadCr3Koperation(prior, priorAsm) == call;
+            }
+            if (ready && (reloadRead || reloadWrite ||
+                          (crNumber >= 0 && readCrBtfIds[crNumber]) ||
                           (pushf64BtfId &&
                            matchPushfPopKoperation(call, assembly)) ||
                           (invlpgBtfId &&
@@ -571,6 +586,76 @@ static bool liftReadCrKoperation(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// One MOV64cr is safe only when its entire source is the immediately
+// preceding MOV64rc from this CPU. The KOperation reads CR3 again at the
+// write point, so no BPF scalar can select a page table.
+static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly) {
+  if (matchReadCrKoperation(read, assembly) != 3) return nullptr;
+  auto *write = dyn_cast_or_null<CallBase>(read->getNextNonDebugInstruction());
+  if (!write || !isa<CallInst>(write) || !write->getType()->isVoidTy() ||
+      write->arg_size() != 1 || write->getArgOperand(0) != read)
+    return nullptr;
+  auto *writeAsm = dyn_cast<InlineAsm>(write->getCalledOperand());
+  if (!writeAsm || !writeAsm->hasSideEffects() ||
+      !StringRef(writeAsm->getAsmString()).contains_insensitive("cr3"))
+    return nullptr;
+  bool input = false;
+  for (const auto &constraint : writeAsm->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}"))
+        return nullptr;
+    } else if (constraint.Type == InlineAsm::isInput && !input &&
+               !constraint.isIndirect && !constraint.isMultipleAlternative &&
+               constraint.Codes.size() == 1 &&
+               (constraint.Codes.front() == "r" ||
+                constraint.Codes.front() == "q" ||
+                constraint.Codes.front() == "er")) {
+      input = true;
+    } else {
+      return nullptr;
+    }
+  }
+  if (!input) return nullptr;
+  for (User *user : read->users())
+    if (user != write && !isa<DbgInfoIntrinsic>(user)) return nullptr;
+  std::string expanded;
+  if (!asm_lifter::expand(writeAsm->getAsmString(),
+                          {{"%r10", "R10", read}}, expanded))
+    return nullptr;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
+      instructions.size() != 1 ||
+      opcodes->getName(instructions[0].getOpcode()) != "MOV64cr" ||
+      instructions[0].getFlags() || instructions[0].getNumOperands() != 2 ||
+      !instructions[0].getOperand(0).isReg() ||
+      !instructions[0].getOperand(1).isReg())
+    return nullptr;
+  StringRef destination(registers->getName(instructions[0].getOperand(0).getReg()));
+  StringRef source(registers->getName(instructions[0].getOperand(1).getReg()));
+  return destination == "CR3" && source == "R10" ? write : nullptr;
+}
+
+static bool liftReloadCr3Koperation(CallBase *read, InlineAsm *assembly,
+                                   unsigned btfId,
+                                   std::set<Instruction *> &pendingWrites) {
+  if (!btfId) return false;
+  CallBase *write = matchReloadCr3Koperation(read, assembly);
+  if (!write) return false;
+  IRBuilder<> builder(read);
+  builder.SetCurrentDebugLocation(read->getDebugLoc());
+  emitKoperation(builder, btfId, btfId, {}, 64);
+  pendingWrites.insert(write);
+  read->replaceAllUsesWith(PoisonValue::get(read->getType()));
+  read->eraseFromParent();
+  return true;
+}
+
 // RDSEED64r returns a scalar and CF. The byte output gives the stock
 // verifier a concrete writable location for CF while MC binds the source
 // instruction's destination register to the descriptor's RAX ABI.
@@ -727,10 +812,18 @@ struct Lower : PassInfoMixin<Lower> {
       if (const char *id = std::getenv(name.c_str()))
         readCrBtfIds[number] = std::strtoul(id, nullptr, 10);
     }
+    unsigned reloadCr3BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_RELOAD_CR3_BTF_ID"))
+      reloadCr3BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
+    std::set<Instruction *> pendingReloadWrites;
     for (Function &F : M)
       for (BasicBlock &B : F)
         for (Instruction &I : make_early_inc_range(B)) {
+          if (pendingReloadWrites.erase(&I)) {
+            I.eraseFromParent();
+            continue;
+          }
           auto *call = dyn_cast<CallBase>(&I);
           if (!call) continue;
           // The probe entry must still invoke the selected source body.
@@ -795,6 +888,10 @@ struct Lower : PassInfoMixin<Lower> {
             ++changed; continue;
           }
           if (liftInvlpgKoperation(call, assembly, invlpgBtfId)) {
+            ++changed; continue;
+          }
+          if (liftReloadCr3Koperation(call, assembly, reloadCr3BtfId,
+                                     pendingReloadWrites)) {
             ++changed; continue;
           }
           if (liftReadCrKoperation(call, assembly, readCrBtfIds)) {

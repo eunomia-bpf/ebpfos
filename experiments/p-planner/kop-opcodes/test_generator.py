@@ -21,7 +21,7 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 19)
+        self.assertEqual(len(recipes), 20)
         by_opcode = {recipe["id"]: recipe for recipe in recipes}
         self.assertEqual(by_opcode["PAUSE"]["native"], bytes.fromhex("f39031c0"))
         self.assertEqual(by_opcode["PUSHF64"]["native"], bytes.fromhex("9c58"))
@@ -32,6 +32,8 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(by_opcode["READ_CR0"]["native"], bytes.fromhex("0f20c0"))
         self.assertEqual(by_opcode["READ_CR2"]["native"], bytes.fromhex("0f20d0"))
         self.assertEqual(by_opcode["READ_CR4"]["native"], bytes.fromhex("0f20e0"))
+        self.assertEqual(by_opcode["RELOAD_CR3"]["native"],
+                         bytes.fromhex("0f20d80f22d831c0"))
         self.assertEqual(by_opcode["RDTSC"]["native"],
                          bytes.fromhex("0f3148c1e2204809d0"))
         self.assertTrue(by_opcode["RDTSCP"]["native"].startswith(bytes.fromhex("0f01f9")))
@@ -265,7 +267,9 @@ class GeneratorTest(unittest.TestCase):
                 row = rows[assembly]
                 self.assertEqual((row["mc_opcode"], row["encoding_hex"]),
                                  (opcode, encoding))
-                self.assertEqual(row["descriptor_status"], "semantic_proof_needed")
+                self.assertEqual(row["descriptor_status"],
+                                 "source_proof_required" if assembly == "mov %rax, %cr3"
+                                 else "semantic_proof_needed")
 
 
 if __name__ == "__main__":

@@ -75,6 +75,15 @@
     "semantic": "u64=CR4;source=cr4;destination=rax"
   },
   {
+    "id": "RELOAD_CR3",
+    "opcode": "MOV64cr",
+    "abi_asm": "mov %rax, %cr3",
+    "encoding_hex": "0f22d8",
+    "proof": "typed_effect",
+    "semantic_id": "kop-reload-cr3-v1:write-current-CR3;return=0",
+    "semantic": "write-current-CR3;return=0"
+  },
+  {
     "opcode": "RDTSC",
     "abi_asm": "rdtsc",
     "encoding_hex": "0f31",
