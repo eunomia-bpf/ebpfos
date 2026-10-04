@@ -1,5 +1,27 @@
 # Minimal BusyBox execution set
 
+## Current canonical cohort
+
+The current set is the 1,031-function matching-image trace on Linux
+`f696333e3`. [STATUS.md](STATUS.md) gives its KVM result and
+[canonical.json](canonical.json) fixes the image, linked IR, linker map, BTF,
+config, guest features and compiler input paths under
+`/workspaces/canonical/20261004-f696333e3/`. The previous 999-function cohort
+is archived under `cohorts/999-515e6c58c/`; its counts have a different
+denominator. `canonical.py` checks the current image and IR before each
+`run-current.sh` census.
+
+The pinned first standard baseline used `M2_PASS_REVISION=b691a797`,
+`M2_DRIVER_REVISION=b691a797`, `M2_ROOT_REVISION=b691a797`,
+`M2_SECTION_CONVENTIONS=1`, and the manifest's `feature_bits` and
+`koperation_ids` paths. Pass the manifest's `ir`, `image`, `bound_pairs` and
+`p_source_table` values as the first four positional `run-current.sh` inputs,
+followed by a fresh raw output directory. A lane I round additionally sets
+`M2_TYPED_DISPATCH_PLUGIN` and the manifest's `native_addresses` path.
+
+The recipes below document earlier measurement cohorts and their historical
+inputs.
+
 The kernel is the pinned `72237ebe70b95811fec4451d6a0c3fa141b6841c`
 source, archived outside the shared checkout. `configs/busybox-minimal.config`
 keeps networking and block disabled and enables ACPI so all four KVM vCPUs
