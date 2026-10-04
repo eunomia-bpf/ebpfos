@@ -109,6 +109,7 @@ pass order:
 | M3 | assistant | Component discovery and type versions (design.md component model): components by field ownership and ops tables, BTF layout hashes, one versioned upgrade with generated migration in KVM | Generated manifest counts; migration with rollback in KVM |
 | R | assistant | Main metric: functions running composed in place of native; route interface shapes; copy-in replaced by direct typed access as V lands type recovery | Composed and exercised counts, compiled calls, fallbacks, identical output |
 | S | assistant (assistant model) | Composed breadth: load/attach failures and native fallbacks, then direct entries instead of redirection | Composed count; per-call cost |
+| LK | assistant (assistant model) | Component linker and loader: static linking of member functions as global functions, dynamic linking across components by BTF type and type version, dependency-ordered load, relink on replacement | Programs loaded, admitted functions, intra/cross-component call cost, composed count |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Randomized differential tests of what P and U lift: original template vs lifted IR, both run natively in userspace. First drop the difftest evidence gates that force re-verification on every kernel gitlink move; keep the differential itself | Mismatches reported as defects with the failing input |
 
 Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis),
