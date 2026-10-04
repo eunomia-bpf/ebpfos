@@ -99,6 +99,16 @@ def integer_base(types, type_id):
     return item
 
 
+def check_field_ranges(fields, struct_size, layout):
+    occupied = []
+    for name, offset, size in sorted(fields, key=lambda entry: entry[1]):
+        if size <= 0 or offset < 0 or offset + size > struct_size:
+            raise ValueError(f"{layout} field {name} is outside its BTF size")
+        if occupied and offset < occupied[-1][1]:
+            raise ValueError(f"{layout} fields {occupied[-1][0]} and {name} overlap")
+        occupied.append((name, offset + size))
+
+
 def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=None):
     old_types, new_types = types_in(bpftool, old_path), types_in(bpftool, new_path)
     old, new = one_struct(old_types, old_name), one_struct(new_types, new_name)
@@ -140,6 +150,12 @@ def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=Non
             raise ValueError(f"added bitfield {name} needs a migration policy")
         added_fields.append((name, member["bits_offset"] // 8,
                              size_of(new_types, member["type_id"])))
+    check_field_ranges([(name, old_offset, size)
+                        for name, old_offset, _, size in copies],
+                       old["size"], "old")
+    check_field_ranges([(name, new_offset, size)
+                        for name, _, new_offset, size in copies] + added_fields,
+                       new["size"], "new")
     observed = None
     if observe_field is not None:
         copied = next((entry for entry in copies if entry[0] == observe_field), None)

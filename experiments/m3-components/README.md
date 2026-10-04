@@ -72,10 +72,10 @@ eventfd route-gate fixture, generating `eventfd_ctx_v2` by adding one field
 to the fixture image's BTF. `version_gen.py` emits the field migration and
 version hashes from the old and new arena BTF layouts. The fixture quiesces
 a live eventfd, exports it through G, migrates the staged arena object, and
-checks that the BTF-selected `count` field was copied. An admitted BPF program
-reads both `count` and the new field from the staged object and returns their
-XOR. The fixture discards the candidate, resumes the native route, and checks
-the original count. The runner uses four vCPUs
+checks that the BTF-selected `count` field was copied. Admitted BPF programs
+read both `count` and the new field, increment them in the staged object, and
+read back the result. The fixture discards the dirty candidate, resumes the
+native route, and checks the original count. The runner uses four vCPUs
 and writes small raw logs to `results/m3-component-version-20261004/`; build
 outputs stay in `.build/m3-g-migrate/`. The generated result is in
 `VERSIONED-UPGRADE.md`.

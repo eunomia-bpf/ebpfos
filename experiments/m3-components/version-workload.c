@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Stage a BTF-versioned live eventfd in G's arena, admit it, then abort. */
+/* Stage a BTF-versioned live eventfd, mutate the candidate, then abort. */
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <errno.h>
@@ -27,12 +27,26 @@ static int route_call(int control, int fd, unsigned long command, uint32_t flags
 	return ioctl(control, command, &request);
 }
 
-static int verify_probe(struct gm_live_arena *live, uint32_t expected)
+static int run_probe(struct bpf_program *program, uint32_t expected,
+		     const char *label)
+{
+	struct bpf_test_run_opts test = {.sz = sizeof(test)};
+
+	if (bpf_prog_test_run_opts(bpf_program__fd(program), &test)) {
+		printf("G_VERSION_RUN_FAIL phase=%s errno=%d\n", label, errno);
+		return -1;
+	}
+	printf("G_VERSION_%s retval=%u expected=%u\n", label, test.retval,
+	       expected);
+	return test.retval == expected ? 0 : -1;
+}
+
+static int verify_probe(struct gm_live_arena *live, uint32_t before,
+			uint32_t after)
 {
 	struct bpf_object *object;
-	struct bpf_program *program;
+	struct bpf_program *read_program, *mutate_program;
 	struct bpf_map *arena, *roots;
-	struct bpf_test_run_opts test = {.sz = sizeof(test)};
 	static char log[256 * 1024];
 	int rc = -1;
 
@@ -40,23 +54,24 @@ static int verify_probe(struct gm_live_arena *live, uint32_t expected)
 	if (libbpf_get_error(object)) return -1;
 	arena = bpf_object__find_map_by_name(object, "arena");
 	roots = bpf_object__find_map_by_name(object, "z_component_roots");
-	program = bpf_object__find_program_by_name(object, "g_version_probe");
-	if (!arena || !roots || !program ||
+	read_program = bpf_object__find_program_by_name(object, "g_version_probe");
+	mutate_program = bpf_object__find_program_by_name(object, "g_version_mutate");
+	if (!arena || !roots || !read_program || !mutate_program ||
 	    bpf_map__set_map_extra(arena, 1ULL << 44) ||
 	    bpf_map__reuse_fd(arena, live->arena_fd) ||
 	    bpf_map__reuse_fd(roots, live->roots_fd)) goto out;
-	bpf_program__set_log_level(program, 1);
-	bpf_program__set_log_buf(program, log, sizeof(log));
+	bpf_program__set_log_level(read_program, 1);
+	bpf_program__set_log_buf(read_program, log, sizeof(log));
+	bpf_program__set_log_level(mutate_program, 1);
+	bpf_program__set_log_buf(mutate_program, log, sizeof(log));
 	if (bpf_object__load(object)) {
 		printf("G_VERSION_LOAD_FAIL errno=%d log=%s\n", errno, log);
 		goto out;
 	}
-	if (bpf_prog_test_run_opts(bpf_program__fd(program), &test)) {
-		printf("G_VERSION_RUN_FAIL errno=%d\n", errno);
-		goto out;
-	}
-	printf("G_VERSION_PROBE retval=%u expected=%u\n", test.retval, expected);
-	rc = test.retval == expected ? 0 : -1;
+	if (run_probe(read_program, before, "PROBE") ||
+	    run_probe(mutate_program, after, "MUTATE") ||
+	    run_probe(read_program, after, "DIRTY")) goto out;
+	rc = 0;
 out:
 	bpf_object__close(object);
 	return rc;
@@ -117,7 +132,8 @@ int main(void)
 	if (gm_live_arena_install(&live, HANDLE, origin, upgraded,
 				  used, request.root_offset) ||
 	    gm_live_arena_unmap(&live) ||
-	    verify_probe(&live, (uint32_t)(epoch ^ migrated_count)))
+	    verify_probe(&live, (uint32_t)(epoch ^ migrated_count),
+			 (uint32_t)((epoch + 1) ^ (migrated_count + 1))))
 		goto out;
 	printf("G_VERSION_STAGE old=%s new=%s old_bytes=%u new_bytes=%u root=%u\n",
 	       GM_FROM_VERSION, GM_TO_VERSION, request.used, used,

@@ -66,6 +66,26 @@ def main():
             assert "changed field type count" in str(error)
         else:
             raise AssertionError("changed integer bit width was copied")
+        overlap = json.loads(safe.read_text())
+        overlap["types"][4]["members"][2]["bits_offset"] = 64
+        overlap_path = root / "overlap.json"
+        overlap_path.write_text(json.dumps(overlap))
+        try:
+            migration(bpftool, old, overlap_path, "state", "state_v2")
+        except ValueError as error:
+            assert "new fields count and generation overlap" in str(error)
+        else:
+            raise AssertionError("overlapping added field was copied")
+        outside = json.loads(safe.read_text())
+        outside["types"][4]["members"][2]["bits_offset"] = 192
+        outside_path = root / "outside.json"
+        outside_path.write_text(json.dumps(outside))
+        try:
+            migration(bpftool, old, outside_path, "state", "state_v2")
+        except ValueError as error:
+            assert "outside its BTF size" in str(error)
+        else:
+            raise AssertionError("out-of-bounds added field was copied")
         alias_types = {"types": [
             {"id": 1, "kind": "INT", "name": "unsigned int", "size": 4,
              "encoding": "UNSIGNED"},
@@ -89,7 +109,7 @@ def main():
                         "values": [{"name": "ACTIVE", "val": 1}]}}
         enum_new = {1: {**enum_old[1], "values": [{"name": "ACTIVE", "val": 2}]}}
         assert type_shape(enum_old, 1) != type_shape(enum_new, 1)
-    print("BTF migration accepts typedef layouts and rejects callback or integer type change: OK")
+    print("BTF migration checks layouts, field ranges and callback types: OK")
 
 
 if __name__ == "__main__":
