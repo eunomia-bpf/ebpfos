@@ -450,7 +450,8 @@ static std::optional<unsigned> faultLoadWidth(StringRef body) {
 static bool lowerFaultLoad(CallBrInst *branch, StringRef body) {
   if (branch->getNumIndirectDests() != 1 || branch->arg_size() != 1 ||
       !branch->getType()->isIntegerTy() ||
-      !branch->getArgOperand(0)->getType()->isPointerTy()) return false;
+      !branch->getArgOperand(0)->getType()->isPointerTy() ||
+      branch->getDefaultDest() == branch->getIndirectDest(0)) return false;
   auto width = faultLoadWidth(body);
   if (!width || branch->getType()->getIntegerBitWidth() != *width)
     return false;
@@ -459,25 +460,50 @@ static bool lowerFaultLoad(CallBrInst *branch, StringRef body) {
   Value *kernelSlot = slots.CreateAlloca(branch->getType());
   slots.CreateStore(Constant::getNullValue(branch->getType()), userSlot);
   slots.CreateStore(Constant::getNullValue(branch->getType()), kernelSlot);
-  IRBuilder<> builder(branch);
-  FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
-      {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
+  Function *function = branch->getFunction();
+  BasicBlock *original = branch->getParent();
+  BasicBlock *normal = branch->getDefaultDest();
+  BasicBlock *fixup = branch->getIndirectDest(0);
+  BasicBlock *kernelRead = BasicBlock::Create(function->getContext(),
+      "u.kernel.read", function, normal);
+  BasicBlock *done = BasicBlock::Create(function->getContext(),
+      "u.read.done", function, normal);
+  IRBuilder<> userBuilder(branch);
+  FunctionType *helper = FunctionType::get(userBuilder.getInt64Ty(),
+      {userBuilder.getPtrTy(), userBuilder.getInt32Ty(),
+       userBuilder.getPtrTy()}, false);
   Value *source = branch->getArgOperand(0);
-  Value *length = builder.getInt32(*width / 8);
-  Value *user = ConstantExpr::getIntToPtr(builder.getInt64(112), builder.getPtrTy());
-  Value *kernel = ConstantExpr::getIntToPtr(builder.getInt64(113), builder.getPtrTy());
-  Value *userError = builder.CreateCall(helper, user,
-                                       {userSlot, length, source});
-  Value *kernelError = builder.CreateCall(helper, kernel,
-                                         {kernelSlot, length, source});
-  Value *userSucceeded = builder.CreateICmpEQ(userError, builder.getInt64(0));
-  Value *kernelSucceeded = builder.CreateICmpEQ(kernelError, builder.getInt64(0));
-  branch->replaceAllUsesWith(builder.CreateSelect(userSucceeded,
-      builder.CreateLoad(branch->getType(), userSlot),
-      builder.CreateLoad(branch->getType(), kernelSlot)));
-  builder.CreateCondBr(builder.CreateNot(builder.CreateOr(userSucceeded,
-                                                         kernelSucceeded)),
-                       branch->getIndirectDest(0), branch->getDefaultDest());
+  Value *length = userBuilder.getInt32(*width / 8);
+  Value *user = ConstantExpr::getIntToPtr(userBuilder.getInt64(112),
+                                          userBuilder.getPtrTy());
+  Value *userError = userBuilder.CreateCall(helper, user,
+                                            {userSlot, length, source});
+  Value *userSucceeded = userBuilder.CreateICmpEQ(userError,
+                                                   userBuilder.getInt64(0));
+  Value *userValue = userBuilder.CreateLoad(branch->getType(), userSlot);
+  userBuilder.CreateCondBr(userSucceeded, done, kernelRead);
+  IRBuilder<> kernelBuilder(kernelRead);
+  Value *kernel = ConstantExpr::getIntToPtr(kernelBuilder.getInt64(113),
+                                            kernelBuilder.getPtrTy());
+  Value *kernelError = kernelBuilder.CreateCall(helper, kernel,
+                                                {kernelSlot, length, source});
+  Value *kernelSucceeded = kernelBuilder.CreateICmpEQ(kernelError,
+                                                       kernelBuilder.getInt64(0));
+  Value *kernelValue = kernelBuilder.CreateLoad(branch->getType(), kernelSlot);
+  kernelBuilder.CreateBr(done);
+  IRBuilder<> doneBuilder(done);
+  PHINode *result = doneBuilder.CreatePHI(branch->getType(), 2);
+  result->addIncoming(userValue, original);
+  result->addIncoming(kernelValue, kernelRead);
+  PHINode *succeeded = doneBuilder.CreatePHI(doneBuilder.getInt1Ty(), 2);
+  succeeded->addIncoming(doneBuilder.getTrue(), original);
+  succeeded->addIncoming(kernelSucceeded, kernelRead);
+  doneBuilder.CreateCondBr(succeeded, normal, fixup);
+  for (PHINode &phi : normal->phis())
+    phi.replaceIncomingBlockWith(original, done);
+  for (PHINode &phi : fixup->phis())
+    phi.replaceIncomingBlockWith(original, done);
+  branch->replaceAllUsesWith(result);
   branch->eraseFromParent();
   return true;
 }

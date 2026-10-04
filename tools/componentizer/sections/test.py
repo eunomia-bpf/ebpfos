@@ -130,8 +130,8 @@ ALT_NATIVE = '\n'.join([
 
 
 # lowerFaultLoad rewrites a `callbr` scalar load guarded by an `__ex_table`
-# fixup into two calls to the stock nofault readers at fixed kernel helper
-# addresses (112/113) plus a select and the fault edge.  The helpers are called
+# fixup into sequential calls to the stock nofault readers at fixed kernel helper
+# addresses (112/113) plus the fault edge.  The helpers are called
 # through absolute low addresses, and page 0 is unmappable on the host, so this
 # fixture is checked by lowered shape rather than executed.  The last case has
 # the wrong fixup constant, which `faultLoadWidth` must reject.
@@ -253,6 +253,7 @@ def main():
             "-passes=u-section-conventions,verify", "-S",
             str(folder / "fault.ll"), "-o", "-"], text=True, check=True,
             capture_output=True, env={**os.environ, "U_SECTION_EARLY": "1"})
+        (folder / "fault-selected.ll").write_text(fault.stdout)
         # Every matching width must lower, and the wrong-fixup control must not.
         assert "U_SECTION_EX_LOWERED=4" in fault.stderr
         parts = {}
@@ -267,8 +268,51 @@ def main():
             assert "inttoptr (i64 112 to ptr)" in chunk
             assert "inttoptr (i64 113 to ptr)" in chunk
             assert f"i32 {length}, ptr %src)" in chunk
-            assert "select i1" in chunk
-            assert "label %fault, label %ok" in chunk
+            assert "label %u.read.done, label %u.kernel.read" in chunk
+            assert "label %ok, label %fault" in chunk
+            assert f"phi i{bits}" in chunk
+            assert "phi i1" in chunk
+        # Substitute host functions for the two BPF helper addresses and
+        # exercise success, fallback success, and the original fault edge.
+        run("llvm-extract", "--func=lift_fault_b", "-S",
+            folder / "fault-selected.ll", "-o", folder / "fault-byte.ll")
+        host_ir = (folder / "fault-byte.ll").read_text()
+        host_ir = host_ir.replace("inttoptr (i64 112 to ptr)", "@mock_user")
+        host_ir = host_ir.replace("inttoptr (i64 113 to ptr)", "@mock_kernel")
+        host_ir += "\ndeclare i64 @mock_user(ptr, i32, ptr)\n"
+        host_ir += "declare i64 @mock_kernel(ptr, i32, ptr)\n"
+        (folder / "fault-host.ll").write_text(host_ir)
+        (folder / "fault-host.c").write_text('''
+extern unsigned char lift_fault_b(void *);
+static int mode, user_calls, kernel_calls;
+long mock_user(void *out, int size, void *source) {
+  ++user_calls;
+  if (mode) return -1;
+  *(unsigned char *)out = 0x12;
+  return 0;
+}
+long mock_kernel(void *out, int size, void *source) {
+  ++kernel_calls;
+  if (mode != 1) return -1;
+  *(unsigned char *)out = 0x34;
+  return 0;
+}
+int main(void) {
+  if (lift_fault_b(0) != 0x12 || user_calls != 1 || kernel_calls != 0)
+    return 1;
+  mode = 1; user_calls = kernel_calls = 0;
+  if (lift_fault_b(0) != 0x34 || user_calls != 1 || kernel_calls != 1)
+    return 2;
+  mode = 2; user_calls = kernel_calls = 0;
+  if (lift_fault_b(0) != 255 || user_calls != 1 || kernel_calls != 1)
+    return 3;
+  return 0;
+}
+''')
+        run("clang", "-Wno-override-module", folder / "fault-host.ll", folder / "fault-host.c",
+            "-o", folder / "fault-host")
+        run(folder / "fault-host")
+        print("fault load helper fallback and fixup native execution: match")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             folder / "native.ll", "-o", folder / "native.o")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
