@@ -17,9 +17,13 @@
 - 8,057 BTF-named fields, 222 in-bounds unresolved offsets, 61 excluded
   out-of-bounds offsets. Exact typed table-store writes increase 121→126;
   typed callback registration sites increase 61→62.
-- Latest raw census, manifest comparison, P input and four-vCPU KVM output:
-  `results/m3-callback-alias-20261004/`. Inputs reused from
+- Typedef matching evidence: `results/m3-callback-alias-20261004/`.
+  Latest raw census, canonical/guest version comparison and four-vCPU KVM:
+  `results/m3-stable-type-version-20261004/`. Inputs reused from
   `.build/m3-discovery-inputs/`; large guest outputs remain in `.build/`.
+- This run preserves `pipe_buffer`'s name and type ID when adding a field;
+  pointers and typedefs still target it. Embedded-value growth is refused.
+  Census counts are unchanged. The upgrade report is generated from guest logs.
 - In that guest, the generated add-field migration copies all 16 live
   `pipe_buffer` entries at G's quiesce point and repoints the staged owner.
   The old version matches the canonical component manifest. Stock-verifier

@@ -1,86 +1,35 @@
-# Versioned live state trials
+# Versioned live pipe state trial
 
-## Canonical `pipe_buffer` owned array
+Generated from `results/m3-stable-type-version-20261004/kvm/versions.json` and `guest.log`.
 
-The pinned canonical BTF and G's pipe arena BTF give `pipe_buffer` the same
-layout version,
-`1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77`.
-The migration generator binds this hash to the discovered
-`struct:pipe_buffer` component before emitting code; a different live BTF
-layout is rejected.
-`run-pipe-version-kvm.sh` generates `pipe_buffer_v2` by adding an eight-byte
-`component_epoch` field at byte 40. The generated migration copies all six
-old BTF fields, including the four-byte `len` field, into the 48-byte layout;
-the new version is
-`0e6f4ba29d916c367d3fd53af2391b54b0bdd3ece37642afd07957b0388c111e`.
+The discovered `struct:pipe_buffer` keeps its logical BTF name,
+`pipe_buffer`, across the upgrade. The old layout hash is
+`1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77`; the new layout hash is `5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706`.
+The tool preserves the original type ID and references and adds `component_epoch`
+at byte 40 (8 bytes). Sizes change from 40 to
+48 bytes; the generated migration copies 6
+unchanged BTF fields and zeroes the added field. Its old hash is bound to
+the pinned canonical component manifest before code emission.
 
-In a four-vCPU KVM guest, G quiesced a live pipe and exported its graph. The
-workload selected the one live `pipe_buffer` whose copied `len` was 13,
-migrated all 16 entries to a new 48-byte-stride array, and repointed the
-staged `pipe_inode_info.bufs` field. The owner pointer offset (152) was
-derived from BTF and checked against G's generated ownership schema. The
-new field in the selected entry was set to 305419896.
-Stock-verifier-admitted BPF checked that the selected entry was reachable
-through the staged owner, read the copied length and new field, then
-incremented both in the staged copy; read-back returned the updated XOR. A
-write to the same pipe stayed blocked behind the route gate. After abort, the
-native pipe returned the original 13 bytes followed by that writer's byte.
-The guest reported `G_PIPE_VERSION_RC 0` and `G_GUEST_EXIT status=0`. Raw:
-`results/m3-pipe-version-manifest-20261004/guest.log`, `versions.json`,
-and `qemu-exit-code.txt`.
+The real four-vCPU KVM guest runs Linux `7.1.8-00274-g94ef8c32f3d5-dirty` with G's existing arena
+migration path. G gates both live pipe FDs and exports the connected graph
+at quiesce. `gm_relayout_owned` migrates all **16** buffer entries,
+repointing `pipe_inode_info.bufs` at BTF byte offset 152.
+The selected entry contains 13 copied bytes; owner and child arena
+offsets are 4104 and 4912. Stock-verifier-admitted BPF checks owner
+reachability, reads the copied and added fields, mutates both and reads back
+the result. A concurrent pipe writer remains gated during migration.
 
-The same guest ran an injected failure on a fresh live pipe. After migrating
-eight of 16 entries, the generated migration rejected a one-byte-short
-destination for the ninth entry with `-EINVAL`. No candidate graph was
-installed. G released the export and resumed the gated route; the blocked
-writer completed, and the native read returned all 14 expected bytes.
-`G_PIPE_VERSION_FAULT_RC 0` records this rollback check in the same log.
+Abort discards the dirty candidate and resumes native execution. The read
+returns all **14** original bytes including the queued writer's byte.
+On a fresh live pipe, an injected short target fails after **8**
+migrated entries with `EINVAL` before candidate installation; native
+rollback again returns **14** bytes. Both trial return codes and the
+guest exit status are zero. Raw output is in `results/m3-stable-type-version-20261004/kvm`; large build
+artifacts remain in `.build/m3-g-migrate/`.
 
-The owned-array traversal, bound checks, full-array migration, and staged
-owner-pointer update now run in the generic G `gm_relayout_owned` helper.
-The workload supplies the generated per-object migration and identifies its
-selected live buffer by the generated BTF `len` offset. The four-vCPU rerun
-passed both normal and injected-failure cases with the same 16/8 migrated
-entry counts. Raw: `results/m3-pipe-version-relayout-20261004/guest.log` and
-`qemu-exit-code.txt`.
-
-This ties the migration layout to a type in the pinned manifest. The guest
-uses G's migration-enabled kernel variant; the layout hash comparison checks
-the type relationship across the two images. It stages and aborts the owned
-array as a connected graph. It does not publish a replacement pipe provider
-or migrate every external reference to the array.
-
-## Earlier eventfd trial
-
-The generated BTF layout adds `component_epoch` at byte 48 (8 bytes) to
-`eventfd_ctx_v2`. The old arena layout version is `da60cf81c63c87ccd6fde849388784cf50516954fa5910648ad2950f73eda19d`;
-the new version is `effe015dc4a583b5130d9a7b3b0557462d117b937d744d3542b83a3a8fe98204`. The generated one-time migration copies
-5 unchanged fields by BTF name/type/offset and zeroes the added
-field; the trial then sets that field to 305419896 for the candidate probe.
-Object sizes are 48 and 56 bytes.
-
-`experiments/m3-components/run-version-kvm.sh` ran a real four-vCPU KVM guest
-with Linux `7.1.8-00274-g94ef8c32f3d5-dirty` and G's eventfd route gate. The live eventfd was quiesced and exported through
-`G_EXPORT`; migration staged 56 -> 64 arena bytes at root 4104.
-A concurrent write on the same FD stayed blocked behind the gate throughout
-migration and candidate execution. It completed after the route resumed.
-A program admitted by the stock verifier read both copied `count` = **17**
-and the added field = **305419896** from the staged arena. It returned their
-32-bit XOR, **305419881**. A second admitted BPF program incremented both staged
-fields; a BPF read-back returned **305419883**. The dirty candidate was
-discarded, the route resumed native
-execution, and a read returned the original eventfd count **17**. The guest exited
-successfully through the debug-exit device. Raw:
-`results/m3-component-version-gate-20261004/guest.log`, `versions.json`, and `qemu-exit-code.txt`.
-
-After discovery added anonymous-field lookup metadata to `load_btf`, the
-migration generator's tuple unpacking was corrected. The four-vCPU KVM rerun
-again recorded the staged count/epoch probe and mutation, rollback to native
-count 17, `G_VERSION_RC 0`, and `G_GUEST_EXIT status=0`. Raw:
-`results/m3-component-version-api-20261004/`.
-
-This demonstrates a staged type-version upgrade and abort/rollback for one live
-object. It does not publish a replacement eventfd provider or execute its
-read/write methods; provider cutover remains a separate requirement. Arena
-compat provides isolation, not verification. The BPF probe itself was admitted
-by the stock verifier in the guest.
+This is connected state staging and rollback, not published provider
+replacement. The generated pipe read/write provider still has unresolved
+lock/wait/wake and lifetime effects. External references are not all migrated.
+Arena compat provides isolation, not verification; only the diagnostic BPF
+probe and mutation programs are admitted by the stock verifier here.

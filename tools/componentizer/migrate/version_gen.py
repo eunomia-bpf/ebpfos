@@ -222,7 +222,8 @@ def migration(bpftool, old_path, new_path, old_name, new_name,
     for name, src, dst, size in copies:
         lines.append(f"    memcpy((char *)target + {dst}, (const char *)source + {src}, {size}); /* {name} */")
     lines += ["    return 0;", "}", ""]
-    return "\n".join(lines), {"from": next(iter(old_hashes)),
+    return "\n".join(lines), {"old_type": old_name, "new_type": new_name,
+                               "from": next(iter(old_hashes)),
                                "to": next(iter(new_hashes)), "copied": len(copies),
                                "added": added_fields, "old_size": old["size"],
                                "new_size": new["size"], "observed": observed,

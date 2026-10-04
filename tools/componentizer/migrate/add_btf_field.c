@@ -13,6 +13,37 @@ struct copied_field {
 	unsigned int type, offset, bit_size;
 };
 
+static int add_struct(struct btf *btf, const char *name, unsigned int size,
+		      const struct copied_field *fields, unsigned int count,
+		      const char *added, unsigned int integer, unsigned int offset)
+{
+	int id = btf__add_struct(btf, name, size);
+	unsigned int i;
+
+	if (id < 0) return id;
+	for (i = 0; i < count; i++)
+		if (btf__add_field(btf, fields[i].name, fields[i].type,
+				   fields[i].offset, fields[i].bit_size) < 0) return -1;
+	if (btf__add_field(btf, added, integer, offset * 8, 0) < 0) return -1;
+	return id;
+}
+
+/* Growing an embedded value would also require relayout of its parent. */
+static int embeds(const struct btf *btf, unsigned int id, unsigned int child)
+{
+	unsigned int remaining = btf__type_cnt(btf);
+
+	while (id && remaining--) {
+		const struct btf_type *type = btf__type_by_id(btf, id);
+		if (id == child) return 1;
+		if (!type) return 1;
+		if (btf_is_array(type)) id = btf_array(type)->type;
+		else if (btf_is_mod(type) || btf_is_typedef(type)) id = type->type;
+		else return 0;
+	}
+	return id != 0;
+}
+
 int main(int argc, char **argv)
 {
 	struct btf *btf;
@@ -39,7 +70,8 @@ int main(int argc, char **argv)
 		old_id = i;
 		count++;
 	}
-	if (count != 1 || btf__find_by_name_kind(btf, argv[3], BTF_KIND_STRUCT) >= 0) {
+	if (count != 1 || (strcmp(argv[2], argv[3]) &&
+	    btf__find_by_name_kind(btf, argv[3], BTF_KIND_STRUCT) >= 0)) {
 		fprintf(stderr, "source struct missing/ambiguous or target already exists\n");
 		btf__free(btf);
 		return 1;
@@ -61,13 +93,42 @@ int main(int argc, char **argv)
 	}
 	offset = (old->size + bytes - 1) & ~(bytes - 1);
 	size = offset + bytes;
-	integer = btf__add_int(btf, "__ebpfos_added_unsigned", bytes, 0);
-	newer = integer < 0 ? integer : btf__add_struct(btf, argv[3], size);
-	if (newer < 0) goto failed;
-	for (i = 0; i < nfields; i++)
-		if (btf__add_field(btf, fields[i].name, fields[i].type,
-				   fields[i].offset, fields[i].bit_size) < 0) goto failed;
-	if (btf__add_field(btf, argv[4], integer, offset * 8, 0) < 0) goto failed;
+	if (!strcmp(argv[2], argv[3])) {
+		struct btf *replacement;
+		for (i = 1; i < type_count; i++) {
+			const struct btf_type *type = btf__type_by_id(btf, i);
+			unsigned int j;
+			if (!btf_is_struct(type) && !btf_is_union(type)) continue;
+			for (j = 0; j < btf_vlen(type); j++)
+				if (embeds(btf, btf_members(type)[j].type, old_id)) {
+					fprintf(stderr, "embedded source requires parent relayout\n");
+					errno = EINVAL;
+					goto failed;
+				}
+		}
+		replacement = btf__new_empty();
+		if (libbpf_get_error(replacement)) goto failed;
+		/* Preserve IDs so every pointer/typedef still names the evolved type. */
+		for (i = 1; i < type_count; i++) {
+			newer = i == old_id ?
+				add_struct(replacement, argv[3], size, fields, nfields,
+					   argv[4], type_count, offset) :
+				btf__add_type(replacement, btf, btf__type_by_id(btf, i));
+			if (newer != (int)i) break;
+		}
+		integer = btf__add_int(replacement, "__ebpfos_added_unsigned", bytes, 0);
+		if (i != type_count || integer != (int)type_count) {
+			btf__free(replacement);
+			goto failed;
+		}
+		btf__set_endianness(replacement, btf__endianness(btf));
+		btf__free(btf);
+		btf = replacement;
+	} else {
+		integer = btf__add_int(btf, "__ebpfos_added_unsigned", bytes, 0);
+		if (integer < 0 || add_struct(btf, argv[3], size, fields, nfields,
+					      argv[4], integer, offset) < 0) goto failed;
+	}
 	raw = btf__raw_data(btf, &size);
 	if (!raw) goto failed;
 	out = fopen(argv[6], "wb");

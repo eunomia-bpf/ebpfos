@@ -149,5 +149,10 @@ in the pinned canonical manifest, generates the added-field migration, and stage
 buffer is reachable through the owner and mutates it while a pipe write is gated;
 abort resumes the native pipe and verifies its bytes. The same guest injects
 a generated migration failure after eight entries and checks native recovery.
-Raw output stays in `results/m3-pipe-version-manifest-20261004/`. This trial does not publish a
+The evolved BTF keeps the name `pipe_buffer` and its type ID; all existing
+pointer and typedef references still target it. Same-name growth of an embedded
+value is refused because it would require updating the enclosing layout.
+The runner renders its measured results with `pipe_version_report.py`; run it
+with `--run <raw-kvm-directory> --out <report.md>` to reproduce the report.
+Latest raw output stays in `results/m3-stable-type-version-20261004/kvm/`. This trial does not publish a
 replacement pipe provider.

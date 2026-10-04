@@ -21,18 +21,16 @@ if [ ! -f "$baseline/guest.log" ]; then
     G_EVENTFD_ARCH_OBJ="$work/eventfd.o" G_PIPE_ARCH_OBJ="$work/pipe.o" \
     G_QUIESCE=1 G_ARENA=1 sh "$root/experiments/g-migrate/run-kvm.sh"
 fi
-if [ ! -x "$work/add-btf-field" ]; then
-  cc -O2 -Wall -Wextra -Werror -I"$root/kernel/tools/lib" \
-    "$root/tools/componentizer/migrate/add_btf_field.c" \
-    -o "$work/add-btf-field" -l:libbpf.so.1 -lelf -lz
-fi
+cc -O2 -Wall -Wextra -Werror -I"$root/kernel/tools/lib" \
+  "$root/tools/componentizer/migrate/add_btf_field.c" \
+  -o "$work/add-btf-field" -l:libbpf.so.1 -lelf -lz
 "$work/add-btf-field" "$baseline/pipe-arena.btf" pipe_buffer \
-  pipe_buffer_v2 component_epoch 8 "$work/pipe-buffer-v2.btf" \
+  pipe_buffer component_epoch 8 "$work/pipe-buffer-v2.btf" \
   > "$run/add-field.log"
 python3 "$root/tools/componentizer/migrate/version_gen.py" \
   --bpftool "$bpftool" --old-btf "$baseline/pipe-arena.btf" \
   --new-btf "$work/pipe-buffer-v2.btf" --old-type pipe_buffer \
-  --new-type pipe_buffer_v2 --observe-field len \
+  --new-type pipe_buffer --observe-field len \
   --owner-type pipe_inode_info \
   --component-manifest "$root/experiments/m3-components/manifest.json.gz" \
   --out "$work/pipe-buffer-upgrade.h" \
@@ -87,11 +85,6 @@ timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048
 rc=$?
 set -e
 printf '%s\n' "$rc" > "$run/qemu-exit-code.txt"
-test "$rc" -eq 1
-grep -q '^G_PIPE_VERSION_RC 0' "$run/guest.log"
-grep -q '^G_PIPE_VERSION_ROLLBACK' "$run/guest.log"
-grep -q '^G_PIPE_VERSION_FAULT migrated=' "$run/guest.log"
-grep -q '^G_PIPE_VERSION_FAULT_ROLLBACK' "$run/guest.log"
-grep -q '^G_PIPE_VERSION_FAULT_RC 0' "$run/guest.log"
-grep -q '^G_GUEST_EXIT status=0' "$run/guest.log"
+python3 "$root/tools/componentizer/migrate/pipe_version_report.py" \
+  --run "$run" --out "$work/pipe-version-check.md"
 printf 'G_PIPE_VERSION_RUN=%s QEMU_RC=%s\n' "$run" "$rc"
