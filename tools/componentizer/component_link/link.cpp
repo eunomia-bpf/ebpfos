@@ -1,0 +1,252 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Extract one component from source IR, before native import lowering.
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/CommandLine.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/IPO/GlobalDCE.h"
+#include "llvm/Transforms/IPO/StripSymbols.h"
+#include "llvm/Passes/PassBuilder.h"
+#include <fstream>
+#include <set>
+using namespace llvm;
+static cl::opt<std::string> Input("input", cl::Required);
+static cl::opt<std::string> Members("members", cl::Required);
+static cl::opt<std::string> Output("out", cl::Required);
+static cl::opt<std::string> Graph("graph", cl::Required);
+static cl::opt<std::string> Entry("entry", cl::init(""));
+static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
+static cl::opt<std::string> Inventory("inventory", cl::init(""));
+static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
+static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
+
+static bool scalarSignature(const Function &function) {
+  if (function.isVarArg() || function.arg_size() > 5 ||
+      !(function.getReturnType()->isVoidTy() ||
+        (function.getReturnType()->isIntegerTy() &&
+         function.getReturnType()->getIntegerBitWidth() <= 64))) return false;
+  for (const Argument &arg : function.args())
+    if (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth() > 64)
+      return false;
+  return true;
+}
+
+int main(int argc, char **argv) {
+  cl::ParseCommandLineOptions(argc, argv);
+  LLVMContext context;
+  SMDiagnostic error;
+  auto source = parseIRFile(Input, error, context);
+  if (!source) { error.print(argv[0], errs()); return 1; }
+  std::ifstream list(Members);
+  if (!list) { errs() << "cannot read members\n"; return 1; }
+  std::set<std::string> names;
+  std::string name;
+  while (list >> name) names.insert(name);
+  if (names.empty()) { errs() << "empty component\n"; return 1; }
+  if (!Inventory.empty()) {
+    std::error_code ec;
+    raw_fd_ostream inventory(Inventory, ec);
+    if (ec) { errs() << ec.message() << '\n'; return 1; }
+    inventory << "function\tscalar_diagnostic\tcallees\tasm_sites\n";
+    for (const std::string &member : names) {
+      Function *function = source->getFunction(member);
+      if (!function || function->isDeclaration()) {
+        errs() << "missing member definition: " << member << '\n'; return 1;
+      }
+      std::set<std::string> callees;
+      unsigned assembly = 0;
+      for (Instruction &instruction : instructions(function))
+        if (auto *call = dyn_cast<CallBase>(&instruction)) {
+          if (auto *callee = call->getCalledFunction()) {
+            if (!callee->isIntrinsic()) callees.insert(callee->getName().str());
+          } else if (call->isInlineAsm()) ++assembly;
+        }
+      inventory << member << '\t' << scalarSignature(*function) << '\t';
+      bool first = true;
+      for (const std::string &callee : callees) {
+        if (!first) inventory << ',';
+        inventory << callee;
+        first = false;
+      }
+      inventory << '\t' << assembly << '\n';
+    }
+    return 0;
+  }
+  if (!Entry.empty()) names.insert(Entry);
+  SmallPtrSet<const GlobalValue *, 32> definitions;
+  SmallPtrSet<const Constant *, 32> seen;
+  // Preserve data referenced by the selected bodies, including initializers.
+  // Function references outside membership remain declarations/imports.
+  auto data = [&](auto &&self, const Value *value) -> void {
+    if (auto *global = dyn_cast<GlobalVariable>(value)) {
+      if (!definitions.insert(global).second) return;
+      if (global->hasInitializer()) self(self, global->getInitializer());
+    } else if (auto *constant = dyn_cast<Constant>(value)) {
+      if (!seen.insert(constant).second || isa<Function>(constant)) return;
+      for (const Value *operand : constant->operands()) self(self, operand);
+    }
+  };
+  for (const std::string &member : names) {
+    Function *function = source->getFunction(member);
+    if (!function || function->isDeclaration()) {
+      errs() << "missing member definition: " << member << '\n'; return 1;
+    }
+    if (Scalar && !scalarSignature(*function)) {
+      errs() << "unsupported diagnostic signature: " << member << '\n'; return 2;
+    }
+    definitions.insert(function);
+    for (Instruction &instruction : instructions(function))
+      for (const Value *operand : instruction.operands()) data(data, operand);
+  }
+  // Aliases require an explicit import/state binding rather than an alias to
+  // an omitted definition (invalid LLVM IR). Refuse that case honestly.
+  for (const GlobalAlias &alias : source->aliases())
+    if (seen.contains(&alias)) {
+      errs() << "alias needs import binding: " << alias.getName() << '\n'; return 1;
+    }
+  ValueToValueMapTy mapping;
+  auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) {
+    return definitions.contains(value);
+  });
+  if (!NativeAddresses.empty()) {
+    std::ifstream addresses(NativeAddresses), btf(NativeBtf);
+    if (!addresses || !btf) { errs() << "native binding files missing\n"; return 1; }
+    std::set<std::string> typed;
+    while (btf >> name) typed.insert(name);
+    std::string hex;
+    while (addresses >> name >> hex) {
+      Function *function = module->getFunction(name);
+      if (!function || !function->isDeclaration() || !typed.count(name)) continue;
+      auto *original = source->getFunction(name);
+      for (User *user : make_early_inc_range(function->users())) {
+        auto *call = dyn_cast<CallInst>(user);
+        if (!call || call->getCalledOperand() != function) continue;
+        auto *record = MDNode::get(context, {MDString::get(context, name),
+              original->getSubprogram() ? original->getSubprogram()->getType() : nullptr});
+        call->setMetadata("ebpfos.indirect.targets", MDNode::get(context, {
+              MDString::get(context, "direct-native"), record}));
+        call->setCalledOperand(ConstantExpr::getIntToPtr(
+              ConstantInt::get(Type::getInt64Ty(context), std::stoull(hex, nullptr, 16)),
+              function->getType()));
+      }
+    }
+  }
+  module->setModuleInlineAsm(""); // Native registration asm has no function owner.
+  for (StringRef used : {"llvm.used", "llvm.compiler.used"})
+    if (auto *global = module->getGlobalVariable(used, true)) global->eraseFromParent();
+  ValueToValueMapTy debugMap;
+  SmallVector<std::pair<DISubprogram *, DISubprogram *>, 8> debugUpdates;
+  for (Function &function : *module) {
+    if (function.isDeclaration()) continue;
+    function.setLinkage(GlobalValue::ExternalLinkage);
+    function.setDSOLocal(true);
+    function.setComdat(nullptr);
+    function.setSection(function.getName() == Entry ? "syscall" : ".text");
+    function.removeFnAttr(Attribute::AlwaysInline);
+    function.addFnAttr(Attribute::NoInline);
+    if (auto *old = function.getSubprogram()) {
+      auto *updated = DISubprogram::getDistinct(context, old->getScope(), old->getName(),
+        function.getName(), old->getFile(), old->getLine(), old->getType(), old->getScopeLine(),
+        old->getContainingType(), old->getVirtualIndex(), old->getThisAdjustment(),
+        old->getFlags(), old->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit,
+        old->getUnit(), old->getTemplateParams(), old->getDeclaration());
+      debugMap.MD()[old].reset(updated);
+      debugUpdates.emplace_back(old, updated);
+      function.setSubprogram(updated);
+    }
+    for (Argument &arg : function.args()) debugMap[&arg] = &arg;
+    for (BasicBlock &block : function) {
+      debugMap[&block] = &block;
+      for (Instruction &instruction : block) debugMap[&instruction] = &instruction;
+    }
+  }
+  for (Function &function : *module)
+    for (Instruction &instruction : instructions(function))
+      RemapInstruction(&instruction, debugMap,
+                       RF_IgnoreMissingLocals | RF_ReuseAndMutateDistinctMDs);
+  for (auto [old, updated] : debugUpdates)
+    if (old->getRawRetainedNodes())
+      updated->replaceRetainedNodes(cast<MDTuple>(MapMetadata(old->getRawRetainedNodes(),
+                                debugMap, RF_ReuseAndMutateDistinctMDs)));
+  if (Scalar) {
+    if (!Entry.empty() || module->getNamedValue("lk_diagnostic")) {
+      errs() << "diagnostic entry collision\n"; return 1;
+    }
+    DIBuilder debug(*module);
+    auto *file = debug.createFile("component-diagnostic", ".");
+    debug.createCompileUnit(dwarf::DW_LANG_C, file, "LLVM component linker", false, "", 0);
+    auto *integer = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+    auto *pointer = debug.createPointerType(nullptr, 64);
+    auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({integer, pointer}));
+    auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(context),
+          {PointerType::get(context, 0)}, false), GlobalValue::ExternalLinkage,
+          "lk_diagnostic", *module);
+    entry->setSection("syscall");
+    auto *subprogram = debug.createFunction(file, entry->getName(), entry->getName(),
+          file, 1, type, 1, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+    entry->setSubprogram(subprogram);
+    IRBuilder<> b(BasicBlock::Create(context, "entry", entry));
+    b.SetCurrentDebugLocation(DILocation::get(context, 1, 1, subprogram));
+    auto *parameter = debug.createParameterVariable(subprogram, "ctx", 1, file, 1,
+                                                     pointer, true);
+    debug.insertDbgValueIntrinsic(entry->getArg(0), parameter, debug.createExpression(),
+          DILocation::get(context, 1, 1, subprogram), b.GetInsertBlock());
+    Value *ctx = entry->getArg(0);
+    Value *selector = b.CreateLoad(b.getInt64Ty(), ctx);
+    auto *done = BasicBlock::Create(context, "invalid", entry);
+    auto *dispatch = b.CreateSwitch(selector, done, names.size());
+    unsigned slot = 0;
+    for (const std::string &member : names) {
+      Function *function = module->getFunction(member);
+      b.SetInsertPoint(BasicBlock::Create(context, "member", entry));
+      dispatch->addCase(b.getInt64(slot++), b.GetInsertBlock());
+      SmallVector<Value *, 5> args;
+      unsigned index = 1;
+      for (Argument &arg : function->args()) {
+        Value *address = b.CreateGEP(b.getInt64Ty(), ctx, b.getInt64(index++));
+        args.push_back(b.CreateZExtOrTrunc(b.CreateLoad(b.getInt64Ty(), address), arg.getType()));
+      }
+      auto *call = b.CreateCall(function, args);
+      Value *result = function->getReturnType()->isVoidTy() ? b.getInt64(0)
+                                     : b.CreateZExtOrTrunc(call, b.getInt64Ty());
+      b.CreateStore(result, b.CreateGEP(b.getInt64Ty(), ctx, b.getInt64(6)));
+      b.CreateRet(b.getInt32(0));
+    }
+    b.SetInsertPoint(done);
+    b.CreateRet(b.getInt32(-22));
+    debug.finalize();
+    auto *license = new GlobalVariable(*module, ConstantDataArray::getString(context, "GPL")->getType(),
+        true, GlobalValue::ExternalLinkage, ConstantDataArray::getString(context, "GPL"), "lk_license");
+    license->setSection("license");
+  }
+  ModuleAnalysisManager analysis;
+  PassBuilder builder;
+  builder.registerModuleAnalyses(analysis);
+  GlobalDCEPass().run(*module, analysis);
+  StripDeadDebugInfoPass().run(*module, analysis);
+  if (verifyModule(*module, &errs())) return 1;
+  std::error_code ec;
+  raw_fd_ostream graph(Graph, ec);
+  if (ec) { errs() << ec.message() << '\n'; return 1; }
+  graph << "caller\tcallee\tkind\n";
+  for (Function &caller : *module)
+    for (Instruction &instruction : instructions(caller))
+      if (auto *call = dyn_cast<CallBase>(&instruction)) {
+        auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
+        if (callee && callee->isIntrinsic()) continue;
+        graph << caller.getName() << '\t' << (callee ? callee->getName() : "?") << '\t'
+          << (!callee ? "indirect_or_machine" : callee->isDeclaration()
+                ? "import_boundary" : "compiled_direct") << '\n';
+      }
+  raw_fd_ostream output(Output, ec);
+  if (ec) { errs() << ec.message() << '\n'; return 1; }
+  WriteBitcodeToFile(*module, output);
+}
