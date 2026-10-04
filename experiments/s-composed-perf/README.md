@@ -30,6 +30,106 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Twenty-four providers and a one-branch direct trampoline
+
+The generic x86 direct-entry generator now recognizes native fallback with
+the unsigned test `parent_ip - stub_begin < stub_size`. Callers below the
+stub underflow and callers at/above its end fail the same test. This replaces
+two conditional branches with one while retaining the existing registration
+API, argument registers, caller stack, fallback, gate and invocation checks.
+Registration computes the size from the bounds returned by L1. All 93 stubs
+are generated automatically; no Linux body or JIT is rewritten. Direct-entry
+patching remains opt-in.
+
+The BusyBox timer also accepts `S_BUSYBOX_EXPECTED_FILE`, copying its bytes
+into the guest and checking full output plus exit status. Expected output
+is read before timing; defaults preserve the earlier command's oracle. This
+supports R's frozen `b731da2a` 24-provider cohort, including `shmem_file_open`.
+The new workload extends the null-device command with a tmpfs mount, file
+write/read/unlink and unmount, under `set -e`. Every command must produce
+exactly **38 bytes**, `EBPFOS\nhello from the initramfs\nSHMEM\n`. Full command
+and expected bytes are saved in each raw directory. A separate KVM negative
+control rejects a 37-byte expected prefix missing the last newline.
+
+Native Linux 7.1.8 / Clang 18.1.3, `CONFIG_LTO_NONE=y`, saved source/config,
+L1 route/header/gate `f696333e3`, provider objects and LLVM 18.1.3 linked PELT
+timer stay fixed. All 93 saved native BTF signatures match both images. The
+provider IR came from the earlier canonical LTO split; like R's 24-provider
+run, these non-LTO native images **do not establish matching-image LTO
+coverage**. Stock-verifier admission and live diagnostic substitution are
+reported separately from the canonical census. Arena compat isolation is
+not verification.
+
+Six real four-vCPU / 3-GiB KVM guests run handler A, two-branch patched A,
+one-branch patched A, one-branch patched B, two-branch patched B, handler B.
+Every observed phase uses `tsc` after the requested-clocksource wait.
+Ordinary native/redirected/linked batches contain 32 calls; coordinated
+concurrent batches contain 1,024. Each pooled mode retains 62 ordinary,
+248 concurrent and 42 BusyBox samples after two warmups per guest. Call
+times include the unchanged source body, loop and clock amortization.
+
+| Pooled mode | Handler | Two-branch patched | One-branch patched |
+| --- | ---: | ---: | ---: |
+| Native ns/call | 3.125 | 3.125 | 4.219 |
+| Redirected compiled ns/call | 209.859 | 204.844 | 199.219 |
+| Linked compiled ns/call | 13.438 | 13.750 | 14.062 |
+| Concurrent redirected ns/call | 1,624.339 | 1,771.536 | 1,254.650 |
+| Composed BusyBox ms | 11.662 | 12.766 | 10.657 |
+
+The range-check change moves ordinary redirected cost **−2.7%**, concurrent
+cost **−29.2%**, and BusyBox **−16.5%**. Individual ordinary medians move
+**205.312→201.875** and **203.750→196.562 ns**. Native control movement
+**+35.0%** (one candidate guest starts at 5.312 ns) and linked movement
+**+2.3%** limit attribution; no causal speedup is established. Concurrent
+common intervals for the paired two/one/one/two comparison are **50.159 /
+32.014 / 51.901 / 114.508 ms**; native BusyBox medians are **11.229 / 10.626 /
+10.068 / 11.350 ms**. Handler→two-branch patching moves ordinary cost
+**−2.4%**, concurrent **+9.1%**, and BusyBox **+9.5%**. Shared-host scheduling
+remains in all comparisons.
+
+All 24 providers pass stock admission in every full run. Candidate command
+windows exercise **22/24** and **21/24**; `should_flush_tlb` has a zero delta
+in the latter, and `is_mergeable_anon_vma` / `tracefs_d_revalidate` remain
+unexercised. `shmem_file_open` contributes **546 compiled entries** in every
+window. Candidate BusyBox compiled/fallback deltas are **15,081/0** and
+**15,266/0**; all six paired concurrent windows have zero fallbacks. Complete return
+**189**, stdout/exit, forced native fallback with the stock function tracer,
+re-enable and post-drain checks pass. The linked root still processes
+**348,386/1,000,000** verifier instructions, 1,372 JIT / 2,216 translated
+bytes. The host ten-argument trampoline ABI diagnostic passes; it is not
+kernel execution evidence. No verifier or budget changes.
+
+A final full KVM check after the stdout reader's error handling was finalized
+also passes all oracles: native / redirected / linked **3.438 / 205.031 /
+13.438 ns**, composed **10.556 ms**, **22/24** exercised, BusyBox
+**14,864/0**, two concurrent PELT fallbacks. This repeat's ordinary cost
+overlaps the original range, reinforcing the attribution limit. Raw:
+`twentyfour-final-check/` under the same results base.
+
+The added tmpfs work changes the command, so **5.084→10.657 ms** against the
+23-provider row is not a provider-growth cost. On the fixed original native
+graph, projected native→compiled edges grow **386→393**, compiled→native
+stays **0**, compiled→compiled **6**. These are root-set projections on a
+separate native trace, not measured compiled transitions or D_L.
+
+Raw: `results/s-composed-perf-20261004/twentyfour-{handler-a,two-branch-a,one-branch-a,one-branch-b,two-branch-b,handler-b}/`,
+`twentyfour-{range,entry}-comparison.md`, `twentyfour-boundaries/`,
+`twentyfour-stdout-prefix-negative/`, and `twentyfour-direct-abi-host.log`.
+Generated C/contracts, config, object/image hashes, compiler identities,
+interval markers, stock logs and per-provider deltas accompany the runs.
+Baseline / candidate image SHA-256:
+`dcb7eb993932636168a58c88cd9285ceb8a913bad8637409f1229850ffef38b1` /
+`a95e29f96f1c7c65fd06043cf50921e01b675faf37f8551ef25fbf1a3f25b697`.
+One kernel build/source directory is reused; large images and IR remain
+outside results.
+
+Latest complete standard-driver census is `c7172f31fc4a`,
+`results/m2-canonical-u-c717-20261003`: **260/999 compiled / 101/999 stock
+verified**. Lane I's separate frozen Step 5 configuration (`677feac12fd3`,
+`results/i-indirect-20261003/step5`) reports **276/999 / 109/999**; it is not
+the standard-driver configuration. This S change moves either census
+**+0/+0**; interrupted standard-driver counts are excluded.
+
 ## Twenty-three-provider timing with the committed gate optimization
 
 The build helper now accepts `S_ROUTE_FIELD_CONTRACTS` and copies

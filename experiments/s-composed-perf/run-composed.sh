@@ -42,6 +42,11 @@ printf '%s\n' "${S_KERNEL_CALLS:-1024}" > "$fs/kernel-calls"
 printf '%s\n' "${S_PARALLEL_CALLS:-0}" > "$fs/parallel-calls"
 printf '%s\n' "${S_BUSYBOX_ONLY:-0}" > "$fs/busybox-only"
 printf '%s\n' "${S_BUSYBOX_COMMAND:-echo EBPFOS | cat; cat /hello}" > "$fs/busybox-command"
+if [ -n "${S_BUSYBOX_EXPECTED_FILE:-}" ]; then
+    cp "$S_BUSYBOX_EXPECTED_FILE" "$fs/busybox-expected"
+else
+    printf '%s\n' EBPFOS 'hello from the initramfs' > "$fs/busybox-expected"
+fi
 cat > "$fs/composed.sh" <<'COMPOSED'
 #!/bin/sh
 set -e
@@ -85,6 +90,7 @@ cat > "$fs/init" <<'INIT'
 #!/bin/busybox sh
 export PATH=/bin
 export S_BUSYBOX_COMMAND="$(/bin/busybox cat /busybox-command)"
+export S_BUSYBOX_EXPECTED_FILE=/busybox-expected
 busybox mount -t devtmpfs devtmpfs /dev
 busybox mount -t proc proc /proc
 busybox mount -t sysfs sysfs /sys
@@ -174,6 +180,7 @@ cp "$fs/kernel-calls" "$run/kernel-calls.txt"
 cp "$fs/parallel-calls" "$run/parallel-calls.txt"
 cp "$fs/busybox-only" "$run/busybox-only.txt"
 cp "$fs/busybox-command" "$run/busybox-command.txt"
+cp "$fs/busybox-expected" "$run/busybox-expected.txt"
 printf '%s\n' "${S_KERNEL_APPEND:-}" > "$run/kernel-append.txt"
 set +e
 timeout 240 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3G \

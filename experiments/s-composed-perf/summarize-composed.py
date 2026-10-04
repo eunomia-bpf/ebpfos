@@ -54,6 +54,10 @@ def main():
     command_path = args.run/'busybox-command.txt'
     if command_path.exists():
         lines.insert(4, f'BusyBox shell command: `{command_path.read_text().strip()}`.')
+    expected_path = args.run/'busybox-expected.txt'
+    if expected_path.exists():
+        lines.insert(5, f'Full stdout oracle: {expected_path.stat().st_size} bytes '
+                       f'from `{expected_path}`.')
     for mode, values in calls.items():
         label = mode + (' (stock tracer on)' if mode == 'native_fallback' else '')
         lines.append(f'| {label} | {sizes[mode]} | {len(values)} | {median(values):.3f} | {min(values):.3f} | {p95(values):.3f} |')
@@ -80,6 +84,9 @@ def main():
                            '', 'Per-call paths are unmeasured in this BusyBox-only run.', ''] + lines[table_start:]
         if command_path.exists():
             lines.insert(5, f'BusyBox shell command: `{command_path.read_text().strip()}`.')
+        if expected_path.exists():
+            lines.insert(6, f'Full stdout oracle: {expected_path.stat().st_size} bytes '
+                           f'from `{expected_path}`.')
     lines += ['', 'BusyBox commands use full-output validation. Native/composed/drained timing runs have tracing off; forced-fallback diagnostics have the stock function tracer on and are not comparable timing rows. Groups are '
               'sequential on a shared host; elapsed-time differences are not a demonstrated speedup.', '',
               '| Window | Compiled entries | Native fallbacks |', '| --- | ---: | ---: |']

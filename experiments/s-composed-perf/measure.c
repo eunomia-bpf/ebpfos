@@ -104,6 +104,22 @@ static int busybox_samples(const char *label)
 {
     const char *command = getenv("S_BUSYBOX_COMMAND");
     if (!command) command = "echo EBPFOS | cat; cat /hello";
+    char wanted[4096];
+    size_t wanted_length;
+    const char *expected_file = getenv("S_BUSYBOX_EXPECTED_FILE");
+    if (expected_file) {
+        FILE *expected_output = fopen(expected_file, "rb");
+        if (!expected_output) { perror("expected stdout"); return 1; }
+        wanted_length = fread(wanted, 1, sizeof(wanted), expected_output);
+        int extra = fgetc(expected_output);
+        int error = ferror(expected_output) || extra != EOF;
+        fclose(expected_output);
+        if (error) { fprintf(stderr, "expected stdout exceeds buffer or cannot be read\n"); return 1; }
+    } else {
+        const char *default_output = "EBPFOS\nhello from the initramfs\n";
+        wanted_length = strlen(default_output);
+        memcpy(wanted, default_output, wanted_length);
+    }
     for (unsigned i = 0; i < 23; i++) {
         FILE *output = tmpfile();
         if (!output) { perror("tmpfile"); return 1; }
@@ -121,12 +137,16 @@ static int busybox_samples(const char *label)
         }
         uint64_t elapsed = now() - start;
         rewind(output);
-        char bytes[128] = {};
-        size_t length = fread(bytes, 1, sizeof(bytes) - 1, output);
+        char bytes[sizeof(wanted) + 1];
+        size_t length = fread(bytes, 1, sizeof(bytes), output);
+        int output_error = ferror(output);
         fclose(output);
-        const char *wanted = "EBPFOS\nhello from the initramfs\n";
-        if (!WIFEXITED(status) || WEXITSTATUS(status) || length != strlen(wanted) || strcmp(bytes, wanted)) {
-            fprintf(stderr, "BUSYBOX_FAIL status=%d output=%s\n", status, bytes);
+        if (!WIFEXITED(status) || WEXITSTATUS(status) || output_error ||
+            length != wanted_length || memcmp(bytes, wanted, wanted_length)) {
+            fprintf(stderr, "BUSYBOX_FAIL status=%d output_bytes=%zu expected_bytes=%zu output=",
+                    status, length, wanted_length);
+            fwrite(bytes, 1, length, stderr);
+            fputc('\n', stderr);
             return 1;
         }
         printf("S_BUSYBOX mode=%s sample=%u wall_ns=%llu output_ok=1\n", label, i,
