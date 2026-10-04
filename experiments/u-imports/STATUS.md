@@ -25,9 +25,14 @@
   roots; 12 retry objects gave **0 new admissions**. The full KVM cut remains
   **872 / 223**, native permission **87**, map and KOperation **0**. See
   `PROVIDER-FEEDBACK.md`; raw `results/u-provider-feedback-20261004/`.
+- Generated registration now requires explicit BTF buffer bounds and handles
+  RCU-tagged const arguments. A paired full KVM run stays **872 / 223** with
+  **87 / 0 / 0** native/map/KOperation first barriers. Six unsized native
+  imports leave the bounded set. See `CUT-BOUNDS.md`; raw
+  `results/u-register-audit-20261004/`.
 - The 223 admitted objects have 1,077 static native dispatch sites. Latest
   separate composed BusyBox route remains 23 substituted / 20 exercised;
-  runtime `D_L` was not rerun. Next: missing extern BTF and static-map
-  linkage in the cut, then remaining exception-table classes.
+  runtime `D_L` was not rerun. Next: source-backed lifetime/effect facts for
+  native imports, then remaining exception-table classes.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.

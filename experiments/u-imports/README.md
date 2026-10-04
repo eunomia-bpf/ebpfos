@@ -41,13 +41,15 @@ For the per-function BusyBox cut, build `cut_register.c` with
 `vmlinux`, `stream/bindings.tsv`, output include, report TSV, and measured
 set capacity. It emits exact-BTF IDs for scalar imports and for pointers
 whose BTF qualifiers support a stock-verifier contract: trusted const
-arguments and RCU-protected nullable struct results. Mutable arguments,
-unowned results, unannotated buffers, and images without pointer type tags
-remain deferred. The generated IDs share the one syscall-hook set with the
+struct arguments, explicitly sized or string-annotated const buffers, RCU
+tagged const arguments, and RCU-protected nullable struct results. Mutable
+arguments, unowned results, unsized buffers, and images without pointer type
+tags remain deferred. The generated IDs share the one syscall-hook set with the
 `fget`/`fput` reference pair. An optional priority TSV from
 `cut_priority.py` ranks registrations by marginal guest admissions and then
 first denied imports without changing the kernel's capacity. Results are in
-`CUT-KFUNC-REGISTRATION.md` and `CUT-TYPED-REGISTRATION.md`.
+`CUT-KFUNC-REGISTRATION.md`, `CUT-TYPED-REGISTRATION.md`, and
+`CUT-BOUNDS.md`.
 
 For component arena maps, the libbpf loader releases its writable
 initialization mapping before program load so the kernel can grant an

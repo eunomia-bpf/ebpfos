@@ -19,6 +19,11 @@ struct import {
 	unsigned flags;
 };
 
+enum {
+	RETURN_RCU = 1,
+	ARGUMENT_RCU = 2,
+};
+
 static int by_name(const void *left, const void *right)
 {
 	return strcmp(((const struct import *)left)->name,
@@ -44,6 +49,47 @@ static const struct btf_type *qualified(const struct btf *btf, unsigned id,
 	return type;
 }
 
+static bool suffix(const char *name, const char *ending)
+{
+	size_t length = strlen(name), tail = strlen(ending);
+	return length >= tail && !strcmp(name + length - tail, ending);
+}
+
+static bool sized_argument(const struct btf *btf,
+			   const struct btf_type *proto, unsigned index)
+{
+	const struct btf_param *args = btf_params(proto);
+	const struct btf_type *size;
+	bool is_const = false, is_rcu = false, is_foreign = false;
+	const char *name;
+	int width;
+	if (index + 1 >= btf_vlen(proto)) return false;
+	name = btf__name_by_offset(btf, args[index + 1].name_off);
+	if (!name || (!suffix(name, "__sz") && !suffix(name, "__szk")))
+		return false;
+	size = qualified(btf, args[index + 1].type, &is_const, &is_rcu,
+			 &is_foreign);
+	width = btf__resolve_size(btf, args[index + 1].type);
+	return size && !is_foreign && !is_rcu &&
+		(btf_is_int(size) || btf_is_enum(size) || btf_is_enum64(size)) &&
+		width >= 1 && width <= 8;
+}
+
+static bool bounded_buffer(const struct btf *btf,
+			   const struct btf_type *proto, unsigned index,
+			   const struct btf_type *pointer,
+			   const struct btf_type *pointee)
+{
+	const struct btf_param *args = btf_params(proto);
+	const char *name = btf__name_by_offset(btf, args[index].name_off);
+	if (!(btf_is_int(pointee) || btf_is_enum(pointee) ||
+	      btf_is_void(pointee))) return false;
+	/* One scalar pointee does not bound an array or string read. */
+	if (sized_argument(btf, proto, index)) return true;
+	return name && suffix(name, "__str") && btf_is_int(pointee) &&
+		btf__resolve_size(btf, pointer->type) == 1;
+}
+
 static const char *classify(const struct btf *btf, const struct btf_type *proto,
 			    bool pointer_tags_present, unsigned *flags)
 {
@@ -61,7 +107,7 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 		if (!pointee || is_foreign) return "foreign_pointer";
 		if (!is_rcu || !btf_is_struct(pointee))
 			return "pointer_return_needs_lifetime";
-		*flags = 1; /* Emit KF_RET_NULL | KF_RCU_PROTECTED. */
+		*flags |= RETURN_RCU; /* Emit KF_RET_NULL | KF_RCU_PROTECTED. */
 	} else if (!proto->type || !(btf_is_int(result) ||
 				      btf_is_enum(result) ||
 				      btf_is_enum64(result)))
@@ -76,21 +122,27 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 		is_const = is_rcu = is_foreign = false;
 		arg = qualified(btf, args[i].type, &is_const, &is_rcu,
 				&is_foreign);
-		if (!arg || is_foreign || is_rcu) return "foreign_pointer";
+		if (!arg || is_foreign) return "foreign_pointer";
 		if (btf_is_ptr(arg)) {
+			bool pointer_rcu = is_rcu;
 			if (!pointer_tags_present) return "missing_pointer_tags";
-			is_const = false;
+			is_const = is_rcu = false;
 			const struct btf_type *pointee = qualified(btf, arg->type,
-					&is_const, &is_rcu, &is_foreign);
-			if (!pointee || is_foreign || is_rcu)
+						&is_const, &is_rcu, &is_foreign);
+			pointer_rcu |= is_rcu;
+			if (!pointee || is_foreign ||
+			    (pointer_rcu && !btf_is_struct(pointee)))
 				return "foreign_pointer";
 			/* A mutable pointer can transfer a ref or lock state, which
 			 * a prototype alone cannot describe to the verifier. */
 			if (!is_const) return "mutable_pointer_needs_effect";
-			if (!(btf_is_struct(pointee) || btf_is_int(pointee) ||
-			      btf_is_enum(pointee)))
+			if (btf_is_struct(pointee)) {
+				if (pointer_rcu) *flags |= ARGUMENT_RCU;
+			} else if (!bounded_buffer(btf, proto, i, arg, pointee)) {
 				return "pointer_needs_size_or_type";
+			}
 		} else {
+			if (is_rcu) return "foreign_pointer";
 			width = btf__resolve_size(btf, args[i].type);
 			if (!(btf_is_int(arg) || btf_is_enum(arg) ||
 			      btf_is_enum64(arg)) || width < 1 || width > 8)
@@ -215,9 +267,10 @@ int main(int argc, char **argv)
 			imports[i].sites, imports[i].btf_id, status, imports[i].flags,
 			imports[i].admitted_roots, imports[i].denied_roots);
 		if (strcmp(status, "eligible")) continue;
-		fprintf(output, "BTF_ID_FLAGS(func, %s, KF_SLEEPABLE%s)\n",
-			imports[i].name, imports[i].flags ?
-			" | KF_RET_NULL | KF_RCU_PROTECTED" : "");
+		fprintf(output, "BTF_ID_FLAGS(func, %s, KF_SLEEPABLE%s%s)\n",
+			imports[i].name, imports[i].flags & RETURN_RCU ?
+			" | KF_RET_NULL | KF_RCU_PROTECTED" : "",
+			imports[i].flags & ARGUMENT_RCU ? " | KF_RCU" : "");
 		admitted++;
 	}
 	fprintf(stderr, "imports=%zu registered_typed=%zu\n",
