@@ -351,3 +351,26 @@ classification difference from the previous comparable Q round. The
 pinned matching guest image has no new IRQ descriptors and P has not emitted
 this pair for the source forms, so this batch added zero verified or composed
 BusyBox functions. Arena compat isolation is not verification.
+
+The landed parent `5efc7423` also completed the pinned 999-function ordinary
+cohort in three four-vCPU KVM guests: **260/999 BPF objects** and **94/999
+coverage-parser admissions**. The only changed row versus the prior comparable
+Q round was `find_submount`. Its raw guest case contains `PROGRAM
+f_probe_entry PASS` and `LOAD_RESULT 0`, but a watchdog message split the
+`F_CASE_RC ... 0` serial line, so the parser marked it failed. On the raw
+verifier/load evidence, the ordinary count is **95/999 admitted**, unchanged
+from the prior Q round. The raw output is in
+`results/q-kop-post-irq-syscall-20261003/` and
+`results/p-kop-opcodes/canonical-post-irq-syscall.log`.
+
+The matching IR and image at `/tmp/p-atomicxor8-20261003/` were removed from
+the shared machine before the 81-function retry could complete. Its first
+attempt stopped at a host splitter-build timeout; the restart stopped because
+both pinned inputs were missing. Raw failures are in
+`results/p-kop-opcodes/canonical-post-irq-syscall-retry{,-2}.log`. The six
+dead-entry admissions at parent `f740245e` remain the last completed retry,
+so **101/999 is the last completed combined measurement**; the combined
+result at `5efc7423` was not rerun. The attributable gain from this opcode
+batch is zero BPF, zero verifier-admitted, and zero composed BusyBox
+functions in the pinned ordinary cohort. Its guest image predates the new
+descriptors and the lowering did not emit this pair.
