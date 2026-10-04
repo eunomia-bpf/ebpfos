@@ -223,3 +223,60 @@ image disappeared from `/tmp`. Its saved partial coverage is **not** a set
 result. The last complete same-image result remains **258/999 compiled and
 100/999 stock-verifier admitted**, before these MUL/ADC rules. A new full
 trial must use bytes matching `experiments/m2-busybox-set/canonical.json`.
+
+## GS per-CPU arithmetic and moves (2026-10-04)
+
+P now binds a parsed `%gs` memory operand to helper 154 when its IR address
+comes from a named `.data..percpu` global, including GEP field offsets. U
+converts only P-marked globals to typed `.ksyms` after its own per-CPU import
+rules run. Runtime-loaded and unknown pointers, other segments, and section
+directives remain unchanged inline asm. The MC `ADD32/64mr` and immediate ADD
+forms use sequentially consistent `atomicrmw` at proved natural alignment;
+`MOV32mr/mi` uses one volatile store. GS INC/DEC still belong to U's existing
+preemption effects. Once P matched the former exact `addl` and `addq` forms
+under both volatile and nonvolatile modes, their U text matchers were removed.
+
+Native x86 differential fixtures compared the original asm with P/U-lifted
+IR on 100,000 seeded inputs each for GS ADD32/64 register and immediate,
+field-offset ADD32, MOV32 register and immediate, and U's existing GS read.
+They passed; the positive fixture also emitted BPF ELF, while unknown,
+runtime-loaded, and `%fs` operands stayed asm. The existing P memory MOV/RMW,
+P scalar MC, and U machine counter/lowering fixtures passed. Raw output:
+`results/p-asm-lifter-20261004/gs-native-differential.log`.
+
+The 958-form MC probe now conditionally accepts GS forms 276, 277, 708, 709,
+762, and 934 (78 source sites, 22 previously `unmapped`). Its synthetic
+named per-CPU operand establishes only opcode capability; the real P pass
+rechecks provenance and alignment at each site. The trial table also includes
+the previously landed, still unmeasured MUL/ADC forms 713, 944, and 946.
+A standalone paired preflight diagnostic on the saved inventory changes
+direct unmapped functions **850→836** and blocked closure rows
+**12,236→12,215**; selected blocked roots **672→671**. These preflight
+numbers are not compiled or verifier-admitted counts and use fewer classifier
+options than the canonical runner. Raw tables:
+`results/p-asm-lifter-20261004/{control,gs}-preflight.tsv`.
+
+| Remaining unlifted opcode | Sites | Affected BusyBox roots |
+| --- | ---: | ---: |
+| `CALL64pcrel32` | 12 | 641 |
+| `MOV32rs` | 9 | 642 |
+| `LEA64r` | 8 | 66 |
+| `MOV64rd` | 6 | 641 |
+| `MOV64rc` | 5 | 641 |
+| `WRPKRUr` | 5 | 16 |
+| `MOV64cr` | 5 | 641 |
+| `OR16mr` (`%gs`) | 5 | 642 |
+| `SWAPGS` | 4 | 7 |
+| `XADD32rm` (`%gs`) | 3 | 641 |
+
+The heuristic residue also has 26 empty and 16 unparsed reachable sites;
+these are excluded from the opcode table. Counts are nonexclusive direct-call
+closure reachability, not first failures. Full table:
+`results/p-asm-lifter-20261004/unlifted-opcodes.tsv`.
+
+The canonical 999-function KVM set cannot be rerun: both pinned paths in
+`experiments/m2-busybox-set/canonical.json` are absent, and matching bytes
+were not found locally. The last complete same-image result is still
+**258 compiled / 100 stock-verifier admitted**, measured before this and the
+MUL/ADC step. Their compiled and admitted movement is **unknown**; the
+standalone preflight improvement does not establish either metric.

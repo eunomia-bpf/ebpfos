@@ -42,6 +42,15 @@ static void probe(const std::vector<std::string> &fields) {
   }
   LLVMContext context;
   Module module("mc-form-probe", context);
+  GlobalVariable *gsGlobal = nullptr;
+  if (StringRef(body).contains("%gs:")) {
+    // Probe the MC opcode with a valid per-CPU memory operand. The real pass
+    // repeats this provenance check at every IR site before lifting it.
+    gsGlobal = new GlobalVariable(module, Type::getInt64Ty(context), false,
+        GlobalValue::ExternalLinkage, nullptr, "probe_percpu");
+    gsGlobal->setSection(".data..percpu");
+    gsGlobal->setAlignment(Align(8));
+  }
   StringRef resultText = StringRef(signature).take_front(open);
   Type *result = scalarType(resultText, context);
   if (resultText == "{ i8, i64 }")
@@ -80,6 +89,7 @@ static void probe(const std::vector<std::string> &fields) {
     Value *value = &*current++;
     if (constraint.isIndirect && constraint.Codes.size() == 1 &&
         constraint.Codes[0] == "m") {
+      if (gsGlobal) value = gsGlobal;
       if (constraint.Type == InlineAsm::isOutput && !firstMemory)
         firstMemory = value;
       else if (constraint.Type == InlineAsm::isInput && firstMemory)

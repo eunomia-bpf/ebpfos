@@ -343,28 +343,6 @@ static bool percpuInc32Loaded(const InlineAsm &assembly,
              "=*m,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
-static bool percpuAdd64(const InlineAsm &assembly, const CallBase &call) {
-  return isa<CallInst>(call) && call.arg_size() == 3 &&
-         call.getType()->isVoidTy() &&
-         call.getArgOperand(0)->getType()->isPointerTy() &&
-         call.getArgOperand(1)->getType()->isIntegerTy(64) &&
-         call.getArgOperand(2) == call.getArgOperand(0) &&
-         assembly.getAsmString() == "addq $1, %gs:$0" &&
-         assembly.getConstraintString() ==
-             "=*m,re,*m,~{dirflag},~{fpsr},~{flags}";
-}
-
-static bool percpuAdd32(const InlineAsm &assembly, const CallBase &call) {
-  return !assembly.hasSideEffects() && isa<CallInst>(call) &&
-         call.arg_size() == 3 && call.getType()->isVoidTy() &&
-         call.getArgOperand(0)->getType()->isPointerTy() &&
-         call.getArgOperand(1)->getType()->isIntegerTy(32) &&
-         call.getArgOperand(2) == call.getArgOperand(0) &&
-         assembly.getAsmString() == "addl $1, %gs:$0" &&
-         assembly.getConstraintString() ==
-             "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
-}
-
 static bool percpuAnd32(const InlineAsm &assembly, const CallBase &call) {
   return !assembly.hasSideEffects() && isa<CallInst>(call) &&
          call.arg_size() == 3 && call.getType()->isVoidTy() &&
@@ -808,7 +786,7 @@ static GlobalVariable *percpuGlobal(
   return global && percpu.contains(global) ? global : nullptr;
 }
 
-static Value *thisCpuPointer(IRBuilder<> &builder, GlobalVariable *global) {
+static void declarePerCpuKsym(GlobalVariable *global) {
   // Helper 154 accepts only a per-CPU BTF ksym. The stock verifier checks the
   // symbol and gives the result its BTF type; no integer kernel address enters
   // the component.
@@ -818,6 +796,11 @@ static Value *thisCpuPointer(IRBuilder<> &builder, GlobalVariable *global) {
   global->setLinkage(GlobalValue::ExternalLinkage);
   global->setVisibility(GlobalValue::DefaultVisibility);
   global->setSection(".ksyms");
+  global->setMetadata("ebpfos.gs_lift", nullptr);
+}
+
+static Value *thisCpuPointer(IRBuilder<> &builder, GlobalVariable *global) {
+  declarePerCpuKsym(global);
   FunctionType *type = FunctionType::get(builder.getPtrTy(), {builder.getPtrTy()}, false);
   Value *helper = ConstantExpr::getIntToPtr(
       ConstantInt::get(builder.getInt64Ty(), 154), builder.getPtrTy());
@@ -1086,33 +1069,6 @@ static bool lowerPerCpuCounterChange(
   return true;
 }
 
-static bool lowerPerCpuAddValue(
-    CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
-    unsigned width) {
-  Value *target = call->getArgOperand(0);
-  auto *ge = dyn_cast<GEPOperator>(target);
-  Value *base = ge ? ge->getPointerOperand() : target;
-  auto *global = percpuGlobal(base, percpu);
-  // Accept a named per-CPU object or one field GEP from it. A pointer loaded
-  // from component state cannot be passed to the typed current-CPU helper.
-  if (!global || global->getName() == "this_cpu_off" ||
-      base->stripPointerCasts() != global ||
-      getKnownAlignment(target, call->getModule()->getDataLayout(), call).value() <
-          width / 8)
-    return false;
-  IRBuilder<> builder(call);
-  Value *pointer = thisCpuPointer(builder, global);
-  if (ge) {
-    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
-    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
-  }
-  builder.CreateAtomicRMW(AtomicRMWInst::Add, pointer,
-                          call->getArgOperand(1), MaybeAlign(width / 8),
-                          AtomicOrdering::SequentiallyConsistent);
-  call->eraseFromParent();
-  return true;
-}
-
 static bool lowerPerCpuBitwise32(
     CallBase *call, const SmallPtrSetImpl<GlobalVariable *> &percpu,
     AtomicRMWInst::BinOp operation) {
@@ -1329,12 +1285,6 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if ((percpuAdd64(*assembly, *call) || percpuAdd32(*assembly, *call)) &&
-              lowerPerCpuAddValue(call, percpu,
-                  call->getArgOperand(1)->getType()->getIntegerBitWidth())) {
-            changed = true;
-            continue;
-          }
           int feature = alternativeMoveFeature(*assembly, *call);
           if (feature >= 0) {
             IRBuilder<> builder(call);
@@ -1370,6 +1320,11 @@ struct MachineImports : PassInfoMixin<MachineImports> {
         }
       removePreemptScheduleThunks(preemptThunks);
     }
+    for (GlobalVariable *global : percpu)
+      if (global->getMetadata("ebpfos.gs_lift")) {
+        declarePerCpuKsym(global);
+        changed = true;
+      }
     if (changed) describeImports(module);
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }

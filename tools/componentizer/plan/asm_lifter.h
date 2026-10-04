@@ -4,6 +4,7 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Intrinsics.h"
+#include "llvm/IR/Operator.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCInst.h"
@@ -19,6 +20,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/TargetSelect.h"
 #include "llvm/TargetParser/Triple.h"
+#include "llvm/Transforms/Utils/Local.h"
 #include <cctype>
 #include <map>
 #include <memory>
@@ -293,6 +295,32 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
     filled = builder.CreateOr(filled, builder.CreateLShr(filled, shift));
   return builder.CreateSub(builder.getIntN(bits, bits),
                            populationCount(builder, filled));
+}
+
+static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target) {
+  SmallVector<GEPOperator *, 4> offsets;
+  Value *base = target->stripPointerCasts();
+  while (auto *ge = dyn_cast<GEPOperator>(base)) {
+    offsets.push_back(ge);
+    base = ge->getPointerOperand()->stripPointerCasts();
+  }
+  auto *global = dyn_cast<GlobalVariable>(base);
+  if (!global || !global->getSection().starts_with(".data..percpu") ||
+      global->getName() == "this_cpu_off")
+    return nullptr;
+  // U still needs the original section to recognize other per-CPU asm.
+  // It changes this marked symbol into a BTF ksym after those calls lower.
+  global->setMetadata("ebpfos.gs_lift", MDNode::get(global->getContext(), {}));
+  FunctionType *type = FunctionType::get(builder.getPtrTy(),
+                                         {builder.getPtrTy()}, false);
+  Value *helper = ConstantExpr::getIntToPtr(
+      ConstantInt::get(builder.getInt64Ty(), 154), builder.getPtrTy());
+  Value *pointer = builder.CreateCall(type, helper, {base});
+  for (GEPOperator *ge : reverse(offsets)) {
+    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
+    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
+  }
+  return pointer;
 }
 
 static bool liftWideMultiply(CallBase *call, InlineAsm *assembly,
@@ -673,9 +701,12 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                  (value->getType()->getIntegerBitWidth() == 32 ||
                   value->getType()->getIntegerBitWidth() == 64) &&
                  ((constraint.Codes.size() == 2 &&
-                   (constraint.Codes[0] == "i" ||
-                    constraint.Codes[0] == "e") &&
-                   constraint.Codes[1] == "r") ||
+                   (((constraint.Codes[0] == "i" ||
+                      constraint.Codes[0] == "e") &&
+                     constraint.Codes[1] == "r") ||
+                    (constraint.Codes[0] == "r" &&
+                     (constraint.Codes[1] == "i" ||
+                      constraint.Codes[1] == "e")))) ||
                   (constraint.Codes.size() == 1 &&
                    constraint.Codes.front() == "r"))) {
         source = value;
@@ -726,8 +757,8 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
              opcode == "SUB" + std::to_string(bits) + "mi8" ||
              opcode == "SUB" + std::to_string(bits) + "mi32";
   if (instruction.getFlags() || !(increment || decrement || add || sub) ||
-      (source != nullptr) != (add || sub) ||
-      instruction.getNumOperands() != (source ? 6U : 5U) ||
+      (source && !(add || sub)) ||
+      instruction.getNumOperands() != ((add || sub) ? 6U : 5U) ||
       !instruction.getOperand(0).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
           "R11" ||
@@ -737,39 +768,59 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       instruction.getOperand(2).getReg() != 0 ||
       !instruction.getOperand(3).isImm() ||
       instruction.getOperand(3).getImm() != 0 ||
-      !instruction.getOperand(4).isReg() ||
-      instruction.getOperand(4).getReg() != 0)
+      !instruction.getOperand(4).isReg())
     return false;
-  if (source) {
+  bool gs = instruction.getOperand(4).getReg() != 0;
+  if (gs && StringRef(registerInfo->getName(
+          instruction.getOperand(4).getReg())) != "GS")
+    return false;
+  if (gs && (!(add || sub) ||
+      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
+          < bits / 8))
+    return false;
+  if (add || sub) {
     const MCOperand &encoded = instruction.getOperand(5);
     if (encoded.isReg()) {
-      if (StringRef(registerInfo->getName(encoded.getReg())) !=
+      if (!source || StringRef(registerInfo->getName(encoded.getReg())) !=
               (bits == 32 ? "R12D" : "R12") || sourceImmediate)
         return false;
-    } else if (!encoded.isImm() || !sourceImmediate) {
+    } else if (!encoded.isImm() || (source && !sourceImmediate)) {
       return false;
     }
   }
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
+  if (gs) {
+    memory = gsCurrentCpuPointer(builder, memory);
+    if (!memory) return false;
+  }
   if (memoryClobber) {
     FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
     builder.CreateCall(InlineAsm::get(barrierType, "", "~{memory}", true));
   }
   Type *integer = builder.getIntNTy(bits);
-  auto *old = builder.CreateLoad(integer, memory, true, "asm.old");
-  old->setAlignment(Align(1));
   Value *amount = builder.getIntN(bits, 1);
-  if (source) {
+  if (add || sub) {
     if (instruction.getOperand(5).isImm())
       amount = builder.getIntN(bits, instruction.getOperand(5).getImm());
     else
       amount = builder.CreateZExtOrTrunc(source, integer);
   }
-  Value *updated = decrement || sub ? builder.CreateSub(old, amount) :
-                                      builder.CreateAdd(old, amount);
-  auto *store = builder.CreateStore(updated, memory, true);
-  store->setAlignment(Align(1));
+  Value *updated;
+  if (gs) {
+    Value *old = builder.CreateAtomicRMW(
+        sub ? AtomicRMWInst::Sub : AtomicRMWInst::Add, memory, amount,
+        MaybeAlign(bits / 8), AtomicOrdering::SequentiallyConsistent);
+    updated = sub ? builder.CreateSub(old, amount) :
+                    builder.CreateAdd(old, amount);
+  } else {
+    auto *old = builder.CreateLoad(integer, memory, true, "asm.old");
+    old->setAlignment(Align(1));
+    updated = decrement || sub ? builder.CreateSub(old, amount) :
+                                 builder.CreateAdd(old, amount);
+    auto *store = builder.CreateStore(updated, memory, true);
+    store->setAlignment(Align(1));
+  }
   if (memoryClobber) {
     FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
     builder.CreateCall(InlineAsm::get(barrierType, "", "~{memory}", true));
@@ -839,8 +890,8 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
     }
     operands.push_back(std::move(bound));
   }
-  if (!memory || !source || argument != call->arg_size() ||
-      operands.size() != 2)
+  if (!memory || argument != call->arg_size() ||
+      operands.size() != (source ? 2U : 1U))
     return false;
   std::string expanded;
   if (!expand(assembly->getAsmString(), operands, expanded)) return false;
@@ -852,7 +903,9 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
     return false;
   const MCInst &instruction = instructions.front();
   StringRef opcode = instructionInfo->getName(instruction.getOpcode());
-  unsigned bits = source->getType()->getIntegerBitWidth();
+  unsigned bits = opcode.contains("64") ? 64 : 32;
+  if (source && source->getType()->getIntegerBitWidth() != bits)
+    return false;
   std::string stem = "MOV" + std::to_string(bits);
   if (instruction.getFlags() || instruction.getNumOperands() != 6 ||
       (opcode != stem + "mr" && opcode != stem + "mi" &&
@@ -866,20 +919,27 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
       instruction.getOperand(2).getReg() != 0 ||
       !instruction.getOperand(3).isImm() ||
       instruction.getOperand(3).getImm() != 0 ||
-      !instruction.getOperand(4).isReg() ||
-      instruction.getOperand(4).getReg() != 0)
+      !instruction.getOperand(4).isReg())
+    return false;
+  bool gs = instruction.getOperand(4).getReg() != 0;
+  if (gs && StringRef(registerInfo->getName(
+          instruction.getOperand(4).getReg())) != "GS")
     return false;
   const MCOperand &encoded = instruction.getOperand(5);
   if (opcode == stem + "mr") {
-    if (immediate || !encoded.isReg() ||
+    if (!source || immediate || !encoded.isReg() ||
         StringRef(registerInfo->getName(encoded.getReg())) !=
             (bits == 32 ? "R12D" : "R12"))
       return false;
-  } else if (!immediate || !encoded.isImm()) {
+  } else if (!encoded.isImm() || (source && !immediate)) {
     return false;
   }
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
+  if (gs) {
+    memory = gsCurrentCpuPointer(builder, memory);
+    if (!memory) return false;
+  }
   FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
   InlineAsm *barrier = InlineAsm::get(barrierType, "", "~{memory}", true);
   if (memoryClobber) builder.CreateCall(barrier);
