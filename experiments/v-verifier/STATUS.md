@@ -52,6 +52,23 @@ new guest log are in `results/v-cut-typed-20261004/{pinned221,pinned222}/`.
 No runtime-checked fallback or arena compat result is counted as
 verification. V did not rerun the composed BusyBox oracle in this step.
 
+The 13 current indirect `callx` first failures were retried with the
+existing generic whole-LTO indirect-candidate dispatcher on the same pinned
+image and provider inputs. **11/13 compiled** and each emitted object had
+zero executable `callx`; two stopped at P-owned inline assembly. In a
+paired KVM guest all 11 controls failed `unknown opcode 8d`, while **0/11
+retries were admitted**. Their next barriers were three scalar
+dereferences, one R11, two recursive-call errors, two denied native
+imports, and three libbpf load failures. The guest completed all 22 cases
+and printed `F_GUEST_END`; raw compilation and guest logs are in
+`results/v-cut-forms-20261004/callx-pinned222/`. No retry was selected.
+The full cohort therefore remains **888 compiled / 222 admitted**, with
+**(a)/(b)/(c) 92/50/524** first barriers; composed movement was not
+measured for this trial. Four invalid-terminal-form rows remain in (c):
+their emitted diagnostic entries can end after a helper call. Merely
+appending an `exit` would invent a return on a path the source treated as
+unreachable, so no such bytecode edit or admission is selected.
+
 ## Prior pinned-image cut decision table (2026-10-04)
 
 M2's prior selected cut of the pinned 1,031-function cohort has **888
