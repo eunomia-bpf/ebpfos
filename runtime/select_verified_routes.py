@@ -14,14 +14,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
 from generate import parse_btf, signature  # noqa: E402
 
 
-def enabled_from_log(log):
+def enabled_from_log(log, candidates):
     # Kernel printk can split an ENABLED line on the shared serial console.
     # The final provider summary independently identifies active providers.
-    enabled = set(re.findall(r'(?m)^COMPOSED_ENABLED symbol=(\S+)', log))
+    enabled = {name for name in re.findall(
+        r'(?m)^COMPOSED_ENABLED symbol=(\S+)', log) if name in candidates}
     for name, provider in re.findall(
             r'(?m)^COMPOSED_PROVIDER symbol=(\S+)\b[^\n]*\bprovider=(\d+)\b',
             log):
         if int(provider):
+            if name not in candidates:
+                raise ValueError(f'guest enabled an object outside this verified selection: {name}')
             enabled.add(name)
     results = re.findall(r'(?m)^COMPOSED_RESULT\b[^\n]*\bsubstituted=(\d+)\b',
                          log)
@@ -78,9 +81,8 @@ def main():
                 raise ValueError(f'{name}: object link changed')
     enabled = set()
     if args.enabled_log:
-        enabled = enabled_from_log(args.enabled_log.read_text(errors='replace'))
-        if enabled - objects.keys():
-            raise ValueError('guest enabled an object outside this verified selection')
+        enabled = enabled_from_log(args.enabled_log.read_text(errors='replace'),
+                                   objects.keys())
         folder = args.out / 'admitted-objects'
         folder.mkdir(exist_ok=True)
         for name in enabled:
