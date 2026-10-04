@@ -181,6 +181,7 @@ static int kernel_samples(int argc, char **argv)
     struct s_bench_request request = {};
     if (argc < 5 || argc > 17) return 2;
     const char *label = argv[2];
+    unsigned profile = !strncmp(label, "stages_", 7);
     request.calls = strtoul(argv[3], NULL, 0);
     request.target = strtoul(argv[4], NULL, 0);
     for (int i = 5; i < argc; i++) request.args[i - 5] = strtoull(argv[i], NULL, 0);
@@ -191,7 +192,14 @@ static int kernel_samples(int argc, char **argv)
     uint64_t checksum = 0;
     uint64_t group_start = now();
     for (unsigned i = 0; i < 33; i++) {
+        request.profile = profile;
+        request.stamp_cycles = 0;
+        memset(request.stage_cycles, 0, sizeof(request.stage_cycles));
         if (ioctl(fd, S_BENCH_CALL, &request)) { perror("S_BENCH_CALL"); close(fd); return 1; }
+        if (profile && (request.profile != 1 || !request.tsc_khz)) {
+            fprintf(stderr, "incomplete stage profile or missing TSC calibration\n");
+            close(fd); return 1;
+        }
         if (i && request.checksum != checksum) {
             fprintf(stderr, "nonconstant scalar benchmark result\n"); close(fd); return 1;
         }
@@ -199,6 +207,14 @@ static int kernel_samples(int argc, char **argv)
         printf("S_KERNEL_SAMPLE mode=%s sample=%u calls=%u body_ns=%llu checksum=%llu result=%llu cpu=%d target=%u\n",
                label, i, request.calls, (unsigned long long)request.elapsed_ns,
                (unsigned long long)request.checksum, (unsigned long long)request.result, sched_getcpu(), request.target);
+        if (profile) {
+            printf("S_STAGES mode=%s sample=%u calls=%u tsc_khz=%u stamp_cycles=%llu deltas=",
+                   label, i, request.calls, request.tsc_khz,
+                   (unsigned long long)request.stamp_cycles);
+            for (unsigned j = 0; j < 13; j++)
+                printf("%s%llu", j ? "," : "", (unsigned long long)request.stage_cycles[j]);
+            putchar('\n');
+        }
     }
     printf("S_KERNEL_GROUP mode=%s cpu=%d start_ns=%llu end_ns=%llu\n",
            label, sched_getcpu(), (unsigned long long)group_start,

@@ -4,16 +4,117 @@ Repository rules: [AGENTS.md](../../AGENTS.md). Architecture:
 [design.md](../../docs/design.md). This experiment measures composed calls,
 native/compiled path transitions and BusyBox command time in four-vCPU KVM.
 
-## Current split: composed breadth
+## Current split: entry cost and composed breadth
 
 Coordinator reassignment, 2026-10-04: R owns additional interface shapes;
 S owns non-verifier object-load/attach exclusions and native fallbacks.
 The main oracle is stock-admitted providers actually executing in place of
 native functions, with byte-identical BusyBox output in four-vCPU KVM.
-Performance work is stopped; its interrupted private full-LTO build has no
-unfinished tracked implementation edit or execution claim. Its obsolete S
-build directory and source copy were deleted; the breadth runs reuse R's
-matching kernel image, frozen outside `results/`.
+R continues the interface-shape work. S now measures each native-to-compiled
+boundary stage and removes generic entry overhead, preserving rollback,
+drain and native fallback. The good set must retain zero load/attach failures
+and zero ordinary native fallbacks. The earlier obsolete performance build
+was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
+source snapshot. Images and IR remain outside `results/`.
+
+### Stage profile and RCU lease reference removal (2026-10-04)
+
+Kernel `fbf31f3d9` removes the extra binding reference increment/decrement
+from non-sleepable executor leases. Those leases already hold RCU from
+bundle selection until after program exit and binding invocation release.
+The immutable bundle owns a reference to every binding, and releases those
+references in retirement work scheduled **after the RCU grace period**.
+Sleepable leases still pin their binding because they release RCU before
+execution. Route/root gates, retirement rejection, invocation accounting,
+retry, fallback, output commit and drain are unchanged. R needs no provider
+or BTF-entry change to use this generic L1 optimization.
+
+The private experiment adds ordered-TSC probes at 14 boundary points, using
+`instrument-stages.py`; it modifies only the owned build snapshot. The
+static key is disabled during ordinary cost samples. Profiling runs are
+separate, pinned to guest CPU 1, and calibrate adjacent timestamps. A
+read-only experiment boot parameter, `s_binding_refs=1`, restores the
+removed reference pair. `=0` borrows under RCU. Both controls use **exactly
+the same image**, SHA-256
+`d1e4629b422baf331a3a80edb4030e15ff97b09c864b15354a481e84d440e0dc`.
+This parameter and the probes are experiment instrumentation, not new
+production publication APIs or a weakened lifetime protocol.
+
+| Stage, calibrated estimate ns | Reference pair A | Borrow A | Borrow B | Reference pair B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.895 | 1.826 | 1.856 | 1.787 |
+| Route gate and epoch lease | 73.703 | 61.593 | 61.818 | 73.215 |
+| Argument frame and scope staging | 25.411 | 25.010 | 24.903 | 25.088 |
+| Program entry and invocation acquisition | 8.145 | 8.106 | 8.086 | 8.233 |
+| Compiled root body including result kfunc | 7.959 | 7.979 | 7.910 | 8.487 |
+| Return, including invocation and route-gate release | 21.602 | 21.163 | 20.704 | 21.534 |
+
+The scalar target has **zero pointer argument accessors and zero native
+writeback staging**; those costs are not measured for pointer providers by
+this trial. Return includes the route gate release; the lease group includes
+its own release. These groups sum disjoint measured intervals. The full 13
+intervals and raw timestamp deltas are retained in each `stages.md`/console.
+The adjacent ordered-TSC calibration is about 20.9 ns per interval. Probes
+serialize execution and alter code layout; the corrected estimates are
+**not additive uninstrumented costs** and are not a timing proof. Native
+caller instructions remain unpatched: the measured jump is the callee's
+entry-slot patch. Its small estimate argues against spending the next step
+on that jump before removing the remaining runtime overhead.
+
+| Ordinary per-call median ns | Reference pair A | Borrow A | Borrow B | Reference pair B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 2.744 | 2.764 | 2.754 |
+| Linked compiled-to-compiled | 13.438 | 13.750 | 13.750 | 13.750 |
+| Native-to-compiled entry | 141.653 | 138.011 | 138.910 | 143.606 |
+| BusyBox composed command, ms | 2.755 | 3.022 | 2.986 | 2.990 |
+
+The mean of guest medians moves **142.630 → 138.461 ns (-2.9%)**. The
+gate/lease estimate moves **73.459 → 61.706 ns** and remains the largest
+stage. Entry is still far from the linked cost. No BusyBox speedup is
+established on this shared host. Timers use the unchanged source function
+`__accumulate_pelt_segments(1,128,64)`, return 189 on all paths, 1,024
+native/entry calls per batch and 32 stock-admitted linked calls per batch,
+31 samples after two warmups. Raw ABBA runs:
+`results/s-stage-entry-20261004/{refs-a,borrow-a,borrow-b2,refs-b}/`.
+
+All four ordinary BusyBox windows have zero native fallbacks and identical
+32-byte stdout; the exercised count varies 21–22 with scheduling. The
+separate composed cohort oracle reports **25 selected / 25 composed / 23
+exercised / 481 compiled calls / 0 load-attach failures / 0 fallbacks / 0
+native imports / first_divergence=-1** in `breadth/`. Composed count is
+unchanged; the extra exercised function versus R's last 22 is an observed
+scheduling difference, not a newly admitted shape. The U census remains
+867 compiled / 167 stock admitted on the pinned 1,031-function cohort.
+
+`live-replace-reject/` adds two publications of independently loaded,
+stock-admitted providers while four synchronized CPU call groups run.
+Epochs 2 and 3 publish, a fully admitted epoch-4 candidate with stale
+expected epoch fails with **ESTALE**, and callers finish at epoch 3/provider
+59 with unchanged full results/checksums. Forced native fallback with the
+stock tracer and native execution after drain also pass. This stress run
+uses `acpi_pm` for a stable clock control; its costs are not the TSC timing
+comparison. It records **four transition-window fallbacks**, preserving
+retirement/reentrancy behavior, and zero ordinary BusyBox fallbacks.
+
+Raw failures remain: `borrow-b/` stopped before measurement because TSC did
+not become available. Three ABBA guests later warn that TSC is unstable
+under inter-CPU skew; `borrow-b2` has a remote-CPU watchdog timeout but no
+unstable warning. All measured groups observe TSC and run on one guest CPU;
+the warnings remain a limitation. Call-window fallbacks are respectively
+0/2/4/2, including the separate profile batches; they are not silently
+included in a claim of zero fallbacks. The initial `baseline-profile/`
+diagnostic also exposed profiling branches increasing native loop overhead;
+the committed fixture separates the normal loop from the profiling loop.
+
+To reproduce, refresh the owned snapshot's `function_route.c`,
+`irq_route_dispatch.c`, `executor_root.c`, and its uninstrumented generated
+BTF stubs; run `instrument-stages.py .build/s-entry-src`, then the existing
+`build-bench-kernel.sh` command below. Run `run-composed.sh` with
+`S_STAGE_PROFILE=1`, `S_KERNEL_APPEND='clocksource=tsc function_route.own_entry=1 s_binding_refs=0'`
+(or `=1`), the repaired 25-provider directory and existing linked timer.
+`summarize-stages.py RUN/console.log` emits the stage table. Set
+`S_LIVE_REPLACE=1 S_PARALLEL_CALLS=1` and `clocksource=acpi_pm` for the
+publication/drain stress. One kernel build directory is reused throughout.
 
 ### Direct entry: stock-patched jump to the BTF stub
 
@@ -37,7 +138,8 @@ interpreter, JIT or code cache.
 
 This is an intermediate step: native caller instructions still target the
 native function's entry, which now jumps to the component stub. **Patching
-those caller instructions directly remains S's next step.** Indirect native
+those caller instructions directly remains open.** S first profiles the
+runtime overhead behind this jump, as requested by the coordinator. Indirect native
 calls already reach the same component entry through the jump. Compiled
 callees in one linked BPF closure use ordinary BPF subprogram calls and the
 whole closure must pass stock verification; this does not create calls

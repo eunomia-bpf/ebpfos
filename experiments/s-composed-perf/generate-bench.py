@@ -21,7 +21,12 @@ def generate(types, symbols):
            '#include <linux/init.h>', '#include <linux/kallsyms.h>',
            '#include <linux/ktime.h>', '#include <linux/miscdevice.h>',
            '#include <linux/fs.h>', '#include <linux/sched.h>',
-           '#include <linux/uaccess.h>', '#include "bench.h"', '']
+           '#include <linux/uaccess.h>', '#include "bench.h"',
+           '#include <linux/moduleparam.h>',
+           f'#include "{ROOT}/experiments/s-composed-perf/stage-profile.h"',
+           'DEFINE_STATIC_KEY_FALSE(s_stage_enabled);',
+           'DEFINE_PER_CPU(struct s_stage_sample *, s_stage_current);', '']
+    out += ['bool s_binding_refs;', 'core_param(s_binding_refs, s_binding_refs, bool, 0444);', '']
     for index, symbol in enumerate(symbols):
         ret, args = signature(types, symbol)
         if ret not in {f'{sign}{bits}' for sign in ('u', 's') for bits in (8, 16, 32, 64)}:
@@ -30,9 +35,40 @@ def generate(types, symbols):
         prototype = ', '.join(args) or 'void'
         values = ', '.join(f'({arg})request->args[{i}]' for i, arg in enumerate(args))
         out += [f'static {ret} (*target_{index})({prototype});',
-                f'static noinline notrace void sample_{index}(struct s_bench_request *request)',
+                f'static noinline notrace void profile_{index}(struct s_bench_request *request)',
                 '{', '\tu64 checksum = 0, result = 0, start = ktime_get_ns();',
-                '\tu32 i;', '\tfor (i = 0; i < request->calls; i++) {',
+                '\tu32 i, j;', '\tif (request->profile) static_branch_enable(&s_stage_enabled);',
+                '\trequest->tsc_khz = tsc_khz;',
+                '\tfor (i = 0; i < request->calls; i++) {',
+                '\t\tstruct s_stage_sample stages;',
+                '\t\tu64 calibration;',
+                '\t\tif (request->profile) {',
+                '\t\t\tmemset(&stages, 0, sizeof(stages));',
+                '\t\t\tpreempt_disable();',
+                '\t\t\tcalibration = rdtsc_ordered();',
+                '\t\t\trequest->stamp_cycles += rdtsc_ordered() - calibration;',
+                '\t\t\tthis_cpu_write(s_stage_current, &stages);',
+                '\t\t\ts_stage_mark(0);', '\t\t}',
+                f'\t\tresult = ({unsigned_ret})target_{index}({values});',
+                '\t\tif (request->profile) {',
+                '\t\t\ts_stage_mark(13);',
+                '\t\t\tthis_cpu_write(s_stage_current, NULL);',
+                '\t\t\tpreempt_enable();',
+                '\t\t\tfor (j = 0; j < 14; j++)',
+                '\t\t\t\tif (!stages.stamp[j]) { request->profile = 2; break; }',
+                '\t\t\tif (j == 14)',
+                '\t\t\t\tfor (j = 0; j < 13; j++)',
+                '\t\t\t\t\trequest->stage_cycles[j] += stages.stamp[j+1] - stages.stamp[j];',
+                '\t\t}',
+                '\t\tchecksum += result;',
+                '\t\tif (!(i & 4095)) cond_resched();', '\t}',
+                '\tif (request->profile) static_branch_disable(&s_stage_enabled);',
+                '\trequest->elapsed_ns = ktime_get_ns() - start;',
+                '\trequest->checksum = checksum;', '\trequest->result = result;', '}', '']
+        out += [f'static noinline notrace void sample_{index}(struct s_bench_request *request)',
+                '{', '\tu64 checksum = 0, result = 0, start;', '\tu32 i;',
+                f'\tif (request->profile) {{ profile_{index}(request); return; }}',
+                '\tstart = ktime_get_ns();', '\tfor (i = 0; i < request->calls; i++) {',
                 f'\t\tresult = ({unsigned_ret})target_{index}({values});',
                 '\t\tchecksum += result;',
                 '\t\tif (!(i & 4095)) cond_resched();', '\t}',

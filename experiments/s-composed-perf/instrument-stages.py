@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Add optional ordered-TSC probes to an OWNED kernel source snapshot.
+
+No verifier, native body, BPF body or production source is modified. Run after
+refreshing the two L1 sources and regenerating the BTF stubs. Disabling the
+fixture's static key leaves NOPs at probes; never profile the cost samples.
+"""
+import argparse
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def patch(path, edits):
+    text = path.read_text()
+    if 'stage-profile.h' in text:
+        raise ValueError(f'{path}: already instrumented; refresh source first')
+    text = '#include "' + str(HERE / 'stage-profile.h') + '"\n' + text
+    for old, new in edits:
+        if text.count(old) != 1:
+            raise ValueError(f'{path}: expected one insertion point: {old!r}')
+        text = text.replace(old, new)
+    return text
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('source', type=Path)
+    ap.add_argument('--symbol', default='__accumulate_pelt_segments')
+    args = ap.parse_args()
+    base = args.source / 'kernel/ebpfos'
+    changes = {}
+    changes[base / 'function_route.c'] = patch(base / 'function_route.c', [
+        ('\tif (!READ_ONCE(route->enabled) ||', '\ts_stage_mark(2);\n\tif (!READ_ONCE(route->enabled) ||'),
+        ('\tif (writeback_size && (writeback_arg', '\ts_stage_mark(3);\n\tif (writeback_size && (writeback_arg'),
+        ('\terror = ebpfos_irq_route_call(', '\ts_stage_mark(4);\n\terror = ebpfos_irq_route_call('),
+        ('\tif (!error)\n\t\treturn true;', '\ts_stage_mark(11);\n\tif (!error)\n\t\treturn true;'),
+    ])
+    changes[base / 'irq_route_dispatch.c'] = patch(base / 'irq_route_dispatch.c', [
+        ('\tbinding = lease.binding;', '\ts_stage_mark(5);\n\tbinding = lease.binding;'),
+        ('\tstart = bpf_trampoline_enter(provider)', '\ts_stage_mark(6);\n\tstart = bpf_trampoline_enter(provider)'),
+        ('\t*status = bpf_prog_run(provider, frame);', '\ts_stage_mark(7);\n\t*status = bpf_prog_run(provider, frame);\n\ts_stage_mark(8);'),
+        ('out:\n\tebpfos_executor_root_lease_end', 'out:\n\ts_stage_mark(9);\n\tebpfos_executor_root_lease_end'),
+        ('\tebpfos_executor_root_lease_end(&lease);\n\treturn error;',
+         '\tebpfos_executor_root_lease_end(&lease);\n\ts_stage_mark(10);\n\treturn error;'),
+    ])
+    changes[base / 'executor_root.c'] = patch(base / 'executor_root.c', [
+        ('slot, role_type, &lease->epoch, snapshot, false);',
+         'slot, role_type, &lease->epoch, snapshot, s_binding_refs);'),
+        ('if (!lease->rcu_held)\n\t\tebpfos_binding_put(lease->binding);',
+         'if (!lease->rcu_held || s_binding_refs)\n\t\tebpfos_binding_put(lease->binding);'),
+    ])
+    # Only the timer target stub is instrumented: ordinary BusyBox and nested
+    # calls do not overwrite the sampled entry/return stamps.
+    stubs = base / 'function_stubs_generated.c'
+    source = stubs.read_text()
+    found = re.search(r'ebpfos_function_route_register\("' + re.escape(args.symbol) +
+                      r'", stub_(\d+),', source)
+    if not found:
+        raise ValueError(f'{args.symbol}: no generated BTF entry')
+    index = found[1]
+    body = re.search(r'static noinline notrace __aligned\(16\) [^\n]+ stub_' + index +
+                     r'\([^\n]+\)\n\{\n(?P<frame>\tu64 args\[12\] = [^\n]+)', source)
+    branch = re.search(r'\tif \(ebpfos_function_route_call\(route_' + index +
+                       r', args, (?:false|true), &result\)\)\n(?P<ret>\t\treturn [^\n]+)', source)
+    if not body or not branch:
+        raise ValueError('timer requires a generated scalar-return stub')
+    changes[stubs] = patch(stubs, [
+        (body[0], body[0].replace(body['frame'], '\ts_stage_mark(1);\n' + body['frame'])),
+        (branch[0], branch[0].split('\n')[0] + ' {\n\t\ts_stage_mark(12);\n' + branch['ret'] + '\n\t}'),
+    ])
+    for path, text in changes.items():
+        path.write_text(text)
+
+
+if __name__ == '__main__':
+    main()

@@ -6,6 +6,7 @@
 #include <linux/ebpfos.h>
 #include <linux/ebpfos_root.h>
 #include <fcntl.h>
+#include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -30,7 +31,7 @@ struct provider {
     int admission_fd;
 };
 static int enable_provider(int ctl, const char *path, const char *symbol,
-                           unsigned index, struct provider *item)
+                           unsigned index, uint64_t epoch, struct provider *item)
 {
     uint64_t object_id = HANDLE + index + (getenv("S_FORCE_NATIVE_FALLBACK") ? 0x10000 : 0);
     struct ebpfos_ioc_function_route route = {.enable = 1};
@@ -91,14 +92,32 @@ static int enable_provider(int ctl, const char *path, const char *symbol,
     seal.descriptor.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
     if (ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal)) { perror("seal"); return 1; }
     struct ebpfos_ioc_root_publish publish = {
-        .version = 1, .object_id = object_id, .expected_epoch = 0, .target_epoch = 1,
+        .version = 1, .object_id = object_id, .expected_epoch = epoch - 1, .target_epoch = epoch,
         .role_count = 1, .roles = {{.role_type = ROLE, .admission_fd = seal.admission_fd}},
     };
+    if (epoch == 4 && getenv("S_REPLACE_SYNC")) {
+        /* A fully admitted candidate with a stale expected epoch must leave
+         * the current provider intact, even while callers are active. */
+        publish.expected_epoch = 0;
+        if (ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish) != -1 || errno != ESTALE) {
+            fprintf(stderr, "stale publication was not rejected with ESTALE\n"); return 1;
+        }
+        printf("S_LIVE_REPLACE_REJECT symbol=%s candidate_epoch=4 expected_error=ESTALE\n", symbol);
+        close(seal.admission_fd);
+        bpf_object__close(object);
+        free(ids); free(fds);
+        return 0;
+    }
     if (ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish)) { perror("publish"); return 1; }
     route.object_id = object_id;
     route.role_type = getenv("S_FORCE_NATIVE_FALLBACK") ? ROLE + 1 : ROLE;
-    if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &route)) { perror("route on"); return 1; }
-    stats("enabled", &route);
+    if (epoch == 1) {
+        if (ioctl(ctl, EBPFOS_IOC_FUNCTION_ROUTE, &route)) { perror("route on"); return 1; }
+        stats("enabled", &route);
+    } else {
+        printf("S_LIVE_REPLACE symbol=%s epoch=%llu provider=%u\n", symbol,
+               (unsigned long long)epoch, info.id);
+    }
     item->route = route;
     item->object = object;
     item->admission_fd = seal.admission_fd;
@@ -147,12 +166,32 @@ int main(int argc, char **argv)
             }
             strcpy(path, argv[1]); strcpy(symbol, argv[2]);
         }
-        if (enable_provider(ctl, path, symbol, i, &items[i])) { error = 1; break; }
+        if (enable_provider(ctl, path, symbol, i, 1, &items[i])) { error = 1; break; }
         active++;
     }
     if (!error) {
         pid_t child = fork();
         if (child == 0) { execv(argv[3], &argv[3]); _exit(127); }
+        const char *replace_sync = getenv("S_REPLACE_SYNC");
+        if (child > 0 && replace_sync && names) {
+            unsigned attempt;
+            for (attempt = 0; attempt < 10000 && access(replace_sync, F_OK); attempt++)
+                usleep(1000);
+            if (attempt == 10000) { fprintf(stderr, "replace sync timed out\n"); error = 1; }
+            for (uint64_t epoch = 2; !error && epoch <= 4; epoch++) {
+                char path[4096];
+                struct provider replacement = {};
+                if (snprintf(path, sizeof(path), "%s/%s", argv[1], names[0]->d_name) >= (int)sizeof(path) ||
+                    enable_provider(ctl, path, items[0].route.symbol, 0, epoch, &replacement)) {
+                    error = 1; break;
+                }
+                if (epoch == 4) break;
+                close(items[0].admission_fd);
+                bpf_object__close(items[0].object);
+                items[0].admission_fd = replacement.admission_fd;
+                items[0].object = replacement.object;
+            }
+        }
         if (child < 0 || waitpid(child, &status, 0) != child) { perror("command"); error = 1; }
     }
     for (int i = active - 1; i >= 0; i--) {

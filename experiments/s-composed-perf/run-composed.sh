@@ -45,6 +45,8 @@ printf '%s\n' "${S_CALL_ARGS:-1 128 64}" > "$fs/call-args"
 printf '%s\n' "${S_DIRECT_CALLS:-32}" > "$fs/direct-calls"
 printf '%s\n' "${S_KERNEL_CALLS:-1024}" > "$fs/kernel-calls"
 printf '%s\n' "${S_PARALLEL_CALLS:-0}" > "$fs/parallel-calls"
+printf '%s\n' "${S_STAGE_PROFILE:-0}" > "$fs/stage-profile"
+printf '%s\n' "${S_LIVE_REPLACE:-0}" > "$fs/live-replace"
 printf '%s\n' "${S_BUSYBOX_ONLY:-0}" > "$fs/busybox-only"
 printf '%s\n' "${S_BUSYBOX_COMMAND:-echo EBPFOS | cat; cat /hello}" > "$fs/busybox-command"
 if [ -n "${S_BUSYBOX_EXPECTED_FILE:-}" ]; then
@@ -69,6 +71,9 @@ if [ "$(cat /busybox-only)" != 1 ]; then
         Y|1) mode=entry_jump ;;
     esac
     /measure --kernel-call "$mode" "$calls" 0 $args
+    if [ "$(cat /stage-profile)" = 1 ]; then
+        /measure --kernel-call "stages_$mode" "$calls" 0 $args
+    fi
     for name in $(cat /compiled-set); do /publish-run --stats "$name" after_kernel; done
 fi
 for name in $(cat /compiled-set); do /publish-run --stats "$name" before_busybox; done
@@ -109,6 +114,7 @@ busybox mount -t sysfs sysfs /sys
 busybox mount -t tracefs tracefs /sys/kernel/tracing
 echo "S_DIRECT_FTRACE requested=$(cat /sys/module/function_route/parameters/direct_calls 2>/dev/null)"
 echo "S_OWN_ENTRY requested=$(cat /sys/module/function_route/parameters/own_entry 2>/dev/null)"
+echo "S_BINDING_REFS requested=$(cat /sys/module/kernel/parameters/s_binding_refs 2>/dev/null)"
 busybox --install -s /bin
 uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.
@@ -146,7 +152,11 @@ fi
 echo "S_CLOCKSOURCE phase=after_direct source=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
 /measure --busybox native
 echo "S_NATIVE_BUSYBOX_RC=$?"
-/publish-run /providers --set /bin/sh /composed.sh
+if [ "$(cat /live-replace)" = 1 ]; then
+    S_REPLACE_SYNC=/tmp/s-bench-start/go /publish-run /providers --set /bin/sh /composed.sh
+else
+    /publish-run /providers --set /bin/sh /composed.sh
+fi
 echo "S_COMPOSED_RC=$?"
 cat > /fallback.sh <<'FALLBACK'
 #!/bin/sh
