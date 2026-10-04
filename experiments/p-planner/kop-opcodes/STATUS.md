@@ -544,3 +544,20 @@ run. No new canonical rerun is due until one of them becomes an executable
 recipe. **This generator landing unblocks zero roots; the last measured
 canonical result stays 265/1,031 compiled and 101/1,031 admitted, with no
 new composed BusyBox function.**
+
+## Literal source-byte binding check
+
+The generator now parses literal `.byte` directives and requires their bytes
+to equal the declared source encoding before binding an MC instruction. A
+mislabeled TLB source form fails generation. Nine generator tests pass; the
+candidate table and generated live header are byte-identical to the prior
+source-byte round. Raw output is in
+`results/p-kop-opcodes/literal-byte-check-20261004/`.
+
+A proposed standalone `CLAC` descriptor was withdrawn before landing:
+the stock verifier has no AC-state scope and cannot establish that the
+caller’s AC state is preserved. `STAC` and `CLAC` remain unready. No kernel
+descriptor or compiler lowering changed, so no new opcode batch or canonical
+execution was run. **This binding check unblocks zero roots; the last measured
+canonical result remains 265/1,031 compiled, 101/1,031 stock-verifier
+admitted, and zero newly composed functions.**

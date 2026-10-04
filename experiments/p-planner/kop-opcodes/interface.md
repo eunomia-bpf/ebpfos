@@ -150,6 +150,9 @@ before P asks for a KOperation.
 For those two raw-byte TLB forms, the generator now decodes the **source
 bytes** through LLVM MC, checks that they form exactly one instruction, and
 requires the decoded identity and bytes to match the bound ABI assembly.
+It also parses each literal `.byte` directive and requires it to match the
+declared source encoding, so an inventory label cannot silently bind the
+wrong opcode.
 `source_name` in `candidate-opcodes.tsv` records the observed `.byte` spelling
 for inventory; P should bind the MC opcode and encoding after feature
 selection. This identifies the instruction but does not make it ready.

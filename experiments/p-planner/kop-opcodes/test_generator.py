@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/componentizer/plan"))
 from opcode_koperation import (decoded_mc_instruction, emit_candidates,
                                emit_header, emit_manifest, intrinsic_assembly,
+                               literal_byte_directive,
                                mc_instruction,
                                validated_recipes)  # noqa: E402
 
@@ -116,6 +117,12 @@ class GeneratorTest(unittest.TestCase):
             mc_instruction("invlpg (%rax); cli")
 
     def test_raw_tlb_bytes_decode_to_one_bound_mc_instruction(self):
+        self.assertEqual(literal_byte_directive(".byte 0x0f, 1, 254"),
+                         bytes.fromhex("0f01fe"))
+        with self.assertRaisesRegex(ValueError, "nonliteral byte"):
+            literal_byte_directive(".byte 0x0f, target")
+        with self.assertRaisesRegex(ValueError, "exceeds one byte"):
+            literal_byte_directive(".byte 256")
         self.assertEqual(decoded_mc_instruction(bytes.fromhex("0f01fe")),
                          "INVLPGB64")
         self.assertEqual(decoded_mc_instruction(bytes.fromhex("0f01ff")),
@@ -136,8 +143,32 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(row["source_name"], ".byte 0x0f, 0x01, 0xfe")
             self.assertEqual(row["mc_opcode"], "INVLPGB64")
             self.assertEqual(row["descriptor_status"], "semantic_proof_needed")
+            candidates.write_text(json.dumps([{
+                "family": "tlb", "source_form": ".byte 0x0f, 0x01, 0xfe",
+                "bound_assembly": "invlpgb"
+            }]))
+            emit_candidates(candidates, [], output, "llvm-mc")
+            with output.open() as stream:
+                self.assertEqual(next(csv.DictReader(stream, delimiter="\t"))["mc_opcode"],
+                                 "INVLPGB64")
+            candidates.write_text(json.dumps([{
+                "family": "tlb", "source_form": ".byte 0x0f, 0x01, 0xff",
+                "bound_assembly": "invlpgb"
+            }]))
+            with self.assertRaisesRegex(ValueError, "source .byte disagrees"):
+                emit_candidates(candidates, [], output, "llvm-mc")
+            candidates.write_text(json.dumps([{
+                "family": "tlb", "source_form": ".byte 0x0f, 0x01, 0xfe",
+                "source_encoding_hex": "0f01fe", "bound_assembly": "invlpgb"
+            }]))
             candidates.write_text(candidates.read_text().replace("0f01fe", "0f01ff"))
             with self.assertRaisesRegex(ValueError, "source bytes disagree"):
+                emit_candidates(candidates, [], output, "llvm-mc")
+            candidates.write_text(json.dumps([{
+                "family": "tlb", "source_form": ".byte 0x0f, 0x01, 0xff",
+                "source_encoding_hex": "0f01fe", "bound_assembly": "invlpgb"
+            }]))
+            with self.assertRaisesRegex(ValueError, "source .byte disagrees"):
                 emit_candidates(candidates, [], output, "llvm-mc")
 
     def test_rsp_intrinsics_bind_to_one_mc_opcode(self):

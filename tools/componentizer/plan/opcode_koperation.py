@@ -164,6 +164,24 @@ def decoded_mc_instruction(encoded, llvm_mc="llvm-mc"):
     return opcodes[0]
 
 
+def literal_byte_directive(source_form):
+    """Decode a literal x86 .byte directive without trusting its display label."""
+    match = re.fullmatch(r"\s*\.byte\s+(.+?)\s*", source_form)
+    if not match:
+        raise ValueError(f"source form is not a literal .byte directive: {source_form}")
+    parts = match.group(1).split(",")
+    values = []
+    for part in parts:
+        token = part.strip()
+        if not re.fullmatch(r"(?:0[xX][0-9a-fA-F]+|[0-9]+)", token):
+            raise ValueError(f"source .byte contains a nonliteral byte: {source_form}")
+        value = int(token, 0 if token.lower().startswith("0x") else 10)
+        if value > 255:
+            raise ValueError(f"source .byte value exceeds one byte: {source_form}")
+        values.append(value)
+    return bytes(values)
+
+
 def validated_recipes(path, llvm_mc="llvm-mc"):
     recipes = json.loads(path.read_text())
     if not isinstance(recipes, list):
@@ -320,12 +338,22 @@ def emit_candidates(path, recipes, output, llvm_mc):
             opcode, encoded = mc_instruction(assembly, llvm_mc)
             source_name = item["intrinsic"] if intrinsic else item.get(
                 "source_form", assembly)
+            source_bytes = None
+            if "source_form" in item:
+                source_bytes = literal_byte_directive(source_name)
             if "source_encoding_hex" in item:
                 source_hex = item["source_encoding_hex"]
                 if (not re.fullmatch(r"(?:[0-9a-fA-F]{2})+", source_hex) or
                         bytes.fromhex(source_hex) != encoded):
                     raise ValueError(f"source bytes disagree with bound instruction: {source_name}")
-                decoded = decoded_mc_instruction(encoded, llvm_mc)
+                declared_bytes = bytes.fromhex(source_hex)
+                if source_bytes is not None and source_bytes != declared_bytes:
+                    raise ValueError(f"source .byte disagrees with declared encoding: {source_name}")
+                source_bytes = declared_bytes
+            if source_bytes is not None:
+                if source_bytes != encoded:
+                    raise ValueError(f"source .byte disagrees with bound instruction: {source_name}")
+                decoded = decoded_mc_instruction(source_bytes, llvm_mc)
                 if decoded != opcode:
                     raise ValueError(f"source MC opcode {decoded} disagrees with {opcode}")
             recipe = ready.get((opcode, encoded))
