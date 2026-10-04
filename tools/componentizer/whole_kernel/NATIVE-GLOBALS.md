@@ -42,7 +42,8 @@ those remain explicit missing-BTF barriers after import lowering.
 Assembly-only globals without a defining debug type still
 need a real type provider; they are not guessed by this pass.
 
-Build dwarves v1.28 with its libbpf submodule, apply the patch and run the usual
+Build dwarves v1.28 with its libbpf submodule, apply the patch with
+`git apply --unidiff-zero /absolute/path/to/pahole-native-vars.patch`, and run the usual
 pinned-image build with:
 
 ```sh

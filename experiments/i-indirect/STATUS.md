@@ -1008,3 +1008,11 @@ outputs were compressed to `results/i-loader-20261004.tar.gz` and
 `results/i-cut-20261004.tar.gz`; cited paths remain inside those archives.
 No composed BusyBox run or new workload D_L result is claimed. Arena
 compatibility provides isolation, not verification.
+
+
+Commit attribution: `6154c7b9` also captured P's concurrently staged XADD16
+emission fix and its report/test (five P paths). That shared-index contribution
+is documented in [`XADD16.md`](../p-planner/XADD16.md); it is not attributed to
+the native-global pass or this paired census. Subsequent lane commits explicitly
+limit committed paths. The encoder patch uses zero-context hunks to avoid
+whitespace diagnostics on embedded upstream context; its C changes are identical.

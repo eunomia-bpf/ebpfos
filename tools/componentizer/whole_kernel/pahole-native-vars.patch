@@ -2,19 +2,10 @@ diff --git a/btf_encoder.c b/btf_encoder.c
 index 3754884..4db05d7 100644
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -206,7 +206,7 @@ static int btf_var_secinfo_cmp(const void *a, const void *b)
- 	const struct btf_var_secinfo *av = a;
- 	const struct btf_var_secinfo *bv = b;
- 
+@@ -209 +209 @@ static int btf_var_secinfo_cmp(const void *a, const void *b)
 -	return av->offset - bv->offset;
 +	return av->offset != bv->offset ? av->offset - bv->offset : av->type - bv->type;
- }
- 
- #define BITS_PER_BYTE 8
-@@ -860,6 +860,25 @@ static int32_t btf_encoder__add_datasec(struct btf_encoder *encoder, size_t shnd
- 
- 	for (i = 0; i < nr_var_secinfo; i++) {
- 		vsi = (struct btf_var_secinfo *)var_secinfo_buf->entries + i;
+@@ -862,0 +863,19 @@ static int32_t btf_encoder__add_datasec(struct btf_encoder *encoder, size_t shnd
 +        /* One ELF object can have defining DWARF in several LTO CUs.
 +         * Keep its first VAR identity, matching BTF's name lookup, once.
 +         */
@@ -34,13 +25,7 @@ index 3754884..4db05d7 100644
 +        }
 +        if (duplicate)
 +            continue;
- 		err = btf__add_datasec_var_info(btf, vsi->type, vsi->offset, vsi->size);
- 		if (!err) {
- 			if (encoder->verbose)
-@@ -2189,6 +2208,25 @@ static bool filter_variable_name(const char *name)
- 	return false;
- }
- 
+@@ -2191,0 +2211,19 @@ static bool filter_variable_name(const char *name)
 +/* Optimized DWARF can describe discarded objects or pre-LTO storage
 + * larger than the actual ELF allocation. Never expose those as typed VARs.
 + */
@@ -60,18 +45,9 @@ index 3754884..4db05d7 100644
 +    return false;
 +}
 +
- static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
- {
- 	struct cu *cu = encoder->cu;
-@@ -2292,6 +2330,11 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
- 			continue;
- 		}
- 
+@@ -2294,0 +2333,5 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
 +        if (!variable_has_storage(encoder, name, shndx, addr, size)) {
 +            fprintf(stderr, "Ignoring variable '%s': DWARF has no matching ELF storage\n", name);
 +            continue;
 +        }
 +
- 		type = var->ip.tag.type + encoder->type_id_off;
- 		linkage = var->external ? BTF_VAR_GLOBAL_ALLOCATED : BTF_VAR_STATIC;
- 
