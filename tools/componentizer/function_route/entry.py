@@ -423,6 +423,9 @@ def main():
                         help='typed route accessor names shared by type and slot')
     parser.add_argument('--abi-plugin', type=Path,
                         help='compiler ABI pass plugin for constant-table lowering')
+    parser.add_argument('--lower-wide-arithmetic', action='store_true',
+                        help='run the generic wide multiply comparison and shift '
+                             'passes used by the per-function census')
     parser.add_argument('--indirect-plugin', type=Path,
                         help='lower cut-mode typed native imports before BPF codegen')
     parser.add_argument('--native-addresses', type=Path,
@@ -433,6 +436,8 @@ def main():
     args = parser.parse_args()
     if bool(args.indirect_plugin) != bool(args.native_addresses):
         parser.error('--indirect-plugin and --native-addresses are required together')
+    if args.lower_wide_arithmetic and not args.abi_plugin:
+        parser.error('--lower-wide-arithmetic requires --abi-plugin')
     btf = parse_btf(subprocess.check_output(
         [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
          'format', 'raw'], text=True))
@@ -524,7 +529,10 @@ def main():
     if args.abi_plugin:
         lowered = work / 'function-lowered.bc'
         passes = ('ebpfos-pack-defined-return,ebpfos-pack-defined-abi,'
-                  if args.indirect_plugin else '') + 'ebpfos-lower-const-tables,verify'
+                  if args.indirect_plugin else '')
+        if args.lower_wide_arithmetic:
+            passes += 'ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,'
+        passes += 'ebpfos-lower-const-tables,verify'
         run('opt', '-load-pass-plugin=' + str(args.abi_plugin.resolve()),
             '-passes=' + passes, str(linked),
             '-o', str(lowered))

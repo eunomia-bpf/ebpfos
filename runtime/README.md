@@ -204,6 +204,9 @@ With `--abi-plugin PATH`, it runs the existing `ebpfos-lower-const-tables`
 pass on the linked source before BPF codegen; this keeps constant lookup
 semantics while avoiding an unsupported BPF map relocation. The canonical
 KVM result is in `runtime/composed-canonical.md`.
+Add `--lower-wide-arithmetic` with that plugin to run the census's generic
+wide multiplication comparison and shift passes on the real-argument body.
+They preserve both product words where needed; no arena rebinding is used.
 Its output still passes through the stock verifier. Root loads,
 seals, and publishes that provider with the existing IRQ ABI.
 `entry.py --nullable-checked-pointers` lets a source body receive null through
