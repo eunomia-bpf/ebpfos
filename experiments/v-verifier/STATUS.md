@@ -1,5 +1,55 @@
 # Verifier rejection lane, 2026-10-03
 
+## Native callback addresses in copied initializers (2026-10-04)
+
+The splitter now accepts a matching-image `symbol HEX_ADDRESS` table and
+uses native function addresses for function pointers in copied global
+initializers. A direct call still targets the copied BPF body. This is one
+generic native-identity rule, including when a callback body is also in the
+direct-call closure. It removes BPF data relocations that libbpf cannot
+resolve against local kernel FUNC BTF. A value loaded from the copied table
+remains a scalar to the stock verifier; the rule grants no pointer authority.
+The trial table was generated from unique names in the canonical image's
+`System.map` (SHA-256
+`ebe67123546d8c3e715e6897d8a17fab36c12a613217c6d7ae375a879022935a`).
+This image booted with relocation disabled. A relocated image needs actual
+runtime addresses before using this rule.
+
+In the exact frozen Linux 7.1.8 / Clang-LLVM 18.1.3 matching image, the
+eight-row four-vCPU KVM trial at
+`results/v-native-initializer-env-eight-20261003/` compiled **8/8** and
+admitted **0/8**. Seven missing-BTF failures cleared: `splice_folio_into_pipe`
+and `inode_init_always_gfp` reached scalar dereferences; `set_task_cpu`,
+`__resched_curr`, `kick_process`, and `call_timer_fn` reached unsupported
+native-global sections at libbpf open; `memory_open` reached an indirect-call
+opcode owned by lane I. `vdso_fault` still first fails on mutable `phys_base`,
+which has no VAR BTF entry and is a scalar load, not a callback initializer.
+Raw guest output and the per-function first failures are in that run's
+`guests/` and `audit/` directories. **Measured verifier gain: zero; composed
+BusyBox gain: zero.**
+
+An ordinary full 999-function KVM trial at
+`results/v-native-initializer-missing-machine-20261003/` compiled **260**
+and admitted **95**, the same totals as its ordinary control. Missing-BTF
+first failures fell **81 to 72**; all eight previously named non-static-call
+rows except `vdso_fault` left that class, and two other rows also moved to
+later loader failures. This full trial accidentally used the pinned older
+machine-import plugin instead of the already-landed preemption-balance rule:
+`set_next_task_idle` consequently returned to its preemption-exit rejection.
+Its pointer/invalid first-failure counts (35/32) are not a comparable
+before/after attribution. The ordinary full trial is retained as raw KVM
+evidence, not promoted to a new combined canonical result.
+
+I started a corrected full run with the committed machine pass, then the
+shared `/tmp/p-atomicxor8-20261003/` IR and image disappeared before the
+splitter could read the IR. The failed setup log is
+`results/v-native-initializer-999-20261003/inventory.log`; it has no guest
+result. The six standard dead-entry retry admissions were not rerun for this
+rule. The last **completed combined** frozen-set metric remains **260 BPF /
+101 stock-verifier admissions**, with four previously measured composed
+BusyBox functions. Neither these trials nor their arena compat maps establish
+type verification of arena contents; arena compat provides isolation.
+
 ## Paired TSC and finite per-CPU index trials (discarded)
 
 I tested a pointer-type first failure on a new matching-image BusyBox trace

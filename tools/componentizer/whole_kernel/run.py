@@ -710,6 +710,8 @@ def main():
                         help="zero means all remaining functions")
     parser.add_argument("--function-file", type=Path,
                         help="one exact defined function name per line")
+    parser.add_argument("--native-addresses", type=Path,
+                        help="unique symbol/address pairs from the matching non-relocatable guest image")
     parser.add_argument("--chunk", type=int, default=500,
                         help="completed function rows per checkpoint")
     parser.add_argument("--workers", type=int, default=3)
@@ -787,6 +789,7 @@ def main():
         "abi_revision": abi_revision,
         "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
+        "native_addresses": str(args.native_addresses.resolve()) if args.native_addresses else None,
         "section_conventions": args.section_conventions,
         "section_features_sha256": (hashlib.sha256(args.section_features.read_bytes()).hexdigest()
                                     if args.section_features else None),
@@ -826,6 +829,7 @@ def main():
     if args.resume and input_path.exists():
         previous = json.loads(input_path.read_text())
         previous.setdefault("section_conventions", False)
+        previous.setdefault("native_addresses", None)
         previous.setdefault("section_features_sha256", None)
         previous.setdefault("root_after_lowering", False)
         previous.setdefault("entry_context", False)
@@ -843,7 +847,7 @@ def main():
         previous.setdefault("lower_dynamic_memset", False)
         previous.setdefault("memset_revision", None)
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "kop_ids_sha256",
+               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
@@ -864,6 +868,8 @@ def main():
     snapshot_splitter(revision, splitter, out / "split-build.log")
     inventory = out / "inventory"
     if command([splitter, "--input", args.ir.resolve(), "--out", inventory,
+                *(["--native-addresses", args.native_addresses.resolve()]
+                  if args.native_addresses else []),
                 *(["--constant-callbacks"] if args.constant_callbacks else [])],
                out / "inventory.log", timeout=600):
         raise RuntimeError("whole IR inventory failed")
@@ -1038,6 +1044,8 @@ def main():
             process = subprocess.Popen(
                 [str(splitter), "--input", str(args.ir.resolve()),
                  "--out", str(stream_dir), "--selection-file", str(selection),
+                 *(["--native-addresses", str(args.native_addresses.resolve())]
+                   if args.native_addresses else []),
                  *(["--constant-callbacks"] if args.constant_callbacks else [])],
                 cwd=ROOT, stdout=subprocess.PIPE, stderr=split_log,
                 text=True, bufsize=1)

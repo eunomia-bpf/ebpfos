@@ -37,6 +37,16 @@ Native lifetime sections on selected definitions are mapped to BPF `.text`,
 initializers and direct-call structure are preserved. Other Linux data
 sections, including per-CPU and tracepoint state, remain visible to the
 normal compiler and loader failure path.
+For a non-relocatable guest image, `--native-addresses PATH` supplies unique
+`symbol HEX_ADDRESS` pairs from that image's linker map. The splitter uses a
+native function's address in copied global initializers, including when its
+body is also compiled as a BPF subprogram. Direct calls still target the
+compiled body. This preserves the source table's pointer identity and removes
+data-initializer relocations that libbpf cannot bind to local kernel functions.
+It grants no kernel-pointer type to BPF: a value loaded from such a table is
+still a scalar to the stock verifier. A relocating image needs its actual
+runtime addresses from the component route; linker addresses alone are valid
+only for an image booted without relocation.
 `run.py` streams selected units into a bounded compiler queue and checkpoints
 coverage. `--resume` continues a partial run; `--retry-incomplete` retries
 cases from an interrupted guest batch while keeping the first raw guest log.

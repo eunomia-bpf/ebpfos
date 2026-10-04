@@ -24,8 +24,10 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <fstream>
 #include <memory>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -37,6 +39,26 @@ static cl::opt<unsigned> Start("start", cl::init(0));
 static cl::opt<unsigned> Count("count", cl::init(0));
 static cl::opt<std::string> SelectionFile("selection-file", cl::init(""));
 static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
+static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
+
+static std::map<std::string, uint64_t> readNativeAddresses() {
+  std::map<std::string, uint64_t> addresses;
+  const char *environment = std::getenv("EBPFOS_NATIVE_ADDRESSES");
+  std::string path = NativeAddresses.empty() && environment ? environment
+                                                    : NativeAddresses.getValue();
+  if (path.empty()) return addresses;
+  std::ifstream input(path);
+  if (!input) report_fatal_error("cannot read matching-image native addresses");
+  std::string name, hex;
+  while (input >> name >> hex) {
+    size_t parsed = 0;
+    uint64_t address = std::stoull(hex, &parsed, 16);
+    if (parsed != hex.size())
+      report_fatal_error(Twine("invalid native address for ") + name);
+    addresses.emplace(name, address);
+  }
+  return addresses;
+}
 
 struct Closure {
   DenseSet<const GlobalValue *> globals;
@@ -108,7 +130,9 @@ static void collectMetadataReferences(
   }
 }
 
-static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
+static std::unique_ptr<Module> slice(
+    Module &source, Closure &closure,
+    const std::map<std::string, uint64_t> &nativeAddresses) {
   DenseSet<const GlobalValue *> references = closure.globals;
   DenseSet<const GlobalValue *> instructionReferences;
   DenseSet<const Metadata *> metadataSeen;
@@ -239,9 +263,25 @@ static std::unique_ptr<Module> slice(Module &source, Closure &closure) {
     }
   for (const GlobalValue *global : orderedClosureGlobals) {
     if (auto *variable = dyn_cast<GlobalVariable>(global)) {
-      if (variable->hasInitializer())
+      if (variable->hasInitializer()) {
+        ValueToValueMapTy initializerMap;
+        for (const auto &entry : map) initializerMap[entry.first] = entry.second;
+        // Addresses in a copied table denote native callbacks, not BPF
+        // subprograms. Use the exact running image's linker value. The
+        // verifier still treats a value loaded from this map as a scalar;
+        // it cannot acquire kernel-pointer authority from this conversion.
+        for (const GlobalValue *reference : orderedReferences) {
+          auto *function = dyn_cast<Function>(reference);
+          if (!function) continue;
+          auto found = nativeAddresses.find(function->getName().str());
+          if (found == nativeAddresses.end()) continue;
+          initializerMap[function] = ConstantExpr::getIntToPtr(
+              ConstantInt::get(Type::getInt64Ty(source.getContext()),
+                               found->second), function->getType());
+        }
         cast<GlobalVariable>(map[variable])->setInitializer(
-            cast<Constant>(MapValue(variable->getInitializer(), map)));
+            cast<Constant>(MapValue(variable->getInitializer(), initializerMap)));
+      }
     } else if (auto *function = dyn_cast<Function>(global)) {
       if (function->isDeclaration()) continue;
       Function *copy = cast<Function>(map[function]);
@@ -267,6 +307,7 @@ int main(int argc, char **argv) {
   SMDiagnostic error;
   std::unique_ptr<Module> source = parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
+  auto nativeAddresses = readNativeAddresses();
   errs() << "parse_seconds=" << std::chrono::duration<double>(
       std::chrono::steady_clock::now() - startTime).count() << '\n';
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
@@ -337,7 +378,7 @@ int main(int argc, char **argv) {
     if (selected) {
       auto unitStart = std::chrono::steady_clock::now();
       unit = Out + "/units/" + std::to_string(index) + ".bc";
-      auto clone = slice(*source, closure);
+      auto clone = slice(*source, closure, nativeAddresses);
       if (!clone || verifyModule(*clone, &errs())) {
         errs() << "invalid unit " << index << ' ' << function->getName() << '\n';
         unit.clear();
