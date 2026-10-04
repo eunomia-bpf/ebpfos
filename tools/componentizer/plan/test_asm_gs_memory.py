@@ -27,6 +27,10 @@ void lift_add_field(u32 x) { asm volatile("addl %1, %%gs:%0" : "+m"(named_pair.s
 u32 lift_xadd32(u32 x) { asm volatile("xaddl %0, %%gs:%1" : "+r"(x), "+m"(named)); return x; }
 u64 lift_xadd64(u64 x) { asm volatile("xaddq %0, %%gs:%1" : "+r"(x), "+m"(named64)); return x; }
 u32 lift_xadd_field(u32 x) { asm volatile("xaddl %0, %%gs:%1" : "+r"(x), "+m"(named_pair.second)); return x; }
+void lift_or32(u32 x) { asm volatile("orl %1, %%gs:%0" : "+m"(named) : "ri"(x)); }
+void lift_or32_plain(u32 x) { asm("orl %1, %%gs:%0" : "+m"(named) : "ri"(x)); }
+void lift_or64(u64 x) { asm volatile("orq %1, %%gs:%0" : "+m"(named64) : "re"(x)); }
+void lift_or64_plain(u64 x) { asm("orq %1, %%gs:%0" : "+m"(named64) : "re"(x)); }
 void lift_store(u32 x) { asm volatile("movl %1, %%gs:%0" : "=m"(named) : "ri"(x)); }
 void lift_store_plain(u32 x) { asm("movl %1, %%gs:%0" : "=m"(named) : "ri"(x)); }
 void lift_store_one(void) { asm volatile("movl $1, %%gs:%0" : "=m"(named)); }
@@ -57,6 +61,10 @@ extern void native_add_field(uint32_t), lift_add_field(uint32_t);
 extern uint32_t native_xadd32(uint32_t), lift_xadd32(uint32_t);
 extern uint64_t native_xadd64(uint64_t), lift_xadd64(uint64_t);
 extern uint32_t native_xadd_field(uint32_t), lift_xadd_field(uint32_t);
+extern void native_or32(uint32_t), lift_or32(uint32_t);
+extern void native_or32_plain(uint32_t), lift_or32_plain(uint32_t);
+extern void native_or64(uint64_t), lift_or64(uint64_t);
+extern void native_or64_plain(uint64_t), lift_or64_plain(uint64_t);
 extern void native_store(uint32_t), lift_store(uint32_t);
 extern void native_store_plain(uint32_t), lift_store_plain(uint32_t);
 extern void native_store_one(void), lift_store_one(void);
@@ -85,6 +93,12 @@ int main(void) {
     uint32_t native_value = cell;
     cell = initial; uint32_t lifted_old = lift_xadd32(delta);
     if (native_old != lifted_old || cell != native_value) return 12;
+    cell = initial; native_or32(delta); native_value = cell;
+    cell = initial; lift_or32(delta);
+    if (cell != native_value) return 15;
+    cell = initial; native_or32_plain(delta); native_value = cell;
+    cell = initial; lift_or32_plain(delta);
+    if (cell != native_value) return 17;
     CHECK(store, (delta)); CHECK(store_plain, (delta)); CHECK(store_one, ());
     cell = initial; uint32_t original = native_read();
     cell = initial; uint32_t lifted = lift_read();
@@ -114,6 +128,12 @@ int main(void) {
     original = cell64;
     cell64 = initial; uint64_t lifted_old = lift_xadd64(delta);
     if (native_old != lifted_old || cell64 != original) return 14;
+    cell64 = initial; native_or64(delta); original = cell64;
+    cell64 = initial; lift_or64(delta);
+    if (cell64 != original) return 16;
+    cell64 = initial; native_or64_plain(delta); original = cell64;
+    cell64 = initial; lift_or64_plain(delta);
+    if (cell64 != original) return 18;
     cell64 = initial; native_add64_plain(delta); original = cell64;
     cell64 = initial; lift_add64_plain(delta);
     if (cell64 != original) return 9;
@@ -122,7 +142,7 @@ int main(void) {
     if (cell64 != original) return 8;
   }
   if (syscall(SYS_arch_prctl, ARCH_SET_GS, old_gs)) return 5;
-  puts("GS ADD32/64, XADD32/64, fields, MOV32 and read: 100000 native differential inputs each");
+  puts("GS ADD32/64, XADD32/64, OR32/64, fields, MOV32 and read: 100000 native differential inputs each");
 }
 '''
 
@@ -162,7 +182,7 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "u.ll",
             "-o", out / "lowered.ll", env=env)
         lowered = (out / "lowered.ll").read_text()
-        if lowered.count("inttoptr (i64 154 to ptr)") != 14 or \
+        if lowered.count("inttoptr (i64 154 to ptr)") != 18 or \
                 lowered.count(" asm sideeffect ") != 3 or \
                 lowered.count('!ebpfos.percpu_ksym') != 3 or any(
                     not re.search(rf'@{name} = external[^\n]*section "\.ksyms"',

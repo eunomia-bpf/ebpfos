@@ -220,7 +220,7 @@ template remained inline asm. Raw differential output:
 The frozen full-set trial began with only form 713 changed in its lowering
 table, but stopped before guest execution when the pinned IR and matching
 image disappeared from `/tmp`. Its saved partial coverage is **not** a set
-result. The last complete same-image result remains **258/999 compiled and
+result. The last P-controlled same-image result was **258/999 compiled and
 100/999 stock-verifier admitted**, before these MUL/ADC rules. A new full
 trial must use bytes matching `experiments/m2-busybox-set/canonical.json`.
 
@@ -279,11 +279,12 @@ these are excluded from the opcode table. Counts are nonexclusive direct-call
 closure reachability, not first failures. Full table:
 `results/p-asm-lifter-20261004/unlifted-opcodes.tsv`.
 
-The canonical 999-function KVM set cannot be rerun: both pinned paths in
-`experiments/m2-busybox-set/canonical.json` are absent, and matching bytes
-were not found locally. The last complete same-image result is still
-**258 compiled / 100 stock-verifier admitted**, measured before this and the
-MUL/ADC step. Their compiled and admitted movement is **unknown**; the
+The canonical 999-function KVM set cannot be rerun because the pinned linked
+IR in `experiments/m2-busybox-set/canonical.json` is absent. The last
+P-controlled same-image result was **258 compiled / 100 stock-verifier
+admitted**, before this and the MUL/ADC step. A later standard M2 run measured
+**260/101** with a changed compiler stack, so it does not isolate these P
+rules. Their compiled and admitted movement is **unknown**; the
 standalone preflight improvement does not establish either metric.
 
 ## Hub-first locked CMPXCHG (2026-10-04)
@@ -316,9 +317,10 @@ The next reasons for those 245 are `__show_regs` (65),
 closures clear. This replay is a static counterfactual for the new rule;
 raw paired files are under `results/p-asm-lifter-20261004/locked-cmpxchg/`.
 
-The canonical KVM set still cannot run because both pinned matching-image
-inputs are missing. Its latest complete measured result is **258/999 BPF
-compiled and 100/999 stock-verifier admitted**, before this rule. Compiled
+The canonical KVM set still cannot run because its pinned linked IR is
+missing. The later standard M2 result is **260/999 BPF compiled and 101/999
+stock-verifier admitted** on the same image with a changed compiler stack.
+Compiled
 and admitted movement from this landing is therefore **unknown**; 245
 advanced first failures are not 245 compiled objects or verifier admissions.
 
@@ -358,8 +360,47 @@ replays.
 
 The remaining diagnostic opcode residue begins with `CALL64pcrel32` (12
 sites, 641 selected roots), `MOV32rs` (9, 642), `LEA64r` (8, 66),
-`MOV64rd` (6, 641), `MOV64rc` (5, 641), and `%gs` `OR16mr` (5, 642).
+`MOV64rd` (6, 641), `MOV64rc` (5, 641), and `WRPKRUr` (5, 16).
 These are reachable sites and nonexclusive closure counts, not first
-failures. The matching image and IR are still absent, so the latest complete
-canonical result remains **258/999 BPF compiled / 100/999 stock admitted**;
+failures. The matching linked IR is still absent, so the latest complete
+standard M2 result is **260/999 BPF compiled / 101/999 stock admitted**;
 this step's compiled and admitted movement is **unknown**.
+
+## GS memory OR and retirement of exact OR32 (2026-10-04)
+
+The parsed memory RMW lifter now handles `OR32mr` and `OR64mr`. For a named,
+naturally aligned `%gs` per-CPU object it emits one sequentially consistent
+atomic OR through helper 154. The former exact `orl $1, %gs:$0` U rule is
+removed after volatile and nonvolatile OR32 fixtures matched P's result.
+Original native x86 and U-before-P lifted IR agreed on 100,000 seeded inputs
+for OR32 and OR64 under both side-effect modes. The positive fixtures emitted
+BPF ELF; the prior GS and ordinary RMW fixtures still pass. Raw:
+`results/p-asm-lifter-20261004/gs-or/native-differential.log`.
+
+The MC probe newly accepts forms 826 and 862 (`OR64mr`, four source sites,
+previously unmapped); forms 865 and 871 (`OR32mr`) move from U's exact rule
+to `ir_mc_lift`. The current generator plus machine-table pass preserves all
+four as `ir_mc_lift`. A paired static replay *after* the CMPXCHG and GS XADD
+steps moves direct unmapped functions **749→746** and blocked closures
+**11,923→11,921**. Three selected roots advance: `update_process_times` and
+`tick_periodic` next stop at `arch_scale_freq_tick`; `hrtimer_run_queues`
+becomes **preflight-clear**. This is one preflight-clear root, with no
+compiler or verifier claim. The probe uses a synthetic named per-CPU operand;
+the actual P pass checks provenance and alignment. Raw replay and updated
+residue: `results/p-asm-lifter-20261004/gs-or/`.
+
+| Unlifted MC opcode | Sites | Affected selected roots |
+| --- | ---: | ---: |
+| `CALL64pcrel32` | 12 | 641 |
+| `MOV32rs` | 9 | 642 |
+| `LEA64r` | 8 | 66 |
+| `MOV64rd` | 6 | 641 |
+| `MOV64rc` | 5 | 641 |
+| `WRPKRUr` | 5 | 16 |
+| `MOV64cr` | 5 | 641 |
+| `SWAPGS` | 4 | 7 |
+
+These are nonexclusive reachable-site counts, not first failures. The pinned
+linked IR is still absent; the latest complete standard same-image result is
+**260/999 compiled / 101/999 stock-verifier admitted**. This landing's
+compiled and admitted movement is **unknown**.

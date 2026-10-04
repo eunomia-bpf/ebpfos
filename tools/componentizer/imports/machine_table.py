@@ -141,11 +141,6 @@ def machine_kind(row, irq_pairs=False):
             signature == "void (ptr, i32, ptr)" and
             constraints == "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}"):
         return "u_percpu_and32"
-    if (asm == "orl $1, %gs:$0" and
-            signature == "void (ptr, i32, ptr)" and
-            constraints == "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}" and
-            row["call_kind"] == "call"):
-        return "u_percpu_or32"
     if (asm == "orw $1, %gs:$0" and
             signature == "void (ptr, i16, ptr)" and
             constraints == "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}" and

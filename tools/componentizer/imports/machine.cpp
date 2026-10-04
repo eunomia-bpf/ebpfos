@@ -354,17 +354,6 @@ static bool percpuAnd32(const InlineAsm &assembly, const CallBase &call) {
              "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
 }
 
-static bool percpuOr32(const InlineAsm &assembly, const CallBase &call) {
-  return isa<CallInst>(call) && call.arg_size() == 3 &&
-         call.getType()->isVoidTy() &&
-         call.getArgOperand(0)->getType()->isPointerTy() &&
-         call.getArgOperand(1)->getType()->isIntegerTy(32) &&
-         call.getArgOperand(2)->getType()->isPointerTy() &&
-         assembly.getAsmString() == "orl $1, %gs:$0" &&
-         assembly.getConstraintString() ==
-             "=*m,ri,*m,~{dirflag},~{fpsr},~{flags}";
-}
-
 static bool percpuOr16(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) && call.arg_size() == 3 &&
          call.getType()->isVoidTy() &&
@@ -1273,11 +1262,8 @@ struct MachineImports : PassInfoMixin<MachineImports> {
             changed = true;
             continue;
           }
-          if ((percpuAnd32(*assembly, *call) ||
-               percpuOr32(*assembly, *call)) &&
-              lowerPerCpuBitwise32(
-                  call, percpu, percpuOr32(*assembly, *call) ?
-                  AtomicRMWInst::Or : AtomicRMWInst::And)) {
+          if (percpuAnd32(*assembly, *call) &&
+              lowerPerCpuBitwise32(call, percpu, AtomicRMWInst::And)) {
             changed = true;
             continue;
           }

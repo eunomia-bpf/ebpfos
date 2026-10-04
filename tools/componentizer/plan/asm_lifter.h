@@ -777,9 +777,13 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   bool sub = opcode == "SUB" + std::to_string(bits) + "mr" ||
              opcode == "SUB" + std::to_string(bits) + "mi8" ||
              opcode == "SUB" + std::to_string(bits) + "mi32";
-  if (instruction.getFlags() || !(increment || decrement || add || sub) ||
-      (source && !(add || sub)) ||
-      instruction.getNumOperands() != ((add || sub) ? 6U : 5U) ||
+  bool bitOr = opcode == "OR" + std::to_string(bits) + "mr" ||
+               opcode == "OR" + std::to_string(bits) + "mi8" ||
+               opcode == "OR" + std::to_string(bits) + "mi32";
+  bool binary = add || sub || bitOr;
+  if (instruction.getFlags() || !(increment || decrement || binary) ||
+      (source && !binary) ||
+      instruction.getNumOperands() != (binary ? 6U : 5U) ||
       !instruction.getOperand(0).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
           "R11" ||
@@ -795,11 +799,11 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(
           instruction.getOperand(4).getReg())) != "GS")
     return false;
-  if (gs && (!(add || sub) ||
+  if (gs && (!binary ||
       getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
           < bits / 8))
     return false;
-  if (add || sub) {
+  if (binary) {
     const MCOperand &encoded = instruction.getOperand(5);
     if (encoded.isReg()) {
       if (!source || StringRef(registerInfo->getName(encoded.getReg())) !=
@@ -821,7 +825,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   }
   Type *integer = builder.getIntNTy(bits);
   Value *amount = builder.getIntN(bits, 1);
-  if (add || sub) {
+  if (binary) {
     if (instruction.getOperand(5).isImm())
       amount = builder.getIntN(bits, instruction.getOperand(5).getImm());
     else
@@ -830,15 +834,18 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   Value *updated;
   if (gs) {
     Value *old = builder.CreateAtomicRMW(
-        sub ? AtomicRMWInst::Sub : AtomicRMWInst::Add, memory, amount,
+        sub ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
+            AtomicRMWInst::Add, memory, amount,
         MaybeAlign(bits / 8), AtomicOrdering::SequentiallyConsistent);
     updated = sub ? builder.CreateSub(old, amount) :
-                    builder.CreateAdd(old, amount);
+              bitOr ? builder.CreateOr(old, amount) :
+                      builder.CreateAdd(old, amount);
   } else {
     auto *old = builder.CreateLoad(integer, memory, true, "asm.old");
     old->setAlignment(Align(1));
     updated = decrement || sub ? builder.CreateSub(old, amount) :
-                                 builder.CreateAdd(old, amount);
+              bitOr ? builder.CreateOr(old, amount) :
+                      builder.CreateAdd(old, amount);
     auto *store = builder.CreateStore(updated, memory, true);
     store->setAlignment(Align(1));
   }
