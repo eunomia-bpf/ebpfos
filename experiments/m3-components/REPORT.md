@@ -17,15 +17,15 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
   **61** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.
-- Binding-evidenced ops-table candidates: **503**; unassigned or tied tables:
-  **2117**.
-  Of the bound candidates, **143** have a direct
+- Binding-evidenced ops-table candidates: **502**; unassigned or tied tables:
+  **2118**.
+  Of the bound candidates, **142** have a direct
   store, **290** have an exact typed initializer field,
   and **362** occur in a global initializer;
   **782** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **279** assigned tables have a unique BTF type
+  **278** assigned tables have a unique BTF type
   corroborated by callback slots and, for ambiguous matches, BTF binding fields;
   the rest remain untyped candidates.
   **89** table owners follow an exact
@@ -34,10 +34,11 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   use matching BTF table fields, direct registrar writes and callback object types.
   Remaining links use writer overlap.
   **7** tables have multiple typed field targets and no single assignment.
-- BTF-typed cross-component import edges: **14730**;
+  **1** tables have a typed field target conflicting with writer overlap.
+- BTF-typed cross-component import edges: **14717**;
   unresolved type edges: **174**.
-  **8677** of
-  **10635** distinct BTF function signatures carry named object
+  **8674** of
+  **10629** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;

@@ -137,13 +137,6 @@ struct:platform_driver	platform_bus_type	writer_overlap	i8042_init	<unknown>	-1	
 struct:platform_driver	platform_bus_type	writer_overlap	platform_device_add	struct.platform_device	-1	-1	536	<unresolved>	<unresolved>	<unresolved>
 struct:platform_driver	platform_bus_type	writer_overlap	serial8250_init	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:platform_profile_handler	platform_profile_class	writer_overlap	platform_profile_register	struct.platform_profile_handler	-1	-1	504	<unresolved>	<unresolved>	<unresolved>
-struct:pnp_dev	pnp_bus_type	writer_overlap	__initstub__kmod_pnp__297_113_pnp_system_init5	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
-struct:pnp_dev	pnp_bus_type	writer_overlap	i8042_pnp_init	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
-struct:pnp_dev	pnp_bus_type	writer_overlap	pnp_alloc_dev	struct.device	5	96	464	device	d70464432a24eb9c3bdad52dc906666280e5b02d2623414f457f97c1b196a053	bus
-struct:pnp_dev	pnp_bus_type	writer_overlap	pnp_register_card_driver	struct.pnp_card_driver	-1	-1	288	<unresolved>	<unresolved>	<unresolved>
-struct:pnp_dev	pnp_bus_type	writer_overlap	pnp_register_driver	struct.pnp_driver	-1	-1	216	<unresolved>	<unresolved>	<unresolved>
-struct:pnp_dev	pnp_bus_type	writer_overlap	serial8250_init	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
-struct:pnp_dev	pnp_bus_type	writer_overlap	serial8250_pnp_init	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:power_supply	power_supply_class	writer_overlap	__power_supply_register	struct.power_supply	-1	-1	720	<unresolved>	<unresolved>	<unresolved>
 struct:proc_dir_entry	proc_dir_inode_operations	typed_store	_proc_mkdir	struct.proc_dir_entry	5	40	168	proc_dir_entry	1a79db774e0d7c7855fd5ce802ed92d3efecf374b346175f05ea67df3f70189d	proc_iops
 struct:proc_dir_entry	proc_dir_operations	writer_overlap	_proc_mkdir	struct.proc_dir_entry	6	48	168	<unresolved>	<unresolved>	<unresolved>

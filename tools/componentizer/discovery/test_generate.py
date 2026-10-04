@@ -388,6 +388,18 @@ def main():
         table = next(t for c in conflicting["components"] for t in c["ops_tables"]
                      if t["symbol"] == "ambiguous_static")
         assert table["btf_type"] is None and table["btf_type_version"] is None
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tconflicting_owner\tstruct.state_ops\t"
+                         "0\twrite_state2\n"
+                         "PPLAN\ttable\tunit\tconflicting_owner\tstruct.state_ops\t"
+                         "1\twrite_state3\n"
+                         "PPLAN\ttable_use\tunit\twrite_other\tconflicting_owner\t"
+                         "store\tstruct.other\t1\t8\t16\n"
+                         "PPLAN\ttable_use\tunit\twrite_state\tconflicting_owner\t"
+                         "store\t<unknown>\t-1\t-1\t-1\n")
+        owner_conflict = generate(ownership, ops, root / "old.json", bpftool, busybox)
+        assert {t["reason"] for t in owner_conflict["unassigned_ops_tables"]
+                if t["table"] == "conflicting_owner"} == {"conflicting_typed_target"}
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

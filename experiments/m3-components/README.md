@@ -93,6 +93,8 @@ initializers. Other bound tables use writer overlap;
 `registration-stores.tsv` and `initializer-stores.tsv` show resolved BTF
 fields. Tables placed into multiple typed object fields remain unassigned
 because those stores do not name one owner.
+Writer overlap also cannot assign a table to a different object than an
+observed typed field target; such conflicts stay in `unassigned-ops.tsv`.
 An opaque direct store can name an owner when the matching BTF table type
 appears in exactly one candidate object's field, every observed direct
 registrar writes that object type, and every typed callback takes that object

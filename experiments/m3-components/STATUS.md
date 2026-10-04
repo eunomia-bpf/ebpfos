@@ -2,9 +2,10 @@
 
 - Pinned canonical linked IR/BTF feed whole-IR E2/P discovery. Generated
   manifest and report are here; raw: `results/m3-component-discovery-20261004/`.
-- 1,234 versioned candidate components; 817 have exact writers in one source
-  file and 417 are shared/unresolved. 503 ops tables have owner candidates;
-  279 have corroborated BTF versions and 2,117 remain unassigned or tied.
+- 1,234 versioned candidates: 817 single-source, 417 shared/unresolved.
+  502 ops tables assigned, 278 BTF-typed; 2,118 unassigned or tied.
+  Typed-field conflict unassigns `pnp_bus_type`; raw:
+  `results/m3-component-typed-target-conflict-20261004/comparison.json`.
 - Compiler retention cannot bind ops: 266 tables and 751 initializer sites
   excluded. Raw: `results/m3-component-retention-sites-20261004/comparison.json`.
 - Callback-slot BTF matching corrects provisional IR table types; 57 typed
@@ -19,18 +20,17 @@
   `results/m3-component-anonymous-fields-20261004/comparison.json`.
 - 61 out-of-bounds offsets remain excluded; the bounds fix removed one
   component and three BusyBox assignments.
-- 14,730 cross-component imports have matching BTF function types; 174 remain
+- 14,717 cross-component imports have matching BTF function types; 174 remain
   unresolved. 571/1,031 BusyBox functions map to a candidate; 233 map to more
   than one; 460 remain unassigned. Typedef aliases added eight components and
   two BusyBox assignments. Discovery makes no execution claim.
-- 8,677/10,635 BTF signatures carry object versions. The link planner checks
-  them: 4,223/4,728 accepted bindings carry versions; a changed layout is
-  refused. Raw: `results/m3-component-offset-field-match-20261004/link-plan.json`.
+- 8,674/10,629 BTF signatures carry object versions. The link planner checks
+  versions and refuses changed layouts; prior static plan raw:
+  `results/m3-component-offset-field-match-20261004/link-plan.json`.
 - Callback inventory keeps 103 direct sites (91 distinct), 61 with exact BTF
   matches and seven crossing component candidates; 42 remain unresolved.
 - Type hashes cover enums, callbacks, inline layouts and integer bit widths;
   pointers keep separate versions. Migration rejects unsafe field changes.
-- BTF loader return-shape fix restores migration generation; test and KVM rerun pass.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
   G's quiesce point. Stock-verifier BPF read and mutated copied `count` and the
   new field; read-back saw both increments. A concurrent write to the same FD

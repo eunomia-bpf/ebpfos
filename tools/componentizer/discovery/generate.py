@@ -431,6 +431,11 @@ def generate(ownership, ops, btf, bpftool, busybox):
             ambiguous_tables.append({"table": table, "reason": "tied_writer_overlap",
                                      "types": sorted(winners)})
             continue
+        if typed_targets and winners[0] not in typed_targets:
+            ambiguous_tables.append({"table": table,
+                                     "reason": "conflicting_typed_target",
+                                     "types": sorted(typed_targets | {winners[0]})})
+            continue
         assignments[winners[0]].append(table)
         assignment_basis[table] = "writer_overlap"
 

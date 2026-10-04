@@ -119,6 +119,8 @@ def render(manifest, out):
                              for c in components for access in c["field_accesses"].values())
     shared_tables = sum(item["reason"] == "multiple_typed_field_targets"
                         for item in manifest["unassigned_ops_tables"])
+    typed_conflicts = sum(item["reason"] == "conflicting_typed_target"
+                          for item in manifest["unassigned_ops_tables"])
     signatures = {entry["btf_id"]: entry
                   for c in components for direction in ("exports", "imports")
                   for item in c[direction] for entry in item["btf"]}
@@ -159,6 +161,7 @@ def render(manifest, out):
         "  use matching BTF table fields, direct registrar writes and callback object types.",
         "  Remaining links use writer overlap.",
         f"  **{shared_tables}** tables have multiple typed field targets and no single assignment.",
+        f"  **{typed_conflicts}** tables have a typed field target conflicting with writer overlap.",
         f"- BTF-typed cross-component import edges: **{summary['cross_component_import_edges']}**;",
         f"  unresolved type edges: **{summary['unresolved_cross_component_import_edges']}**.",
         f"  **{sum(bool(entry['type_versions']) for entry in signatures.values())}** of",

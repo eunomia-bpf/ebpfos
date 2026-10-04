@@ -1656,6 +1656,7 @@ pipe_fs_type	no_observed_binding	<none>
 pm_profile_attr	no_observed_binding	<none>
 pmu_msr	no_observed_binding	<none>
 pnp_bus_dev_pm_ops	no_exact_writer_overlap	<none>
+pnp_bus_type	conflicting_typed_target	device,pnp_dev
 pnpacpi_protocol	compiler_retention_only	<none>
 poll_spurious_irq_timer	no_observed_binding	<none>
 poweroff_work	no_observed_binding	<none>
