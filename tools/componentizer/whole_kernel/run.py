@@ -248,7 +248,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                        folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                     folder / ("optimized.bc" if optimize_entry else
+                     folder / ("static-frame.bc" if "stackframes" in plugins else
+                               "optimized.bc" if optimize_entry else
                                "inline.bc" if entry_inline_target else
                                "callbacks.bc" if active_callbacks else
                                "irq.bc" if irq_pairs else "abi.bc"),
@@ -302,6 +303,11 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             *(["-internalize-public-api-list=" + public_api]
               if prune_dead_entry else []), source,
             "-o", folder / "optimized.bc"], {}))
+    if "stackframes" in plugins:
+        stages.insert(-1, ("dead_stackframes", [
+            "opt", "-load-pass-plugin=" + str(plugins["stackframes"]),
+            "-passes=p-dead-stackframes,verify", folder / "optimized.bc",
+            "-o", folder / "static-frame.bc"], {}))
     if "context" in plugins:
         position = next(i for i, (stage, _, _) in enumerate(stages) if stage == "arena_link")
         stages.insert(position, ("entry_context", [
@@ -731,6 +737,10 @@ def main():
     parser.add_argument("--optimize-entry", action=argparse.BooleanOptionalAction,
                         default=None,
                         help="run standard LLVM O2 cleanup after entry inlining (default with --entry-inline-target)")
+    parser.add_argument("--dead-stackframes", action="store_true",
+                        help="remove redundant stack save/restore pairs after entry optimization")
+    parser.add_argument("--dead-stackframes-plugin", type=Path,
+                        help="locally built dead-stackframe pass for a paired trial")
     parser.add_argument("--prune-dead-entry", action="store_true",
                         help="internalize and remove unreachable entry definitions after O2; use only for unresolved external BTF retries")
     parser.add_argument("--lower-cttz", action=argparse.BooleanOptionalAction,
@@ -805,6 +815,8 @@ def main():
         args.optimize_entry = args.entry_inline_target
     if args.prune_dead_entry and not args.optimize_entry:
         parser.error("--prune-dead-entry requires --optimize-entry")
+    if args.dead_stackframes and not args.optimize_entry:
+        parser.error("--dead-stackframes requires --optimize-entry")
     if args.checked_output_root < 0 or args.checked_output_root > 4096:
         parser.error("--checked-output-root must be between 0 and 4096")
     if not 1 <= args.checked_root_entries <= 16:
@@ -891,6 +903,7 @@ def main():
         "entry_graph_arguments": args.entry_graph_arguments,
         "entry_inline_target": args.entry_inline_target,
         "optimize_entry": args.optimize_entry,
+        "dead_stackframes": args.dead_stackframes,
         "prune_dead_entry": args.prune_dead_entry,
         "lower_cttz": args.lower_cttz,
         "cttz_revision": cttz_revision,
@@ -916,6 +929,7 @@ def main():
         previous.setdefault("entry_graph_arguments", False)
         previous.setdefault("entry_inline_target", False)
         previous.setdefault("optimize_entry", False)
+        previous.setdefault("dead_stackframes", False)
         previous.setdefault("prune_dead_entry", False)
         previous.setdefault("abi_revision", previous["revision"])
         previous.setdefault("prune_revision", previous["revision"] if
@@ -936,6 +950,7 @@ def main():
                 "entry_graph_arguments",
                 "entry_inline_target",
                 "optimize_entry",
+                "dead_stackframes",
                 "prune_dead_entry",
                 "lower_cttz", "cttz_revision",
                 "lower_dynamic_memset", "memset_revision",
@@ -1031,6 +1046,13 @@ def main():
         plugins["inline"] = out / "inline.so"
         snapshot_plugin(revision, "tools/componentizer/plan/entry_inline/pass.cpp",
                         plugins["inline"], out / "inline-build.log")
+    if args.dead_stackframes:
+        plugins["stackframes"] = (args.dead_stackframes_plugin.resolve()
+                                  if args.dead_stackframes_plugin else
+                                  out / "dead-stackframes.so")
+        if not args.dead_stackframes_plugin:
+            snapshot_plugin(revision, "tools/componentizer/plan/dead_stackframes.cpp",
+                            plugins["stackframes"], out / "dead-stackframes-build.log")
     if args.prune_dead_data:
         plugins["prune"] = out / "prune.so"
         snapshot_plugin(prune_revision,
