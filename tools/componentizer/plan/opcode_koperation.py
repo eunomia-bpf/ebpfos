@@ -148,6 +148,22 @@ def mc_instruction(assembly, llvm_mc="llvm-mc"):
     return opcodes[0], bytes(int(x, 16) for x in BYTE.findall(encoded))
 
 
+def decoded_mc_instruction(encoded, llvm_mc="llvm-mc"):
+    """Identify one x86 MC instruction from bytes emitted by a source .byte form."""
+    if not encoded:
+        raise ValueError("source encoding is empty")
+    run = subprocess.run(
+        [llvm_mc, "-disassemble", "-triple=x86_64-pc-linux-gnu", "-show-inst"],
+        input=" ".join(f"0x{byte:02x}" for byte in encoded) + "\n",
+        text=True, capture_output=True, check=False)
+    if run.returncode:
+        raise ValueError(f"MC rejected source encoding {encoded.hex()}: {run.stderr.strip()}")
+    opcodes = MC_INST.findall(run.stdout)
+    if len(opcodes) != 1:
+        raise ValueError(f"expected one decoded MC instruction: {encoded.hex()}")
+    return opcodes[0]
+
+
 def validated_recipes(path, llvm_mc="llvm-mc"):
     recipes = json.loads(path.read_text())
     if not isinstance(recipes, list):
@@ -302,9 +318,19 @@ def emit_candidates(path, recipes, output, llvm_mc):
             assembly = (intrinsic_assembly(item["intrinsic"], item["register"])
                         if intrinsic else item["bound_assembly"])
             opcode, encoded = mc_instruction(assembly, llvm_mc)
+            source_name = item["intrinsic"] if intrinsic else item.get(
+                "source_form", assembly)
+            if "source_encoding_hex" in item:
+                source_hex = item["source_encoding_hex"]
+                if (not re.fullmatch(r"(?:[0-9a-fA-F]{2})+", source_hex) or
+                        bytes.fromhex(source_hex) != encoded):
+                    raise ValueError(f"source bytes disagree with bound instruction: {source_name}")
+                decoded = decoded_mc_instruction(encoded, llvm_mc)
+                if decoded != opcode:
+                    raise ValueError(f"source MC opcode {decoded} disagrees with {opcode}")
             recipe = ready.get((opcode, encoded))
             writer.writerow((item["family"], "intrinsic" if intrinsic else "asm",
-                             item["intrinsic"] if intrinsic else item["bound_assembly"],
+                             source_name,
                              item["register"] if intrinsic else "", assembly, opcode,
                              encoded.hex(), "ready" if recipe else "semantic_proof_needed",
                              (SOURCE_REQUIREMENTS.get(recipe["id"], "bind_recipe_abi")

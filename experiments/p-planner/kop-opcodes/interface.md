@@ -147,6 +147,13 @@ recipe needs verifier-visible validity and authority for the new page table,
 not only a scalar argument. Hardware feature alternatives must be selected
 before P asks for a KOperation.
 
+For those two raw-byte TLB forms, the generator now decodes the **source
+bytes** through LLVM MC, checks that they form exactly one instruction, and
+requires the decoded identity and bytes to match the bound ABI assembly.
+`source_name` in `candidate-opcodes.tsv` records the observed `.byte` spelling
+for inventory; P should bind the MC opcode and encoding after feature
+selection. This identifies the instruction but does not make it ready.
+
 Standalone `cli`, `sti`, arbitrary `popf`, MSR, CR writes, remaining TLB operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be

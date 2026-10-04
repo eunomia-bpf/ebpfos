@@ -520,3 +520,27 @@ Raw body counts and host feature audit are beside `summary.tsv`.
 No new native recipe landed in this audit. **The measured result remains
 265/1,031 BPF and 101/1,031 stock-verifier admitted, with zero newly
 unblocked roots and no newly composed BusyBox function.**
+
+## Source-byte MC decoding for the TLB hub forms
+
+The generator now decodes the literal source bytes `0f01fe` and `0f01ff`
+through LLVM MC as `INVLPGB64` and `TLBSYNC`, and requires their bytes and
+identity to match the bound ABI assembly. It rejects an encoding with extra
+instructions. The generated live descriptor header is byte-identical to the
+previous one; both candidates remain `semantic_proof_needed`. The nine
+generator tests pass. The generated manifest and candidate rows are in
+`results/p-kop-opcodes/source-byte-mc-20261004/`.
+
+The unchanged ready-opcode suite was rerun in real four-vCPU KVM using the
+previously built image from kernel `f132971fa` (SHA256
+`8635d109391693028eb782a5b6060acb84a96b1c049f73004c4d4b3b3f3d58e4`).
+The stock verifier admitted the scalar-address INVLPG probe, its JIT
+contained one bound native sequence, and all 192 executions passed; the
+other ready-opcode checks in the suite also passed. Raw output is under
+`results/p-kop-opcodes/source-byte-mc-kvm-20261004/`. The runner's
+`kernel-head.txt` records the checkout at run time; `image-build-commit.txt`
+identifies the tested image. Neither unready TLB opcode executed in this
+run. No new canonical rerun is due until one of them becomes an executable
+recipe. **This generator landing unblocks zero roots; the last measured
+canonical result stays 265/1,031 compiled and 101/1,031 admitted, with no
+new composed BusyBox function.**
