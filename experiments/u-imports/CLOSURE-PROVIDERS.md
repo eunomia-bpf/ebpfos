@@ -70,3 +70,30 @@ binding decisions and object paths:
 3,548 static native sites in compiled objects and 403 in admitted objects.
 The six new providers have candidate bindings in six roots for a fourth
 round. Runtime `D_L` remains unmeasured.
+
+The fourth pass reevaluated those six roots in one four-vCPU KVM batch:
+four BPF objects and one stock-verifier admission. The new admitted
+provider was `__lookup_slow`. The selected cohort became **867 compiled /
+167 admitted**, a **0/+1** change from round three. Its 867 compiled objects
+had 3,579 static native dispatch sites, and the 167 admitted objects had
+425. Raw: `results/u-closure-20261004/canonical-provider-round4/` and
+`selected-round4/`.
+
+The fifth pass reevaluated the only newly affected root, `lookup_slow`, in
+one four-vCPU KVM batch. Its BPF object failed the stock verifier, so the
+selected result stayed **867/167**. No further provider edge was activated;
+the generated `round6-functions.txt` is empty. Raw:
+`results/u-closure-20261004/canonical-provider-round5/` and
+`selected-round5/`. The final selected compiled objects have 3,600 static
+native dispatch sites, including a different unadmitted `lookup_slow`
+variant; admitted objects retain 425. Against the exact-image M2 standard
+result of 265/101, the fixed-point cut gains **602 compiled and 66 stock
+verifier admissions**. Each selected row gives the source object and static
+native sites. These are verifier load results, not BusyBox execution or a
+measured runtime `D_L`.
+
+The selector can now take prior split binding tables and write the next
+function frontier from newly admitted providers. The safe missing-BTF
+fallback remains compiled in its caller. This includes LTO-suffixed static
+symbols whose unsuffixed BTF name could identify a different native
+address; name stripping would not establish a valid native binding.

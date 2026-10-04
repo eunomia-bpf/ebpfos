@@ -33,7 +33,13 @@ def main():
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--provider", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--binding-table", type=Path, action="append", default=[],
+                        help="prior split binding table for the next dependency round")
+    parser.add_argument("--next-functions", type=Path,
+                        help="write roots importing newly admitted providers")
     args = parser.parse_args()
+    if args.next_functions and not args.binding_table:
+        parser.error("--next-functions requires --binding-table")
     base_input = json.loads((args.base / "inputs.json").read_text())
     provider_input = json.loads((args.provider / "inputs.json").read_text())
     for key in ("ir", "image", "link_unit"):
@@ -77,10 +83,26 @@ def main():
     write_table(args.out / "coverage.tsv", fields, chosen)
     write_table(args.out / "bindings.tsv", list(decisions[0]), decisions)
     (args.out / "inputs.json").write_text(json.dumps(base_input, indent=2) + "\n")
+    frontier = set()
+    if args.next_functions:
+        newly_admitted = {name for name in provider
+                          if base[name]["verified"] != "pass" and
+                          provider[name]["verified"] == "pass"}
+        roots = {row["id"]: row["function"] for row in chosen}
+        for table in args.binding_table:
+            with table.open(newline="") as stream:
+                for binding in csv.DictReader(stream, delimiter="\t"):
+                    if (binding["callee"] in newly_admitted and
+                            binding["binding"] in
+                            ("native_candidate", "compiled_missing_btf") and
+                            binding["id"] in roots):
+                        frontier.add(roots[binding["id"]])
+        args.next_functions.write_text("".join(name + "\n" for name in
+                                               sorted(frontier)))
     print(f"functions={len(chosen)} bpf={sum(row['bpf_codegen'] == 'pass' for row in chosen)} "
           f"verified={sum(row['verified'] == 'pass' for row in chosen)} "
           f"provider_variant={sum(row['variant'] == 'provider' for row in decisions)} "
-          f"reevaluated={len(provider)}")
+          f"reevaluated={len(provider)} next_roots={len(frontier)}")
 
 
 if __name__ == "__main__":
