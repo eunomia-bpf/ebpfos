@@ -901,3 +901,17 @@ zero roots unblocked, zero additional BPF compilations, verifier admissions,
 or composed BusyBox functions.** The last comparable standard-closure run
 remains 267/1,031 compiled and 101/1,031 admitted; no new KVM batch or
 canonical rerun was due because no executable recipe landed.
+
+## Pinned-image INVLPG service ABI check (2026-10-04)
+
+The pinned matching image contains both the INVLPG descriptor (BTF ID
+29733) and its direct effect service (BTF ID 29754), but **both** have
+`u64(u8 *)` BTF signatures. The source `flush_tlb_one_user` instruction
+has an `i64` linear-address operand. The image's service therefore cannot
+serve as a scalar-address compatibility path; a scalar-to-pointer cast
+would not supply verifier-checked pointer provenance. The image-bound
+`u64(u64)` descriptor check remains correct. Raw queries are in
+`results/p-kop-opcodes/invlpg-service-compat-20261004/btf-abi.txt`.
+No recipe or lowering changed, so there was no new four-vCPU opcode batch
+or canonical rerun. **Movement: zero roots unblocked, zero additional BPF
+compilations, verifier admissions, or composed BusyBox functions.**
