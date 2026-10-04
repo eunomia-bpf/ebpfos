@@ -175,6 +175,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
             calls[row[2]].add(row[3])
     sources = {}
     tables = defaultdict(lambda: {"type": "", "slots": set(),
+                                  "slot_sites": set(),
                                   "stores": set(), "store_sites": set(),
                                   "static_store_sites": set(),
                                   "call_users": set(),
@@ -189,9 +190,10 @@ def generate(ownership, ops, btf, bpftool, busybox):
         elif kind == "signature" and len(row) == 5:
             signatures[row[2]] = row[3]
         elif kind == "table" and len(row) == 6:
-            _, _, table, typ, _, fn = row
+            _, _, table, typ, index, fn = row
             tables[table]["type"] = typ
             tables[table]["slots"].add(fn)
+            tables[table]["slot_sites"].add((int(index), fn))
         elif kind == "table_use" and len(row) == 9:
             if row[4] == "store":
                 tables[row[3]]["stores"].add(row[2])
@@ -221,11 +223,36 @@ def generate(ownership, ops, btf, bpftool, busybox):
         matches = {entry["version"] for entry in versions.get(name, [])}
         return next(iter(matches)) if len(matches) == 1 else None
 
+    btf_slots = defaultdict(set)
+    for name, layouts in versions.items():
+        if type_version(name) is None:
+            continue
+        for layout in layouts:
+            for index, field in enumerate(layout["fields"]):
+                btf_slots[(index, field[1])].add(name)
+
+    resolved_table_types = {}
+    for table, item in tables.items():
+        known = [(index, fn) for index, fn in item["slot_sites"]
+                 if btf_functions.get(fn)]
+        matches = Counter()
+        for index, fn in known:
+            candidates = set().union(*(
+                btf_slots[(index, f"ptr({entry['prototype']})")]
+                for entry in btf_functions[fn]))
+            matches.update(candidates)
+        best = max(matches.values(), default=0)
+        winners = {name for name, count in matches.items() if count == best}
+        nominal = item["type"].removeprefix("struct.")
+        winner = (nominal if nominal in winners else
+                  next(iter(winners)) if len(winners) == 1 else None)
+        resolved_table_types[table] = winner if best and best == len(known) else None
+
     def ops_interface(table):
         ir_type = tables[table]["type"]
-        name = ir_type.removeprefix("struct.") if ir_type.startswith("struct.") else ir_type
-        return {"ir_type": ir_type, "btf_type": name if name in versions else None,
-                "btf_type_version": type_version(name),
+        name = resolved_table_types[table]
+        return {"ir_type": ir_type, "btf_type": name,
+                "btf_type_version": type_version(name) if name else None,
                 "btf_type_ids": [entry["btf_id"] for entry in versions.get(name, [])]}
 
     unversioned = sorted(struct for struct in writers if type_version(struct) is None)
@@ -234,16 +261,14 @@ def generate(ownership, ops, btf, bpftool, busybox):
 
     def typed_store(table, site, static=False):
         fn, ir_type, index, offset, size = site
-        table_type = tables[table]["type"]
-        if not ir_type.startswith("struct.") or not table_type.startswith("struct.") or \
+        table_type = resolved_table_types[table]
+        if not ir_type.startswith("struct.") or table_type is None or \
                 index < 0 or offset < 0 or size < 0:
-            return None
-        if type_version(table_type.removeprefix("struct.")) is None:
             return None
         struct = ir_type.removeprefix("struct.")
         if struct not in writers or (not static and fn not in writers[struct]):
             return None
-        target = f"struct {table_type.removeprefix('struct.')})"
+        target = f"struct {table_type})"
         matches = {(entry["version"], entry["fields"][index][0])
                    for entry in versions.get(struct, [])
                    if entry["size"] == size and index < len(entry["fields"]) and

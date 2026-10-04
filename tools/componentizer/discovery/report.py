@@ -50,7 +50,7 @@ def render(manifest, out):
     table(out / "unresolved-imports.tsv", ("importer", "exporter", "symbol", "reason"),
           manifest["unresolved_cross_component_imports"])
     table(out / "unassigned-ops.tsv", ("table", "reason", "candidate_types"),
-          ((item["table"], item["reason"], ",".join(item.get("types", [])))
+          ((item["table"], item["reason"], ",".join(item.get("types", [])) or "<none>")
            for item in manifest["unassigned_ops_tables"]))
     table(out / "callback-registrations.tsv",
           ("registrar", "api", "argument_index", "callback", "occurrences", "status",
@@ -134,7 +134,8 @@ def render(manifest, out):
         f"  **{summary['tables_without_binding_evidence']}** table definitions have no observed binding.",
         f"  Of those, **{summary['tables_with_compiler_retention_only']}** have only",
         "  compiler-retention references, not runtime registration evidence.",
-        f"  **{summary['assigned_tables_with_btf_type']}** bound candidates have a unique BTF type version.",
+        f"  **{summary['assigned_tables_with_btf_type']}** assigned tables have a unique BTF type",
+        "  corroborated by all available callback slots; the rest remain untyped candidates.",
         f"  **{summary['assigned_tables_with_typed_store_owner']}** table owners follow an exact",
         f"  IR store into a matching BTF field; **{summary['assigned_tables_with_typed_initializer_owner']}**",
         "  follow a typed initializer field; remaining links use writer overlap.",

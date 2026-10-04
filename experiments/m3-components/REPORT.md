@@ -7,37 +7,38 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   writer candidates: **817**; shared or
   unresolved types: **418**.
   BTF typedefs name **131** anonymous struct layouts.
-- Functions per component: median **3**;
+- Functions per component: median **4**;
   maximum **941**. Every component's count is in `components.tsv`.
 - Struct fields with exact recorded accesses: **7896**;
   **1400** fields have writers in multiple source files.
   **343** exact E2 offsets lack a BTF field name and are listed
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
-- Binding-evidenced ops-table candidates: **1016**; unassigned or tied tables:
-  **1604**.
-  Of the bound candidates, **140** have a direct
-  store, **805** have an exact typed initializer field,
-  and **877** occur in a global initializer;
+- Binding-evidenced ops-table candidates: **499**; unassigned or tied tables:
+  **2121**.
+  Of the bound candidates, **142** have a direct
+  store, **286** have an exact typed initializer field,
+  and **358** occur in a global initializer;
   **782** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **1016** bound candidates have a unique BTF type version.
-  **86** table owners follow an exact
-  IR store into a matching BTF field; **776**
+  **275** assigned tables have a unique BTF type
+  corroborated by all available callback slots; the rest remain untyped candidates.
+  **87** table owners follow an exact
+  IR store into a matching BTF field; **54**
   follow a typed initializer field; remaining links use writer overlap.
-  **8** tables have multiple typed field targets and no single assignment.
-- BTF-typed cross-component import edges: **13929**;
+  **6** tables have multiple typed field targets and no single assignment.
+- BTF-typed cross-component import edges: **14805**;
   unresolved type edges: **176**.
-  **9096** of
-  **11157** distinct BTF function signatures carry named object
+  **8689** of
+  **10644** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **61**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **574/1031**;
+- BusyBox functions assigned to at least one candidate: **575/1031**;
   assigned to multiple: **235**;
-  unassigned: **457**.
+  unassigned: **456**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
@@ -46,20 +47,20 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 | Object type | Member functions | Ops tables | Ownership |
 | --- | ---: | ---: | --- |
 | `list_head` | 941 | 5 | shared_or_unresolved |
-| `task_struct` | 702 | 17 | shared_or_unresolved |
-| `trace_event_call` | 433 | 208 | shared_or_unresolved |
-| `tracepoint` | 314 | 312 | single_source_candidate |
+| `task_struct` | 700 | 16 | shared_or_unresolved |
 | `inode` | 266 | 44 | shared_or_unresolved |
-| `pt_regs` | 256 | 0 | shared_or_unresolved |
-| `trace_event` | 237 | 221 | single_source_candidate |
+| `pt_regs` | 259 | 1 | shared_or_unresolved |
 | `perf_event` | 152 | 0 | shared_or_unresolved |
 | `seq_file` | 135 | 3 | shared_or_unresolved |
-| `file` | 133 | 8 | shared_or_unresolved |
+| `file` | 127 | 7 | shared_or_unresolved |
 | `rq` | 124 | 2 | shared_or_unresolved |
 | `ma_state` | 115 | 0 | shared_or_unresolved |
 | `vm_area_struct` | 99 | 7 | shared_or_unresolved |
 | `super_block` | 91 | 13 | shared_or_unresolved |
 | `bpf_insn` | 88 | 22 | shared_or_unresolved |
+| `kobject` | 79 | 1 | shared_or_unresolved |
+| `cpu_hw_events` | 78 | 1 | shared_or_unresolved |
+| `wait_queue_entry` | 78 | 0 | shared_or_unresolved |
 
 `manifest.json.gz` holds every BTF struct layout hash, exact field
 reader/writer set, component member,

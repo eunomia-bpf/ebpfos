@@ -29,13 +29,16 @@ def fixture(directory, extra_field):
         {"id": 8, "kind": "STRUCT", "name": "missing", "size": 16,
          "members": [{"name": "value", "type_id": 1, "bits_offset": 0},
                      {"name": "ops", "type_id": 10, "bits_offset": 64}]},
-        {"id": 9, "kind": "STRUCT", "name": "state_ops", "size": 8,
-         "members": []},
+        {"id": 9, "kind": "STRUCT", "name": "state_ops", "size": 16,
+         "members": [{"name": "first", "type_id": 11, "bits_offset": 0},
+                     {"name": "second", "type_id": 11, "bits_offset": 64}]},
         {"id": 10, "kind": "PTR", "name": "(anon)", "type_id": 9},
         {"id": 11, "kind": "PTR", "name": "(anon)", "type_id": 3},
         {"id": 12, "kind": "FUNC_PROTO", "name": "(anon)", "ret_type_id": 1,
          "params": [{"name": "callback", "type_id": 11}]},
         {"id": 13, "kind": "FUNC", "name": "register_state", "type_id": 12},
+        {"id": 16, "kind": "FUNC", "name": "write_state2", "type_id": 3},
+        {"id": 17, "kind": "FUNC", "name": "write_state3", "type_id": 3},
     ]}))
     return path
 
@@ -72,14 +75,16 @@ def main():
             "PPLAN\tfunction_source\tunit\twrite_other\t/src/driver/other.c\n"
             "PPLAN\tfunction_source\tunit\twrite_missing\t/src/driver/missing.c\n"
             "PPLAN\ttable\tunit\tstate_ops\tstruct.state_ops\t0\twrite_state\n"
-            "PPLAN\ttable\tunit\tother_ops\tstruct.state_ops\t0\twrite_state2\n"
-            "PPLAN\ttable\tunit\tother_ops\tstruct.state_ops\t1\twrite_state3\n"
+            "PPLAN\ttable\tunit\tother_ops\tstruct.wrong_alias\t0\twrite_state2\n"
+            "PPLAN\ttable\tunit\tother_ops\tstruct.wrong_alias\t1\twrite_state3\n"
             "PPLAN\ttable\tunit\tunbound_ops\tstruct.state_ops\t0\twrite_state\n"
+            "PPLAN\ttable\tunit\tuntyped_ops\tstruct.wrong_alias\t3\twrite_state\n"
             "PPLAN\ttable_use\tunit\twrite_state\tstate_ops\tstore\tstruct.state\t0\t0\t8\n"
             "PPLAN\ttable_use\tunit\twrite_other\tother_ops\tstore\tstruct.other\t1\t8\t16\n"
             "PPLAN\ttable_use\tunit\tread_state\tstate_ops\tcall_arg\tregister_ops\t0\t-1\t-1\n"
             "PPLAN\ttable_use\tunit\tread_state\tunbound_ops\tcall_arg\tunknown_use\t0\t-1\t-1\n"
             "PPLAN\ttable_binding\tunit\tstate_ops\tstate_descriptor\n"
+            "PPLAN\ttable_binding\tunit\tuntyped_ops\tstate_descriptor\n"
             "PPLAN\ttable_binding\tunit\tunbound_ops\tllvm.compiler.used\n"
             "PPLAN\ttable_static_store\tunit\tunbound_ops\tstruct.state\t"
             "0\t0\t4\tllvm.compiler.used\n")
@@ -226,13 +231,17 @@ def main():
         assert component["ops_tables"][0]["static_bindings"] == ["state_descriptor"]
         assert component["ops_tables"][0]["btf_type"] == "state_ops"
         assert component["ops_tables"][0]["btf_type_version"]
+        untyped = next(t for t in component["ops_tables"]
+                       if t["symbol"] == "untyped_ops")
+        assert untyped["btf_type"] is None and untyped["btf_type_version"] is None
         assert component["member_functions"] == ["write_state", "write_state2",
                                                  "write_state3"]
         other = next(c for c in old["components"] if c["object_type"] == "other")
         assert other["ops_tables"][0]["symbol"] == "other_ops"
+        assert other["ops_tables"][0]["btf_type"] == "state_ops"
         assert other["ops_tables"][0]["assignment_basis"] == "typed_store"
         assert other["ops_tables"][0]["registration_sites"][0]["typed_target"]["field"] == "ops"
-        assert old["summary"]["assigned_tables_with_binding_evidence"] == 2
+        assert old["summary"]["assigned_tables_with_binding_evidence"] == 3
         assert old["summary"]["assigned_tables_with_typed_store_owner"] == 1
         assert old["summary"]["tables_without_binding_evidence"] == 1
         assert old["summary"]["tables_with_compiler_retention_only"] == 1

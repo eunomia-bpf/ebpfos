@@ -927,7 +927,7 @@ ttwu_do_activate	3	struct:rq,struct:rq_flags,struct:task_struct
 ttwu_queue_wakelist	2	struct:rq,struct:task_struct
 tty_kref_put	1	struct:tty_struct
 tty_ldisc_ref_wait	0	<unassigned>
-tty_port_default_wakeup	0	<unassigned>
+tty_port_default_wakeup	1	struct:tty_port
 tty_port_tty_get	0	<unassigned>
 tty_update_time	1	struct:inode
 tty_wakeup	0	<unassigned>
