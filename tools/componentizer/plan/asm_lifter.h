@@ -232,7 +232,7 @@ static bool supported(StringRef opcode, const MCInst &instruction) {
     // Register-count shifts encode as SHL32r1_ND (BMI2) or SHL32rCL, never
     // SHL32rr, so shift counts reach this table only as immediates (ri) or a
     // fixed 1 (r1); ri8 covers the byte-immediate arithmetic encodings.
-    for (StringRef operation : {"ADD", "SUB", "AND", "OR", "XOR",
+    for (StringRef operation : {"ADD", "ADC", "SUB", "AND", "OR", "XOR",
                                 "SHL", "SHR", "SAR"})
       if ((opcode == operation.str() + stem + "rr" ||
            opcode == operation.str() + stem + "ri" ||
@@ -293,6 +293,102 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
     filled = builder.CreateOr(filled, builder.CreateLShr(filled, shift));
   return builder.CreateSub(builder.getIntN(bits, bits),
                            populationCount(builder, filled));
+}
+
+static bool liftWideMultiply(CallBase *call, InlineAsm *assembly,
+                             std::string *liftedOpcode = nullptr) {
+  auto *resultType = dyn_cast<StructType>(call->getType());
+  if (!isa<CallInst>(call) || assembly->hasSideEffects() || !resultType ||
+      resultType->getNumElements() != 2 ||
+      !resultType->getElementType(0)->isIntegerTy(64) ||
+      !resultType->getElementType(1)->isIntegerTy(64) ||
+      call->arg_size() != 2 ||
+      !call->getArgOperand(0)->getType()->isIntegerTy(64) ||
+      !call->getArgOperand(1)->getType()->isIntegerTy(64))
+    return false;
+  std::vector<BoundOperand> operands;
+  unsigned output = 0, argument = 0;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{cc}"))
+        return false;
+      continue;
+    }
+    if (constraint.isIndirect || constraint.isMultipleAlternative) return false;
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput) {
+      if (constraint.Codes.size() != 1 ||
+          constraint.Codes.front() != (output == 0 ? "{ax}" : "{dx}") ||
+          output >= 2)
+        return false;
+      bound.text = output++ == 0 ? "%rax" : "%rdx";
+    } else if (constraint.Type == InlineAsm::isInput) {
+      if (argument >= 2) return false;
+      if (argument == 0 &&
+          ((constraint.Codes.size() == 1 &&
+            constraint.Codes.front() == "r") ||
+           (constraint.Codes.size() == 2 &&
+            constraint.Codes[0] == "r" && constraint.Codes[1] == "m"))) {
+        bound.text = "%r12";
+      } else if (argument == 1 && constraint.Codes.size() == 1 &&
+                 constraint.Codes.front() == "0") {
+        bound.text = "%rax";
+      } else {
+        return false;
+      }
+      ++argument;
+    } else {
+      return false;
+    }
+    operands.push_back(std::move(bound));
+  }
+  if (output != 2 || argument != 2 || operands.size() != 4) return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1)
+    return false;
+  const MCInst &instruction = instructions.front();
+  if (instruction.getFlags() ||
+      instructionInfo->getName(instruction.getOpcode()) != "MUL64r" ||
+      instruction.getNumOperands() != 1 ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
+          "R12")
+    return false;
+  if (liftedOpcode) *liftedOpcode = "MUL64r";
+  IRBuilder<> builder(call);
+  Value *a = call->getArgOperand(1), *b = call->getArgOperand(0);
+  Value *mask = builder.getInt64(0xffffffffULL);
+  Value *a0 = builder.CreateAnd(a, mask);
+  Value *a1 = builder.CreateLShr(a, 32);
+  Value *b0 = builder.CreateAnd(b, mask);
+  Value *b1 = builder.CreateLShr(b, 32);
+  Value *p00 = builder.CreateMul(a0, b0);
+  Value *p01 = builder.CreateMul(a0, b1);
+  Value *p10 = builder.CreateMul(a1, b0);
+  Value *p11 = builder.CreateMul(a1, b1);
+  Value *middle = builder.CreateAdd(builder.CreateLShr(p00, 32),
+      builder.CreateAdd(builder.CreateAnd(p01, mask),
+                        builder.CreateAnd(p10, mask)));
+  Value *low = builder.CreateOr(builder.CreateAnd(p00, mask),
+                                builder.CreateShl(middle, 32));
+  Value *high = builder.CreateAdd(p11,
+      builder.CreateAdd(builder.CreateLShr(p01, 32),
+      builder.CreateAdd(builder.CreateLShr(p10, 32),
+                        builder.CreateLShr(middle, 32))));
+  Value *result = builder.CreateInsertValue(PoisonValue::get(resultType), low, 0);
+  result = builder.CreateInsertValue(result, high, 1);
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
 }
 
 static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
@@ -797,6 +893,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
 }
 
 static bool lift(CallBase *call, InlineAsm *assembly) {
+  if (liftWideMultiply(call, assembly)) return true;
   if (liftCmpxchg(call, assembly)) return true;
   if (liftXadd(call, assembly)) return true;
   if (liftMemoryRmw(call, assembly)) return true;
@@ -815,9 +912,11 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
   std::set<std::string> initialized;
   for (const auto &[reg, value] : registers)
     if (value) initialized.insert(reg);
+  bool carryReady = false;
   for (const MCInst &instruction : instructions) {
     StringRef opcode = instructionInfo->getName(instruction.getOpcode());
     if (!supported(opcode, instruction)) return false;
+    if (opcode.starts_with("ADC") && !carryReady) return false;
     for (const MCOperand &operand : instruction)
       if (operand.isReg() &&
           registerKey(registerInfo->getName(operand.getReg())).empty())
@@ -830,6 +929,12 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
     }
     initialized.insert(registerKey(
         registerInfo->getName(instruction.getOperand(0).getReg())));
+    if (opcode.starts_with("ADD") || opcode.starts_with("SUB") ||
+        opcode.starts_with("ADC") || opcode.starts_with("AND") ||
+        opcode.starts_with("OR") || opcode.starts_with("XOR"))
+      carryReady = true;
+    else if (!opcode.starts_with("MOV") && !opcode.starts_with("NOT"))
+      carryReady = false;
   }
   if (!initialized.count(operands.front().reg)) return false;
   IRBuilder<> builder(call);
@@ -845,6 +950,7 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
       return builder.CreateZExt(value, builder.getIntNTy(bits));
     return value;
   };
+  Value *carry = builder.getFalse();
   for (const MCInst &instruction : instructions) {
     StringRef opcode = instructionInfo->getName(instruction.getOpcode());
     unsigned bits = opcode.contains("64") ? 64 : 32;
@@ -872,11 +978,28 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
       left = read(instruction.getOperand(1), bits);
       right = read(instruction.getOperand(2), bits);
       if (!left || !right) return false;
-      if (opcode.starts_with("ADD")) result = builder.CreateAdd(left, right);
-      else if (opcode.starts_with("SUB")) result = builder.CreateSub(left, right);
-      else if (opcode.starts_with("AND")) result = builder.CreateAnd(left, right);
-      else if (opcode.starts_with("OR")) result = builder.CreateOr(left, right);
-      else if (opcode.starts_with("XOR")) result = builder.CreateXor(left, right);
+      if (opcode.starts_with("ADD") || opcode.starts_with("ADC")) {
+        Value *base = builder.CreateAdd(left, right);
+        result = opcode.starts_with("ADC") ?
+            builder.CreateAdd(base, builder.CreateZExt(carry, left->getType())) :
+            base;
+        Value *overflow = builder.CreateICmpULT(base, left);
+        carry = opcode.starts_with("ADC") ?
+            builder.CreateOr(overflow, builder.CreateICmpULT(result, base)) :
+            overflow;
+      } else if (opcode.starts_with("SUB")) {
+        result = builder.CreateSub(left, right);
+        carry = builder.CreateICmpULT(left, right);
+      } else if (opcode.starts_with("AND")) {
+        result = builder.CreateAnd(left, right);
+        carry = builder.getFalse();
+      } else if (opcode.starts_with("OR")) {
+        result = builder.CreateOr(left, right);
+        carry = builder.getFalse();
+      } else if (opcode.starts_with("XOR")) {
+        result = builder.CreateXor(left, right);
+        carry = builder.getFalse();
+      }
       else {
         Value *shift = builder.CreateAnd(right, builder.getIntN(bits, bits - 1));
         if (opcode.starts_with("SHL")) result = builder.CreateShl(left, shift);

@@ -50,6 +50,9 @@ static void probe(const std::vector<std::string> &fields) {
   if (resultText == "{ i8, i32 }")
     result = StructType::get(Type::getInt8Ty(context),
                              Type::getInt32Ty(context));
+  if (resultText == "{ i64, i64 }")
+    result = StructType::get(Type::getInt64Ty(context),
+                             Type::getInt64Ty(context));
   if (!result) { reject(); return; }
   StringRef argumentsText = StringRef(signature).drop_front(open + 2).drop_back();
   SmallVector<Type *> types;
@@ -96,6 +99,10 @@ static void probe(const std::vector<std::string> &fields) {
   if (result->isVoidTy()) builder.CreateRetVoid();
   else builder.CreateRet(call);
   std::string memoryOpcode;
+  if (asm_lifter::liftWideMultiply(call, assembly, &memoryOpcode)) {
+    std::cout << id << "\tyes\t" << memoryOpcode << '\n';
+    return;
+  }
   if (asm_lifter::liftCmpxchg(call, assembly, &memoryOpcode)) {
     std::cout << id << "\tyes\t" << memoryOpcode << '\n';
     return;

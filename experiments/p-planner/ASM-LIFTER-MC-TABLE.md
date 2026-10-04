@@ -178,3 +178,48 @@ object outcomes changed: `___task_rq_lock` gained one; `_raw_read_lock`,
 form in its direct-call closure, so the attributable movement for XADD is
 **+0 compiled / +0 admitted**. The admitted set is unchanged. Raw coverage:
 `results/p-asm-lifter-20261003/xadd-full/btf-merged/coverage.tsv`.
+
+## Unsigned 64-bit wide multiply
+
+The MC lifter now binds the implicit AX/DX pair and the tied AX input for
+parsed `MUL64r`. Four 32-bit partial products produce the low and high 64-bit
+halves using only 64-bit LLVM arithmetic, which LLVM 18 can emit for BPF.
+The original x86 `mulq` and lifted IR matched both halves on 100,000 seeded
+input pairs; the lifted fixture emitted BPF ELF. A different opcode and a
+section-bearing template remained inline asm. The MC probe newly accepts
+only form 713 (`MUL64r`, four inventory sites). Raw native fixture:
+`tools/componentizer/plan/test_asm_mul64.py`.
+
+The latest residue still starts with these unlifted opcode classes; counts
+are reachable sites and selected BusyBox roots, not mutually exclusive first
+failures:
+
+| Unlifted MC opcode | Sites | Affected BusyBox roots |
+| --- | ---: | ---: |
+| `ADD32mr` (`%gs`) | 17 | 645 |
+| `CALL64pcrel32` | 12 | 641 |
+| `MOV32rs` | 9 | 642 |
+| `LEA64r` | 8 | 66 |
+| `MOV64rd` | 6 | 641 |
+| `MOV64rc` | 5 | 641 |
+| `WRPKRUr` | 5 | 16 |
+| `MOV64cr` | 5 | 641 |
+| `OR16mr` (`%gs`) | 5 | 642 |
+| `MOV32mr` (`%gs`) | 5 | 642 |
+
+Parsed scalar ADD now carries its unsigned overflow flag into a subsequent
+`ADC` MC opcode. Both 32- and 64-bit carry chains lower to integer IR;
+the MC probe newly accepts forms 944 (`ADD32rr,ADC32ri`, one inventory
+site) and 946 (`ADD64rr,ADC64ri8`, two inventory sites). Native original
+and lifted functions matched on 100,000 seeded inputs plus edge values for
+`ADC32ri8`, `ADC32ri`, `ADC64ri8`, and `ADC64rr`; all emitted
+BPF ELF. An ADC with no preceding defined carry and a section-bearing
+template remained inline asm. Raw differential output:
+`results/p-asm-lifter-20261003/mul64-full/adc-native-differential.log`.
+
+The frozen full-set trial began with only form 713 changed in its lowering
+table, but stopped before guest execution when the pinned IR and matching
+image disappeared from `/tmp`. Its saved partial coverage is **not** a set
+result. The last complete same-image result remains **258/999 compiled and
+100/999 stock-verifier admitted**, before these MUL/ADC rules. A new full
+trial must use bytes matching `experiments/m2-busybox-set/canonical.json`.
