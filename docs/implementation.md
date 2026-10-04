@@ -9,8 +9,13 @@ Raw evidence goes under `results/<run>/` (untracked).
 Fully automatic compilation of existing kernel code into eBPF components that
 run on the stock verifier and take over live objects. Main metric: of the
 kernel functions a BusyBox run executes (one canonical matching-image set,
-`experiments/m2-busybox-set/STATUS.md`), how many compile to BPF, pass the
-stock verifier, and run composed in KVM with output identical to native.
+`experiments/m2-busybox-set/STATUS.md`), how many run composed in KVM in
+place of their native version with output identical to native. Compiled and
+verifier-admitted counts are supporting numbers. Each function is its own
+unit: callees that exist natively are imports (compiled export when
+available, otherwise a counted native call), so progress accumulates per
+function instead of per call tree. Canonical inputs live on the PVC, never
+under `/tmp`.
 
 ## Current numbers (2026-10-04)
 
