@@ -17,6 +17,8 @@ def main():
     versions = json.loads((args.run / "versions.json").read_text())
     log = (args.run / "guest.log").read_text()
     kernel = one(r"Linux version ([^\s]+)", log)
+    bpf_compiler = (args.run / "bpf-compiler.txt").read_text().splitlines()[0]
+    fixture_compiler = (args.run / "fixture-compiler.txt").read_text().splitlines()[0]
     stage = one(r"^G_PIPE_VERSION_STAGE from=(\w+) to=(\w+) length=(\d+) "
                 r"owner=(\d+) child=(\d+) migrated=(\d+)", log)
     if stage[:2] != (versions["from"], versions["to"]):
@@ -26,10 +28,18 @@ def main():
     if re.findall(r"^G_PIPE_VERSION_GATE queued=(\d+) blocked=(\d+)", log,
                   re.MULTILINE) != [("1", "1"), ("1", "1")]:
         raise ValueError("file writer was not gated in both trials")
-    for phase in ("PROBE", "MUTATE", "DIRTY"):
-        actual, expected = one(rf"^G_PIPE_VERSION_{phase} retval=(\d+) expected=(\d+)", log)
-        if actual != expected:
-            raise ValueError(f"candidate {phase.lower()} failed")
+    publication = one(r"^G_PIPE_VERSION_PUBLISH old_epoch=(\d+) new_epoch=(\d+) "
+                      r"rollback_epoch=(\d+)", log)
+    if publication != ("1", "2", "3"):
+        raise ValueError("publication did not advance through old, new and rollback epochs")
+    for phase in ("PUBLISHED_OLD", "PROBE", "MUTATE", "DIRTY", "PUBLISHED_ROLLBACK"):
+        actual, expected, epoch = one(
+            rf"^G_PIPE_VERSION_{phase} retval=(\d+) expected=(\d+) epoch=(\d+)", log)
+        wanted_epoch = "1" if phase == "PUBLISHED_OLD" else \
+                       "3" if phase == "PUBLISHED_ROLLBACK" else "2"
+        if actual != expected or epoch != wanted_epoch or \
+                (phase.startswith("PUBLISHED_") and actual != stage[2]):
+            raise ValueError(f"published accessor {phase.lower()} failed")
     normal = one(r"^G_PIPE_VERSION_ROLLBACK native_bytes=(\d+) candidate_discarded=(\d+)", log)
     fault = one(r"^G_PIPE_VERSION_FAULT_ROLLBACK native_bytes=(\d+) candidate_discarded=(\d+)", log)
     migrated, error = one(r"^G_PIPE_VERSION_FAULT migrated=(\d+) error=(\w+)", log)
@@ -61,11 +71,25 @@ migration path. G gates both live pipe FDs and exports the connected graph
 at quiesce. `gm_relayout_owned` migrates all **{stage[5]}** buffer entries,
 repointing `{owner['type']}.{owner['field']}` at BTF byte offset {owner['offset']}.
 The selected entry contains {stage[2]} copied bytes; owner and child arena
-offsets are {stage[3]} and {stage[4]}. Stock-verifier-admitted BPF checks owner
-reachability, reads the copied and added fields, mutates both and reads back
-the result. A concurrent pipe writer remains gated during migration.
+offsets are {stage[3]} and {stage[4]}.
+BPF compiler: `{bpf_compiler}`.
+Fixture compiler: `{fixture_compiler}`. The guest's stock verifier
+admits the accessors and the caller through the existing L1 root-call kfunc.
+Arena compat provides isolation, not verification of the migrated graph.
+A concurrent pipe writer remains gated during migration and publication.
 
-Abort discards the dirty candidate and resumes native execution. The read
+The caller keeps its loaded program while L1 publishes generated old-layout
+accessors at epoch **{publication[0]}**, then the new-layout accessors at epoch
+**{publication[1]}**. Root calls check the observed publication epoch and owner
+reachability; they read the copied and added fields, mutate both, and read back
+the mutation. Rollback publishes a fresh old-layout package over the preserved
+original graph at epoch **{publication[2]}** and reads the original copied field.
+Admission grants are single-use: the first attempt to reuse the old grant
+failed with `EALREADY`; rollback therefore loads and seals a fresh package,
+using separate maps. The earlier libbpf prototype mismatch was resolved by
+generating the caller's complete kfunc types from this guest's BTF.
+
+After package rollback, the fixture releases G and resumes native execution. The read
 returns all **{normal[0]}** original bytes including the queued writer's byte.
 On a fresh live pipe, an injected short target fails after **{migrated}**
 migrated entries with `{error}` before candidate installation; native
@@ -73,11 +97,12 @@ rollback again returns **{fault[0]}** bytes. Both trial return codes and the
 guest exit status are zero. Raw output is in `{args.run}`; large build
 artifacts remain in `.build/m3-g-migrate/`.
 
-This is connected state staging and rollback, not published provider
-replacement. The generated pipe read/write provider still has unresolved
-lock/wait/wake and lifetime effects. External references are not all migrated.
-Arena compat provides isolation, not verification; only the diagnostic BPF
-probe and mutation programs are admitted by the stock verifier here.
+Publication and rollback are measured for generated diagnostic state
+accessors over the G-exported graph. The original pipe read/write provider
+still has unresolved lock/wait/wake and lifetime effects; its methods are
+not replaced by these accessors. External references are not all migrated,
+and native page references remain borrowed. This step adds no compiled kernel
+functions or composed BusyBox functions; the component census is unchanged.
 """)
 
 

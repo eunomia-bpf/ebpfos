@@ -243,6 +243,72 @@ def bind_component(report, old_name, manifest):
     return report
 
 
+def provider_source(report, probe_path):
+    """Generate diagnostic providers using the BTF-selected copied/new fields."""
+    source = probe_path.read_text()
+    source = source[:source.index("static __attribute__((noinline)) u32 digest")]
+    source += """
+/* Generated diagnostic accessor; field offsets come from matching BTF. */
+#include "gm-version-layout.h"
+#ifdef GM_PROVIDER_OLD
+#undef GM_NEW_SIZE
+#define GM_NEW_SIZE GM_OLD_SIZE
+#undef GM_OBSERVED_OFFSET
+#define GM_OBSERVED_OFFSET GM_OBSERVED_OLD_OFFSET
+#endif
+struct gm_frame {
+    u32 version, flags; u64 method_id, object_id, epoch;
+    u32 input_size, output_capacity; u8 input[128];
+    int status; u32 output_size; u8 output[128];
+};
+SEC("syscall") int gm_version_provider(struct gm_frame *frame)
+{
+    u64 handle = frame->object_id, owner_handle = handle + 1;
+    u32 *offset = map_lookup(&z_component_roots, &handle);
+    u32 *owner_offset = map_lookup(&z_component_roots, &owner_handle);
+    u8 __arena *root;
+    u64 start, added = 0, copied;
+    if (frame->version != 1 || frame->input_size || frame->output_capacity < 8 ||
+        (frame->method_id != 1 && frame->method_id != 2) ||
+        !offset || !*offset || !owner_offset || !*owner_offset) return 22;
+    asm volatile("" : : "r"(&arena) : "memory");
+    start = *(u64 __arena *)(arena_address(*owner_offset) + GM_OWNER_POINTER_OFFSET);
+    if (*offset < start || *offset - start >= 4096 ||
+        (*offset - start) % GM_NEW_SIZE) return 22;
+    root = arena_address(*offset);
+#if GM_OBSERVED_SIZE == 4
+    copied = *(u32 __arena *)(root + GM_OBSERVED_OFFSET);
+#else
+    copied = *(u64 __arena *)(root + GM_OBSERVED_OFFSET);
+#endif
+#ifndef GM_PROVIDER_OLD
+    added = *(u64 __arena *)(root + GM_ADDED_OFFSET);
+    if (frame->method_id == 2) {
+        copied++; added++;
+        *(u64 __arena *)(root + GM_ADDED_OFFSET) = added;
+#if GM_OBSERVED_SIZE == 4
+        *(u32 __arena *)(root + GM_OBSERVED_OFFSET) = copied;
+#else
+        *(u64 __arena *)(root + GM_OBSERVED_OFFSET) = copied;
+#endif
+    }
+#else
+    if (frame->method_id == 2) return 22;
+#endif
+    copied ^= added;
+    frame->status = 0;
+    frame->output_size = 8;
+    __builtin_memcpy(frame->output, &copied, 8);
+    return 0;
+}
+char gm_license[] SEC("license") = "GPL";
+"""
+    if not report["owner"] or not report["observed"] or \
+            len(report["added"]) != 1 or report["added"][0][2] != 8:
+        raise ValueError("diagnostic provider needs an owner, scalar observation and eight-byte addition")
+    return source
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bpftool", type=Path, required=True)
@@ -258,6 +324,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--bpf-out", type=Path,
                         help="macro-only header for a BPF consumer of one added field")
+    parser.add_argument("--provider-out", type=Path,
+                        help="generate old/new diagnostic accessors, not source kernel methods")
     args = parser.parse_args()
     source, report = migration(args.bpftool, args.old_btf, args.new_btf,
                                args.old_type, args.new_type, args.observe_field,
@@ -273,12 +341,17 @@ def main():
         _, offset, size = report["added"][0]
         args.bpf_out.write_text(f"#define GM_ADDED_OFFSET {offset}\n"
                                 f"#define GM_ADDED_SIZE {size}\n"
+                                f"#define GM_OLD_SIZE {report['old_size']}\n"
                                 f"#define GM_NEW_SIZE {report['new_size']}\n" +
                                 (f"#define GM_OWNER_POINTER_OFFSET {report['owner']['offset']}\n"
                                  if report["owner"] else "") +
                                 (f'#define GM_OBSERVED_OFFSET {report["observed"]["new_offset"]}\n'
+                                 f'#define GM_OBSERVED_OLD_OFFSET {report["observed"]["old_offset"]}\n'
                                  f'#define GM_OBSERVED_SIZE {report["observed"]["size"]}\n'
                                  if report["observed"] else ""))
+    if args.provider_out:
+        probe = Path(__file__).resolve().parents[3] / "experiments/g-migrate/arena-probe.bpf.c"
+        args.provider_out.write_text(provider_source(report, probe))
     print(json.dumps(report, sort_keys=True))
 
 

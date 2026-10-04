@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Migrate a live G-exported pipe buffer array at quiesce, then abort to native. */
-#include <bpf/bpf.h>
-#include <bpf/libbpf.h>
+/* Migrate a live G-exported pipe array, publish diagnostic accessors, roll back. */
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_fops_route.h>
@@ -18,6 +16,7 @@
 #include "pipe-buffer-upgrade.h"
 #include "generated.h"
 #include "relayout.h"
+#include "version-publication.h"
 
 #define BLOB_BYTES 4096
 #define HANDLE 1003
@@ -85,54 +84,6 @@ static int migrate_buffer(const void *source, size_t source_size,
 		return gm_migrate_generated(source, source_size, target,
 					    target_size - 1);
 	return gm_migrate_generated(source, source_size, target, target_size);
-}
-
-static int probe_run(struct bpf_program *program, uint32_t expected,
-		     const char *label)
-{
-	struct bpf_test_run_opts test = {.sz = sizeof(test)};
-
-	if (bpf_prog_test_run_opts(bpf_program__fd(program), &test)) return -1;
-	printf("G_PIPE_VERSION_%s retval=%u expected=%u\n", label,
-	       test.retval, expected);
-	return test.retval == expected ? 0 : -1;
-}
-
-static int verify_probe(struct gm_live_arena *live, uint64_t epoch, uint32_t length)
-{
-	struct bpf_object *object;
-	struct bpf_program *read_program, *mutate_program;
-	struct bpf_map *arena, *roots;
-	static char log[256 * 1024];
-	int rc = -1;
-
-	object = bpf_object__open_file("/pipe-version-probe.bpf.o", NULL);
-	if (libbpf_get_error(object)) return -1;
-	arena = bpf_object__find_map_by_name(object, "arena");
-	roots = bpf_object__find_map_by_name(object, "z_component_roots");
-	read_program = bpf_object__find_program_by_name(object, "g_version_probe");
-	mutate_program = bpf_object__find_program_by_name(object, "g_version_mutate");
-	if (!arena || !roots || !read_program || !mutate_program ||
-	    bpf_map__set_map_extra(arena, 1ULL << 44) ||
-	    bpf_map__reuse_fd(arena, live->arena_fd) ||
-	    bpf_map__reuse_fd(roots, live->roots_fd)) goto out;
-	bpf_program__set_log_level(read_program, 1);
-	bpf_program__set_log_buf(read_program, log, sizeof(log));
-	bpf_program__set_log_level(mutate_program, 1);
-	bpf_program__set_log_buf(mutate_program, log, sizeof(log));
-	if (bpf_object__load(object)) {
-		printf("G_PIPE_VERSION_LOAD_FAIL errno=%d log=%s\n", errno, log);
-		goto out;
-	}
-	if (probe_run(read_program, (uint32_t)(epoch ^ length), "PROBE") ||
-	    probe_run(mutate_program, (uint32_t)((epoch + 1) ^ (length + 1)),
-		      "MUTATE") ||
-	    probe_run(read_program, (uint32_t)((epoch + 1) ^ (length + 1)),
-		      "DIRTY")) goto out;
-	rc = 0;
-out:
-	bpf_object__close(object);
-	return rc;
 }
 
 int main(int argc, char **argv)
@@ -214,7 +165,10 @@ int main(int argc, char **argv)
 				  root_offset) ||
 	    gm_live_arena_install(&live, HANDLE, origin, upgraded, target.used,
 				  origin + child_offset) ||
-	    gm_live_arena_unmap(&live) || verify_probe(&live, epoch, sizeof(payload) - 1))
+	    gm_live_arena_unmap(&live) ||
+	    version_publication(&live, original, request.used, origin, root_offset,
+				origin + array.old_offset + selected * GM_OLD_SIZE,
+				epoch, sizeof(payload) - 1))
 		goto out;
 	printf("G_PIPE_VERSION_STAGE from=%s to=%s length=%zu owner=%u child=%u migrated=%u\n",
 	       GM_FROM_VERSION, GM_TO_VERSION, sizeof(payload) - 1, root_offset,

@@ -7,6 +7,8 @@ build=${M3_VERSION_BUILD:-"$root/.build/kernel-x86_64"}
 bpftool=${M3_BPFTOOL:-"$root/.build/tools/s-bpftool/bpftool"}
 baseline="$work/arena-baseline"
 mkdir -p "$work" "$run"
+clang --version > "$run/bpf-compiler.txt"
+cc --version > "$run/fixture-compiler.txt"
 
 if [ ! -f "$work/eventfd.o" ]; then
   tar -xOzf "$root/results/z-eventfd-arch-final-20261001.tar.gz" \
@@ -34,7 +36,8 @@ python3 "$root/tools/componentizer/migrate/version_gen.py" \
   --owner-type pipe_inode_info \
   --component-manifest "$root/experiments/m3-components/manifest.json.gz" \
   --out "$work/pipe-buffer-upgrade.h" \
-  --bpf-out "$work/pipe-buffer-upgrade-bpf.h" > "$run/versions.json"
+  --bpf-out "$work/gm-version-layout.h" \
+  --provider-out "$work/version-provider.bpf.c" > "$run/versions.json"
 
 variant="$work/pipe-version-run"
 mkdir -p "$variant/root"
@@ -45,14 +48,19 @@ cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
   -I"$root/experiments/g-migrate" \
   -I"$root/tools/componentizer/migrate" -I"$baseline/module" -I"$work" \
   "$root/experiments/m3-components/pipe-version-workload.c" \
+  "$root/experiments/m3-components/version-publication.c" \
   "$root/tools/componentizer/migrate/relayout.c" \
   "$root/tools/componentizer/migrate/live_arena.c" \
   "$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
   -lelf -lz -lzstd -o "$variant/root/bin/g-pipe-version"
-clang -target bpf -O2 -g -DG_VERSION_PROBE \
-  -DG_VERSION_HEADER='"pipe-buffer-upgrade-bpf.h"' -I"$work" -c \
-  "$root/experiments/g-migrate/arena-probe.bpf.c" \
-  -o "$variant/root/pipe-version-probe.bpf.o"
+clang -target bpf -O2 -g -I"$work" -c "$work/version-provider.bpf.c" \
+  -o "$variant/root/version-new.bpf.o"
+clang -target bpf -O2 -g -DGM_PROVIDER_OLD -I"$work" -c "$work/version-provider.bpf.c" \
+  -o "$variant/root/version-old.bpf.o"
+"$bpftool" btf dump file "$baseline/vmlinux" format c > "$work/gm-vmlinux.h"
+clang -target bpf -O2 -g -include "$work/gm-vmlinux.h" \
+  -c "$root/tools/componentizer/migrate/root_call.bpf.c" \
+  -o "$variant/root/version-caller.bpf.o"
 python3 - "$variant/root/init" <<'PY'
 from pathlib import Path
 import sys

@@ -150,13 +150,29 @@ owned `pipe_buffer` array from a quiesced pipe. The runner checks that the old
 arena BTF layout hash equals the discovered component's owned type version
 in the pinned canonical manifest, generates the added-field migration, and stages the array with the
 `pipe_inode_info.bufs` pointer updated. Admitted BPF checks that the selected
-buffer is reachable through the owner and mutates it while a pipe write is gated;
-abort resumes the native pipe and verifies its bytes. The same guest injects
-a generated migration failure after eight entries and checks native recovery.
+buffer is reachable through the owner and mutates it while a pipe write is gated.
+`version_gen.py --provider-out` generates old/new diagnostic state accessors,
+using BTF-selected scalar fields and the owner pointer. The workload publishes
+an old-layout package at L1 epoch 1, a migrated package at epoch 2, and a fresh
+old-layout package at epoch 3 for rollback. One loaded BPF caller reads through
+the L1 root-call kfunc at every epoch. The caller's complete kfunc types are
+generated from the guest BTF to satisfy libbpf's type matching. Each package
+uses separate arena/root maps and an admission grant; grants are consumed on
+publication, so rollback loads and seals a fresh package. After rollback,
+G releases the original graph and native pipe reads verify its bytes. The
+same guest injects a generated migration failure after eight entries and
+checks native recovery.
 The evolved BTF keeps the name `pipe_buffer` and its type ID; all existing
 pointer and typedef references still target it. Same-name growth of an embedded
 value is refused because it would require updating the enclosing layout.
 The runner renders its measured results with `pipe_version_report.py`; run it
 with `--run <raw-kvm-directory> --out <report.md>` to reproduce the report.
-Latest raw output stays in `results/m3-stable-type-version-20261004/kvm/`. This trial does not publish a
-replacement pipe provider.
+Latest successful raw output is
+`results/m3-version-publication-20261004/kvm-final/`; the same run's canonical
+census reproduces the committed manifest exactly. Earlier prototype, caller
+context and consumed-admission failures remain beside it. The generated
+packages are diagnostic accessors over the exported live graph; they do not
+replace the original pipe read/write methods. That source provider's
+lock/wait/wake and lifetime imports remain unresolved. Arena compat provides
+isolation, not verification of the migrated graph. No compiled kernel function
+or composed BusyBox count changes in this step.
