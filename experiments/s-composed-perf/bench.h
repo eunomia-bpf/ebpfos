@@ -20,4 +20,7 @@ struct s_lease_probe_request {
 };
 #define S_LEASE_HOLD _IOWR('S', 1, struct s_lease_probe_request)
 #define S_LEASE_STATE _IOR('S', 2, struct s_lease_probe_request)
+/* Hold a real typed scope after root release, before result commit. */
+#define S_SCOPE_HOLD _IOWR('S', 3, struct s_bench_request)
+#define S_SCOPE_STATE _IOR('S', 4, struct s_lease_probe_request)
 #endif

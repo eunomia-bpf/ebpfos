@@ -17,6 +17,106 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Drain the complete typed entry scope through RCU (2026-10-04)
+
+Kernel `895d0693f` removes the function route's shared counted gate.
+Every typed entry now starts RCU before acquiring `enabled` and retains it
+through argument staging, nested IRQ/root execution, scope restoration,
+completion checks, native writeback, result and counter commit. Every failure
+unlocks before entering the native implementation. Enable publishes route
+configuration with a release store. Disable clears that flag, waits for a
+grace period, then unregisters the ftrace patch. Its control mutex prevents
+reuse of the route configuration until that drain completes. Sleeping native
+fallback does not retain the scope lease. Root leasing, exact binding
+retirement, stock runtime callbacks and result/rollback guards are unchanged.
+
+**R/LK split:** R retains provider/ABI work. LK's generated typed import
+bridge calls the existing generated stub, so it traverses this same scope;
+its callers are covered by the scope grace period even without a native
+ftrace call. S owns this scope and the common IRQ/root entry cost. The bare
+IRQ API retains its existing root lease. The measured carrier remains a
+native call through a callee fentry-slot JMP, not an actual BPF importer;
+no cross-component timing gain is claimed as measured here.
+
+Same-image private `s_front_count=1` adds back the shared gate acquire/release
+pair; `=0` omits it. **Both modes retain the new outer RCU lifetime and grace
+period**, so the control isolates the counter pair rather than reproducing
+the former counted-only drain. The gate field/init exist only in the owned
+instrumented snapshot, not in the product route. All other private controls
+are zero. Four-vCPU KVM image SHA-256:
+`56d4aefbf36296409794d0f979fae30782b67595bbd303bdfc806b8d1e0a4c2a`.
+The canonical `f696333e3` native snapshot, compiler/configuration, BPF objects
+and native/source bodies remain unchanged. Raw ABBA:
+`results/s-scope-rcu-entry-20261004/{count-a,rcu-a,rcu-b,count-b}/`.
+
+| Stage, calibrated estimate ns | Count A | RCU A | RCU B | Count B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.856 | 1.846 | 1.865 | 1.875 |
+| Route gate and epoch lease | 11.680 | 7.715 | 7.725 | 11.397 |
+| Argument frame and scope staging | 9.258 | 9.375 | 8.828 | 8.750 |
+| Program entry and invocation acquisition | 7.481 | 7.490 | 7.520 | 7.617 |
+| Compiled body including result kfunc | 9.102 | 9.131 | 9.180 | 8.428 |
+| Return including invocation and scope release | 14.287 | 11.182 | 10.567 | 13.907 |
+
+| Ordinary per-call median ns | Count A | RCU A | RCU B | Count B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 2.754 | 2.754 | 2.744 |
+| Linked | 13.438 | 13.750 | 13.438 | 13.438 |
+| Native-to-compiled entry | 72.696 | 69.659 | 70.138 | 73.312 |
+| BusyBox composed command, ms | 3.094 | 2.857 | 3.126 | 3.218 |
+
+Mean medians: **73.004 → 69.899 ns (-4.3%)**. Gate/lease estimate:
+**11.539 → 7.720 ns**; return: **14.097 → 10.875 ns**, still the largest
+group. Probe-corrected stages remain **nonadditive** estimates, not an exact
+partition of the ordinary cost. Pointer accessors/writeback are unmeasured
+on the scalar timing target. The preceding separate-image entry result was
+71.721 ns; that is a historical reference, not a same-image causal comparison
+with 69.899 ns. Linked remains 13–14 ns, substantially below L1 entry.
+No BusyBox speedup is established on the shared host. All ordinary BusyBox
+windows have identical full stdout and zero fallbacks. Call-plus-profile
+windows retain 0/0/2/4 stock-recursion fallbacks. All phase observations are
+TSC. All four retain remote watchdog-read timeouts; Count A/RCU A/RCU B
+also retain late TSC-instability warnings. No watchdog checks were disabled.
+
+`breadth/`: **25 composed / 22 exercised / 552 compiled calls /
+0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1 / guest exit 0**. Reboot printk splits the DONE marker;
+its raw fragments are retained. Composed movement is **+0**. This runtime
+step changes no compiler or verifier admission counts; the separate
+selected-221 reference remains 888 compiled / 221 stock admitted as cited
+below, and its unchanged provider set is used here.
+
+The new `scope-drain.c` / `scope-probe.h` fixture holds an **actual source
+call's typed scope after its nested root lease ends but before result
+completion/commit**. It is native lifetime instrumentation, not a new
+provider body. The target name/prototype come from benchmark BTF generation;
+the compiled source function is unchanged. Disable must return after the
+hold timestamp, the worker's full result must match, disabled native calls
+must commit no compiled entries, and re-enable must restore compiled entry.
+`scope-root-drain/` passes: scope held **200.018 ms**, disable waited
+**232.259 ms**; root held **200.023 ms**, root quiesce waited **200.308 ms**.
+Closed-root fallback and control-close resume also pass. These bounded
+observations are not a general lifetime proof.
+
+`drain-replace/` repeats scope drain (held **200.016 ms**, waited
+**328.310 ms**) then passes epochs 2/3, stale epoch-4 ESTALE, simultaneous
+full-result calls on CPUs 0–3, forced fallback, native execution and full
+BusyBox stdout after drain. Ordinary BusyBox fallbacks are zero; concurrent
+replacement retains **six fallbacks**. Both correctness guests use `acpi_pm`
+and are excluded from the TSC comparison. `incomplete/` passes missing-result
+and missing-word-output fallback: 119 and 190 native calls, zero compiled
+commits, identical stdout. `lazy-root/` passes enable-before-publication and
+drain: 51 compiled and 44 intentional native calls.
+The prior blocked-pipe rollback and gate-abort tests remain the latest
+checks of those unchanged mechanisms.
+
+The frozen fixture build retains its original missing-prototype warning in
+`fixture-build-initial.log`; an explicit declaration fixes that warning and
+the host object recompiles cleanly (`fixture-build.log`). The hold logic is
+unchanged; the measured image predates that declaration-only correction.
+One owned source/build directory is reused. Images and large IR remain
+outside results; no additional kernel variant directory was created.
+
 ### Select stock runtime callbacks at binding admission (2026-10-04)
 
 Kernel `ccfc2c001` resolves `bpf_trampoline_enter()` and

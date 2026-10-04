@@ -18,6 +18,9 @@ extern bool s_gate_mb;
 extern bool s_root_count;
 extern bool s_outline_scope;
 extern bool s_runtime_select;
+extern bool s_front_count;
+DECLARE_STATIC_KEY_FALSE(s_scope_enabled);
+void s_scope_hold(const char *symbol);
 static __always_inline void s_stage_mark(unsigned int stage)
 {
 	struct s_stage_sample *sample;

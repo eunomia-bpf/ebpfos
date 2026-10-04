@@ -24,6 +24,7 @@ def generate(types, symbols):
            '#include <linux/uaccess.h>', '#include "bench.h"',
            '#include <linux/moduleparam.h>',
            '#include "lease-probe.h"',
+           '#include "scope-probe.h"',
            f'#include "{ROOT}/experiments/s-composed-perf/stage-profile.h"',
            'DEFINE_STATIC_KEY_FALSE(s_stage_enabled);',
            'DEFINE_PER_CPU(struct s_stage_sample *, s_stage_current);', '']
@@ -34,6 +35,7 @@ def generate(types, symbols):
     out += ['bool s_root_count;', 'core_param(s_root_count, s_root_count, bool, 0444);', '']
     out += ['bool s_outline_scope;', 'core_param(s_outline_scope, s_outline_scope, bool, 0444);', '']
     out += ['bool s_runtime_select;', 'core_param(s_runtime_select, s_runtime_select, bool, 0444);', '']
+    out += ['bool s_front_count;', 'core_param(s_front_count, s_front_count, bool, 0444);', '']
     for index, symbol in enumerate(symbols):
         ret, args = signature(types, symbol)
         if ret not in {f'{sign}{bits}' for sign in ('u', 's') for bits in (8, 16, 32, 64)}:
@@ -86,12 +88,19 @@ def generate(types, symbols):
             '\tvoid __user *user = (void __user *)arg;',
             '\tif (command == S_LEASE_HOLD || command == S_LEASE_STATE)',
             '\t\treturn s_lease_probe_ioctl(command, user);',
-            '\tif (command != S_BENCH_CALL) return -ENOTTY;',
+            '\tif (command == S_SCOPE_STATE) return s_scope_state_ioctl(user);',
+            '\tif (command != S_BENCH_CALL && command != S_SCOPE_HOLD) return -ENOTTY;',
             '\tif (copy_from_user(&request, user, sizeof(request))) return -EFAULT;',
             '\tif (!request.calls || request.calls > 65536) return -EINVAL;',
             '\tswitch (request.target) {']
     for index, _ in enumerate(symbols):
-        out += [f'\tcase {index}: sample_{index}(&request); break;']
+        out += [f'\tcase {index}:', '\t\tif (command == S_SCOPE_HOLD) {',
+                '\t\t\tint error;', '\t\t\tif (request.calls != 1 || request.profile) return -EINVAL;',
+                f'\t\t\terror = s_scope_arm("{symbols[index]}");',
+                '\t\t\tif (error) return error;',
+                f'\t\t\tsample_{index}(&request);',
+                '\t\t\terror = s_scope_finish();', '\t\t\tif (error) return error;',
+                '\t\t} else {', f'\t\t\tsample_{index}(&request);', '\t\t}', '\t\tbreak;']
     out += ['\tdefault: return -EINVAL;', '\t}',
             '\treturn copy_to_user(user, &request, sizeof(request)) ? -EFAULT : 0;', '}',
             'static const struct file_operations s_bench_ops = { .unlocked_ioctl = s_bench_ioctl };',

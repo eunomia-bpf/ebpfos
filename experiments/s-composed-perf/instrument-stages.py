@@ -38,12 +38,24 @@ def main():
          '\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) && s_gate_mb)\n\t\tsmp_mb();\n\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) &&\n'),
     ])
     changes[base / 'function_route.c'] = patch(base / 'function_route.c', [
+        ('struct ebpfos_function_counters {', '#include "component_graph.h"\n\nstruct ebpfos_function_counters {'),
+        ('\tstruct ftrace_ops fops;', '\tstruct ftrace_ops fops;\n\tstruct ebpfos_component_gate gate;'),
+        ('\troute->fops.func = ebpfos_function_ftrace;',
+         '\tebpfos_component_gate_init(&route->gate);\n\troute->fops.func = ebpfos_function_ftrace;'),
         ('\tscope.written = false;', '\tif (s_zero_scope) {\n\t\tmemset(&scope, 0, sizeof(scope));\n\t\tmemset(before, 0, sizeof(before));\n\t}\n\tscope.written = false;'),
-        ('\tif (!READ_ONCE(route->enabled) ||', '\ts_stage_mark(2);\n\tif (!READ_ONCE(route->enabled) ||'),
+        ('\t/* Disable drains the entire call, including output commit, via RCU. */',
+         '\ts_stage_mark(2);\n\t/* Disable drains the entire call, including output commit, via RCU. */'),
+        ('\tif (!smp_load_acquire(&route->enabled))\n\t\tgoto fallback;',
+         '\tif (!smp_load_acquire(&route->enabled) ||\n\t    (s_front_count && !ebpfos_component_gate_try_enter(&route->gate)))\n\t\tgoto s_unentered;'),
         ('\tif (writeback_size && (writeback_arg', '\ts_stage_mark(3);\n\tif (writeback_size && (writeback_arg'),
         ('\tslot = READ_ONCE(route->root_slot);',
          '\ts_stage_mark(4);\n\tslot = s_root_lookup ? NULL : READ_ONCE(route->root_slot);'),
-        ('\tif (!error)\n\t\treturn true;', '\ts_stage_mark(11);\n\tif (!error)\n\t\treturn true;'),
+        ('\tif (!error && require_full_output && !scope.written)',
+         '\tif (static_branch_unlikely(&s_scope_enabled)) s_scope_hold(route->symbol);\n\tif (!error && require_full_output && !scope.written)'),
+        ('\tif (!error) {\n\t\trcu_read_unlock();\n\t\treturn true;',
+         '\tif (!error) {\n\t\tif (s_front_count) ebpfos_component_gate_exit(&route->gate);\n\t\trcu_read_unlock();\n\t\ts_stage_mark(11);\n\t\treturn true;'),
+        ('fallback:\n\trcu_read_unlock();',
+         'fallback:\n\tif (s_front_count) ebpfos_component_gate_exit(&route->gate);\ns_unentered:\n\trcu_read_unlock();'),
     ])
     # Restore the former nine-argument C call boundary as a same-image
     # control. Inlined entry wrappers can fold their constant interface
