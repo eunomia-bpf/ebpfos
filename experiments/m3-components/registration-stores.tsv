@@ -12,9 +12,6 @@ struct:bpf_link	bpf_raw_tp_link_lops	typed_store	bpf_raw_tp_link_attach	struct.b
 struct:bpf_link	bpf_struct_ops_link_lops	typed_store	bpf_struct_ops_map_update_elem	struct.bpf_link	3	16	80	bpf_link	039261852953ca3d80fcfc650eada0fe2058cf47ef775030b1638d0cd1b87855	ops
 struct:bpf_link	bpf_struct_ops_map_lops	typed_store	bpf_struct_ops_link_create	struct.bpf_link	3	16	80	bpf_link	039261852953ca3d80fcfc650eada0fe2058cf47ef775030b1638d0cd1b87855	ops
 struct:bpf_trampoline	direct_ops	typed_store	bpf_trampoline_get	struct.bpf_trampoline	2	32	192	bpf_trampoline	d11f13a6137b68f7f9ee0d6b5272fa0981847bfdd0dd10c4617735727289b09f	fops
-struct:bpf_uprobe_multi_link	bpf_uprobe_multi_link_lops	writer_overlap	bpf_uprobe_multi_link_attach	struct.bpf_uprobe_multi_link	-1	-1	120	<unresolved>	<unresolved>	<unresolved>
-struct:cpudata	intel_cpufreq	writer_overlap	intel_pstate_init	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
-struct:cpudata	intel_cpufreq	writer_overlap	intel_pstate_setup	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:cpudata	intel_pstate	writer_overlap	intel_pstate_init	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:cpudata	intel_pstate	writer_overlap	intel_pstate_setup	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:cpufreq_policy	cpufreq_gov_performance	typed_store	cpufreq_init_governor	struct.cpufreq_policy	13	80	768	cpufreq_policy	0b8bd35ae72c512f5b1d932ad0c9026f8f8308fb40aaff0778155d87414de20c	governor

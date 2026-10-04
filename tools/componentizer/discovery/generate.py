@@ -197,10 +197,13 @@ def generate(ownership, ops, btf, bpftool, busybox):
     out_of_bounds = defaultdict(lambda: {"readers": set(), "writers": set()})
     resolved_offsets = defaultdict(lambda: {"readers": set(), "writers": set()})
     calls = defaultdict(set)
+    bulk_accesses = []
     for row in records(ownership, "E2IR"):
         kind = row[0]
-        if kind == "access" and len(row) == 10 and row[6] == "exact":
+        if ((kind == "access" and len(row) == 10) or
+                (kind == "bulk_access" and len(row) == 13)) and row[6] == "exact":
             _, _, fn, struct, field, mode, _, *_ = row
+            ir_field = field
             if re.fullmatch(r"@bit\d+", field):
                 sizes = {entry["size"] * 8 for entry in versions.get(struct, [])}
                 if sizes and int(field[4:]) >= max(sizes):
@@ -219,6 +222,14 @@ def generate(ownership, ops, btf, bpftool, busybox):
                         if "W" in mode:
                             access["writers"].add(fn)
                         field = name
+            if kind == "bulk_access":
+                bulk_accesses.append({"function": fn, "object_type": struct,
+                                      "field": field, "ir_field": ir_field,
+                                      "mode": mode, "location": row[7],
+                                      "operation": row[8], "range_offset": int(row[9]),
+                                      "range_bytes": int(row[10]),
+                                      "field_offset": int(row[11]),
+                                      "field_bytes": int(row[12])})
             if "R" in mode:
                 reads[fn].add(struct)
                 fields[struct][field]["readers"].add(fn)
@@ -682,6 +693,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "out_of_bounds_offset_accesses": len(excluded_offsets),
         "resolved_named_offset_accesses": len(named_offsets),
         "typed_direct_store_field_writes": len(p_store_field_writes),
+        "bulk_field_access_records": len(bulk_accesses),
+        "bulk_field_access_functions": len({item["function"] for item in bulk_accesses}),
         "typedef_struct_aliases": sum(
             "layout_btf_id" in entry for entries in versions.values() for entry in entries),
         "cross_component_import_edges": len(cross),
@@ -709,10 +722,11 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-8", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-9", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,
+            "bulk_field_accesses": bulk_accesses,
             "out_of_bounds_offset_accesses": excluded_offsets,
             "resolved_named_offset_accesses": named_offsets,
             "unassigned_ops_tables": ambiguous_tables,

@@ -71,3 +71,22 @@ must use IR from the **same Kbuild config** as the guest because lockdep can
 change struct offsets. The optional `sync-cutover.yaml` is a reviewed
 sync/lifetime proposal for pipe and eventfd, not a change to lane Z's stable
 `contract.yaml` (`e2-draft-1`) schema.
+
+## Whole-IR bulk memory accesses
+
+With `E2_WHOLE_IR=1`, the pass also emits `bulk_access` records for LLVM
+memcpy, memmove and memset intrinsics. A constant, nonzero byte range must
+overlap a member span in a known struct GEP layout, with the same pointer
+base and constant offsets; AA may-alias alone is insufficient. Memcpy/memmove destinations
+write fields and sources read fields; memset only writes. Partial overlaps
+are field accesses. Unknown lengths, zero lengths, ranges that overflow and
+unrelated bases do not establish exact accesses. This does not infer types
+for opaque objects without field GEPs or follow dynamic array indices.
+
+The record retains the operation, range start/length and field start/size.
+`tools/componentizer/discovery/generate.py` resolves the fields against BTF
+and includes these accesses in candidate ownership and read/write version
+sets. `bulk-accesses.tsv` is generated evidence, not a synchronization or
+exclusive-ownership proof. Run `python3 tools/ownership/test_bulk_ir.py
+<plugin.so>` to check source/destination direction, partial fields and
+range boundaries. Ordinary E2 instrumentation is unchanged.

@@ -1,11 +1,13 @@
 #include "llvm/Analysis/AliasAnalysis.h"
 #include "llvm/Analysis/MemorySSA.h"
 #include "llvm/Analysis/PostDominators.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/DebugLoc.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
@@ -19,10 +21,12 @@
 #include <algorithm>
 #include <cstdlib>
 #include <iterator>
+#include <limits>
 #include <map>
 #include <memory>
 #include <set>
 #include <string>
+#include <tuple>
 #include <vector>
 
 using namespace llvm;
@@ -196,6 +200,55 @@ struct Field {
   uint64_t offset;
   LocationSize size;
 };
+
+// Match constant ranges against LLVM struct member spans. A GEP establishes
+// the object layout; a struct-array element address is not itself field zero.
+// Pointer bases must match exactly. AA may-alias is insufficient.
+void bulkFields(const MemIntrinsic &I, const Value *pointer, StringRef mode,
+                const std::vector<Field> &fields,
+                const std::map<std::string, DICompositeType *> &types,
+                const DataLayout &DL, StringRef module, StringRef function,
+                raw_ostream &out) {
+  const auto *length = dyn_cast<ConstantInt>(I.getLength());
+  if (!length || length->isZero() || length->getValue().getActiveBits() > 63)
+    return;
+  const int64_t limit = std::numeric_limits<int64_t>::max();
+  uint64_t bytes = length->getZExtValue();
+  int64_t begin;
+  const Value *base = GetPointerBaseWithConstantOffset(pointer, begin, DL);
+  if (begin < 0 || bytes > uint64_t(limit - begin)) return;
+  std::set<std::tuple<const Value *, int64_t, std::string>> visited;
+  std::set<std::pair<std::string, std::string>> emitted;
+  for (const Field &field : fields) {
+    const auto *gep = cast<GetElementPtrInst>(field.pointer);
+    auto *structure = cast<StructType>(gep->getSourceElementType());
+    const auto *index = gep->getNumIndices() ? dyn_cast<ConstantInt>(gep->getOperand(1)) : nullptr;
+    if (!index || index->getBitWidth() > 64 || index->isNegative()) continue;
+    int64_t object;
+    const Value *fieldBase = GetPointerBaseWithConstantOffset(gep->getPointerOperand(), object, DL);
+    uint64_t stride = DL.getTypeAllocSize(structure).getFixedValue();
+    if (base != fieldBase || object < 0 || !stride ||
+        index->getZExtValue() > uint64_t(limit - object) / stride) continue;
+    object += index->getZExtValue() * stride;
+    if (!visited.insert({fieldBase, object, field.cls}).second) continue;
+    const StructLayout *layout = DL.getStructLayout(structure);
+    for (unsigned member = 0; member < structure->getNumElements(); ++member) {
+      uint64_t relative = layout->getElementOffset(member);
+      uint64_t width = DL.getTypeStoreSize(structure->getElementType(member)).getFixedValue();
+      if (!width || relative > uint64_t(limit - object) ||
+          width > uint64_t(limit - object) - relative) continue;
+      int64_t offset = object + relative;
+      std::string name = fieldName(types, field.cls, relative * 8);
+      if (begin >= offset + int64_t(width) || offset >= begin + int64_t(bytes) ||
+          !emitted.insert({field.cls, name}).second) continue;
+      out << "E2IR\tbulk_access\t" << clean(module) << '\t' << clean(function)
+          << '\t' << field.cls << '\t' << name << '\t' << mode
+          << "\texact\t" << location(I) << '\t'
+          << (isa<MemSetInst>(I) ? "memset" : isa<MemMoveInst>(I) ? "memmove" : "memcpy")
+          << '\t' << begin << '\t' << bytes << '\t' << offset << '\t' << width << '\n';
+    }
+  }
+}
 
 std::pair<std::string, uint64_t> tbaaField(const Instruction &I) {
   MDNode *tag = I.getMetadata(LLVMContext::MD_tbaa);
@@ -503,6 +556,14 @@ public:
               }
             }
           }
+          if (whole)
+            if (auto *memory = dyn_cast<MemIntrinsic>(&I)) {
+              bulkFields(*memory, memory->getRawDest(), "W", fields, types, DL,
+                         M.getSourceFileName(), F.getName(), out);
+              if (auto *transfer = dyn_cast<MemTransferInst>(memory))
+                bulkFields(*memory, transfer->getRawSource(), "R", fields, types, DL,
+                           M.getSourceFileName(), F.getName(), out);
+            }
           if (auto *S = dyn_cast<StoreInst>(&I))
             for (const Field &field : fields)
               if (S->getValueOperand()->stripPointerCasts() == field.pointer)

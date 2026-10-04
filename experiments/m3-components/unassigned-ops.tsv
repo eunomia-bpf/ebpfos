@@ -870,10 +870,10 @@ acpi_ac_driver	no_observed_binding	<none>
 acpi_battery_driver	no_observed_binding	<none>
 acpi_bus_type	tied_writer_overlap	acpi_device,acpi_driver,list_head,perf_regs
 acpi_button_driver	no_observed_binding	<none>
-acpi_data_fwnode_ops	tied_writer_overlap	acpi_data_node,list_head
+acpi_data_fwnode_ops	tied_writer_overlap	acpi_data_node,fwnode_reference_args,list_head
 acpi_data_node_ktype	no_observed_binding	<none>
 acpi_data_node_sysfs_ops	no_exact_writer_overlap	<none>
-acpi_device_fwnode_ops	tied_writer_overlap	acpi_device,list_head,perf_regs
+acpi_device_fwnode_ops	tied_writer_overlap	acpi_device,fwnode_reference_args,list_head,perf_regs
 acpi_ec_driver	no_observed_binding	<none>
 acpi_fan_driver	no_observed_binding	<none>
 acpi_platform_notifier	no_observed_binding	<none>
@@ -901,7 +901,7 @@ anon_inode_fs_type	no_observed_binding	<none>
 apd_handler	tied_writer_overlap	acpi_device,x86_init_timers
 apic_noop	no_observed_binding	<none>
 apic_physflat	no_exact_writer_overlap	<none>
-array_map_ops	tied_writer_overlap	bpf_array,bpf_insn,bpf_map,btf_show,seq_file
+array_map_ops	tied_writer_overlap	bpf_array,bpf_map
 array_ops	tied_writer_overlap	btf_show,btf_verifier_env
 atkbd_drv	no_observed_binding	<none>
 attr_above	no_exact_writer_overlap	<none>
@@ -911,7 +911,6 @@ attr_desc	no_exact_writer_overlap	<none>
 attr_latency	no_exact_writer_overlap	<none>
 attr_name	no_exact_writer_overlap	<none>
 attr_platform_profile	no_exact_writer_overlap	<none>
-attr_platform_profile_choices	no_exact_writer_overlap	<none>
 attr_power	no_exact_writer_overlap	<none>
 attr_rejected	no_exact_writer_overlap	<none>
 attr_residency	no_exact_writer_overlap	<none>
@@ -919,7 +918,7 @@ attr_time	no_exact_writer_overlap	<none>
 attr_usage	no_exact_writer_overlap	<none>
 auxiliary_bus_type	tied_writer_overlap	auxiliary_device,auxiliary_driver,device
 base_attr	no_exact_writer_overlap	<none>
-base_frequency	no_exact_writer_overlap	<none>
+base_frequency	tied_writer_overlap	msr_info,real_mode_header
 bin_attr_btf_vmlinux	no_observed_binding	<none>
 bin_attr_initrd	no_observed_binding	<none>
 bin_attr_notes	no_observed_binding	<none>
@@ -1042,7 +1041,8 @@ bpf_timer_start_proto	no_observed_binding	<none>
 bpf_token_fops	no_observed_binding	<none>
 bpf_trace_printk_proto	no_observed_binding	<none>
 bpf_trace_vprintk_proto	no_observed_binding	<none>
-bpf_tracing_link_lops	tied_writer_overlap	bpf_fsession_link,bpf_link,bpf_prog_aux,bpf_tracing_link,bpf_tramp_link
+bpf_tracing_link_lops	tied_writer_overlap	bpf_attach_target_info,bpf_fsession_link,bpf_link,bpf_prog_aux,bpf_tracing_link,bpf_tramp_link
+bpf_uprobe_multi_link_lops	tied_writer_overlap	bpf_uprobe_multi_link,list_head
 bpf_user_ringbuf_drain_proto	no_observed_binding	<none>
 bpffs_map_fops	no_observed_binding	<none>
 bpffs_map_seq_ops	no_observed_binding	<none>
@@ -1075,7 +1075,6 @@ console_fops	tied_writer_overlap	file,list_head,tty_file_private,tty_struct
 console_timer	no_observed_binding	<none>
 console_work	no_observed_binding	<none>
 consoles_op	no_observed_binding	<none>
-core_funcs	no_exact_writer_overlap	<none>
 cppc_mbox_cl	no_observed_binding	<none>
 cpu_byteorder_attr	no_exact_writer_overlap	<none>
 cpu_stop_threads	no_observed_binding	<none>
@@ -1109,7 +1108,6 @@ dev_attr_country	no_observed_binding	<none>
 dev_attr_cpu_capacity	no_observed_binding	<none>
 dev_attr_cpumask.11282	no_exact_writer_overlap	<none>
 dev_attr_current_device	no_observed_binding	<none>
-dev_attr_description	no_exact_writer_overlap	<none>
 dev_attr_dev	no_observed_binding	<none>
 dev_attr_eject	tied_writer_overlap	kobject,upid,vcpu_fpu_config
 dev_attr_id.22812	no_exact_writer_overlap	<none>
@@ -1199,7 +1197,6 @@ event_triggers_seq_ops	no_observed_binding	<none>
 eventfs_file_operations	tied_writer_overlap	dentry,eventfs_inode,inode
 fan_cooling_ops	no_observed_binding	<none>
 faux_bus_type	multiple_typed_field_targets	device,device_driver
-feedback_ctrs	no_exact_writer_overlap	<none>
 float_ops	no_exact_writer_overlap	<none>
 force_remove_attr	no_observed_binding	<none>
 format_attr_cmask.407	no_exact_writer_overlap	<none>
@@ -1277,7 +1274,6 @@ graph_trace	no_observed_binding	<none>
 guaranteed_perf	no_exact_writer_overlap	<none>
 hid_bus_type	tied_writer_overlap	hid_device,hid_driver
 hid_generic	no_observed_binding	<none>
-highest_perf	no_exact_writer_overlap	<none>
 hotplug_enabled_attr	no_exact_writer_overlap	<none>
 hrtimer_work	no_observed_binding	<none>
 htab_lru_percpu_map_ops	tied_writer_overlap	htab_elem,list_head,task_struct
@@ -1297,10 +1293,11 @@ input_devices_proc_ops	no_observed_binding	<none>
 input_devices_seq_ops	no_observed_binding	<none>
 input_handlers_proc_ops	no_observed_binding	<none>
 input_handlers_seq_ops	no_observed_binding	<none>
-insn_array_map_ops	tied_writer_overlap	bpf_insn_array,bpf_map
+insn_array_map_ops	tied_writer_overlap	arch_pebs_cntr_header,bpf_insn_array,bpf_map
 int3_selftest.int3_exception_nb	no_observed_binding	<none>
 int_seq_ops	no_observed_binding	<none>
 intel_cpu_dev	compiler_retention_only	<none>
+intel_cpufreq	tied_writer_overlap	cpudata,msr_info
 intel_pmu_init.__quirk	tied_writer_overlap	pmu,x86_hybrid_pmu
 intel_pmu_init.__quirk.30	tied_writer_overlap	pmu,x86_hybrid_pmu
 intel_pmu_init.__quirk.31	tied_writer_overlap	pmu,x86_hybrid_pmu
@@ -1329,7 +1326,6 @@ kernfs_dir_fops	tied_writer_overlap	address_space,inode
 kernfs_notify.kernfs_notify_work	no_observed_binding	<none>
 kernfs_seq_ops	no_observed_binding	<none>
 kmsg_proc_ops	no_observed_binding	<none>
-knl_funcs	no_exact_writer_overlap	<none>
 kobj_sysfs_ops	no_exact_writer_overlap	<none>
 kpagecount_proc_ops	no_observed_binding	<none>
 kpageflags_proc_ops	no_observed_binding	<none>
@@ -1346,9 +1342,6 @@ last_boot_seq_ops	no_observed_binding	<none>
 length_attr	no_exact_writer_overlap	<none>
 local_boost	no_observed_binding	<none>
 local_region_id_attr	no_exact_writer_overlap	<none>
-lowest_freq	no_exact_writer_overlap	<none>
-lowest_nonlinear_perf	no_exact_writer_overlap	<none>
-lowest_perf	no_exact_writer_overlap	<none>
 machine_ops	no_observed_binding	<none>
 max_perf_pct	no_observed_binding	<none>
 mem_class	no_observed_binding	<none>
@@ -1369,8 +1362,6 @@ n_tty_ops	no_observed_binding	<none>
 name_attr	no_exact_writer_overlap	<none>
 no_turbo	no_exact_writer_overlap	<none>
 node_attr	no_exact_writer_overlap	<none>
-nominal_freq	no_exact_writer_overlap	<none>
-nominal_perf	no_exact_writer_overlap	<none>
 nop_trace	tied_writer_overlap	list_head,trace_array
 nosteal_pipe_buf_ops	compiler_retention_only	<none>
 nsfs	no_observed_binding	<none>
@@ -1462,7 +1453,6 @@ rcu_stall_count_attr	no_observed_binding	<none>
 rcu_tasks	no_observed_binding	<none>
 rcu_tasks_rude	no_observed_binding	<none>
 reboot_work	no_observed_binding	<none>
-reference_perf	no_exact_writer_overlap	<none>
 register_nmi_cpu_backtrace_handler.nmi_cpu_backtrace_handler_na	no_exact_writer_overlap	<none>
 register_stop_handler.smp_stop_nmi_callback_na	no_exact_writer_overlap	<none>
 related_cpus	no_exact_writer_overlap	<none>
@@ -1605,7 +1595,7 @@ univ8250_driver_ops	tied_writer_overlap	list_head,uart_8250_port
 update_ftrace_direct_mod.tmp_ops	no_observed_binding	<none>
 uprobe_events_ops	no_observed_binding	<none>
 uprobe_exception_nb	no_observed_binding	<none>
-uprobe_funcs	tied_writer_overlap	trace_event_class,trace_probe_event
+uprobe_funcs	tied_writer_overlap	list_head,trace_event_class,trace_probe_event
 uprobe_profile_ops	no_observed_binding	<none>
 vcs_fops	no_observed_binding	<none>
 vdso_mapping	no_observed_binding	<none>
@@ -1618,7 +1608,6 @@ wake_up_klogd_work	no_observed_binding	<none>
 wakeup_attr	no_exact_writer_overlap	<none>
 warn_count_attr	no_observed_binding	<none>
 watchdog_work	no_observed_binding	<none>
-wraparound_time	no_exact_writer_overlap	<none>
 x86_apic_ops	no_observed_binding	<none>
 x86_cpuinit	no_observed_binding	<none>
 x86_platform	compiler_retention_only	<none>

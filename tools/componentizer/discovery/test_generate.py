@@ -93,6 +93,25 @@ def main():
                          "register_state\t0\twrite_other\n")
         busybox = root / "busybox.tsv"
         busybox.write_text("function\nwrite_state\nread_state\nwrite_other\nwrite_missing\n")
+        # A bulk write overlaps a known field but does not change its layout.
+        # An existing table callback only reads it; the initializer is a writer.
+        bulk_dir = root / "bulk-ownership"
+        bulk_dir.mkdir()
+        (bulk_dir / "unit.tsv").write_text(
+            "E2IR\tbulk_access\tunit\tinitialize_state\tstate\t@bit0\tW\texact\t"
+            "file.c:6\tmemset\t0\t4\t0\t4\n"
+            "E2IR\tbulk_access\tunit\tcopy_state\tstate\t@bit0\tR\texact\t"
+            "file.c:7\tmemcpy\t0\t4\t0\t4\n")
+        bulk = generate(bulk_dir, ops, fixture(root, False), bpftool, busybox)
+        bulk_state = next(c for c in bulk["components"] if c["object_type"] == "state")
+        assert bulk_state["writer_functions"] == ["initialize_state"]
+        assert bulk_state["field_accesses"]["value"]["writers"] == ["initialize_state"]
+        assert bulk_state["field_accesses"]["value"]["readers"] == ["copy_state"]
+        assert bulk["summary"]["bulk_field_access_records"] == 2
+        assert bulk["summary"]["bulk_field_access_functions"] == 2
+        assert bulk["bulk_field_accesses"][0]["ir_field"] == "@bit0"
+        assert bulk["bulk_field_accesses"][0]["field"] == "value"
+        assert bulk_state["write_type_versions"]["state"] == bulk_state["owned_type_version"]
         old = generate(ownership, ops, fixture(root, False), bpftool, busybox)
         new = generate(ownership, ops, fixture(root, True), bpftool, busybox)
         wrong_target = json.loads((root / "old.json").read_text())

@@ -1,6 +1,6 @@
 # Versioned live pipe state trial
 
-Generated from `results/m3-version-publication-20261004/kvm-final/versions.json` and `guest.log`.
+Generated from `results/m3-bulk-ownership-20261004/kvm/versions.json` and `guest.log`.
 
 The discovered `struct:pipe_buffer` keeps its logical BTF name,
 `pipe_buffer`, across the upgrade. The old layout hash is
@@ -39,7 +39,7 @@ returns all **14** original bytes including the queued writer's byte.
 On a fresh live pipe, an injected short target fails after **8**
 migrated entries with `EINVAL` before candidate installation; native
 rollback again returns **14** bytes. Both trial return codes and the
-guest exit status are zero. Raw output is in `results/m3-version-publication-20261004/kvm-final`; large build
+guest exit status are zero. Raw output is in `results/m3-bulk-ownership-20261004/kvm`; large build
 artifacts remain in `.build/m3-g-migrate/`.
 
 Publication and rollback are measured for generated diagnostic state
@@ -47,4 +47,4 @@ accessors over the G-exported graph. The original pipe read/write provider
 still has unresolved lock/wait/wake and lifetime effects; its methods are
 not replaced by these accessors. External references are not all migrated,
 and native page references remain borrowed. This step adds no compiled kernel
-functions or composed BusyBox functions; the component census is unchanged.
+functions or composed BusyBox functions.

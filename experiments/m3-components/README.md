@@ -7,7 +7,14 @@ binding-evidenced ops tables, member functions, typed exports and imports,
 read/write type-version sets, and all 1,031 BusyBox function assignments.
 `REPORT.md` and the TSV views are generated from that manifest.
 `field-accesses.tsv` shows each BTF-named field's reader functions, writer
-functions and writer source files. `offset-accesses.tsv` keeps exact E2
+functions and writer source files. `bulk-accesses.tsv` records constant-size
+LLVM memcpy/memmove/memset ranges and their exact struct member overlaps.
+Sources read, destinations write; partial field overlaps count. Member spans
+come from the canonical native LLVM DataLayout and map to matching-image BTF.
+The pass requires identical pointer bases and constant offsets, excludes
+padding and overflowing ranges, and keeps whole-object addresses distinct
+from field zero. Opaque objects without struct GEPs and unknown lengths do
+not establish ownership through this rule. `offset-accesses.tsv` keeps exact E2
 `@bit` offsets that have no BTF field name; they remain type-level writer
 evidence but are not called named fields in the report. Offsets beyond every
 matching BTF object size are retained in `out-of-bounds-offsets.tsv` and do
@@ -176,3 +183,12 @@ replace the original pipe read/write methods. That source provider's
 lock/wait/wake and lifetime imports remain unresolved. Arena compat provides
 isolation, not verification of the migrated graph. No compiled kernel function
 or composed BusyBox count changes in this step.
+
+The bulk ownership rerun and its automatically generated before/after delta
+are in `results/m3-bulk-ownership-20261004/`. Whole-IR outputs reuse
+`.build/m3-discovery-inputs/ownership/`; the P inventory is reused from
+`.build/m3-discovery-inputs/ops-callback/`. The superseded ownership output was
+removed; large IR stays outside `results/`. All BTF type-version entries are
+unchanged. The existing G publication/rollback guest is rerun against the
+new manifest in `results/m3-bulk-ownership-20261004/kvm/`. These new
+assignments are static candidates, not compiled or composed kernel functions.

@@ -102,7 +102,7 @@ accessors over the G-exported graph. The original pipe read/write provider
 still has unresolved lock/wait/wake and lifetime effects; its methods are
 not replaced by these accessors. External references are not all migrated,
 and native page references remain borrowed. This step adds no compiled kernel
-functions or composed BusyBox functions; the component census is unchanged.
+functions or composed BusyBox functions.
 """)
 
 
