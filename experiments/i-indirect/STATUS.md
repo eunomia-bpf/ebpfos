@@ -1016,3 +1016,11 @@ is documented in [`XADD16.md`](../p-planner/XADD16.md); it is not attributed to
 the native-global pass or this paired census. Subsequent lane commits explicitly
 limit committed paths. The encoder patch uses zero-context hunks to avoid
 whitespace diagnostics on embedded upstream context; its C changes are identical.
+
+
+Storage: the completed full raw run (all emitted objects, KVM logs and matching
+image) is `results/i-native-globals-20261004.tar.gz`. The directory remains as
+a compact index with decision tables, arguments, exact existing generated L1
+registration inputs and all 161 admitted objects per variant. Referenced guest
+and build-log paths are inside the archive; rejected objects and disposable
+outputs are no longer duplicated on disk.
