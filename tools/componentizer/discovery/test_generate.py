@@ -477,6 +477,48 @@ def main():
             "write_indexed", "write_other"]
         assert next(t for t in other["ops_tables"] if t["symbol"] ==
                     "indexed_ops")["assignment_basis"] == "typed_store"
+        aliases = json.loads((root / "old.json").read_text())
+        aliases["types"] += [
+            {"id": 60, "kind": "TYPEDEF", "name": "state_alias", "type_id": 2},
+            {"id": 61, "kind": "FUNC_PROTO", "name": "(anon)", "ret_type_id": 1,
+             "params": [{"name": "state", "type_id": 60}]},
+            {"id": 62, "kind": "PTR", "name": "(anon)", "type_id": 60},
+            {"id": 63, "kind": "PTR", "name": "(anon)", "type_id": 2},
+            {"id": 64, "kind": "FUNC_PROTO", "name": "(anon)", "ret_type_id": 1,
+             "params": [{"name": "state", "type_id": 62}]},
+            {"id": 65, "kind": "FUNC_PROTO", "name": "(anon)", "ret_type_id": 1,
+             "params": [{"name": "state", "type_id": 63}]},
+            {"id": 66, "kind": "FUNC", "name": "alias_ptr", "type_id": 64},
+            {"id": 67, "kind": "FUNC", "name": "underlying_ptr", "type_id": 65},
+        ]
+        next(t for t in aliases["types"] if t.get("name") == "write_state")["type_id"] = 61
+        alias_path = root / "callback-alias.json"
+        alias_path.write_text(json.dumps(aliases))
+        alias_versions, alias_functions, _ = load_btf(bpftool, alias_path)
+        assert alias_versions == load_btf(bpftool, root / "old.json")[0]
+        callback = alias_functions["write_state"][0]
+        underlying = alias_functions["read_state"][0]
+        assert callback["prototype"] != underlying["prototype"]
+        assert callback["canonical_prototype"] == underlying["canonical_prototype"]
+        assert alias_functions["alias_ptr"][0]["canonical_prototype"] == \
+            alias_functions["underlying_ptr"][0]["canonical_prototype"]
+        alias_manifest = generate(ownership, ops, alias_path, bpftool, busybox)
+        state = next(c for c in alias_manifest["components"] if c["object_type"] == "state")
+        table = next(t for t in state["ops_tables"] if t["symbol"] == "state_ops")
+        assert table["btf_type"] == "state_ops"
+        alias = next(t for t in aliases["types"] if t["id"] == 60)
+        aliases["types"].append({"id": 68, "kind": "CONST", "type_id": 2})
+        alias["type_id"] = 68
+        alias_path.write_text(json.dumps(aliases))
+        qualified = load_btf(bpftool, alias_path)[1]
+        assert qualified["alias_ptr"][0]["canonical_prototype"] != \
+            qualified["underlying_ptr"][0]["canonical_prototype"]
+        alias["type_id"] = 1
+        alias_path.write_text(json.dumps(aliases))
+        mismatched = generate(ownership, ops, alias_path, bpftool, busybox)
+        state = next(c for c in mismatched["components"] if c["object_type"] == "state")
+        table = next(t for t in state["ops_tables"] if t["symbol"] == "state_ops")
+        assert table["btf_type"] != "state_ops"
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

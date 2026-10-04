@@ -158,6 +158,8 @@ def render(manifest, out):
         "  compiler-retention references, not runtime registration evidence.",
         f"  **{summary['assigned_tables_with_btf_type']}** assigned tables have a unique BTF type",
         "  corroborated by callback slots, nominal IR type, or BTF binding fields;",
+        "  callback matching resolves C typedef aliases while retaining qualifiers",
+        "  and underlying types; object layout versions retain the original BTF names.",
         f"  **{summary['assigned_tables_with_nominal_slot_type']}** use a nominal IR type",
         "  checked against every BTF slot (opaque callbacks require another exact slot);",
         "  the rest remain untyped candidates.",

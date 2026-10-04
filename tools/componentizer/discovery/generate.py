@@ -33,50 +33,56 @@ def load_btf(bpftool, path):
             item = types[item["type_id"]]
         return item if item["kind"] == "STRUCT" and item["name"] in {"", "(anon)"} else None
 
-    def pointer_nominal(type_id):
+    def pointer_nominal(type_id, canonical=False):
         item = types.get(type_id, {})
         kind, name = item.get("kind"), item.get("name", "")
         if kind == "TYPEDEF" and name not in {"", "(anon)"} and \
                 anonymous_struct(item["type_id"]) is not None:
             return f"typedef {name}"
         if kind in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
-            target = pointer_nominal(item["type_id"])
+            target = pointer_nominal(item["type_id"], canonical)
+            if kind == "TYPEDEF" and canonical:
+                return target
             return f"{kind.lower()} {name}({target})" if target is not None else None
         if kind in {"STRUCT", "UNION", "ENUM", "ENUM64"} and name not in {"", "(anon)"}:
             return f"{kind.lower()} {name}"
         return None
 
     @lru_cache(maxsize=None)
-    def shape(type_id, visiting=frozenset()):
+    def shape(type_id, visiting=frozenset(), canonical=False):
+        # Callable matching ignores typedef spelling; persisted layout hashes do not.
         if not type_id:
             return "void"
         item = types[type_id]
         kind = item["kind"]
         name = item.get("name", "")
         if kind in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "DECL_TAG"}:
-            return f"{kind.lower()}({shape(item['type_id'], visiting)})"
+            return f"{kind.lower()}({shape(item['type_id'], visiting, canonical)})"
         if kind == "TYPEDEF":
-            return f"typedef {name}({shape(item['type_id'], visiting)})"
+            target = shape(item["type_id"], visiting, canonical)
+            if canonical and anonymous_struct(item["type_id"]) is None:
+                return target
+            return f"typedef {name}({target})"
         if kind == "PTR":
-            nominal = pointer_nominal(item["type_id"])
+            nominal = pointer_nominal(item["type_id"], canonical)
             if nominal is not None:
                 return f"ptr({nominal})"
-            return f"ptr({shape(item['type_id'], visiting)})"
+            return f"ptr({shape(item['type_id'], visiting, canonical)})"
         if kind == "ARRAY":
-            return f"array[{item['nr_elems']}]({shape(item['type_id'], visiting)})"
+            return f"array[{item['nr_elems']}]({shape(item['type_id'], visiting, canonical)})"
         if kind in {"STRUCT", "UNION"}:
             if type_id in visiting:
                 return f"recursive-{kind.lower()} {name}"
-            fields = [(m["name"], shape(m["type_id"], visiting | {type_id}),
+            fields = [(m["name"], shape(m["type_id"], visiting | {type_id}, canonical),
                        m["bits_offset"], m.get("bitfield_size", 0))
                       for m in item.get("members", [])]
             layout = json.dumps([kind, name, item["size"], fields],
                                 separators=(",", ":"))
             return f"{kind.lower()} {name} layout={hashlib.sha256(layout.encode()).hexdigest()}"
         if kind == "FUNC_PROTO":
-            params = [shape(p["type_id"], visiting)
+            params = [shape(p["type_id"], visiting, canonical)
                       for p in item.get("params", [])]
-            return json.dumps(["fn", shape(item["ret_type_id"], visiting), params],
+            return json.dumps(["fn", shape(item["ret_type_id"], visiting, canonical), params],
                               separators=(",", ":"))
         if kind in {"ENUM", "ENUM64"}:
             values = [(value["name"], value["val"])
@@ -97,7 +103,9 @@ def load_btf(bpftool, path):
         digest = hashlib.sha256(json.dumps(layout, sort_keys=True,
                                            separators=(",", ":")).encode()).hexdigest()
         entry = {"btf_id": btf_id, "version": digest,
-                 "size": item["size"], "fields": fields}
+                 "size": item["size"], "fields": fields,
+                 "canonical_field_types": [shape(m["type_id"], canonical=True)
+                                           for m in item.get("members", [])]}
         if alias:
             entry["layout_btf_id"] = item["id"]
         return entry
@@ -164,6 +172,7 @@ def load_btf(bpftool, path):
             referenced = interface_types(item["type_id"])
             functions[item["name"]].append({"btf_id": item["id"],
                                              "prototype": shape(item["type_id"]),
+                                             "canonical_prototype": shape(item["type_id"], canonical=True),
                                              "type_versions": {
                                                  name: next(iter(hashes)) if len(hashes) == 1
                                                  else None
@@ -273,8 +282,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
         if type_version(name) is None:
             continue
         for layout in layouts:
-            for index, field in enumerate(layout["fields"]):
-                btf_slots[(index, field[1])].add(name)
+            for index, field_type in enumerate(layout["canonical_field_types"]):
+                btf_slots[(index, field_type)].add(name)
 
     def table_type_from_field(item, site):
         _, ir_type, _, offset, size = site
@@ -316,7 +325,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
             for index, fn in item["slot_sites"]:
                 if index < 0 or index >= len(layout["fields"]):
                     return None
-                field_type = layout["fields"][index][1]
+                field_type = layout["canonical_field_types"][index]
                 while wrapper := re.fullmatch(
                         r"(?:typedef [\w.]+|const|volatile|restrict|type_tag [\w.]+)\((.*)\)",
                         field_type):
@@ -325,7 +334,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
                     return None
                 if field_type == "ptr(void)":
                     continue
-                prototypes = {entry["prototype"] for entry in btf_functions[fn]}
+                prototypes = {entry["canonical_prototype"] for entry in btf_functions[fn]}
                 if not any(f"ptr({prototype})" in field_type
                            for prototype in prototypes):
                     return None
@@ -339,7 +348,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         matches = Counter()
         for index, fn in known:
             candidates = set().union(*(
-                btf_slots[(index, f"ptr({entry['prototype']})")]
+                btf_slots[(index, f"ptr({entry['canonical_prototype']})")]
                 for entry in btf_functions[fn]))
             matches.update(candidates)
         best = max(matches.values(), default=0)
@@ -421,7 +430,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         first_args = []
         for fn in item["slots"]:
             for entry in btf_functions.get(fn, []):
-                signature = json.loads(entry["prototype"])
+                signature = json.loads(entry["canonical_prototype"])
                 if signature[0] == "fn" and signature[2]:
                     first_args.append(signature[2][0])
         if not first_args:
@@ -567,11 +576,11 @@ def generate(ownership, ops, btf, bpftool, busybox):
             memberships[fn].append(component["id"])
     callback_registrations = []
     for (registrar, api, index, callback), occurrences in sorted(callback_sites.items()):
-        callback_types = {entry["prototype"] for entry in btf_functions.get(callback, [])}
+        callback_types = {entry["canonical_prototype"] for entry in btf_functions.get(callback, [])}
         api_types = btf_functions.get(api, [])
         expected = set()
         for entry in api_types:
-            signature = json.loads(entry["prototype"])
+            signature = json.loads(entry["canonical_prototype"])
             if signature[0] == "fn" and index < len(signature[2]):
                 expected.add(signature[2][index])
         matched = sorted(prototype for prototype in callback_types
@@ -688,7 +697,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-6", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-7", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,

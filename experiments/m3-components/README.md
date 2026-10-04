@@ -60,6 +60,12 @@ separate from the member functions' observed read/write access sets.
 The generated `unresolved-imports.tsv` keeps candidate edges without a BTF
 type separate; `cross-imports.tsv` includes the matched prototype. Parameter
 names are omitted from function types because they do not change the call ABI.
+Callback-slot and registration-argument matching also resolves C typedefs to
+their underlying types. Qualifiers, integer encodings and distinct object
+types still differ; named typedefs over anonymous structs retain their object
+identity. The manifest keeps both the original and canonical callable types.
+Canonical matching does not change the layout fields or hashes used for
+version binding and migration.
 Direct callback arguments to registration calls are inventoried separately.
 `callback-registrations.tsv` matches the callback's BTF function type to the
 registration API's BTF parameter at the observed argument position and reports

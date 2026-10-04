@@ -1282,7 +1282,6 @@ hotplug_enabled_attr	no_exact_writer_overlap	<none>
 hrtimer_work	no_observed_binding	<none>
 htab_lru_percpu_map_ops	tied_writer_overlap	htab_elem,list_head,task_struct
 htab_percpu_map_ops	tied_writer_overlap	list_head,task_struct
-hung_up_tty_fops	tied_writer_overlap	file,tty_struct
 hw_breakpoint_exceptions_nb	no_observed_binding	<none>
 hwirq_attr	no_exact_writer_overlap	<none>
 hwp_dynamic_boost	no_observed_binding	<none>
@@ -1329,7 +1328,6 @@ kernel_offset_notifier	no_observed_binding	<none>
 kernfs_dir_fops	tied_writer_overlap	address_space,inode
 kernfs_notify.kernfs_notify_work	no_observed_binding	<none>
 kernfs_seq_ops	no_observed_binding	<none>
-kmsg_fops	tied_writer_overlap	devkmsg_user,file,obs_kernel_param,task_struct,wait_queue_entry
 kmsg_proc_ops	no_observed_binding	<none>
 knl_funcs	no_exact_writer_overlap	<none>
 kobj_sysfs_ops	no_exact_writer_overlap	<none>
@@ -1376,7 +1374,6 @@ nominal_perf	no_exact_writer_overlap	<none>
 nop_trace	tied_writer_overlap	list_head,trace_array
 nosteal_pipe_buf_ops	compiler_retention_only	<none>
 nsfs	no_observed_binding	<none>
-nsfs_export_operations	tied_writer_overlap	fs_context,pseudo_fs_context
 nsfs_ops	tied_writer_overlap	fs_context,pseudo_fs_context
 nsfs_stashed_ops	tied_writer_overlap	fs_context,pseudo_fs_context
 null_ldisc	no_observed_binding	<none>
@@ -1417,7 +1414,6 @@ perf_tracepoint	no_observed_binding	<none>
 perf_uprobe	no_observed_binding	<none>
 pid_dentry_operations	no_observed_binding	<none>
 pid_table_root	tied_writer_overlap	ctl_table,pid_namespace
-pidfs_export_operations	tied_writer_overlap	fs_context,pseudo_fs_context
 pidfs_free_work	no_observed_binding	<none>
 pidfs_sops	tied_writer_overlap	fs_context,pseudo_fs_context
 pidfs_stashed_ops	tied_writer_overlap	fs_context,pseudo_fs_context
@@ -1454,7 +1450,6 @@ ptr_ops	tied_writer_overlap	btf_show,btf_verifier_env
 push_xol_ops	no_observed_binding	<none>
 ramfs_file_operations	tied_writer_overlap	address_space,inode
 ramfs_fs_type	no_observed_binding	<none>
-random_fops	tied_writer_overlap	pipe_buffer,pipe_inode_info,splice_desc,task_struct
 raw_tracepoint_verifier_ops	no_exact_writer_overlap	<none>
 raw_tracepoint_writable_verifier_ops	no_exact_writer_overlap	<none>
 rb_meta_seq_ops	no_observed_binding	<none>
@@ -1600,7 +1595,7 @@ trigger_traceon_cmd	no_observed_binding	<none>
 tsc_sync_work	no_observed_binding	<none>
 tts_notifier	no_observed_binding	<none>
 tty_drivers_op	no_observed_binding	<none>
-tty_fops	tied_writer_overlap	file,list_head,tty_file_private,tty_struct
+tty_fops	multiple_typed_field_targets	cdev,file
 tty_ldiscs_seq_ops	no_observed_binding	<none>
 turbo_pct	no_observed_binding	<none>
 type_attr	no_exact_writer_overlap	<none>

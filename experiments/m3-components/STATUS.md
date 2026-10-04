@@ -1,40 +1,35 @@
 # M3 component model status (2026-10-04)
 
 - Pinned canonical linked IR/BTF feed whole-IR E2/P discovery. Generated
-  manifest, per-component counts, imports, shared types, and BusyBox mapping
-  are in this directory. Raw inputs: `results/m3-component-discovery-20261004/`.
+  manifest, per-component counts, imports, shared types and all 1,031 BusyBox
+  assignments are in this directory; raw original inputs are archived in
+  `results/m3-component-discovery-20261004.tar.gz`.
 - 1,243 versioned candidates: 817 single-source writers, 417 shared or
-  unresolved writer types, nine typed table-only descriptors. Median three
-  member functions; maximum 941.
-- 988 ops tables assigned, 980 BTF-typed; 1,632 unassigned or tied.
-  8,057 BTF-named fields, 222 in-bounds unresolved offsets, and 61 excluded
-  out-of-bounds offsets. Table-only descriptors have no recorded writer.
-- 13,996 BTF-typed cross-component imports; 176 unresolved. 9,246/11,222
-  distinct BTF signatures carry object versions. 572/1,031 BusyBox functions
-  map to a candidate, 234 to multiple candidates, and 459 to none.
-- Indexed `pipe_buffer.ops` store resolution assigned `anon_pipe_buf_ops` and
-  `anon_pipe_buf_release`; raw P/manifest diff:
-  `results/m3-indexed-table-store-20261004/`. The regenerated manifest still
-  binds and passes G's four-vCPU migration/rollback KVM trial in `kvm/`.
-- Constant byte GEPs rooted in typed array elements assign two more pipe
-  buffer ops tables and one BusyBox function. Raw manifest and four-vCPU KVM:
-  `results/m3-byte-table-store-20261004/`.
-- `pipe_buffer` has the same BTF layout hash in the pinned canonical image and
-  G's arena image. A generated add-field migration copied all 16 live buffer
-  entries and repointed the staged pipe owner. Stock-verifier BPF confirmed
-  owner reachability, read and mutated length/new field. A writer stayed gated;
-  abort resumed native bytes plus its byte in four-vCPU KVM. A generated
-  migration error after eight entries also rolled back before publication.
-  Generated migration now binds the old BTF layout to the discovered
-  `struct:pipe_buffer` version before code emission. Raw:
-  `results/m3-pipe-version-manifest-20261004/`; see `VERSIONED-UPGRADE.md`.
-- G's generic owned-array relayout now migrates the full array and repoints
-  the staged owner. The four-vCPU rerun again passed 16 migrated entries,
-  verifier-admitted probe/mutation, native abort, and an eight-entry injected
-  failure rollback. Raw: `results/m3-pipe-version-relayout-20261004/`.
-- Earlier live eventfd staged migration and rollback also pass in four-vCPU
-  KVM: `results/m3-component-version-api-20261004/`.
-- Next: publish a versioned provider and exercise read/write. Current pipe
-  and eventfd trials stage and abort; Z's generated provider has no loadable
-  entry or completed wait/wake/task/lifetime effects. Arena compat provides
-  isolation, not verification.
+  unresolved writer types, nine table-only descriptors. Median three
+  member functions; maximum 941. Candidate ownership is not a safety proof.
+- Typedef-transparent BTF callback matching raises assigned tables 988→993
+  and BTF-typed tables 980→992; 1,627 remain unassigned or tied. Qualifiers
+  and underlying types still differ. All existing BTF layout hashes persist.
+  Two writer-overlap owners become exact typed initializer owners.
+- 14,012 typed cross-component imports (+16); 176 unresolved. 9,263/11,240
+  distinct BTF signatures carry object versions. BusyBox coverage remains
+  572/1,031, with 234 in multiple candidates and 459 in none.
+- 8,057 BTF-named fields, 222 in-bounds unresolved offsets, 61 excluded
+  out-of-bounds offsets. Exact typed table-store writes increase 121→126;
+  typed callback registration sites increase 61→62.
+- Latest raw census, manifest comparison, P input and four-vCPU KVM output:
+  `results/m3-callback-alias-20261004/`. Inputs reused from
+  `.build/m3-discovery-inputs/`; large guest outputs remain in `.build/`.
+- In that guest, the generated add-field migration copies all 16 live
+  `pipe_buffer` entries at G's quiesce point and repoints the staged owner.
+  The old version matches the canonical component manifest. Stock-verifier
+  BPF reads/mutates the reachable candidate; a concurrent writer stays gated.
+  Abort returns all original native bytes plus the queued writer's byte.
+  A generated migration failure after eight entries also rolls back before
+  publication. See `VERSIONED-UPGRADE.md` for generated layout versions.
+- Guest: Linux 7.1.8-00274-g94ef8c32f3d5-dirty, GCC 13.3.0; source IR:
+  Clang 18.1.3. KVM uses four vCPUs and the existing G arena baseline.
+- Next: publish a versioned provider and exercise read/write. Pipe and eventfd
+  trials stage and abort; Z's generated provider has no loadable entry or
+  completed wait/wake/task/lifetime effects. Arena compat provides isolation,
+  not verification. Full provider replacement remains unproved.

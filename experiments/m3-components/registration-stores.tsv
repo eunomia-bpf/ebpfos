@@ -27,6 +27,7 @@ struct:device	tty_class	typed_store	tty_register_device_attr	struct.device	29	40
 struct:event_trigger_data	event_trigger_cmd	typed_store	eprobe_register	struct.event_trigger_data	3	16	120	event_trigger_data	1295d07b6d6c9fd76724f68c76b89cb22631df5103ffbc11eb943089426a3158	cmd_ops
 struct:fgraph_ops	fgraph_stub	writer_overlap	register_ftrace_graph	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:fgraph_ops	fgraph_stub	writer_overlap	unregister_ftrace_graph	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
+struct:file	hung_up_tty_fops	typed_store	__tty_hangup	struct.file	2	8	168	file	3ad974b59cac72268b777c3f46abc686450758cfa667e9760b31ef3bcd503d62	f_op
 struct:file	proc_sys_file_operations	writer_overlap	proc_sys_make_inode	struct.inode	39	304	504	<unresolved>	<unresolved>	<unresolved>
 struct:fs_context	bpf_context_ops	callback_field_registration	bpf_init_fs_context	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:fs_context	devpts_context_ops	callback_field_registration	devpts_init_fs_context	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
@@ -146,7 +147,9 @@ struct:proc_dir_entry	proc_file_inode_operations	typed_store	proc_create_reg	str
 struct:proc_dir_entry	proc_link_inode_operations	typed_store	proc_symlink	struct.proc_dir_entry	5	40	168	proc_dir_entry	1a79db774e0d7c7855fd5ce802ed92d3efecf374b346175f05ea67df3f70189d	proc_iops
 struct:pseudo_fs_context	anon_inodefs_dentry_operations	typed_store	anon_inodefs_init_fs_context	struct.pseudo_fs_context	3	24	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	dops
 struct:pseudo_fs_context	ns_dentry_operations	typed_store	nsfs_init_fs_context	struct.pseudo_fs_context	3	24	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	dops
+struct:pseudo_fs_context	nsfs_export_operations	typed_store	nsfs_init_fs_context	struct.pseudo_fs_context	1	8	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	eops
 struct:pseudo_fs_context	pidfs_dentry_operations	typed_store	pidfs_init_fs_context	struct.pseudo_fs_context	3	24	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	dops
+struct:pseudo_fs_context	pidfs_export_operations	typed_store	pidfs_init_fs_context	struct.pseudo_fs_context	1	8	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	eops
 struct:pseudo_fs_context	pipefs_dentry_operations	typed_store	pipefs_init_fs_context	struct.pseudo_fs_context	3	24	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	dops
 struct:pseudo_fs_context	pipefs_ops	writer_overlap	pipefs_init_fs_context	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:rq	balance_push_callback	typed_store	balance_push	struct.rq	31	2584	2944	rq	66d80a4b6910bfdb08d9566e4934059991d93341d3941af1bddc51eba3126100	balance_callback
