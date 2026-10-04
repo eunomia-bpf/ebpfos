@@ -56,6 +56,7 @@ def main():
             "E2IR\taccess\tunit\twrite_state\tstate\tvalue\tW\texact\tfile.c:1\t-\tdef\n"
             "E2IR\taccess\tunit\twrite_state2\tstate\tvalue\tW\texact\tfile.c:1\t-\tdef\n"
             "E2IR\taccess\tunit\twrite_state3\tstate\tvalue\tW\texact\tfile.c:1\t-\tdef\n"
+            "E2IR\taccess\tunit\twrite_state\tstate\t@bit32\tW\texact\tfile.c:1\t-\tdef\n"
             "E2IR\taccess\tunit\tread_state\tstate\tvalue\tR\texact\tfile.c:2\t-\tuse\n"
             "E2IR\taccess\tunit\tread_state\tstate\tvalue\tW\tmay-alias\tfile.c:2\t-\tdef\n"
             "E2IR\taccess\tunit\twrite_other\tother\tvalue\tW\texact\tfile.c:3\t-\tdef\n"
@@ -214,6 +215,8 @@ def main():
             "readers": ["read_state"],
             "writers": ["write_state", "write_state2", "write_state3"],
             "writer_sources": ["driver/file.c"]}
+        assert "@bit32" not in component["field_accesses"]
+        assert component["offset_accesses"]["@bit32"]["writers"] == ["write_state"]
         assert component["ops_tables"][0]["symbol"] == "state_ops"
         assert component["ops_tables"][0]["registration_functions"] == ["write_state"]
         assert component["ops_tables"][0]["call_argument_users"] == ["read_state"]

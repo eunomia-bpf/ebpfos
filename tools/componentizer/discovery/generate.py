@@ -273,18 +273,22 @@ def generate(ownership, ops, btf, bpftool, busybox):
             member_set |= tables[table]["slots"] | tables[table]["stores"]
         source_counts = Counter(sources.get(fn, "<unknown>") for fn in writer_set)
         version = type_version(struct)
+        accesses = {
+            field: {"readers": sorted(access["readers"]),
+                    "writers": sorted(access["writers"]),
+                    "writer_sources": sorted({sources.get(fn, "<unknown>")
+                                              for fn in access["writers"]})}
+            for field, access in sorted(fields[struct].items())}
         component = {
             "id": f"struct:{struct}", "object_type": struct,
             "ownership": "single_source_candidate" if len(writer_sources) == 1 and
                          writer_sources[0] != "<unknown>" else "shared_or_unresolved",
             "writer_sources": source_counts, "owned_type_version": version,
             "writer_functions": sorted(writer_set), "member_functions": sorted(member_set),
-            "field_accesses": {
-                field: {"readers": sorted(access["readers"]),
-                        "writers": sorted(access["writers"]),
-                        "writer_sources": sorted({sources.get(fn, "<unknown>")
-                                                  for fn in access["writers"]})}
-                for field, access in sorted(fields[struct].items())},
+            "field_accesses": {field: access for field, access in accesses.items()
+                               if not re.fullmatch(r"@bit\d+", field)},
+            "offset_accesses": {field: access for field, access in accesses.items()
+                                if re.fullmatch(r"@bit\d+", field)},
             "ops_tables": [{"symbol": table, **ops_interface(table),
                             "assignment_basis": assignment_basis[table],
                             "slot_functions": sorted(tables[table]["slots"]),
@@ -427,7 +431,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-2", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-3", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,

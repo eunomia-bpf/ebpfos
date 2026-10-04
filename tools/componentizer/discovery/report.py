@@ -35,6 +35,12 @@ def render(manifest, out):
             ",".join(access["writers"]),
             ",".join(access["writer_sources"]) or "<none>")
            for c in components for field, access in c["field_accesses"].items()))
+    table(out / "offset-accesses.tsv",
+          ("component", "bit_offset", "readers", "writers", "writer_sources"),
+          ((c["id"], offset, ",".join(access["readers"]),
+            ",".join(access["writers"]),
+            ",".join(access["writer_sources"]) or "<none>")
+           for c in components for offset, access in c["offset_accesses"].items()))
     table(out / "busybox.tsv", ("function", "component_count", "components"),
           ((row["function"], len(row["components"]),
             ",".join(row["components"]) or "<unassigned>")
@@ -96,6 +102,7 @@ def render(manifest, out):
            for c in components if c["ownership"] == "shared_or_unresolved"))
     top = sorted(components, key=lambda c: (-len(c["member_functions"]), c["id"]))[:15]
     exact_fields = sum(len(c["field_accesses"]) for c in components)
+    offset_accesses = sum(len(c["offset_accesses"]) for c in components)
     multisource_fields = sum(len(access["writer_sources"]) > 1
                              for c in components for access in c["field_accesses"].values())
     shared_tables = sum(item["reason"] == "multiple_typed_field_targets"
@@ -114,6 +121,8 @@ def render(manifest, out):
         f"  maximum **{max(sizes)}**. Every component's count is in `components.tsv`.",
         f"- Struct fields with exact recorded accesses: **{exact_fields}**;",
         f"  **{multisource_fields}** fields have writers in multiple source files.",
+        f"  **{offset_accesses}** exact E2 offsets lack a BTF field name and are listed",
+        "  separately in `offset-accesses.tsv`; they remain type-level writer evidence.",
         f"- Binding-evidenced ops-table candidates: **{assigned}**; unassigned or tied tables:",
         f"  **{summary['unassigned_ops_tables']}**.",
         f"  Of the bound candidates, **{summary['assigned_tables_with_direct_store']}** have a direct",
@@ -152,7 +161,7 @@ def render(manifest, out):
         "reader/writer set, component member,",
         "typed export/import, read/write type-version set, associated ops table,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
-        "`field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
+        "`field-accesses.tsv`, `offset-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
         "`unassigned-ops.tsv`,",
         "`callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`",
         "are generated views.",

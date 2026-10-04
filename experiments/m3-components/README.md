@@ -6,8 +6,10 @@ It contains BTF struct layout versions, exact per-field readers and writers,
 binding-evidenced ops tables, member functions, typed exports and imports,
 read/write type-version sets, and all 1,031 BusyBox function assignments.
 `REPORT.md` and the TSV views are generated from that manifest.
-`field-accesses.tsv` shows each exact
-field's reader functions, writer functions and writer source files.
+`field-accesses.tsv` shows each BTF-named field's reader functions, writer
+functions and writer source files. `offset-accesses.tsv` keeps exact E2
+`@bit` offsets that have no BTF field name; they remain type-level writer
+evidence but are not called named fields in the report.
 
 Reproduce with LLVM 18 and the local matching-image `bpftool`:
 

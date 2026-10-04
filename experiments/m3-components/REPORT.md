@@ -9,8 +9,10 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   BTF typedefs name **131** anonymous struct layouts.
 - Functions per component: median **3**;
   maximum **941**. Every component's count is in `components.tsv`.
-- Struct fields with exact recorded accesses: **8239**;
-  **1498** fields have writers in multiple source files.
+- Struct fields with exact recorded accesses: **7896**;
+  **1400** fields have writers in multiple source files.
+  **343** exact E2 offsets lack a BTF field name and are listed
+  separately in `offset-accesses.tsv`; they remain type-level writer evidence.
 - Binding-evidenced ops-table candidates: **1016**; unassigned or tied tables:
   **1604**.
   Of the bound candidates, **140** have a direct
@@ -60,7 +62,7 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 reader/writer set, component member,
 typed export/import, read/write type-version set, associated ops table,
 cross-component import edge and BusyBox assignment. `components.tsv`,
-`field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,
+`field-accesses.tsv`, `offset-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,
 `unassigned-ops.tsv`,
 `callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`
 are generated views.
