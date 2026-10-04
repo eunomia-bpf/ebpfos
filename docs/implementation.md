@@ -23,9 +23,10 @@ under `/tmp`.
   and 109,968 calls, all exact-joined to the linked IR from Linux `f696333e3`.
   Its image, IR, map and BTF are pinned under
   `/workspaces/canonical/20261004-f696333e3/`. The ordinary standard closure
-  phase compiled **265/1,031** and admitted **95/1,031** on the stock verifier
-  in three four-vCPU KVM batches; its 84-function external-BTF retry is still
-  running (`experiments/m2-busybox-set/STATUS.md`).
+  phase compiled **265/1,031** and admitted **95/1,031** on the stock verifier;
+  the selected external-BTF retry added six admissions. The completed standard
+  closure baseline is **265 compiled / 101 admitted** across four four-vCPU
+  KVM batches (`experiments/m2-busybox-set/STATUS.md`).
 - The previous 999-function cohort compiled 260 to BPF and admitted 101 on
   the stock verifier in the standard pipeline (`c7172f31`). Lane I's separate
   typed-dispatch pipeline compiled 276 and admitted 109 (`677feac1`). These

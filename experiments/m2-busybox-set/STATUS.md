@@ -10,7 +10,9 @@ Image, linked IR, `vmlinux`, linker map, BTF, config, guest feature bits, and un
 
 | Landing / mode | BPF compiled | Stock verifier admitted | First failures and hub table |
 | --- | ---: | ---: | --- |
-| `b691a797` standard closure, ordinary phase | 265/1031 | 95/1031 | All 1,031 functions and three four-vCPU KVM batches complete. First failures: x86 737, external BTF 84, pointer type 34, invalid access 33, inline asm 23, unknown opcode 12, reject 6, LLVM 2, call ABI 2, libbpf open 1, memcpy 1, backend 1. [Hub table](hubs/b691a797-closure.tsv); raw `results/m2-canonical-f696-20261004/standard-b691`. The defined 84-function dead-entry retry is running, so this is the ordinary-phase result. |
+| `b691a797` standard closure, complete | 265/1031 | 101/1031 | Ordinary phase 265/95; 84-function dead-entry retry +0/+6. First failures: x86 737, external BTF 78, pointer type 34, invalid access 33, inline asm 23, unknown opcode 12, reject 6, LLVM 2, call ABI 2, libbpf open 1, memcpy 1, backend 1. [Hub table](hubs/b691a797-closure.tsv), [x86 split](residue/b691a79765ff.tsv); four four-vCPU KVM batches; raw `results/m2-canonical-f696-20261004/standard-b691`. |
+
+- `b691a79765ff` (pass `b691a79765ff`, driver `b691a797`, sections on, guest features `b10f15f42304`): compiled **265/1031**, stock verified **101/1031** (ordinary 265/95; dead-entry retry +0/+6); first failures: unmapped_x86_operation=737, unresolved_external_btf=78, verifier_pointer_type=34, verifier_invalid_access=33, unmapped_inline_asm=23, verifier_unknown_opcode=12, verifier_reject=6, llvm_error=2, bpf_call_abi=2, libbpf_open_failed=1, builtin_memcpy=1, backend_select=1; x86 opcode/section split: opcode:pushf=302, opcode:sti=278, section:.altinstructions=46, opcode:cli=29, opcode:shrl=26 ([all](residue/b691a79765ff.tsv)); 4 four-vCPU KVM batches; raw `results/m2-canonical-f696-20261004/standard-b691`. Arena compat isolates; it does not verify.
 
 ## Current-cohort closure hubs (preflight)
 
