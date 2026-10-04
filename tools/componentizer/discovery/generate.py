@@ -22,7 +22,7 @@ def canonical_source(path):
     return match.group(1) if match else path
 
 
-def load_btf(bpftool, path):
+def load_btf(bpftool, path, include_field_layouts=False):
     raw = subprocess.check_output([str(bpftool), "-j", "btf", "dump", "file",
                                    str(path), "format", "raw"])
     types = {item["id"]: item for item in json.loads(raw)["types"]}
@@ -136,15 +136,21 @@ def load_btf(bpftool, path):
                     result.extend(named_members(child, offset, visiting | {item["id"]}))
             else:
                 result.append((offset, member["name"], shape(member["type_id"]),
-                               member.get("bitfield_size", 0)))
+                               member.get("bitfield_size", 0), member["type_id"]))
         return result
 
     offset_members = defaultdict(lambda: defaultdict(set))
     for name, layouts in versions.items():
         for layout in layouts:
             root = types[layout.get("layout_btf_id", layout["btf_id"])]
-            for offset, field, field_type, bitfield_size in named_members(root):
+            members = named_members(root)
+            for offset, field, field_type, bitfield_size, _ in members:
                 offset_members[name][offset].add((field, field_type, bitfield_size))
+            if include_field_layouts:
+                layout["named_fields"] = [
+                    {"field": field, "bits_offset": offset, "btf_type": field_type,
+                     "bitfield_size": bitfield_size, "btf_type_id": ident}
+                    for offset, field, field_type, bitfield_size, ident in members]
 
     def interface_types(type_id, visiting=frozenset()):
         if not type_id or type_id in visiting:

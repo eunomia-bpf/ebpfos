@@ -45,6 +45,11 @@ python3 tools/componentizer/discovery/generate.py \
   --out experiments/m3-components/manifest.json.gz
 python3 tools/componentizer/discovery/report.py \
   experiments/m3-components/manifest.json.gz experiments/m3-components
+python3 tools/componentizer/discovery/field_ownership.py \
+  --manifest experiments/m3-components/manifest.json.gz \
+  --btf "$canon/vmlinux.btf" --bpftool .build/tools/s-bpftool/bpftool \
+  --out experiments/m3-components/field-ownership.tsv \
+  --report experiments/m3-components/FIELD-OWNERSHIP.md
 ```
 
 The analyzer admits exact E2 field accesses and P direct ops-table stores into
@@ -192,3 +197,31 @@ removed; large IR stays outside `results/`. All BTF type-version entries are
 unchanged. The existing G publication/rollback guest is rerun against the
 new manifest in `results/m3-bulk-ownership-20261004/kvm/`. These new
 assignments are static candidates, not compiled or composed kernel functions.
+
+## Field ownership interface for lane U
+
+`field-ownership.tsv` is generated from the manifest and the pinned BTF,
+keyed by `(object_type, type_version, field)`. It includes `owning_component`,
+`status`, `reason`, exact BTF type/bit offset/bitfield width, image-local BTF
+type IDs and the observed writer functions/sources. The observed field and
+unresolved offset inventory is complete; fields absent from it have no
+observed ownership declaration. Excluded out-of-bounds accesses retain their
+separate generated view.
+
+A field's exact writers in one known source identify a
+`single_source_candidate` for its discovered object component. This is a
+field-level result: other fields of the same struct may remain ambiguous.
+Multiple or unknown writer sources, mismatched type versions and missing or
+conflicting BTF field layouts leave `owning_component` empty. Resolved fields
+without observed writers are `no_writer`. Candidate ownership does not prove
+exclusive ownership, aliasing, lifetime or synchronization.
+
+U can read the TSV or import `write_candidates(path, component, type_version)`
+from `tools/componentizer/discovery/field_ownership.py`. The reader selects
+only candidates for that component and layout version. Field write
+declarations still need the target image's BTF offsets, sizes and types
+checked; these rows are analysis data and do not themselves grant writes.
+`FIELD-OWNERSHIP.md` reports the generated status counts. Raw summary, tests
+and the unchanged canonical census rerun are in
+`results/m3-field-ownership-20261004/`. The latest executed G upgrade remains
+`results/m3-bulk-ownership-20261004/kvm/`.
