@@ -604,6 +604,7 @@ typed_pointer_proof_needed`); it produced no BPF object and did not reach
 the verifier or KVM execution. Raw output is in
 `results/p-kop-opcodes/feature-selected-single-20261004/`. No KOperation
 descriptor landed, and the standard driver still preflights the unselected
-whole IR. **Measured BPF/admission/composed gain is zero; the last full-set
-canonical result remains 265/1,031 compiled and 101/1,031 stock-verifier
-admitted.**
+whole IR. **Measured BPF/admission/composed gain from this change is zero.**
+The comparable standard-closure result remains 265/1,031 compiled and
+101/1,031 stock-verifier admitted; the separately recorded selected-provider
+cut is 867/1,031 compiled and 166/1,031 admitted.
