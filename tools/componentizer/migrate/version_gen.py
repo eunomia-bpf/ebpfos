@@ -75,10 +75,20 @@ def size_of(types, type_id):
 
 
 def one_struct(types, name):
-    found = [item for item in types.values()
-             if item["kind"] == "STRUCT" and item["name"] == name]
+    found = []
+    for item in types.values():
+        if item.get("name") != name:
+            continue
+        if item["kind"] == "STRUCT":
+            found.append(item)
+        elif item["kind"] == "TYPEDEF":
+            target = types[item["type_id"]]
+            while target["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
+                target = types[target["type_id"]]
+            if target["kind"] == "STRUCT" and target["name"] in {"", "(anon)"}:
+                found.append(target)
     if len(found) != 1:
-        raise ValueError(f"struct {name}: expected one BTF layout, found {len(found)}")
+        raise ValueError(f"struct or typedef {name}: expected one BTF layout, found {len(found)}")
     return found[0]
 
 

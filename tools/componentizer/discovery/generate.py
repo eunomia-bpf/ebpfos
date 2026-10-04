@@ -27,9 +27,18 @@ def load_btf(bpftool, path):
                                    str(path), "format", "raw"])
     types = {item["id"]: item for item in json.loads(raw)["types"]}
 
+    def anonymous_struct(type_id):
+        item = types[type_id]
+        while item["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
+            item = types[item["type_id"]]
+        return item if item["kind"] == "STRUCT" and item["name"] in {"", "(anon)"} else None
+
     def pointer_nominal(type_id):
         item = types.get(type_id, {})
         kind, name = item.get("kind"), item.get("name", "")
+        if kind == "TYPEDEF" and name not in {"", "(anon)"} and \
+                anonymous_struct(item["type_id"]) is not None:
+            return f"typedef {name}"
         if kind in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
             target = pointer_nominal(item["type_id"])
             return f"{kind.lower()} {name}({target})" if target is not None else None
@@ -81,17 +90,28 @@ def load_btf(bpftool, path):
                               separators=(",", ":"))
         return f"{kind.lower()} {name} size={item.get('size', 0)} encoding={item.get('encoding', '')}"
 
-    versions = defaultdict(list)
-    for item in types.values():
-        if item["kind"] != "STRUCT" or item["name"] in {"", "(anon)"}:
-            continue
+    def struct_version(item, name, btf_id, alias=False):
         fields = [[m["name"], shape(m["type_id"]), m["bits_offset"],
                    m.get("bitfield_size", 0)] for m in item.get("members", [])]
-        layout = {"name": item["name"], "size": item["size"], "fields": fields}
+        layout = {"name": name, "size": item["size"], "fields": fields}
         digest = hashlib.sha256(json.dumps(layout, sort_keys=True,
                                            separators=(",", ":")).encode()).hexdigest()
-        versions[item["name"]].append({"btf_id": item["id"], "version": digest,
-                                        "size": item["size"], "fields": fields})
+        entry = {"btf_id": btf_id, "version": digest,
+                 "size": item["size"], "fields": fields}
+        if alias:
+            entry["layout_btf_id"] = item["id"]
+        return entry
+
+    versions = defaultdict(list)
+    for item in types.values():
+        if item["kind"] == "STRUCT" and item["name"] not in {"", "(anon)"}:
+            versions[item["name"]].append(
+                struct_version(item, item["name"], item["id"]))
+        elif item["kind"] == "TYPEDEF" and item["name"] not in {"", "(anon)"}:
+            target = anonymous_struct(item["type_id"])
+            if target is not None:
+                versions[item["name"]].append(
+                    struct_version(target, item["name"], item["id"], alias=True))
     functions = defaultdict(list)
     for item in types.values():
         if item["kind"] == "FUNC":
@@ -325,6 +345,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
             ops_interface(t)["btf_type_version"] is not None
             for group in assignments.values() for t in group),
         "unversioned_ir_writer_types": unversioned,
+        "typedef_struct_aliases": sum(
+            "layout_btf_id" in entry for entries in versions.values() for entry in entries),
         "cross_component_import_edges": len(cross),
         "unresolved_cross_component_import_edges": len(unresolved_cross),
         "member_functions_per_component": {c["id"]: len(c["member_functions"])

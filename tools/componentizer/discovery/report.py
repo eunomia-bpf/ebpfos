@@ -32,7 +32,8 @@ def render(manifest, out):
     table(out / "field-accesses.tsv",
           ("component", "field", "readers", "writers", "writer_sources"),
           ((c["id"], field, ",".join(access["readers"]),
-            ",".join(access["writers"]), ",".join(access["writer_sources"]))
+            ",".join(access["writers"]),
+            ",".join(access["writer_sources"]) or "<none>")
            for c in components for field, access in c["field_accesses"].items()))
     table(out / "busybox.tsv", ("function", "component_count", "components"),
           ((row["function"], len(row["components"]),
@@ -82,6 +83,7 @@ def render(manifest, out):
         f"- Versioned candidate components: **{len(components)}**; single-source",
         f"  writer candidates: **{summary['single_source_candidates']}**; shared or",
         f"  unresolved types: **{len(summary['shared_types_no_single_owner'])}**.",
+        f"  BTF typedefs name **{summary['typedef_struct_aliases']}** anonymous struct layouts.",
         f"- Functions per component: median **{statistics.median(sizes):g}**;",
         f"  maximum **{max(sizes)}**. Every component's count is in `components.tsv`.",
         f"- Struct fields with exact recorded accesses: **{exact_fields}**;",

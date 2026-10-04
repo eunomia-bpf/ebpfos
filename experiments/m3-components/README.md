@@ -38,6 +38,9 @@ of assigned components. A single writer source is a discovery candidate, not
 proof of exclusive ownership; aliases, pointer escapes, synchronization and
 lifetime remain separate obligations. No KVM execution is implied by this
 static inventory.
+Named BTF typedefs over anonymous structs provide their struct layouts as
+versioned object types; numeric LLVM anonymous names without a BTF match remain
+unassigned. The migration generator accepts these typedef names as layout inputs.
 
 Cross-component imports match an exported symbol and its BTF function type.
 The generated `unresolved-imports.tsv` keeps candidate edges without a BTF
@@ -46,7 +49,8 @@ names are omitted from function types because they do not change the call ABI.
 Enum names, values and encoding are included in field type versions.
 Integer bit offsets and widths are included alongside size and encoding.
 An inline child struct contributes its layout to the containing type version.
-Pointers to named structs keep the pointee as a separate versioned type;
+Pointers to named structs or typedef-backed anonymous structs keep the pointee
+as a separate versioned type;
 exact dereferences recorded by E2 appear in the component's read/write sets.
 Ops tables enter a component only when the IR shows a direct table-pointer
 store or a global initializer binding. Call-argument references remain

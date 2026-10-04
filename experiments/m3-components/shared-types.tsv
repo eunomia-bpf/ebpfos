@@ -1,5 +1,6 @@
 component	object_type	version	writer_sources	writers
-struct:ZSTD_DCtx_s	ZSTD_DCtx_s	4df85fe42e8337a15830416ef2ef9ad92720c4eb1cdcb1cfd4bf617024dbd2cf	lib/decompress_unzstd.c,lib/zstd/decompress/zstd_ddict.c,lib/zstd/decompress/zstd_decompress.c,lib/zstd/decompress/zstd_decompress_block.c,lib/zstd/zstd_decompress_module.c	45
+struct:BIT_DStream_t	BIT_DStream_t	faf8c824b0543c8af4019ad1fe83ab6a330834b349e7e7f76462a00eef605f88	lib/zstd/common/bitstream.h,lib/zstd/common/fse.h,lib/zstd/common/fse_decompress.c,lib/zstd/decompress/../common/bitstream.h,lib/zstd/decompress/huf_decompress.c,lib/zstd/decompress/zstd_decompress_block.c	16
+struct:ZSTD_DCtx_s	ZSTD_DCtx_s	9d253f02db452d8360d7a849a52e72a0ec65bc15ed7705b160ac14020c4e522c	lib/decompress_unzstd.c,lib/zstd/decompress/zstd_ddict.c,lib/zstd/decompress/zstd_decompress.c,lib/zstd/decompress/zstd_decompress_block.c,lib/zstd/zstd_decompress_module.c	45
 struct:__call_single_node	__call_single_node	0f925cafb83ba7d03f70cef557d5aae0a2908abf85e699fca1e2f2f22108bf63	kernel/irq_work.c,kernel/smp.c	6
 struct:__sha256_ctx	__sha256_ctx	ad1d0dd6cbdc8dad0ea969ffd3e0ae3c1c9e955051eebc071d62ff619524fe76	kernel/bpf/verifier.c,lib/crypto/sha256.c	15
 struct:__va_list_tag	__va_list_tag	8fceaf9f0a43631fe17ce3aa0a807a88d1849765a9df05149e50ec7d50d90aff	lib/kasprintf.c,lib/vsprintf.c	4
@@ -7,7 +8,7 @@ struct:acpi_common_state	acpi_common_state	65a61ed65f360635363c7eecc8132b26aae8b
 struct:acpi_control_state	acpi_control_state	01ac8e6d1602af66f9143fa94759f89d1084e09e2035ae148dc2abbb8fa67df4	drivers/acpi/acpica/dscontrol.c,drivers/acpi/acpica/dswexec.c,drivers/acpi/acpica/psloop.c	3
 struct:acpi_data_node	acpi_data_node	946ae6aed37867ced8772cdf2dddccd1d434143c1cccd1fb32d273f9d52973f4	drivers/acpi/device_sysfs.c,drivers/acpi/property.c	2
 struct:acpi_device	acpi_device	39e84a8017b5a3cdf4844481cfbd6188ec13d97b6d7962407002e8f5c3a4fbed	drivers/acpi/acpi_apd.c,drivers/acpi/acpi_processor.c,drivers/acpi/bus.c,drivers/acpi/button.c,drivers/acpi/container.c,drivers/acpi/device_pm.c,drivers/acpi/glue.c,drivers/acpi/mipi-disco-img.c,drivers/acpi/power.c,drivers/acpi/property.c,drivers/acpi/scan.c,drivers/acpi/x86/apple.c	35
-struct:acpi_device_properties	acpi_device_properties	fcecf0431bc1e20f670a99a1ce2f07d8c1b1efddcaab15b2f2708fd632e0b77e	drivers/acpi/property.c,drivers/power/supply/power_supply_core.c	3
+struct:acpi_device_properties	acpi_device_properties	a9fa7348143172001519ef24f66babc9282992d36e3c4b9149c575c1ff5e4ae0	drivers/acpi/property.c,drivers/power/supply/power_supply_core.c	3
 struct:acpi_evaluate_info	acpi_evaluate_info	d990b8d15d62d455e4df447cab7cbf6b9362fe4c3057e4996067e3b2aac44ee4	drivers/acpi/acpica/dsmethod.c,drivers/acpi/acpica/evgpe.c,drivers/acpi/acpica/evregion.c,drivers/acpi/acpica/hwxface.c,drivers/acpi/acpica/nseval.c,drivers/acpi/acpica/nsinit.c,drivers/acpi/acpica/nsparse.c,drivers/acpi/acpica/nspredef.c,drivers/acpi/acpica/nsprepkg.c,drivers/acpi/acpica/nsrepair.c,drivers/acpi/acpica/nsrepair2.c,drivers/acpi/acpica/nsxfeval.c,drivers/acpi/acpica/psxface.c,drivers/acpi/acpica/rsutils.c,drivers/acpi/acpica/uteval.c	22
 struct:acpi_fan	acpi_fan	0a240af82621efcf91f6c3a56d4ee520962c5ebeaeaaebeb8d1b868996ec784f	drivers/acpi/fan_attr.c,drivers/acpi/fan_core.c	2
 struct:acpi_gpe_event_info	acpi_gpe_event_info	b42a1e07d5ae620476188944a68313a4feac4cc10a257b1b8ce5f69eaf60233b	drivers/acpi/acpica/evgpe.c,drivers/acpi/acpica/evgpeblk.c,drivers/acpi/acpica/evxface.c,drivers/acpi/acpica/evxfgpe.c	10
@@ -52,6 +53,7 @@ struct:anon_vma_chain	anon_vma_chain	f88ed8b9302c45a60c7e4a7f931e01f65f177e2cff3
 struct:apic	apic	a1a764e15e2253bb8d62a3b05aa5ba89b2a8731d7430509750eead82c2535e4f	arch/x86/kernel/acpi/madt_wakeup.c,arch/x86/kernel/apic/init.c	4
 struct:arch_pebs_cap	arch_pebs_cap	c58f95777381eee8eb022c0f5fe85387f6054563cb25307bf75ced32fa3f08fb	arch/x86/events/intel/core.c,arch/x86/events/intel/lbr.c,arch/x86/kernel/uprobes.c,drivers/acpi/cppc_acpi.c,drivers/acpi/fan_core.c,drivers/acpi/scan.c,fs/open.c,fs/proc/array.c,fs/proc/task_mmu.c,kernel/bpf/syscall.c,kernel/dma/direct.c,kernel/ebpfos/services.c,kernel/sched/clock.c,kernel/sched/cputime.c,kernel/sys.c,kernel/time/timekeeping.c,lib/zstd/decompress/zstd_decompress.c	25
 struct:arch_pebs_cntr_header	arch_pebs_cntr_header	d80256aa42ce8c493103007d666f19094ddd49da23bc7a2d3b23b45cad296b57	fs/libfs.c,kernel/exit.c,lib/random32.c	4
+struct:atomic64_t	atomic64_t	af51e1ad36d6c55e4f7cfc2b33034aa57b49e950cb2ba9e7b663c2c3fd57cb60	arch/x86/entry/vsyscall/vsyscall_64.c,arch/x86/kernel/alternative.c,mm/memory.c,mm/rmap.c	7
 struct:attribute	attribute	3ab1bfce70f2ed4669620f4e69e23d1349baab421ef1b2bf063d86d8ce45ea60	arch/x86/events/intel/pt.c,drivers/acpi/fan_attr.c,drivers/acpi/sysfs.c	4
 struct:auxiliary_device	auxiliary_device	5f0220175044a7727fda6a8beee0f89da4b09fcc6393eb484b1562c2b45fb15f	drivers/acpi/scan.c,drivers/base/auxiliary.c,drivers/base/auxiliary_sysfs.c	4
 struct:backing_dev_info	backing_dev_info	30dd32108c14d745fc8ab9e92816c8bce4afd89241489e1d2402b28af1dbf5c9	fs/fs-writeback.c,mm/backing-dev.c,mm/page-writeback.c	13
@@ -98,7 +100,8 @@ struct:btf_show_snprintf	btf_show_snprintf	b475e3ca1a0a8c3f014b8a11813cd02f8d77e
 struct:bucket	bucket	6ba51ea6f609794112ee492558156d648c0b4b1caf99658e6048b18533c8a894	kernel/bpf/bpf_local_storage.c,kernel/bpf/hashtab.c	2
 struct:cdev	cdev	209352f9fd8b994a966831ed5747aac35216a15ab1c5aa3e45b0ec27dc4c4c14	drivers/tty/tty_io.c,fs/char_dev.c	6
 struct:cfs_rq	cfs_rq	13da8d83445a0caea5d45a5bf40fb3331f28ebac44dccb58b52dce3593373abf	kernel/sched/fair.c,kernel/sched/pelt.c	9
-struct:class	class	7f53f872816594519c66e03ad769fa026b402ba8853698df9cd137cde3504dc0	drivers/base/attribute_container.c,drivers/base/class.c	2
+struct:class	class	59d0ac033de0bb8d2beb8e325e790dbd0e3652fe5b886625e040c6a405b1dbd8	drivers/base/attribute_container.c,drivers/base/class.c	2
+struct:class_irqdesc_lock_t	class_irqdesc_lock_t	7924a7b3f23fdfa4303535a573274286168f1c302da5485a0734acc0d83718e5	kernel/bpf/log.c,kernel/irq/chip.c,kernel/irq/manage.c	9
 struct:clock_event_device	clock_event_device	6cefc55eed71351b5f071306fce079bcbf667fd37b8206c0ca05315ff85f4928	arch/x86/kernel/apic/apic.c,arch/x86/kernel/hpet.c,kernel/time/clockevents.c,kernel/time/tick-broadcast.c,kernel/time/tick-common.c	21
 struct:clocksource	clocksource	eb73a66b713d056764fc67739d6b5dc59da02fcb61a7da4e90c286a33a5676eb	arch/x86/kernel/time.c,kernel/time/clocksource.c	6
 struct:completion	completion	b15b4b8c9bdc71bcf410add859447dcba2b5ee100c72aa0b51d553bd502ad76c	fs/proc/inode.c,fs/proc/proc_sysctl.c,kernel/fork.c,kernel/kthread.c,kernel/sched/completion.c,kernel/umh.c	8
@@ -141,7 +144,7 @@ struct:file	file	3ad974b59cac72268b777c3f46abc686450758cfa667e9760b31ef3bcd503d6
 struct:file_system_type	file_system_type	066f47f8d87628db640e595c930e6b1f0c1556dc790d655afd107c6887197f1f	fs/filesystems.c,fs/super.c	3
 struct:folio	folio	3f052af1631673721f5f4ed228d46386711665b3902f632514990d58913c08e3	mm/page_alloc.c,mm/rmap.c	2
 struct:folio_batch	folio_batch	24af9b87e38b468a18ae0d6251079d7806e207100f3bcadb1608e1e39893432d	mm/filemap.c,mm/gup.c,mm/page_alloc.c,mm/shmem.c,mm/swap.c,mm/truncate.c,mm/vmscan.c	13
-struct:folio_walk	folio_walk	6c78fd160ea427d9c713422f183476eaf95fdd46f99ca333b53cf9dd407f1793	kernel/events/uprobes.c,mm/pagewalk.c	2
+struct:folio_walk	folio_walk	7a3265ced7146b5b0ed08af69ba33896a096428319132116d331cd846c99ccaf	kernel/events/uprobes.c,mm/pagewalk.c	2
 struct:fpstate	fpstate	04e2aa15ede1280f727a59749f8091224391aaf1bd087f8d6fdb55d186d940af	arch/x86/kernel/fpu/core.c,arch/x86/kernel/fpu/regset.c,arch/x86/kernel/fpu/xstate.c	5
 struct:fpu_state_perm	fpu_state_perm	785397fbac9daf3e0392b52034c7fc855982f2e495349024febdbab078a984e2	arch/x86/kernel/fpu/xstate.c,arch/x86/mm/pat/memtype.c,fs/nsfs.c,kernel/ebpfos/executor_root.c,kernel/trace/fgraph.c,kernel/trace/trace_functions_graph.c,mm/page_frag_cache.c	8
 struct:freader	freader	14cf42be90eb7bded1f089fe8791d4942d32767e93821c25cc979f56fabb4e9a	kernel/bpf/helpers.c,lib/buildid.c	9
@@ -165,7 +168,7 @@ struct:hprobe	hprobe	0d76a13545a6f869205f378618baf70146926e2b469f3e433b71519feef
 struct:hrtimer	hrtimer	df76c640e0d68cdf642c5839d121e88af649f76942c73b0dc399f2dba56aac33	kernel/futex/core.c,kernel/futex/syscalls.c,kernel/time/hrtimer.c,kernel/time/sleep_timeout.c	12
 struct:iattr	iattr	f317a2aa182b344f5442c843a06100a2be1cc702cb0af90c4b9d2010e7dbb037	drivers/base/devtmpfs.c,fs/attr.c,fs/kernfs/dir.c,fs/open.c,fs/sysfs/file.c,fs/sysfs/group.c	12
 struct:idr	idr	ed1adef2ca46142b6a36e0788ace243fed4b8b5aec5a7c39465974e2aa28c979	kernel/pid.c,lib/idr.c	2
-struct:inflate_state	inflate_state	47dc1ce704a11b780186b421cb8db520001dca18de4e98d798fa574538c8331a	lib/decompress_inflate.c,lib/zlib_inflate/inffast.c,lib/zlib_inflate/inflate.c,lib/zlib_inflate/infutil.c	8
+struct:inflate_state	inflate_state	afc4f0024c59441041904f732c00b96a02c6818a0f06c58a111ba4eeae5f9c0d	lib/decompress_inflate.c,lib/zlib_inflate/inffast.c,lib/zlib_inflate/inflate.c,lib/zlib_inflate/infutil.c	8
 struct:inode	inode	0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec	drivers/base/devtmpfs.c,drivers/tty/tty_io.c,fs/anon_inodes.c,fs/attr.c,fs/bad_inode.c,fs/char_dev.c,fs/dcache.c,fs/devpts/inode.c,fs/fcntl.c,fs/fs-writeback.c,fs/inode.c,fs/kernfs/dir.c,fs/kernfs/inode.c,fs/libfs.c,fs/namei.c,fs/nsfs.c,fs/nullfs.c,fs/pidfs.c,fs/pipe.c,fs/proc/base.c,fs/proc/fd.c,fs/proc/generic.c,fs/proc/inode.c,fs/proc/namespaces.c,fs/proc/proc_sysctl.c,fs/proc/self.c,fs/proc/thread_self.c,fs/ramfs/inode.c,fs/stack.c,fs/stat.c,fs/tracefs/event_inode.c,fs/tracefs/inode.c,fs/xattr.c,kernel/bpf/inode.c,kernel/trace/trace.c,mm/filemap.c,mm/shmem.c,mm/truncate.c	152
 struct:input_absinfo	input_absinfo	e42523a055410396cd3185d8ee229594c5eb9e17483d9e8d0699a62b8eb6da00	drivers/input/input-mt.c,drivers/input/input.c,drivers/input/mouse/alps.c,drivers/input/mouse/byd.c,drivers/input/mouse/cypress_ps2.c,drivers/input/mouse/focaltech.c,drivers/input/mouse/synaptics.c	11
 struct:input_dev	input_dev	22c39950ccd03e96038d776c6d99f6bd1aac2616b40e7fa6d0bfa984a806635a	drivers/acpi/button.c,drivers/hid/hid-input.c,drivers/input/ff-core.c,drivers/input/input-mt.c,drivers/input/input-poller.c,drivers/input/input.c,drivers/input/keyboard/atkbd.c,drivers/input/mouse/alps.c,drivers/input/mouse/psmouse-base.c	28
@@ -211,7 +214,7 @@ struct:maple_tree	maple_tree	1b90d013611a99598b2bb1f5d0d9d24fd6cc402b4623a08c5fb
 struct:mbox_controller	mbox_controller	05361a4ee8132d49cd9852fdd08ee91126f8168c6540a67df97412303b0fcfba	drivers/mailbox/mailbox.c,drivers/mailbox/pcc.c	3
 struct:memblock_type	memblock_type	939c82940870ea70ae2230959394269b0d48dc867840dabe4d42e887bb9a0f04	kernel/resource.c,mm/memblock.c	6
 struct:migration_arg	migration_arg	24052c3c702d52ddddcad74a4d8856999c8171b9e712cc4aa7dc7af8b1dbde4c	drivers/power/supply/power_supply_core.c,fs/namei.c	5
-struct:mm_walk	mm_walk	89d2748ebc6090aea7c07b3ec6d912cd780d2c7e2df309d7df91e01384b26742	fs/proc/task_mmu.c,mm/mincore.c,mm/mlock.c,mm/pagewalk.c	14
+struct:mm_walk	mm_walk	4bb1da4a49c862225d4682d066358e63ab1c9700c0f67c563bdf6f26e27656a5	fs/proc/task_mmu.c,mm/mincore.c,mm/mlock.c,mm/pagewalk.c	14
 struct:mmap_unlock_irq_work	mmap_unlock_irq_work	026ca887526cbdadc463b3cfa95f387870b888db00e7e1fff68882aacecc3662	kernel/bpf/stackmap.c,kernel/bpf/task_iter.c	2
 struct:mmu_gather	mmu_gather	0091954b741c4be378e953169ab5eeeeeed27ff93fdc11fb9009c1b5bb863c6a	mm/memory.c,mm/mmap.c,mm/mmu_gather.c,mm/mprotect.c	14
 struct:mnt_idmap	mnt_idmap	6b54da80761c97d12869bf82c6f58edf80781842cb07bd455ee99cb65e9e2dd3	fs/mnt_idmapping.c,fs/namespace.c	5
@@ -226,12 +229,12 @@ struct:mutex	mutex	e1cc2f9aaa4bc51c2601ee94dfb5b75f5a0996ff62bd133a470e597977cdc
 struct:ns_common	ns_common	b8983c490f91bacc538127d5482408fe850acd3eca79e556f4286e17a0d239a0	fs/namespace.c,kernel/nscommon.c,kernel/nstree.c	4
 struct:nsproxy	nsproxy	af6eb458c52505a9e5e5021e5b04fe503b7430e174df8f1d05d8a6de3c58dc74	fs/namespace.c,kernel/nsproxy.c	3
 struct:obs_kernel_param	obs_kernel_param	9dd16aa59b5943e95621543e3a17c158287146345135f2653f043a1a254cca09	drivers/acpi/acpica/rsxface.c,drivers/acpi/acpica/utlock.c,kernel/bpf/arraymap.c,kernel/bpf/task_iter.c,kernel/irq/manage.c,kernel/kthread.c,kernel/notifier.c,kernel/printk/printk.c,kernel/printk/printk_ringbuffer.c,kernel/reboot.c,kernel/sched/core.c,kernel/sched/cpufreq_schedutil.c,kernel/sched/isolation.c,kernel/sched/syscalls.c,kernel/tracepoint.c,kernel/workqueue.c	46
-struct:oom_control	oom_control	c82ca1f1092557b02b0b69e4675438ae2b38ddaf1bdb440a2256d5f3f2ce42e4	mm/oom_kill.c,mm/page_alloc.c	2
+struct:oom_control	oom_control	5fadba561561553ce3b77c44e58aa64c08b9fc5aa7fb04b06eb523082c2e2dbc	mm/oom_kill.c,mm/page_alloc.c	2
 struct:open_flags	open_flags	7c29459bbd00c288ac3e753781b83cd73df85933bbcc0876935af55489c8a138	fs/exec.c,fs/open.c	2
 struct:optimistic_spin_node	optimistic_spin_node	a92ffde1811c41e00ea62344a355c2498c287fc2ad482b16b0a8abf3d6b6e889	kernel/bpf/syscall.c,kernel/locking/osq_lock.c,kernel/trace/ftrace.c	5
 struct:page	page	7c59c8f1f43cf5a92d039e61549492f2f659e03e3a284b19eefef8966264e6c3	arch/x86/events/intel/ds.c,arch/x86/events/intel/pt.c,arch/x86/mm/pat/set_memory.c,arch/x86/mm/pgtable.c,fs/pipe.c,init/do_mounts.c,kernel/bpf/ringbuf.c,kernel/bpf/syscall.c,kernel/dma/direct.c,kernel/ebpfos/services.c,kernel/events/ring_buffer.c,kernel/events/uprobes.c,kernel/trace/ring_buffer.c,kernel/trace/trace.c,kernel/trace/trace_sched_switch.c,kernel/trace/trace_uprobe.c,lib/vdso/datastore.c,mm/filemap.c,mm/memory.c,mm/mempool.c,mm/mm_init.c,mm/mmu_gather.c,mm/page_alloc.c,mm/page_frag_cache.c,mm/percpu-vm.c,mm/readahead.c,mm/shmem.c,mm/slub.c,mm/sparse-vmemmap.c,mm/vmalloc.c,mm/vmscan.c	77
 struct:page_frag	page_frag	bce1bb6f360e102e73195ad7156b05f3a07810bb4727f65670209ddcfa36f5a1	kernel/bpf/../../tools/lib/bpf/btf_relocate.c,kernel/bpf/helpers.c,kernel/bpf/ringbuf.c,kernel/bpf/rqspinlock.c,kernel/dma/mapping.c,kernel/locking/qspinlock.c,kernel/trace/ftrace.c,lib/scatterlist.c,mm/filemap.c	20
-struct:page_vma_mapped_walk	page_vma_mapped_walk	82e2c1456a901e3bc6ff4db667c04b8497e06ebcfa657c270418a6057436ea66	mm/page_vma_mapped.c,mm/rmap.c	7
+struct:page_vma_mapped_walk	page_vma_mapped_walk	5454bd5ca6095dd7409bf8d1b3c2ffd404ddd0b4c1e6e3e95af026f67f083cc3	mm/page_vma_mapped.c,mm/rmap.c	7
 struct:pagetable_move_control	pagetable_move_control	b01f9e8ef84f08e6dac9fe2544416f617097d5339dc553d544185f560547d386	mm/mremap.c,mm/vma_exec.c	3
 struct:pcpu_chunk	pcpu_chunk	0144048c8b11ba2e25b66b2afdb9fe814b76b544847a4051265da16d2f4d5ee6	mm/percpu-vm.c,mm/percpu.c	12
 struct:pcpu_gen_cookie	pcpu_gen_cookie	bd1cba0fd38b40735ceb7e7b9d71fb500296899fd34ca6972de6425109a8ee59	fs/pidfs.c,kernel/bpf/syscall.c	2
@@ -312,7 +315,7 @@ struct:seq_file	seq_file	9908978ac09a76497b7d059e5533692fc468f3ffa174cf7f3cc3d15
 struct:serial_port_device	serial_port_device	484cb9642d5d928a88ae89358d41f113bb1e8618a8ce462dc8754512578aa6d5	drivers/tty/serial/serial_base_bus.c,drivers/tty/serial/serial_port.c	2
 struct:serio	serio	477a32452af305c5814c784f9f079f620e9042b67f3078b8b5ea286844418667	drivers/input/keyboard/atkbd.c,drivers/input/mouse/psmouse-base.c,drivers/input/mouse/synaptics.c,drivers/input/serio/i8042.c,drivers/input/serio/libps2.c,drivers/input/serio/serio.c,drivers/input/serio/serport.c	15
 struct:shrink_control	shrink_control	980372ce5745262f87e61159ea70e5bee8cd7355b6befc558c26545b2795f921	fs/super.c,mm/shrinker.c	2
-struct:shrinker	shrinker	32c2e639021f82b12a91707912162dd43af1a4d67e250e18ff9a309266a79404	fs/kernfs/mount.c,fs/proc/root.c,fs/super.c,mm/shrinker.c,mm/vmalloc.c,mm/workingset.c	8
+struct:shrinker	shrinker	dd98d9542de4d2a2f124c06ce719cbc492d8ead5520ee2394041e08e0f1f5590	fs/kernfs/mount.c,fs/proc/root.c,fs/super.c,mm/shrinker.c,mm/vmalloc.c,mm/workingset.c	8
 struct:sigaltstack	sigaltstack	95e6bd309c55726959204f2540750aa3c34769020b8e0b9b7ea3c7f7c227d397	kernel/sched/wait_bit.c,kernel/signal.c	3
 struct:sighand_struct	sighand_struct	da531b22fbdb14059d23491d3258979654ba5c056042df7f6fdb8ac0bbea7230	fs/exec.c,kernel/fork.c,kernel/umh.c	5
 struct:signal_struct	signal_struct	4aec9793db809a6bc9d5c1ad600fe0d9212ed27b9b245f544b607113467ce65e	drivers/tty/tty_jobctrl.c,fs/exec.c,fs/proc/base.c,kernel/exit.c,kernel/fork.c,kernel/signal.c,kernel/sys.c,kernel/trace/ring_buffer.c	26
@@ -392,7 +395,7 @@ struct:vdso_exception_table_entry	vdso_exception_table_entry	8f2995ec4011bbaa1b7
 struct:vdso_time_data	vdso_time_data	f287fbe59eae40ae072570c08f73df4587bfc75fe35d0b9f9f4e1e4002e7d6a8	kernel/time/time.c,kernel/time/vsyscall.c	5
 struct:vm_area_desc	vm_area_desc	b506b399285cf7e866081137a6f1aaabca27038ed922d80e175f8153ac274c40	drivers/char/mem.c,mm/filemap.c,mm/memory.c,mm/shmem.c,mm/util.c,mm/vma.c	11
 struct:vm_area_struct	vm_area_struct	85fa1705157aca61c24da481b774a0567d38a29ab75cd1814035a2c76c651a58	arch/x86/mm/fault.c,drivers/char/mem.c,fs/exec.c,fs/kernfs/file.c,fs/proc/task_mmu.c,include/linux/mm.h,include/linux/mmap_lock.h,kernel/bpf/arena.c,kernel/bpf/syscall.c,kernel/bpf/sysfs_btf.c,kernel/bpf/task_iter.c,kernel/events/core.c,kernel/trace/ring_buffer.c,kernel/trace/trace.c,mm/filemap.c,mm/interval_tree.c,mm/memory.c,mm/mlock.c,mm/mmap.c,mm/mmap_lock.c,mm/mprotect.c,mm/mremap.c,mm/mseal.c,mm/rmap.c,mm/shmem.c,mm/util.c,mm/vma.c,mm/vma_exec.c,mm/vma_init.c	76
-struct:vm_fault	vm_fault	edd3535e7d089b4e09b5644a521d874012b9bf34f7778c2bcbd28de0bce640a7	arch/x86/entry/vdso/vma.c,kernel/bpf/arena.c,kernel/events/uprobes.c,lib/vdso/datastore.c,mm/filemap.c,mm/memory.c,mm/mmap.c,mm/shmem.c	15
+struct:vm_fault	vm_fault	2dfd930587023f255252b9aea6a0e05e123a5f3b3a48cb8b71fc8f7b566d8afc	arch/x86/entry/vdso/vma.c,kernel/bpf/arena.c,kernel/events/uprobes.c,lib/vdso/datastore.c,mm/filemap.c,mm/memory.c,mm/mmap.c,mm/shmem.c	15
 struct:vm_struct	vm_struct	80ca076e53b5d3ed9dfca942a0a85aaab02ca4981e29353c27abdcd9d0b4f273	arch/x86/mm/ioremap.c,kernel/bpf/core.c,kernel/dma/remap.c,mm/vmalloc.c	11
 struct:vm_unmapped_area_info	vm_unmapped_area_info	57566917662ec91ec773745f5a7d6ae475cbf5c514eeb99aeb7c6e2d49b2d290	arch/x86/kernel/sys_x86_64.c,arch/x86/kernel/uprobes.c,mm/mmap.c	5
 struct:vma_exclude_readers_state	vma_exclude_readers_state	5cd250a211a5b03086cba13e0e2d6ca2228ce9223f91df344b7171b1d5c66f89	drivers/input/serio/i8042.c,mm/mmap_lock.c	4

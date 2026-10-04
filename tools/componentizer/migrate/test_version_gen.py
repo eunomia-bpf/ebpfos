@@ -66,12 +66,30 @@ def main():
             assert "changed field type count" in str(error)
         else:
             raise AssertionError("changed integer bit width was copied")
+        alias_types = {"types": [
+            {"id": 1, "kind": "INT", "name": "unsigned int", "size": 4,
+             "encoding": "UNSIGNED"},
+            {"id": 2, "kind": "STRUCT", "name": "(anon)", "size": 4,
+             "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
+            {"id": 3, "kind": "TYPEDEF", "name": "alias", "type_id": 2},
+        ]}
+        alias_old, alias_new = root / "alias-old.json", root / "alias-new.json"
+        alias_old.write_text(json.dumps(alias_types))
+        alias_types["types"][1]["size"] = 8
+        alias_types["types"][1]["members"].append(
+            {"name": "generation", "type_id": 1, "bits_offset": 32})
+        alias_types["types"][2]["name"] = "alias_v2"
+        alias_new.write_text(json.dumps(alias_types))
+        _, alias_report = migration(bpftool, alias_old, alias_new,
+                                    "alias", "alias_v2")
+        assert alias_report["copied"] == 1
+        assert alias_report["added"] == [("generation", 4, 4)]
         enum_old = {1: {"kind": "ENUM", "name": "mode", "size": 4,
                         "encoding": "UNSIGNED",
                         "values": [{"name": "ACTIVE", "val": 1}]}}
         enum_new = {1: {**enum_old[1], "values": [{"name": "ACTIVE", "val": 2}]}}
         assert type_shape(enum_old, 1) != type_shape(enum_new, 1)
-    print("BTF migration accepts parameter rename and rejects callback or integer type change: OK")
+    print("BTF migration accepts typedef layouts and rejects callback or integer type change: OK")
 
 
 if __name__ == "__main__":

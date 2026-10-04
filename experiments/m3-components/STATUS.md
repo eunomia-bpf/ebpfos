@@ -3,20 +3,20 @@
 - Whole linked-IR E2/P discovery and matching-BTF version hashes work on the
   pinned canonical image. Generated manifest and report are in this directory;
   raw analyzer output is `results/m3-component-discovery-20261004/`.
-- 1,227 versioned candidate components; 812 have exact writers in one source
-  file and 415 are shared/unresolved. 476 ops tables have observed binding
+- 1,235 versioned candidate components; 817 have exact writers in one source
+  file and 418 are shared/unresolved. 476 ops tables have observed binding
   evidence and unique BTF type versions (142 direct stores, 347 static bindings);
   2,144 remain unassigned or tied, including 520 with no observed binding.
 - 88 tables use an exact IR destination/BTF field match for ownership; 43
   gained assignments, 16 moved from overlap guesses, and 2 with conflicting
   typed targets became unassigned.
-- The manifest now retains 8,175 fields with exact accesses, including 1,492
+- The manifest now retains 8,239 fields with exact accesses, including 1,498
   fields written from multiple source files; see `field-accesses.tsv`.
-- 14,700 cross-component imports have matching BTF function types; 175 remain
-  unresolved. 574/1,031 BusyBox functions map to a candidate; 234 map to more
-  than one; 457 remain unassigned. The typed-store refinement added nine
-  BusyBox assignments. Raw comparison:
-  `results/m3-component-discovery-20261004/typed-store-refinement.json`.
+- 14,749 cross-component imports have matching BTF function types; 175 remain
+  unresolved. 576/1,031 BusyBox functions map to a candidate; 235 map to more
+  than one; 455 remain unassigned. Typedef-backed anonymous structs added eight
+  components and two BusyBox assignments. Raw comparison:
+  `results/m3-component-discovery-20261004/typedef-alias-refinement.json`.
   No replacement or execution claim from discovery.
 - Type hashes include enum values and callback signatures. Generic add-field
   migration rejects callback type changes; 225 canonical struct versions changed

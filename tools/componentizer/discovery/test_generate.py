@@ -138,6 +138,40 @@ def main():
             load_btf(bpftool, nested_new)[0]["parent"][0]["version"]
         assert load_btf(bpftool, nested_old)[0]["parent_ptr"][0]["version"] == \
             load_btf(bpftool, nested_new)[0]["parent_ptr"][0]["version"]
+        alias_types = {"types": [
+            {"id": 1, "kind": "INT", "name": "unsigned int", "size": 4,
+             "encoding": "UNSIGNED"},
+            {"id": 2, "kind": "STRUCT", "name": "(anon)", "size": 4,
+             "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
+            {"id": 3, "kind": "TYPEDEF", "name": "alias_state", "type_id": 2},
+            {"id": 4, "kind": "PTR", "name": "(anon)", "type_id": 3},
+            {"id": 5, "kind": "STRUCT", "name": "parent_ptr", "size": 8,
+             "members": [{"name": "child", "type_id": 4, "bits_offset": 0}]},
+        ]}
+        alias_old, alias_new = root / "alias-old.json", root / "alias-new.json"
+        alias_old.write_text(json.dumps(alias_types))
+        alias_types["types"][1]["size"] = 8
+        alias_types["types"][1]["members"].append(
+            {"name": "generation", "type_id": 1, "bits_offset": 32})
+        alias_new.write_text(json.dumps(alias_types))
+        with (ownership / "unit.tsv").open("a") as stream:
+            stream.write("E2IR\taccess\tunit\twrite_alias\talias_state\tvalue\tW\t"
+                         "exact\tfile.c:5\t-\tdef\n")
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\tfunction_source\tunit\twrite_alias\t/src/driver/alias.c\n")
+        alias_busybox = root / "alias-busybox.tsv"
+        alias_busybox.write_text("function\nwrite_alias\n")
+        alias_manifest = generate(ownership, ops, alias_old, bpftool, alias_busybox)
+        assert alias_manifest["summary"]["component_candidates"] == 1
+        assert alias_manifest["summary"]["typedef_struct_aliases"] == 1
+        alias_entry = alias_manifest["components"][0]
+        assert alias_entry["object_type"] == "alias_state"
+        assert alias_entry["owned_type_version"] == \
+            load_btf(bpftool, alias_old)[0]["alias_state"][0]["version"]
+        assert alias_entry["owned_type_version"] != \
+            load_btf(bpftool, alias_new)[0]["alias_state"][0]["version"]
+        assert load_btf(bpftool, alias_old)[0]["parent_ptr"][0]["version"] == \
+            load_btf(bpftool, alias_new)[0]["parent_ptr"][0]["version"]
         assert old["summary"]["component_candidates"] == 3
         assert old["summary"]["busybox_in_one_or_more_components"] == 3
         assert old["summary"]["cross_component_import_edges"] == 1
@@ -173,7 +207,7 @@ def main():
         new_component = next(c for c in new["components"] if c["object_type"] == "state")
         assert component["owned_type_version"] != new_component["owned_type_version"]
         assert new["type_versions"]["state"][0]["fields"][1][0] == "generation"
-    print("BTF added-field version, exact writes, and typed table store: OK")
+    print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 
 if __name__ == "__main__":
