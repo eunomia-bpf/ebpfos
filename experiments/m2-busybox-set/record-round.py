@@ -10,11 +10,14 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from canonical import LANE, digest, selection
 
 
 ROOT = LANE.parents[1]
+sys.path.insert(0, str(ROOT / "runtime"))
+from select_verified_routes import enabled_from_log  # noqa: E402
 FORM_KEYS = ("kind", "asm_or_intrinsic_b64", "constraints_b64",
              "signature_b64", "side_effect", "call_kind")
 SECTIONS = ("__jump_table", "__bug_table", ".altinstructions",
@@ -115,6 +118,20 @@ def x86_residue(run, coverage):
     return result
 
 
+def composition_summary(log_path, audit, names):
+    if not log_path:
+        return "composed functions and admission gap unmeasured; "
+    log = log_path.read_text(errors="replace")
+    if "COMPOSED_GUEST_EXIT 0" not in log:
+        raise SystemExit("composed guest has no completed successful result")
+    composed = enabled_from_log(log, names)
+    source = {row["function"] for row in audit if row["status"] == "source_body"}
+    return (f"latest separate route-image composed functions {len(composed)}, "
+            f"source-bearing admission count gap {len(source) - len(composed)}, "
+            f"source-bearing names awaiting composition {len(source - composed)}, "
+            f"overlap {len(source & composed)}; composed raw `{log_path}`; ")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
@@ -193,20 +210,12 @@ def main():
     if args.source_objects:
         audit_command += ["--objects", str(args.source_objects)]
     subprocess.run(audit_command, check=True)
-    audit_counts = Counter(row["status"] for row in rows(audit_path))
+    audit = rows(audit_path)
+    audit_counts = Counter(row["status"] for row in audit)
     admission_split = (f"source-bearing admissions {audit_counts['source_body']}, "
                        f"probe-only {audit_counts['probe_only']}, "
                        f"other {dict((key, count) for key, count in audit_counts.items() if key not in ('source_body', 'probe_only'))}; ")
-    composition = "composed functions and admission gap unmeasured; "
-    if args.composed_log:
-        composed_log = args.composed_log.read_text(errors="replace")
-        matches = re.findall(r"(?m)^COMPOSED_RESULT\b[^\n]*\bsubstituted=(\d+)\b", composed_log)
-        if not matches or "COMPOSED_GUEST_EXIT 0" not in composed_log:
-            raise SystemExit("composed guest has no completed successful result")
-        composed = int(matches[-1])
-        composition = (f"latest separate route-image composed functions {composed}, "
-                       f"source-bearing admission gap {audit_counts['source_body'] - composed}; "
-                       f"composed raw `{args.composed_log}`; ")
+    composition = composition_summary(args.composed_log, audit, names)
     baseline = rows(run / "coverage.tsv")
     baseline_compiled = sum(row["bpf_codegen"] == "pass" for row in baseline)
     baseline_verified = sum(row["verified"] == "pass" for row in baseline)
