@@ -5,6 +5,82 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Incremental cohort census and sixth composed source
+
+`cohort.py` inventories all **1,031** pinned source names. The current typed
+entry generator supports **129**; **902** remain explicitly entry-unavailable,
+across **98** entry-ready groups. Unique M3 candidate assignments use their
+candidate ID; ambiguous/unassigned functions use the induced cut call graph.
+Partial candidates are diagnostics, not exclusive ownership claims. The plan's
+supporting cut columns retain the older 855/140 census, not a new full-cohort
+measurement or R's typed-entry admission baseline.
+
+The linker now namespaces both the inserted call/declaration and definition
+of each generated staged-field helper. Previously the call retained the shared
+`ebpfos_function_field_writeback` name, leaving an unresolved extern. This is a
+generic correction to R's existing source-effect stage, not a new kernel-body
+rewrite. `--kop-ids` also accepts the actual loading image's KOperation IDs.
+
+Paired four-vCPU KVM probes use LLVM/Clang **18.1.3** and R's generated-route
+Linux **7.1.8 #14**, image SHA
+`4deace9532802c24f6fc0db28c1673fee41321db42b2554cbe4e46254d6e2473`.
+This differs from the canonical image and the earlier R/timing images.
+All thirteen selected source members compile to BPF:
+
+| Group | Sources | Individually admitted | Complete linked-object admissions | Remaining rejection |
+| --- | ---: | ---: | ---: | --- |
+| Partial `linux_binprm` | 2 | 1 | 0 | `strnlen_user` is not an allowed kernel function |
+| Partial `inode` | 3 | 1 | 0 | `R1 invalid mem access 'rcu_ptr_or_null_'` after two localized static retries |
+| Partial `task_struct` | 7 | 0 | 0 | Missing extern BTF for `__sched_fork` |
+| Cut leaf `__accumulate_pelt_segments` | 1 | 1 | 1 | None; one global member, 18.146 ms verification |
+
+The paired result is **3/13 individually admitted versus 1/13 in complete
+linked objects**. No members are dropped from rejected objects. Failed object
+loads may transiently load earlier entries before rollback; their transient
+program count is unknown. Only complete admitted-object counts are reported.
+These admission probes execute no source workload and take no call-cost samples.
+
+Cached R baseline objects omit entry BTF metadata: stock loading succeeds for
+some, then LK's member inspection refuses them. The new diagnostic `load-only`
+mode records that stock admission separately as `LK_OBJECT_ADMITTED`, closes
+the object, and never seals, publishes or executes it. Live component paths
+retain their member BTF checks. The incremental census retains completed jobs
+and one libbpf archive; the compiler reuses its existing build directory.
+
+A separate partial package adds `bprm_stack_limits` to the preceding five
+linked sources. Its global form fails with unknown reference-size/invalid
+caller arguments; the localized static retry admits unchanged source under
+R's existing single-field staged-writeback contract. Four-vCPU composed KVM
+on the image above records:
+
+- **24 active / 27 cumulative component programs**, plus **10 cumulative
+  diagnostic fentry observers**; three linked objects beside 19 cached providers.
+- **25 admitted source functions**, including **6/6 linked members** with
+  **1 global / 5 static** policy. Selected initial verification is **4.317 ms**,
+  one observation. The summary's older-cut paired column (4/6) is a different
+  entry model; all six have admitted R typed per-function providers.
+- **23 initially confirmed composed sources**, then **23/23/22/24** across
+  initial/replaced/stale-refused/rollback. All six linked members execute every
+  phase; `bprm_stack_limits` executes four times per phase. No count gain is claimed.
+- Zero source native-function imports/fallbacks, equal 32-byte BusyBox output,
+  stale epoch refusal and stateless replacement/rollback without route reinstall.
+- **7/6 source body copies**, duplication **1.167**, **2,352 source JIT bytes**.
+  The shared helper still has two copies totaling 1,243 bytes.
+
+Call costs were not rerun on this image. Retained same-image placement evidence
+on the separate `kvm-clock` image is **50–60 ns per-entry copy versus
+960–1,170 ns through L1**, including helper body/setup, selecting two copies
+over one dynamic copy. S's **13.4–14.1 ns in-program / 141–149 ns native-boundary**
+references are separate body/path measurements. Full matching-image 1,031
+linked admission/composed measurement and arbitrary cyclic execution remain open.
+
+Raw: `results/lk-cohort-20261004/native-inventory.tsv` and
+`results/lk-cohort-fixed-20261004/` (plan, thirteen paired probes, raw failures,
+`r-composed-static/`, host regression). Earlier unfixed/helper-count diagnostic
+runs remain recorded separately. LLVM regression verifies two staged helpers
+resolve independently; census accounting, Python/shell checks and warning-clean
+C collection build pass. No kernel checkout or verifier change is made.
+
 ## Entries separated from internal members
 
 `route.py --derive-exports` now uses a full native-IR census of linkage,

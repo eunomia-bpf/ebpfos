@@ -209,3 +209,39 @@ python3 experiments/lk-component-linker/placement.py \
 Placement requires a matching image, recorded stable clock and complete sample
 ranges. No negative sample or outlier is discarded. Report these as instrumented
 call-plus-body estimates; S's scalar reference is a separate measurement.
+
+For incremental real-argument admission, `cohort.py` uses the pinned cut names,
+M3 candidate membership, native-IR call inventory and R's available typed entry
+signatures. It retains unavailable entries in `plan.json`; diagnostic groups
+are not ownership proofs. Build the loading image's address table and discover
+its KOperation IDs before comparing components with cached R objects:
+
+```sh
+llvm-nm --defined-only .build/r-f696-route/build/vmlinux |
+  awk '$2 ~ /^[TtWw]$/ {print $3 "\t0x" $1}' \
+  > .build/lk-component-linker/r-native-addresses.tsv
+sh tools/componentizer/plan/koperation_image_ids.sh \
+  .build/r-f696-route/build/arch/x86/boot/bzImage \
+  > .build/lk-component-linker/r-koperation-ids.tsv
+python3 experiments/lk-component-linker/cohort.py \
+  --inventory results/lk-cohort-20261004/native-inventory.tsv \
+  --out results/lk-cohort-next \
+  --run struct:linux_binprm --run struct:inode \
+  --run struct:task_struct --run cut:__accumulate_pelt_segments
+```
+
+Supply `--image`, `--native-addresses`, `--kop-ids`, `--baseline`,
+`--other-baseline`, `--coverage`, `--manifest` and `--signatures` when using
+different artifacts. Use the same loading image throughout a paired census.
+Repeated runs retain completed summaries and a single libbpf archive. Builds
+reuse `.build/lk-component-linker/route`; run them sequentially. A failed object
+admits no complete component; earlier transient entry loads remain unknown.
+The localized static retry only handles a named selected global member; native
+import/permission failures stay visible. No source workload runs in this mode.
+
+The baseline uses `run-bundle-kvm.sh … load-only`: ordinary stock object load,
+followed by close without member BTF inspection, sealing, publication or
+execution. `LK_OBJECT_ADMITTED` is distinct from component `LK_ADMITTED`.
+Cached R objects without entry BTF can thus be counted as stock-admitted without
+making false member-verification claims. Live components retain the BTF checks.
+`LK_LIBBPF_STATIC` selects the retained archive for paired runs.

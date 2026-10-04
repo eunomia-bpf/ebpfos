@@ -17,7 +17,8 @@ fi
 cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
   -I "$root/kernel/tools/lib" -I "$root/kernel/include/uapi" \
   "$runner_source" \
-  "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd -o "$fs/bin/runner"
+  "${LK_LIBBPF_STATIC:-$root/.build/libbpf-syscall-probe/build/libbpf.a}" \
+  -lelf -lz -lzstd -o "$fs/bin/runner"
 cp /usr/bin/busybox "$fs/bin/busybox"
 ln -sf busybox "$fs/bin/sh"
 cp "$component/component.o" "$fs/component.o"
@@ -99,7 +100,9 @@ while read -r lib; do
   mkdir -p "$fs$(dirname "$lib")"
   cp -L "$lib" "$fs$lib"
 done
-if [ "$mode" = admit-only ]; then
+if [ "$mode" = load-only ]; then
+  runner_args='--load-only'
+elif [ "$mode" = admit-only ]; then
   runner_args='--admit-only'
 elif [ "$mode" = epochs ]; then
   runner_args='--epochs'

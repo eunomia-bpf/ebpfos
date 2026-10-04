@@ -32,6 +32,13 @@ sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
 from run import canonicalize_bpf_assembly  # noqa: E402
 
 
+def stage_member_store(ir, symbol, field):
+    # Namespace the inserted source call and declaration before processing
+    # another member, whose staged effect uses a distinct generated helper.
+    return re.sub(r"\bebpfos_function_field_writeback\b",
+                  "lk_" + symbol + "_field_writeback", stage_store(ir, symbol, field))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--members", type=Path, required=True)
@@ -53,6 +60,8 @@ def main():
     parser.add_argument("--bpftool", type=Path, default=ROOT / ".build/tools/s-bpftool/bpftool")
     parser.add_argument("--native-addresses", type=Path,
                         help="addresses for the loading image (default: canonical snapshot)")
+    parser.add_argument("--kop-ids", type=Path,
+                        help="KOperation BTF ids for the loading image (default: canonical snapshot)")
     args = parser.parse_args()
     work = ROOT / ".build/lk-component-linker/route"
     work.mkdir(parents=True, exist_ok=True)
@@ -134,7 +143,7 @@ def main():
     env = {**os.environ, "P_X86_TABLE": str((args.cut / "machine-table.tsv").resolve()),
            "U_SECTION_FEATURES": str(args.canonical / "feature-bits.tsv"),
            "EBPFOS_NATIVE_ADDRESSES": str(native_addresses.resolve())}
-    for line in (args.canonical / "koperation-ids.tsv").read_text().splitlines():
+    for line in (args.kop_ids or args.canonical / "koperation-ids.tsv").read_text().splitlines():
         key, value = line.split()
         env[f"P_X86_KOP_{key.upper()}_BTF_ID"] = value
 
@@ -172,7 +181,7 @@ def main():
         if field:
             if contract(ir, symbol, btf) != field:
                 raise ValueError(f"{symbol}: field contract disagrees with source or BTF")
-            ir = stage_store(ir, symbol, field)
+            ir = stage_member_store(ir, symbol, field)
         needed = set()
         wrapper = build_entry(ir, symbol, ret, params, needed, True, output, identity)
         helper = build_arg_helper(symbol, ret, params, needed, output, identity,

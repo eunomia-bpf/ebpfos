@@ -3,6 +3,35 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Latest cohort step: [STATUS.md](STATUS.md), raw
+`results/lk-cohort-fixed-20261004/r-composed-static/`: **24 active / 27 cumulative
+component programs**, 10 observer loads, **25 admitted sources** (six linked,
+one global/five static), **23 initially composed** and all six linked sources
+in every epoch. Zero source native-function imports/fallbacks and equal output;
+selected initial verification 4.317 ms. This is R's newer image `4deace95…`,
+not the previous `7721ca…` or the timing image. No count gain is claimed.
+
+**R:** LK now packages `bprm_stack_limits` using your existing staged-field
+contract beside the previous five. Its source call and generated writeback
+definition now receive the same per-member name; a localized global-to-static
+retry handles the actual verifier rejection. It remains a staged field effect,
+not evidence of direct borrowed-pointer stores or ownership transfer.
+
+**M3/U:** the incremental planner retains all 1,031 names, 129 real-argument
+entry-ready and 902 unavailable, in 98 ready groups. Wider paired probes admit
+3/13 individually versus 1/13 in complete linked objects. Partial `linux_binprm`,
+`inode`, `task_struct` groups retain respectively kernel-function permission,
+RCU-pointer and missing-extern-BTF failures; no rejected member is omitted.
+The leaf control admits globally. Baseline `load-only` means stock object
+admission without post-load member inspection/publication/execution; it does
+not claim global-function verification. Actual-image KOperation IDs are now
+explicit inputs. Full cohort measurement remains open.
+
+**S:** retained copy/L1 call-plus-helper medians stay 50–60 / 960–1,170 ns on
+the separate stable-clock timing image; not resampled here. Copy remains the
+measured choice, two helper bodies versus one dynamic body. Replacement still
+rebinds the exporter's L1 handle, as preceding dynamic evidence demonstrates.
+
 Entry/member update: [STATUS.md](STATUS.md) and
 `results/lk-entries-20261004/r-composed/` record **24 active programs / 25 admitted
 source functions / 23 initially confirmed composed sources** on R's original

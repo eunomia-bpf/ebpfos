@@ -57,6 +57,7 @@ static int read_sources(const char *path)
 }
 static int trace_members;
 static unsigned observer_loads;
+static int load_only;
 static int trace_count(const struct member_trace *trace, uint64_t *result)
 {
     int cpus = libbpf_num_possible_cpus();
@@ -167,6 +168,7 @@ static int bundle_load(int ctl, const char *path, struct bundle *bundle, int sea
         free(logs[i]);
     }
     if (rc) { errno = -rc; return -1; }
+    if (load_only) return 0;
     unsigned copies[64] = {};
     for (unsigned i = 0; i < entry_count; i++) {
         program = bpf_object__find_program_by_name(bundle->object, entry_names[i]);
@@ -355,12 +357,14 @@ int LK_BUNDLE_MAIN(int argc, char **argv)
     int ctl = open("/dev/ebpfos", O_RDWR | O_CLOEXEC);
     if (ctl < 0 || !entry_count) return 1;
     struct bundle initial;
-    int admit_only = argc == 4 && !strcmp(argv[3], "--admit-only");
+    load_only = argc == 4 && !strcmp(argv[3], "--load-only");
+    int admit_only = load_only || (argc == 4 && !strcmp(argv[3], "--admit-only"));
     if (bundle_load(ctl, argv[1], &initial, !admit_only)) {
         puts("LK_BUNDLE_REJECT"); return 1;
     }
     if (admit_only) {
-        printf("LK_ADMITTED programs=%u members=%u\n", initial.count, source_count);
+        if (load_only) printf("LK_OBJECT_ADMITTED programs=%u\n", initial.count);
+        else printf("LK_ADMITTED programs=%u members=%u\n", initial.count, source_count);
         bundle_close(&initial); return 0;
     }
     char native[256];
