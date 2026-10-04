@@ -104,11 +104,11 @@ pass order:
 | U | assistant | Closure cut: a callee with a native instance becomes an import (compiled export or counted native call); then the remaining exception-table classes | Per-function compiled/verified under the cut; native calls per root |
 | Q | assistant | Per-opcode KOperation generator; first the `switch_mm_irqs_off` and TLB-flush hubs | Each batch executes in KVM; roots unblocked |
 | I | assistant (assistant model) | Indirect calls lowered to typed dispatch over whole-program candidate targets | Set rerun; candidate-set sizes |
-| V | assistant | Verifier rejections of compiled functions (missing BTF, pointer type, invalid access), fixed in compiler output | Set rerun after each class |
+| V | assistant | Verifier admission by static proof: split rejections into lost type information (fixed by carrying or recovering BTF types) and code the verifier cannot prove (recorded) | Admitted count and the two class counts per round |
 | M2 | assistant | Measurement: one canonical set, rerun after each landing, hub table each round, closure and cut modes | One STATUS.md line per rerun |
-| M3 | assistant | Pipe-write call path (`slice.md`) passing end to end | Slice pass count |
-| R | assistant | Composed route for 64-bit and typed pointer interfaces (stubs from BTF) | Verified functions taking part; BusyBox output identical in KVM |
-| S | assistant (assistant model) | Composed execution performance | Per-call and BusyBox end-to-end cost in KVM |
+| M3 | assistant | Component discovery and type versions (design.md component model): components by field ownership and ops tables, BTF layout hashes, one versioned upgrade with generated migration in KVM | Generated manifest counts; migration with rollback in KVM |
+| R | assistant | Main metric: functions running composed in place of native; route interface shapes; copy-in replaced by direct typed access as V lands type recovery | Composed and exercised counts, compiled calls, fallbacks, identical output |
+| S | assistant (assistant model) | Composed breadth: load/attach failures and native fallbacks, then direct entries instead of redirection | Composed count; per-call cost |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Randomized differential tests of what P and U lift: original template vs lifted IR, both run natively in userspace. First drop the difftest evidence gates that force re-verification on every kernel gitlink move; keep the differential itself | Mismatches reported as defects with the failing input |
 
 Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis),
