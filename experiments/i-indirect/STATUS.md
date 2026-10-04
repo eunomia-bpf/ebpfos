@@ -535,3 +535,63 @@ Measured movement so far: **the optimized diagnostic moves from loader/ABI
 failure to six passing loads and executions; no new canonical count or
 composed-function gain is claimed yet**. The historical 999-cohort result was
 276 compiled / 109 admitted; it cannot be compared to the new denominator.
+
+## Step 11: cut-mode counter export
+
+The interrupted Step 10 new-cohort whole-closure census never reached its KVM
+batches. It is excluded from totals; its retained diagnostics are compressed
+under `results/i-indirect-20261004/step10/current-canonical/`. There was no
+in-progress source edit when the coordinator reassigned this lane.
+
+The pinned cut control has 855 compiled / 140 admitted of 1,031. Its 178
+libbpf-open failures comprise 126 static `i_native_calls` descriptors, 51
+relocations against native special data sections, and one empty syscall entry.
+The earlier `llvm.used` retention fix (846a3c8d) split ELF `.maps`; M3 removed
+it in ce07c858. `llvm.compiler.used` still permits internalization. Even
+retaining every map with `llvm.used` creates distinct ELF sections. These
+diagnostic attempts were rejected; neither marker is in the delivered pass.
+
+Commit 3aca4844 includes the counter in the ordinary specialization and entry
+cleanup public API lists, alongside the existing loader maps. The experimental
+adapters apply the same rule to frozen drivers. Cut drivers receive the
+whole-LTO discovery plugin and lower callbacks and singleton cut imports in
+one pre-ABI dispatch stage. The frozen helper also avoids overwriting an ABI
+override when copying its control plugins into the shared build directory.
+
+The complete paired cut round used the pinned image
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f` and linked IR
+`c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda`. All F/P/U,
+ABI, root, entry, section and pruning sources and the machine table match the
+control byte for byte at b691a797. The driver is saved 0679b774 source plus the
+two counter export changes; dispatcher ce07c858; splitter 0679b774. Exact
+arguments, source and binary identities are retained with the raw run.
+
+Real four-vCPU KVM, nine completed guest batches: **857 compiled / 140
+stock-verifier admitted of 1,031**. `do_mmap` and `d_set_mounted` now compile;
+both are rejected by the verifier. No previous admission was lost or new
+admission gained. Static counter-map errors are zero. Open failures fall
+**178 to 68**: another 16 unsupported native-section relocations were masked
+by the old counter error. Raw: `results/i-cut-20261004/map-export/`, including
+`coverage.tsv`, `summary.json`, `compiler-comparison.json`, `argv.json`,
+`driver.py`, compiler logs, objects and all nine guest logs.
+
+The multi-map backend diagnostic checks both exported symbols, a single ELF
+`.maps` section and no callx. The optimized four-vCPU execution fixture passes
+all six loads and runs: compiled results 24/21, one counted native TSC call,
+and null/foreign/unmatched-live-key faults without publication. It uses the
+preserved diagnostic image rather than the canonical image; raw
+`results/i-cut-20261004/map-export-fixture/`.
+
+A separate cut-mode smoke uses whole-LTO discovery and the corrected 846a3c8d
+ABI on the exact canonical image. All five functions compile with no callx:
+`__wake_up_common` (20 candidates), `irq_chip_ack_parent` (5), `ktime_get` (5),
+`vfs_read` (47 and 15), and `d_same_name` (1). **0/5 admitted**, with raw stock
+rejections retained in `results/i-cut-20261004/typed-smoke/`; this is not a
+full-set admission result. Canonical whole-LTO discovery is **218 sites / 142
+owners / 64,658 edges**, median 16, maximum 1,370; fifteen static-call sites
+have sets 3--965. Direct cut imports each have one candidate. No candidate
+selection rule changed in the map-export step.
+
+Measured movement: **+2 compiled / +0 admitted / +0 composed gain** against
+the 855/140 cut control. Composed BusyBox was not rerun and no new composed
+participation is claimed. Arena compatibility isolates; it does not verify.
