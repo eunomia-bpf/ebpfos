@@ -34,6 +34,20 @@ image. This comparison remains diagnostic against the map-export controls,
 which use a different cut compiler revision. Neither compiler casts scalar
 data into trusted pointers nor counts runtime checks as proof.
 
+The largest (a) cluster is now **71 scalar dereferences**. Typed entries
+compiled 66 and admitted zero: their next barriers split into 14 further
+type/provenance errors, 34 source proof errors, and 18 import/loader or
+other-lane errors. Twenty-six of the 66 are read-only/write-authority
+failures. For example, `wq_worker_sleeping` receives a BTF-typed
+`task_struct *`, then loads a `void *` field whose `struct worker *` cast
+does not give the stock verifier pointer provenance; `find_filesystem`
+loads a native pointer copied into BPF data as a scalar. Those accesses
+need a genuine BTF-typed owner or pointer transfer through the component
+contract. A type annotation on the scalar LLVM value alone would not prove
+the access. The 22 residual (a) errors after typed entry include such
+scalar loads, per-CPU provenance, and variable or negative container
+offsets. No new compiler retry passed the verifier in this round.
+
 V's separate, earlier full selection completed at **867/175** before map
 normalization. A full load of that 175-selection after map normalization
 completed its first five 100-object batches, then stopped when its frozen
