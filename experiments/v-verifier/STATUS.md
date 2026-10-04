@@ -44,11 +44,33 @@ I started a corrected full run with the committed machine pass, then the
 shared `/tmp/p-atomicxor8-20261003/` IR and image disappeared before the
 splitter could read the IR. The failed setup log is
 `results/v-native-initializer-999-20261003/inventory.log`; it has no guest
-result. The six standard dead-entry retry admissions were not rerun for this
-rule. The last **completed combined** frozen-set metric remains **260 BPF /
+result. An exact copy of the image survives at
+`.build/m3-slice-runtime/original-bzImage` (SHA-256 `65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`),
+but no copy of the original linked IR was found. Two rebuilds from the pinned
+kernel commit and Clang 18.1.3 produced image SHA-256 values
+`d0f1e4bbee438b026e176471c7b44bd44be0082b0640dfa39377b472cc5382f2`
+and `f2c049c3e761fd7d16534a3f8927998ed0191b8a34704fb0a147a8f0794246e1`,
+with sizes 6,444,032 and 1,950,720 bytes versus the frozen 2,851,840 bytes.
+The first used the config fragment; the second used the saved resolved
+BusyBox-minimal config. Neither is the canonical matching build, so neither
+was used for a census. Build and config logs are in
+`results/v-rebuild-canonical-input-20261004/`; the mismatched temporary
+outputs were deleted. The six standard dead-entry retry admissions were not
+rerun for this rule. The last **completed combined** frozen-set metric remains **260 BPF /
 101 stock-verifier admissions**, with four previously measured composed
 BusyBox functions. Neither these trials nor their arena compat maps establish
 type verification of arena contents; arena compat provides isolation.
+
+The last comparable pointer-type and invalid-access first-failure counts are
+**34** and **31** in `results/v-preempt-balance-999-20261003/`. The retained
+guest audit shows distinct causes: `__mod_zone_page_state` loads a per-CPU
+pointer from a compatibility map, where it becomes a scalar before helper
+154; `get_next_ino` writes through a native read-only BTF pointer; and
+`recalc_sigpending_tsk` dereferences a pointer loaded from copied map data.
+The current compiler has no value-preserving typed live-object binding for
+those edges. No pointer-type or invalid-access rule was added or claimed to
+admit a function in this step; the removed canonical IR prevents a new exact
+999-function KVM rerun of either class.
 
 ## Paired TSC and finite per-CPU index trials (discarded)
 
