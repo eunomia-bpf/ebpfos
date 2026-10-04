@@ -1,5 +1,58 @@
 # Verifier rejection lane, 2026-10-03
 
+## Persistent 1,031-function matching-image rerun (2026-10-04)
+
+The current cohort is the 1,031 exact-joined BusyBox-executed functions from
+Linux `f696333e3`; it is distinct from every 993/999-function result below.
+The retained image and linked IR are under
+`/workspaces/canonical/20261004-f696333e3/` (SHA-256 image
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`,
+IR `c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda`).
+The paired runs use the same pinned `b691a797` compiler and driver stages,
+Clang/LLVM 18.1.3, and the stock Linux 7.1.8 verifier in a real four-CPU KVM
+guest. Both include the standard dead-entry retry and its admission-only
+merge; the only intended compiler input difference is the exact image's
+`native-addresses.tsv` passed to the already committed generic callback
+initializer rule (`b320bebd`).
+
+| Full cohort | BPF objects | Stock verifier admissions | Missing BTF | Pointer type | Invalid access |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M2 standard, no native-address table | 265 | 101 | 78 | 34 | 33 |
+| Same compiler with native-address table | 264 | 101 | 69 | 34 | 34 |
+
+The ordinary runs before dead-entry retry admitted 95 each. The address-table
+run moved nine first missing-BTF failures to later failures, including seven
+of the eight non-`__SCT__` externs. Its only remaining non-static-call extern
+is `vdso_fault` loading the live, assembly-defined scalar `phys_base`, which
+has no usable BTF VAR. Four moved rows hit unsupported live tracepoint
+sections, two hit scalar dereferences, and `memory_open` reaches an indirect
+call owned by lane I; `attach_entity_load_avg` and `d_walk` also moved to
+loader section failures. None passed the verifier. The one fewer BPF object
+is an intermittent LLVM failure in `down_read_trylock`; the standard object
+was verifier rejected. `file_close_fd_locked` changed its first-failure label
+even though its two BPF objects are byte-identical, so that class movement
+is guest diagnostic variation, not an effect of the address rule.
+
+Raw ordinary and retry objects, coverage, and guest logs are in
+`results/m2-canonical-f696-20261004/standard-b691/` and
+`results/v-f696-native-address-full-20261004/`; the focused eight-function
+trial is `results/v-f696-extern-eight-20261004/`. The audit rows are under
+each V run's `audit/` directory and
+`results/v-f696-standard-merged-audit-20261004/`. One guest printk interleaved
+with a verifier terminal line; `audit.py` now records that raw-log limitation
+instead of inventing an error. The baseline has 29 scalar dereferences and
+four finite-map range errors among its 33 invalid accesses. Its 34 pointer
+rejections include native read-only writes, unbounded map arithmetic,
+pointer bitwise operations, and loop rejections. Those require different
+typed live-state or effect bindings; casting scalars, widening a diagnostic
+map, or changing verifier semantics would not repair them.
+
+**Measured movement of this run: zero additional stock-verifier admissions
+and zero newly composed BusyBox functions.** The callback rule was already
+committed; no further compiler rule was retained from this rerun. The 101
+admissions are a census, not evidence of live composition. Arena compat
+isolation is not type verification.
+
 ## Canonical-input recovery and remaining externs (2026-10-04)
 
 I rebuilt Linux at the original kernel commit `515e6c58c` with Clang/LLVM
