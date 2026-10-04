@@ -10,6 +10,10 @@ struct static_call_key { void *func; unsigned long type; };
 // native key with the stock helper. No copy reaches the loaded component.
 struct static_call_key __SCK__pv_steal_clock = { 0, 1 };
 extern u64 __SCT__pv_steal_clock(u32);
+#ifdef I_STATIC_KERNEL_TARGET
+// Body supplied by automatic C compilation and ordinary IR composition.
+extern u64 native_steal_clock(u32);
+#endif
 #endif
 struct state { callback target; u32 argument, pad; u64 result; };
 extern u64 bpf_ebpfos_effect_tsc(u32 ordered);
@@ -19,6 +23,9 @@ volatile struct state fixture_state = { fixture_add, 7, 0, 0 };
 // Whole-program candidates in the same ops member; the scalar ABI matches.
 const struct state fixture_tables[] = {
   {fixture_add, 0, 0, 0}, {fixture_mul, 0, 0, 0}, {bpf_ebpfos_effect_tsc, 0, 0, 0}
+#ifdef I_STATIC_KERNEL_TARGET
+  , {native_steal_clock, 0, 0, 0}
+#endif
 };
 __attribute__((noinline)) static u64 fixture_invoke(callback target, u32 argument) {
   return target(argument);
@@ -27,7 +34,9 @@ __attribute__((section("syscall"), used)) int fixture(void *context) {
   (void)context;
 #ifdef I_STATIC_KEY
   if (fixture_state.argument == ~0U) {
-#ifdef I_STATIC_QUERY
+#ifdef I_STATIC_QUERY_ONLY
+    fixture_state.result = (u64)__SCK__pv_steal_clock.func;
+#elif defined(I_STATIC_QUERY)
     fixture_state.result = ((callback)__SCK__pv_steal_clock.func)(0);
 #else
     fixture_state.result = __SCT__pv_steal_clock(0);

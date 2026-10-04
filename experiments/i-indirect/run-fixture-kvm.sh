@@ -10,7 +10,13 @@ work=$(mktemp -d /tmp/i-indirect-kvm.XXXXXX)
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt" "$work/root/proc" "$work/root/sys"
 set --
-if [ "${I_STATIC_KEY_RUN:-0}" = 1 ]; then set -- -DI_STATIC_KEY; fi
+if [ "${I_STATIC_KERNEL_TARGET_RUN:-0}" = 1 ]; then
+  set -- -DI_STATIC_KEY -DI_STATIC_KERNEL_TARGET
+elif [ "${I_STATIC_QUERY_ONLY_RUN:-0}" = 1 ]; then
+  set -- -DI_STATIC_KEY -DI_STATIC_QUERY_ONLY
+elif [ "${I_STATIC_KEY_RUN:-0}" = 1 ]; then
+  set -- -DI_STATIC_KEY
+fi
 cc -O2 -Wall -Wextra -Werror -I"$root/kernel/tools/lib" \
   -I"$root/kernel/include/uapi" -D__EXPORTED_HEADERS__ \
   "$@" "$root/experiments/i-indirect/fixture-runner.c" \

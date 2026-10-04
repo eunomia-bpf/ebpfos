@@ -360,3 +360,53 @@ completed paired census remains 276 compiled / 109 admitted / 999,
 +0 composed canonical functions**. The accounting bug is fixed and tested;
 fixture execution does not add canonical functions. Arena compat provides
 isolation, not verification.
+
+## Step 8: read an updated Linux key and execute an original C callback
+
+The current-pointer query now has direct KVM execution evidence. The preserved
+full-config image's `__SCK__pv_steal_clock` key is at `ffffffff82a58e10`; its
+current target is `kvm_steal_clock` at `ffffffff81277db0`, rather than the boot
+initializer `native_steal_clock` at `ffffffff812f72a0`. The compiler's checked
+read returns that updated pointer. Six stock-verifier loads and executions
+pass, with target-native counters 0, 0, 1, 0, 0, 0. The runner checks the updated
+KVM target, catching a frozen initializer. Raw:
+`results/i-indirect-20261004/step8/fixture-query-updated-kvm/guest.log`.
+
+Another diagnostic compiles the original, unedited scheduler translation unit
+`kernel/kernel/sched/build_policy.c` with Clang 18.1.3 using the full-config
+kernel's include/configuration and C layout flags. This is a diagnostic C build,
+not a replay of the missing canonical whole-program LTO. LLVM's generic
+`llvm-extract` exports `native_steal_clock`; the existing composition linker
+supplies its body to the fixture. No kernel function is hand-written or key
+updated. Its body and debug source location are retained in
+`results/i-indirect-20261004/step8/source-target.ll`; exact compiler arguments
+are in `kernel-source-command.json` in that directory.
+
+Seven loads and executions pass in four-vCPU KVM. The new callback matches its
+real native address, calls the compiled BPF subprogram, returns its source
+result 0 and counts no native target call. The ELF has a defined
+`native_steal_clock` subprogram and ordinary call relocations to it. The real
+static key's updated KVM target remains outside these four candidates, so its
+call still faults without publishing a result. Counters are 0, 0, 1, 0, 0, 0,
+0. Raw: `results/i-indirect-20261004/step8/fixture-kernel-callback-final-kvm/guest.log`,
+`composition.tsv`, `dispatch.log`, and `kernel-callback.o`.
+
+Two excluded setup diagnostics remain visible: a provider with local linkage
+was not linked, leaving a native import rejected as `not allowed`
+(`fixture-static-kvm`); expecting the real key to select its boot default
+instead of the installed KVM target failed the sixth case
+(`fixture-static-compiled-kvm`). Neither is counted as a passing run. Exporting
+the provider with LLVM's extractor and checking the actual updated pointer
+resolved the diagnostic setup errors without changing kernel code or verifier
+semantics.
+
+Candidate sizes: four per site in the source-kernel callback fixture, three
+in the query-only fixture. Canonical discovery is still the last completed
+222 sites / 142 owners / 64,594 edges / maximum 1,368; static sets 3--965.
+The full canonical retry still stops before compilation at the missing pinned
+image; raw `results/i-indirect-20261004/step8/canonical-rerun-attempt.log`.
+
+Measured movement: **no new canonical delta; the last completed paired result
+remains 276 compiled / 109 admitted / 999, +0 composed canonical functions**.
+This step strengthens the execution evidence for live queries and compiled
+candidate selection. Arena compat provides isolation, not verification.

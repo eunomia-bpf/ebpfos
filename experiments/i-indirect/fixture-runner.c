@@ -52,10 +52,18 @@ int main(void) {
   uint64_t key_address = native_address("__SCK__pv_steal_clock");
   printf("INDIRECT_STATIC_KEY_ADDRESS %llx\n", (unsigned long long)key_address);
   if (!key_address) return 1;
+#ifdef I_STATIC_KERNEL_TARGET
+  uint64_t compiled_address = native_address("native_steal_clock");
+  printf("INDIRECT_COMPILED_KERNEL_TARGET_ADDRESS %llx\n", (unsigned long long)compiled_address);
+  if (!compiled_address) return 1;
+#endif
 #endif
   const uint64_t targets[] = {0x1000, 0x2000, native, 0, 0xdeadbeef
 #ifdef I_STATIC_KEY
     , 0
+#endif
+#ifdef I_STATIC_KERNEL_TARGET
+    , compiled_address
 #endif
   };
   if (!native) return 1;
@@ -103,12 +111,39 @@ int main(void) {
     if (i == 0 && (state.result != 24 || calls)) return 1;
     if (i == 1 && (state.result != 21 || calls)) return 1;
     if (i == 2 && (!state.result || calls != 1)) return 1;
-    if (i >= 3 && ((int32_t)test.retval != -14 || state.result || calls)) return 1;
+    int compiled_success = 0, query_success = 0;
+#ifdef I_STATIC_KERNEL_TARGET
+    compiled_success = i == 6;
+#endif
+#ifdef I_STATIC_QUERY_ONLY
+    query_success = i == 5;
+    if (query_success)
+      printf("INDIRECT_STATIC_QUERY_CURRENT address=%llx native_default=%llx kvm=%llx\n",
+          (unsigned long long)state.result,
+          (unsigned long long)native_address("native_steal_clock"),
+          (unsigned long long)native_address("kvm_steal_clock"));
+#endif
+    if (compiled_success && (test.retval || state.result || calls)) return 1;
+    if (query_success && (test.retval || !state.result || calls)) return 1;
+#ifdef I_STATIC_QUERY_ONLY
+    // This KVM fixture installs kvm_steal_clock at boot. Checking the updated
+    // target catches a copied boot initializer masquerading as a live query.
+    if (query_success && state.result != native_address("kvm_steal_clock")) return 1;
+#endif
+    if (i >= 3 && !compiled_success && !query_success &&
+        ((int32_t)test.retval != -14 || state.result || calls)) return 1;
     bpf_object__close(object);
   }
   puts("INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2");
 #ifdef I_STATIC_KEY
+#ifdef I_STATIC_QUERY_ONLY
+  puts("INDIRECT_STATIC_QUERY_PASS real_kernel_key=pv_steal_clock current_pointer_read=1");
+#else
   puts("INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1");
+#endif
+#endif
+#ifdef I_STATIC_KERNEL_TARGET
+  puts("INDIRECT_COMPILED_KERNEL_TARGET_PASS target=native_steal_clock result=0 native_calls=0");
 #endif
   return 0;
 }

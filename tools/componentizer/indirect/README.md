@@ -117,6 +117,21 @@ native target is outside the diagnostic's three candidates, so this case must
 fault without calling a target or writing its result. The diagnostic initializer
 is removed by candidate discovery; it does not install a kernel target.
 Add `-DI_STATIC_QUERY` to exercise the direct query path instead of `__SCT__`.
+`-DI_STATIC_QUERY_ONLY` with `I_STATIC_QUERY_ONLY_RUN=1` checks the current key
+pointer itself: the preserved KVM fixture image installs `kvm_steal_clock`,
+and the runner checks that updated target rather than the native boot default.
+
+`-DI_STATIC_KERNEL_TARGET` with `I_STATIC_KERNEL_TARGET_RUN=1` adds a callback
+through the real address of `native_steal_clock`. Supply that body by compiling
+the original scheduler C translation unit, extracting it with LLVM's generic
+`llvm-extract --func=native_steal_clock --recursive`, and linking the resulting
+provider through `tools/componentizer/compose`. The fixture must use the
+provider's target/layout and module flags (`-fshort-wchar -funsigned-char
+-fno-PIE` in the recorded diagnostic). The seventh case executes its compiled
+BPF body with zero native target calls. The real key still selects the updated
+KVM target outside this fixture's candidate set and takes the fault path. No
+kernel source is edited and no kernel key is changed. This diagnostic is
+separate from the canonical matching-image LTO census.
 
 Host diagnostics do not establish verifier admission or live execution.
 Canonical KVM results belong in `experiments/i-indirect/STATUS.md`. Arena
