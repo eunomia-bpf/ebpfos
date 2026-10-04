@@ -16,6 +16,8 @@ u64 read_cr0(void) { u64 value; READ_CR(0); return value; }
 u64 read_cr2(void) { u64 value; READ_CR(2); return value; }
 u64 read_cr3(void) { u64 value; READ_CR(3); return value; }
 u64 read_cr4(void) { u64 value; READ_CR(4); return value; }
+u64 read_cr3_modifier(void) { u64 value; __asm__ __volatile__("mov %%cr3,%q0" : "=r"(value)); return value; }
+u64 unrelated_modifier(void) { u64 value; __asm__ __volatile__("mov %%rax,%q0" : "=r"(value)); return value; }
 u64 extra(void) { u64 value; __asm__ __volatile__("mov %%cr3,%0; nop" : "=r"(value)); return value; }
 u64 unsupported(void) { u64 value; __asm__ __volatile__("mov %%cr8,%0" : "=r"(value)); return value; }
 '''
@@ -48,8 +50,8 @@ class ReadCrBinding(unittest.TestCase):
                            check=True)
             forms = path.joinpath("forms.tsv").read_text().splitlines()
             ready = path.joinpath("ready.tsv").read_text().splitlines()
-            self.assertEqual(len(forms), 6)
-            self.assertEqual(ready, [f"{index}\t{forms[index]}" for index in range(4)])
+            self.assertEqual(len(forms), 8)
+            self.assertEqual(ready, [f"{index}\t{forms[index]}" for index in (0, 1, 2, 3, 4)])
             subprocess.run(["opt", "-load-pass-plugin=" + str(path / "p.so"),
                             "-passes=p-x86-lower", "-S", str(path / "original.ll"),
                             "-o", str(path / "lowered.ll")], env=env, cwd=ROOT,
@@ -61,6 +63,7 @@ class ReadCrBinding(unittest.TestCase):
                 self.assertNotIn("mov %cr", body)
             self.assertIn("mov %cr3,$0; nop", lowered)
             self.assertIn("mov %cr8,$0", lowered)
+            self.assertIn("mov %rax,${0:q}", lowered)
             env.pop("P_X86_KOP_READ_CR3_BTF_ID")
             subprocess.run(["opt", "-load-pass-plugin=" + str(path / "p.so"),
                             "-passes=p-x86-inventory", "-disable-output",

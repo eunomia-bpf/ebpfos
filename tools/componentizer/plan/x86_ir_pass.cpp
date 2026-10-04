@@ -511,6 +511,10 @@ static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly) {
   if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
       !call->getType()->isIntegerTy(64) || call->arg_size() != 0)
     return -1;
+  // Most scalar-output asm is unrelated. Besides avoiding unnecessary MC
+  // parses, this keeps non-CR operand modifiers out of this narrow binder.
+  if (!StringRef(assembly->getAsmString()).contains_insensitive("cr"))
+    return -1;
   auto constraints = assembly->ParseConstraints();
   bool output = false;
   for (const auto &constraint : constraints) {
@@ -535,7 +539,7 @@ static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly) {
   if (!output) return -1;
   std::string expanded;
   if (!asm_lifter::expand(assembly->getAsmString(),
-                          {{"%rax", "RAX", nullptr}}, expanded))
+                          {{"%r10", "R10", nullptr}}, expanded))
     return -1;
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
@@ -547,7 +551,7 @@ static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly) {
       !instructions[0].getOperand(0).isReg() ||
       !instructions[0].getOperand(1).isReg() ||
       StringRef(registers->getName(instructions[0].getOperand(0).getReg())) !=
-          "RAX")
+          "R10")
     return -1;
   StringRef source(registers->getName(instructions[0].getOperand(1).getReg()));
   for (int number : {0, 2, 3, 4})
