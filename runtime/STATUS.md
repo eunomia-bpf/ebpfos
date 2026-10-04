@@ -29,5 +29,11 @@
   (+0/+0 this step). Full standard-driver set remains 260/999 compiled and
   101/999 stock verified (+0/+0); separate lane I set is 276/109.
   Route image is non-LTO with provider IR from earlier LTO image.
+- Boolean argument ABI now matches BTF u8 to LLVM i1; other parameter
+  mismatches stop linking. Rebuilt two providers passed real four-vCPU KVM:
+  25 admitted, 23 exercised, 981 calls, identical output, zero fallbacks.
+  Raw: `results/r-bool-arg-20261004/both25/console.log`; route gain +0/+0.
+- New blockers: `fault_in_kernel_space` unmapped asm; `exact_lock` untyped
+  void pointer; `native_send_call_func_single_ipi` missing static-call BTF.
 - Next: derive a generic verifier-safe typed-pointer access contract, then
   retry new providers in a fresh oracle sequence.

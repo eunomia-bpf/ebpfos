@@ -12,6 +12,17 @@ from field_contract import contract as field_contract, stage_store
 
 
 class SourcePrototypeTest(unittest.TestCase):
+    def test_boolean_argument_uses_llvm_i1_at_source_call(self):
+        ir = ('define i32 @target(ptr %p, i1 %flag) {\n'
+              ' %v = zext i1 %flag to i32\n'
+              ' ret i32 %v\n}\n')
+        entry = build_entry(ir, 'target', 's32', ['struct vm_area_struct *', 'u8'])
+        self.assertIn('declare i32 @target(ptr, i1)', entry)
+        self.assertIn('trunc i64 %v1 to i1', entry)
+        self.assertIn('call i32 @target(ptr null, i1 %a1)', entry)
+        with self.assertRaisesRegex(ValueError, 'BTF argument 0'):
+            build_entry(ir, 'target', 's32', ['u32', 'u8'])
+
     def test_six_argument_boolean_source_uses_inlinable_llvm_abi(self):
         ir = ('define i1 @target(ptr %p, i32 %a, i64 %b, i32 %c, '
               'i32 %d, i64 %e) local_unnamed_addr #1 {\n'

@@ -561,3 +561,63 @@ The measured route count remains **25/101 admitted and 23 exercised**
 **260/999 compiled and 101/999 stock verified** (**+0/+0** this step).
 This route image is non-LTO with provider IR from an earlier LTO image,
 so it does not establish a matching-image LTO result.
+
+## Source boolean argument ABI
+
+The BTF-generated stub carries a C boolean in its native 8-bit argument
+register, while LLVM represents the source parameter as `i1`. The entry
+linker now uses the source parameter type and truncates that register at
+the call. It rejects every other observed BTF/source parameter disagreement,
+including an LTO-specialized scalar parameter where BTF expects a pointer.
+This check prevents a silently mismatched provider call.
+
+`can_vma_merge_right` and `is_mergeable_anon_vma` were rebuilt with this
+generic rule. In a real four-vCPU, 3-GiB KVM run, **25/25** providers admitted
+and **23** were exercised, with **981** compiled calls and zero fallbacks.
+`can_vma_merge_right` made **34** compiled calls;
+`is_mergeable_anon_vma` made **0**. Native and compiled BusyBox output was
+byte-identical (`first_divergence=-1`, `COMPOSED_GUEST_EXIT 0`); all
+trace-buffer reports had zero drops and overruns. Raw:
+`results/r-bool-arg-20261004/both25/console.log`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 38 |
+| `__x64_sys_rseq` | 8 |
+| `arch_cpu_idle_exit` | 81 |
+| `bprm_stack_limits` | 8 |
+| `calc_wheel_index` | 13 |
+| `can_vma_merge_left` | 58 |
+| `can_vma_merge_right` | 34 |
+| `choose_idle_cpu` | 34 |
+| `d_flags_for_inode` | 16 |
+| `d_op_flags` | 12 |
+| `exact_match` | 0 |
+| `fast_mix` | 86 |
+| `inode_just_drop` | 12 |
+| `irq_fpu_usable` | 3 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 24 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 306 |
+| `rw_verify_area` | 71 |
+| `set_normalized_timespec64` | 14 |
+| `shmem_file_open` | 11 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 17 |
+| `timestamp_truncate` | 95 |
+| `tracefs_d_revalidate` | 18 |
+
+The measured route count remains **25/101 admitted and 23 exercised**
+(**+0/+0** this step); total calls vary with scheduling and workload.
+The cited full standard-driver set remains **260/999 compiled and 101/999
+stock verified** (**+0/+0** from this route change). This diagnostic image
+is non-LTO with provider IR from an earlier LTO image.
+
+New candidate failures were recorded without workarounds:
+`fault_in_kernel_space` retained one unmapped alternative-assembly site
+before BPF codegen; `exact_lock` reached the verifier with an untyped
+`void *` scalar; `native_send_call_func_single_ipi` had no BTF for its
+static-call target. Raw guest logs:
+`results/r-exact-lock-20261004/twentysix/console.log` and
+`results/r-send-call-ipi-20261004/twentysix/console.log`.

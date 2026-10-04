@@ -309,3 +309,9 @@ width, zero- or sign-extending a narrow integer into the route's 64-bit result
 word. BTF still determines the native stub signature. Compilation does not
 imply stock-verifier admission; the six-argument trial and verifier log are
 recorded in `runtime/composed-canonical.md`.
+
+The linker also matches every source parameter against the BTF stub. A C
+boolean passed in an 8-bit ABI register is truncated to LLVM `i1` before
+calling its source body; other type disagreements stop linking. This rule
+preserves the real source call type for `can_vma_merge_right` and
+`is_mergeable_anon_vma`.

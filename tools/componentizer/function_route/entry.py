@@ -97,13 +97,21 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
             return 'ptr'
         return 'i' + value[1:]
     btf_ret = llvm_type(ret)
-    if source_ret != btf_ret and not (
-            re.fullmatch(r'i\d+', source_ret) and
-            re.fullmatch(r'i\d+', btf_ret) and
-            int(source_ret[1:]) < int(btf_ret[1:])):
+    if source_ret != btf_ret and (source_ret, btf_ret) != ('i1', 'i8'):
         raise ValueError(f'{symbol}: BTF return {btf_ret} disagrees with '
                          f'source {source_ret}')
-    decl = ', '.join(llvm_type(arg) for arg in args)
+    source_types = []
+    for index, (param, arg) in enumerate(zip(params, args)):
+        source_type = re.match(r'(?:ptr|i\d+)\b', param)
+        if not source_type:
+            raise ValueError(f'{symbol}: source argument {index} has unsupported type')
+        source_type = source_type[0]
+        btf_type = llvm_type(arg)
+        if source_type != btf_type and (source_type, btf_type) != ('i1', 'i8'):
+            raise ValueError(f'{symbol}: BTF argument {index} {btf_type} '
+                             f'disagrees with source {source_type}')
+        source_types.append(source_type)
+    decl = ', '.join(source_types)
     out = [
         '; Generated real-argument entry; the source body is linked separately.',
         'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"',
@@ -219,10 +227,10 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
                 f'  %v{index} = load i64, ptr %p{index}, align 8',
             ]
             value = f'%v{index}'
-            if arg not in ('u64', 's64'):
-                out.append(f'  %a{index} = trunc i64 {value} to {llvm_type(arg)}')
+            if source_types[index] != 'i64':
+                out.append(f'  %a{index} = trunc i64 {value} to {source_types[index]}')
                 value = f'%a{index}'
-        values.append(f'{llvm_type(arg)} {value}')
+        values.append(f'{source_types[index]} {value}')
     if ret == 'void':
         out.append(f'  call {calling}void @{symbol}({", ".join(values)})')
         out += writeback()
