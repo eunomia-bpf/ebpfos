@@ -18,8 +18,12 @@ row into one KOperation using the recipe's proof, native bytes, semantic digest,
 and a host feature guard. The typed service and CPU guard still receive
 explicit review.
 The manifest also records the exact BTF function name and call ABI to use for
-lowering each ready opcode. Lane P resolves that function's ID from the target
-image; it must preserve the operand bindings described below.
+lowering each ready opcode, its source-side proof requirement, and the reviewed
+host feature guard. Lane P resolves that function's ID from the target image,
+checks the source requirement before lowering, and preserves the operand
+bindings described below. The manifest's concrete encoding is the descriptor
+ABI exemplar; a source instruction with different register allocation must
+be normalized through its MC operands to that ABI, never matched by text.
 
 `llvm.read_register.i64` and `llvm.write_register.i64` in the measured IR use
 metadata `rsp`. Map them to register-read and register-write machine operations

@@ -561,3 +561,19 @@ descriptor or compiler lowering changed, so no new opcode batch or canonical
 execution was run. **This binding check unblocks zero roots; the last measured
 canonical result remains 265/1,031 compiled, 101/1,031 stock-verifier
 admitted, and zero newly composed functions.**
+
+## MC binding manifest for the instruction lifter
+
+`opcode-manifest.tsv` now carries each ready recipe's source requirement and
+reviewed host guard alongside its MC opcode, ABI encoding and kfunc signature.
+Lane P can require a matched IRQ region for `CLI`, an initial-IF proof for
+`STI`, and a preserved scalar address for `INVLPG` when it binds MC operands.
+The nine generator tests pass. The generated live header and candidate table
+are byte-identical to the preceding round; the additive manifest is under
+`results/p-kop-opcodes/manifest-binding-20261004/`.
+
+This changes binding metadata only. No executable recipe, kernel image, or
+compiler lowering landed, so no new KVM opcode batch or canonical rerun was
+performed. **The measured movement is zero roots unblocked and zero newly
+composed functions; the last canonical result remains 265/1,031 BPF compiled
+and 101/1,031 stock-verifier admitted.**

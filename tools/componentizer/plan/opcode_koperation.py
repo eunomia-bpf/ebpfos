@@ -314,13 +314,18 @@ def emit_manifest(recipes, path):
     with path.open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("recipe_id", "mc_opcode", "abi_asm", "instruction_hex", "native_hex",
-                         "proof", "semantic_sha256", "kfunc_name", "kfunc_abi"))
+                         "proof", "semantic_sha256", "kfunc_name", "kfunc_abi",
+                         "source_requirement", "host_guard"))
         for item in recipes:
             kfunc_name, kfunc_abi = KFUNC_ABI[item["id"]]
+            host_guard = ("true" if item["id"] == "PAUSE" else
+                          HOST_BINDINGS[item["id"]][0])
             writer.writerow((item["id"], item["opcode"], item["abi_asm"],
                              item["instruction"].hex(), item["native"].hex(),
                              item["proof"], item["semantic_sha256"].hex(),
-                             kfunc_name, kfunc_abi))
+                             kfunc_name, kfunc_abi,
+                             SOURCE_REQUIREMENTS.get(item["id"], "bind_recipe_abi"),
+                             host_guard))
 
 
 def emit_candidates(path, recipes, output, llvm_mc):

@@ -84,12 +84,20 @@ class GeneratorTest(unittest.TestCase):
                 "X(clflush, CLFLUSH, EBPFOS_KOP_HOST_CLFLUSH);"), 1)
             manifest = pathlib.Path(temporary) / "manifest.tsv"
             emit_manifest(recipes, manifest)
-            rows = manifest.read_text().splitlines()
-            self.assertIn("kfunc_name\tkfunc_abi", rows[0])
-            self.assertTrue(any(row.endswith(
-                "bpf_ebpfos_kop_cpuid\tu64(u32,u32,u64*)") for row in rows))
-            self.assertTrue(any(row.endswith(
-                "bpf_ebpfos_kop_invlpg\tu64(u64)") for row in rows))
+            with manifest.open() as stream:
+                rows = {row["recipe_id"]: row for row in
+                        csv.DictReader(stream, delimiter="\t")}
+            self.assertEqual(rows["CPUID"]["kfunc_name"], "bpf_ebpfos_kop_cpuid")
+            self.assertEqual(rows["CPUID"]["kfunc_abi"], "u64(u32,u32,u64*)")
+            self.assertEqual(rows["INVLPG"]["kfunc_abi"], "u64(u64)")
+            self.assertEqual(rows["INVLPG"]["source_requirement"],
+                             "address_scalar_preserved")
+            self.assertEqual(rows["CLI"]["source_requirement"],
+                             "matched_irq_save_restore_region")
+            self.assertEqual(rows["STI"]["source_requirement"],
+                             "same_verified_irq_token_and_initial_IF_enabled")
+            self.assertEqual(rows["CLFLUSHOPT"]["host_guard"],
+                             "boot_cpu_has(X86_FEATURE_CLFLUSHOPT)")
 
     def test_privileged_opcode_cannot_borrow_pause_proof(self):
         path = pathlib.Path(__file__).with_name("recipes.json")
