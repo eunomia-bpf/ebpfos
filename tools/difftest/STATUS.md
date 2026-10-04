@@ -101,30 +101,21 @@ gitlink `515e6c58`, whose L1 commit added `bpf_ebpfos_effect_atomic_xor8_sign`)
 reproduced the same descriptors for the unchanged commits (only
 `provider.bpf.o` bytes vary between builds; the arch frontend does not use the
 changed `plan/`/`imports/` passes), and the differentials were re-run on each
-output.  The freshest re-verification — against a private kernel build at the
-pinned gitlink `515e6c58`, rebuilt and re-packaged at that content (the new
-L1 effect shifts the package's effect set, so the descriptor and per-seed
-component counts differ from the earlier runs) — is what the manifest points
-at: `contributor-reverify6-dummy-20261003` (`M3_NET_STATS linux=0 component=393
-faults=0 mask=0x7e`), `contributor-reverify6-veth-20261003` (`linux=0 component=190
-faults=0 mask=0x92`) and `contributor-reverify6-char-20261003` (`difftest.mask`
-records the loaded `M3_PACKAGE_MASK 0xce`, and 16 `M3_FOPS_STATS linux=0` lines
-prove the component dispatched every op rather than the route falling back to
-native `mem.c`), each `verdict.txt` naming `vs component(guest)`.  The
-`packages.tsv` `seeds` cell `7,99,1234` and evidence cell carry the multi-seed
-re-runs `contributor-reverify6-{char,dummy,veth}-s{99,1234}-20261003` (seeds 99/500 and
-1234/800, 0 divergences, `GUEST_LINUX_RC=0`, same mask).
-The manifest's `seeds` cell `7,99,1234` (and evidence cell) records that
-three-seed verification; since the evidence gate below was dropped, the cell is
+output.  The current re-verification is against a private kernel build at the
+worktree kernel HEAD `33aa758df` (`-00288`; bzImage and modules built in one
+`make` so their vermagic matches, since peers rebuild the shared
+`.build/kernel-x86_64` mid-run), which the manifest points at:
+`contributor-live-{char,dummy,veth}-20261004` (seed 7/300) and their `-s99-`/`-s1234-`
+siblings (seeds 99/500, 1234/800), all 0 divergences with `GUEST_LINUX_RC=0`.
+The `seeds` cell `7,99,1234` and evidence cell record that three-seed
+verification; since the evidence gate below was dropped the cell is
 documentary — `check-coverage.sh` no longer binds each evidence dir's trace
-seed to it.  `kvm-run.sh` now `sleep
-1`s before
+seed to it.  The earlier `contributor-reverify6-*` and `contributor-reverify{3,4,5}-*` runs are
+kept as prior re-verifications.  `kvm-run.sh` now `sleep 1`s before
 `poweroff`: with qemu's `-no-reboot`, the exit could be observed while the
 serial tty buffer still held the tail of the guest log, truncating
 `GUEST_LINUX_RC` and turning a real pass into a false `DIFTTEST_KVM_FAIL`
-(measured 4/8 at seed 1234/800 before the drain, 0/8 after).  The
-`contributor-reverify{3,4,5}-*` runs (identical counts at their gitlinks) are kept as
-prior re-verifications.
+(measured 4/8 at seed 1234/800 before the drain, 0/8 after).
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
 so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file

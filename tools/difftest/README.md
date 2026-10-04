@@ -244,9 +244,10 @@ a KVM result. `DIFTTEST_KERNEL` overrides the bzImage (default
 - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
-- the `results/omp-live-{char,dummy,veth}-20261004/difftest/verdict.txt` runs —
-  the three passing generated packages (char mask `0xce`, dummy `0x7e`, veth
-  `0x92`) vs a live component in real KVM at seed 7/300, 0 divergences with
+- the `results/omp-live-{char,dummy,veth}-20261004/difftest/verdict.txt` runs and
+  their `-s99-`/`-s1234-` siblings — the three passing generated packages
+  (char mask `0xce`, dummy `0x7e`, veth `0x92`) vs a live component in real
+  KVM at seeds 7/300, 99/500 and 1234/800, 0 divergences with
   `GUEST_LINUX_RC=0`, against a private kernel build (`-00288`) whose bzImage
   and modules share one vermagic.  `packages.tsv` carries these as documentary
   `evidence`; `check-coverage.sh` no longer binds the dirs' contents (which a
