@@ -207,6 +207,15 @@ KVM result is in `runtime/composed-canonical.md`.
 Add `--lower-wide-arithmetic` with that plugin to run the census's generic
 wide multiplication comparison and shift passes on the real-argument body.
 They preserve both product words where needed; no arena rebinding is used.
+For a normal source unit, `--section-plugin PATH --section-features PATH`
+applies boot-patched section conventions before `--machine-plugin PATH`.
+Use features captured from the running guest with
+`tools/componentizer/sections/capture-features.sh`; these describe the text
+variant selected at boot. `--x86-plugin PATH` then runs P's instruction
+lowering, using its usual `P_X86_TABLE` environment. The volatile register-MOV
+rule preserves the selected integer value; memory clobbers and other volatile
+instruction streams retain their existing lowering. The four-vCPU composed
+result is in [composed-section-entry.md](composed-section-entry.md).
 Its output still passes through the stock verifier. Root loads,
 seals, and publishes that provider with the existing IRQ ABI.
 `entry.py --nullable-checked-pointers` lets a source body receive null through

@@ -21,6 +21,7 @@ PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"; export PYTHONPATH
 failed=0
 tests="
 plan/test_asm_lifter.py
+plan/test_asm_volatile_move.py
 plan/test_asm_adc.py
 plan/test_asm_cmpxchg.py
 plan/test_asm_dead_lea.py

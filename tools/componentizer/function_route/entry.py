@@ -432,12 +432,20 @@ def main():
                         help='matching-image native addresses for cut-mode imports')
     parser.add_argument('--machine-plugin', type=Path,
                         help='generic x86 machine-import pass for source inline assembly')
+    parser.add_argument('--section-plugin', type=Path,
+                        help='section-convention pass before machine-import lowering')
+    parser.add_argument('--section-features', type=Path,
+                        help='measured guest CPU features for boot-patched alternatives')
+    parser.add_argument('--x86-plugin', type=Path,
+                        help='P x86 lowering after section and machine passes')
     parser.add_argument('symbol')
     args = parser.parse_args()
     if bool(args.indirect_plugin) != bool(args.native_addresses):
         parser.error('--indirect-plugin and --native-addresses are required together')
     if args.lower_wide_arithmetic and not args.abi_plugin:
         parser.error('--lower-wide-arithmetic requires --abi-plugin')
+    if args.section_features and not args.section_plugin:
+        parser.error('--section-features requires --section-plugin')
     btf = parse_btf(subprocess.check_output(
         [str(args.bpftool), 'btf', 'dump', 'file', str(args.vmlinux),
          'format', 'raw'], text=True))
@@ -447,10 +455,27 @@ def main():
         ret, params = signature(btf, args.symbol)
     work = args.output.parent
     source_abi = args.abi
+    if args.section_plugin:
+        source_abi = work / 'function-sections.bc'
+        env = dict(os.environ)
+        env.pop('U_SECTION_EARLY', None)
+        if args.section_features:
+            env['U_SECTION_FEATURES'] = str(args.section_features.resolve())
+        subprocess.run(
+            ['opt', '-load-pass-plugin=' + str(args.section_plugin.resolve()),
+             '-passes=u-section-conventions,verify', str(args.abi),
+             '-o', str(source_abi)], check=True, env=env)
     if args.machine_plugin:
+        machine_input = source_abi
         source_abi = work / 'function-machine.bc'
         run('opt', '-load-pass-plugin=' + str(args.machine_plugin.resolve()),
-            '-passes=u-machine-imports,verify', str(args.abi), '-o', str(source_abi))
+            '-passes=u-machine-imports,verify', str(machine_input), '-o', str(source_abi))
+    if args.x86_plugin:
+        x86_input = source_abi
+        source_abi = work / 'function-x86.bc'
+        run('opt', '-load-pass-plugin=' + str(args.x86_plugin.resolve()),
+            '-passes=p-x86-lower,p-x86-aggregate-imports,verify',
+            str(x86_input), '-o', str(source_abi))
     ir = subprocess.check_output(['llvm-dis', '-o', '-', str(source_abi)], text=True)
     entry = work / 'function-entry.ll'
     helper = work / 'function-output.bc'

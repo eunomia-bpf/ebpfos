@@ -91,8 +91,9 @@ static std::string registerKey(StringRef name) {
 
 static bool bindOperands(const InlineAsm &assembly, CallBase &call,
                  std::vector<BoundOperand> &operands,
-                 std::map<std::string, Value *> &registers) {
-  if (!isa<CallInst>(call) || assembly.hasSideEffects() ||
+                 std::map<std::string, Value *> &registers,
+                 bool allowSideEffects = false) {
+  if (!isa<CallInst>(call) || (assembly.hasSideEffects() && !allowSideEffects) ||
       !call.getType()->isIntegerTy() ||
       (call.getType()->getIntegerBitWidth() != 32 &&
        call.getType()->getIntegerBitWidth() != 64))
@@ -1508,7 +1509,7 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftMemoryLoad(call, assembly)) return true;
   std::vector<BoundOperand> operands;
   std::map<std::string, Value *> registers;
-  if (!bindOperands(*assembly, *call, operands, registers)) return false;
+  if (!bindOperands(*assembly, *call, operands, registers, true)) return false;
   std::string expanded;
   if (!expand(assembly->getAsmString(), operands, expanded)) return false;
   SmallVector<MCInst> instructions;
@@ -1524,6 +1525,9 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
   for (const MCInst &instruction : instructions) {
     StringRef opcode = instructionInfo->getName(instruction.getOpcode());
     if (!supported(opcode, instruction)) return false;
+    // A volatile register MOV has no memory, flag or trapping effect.
+    // Keep other side-effecting instruction streams for their own lowering.
+    if (assembly->hasSideEffects() && !opcode.starts_with("MOV")) return false;
     if (opcode.starts_with("ADC") && !carryReady) return false;
     for (const MCOperand &operand : instruction)
       if (operand.isReg() &&
