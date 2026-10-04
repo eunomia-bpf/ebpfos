@@ -6,10 +6,37 @@
 # executes the original template and the lifted IR natively in userspace over
 # random inputs and reports the failing input on divergence.  Host/userspace
 # only, no KVM.
+#
+# The per-opcode tests are the siblings of plan/test_asm_lifter.py: it holds
+# the core opcode set, each test_asm_<op>.py is the differential for one later
+# lift (xchg, div64, GS memory, ...).  A new lift lands with its own test and
+# is added here, so lifting an opcode without a differential is a visible miss
+# rather than a silent gap in the aggregate.
 set -eu
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 failed=0
-for test in plan/test_asm_lifter.py sections/test.py sections/test_alternative.py imports/test_machine_lower.py; do
+tests="
+plan/test_asm_lifter.py
+plan/test_asm_adc.py
+plan/test_asm_cmpxchg.py
+plan/test_asm_dead_lea.py
+plan/test_asm_div64.py
+plan/test_asm_gs_load.py
+plan/test_asm_gs_memory.py
+plan/test_asm_gs_unary.py
+plan/test_asm_memory_flag.py
+plan/test_asm_memory_move.py
+plan/test_asm_memory_rmw.py
+plan/test_asm_mul64.py
+plan/test_asm_user_read.py
+plan/test_asm_xadd.py
+plan/test_asm_xadd16.py
+plan/test_asm_xchg.py
+sections/test.py
+sections/test_alternative.py
+imports/test_machine_lower.py
+"
+for test in $tests; do
 	if python3 "$here/$test"; then
 		:
 	else
