@@ -160,7 +160,8 @@ def main():
                   f"{verified-before_verified:+d} verified")
     residue = ", ".join(f"{name}={count}" for name, count in failures.most_common())
     leading = ", ".join(f"{name}={count}" for name, count in split.most_common(5))
-    driver = (run / "driver-revision.txt").read_text().strip()[:12]
+    driver_file = run / "driver-revision.txt"
+    driver = driver_file.read_text().strip()[:12] if driver_file.exists() else "unrecorded"
     feature_hash = inputs.get("section_features_sha256")
     identity = (f"pass `{inputs['revision'][:12]}`, driver `{driver}`, "
                 f"sections {'on' if inputs.get('section_conventions') else 'off'}"
