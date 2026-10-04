@@ -1,5 +1,36 @@
 # Verifier rejection lane, 2026-10-03
 
+## Current cut-mode type-proof boundary (2026-10-04)
+
+The pinned 1,031-function selected cut has **867 BPF objects / 167 stock
+verifier admissions**. The 700 compiled but unadmitted rows and their first
+diagnostics are published in [TYPE-PROOF.md](TYPE-PROOF.md) and
+[type-proof-split.tsv](type-proof-split.tsv): 72 first-failure type-provenance
+candidates (a), 53 observed constraints that full type information alone
+cannot clear (b), and 575 import/ELF/BTF/program-form or unclear failures
+outside that source-code dichotomy. An exclusive two-class split of all 700
+would mislabel those 575 rows, some of which never reach verifier analysis.
+
+The generic matching-BTF fentry trial compiled 124/125 memory/type roots and
+admitted 0; adding the existing generic denied-import source fallback compiled
+77/125 and admitted 0. Of the 72 (a) candidates, the latter trial compiled
+45 and admitted 0. Exact-image BTF VAR import resolved the only relevant
+per-CPU target in a two-root KVM pilot but admitted 0/2 because the pointer
+was still loaded from mutable BPF-map data. Raw guest evidence is under
+`results/v-type-proof-20261004/`.
+
+The remaining typed-entry scalars have three source patterns:
+[eight kernel pointers copied into BPF data, four non-struct output-pointer
+arguments, and one `void *` field](typed-scalar-origins.tsv). The stock
+verifier's syscall program type has no `btf_struct_access` hook
+(`kernel/kernel/bpf/syscall.c`); ordinary `PTR_TO_BTF_ID` writes therefore
+hit `only read is supported` in `kernel/kernel/bpf/verifier.c`. No compiler
+cast can give a BPF-map scalar trusted kernel provenance or make that native
+object writable under the stock verifier. No runtime-checked fallback or
+substitute return value was added. The measured selected cohort remains
+**867 compiled / 167 admitted**, with **72 (a) first-failure candidates /
+53 (b) observed first barriers**; no new composed execution is claimed.
+
 ## Persistent 1,031-function matching-image rerun (2026-10-04)
 
 The current cohort is the 1,031 exact-joined BusyBox-executed functions from
