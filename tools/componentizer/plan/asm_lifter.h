@@ -385,7 +385,8 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
                            populationCount(builder, filled));
 }
 
-static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target) {
+static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target,
+                                  bool allowOffsetRead = false) {
   SmallVector<GEPOperator *, 4> offsets;
   Value *base = target->stripPointerCasts();
   while (auto *ge = dyn_cast<GEPOperator>(base)) {
@@ -395,8 +396,8 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target) {
   auto *global = dyn_cast<GlobalVariable>(base);
   if (!global ||
       (!global->getSection().starts_with(".data..percpu") &&
-       !global->getMetadata("ebpfos.percpu_ksym")) ||
-      global->getName() == "this_cpu_off")
+      !global->getMetadata("ebpfos.percpu_ksym")) ||
+      (global->getName() == "this_cpu_off" && !allowOffsetRead))
     return nullptr;
   // U runs first. It marks globals already converted for its own imports;
   // convert any remaining named per-CPU global before emitting helper 154.
@@ -1117,6 +1118,91 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
+                           std::string *liftedOpcode = nullptr) {
+  if (!isa<CallInst>(call) || !call->getType()->isIntegerTy() ||
+      call->arg_size() != 1)
+    return false;
+  unsigned bits = call->getType()->getIntegerBitWidth();
+  if (bits != 8 && bits != 16 && bits != 32 && bits != 64)
+    return false;
+  Value *memory = call->getArgOperand(0);
+  if (!memory->getType()->isPointerTy()) return false;
+  std::vector<BoundOperand> operands;
+  unsigned outputs = 0, inputs = 0;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{cc}"))
+        return false;
+      continue;
+    }
+    if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
+      return false;
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect &&
+        ++outputs == 1 &&
+        (constraint.Codes.front() == "r" ||
+         constraint.Codes.front() == "q")) {
+      bound.reg = "R10";
+      bound.text = bits == 8 ? "%r10b" : bits == 16 ? "%r10w" :
+                   registerText(10, bits);
+    } else if (constraint.Type == InlineAsm::isInput &&
+               constraint.isIndirect && ++inputs == 1 &&
+               constraint.Codes.front() == "m") {
+      bound.text = "(%r11)";
+    } else {
+      return false;
+    }
+    operands.push_back(std::move(bound));
+  }
+  if (outputs != 1 || inputs != 1 || operands.size() != 2) return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1)
+    return false;
+  const MCInst &instruction = instructions.front();
+  if (instruction.getFlags() ||
+      instructionInfo->getName(instruction.getOpcode()) !=
+          "MOV" + std::to_string(bits) + "rm" ||
+      instruction.getNumOperands() != 6 ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
+          (bits == 8 ? "R10B" : bits == 16 ? "R10W" :
+           bits == 32 ? "R10D" : "R10") ||
+      !instruction.getOperand(1).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(1).getReg())) !=
+          "R11" ||
+      !instruction.getOperand(2).isImm() ||
+      instruction.getOperand(2).getImm() != 1 ||
+      !instruction.getOperand(3).isReg() ||
+      instruction.getOperand(3).getReg() != 0 ||
+      !instruction.getOperand(4).isImm() ||
+      instruction.getOperand(4).getImm() != 0 ||
+      !instruction.getOperand(5).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(5).getReg())) !=
+          "GS")
+    return false;
+  IRBuilder<> builder(call);
+  memory = gsCurrentCpuPointer(builder, memory, true);
+  if (!memory) return false;
+  if (liftedOpcode)
+    *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
+  auto *value = builder.CreateLoad(call->getType(), memory, true);
+  value->setAlignment(Align(1));
+  call->replaceAllUsesWith(value);
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftUserRead(call, assembly)) return true;
   if (liftDeadLea(call, assembly)) return true;
@@ -1125,6 +1211,7 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftXadd(call, assembly)) return true;
   if (liftMemoryRmw(call, assembly)) return true;
   if (liftMemoryMove(call, assembly)) return true;
+  if (liftMemoryLoad(call, assembly)) return true;
   std::vector<BoundOperand> operands;
   std::map<std::string, Value *> registers;
   if (!bindOperands(*assembly, *call, operands, registers)) return false;
