@@ -23,11 +23,22 @@ ln -sf busybox "$fs/bin/sh"
 cp "$component/component.o" "$fs/component.o"
 cp "$component/entries.tsv" "$fs/entries.tsv"
 if [ -n "${LK_PACKAGE_LIST:-}" ]; then
-  python3 - "$LK_PACKAGE_LIST" "$fs" "$run" <<'PY'
+  python3 - "$LK_PACKAGE_LIST" "$fs" "$run" "$root" <<'PY'
 from pathlib import Path
-import csv, hashlib, shutil, sys
-source, fs, run = map(Path, sys.argv[1:])
+import csv, hashlib, importlib.util, json, os, shutil, sys
+source, fs, run, root = map(Path, sys.argv[1:])
 packages = [Path(line) for line in source.read_text().splitlines() if line]
+spec = importlib.util.spec_from_file_location('lk_packages', root / 'experiments/lk-component-linker/package-plan.py')
+planner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(planner)
+plan = planner.plan(packages)
+if plan['bindings']:
+    image_btf = os.environ.get('LK_IMPORT_BTF')
+    if not image_btf:
+        raise ValueError('LK_IMPORT_BTF is required to match actual typed component imports')
+    planner.verify_image(packages, Path(image_btf), root / '.build/tools/s-bpftool/bpftool')
+(run / 'bindings.json').write_text(json.dumps(plan, indent=2) + '\n')
+packages = [packages[i] for i in plan['load_order']]
 all_entries, paths, hashes = [], ['object\tentries\n'], []
 for i, package in enumerate(packages):
     obj, entries = fs / f'package-{i}.o', fs / f'package-{i}.tsv'

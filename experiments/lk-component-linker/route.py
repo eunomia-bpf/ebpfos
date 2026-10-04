@@ -21,6 +21,11 @@ sys.path.insert(0, str(ROOT / "tools/componentizer/function_route"))
 from entry import build_entry, build_arg_helper  # noqa: E402
 from field_contract import contract, stage_store  # noqa: E402
 from generate import parse_btf, tagged_pointer_args  # noqa: E402
+import importlib.util
+discovery_spec = importlib.util.spec_from_file_location(
+    "lk_discovery", ROOT / "tools/componentizer/discovery/generate.py")
+discovery = importlib.util.module_from_spec(discovery_spec)
+discovery_spec.loader.exec_module(discovery)
 sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
 from run import canonicalize_bpf_assembly  # noqa: E402
 
@@ -32,6 +37,8 @@ def main():
     parser.add_argument("--manifest", type=Path,
                         default=ROOT / "experiments/m3-components/manifest.json.gz")
     parser.add_argument("--static-members", type=Path)
+    parser.add_argument("--component-imports", type=Path,
+                        help="typed L1 bridge records from import-bridges.py")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cut", type=Path, default=ROOT / ".build/lk-component-linker/cut")
     parser.add_argument("--canonical", type=Path, default=Path("/workspaces/canonical/20261004-f696333e3"))
@@ -77,6 +84,33 @@ def main():
         contracts[kind] = json.loads((args.route / "cut-contracts" / (kind + ".json")).read_text())
     shared = json.loads((args.route / "cut-shared-129.json").read_text())
     native_addresses = args.native_addresses or args.canonical / "native-addresses.tsv"
+    type_versions, function_types, _ = discovery.load_btf(args.bpftool, args.canonical / "vmlinux")
+    with (gzip.open(args.manifest, "rt") if args.manifest.suffix == ".gz" else
+          args.manifest.open()) as manifest_file:
+        interface_manifest = json.load(manifest_file)
+
+    def interface(symbol):
+        records = function_types[symbol]
+        if len(records) != 1:
+            raise ValueError(f"{symbol}: ambiguous BTF function type")
+        for typename, version in records[0]["type_versions"].items():
+            expected = {v["version"] for v in interface_manifest["type_versions"].get(typename, [])}
+            if not version or expected != {version}:
+                raise ValueError(f"{symbol}: M3 interface type version mismatch: {typename}")
+        return {"symbol": symbol, "btf": records}
+
+    abi_contract = {"scope": "selected source interfaces; ownership remains diagnostic",
+                    "exports": [interface(symbol) for symbol in members], "imports": []}
+    import_options = []
+    if args.component_imports:
+        bindings = json.loads(args.component_imports.read_text())
+        (work / "component-imports.tsv").write_text("".join(
+            f"{record['symbol']}\t{record['bridge']}\n" for record in bindings))
+        import_options = ["--component-imports", work / "component-imports.tsv"]
+        (args.out / "component-imports.json").write_text(json.dumps(bindings, indent=2) + "\n")
+        abi_contract["imports"] = [{**interface(record["symbol"]), "bridge": record["bridge"]}
+                                   for record in bindings]
+    (args.out / "interfaces.json").write_text(json.dumps(abi_contract, indent=2) + "\n")
     env = {**os.environ, "P_X86_TABLE": str((args.cut / "machine-table.tsv").resolve()),
            "U_SECTION_FEATURES": str(args.canonical / "feature-bits.tsv"),
            "EBPFOS_NATIVE_ADDRESSES": str(native_addresses.resolve())}
@@ -97,6 +131,7 @@ def main():
         args.canonical / "linked-ir.bc", "--members", args.members.resolve(),
         "--native-addresses", native_addresses.resolve(),
         "--native-btf-functions", (args.cut / "native-btf-functions.txt").resolve(),
+        *import_options,
         "--out", work / "source.bc", "--graph", args.out.resolve() / "source-calls.tsv")
     run("machine", "opt", "-load-pass-plugin=" + str(args.route / "tooling/machine.so"),
         "-passes=u-machine-imports,verify", work / "source.bc", "-o", work / "machine.bc")

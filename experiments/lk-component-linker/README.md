@@ -65,6 +65,34 @@ diagnostics and are counted in the report. Source execution is the union of
 entry hits and observed subprogram hits, so a shared member is counted once.
 These observer-enabled runs do not measure call cost.
 
+For a cross-component import, generate a typed bridge into an **owned** native
+route snapshot (replace the generated TU after unlinking any hardlinked copy):
+
+```sh
+python3 experiments/lk-component-linker/import-bridges.py \
+  --vmlinux /workspaces/canonical/20261004-f696333e3/vmlinux \
+  --bpftool .build/tools/s-bpftool/bpftool \
+  --source .build/r-f696-route/source/kernel/ebpfos/function_stubs_generated.c \
+  --output .build/lk-component-linker/kvm/function_stubs_generated.c \
+  --bindings results/lk-bridges.json is_mergeable_anon_vma
+cp --remove-destination .build/lk-component-linker/kvm/function_stubs_generated.c \
+  .build/lk-component-linker/kvm/source/kernel/ebpfos/function_stubs_generated.c
+make -C .build/lk-component-linker/kvm/source \
+  O=/workspaces/repository/.build/lk-component-linker/kvm/build LLVM=1 -j2 bzImage
+```
+
+Compile the helper as a separate one-entry component, then compile the left
+and right callers with `route.py --component-imports results/lk-bridges.json`,
+excluding the helper from their members. The measured members need static
+policy. Put exporter, callers and the earlier leaf package in the package list.
+Run with `LK_IMPORT_BTF=.build/lk-component-linker/kvm/build/vmlinux` and
+`LK_PACKAGE_LIST=FILE`, alongside the same R providers. The runner checks actual
+ELF/image function types and M3 versions, then orders dependencies. Replacement
+changes the first package's handle while importer programs remain loaded.
+Source interface files are diagnostic contracts, not ownership proofs.
+See `results/lk-l1-imports-20261004/{composed-copy,composed-final}/` for the
+same-image three-copy versus one-copy evidence. Costs remain unmeasured.
+
 Earlier freplace/admission fixtures:
 
 ```sh

@@ -37,6 +37,20 @@ printf '%s\n' first second > "$build/import-members.txt"
 "$build/link" --input "$build/input.bc" --members "$build/import-members.txt" \
   --scalar-diagnostic --out "$build/import.bc" --graph "$build/imports.tsv"
 llvm-dis "$build/import.bc" -o "$build/import.ll"
+printf 'shared\tbpf_component_shared\n' > "$build/component-imports.tsv"
+"$build/link" --input "$build/input.bc" --members "$build/import-members.txt" \
+  --scalar-diagnostic --component-imports "$build/component-imports.tsv" \
+  --out "$build/component-import.bc" --graph "$build/component-import.tsv"
+llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/component-import.bc" -o "$build/component-import.o"
+llvm-dis "$build/component-import.bc" -o "$build/component-import.ll"
+llvm-objdump -dr "$build/component-import.o" > "$build/component-import.txt"
+if "$build/link" --input "$build/input.bc" --members "$build/members.txt" \
+  --component-imports "$build/component-imports.tsv" --out "$build/invalid-import.bc" \
+  --graph "$build/invalid-import.tsv" > "$build/invalid-import.log" 2>&1; then
+  echo 'component member unexpectedly accepted as an import' >&2
+  exit 1
+fi
+rg -q 'invalid component import: shared' "$build/invalid-import.log"
 "$build/link" --input "$build/input.bc" --members "$build/members.txt" \
   --entry entry_first --entry entry_second --out "$build/entries.bc" \
   --graph "$build/entries.tsv" --layout "$build/layout.tsv"
@@ -68,6 +82,15 @@ assert re.search(r'^define internal .*@shared\(', (folder/'static.ll').read_text
 imports = list(csv.DictReader((folder/'imports.tsv').open(), delimiter='\t'))
 assert {r['caller'] for r in imports if r['callee']=='shared' and r['kind']=='import_boundary'} == {'first', 'second'}
 assert 'define ' not in next(l for l in (folder/'import.ll').read_text().splitlines() if '@shared(' in l and ('declare ' in l or 'define ' in l))
+component_import = (folder/'component-import.ll').read_text()
+assert re.search(r'^declare .*@bpf_component_shared\(.*section "\.ksyms"', component_import, re.M)
+declaration = next(line for line in component_import.splitlines() if line.startswith('declare ') and '@bpf_component_shared(' in line)
+attribute_group = re.search(r'#(\d+)', declaration)
+if attribute_group:
+    attributes = re.search(r'^attributes #' + attribute_group[1] + r' = (.*)$', component_import, re.M)[1]
+    assert not re.search(r'\b(?:memory\(|nosync|nofree|speculatable)', attributes)
+assert not re.search(r'^define .*@shared\(', component_import, re.M)
+assert (folder/'component-import.txt').read_text().count('R_BPF_64_32\tbpf_component_shared') == 2
 entries = (folder/'entries.txt').read_text()
 assert 'raw_tracepoint/first' in entries and 'raw_tracepoint/second' in entries
 assert entries.count('<shared>:') == 1

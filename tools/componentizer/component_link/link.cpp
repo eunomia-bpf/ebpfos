@@ -34,6 +34,7 @@ static cl::opt<bool> EntryDebug("entry-debug", cl::init(false));
 static cl::opt<std::string> Inventory("inventory", cl::init(""));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
+static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
 
 static bool scalarSignature(const Function &function) {
   if (function.isVarArg() || function.arg_size() > 5 ||
@@ -152,6 +153,48 @@ int main(int argc, char **argv) {
   auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) {
     return definitions.contains(value);
   });
+  if (!ComponentImports.empty()) {
+    std::ifstream imports(ComponentImports);
+    if (!imports) { errs() << "cannot read component imports\n"; return 1; }
+    std::string symbol, bridge;
+    std::set<std::string> bound;
+    while (imports >> symbol >> bridge) {
+      auto *function = module->getFunction(symbol);
+      auto *original = source->getFunction(symbol);
+      if (!bound.insert(symbol).second || names.count(symbol) || stubs.count(symbol) ||
+          !function || !function->isDeclaration() || !original->getSubprogram() ||
+          module->getNamedValue(bridge)) {
+        errs() << "invalid component import: " << symbol << '\n'; return 1;
+      }
+      for (User *user : function->users()) {
+        auto *call = dyn_cast<CallBase>(user);
+        if (!call || call->getCalledOperand() != function) {
+          errs() << "component import requires direct calls: " << symbol << '\n'; return 1;
+        }
+        // Dispatch acquires an epoch lease and can reach a replacement. It
+        // must not inherit the original native body's purity assumptions.
+        for (auto kind : {Attribute::Memory, Attribute::NoSync,
+                          Attribute::NoFree, Attribute::Speculatable})
+          call->removeFnAttr(kind);
+      }
+      function->setName(bridge);
+      function->setLinkage(GlobalValue::ExternalLinkage);
+      function->setVisibility(GlobalValue::DefaultVisibility);
+      function->setDSOLocal(false);
+      function->setSection(".ksyms");
+      auto *old = original->getSubprogram();
+      function->setSubprogram(DISubprogram::get(context, old->getScope(), bridge,
+        bridge, old->getFile(), old->getLine(), old->getType(), old->getScopeLine(),
+        old->getContainingType(), old->getVirtualIndex(), old->getThisAdjustment(),
+        old->getFlags() & ~DINode::FlagAllCallsDescribed,
+        DISubprogram::SPFlagZero, nullptr, old->getTemplateParams()));
+    }
+    if (!imports.eof()) { errs() << "malformed component imports\n"; return 1; }
+    for (Function &function : *module)
+      for (auto kind : {Attribute::Memory, Attribute::NoSync,
+                        Attribute::NoFree, Attribute::Speculatable})
+        function.removeFnAttr(kind);
+  }
   for (const std::string &symbol : stubs) {
     Function *function = module->getFunction(symbol);
     if (!function || function->isVarArg() ||

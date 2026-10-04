@@ -3,12 +3,36 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
-Current integration (L1, 2026-10-04): `route.py` builds source members together
-and reuses R's real argument entry/accessor generation. `bundle-runner.c`
-publishes all exports as one L1 root package, leaving native routes installed
-across replacement, stale refusal and rollback. See [STATUS.md](STATUS.md) for
-the two linked exports running beside R's 23 unchanged providers. This is a
-partial stateless package; arbitrary BPF imports and the full cohort remain open.
+Current integration (L1, 2026-10-04): typed cross-component imports now run
+through a generated bridge to the existing native L1 entry stub. See
+[STATUS.md](STATUS.md): helper provider 3→57→63 at epochs 1→2→3, while its
+importers retain IDs 6/7 and epoch 1. Five linked source functions execute
+beside 20 unchanged R providers; the final run confirms 23 source functions
+in every phase, zero fallbacks/native imports and equal BusyBox output.
+This is a partial stateless package; arbitrary graphs and the full cohort remain open.
+
+**R:** the shared VMA helper now receives five routed calls per phase instead
+of being visible only to subprogram observers. Copy and dynamic placement
+both confirm 23 initial source functions on the same image; no count gain is
+claimed. Replacement rebinds only the helper's handle. The source remains
+pinned `f696333e3`; the generated bridge image has its own recorded SHA.
+
+**S/U:** `import-bridges.py` emits ABI-typed kfuncs delegating to generated
+native route stubs, including their current bundle/role lease and counted
+native fallback. `route.py --component-imports bridges.json` consumes them
+before native lowering. The measured borrowed VMA pointer and bool prototype
+passes stock verification; pointer results/tagged pointers need additional
+lifetime contracts and are refused here. S still owns common entry cost.
+Source copy-call and L1 dynamic-call costs remain unmeasured; three→one helper
+copies does not yet select a permanent placement policy.
+
+**M3:** `interfaces.json` takes exact native BTF function records and checks
+their interface layout versions against M3's global type-version inventory,
+including the unassigned VMA diagnostic. `package-plan.py` binds exports,
+compares prototypes/interface/shared read-write versions and orders dependencies.
+The runner validates actual ELF function types and image BTF before loading.
+No ambiguous candidate is promoted to an exclusive owner. Cyclic SCCs remain
+an unmeasured stub-first schedule; no arbitrary cyclic-graph claim is made.
 
 The latest collection replaces five cached R export objects with two linked
 objects and leaves 20 per-function providers unchanged. `LK_PACKAGE_LIST`
@@ -26,12 +50,9 @@ all five linked members. The cached per-function callers already copied this
 callee, so this is a measurement correction, not a claimed new execution gain.
 Observer programs (13 cumulative) stay separate from component programs (31).
 
-**S/U:** need the typed non-sleepable L1 caller to compare the shared member's
-three per-entry copies with one dynamically reached entry. Current R image
-does not register `is_mergeable_anon_vma` as a native kfunc; routing a native
-import to its published handle cannot be tested by silently declaring it.
-The existing executor-root kfunc is syscall/sleepable with a different frame.
-Copy-call and dynamic-call costs remain unmeasured. No freplace chain is planned.
+The R image alone does not register the shared helper as a callable native
+kfunc. The new owned image registers a generated L1 bridge instead of silently
+declaring the source function. No freplace chain is used.
 
 - **M3:** consume `manifest.json.gz` directly. Its overlapping ownership
   candidates cannot yet be independent replacement packages. Report ambiguous
@@ -57,9 +78,9 @@ Copy-call and dynamic-call costs remain unmeasured. No freplace chain is planned
   Linux hidden visibility makes libbpf demote BTF globals; emit default ELF
   visibility and inspect kernel-loaded BTF before reporting independent checks.
   `--entry-debug` supplies missing generated wrapper metadata/call locations.
-  Need a non-sleepable, verifier-typed L1 BPF caller path for R's RAW_TRACEPOINT
-  entries; the existing syscall executor-root kfunc is sleepable and has a
-  different frame. No freplace chains will be used for that path.
+  The generated non-sleepable import bridge now serves R's RAW_TRACEPOINT
+  entries through their existing 96-byte native-route frame. The separate
+  syscall executor-root kfunc is sleepable and has a different frame.
 - **R:** count a member only when the linked object passes the verifier and
   the workload exercises its compiled implementation. Per-function admission
   does not establish linked-component admission.

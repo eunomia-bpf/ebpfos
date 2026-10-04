@@ -1,13 +1,77 @@
 # LK component linker status (2026-10-04)
 
 Implemented source-IR component extraction, measured global/static member policy,
-real-argument multi-entry compilation, and atomic L1 package publication with
-stateless replacement and rollback. No kernel or verifier changes. General BPF
-imports through L1 and the full linked cohort census remain unfinished.
+real-argument multi-entry compilation, typed BPF imports through generated L1
+routes, and atomic package publication with stateless replacement and rollback.
+Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
+
+## Typed L1 import with one shared member copy
+
+`import-bridges.py` generates a kfunc for a selected export from native BTF and
+delegates to its existing generated function-route stub. This is the native
+caller's handle-bound, epoch-leased path; no program/epoch is cached in the
+importer. Only generated L1 glue changes in the owned image snapshot. No Linux
+function body or verifier changes. Untagged borrowed object pointers and scalar
+results are supported; pointer results and tagged pointers are refused because
+this bridge generator has no lifetime contract for them. This pinned kernel
+requires trusted object arguments by default; no relaxed argument annotation
+is emitted. The stock verifier confirms the callers' trusted VMA pointers.
+
+`link --component-imports` changes outside callee symbols into typed `.ksyms`
+imports before U/I native lowering. It preserves source BTF signatures and
+removes inherited purity assumptions across replaceable dispatch.
+`package-plan.py` checks symbol, prototype, M3 interface versions and shared
+read/write versions, then orders dependencies. Before KVM it also compares the
+actual importer/exporter ELF function types and loading-image BTF. Typedefs are
+transparent for ABI; boolean encoding remains distinct from an unsigned byte.
+Full layout versions come from source/M3 and are compared with the image:
+ELF forward declarations/flavored helper types cannot supply native layout hashes.
+Prototype/version mismatch tests and the actual-BTF check pass.
+
+Both placements below run on the **same** four-vCPU image, SHA-256
+`03d2522e2dce2f6de95ea026a3bc0996ff8e48f45eee9975a2eb1482214c4923`.
+It is the owned R `f696333e3` snapshot plus generated L1 import glue, built with
+Clang/LLVM 18.1.3; it is not byte-identical to the canonical image. The cohort
+names/IR and native interface layouts remain pinned. Native Linux bodies are
+unchanged. One owned build directory is reused; its source inputs are
+hardlinked, with the generated TU unlinked before writing.
+
+| Same-image result | Per-entry copy | L1 shared export |
+| --- | ---: | ---: |
+| Active component programs | 25 | 25 |
+| Linked objects / selected source admissions | 2 / 5 of 5 | 3 / 5 of 5 |
+| Global / static selected members | 1 / 4 | 1 / 4 |
+| Shared member JIT copies / bytes | 3 / 1,869 | 1 / 626 |
+| All selected source copies / duplication | 7 / 1.4 | 5 / 1.0 |
+| All selected source JIT bytes | 2,855 | 1,612 |
+| Initial verification, five entries, single observation | 4.214 ms | 2.804 ms |
+| Cumulative component / observer programs loaded | 31 / 13 | 28 / 8 |
+| Initial confirmed BusyBox source functions | 23 | 23 |
+| Source call cost / cross-component L1 cost | Unmeasured | Unmeasured |
+
+The dynamic helper receives **five calls in every phase**. It follows
+epochs 1→2→3 and provider IDs 3→57→63; stale publication returns `ESTALE`.
+Its left/right importers keep program IDs **6/7** and epoch **1**, with
+30/18 entry calls per phase. All five linked functions execute in every phase;
+the final dynamic run confirms **23 source functions in all four phases**,
+zero fallbacks/native imports and byte-identical 32-byte BusyBox output.
+Replacements use the same source bytes, new programs and grants. This tests
+stateless rebinding/rollback, not state migration or arbitrary dynamic graphs.
+Generated native entry stubs exist before publication; cyclic SCC execution
+and atomic cyclic-group exposure remain unmeasured.
+
+The five selected functions also admit with R's per-function typed entries;
+the older U paired cut admits 3/5. This is a duplication/replacement result,
+not a new admission or composed-count gain. Call-cost-based placement is still
+pending. S's 13.4–14.1 ns in-program / 141–149 ns native reference is a different
+image/path. No full 1,031-function linked admission or execution count is claimed.
+Raw: `results/lk-l1-imports-20261004/{composed-copy,composed-final}/`, including
+console, summary, object hashes and typed bindings. Host refusal tests and
+kernel build failures/retries are retained in the same run directory.
 
 ## Two linked objects with a measured shared source member
 
-The latest four-vCPU run loads the earlier two-export package together with
+The earlier four-vCPU run loads the two-export package together with
 `can_vma_merge_left`, `can_vma_merge_right`, and their shared callee
 `is_mergeable_anon_vma`. The latter three form an explicit call-graph diagnostic
 group; M3 leaves them unassigned. They do not establish exclusive component
@@ -30,7 +94,7 @@ per-function R providers also copied this callee into their callers; discovering
 its execution is a counting correction, not a new compiler admission or
 execution gain over that baseline.
 
-| Latest collection measurement | Result |
+| Earlier collection measurement | Result |
 | --- | --- |
 | Initially published component programs | 25: 5 linked entries + 20 per-function providers |
 | Cumulative successful component loads during epochs | 31, including 2 stale unpublished programs |

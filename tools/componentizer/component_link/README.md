@@ -58,6 +58,15 @@ outside calls get U/I's one-target native-import metadata. The existing dispatch
 pass must lower these to counted native transitions. Missing native BTF remains
 an unresolved import; no replacement value or uncounted boundary is generated.
 
+`--component-imports mapping.tsv` maps an outside source symbol to a generated
+typed L1 bridge symbol, preserving its BTF signature in `.ksyms`. The member
+body is absent from importers. This mapping runs before native lowering and
+removes original-body purity assumptions across replaceable dispatch. Members
+cannot simultaneously be imports; indirect/address-taken uses are refused.
+The approved executable path and actual-image type/version checks are in
+`experiments/lk-component-linker/{import-bridges.py,package-plan.py,route.py}`.
+The bridge delegates to the native caller's epoch-safe component entry.
+
 `plan.py` consumes M3's manifest and a cohort coverage table. It refuses
 ambiguous owners, missing/ambiguous BTF prototypes, and unequal or unknown
 shared read/write or callable interface type versions. A matching function
