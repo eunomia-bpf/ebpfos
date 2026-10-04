@@ -998,13 +998,39 @@ three first-reason functions covering **22 distinct roots**: 18 through
 executed roots. These are opportunity bounds; each function has other
 unmapped forms.
 
-The existing PUSHF recipe has a source binder and four-vCPU KVM evidence,
-but the pinned matching image has no PUSHF descriptor. The CLI/STI source
-region has no verifier-visible proof that IF was enabled at entry. Its
-unconditional STI differs from restoring an IRQ-save token if IF was
-initially clear. The current CLI/STI KOperation pair therefore cannot be
-bound to that source region without changing its semantics. No executable
-recipe landed, so there was no new opcode KVM batch or canonical rerun.
+The existing PUSHF recipe has a source binder and four-vCPU KVM evidence.
+The pinned image's descriptor availability is audited in the next section.
+The CLI/STI source region has no verifier-visible proof that IF was enabled
+at entry. Its unconditional STI differs from restoring an IRQ-save token
+if IF was initially clear. The current CLI/STI KOperation pair therefore
+cannot be bound to that source region without changing its semantics. No
+executable recipe landed, so there was no new opcode KVM batch or canonical rerun.
 **Measured movement from this correction: zero roots unblocked, zero
 additional BPF compilations or stock-verifier admissions, and zero
 additional composed functions.**
+
+## Pinned PUSHF ID audit and focused cut rerun (2026-10-04)
+
+The 1,031-function pinned image **does** contain a typed PUSHF descriptor
+(BTF ID 29738) and its `u64()` proof service (ID 29757). The old static
+`koperation-ids.tsv` saved with the image omits these optional IDs, but the
+image-derived table used by the Q whole-closure rerun includes them. That
+rerun already marked the balanced PUSHF/POP source in
+`switch_mm_irqs_off` ready. The pinned BTF query results are in
+`results/p-kop-opcodes/selected-hub-opcodes-20261004/pinned-descriptor-audit.tsv`.
+
+A focused matching-image cut rerun used the committed `1e4cc0c1` driver and
+compiler, the same linked IR, image, provider inputs and 33 executed roots
+whose preceding cut first reported `opcode:pushf`. The only intended input
+change was regenerating KOperation IDs from that image. Ready sidecar rows
+rose from 0 to 419. Among these 33 roots, 17 had PUSHF as their first
+unready source form before the refresh; afterward 16 first reach CLI and
+one reaches LEA. All 33 still stop at `unmapped_x86_operation`, with
+**0 BPF objects and 0 admissions before and after**. The raw inputs,
+coverage, ready rows and per-root first-form comparison are at
+`results/q-pushf-pinned-cut-20261004/`. No new BPF object was produced, so
+there was no new guest opcode batch or composed BusyBox run. The earlier
+four-vCPU PUSHF fixture remains the execution evidence for the recipe.
+**Measured movement among the 33 targeted canonical roots: zero unblocked,
+zero additional BPF compilations or stock-verifier admissions, and zero
+additional composed functions.** The full 1,031-root cut was not rerun.

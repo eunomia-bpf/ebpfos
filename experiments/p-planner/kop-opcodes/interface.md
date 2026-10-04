@@ -218,8 +218,11 @@ flags read. These three sites were omitted from the initial selected-opcode
 census and are included in `selected-opcodes-expanded.tsv`. The `CLI`/`STI`
 region cannot bind the current paired recipes without a proof that IF is set
 on entry: their stock-verifier IRQ token restores the old IF value, whereas
-the source `STI` enables it unconditionally. The pinned image also lacks the
-PUSHF descriptor. The TLB opcode candidates remain unready
+the source `STI` enables it unconditionally. The pinned 1,031-function image
+has the `u64()` PUSHF descriptor and proof service; its original static ID
+file omitted them, while the Q image-derived ID table includes both. The
+source PUSHF/POP pair in `switch_mm_irqs_off` is already marked ready, and
+the function stops on other forms. The TLB opcode candidates remain unready
 for other CPU feature vectors; a selected-away site needs no opcode binding.
 
 For those two raw-byte TLB forms, the generator now decodes the **source
