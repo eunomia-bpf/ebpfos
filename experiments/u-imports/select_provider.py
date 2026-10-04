@@ -59,9 +59,7 @@ def main():
             source, row = "native", old
         elif new["verified"] == "pass":
             source, row = "provider", new
-        elif old["verified"] == "pass":
-            source, row = "native", old
-        elif new["bpf_codegen"] == "pass":
+        elif old["bpf_codegen"] != "pass" and new["bpf_codegen"] == "pass":
             source, row = "provider", new
         else:
             source, row = "native", old

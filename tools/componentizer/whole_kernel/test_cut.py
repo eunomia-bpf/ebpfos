@@ -43,7 +43,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         btf.write_text("native\n")
 
         def extract(label, cut, btf_file=btf, provider_coverage=None,
-                    denied_imports=None, wide_fallback=False):
+                    provider_targets=None, denied_imports=None,
+                    wide_fallback=False):
             folder = out / label
             args = [split, "--input", ir, "--out", folder, "--count=1"]
             if cut:
@@ -51,6 +52,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                          "--native-btf-functions", btf_file]
             if provider_coverage:
                 args += ["--provider-coverage", provider_coverage]
+            if provider_targets:
+                args += ["--provider-targets", provider_targets]
             if denied_imports:
                 args += ["--denied-native-imports", denied_imports]
             if wide_fallback:
@@ -122,6 +125,17 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         assert "define internal i32 @native" in bound
         assert "!ebpfos.indirect.targets" not in bound
         assert "native\tcompiled_export" in (provider_folder / "bindings.tsv").read_text()
+        targets = out / "provider-targets.tsv"
+        targets.write_text("id\tcallee\n")
+        unbound, body, _ = extract("untargeted-provider", True,
+                                   provider_coverage=coverage,
+                                   provider_targets=targets)
+        assert unbound["native_imports"] == "1" and "@native" in body
+        targets.write_text("id\tcallee\n0\tnative\n")
+        targeted, body, _ = extract("targeted-provider", True,
+                                    provider_coverage=coverage,
+                                    provider_targets=targets)
+        assert targeted["compiled_exports"] == "1" and "define internal i32 @native" in body
 
         source.write_text("int root(int x) { return x ? root(x - 1) : 0; }\n")
         run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
@@ -149,7 +163,7 @@ static __attribute__((noinline)) int native6(int a, int b, int c,
         assert "define internal i32 @native6" in body
         assert "native6\tcompiled_abi_fallback" in (
             wide_folder / "bindings.tsv").read_text()
-        print("closure, native cut, denied/BTF fallback, counted and export dispatch, recursion: pass")
+        print("closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass")
 
 
 if __name__ == "__main__":

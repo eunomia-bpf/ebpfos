@@ -48,6 +48,7 @@ static cl::opt<bool> CutNativeCallees("cut-native-callees", cl::init(false));
 static cl::opt<bool> WideAbiFallback("wide-abi-fallback", cl::init(false));
 static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
+static cl::opt<std::string> ProviderTargets("provider-targets", cl::init(""));
 static cl::opt<std::string> DeniedNativeImports("denied-native-imports", cl::init(""));
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
@@ -120,6 +121,27 @@ static std::set<std::string> readVerifiedProviders() {
       names.insert(cells[function].str());
   }
   return names;
+}
+
+static std::map<unsigned, std::set<std::string>> readProviderTargets(
+    const std::set<std::string> &verified) {
+  std::map<unsigned, std::set<std::string>> targets;
+  if (ProviderTargets.empty()) return targets;
+  std::ifstream input(ProviderTargets);
+  if (!input) report_fatal_error("cannot read provider targets");
+  std::string line;
+  if (!std::getline(input, line) || line != "id\tcallee")
+    report_fatal_error("provider targets require id and callee columns");
+  while (std::getline(input, line)) {
+    SmallVector<StringRef, 2> cells;
+    StringRef(line).split(cells, '\t');
+    unsigned id;
+    if (cells.size() != 2 || cells[0].getAsInteger(10, id) ||
+        !verified.count(cells[1].str()))
+      report_fatal_error("provider target is malformed or not admitted");
+    targets[id].insert(cells[1].str());
+  }
+  return targets;
 }
 
 struct Closure {
@@ -428,6 +450,7 @@ int main(int argc, char **argv) {
   auto nativeAddresses = readNativeAddresses();
   auto nativeBtfFunctions = readNativeBtfFunctions();
   auto verifiedProviders = readVerifiedProviders();
+  auto providerTargets = readProviderTargets(verifiedProviders);
   auto deniedNativeImports = readDeniedNativeImports();
   if (CutNativeCallees && nativeAddresses.empty())
     report_fatal_error("cut-native-callees requires matching-image native addresses");
@@ -437,6 +460,8 @@ int main(int argc, char **argv) {
     report_fatal_error("wide-abi-fallback requires cut-native-callees");
   if (!CutNativeCallees && !ProviderCoverage.empty())
     report_fatal_error("provider-coverage requires cut-native-callees");
+  if (!ProviderTargets.empty() && ProviderCoverage.empty())
+    report_fatal_error("provider-targets requires provider-coverage");
   if (!CutNativeCallees && !DeniedNativeImports.empty())
     report_fatal_error("denied-native-imports requires cut-native-callees");
   errs() << "parse_seconds=" << std::chrono::duration<double>(
@@ -471,6 +496,8 @@ int main(int argc, char **argv) {
   manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tnative_imports\tmissing_btf_fallbacks\tcompiled_exports\tconstant_callback_args\tunit\n";
   for (unsigned index = 0; index < functions.size(); ++index) {
     Function *function = functions[index];
+    const auto &rootProviders = ProviderTargets.empty() ? verifiedProviders :
+        providerTargets[index];
     unsigned internalCalls = 0, donorCalls = 0, indirectCalls = 0, asmSites = 0;
     std::vector<unsigned> calleeIds;
     for (Instruction &instruction : instructions(function))
@@ -502,7 +529,7 @@ int main(int argc, char **argv) {
             return nativeAddresses.count(name.str()) &&
                    nativeBtfFunctions.count(name.str()) &&
                    (!WideAbiFallback || functions[callee]->arg_size() <= 5) &&
-                   !verifiedProviders.count(name.str()) &&
+                   !rootProviders.count(name.str()) &&
                    !deniedNativeImports.count(name.str());
           }), calleeIds.end());
     std::string edges;
@@ -514,7 +541,7 @@ int main(int argc, char **argv) {
     if (CutNativeCallees) {
       closure.nativeAddresses = &nativeAddresses;
       closure.nativeBtfFunctions = &nativeBtfFunctions;
-      closure.verifiedProviders = &verifiedProviders;
+      closure.verifiedProviders = &rootProviders;
       closure.deniedNativeImports = &deniedNativeImports;
     }
     bool selected = SelectionFile.empty()

@@ -788,6 +788,8 @@ def main():
                         help="native symbol to callable compiled-export bindings")
     parser.add_argument("--provider-coverage", type=Path,
                         help="prior same-image coverage whose admitted functions are linked as providers")
+    parser.add_argument("--provider-targets", type=Path,
+                        help="per-root admitted provider targets (id, callee TSV)")
     parser.add_argument("--denied-native-imports", type=Path,
                         help="stock-verifier denied native callees whose preflight-clear source bodies are retained")
     parser.add_argument("--chunk", type=int, default=500,
@@ -810,8 +812,10 @@ def main():
         parser.error("--cut-native-callees requires packed defined-call arguments and returns")
     if args.wide_abi_fallback and not args.cut_native_callees:
         parser.error("--wide-abi-fallback requires --cut-native-callees")
+    if args.provider_targets and not args.provider_coverage:
+        parser.error("--provider-targets requires --provider-coverage")
     if (args.indirect_plugin or args.component_exports or args.provider_coverage or
-            args.denied_native_imports) and \
+            args.provider_targets or args.denied_native_imports) and \
             not args.cut_native_callees:
         parser.error("dispatch and provider options require --cut-native-callees")
     if args.section_features:
@@ -898,6 +902,8 @@ def main():
         "component_exports": str(args.component_exports.resolve()) if args.component_exports else None,
         "provider_coverage_sha256": (hashlib.sha256(args.provider_coverage.read_bytes()).hexdigest()
                                      if args.provider_coverage else None),
+        "provider_targets_sha256": (hashlib.sha256(args.provider_targets.read_bytes()).hexdigest()
+                                    if args.provider_targets else None),
         "denied_native_imports_sha256": (
             hashlib.sha256(args.denied_native_imports.read_bytes()).hexdigest()
             if args.denied_native_imports else None),
@@ -946,6 +952,7 @@ def main():
         previous.setdefault("wide_abi_fallback", False)
         previous.setdefault("component_exports", None)
         previous.setdefault("provider_coverage_sha256", None)
+        previous.setdefault("provider_targets_sha256", None)
         previous.setdefault("denied_native_imports_sha256", None)
         previous.setdefault("section_features_sha256", None)
         previous.setdefault("root_after_lowering", False)
@@ -965,7 +972,7 @@ def main():
         previous.setdefault("lower_dynamic_memset", False)
         previous.setdefault("memset_revision", None)
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "cut_native_callees", "wide_abi_fallback", "component_exports", "provider_coverage_sha256", "denied_native_imports_sha256", "kop_ids_sha256",
+               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "cut_native_callees", "wide_abi_fallback", "component_exports", "provider_coverage_sha256", "provider_targets_sha256", "denied_native_imports_sha256", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
@@ -998,6 +1005,8 @@ def main():
                 *(["--wide-abi-fallback"] if args.wide_abi_fallback else []),
                 *(["--provider-coverage", args.provider_coverage.resolve()]
                   if args.provider_coverage else []),
+                *(["--provider-targets", args.provider_targets.resolve()]
+                  if args.provider_targets else []),
                 *(["--denied-native-imports", args.denied_native_imports.resolve()]
                   if args.denied_native_imports else []),
                 *(["--constant-callbacks"] if args.constant_callbacks else [])],
@@ -1197,6 +1206,8 @@ def main():
                  *(["--wide-abi-fallback"] if args.wide_abi_fallback else []),
                  *(["--provider-coverage", str(args.provider_coverage.resolve())]
                    if args.provider_coverage else []),
+                 *(["--provider-targets", str(args.provider_targets.resolve())]
+                   if args.provider_targets else []),
                  *(["--denied-native-imports", str(args.denied_native_imports.resolve())]
                    if args.denied_native_imports else []),
                  *(["--constant-callbacks"] if args.constant_callbacks else [])],

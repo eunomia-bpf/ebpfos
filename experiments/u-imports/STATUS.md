@@ -26,9 +26,13 @@
   1,031-function cut, a paired full KVM run moves **869 / 190 to 869 / 205**
   with map lease first barriers **25 to 0**. See `MAP-LEASE.md`, raw
   `results/u-map-lease-20261004/`.
-- Next: source-backed ownership and size contracts for deferred imports,
-  missing-BTF native callees, and provider propagation from the 15 newly
-  admitted functions. Latest separate composed route:
+- Per-root targets propagate the 15 newly admitted providers without
+  pulling unrelated bodies into each retry. The full cut moves **869 / 205
+  to 872 / 205**; native permission **105 to 105**, map lease **0 to 0**,
+  KOperation **0 to 0**. See `PROVIDER-TARGETS.md`, raw
+  `results/u-provider-lease-20261004/`.
+- Next: source-backed lifetime and size contracts for remaining native
+  imports and static-call extern bindings. Latest separate composed route:
   23 substituted / 20 exercised; runtime `D_L` was not rerun.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.

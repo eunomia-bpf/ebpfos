@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find rejected cut roots whose first denied import is an admitted export."""
+"""Find rejected cut roots with admissible provider substitutions."""
 import argparse
 import csv
 from pathlib import Path
@@ -20,7 +20,15 @@ def main():
     parser.add_argument("--load", type=Path, required=True)
     parser.add_argument("--decisions", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--targets-out", type=Path,
+                        help="write admitted callees to bind per retry root")
+    parser.add_argument("--binding-table", type=Path,
+                        help="raw cut bindings for newly admitted provider edges")
+    parser.add_argument("--prior-load", type=Path,
+                        help="previous guest admissions; requires --binding-table")
     args = parser.parse_args()
+    if bool(args.binding_table) != bool(args.prior_load):
+        parser.error("--binding-table and --prior-load must be supplied together")
     compiled = {row["id"]: row for row in read(args.coverage)}
     admitted = {row["id"] for row in read(args.load)
                 if row["verified"] == "pass"}
@@ -29,14 +37,30 @@ def main():
         row = compiled[ident]
         if row["bpf_codegen"] == "pass":
             exports.setdefault(row["function"], []).append(ident)
-    frontier = set()
+    frontier = {}
     for row in read(args.decisions):
         if row["cluster"] != "native_kfunc_permission":
             continue
         match = DENIED.search(row["terminal_message"])
         if match and len(exports.get(match.group(1), ())) == 1:
-            frontier.add(row["function"])
-    args.out.write_text("".join(name + "\n" for name in sorted(frontier)))
+            frontier.setdefault(row["id"], set()).add(match.group(1))
+    if args.binding_table:
+        prior = {row["id"] for row in read(args.prior_load)
+                 if row["verified"] == "pass"}
+        newly_admitted = {compiled[ident]["function"] for ident in admitted - prior}
+        for row in read(args.binding_table):
+            ident, callee = row["id"], row["callee"]
+            if (ident in compiled and ident not in admitted and
+                    row["binding"] in ("native_candidate", "compiled_missing_btf") and
+                    callee in newly_admitted and len(exports.get(callee, ())) == 1):
+                frontier.setdefault(ident, set()).add(callee)
+    args.out.write_text("".join(name + "\n" for name in sorted(
+        {compiled[ident]["function"] for ident in frontier})))
+    if args.targets_out:
+        args.targets_out.write_text("id\tcallee\n" + "".join(
+            f"{ident}\t{callee}\n"
+            for ident in sorted(frontier, key=int)
+            for callee in sorted(frontier[ident])))
     print(f"admitted_exports={len(exports)} retry_roots={len(frontier)}")
 
 
