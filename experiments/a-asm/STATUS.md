@@ -11,7 +11,7 @@ Four scans, each deterministic and self-reconciling:
 | `s-files.tsv`, `s-directives.tsv`, `SUMMARY-S.md` | `scan-asm-files.py` | `.S/.s/.asm` files under `kernel/arch/x86` (148 files, 1809 distinct forms, 23279 form occurrences) |
 | `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md` | `scan-inline-asm.py` | inline asm in `.c/.h` under `kernel/arch/x86` (162 files, 936 distinct forms, 1440 instruction sites) |
 | `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7051 / foreign 1438 / gpu 3519) |
-| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (133 files, 2032 distinct forms, 4753 sites; ISA split x86 2831 / foreign 1902 / gpu 20) |
+| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (133 files, 2036 distinct forms, 4757 sites; ISA split x86 2835 / foreign 1902 / gpu 20) |
 
 Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
@@ -63,7 +63,7 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | entry | 1109 | 90 | 58 | 12 | 1269 |
 | interrupt | 129 | 0 | 32 | 14 | 175 |
 | context_switch | 110 | 53 | 19 | 22 | 204 |
-| page_table | 12 | 0 | 4 | 1 | 17 |
+| page_table | 12 | 0 | 4 | 3 | 19 |
 | msr | 57 | 0 | 22 | 1 | 80 |
 | atomics | 49 | 2 | 59 | 2 | 112 |
 | barriers | 113 | 0 | 68 | 90 | 271 |
@@ -74,15 +74,15 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 1 | 29 |
 | crypto | 459 | 44 | 0 | 0 | 503 |
-| alu | 2476 | 1351 | 273 | 579 | 4679 |
-| **primitive subtotal** | **9840** | **4056** | **755** | **2339** | **16990** |
+| alu | 2476 | 1351 | 273 | 580 | 4680 |
+| **primitive subtotal** | **9840** | **4056** | **755** | **2342** | **16993** |
 | stack | 1303 | 104 | 92 | 43 | 1542 |
 | data_mov | 3113 | 563 | 321 | 398 | 4395 |
-| branch | 805 | 198 | 61 | 34 | 1098 |
+| branch | 805 | 198 | 61 | 35 | 1099 |
 | directive | 3041 | 1561 | 108 | 339 | 5049 |
 | metadata | 1467 | 105 | — | — | 1572 |
 | misc | 3710 | 5421 | 103 | 1600 | 10834 |
-| **grand total** | **23279** | **12008** | **1440** | **4753** | **41480** |
+| **grand total** | **23279** | **12008** | **1440** | **4757** | **41484** |
 
 `percpu` is one `.S` form (`PER_CPU_VAR`, the `%gs:`/`%fs:`-relative macro)
 plus the C inline `%gs:`/`%fs:` segment-override operands
@@ -104,7 +104,7 @@ keeps one class across surfaces.  Byte/bit-shuffle SIMD (`pshufb`,
 movement (`mov`/`movz*`/`movs*`/`lea`/`bswap`/`cmov*`), `branch` is control
 transfer and conditional-set (`j*`, `loop*`, `set*`).  Both were `.S`-only
 until the inline scanner adopted the same base-mnemonic sets (inline arch
-`data_mov` 321 / `branch` 61, non-arch 398 / 34); the inline residual `misc`
+`data_mov` 321 / `branch` 61, non-arch 398 / 35); the inline residual `misc`
 drops accordingly and the grand total is unchanged.
 
 `entry`, `interrupt` and `msr` also keep one class across surfaces.  The

@@ -4,8 +4,8 @@ Inventory: `inline-asm.tsv`, `nonarch-inline-asm.tsv` (inline asm only; a whole 
 Lowering table: `experiments/p-planner/x86-asm-table.tsv` (688 rows, 45 distinct mnemonics).
 
 - distinct inline-asm mnemonics: **486**
-- in the lowering table: **37** mnemonics / 994 sites
-- absent from the lowering table: **449** mnemonics / 3650 of 4644 sites (78%)
+- in the lowering table: **37** mnemonics / 996 sites
+- absent from the lowering table: **449** mnemonics / 3652 of 4648 sites (78%)
 
 Absent means no inline-asm form in P's table names the mnemonic; it may still be an import (barrier, memory clobber), a whole `.S` routine, or unmapped.
 
@@ -15,12 +15,12 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 
 | class | covered mnemonics | missing mnemonics | covered sites | missing sites |
 |---|---:|---:|---:|---:|
-| alu | 12 | 50 | 149 | 694 |
+| alu | 12 | 50 | 149 | 695 |
 | atomics | 7 | 12 | 16 | 25 |
 | barriers | 3 | 5 | 19 | 40 |
-| branch | 1 | 15 | 23 | 74 |
+| branch | 1 | 15 | 23 | 75 |
 | context_switch | 0 | 10 | 0 | 41 |
-| data_mov | 5 | 11 | 651 | 80 |
+| data_mov | 5 | 11 | 653 | 80 |
 | entry | 1 | 7 | 35 | 21 |
 | fpu_simd | 0 | 50 | 0 | 1409 |
 | interrupt | 3 | 6 | 19 | 34 |
@@ -182,6 +182,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `rcrl` | alu | 4 | 2 |
 | `rd` | misc | 4 | 1 |
 | `sbb` | alu | 4 | 2 |
+| `setc` | branch | 4 | 3 |
 | `slbmte` | misc | 4 | 1 |
 | `stosl` | string_ops | 4 | 4 |
 | `vmcall` | msr | 4 | 2 |
@@ -223,7 +224,6 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `r3` | misc | 3 | 2 |
 | `r8` | misc | 3 | 3 |
 | `sbbq` | alu | 3 | 1 |
-| `setc` | branch | 3 | 2 |
 | `stosw` | string_ops | 3 | 3 |
 | `stp` | misc | 3 | 2 |
 | `stxa` | misc | 3 | 3 |
@@ -286,6 +286,7 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `r4` | misc | 2 | 2 |
 | `r5` | misc | 2 | 2 |
 | `rdpr` | misc | 2 | 2 |
+| `rdseed` | alu | 2 | 2 |
 | `rdx` | misc | 2 | 2 |
 | `roxlb` | misc | 2 | 1 |
 | `roxlw` | misc | 2 | 1 |
@@ -430,7 +431,6 @@ Reverse direction: 8 of 45 table mnemonics lead no inline-asm site.  They are no
 | `rdpkru` | misc | 1 | 1 |
 | `rdpmc` | time | 1 | 1 |
 | `rdrand` | alu | 1 | 1 |
-| `rdseed` | alu | 1 | 1 |
 | `rdtsc` | time | 1 | 1 |
 | `rdtsclfence` | misc | 1 | 1 |
 | `rdtscp` | time | 1 | 1 |

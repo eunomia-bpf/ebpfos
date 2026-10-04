@@ -11,11 +11,11 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 ## Totals
 
-* classified instruction sites: **4753**
-* distinct instruction forms: **2032**
+* classified instruction sites: **4757**
+* distinct instruction forms: **2036**
 * classes with at least one site: 16
 
-* ISA split: x86 2831, foreign 1902, gpu 20
+* ISA split: x86 2835, foreign 1902, gpu 20
 
 ## Per-class totals
 
@@ -24,7 +24,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | entry | 12 | 8 | 7 | `call` (7), `jmpl` (2), `jmp` (1), `lret` (1), `lcall` (1) |
 | interrupt | 14 | 7 | 4 | `cpuid` (8), `wbinvd` (4), `hlt` (1), `cli` (1) |
 | context_switch | 22 | 8 | 17 | `str` (22) |
-| page_table | 1 | 1 | 1 | `invlpg` (1) |
+| page_table | 3 | 1 | 3 | `mov` (2), `invlpg` (1) |
 | msr | 1 | 1 | 1 | `msr` (1) |
 | atomics | 2 | 2 | 2 | `xchgl` (2) |
 | barriers | 90 | 21 | 44 | `` (69), `sfence` (21) |
@@ -35,13 +35,13 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | syscall | 0 | 0 | 0 | — |
 | time | 1 | 1 | 1 | `rdtscp` (1) |
 | crypto | 0 | 0 | 0 | — |
-| alu | 579 | 14 | 202 | `adcx` (142), `mulxq` (94), `adox` (69), `add` (62), `addl` (31) |
+| alu | 580 | 15 | 203 | `adcx` (142), `mulxq` (94), `adox` (69), `add` (62), `addl` (31) |
 | data_mov | 398 | 19 | 180 | `movq` (263), `mov` (83), `cmovc` (27), `movl` (16), `bswapl` (3) |
-| branch | 34 | 8 | 12 | `jnz` (16), `jeq` (11), `jbeq` (3), `je` (1), `jc` (1) |
+| branch | 35 | 9 | 13 | `jnz` (16), `jeq` (11), `jbeq` (3), `setc` (2), `je` (1) |
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 339 | 36 | 115 | `.option` (120), `.long` (48), `.align` (28), `.previous` (19), `.p2align` (18) |
 | misc | 1600 | 90 | 746 | `vle8` (103), `vld` (64), `vse8` (64), `move` (63), `nop` (52) |
-| **total** | **4753** | **133** | **2032** | |
+| **total** | **4757** | **133** | **2036** | |
 
 ## Top files per class
 
@@ -69,9 +69,9 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/power/reset/at91-sama5d2_shdwc.c` — 3
 * `kernel/drivers/clk/pxa/clk-pxa.c` — 2
 
-### page_table (1 sites, 1 files)
+### page_table (3 sites, 1 files)
 
-* `kernel/kernel/ebpfos/koperation.c` — 1
+* `kernel/kernel/ebpfos/koperation.c` — 3
 
 ### msr (1 sites, 1 files)
 
@@ -110,7 +110,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 * `kernel/kernel/ebpfos/koperation.c` — 1
 
-### alu (579 sites, 14 files)
+### alu (580 sites, 15 files)
 
 * `kernel/lib/crypto/x86/curve25519.h` — 425
 * `kernel/lib/crypto/mpi/longlong.h` — 42
@@ -126,7 +126,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/drivers/char/toshiba.c` — 12
 * `kernel/lib/raid6/sse1.c` — 12
 
-### branch (34 sites, 8 files)
+### branch (35 sites, 9 files)
 
 * `kernel/drivers/video/fbdev/atafb_utils.h` — 9
 * `kernel/lib/raid/xor/x86/xor-mmx.c` — 8
@@ -160,6 +160,6 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 ## Reconciliation
 
-Sum of per-class sites = 4753 = classified instruction sites printed by `scan-inline-asm.py` = 4753. Distinct forms = 2032.
+Sum of per-class sites = 4757 = classified instruction sites printed by `scan-inline-asm.py` = 4757. Distinct forms = 2036.
 
 Command: `python3 experiments/a-asm/scan-inline-asm.py --whole-tree`

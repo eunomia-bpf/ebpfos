@@ -224,7 +224,7 @@ mftb	misc	1	1	no
 mla	misc	1	1	no
 monitor	misc	1	1	no
 monitorx	misc	1	1	no
-mov	data_mov/page_table	162	31	yes
+mov	data_mov/page_table	164	32	yes
 movaps	fpu_simd	10	2	no
 movb	data_mov/percpu	9	4	no
 movdqa	fpu_simd	138	3	no
@@ -337,7 +337,7 @@ rdpkru	misc	1	1	no
 rdpmc	time	1	1	no
 rdpr	misc	2	2	no
 rdrand	alu	1	1	no
-rdseed	alu	1	1	no
+rdseed	alu	2	2	no
 rdtsc	time	1	1	no
 rdtsclfence	misc	1	1	no
 rdtscp	time	1	1	no
@@ -356,7 +356,7 @@ sbc	misc	2	1	no
 sbwc	misc	1	1	no
 scasb	string_ops	8	2	no
 se	misc	1	1	no
-setc	branch	3	2	no
+setc	branch	4	3	no
 sethi	misc	2	1	no
 setz	branch	1	1	no
 sfence	barriers	24	8	no
