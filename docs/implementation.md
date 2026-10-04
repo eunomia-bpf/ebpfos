@@ -126,7 +126,9 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis),
 G (BTF-generated state migration), first KOperation (`xadd64`, `95f9ecd`),
 per-function substitution route (R, `5a5deabe`), differentials for every
 passing generated package (char, dummy, veth; the per-run evidence gate was
-dropped so a kernel gitlink move no longer forces a re-differential),
+dropped so a kernel gitlink move no longer forces a re-differential) and for
+every lifted asm opcode (the aggregate now runs all 16 per-opcode
+differentials, not just the core lifter test),
 `experiments/a-asm` inventory. Paused: X (paper draft `d439246`; experiments
 first). Stopped: Z, M1, W, F, E1, H, C, E3, T.
 
