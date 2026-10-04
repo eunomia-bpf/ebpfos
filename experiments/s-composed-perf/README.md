@@ -30,6 +30,188 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Twenty-five providers: atomic acquisition gate
+
+Kernel `94ef8c32f`: the generic L1 acquisition gate now stores its closed bit
+and acquired-call count in one atomic word. Admission and drain closure linearize on that word;
+fully ordered compare/exchange and read-modify-write operations replace the
+IRQ-saving spinlock. Reopening publishes the drained provider before admitting
+new calls; the drainer uses an acquire read when observing completion. The
+final acquisition still wakes a pending drainer after an
+aborted drain. Fops, bops and mqops use the same closed-gate accessor. The
+global invocation token, caller-frame contract, zeroed result scopes, leases,
+pointer/writeback validation and stock verifier semantics are unchanged.
+This is a policy-free L1 change, with no per-function implementation.
+
+The final source, including the acquire read at drain completion, passes a
+new four-guest ABBA round after restoring the original benchmark configuration.
+The two configurations match byte for byte. Results in four-vCPU / 3-GiB KVM:
+
+| Final pooled retained metric | Spinlock gate | Atomic gate | Change |
+| --- | ---: | ---: | ---: |
+| Native ns/call, 1,024 calls/batch | 2.451 | 2.451 | 0.0% |
+| Redirected compiled ns/call, 1,024 calls/batch | 178.143 | 150.994 | −15.2% |
+| Linked compiled ns/call, 32 calls/batch | 13.906 | 13.750 | −1.1% |
+| Four-CPU concurrent redirected ns/call | 1,381.774 | 1,655.892 | +19.8% |
+| Composed BusyBox ms | 13.290 | 13.002 | −2.2% |
+| Native BusyBox control ms | 12.831 | 11.802 | −8.0% |
+
+The ordinary redirected pairs both improve: **172.338→151.019** and
+**178.852→150.657 ns**. Concurrent cost increases; this is not a universal
+route improvement. Composed BusyBox medians are **13.550 / 13.113 ms** before
+and **15.095 / 12.248 ms** after. Its pooled movement is smaller than the
+native control's, and **does not establish an end-to-end speedup**. Each group
+retains 62 ordinary, 248 concurrent and 42 BusyBox samples after two warmups.
+Four-CPU common intervals in ABBA order are
+**43.590 / 51.072 / 48.033 / 49.839 ms**. All phases use `tsc`.
+
+All four final guests admit **25/25**, exercise **23/25** during BusyBox,
+and pass full return, stdout/exit, tracer-forced fallback, re-enable and
+post-drain checks. Atomic BusyBox compiled/fallback deltas are **22,869/0**
+and **21,936/0**, including `timestamp_truncate` **5,489 / 5,442** and
+`shmem_file_open` **599** each. Ordinary fallback deltas in ABBA order are
+**0 / 2 / 0 / 0**; concurrent **4 / 2 / 4 / 2**. Counter windows include
+background activity and cannot assign each fallback to a timed call;
+these samples are retained. The unexercised functions, linked admission,
+batch/clock limits and frozen-source/cohort limits below still apply.
+Raw: `results/s-composed-perf-20261004/twentyfive-atomic-gate-final/`,
+including `comparison.md` and compiled BTF/disassembly. Final atomic image
+SHA-256: `da0392dd0f4c2282b6af13e195f6848d9dd04407512c1e7e0a3399cb6fac2456`.
+
+The initial six completed four-vCPU / 3-GiB KVM guests use the frozen R `0cbef164`
+**25-provider** set and the preceding `e4d1ebfe1` route/frame implementation.
+Four guests compare the spinlock and atomic gates with automatic direct
+ftrace entries enabled, in spin/atomic/atomic/spin order; the other two use
+the redirection handler. The provider objects, generated signatures/contracts,
+native Linux 7.1.8 / Clang 18.1.3 source/config, 88-byte fixed-mtime BusyBox
+oracle and unchanged linked PELT closure are fixed. All phases use `tsc`.
+
+| Pooled retained metric | Spinlock gate | Atomic gate | Change |
+| --- | ---: | ---: | ---: |
+| Native ns/call, 1,024 calls/batch | 3.369 | 3.164 | −6.1% |
+| Redirected compiled ns/call, 1,024 calls/batch | 175.533 | 155.188 | −11.6% |
+| Linked compiled ns/call, 32 calls/batch | 13.750 | 13.750 | 0.0% |
+| Four-CPU concurrent redirected ns/call | 1,363.651 | 1,358.990 | −0.3% |
+| Composed BusyBox ms | 13.049 | 14.870 | +14.0% |
+| Native BusyBox control ms | 13.402 | 14.385 | +7.3% |
+
+Each pooled group retains 62 ordinary, 248 concurrent and 42 BusyBox samples,
+following two warmups per guest. The two ordinary redirected pairs move
+**174.857→153.490** and **179.830→185.785 ns**: the second repeat is slower.
+Composed BusyBox individual medians are **13.033 / 13.115 ms** before and
+**13.996 / 15.209 ms** after. Coordinated four-CPU common intervals are
+**41.193 / 43.227 / 49.425 / 57.470 ms** in ABBA order. Thus this run shows
+a lower pooled ordinary redirected cost, no consistent per-repeat gain,
+and **no end-to-end BusyBox improvement**. Shared-host scheduling, background
+calls and overlap remain in the retained measurements. Native and linked
+timers have different batch/loop amortization; these are body-plus-loop
+costs, not isolated machine CALL instruction costs.
+
+The single handler pair moves redirected **187.514→171.752 ns (−8.4%)**,
+concurrent **1,236.682→1,169.876 ns (−5.4%)**, and composed BusyBox
+**14.182→13.122 ms (−7.5%)**. Its native control moves **3.770→4.531 ns**,
+and linked cost stays **13.750 ns**. It is a diagnostic pair, not a replicated
+handler speedup, and is not pooled with direct-entry measurements.
+
+All six guests admit **25/25** providers on the stock verifier and exercise
+**23/25** in BusyBox windows. Atomic ABBA compiled/fallback deltas are
+**22,592/0** and **22,597/0**; `timestamp_truncate` contributes **5,466** and
+**5,554**, `shmem_file_open` **599** each. The handler candidate reports
+**22,278/0**. `is_mergeable_anon_vma` and `tracefs_d_revalidate` remain
+unexercised. Counters include phase queries and scheduler activity, not only
+the command process. All BusyBox windows have zero fallbacks. ABBA ordinary
+and concurrent windows have zero fallbacks; the atomic-handler ordinary
+window retains **two PELT fallbacks**, concurrent zero. Full result **189**,
+exact stdout and exit, forced fallback under the stock function tracer,
+re-enable and post-drain checks pass. The linked root remains at stock
+**348,386/1,000,000** processed instructions, **1,372 JIT / 2,216 translated
+bytes**, with ordinary BPF subprogram calls and no redirection.
+
+The native diagnostic image is non-LTO; these providers originate from an
+older LTO image. All **96 saved BTF signatures match**, but this experiment
+**does not establish matching-image LTO coverage**. Arena compat provides
+isolation, not verification. The live set and linking are unchanged by this
+gate step, so its projected boundary counts remain those of R25 below;
+no new measured native/compiled transition reduction is claimed.
+
+Gate regressions pass in separate four-vCPU / 1-GiB KVM guests for both
+implementations: **16 normal drains, 16 aborted-pending drains**, and
+**four CPU-pinned readers / 64 cutovers / zero mixed epochs**. Atomic readers
+complete **2,409,719** acquisitions; spinlock readers **2,722,883**. These
+are bounded regression checks, not a proof or a performance comparison.
+The final-source four-vCPU repeat also passes all 32 drain cases and 64
+cutovers with **2,124,047 acquisitions / zero mixed epochs**; raw
+`twentyfive-atomic-gate-final-drain/`.
+The harness now requires both pass markers, an explicit successful guest
+status and a successful QEMU reboot exit; the minimal image cannot use the
+old I/O-port exit fixture without `CONFIG_X86_IOPL_IOPERM`.
+
+An initial timing comparison was **invalid**: restoring old source timestamps
+let Kbuild reuse the preceding spinlock object in the nominal atomic image.
+Its raw results are retained under `twentyfive-atomic-gate-stale-build/`, with
+`INVALID-COMPARISON.txt`; none support an atomic-gate performance claim.
+The build helper now refreshes the small L1 source directory when switching
+variants and copies the private gate header and all three gate consumers.
+The corrected compiled image has the **32-byte atomic gate BTF layout** and
+`lock cmpxchg` entry code, rather than the old 40-byte spinlock layout and
+IRQ-saving lock call. The corrected six-guest round above follows that fix.
+
+Raw evidence: `results/s-composed-perf-20261004/twentyfive-atomic-gate/`,
+including `comparison.md`, `handler-comparison.md`, compiled-gate BTF and
+disassembly; `twentyfive-{atomic,spin}-gate-drain/` contain the gate checks.
+The incomplete old exit-channel attempt remains under
+`twentyfive-atomic-gate-debug-exit-unavailable/`. The first broader runtime
+check failed at a host build after cleanup removed two selected headers;
+those headers were restored from the pinned Linux source, and raw failure
+is retained in `twentyfive-atomic-gate-runtime-missing-header/`. The next
+runtime check passed control/native drain but lacked stock syscall test-run
+support (`CONFIG_NET=n`) and modules, so eight checks did not run successfully;
+raw failures remain under `twentyfive-atomic-gate-runtime/`.
+The supported diagnostic configuration adds stock networking/test-run,
+modules, I/O-port privilege and virtio support (required by the existing L1
+NAPI link), restoring newly selected sources from pinned Linux. Nine runtime
+checks pass, including tail/non-tail calls, two-role publication, replacement,
+multimap leases and native drain/rollback. The IRQ fixture initially failed
+with GCC against the Clang-built kernel, then lacked the module linker script;
+`LLVM=1` and stock `modules_prepare` resolve those host build failures. Its
+stock module load still rejects distilled BTF: `bin_attribute`, size 72,
+has multiple same-size candidates in base BTF. **IRQ admission remains
+unvalidated**; that rejection precedes the gate fixture and is not bypassed.
+All diagnostic logs are in `twentyfive-atomic-gate-runtime-supported/`;
+its configuration is not pooled with benchmark timings.
+
+Reproduction uses the same frozen inputs and `run-composed.sh` options as
+the frame step below, with `S_KERNEL_CALLS=1024`, linked BPF batches 32 and
+`S_PARALLEL_CALLS=1`. The valid spin/atomic image SHA-256 values are
+`2078753b65f1fb2094f9e38f307e7321740ff90c87cafdb87378ec89852e5f1d` /
+`4075f37789cf09d5bf1499bda038aeefb4d749f021619606c7a220e12d719b36`.
+One owned kernel build/source directory is reused; large images remain
+outside results. Obsolete S images/provider directories, unused snapshot
+sources and redundant final-link outputs were removed, releasing about
+1.9 GiB before subsequent builds; other lanes' outputs were untouched.
+
+The latest canonical matching-image set is **1,031 functions**.
+`b691a797` complete standard closure reports **265 compiled / 101 stock
+verified**, ordinary **265/95** plus six dead-entry admissions.
+`0679b774` native-cut mode reports **855/140**, ordinary gain **+590/+45**
+against closure's ordinary phase; the later `7650a00e` standard ordinary
+round remains **265/95**. See [M2 STATUS](../m2-busybox-set/STATUS.md).
+M2's latest typed-closure baseline (`ce07c858`, recorded by `27c4bf07`) is
+**284 compiled / 110 stock verified**, four four-vCPU batches, raw
+`results/m2-canonical-f696-20261004/typed-b691-i-ce07/`. Its mode differs
+from standard closure and native cut.
+The subsequent counter-export cut round (`3aca4844`, reported by `2660ff9f`)
+reports **857 compiled / 140 admitted**, **+2/+0** against 855/140, in nine
+four-vCPU guests; see [I's result](../i-indirect/STATUS.md), raw
+`results/i-cut-20261004/map-export/`. This is cut-mode evidence, not closure
+or live composition coverage.
+This S change moves compilation/admission and live-set counts **+0/+0**.
+R has subsequently established **22 admitted / 18 exercised** providers on
+the new canonical-source cohort, with **458 compiled calls / 19 fallbacks**
+and identical output; see [R's report](../../runtime/composed-canonical.md).
+That image and its shorter command differ from this frozen 25-provider
+experiment. These timings do not measure the new 22-provider cohort.
+
 ## Twenty-five providers: reuse the caller's frame
 
 Kernel `e4d1ebfe1` removes the function route's 96-byte argument-frame copy.

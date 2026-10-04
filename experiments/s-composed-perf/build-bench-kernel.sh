@@ -15,7 +15,9 @@ import os, subprocess, sys
 from pathlib import Path
 root, source = map(Path, sys.argv[1:])
 paths = ['kernel/ebpfos/function_route.c', 'include/linux/ebpfos_function_route.h',
-         'kernel/ebpfos/component_graph.c']
+         'kernel/ebpfos/component_graph.c', 'kernel/ebpfos/component_graph.h',
+         'kernel/ebpfos/fops_route.c', 'kernel/ebpfos/bops_route.c',
+         'kernel/ebpfos/mqops_route.c']
 files = {path: subprocess.check_output(['git', '-C', str(root/'kernel'), 'show',
           os.environ['S_ROUTE_KERNEL_REVISION'] + ':' + path]) for path in paths}
 for path, contents in files.items():
@@ -45,6 +47,15 @@ with (bench/'direct-stubs.log').open('w') as log:
     subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
 PY
 fi
+# Restored snapshots can carry timestamps older than the previous variant's
+# objects. Refresh the small L1 directory so Kbuild cannot reuse that variant.
+python3 - "$source" <<'PY'
+from pathlib import Path
+import sys
+for path in (Path(sys.argv[1])/'kernel/ebpfos').iterdir():
+    if path.suffix in ('.c', '.h', '.S'):
+        path.touch()
+PY
 python3 "$root/experiments/s-composed-perf/generate-bench.py" --vmlinux "$build/vmlinux" \
   --bpftool "$bpftool" --out "$bench/s-bench.c" "$@"
 printf '%s\n' 'obj-y := s-bench.o' "ccflags-y := -I$root/experiments/s-composed-perf" > "$bench/Makefile"
