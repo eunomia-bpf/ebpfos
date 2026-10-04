@@ -932,3 +932,21 @@ would clear none of these four first failures in that run. The old
 gains from the next system-opcode landing. **Movement attributable to this
 lane run: zero roots unblocked, zero additional BPF compilations, verifier
 admissions, or composed BusyBox functions.**
+
+## Selected-opcode root upper bound (2026-10-04)
+
+`rank_selected.py` joins the pinned 1,031-root coverage and ordinary
+preflight to the guest-feature-selected MC opcode census. It counts each
+root once per first-reason function, so multiple opcodes in one body do not
+inflate the aggregate. Only two named hubs retain selected system
+instructions: two CR3 writes in `switch_mm_irqs_off` (one first-reason
+root) and two STAC plus two CLAC sites in `handle_mm_fault` (three roots).
+The INVLPGB, TLBSYNC and PKRU sites in the other named hubs all have zero
+selected sites. Thus **four distinct current-cohort first-reason roots** is
+an upper bound for landings of these live system opcodes, before accounting
+for the other forms in each body. The ranked table is
+`results/p-kop-opcodes/selected-hub-opcodes-20261004/ranked-current.tsv`.
+This is a reproducible ranking, not a new compilation or admission. No
+executable recipe landed and no KVM batch was run. **Measured movement from
+this change: zero roots unblocked, zero additional BPF compilations,
+verifier admissions, or composed BusyBox functions.**
