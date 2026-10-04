@@ -9,12 +9,13 @@ test "$#" -gt 0
 bench=$root/.build/tools/s-kernel-bench
 mkdir -p "$bench"
 if [ -n "${S_ROUTE_KERNEL_REVISION:-}" ]; then
-  # Update the L1 route in the owned snapshot without recopying Linux/builds.
+  # Update the L1 route and its gate without recopying Linux/builds.
   python3 - "$root" "$source" <<'PY'
 import os, subprocess, sys
 from pathlib import Path
 root, source = map(Path, sys.argv[1:])
-paths = ['kernel/ebpfos/function_route.c', 'include/linux/ebpfos_function_route.h']
+paths = ['kernel/ebpfos/function_route.c', 'include/linux/ebpfos_function_route.h',
+         'kernel/ebpfos/component_graph.c']
 files = {path: subprocess.check_output(['git', '-C', str(root/'kernel'), 'show',
           os.environ['S_ROUTE_KERNEL_REVISION'] + ':' + path]) for path in paths}
 for path, contents in files.items():
@@ -35,7 +36,8 @@ command = [sys.executable, generator,
            '--output', str(source/'kernel/ebpfos/function_stubs_generated.c')]
 for variable, option in [('S_ROUTE_OUTPUT_CONTRACTS', '--output-contracts'),
                          ('S_ROUTE_IDENTITY_CONTRACTS', '--identity-contracts'),
-                         ('S_ROUTE_POINTER_REFINEMENTS', '--pointer-refinements')]:
+                         ('S_ROUTE_POINTER_REFINEMENTS', '--pointer-refinements'),
+                         ('S_ROUTE_FIELD_CONTRACTS', '--field-contracts')]:
     if os.environ.get(variable):
         command += [option, str(Path(os.environ[variable]).resolve())]
 command += list(json.loads(manifest.read_text()))

@@ -30,6 +30,99 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Twenty-three-provider timing with the committed gate optimization
+
+The build helper now accepts `S_ROUTE_FIELD_CONTRACTS` and copies
+`component_graph.c` with the pinned L1 route/header. Earlier performance
+variants deliberately retained the original gate to isolate other changes;
+the pinned-source helper previously updated only the route and header.
+Copying the gate also brings the committed generic wakeup optimization into
+the reused performance build. The kernel mechanism is already `0e7d46a0a`:
+the last acquisition wakes only pending waiters, including aborted drains,
+using upstream `wq_has_sleeper()`. No new kernel edit remains from this run.
+
+R's frozen `5f4fa4e5` cohort has 23 providers, including source-checked field
+writes in `bprm_stack_limits` and `d_flags_for_inode`. All native/direct stubs
+are generated from the 93 saved BTF signatures and source-inferred
+word/identity/pointer/field contracts; all 93 match final vmlinux BTF.
+L1 route/header are pinned at `f696333e3`. Native Linux bodies, compiler,
+config, provider objects and linked timer are identical between the final
+pair; only the gate's exit wakeup code changes. Native is Linux 7.1.8,
+Clang 18.1.3 / `CONFIG_LTO_NONE=y`; BPF is LLVM 18.1.3 source-derived code.
+
+The final comparison runs original gate E, optimized gate C, optimized gate
+D, original gate F, all with generated direct-entry patching enabled, real
+four-vCPU / 3-GiB KVM and TSC. Ordinary native/redirected/linked batches are
+32 calls; coordinated concurrent batches are 1,024. Per pooled mode there
+are 62 ordinary, 248 concurrent and 42 command samples, dropping two
+warmups per guest. Times include the unchanged PELT body, loop and clock
+amortization. The extended BusyBox command is unchanged from the row below.
+
+| Pooled mode | Original gate | Optimized gate | Change |
+| --- | ---: | ---: | ---: |
+| Native ns/call | 3.125 | 3.125 | 0.0% |
+| Redirected compiled ns/call | 222.844 | 202.188 | −9.3% |
+| Linked compiled ns/call | 14.062 | 13.750 | −2.2% |
+| Concurrent redirected ns/call | 2,096.641 | 1,455.026 | −30.6% |
+| Composed BusyBox ms | 5.719 | 5.084 | −11.1% |
+
+The ordinary reduction repeats in both candidate guests (201.875 and
+204.688 ns), with equal native controls. Linked timing precedes route
+publication, so its movement is a control, not a gate benefit. Concurrent
+common intervals are **67.352 / 51.631 / 41.636 / 78.470 ms** in execution
+order; native BusyBox medians are **4.940 / 5.663 / 4.909 / 4.804 ms**.
+Shared-host scheduling remains a confounder for concurrent and BusyBox
+changes; no causal BusyBox speedup is established. Relative to the frozen
+21-provider patched row, command time moves **11.174→5.084 ms (−54.5%)**,
+with a changed set, image, gate and host conditions; this is not a set-growth
+attribution. Direct-entry patching remains opt-in.
+
+All 23 providers pass stock admission. The candidate command windows
+exercise **20/23**; `should_flush_tlb`, `is_mergeable_anon_vma` and
+`tracefs_d_revalidate` have zero deltas there. An earlier optimized-gate
+guest exercises 21/23, including six `should_flush_tlb` calls. Both new
+field providers run in every final window: **163 / 302** compiled calls.
+BusyBox compiled/fallback totals in execution order are **8,833/0,
+8,299/0, 8,633/0, 8,350/0**. Concurrent PELT fallback counts are **2 / 2 /
+4 / 0**, retained in timings. Full return **189**, complete stdout/exit
+status, forced fallback, re-enable and post-drain checks pass. The linked
+root still processes **348,386/1,000,000** verifier instructions and emits
+1,372 JIT / 2,216 translated bytes. Verifier semantics/budgets are unchanged.
+The identical committed gate previously passed 16 normal / 16 pending-abort
+drains and the 10/10 runtime suite; see `gate-sleeper-thirteen-{drain,runtime}/`
+under the 20261003 results base.
+
+Two preliminary guests (`fast-gate-b`, `global-d`) changed from `tsc-early`
+to `tsc` between phases. The comparison refused to pool them. The harness
+now waits for the explicitly requested clocksource before timing and rejects
+a run whose observed phase clocks differ. Final guests report readiness
+after **3 / 0 / 0 / 1** additional seconds and `tsc` throughout. Affected
+raw logs remain diagnostic only.
+
+Two generic probes were reverted: a CPU-tagged invocation sequence moved
+ordinary/concurrent/BusyBox medians **+1.2% / +5.0% / +5.5%**; selective
+buffer initialization moved **+3.4% / −20.8% / −9.6%**. The original global
+token, buffer initialization and invocation checks remain. A preliminary
+old-gate handler→patched comparison moved ordinary cost **+1.6%**, concurrent
+**+61.5%**, and BusyBox **−22.7%**, with native controls **−35.5%**; it does
+not establish a patching benefit on this set.
+
+The fixed original native graph projects **368→386 native→compiled** edges
+as the set grows 21→23; compiled→native stays **0**, compiled→compiled **6**.
+This is a root-set projection on a separate native trace, not measured
+compiled transitions or D_L. Raw:
+`results/s-composed-perf-20261004/twentythree-{global-e,fast-gate-c,fast-gate-d,global-f}/`,
+`twentythree-fast-gate-comparison.md`, `twentythree-boundaries/`; other
+`twentythree-*` directories retain the preliminary/rejected probes and their
+comparisons. Each guest has generated C/contracts, config, hashes, stock
+logs and per-provider deltas. Baseline / candidate image SHA-256:
+`96e76f525084ad951d8f5e0d561b1173ac1415dfca312dde2268a1fc1c560e19` /
+`696f15e698b86856898a5132511b8690c266b89786488e565dc532a9c2a2fa9c`.
+One source/build directory is reused; images/IR stay outside results.
+Latest matching-image census remains `c7172f31fc4a` / driver `679355c8`,
+`results/m2-canonical-u-c717-20261003`: **260/999 compiled / 101/999 stock
+verified; this S change moves those counts +0/+0**.
+
 ## Twenty-one-provider timing with inferred pointer contracts
 
 The build helper now passes `S_ROUTE_POINTER_REFINEMENTS` to the generic

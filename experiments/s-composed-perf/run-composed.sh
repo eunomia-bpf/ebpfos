@@ -94,6 +94,25 @@ busybox --install -s /bin
 uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.
 busybox sleep 2
+# A fixed delay was insufficient on two observed guests: tsc-early changed
+# to tsc between phases. Wait for the explicitly requested source instead.
+requested_clock=
+for option in $(cat /proc/cmdline); do
+    case "$option" in clocksource=*) requested_clock=${option#clocksource=} ;; esac
+done
+if [ -n "$requested_clock" ]; then
+    seconds=0
+    while [ "$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)" != "$requested_clock" ]; do
+        if [ "$seconds" -ge 30 ]; then
+            echo "S_CLOCKSOURCE_TIMEOUT requested=$requested_clock"
+            reboot -f
+            exit 1
+        fi
+        busybox sleep 1
+        seconds=$((seconds + 1))
+    done
+    echo "S_CLOCKSOURCE_READY requested=$requested_clock waited_seconds=$seconds"
+fi
 args=$(cat /call-args)
 calls=$(cat /kernel-calls)
 symbol=$(cat /symbol)
@@ -169,6 +188,9 @@ from pathlib import Path
 import re, sys
 run = Path(sys.argv[1])
 console = (run/'console.log').read_text()
+clocks = set(re.findall(r'^S_CLOCKSOURCE phase=\w+ source=(\S+)', console, re.M))
+if len(clocks) != 1:
+    raise SystemExit(f'clocksource changed during measurement: {clocks}')
 busybox_only = (run/'busybox-only.txt').read_text().strip() == '1'
 kinds = ['NATIVE_BUSYBOX', 'COMPOSED', 'FALLBACK', 'DRAIN_BUSYBOX']
 if not busybox_only: kinds += ['NATIVE_CALL', 'DIRECT_CALL', 'DRAIN_CALL']
