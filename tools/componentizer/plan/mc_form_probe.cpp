@@ -24,6 +24,7 @@ static Type *scalarType(StringRef name, LLVMContext &context) {
   if (name == "void") return Type::getVoidTy(context);
   if (name == "ptr") return PointerType::get(context, 0);
   if (name == "i8") return Type::getInt8Ty(context);
+  if (name == "i16") return Type::getInt16Ty(context);
   if (name == "i32") return Type::getInt32Ty(context);
   if (name == "i64") return Type::getInt64Ty(context);
   return nullptr;
@@ -91,6 +92,11 @@ static void probe(const std::vector<std::string> &fields) {
   if (resultText == "{ i64, i64 }")
     result = StructType::get(Type::getInt64Ty(context),
                              Type::getInt64Ty(context));
+  for (unsigned bits : {8U, 16U, 32U, 64U})
+    if (resultText == "{ ptr, i" + std::to_string(bits) + ", i64 }")
+      result = StructType::get(PointerType::get(context, 0),
+                               IntegerType::get(context, bits),
+                               Type::getInt64Ty(context));
   if (!result) { reject(); return; }
   StringRef argumentsText = StringRef(signature).drop_front(open + 2).drop_back();
   SmallVector<Type *> types;
@@ -130,7 +136,10 @@ static void probe(const std::vector<std::string> &fields) {
         constraint.Codes.size() == 1 &&
         (constraint.Codes[0] == "i" || constraint.Codes[0] == "I" ||
          constraint.Codes[0] == "n") && value->getType()->isIntegerTy())
-      value = ConstantInt::get(value->getType(), 1);
+      value = ConstantInt::get(value->getType(),
+          result->isStructTy() && result->getStructNumElements() == 3 &&
+          result->getStructElementType(1)->isIntegerTy() ?
+          result->getStructElementType(1)->getIntegerBitWidth() / 8 : 1);
     arguments.push_back(value);
   }
   if (arguments.size() != types.size()) { reject(); return; }
@@ -142,6 +151,10 @@ static void probe(const std::vector<std::string> &fields) {
     builder.CreateRet(PoisonValue::get(result));
   else builder.CreateRet(call);
   std::string memoryOpcode;
+  if (asm_lifter::liftUserRead(call, assembly)) {
+    std::cout << id << "\tyes\tCALL64pcrel32\n";
+    return;
+  }
   if (asm_lifter::liftDeadLea(call, assembly, &memoryOpcode)) {
     std::cout << id << "\tyes\t" << memoryOpcode << '\n';
     return;

@@ -7,12 +7,14 @@
 #include "llvm/IR/Operator.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCContext.h"
+#include "llvm/MC/MCExpr.h"
 #include "llvm/MC/MCInst.h"
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCObjectFileInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/MC/MCStreamer.h"
 #include "llvm/MC/MCSubtargetInfo.h"
+#include "llvm/MC/MCSymbol.h"
 #include "llvm/MC/TargetRegistry.h"
 #include "llvm/MC/MCParser/MCAsmParser.h"
 #include "llvm/MC/MCParser/MCTargetAsmParser.h"
@@ -160,6 +162,12 @@ static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
     }
     const BoundOperand &operand = operands[index];
     if (modifier) {
+      if (modifier == 'c' && operand.reg.empty() &&
+          !operand.text.empty() && operand.text[0] == '$') {
+        expanded += operand.text.substr(1);
+        i = end;
+        continue;
+      }
       if (operand.reg.empty() || (modifier != 'q' && modifier != 'k'))
         return false;
       unsigned number = std::stoul(operand.reg.substr(1));
@@ -211,6 +219,86 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
   parser->setTargetParser(*targetParser);
   if (parser->Run(false) || streamer.instructions.empty()) return false;
   instructions.append(streamer.instructions.begin(), streamer.instructions.end());
+  return true;
+}
+
+// The x86 user-load thunk takes the user address in AX, returns the value in
+// DX and zero or -EFAULT in AX, and leaves SP untouched. Bind that ABI before
+// interpreting the MC call target; the call opcode alone has no read meaning.
+static bool liftUserRead(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
+      call->arg_size() != 3 || !call->getType()->isStructTy())
+    return false;
+  auto *resultType = cast<StructType>(call->getType());
+  if (resultType->getNumElements() != 3 ||
+      !resultType->getElementType(0)->isPointerTy() ||
+      !resultType->getElementType(1)->isIntegerTy() ||
+      !resultType->getElementType(2)->isIntegerTy(64) ||
+      !call->getArgOperand(0)->getType()->isPointerTy() ||
+      !call->getArgOperand(1)->getType()->isIntegerTy(64) ||
+      !call->getArgOperand(2)->getType()->isIntegerTy(64))
+    return false;
+  unsigned bits = resultType->getElementType(1)->getIntegerBitWidth();
+  if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return false;
+  auto *width = dyn_cast<ConstantInt>(call->getArgOperand(1));
+  if (!width || width->getZExtValue() != bits / 8) return false;
+  auto constraints = assembly->ParseConstraints();
+  if (constraints.size() != 9) return false;
+  const char *expected[] = {"{ax}", "{rdx}", "{rsp}", "0", "i", "{rsp}"};
+  for (unsigned i = 0; i < 6; ++i)
+    if (constraints[i].isIndirect || constraints[i].isMultipleAlternative ||
+        constraints[i].isEarlyClobber || constraints[i].isCommutative ||
+        constraints[i].Codes.size() != 1 ||
+        constraints[i].Codes.front() != expected[i] ||
+        constraints[i].Type != (i < 3 ? InlineAsm::isOutput : InlineAsm::isInput))
+      return false;
+  if (constraints[0].MatchingInput != 3 ||
+      constraints[1].hasMatchingInput() || constraints[2].hasMatchingInput())
+    return false;
+  const char *clobbers[] = {"{dirflag}", "{fpsr}", "{flags}"};
+  for (unsigned i = 6; i < 9; ++i)
+    if (constraints[i].Type != InlineAsm::isClobber ||
+        constraints[i].Codes.size() != 1 ||
+        constraints[i].Codes.front() != clobbers[i - 6]) return false;
+  std::vector<BoundOperand> operands(6);
+  operands[4].text = "$" + std::to_string(bits / 8);
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1 ||
+      instructions[0].getFlags() != 0 ||
+      instructionInfo->getName(instructions[0].getOpcode()) != "CALL64pcrel32" ||
+      instructions[0].getNumOperands() != 1 ||
+      !instructions[0].getOperand(0).isExpr()) return false;
+  auto *target = dyn_cast<MCSymbolRefExpr>(instructions[0].getOperand(0).getExpr());
+  if (!target || target->getKind() != MCSymbolRefExpr::VK_None ||
+      target->getSymbol().getName() !=
+      "__get_user_nocheck_" + std::to_string(bits / 8)) return false;
+
+  IRBuilder<> builder(call);
+  IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  Value *slot = entry.CreateAlloca(resultType->getElementType(1));
+  builder.CreateStore(Constant::getNullValue(resultType->getElementType(1)), slot);
+  FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
+      {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
+  Value *number = ConstantExpr::getIntToPtr(builder.getInt64(112), builder.getPtrTy());
+  Value *error = builder.CreateCall(helper, number,
+      {slot, builder.getInt32(bits / 8), call->getArgOperand(0)});
+  Value *success = builder.CreateICmpEQ(error, builder.getInt64(0));
+  Value *status = builder.CreateSelect(success,
+      builder.getInt64(0), builder.getInt64(-14));
+  Value *result = PoisonValue::get(resultType);
+  result = builder.CreateInsertValue(result, builder.CreateIntToPtr(status,
+      resultType->getElementType(0)), 0);
+  result = builder.CreateInsertValue(result, builder.CreateSelect(success,
+      builder.CreateLoad(resultType->getElementType(1), slot),
+      Constant::getNullValue(resultType->getElementType(1))), 1);
+  result = builder.CreateInsertValue(result, call->getArgOperand(2), 2);
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
   return true;
 }
 
@@ -1030,6 +1118,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
 }
 
 static bool lift(CallBase *call, InlineAsm *assembly) {
+  if (liftUserRead(call, assembly)) return true;
   if (liftDeadLea(call, assembly)) return true;
   if (liftWideMultiply(call, assembly)) return true;
   if (liftCmpxchg(call, assembly)) return true;
