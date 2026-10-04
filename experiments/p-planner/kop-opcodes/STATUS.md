@@ -1157,3 +1157,21 @@ alternatives were removed from the final IR. A new TLB KOperation alone
 would not clear the observed first failure. **Measured movement: zero
 additional canonical roots unblocked, BPF compilations, verifier admissions,
 or composed functions.**
+
+## MM-range TLB fallback cut diagnostic (2026-10-04)
+
+The sibling one-root `flush_tlb_mm_range` cut used the same pinned 1,031-root
+image and IR, feature vector, image-derived IDs, section conventions, and
+native-callee cut, again without source preflight. Raw inputs and failures are
+in `results/q-flush-mm-selected-20261004/run/`. P lowered seven sites but
+left 16 unmapped. Coverage reports `unmapped_inline_asm` with
+`percpu_access:typed_pointer_proof_needed`; LLVM 18.1.3 then failed BPF
+codegen on `couldn't allocate input reg for constraint '{ax}'` and
+`unimplemented opcode: 191`. The result is **0/1 BPF compiled; verifier not
+run**. There was no BPF object for a four-vCPU KVM load or composed run.
+Together with the kernel-range cut, this shows both active TLB hub fallbacks
+hit earlier compiler work before a new TLB opcode can affect admission. The
+unconditional CLI/STI region also retains its separate initial-IF proof
+requirement. This is a one-root diagnostic, not a canonical rerun.
+**Measured movement: zero additional canonical roots unblocked, BPF
+compilations, stock-verifier admissions, or composed functions.**
