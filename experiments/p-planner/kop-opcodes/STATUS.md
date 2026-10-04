@@ -417,9 +417,9 @@ spaces. A typed scalar kfunc alone would not establish that property.
 `INVLPGB`, `TLBSYNC`, `INVPCID`, and PKRU instructions also lack host CPU
 feature flags in `/proc/cpuinfo`, so this four-vCPU KVM host cannot execute
 those native instructions. No descriptor was promoted without a checked
-proof and native four-vCPU execution. The prior `INVLPG` descriptor remains
-ready for a verifier-visible pointer operand; it does not model the encoded
-`INVLPGB` operation.
+proof and native four-vCPU execution. The earlier `INVLPG` descriptor used
+a verifier-visible pointer operand; it does not model the encoded `INVLPGB`
+operation. Its scalar-address ABI revision is recorded below.
 
 ## Matched CLI/STI in the TLB flush closure
 
@@ -453,3 +453,27 @@ image remains cached. The attempted canonical preflight stopped with
 rerun could not execute for this batch. The last completed 260/101
 BPF/admission result remains the comparison point. No composed BusyBox gain
 was measured; composed execution was not rerun.
+
+## INVLPG scalar-address ABI in the TLB flush closure
+
+The source `INVLPG` form takes an `i64` linear address. Its MC-bound opcode
+recipe now takes `u64(u64)` rather than a byte pointer; the instruction
+invalidates an address without loading the addressed byte. The generated
+native bytes remain `0f 01 3f 31 c0` (`invlpg (%rdi); xor %eax,%eax`). The
+stock verifier accepted a map-loaded scalar as the KOperation argument and
+the JIT contained exactly one bound sequence. In real four-vCPU KVM, the
+probe ran 16 times for each of three addresses on every vCPU, including a
+noncanonical address; all 192 calls returned successfully. The image SHA256
+was `8635d109391693028eb782a5b6060acb84a96b1c049f73004c4d4b3b3f3d58e4`.
+Raw verifier output, guest output, and build logs are under
+`results/p-kop-opcodes/invlpg-address-kvm/`. This bounded probe does not
+observe TLB residency or prove behavior for every address.
+
+The ABI change alone unblocks **0** roots in the current compiler pipeline:
+Lane P has not bound the scalar source form to this recipe, and the
+`switch_mm_irqs_off` / TLB-flush hub bodies still contain other unready
+machine instructions. The 112 and 62 previous-cohort root counts are
+upper bounds for those hubs, not gains from this batch. A new 1,031-function
+canonical image and linked IR are available, but that image predates this
+kernel ABI change; it cannot exercise the new descriptor. A comparable
+canonical rerun on that image is pending.

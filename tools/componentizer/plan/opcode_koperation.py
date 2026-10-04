@@ -72,7 +72,7 @@ TYPED_EFFECTS = {
                    (("xor %eax, %eax", "XOR32rr"),)),
     "CLWB": ("clwb(*ptr);return=0",
              (("xor %eax, %eax", "XOR32rr"),)),
-    "INVLPG": ("invlpg(*ptr);return=0",
+    "INVLPG": ("invlpg(addr);return=0",
                (("xor %eax, %eax", "XOR32rr"),)),
     "PREFETCHT0": ("prefetcht0(*ptr);return=0",
                    (("xor %eax, %eax", "XOR32rr"),)),
@@ -95,7 +95,7 @@ KFUNC_ABI = {
     "CLFLUSH": ("bpf_ebpfos_kop_clflush", "u64(u8*)"),
     "CLFLUSHOPT": ("bpf_ebpfos_kop_clflushopt", "u64(u8*)"),
     "CLWB": ("bpf_ebpfos_kop_clwb", "u64(u8*)"),
-    "INVLPG": ("bpf_ebpfos_kop_invlpg", "u64(u8*)"),
+    "INVLPG": ("bpf_ebpfos_kop_invlpg", "u64(u64)"),
     "PREFETCHT0": ("bpf_ebpfos_kop_prefetcht0", "u64(u8*)"),
     "PREFETCHW": ("bpf_ebpfos_kop_prefetchw", "u64(u8*)"),
 }
@@ -127,7 +127,7 @@ SOURCE_REQUIREMENTS = {
     "CLI": "matched_irq_save_restore_region",
     "POPF64": "same_verified_irq_token",
     "STI": "same_verified_irq_token_and_initial_IF_enabled",
-    "INVLPG": "verified_pointer_provenance",
+    "INVLPG": "address_scalar_preserved",
 }
 
 

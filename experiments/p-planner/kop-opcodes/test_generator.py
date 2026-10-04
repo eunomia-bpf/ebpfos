@@ -86,6 +86,8 @@ class GeneratorTest(unittest.TestCase):
             self.assertIn("kfunc_name\tkfunc_abi", rows[0])
             self.assertTrue(any(row.endswith(
                 "bpf_ebpfos_kop_cpuid\tu64(u32,u32,u64*)") for row in rows))
+            self.assertTrue(any(row.endswith(
+                "bpf_ebpfos_kop_invlpg\tu64(u64)") for row in rows))
 
     def test_privileged_opcode_cannot_borrow_pause_proof(self):
         path = pathlib.Path(__file__).with_name("recipes.json")

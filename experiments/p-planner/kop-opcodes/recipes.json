@@ -127,8 +127,8 @@
     "abi_asm": "invlpg (%rdi)",
     "encoding_hex": "0f013f",
     "proof": "typed_effect",
-    "semantic_id": "kop-invlpg-v1:invlpg(*ptr);return=0",
-    "semantic": "invlpg(*ptr);return=0"
+    "semantic_id": "kop-invlpg-address-v2:invlpg(addr);return=0",
+    "semantic": "invlpg(addr);return=0"
   },
   {
     "opcode": "PREFETCHT0",

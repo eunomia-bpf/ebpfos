@@ -87,11 +87,14 @@ unselected `PREFETCHW` on a CPU without the feature. The generated JIT sequence
 emits `prefetchw (%rdi)` followed by zero return. The operation is a cache hint
 without functional program effect ([Intel SDM Volume 2B, PREFETCHW](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf)).
 
-`INVLPG` uses the same verified-byte pointer ABI and emits the bound TLB
-invalidation followed by a zero return. The measured asm form takes an `i64`
-address. Lane P must retain or reconstruct pointer provenance through that
-integer representation; it cannot turn an arbitrary scalar into a checked
-pointer merely to select this KOperation.
+`INVLPG` takes a `u64` linear address and emits the bound TLB invalidation
+followed by zero return. The instruction does not load the addressed byte;
+the stock verifier checks the scalar argument and the KOperation's native
+encoding. Lane P can pass the source asm's `i64` address without inventing
+pointer provenance. A noncanonical address is a no-op under the x86 INVLPG
+contract ([Intel SDM Volume 2](https://cdrdv2-public.intel.com/774492/325383-sdm-vol-2abcd.pdf));
+the four-vCPU probe includes one such address. `INVLPGB` and `INVPCID` have
+different opcode identities and remain unready.
 
 `PUSHF64` has one typed `u64()` KOperation. Its generated native sequence is
 the MC `pushfq` byte followed by `popq %rax`, matching the kernel's
