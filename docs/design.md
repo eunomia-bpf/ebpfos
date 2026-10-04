@@ -214,13 +214,17 @@ Units:
 - **Link and load unit: the component, not the function.** Per-function
   compilation is for diagnostics, caching and incremental progress; loading
   one program per function would fragment the kernel into thousands of
-  programs and copy callee bodies into every caller. A component's member
-  functions are statically linked into one BPF object as global functions,
-  each verified once against its BTF signature. Calls across components are
-  dynamically linked at load time by symbol, BTF type and type versions,
-  using the stock global-function replacement mechanism, and loaded in
-  dependency order (cycles: stubs first, patched after). Replacing a component
-  relinks its importers under L1 epochs with rollback. Calls into native code
+  programs and copy callee bodies into every caller. A component is one BPF
+  object with one program per entry; member functions are subprograms,
+  global (verified once against their BTF signature) where that verifies on
+  its own, otherwise static and verified in caller context, since a global
+  function loses caller facts such as argument ranges. Calls across components
+  are dynamically linked by symbol, BTF type and type versions through the L1
+  component entry, the same handle-bound path native callers use, because
+  stock `freplace` cannot target an extension or update a link atomically.
+  Components load in dependency order (cycles: stubs first, bound after);
+  replacing one rebinds its handle under L1 epochs with rollback, so importers
+  are not reloaded. Calls into native code
   remain counted transitions until the callee is compiled.
 
 Data placement: Linux objects stay in Linux memory in native layout and are
