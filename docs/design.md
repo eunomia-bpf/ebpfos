@@ -216,9 +216,13 @@ Units:
   one program per function would fragment the kernel into thousands of
   programs and copy callee bodies into every caller. A component is one BPF
   object with one program per entry; member functions are subprograms,
-  global (verified once against their BTF signature) where that verifies on
-  its own, otherwise static and verified in caller context, since a global
-  function loses caller facts such as argument ranges. Calls across components
+  global (verified once per program against their BTF signature) where that
+  verifies on its own, otherwise static and verified in caller context, since a global
+  function loses caller facts such as argument ranges. Each entry program
+  contains one copy of every member it reaches, regardless of call-site count.
+  A member shared by several entries is either copied per entry or given its
+  own dynamically reached entry; choose by measured duplication and call cost.
+  Calls across components
   are dynamically linked by symbol, BTF type and type versions through the L1
   component entry, the same handle-bound path native callers use, because
   stock `freplace` cannot target an extension or update a link atomically.

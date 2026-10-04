@@ -82,7 +82,7 @@ int lk_export_load(struct lk_export *export, const char *path, const char *entry
     bpf_object__for_each_program(program, export->object)
         bpf_program__set_autoload(program, program == export->program);
     bpf_program__set_type(export->program, BPF_PROG_TYPE_EXT);
-    bpf_program__set_log_level(export->program, 2);
+    bpf_program__set_log_level(export->program, 6);
     bpf_program__set_log_buf(export->program, log, log_size);
     error = check_prototype(export, entry, target_fd, symbol);
     if (!error) error = bpf_program__set_attach_target(export->program, target_fd, symbol);

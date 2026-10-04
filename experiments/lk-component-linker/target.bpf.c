@@ -8,12 +8,15 @@ __attribute__((noinline)) unsigned long long lk_import(unsigned long long x)
     x ^= x >> 7;
     return x ^ (x << 17);
 }
-__attribute__((section("syscall"), used)) int lk_target(struct sample *ctx)
-{
-    unsigned long long x = ctx->seed, start = ktime_ns();
-    for (unsigned i = 0; i < 1024; i++) x = lk_import(x);
-    ctx->result = x;
-    ctx->elapsed_ns = ktime_ns() - start;
-    return 0;
+#define ENTRY(name) \
+__attribute__((section("syscall"), used)) int name(struct sample *ctx) \
+{ \
+    unsigned long long x = ctx->seed, start = ktime_ns(); \
+    for (unsigned i = 0; i < 1024; i++) x = lk_import(x); \
+    ctx->result = x; \
+    ctx->elapsed_ns = ktime_ns() - start; \
+    return 0; \
 }
+ENTRY(lk_target)
+ENTRY(lk_other)
 char lk_license[] __attribute__((section("license"), used)) = "GPL";

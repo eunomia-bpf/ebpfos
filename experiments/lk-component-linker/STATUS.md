@@ -6,6 +6,71 @@ and a stock-freplace export loader in
 No kernel or verifier changes. This is a verified static-link foundation and
 one-level export binding, **not the complete requested component runtime**.
 
+## Multi-entry component follow-up
+
+The linker now accepts repeated `--entry`, keeps each generated entry's program
+section, and provides `--scalar-entries` for one diagnostic entry per member.
+`--layout` records which entries reach each member. `--stub-imports` creates
+typed, global placeholders for explicitly selected imports; entries must not
+be published until every placeholder is bound. Original export bodies compile
+separately, without source rewriting. Host extraction/section/BTF diagnostics
+pass (`multi-entry-host-final.log`).
+
+Four-vCPU KVM loads **two programs from one component object** and measures
+actual kernel function-info copies. Its shared member is global in both entry
+programs: **duplication factor 2**, one copy per reachable entry. The ELF has
+one body. The alternative binds one loaded export into two entry programs:
+**export-body factor 1 plus two stubs**. Globals are verified once per program,
+not once per object.
+
+| Measured fixture choice | Programs | Shared body JIT bytes | Stub JIT bytes | Median ns/call, entries 1 / 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Per-entry copy | 2 | 112 (2 × 56) | 0 | 3.066 / 2.461 |
+| One dynamically bound export | 3 | 56 | 56 (2 × 28) | 3.066 / 3.066 |
+
+`report.py` selects **per-entry copy** for this member using the lower mean of
+the per-entry median costs. Body-plus-stub bytes happen to tie; dynamic binding
+adds a program and trampolines (not included in those byte counts). This makes
+no placement decision for unmeasured kernel members. The fixture run loads
+**six programs total**: one scalar diagnostic, two copy entries, two stub entries
+and one export. It admits **zero cohort functions** and composes **zero linked
+BusyBox functions**. All measured paths return the expected result, and detach
+restores the unbound placeholder. This is not live epoch rollback.
+
+Raw: `results/lk-component-linker-20261004/multi-entry-final-timing/`
+(`console.log`, `summary.json`, entry layouts, compiler and image identities).
+The image is the diagnostic timing image described below, not S's image; these
+costs cannot be compared directly with S's **13.4–14.1 ns** linked path or
+**141–149 ns** native boundary. Verifier times: scalar diagnostic 2,144 us, copy
+entries 7,067 / 2,837 us, stub entries 2,472 / 2,348 us, export 451 us. Export
+load wall time is 945,340 ns, separate from pure verification time. Samples use
+1,024 calls, 33 samples per entry, first three discarded; outliers reach 31.44
+ns/call. The earlier generic-stub run has copy medians 2.480 / 2.764 and dynamic
+medians 3.086 / 3.086 (`multi-entry-generic-stubs-timing/`); entry variation and
+shared-host scheduling limit the precision of this placement comparison.
+
+The two selected cohort members also compile into one object with **two entries**,
+but the pinned verifier still rejects it: **0 programs / 0 of 2 admitted** versus
+the paired per-function **2 of 2**. Raw compilation: `multi-entry-cohort/`;
+admission: `multi-entry-generic-stubs-pinned/console.log` (390 us for the first
+rejection; the fixture's six programs load before the cohort probe). This is an
+explicit subset diagnostic, not a complete ownership component or a full
+1,031-function linked census. No cohort per-call cost was measured.
+
+The refreshed M3 manifest has 1,235 candidates; the paired 1,031-function join
+has **341 unique / 235 ambiguous / 455 unassigned** members and 106 selected
+candidates (`current-manifest-plan.json`). R's separate run remains
+**25 substituted / 22 exercised**, with no LK composed gain claimed.
+
+L1 also rejects an extended program during admission (`ebpfos_check_program`,
+`is_extended`) and requires exclusive map leases. Fresh importer loading alone
+cannot implement safe epoch publication of a freplace graph. Sealing before
+attaching would bypass that property and is not a solution. The updated design
+uses the handle-bound L1 entry for general cross-component calls; package
+admission and integration with that path remain unfinished.
+
+## Earlier single-selector diagnostic
+
 The pinned four-vCPU KVM run has three source-derived synthetic fixture members
 in one object/program. The shared callee has one body and two member callers.
 Its original source-static linkage becomes global BTF linkage. The kernel
@@ -30,8 +95,8 @@ Actual mismatch/graph results:
   test, **not L1 epoch publication or transactional live rollback**.
 - A freplace program has one export entry. Sharing that entry among compatible
   importers does not make every global member in its object an independently
-  callable shared export. Loading an extension per export would copy bodies,
-  contrary to the requested architecture.
+  callable shared export. An export needs its own entry program, with one
+  member copy per reachable entry; that duplication is now measured above.
 
 The full 1,031-function static plan against U's paired cut census records
 **336 uniquely assigned / 229 ambiguous / 466 unassigned** members and 105
@@ -96,7 +161,7 @@ execution, not Linux-function substitution.
 **Main metric: no linked BusyBox function gain claimed.** R's previously
 reported 25 substituted / 22 exercised remains a separate run. No full
 1,031-function linked admission census or linked BusyBox composed run completed.
-Arbitrary dynamic graphs, cycle patching, shared multi-export components, and
-epoch-safe importer relinking remain incompatible with the demonstrated stock
-freplace mechanism. S/R/M3/U integration requirements are in
+Arbitrary dynamic freplace graphs, cycle patching and epoch-safe importer
+relinking remain unimplemented under the demonstrated stock constraints.
+Multi-entry static linking is supported. S/R/M3/U integration requirements are in
 [`COORDINATION.md`](COORDINATION.md). Arena compat isolation is not verification.

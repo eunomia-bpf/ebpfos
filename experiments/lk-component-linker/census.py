@@ -27,6 +27,8 @@ def main():
     parser.add_argument("--kop-ids", type=Path, required=True)
     parser.add_argument("--bound-pairs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--selector", action="store_true",
+                        help="use one selector diagnostic instead of one entry per member")
     args = parser.parse_args()
     build = ROOT / ".build/lk-component-linker/census"
     build.mkdir(parents=True, exist_ok=True)
@@ -40,6 +42,7 @@ def main():
                "members": sorted(selected), "per_function_compiled": sum(r["bpf_codegen"] == "pass" for r in baseline),
                "per_function_admitted": sum(r["verified"] == "pass" for r in baseline),
                "linked_codegen": "not_run", "linked_admission": "not_run", "composed": "not_run"}
+    summary["entry_mode"] = "selector_diagnostic" if args.selector else "one_entry_per_member"
     env = {**os.environ, "P_X86_TABLE": str((args.cut / "machine-table.tsv").resolve()),
            "U_BOUND_PAIRS": str(args.bound_pairs.resolve()),
            "EBPFOS_NATIVE_ADDRESSES": str(args.native_addresses.resolve()),
@@ -60,10 +63,12 @@ def main():
                        "-passes=" + passes + ",verify", build / source, "-o", build / target])
 
     stages = [("extract", [ROOT / ".build/lk-component-linker/link", "--input", args.ir.resolve(),
-                "--members", args.members.resolve(), "--scalar-diagnostic", "--native-addresses",
+                "--members", args.members.resolve(),
+                "--scalar-diagnostic" if args.selector else "--scalar-entries", "--native-addresses",
                 args.native_addresses.resolve(), "--native-btf-functions",
                 (args.cut / "native-btf-functions.txt").resolve(), "--out", build / "source.bc",
-                "--graph", args.out.resolve() / "calls.tsv"]),
+                "--graph", args.out.resolve() / "calls.tsv",
+                "--layout", args.out.resolve() / "entry-layout.tsv"]),
               opt("sections", "source.bc", "sections.bc", "sections.so", "u-section-conventions"),
               opt("lower", "sections.bc", "lower.bc", "p.so", "p-x86-lower,p-x86-aggregate-imports,globaldce"),
               opt("bound", "lower.bc", "bound.bc", "u.so", "u-bound-imports"),

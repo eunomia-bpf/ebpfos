@@ -16,14 +16,19 @@
 #include "llvm/Transforms/IPO/StripSymbols.h"
 #include "llvm/Passes/PassBuilder.h"
 #include <fstream>
+#include <map>
 #include <set>
+#include <vector>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Members("members", cl::Required);
 static cl::opt<std::string> Output("out", cl::Required);
 static cl::opt<std::string> Graph("graph", cl::Required);
-static cl::opt<std::string> Entry("entry", cl::init(""));
+static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
+static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
+static cl::opt<std::string> Layout("layout", cl::init(""));
+static cl::opt<std::string> StubImports("stub-imports", cl::init(""));
 static cl::opt<std::string> Inventory("inventory", cl::init(""));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
@@ -80,7 +85,22 @@ int main(int argc, char **argv) {
     }
     return 0;
   }
-  if (!Entry.empty()) names.insert(Entry);
+  if ((Scalar || ScalarEntries) && (!Entries.empty() || (Scalar && ScalarEntries))) {
+    errs() << "choose existing entries, a scalar selector, or scalar entries\n"; return 1;
+  }
+  std::set<std::string> entries(Entries.begin(), Entries.end());
+  names.insert(entries.begin(), entries.end());
+  std::set<std::string> stubs;
+  if (!StubImports.empty()) {
+    std::ifstream imports(StubImports);
+    if (!imports) { errs() << "cannot read stub imports\n"; return 1; }
+    while (imports >> name) stubs.insert(name);
+    for (const std::string &symbol : stubs) {
+      if (entries.count(symbol) || !source->getFunction(symbol)) {
+        errs() << "invalid import stub: " << symbol << '\n'; return 1;
+      }
+    }
+  }
   SmallPtrSet<const GlobalValue *, 32> definitions;
   SmallPtrSet<const Constant *, 32> seen;
   // Preserve data referenced by the selected bodies, including initializers.
@@ -94,14 +114,17 @@ int main(int argc, char **argv) {
       for (const Value *operand : constant->operands()) self(self, operand);
     }
   };
+  for (const GlobalVariable &global : source->globals())
+    if (global.getSection() == "license") definitions.insert(&global);
   for (const std::string &member : names) {
     Function *function = source->getFunction(member);
     if (!function || function->isDeclaration()) {
       errs() << "missing member definition: " << member << '\n'; return 1;
     }
-    if (Scalar && !scalarSignature(*function)) {
+    if ((Scalar || ScalarEntries) && !scalarSignature(*function)) {
       errs() << "unsupported diagnostic signature: " << member << '\n'; return 2;
     }
+    if (stubs.count(member)) continue;
     definitions.insert(function);
     for (Instruction &instruction : instructions(function))
       for (const Value *operand : instruction.operands()) data(data, operand);
@@ -116,6 +139,22 @@ int main(int argc, char **argv) {
   auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) {
     return definitions.contains(value);
   });
+  for (const std::string &symbol : stubs) {
+    Function *function = module->getFunction(symbol);
+    if (!function || function->isVarArg() ||
+        !(function->getReturnType()->isVoidTy() || function->getReturnType()->isIntegerTy())) {
+      errs() << "unsupported import stub signature: " << symbol << '\n'; return 1;
+    }
+    // A typed placeholder, never a fallback implementation. The loader must
+    // bind every stub before exposing any entry. The original export body is
+    // compiled separately and must still pass the stock verifier.
+    IRBuilder<> stub(BasicBlock::Create(context, "unbound", function));
+    if (function->getReturnType()->isVoidTy()) stub.CreateRetVoid();
+    else stub.CreateRet(Constant::getNullValue(function->getReturnType()));
+    if (auto *subprogram = source->getFunction(symbol)->getSubprogram())
+      function->setSubprogram(cast<DISubprogram>(MapMetadata(subprogram, mapping)));
+    function->setMetadata("ebpfos.import.stub", MDNode::get(context, MDString::get(context, symbol)));
+  }
   if (!NativeAddresses.empty()) {
     std::ifstream addresses(NativeAddresses), btf(NativeBtf);
     if (!addresses || !btf) { errs() << "native binding files missing\n"; return 1; }
@@ -146,10 +185,19 @@ int main(int argc, char **argv) {
   SmallVector<std::pair<DISubprogram *, DISubprogram *>, 8> debugUpdates;
   for (Function &function : *module) {
     if (function.isDeclaration()) continue;
+    if (!entries.count(function.getName().str()) &&
+        (!function.getSubprogram() || !function.getSubprogram()->getType())) {
+      errs() << "member lacks BTF source signature: " << function.getName() << '\n';
+      return 1;
+    }
     function.setLinkage(GlobalValue::ExternalLinkage);
     function.setDSOLocal(true);
     function.setComdat(nullptr);
-    function.setSection(function.getName() == Entry ? "syscall" : ".text");
+    // Entry wrappers keep their original program type (e.g. raw tracepoint).
+    // Members have one ELF body; libbpf copies the reachable closure per entry.
+    if (!entries.count(function.getName().str())) function.setSection(".text");
+    else if (function.getSection().empty() || function.getSection() == ".text")
+      function.setSection("syscall");
     function.removeFnAttr(Attribute::AlwaysInline);
     function.addFnAttr(Attribute::NoInline);
     if (auto *old = function.getSubprogram()) {
@@ -176,8 +224,8 @@ int main(int argc, char **argv) {
     if (old->getRawRetainedNodes())
       updated->replaceRetainedNodes(cast<MDTuple>(MapMetadata(old->getRawRetainedNodes(),
                                 debugMap, RF_ReuseAndMutateDistinctMDs)));
-  if (Scalar) {
-    if (!Entry.empty() || module->getNamedValue("lk_diagnostic")) {
+  if (Scalar || ScalarEntries) {
+    if (module->getNamedValue("lk_diagnostic")) {
       errs() << "diagnostic entry collision\n"; return 1;
     }
     DIBuilder debug(*module);
@@ -186,46 +234,68 @@ int main(int argc, char **argv) {
     auto *integer = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
     auto *pointer = debug.createPointerType(nullptr, 64);
     auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({integer, pointer}));
-    auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(context),
-          {PointerType::get(context, 0)}, false), GlobalValue::ExternalLinkage,
-          "lk_diagnostic", *module);
-    entry->setSection("syscall");
-    auto *subprogram = debug.createFunction(file, entry->getName(), entry->getName(),
-          file, 1, type, 1, DINode::FlagZero, DISubprogram::SPFlagDefinition);
-    entry->setSubprogram(subprogram);
-    IRBuilder<> b(BasicBlock::Create(context, "entry", entry));
-    b.SetCurrentDebugLocation(DILocation::get(context, 1, 1, subprogram));
-    auto *parameter = debug.createParameterVariable(subprogram, "ctx", 1, file, 1,
-                                                     pointer, true);
-    debug.insertDbgValueIntrinsic(entry->getArg(0), parameter, debug.createExpression(),
-          DILocation::get(context, 1, 1, subprogram), b.GetInsertBlock());
-    Value *ctx = entry->getArg(0);
-    Value *selector = b.CreateLoad(b.getInt64Ty(), ctx);
-    auto *done = BasicBlock::Create(context, "invalid", entry);
-    auto *dispatch = b.CreateSwitch(selector, done, names.size());
-    unsigned slot = 0;
-    for (const std::string &member : names) {
-      Function *function = module->getFunction(member);
-      b.SetInsertPoint(BasicBlock::Create(context, "member", entry));
-      dispatch->addCase(b.getInt64(slot++), b.GetInsertBlock());
-      SmallVector<Value *, 5> args;
-      unsigned index = 1;
-      for (Argument &arg : function->args()) {
-        Value *address = b.CreateGEP(b.getInt64Ty(), ctx, b.getInt64(index++));
-        args.push_back(b.CreateZExtOrTrunc(b.CreateLoad(b.getInt64Ty(), address), arg.getType()));
+    std::vector<std::string> roots;
+    if (Scalar) roots.emplace_back("");
+    else roots.assign(names.begin(), names.end());
+    for (const std::string &root : roots) {
+      std::string entryName = Scalar ? "lk_diagnostic" : "lk_entry_" + root;
+      if (module->getNamedValue(entryName)) { errs() << "entry collision\n"; return 1; }
+      entries.insert(entryName);
+      auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(context),
+            {PointerType::get(context, 0)}, false), GlobalValue::ExternalLinkage,
+            entryName, *module);
+      entry->setSection("syscall");
+      auto *subprogram = debug.createFunction(file, entry->getName(), entry->getName(),
+            file, 1, type, 1, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+      entry->setSubprogram(subprogram);
+      IRBuilder<> b(BasicBlock::Create(context, "entry", entry));
+      b.SetCurrentDebugLocation(DILocation::get(context, 1, 1, subprogram));
+      auto *parameter = debug.createParameterVariable(subprogram, "ctx", 1, file, 1,
+                                                       pointer, true);
+      debug.insertDbgValueIntrinsic(entry->getArg(0), parameter, debug.createExpression(),
+            DILocation::get(context, 1, 1, subprogram), b.GetInsertBlock());
+      Value *ctx = entry->getArg(0);
+      BasicBlock *done = nullptr;
+      SwitchInst *dispatch = nullptr;
+      if (Scalar) {
+        Value *selector = b.CreateLoad(b.getInt64Ty(), ctx);
+        done = BasicBlock::Create(context, "invalid", entry);
+        dispatch = b.CreateSwitch(selector, done, names.size());
       }
-      auto *call = b.CreateCall(function, args);
-      Value *result = function->getReturnType()->isVoidTy() ? b.getInt64(0)
-                                     : b.CreateZExtOrTrunc(call, b.getInt64Ty());
-      b.CreateStore(result, b.CreateGEP(b.getInt64Ty(), ctx, b.getInt64(6)));
-      b.CreateRet(b.getInt32(0));
+      unsigned slot = 0;
+      for (const std::string &member : names) {
+        if (!Scalar && member != root) continue;
+        Function *function = module->getFunction(member);
+        if (Scalar) {
+          b.SetInsertPoint(BasicBlock::Create(context, "member", entry));
+          dispatch->addCase(b.getInt64(slot++), b.GetInsertBlock());
+        }
+        SmallVector<Value *, 5> args;
+        unsigned index = 1;
+        for (Argument &arg : function->args()) {
+          Value *address = b.CreateGEP(b.getInt64Ty(), ctx, b.getInt64(index++));
+          args.push_back(b.CreateZExtOrTrunc(b.CreateLoad(b.getInt64Ty(), address), arg.getType()));
+        }
+        auto *call = b.CreateCall(function, args);
+        Value *result = function->getReturnType()->isVoidTy() ? b.getInt64(0)
+                                       : b.CreateZExtOrTrunc(call, b.getInt64Ty());
+        b.CreateStore(result, b.CreateGEP(b.getInt64Ty(), ctx, b.getInt64(6)));
+        b.CreateRet(b.getInt32(0));
+      }
+      if (Scalar) {
+        b.SetInsertPoint(done);
+        b.CreateRet(b.getInt32(-22));
+      }
     }
-    b.SetInsertPoint(done);
-    b.CreateRet(b.getInt32(-22));
     debug.finalize();
-    auto *license = new GlobalVariable(*module, ConstantDataArray::getString(context, "GPL")->getType(),
-        true, GlobalValue::ExternalLinkage, ConstantDataArray::getString(context, "GPL"), "lk_license");
-    license->setSection("license");
+    bool hasLicense = false;
+    for (const GlobalVariable &global : module->globals())
+      hasLicense |= global.hasInitializer() && global.getSection() == "license";
+    if (!hasLicense) {
+      auto *license = new GlobalVariable(*module, ConstantDataArray::getString(context, "GPL")->getType(),
+          true, GlobalValue::ExternalLinkage, ConstantDataArray::getString(context, "GPL"), "lk_license");
+      license->setSection("license");
+    }
   }
   ModuleAnalysisManager analysis;
   PassBuilder builder;
@@ -244,8 +314,36 @@ int main(int argc, char **argv) {
         if (callee && callee->isIntrinsic()) continue;
         graph << caller.getName() << '\t' << (callee ? callee->getName() : "?") << '\t'
           << (!callee ? "indirect_or_machine" : callee->isDeclaration()
-                ? "import_boundary" : "compiled_direct") << '\n';
+                ? "import_boundary" : stubs.count(callee->getName().str())
+                ? "compiled_import_stub" : "compiled_direct") << '\n';
       }
+  if (!Layout.empty()) {
+    raw_fd_ostream layout(Layout, ec);
+    if (ec) { errs() << ec.message() << '\n'; return 1; }
+    std::map<std::string, std::set<std::string>> users;
+    for (const std::string &root : entries) {
+      std::set<std::string> visited;
+      auto walk = [&](auto &&self, Function *function) -> void {
+        if (!function || function->isDeclaration() ||
+            !visited.insert(function->getName().str()).second) return;
+        users[function->getName().str()].insert(root);
+        for (Instruction &instruction : instructions(function))
+          if (auto *call = dyn_cast<CallBase>(&instruction))
+            self(self, dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()));
+      };
+      walk(walk, module->getFunction(root));
+    }
+    layout << "function\tentry_programs\tentry_users\n";
+    for (const auto &[member, roots] : users) {
+      layout << member << '\t' << roots.size() << '\t';
+      bool first = true;
+      for (const std::string &root : roots) {
+        if (!first) layout << ',';
+        layout << root; first = false;
+      }
+      layout << '\n';
+    }
+  }
   raw_fd_ostream output(Output, ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }
   WriteBitcodeToFile(*module, output);

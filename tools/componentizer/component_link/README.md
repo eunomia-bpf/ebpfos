@@ -6,7 +6,9 @@ Rules: [AGENTS.md](../../../AGENTS.md). Integration and measured limits:
 `link.cpp` extracts one member set from source LLVM IR before native-import
 lowering. A member's body occurs once, remains a global non-inlined BPF
 subprogram, and retains its source signature. It also updates the debug linkage
-of source-static members, so BTF marks them global. Referenced data remains IR
+of source-static members, so BTF marks them global. Members without source debug
+signatures are refused instead of producing apparently global ELF functions
+without the BTF needed for independent checking. Referenced data remains IR
 for the existing state lowering; outside functions remain imports. This is not
 a native-state rebinding mechanism. Run P/U and the ordinary BPF backend on the
 result; linked admission still requires the stock verifier.
@@ -17,14 +19,33 @@ sh tools/componentizer/component_link/build.sh .build/lk-component-linker/link
   --entry component_entry --out component.bc --graph calls.tsv
 ```
 
-`members.txt` contains exact LLVM function symbols, one per line. `--entry`
-selects an existing generated carrier. Without it, output is callable member IR
+`members.txt` contains exact LLVM function symbols, one per line. Repeat `--entry`
+for every existing component entry; their original program sections are preserved.
+Without entries, output is callable member IR
 for S's entry generator, not a loadable program. `--scalar-diagnostic` instead
 generates a syscall carrier with selector plus five scalar arguments and a
-scalar output. It refuses pointers, aggregate signatures, varargs, or more
+scalar output. `--scalar-entries` generates a separate diagnostic entry per
+selected member. Both refuse pointers, aggregate signatures, varargs, or more
 than five arguments; it is not a live Linux-object route. `--inventory` reports
 which requested members this diagnostic can call without altering signatures.
 Do not infer ownership from successful linking or synthetic invocation.
+
+One component object holds one program per entry. A global member is verified
+once **per loaded program**, against its BTF signature. Libbpf places one copy
+of each reachable member in each entry's program, regardless of the number of
+call sites. `--layout layout.tsv` reports those entry closures for direct calls;
+unresolved indirect calls still need I's dispatch lowering. ELF body counts do
+not establish loaded duplication. The KVM probe records actual kernel function
+info and JIT sizes. `experiments/lk-component-linker/report.py` compares measured
+per-entry copies with a shared extension export and chooses the faster option
+for that measured member; other members remain unmeasured.
+
+`--stub-imports symbols.txt` emits a typed global placeholder instead of the
+listed import's body. It supports integer or void return types, retains the
+source BTF signature, and reports `compiled_import_stub` call edges. A stub is
+not a fallback implementation; bind all placeholders before publishing an
+entry. Stub generation supports initial target loading, but cannot make stock
+freplace accept extension-to-extension calls or implement dynamic cycles.
 
 When `--native-addresses` and `--native-btf-functions` are supplied, exact
 outside calls get U/I's one-target native-import metadata. The existing dispatch
@@ -50,11 +71,13 @@ signature kinds. The API deliberately makes no graph/epoch-publication claim.
 Stock freplace cannot extend another extension and does not provide link-update
 for this link type. An export's extension entry can be shared by multiple
 importers; a whole multi-export component is not thereby callable as one shared
-loaded program. Arbitrary multi-level graphs, cycles, independently replaceable
-multi-export components, and epoch-safe importer relinking need an architecture
-that the allowed stock mechanism can express. Do not silently duplicate member
-bodies into an extension per export or collapse ownership components to conceal
-these limits.
+loaded program. Multiple exports mean multiple entry programs, with measured
+per-entry duplication. Arbitrary multi-level dynamic graphs and cycles remain
+unsupported by stock freplace. L1 admission also rejects an extended program
+(`ebpfos_check_program`, `is_extended`); attaching first and then publishing a
+fresh importer therefore requires package-wide extension leases. The current
+loader does not implement those leases or epoch publication. The design now
+specifies the handle-bound L1 entry for general cross-component calls.
 
 Host diagnostics: `sh test-link.sh` and `python3 test_plan.py`. KVM reproduction
 and the admission-only cohort driver are in `experiments/lk-component-linker/`.

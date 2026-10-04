@@ -17,7 +17,17 @@ printf '%s\n' lk_leaf lk_first lk_second > "$build/members.txt"
   --scalar-diagnostic --out "$build/component.bc" --graph "$run/fixture-calls.tsv"
 llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/component.bc" -o "$build/component.o"
 llvm-objdump -dr "$build/component.o" > "$run/fixture-disassembly.txt"
-clang -target bpf -O2 -g -c "$root/experiments/lk-component-linker/target.bpf.c" -o "$build/target.o"
+clang -O2 -g -emit-llvm -c "$root/experiments/lk-component-linker/target.bpf.c" -o "$build/target-source.bc"
+printf '%s\n' lk_import > "$build/entry-members.txt"
+"$build/link" --input "$build/target-source.bc" --members "$build/entry-members.txt" \
+  --entry lk_target --entry lk_other --out "$build/target.bc" \
+  --graph "$run/entry-calls.tsv" --layout "$run/entry-layout.tsv"
+llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/target.bc" -o "$build/target.o"
+"$build/link" --input "$build/target-source.bc" --members "$build/entry-members.txt" \
+  --entry lk_target --entry lk_other --out "$build/stubs.bc" \
+  --stub-imports "$build/entry-members.txt" \
+  --graph "$run/stub-calls.tsv" --layout "$run/stub-layout.tsv"
+llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/stubs.bc" -o "$build/stubs.o"
 clang -target bpf -O2 -g -c "$root/experiments/lk-component-linker/export.bpf.c" -o "$build/export.o"
 clang -target bpf -O2 -g -DLK_BAD_ABI -c "$root/experiments/lk-component-linker/export.bpf.c" -o "$build/bad.o"
 gcc -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
@@ -25,7 +35,7 @@ gcc -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
   "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd -o "$build/probe"
 fs=$build/rootfs
 mkdir -p "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys"
-cp "$build/probe" "$build/component.o" "$build/target.o" "$build/export.o" "$build/bad.o" "$fs/"
+cp "$build/probe" "$build/component.o" "$build/target.o" "$build/stubs.o" "$build/export.o" "$build/bad.o" "$fs/"
 if [ -n "${LK_EXTRA_OBJECT:-}" ]; then
   cp "$LK_EXTRA_OBJECT" "$fs/census.o"
 else
