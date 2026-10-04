@@ -29,6 +29,8 @@ static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
 static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
 static cl::opt<std::string> Layout("layout", cl::init(""));
 static cl::opt<std::string> StubImports("stub-imports", cl::init(""));
+static cl::opt<std::string> StaticMembers("static-members", cl::init(""));
+static cl::opt<bool> EntryDebug("entry-debug", cl::init(false));
 static cl::opt<std::string> Inventory("inventory", cl::init(""));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
@@ -90,6 +92,17 @@ int main(int argc, char **argv) {
   }
   std::set<std::string> entries(Entries.begin(), Entries.end());
   names.insert(entries.begin(), entries.end());
+  std::set<std::string> statics;
+  if (!StaticMembers.empty()) {
+    std::ifstream policy(StaticMembers);
+    if (!policy) { errs() << "cannot read static members\n"; return 1; }
+    while (policy >> name) {
+      if (!names.count(name) || entries.count(name)) {
+        errs() << "static member outside component: " << name << '\n'; return 1;
+      }
+      statics.insert(name);
+    }
+  }
   std::set<std::string> stubs;
   if (!StubImports.empty()) {
     std::ifstream imports(StubImports);
@@ -181,6 +194,32 @@ int main(int argc, char **argv) {
   module->setModuleInlineAsm(""); // Native registration asm has no function owner.
   for (StringRef used : {"llvm.used", "llvm.compiler.used"})
     if (auto *global = module->getGlobalVariable(used, true)) global->eraseFromParent();
+  if (EntryDebug) {
+    DIBuilder debug(*module);
+    auto *file = debug.createFile("component-entry", ".");
+    debug.createCompileUnit(dwarf::DW_LANG_C, file, "LLVM component linker", false, "", 0);
+    auto *integer = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+    auto *pointer = debug.createPointerType(nullptr, 64);
+    auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({integer, pointer}));
+    for (const std::string &symbol : entries) {
+      Function *entry = module->getFunction(symbol);
+      if (entry->getSubprogram()) continue;
+      if (!entry->getReturnType()->isIntegerTy(32) || entry->arg_size() != 1 ||
+          !entry->getArg(0)->getType()->isPointerTy()) {
+        errs() << "unsupported generated entry signature: " << symbol << '\n'; return 1;
+      }
+      auto *subprogram = debug.createFunction(file, symbol, symbol, file, 1, type,
+          1, DINode::FlagZero, DISubprogram::SPFlagDefinition);
+      entry->setSubprogram(subprogram);
+      auto *parameter = debug.createParameterVariable(subprogram, "ctx", 1, file, 1, pointer, true);
+      debug.insertDbgValueIntrinsic(entry->getArg(0), parameter, debug.createExpression(),
+          DILocation::get(context, 1, 1, subprogram), &*entry->getEntryBlock().begin());
+      for (Instruction &instruction : instructions(entry))
+        if (!instruction.getDebugLoc())
+          instruction.setDebugLoc(DILocation::get(context, 1, 1, subprogram));
+    }
+    debug.finalize();
+  }
   ValueToValueMapTy debugMap;
   SmallVector<std::pair<DISubprogram *, DISubprogram *>, 8> debugUpdates;
   for (Function &function : *module) {
@@ -190,7 +229,11 @@ int main(int argc, char **argv) {
       errs() << "member lacks BTF source signature: " << function.getName() << '\n';
       return 1;
     }
-    function.setLinkage(GlobalValue::ExternalLinkage);
+    bool local = statics.count(function.getName().str());
+    function.setLinkage(local ? GlobalValue::InternalLinkage : GlobalValue::ExternalLinkage);
+    // Linux IR uses hidden visibility. Libbpf deliberately treats hidden
+    // subprograms as static even if their ELF binding and BTF say global.
+    function.setVisibility(GlobalValue::DefaultVisibility);
     function.setDSOLocal(true);
     function.setComdat(nullptr);
     // Entry wrappers keep their original program type (e.g. raw tracepoint).
@@ -204,7 +247,8 @@ int main(int argc, char **argv) {
       auto *updated = DISubprogram::getDistinct(context, old->getScope(), old->getName(),
         function.getName(), old->getFile(), old->getLine(), old->getType(), old->getScopeLine(),
         old->getContainingType(), old->getVirtualIndex(), old->getThisAdjustment(),
-        old->getFlags(), old->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit,
+        old->getFlags(), local ? old->getSPFlags() | DISubprogram::SPFlagLocalToUnit
+                              : old->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit,
         old->getUnit(), old->getTemplateParams(), old->getDeclaration());
       debugMap.MD()[old].reset(updated);
       debugUpdates.emplace_back(old, updated);
@@ -333,7 +377,7 @@ int main(int argc, char **argv) {
       };
       walk(walk, module->getFunction(root));
     }
-    layout << "function\tentry_programs\tentry_users\n";
+    layout << "function\tentry_programs\tentry_users\tpolicy\n";
     for (const auto &[member, roots] : users) {
       layout << member << '\t' << roots.size() << '\t';
       bool first = true;
@@ -341,7 +385,7 @@ int main(int argc, char **argv) {
         if (!first) layout << ',';
         layout << root; first = false;
       }
-      layout << '\n';
+      layout << '\t' << (statics.count(member) ? "static" : "global") << '\n';
     }
   }
   raw_fd_ostream output(Output, ec);

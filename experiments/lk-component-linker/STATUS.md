@@ -1,10 +1,80 @@
 # LK component linker status (2026-10-04)
 
-Implemented source-IR component extraction, M3 contract/dependency planning,
-and a stock-freplace export loader in
-[`tools/componentizer/component_link/`](../../tools/componentizer/component_link/README.md).
-No kernel or verifier changes. This is a verified static-link foundation and
-one-level export binding, **not the complete requested component runtime**.
+Implemented source-IR component extraction, measured global/static member policy,
+real-argument multi-entry compilation, and atomic L1 package publication with
+stateless replacement and rollback. No kernel or verifier changes. General BPF
+imports through L1 and the full linked cohort census remain unfinished.
+
+## L1 linked BusyBox package
+
+`inode_just_drop` and `tracefs_d_revalidate`, both in the pinned 1,031-function
+cohort, compile together into one object with two RAW_TRACEPOINT entry programs.
+The member bodies are extracted together from canonical Linux IR; generated
+entries and typed accessors reuse R's compiler rules. These are **2 of 91 members**
+of M3's `struct:super_block` candidate, whose ownership is
+`shared_or_unresolved`. This partial package is an execution diagnostic, not
+exclusive state ownership or a complete component.
+
+Independent verification admits `inode_just_drop`. The visible-global
+`tracefs_d_revalidate` fails with `access beyond the end of member d_flags`
+and `Caller passes invalid args into func#2`; its static form preserves the
+entry's trusted dentry pointer and passes. The measured policy is **1 global /
+1 static member**. Linux IR's hidden ELF visibility initially caused libbpf to
+demote nominal globals to static. The linker now emits default visibility,
+and the runner checks actual kernel BTF linkage against the selected policy.
+The first successful hidden-global run is retained but does not establish
+independent member verification.
+
+Four-vCPU KVM publishes both exports in one L1 root bundle. Unchanged native
+entry routes observe epoch 1, replacement epoch 2, and rollback epoch 3 with
+the expected provider IDs. A stale expected-epoch publication fails with
+`ESTALE`; the active epoch 2 remains callable. This uses fresh verified
+programs and grants with the **same source bytes** and no maps. It demonstrates
+stateless rebinding, not state migration or a behavior-changing upgrade.
+The 23 other R providers retain their original program IDs and epoch 1.
+No cross-component BPF importer was demonstrated.
+
+Raw: `results/lk-l1-components-20261004/policy-epochs-final/`
+(`console.log`, `summary.json`, image/object hashes); compilation:
+`policy-manifest-build/` (byte-identical to the tested `superblock-policy/`
+object, with selected M3 export/type contracts); global rejection:
+`superblock-visible-global-kvm/`.
+
+| Measurement | Result |
+| --- | --- |
+| Component programs published initially | 25: 2 linked exports + 23 per-function providers |
+| Component programs successfully loaded across epoch test | 31, including 2 stale unpublished programs |
+| Linked source members admitted | 2/2, versus paired per-function 2/2 |
+| Source-member copies / duplication factor | 2 / 1.0; each entry reaches its own member |
+| Shared generated output-helper copies | 2, one per entry (not a cohort function) |
+| Initial linked verification time | 193 / 337 us; bundle load wall time 7,109,770 ns |
+| Initial BusyBox phase | 25 substituted / 21 exercised, 472 compiled calls |
+| Replacement / stale-refused / rollback exercised | 23 / 23 / 23; 1,115 / 859 / 854 calls |
+| Linked members exercised per phase | 2; 4 inode calls + 18 tracefs calls |
+| Fallbacks / counted native imports | 0 / 0 in every phase |
+| Output oracle | Native and composed equal, 32 bytes in every phase |
+| New intra-component / L1 cross-component costs | Not measured |
+
+The workload's incidental scheduler activity changes the exercised count by
+phase. The later 23 is not a claimed gain over R's separate 22-function run.
+This run contributes **two functions executing from one linked object**;
+the other 23 substituted functions retain per-function objects. No program-count
+reduction is claimed for these two leaf exports. Their source duplication
+factor is 1; no shared source member is available for a placement comparison.
+The earlier shared-member fixture below measured copy versus freplace, not
+the approved L1 dynamic path. S's **13.4–14.1 ns** in-program and **141–149 ns**
+native-boundary numbers remain reference values, not measurements of this run.
+
+Compiler: Clang/LLVM 18.1.3; source `f696333e3`; P/U/I/ABI passes restored from
+U's paired cut archive. Loading image is R's generated-route image, SHA-256
+`7721ca26035a9993ff6684103c07ca28356210ecf96ddbe8ed32fe138dca463d`.
+It contains generated entry registrations and is **not byte-identical** to
+the per-function census image. The paired 1,031-function cut admitted 140;
+the selected members' per-function admissions are diagnostics on that image.
+This is not a new full-cohort admission census. M2's later 869 compiled / 204
+admitted remain separate evidence. Arena compat isolation is not verification.
+
+## Earlier static/freplace diagnostics
 
 ## Multi-entry component follow-up
 
@@ -158,7 +228,7 @@ fixture verifier reported 347 us; two importer loads reported 3,050 and
 time). All paths returned the expected scalar results. This is fixture
 execution, not Linux-function substitution.
 
-**Main metric: no linked BusyBox function gain claimed.** R's previously
+**Historical main metric: no linked BusyBox function gain was claimed.** R's previously
 reported 25 substituted / 22 exercised remains a separate run. No full
 1,031-function linked admission census or linked BusyBox composed run completed.
 Arbitrary dynamic freplace graphs, cycle patching and epoch-safe importer

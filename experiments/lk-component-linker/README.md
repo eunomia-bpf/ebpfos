@@ -3,6 +3,43 @@
 Rules: [AGENTS.md](../../AGENTS.md). Results and limitations:
 [STATUS.md](STATUS.md).
 
+The approved runtime path is L1 package publication. To reproduce the measured
+two-export BusyBox package, reuse the paired cut plugins under
+`.build/lk-component-linker/cut` (the compressed U archive contains
+`u-closure-20261004/canonical-cut/{p,sections,indirect,abi,u}.so`,
+`machine-table.tsv`, `native-btf-functions.txt`, and `coverage.tsv`). R's
+generated route tree supplies the typed accessors, contracts and image.
+
+```sh
+printf '%s\n' inode_just_drop tracefs_d_revalidate \
+  > .build/lk-component-linker/superblock-members.txt
+printf '%s\n' tracefs_d_revalidate > .build/lk-component-linker/superblock-static.txt
+sh tools/componentizer/component_link/build.sh .build/lk-component-linker/link
+python3 experiments/lk-component-linker/route.py \
+  --component struct:super_block \
+  --members .build/lk-component-linker/superblock-members.txt \
+  --static-members .build/lk-component-linker/superblock-static.txt \
+  --out results/lk-package-build
+LK_LEGACY_OBJECTS=.build/r-f696-route/shared-final25-objects \
+  sh experiments/lk-component-linker/run-bundle-kvm.sh \
+  .build/r-f696-route/build/arch/x86/boot/bzImage \
+  results/lk-package-build results/lk-package-run epochs
+python3 experiments/lk-component-linker/bundle-report.py \
+  results/lk-package-run/console.log \
+  --coverage .build/lk-component-linker/cut/coverage.tsv \
+  --out results/lk-package-run/summary.json
+```
+
+The static selection comes from the preserved independent-global rejection,
+not a rewritten source body. Without `LK_LEGACY_OBJECTS` the run substitutes
+only the linked pair. `admit-only` verifies without publication. Build and KVM
+directories are reused and locked. This is a partial M3 candidate, not the full
+cohort or complete ownership package. Entries keep their real arguments;
+`bundle-report.py` leaves unmeasured call costs null. Native import addresses
+must come from the loading image for components with outside callees.
+
+Earlier freplace/admission fixtures:
+
 ```sh
 LK_ADMISSION_ONLY=1 sh experiments/lk-component-linker/run-kvm.sh \
   /workspaces/canonical/20261004-f696333e3/image.bzImage \

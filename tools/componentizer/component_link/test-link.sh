@@ -12,7 +12,7 @@ __attribute__((section("raw_tracepoint/first"), used)) int entry_first(unsigned 
 __attribute__((section("raw_tracepoint/second"), used)) int entry_second(unsigned long long *ctx) { *ctx = second(*ctx); return 0; }
 char test_license[] __attribute__((section("license"), used)) = "GPL";
 C
-clang -O2 -g -emit-llvm -c "$build/input.c" -o "$build/input.bc"
+clang -O2 -g -fvisibility=hidden -emit-llvm -c "$build/input.c" -o "$build/input.bc"
 printf '%s\n' first second shared > "$build/members.txt"
 clang -O2 -emit-llvm -c "$build/input.c" -o "$build/untyped.bc"
 if "$build/link" --input "$build/untyped.bc" --members "$build/members.txt" \
@@ -26,6 +26,13 @@ rg -q 'member lacks BTF source signature:' "$build/untyped.log"
   --scalar-diagnostic --out "$build/linked.bc" --graph "$build/calls.tsv"
 llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/linked.bc" -o "$build/linked.o"
 llvm-objdump -dr "$build/linked.o" > "$build/disassembly.txt"
+llvm-readelf --symbols "$build/linked.o" > "$build/symbols.txt"
+printf '%s\n' shared > "$build/static-members.txt"
+"$build/link" --input "$build/input.bc" --members "$build/members.txt" \
+  --scalar-entries --static-members "$build/static-members.txt" \
+  --out "$build/static.bc" --graph "$build/static.tsv" --layout "$build/static-layout.tsv"
+llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/static.bc" -o "$build/static.o"
+llvm-dis "$build/static.bc" -o "$build/static.ll"
 printf '%s\n' first second > "$build/import-members.txt"
 "$build/link" --input "$build/input.bc" --members "$build/import-members.txt" \
   --scalar-diagnostic --out "$build/import.bc" --graph "$build/imports.tsv"
@@ -53,6 +60,11 @@ assert {r['caller'] for r in calls if r['callee']=='shared' and r['kind']=='comp
 assembly = (folder/'disassembly.txt').read_text()
 assert assembly.count('<shared>:') == 1
 assert assembly.count('R_BPF_64_32\tshared') == 3  # Two members and the selector entry.
+symbols = (folder/'symbols.txt').read_text()
+assert re.search(r'FUNC\s+GLOBAL\s+DEFAULT\s+\d+\s+first', symbols)
+static = {r['function']: r for r in csv.DictReader((folder/'static-layout.tsv').open(), delimiter='\t')}
+assert static['shared']['policy'] == 'static' and static['first']['policy'] == 'global'
+assert re.search(r'^define internal .*@shared\(', (folder/'static.ll').read_text(), re.M)
 imports = list(csv.DictReader((folder/'imports.tsv').open(), delimiter='\t'))
 assert {r['caller'] for r in imports if r['callee']=='shared' and r['kind']=='import_boundary'} == {'first', 'second'}
 assert 'define ' not in next(l for l in (folder/'import.ll').read_text().splitlines() if '@shared(' in l and ('declare ' in l or 'define ' in l))

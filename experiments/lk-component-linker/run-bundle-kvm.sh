@@ -1,0 +1,84 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+image=$(realpath "${1:?image required}")
+component=$(realpath "${2:?component result directory required}")
+run=$(realpath -m "${3:?raw result directory required}")
+mode=${4:-composed}
+build=$root/.build/lk-component-linker/bundle
+fs=$build/rootfs
+mkdir -p "$run" "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys/kernel/tracing"
+exec 9> "$build/build.lock"
+flock 9
+cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+  -I "$root/kernel/tools/lib" -I "$root/kernel/include/uapi" \
+  "$root/experiments/lk-component-linker/bundle-runner.c" \
+  "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd -o "$fs/bin/runner"
+cp /usr/bin/busybox "$fs/bin/busybox"
+ln -sf busybox "$fs/bin/sh"
+cp "$component/component.o" "$fs/component.o"
+cp "$component/entries.tsv" "$fs/entries.tsv"
+rm -rf "$fs/opt"
+if [ -n "${LK_LEGACY_OBJECTS:-}" ]; then
+  python3 - "$LK_LEGACY_OBJECTS" "$component/entries.tsv" "$fs/opt" <<'PY'
+from pathlib import Path
+import csv, shutil, sys
+source, entries, out = map(Path, sys.argv[1:])
+selected = {r['symbol'] for r in csv.DictReader(entries.open(), delimiter='\t')}
+out.mkdir()
+names = []
+for path in sorted(source.glob('*.o')):
+    if path.stem not in selected:
+        shutil.copyfile(path, out / path.name)
+        names.append(path.stem)
+(out / 'providers.txt').write_text('\n'.join(names) + '\n')
+PY
+fi
+printf 'hello from the initramfs\n' > "$fs/hello"
+ldd "$fs/bin/runner" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
+while read -r lib; do
+  mkdir -p "$fs$(dirname "$lib")"
+  cp -L "$lib" "$fs$lib"
+done
+if [ "$mode" = admit-only ]; then
+  runner_args='--admit-only'
+elif [ "$mode" = epochs ]; then
+  runner_args='--epochs'
+else
+  runner_args=''
+fi
+cat > "$fs/init" <<INIT
+#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t tracefs tracefs /sys/kernel/tracing
+/bin/busybox uname -a
+/bin/runner /component.o /entries.tsv $runner_args
+echo "LK_GUEST_RC=\$?"
+while true; do /bin/busybox sleep 1; done
+INIT
+chmod +x "$fs/init"
+test -e "$fs/dev/console" || mknod "$fs/dev/console" c 5 1
+test -e "$fs/dev/null" || mknod "$fs/dev/null" c 1 3
+(cd "$fs" && find . -print0 | cpio --null -o -H newc 2> "$run/cpio.log") |
+  gzip -1 > "$build/initramfs.gz"
+sha256sum "$image" > "$run/image.sha256"
+sha256sum "$component/component.o" > "$run/object.sha256"
+git -C "$root" rev-parse HEAD > "$run/revision.txt"
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3G \
+  -kernel "$image" -initrd "$build/initramfs.gz" -nographic -no-reboot \
+  -append 'console=ttyS0 panic=-1 quiet init=/init' > "$run/console.log" 2>&1 &
+guest=$!
+trap 'kill "$guest" 2>/dev/null || true' EXIT HUP INT TERM
+for second in $(seq 1 90); do
+  if rg -q '^LK_GUEST_RC=' "$run/console.log"; then break; fi
+  if ! kill -0 "$guest" 2>/dev/null; then break; fi
+  sleep 1
+done
+kill "$guest" 2>/dev/null || true
+wait "$guest" 2>/dev/null || true
+trap - EXIT HUP INT TERM
+rg -q '^LK_CPUS 4' "$run/console.log"
+rg -q '^LK_GUEST_RC=0' "$run/console.log"
+echo "LK_BUNDLE_KVM_PASS $run"

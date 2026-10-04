@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Generate all real-argument entries for one partially compiled component.
+
+Reuse R's entry/accessor compiler rules and the pinned cut's P/U/I passes.
+Kernel bodies are extracted together before lowering. Unselected callees stay
+counted native imports. Ownership is supplied by the caller's M3/call-graph
+plan, not inferred from successful compilation.
+"""
+import argparse
+import fcntl
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/componentizer/function_route"))
+from entry import build_entry, build_arg_helper  # noqa: E402
+from field_contract import contract, stage_store  # noqa: E402
+from generate import parse_btf, tagged_pointer_args  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
+from run import canonicalize_bpf_assembly  # noqa: E402
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--members", type=Path, required=True)
+    parser.add_argument("--component", help="M3 candidate id; explicit subsets remain diagnostics")
+    parser.add_argument("--manifest", type=Path,
+                        default=ROOT / "experiments/m3-components/manifest.json.gz")
+    parser.add_argument("--static-members", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--cut", type=Path, default=ROOT / ".build/lk-component-linker/cut")
+    parser.add_argument("--canonical", type=Path, default=Path("/workspaces/canonical/20261004-f696333e3"))
+    parser.add_argument("--route", type=Path, default=ROOT / ".build/r-f696-route")
+    parser.add_argument("--bpftool", type=Path, default=ROOT / ".build/tools/s-bpftool/bpftool")
+    parser.add_argument("--native-addresses", type=Path,
+                        help="addresses for the loading image (default: canonical snapshot)")
+    args = parser.parse_args()
+    work = ROOT / ".build/lk-component-linker/route"
+    work.mkdir(parents=True, exist_ok=True)
+    # Every variant reuses this directory; never race IR stages from two builds.
+    build_lock = (work / "build.lock").open("w")
+    fcntl.flock(build_lock, fcntl.LOCK_EX)
+    args.out.mkdir(parents=True, exist_ok=True)
+    for name in ("component.o", "entries.tsv"):
+        (args.out / name).unlink(missing_ok=True)
+    members = sorted(set(args.members.read_text().split()))
+    static_members = set(args.static_members.read_text().split()) if args.static_members else set()
+    if not static_members <= set(members):
+        raise ValueError("static members outside selected component")
+    if args.component:
+        opener = gzip.open if args.manifest.suffix == ".gz" else open
+        with opener(args.manifest, "rt") as manifest_file:
+            manifest = json.load(manifest_file)
+        component = next(c for c in manifest["components"] if c["id"] == args.component)
+        if not set(members) <= set(component["member_functions"]):
+            raise ValueError("selected members outside M3 candidate")
+        (args.out / "component-contract.json").write_text(json.dumps({
+            "id": args.component, "ownership": component["ownership"],
+            "candidate_members": len(component["member_functions"]),
+            "selected_members": members,
+            "complete_candidate": set(members) == set(component["member_functions"]),
+            "exports": [e for e in component["exports"] if e["symbol"] in members],
+            "owned_type_version": component["owned_type_version"],
+            "read_type_versions": component["read_type_versions"],
+            "write_type_versions": component["write_type_versions"],
+        }, indent=2) + "\n")
+    signatures = json.loads((args.route / "cut-signatures-129.json").read_text())
+    btf = parse_btf(subprocess.check_output([args.bpftool, "btf", "dump", "file",
+                                           args.canonical / "vmlinux", "format", "raw"], text=True))
+    contracts = {}
+    for kind in ("output", "identity", "refinements", "field"):
+        contracts[kind] = json.loads((args.route / "cut-contracts" / (kind + ".json")).read_text())
+    shared = json.loads((args.route / "cut-shared-129.json").read_text())
+    native_addresses = args.native_addresses or args.canonical / "native-addresses.tsv"
+    env = {**os.environ, "P_X86_TABLE": str((args.cut / "machine-table.tsv").resolve()),
+           "U_SECTION_FEATURES": str(args.canonical / "feature-bits.tsv"),
+           "EBPFOS_NATIVE_ADDRESSES": str(native_addresses.resolve())}
+    for line in (args.canonical / "koperation-ids.tsv").read_text().splitlines():
+        key, value = line.split()
+        env[f"P_X86_KOP_{key.upper()}_BTF_ID"] = value
+
+    def run(name, *argv):
+        with (args.out / (name + ".log")).open("w") as log:
+            subprocess.run(list(map(str, argv)), stdout=log, stderr=subprocess.STDOUT,
+                           env=env, cwd=ROOT, check=True)
+
+    def opt(name, source, plugin, passes):
+        run(name, "opt", "-load-pass-plugin=" + str((args.cut / plugin).resolve()),
+            "-passes=" + passes + ",verify", work / source, "-o", work / (name + ".bc"))
+
+    run("extract", ROOT / ".build/lk-component-linker/link", "--input",
+        args.canonical / "linked-ir.bc", "--members", args.members.resolve(),
+        "--native-addresses", native_addresses.resolve(),
+        "--native-btf-functions", (args.cut / "native-btf-functions.txt").resolve(),
+        "--out", work / "source.bc", "--graph", args.out.resolve() / "source-calls.tsv")
+    run("machine", "opt", "-load-pass-plugin=" + str(args.route / "tooling/machine.so"),
+        "-passes=u-machine-imports,verify", work / "source.bc", "-o", work / "machine.bc")
+    opt("sections", "machine.bc", "sections.so", "u-section-conventions")
+    opt("lower", "sections.bc", "p.so", "p-x86-lower,p-x86-aggregate-imports")
+    ir = subprocess.check_output(["llvm-dis", work / "lower.bc", "-o", "-"], text=True)
+    wrappers, helpers, entries = [], ['#include "vmlinux.h"'], []
+    for symbol in members:
+        ret, params = signatures[symbol]
+        output = contracts["output"].get(symbol)
+        identity = contracts["identity"].get(symbol)
+        refinements = contracts["refinements"].get(symbol, {})
+        field = contracts["field"].get(symbol)
+        tagged = tagged_pointer_args(btf, symbol)
+        if ((output and output[0] in tagged) or (field and field[0] in tagged) or
+                any(int(index) in tagged for index in refinements)):
+            raise ValueError(f"{symbol}: tagged pointer cannot use a typed access contract")
+        if field:
+            if contract(ir, symbol, btf) != field:
+                raise ValueError(f"{symbol}: field contract disagrees with source or BTF")
+            ir = stage_store(ir, symbol, field)
+        needed = set()
+        wrapper = build_entry(ir, symbol, ret, params, needed, True, output, identity)
+        helper = build_arg_helper(symbol, ret, params, needed, output, identity,
+                                  refinements, field, shared) or ""
+        # Namespacing generated helpers changes no kernel function body.
+        replacements = set(re.findall(r"ebpfos_function_(?:arg_\w+|writeback_\w+|result_\w+|field_writeback)",
+                                      wrapper + helper)) | {"ebpfos_function_entry"}
+        for old in sorted(replacements, key=len, reverse=True):
+            new = "lk_" + symbol + "_" + old.removeprefix("ebpfos_function_")
+            wrapper = re.sub(r"\b" + old + r"\b", new, wrapper)
+            helper = re.sub(r"\b" + old + r"\b", new, helper)
+        entries.append("lk_" + symbol + "_entry")
+        path = work / (symbol + "-entry.ll")
+        path.write_text(wrapper)
+        wrappers.append(path)
+        helpers.append(helper.replace('#include "vmlinux.h"', ""))
+    (work / "source.ll").write_text(ir)
+    run("source", "llvm-as", work / "source.ll", "-o", work / "source.bc")
+    (work / "vmlinux.h").write_text(subprocess.check_output(
+        [args.bpftool, "btf", "dump", "file", args.canonical / "vmlinux", "format", "c"], text=True))
+    (work / "helpers.c").write_text("\n".join(helpers) +
+        '\nchar lk_license[] __attribute__((section("license"), used)) = "GPL";\n')
+    for name, source in (("helpers", work / "helpers.c"),
+                         ("output", ROOT / "tools/componentizer/function_route/output.c")):
+        run(name, "clang", "-target", "bpf", "-O2", "-g", "-fshort-wchar", "-emit-llvm",
+            "-c", source, "-o", work / (name + ".bc"))
+    run("link", "llvm-link", work / "source.bc", *wrappers, work / "helpers.bc",
+        work / "output.bc", "-o", work / "linked.bc")
+    opt("imports", "linked.bc", "indirect.so", "ebpfos-indirect-dispatch")
+    opt("abi", "imports.bc", "abi.so",
+        "ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-const-tables")
+    final_ir = subprocess.check_output(["llvm-dis", work / "abi.bc", "-o", "-"], text=True)
+    all_functions = set(re.findall(r"^define .*?@([\w.$]+)\(", final_ir, re.M)) - set(entries)
+    (work / "all-members.txt").write_text("\n".join(sorted(all_functions)) + "\n")
+    # Generated entry helpers are static; kernel members follow measured policy.
+    (work / "static-members.txt").write_text("\n".join(sorted(
+        static_members | (all_functions - set(members)))) + "\n")
+    run("policy", ROOT / ".build/lk-component-linker/link", "--input", work / "abi.bc",
+        "--members", work / "all-members.txt", "--static-members", work / "static-members.txt",
+        *[arg for entry in entries for arg in ("--entry", entry)], "--entry-debug",
+        "--out", work / "component.bc", "--graph", args.out.resolve() / "calls.tsv",
+        "--layout", args.out.resolve() / "layout.tsv")
+    try:
+        run("codegen", "llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+            work / "component.bc", "-o", args.out.resolve() / "component.o")
+    except subprocess.CalledProcessError:
+        if "Not supported instr: <MCInst 26>" not in (args.out / "codegen.log").read_text():
+            raise
+        run("assembly", "llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=asm",
+            work / "component.bc", "-o", work / "component.s")
+        canonicalize_bpf_assembly(work / "component.s")
+        run("assemble", "llvm-mc", "-triple=bpf", "-mcpu=v3", "-filetype=obj",
+            work / "component.s", "-o", args.out.resolve() / "component.o")
+    run("btf-lines", "python3", ROOT / "tools/componentizer/whole_kernel/normalize_btf_ext.py",
+        args.out.resolve() / "component.o", work / "normalized.o")
+    (work / "normalized.o").replace(args.out / "component.o")
+    (args.out / "entries.tsv").write_text("symbol\tentry\tpolicy\n" + "".join(
+        f"{symbol}\t{entry}\t{'static' if symbol in static_members else 'global'}\n"
+        for symbol, entry in zip(members, entries)))
+    # Keep only the current final module for diagnostics, not each stage.
+    for path in work.glob("*.bc"):
+        if path.name != "component.bc":
+            path.unlink()
+    print(json.dumps({"members": members, "entries": len(entries),
+                      "global_members": len(members) - len(static_members),
+                      "static_members": len(static_members), "object": str(args.out / "component.o")}))
+
+
+if __name__ == "__main__":
+    main()

@@ -3,13 +3,27 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Current integration (L1, 2026-10-04): `route.py` builds source members together
+and reuses R's real argument entry/accessor generation. `bundle-runner.c`
+publishes all exports as one L1 root package, leaving native routes installed
+across replacement, stale refusal and rollback. See [STATUS.md](STATUS.md) for
+the two linked exports running beside R's 23 unchanged providers. This is a
+partial stateless package; arbitrary BPF imports and the full cohort remain open.
+
 - **M3:** consume `manifest.json.gz` directly. Its overlapping ownership
   candidates cannot yet be independent replacement packages. Report ambiguous
   memberships; do not silently select an owner. Binding must compare symbol,
   BTF prototype, and the shared read/write type versions.
+  `route.py --component struct:super_block` records selected export contracts
+  and the candidate's versions/ownership. The measured two-export subset does
+  not promote its `shared_or_unresolved` candidate to an exclusive owner.
 - **U:** link source IR before native import lowering. A component member
-  remains a global, non-inlined definition; an outside callee stays an import.
+  remains non-inlined: global where it independently verifies, static where
+  caller context is required. An outside callee stays an import.
   Preserve the native dispatch counters when imports lower through U.
+  `route.py --native-addresses` selects the loading image's address table;
+  the default is the canonical snapshot. The measured pair has no native
+  calls or asm, so it does not validate generated-route image native relocation.
 - **S:** supply one typed entry per component export, syscall, ops slot or callback.
   Repeat the linker's `--entry` option; entry sections keep their program type.
   Each entry receives its reachable member closure. Shared globals are verified
@@ -17,15 +31,27 @@ Rules: [AGENTS.md](../../AGENTS.md). LK owns
   `--layout` reports entry users; kernel function-info records measure copies.
   The scalar syscall entry here is an admission
   diagnostic, not a live object entry or BusyBox substitution.
+  Linux hidden visibility makes libbpf demote BTF globals; emit default ELF
+  visibility and inspect kernel-loaded BTF before reporting independent checks.
+  `--entry-debug` supplies missing generated wrapper metadata/call locations.
+  Need a non-sleepable, verifier-typed L1 BPF caller path for R's RAW_TRACEPOINT
+  entries; the existing syscall executor-root kfunc is sleepable and has a
+  different frame. No freplace chains will be used for that path.
 - **R:** count a member only when the linked object passes the verifier and
   the workload exercises its compiled implementation. Per-function admission
   does not establish linked-component admission.
+  `entries.tsv` maps source symbol to program name and measured policy. The
+  package runner reuses R's exact BusyBox command, tracing and output oracle;
+  `LK_LEGACY_OBJECTS` carries unchanged providers alongside the linked package.
+  Initial phase: 25 substituted / 21 exercised; later epochs: 23 exercised.
+  Both linked members receive 22 calls every phase. Incidental activity makes
+  the later count unsuitable as a claimed gain over R's separate 22.
 
 Stock `freplace` attaches an extension entry to a global function of a target
 program. `kernel/kernel/bpf/verifier.c:bpf_check_attach_target` rejects an
 extension targeting another extension (`Cannot recursively attach`). LK is
-testing this on the pinned four-vCPU image before promising arbitrary component
-graphs, cycles, or epoch-safe relinking. No verifier changes are planned.
+confirmed this on the pinned four-vCPU image. These historical constraints are
+why the design now uses L1 handles for general calls. No verifier changes are planned.
 
 `report.py` selects per-entry copying for the measured shared xorshift member:
 two copies versus one export plus two stubs; the copy path is faster on the

@@ -4,9 +4,13 @@ Rules: [AGENTS.md](../../../AGENTS.md). Integration and measured limits:
 [LK](../../../experiments/lk-component-linker/STATUS.md).
 
 `link.cpp` extracts one member set from source LLVM IR before native-import
-lowering. A member's body occurs once, remains a global non-inlined BPF
-subprogram, and retains its source signature. It also updates the debug linkage
-of source-static members, so BTF marks them global. Members without source debug
+lowering. A member's body occurs once in the object, remains a non-inlined BPF
+subprogram, and retains its source signature. Members default to global;
+`--static-members symbols.txt` selects caller-context verification for members
+whose independent global verification fails. ELF visibility is explicitly
+default: libbpf otherwise demotes hidden globals to static, including Linux IR
+definitions. The linker updates debug linkage to match the selected policy.
+Members without source debug
 signatures are refused instead of producing apparently global ELF functions
 without the BTF needed for independent checking. Referenced data remains IR
 for the existing state lowering; outside functions remain imports. This is not
@@ -21,6 +25,8 @@ sh tools/componentizer/component_link/build.sh .build/lk-component-linker/link
 
 `members.txt` contains exact LLVM function symbols, one per line. Repeat `--entry`
 for every existing component entry; their original program sections are preserved.
+`--entry-debug` adds missing BTF/debug metadata for generated `int(void *)`
+entries, including call locations, without changing member instructions.
 Without entries, output is callable member IR
 for S's entry generator, not a loadable program. `--scalar-diagnostic` instead
 generates a syscall carrier with selector plus five scalar arguments and a
@@ -57,11 +63,12 @@ ambiguous owners, missing/ambiguous BTF prototypes, and unequal or unknown
 shared read/write or callable interface type versions. A matching function
 prototype alone cannot bind different object layouts. It reports
 dependency-first SCC order for the
-full candidate graph and the importers requiring relinking after replacement.
+full candidate graph. Its historical importer-relink list describes the
+freplace experiment; the approved L1 path rebinds the exporter handle instead.
 SCCs are a proposed stub-first schedule, **not implemented dynamic cycles**.
 The current manifest is a discovery inventory, not an exclusive ownership proof.
 
-`loader.c` loads a selected export as a stock extension and binds it to one or
+The diagnostic `loader.c` loads a selected export as a stock extension and binds it to one or
 more compatible import stubs. Callers must first validate the manifest binding
 with `plan.binding`; the C API compares the actual source and target BTF
 function types and the kernel verifies the extension. This matters because
@@ -80,6 +87,11 @@ unsupported by stock freplace. L1 admission also rejects an extended program
 fresh importer therefore requires package-wide extension leases. The current
 loader does not implement those leases or epoch publication. The design now
 specifies the handle-bound L1 entry for general cross-component calls.
+The real-argument multi-entry compiler and atomic L1 package runner are now in
+`experiments/lk-component-linker/route.py` and `bundle-runner.c`. They reuse R's
+typed accessors and BusyBox oracle. A measured two-export package replaces,
+refuses stale publication and rolls back without reinstalling its native entry
+routes. General BPF import binding, cycles and stateful upgrades remain pending.
 
 Host diagnostics: `sh test-link.sh` and `python3 test_plan.py`. KVM reproduction
 and the admission-only cohort driver are in `experiments/lk-component-linker/`.
