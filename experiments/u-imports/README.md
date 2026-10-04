@@ -36,6 +36,14 @@ to admitted sleepable component programs. Other typed candidates still need
 ownership and effect contracts. Arena compat components provide isolation,
 not verification.
 
+For the per-function BusyBox cut, build `cut_register.c` with
+`tools/componentizer/imports/build-cut-register.sh` and pass the exact-image
+`vmlinux`, `stream/bindings.tsv`, output include, report TSV, and measured
+set capacity. It generates one standard component-only kfunc set for unique
+zero-argument scalar imports. The bounded current-branch set is included by
+`kernel/kernel/ebpfos/imports-generated.c`; its stock-verifier KVM results
+and the matching-source variant are in `CUT-KFUNC-REGISTRATION.md`.
+
 The current inventory is `results/u-imports-final-20261001/`. Its import set
 differs from the 117-name baseline because the arch port and dummy argument
 packing changed concurrently. The four-unit admission retry is in
