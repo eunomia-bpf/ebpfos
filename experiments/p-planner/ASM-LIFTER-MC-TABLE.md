@@ -280,3 +280,39 @@ were not found locally. The last complete same-image result is still
 **258 compiled / 100 stock-verifier admitted**, measured before this and the
 MUL/ADC step. Their compiled and admitted movement is **unknown**; the
 standalone preflight improvement does not establish either metric.
+
+## Hub-first locked CMPXCHG (2026-10-04)
+
+The canonical preflight's largest assigned hub is `prb_reserve`: 245 of the
+999 selected roots name it as their first unmapped reason. Its two form-873
+sites use a 64-bit old-value `lock cmpxchgq` after U removes `.smp_locks`
+metadata. P's existing parsed `CMPXCHG64rm` atomic compare-exchange now
+accepts LLVM MC's LOCK flag (0x10). The MC form probe models only the
+metadata removal for preflight; U remains responsible for modifying the
+actual asm call before P runs. The probe accepts form 873 and the previously
+ready 64-bit flag-output form 27; pointer-valued forms 26/28 remain on their
+existing path.
+
+Original native x86 and U-then-P lifted IR agree on 100,000 seeded
+matching/nonmatching inputs for the 64-bit locked old-value and flag-output
+forms. The fixture includes the original `.smp_locks` sequence, the former
+unlocked 32/64-bit forms, and two guarded negative cases. Lifted positive
+forms emitted BPF ELF. Raw: `results/p-asm-lifter-20261004/locked-cmpxchg/native-differential.log`.
+
+Using the frozen matching-image inventory and the same machine table as the
+canonical run, changing only form 873 to `ir_mc_lift` moves direct unmapped
+functions **815→802** and blocked closure functions **12,214→12,191**.
+Among the 999 selected roots, all **245** whose first reason was
+`prb_reserve` advance to another first reason; **0** become preflight-clear.
+The next reasons for those 245 are `__show_regs` (65),
+`flush_tlb_kernel_range` (60), `switch_mm_irqs_off` (58),
+`bpf_selem_unlink_nofail` (52), `___d_drop` (7), `refill_sheaf` (2), and
+`handle_mm_fault` (1). Across the full 20,802-function inventory, 23
+closures clear. This replay is a static counterfactual for the new rule;
+raw paired files are under `results/p-asm-lifter-20261004/locked-cmpxchg/`.
+
+The canonical KVM set still cannot run because both pinned matching-image
+inputs are missing. Its latest complete measured result is **258/999 BPF
+compiled and 100/999 stock-verifier admitted**, before this rule. Compiled
+and admitted movement from this landing is therefore **unknown**; 245
+advanced first failures are not 245 compiled objects or verifier admissions.

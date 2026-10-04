@@ -29,11 +29,40 @@ static Type *scalarType(StringRef name, LLVMContext &context) {
   return nullptr;
 }
 
+// Preflight sees the inventory before U runs. Model only U's removal of
+// .smp_locks metadata so the opcode probe sees the instruction P will get.
+// Actual IR still passes through u-section-conventions before p-x86-lower.
+static std::string afterSmpLocks(StringRef body) {
+  if (!body.contains(".smp_locks")) return body.str();
+  std::string result;
+  bool metadata = false;
+  size_t cursor = 0;
+  while (cursor < body.size()) {
+    size_t end = body.find('\n', cursor);
+    if (end == StringRef::npos) end = body.size();
+    StringRef line = body.slice(cursor, end).trim();
+    if (!metadata && line.starts_with(".pushsection") &&
+        line.drop_front(StringRef(".pushsection").size()).ltrim().starts_with(
+            ".smp_locks")) {
+      metadata = true;
+    } else if (metadata && line.starts_with(".pushsection")) {
+      return body.str();
+    } else if (metadata && line.starts_with(".popsection")) {
+      metadata = false;
+    } else if (!metadata) {
+      result += body.slice(cursor, end).str();
+      if (end < body.size()) result += '\n';
+    }
+    cursor = end + (end < body.size());
+  }
+  return metadata ? body.str() : result;
+}
+
 static void probe(const std::vector<std::string> &fields) {
   const std::string &id = fields[0];
   auto reject = [&] { std::cout << id << "\tno\t\n"; };
   if (fields[5] != "call") { reject(); return; }
-  std::string body = decode(fields[1]);
+  std::string body = afterSmpLocks(decode(fields[1]));
   std::string constraints = decode(fields[2]);
   std::string signature = decode(fields[3]);
   size_t open = signature.find(" (");

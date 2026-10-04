@@ -511,7 +511,12 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
       instructions.size() != 1)
     return false;
   const MCInst &instruction = instructions.front();
-  if (instruction.getFlags() || instruction.getNumOperands() != 6 ||
+  // LLVM 18 records LOCK as MCInst flag 0x10. CMPXCHG already becomes one
+  // sequentially consistent LLVM atomic operation for either prefix form.
+  constexpr unsigned lockPrefix = 0x10;
+  if ((instruction.getFlags() != 0 &&
+       instruction.getFlags() != lockPrefix) ||
+      instruction.getNumOperands() != 6 ||
       instructionInfo->getName(instruction.getOpcode()) !=
           "CMPXCHG" + std::to_string(bits) + "rm" ||
       !instruction.getOperand(0).isReg() ||

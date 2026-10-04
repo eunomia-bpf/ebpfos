@@ -20,6 +20,17 @@ define i64 @lift_cmpxchg64_old(ptr %p, i64 %desired, i64 %expected) {
   %v = call i64 asm sideeffect "cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
   ret i64 %v
 }
+define i64 @lift_cmpxchg64_old_locked(ptr %p, i64 %desired, i64 %expected) {
+  %v = call i64 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
+  ret i64 %v
+}
+define i64 @lift_cmpxchg64_flag_locked(ptr %p, i64 %desired, i64 %expected, ptr %flag) {
+  %v = call { i8, i64 } asm sideeffect "lock cmpxchgq $3, $1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, ptr elementtype(i64) %p, i64 %expected)
+  %ok = extractvalue { i8, i64 } %v, 0
+  store i8 %ok, ptr %flag
+  %old = extractvalue { i8, i64 } %v, 1
+  ret i64 %old
+}
 define i32 @lift_cmpxchg32_flag(ptr %p, i32 %desired, i32 %expected, ptr %flag) {
   %v = call { i8, i32 } asm sideeffect "cmpxchgl $3, $1", "={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %desired, ptr elementtype(i32) %p, i32 %expected)
   %ok = extractvalue { i8, i32 } %v, 0
@@ -38,10 +49,6 @@ define i64 @different_memory(ptr %write, ptr %read, i64 %desired, i64 %expected)
   %v = call i64 asm sideeffect "cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %write, i64 %desired, i64 %expected, ptr elementtype(i64) %read)
   ret i64 %v
 }
-define i64 @locked_memory(ptr %p, i64 %desired, i64 %expected) {
-  %v = call i64 asm sideeffect "lock cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
-  ret i64 %v
-}
 define i64 @unknown_clobber(ptr %p, i64 %desired, i64 %expected) {
   %v = call i64 asm sideeffect "cmpxchgq $2, $1", "={ax},=*m,r,0,*m,~{r14},~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %desired, i64 %expected, ptr elementtype(i64) %p)
   ret i64 %v
@@ -55,6 +62,10 @@ extern u64 lift_cmpxchg64_flag(u64 *, u64, u64, unsigned char *);
 extern u64 native_cmpxchg64_flag(u64 *, u64, u64, unsigned char *);
 extern u64 lift_cmpxchg64_old(u64 *, u64, u64);
 extern u64 native_cmpxchg64_old(u64 *, u64, u64);
+extern u64 lift_cmpxchg64_old_locked(u64 *, u64, u64);
+extern u64 native_cmpxchg64_old_locked(u64 *, u64, u64);
+extern u64 lift_cmpxchg64_flag_locked(u64 *, u64, u64, unsigned char *);
+extern u64 native_cmpxchg64_flag_locked(u64 *, u64, u64, unsigned char *);
 extern u32 lift_cmpxchg32_flag(u32 *, u32, u32, unsigned char *);
 extern u32 native_cmpxchg32_flag(u32 *, u32, u32, unsigned char *);
 extern u32 lift_cmpxchg32_old(u32 *, u32, u32);
@@ -81,6 +92,18 @@ int main(void) {
     if (left_old != right_old || left != right) {
       fprintf(stderr, "CMPXCHG64rm old mismatch at %u\n", i); return 1;
     }
+    left = right = initial;
+    left_old = lift_cmpxchg64_old_locked(&left, desired, expected);
+    right_old = native_cmpxchg64_old_locked(&right, desired, expected);
+    if (left_old != right_old || left != right) {
+      fprintf(stderr, "CMPXCHG64rm locked old mismatch at %u\n", i); return 1;
+    }
+    left = right = initial; left_ok = right_ok = 0;
+    left_old = lift_cmpxchg64_flag_locked(&left, desired, expected, &left_ok);
+    right_old = native_cmpxchg64_flag_locked(&right, desired, expected, &right_ok);
+    if (left_ok != right_ok || left_old != right_old || left != right) {
+      fprintf(stderr, "CMPXCHG64rm locked flag mismatch at %u\n", i); return 1;
+    }
     u32 initial32 = (u32)random_word();
     u32 expected32 = (i & 1) ? initial32 : (u32)random_word();
     u32 desired32 = (u32)random_word();
@@ -98,7 +121,7 @@ int main(void) {
       fprintf(stderr, "CMPXCHG32rm old mismatch at %u\n", i); return 1;
     }
   }
-  puts("CMPXCHG32rm/64rm flag/old: 100000 native differential inputs each");
+  puts("CMPXCHG32rm/64rm flag/old, locked 64 old/flag: 100000 native differential inputs each");
 }
 '''
 
@@ -118,10 +141,16 @@ def main():
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
+        run("clang++", "-fPIC", "-shared",
+            ROOT / "tools/componentizer/sections/pass.cpp", "-o",
+            out / "sections.so", *flags, "-Wl,-z,defs")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "native.ll", "-o", out / "native.o")
+        run("opt", "-load-pass-plugin=" + str(out / "sections.so"),
+            "-passes=u-section-conventions,verify", "-S", out / "input.ll",
+            "-o", out / "sections.ll")
         run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
+            "-passes=p-x86-lower,verify", "-S", out / "sections.ll", "-o",
             out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
         if ' asm ' in (out / "lifted.ll").read_text():
             raise RuntimeError("CMPXCHG64rm remained inline assembly")
@@ -130,7 +159,7 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if (out / "negative-lifted.ll").read_text().count(' asm ') != 3:
+        if (out / "negative-lifted.ll").read_text().count(' asm ') != 2:
             raise RuntimeError("a guarded CMPXCHG form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")
