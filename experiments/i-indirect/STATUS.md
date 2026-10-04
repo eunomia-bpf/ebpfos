@@ -1,5 +1,11 @@
 # Indirect-call lane
 
+Latest cut loader step (2026-10-04, Step 14): **867 compiled / 174 admitted**
+on the pinned 1,031-function cohort and matching-source generated-registration
+image. Generic map export emission removes all **119** static-map first
+failures. Admissions and composed count do not increase; later barriers
+include **68** bad native-data relocations and **29** missing extern BTF names.
+
 Latest completed paired canonical result (Step 5): **276 compiled / 109 admitted / 999 functions**,
 versus Step 4 **272 / 96** (**+4 / +13**), and frozen original control **257 / 94**
 (**+19 / +15**). Fourteen admissions are gained and one is lost versus Step 4.
@@ -694,3 +700,62 @@ composed gain** versus Step 11, and it was reverted. Tested-object selection
 **+0 compiled / +1 admitted / +0 composed gain** versus the coordinator's
 868/198 selection. Composed BusyBox was not rerun; no new composed
 participation is claimed. Arena compatibility isolates; it does not verify.
+
+## Step 14: generic map export emission in cut mode
+
+The 119 `unsupported map linkage static` rows in V's published cut table
+all named `i_native_calls`. Their objects predate the driver's counter
+public-API repair. Hard-coded public-API lists also cannot cover arbitrary
+live maps after internalization. The common ELF emission step now exports
+all map definitions in `.maps`/`maps`: `normalize_map_exports.py` sets the
+ELF symbol binding and BTF VAR storage linkage to allocated global. It does
+not retain dead maps, split sections, change map contents or type layouts,
+rewrite instructions, change call structure, or change verifier behavior.
+The rule runs after every successful backend path, including retries.
+
+The paired measurement applies that same emission rule to V's frozen
+1,031-function selection, preserving all compiler outcomes and replacing
+only objects requiring exports. **121 objects** need normalization: the
+119 first failures and two maps obscured by other first barriers. The
+experiment compares executable sections and map contents byte for byte.
+All **867 compiled** objects were loaded again in nine completed four-vCPU
+KVM batches, on the same matching-source generated-registration image,
+SHA-256 `290bfa776d8feb92106ecd7426152d8d6f0d9b8bd373e8afb63cc213b984bab6`.
+This is a paired loader-emission measurement, not a fresh IR codegen census
+or an exact-original-image claim. Source IR remains pinned `f696333e3`.
+
+Result: **867 compiled / 174 admitted**, with exactly the same admitted
+functions as V's updated selection. V independently added one admission
+after the coordinator's 867/173 table; lane I adds zero. Static-map first
+failures move **119 → 0**. Bad native-data relocation first failures move
+**53 → 68** because 15 were hidden behind the map error; missing extern
+BTF remains **29**. Of the former 119 rows, the next barriers are 52 emitted
+instruction/form failures, 20 denied native imports, 15 data relocations,
+eight scalar dereferences, seven loader diagnostics, six bounds/loop
+failures, five map-ownership errors, four unsupported call ABIs, one
+read-only access and one interleaved verifier diagnostic. These are real
+later failures, not new admissions. The full first-barrier table has 62
+`callx` errors; dispatch retries are the next experiment.
+Raw: `results/i-loader-20261004/map-exports/`, `map-exports-guest/`,
+`map-exports-decision-table.tsv`, and `map-exports-summary.json`.
+Reproduce the selected emission with `normalize-cut-maps.py --cut
+results/v-cut-forms-20261004/r11-selected --out <output>`, then load with
+`experiments/u-imports/load_cut_set.py` and the image above.
+
+The host regression uses two arbitrary live static maps, confirms unused
+map removal and idempotence, and checks unchanged code/data. On that same
+registration image, the static fixture fails libbpf open and its repaired
+object passes the stock verifier (`arbitrary-maps-guest/guest.log`). A
+separate execution-enabled diagnostic image runs all six dispatch cases
+again after intentionally internalizing and repairing the native-call map:
+compiled callbacks return 24 and 21, one actual native call increments the
+counter once, null/foreign calls fault, and an unmatched live Linux static
+key faults. Candidate sets are three targets for each of the two fixture
+sites; source candidate sets in the cut selection are unchanged because
+its executable sections are unchanged. Raw: `dispatch-fixture/guest.log`;
+that diagnostic image is `cdac923fc6cc1b94521334c93f4d0acbc076b8773fc0fa83b91bb82d5a462316`
+and does not contribute canonical BusyBox functions.
+
+Measured movement for this step: **+0 compiled / +0 admitted / +0 composed**
+against the paired 867/174 cut. No composed BusyBox run was performed.
+Arena compatibility supplies isolation, not verification.

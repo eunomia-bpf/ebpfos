@@ -496,7 +496,14 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
     else:
         obj = base / "objects" / (ident + ".o")
         if obj.exists() and obj.read_bytes()[:4] == b"\x7fELF":
-            if normalize_btf_lines:
+            revised = folder / "map-exports.o"
+            rc = command(["python3", ROOT / "tools/componentizer/whole_kernel/normalize_map_exports.py",
+                          obj, revised], folder / "map-exports.log")
+            if rc:
+                result["first_failure"] = "map_export_normalize_failed"
+            else:
+                revised.replace(obj)
+            if normalize_btf_lines and not result["first_failure"]:
                 revised = folder / "normalized.o"
                 rc = command(["python3", ROOT / "tools/componentizer/whole_kernel/normalize_btf_ext.py",
                               obj, revised], folder / "btf-lines.log")
