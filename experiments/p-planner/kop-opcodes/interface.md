@@ -126,6 +126,16 @@ may treat another control-register number as CR3. CR writes remain unready.
 Each service and native sequence is compared inside one loaded BPF program in
 the four-vCPU oracle.
 
+For the closure hubs, P's `mov $0,%cr3` is `MOV64cr` with concrete CR3 bytes
+`0f22d8`; CR4 is `0f22e0`. The source `.byte 0x0f,0x01,0xfe` and
+`.byte 0x0f,0x01,0xff` forms are `INVLPGB64` and `TLBSYNC`, distinct from
+the ready `INVLPG` descriptor. The candidate manifest also binds
+`INVPCID64`, `RDPKRUr`, and `WRPKRUr`. All remain
+`semantic_proof_needed`; P should retain them as explicit stops. A CR write
+recipe needs verifier-visible validity and authority for the new page table,
+not only a scalar argument. Hardware feature alternatives must be selected
+before P asks for a KOperation.
+
 Standalone `cli`, `sti`, arbitrary `popf`, MSR, CR writes, remaining TLB operations,
 XSAVE/XRSTOR, HLT/MWAIT, port I/O, and STAC/CLAC still need an eBPF proof model
 or typed L1 effect service. A `return_zero` proof for any of these would be

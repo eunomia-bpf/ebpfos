@@ -388,3 +388,35 @@ the canonical matching-image retry. Its build inputs and hashes are in
 `results/p-kop-opcodes/q-canonical-restore-inputs.txt`; raw build output is
 `results/p-kop-opcodes/q-canonical-restore-build.log`. The earlier four-vCPU
 ordinary result and the last completed combined result above stand unchanged.
+
+## Closure hub triage (2026-10-04)
+
+The full-featured canonical preflight in
+`results/m2-canonical-fullfeatures-20261003/` attributes the first
+`unmapped_x86_operation` stop to `switch_mm_irqs_off` for **112** executed
+roots (one is the hub itself), `flush_tlb_kernel_range` for **33** (none is
+the hub), and `flush_tlb_mm_range` for **29** (one is the hub). The two flush
+sets are disjoint, giving **62** roots, and the three hub groups total **174**
+distinct roots. `handle_mm_fault` accounts for **9** more roots (one self);
+`arch_set_user_pkey_access` accounts for **5** (none self). These are first
+reason counts, not guaranteed admission gains if one opcode is fixed.
+
+Decoding `whole-forms.tsv` for the hub bodies shows `mov $0,%cr3` in
+`switch_mm_irqs_off` (LLVM MC `MOV64cr`, concrete CR3 encoding `0f22d8`).
+The flush bodies contain the raw bytes `0f01fe` and `0f01ff`, which LLVM MC
+identifies as `INVLPGB64` and `TLBSYNC`; they also have per-CPU asm, `rsp`
+intrinsics, and alternatives. `handle_mm_fault` contains `RDPKRUr` in its
+own body, while `arch_set_user_pkey_access` contains `RDPKRUr` and `WRPKRUr`.
+The candidate table now records these concrete encodings,
+CR4 write, and `INVPCID64` as unready. The generated live descriptor header
+is byte-identical to the preceding one. **This landing unblocks zero roots.**
+
+The stock verifier currently has no proof that an arbitrary scalar is a
+valid CR3/CR4 value or that a BPF program may persistently switch address
+spaces. A typed scalar kfunc alone would not establish that property.
+`INVLPGB`, `TLBSYNC`, `INVPCID`, and PKRU instructions also lack host CPU
+feature flags in `/proc/cpuinfo`, so this four-vCPU KVM host cannot execute
+those native instructions. No descriptor was promoted without a checked
+proof and native four-vCPU execution. The prior `INVLPG` descriptor remains
+ready for a verifier-visible pointer operand; it does not model the encoded
+`INVLPGB` operation.

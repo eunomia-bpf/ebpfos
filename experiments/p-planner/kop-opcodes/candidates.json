@@ -13,8 +13,11 @@
   {"family": "control_register", "bound_assembly": "mov %cr2, %rax"},
   {"family": "control_register", "bound_assembly": "mov %cr4, %rax"},
   {"family": "control_register", "bound_assembly": "mov %rax, %cr3"},
+  {"family": "control_register", "bound_assembly": "mov %rax, %cr4"},
   {"family": "tlb", "bound_assembly": "invlpg (%rdi)"},
   {"family": "tlb", "bound_assembly": "invpcid (%rdi), %rax"},
+  {"family": "tlb", "bound_assembly": "invlpgb"},
+  {"family": "tlb", "bound_assembly": "tlbsync"},
   {"family": "cache", "bound_assembly": "clflush (%rdi)"},
   {"family": "cache", "bound_assembly": "clflushopt (%rdi)"},
   {"family": "cache", "bound_assembly": "clwb (%rdi)"},
@@ -30,6 +33,8 @@
   {"family": "port_io", "bound_assembly": "outb %al, %dx"},
   {"family": "access_control", "bound_assembly": "stac"},
   {"family": "access_control", "bound_assembly": "clac"},
+  {"family": "pkru", "bound_assembly": "rdpkru"},
+  {"family": "pkru", "bound_assembly": "wrpkru"},
   {"family": "register_intrinsic", "intrinsic": "llvm.read_register.i64", "register": "rsp"},
   {"family": "register_intrinsic", "intrinsic": "llvm.write_register.i64", "register": "rsp"}
 ]

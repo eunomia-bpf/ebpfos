@@ -165,6 +165,31 @@ class GeneratorTest(unittest.TestCase):
                             "stack_ownership_and_continuation_proof"
                             for row in rows[3:]))
 
+    def test_hub_system_instructions_are_bound_but_unready(self):
+        recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
+        candidates = pathlib.Path(__file__).with_name("candidates.json")
+        with tempfile.TemporaryDirectory() as temporary:
+            output = pathlib.Path(temporary) / "candidates.tsv"
+            emit_candidates(candidates, recipes, output, "llvm-mc")
+            with output.open() as stream:
+                rows = {row["bound_assembly"]: row for row in
+                        csv.DictReader(stream, delimiter="\t")}
+        expected = {
+            "mov %rax, %cr3": ("MOV64cr", "0f22d8"),
+            "mov %rax, %cr4": ("MOV64cr", "0f22e0"),
+            "invpcid (%rdi), %rax": ("INVPCID64", "660f388207"),
+            "invlpgb": ("INVLPGB64", "0f01fe"),
+            "tlbsync": ("TLBSYNC", "0f01ff"),
+            "rdpkru": ("RDPKRUr", "0f01ee"),
+            "wrpkru": ("WRPKRUr", "0f01ef"),
+        }
+        for assembly, (opcode, encoding) in expected.items():
+            with self.subTest(assembly=assembly):
+                row = rows[assembly]
+                self.assertEqual((row["mc_opcode"], row["encoding_hex"]),
+                                 (opcode, encoding))
+                self.assertEqual(row["descriptor_status"], "semantic_proof_needed")
+
 
 if __name__ == "__main__":
     unittest.main()
