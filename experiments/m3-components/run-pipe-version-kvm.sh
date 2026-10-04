@@ -83,6 +83,11 @@ source = source.replace(needle, '''if [ "$rc" -eq 0 ]; then
   rc=$?
   echo "G_PIPE_VERSION_RC $rc"
 fi
+if [ "$rc" -eq 0 ]; then
+  /bin/g-pipe-version --fault
+  rc=$?
+  echo "G_PIPE_VERSION_FAULT_RC $rc"
+fi
 /bin/g-exit "$rc"
 ''')
 path.write_text(source)
@@ -101,5 +106,8 @@ printf '%s\n' "$rc" > "$run/qemu-exit-code.txt"
 test "$rc" -eq 1
 grep -q '^G_PIPE_VERSION_RC 0' "$run/guest.log"
 grep -q '^G_PIPE_VERSION_ROLLBACK' "$run/guest.log"
+grep -q '^G_PIPE_VERSION_FAULT migrated=' "$run/guest.log"
+grep -q '^G_PIPE_VERSION_FAULT_ROLLBACK' "$run/guest.log"
+grep -q '^G_PIPE_VERSION_FAULT_RC 0' "$run/guest.log"
 grep -q '^G_GUEST_EXIT status=0' "$run/guest.log"
 printf 'G_PIPE_VERSION_RUN=%s QEMU_RC=%s\n' "$run" "$rc"

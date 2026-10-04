@@ -168,9 +168,10 @@ out:
 	return rc;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
 	static const char payload[] = "buffered-data";
+	int inject_fault = argc == 2 && !strcmp(argv[1], "--fault");
 	struct gm_live_arena live;
 	struct g_export_request request = {};
 	struct queued_write call = {};
@@ -181,8 +182,9 @@ int main(void)
 	uint64_t epoch = 0x12345678, zero = 0;
 	char received[sizeof(payload)] = {};
 	int route = -1, migrate = -1, pipefd[2] = {-1, -1}, rc = 1;
-	int attached = 0, quiesced = 0, writer_started = 0;
+	int attached = 0, quiesced = 0, writer_started = 0, faulted = 0;
 
+	if (argc != (inject_fault ? 2 : 1)) return 2;
 	if (GM_ADDED_SIZE != sizeof(epoch) || GM_OBSERVED_SIZE != 4)
 		return 2;
 	if (gm_live_arena_open(&live, 4)) return 1;
@@ -221,11 +223,22 @@ int main(void)
 	    array.count * GM_NEW_SIZE > BLOB_BYTES - destination)
 		goto out;
 	memcpy(upgraded, original, request.used);
-	for (uint32_t i = 0; i < array.count; i++)
+	for (uint32_t i = 0; i < array.count; i++) {
+		if (inject_fault && i == array.count / 2) {
+			if (gm_migrate_generated(original + array.start + i * GM_OLD_SIZE,
+						 GM_OLD_SIZE,
+						 upgraded + destination + i * GM_NEW_SIZE,
+						 GM_NEW_SIZE - 1) != -EINVAL) goto out;
+			printf("G_PIPE_VERSION_FAULT migrated=%u error=EINVAL\n", i);
+			faulted = 1;
+			break;
+		}
 		if (gm_migrate_generated(original + array.start + i * GM_OLD_SIZE,
 					 GM_OLD_SIZE,
 					 upgraded + destination + i * GM_NEW_SIZE,
 					 GM_NEW_SIZE)) goto out;
+	}
+	if (faulted) goto rollback;
 	child_offset = destination + array.selected * GM_NEW_SIZE;
 	if (memcmp(upgraded + child_offset + GM_ADDED_OFFSET,
 		   &zero, sizeof(zero))) goto out;
@@ -243,6 +256,7 @@ int main(void)
 	printf("G_PIPE_VERSION_STAGE from=%s to=%s length=%zu owner=%u child=%u migrated=%u\n",
 	       GM_FROM_VERSION, GM_TO_VERSION, sizeof(payload) - 1, root_offset,
 	       origin + child_offset, array.count);
+rollback:
 	if (atomic_load(&call.done)) goto out;
 	if (ioctl(migrate, G_RELEASE) ||
 	    route_call(route, pipefd[0], EBPFOS_FOPS_ROUTE_IOC_RESUME, 0) ||
@@ -253,8 +267,8 @@ int main(void)
 	if (join_error || call.result != 1) goto out;
 	if (read(pipefd[0], received, sizeof(payload)) != sizeof(payload) ||
 	    memcmp(received, "buffered-data!", sizeof(payload))) goto out;
-	printf("G_PIPE_VERSION_ROLLBACK native_bytes=%zu candidate_discarded=1\n",
-	       sizeof(payload));
+	printf("G_PIPE_VERSION_%s native_bytes=%zu candidate_discarded=1\n",
+	       faulted ? "FAULT_ROLLBACK" : "ROLLBACK", sizeof(payload));
 	rc = 0;
 out:
 	if (rc) printf("G_PIPE_VERSION_FAIL errno=%d\n", errno);

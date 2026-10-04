@@ -23,8 +23,15 @@ incremented both in the staged copy; read-back returned the updated XOR. A
 write to the same pipe stayed blocked behind the route gate. After abort, the
 native pipe returned the original 13 bytes followed by that writer's byte.
 The guest reported `G_PIPE_VERSION_RC 0` and `G_GUEST_EXIT status=0`. Raw:
-`results/m3-pipe-version-graph-20261004/guest.log`, `versions.json`,
+`results/m3-pipe-version-fault-20261004/guest.log`, `versions.json`,
 `canonical-match.json`, and `qemu-exit-code.txt`.
+
+The same guest ran an injected failure on a fresh live pipe. After migrating
+eight of 16 entries, the generated migration rejected a one-byte-short
+destination for the ninth entry with `-EINVAL`. No candidate graph was
+installed. G released the export and resumed the gated route; the blocked
+writer completed, and the native read returned all 14 expected bytes.
+`G_PIPE_VERSION_FAULT_RC 0` records this rollback check in the same log.
 
 This ties the migration layout to a type in the pinned manifest. The guest
 uses G's migration-enabled kernel variant; the layout hash comparison checks
