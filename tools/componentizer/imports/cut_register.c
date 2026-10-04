@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Generate one stock kfunc set for exact-image, zero-argument scalar imports. */
+/* Generate one stock kfunc set from exact-image import prototypes. */
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <linux/btf.h>
@@ -13,6 +13,10 @@ struct import {
 	unsigned sites;
 	unsigned btf_id;
 	unsigned btf_matches;
+	unsigned admitted_roots;
+	unsigned denied_roots;
+	const char *status;
+	unsigned flags;
 };
 
 static int by_name(const void *left, const void *right)
@@ -21,14 +25,90 @@ static int by_name(const void *left, const void *right)
 		      ((const struct import *)right)->name);
 }
 
-static const struct btf_type *plain(const struct btf *btf, unsigned id)
+static const struct btf_type *qualified(const struct btf *btf, unsigned id,
+					bool *is_const, bool *is_rcu,
+					bool *is_foreign)
 {
 	const struct btf_type *type = btf__type_by_id(btf, id);
 	while (type && (btf_is_typedef(type) || btf_is_const(type) ||
 		       btf_is_volatile(type) || btf_is_restrict(type) ||
-		       btf_is_type_tag(type)))
+		       btf_is_type_tag(type))) {
+		if (btf_is_const(type)) *is_const = true;
+		if (btf_is_type_tag(type)) {
+			const char *tag = btf__name_by_offset(btf, type->name_off);
+			if (!strcmp(tag, "rcu")) *is_rcu = true;
+			else *is_foreign = true;
+		}
 		type = btf__type_by_id(btf, type->type);
+	}
 	return type;
+}
+
+static const char *classify(const struct btf *btf, const struct btf_type *proto,
+			    bool pointer_tags_present, unsigned *flags)
+{
+	const struct btf_type *result;
+	bool is_const = false, is_rcu = false, is_foreign = false;
+	int width;
+	if (!proto || !btf_is_func_proto(proto)) return "invalid_proto";
+	if (btf_vlen(proto) > 5) return "wide_abi";
+	result = qualified(btf, proto->type, &is_const, &is_rcu, &is_foreign);
+	if (!result || is_foreign) return "foreign_pointer";
+	if (btf_is_ptr(result)) {
+		if (!pointer_tags_present) return "missing_pointer_tags";
+		const struct btf_type *pointee = qualified(btf, result->type,
+					&is_const, &is_rcu, &is_foreign);
+		if (!pointee || is_foreign) return "foreign_pointer";
+		if (!is_rcu || !btf_is_struct(pointee))
+			return "pointer_return_needs_lifetime";
+		*flags = 1; /* Emit KF_RET_NULL | KF_RCU_PROTECTED. */
+	} else if (!proto->type || !(btf_is_int(result) ||
+				      btf_is_enum(result) ||
+				      btf_is_enum64(result)))
+		return "unsupported_return";
+	if (proto->type && !btf_is_ptr(result)) {
+		width = btf__resolve_size(btf, proto->type);
+		if (width < 1 || width > 8) return "unsupported_return";
+	}
+	const struct btf_param *args = btf_params(proto);
+	for (unsigned i = 0; i < btf_vlen(proto); i++) {
+		const struct btf_type *arg;
+		is_const = is_rcu = is_foreign = false;
+		arg = qualified(btf, args[i].type, &is_const, &is_rcu,
+				&is_foreign);
+		if (!arg || is_foreign || is_rcu) return "foreign_pointer";
+		if (btf_is_ptr(arg)) {
+			if (!pointer_tags_present) return "missing_pointer_tags";
+			is_const = false;
+			const struct btf_type *pointee = qualified(btf, arg->type,
+					&is_const, &is_rcu, &is_foreign);
+			if (!pointee || is_foreign || is_rcu)
+				return "foreign_pointer";
+			/* A mutable pointer can transfer a ref or lock state, which
+			 * a prototype alone cannot describe to the verifier. */
+			if (!is_const) return "mutable_pointer_needs_effect";
+			if (!(btf_is_struct(pointee) || btf_is_int(pointee) ||
+			      btf_is_enum(pointee)))
+				return "pointer_needs_size_or_type";
+		} else {
+			width = btf__resolve_size(btf, args[i].type);
+			if (!(btf_is_int(arg) || btf_is_enum(arg) ||
+			      btf_is_enum64(arg)) || width < 1 || width > 8)
+				return "unsupported_argument";
+		}
+	}
+	return "eligible";
+}
+
+static int by_priority(const void *left, const void *right)
+{
+	const struct import *a = left, *b = right;
+	if (a->admitted_roots != b->admitted_roots)
+		return a->admitted_roots < b->admitted_roots ? 1 : -1;
+	if (a->denied_roots != b->denied_roots)
+		return a->denied_roots < b->denied_roots ? 1 : -1;
+	if (a->sites != b->sites) return a->sites < b->sites ? 1 : -1;
+	return strcmp(a->name, b->name);
 }
 
 static int identifier(const char *name)
@@ -44,14 +124,15 @@ int main(int argc, char **argv)
 {
 	struct import *imports = NULL;
 	size_t count = 0, capacity = 0, admitted = 0;
+	bool pointer_tags_present = false;
 	struct btf *btf;
 	FILE *manifest, *output, *report;
 	char *line = NULL;
 	size_t line_size = 0;
 	char *end;
 	unsigned long max_entries;
-	if (argc != 6) {
-		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries\n", argv[0]);
+	if (argc != 6 && argc != 7) {
+		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv]\n", argv[0]);
 		return 2;
 	}
 	max_entries = strtoul(argv[5], &end, 10);
@@ -87,55 +168,59 @@ int main(int argc, char **argv)
 			imports[unique++] = imports[i];
 		}
 	}
+	if (argc == 7) {
+		FILE *priority = fopen(argv[6], "r");
+		if (!priority || getline(&line, &line_size, priority) < 0)
+			return 1;
+		while (getline(&line, &line_size, priority) >= 0) {
+			char *save = NULL, *name = strtok_r(line, "\t", &save);
+			char *admitted = strtok_r(NULL, "\t", &save);
+			char *denied = strtok_r(NULL, "\t\r\n", &save);
+			struct import key, *match;
+			if (!name || !admitted || !denied) return 1;
+			key.name = name;
+			match = bsearch(&key, imports, unique, sizeof(*imports), by_name);
+			if (!match) continue;
+			match->admitted_roots = strtoul(admitted, NULL, 10);
+			match->denied_roots = strtoul(denied, NULL, 10);
+		}
+		fclose(priority);
+	}
 	for (unsigned id = 1; id < btf__type_cnt(btf); id++) {
 		const struct btf_type *type = btf__type_by_id(btf, id);
 		struct import key, *match;
+		if (type && btf_is_type_tag(type)) pointer_tags_present = true;
 		if (!type || !btf_is_func(type)) continue;
 		key.name = (char *)btf__name_by_offset(btf, type->name_off);
 		match = bsearch(&key, imports, unique, sizeof(*imports), by_name);
 		if (match) { match->btf_id = id; match->btf_matches++; }
 	}
-	fprintf(report, "symbol\tsites\tbtf_id\tstatus\n");
-	fprintf(output, "/* Generated from exact-image cut bindings and BTF. */\n"
-		"BTF_KFUNCS_START(ebpfos_cut_scalar_ids)\n");
+	/* Select by observed cut sites within the kernel's existing per-hook
+	 * capacity; a single set does not increase that capacity. */
 	for (size_t i = 0; i < unique; i++) {
-		const struct btf_type *function, *proto, *result;
-		int width;
-		const char *status = "eligible";
-		if (imports[i].btf_matches != 1) status = "ambiguous_or_missing_btf";
-		function = btf__type_by_id(btf, imports[i].btf_id);
-		proto = function ? btf__type_by_id(btf, function->type) : NULL;
-		result = proto ? plain(btf, proto->type) : NULL;
-		width = proto ? btf__resolve_size(btf, proto->type) : -1;
-		if (!strcmp(status, "eligible") &&
-		    (!proto || !btf_is_func_proto(proto) || btf_vlen(proto) ||
-		     !result || !(btf_is_int(result) || btf_is_enum(result) ||
-		                  btf_is_enum64(result)) ||
-		     width < 1 || width > 8))
-			status = "needs_effect_contract";
+		const struct btf_type *function = btf__type_by_id(btf, imports[i].btf_id);
+		const struct btf_type *proto = function ? btf__type_by_id(btf, function->type) : NULL;
+		imports[i].status = imports[i].btf_matches == 1 ?
+			classify(btf, proto, pointer_tags_present,
+				 &imports[i].flags) : "ambiguous_or_missing_btf";
+	}
+	qsort(imports, unique, sizeof(*imports), by_priority);
+	fprintf(report, "symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n");
+	fprintf(output, "/* Generated from exact-image cut bindings and BTF. */\n");
+	for (size_t i = 0; i < unique; i++) {
+		const char *status = imports[i].status;
 		if (!strcmp(status, "eligible") && admitted == max_entries)
 			status = "deferred_capacity";
-		fprintf(report, "%s\t%u\t%u\t%s\n", imports[i].name,
-			imports[i].sites, imports[i].btf_id, status);
+		fprintf(report, "%s\t%u\t%u\t%s\t%u\t%u\t%u\n", imports[i].name,
+			imports[i].sites, imports[i].btf_id, status, imports[i].flags,
+			imports[i].admitted_roots, imports[i].denied_roots);
 		if (strcmp(status, "eligible")) continue;
-		fprintf(output, "BTF_ID_FLAGS(func, %s, KF_SLEEPABLE)\n",
-			imports[i].name);
+		fprintf(output, "BTF_ID_FLAGS(func, %s, KF_SLEEPABLE%s)\n",
+			imports[i].name, imports[i].flags ?
+			" | KF_RET_NULL | KF_RCU_PROTECTED" : "");
 		admitted++;
 	}
-	fprintf(output, "BTF_KFUNCS_END(ebpfos_cut_scalar_ids)\n\n"
-		"static int ebpfos_cut_scalar_filter(const struct bpf_prog *prog, u32 id)\n"
-		"{\n\tif (!btf_id_set8_contains(&ebpfos_cut_scalar_ids, id))\n"
-		"\t\treturn 0;\n\treturn !prog || !prog->aux ||\n"
-		"\t       !prog->aux->ebpfos_component ||\n"
-		"\t       prog->type != BPF_PROG_TYPE_SYSCALL || !prog->sleepable;\n}\n"
-		"static const struct btf_kfunc_id_set ebpfos_cut_scalar_set = {\n"
-		"\t.owner = THIS_MODULE,\n\t.set = &ebpfos_cut_scalar_ids,\n"
-		"\t.filter = ebpfos_cut_scalar_filter,\n};\n"
-		"static int __init ebpfos_cut_scalar_init(void)\n"
-		"{\n\treturn register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,\n"
-		"\t\t\t\t\t &ebpfos_cut_scalar_set);\n}\n"
-		"late_initcall(ebpfos_cut_scalar_init);\n");
-	fprintf(stderr, "imports=%zu registered_zero_arg_scalar=%zu\n",
+	fprintf(stderr, "imports=%zu registered_typed=%zu\n",
 		unique, admitted);
 	for (size_t i = 0; i < unique; i++) free(imports[i].name);
 	free(imports); free(line); btf__free(btf);

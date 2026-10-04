@@ -39,10 +39,15 @@ not verification.
 For the per-function BusyBox cut, build `cut_register.c` with
 `tools/componentizer/imports/build-cut-register.sh` and pass the exact-image
 `vmlinux`, `stream/bindings.tsv`, output include, report TSV, and measured
-set capacity. It generates one standard component-only kfunc set for unique
-zero-argument scalar imports. The bounded current-branch set is included by
-`kernel/kernel/ebpfos/imports-generated.c`; its stock-verifier KVM results
-and the matching-source variant are in `CUT-KFUNC-REGISTRATION.md`.
+set capacity. It emits exact-BTF IDs for scalar imports and for pointers
+whose BTF qualifiers support a stock-verifier contract: trusted const
+arguments and RCU-protected nullable struct results. Mutable arguments,
+unowned results, unannotated buffers, and images without pointer type tags
+remain deferred. The generated IDs share the one syscall-hook set with the
+`fget`/`fput` reference pair. An optional priority TSV from
+`cut_priority.py` ranks registrations by marginal guest admissions and then
+first denied imports without changing the kernel's capacity. Results are in
+`CUT-KFUNC-REGISTRATION.md` and `CUT-TYPED-REGISTRATION.md`.
 
 For BTF-visible native calls wider than five arguments, rerun the cut with
 `run.py --wide-abi-fallback` and select only guest-admitted retry objects with
