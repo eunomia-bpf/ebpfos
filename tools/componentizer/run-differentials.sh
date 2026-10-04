@@ -14,6 +14,9 @@
 # rather than a silent gap in the aggregate.
 set -eu
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# plan/test.py does `from plan import ...`, which needs the componentizer dir
+# on sys.path regardless of the caller's cwd.
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"; export PYTHONPATH
 failed=0
 tests="
 plan/test_asm_lifter.py
@@ -34,6 +37,8 @@ plan/test_asm_xadd16.py
 plan/test_asm_xchg.py
 sections/test.py
 sections/test_alternative.py
+plan/test_dead_stackframes.py
+plan/test.py
 imports/test_machine_lower.py
 "
 for test in $tests; do
