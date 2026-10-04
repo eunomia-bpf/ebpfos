@@ -21,12 +21,16 @@ def main():
     parser.add_argument('--plugin', type=Path, required=True)
     parser.add_argument('--native-addresses', type=Path, required=True)
     parser.add_argument('--component-exports', type=Path)
+    parser.add_argument('--native-globals-plugin', type=Path,
+                        help='bind native linker-section globals before dispatch and ABI lowering')
     parser.add_argument('--driver-revision', required=True)
     parser.add_argument('--canonical', action='store_true')
     parser.add_argument('driver_args', nargs=argparse.REMAINDER)
     parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='pre-abi',
                         help='codegen runs after specialization; pre-abi uses source signatures')
     args = parser.parse_args()
+    if args.native_globals_plugin and args.dispatch_stage != 'pre-abi':
+        parser.error('native global binding must run before ABI lowering and optimization')
     driver_args = args.driver_args
     if driver_args and driver_args[0] == '--':
         driver_args = driver_args[1:]
@@ -49,7 +53,17 @@ def main():
     module = type(sys)('indirect_census_driver')
     module.__file__ = str(ROOT / 'tools/componentizer/whole_kernel/run.py')
     exec(compile(source, module.__file__, 'exec'), module.__dict__)
-    command = module.command
+    driver_command = module.command
+    def command(argv, log, env=None, timeout=120):
+        rc = driver_command(argv, log, env, timeout)
+        # LLVM's assembly fallback can leave hundreds of MB per broad
+        # dispatch. Once MC finishes, keep its diagnostics and object instead.
+        if str(argv[0]) == 'llvm-mc' and '-filetype=obj' in argv:
+            assembly = next((Path(str(part)) for part in argv
+                             if str(part).endswith('.s')), None)
+            if assembly is not None and assembly.is_relative_to(out):
+                assembly.unlink(missing_ok=True)
+        return rc
     if '--cut-native-callees' in driver_args:
         # Cut drivers dispatch their one-target imports in the same ABI stage.
         # Supply this plugin so discovered callbacks and cut imports share it.
@@ -99,12 +113,19 @@ def main():
         passes = next((i for i, value in enumerate(argv)
                        if str(value).startswith('-passes=') and
                        'ebpfos-arena-abi' in str(value)), None)
-        if str(argv[0]) != 'opt' or passes is None or \
-                'ebpfos-indirect-dispatch' in str(argv[passes]):
+        if str(argv[0]) != 'opt' or passes is None:
             return command(argv, log, env, timeout)
         argv = list(argv)
-        argv[passes] = '-passes=ebpfos-indirect-dispatch,' + str(argv[passes])[8:]
-        argv.insert(1, '-load-pass-plugin=' + str(args.plugin.resolve()))
+        if 'ebpfos-indirect-dispatch' not in str(argv[passes]):
+            argv[passes] = '-passes=ebpfos-indirect-dispatch,' + str(argv[passes])[8:]
+            argv.insert(1, '-load-pass-plugin=' + str(args.plugin.resolve()))
+        if args.native_globals_plugin:
+            # Bind shared state before internalization/O2 can mistake its
+            # initializer for component-owned data or specialize its loads.
+            passes = next(i for i, option in enumerate(argv)
+                          if str(option).startswith('-passes='))
+            argv[passes] = '-passes=ebpfos-native-globals,' + str(argv[passes])[8:]
+            argv.insert(1, '-load-pass-plugin=' + str(args.native_globals_plugin.resolve()))
         lowering_env = dict(env or os.environ,
                             EBPFOS_NATIVE_ADDRESSES=str(args.native_addresses.resolve()),
                             U_BOUND_PAIRS=value('--bound-pairs'))
@@ -121,6 +142,8 @@ def main():
             'ir': str(original_ir), 'plugin': str(args.plugin.resolve()),
             'addresses': str(args.native_addresses.resolve()),
             'driver_revision': args.driver_revision, 'dispatch_stage': args.dispatch_stage,
+            'native_globals_plugin': (str(args.native_globals_plugin.resolve())
+                                      if args.native_globals_plugin else None),
         }, indent=2) + '\n')
         annotated.unlink(missing_ok=True)
 

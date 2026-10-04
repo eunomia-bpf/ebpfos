@@ -135,27 +135,6 @@ static void describeAtomic8Effect(Module &M, FunctionCallee callee,
   debug.finalize();
 }
 
-static void describeAtomicXchg16Effect(Module &M, FunctionCallee callee) {
-  Function *effect = dyn_cast<Function>(callee.getCallee());
-  if (!effect || effect->getSubprogram()) return;
-  effect->setSection(".ksyms");
-  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
-  auto *unit = units && units->getNumOperands() ?
-      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("word atomic effect requires BTF debug metadata");
-  DIBuilder debug(M, true);
-  DIFile *file = unit->getFile();
-  DIType *word = debug.createBasicType("unsigned short", 16, dwarf::DW_ATE_unsigned);
-  DIType *ptr = debug.createPointerType(nullptr, 64);
-  DIType *size = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-  auto *type = debug.createSubroutineType(
-      debug.getOrCreateTypeArray({word, ptr, size, word}));
-  effect->setSubprogram(debug.createFunction(
-      file, effect->getName(), effect->getName(), file, 0, type, 0,
-      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
-  debug.finalize();
-}
-
 static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly);
@@ -1128,7 +1107,7 @@ struct Lower : PassInfoMixin<Lower> {
                 FunctionType::get(builder.getInt16Ty(),
                                   {builder.getPtrTy(), builder.getInt32Ty(),
                                    builder.getInt16Ty()}, false));
-            describeAtomicXchg16Effect(M, effect);
+            asm_lifter::describeAtomic16Effect(M, effect);
             replacement = builder.CreateCall(effect,
                 {call->getArgOperand(0), builder.getInt32(2),
                  call->getArgOperand(1)});

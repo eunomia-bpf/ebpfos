@@ -2,6 +2,7 @@
 #pragma once
 
 #include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Intrinsics.h"
 #include "llvm/IR/Metadata.h"
@@ -33,6 +34,27 @@
 
 namespace asm_lifter {
 using namespace llvm;
+
+static void describeAtomic16Effect(Module &module, FunctionCallee callee) {
+  Function *effect = dyn_cast<Function>(callee.getCallee());
+  if (!effect || effect->getSubprogram()) return;
+  effect->setSection(".ksyms");
+  NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  if (!unit) report_fatal_error("word atomic effect requires BTF debug metadata");
+  DIBuilder debug(module, true);
+  DIFile *file = unit->getFile();
+  DIType *word = debug.createBasicType("unsigned short", 16, dwarf::DW_ATE_unsigned);
+  DIType *ptr = debug.createPointerType(nullptr, 64);
+  DIType *size = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+  auto *type = debug.createSubroutineType(
+      debug.getOrCreateTypeArray({word, ptr, size, word}));
+  effect->setSubprogram(debug.createFunction(
+      file, effect->getName(), effect->getName(), file, 0, type, 0,
+      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+  debug.finalize();
+}
 
 struct RecordingStreamer final : MCStreamer {
   SmallVector<MCInst> instructions;
@@ -836,7 +858,10 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
                      std::string *liftedOpcode = nullptr) {
   if (!isa<CallInst>(call) || !call->getType()->isIntegerTy()) return false;
   unsigned bits = call->getType()->getIntegerBitWidth();
-  if (bits != 32 && bits != 64) return false;
+  if (bits != 16 && bits != 32 && bits != 64) return false;
+  StringRef scratch = bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12";
+  StringRef scratchText = bits == 16 ? "%r12w" :
+                          bits == 32 ? "%r12d" : "%r12";
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr, *delta = nullptr;
   unsigned argument = 0, outputs = 0;
@@ -857,7 +882,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
       if (outputs == 0 && !constraint.isIndirect && code == "r") {
-        bound.text = bits == 32 ? "%r12d" : "%r12";
+        bound.text = scratchText.str();
       } else if (outputs == 1 && constraint.isIndirect && code == "m" &&
                  argument < call->arg_size()) {
         memory = call->getArgOperand(argument++);
@@ -871,7 +896,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
       Value *value = call->getArgOperand(argument++);
       if (!constraint.isIndirect && code == "0" && !delta) {
         delta = value;
-        bound.text = bits == 32 ? "%r12d" : "%r12";
+        bound.text = scratchText.str();
       } else if (constraint.isIndirect && code == "m" && !duplicate) {
         duplicate = value;
         bound.text = "(%r11)";
@@ -909,7 +934,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
       !instruction.getOperand(0).isReg() ||
       !instruction.getOperand(1).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
-          (bits == 32 ? "R12D" : "R12") ||
+          scratch ||
       instruction.getOperand(0).getReg() !=
           instruction.getOperand(1).getReg() ||
       !instruction.getOperand(2).isReg() ||
@@ -936,9 +961,20 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     memory = gsCurrentCpuPointer(builder, memory);
     if (!memory) return false;
   }
-  Value *old = builder.CreateAtomicRMW(
-      AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
-      AtomicOrdering::SequentiallyConsistent);
+  Value *old;
+  if (bits == 16) {
+    FunctionCallee effect = call->getModule()->getOrInsertFunction(
+        "bpf_ebpfos_effect_atomic_fetch_add16",
+        FunctionType::get(builder.getInt16Ty(),
+                          {builder.getPtrTy(), builder.getInt32Ty(),
+                           builder.getInt16Ty()}, false));
+    describeAtomic16Effect(*call->getModule(), effect);
+    old = builder.CreateCall(effect, {memory, builder.getInt32(2), delta});
+  } else {
+    old = builder.CreateAtomicRMW(
+        AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
+        AtomicOrdering::SequentiallyConsistent);
+  }
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
   return true;

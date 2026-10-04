@@ -923,3 +923,88 @@ Measured dispatch movement against its paired control: **+0 compiled /
 retry and zero admissions, without changing selected cohort counts. There
 was no composed BusyBox run or new workload D_L result. Arena compatibility
 provides isolation, not verification.
+
+
+## Step 17: live native globals and valid full-LTO BTF metadata
+
+The generic `ebpfos-native-globals` pass turns initialized globals in unsupported
+native linker sections into typed `.ksyms` imports before dispatch, ABI packing
+and optimization. It uses the matching image's unique symbol inventory and the
+source debug type. It does not snapshot shared state. Immutable constants with
+LLVM `global_unnamed_addr` can use `.rodata`; unresolved names or missing debug
+types remain diagnosed. The pass is opt-in through the indirect driver.
+Reproduction and compiler metadata patch:
+[`NATIVE-GLOBALS.md`](../../tools/componentizer/whole_kernel/NATIVE-GLOBALS.md).
+
+The stock kernel initially rejected the global-variable BTF emitted by upstream
+pahole v1.28: discarded objects, stale pre-LTO extents and duplicate definitions
+from multiple CUs overlapped DATASEC entries. The generic encoder patch requires
+a matching ELF OBJECT name, section, address and exact storage size, and emits
+an identical DATASEC placement once. It preserves native instructions and source
+types; it leaves unavailable or stale types unavailable. The accepted image has
+**8,792 BTF VAR records**. Compiler identity is **pahole v1.28 plus the linked
+patch**, not unmodified pahole. No kernel verifier rule or budget changed.
+Upstream's filtered string-variable names, function-local statics and
+assembly-only variables still need real metadata providers.
+
+Image SHA-256 is
+`2b51c42eb9ffe0d32454196a5f6b2fbf32b6560d4a78ff4f4f3606baf0875e5c`.
+This is a matching-source metadata/18-scalar-registration variant of
+`f696333e3`, not the original canonical image. The only configuration difference
+is `CONFIG_PAHOLE_VERSION=125 → 128`; the stock verifier limit remains 1,000,000.
+Native addresses, KOperation IDs and all 768 CPU feature/bug bits were captured
+again for this image. The original pinned 1,031 root names and linked IR stay
+unchanged. BPF objects use LLVM 18.1.3, b691 passes, the a73 cut driver, the
+846a3c8d ABI correction and the corrected bf5 map emitter, with full whole-LTO
+dispatch in both variants. Frozen libbpf is cc0b1e61. This reruns every root;
+it is not the earlier mixed-object 867/187 selection.
+
+Host diagnostics check 257 reads after independent updates to native state.
+The two-object four-vCPU KVM fixture compiles 2/2: its control fails libbpf
+section relocation and its typed `jiffies_64` import passes the stock verifier
+(**0/1 → 1/1 admitted**). It does not execute the global read. Initial images
+with invalid BTF are retained as setup failures and excluded from measurements.
+
+A verbose-loader attempt timed out while printing relocation records for a
+large dispatch. `F_LIBBPF_DEBUG=0` optionally suppresses libbpf DEBUG lines;
+warnings, errors and the full verifier log remain. Both measured variants use
+this setting and the same frozen archive. The verbose attempts remain diagnostic.
+An interrupted compiler/guest run resumed from the 300-root checkpoints;
+uncompleted outputs and the interrupted guest remain separate. Rootfs,
+initramfs, linker temporaries and disposable assembly/IR are deleted after use.
+
+Both full variants compile **821/1,031** roots and admit **161/821** in
+**eleven completed four-vCPU KVM groups each**. There are no individual
+admission gains or losses. The earlier mixed-object 867/187 selection is not
+this baseline: full generic dispatch was applied to every root here. Assigned
+first barriers in this matched pair are **static-map linkage 0 → 0; bad
+native-data relocations 76 → 0; missing extern BTF at open 25 → 25**.
+The original V 119/53/29 table and Step 16's 0/68/29 table have different
+compiler selections and images; neither is used to attribute this pass's delta.
+
+All 76 repaired relocation rows remain rejected at later barriers. Across the
+complete census, native-kfunc permission rows increase 302 → 338; scalar
+dereferences 93 → 108; native read-only access 18 → 23; unsupported call ABI
+22 → 26. Missing native externs during **load**, separately from the 25
+open-time rows, increase **9 → 16**. These include real compiler-renamed
+functions and upstream-filtered string VARs. Raw first diagnostics remain in
+`control-decision-table.tsv` and `native-decision-table.tsv`; these counts are
+first barriers, not exclusive causes or proof of a later path.
+
+Every emitted object was audited: **1,642 objects, zero `callx`, zero undefined
+`__SCT__` imports**. Whole-LTO candidate inventory for the cohort is **218 sites
+in 142 owners, 64,658 target edges, median 16 and maximum 1,370 candidates**.
+This inventory includes failed compilations and precedes both extraction and
+global lowering. Unknown field writes retain the matching-type universe.
+
+Measured full-cohort movement against the paired control: **+0 compiled /
++0 admitted / +0 composed**. The pass removes the data-relocation barrier;
+it adds no verified or composed BusyBox function in this run.
+
+Raw build logs, full arguments (including the resumed three-worker runs),
+objects, guest output, decision tables and the candidate inventory
+are under `results/i-native-globals-20261004/`. Earlier Step 16 and cut raw
+outputs were compressed to `results/i-loader-20261004.tar.gz` and
+`results/i-cut-20261004.tar.gz`; cited paths remain inside those archives.
+No composed BusyBox run or new workload D_L result is claimed. Arena
+compatibility provides isolation, not verification.

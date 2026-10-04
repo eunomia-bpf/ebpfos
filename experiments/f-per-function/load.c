@@ -15,6 +15,9 @@ static const enum bpf_map_type arena_map_type = (enum bpf_map_type)33;
 
 static int show(enum libbpf_print_level level, const char *fmt, va_list ap)
 {
+    const char *debug = getenv("E1_LIBBPF_DEBUG");
+    if (level == LIBBPF_DEBUG && debug && !strcmp(debug, "0"))
+        return 0;
     return vfprintf(stderr, fmt, ap);
 }
 

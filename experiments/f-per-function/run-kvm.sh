@@ -18,6 +18,11 @@ fi
 if [ "${F_DUAL_ENTRY:-0}" = 1 ]; then
   : > "$run/rootfs/dual_entry"
 fi
+if [ "${F_LIBBPF_DEBUG:-1}" = 0 ]; then
+  : > "$run/rootfs/quiet_libbpf"
+else
+  rm -f "$run/rootfs/quiet_libbpf"
+fi
 if [ -n "${F_CASE_TIMEOUT:-}" ]; then
   printf '%s\n' "$F_CASE_TIMEOUT" > "$run/rootfs/case_timeout"
 fi
@@ -46,6 +51,9 @@ cat > "$run/rootfs/init" <<'INIT'
 #!/bin/sh
 export PATH=/bin:/usr/bin
 export E1_LOG_LEVEL=2
+if [ -f /quiet_libbpf ]; then
+  export E1_LIBBPF_DEBUG=0
+fi
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
