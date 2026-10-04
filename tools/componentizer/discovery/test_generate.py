@@ -22,13 +22,16 @@ def fixture(directory, extra_field):
          "params": [{"name": "state", "type_id": 2}]},
         {"id": 4, "kind": "FUNC", "name": "write_state", "type_id": 3},
         {"id": 5, "kind": "FUNC", "name": "read_state", "type_id": 3},
-        {"id": 6, "kind": "STRUCT", "name": "other", "size": 4,
-         "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
+        {"id": 6, "kind": "STRUCT", "name": "other", "size": 16,
+         "members": [{"name": "value", "type_id": 1, "bits_offset": 0},
+                     {"name": "ops", "type_id": 10, "bits_offset": 64}]},
         {"id": 7, "kind": "FUNC", "name": "write_other", "type_id": 3},
-        {"id": 8, "kind": "STRUCT", "name": "missing", "size": 4,
-         "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
+        {"id": 8, "kind": "STRUCT", "name": "missing", "size": 16,
+         "members": [{"name": "value", "type_id": 1, "bits_offset": 0},
+                     {"name": "ops", "type_id": 10, "bits_offset": 64}]},
         {"id": 9, "kind": "STRUCT", "name": "state_ops", "size": 8,
          "members": []},
+        {"id": 10, "kind": "PTR", "name": "(anon)", "type_id": 9},
     ]}))
     return path
 
@@ -47,6 +50,8 @@ def main():
             "E2IR\tfunction\tunit\twrite_state\texternal\tdirect-only\n"
             "E2IR\tfunction\tunit\tread_state\texternal\tdirect-only\n"
             "E2IR\taccess\tunit\twrite_state\tstate\tvalue\tW\texact\tfile.c:1\t-\tdef\n"
+            "E2IR\taccess\tunit\twrite_state2\tstate\tvalue\tW\texact\tfile.c:1\t-\tdef\n"
+            "E2IR\taccess\tunit\twrite_state3\tstate\tvalue\tW\texact\tfile.c:1\t-\tdef\n"
             "E2IR\taccess\tunit\tread_state\tstate\tvalue\tR\texact\tfile.c:2\t-\tuse\n"
             "E2IR\taccess\tunit\tread_state\tstate\tvalue\tW\tmay-alias\tfile.c:2\t-\tdef\n"
             "E2IR\taccess\tunit\twrite_other\tother\tvalue\tW\texact\tfile.c:3\t-\tdef\n"
@@ -56,12 +61,17 @@ def main():
             "E2IR\tcall\tunit\twrite_state\twrite_missing\n")
         (ops / "unit.tsv").write_text(
             "PPLAN\tfunction_source\tunit\twrite_state\t/src/driver/file.c\n"
+            "PPLAN\tfunction_source\tunit\twrite_state2\t/src/driver/file.c\n"
+            "PPLAN\tfunction_source\tunit\twrite_state3\t/src/driver/file.c\n"
             "PPLAN\tfunction_source\tunit\tread_state\t/src/driver/file.c\n"
             "PPLAN\tfunction_source\tunit\twrite_other\t/src/driver/other.c\n"
             "PPLAN\tfunction_source\tunit\twrite_missing\t/src/driver/missing.c\n"
             "PPLAN\ttable\tunit\tstate_ops\tstruct.state_ops\t0\twrite_state\n"
+            "PPLAN\ttable\tunit\tother_ops\tstruct.state_ops\t0\twrite_state2\n"
+            "PPLAN\ttable\tunit\tother_ops\tstruct.state_ops\t1\twrite_state3\n"
             "PPLAN\ttable\tunit\tunbound_ops\tstruct.state_ops\t0\twrite_state\n"
             "PPLAN\ttable_use\tunit\twrite_state\tstate_ops\tstore\tstruct.state\t0\t0\t8\n"
+            "PPLAN\ttable_use\tunit\twrite_other\tother_ops\tstore\tstruct.other\t1\t8\t16\n"
             "PPLAN\ttable_use\tunit\tread_state\tstate_ops\tcall_arg\tregister_ops\t0\t-1\t-1\n"
             "PPLAN\ttable_use\tunit\tread_state\tunbound_ops\tcall_arg\tunknown_use\t0\t-1\t-1\n"
             "PPLAN\ttable_binding\tunit\tstate_ops\tstate_descriptor\n")
@@ -69,6 +79,19 @@ def main():
         busybox.write_text("function\nwrite_state\nread_state\nwrite_other\nwrite_missing\n")
         old = generate(ownership, ops, fixture(root, False), bpftool, busybox)
         new = generate(ownership, ops, fixture(root, True), bpftool, busybox)
+        wrong_target = json.loads((root / "old.json").read_text())
+        wrong_target["types"][5]["members"][1]["type_id"] = 1
+        wrong_path = root / "wrong-target.json"
+        wrong_path.write_text(json.dumps(wrong_target))
+        wrong = generate(ownership, ops, wrong_path, bpftool, busybox)
+        assert {t["table"] for t in wrong["unassigned_ops_tables"]
+                if t["reason"] == "tied_writer_overlap"} == {"other_ops"}
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable_use\tunit\twrite_missing\tother_ops\tstore\t"
+                         "struct.missing\t1\t8\t16\n")
+        shared = generate(ownership, ops, root / "old.json", bpftool, busybox)
+        assert {t["table"] for t in shared["unassigned_ops_tables"]
+                if t["reason"] == "multiple_typed_store_targets"} == {"other_ops"}
         renamed = json.loads((root / "old.json").read_text())
         renamed["types"][2]["params"][0]["name"] = "renamed_argument"
         renamed_path = root / "renamed.json"
@@ -118,9 +141,11 @@ def main():
         assert old["unresolved_cross_component_imports"][0] == \
             ("struct:state", "struct:missing", "write_missing", "missing_btf_type")
         component = next(c for c in old["components"] if c["object_type"] == "state")
-        assert component["writer_functions"] == ["write_state"]
+        assert component["writer_functions"] == ["write_state", "write_state2",
+                                                 "write_state3"]
         assert component["field_accesses"]["value"] == {
-            "readers": ["read_state"], "writers": ["write_state"],
+            "readers": ["read_state"],
+            "writers": ["write_state", "write_state2", "write_state3"],
             "writer_sources": ["driver/file.c"]}
         assert component["ops_tables"][0]["symbol"] == "state_ops"
         assert component["ops_tables"][0]["registration_functions"] == ["write_state"]
@@ -128,15 +153,21 @@ def main():
         assert component["ops_tables"][0]["static_bindings"] == ["state_descriptor"]
         assert component["ops_tables"][0]["btf_type"] == "state_ops"
         assert component["ops_tables"][0]["btf_type_version"]
-        assert component["member_functions"] == ["write_state"]
-        assert old["summary"]["assigned_tables_with_binding_evidence"] == 1
+        assert component["member_functions"] == ["write_state", "write_state2",
+                                                 "write_state3"]
+        other = next(c for c in old["components"] if c["object_type"] == "other")
+        assert other["ops_tables"][0]["symbol"] == "other_ops"
+        assert other["ops_tables"][0]["assignment_basis"] == "typed_store"
+        assert other["ops_tables"][0]["registration_sites"][0]["typed_target"]["field"] == "ops"
+        assert old["summary"]["assigned_tables_with_binding_evidence"] == 2
+        assert old["summary"]["assigned_tables_with_typed_store_owner"] == 1
         assert old["summary"]["tables_without_binding_evidence"] == 1
         assert {t["table"] for t in old["unassigned_ops_tables"]
                 if t["reason"] == "no_observed_binding"} == {"unbound_ops"}
         new_component = next(c for c in new["components"] if c["object_type"] == "state")
         assert component["owned_type_version"] != new_component["owned_type_version"]
         assert new["type_versions"]["state"][0]["fields"][1][0] == "generation"
-    print("BTF added-field version and exact-write grouping: OK")
+    print("BTF added-field version, exact writes, and typed table store: OK")
 
 
 if __name__ == "__main__":

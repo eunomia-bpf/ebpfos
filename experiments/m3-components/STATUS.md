@@ -4,16 +4,19 @@
   pinned canonical image. Generated manifest and report are in this directory;
   raw analyzer output is `results/m3-component-discovery-20261004/`.
 - 1,227 versioned candidate components; 812 have exact writers in one source
-  file and 415 are shared/unresolved. 435 ops tables have observed binding
-  evidence and unique BTF type versions (101 direct stores, 343 static bindings);
-  2,185 remain unassigned or tied, including 520 with no observed binding.
+  file and 415 are shared/unresolved. 476 ops tables have observed binding
+  evidence and unique BTF type versions (142 direct stores, 347 static bindings);
+  2,144 remain unassigned or tied, including 520 with no observed binding.
+- 88 tables use an exact IR destination/BTF field match for ownership; 43
+  gained assignments, 16 moved from overlap guesses, and 2 with conflicting
+  typed targets became unassigned.
 - The manifest now retains 8,175 fields with exact accesses, including 1,492
   fields written from multiple source files; see `field-accesses.tsv`.
-- 14,607 cross-component imports have matching BTF function types; 177 remain
-  unresolved. 565/1,031 BusyBox functions map to a candidate; 229 map to more
-  than one; 466 remain unassigned. Five prior assignments had only uncertain
-  table references. Raw comparison:
-  `results/m3-component-discovery-20261004/binding-refinement.json`.
+- 14,700 cross-component imports have matching BTF function types; 175 remain
+  unresolved. 574/1,031 BusyBox functions map to a candidate; 234 map to more
+  than one; 457 remain unassigned. The typed-store refinement added nine
+  BusyBox assignments. Raw comparison:
+  `results/m3-component-discovery-20261004/typed-store-refinement.json`.
   No replacement or execution claim from discovery.
 - Type hashes include enum values and callback signatures. Generic add-field
   migration rejects callback type changes; 225 canonical struct versions changed

@@ -50,6 +50,18 @@ def render(manifest, out):
                                ("static_binding", t["static_bindings"]),
                                ("call_argument_reference", t["call_argument_users"]))
            for site in sites))
+    table(out / "registration-stores.tsv",
+          ("component", "table", "assignment_basis", "function", "ir_target_type",
+           "field_index", "field_offset", "target_size", "btf_target_type",
+           "btf_target_version", "btf_field"),
+          ((c["id"], t["symbol"], t["assignment_basis"], site["function"],
+            site["ir_target_type"], site["field_index"], site["field_offset"],
+            site["target_size"],
+            site["typed_target"]["object_type"] if site["typed_target"] else "<unresolved>",
+            site["typed_target"]["type_version"] if site["typed_target"] else "<unresolved>",
+            site["typed_target"]["field"] if site["typed_target"] else "<unresolved>")
+           for c in components for t in c["ops_tables"]
+           for site in t["registration_sites"]))
     table(out / "shared-types.tsv",
           ("component", "object_type", "version", "writer_sources", "writers"),
           ((c["id"], c["object_type"], c["owned_type_version"],
@@ -59,6 +71,8 @@ def render(manifest, out):
     exact_fields = sum(len(c["field_accesses"]) for c in components)
     multisource_fields = sum(len(access["writer_sources"]) > 1
                              for c in components for access in c["field_accesses"].values())
+    shared_tables = sum(item["reason"] == "multiple_typed_store_targets"
+                        for item in manifest["unassigned_ops_tables"])
     lines = [
         "# Generated component discovery",
         "",
@@ -78,6 +92,9 @@ def render(manifest, out):
         f"  store and **{summary['assigned_tables_with_static_binding']}** occur in a global initializer;",
         f"  **{summary['tables_without_binding_evidence']}** table definitions have no observed binding.",
         f"  **{summary['assigned_tables_with_btf_type']}** bound candidates have a unique BTF type version.",
+        f"  **{summary['assigned_tables_with_typed_store_owner']}** table owners follow an exact",
+        "  IR store into a matching BTF field; remaining links use writer overlap.",
+        f"  **{shared_tables}** tables have multiple typed store targets and no single assignment.",
         f"- BTF-typed cross-component import edges: **{summary['cross_component_import_edges']}**;",
         f"  unresolved type edges: **{summary['unresolved_cross_component_import_edges']}**.",
         f"- BusyBox functions assigned to at least one candidate: **{summary['busybox_in_one_or_more_components']}/{summary['busybox_functions']}**;",
@@ -101,6 +118,7 @@ def render(manifest, out):
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
         "`field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
         "`shared-types.tsv` and `busybox.tsv` are generated views.",
+        "`registration-stores.tsv` records IR targets and resolved BTF fields.",
         "`table-evidence.tsv` separates direct",
         "stores and static bindings from call-argument references. The latter",
         "are not treated as registration functions or component members.",

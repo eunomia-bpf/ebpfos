@@ -122,7 +122,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
             calls[row[2]].add(row[3])
     sources = {}
     tables = defaultdict(lambda: {"type": "", "slots": set(),
-                                  "stores": set(), "call_users": set(),
+                                  "stores": set(), "store_sites": set(),
+                                  "call_users": set(),
                                   "static_bindings": set()})
     signatures = {}
     for row in records(ops, "PPLAN"):
@@ -138,6 +139,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
         elif kind == "table_use" and len(row) == 9:
             if row[4] == "store":
                 tables[row[3]]["stores"].add(row[2])
+                tables[row[3]]["store_sites"].add(
+                    (row[2], row[5], int(row[6]), int(row[7]), int(row[8])))
             elif row[4] == "call_arg":
                 tables[row[3]]["call_users"].add(row[2])
         elif kind == "table_binding" and len(row) == 4:
@@ -162,10 +165,46 @@ def generate(ownership, ops, btf, bpftool, busybox):
     writers = {struct: members for struct, members in writers.items()
                if type_version(struct) is not None}
 
+    def typed_store(table, site):
+        fn, ir_type, index, offset, size = site
+        table_type = tables[table]["type"]
+        if not ir_type.startswith("struct.") or not table_type.startswith("struct.") or \
+                index < 0 or offset < 0 or size < 0:
+            return None
+        if type_version(table_type.removeprefix("struct.")) is None:
+            return None
+        struct = ir_type.removeprefix("struct.")
+        if fn not in writers.get(struct, set()):
+            return None
+        target = f"struct {table_type.removeprefix('struct.')})"
+        matches = {(entry["version"], entry["fields"][index][0])
+                   for entry in versions.get(struct, [])
+                   if entry["size"] == size and index < len(entry["fields"]) and
+                   entry["fields"][index][2] == offset * 8 and
+                   entry["fields"][index][1].startswith("ptr(") and
+                   target in entry["fields"][index][1]}
+        if len(matches) != 1:
+            return None
+        version, field = next(iter(matches))
+        return {"object_type": struct, "type_version": version, "field": field}
+
     assignments, ambiguous_tables = defaultdict(list), []
+    assignment_basis = {}
     for table, item in sorted(tables.items()):
         if not item["stores"] and not item["static_bindings"]:
             ambiguous_tables.append({"table": table, "reason": "no_observed_binding"})
+            continue
+        targets = [typed_store(table, site) for site in item["store_sites"]]
+        typed_targets = {target["object_type"] for target in targets if target}
+        if len(typed_targets) > 1:
+            ambiguous_tables.append({"table": table,
+                                     "reason": "multiple_typed_store_targets",
+                                     "types": sorted(typed_targets)})
+            continue
+        if targets and all(targets):
+            owner = next(iter(typed_targets))
+            assignments[owner].append(table)
+            assignment_basis[table] = "typed_store"
             continue
         participants = item["slots"] | item["stores"]
         scores = {struct: len(participants & members) + len(item["stores"] & members)
@@ -180,6 +219,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                      "types": sorted(winners)})
             continue
         assignments[winners[0]].append(table)
+        assignment_basis[table] = "writer_overlap"
 
     components = []
     for struct, writer_set in sorted(writers.items()):
@@ -202,8 +242,15 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                                   for fn in access["writers"]})}
                 for field, access in sorted(fields[struct].items())},
             "ops_tables": [{"symbol": table, **ops_interface(table),
+                            "assignment_basis": assignment_basis[table],
                             "slot_functions": sorted(tables[table]["slots"]),
                             "registration_functions": sorted(tables[table]["stores"]),
+                            "registration_sites": [
+                                {"function": site[0], "ir_target_type": site[1],
+                                 "field_index": site[2], "field_offset": site[3],
+                                 "target_size": site[4],
+                                 "typed_target": typed_store(table, site)}
+                                for site in sorted(tables[table]["store_sites"])],
                             "call_argument_users": sorted(tables[table]["call_users"]),
                             "static_bindings": sorted(tables[table]["static_bindings"])}
                            for table in sorted(assignments[struct])],
@@ -265,6 +312,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
             bool(tables[t]["static_bindings"]) for group in assignments.values() for t in group),
         "assigned_tables_with_binding_evidence": sum(
             bool(tables[t]["stores"] or tables[t]["static_bindings"])
+            for group in assignments.values() for t in group),
+        "assigned_tables_with_typed_store_owner": sum(
+            assignment_basis[t] == "typed_store"
             for group in assignments.values() for t in group),
         "assigned_tables_with_btf_type": sum(
             ops_interface(t)["btf_type_version"] is not None

@@ -110,11 +110,9 @@ struct:ring_buffer_cpu_meta	struct:buffer_data_page	alloc_cpu_data	missing_btf_t
 struct:ring_buffer_cpu_meta	struct:page	alloc_cpu_data	missing_btf_type
 struct:ring_buffer_per_cpu	struct:buffer_data_page	alloc_cpu_data	missing_btf_type
 struct:ring_buffer_per_cpu	struct:page	alloc_cpu_data	missing_btf_type
-struct:rq	struct:list_head	requeue_task_rt	missing_btf_type
 struct:rq	struct:rq_flags	task_rq_unlock.4934	missing_btf_type
 struct:rq	struct:sched_entity	update_protect_slice	missing_btf_type
 struct:rq	struct:task_struct	__sched_fork	missing_btf_type
-struct:rq	struct:task_struct	requeue_task_rt	missing_btf_type
 struct:rt_mutex_waiter	struct:list_head	rt_mutex_slowlock_block	missing_btf_type
 struct:rt_mutex_waiter	struct:task_struct	rt_mutex_slowlock_block	missing_btf_type
 struct:sched_change_ctx	struct:rq_flags	task_rq_unlock.4934	missing_btf_type
