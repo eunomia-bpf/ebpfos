@@ -1122,3 +1122,21 @@ The paired CLI/STI recipe still cannot safely bind this hub. No opcode batch
 landed and no new KVM or canonical run occurred. **Measured movement: zero
 additional roots unblocked, BPF compilations, verifier admissions, or
 composed BusyBox functions.**
+
+## IRQ-token mutation rejection (2026-10-04)
+
+A four-vCPU KVM probe tried the remaining straightforward proof for
+unconditional STI: use generated CLI to save the stock verifier's IRQ token,
+write IF=1 into its BPF stack slot, then call generated STI restore. The
+stock verifier processed the store but rejected the restore with
+`expected an initialized irq flag as arg#0`; the store had destroyed the
+special token state. The unchanged positive guarded CLI/STI and CLI/POPF64
+probes still loaded, emitted each bound opcode once, and passed 16 rounds
+per vCPU. Raw output and the pinned image hash are in
+`results/p-kop-opcodes/guarded-irq-kvm-20261004/guest.log`.
+
+This closes the simple token-edit path for matching unconditional STI when
+entry IF is unknown. It does not establish that no other stock-verifier
+proof exists. No source lowering or new descriptor landed, so the canonical
+set was not rerun. **Measured movement: zero additional canonical roots
+unblocked, BPF compilations, verifier admissions, or composed functions.**

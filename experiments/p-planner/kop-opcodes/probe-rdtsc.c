@@ -882,7 +882,50 @@ static int run_guarded_irq_pair(struct btf *btf, bool read_after_cli)
 		close(prog);
 		return 1;
 	}
-	return 0;
+	return strstr(log, "BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region") ? 0 : 1;
+}
+
+static int run_irq_token_write_reject(struct btf *btf)
+{
+	struct bpf_insn insns[12];
+	union bpf_attr attr = {};
+	char log[1 << 20] = {};
+	int cli_id, sti_id, prog, n = 0;
+
+	cli_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_cli_save", BTF_KIND_FUNC);
+	sti_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_sti_restore", BTF_KIND_FUNC);
+	if (cli_id <= 0 || sti_id <= 0)
+		return 1;
+	insns[n++] = MOV(1, 10);
+	insns[n++] = ADDI(1, -8);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K, cli_id&15, 3,
+			  (cli_id>>4)&65535, cli_id>>20);
+	insns[n++] = CALL(cli_id, 4);
+	insns[n++] = MOVI(2, 0x200);
+	insns[n++] = INSN(BPF_STX|BPF_MEM|BPF_DW, 10, 2, -8, 0);
+	insns[n++] = MOV(1, 10);
+	insns[n++] = ADDI(1, -8);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K, sti_id&15, 3,
+			  (sti_id>>4)&65535, sti_id>>20);
+	insns[n++] = CALL(sti_id, 4);
+	insns[n++] = MOVI(0, 0);
+	insns[n++] = EXIT;
+	attr.prog_type = BPF_PROG_TYPE_SYSCALL;
+	attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.insns = (uintptr_t)insns;
+	attr.insn_cnt = n;
+	attr.license = (uintptr_t)"GPL";
+	attr.log_buf = (uintptr_t)log;
+	attr.log_size = sizeof(log);
+	attr.log_level = 2;
+	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
+	printf("IRQ_TOKEN_WRITE_PROG_LOAD=%d errno=%d\nVERIFIER_IRQ_TOKEN_WRITE_BEGIN\n%s\nVERIFIER_IRQ_TOKEN_WRITE_END\n",
+	       prog, prog < 0 ? errno : 0, log);
+	if (prog >= 0) {
+		close(prog);
+		return 1;
+	}
+	return strstr(log, "expected an initialized irq flag as arg#0") ? 0 : 1;
 }
 
 int main(void)
@@ -988,6 +1031,7 @@ int main(void)
 	if (run_irq_pair(btf, BPF_PROG_TYPE_SYSCALL, "IRQ_STI_SYSCALL", true)) return 1;
 	if (run_guarded_irq_pair(btf, false)) return 1;
 	if (run_guarded_irq_pair(btf, true)) return 1;
+	if (run_irq_token_write_reject(btf)) return 1;
 	if (run_read_cr(btf, 0, 0xc0)) return 1;
 	if (run_read_cr(btf, 2, 0xd0)) return 1;
 	if (run_read_cr(btf, 3, 0xd8)) return 1;

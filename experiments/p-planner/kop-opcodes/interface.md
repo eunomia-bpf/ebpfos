@@ -174,6 +174,11 @@ verifier IRQ token and emits MC `sti` followed by a flag-preserving zero
 return. Its source requirement is
 `same_verified_irq_token_and_initial_IF_enabled`. P must keep a bare `sti`
 or a region with unknown initial IF as a stop.
+The stock verifier does not permit a proof to force IF=1 by editing the
+saved flags slot: an ordinary BPF store removes its special IRQ-token state,
+and the following restore is rejected as `expected an initialized irq flag`.
+The four-vCPU negative probe and unchanged positive paired probes are in
+`results/p-kop-opcodes/guarded-irq-kvm-20261004/guest.log`.
 The pinned IR's next-CLI frontier includes 14 functions with a saved-RFLAGS
 bit-9 mask before a later STI. A matching pass must prove the actual SSA/CFG
 guard for each STI and consume the verifier's IRQ-save token on *both* branch

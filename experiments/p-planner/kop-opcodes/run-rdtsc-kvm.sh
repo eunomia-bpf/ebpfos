@@ -69,6 +69,8 @@ grep -q 'IRQ_GUARDED_UNMATCHED_PROG_LOAD=-1' "$out/guest.log"
 grep -q 'BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region' "$out/guest.log"
 grep -q 'IRQ_GUARDED_FALSE_JIT_NATIVE_HITS=1,1,1' "$out/guest.log"
 grep -q 'IRQ_GUARDED_FALSE_CPU_PASS=3 rounds=16' "$out/guest.log"
+grep -q 'IRQ_TOKEN_WRITE_PROG_LOAD=-1' "$out/guest.log"
+grep -q 'expected an initialized irq flag as arg#0' "$out/guest.log"
 for number in 0 2 3 4; do
 	grep -q "READ_CR${number}_JIT_NATIVE_HITS=1" "$out/guest.log"
 	grep -q "READ_CR${number}_CPU_PASS=3 rounds=16" "$out/guest.log"
