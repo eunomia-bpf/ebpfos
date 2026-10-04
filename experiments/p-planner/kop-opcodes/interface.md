@@ -211,7 +211,15 @@ On the pinned four-vCPU guest feature vector, section selection and CFG
 cleanup remove the `INVLPGB64`/`TLBSYNC` sites from both TLB flush hubs and
 the PKRU sites from `handle_mm_fault` and `arch_set_user_pkey_access`.
 `switch_mm_irqs_off` still has two CR3 writes, and `handle_mm_fault` still
-has two `STAC` and two `CLAC` sites. The TLB opcode candidates remain unready
+has two `STAC` and two `CLAC` sites. The selected
+`flush_tlb_mm_range` body also has one `CLI` and one `STI` around a call to
+`flush_tlb_func`; `switch_mm_irqs_off` has one balanced `PUSHF64`/`POP64r`
+flags read. These three sites were omitted from the initial selected-opcode
+census and are included in `selected-opcodes-expanded.tsv`. The `CLI`/`STI`
+region cannot bind the current paired recipes without a proof that IF is set
+on entry: their stock-verifier IRQ token restores the old IF value, whereas
+the source `STI` enables it unconditionally. The pinned image also lacks the
+PUSHF descriptor. The TLB opcode candidates remain unready
 for other CPU feature vectors; a selected-away site needs no opcode binding.
 
 For those two raw-byte TLB forms, the generator now decodes the **source

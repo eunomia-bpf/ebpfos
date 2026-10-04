@@ -938,13 +938,11 @@ admissions, or composed BusyBox functions.**
 `rank_selected.py` joins the pinned 1,031-root coverage and ordinary
 preflight to the guest-feature-selected MC opcode census. It counts each
 root once per first-reason function, so multiple opcodes in one body do not
-inflate the aggregate. Only two named hubs retain selected system
-instructions: two CR3 writes in `switch_mm_irqs_off` (one first-reason
-root) and two STAC plus two CLAC sites in `handle_mm_fault` (three roots).
-The INVLPGB, TLBSYNC and PKRU sites in the other named hubs all have zero
-selected sites. Thus **four distinct current-cohort first-reason roots** is
-an upper bound for landings of these live system opcodes, before accounting
-for the other forms in each body. The ranked table is
+inflate the aggregate. This initial census included CR3 writes in
+`switch_mm_irqs_off` and STAC/CLAC in `handle_mm_fault`, but omitted the
+selected CLI/STI pair in `flush_tlb_mm_range` and the PUSHF/POP flags save
+in `switch_mm_irqs_off`. Its four-root bound is superseded by the expanded
+census below. The initial ranked table is
 `results/p-kop-opcodes/selected-hub-opcodes-20261004/ranked-current.tsv`.
 This is a reproducible ranking, not a new compilation or admission. No
 executable recipe landed and no KVM batch was run. **Measured movement from
@@ -955,11 +953,11 @@ verifier admissions, or composed BusyBox functions.**
 
 Rejoining the pinned matching-image 1,031-root rerun at
 `results/q-kop-reload-cr3-canonical-fullfeatures-20261004/` with the
-guest-selected opcode census gives the same **four-root upper bound**:
-`handle_mm_fault` has two STAC and two CLAC sites across three first-reason
-roots, and `switch_mm_irqs_off` has two CR3 writes across one. The selected
-INVLPGB, TLBSYNC and PKRU site counts remain zero, even though ordinary
-preflight still names the TLB and pkey functions. The refreshed table is
+initial guest-selected opcode census gave four first-reason roots from
+STAC/CLAC in `handle_mm_fault` and CR3 writes in `switch_mm_irqs_off`.
+That incomplete result is superseded below. The selected INVLPGB, TLBSYNC
+and PKRU site counts remain zero, even though ordinary preflight still
+names the TLB and pkey functions. The initial refreshed table is
 `results/p-kop-opcodes/selected-hub-opcodes-20261004/ranked-after-cr3.tsv`.
 
 The two selected CR3 operands in `switch_mm_irqs_off` are physical addresses
@@ -983,3 +981,30 @@ to the CR3 reload recipe. There is no new four-vCPU opcode batch or canonical
 rerun in this audit, and no new composed execution claim. **Movement
 attributable to this audit: zero roots unblocked, zero additional BPF
 compilations or verifier admissions, and zero additional composed functions.**
+
+## Expanded guest-selected system-opcode census (2026-10-04)
+
+The previous census missed three live sites. The pinned source IR and
+guest-selected IR each contain one `PUSHF64` followed by `POP64r` in
+`switch_mm_irqs_off`, and one `CLI` and one `STI` around the
+`flush_tlb_func` call in `flush_tlb_mm_range`. The corrected input and
+rankings are in
+`results/p-kop-opcodes/selected-hub-opcodes-20261004/selected-opcodes-expanded.tsv`,
+`ranked-expanded-closure.tsv`, and `ranked-expanded-cut.tsv`. In the latest
+complete pinned standard-closure preflight, these live opcodes occur in
+three first-reason functions covering **22 distinct roots**: 18 through
+`flush_tlb_mm_range`, three through `handle_mm_fault`, and one through
+`switch_mm_irqs_off`. Under the per-function cut they account for three
+executed roots. These are opportunity bounds; each function has other
+unmapped forms.
+
+The existing PUSHF recipe has a source binder and four-vCPU KVM evidence,
+but the pinned matching image has no PUSHF descriptor. The CLI/STI source
+region has no verifier-visible proof that IF was enabled at entry. Its
+unconditional STI differs from restoring an IRQ-save token if IF was
+initially clear. The current CLI/STI KOperation pair therefore cannot be
+bound to that source region without changing its semantics. No executable
+recipe landed, so there was no new opcode KVM batch or canonical rerun.
+**Measured movement from this correction: zero roots unblocked, zero
+additional BPF compilations or stock-verifier admissions, and zero
+additional composed functions.**
