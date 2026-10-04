@@ -17,6 +17,124 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+The subsequent per-CPU nonce-range trial was rejected: on the matching R
+26-provider image, global-counter ABBA medians 69.356/68.723 ns versus
+range-allocation 69.904/69.903 ns regressed **69.040 → 69.904 ns (+1.25%)**,
+with a regression in both pairs. Raw evidence:
+`results/s-token-pool-entry-20261004/{global-a2,pool-a,pool-b,global-b}/`.
+The first mixed-object `global-a` guest failed on a missing shared-pointer
+accessor and is excluded. The candidate and its unexecuted nonce fixture
+were discarded; the product retains the global counter.
+
+### Inline the shared IRQ dispatcher into typed entries (2026-10-04)
+
+The IRQ dispatcher now has one internal inline implementation in
+`kernel/ebpfos/irq_route_dispatch.h`. The exported slot API retains its
+wrapper; the four generic typed route shapes call the shared implementation
+in their own C frame. This folds their known frame/output addresses and
+removes the additional dispatcher frame. Provider validation, stock runtime
+callbacks, binding admission/retirement, retry after retirement, epoch/root
+lease release, complete-scope RCU drain, result/writeback checks and native
+fallback retain the same implementation. No verifier, JIT, provider body,
+compiler rule or BTF contract changes. There is no per-function executor.
+
+**R/LK split:** R retains ABI/provider breadth. S owns the common typed entry
+and IRQ/root cost. LK's generated import bridges enter through these typed
+stubs, so they use the same implementation; this run times a native carrier,
+not an actual cross-component BPF import. It makes no measured importer-cost
+claim. The native carrier still calls the original native function, whose
+callee fentry slot contains the stock-patched JMP to the BTF stub; the native
+CALL instruction itself is unchanged.
+
+Private same-image `s_outline_irq=1` calls the exported dispatcher;
+`=0` inlines the same body in the typed route. All other private controls are
+zero. The extra control exists only in the owned instrumented snapshot.
+Four-vCPU KVM image SHA-256:
+`d06896789a3887891c845a0d440af75d8c440696d25c8f148b45f8542f4a30d7`.
+The canonical `f696333e3` native snapshot plus R/S L1 changes is reused; the
+image is not a build of every concurrent kernel HEAD change. Compiler remains
+Clang/LLVM 18.1.3, canonical Os/full LTO and INIT_STACK_ALL_ZERO configuration;
+source bodies and BPF objects are unchanged. Raw ABBA:
+`results/s-inline-irq-entry-20261004/{outline-a,inline-a,inline-b,outline-b}/`.
+
+| Stage, calibrated estimate ns | Outline A | Inline A | Inline B | Outline B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 2.373 | 1.934 | 1.914 | 2.188 |
+| Route gate and epoch lease | 10.850 | 7.158 | 7.510 | 10.537 |
+| Argument frame and scope staging | 12.041 | 11.407 | 11.358 | 11.836 |
+| Program entry and invocation acquisition | 8.047 | 7.520 | 7.627 | 8.223 |
+| Compiled body including result kfunc | 8.487 | 9.278 | 8.145 | 8.340 |
+| Return including invocation and scope release | 12.471 | 10.371 | 10.283 | 11.280 |
+
+| Ordinary per-call median ns | Outline A | Inline A | Inline B | Outline B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.773 | 2.988 | 2.754 | 2.773 |
+| Linked | 14.062 | 14.062 | 13.438 | 13.438 |
+| Native-to-compiled entry | 71.827 | 68.878 | 68.116 | 71.711 |
+| BusyBox native command, ms | 3.876 | 3.812 | 3.342 | 3.622 |
+| BusyBox composed command, ms | 4.226 | 3.291 | 3.705 | 3.665 |
+
+Mean medians: **71.769 → 68.497 ns (-4.6%)**, with an improvement in both
+orders. Inline stage means: jump **1.924**, gate/epoch **7.334**, staging
+**11.383**, program entry **7.574**, body/result **8.712**, return **10.327**
+ns. Stage estimates remain **nonadditive**: serialization, calibration,
+layout and inlining's movement of dispatcher frame preparation change the
+probe intervals. Pointer accessors/native writeback are unmeasured on this
+scalar timer. Staging is now the largest estimated group. The preceding
+separate-image result is 69.899 ns; the causal comparison for this change is
+the same-image 71.769 → 68.497 pair. Entry remains far above linked 13–14 ns.
+No BusyBox speedup is established on the shared host. All four guests report
+TSC at every measured phase and retain remote watchdog-read timeouts;
+Outline A/Inline A also retain late TSC-instability warnings. No watchdog
+checks are disabled. Call-plus-profile fallbacks are **0/0/0/4**; every
+ordinary BusyBox window has zero fallbacks and byte-identical full stdout.
+
+`breadth/`: **25 composed / 23 exercised / 511 compiled calls /
+0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1 / guest exit 0**. Provider-count movement is **+0**;
+the extra exercised provider versus the preceding 22 is an observation of
+this run, not an added provider. This L1 change moves compiler/admission
+counts by **+0/+0**. The separate pinned selected-891 census now reports
+**891 compiled / 115 source-bearing admissions / 106 probe-only admissions**,
+with a source-bearing-to-composed count gap of **90**. Its legacy 222 loader
+successes include one empty object, excluded from the 221 actual program
+admissions. Source-bearing means reachable source-attributed DWARF ranges
+after diagnostic-argument specialization, not proof of the full body for all
+native arguments. That census is not this route image or a claim that every
+admitted function runs composed ([M2 STATUS](../m2-busybox-set/STATUS.md)).
+
+`drain-replace/` passes real-root drain (held **200.021 ms**, waited
+**200.183 ms**), complete-scope drain after the nested root lease ends and
+before native result commit (held **200.032 ms**, waited **232.755 ms**),
+closed-root native fallback, control-close resume, native calls after disable,
+re-enable, epochs 2/3, stale epoch-4 ESTALE, simultaneous full-result calls on
+CPUs 0–3, forced fallback and full BusyBox stdout after drain. Scalar full
+result remains 189. Ordinary BusyBox fallback count is zero; the concurrent
+replacement window has **17 native fallbacks**, separate from that oracle.
+The correctness guest uses `acpi_pm` and is excluded from the TSC comparison.
+
+`incomplete/` retains missing full-result and missing word-output fallback:
+**119 / 186** native calls, zero compiled commits and identical stdout.
+`lazy-root/` passes enable-before-publication and drain: **51 compiled /
+47 intentional native calls**. `native-drain/` reruns the unchanged blocked
+pipe drain/state rollback oracle: `first=A second=B entries=2 waited=1`,
+`buffered=1 restored=B gates=3`, guest exit 0. These bounded tests are not
+proofs of equivalence for arbitrary inputs or executions. Gate-abort remains
+unchanged and its latest check is the root-RCU step below. No RCU stall,
+sleep-in-atomic or lockdep warning was observed in these raw guests.
+
+Two preceding release trials were rejected and reverted. Subtraction alone:
+CAS **71.925/71.456** versus subtraction **71.056/71.662** ns, only **0.46%**
+aggregate and no repeated improvement (`results/s-binding-release-entry-20261004/`).
+Inlining that subtraction had a noisy control median **100.383** ns versus
+inline **70.704**, then inline **70.227** versus control **70.510**; it did not
+establish a reliable gain (`results/s-inline-release-entry-20261004/`).
+Its `inline-b` and repeat `cas-c` guests timed out waiting for TSC before
+measurement; they are retained and excluded. Rejected patches/raw logs are
+retained; neither release change is in product code, and their frozen images
+were deleted. The same owned source/build directory is reused; images and
+large IR remain outside results.
+
 ### Drain the complete typed entry scope through RCU (2026-10-04)
 
 Kernel `895d0693f` removes the function route's shared counted gate.

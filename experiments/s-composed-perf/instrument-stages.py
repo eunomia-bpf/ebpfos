@@ -2,7 +2,7 @@
 """Add optional ordered-TSC probes to an OWNED kernel source snapshot.
 
 No verifier, native body, BPF body or production source is modified. Run after
-refreshing the two L1 sources and regenerating the BTF stubs. Disabling the
+refreshing the L1 sources and header and regenerating the BTF stubs. Disabling the
 fixture's static key leaves NOPs at probes; never profile the cost samples.
 """
 import argparse
@@ -37,7 +37,10 @@ def main():
         ('\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) &&\n',
          '\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) && s_gate_mb)\n\t\tsmp_mb();\n\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) &&\n'),
     ])
+    irq_call = '\terror = ebpfos_irq_route_call_slot_inner(slot,\n\t\tREAD_ONCE(route->role_type), frame, &epoch, &provider, &value);'
+    irq_control = '\tif (s_outline_irq) {\n' + irq_call.replace('ebpfos_irq_route_call_slot_inner(', 'ebpfos_irq_route_call_slot(') + '\n\t} else {\n' + irq_call + '\n\t}'
     changes[base / 'function_route.c'] = patch(base / 'function_route.c', [
+        (irq_call, irq_control),
         ('struct ebpfos_function_counters {', '#include "component_graph.h"\n\nstruct ebpfos_function_counters {'),
         ('\tstruct ftrace_ops fops;', '\tstruct ftrace_ops fops;\n\tstruct ebpfos_component_gate gate;'),
         ('\troute->fops.func = ebpfos_function_ftrace;',
@@ -78,7 +81,7 @@ def main():
     scope_source = scope_source.replace('\nbool ebpfos_function_route_call(',
         '\n' + control_signature + '\nbool ebpfos_function_route_call(', 1)
     changes[base / 'function_route.c'] = scope_source
-    changes[base / 'irq_route_dispatch.c'] = patch(base / 'irq_route_dispatch.c', [
+    changes[base / 'irq_route_dispatch.h'] = patch(base / 'irq_route_dispatch.h', [
         ('\tif (!frame || !epoch || !provider_id || !status)',
          '\tif (s_zero_scope) memset(&lease, 0, sizeof(lease));\n\tif (!frame || !epoch || !provider_id || !status)'),
         ('\tbinding = lease.binding;', '\ts_stage_mark(5);\n\tbinding = lease.binding;'),
@@ -89,7 +92,7 @@ def main():
         ('\tebpfos_executor_root_lease_end(&lease);\n\treturn error;',
          '\tebpfos_executor_root_lease_end(&lease);\n\ts_stage_mark(10);\n\treturn error;'),
     ])
-    changes[base / 'irq_route_dispatch.c'] = changes[base / 'irq_route_dispatch.c'].replace(
+    changes[base / 'irq_route_dispatch.h'] = changes[base / 'irq_route_dispatch.h'].replace(
         'binding->prog_exit(provider,',
         '(s_runtime_select ? bpf_trampoline_exit(provider) : binding->prog_exit)(provider,')
     changes[base / 'executor_root.c'] = patch(base / 'executor_root.c', [
