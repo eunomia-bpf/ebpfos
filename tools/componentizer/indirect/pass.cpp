@@ -13,6 +13,7 @@
 #include "llvm/IR/Operator.h"
 #include "llvm/Support/ModRef.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
@@ -571,6 +572,9 @@ static GlobalVariable *counterStorage(Module &module, bool bpf) {
   global->setSection(bpf ? ".maps" : ".bss"); global->setAlignment(Align(8));
   global->addDebugInfo(debug.createGlobalVariableExpression(unit, name, name,
       unit->getFile(), 0, description, false, true));
+  // The descriptor is part of the object loader's map interface. Ordinary
+  // callback specialization must not internalize it into a static BTF map.
+  if (bpf) appendToUsed(module, {global});
   debug.finalize();
   return global;
 }

@@ -30,6 +30,8 @@ def main():
     parser.add_argument('--pipeline', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--plugin', type=Path, required=True)
+    parser.add_argument('--abi-plugin', type=Path,
+                        help='override the frozen ABI packer for a measured compiler fix')
     parser.add_argument('--addresses', type=Path, required=True)
     parser.add_argument('--kop-ids', type=Path, required=True)
     parser.add_argument('--pairs', type=Path, required=True)
@@ -46,12 +48,18 @@ def main():
     work = ROOT / '.build/i-indirect'
     work.mkdir(parents=True, exist_ok=True)
     inputs = json.loads((base / 'inputs.json').read_text())
+    cache = args.cache_dir.resolve()
+    # Rebuilds can reuse the old temporary paths with different bytes. Prefer
+    # the retained cohort; canonical.py still checks its original hashes.
+    source_ir = cache / 'linked-ir.bc'
+    source_image = cache / 'image.bzImage'
     subprocess.run([sys.executable, str(ROOT / 'experiments/m2-busybox-set/canonical.py'),
-                    '--ir', inputs['ir'], '--image', inputs['image'],
-                    '--cache-dir', str(args.cache_dir.resolve()),
+                    '--ir', str(source_ir) if source_ir.is_file() else inputs['ir'],
+                    '--image', str(source_image) if source_image.is_file() else inputs['image'],
+                    '--cache-dir', str(cache),
                     '--functions-out', str(out / 'functions.txt')], check=True)
-    inputs['ir'] = str(args.cache_dir.resolve() / 'linked-ir.bc')
-    inputs['image'] = str(args.cache_dir.resolve() / 'image.bzImage')
+    inputs['ir'] = str(source_ir)
+    inputs['image'] = str(source_image)
     revision = (base / 'driver-revision.txt').read_text().strip()
     source = subprocess.check_output(['git', 'show', revision +
                                      ':tools/componentizer/whole_kernel/run.py'], cwd=ROOT)
@@ -65,6 +73,8 @@ def main():
         frozen = work / (key + '.so')
         shutil.copyfile(path, frozen)
         plugins[key] = frozen
+    if args.abi_plugin:
+        plugins['abi'] = args.abi_plugin.resolve()
     for name in ('root-map.bc', 'arena.ll', 'machine-table.tsv'):
         shutil.copyfile(base / name, work / name)
     plugins['root_map'] = work / 'root-map.bc'
@@ -140,6 +150,7 @@ def main():
                         '-passes=ebpfos-indirect-candidates,verify', inputs['ir'],
                         '-o', str(annotated)], stdout=log, stderr=log, check=True)
     (out / 'inputs.json').write_text(json.dumps(dict(inputs, indirect_plugin=str(args.plugin.resolve()),
+        abi_plugin=str(plugins['abi']),
         native_addresses=str(args.addresses.resolve()), kop_ids=str(args.kop_ids.resolve()),
         component_exports=str(args.component_exports.resolve()) if args.component_exports else None,
         pipeline=str(base), dispatch_stage=args.dispatch_stage), indent=2) + '\n')

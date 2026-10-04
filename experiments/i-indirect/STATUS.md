@@ -471,3 +471,67 @@ to eight passing loads/executions; this step's canonical delta is unmeasured.
 The last completed paired census remains 276 compiled / 109 admitted / 999,
 +0 composed canonical functions**. Arena compat provides isolation, not
 verification.
+
+## Step 10: counter exports and packed-call optimization
+
+The archived 999-cohort Step 5 logs contain 23 objects reporting
+`map 'i_native_calls': unsupported map linkage static`, including `vfs_read`,
+`__wake_up_common`, `ktime_get` and `irq_chip_ack_parent`. The affected names
+and raw log paths are retained in
+`results/i-indirect-20261004/step10/canonical-static-counter-maps.tsv`.
+The compiler created an exported map, but the ordinary callback specialization
+internalized it because the map was absent from the driver's public API list.
+The descriptor now uses ordinary `llvm.used` retention as a loader export.
+This changes symbol linkage, not verifier-visible instructions or limits.
+
+The optimized regression exposed two ABI packing bugs: replacement calls lost
+the source calling convention, and cloned pure functions kept `memory(none)`
+while reading an argument frame or writing a result frame. O2 consequently
+removed the callback continuation or deleted argument initialization stores.
+Both packing rules now preserve the call convention and add their frame's
+actual read/write effects to the function's memory effects. The ABI source
+diff against the frozen `33455a62` base consists only of these fixes.
+
+Host diagnostics now execute all 2,001 inputs both before packing and after
+packing plus O2, including a private fastcc callback caller, a six-argument
+private function and a pure aggregate-return function. Both runs pass with
+the updated ABI plugin. The old ABI plugin aborts after packing; raw
+`host-before-abi.log` and `host-test.log` in the Step 10 directory. The BPF
+backend diagnostic runs internalization/specialization before checking the
+counter export and absence of callx.
+
+The real four-vCPU KVM pair uses the same preserved full-config image and
+fixture source. The original counter map fails before load
+(`before-final-kvm/guest.log`). Retaining the map alone admits the object but
+the old ABI removes the callback path; the first callback returns `-EFAULT`
+(`abi-before-kvm/guest.log`). With both compiler fixes, all six stock-verifier
+loads and executions pass after internalization, function specialization and
+O2 (`fixed-kvm/guest.log`). Compiled results are 24 and 21; the native TSC
+callback is counted exactly once; null, foreign and unmatched live static
+targets fault without result publication. Counters: 0, 0, 1, 0, 0, 0.
+The initial `after-kvm` and `after-final-kvm` failures remain visible; exporting
+the fixture state alone did not resolve the missing-call-convention bug.
+
+Raw objects, pre/post optimization IR and command arguments are under
+`results/i-indirect-20261004/step10/`. Clang/LLVM 18.1.3; Linux
+`7.1.8-00253-ge2aef8187f19-dirty`, GCC 13.3.0 / GNU ld 2.42, #85 Oct 3
+20:06:34; stock verifier complexity 1,000,000. Arena compat provides isolation,
+not verification. The frozen census helper accepts `--abi-plugin` to measure
+this isolated ABI fix without changing its other compiler plugins.
+
+During this run M2 established a new matching-image cohort: 1,031 functions /
+109,968 traced calls, Linux `f696333e3`. Its image and linked IR now persist
+under `/workspaces/canonical/20261004-f696333e3/`. The old 999-cohort frozen
+helper correctly stopped at a changed inventory join; it cannot be used as a
+new-cohort baseline. A fresh typed-dispatch census must use the new IR, image,
+native addresses and function table, alongside M2's new standard baseline.
+
+Candidate selection is unchanged by this step. The fixture's two sites each
+have three candidates; the host selected-key site has three installed targets.
+The previous cohort's last discovery was 222 sites / 142 owners / 64,594 edges /
+maximum 1,368, with static sets 3--965; these are not new-cohort sizes.
+
+Measured movement so far: **the optimized diagnostic moves from loader/ABI
+failure to six passing loads and executions; no new canonical count or
+composed-function gain is claimed yet**. The historical 999-cohort result was
+276 compiled / 109 admitted; it cannot be compared to the new denominator.

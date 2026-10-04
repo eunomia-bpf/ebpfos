@@ -60,7 +60,21 @@ wide_callback wide_table = wide;
 __attribute__((section("syscall"), noinline)) int wide_entry(wide_callback target, int value) {
   return target(value, 2, 3, 4, 5, 6);
 }
-__attribute__((noinline)) int inner(struct ops *table, int value) {
+__attribute__((noinline)) static int wide_args(int a, int b, int c, int d, int e, int f) {
+  return a + b + c + d + e + f;
+}
+__attribute__((section("syscall"), noinline)) int pack_args_entry(int value) {
+  return wide_args(value, value + 1, value + 2, value + 3, value + 4, value + 5);
+}
+struct pair { long first, second; };
+__attribute__((noinline)) static struct pair pair_result(long value) {
+  return (struct pair){value + 41, value * 5};
+}
+__attribute__((section("syscall"), noinline)) int pack_result_entry(int value) {
+  struct pair result = pair_result(value);
+  return result.first + result.second;
+}
+__attribute__((noinline)) static int inner(struct ops *table, int value) {
   return table->first(value) + table->second(value);
 }
 __attribute__((section("syscall"), noinline)) int entry(struct ops *table, int value) {
@@ -97,6 +111,8 @@ extern unsigned long long __ebpfos_indirect_native_calls;
 int d(int value) { return value + 23; }
 extern int entry(struct ops *, int), open_entry(callback, int), identity(struct ops *);
 extern int wide_entry(int (*)(int, int, int, int, int, int), int);
+extern int pack_args_entry(int);
+extern int pack_result_entry(int);
 int main(void) {
   for (int value = -1000; value <= 1000; ++value) {
     if (entry(&one, value) != 2 * value - 2 ||
@@ -104,7 +120,9 @@ int main(void) {
         entry(&three, value) != 2 * value + 14 ||
         entry(&four, value) != 2 * value + 22 ||
         open_entry((callback)0x3000, value) != value - 9 ||
-        wide_entry((void *)0x6000, value) != value + 20) abort();
+        wide_entry((void *)0x6000, value) != value + 20 ||
+        pack_args_entry(value) != 6 * value + 15 ||
+        pack_result_entry(value) != 6 * value + 41) abort();
   }
   if (!identity(&one) || identity(&two) || __ebpfos_indirect_native_calls != 2001) abort();
   struct ops bad = {(callback)0x3000, (callback)0x3000};
@@ -179,6 +197,13 @@ def main():
                      'EBPFOS_COMPONENT_EXPORTS': str(work / 'exports.tsv')})
         command('clang', work / 'lowered.bc', work / 'host.c', '-o', work / 'host')
         command(work / 'host')
+        # Execute after packing and O2 too: losing fastcc at a rewritten call
+        # makes LLVM discard the faulting helper's entire caller path.
+        command('opt', '-load-pass-plugin=' + str(args.abi_plugin.resolve()),
+                '-passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,default<O2>,verify',
+                work / 'lowered.bc', '-o', work / 'host-packed.bc')
+        command('clang', work / 'host-packed.bc', work / 'host.c', '-o', work / 'host-packed')
+        command(work / 'host-packed')
         command('opt', '-mtriple=bpf', '-passes=verify', work / 'extracted.bc', '-o', work / 'bpf.bc')
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
                 '-passes=ebpfos-indirect-dispatch,verify', work / 'bpf.bc', '-o', work / 'bpf-lowered.bc',
@@ -187,7 +212,12 @@ def main():
         command('opt', '-load-pass-plugin=' + str(args.abi_plugin.resolve()),
                 '-passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,verify',
                 work / 'bpf-lowered.bc', '-o', work / 'packed.bc')
-        command('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'packed.bc', '-o', work / 'lowered.o')
+        # Match the census's callback specialization. Its public API list
+        # excludes the newly generated map; the map must retain its export.
+        command('opt', '-passes=internalize,ipsccp<func-spec>,globaldce,verify',
+                '-internalize-public-api-list=entry,open_entry,wide_entry,pack_args_entry,pack_result_entry,static_entry,query_entry,selected_query_entry,relay_entry,query_identity_entry,query_address_entry',
+                work / 'packed.bc', '-o', work / 'specialized.bc')
+        command('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'specialized.bc', '-o', work / 'lowered.o')
         obj = subprocess.check_output(['llvm-objdump', '-d', str(work / 'lowered.o')], text=True)
         if 'callx' in obj:
             raise RuntimeError('indirect BPF call survived')
@@ -196,6 +226,9 @@ def main():
             raise RuntimeError('static trampoline/key BTF relocation survived')
         if 'call 113' not in obj and 'call 0x71' not in obj:
             raise RuntimeError('fault-safe live key read missing')
+        symbols = subprocess.check_output(['llvm-nm', str(work / 'lowered.o')], text=True)
+        if not any(line.split()[-2:] == ['D', 'i_native_calls'] for line in symbols.splitlines()):
+            raise RuntimeError('native-call map export lost during specialization')
         print('PASS BPF backend: no callx; stock verifier admission is measured in KVM')
 
 

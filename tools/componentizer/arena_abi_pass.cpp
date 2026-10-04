@@ -12,6 +12,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/MathExtras.h"
+#include "llvm/Support/ModRef.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/Cloning.h"
@@ -237,6 +238,9 @@ public:
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(packed, old, values,
                         CloneFunctionChangeType::LocalChangesOnly, returns);
+      // The source may be memory(none); its packed ABI reads the frame.
+      packed->setMemoryEffects(old->getMemoryEffects() |
+                              MemoryEffects::argMemOnly(ModRefInfo::Ref));
       builder.CreateBr(&*std::next(packed->begin()));
       if (DISubprogram *source = packed->getSubprogram()) {
         DIType *result = source->getType()->getTypeArray()[0];
@@ -262,6 +266,7 @@ public:
           at.CreateStore(call->getArgOperand(i), slot);
         }
         CallInst *replacement = at.CreateCall(packed, {frame});
+        replacement->setCallingConv(call->getCallingConv());
         replacement->setDebugLoc(call->getDebugLoc());
         call->replaceAllUsesWith(replacement);
         call->eraseFromParent();
@@ -318,6 +323,9 @@ public:
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(packed, old, values,
                         CloneFunctionChangeType::LocalChangesOnly, returns);
+      // Returning through caller storage adds a write even for pure sources.
+      packed->setMemoryEffects(old->getMemoryEffects() |
+                              MemoryEffects::argMemOnly(ModRefInfo::Mod));
       for (ReturnInst *ret : returns) {
         IRBuilder<> at(ret);
         at.CreateStore(ret->getReturnValue(), packed->getArg(index));
@@ -350,6 +358,7 @@ public:
         for (Value *argument : call->args()) arguments.push_back(argument);
         arguments.push_back(slot);
         CallInst *replacement = at.CreateCall(packed, arguments);
+        replacement->setCallingConv(call->getCallingConv());
         replacement->setDebugLoc(call->getDebugLoc());
         if (!call->use_empty()) {
           Value *value = at.CreateLoad(resultType, slot);

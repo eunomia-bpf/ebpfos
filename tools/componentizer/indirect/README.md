@@ -68,7 +68,13 @@ Native-import branches increment the explicit private `i_native_calls` ARRAY
 map with a 64-bit atomic add. Lookup reuses one four-byte key slot per function;
 the synchronous helper consumes key zero before the next branch/site uses it. Compiled targets, bound component exports and
 misses do not increment it. A failed counter lookup propagates the same fault.
-Host diagnostics use an ordinary counter global. Assembly declarations without
+Host diagnostics use an ordinary counter global.
+The generated BPF counter descriptor is retained as an exported loader map
+through ordinary `llvm.used` metadata, so callback specialization cannot turn
+it into a static map rejected by libbpf. ABI packing preserves each call's
+calling convention and adds the argument-frame reads or result-frame writes
+to the function's memory effects before subsequent optimization.
+Assembly declarations without
 source debug prototypes get scalar IR ABI metadata; pointer pointee types remain
 unknown, and actual kernel BTF and the stock verifier still govern admission.
 Aggregate native prototypes without debug metadata fail explicitly.
