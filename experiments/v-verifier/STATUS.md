@@ -1,5 +1,43 @@
 # Verifier rejection lane, 2026-10-03
 
+## Canonical-input recovery and remaining externs (2026-10-04)
+
+I rebuilt Linux at the original kernel commit `515e6c58c` with Clang/LLVM
+18.1.3 and the recorded full-LTO config (SHA-256
+`b4443ef57542ef491f73e8f4f262887388f24f180977e8b07990074f6fb8c485`).
+The build used the original `7.1.8+` release, host, and timestamp. A second
+build also used the original `/tmp/p-atomicxor8-20261003/` source and output
+paths. Both produced the same-size 2,851,840-byte image, but neither matched
+the canonical image or IR hashes. The original-path build yielded image
+`0fe3e9d410e5000314bb7d1a3dba2ad89f979cbeeba85e1a8b689c4095574dc2`
+and IR `721a564306e6f6f1482da07f02a56aaf87605daab89b7f98ccd1e76213e9320e`;
+the alternate-path build yielded image
+`ae7ac1b1a60bce574dd61283c2f2d5197fac1528f54e2df822d9d42a91ddac13`
+and IR `aefcacfb7d421b5c767a4665e9d94a7e2afbbc5be114be0161b39c8388b2c36f`.
+Resolved configs match byte-for-byte. The original and original-path rebuild
+ELFs have equally sized `.text`, `.rodata`, and `.data` sections but differing
+contents, so the rebuilt IR is not a matching-image substitute. Raw build
+logs, config and hashes are in `results/v-canonical-restore-20261004/`.
+I restored the exact retained guest image (SHA-256
+`65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`)
+at the canonical path. The required linked IR is still absent.
+
+Lane I's separate completed 999-function Step 5 classified seven rows as
+`unresolved_external_btf`. Its raw guest logs show actual missing BTF only
+for `vdso_fault` and `pmd_install`, both on assembly-defined `phys_base`.
+Four rows first fail on the `i_native_calls` map's unsupported static linkage,
+and one first fails on a live tracepoint-section relocation. This is a
+diagnostic of a different compiler configuration, not a revised standard
+999-function count. A generic import of `phys_base` must read its live scalar
+value; substituting its address or a copied map value would change the source
+operation. No safe rule was landed. **Measured change this run: 0 newly
+compiled, 0 newly admitted, 0 newly composed.** The last completed standard
+canonical result remains **260 compiled / 101 admitted**, and the separate
+lane I result remains **276 compiled / 109 admitted**. The previously
+measured four composed BusyBox functions were not rerun. Neither census is
+a new rerun after this recovery attempt. Arena compat provides isolation,
+not type verification.
+
 ## Native global identity comparison trial (discarded, 2026-10-04)
 
 The retained `set_task_cpu` unit compares a task's scheduler-class pointer
