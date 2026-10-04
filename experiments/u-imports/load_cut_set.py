@@ -29,6 +29,13 @@ def loaded(ident, detail):
             f"F_CASE_RC {ident}__unit__closure 0" in detail)
 
 
+def interrupted_failed_case(ident, raw):
+    """Recover a failed verdict when printk tears its case-begin marker."""
+    suffix = re.escape(f"{ident}__unit__closure")
+    return (re.search(rf"(?m)^F_CASE_RC {suffix} [1-9]\d*\r?$", raw) is not None
+            and re.search(rf"(?m)^F_CASE_END {suffix}\r?$", raw) is not None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cut", type=Path, required=True)
@@ -36,7 +43,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--batch", type=int, default=100)
     parser.add_argument("--reuse-logs", action="store_true",
-                        help="reparse completed matching guest batches")
+                        help="reuse completed matching guest batches and run missing ones")
     args = parser.parse_args()
     image_hash = hashlib.sha256(args.image.read_bytes()).hexdigest()
     source = list(csv.DictReader((args.cut / "coverage.tsv").open(), delimiter="\t"))
@@ -67,7 +74,7 @@ def main():
                 (args.cut / "objects" / (row["id"] + ".o")).resolve())
             cases.append({"unit": row["id"], "function": "unit",
                           "mode": "closure", "object": obj})
-        if args.reuse_logs:
+        if args.reuse_logs and (folder / "guest.log").exists():
             if json.loads((folder / "cases.json").read_text()) != cases:
                 raise RuntimeError(f"guest {number} cases differ from selected objects")
             if (folder / "kernel-image.sha256").read_text().split()[0] != image_hash:
@@ -88,6 +95,8 @@ def main():
         parsed = guest_results(raw)
         for row in batch:
             ident = row["id"]
+            if ident not in parsed and interrupted_failed_case(ident, raw):
+                parsed[ident] = "PROGRAM f_probe_entry FAIL fd=-1"
             if ident not in parsed:
                 raise RuntimeError(f"guest {number} omitted {ident}")
             output.append({"id": ident, "function": row["function"],

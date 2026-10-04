@@ -146,6 +146,12 @@ run_set() {
   if [ "${M2_CUT_NATIVE_CALLEES:-0}" = 1 ]; then
     : "${M2_NATIVE_ADDRESSES:?M2_NATIVE_ADDRESSES is required with M2_CUT_NATIVE_CALLEES}"
     set -- "$@" --native-addresses "$M2_NATIVE_ADDRESSES" --cut-native-callees
+    if [ -n "${M2_PROVIDER_COVERAGE:-}" ]; then
+      set -- "$@" --provider-coverage "$M2_PROVIDER_COVERAGE"
+    fi
+    if [ -n "${M2_PROVIDER_TARGETS:-}" ]; then
+      set -- "$@" --provider-targets "$M2_PROVIDER_TARGETS"
+    fi
     if [ -n "${M2_TYPED_DISPATCH_PLUGIN:-}" ]; then
       set -- "$@" --indirect-plugin "$M2_TYPED_DISPATCH_PLUGIN"
     fi
