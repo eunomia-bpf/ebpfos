@@ -43,7 +43,7 @@ chmod +x "$work/root/init"
 set +e
 timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
     -kernel "$build/arch/x86/boot/bzImage" -initrd "$work/initramfs.gz" \
-    -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \
+    -append "console=ttyS0 panic=-1 kunit.enable=0 ${S_KERNEL_APPEND:-}" -nographic -no-reboot \
     > "$result/console.log" 2>&1
 status=$?
 set -e

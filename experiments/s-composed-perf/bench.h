@@ -13,4 +13,11 @@ struct s_bench_request {
     __u32 tsc_khz, profile;
 };
 #define S_BENCH_CALL _IOWR('S', 0, struct s_bench_request)
+/* Correctness fixture for an actual executor-root non-sleepable lease. */
+struct s_lease_probe_request {
+    __u64 object_id, role, entered_ns, exited_ns;
+    __u32 usecs, state;
+};
+#define S_LEASE_HOLD _IOWR('S', 1, struct s_lease_probe_request)
+#define S_LEASE_STATE _IOR('S', 2, struct s_lease_probe_request)
 #endif

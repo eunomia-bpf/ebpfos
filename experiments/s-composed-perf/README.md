@@ -17,6 +17,124 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Drain non-sleepable root leases through RCU (2026-10-04)
+
+Kernel `73956b48b`: the non-sleepable executor-root lease already holds RCU through provider
+execution and release. It now reads the root gate's closed bit under that
+critical section without incrementing/decrementing a shared gate counter.
+Root quiesce closes admission, drains counted sleepable leases, then waits
+for `synchronize_rcu()` before inspecting the current epoch again. The owning
+control session serializes quiesce/resume and cannot reopen a pending drain.
+Binding retirement still linearizes with its exact invocation/entry word;
+program recursion, admission, result completion and native fallback guards
+are unchanged. This changes no verifier, BPF body or native source body.
+
+The generic counted gate also uses `waitqueue_active()` after its successful
+fully ordered compare-and-exchange. That update supplies the ordering needed
+between count release and wait-queue inspection; the former second barrier
+is redundant. The final-reader wakeup still covers an aborted pending drain.
+Sleepable leases retain their count and binding reference.
+
+**R/LK split:** R retains interface-shape/provider work. S owns the common
+non-sleepable lease/IRQ entry and measured native carrier. LK should resolve a
+stable slot, then acquire the current root bundle/role on every component
+entry; neither a program nor an epoch is cached. The lease improvement is
+shared with that L1 component entry. The timed carrier below is a native
+call into the generated function stub; it is not a measured BPF caller
+crossing a component boundary. In-program linked calls remain a separate
+13–14 ns control. The implementation patches the native **fentry slot** to
+jump to the generated stub; native caller CALL instructions remain unchanged.
+
+The same-image controls are private instrumentation, not kernel product
+parameters: `s_root_count=1 s_gate_mb=1` restores counted non-sleepable leases
+and the additional waitq barrier; `=0 =0` uses RCU drain and the existing RMW's
+ordering. Both borrow bindings and resolve slots. The counted control takes
+RCU immediately before its count rather than immediately after it. Both
+controls use the new quiesce grace period. Image SHA-256:
+`44b213d5747393d91abd1cef13d9ecbc40c74cb1cfcbe62621a4846ce42c56fd`.
+The source remains the owned canonical `f696333e3` snapshot plus the R/S L1
+changes described here; it is not a rebuild of every concurrent kernel HEAD.
+ABBA raw: `results/s-root-rcu-entry-20261004/{count-a,rcu-a,rcu-b,count-b}/`.
+
+| Stage, calibrated estimate ns | Count A | RCU A | RCU B | Count B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 2.236 | 1.777 | 1.836 | 2.022 |
+| Route gate and epoch lease | 25.567 | 14.463 | 13.780 | 24.288 |
+| Argument frame and scope staging | 10.293 | 10.078 | 9.434 | 9.512 |
+| Program entry and invocation acquisition | 8.301 | 8.330 | 7.949 | 8.213 |
+| Compiled body including result kfunc | 9.209 | 8.291 | 9.092 | 8.721 |
+| Return including invocation and route-gate release | 21.416 | 16.504 | 15.157 | 21.749 |
+
+| Ordinary per-call median ns | Count A | RCU A | RCU B | Count B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 2.754 | 2.754 | 2.754 |
+| Linked | 14.062 | 13.438 | 13.438 | 13.781 |
+| Native-to-compiled entry | 85.422 | 84.641 | 81.164 | 85.695 |
+| BusyBox composed command, ms | 4.515 | 3.942 | 3.225 | 2.949 |
+
+Mean guest medians: **85.559 → 82.903 ns (-3.1%)**. Gate/lease estimate:
+**24.928 → 14.122 ns**; return: **21.583 → 15.831 ns**. The probe-adjusted
+estimates are not additive uninstrumented costs; the ordinary-call gain is
+much smaller than their change. Return is now the largest estimated group.
+Pointer accessors/writeback cost zero on the timed scalar target and remain
+unmeasured for pointer providers. No BusyBox command speedup is established
+on the shared host. All four ordinary BusyBox windows have zero fallbacks
+and byte-identical output. Count B has four call-plus-profile-window
+fallbacks; the other three have zero. Count A/RCU B/Count B retain late TSC
+instability warnings; Count A/RCU B also retain watchdog remote-read timeouts.
+
+The good `breadth/` guest reports **25 composed / 23 exercised / 515 compiled
+calls / 0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1**, with explicit guest exit 0. Reboot printk splits the
+summary line; its raw fragments are retained. Count is unchanged (+0).
+R's newest selected-204 run separately reports 25 composed / 22 exercised /
+504 calls / zero fallbacks (`results/r-selected204-route-20261004/final/`).
+The latest selected cut is 869 compiled / 204 stock admitted; this runtime
+step changes compiled/admitted counts by +0/+0.
+
+`root-drain/` holds a **real non-sleepable root lease** on CPU 1 for
+200.018 ms while CPU 0 quiesces it; drain waits 196.230 ms after the holder
+was observed. It rejects a second quiesce with EBUSY, proves that a closed
+root enters native fallback without committing a compiled call, and verifies
+that closing the owning control resumes compiled calls with the same full
+result. This probe is a lease-lifetime diagnostic, not a new provider body
+or an admission/execution gain. Its intentional fallback is separate from
+the good set. `native-drain/` reuses the unchanged blocked-pipe drain and
+state-rollback oracle: A completes before drain, B stays buffered after a
+failed publication, and all three gates resume before B executes. Reboot
+replaces the unavailable ISA debug-exit transport on the pinned config;
+both original PASS conditions and an explicit guest status 0 are required.
+
+`gate/` passes 16 normal and 16 aborted pending drains and 64 four-reader
+concurrent drains with zero mixed epochs. It links the fixture into the same
+reused kernel variant; its fixture image is separate from the measured image
+saved outside results. `lazy-root/` passes enable-before-publish and drain.
+`incomplete/` preserves missing-result and missing-writeback fallback:
+119 and 189 native calls, zero compiled commits for those negative routes,
+identical full stdout. `live-replace/` passes epochs 2/3, admitted stale
+candidate epoch-4 rejection with ESTALE, four-CPU full-result checks, forced
+fallback and native execution after drain. It retains two transition-window
+fallbacks and zero ordinary BusyBox fallbacks. Stable `acpi_pm` correctness
+measurements are not mixed into the TSC call-cost comparison. The older
+sleepable fixture failure documented below remains unresolved, not a new
+passing claim.
+
+Two earlier candidates were not landed separately. Atomic add/subtract gate
+loops produced 86.329 ns (CAS) versus 86.690/87.004 ns (add/subtract), despite
+better instrumented intervals; they were discarded. Removing only the extra
+barrier gave 84.493 → 83.625 ns in its first pair, not a material gain alone.
+Raw `results/s-gate-entry-20261004/` retains those diagnostics, the candidate
+sources and failed TSC-ready boots (`cas-b/`, `ordered-b/`). Images remain in
+`.build/tools/s-gate-entry/`, and no unexecuted comparison is claimed.
+
+Reproduction refreshes the owned source, runs `instrument-stages.py`, and
+reuses `build-bench-kernel.sh` as below. For the root-drain oracle, use
+`S_ROOT_DRAIN=1` with the ordinary good-set runner and `clocksource=acpi_pm`;
+`root-drain.c` and `lease-probe.h` use the actual lease API. For generic gate
+regression link the existing benchmark object alongside the gate fixture via
+`S_KERNEL_LINK_OBJECTS`, which provides the experiment-only control symbols.
+One kernel build directory is reused for every variant.
+
 ### Initialize observable scope/lease state (2026-10-04)
 
 Kernel `6d3ca3c74` removes blanket clearing of private result scopes,

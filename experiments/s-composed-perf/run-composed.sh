@@ -22,9 +22,12 @@ gcc -O2 -Wall -Wextra -I "$root/kernel/tools/lib" "$root/experiments/s-composed-
 gcc -O2 -Wall -Wextra -D__EXPORTED_HEADERS__ -I "$root/kernel/tools/lib" -I "$root/kernel/include/uapi" \
   "$root/experiments/s-composed-perf/publish-run.c" -o "$fs/publish-run" \
   "$libbpf" -lelf -lz -lzstd > "$run/publisher-build.log" 2>&1
+gcc -O2 -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
+  -I "$root/kernel/include/uapi" "$root/experiments/s-composed-perf/root-drain.c" \
+  -o "$fs/root-drain" > "$run/root-drain-build.log" 2>&1
 cp /usr/bin/busybox "$fs/bin/busybox"
 ln -sf busybox "$fs/bin/sh"
-ldd "$fs/measure" "$fs/publish-run" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\// && $1 !~ /:$/) print $1}' | sort -u |
+ldd "$fs/measure" "$fs/publish-run" "$fs/root-drain" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\// && $1 !~ /:$/) print $1}' | sort -u |
 while read -r lib; do
   mkdir -p "$fs$(dirname "$lib")"
   cp -L "$lib" "$fs$lib"
@@ -47,6 +50,7 @@ printf '%s\n' "${S_KERNEL_CALLS:-1024}" > "$fs/kernel-calls"
 printf '%s\n' "${S_PARALLEL_CALLS:-0}" > "$fs/parallel-calls"
 printf '%s\n' "${S_STAGE_PROFILE:-0}" > "$fs/stage-profile"
 printf '%s\n' "${S_LIVE_REPLACE:-0}" > "$fs/live-replace"
+printf '%s\n' "${S_ROOT_DRAIN:-0}" > "$fs/root-drain-test"
 printf '%s\n' "${S_BUSYBOX_ONLY:-0}" > "$fs/busybox-only"
 printf '%s\n' "${S_BUSYBOX_COMMAND:-echo EBPFOS | cat; cat /hello}" > "$fs/busybox-command"
 if [ -n "${S_BUSYBOX_EXPECTED_FILE:-}" ]; then
@@ -79,6 +83,9 @@ fi
 for name in $(cat /compiled-set); do /publish-run --stats "$name" before_busybox; done
 /measure --busybox composed
 for name in $(cat /compiled-set); do /publish-run --stats "$name" after_busybox; done
+if [ "$(cat /root-drain-test)" = 1 ]; then
+    /root-drain 0x535045524648414e 0x5350455246524f4c "$symbol" $args
+fi
 if [ "$(cat /parallel-calls)" = 1 ] && [ "$(cat /busybox-only)" != 1 ]; then
     for name in $(cat /compiled-set); do /publish-run --stats "$name" before_parallel; done
     sync=/tmp/s-bench-start
@@ -117,6 +124,8 @@ echo "S_OWN_ENTRY requested=$(cat /sys/module/function_route/parameters/own_entr
 echo "S_BINDING_REFS requested=$(cat /sys/module/kernel/parameters/s_binding_refs 2>/dev/null)"
 echo "S_ROOT_LOOKUP requested=$(cat /sys/module/kernel/parameters/s_root_lookup 2>/dev/null)"
 echo "S_ZERO_SCOPE requested=$(cat /sys/module/kernel/parameters/s_zero_scope 2>/dev/null)"
+echo "S_GATE_MB requested=$(cat /sys/module/kernel/parameters/s_gate_mb 2>/dev/null)"
+echo "S_ROOT_COUNT requested=$(cat /sys/module/kernel/parameters/s_root_count 2>/dev/null)"
 busybox --install -s /bin
 uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.

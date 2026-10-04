@@ -23,12 +23,15 @@ def generate(types, symbols):
            '#include <linux/fs.h>', '#include <linux/sched.h>',
            '#include <linux/uaccess.h>', '#include "bench.h"',
            '#include <linux/moduleparam.h>',
+           '#include "lease-probe.h"',
            f'#include "{ROOT}/experiments/s-composed-perf/stage-profile.h"',
            'DEFINE_STATIC_KEY_FALSE(s_stage_enabled);',
            'DEFINE_PER_CPU(struct s_stage_sample *, s_stage_current);', '']
     out += ['bool s_binding_refs;', 'core_param(s_binding_refs, s_binding_refs, bool, 0444);', '']
     out += ['bool s_root_lookup;', 'core_param(s_root_lookup, s_root_lookup, bool, 0444);', '']
     out += ['bool s_zero_scope;', 'core_param(s_zero_scope, s_zero_scope, bool, 0444);', '']
+    out += ['bool s_gate_mb;', 'core_param(s_gate_mb, s_gate_mb, bool, 0444);', '']
+    out += ['bool s_root_count;', 'core_param(s_root_count, s_root_count, bool, 0444);', '']
     for index, symbol in enumerate(symbols):
         ret, args = signature(types, symbol)
         if ret not in {f'{sign}{bits}' for sign in ('u', 's') for bits in (8, 16, 32, 64)}:
@@ -79,6 +82,8 @@ def generate(types, symbols):
     out += ['static long s_bench_ioctl(struct file *file, unsigned int command, unsigned long arg)',
             '{', '\tstruct s_bench_request request;',
             '\tvoid __user *user = (void __user *)arg;',
+            '\tif (command == S_LEASE_HOLD || command == S_LEASE_STATE)',
+            '\t\treturn s_lease_probe_ioctl(command, user);',
             '\tif (command != S_BENCH_CALL) return -ENOTTY;',
             '\tif (copy_from_user(&request, user, sizeof(request))) return -EFAULT;',
             '\tif (!request.calls || request.calls > 65536) return -EINVAL;',

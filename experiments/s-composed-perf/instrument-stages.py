@@ -31,6 +31,12 @@ def main():
     args = ap.parse_args()
     base = args.source / 'kernel/ebpfos'
     changes = {}
+    # Same-image control for the former additional waitq barrier, confined
+    # to the owned experiment snapshot. Both modes retain the atomic loops.
+    changes[base / 'component_graph.c'] = patch(base / 'component_graph.c', [
+        ('\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) &&\n',
+         '\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) && s_gate_mb)\n\t\tsmp_mb();\n\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) &&\n'),
+    ])
     changes[base / 'function_route.c'] = patch(base / 'function_route.c', [
         ('\tscope.written = false;', '\tif (s_zero_scope) {\n\t\tmemset(&scope, 0, sizeof(scope));\n\t\tmemset(before, 0, sizeof(before));\n\t}\n\tscope.written = false;'),
         ('\tif (!READ_ONCE(route->enabled) ||', '\ts_stage_mark(2);\n\tif (!READ_ONCE(route->enabled) ||'),
@@ -54,10 +60,14 @@ def main():
          '\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\t/* Only a successful acquisition makes lease_end own anything. */'),
         ('slot, role_type, &lease->epoch, snapshot, false);',
          'slot, role_type, &lease->epoch, snapshot, s_binding_refs);'),
-        ('if (!lease->rcu_held)\n\t\tebpfos_binding_put(lease->binding);',
-         'if (!lease->rcu_held || s_binding_refs)\n\t\tebpfos_binding_put(lease->binding);'),
-        ('\tif (lease->rcu_held)\n\t\trcu_read_unlock();\n\tlease->slot = NULL;',
-         '\tif (lease->rcu_held)\n\t\trcu_read_unlock();\n\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\tlease->slot = NULL;'),
+        ('\t/*\n\t * This lease cannot sleep',
+         '\tif (s_root_count && !ebpfos_component_gate_try_enter(&slot->gate)) {\n\t\trcu_read_unlock();\n\t\treturn -EAGAIN;\n\t}\n\t/*\n\t * This lease cannot sleep'),
+        ('if (atomic_long_read_acquire(&slot->gate.state) & EBPFOS_GATE_DRAINING)',
+         'if (!s_root_count && (atomic_long_read_acquire(&slot->gate.state) & EBPFOS_GATE_DRAINING))'),
+        ('\t\trcu_read_unlock();\n\t\treturn -ENOENT;',
+         '\t\trcu_read_unlock();\n\t\tif (s_root_count) ebpfos_component_gate_exit(&slot->gate);\n\t\treturn -ENOENT;'),
+        ('\t} else {\n\t\trcu_read_unlock();\n\t}\n\tlease->slot = NULL;',
+         '\t} else {\n\t\tif (s_binding_refs) ebpfos_binding_put(lease->binding);\n\t\tif (s_root_count) ebpfos_component_gate_exit(&lease->slot->gate);\n\t\trcu_read_unlock();\n\t}\n\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\tlease->slot = NULL;'),
     ])
     # Only the timer target stub is instrumented: ordinary BusyBox and nested
     # calls do not overwrite the sampled entry/return stamps.
