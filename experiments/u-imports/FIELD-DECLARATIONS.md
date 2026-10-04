@@ -1,12 +1,20 @@
 # M3 field declaration inputs (2026-10-04)
 
-`field_declaration.py` joins the generated M3 manifest with the matching
-image's raw BTF. It emits 2,490 syscall-program scalar field candidates
+`field_declaration.py` joins M3's field-level `field-ownership.tsv`, its
+versioned manifest and the matching image's raw BTF. It emits **3,325**
+syscall-program scalar field candidates
 with the component, exact BTF type ID and layout version, field name, byte
-offset, byte size and writer source. It omits shared/unresolved components,
+offset, byte size and writer source. It omits ambiguous field owners,
 pointer or aggregate fields, bitfields, duplicate names, mismatched offsets,
 and fields without one writer source. The exact-image table and generation
 output are in `results/u-owned-fields-20261004/`. Its exclusion test passed.
+
+The earlier whole-struct filter produced 2,490 rows. M3's field-level table
+adds 884 rows and removes 49 that its
+exact field evidence does not support. The `hrtimer_cpu_base.expires_next`
+candidate remains at BTF ID 36527, offset 24, size 8. The generated rows
+are declaration **inputs**, not a grant: M3 labels single-source matches as
+candidates and cannot prove exclusive ownership, aliasing or lifetime.
 
 The selected 1,031-function cut still has **891 compiled / 224 admitted**
 synthetic entries on the matching image. Its latest first-failure table has
@@ -28,7 +36,11 @@ must be resolved before enabling this declaration; M3's ownership is itself
 candidate evidence, not a proof of exclusivity or lifetime. The standard
 verifier's type, offset and size checks remain unchanged.
 
-The full before-run KVM evidence is
-`results/u-global-data-probe-20261004/full891/`; this step generated
-metadata and ran its exclusion test, with **+0 compiled / +0 admitted** and
-no composed rerun. The latest independent composed result is 26 functions.
+The unchanged cut objects and registration image have a latest complete
+four-vCPU KVM result of **891 compiled / 224 admitted** and **165** native
+permission first failures, **0** exclusive-map failures, and **0**
+unregistered KOperation failures at
+`results/u-global-data-probe-20261004/full891/`. This step changes only
+declaration inputs, so its accepted-function delta is **0 compiled / 0
+admitted**; no program received field-write permission. The latest separate
+composed route is 26 substituted / 23 exercised; composition was not rerun.
