@@ -112,17 +112,7 @@ run_set() {
   run_output=$1
   run_names=$2
   shift 2
-  if [ -n "${M2_TYPED_DISPATCH_PLUGIN:-}" ]; then
-    : "${M2_NATIVE_ADDRESSES:?M2_NATIVE_ADDRESSES is required with M2_TYPED_DISPATCH_PLUGIN}"
-    set -- "$root/tools/componentizer/indirect/run.py" \
-      --plugin "$M2_TYPED_DISPATCH_PLUGIN" \
-      --native-addresses "$M2_NATIVE_ADDRESSES" \
-      --driver-revision "$driver_revision" --canonical -- "$@"
-  else
-    set -- "$root/experiments/m2-busybox-set/run-committed-driver.py" \
-      "$driver_revision" "$@"
-  fi
-  python3 "$@" \
+  set -- \
     --ir "$ir" --image "$image" --bound-pairs "$pairs" \
     --p-table "$table" --link-unit vmlinux --out "$run_output" \
     --function-file "$run_names" --pass-revision "$revision" \
@@ -134,6 +124,16 @@ run_set() {
     --entry-inline-target --entry-context \
     --no-lower-cttz --no-lower-dynamic-memset \
     --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"
+  if [ -n "${M2_TYPED_DISPATCH_PLUGIN:-}" ]; then
+    : "${M2_NATIVE_ADDRESSES:?M2_NATIVE_ADDRESSES is required with M2_TYPED_DISPATCH_PLUGIN}"
+    python3 "$root/tools/componentizer/indirect/run.py" \
+      --plugin "$M2_TYPED_DISPATCH_PLUGIN" \
+      --native-addresses "$M2_NATIVE_ADDRESSES" \
+      --driver-revision "$driver_revision" --canonical -- "$@"
+  else
+    python3 "$root/experiments/m2-busybox-set/run-committed-driver.py" \
+      "$driver_revision" "$@"
+  fi
 }
 run_set "$raw" "$raw/functions.txt" "$@"
 
