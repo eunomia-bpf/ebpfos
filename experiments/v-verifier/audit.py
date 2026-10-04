@@ -50,6 +50,13 @@ def audit(coverage):
             processed = [i for i, line in enumerate(lines)
                          if PROCESSED.match(line)]
             if not processed:
+                # Concurrent guest printk can split the verifier's terminal
+                # line. Keep the classified row and point at its raw log
+                # instead of inventing a diagnostic from adjacent output.
+                if "VERIFIER_LOG_END" in case:
+                    yield row["id"], row["function"], row["first_failure"], \
+                        "guest output interleaved with verifier log"
+                    continue
                 raise ValueError(f"missing verifier summary for {row['function']}")
             index = processed[-1] - 1
             while index >= 0 and (not lines[index] or
