@@ -1,0 +1,701 @@
+id	function	source	first_failure	split	reason	raw_error	typed_entry_error
+127	map_vdso	kernel-src/arch/x86/entry/vdso/vma.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed___get_unmapped_area': -2	-
+129	vdso_fault	kernel-src/arch/x86/entry/vdso/vma.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'phys_base': -2	-
+747	set_personality_64bit	kernel-src/arch/x86/kernel/process_64.c	verifier_pointer_type	a_candidate	scalar_or_unknown_pointer	kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported	calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+754	arch_do_signal_or_restart	kernel-src/arch/x86/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function get_signal is not allowed	-
+927	__common_interrupt	kernel-src/arch/x86/kernel/irq.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2	-
+1070	__x64_sys_mmap	kernel-src/arch/x86/kernel/sys_x86_64.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed_ksys_mmap_pgoff': -2	-
+1298	arch_setup_new_exec	kernel-src/arch/x86/kernel/process.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function enable_cpuid is not allowed	-
+1316	arch_align_stack	kernel-src/arch/x86/kernel/process.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function get_random_u16 is not allowed	-
+1319	__x64_sys_arch_prctl	kernel-src/arch/x86/kernel/process.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function do_arch_prctl_64 is not allowed	-
+1359	fpu__drop	kernel-src/arch/x86/kernel/fpu/core.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__tp_func_x86_fpu_regs_deactivated': -2	-
+1363	fpregs_mark_activate	kernel-src/arch/x86/kernel/fpu/core.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_x86_fpu_regs_activated' in section '__tracepoints'	-
+1365	switch_fpu_return	kernel-src/arch/x86/kernel/fpu/core.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_x86_fpu_regs_activated' in section '__tracepoints'	-
+1443	user_disable_single_step	kernel-src/arch/x86/kernel/step.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function set_task_blockstep is not allowed	-
+2139	apic_ack_edge	kernel-src/arch/x86/kernel/apic/vector.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function __vector_schedule_cleanup is not allowed
+2147	apic_ack_irq	kernel-src/arch/x86/kernel/apic/vector.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2	-
+2297	arch_uprobe_clear_state	kernel-src/arch/x86/kernel/uprobes.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R6 invalid mem access 'scalar'	R1 cannot write into rdonly_untrusted_mem
+2470	arch_pick_mmap_layout	kernel-src/arch/x86/mm/mmap.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	arg#0 arg#1 memory, len pair leads to invalid memory access	calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+2476	pte_alloc_one	kernel-src/arch/x86/mm/pgtable.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'init_top_pgt': -2	-
+2482	pgd_alloc	kernel-src/arch/x86/mm/pgtable.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'init_top_pgt': -2	-
+2483	pgd_free	kernel-src/arch/x86/mm/pgtable.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+2512	mm_free_global_asid	kernel-src/arch/x86/mm/tlb.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+2721	put_task_stack	kernel-src/kernel/fork.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+2722	try_release_thread_stack_to_cache	kernel-src/kernel/fork.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R1 cannot write into rdonly_mem	R1 cannot write into rdonly_mem
+2723	thread_stack_free_rcu	kernel-src/kernel/fork.c	verifier_reject	outside	import_or_program_form	calling kernel function try_release_thread_stack_to_cache is not allowed	-
+2724	dup_mm_exe_file	kernel-src/kernel/fork.c	verifier_reject	outside	import_or_program_form	The function _printk with variable args is unsupported.	-
+2725	get_mm_exe_file	kernel-src/kernel/fork.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __get_file_rcu is not allowed	-
+2731	mm_alloc	kernel-src/kernel/fork.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -22	-
+2732	mm_init	kernel-src/kernel/fork.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pgd_alloc is not allowed	-
+2733	set_mm_exe_file	kernel-src/kernel/fork.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R6 invalid mem access 'scalar'	only read is supported
+2735	get_task_exe_file	kernel-src/kernel/fork.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+2740	__cleanup_sighand	kernel-src/kernel/fork.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kmem_cache_free is not allowed	-
+2743	copy_process	kernel-src/kernel/fork.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'init_top_pgt': -2	-
+2744	dup_task_struct	kernel-src/kernel/fork.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -22	-
+2757	kernel_clone	kernel-src/kernel/fork.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+2764	__x64_sys_clone	kernel-src/kernel/fork.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kernel_clone is not allowed	-
+2774	unshare_files	kernel-src/kernel/fork.c	verifier_reject	outside	import_or_program_form	last insn is not an exit or jmp	-
+2920	release_task	kernel-src/kernel/exit.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R6 invalid mem access 'scalar'	only read is supported
+2921	kill_orphaned_pgrp	kernel-src/kernel/exit.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function will_become_orphaned_pgrp is not allowed
+2923	put_task_struct_rcu_user	kernel-src/kernel/exit.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+2924	delayed_put_task_struct	kernel-src/kernel/exit.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+2934	do_group_exit	kernel-src/kernel/exit.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function do_exit is not allowed	-
+2935	__x64_sys_exit_group	kernel-src/kernel/exit.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function do_group_exit is not allowed	-
+2938	__do_wait	kernel-src/kernel/exit.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_read_lock is not allowed	-
+2939	wait_consider_task	kernel-src/kernel/exit.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+2943	do_wait	kernel-src/kernel/exit.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_process_wait' in section '__tracepoints'	-
+2945	child_wait_callback	kernel-src/kernel/exit.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function try_to_wake_up is not allowed	-
+2946	kernel_wait4	kernel-src/kernel/exit.c	verifier_reject	outside	import_or_program_form	calling kernel function get_task_pid is not allowed	-
+2993	__do_softirq	kernel-src/kernel/softirq.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function handle_softirqs is not allowed	-
+3125	ptrace_may_access	kernel-src/kernel/ptrace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+3159	__set_current_blocked	kernel-src/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irq is not allowed	-
+3160	__set_task_blocked	kernel-src/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function retarget_shared_pending is not allowed	-
+3162	recalc_sigpending	kernel-src/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function recalc_sigpending_tsk is not allowed	-
+3163	recalc_sigpending_tsk	kernel-src/kernel/signal.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed
+3164	signal_wake_up_state	kernel-src/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function try_to_wake_up is not allowed	-
+3170	__send_signal_locked	kernel-src/kernel/signal.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_signal_generate' in section '__tracepoints'	-
+3171	flush_sigqueue_mask	kernel-src/kernel/signal.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R0 invalid mem access 'scalar'	-
+3172	task_clear_jobctl_pending	kernel-src/kernel/signal.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	math between map_value pointer and 8224014511697361600 is not allowed	calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+3191	flush_sigqueue	kernel-src/kernel/signal.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+3192	dequeue_signal	kernel-src/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __dequeue_signal is not allowed	-
+3193	__dequeue_signal	kernel-src/kernel/signal.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	R2 bitwise operator ^= on pointer prohibited
+3196	calculate_sigpending	kernel-src/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irq is not allowed	-
+3204	zap_other_threads	kernel-src/kernel/signal.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	only read is supported
+3221	do_notify_parent	kernel-src/kernel/signal.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __wake_up_common_lock is not allowed	-
+3227	get_signal	kernel-src/kernel/signal.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_signal_deliver' in section '__tracepoints'	-
+3233	signal_setup_done	kernel-src/kernel/signal.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	calling kernel function force_sigsegv is not allowed
+3234	exit_signals	kernel-src/kernel/signal.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	only read is supported
+3261	restore_altstack	kernel-src/kernel/signal.c	verifier_reject	outside	import_or_program_form	last insn is not an exit or jmp	-
+3297	__x64_sys_getppid	kernel-src/kernel/sys.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __task_pid_nr_ns is not allowed	-
+3318	do_prlimit	kernel-src/kernel/sys.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+3389	pwq_activate_first_inactive	kernel-src/kernel/workqueue.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pwq_tryinc_nr_active is not allowed	-
+3390	kick_pool	kernel-src/kernel/workqueue.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_softirq_raise' in section '__tracepoints'	-
+3392	pwq_tryinc_nr_active	kernel-src/kernel/workqueue.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	math between map_value pointer and register with unbounded min value is not allowed	math between ptr_ pointer and register with unbounded min value is not allowed
+3404	get_work_pool	kernel-src/kernel/workqueue.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __radix_tree_lookup is not allowed	-
+3405	pwq_dec_nr_in_flight	kernel-src/kernel/workqueue.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	only read is supported
+3414	assign_work	kernel-src/kernel/workqueue.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	math between fp pointer and 7046029254386353131 is not allowed	R3 invalid mem access 'scalar'
+3418	move_linked_works	kernel-src/kernel/workqueue.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	only read is supported
+3442	__queue_delayed_work	kernel-src/kernel/workqueue.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __queue_work is not allowed	-
+3487	delayed_work_timer_fn	kernel-src/kernel/workqueue.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __queue_work is not allowed	-
+3503	wq_worker_sleeping	kernel-src/kernel/workqueue.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R8 invalid mem access 'scalar'
+3545	get_task_pid	kernel-src/kernel/pid.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	only read is supported
+3551	__task_pid_nr_ns	kernel-src/kernel/pid.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)
+3559	free_pid	kernel-src/kernel/pid.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+3560	delayed_put_pid	kernel-src/kernel/pid.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function put_pid is not allowed
+3570	find_task_by_pid_ns	kernel-src/kernel/pid.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __radix_tree_lookup is not allowed	-
+3579	task_work_add	kernel-src/kernel/task_work.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R4 invalid mem access 'scalar'	only read is supported
+3586	task_work_run	kernel-src/kernel/task_work.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+3905	switch_task_namespaces	kernel-src/kernel/nsproxy.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+3910	exec_task_namespaces	kernel-src/kernel/nsproxy.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function create_new_namespaces is not allowed	-
+3931	__ns_ref_active_put	kernel-src/kernel/nscommon.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+3932	__ns_ref_active_get	kernel-src/kernel/nscommon.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+3986	__put_cred	kernel-src/kernel/cred.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+3987	put_cred_rcu	kernel-src/kernel/cred.c	verifier_reject	outside	import_or_program_form	The function panic with variable args is unsupported.	-
+3988	prepare_creds	kernel-src/kernel/cred.c	verifier_reject	outside	import_or_program_form	last insn is not an exit or jmp	-
+3991	commit_creds	kernel-src/kernel/cred.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	kfunc btf_id 29723 is not registered as a KOperation
+3995	copy_creds	kernel-src/kernel/cred.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function prepare_creds is not allowed	-
+3996	set_cred_ucounts	kernel-src/kernel/cred.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function alloc_ucounts is not allowed	-
+4088	put_ucounts	kernel-src/kernel/ucount.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+4302	___task_rq_lock	kernel-src/kernel/sched/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+4304	wakeup_preempt	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4305	ttwu_queue_wakelist	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against 'stop_sched_class' in section '__stop_sched_class'	-
+4307	set_task_cpu	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4308	ttwu_do_activate	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4309	activate_task	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4315	__resched_curr	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4328	schedule	kernel-src/kernel/sched/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __schedule is not allowed	-
+4376	dup_user_cpus_ptr	kernel-src/kernel/sched/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __kmalloc_cache_node_noprof is not allowed	-
+4383	call_function_single_prep_ipi	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_wake_idle_without_ipi' in section '__tracepoints'	-
+4392	__sched_fork	kernel-src/kernel/sched/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function init_dl_entity is not allowed	-
+4393	sched_cgroup_fork	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4397	wake_up_new_task	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4405	schedule_tail	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_exit_tp' in section '__tracepoints'	-
+4411	sched_exec	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4413	sched_tick	kernel-src/kernel/sched/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4414	do_task_dead	kernel-src/kernel/sched/core.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__tp_func_sched_set_state_tp': -2	-
+4456	post_init_entity_util_avg	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against 'fair_sched_class' in section '__fair_sched_class'	-
+4457	enqueue_task_fair	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4458	dequeue_task_fair	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_util_est_cfs_tp' in section '__tracepoints'	-
+4461	wakeup_preempt_fair	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against 'fair_sched_class' in section '__fair_sched_class'	-
+4462	pick_task_fair	kernel-src/kernel/sched/fair.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function update_curr is not allowed	-
+4463	pick_next_task_fair	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4464	put_prev_task_fair	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4465	set_next_task_fair	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4467	migrate_task_rq_fair	kernel-src/kernel/sched/fair.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function remove_entity_load_avg is not allowed	-
+4471	task_tick_fair	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4472	task_fork_fair	kernel-src/kernel/sched/fair.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function set_task_max_allowed_capacity is not allowed	-
+4473	task_dead_fair	kernel-src/kernel/sched/fair.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _task_rq_lock is not allowed	-
+4481	update_curr	kernel-src/kernel/sched/fair.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function update_se is not allowed	-
+4482	update_se	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_stat_runtime' in section '__tracepoints'	-
+4486	__dequeue_entity	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4487	__enqueue_entity	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4490	attach_entity_load_avg	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4491	set_task_max_allowed_capacity	kernel-src/kernel/sched/fair.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	R2 invalid mem access 'scalar'
+4496	dequeue_entities	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4497	remove_entity_load_avg	kernel-src/kernel/sched/fair.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __update_load_avg_blocked_se is not allowed	-
+4501	cpu_util	kernel-src/kernel/sched/fair.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R6 invalid mem access 'scalar'	-
+4502	__sched_balance_update_blocked_averages	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4504	update_group_capacity	kernel-src/kernel/sched/fair.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_cpu_capacity_tp' in section '__tracepoints'	-
+4511	pick_next_entity	kernel-src/kernel/sched/fair.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R3 unbounded memory access, make sure to bounds check any such access	access beyond struct rb_node at off 73 size 1
+4527	sched_balance_trigger	kernel-src/kernel/sched/fair.c	verifier_invalid_access	b_observed	full_type_alone_cannot_clear_first_failure	R3 max value is outside of the allowed memory range	R3 max value is outside of the allowed memory range
+4607	update_rt_rq_load_avg	kernel-src/kernel/sched/pelt.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_pelt_rt_tp' in section '__tracepoints'	-
+4625	__update_load_avg_blocked_se	kernel-src/kernel/sched/pelt.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_pelt_se_tp' in section '__tracepoints'	-
+4627	__update_load_avg_se	kernel-src/kernel/sched/pelt.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_pelt_se_tp' in section '__tracepoints'	-
+4628	__update_load_avg_cfs_rq	kernel-src/kernel/sched/pelt.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2	-
+4630	update_dl_rq_load_avg	kernel-src/kernel/sched/pelt.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_pelt_dl_tp' in section '__tracepoints'	-
+4632	update_other_load_avgs	kernel-src/kernel/sched/pelt.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against 'rt_sched_class' in section '__rt_sched_class'	-
+4658	start_dl_timer	kernel-src/kernel/sched/deadline.c	verifier_invalid_access	b_observed	full_type_alone_cannot_clear_first_failure	R6 min value is outside of the allowed memory range	R7 is ptr_sched_dl_entity invalid negative access: off=-412
+4681	account_system_time	kernel-src/kernel/sched/cputime.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function account_guest_time is not allowed	-
+4684	thread_group_cputime	kernel-src/kernel/sched/cputime.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function task_sched_runtime is not allowed	-
+4685	account_process_tick	kernel-src/kernel/sched/cputime.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function account_system_time is not allowed	-
+4691	dl_server_update_idle	kernel-src/kernel/sched/deadline.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function update_curr_dl_se is not allowed	-
+4693	dl_server_start	kernel-src/kernel/sched/deadline.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+4705	init_dl_entity	kernel-src/kernel/sched/deadline.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+4745	wakeup_preempt_idle	kernel-src/kernel/sched/idle.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __resched_curr is not allowed	-
+4747	put_prev_task_idle	kernel-src/kernel/sched/idle.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+4748	set_next_task_idle	kernel-src/kernel/sched/idle.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __update_idle_core is not allowed	-
+4750	task_tick_idle	kernel-src/kernel/sched/idle.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+4759	woken_wake_function	kernel-src/kernel/sched/wait.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function try_to_wake_up is not allowed	-
+4761	__wake_up_bit	kernel-src/kernel/sched/wait_bit.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __wake_up_common_lock is not allowed	-
+4762	__wake_up_common_lock	kernel-src/kernel/sched/wait.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+4763	__wake_up_common	kernel-src/kernel/sched/wait.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+4780	swake_up_one	kernel-src/kernel/sched/swait.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+4781	swake_up_locked	kernel-src/kernel/sched/swait.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function try_to_wake_up is not allowed	-
+4789	prepare_to_wait_event	kernel-src/kernel/sched/wait.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_set_state_tp' in section '__tracepoints'	-
+4792	prepare_to_swait_event	kernel-src/kernel/sched/swait.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_set_state_tp' in section '__tracepoints'	-
+4795	finish_wait	kernel-src/kernel/sched/wait.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_set_state_tp' in section '__tracepoints'	-
+4804	autoremove_wake_function	kernel-src/kernel/sched/wait.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function try_to_wake_up is not allowed	-
+4810	finish_swait	kernel-src/kernel/sched/swait.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_set_state_tp' in section '__tracepoints'	-
+4826	add_wait_queue	kernel-src/kernel/sched/wait.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+4957	mutex_trylock	kernel-src/kernel/locking/mutex.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R3 bitwise operator |= on pointer prohibited	R3 bitwise operator |= on pointer prohibited
+4997	up_write	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rwsem_wake is not allowed	-
+5000	up_read	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rwsem_wake is not allowed	-
+5001	downgrade_write	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R1 bitwise operator |= on pointer prohibited	only read is supported
+5003	down_write_killable	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rwsem_down_write_slowpath is not allowed	-
+5008	down_write	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rwsem_down_write_slowpath is not allowed	-
+5009	down_read_trylock	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	infinite loop detected at insn 24	only read is supported
+5010	down_read_killable	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rwsem_down_read_slowpath is not allowed	-
+5013	down_read	kernel-src/kernel/locking/rwsem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rwsem_down_read_slowpath is not allowed	-
+5047	_raw_spin_lock	kernel-src/kernel/locking/spinlock.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function queued_spin_lock_slowpath is not allowed	-
+5056	_raw_read_lock	kernel-src/kernel/locking/spinlock.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function queued_read_lock_slowpath is not allowed	-
+5059	queued_spin_lock_slowpath	kernel-src/kernel/locking/qspinlock.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2	-
+5360	handle_irq_event_percpu	kernel-src/kernel/irq/handle.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __handle_irq_event_percpu is not allowed	-
+5361	handle_irq_event	kernel-src/kernel/irq/handle.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function handle_irq_event_percpu is not allowed	-
+5434	note_interrupt	kernel-src/kernel/irq/spurious.c	verifier_reject	outside	import_or_program_form	The function _printk with variable args is unsupported.	-
+5477	irq_chip_ack_parent	kernel-src/kernel/irq/chip.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+5479	irq_can_handle_pm	kernel-src/kernel/irq/chip.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	unmatched attempt to enable preemption (kernel function bpf_preempt_enable)	kfunc btf_id 29730 is not registered as a KOperation
+5480	handle_edge_irq	kernel-src/kernel/irq/chip.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+5716	finish_rcuwait	kernel-src/kernel/rcu/update.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_set_state_tp' in section '__tracepoints'	-
+5735	exit_tasks_rcu_finish	kernel-src/kernel/rcu/tasks.h	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	math between map_value pointer and register with unbounded min value is not allowed	math between map_value pointer and register with unbounded min value is not allowed
+5815	rcu_start_this_gp	kernel-src/kernel/rcu/tree.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+5816	rcu_gp_kthread_wake	kernel-src/kernel/rcu/tree.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function swake_up_one is not allowed	-
+5823	rcu_accelerate_cbs	kernel-src/kernel/rcu/tree.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function bpf_ebpfos_effect_mb is not allowed
+5824	__note_gp_changes	kernel-src/kernel/rcu/tree.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rcu_advance_cbs is not allowed	-
+5825	rcu_advance_cbs	kernel-src/kernel/rcu/tree.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function rcu_segcblist_advance is not allowed
+5838	rcu_report_qs_rdp	kernel-src/kernel/rcu/tree.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+5839	rcu_report_qs_rnp	kernel-src/kernel/rcu/tree.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_unlock_irqrestore is not allowed	-
+5840	rcu_note_context_switch	kernel-src/kernel/rcu/tree_plugin.h	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against 'rcu_note_context_switch.___tp_str' in section '__tracepoint_str'	-
+5842	rcu_qs	kernel-src/kernel/rcu/tree_plugin.h	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	only read is supported
+5883	rcu_gp_fqs_loop	kernel-src/kernel/rcu/tree.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+5885	rcu_gp_slow	kernel-src/kernel/rcu/tree.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R2 invalid mem access 'scalar'
+5887	rcu_watching_snap_save	kernel-src/kernel/rcu/tree.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+5889	rcu_softirq_qs	kernel-src/kernel/rcu/tree.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rcu_qs is not allowed	-
+5893	rcu_sched_clock_irq	kernel-src/kernel/rcu/tree.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against 'rcu_sched_clock_irq.___tp_str' in section '__tracepoint_str'	-
+5894	rcu_stall_kick_kthreads	kernel-src/kernel/rcu/tree_stall.h	verifier_pointer_type	outside	import_or_program_form	calling kernel function ring_buffer_record_off is not allowed	-
+5919	rcu_core_si	kernel-src/kernel/rcu/tree.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rcu_core is not allowed	-
+6144	raw_irqentry_exit_cond_resched	kernel-src/kernel/entry/common.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function preempt_schedule_irq is not allowed	-
+6179	unwind_deferred_task_exit	kernel-src/kernel/unwind/deferred.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+6301	__try_to_del_timer_sync	kernel-src/kernel/time/timer.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function lock_timer_base is not allowed	-
+6302	lock_timer_base	kernel-src/kernel/time/timer.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+6303	detach_if_pending	kernel-src/kernel/time/timer.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_timer_cancel' in section '__tracepoints'	-
+6310	enqueue_timer	kernel-src/kernel/time/timer.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_timer_start' in section '__tracepoints'	-
+6311	internal_add_timer	kernel-src/kernel/time/timer.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function enqueue_timer is not allowed	-
+6335	run_timer_softirq	kernel-src/kernel/time/timer.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__tp_func_timer_cancel': -2	-
+6336	call_timer_fn	kernel-src/kernel/time/timer.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+6340	hrtimer_try_to_cancel	kernel-src/kernel/time/hrtimer.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_hrtimer_cancel' in section '__tracepoints'	-
+6341	hrtimer_active	kernel-src/kernel/time/hrtimer.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	infinite loop detected at insn 61	kfunc btf_id 29730 is not registered as a KOperation
+6342	lock_hrtimer_base	kernel-src/kernel/time/hrtimer.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+6343	__remove_hrtimer	kernel-src/kernel/time/hrtimer.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rb_erase_linked is not allowed	-
+6349	hrtimer_start_range_ns	kernel-src/kernel/time/hrtimer.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_hrtimer_start' in section '__tracepoints'	-
+6355	hrtimer_reprogram	kernel-src/kernel/time/hrtimer.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	only read is supported
+6363	hrtimer_setup	kernel-src/kernel/time/hrtimer.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_hrtimer_setup' in section '__tracepoints'	-
+6387	schedule_timeout	kernel-src/kernel/time/sleep_timeout.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_timer_init' in section '__tracepoints'	-
+6388	process_timeout	kernel-src/kernel/time/sleep_timeout.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function try_to_wake_up is not allowed	-
+6402	ktime_get_with_offset	kernel-src/kernel/time/timekeeping.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+6422	ktime_get	kernel-src/kernel/time/timekeeping.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+6430	timekeeping_update_from_shadow	kernel-src/kernel/time/timekeeping.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	-
+6439	ktime_expiry_to_cycles	kernel-src/kernel/time/timekeeping.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	infinite loop detected at insn 37	kfunc btf_id 29730 is not registered as a KOperation
+6450	update_wall_time	kernel-src/kernel/time/timekeeping.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+6451	__timekeeping_advance	kernel-src/kernel/time/timekeeping.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+6452	ktime_get_coarse_real_ts64_mg	kernel-src/kernel/time/timekeeping.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	infinite loop detected at insn 14	kfunc btf_id 29730 is not registered as a KOperation
+6455	ktime_get_update_offsets_now	kernel-src/kernel/time/timekeeping.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+6590	tick_handle_periodic	kernel-src/kernel/time/tick-common.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function tick_periodic is not allowed	-
+6591	tick_periodic	kernel-src/kernel/time/tick-common.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+6624	update_vsyscall	kernel-src/kernel/time/vsyscall.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	R2 invalid mem access 'scalar'
+6654	futex_cleanup_begin	kernel-src/kernel/futex/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __mutex_lock_slowpath is not allowed	-
+6655	futex_cleanup	kernel-src/kernel/futex/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function exit_robust_list is not allowed	-
+6656	exit_robust_list	kernel-src/kernel/futex/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function handle_futex_death is not allowed	-
+6661	futex_hash_free	kernel-src/kernel/futex/core.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__per_cpu_start': -2	-
+6731	__smp_call_single_queue	kernel-src/kernel/smp.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+10375	detach_task_ctx_data	kernel-src/kernel/events/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+10511	perf_event_task_tick	kernel-src/kernel/events/core.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R0 cannot write into rdonly_mem	R0 cannot write into rdonly_mem
+10527	perf_pin_task_context	kernel-src/kernel/events/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function perf_lock_task_context is not allowed	-
+10528	perf_event_fork	kernel-src/kernel/events/core.c	libbpf_load_failed	outside	libbpf_load_failed		-
+10529	perf_event_task	kernel-src/kernel/events/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+10530	perf_event_namespaces	kernel-src/kernel/events/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+10533	perf_event_comm	kernel-src/kernel/events/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+10535	perf_event_mmap	kernel-src/kernel/events/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+10588	perf_event_exit_task	kernel-src/kernel/events/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __mutex_lock_slowpath is not allowed	-
+10589	perf_event_exit_task_context	kernel-src/kernel/events/core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+10595	perf_event_init_task	kernel-src/kernel/events/core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function perf_pin_task_context is not allowed	-
+10710	uprobe_munmap	kernel-src/kernel/events/uprobes.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function vma_has_uprobes is not allowed	-
+10713	uprobe_clear_state	kernel-src/kernel/events/uprobes.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __mutex_lock_slowpath is not allowed	-
+10714	uprobe_start_dup_mmap	kernel-src/kernel/events/uprobes.c	verifier_pointer_type	a_candidate	scalar_or_unknown_pointer	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+10715	uprobe_end_dup_mmap	kernel-src/kernel/events/uprobes.c	verifier_pointer_type	a_candidate	scalar_or_unknown_pointer	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+10720	uprobe_free_utask	kernel-src/kernel/events/uprobes.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __try_to_del_timer_sync is not allowed	-
+10733	uprobe_deny_signal	kernel-src/kernel/events/uprobes.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	only read is supported
+10810	filemap_get_entry	kernel-src/mm/filemap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function xas_load is not allowed	-
+10834	filemap_map_pages	kernel-src/mm/filemap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_rss_stat' in section '__tracepoints'	-
+10836	next_uptodate_folio	kernel-src/mm/filemap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function xas_find is not allowed	-
+10860	splice_folio_into_pipe	kernel-src/mm/filemap.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)
+11049	unlock_page	kernel-src/mm/folio-compat.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	arg#0 arg#1 memory, len pair leads to invalid memory access	R2 bitwise operator &= on pointer prohibited
+11108	__page_cache_release	kernel-src/mm/swap.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R9 invalid mem access 'scalar'
+11110	folio_activate	kernel-src/mm/swap.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11111	lru_activate	kernel-src/mm/swap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mm_lru_activate' in section '__tracepoints'	-
+11113	folio_batch_move_lru	kernel-src/mm/swap.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11114	lru_add	kernel-src/mm/swap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mm_lru_insertion' in section '__tracepoints'	-
+11129	folio_add_lru_vma	kernel-src/mm/swap.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11140	truncate_setsize	kernel-src/mm/truncate.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pagecache_isize_extended is not allowed	-
+11142	truncate_pagecache	kernel-src/mm/truncate.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function unmap_mapping_pages is not allowed	-
+11143	truncate_inode_pages_range	kernel-src/mm/truncate.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+11315	shmem_get_folio_gfp	kernel-src/mm/shmem.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11328	shmem_file_read_iter	kernel-src/mm/shmem.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11332	shmem_file_splice_read	kernel-src/mm/shmem.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11335	shmem_mmap_prepare	kernel-src/mm/shmem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function touch_atime is not allowed	-
+11336	shmem_fault	kernel-src/mm/shmem.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11342	shmem_reserve_inode	kernel-src/mm/shmem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+11352	shmem_getattr	kernel-src/mm/shmem.c	libbpf_load_failed	outside	libbpf_load_failed		-
+11371	shmem_init_fs_context	kernel-src/mm/shmem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __kmalloc_cache_noprof is not allowed	-
+11372	shmem_free_fc	kernel-src/mm/shmem.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kfree is not allowed	-
+11373	shmem_parse_one	kernel-src/mm/shmem.c	verifier_reject	outside	import_or_program_form	The function logfc with variable args is unsupported.	-
+11379	shmem_alloc_inode	kernel-src/mm/shmem.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R0 !read_ok	calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+11402	strndup_user	kernel-src/mm/util.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function strnlen_user is not allowed	-
+11406	mmap_action_prepare	kernel-src/mm/util.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function remap_pfn_range_prepare is not allowed	-
+11407	mmap_action_complete	kernel-src/mm/util.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed_do_vmi_munmap': -2	-
+11435	randomize_stack_top	kernel-src/mm/util.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function get_random_u64 is not allowed	-
+11439	__vm_enough_memory	kernel-src/mm/util.c	verifier_reject	outside	import_or_program_form	The function _printk with variable args is unsupported.	-
+11453	mod_node_page_state	kernel-src/mm/vmstat.c	verifier_invalid_access	b_observed	full_type_alone_cannot_clear_first_failure	R1 min value is outside of the allowed memory range	kfunc btf_id 29723 is not registered as a KOperation
+11458	__mod_zone_page_state	kernel-src/mm/vmstat.c	verifier_pointer_type	a_candidate	scalar_or_unknown_pointer	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	kfunc btf_id 29723 is not registered as a KOperation
+11616	pcpu_alloc_noprof	kernel-src/mm/percpu.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+11617	pcpu_find_block_fit	kernel-src/mm/percpu.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pcpu_next_fit_region is not allowed	-
+11618	pcpu_alloc_area	kernel-src/mm/percpu.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _find_next_zero_bit is not allowed	-
+11619	pcpu_chunk_relocate	kernel-src/mm/percpu.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+11623	pcpu_free_area	kernel-src/mm/percpu.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _find_next_bit is not allowed	-
+11627	pcpu_chunk_refresh_hint	kernel-src/mm/percpu.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pcpu_next_md_free_region is not allowed	-
+11628	pcpu_next_md_free_region	kernel-src/mm/percpu.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	math between map_value pointer and register with unbounded min value is not allowed	R2 invalid mem access 'scalar'
+11640	pcpu_block_update_hint_alloc	kernel-src/mm/percpu.c	verifier_reject	outside	import_or_program_form	calling kernel function _find_next_zero_bit is not allowed	-
+11641	pcpu_block_refresh_hint	kernel-src/mm/percpu.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _find_next_zero_bit is not allowed	-
+11642	pcpu_next_fit_region	kernel-src/mm/percpu.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	math between map_value pointer and register with unbounded min value is not allowed	R4 invalid mem access 'scalar'
+11745	kvfree_call_rcu	kernel-src/mm/slab_common.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11768	vma_interval_tree_insert	kernel-src/mm/interval_tree.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11770	vma_interval_tree_remove	kernel-src/mm/interval_tree.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11774	vma_interval_tree_insert_after	kernel-src/mm/interval_tree.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11775	anon_vma_interval_tree_insert	kernel-src/mm/interval_tree.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11777	anon_vma_interval_tree_remove	kernel-src/mm/interval_tree.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11787	list_lru_del	kernel-src/mm/list_lru.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+11791	list_lru_add	kernel-src/mm/list_lru.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+11861	__vma_start_write	kernel-src/mm/mmap_lock.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __vma_start_exclude_readers is not allowed	-
+11862	__vma_start_exclude_readers	kernel-src/mm/mmap_lock.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_set_state_tp' in section '__tracepoints'	-
+11870	lock_vma_under_rcu	kernel-src/mm/mmap_lock.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mas_walk is not allowed	-
+11875	lock_mm_and_find_vma	kernel-src/mm/mmap_lock.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mmap_lock_start_locking' in section '__tracepoints'	-
+11882	vm_area_alloc	kernel-src/mm/vma_init.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -22	-
+11884	vm_area_free	kernel-src/mm/vma_init.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kref_put is not allowed	-
+11890	__zap_vma_range	kernel-src/mm/memory.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__SCT__tp_func_rss_stat': -2	-
+11897	__pte_alloc	kernel-src/mm/memory.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pte_alloc_one is not allowed	-
+11898	pmd_install	kernel-src/mm/memory.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'phys_base': -2	-
+11900	__pud_alloc	kernel-src/mm/memory.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'phys_base': -2	-
+11901	__pmd_alloc	kernel-src/mm/memory.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'phys_base': -2	-
+11921	unmap_mapping_pages	kernel-src/mm/memory.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_read is not allowed	-
+11928	map_anon_folio_pte_pf	kernel-src/mm/memory.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_rss_stat' in section '__tracepoints'	-
+11929	__do_fault	kernel-src/mm/memory.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+11930	finish_fault	kernel-src/mm/memory.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_rss_stat' in section '__tracepoints'	-
+11936	set_pte_range	kernel-src/mm/memory.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+11937	map_anon_folio_pte_nopf	kernel-src/mm/memory.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+11951	free_pgd_range	kernel-src/mm/memory.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'phys_base': -2	-
+11952	free_pgtables	kernel-src/mm/memory.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function flush_tlb_mm_range is not allowed	-
+11956	unmap_vmas	kernel-src/mm/memory.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __zap_vma_range is not allowed	-
+12015	vma_set_page_prot	kernel-src/mm/mmap.c	verifier_reject	outside	import_or_program_form	calling kernel function vma_fs_can_writeback is not allowed	-
+12016	__x64_sys_brk	kernel-src/mm/mmap.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed_do_vmi_align_munmap': -2	-
+12017	check_brk_limits	kernel-src/mm/mmap.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed___get_unmapped_area': -2	-
+12021	do_mmap	kernel-src/mm/mmap.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12024	vm_unmapped_area	kernel-src/mm/mmap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_vm_unmapped_area' in section '__tracepoints'	-
+12030	find_extend_vma_locked	kernel-src/mm/mmap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mt_find is not allowed	-
+12037	vm_brk_flags	kernel-src/mm/mmap.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12038	exit_mmap	kernel-src/mm/mmap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mmap_lock_start_locking' in section '__tracepoints'	-
+12039	tear_down_vmas	kernel-src/mm/mmap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __vma_exclude_readers_for_detach is not allowed	-
+12044	special_mapping_close	kernel-src/mm/mmap.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+12047	special_mapping_fault	kernel-src/mm/mmap.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+12049	_install_special_mapping	kernel-src/mm/mmap.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12051	mmap_read_lock_maybe_expand	kernel-src/mm/mmap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mmap_lock_start_locking' in section '__tracepoints'	-
+12052	dup_mmap	kernel-src/mm/mmap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoints' in section '__tracepoints'	-
+12056	__tlb_remove_folio_pages_size	kernel-src/mm/mmu_gather.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R6 unbounded memory access, make sure to bounds check any such access	only read is supported
+12061	tlb_remove_table	kernel-src/mm/mmu_gather.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12063	tlb_table_flush	kernel-src/mm/mmu_gather.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12064	tlb_remove_table_rcu	kernel-src/mm/mmu_gather.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'phys_base': -2	-
+12065	tlb_flush_mmu	kernel-src/mm/mmu_gather.c	verifier_reject	outside	import_or_program_form	calling kernel function flush_tlb_mm_range is not allowed	-
+12067	__tlb_gather_mmu	kernel-src/mm/mmu_gather.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+12070	tlb_finish_mmu	kernel-src/mm/mmu_gather.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'phys_base': -2	-
+12079	do_mprotect_pkey	kernel-src/mm/mprotect.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12083	move_page_tables	kernel-src/mm/mremap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function can_align_down is not allowed	-
+12085	get_old_pud	kernel-src/mm/mremap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pgd_clear_bad is not allowed	-
+12086	alloc_new_pud	kernel-src/mm/mremap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __p4d_alloc is not allowed	-
+12121	ptep_clear_flush	kernel-src/mm/pgtable-generic.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	misaligned access off (0x0; 0xffffffffffffffff)+0 size 8	The function ptep_clear_flush return type STRUCT is unsupported.
+12122	__pte_offset_map	kernel-src/mm/pgtable-generic.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pmd_clear_bad is not allowed	-
+12124	pte_offset_map_rw_nolock	kernel-src/mm/pgtable-generic.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12125	pte_offset_map_lock	kernel-src/mm/pgtable-generic.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __pte_offset_map is not allowed	-
+12157	__put_anon_vma	kernel-src/mm/rmap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_write is not allowed	-
+12158	anon_vma_clone	kernel-src/mm/rmap.c	verifier_pointer_type	outside	interleaved_or_missing_diagnostic	from 15 to 71: safe	calling kernel function kmem_cache_alloc_noprof is not allowed
+12160	unlink_anon_vmas	kernel-src/mm/rmap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_write is not allowed	-
+12167	flush_tlb_batched_pending	kernel-src/mm/rmap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function flush_tlb_mm_range is not allowed	-
+12177	folio_add_new_anon_rmap	kernel-src/mm/rmap.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R7 bitwise operator &= on pointer prohibited	only read is supported
+12178	folio_add_file_rmap_ptes	kernel-src/mm/rmap.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	kfunc btf_id 29722 is not registered as a KOperation
+12181	folio_remove_rmap_ptes	kernel-src/mm/rmap.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	kfunc btf_id 29722 is not registered as a KOperation
+12217	__get_vm_area_node	kernel-src/mm/vmalloc.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12218	memalloc_apply_gfp_scope	kernel-src/mm/vmalloc.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	only read is supported
+12219	__vmap_pages_range_noflush	kernel-src/mm/vmalloc.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'init_top_pgt': -2	-
+12224	remove_vm_area	kernel-src/mm/vmalloc.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function find_unlink_vmap_area is not allowed	-
+12237	free_vmap_area_noflush	kernel-src/mm/vmalloc.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_free_vmap_area_noflush' in section '__tracepoints'	-
+12238	insert_vmap_area	kernel-src/mm/vmalloc.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R2 is ptr_rb_node invalid negative access: off=-16
+12241	find_unlink_vmap_area	kernel-src/mm/vmalloc.c	verifier_reject	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+12242	__vunmap_range_noflush	kernel-src/mm/vmalloc.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern 'init_top_pgt': -2	-
+12245	alloc_vmap_area	kernel-src/mm/vmalloc.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12247	va_alloc	kernel-src/mm/vmalloc.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12251	insert_vmap_area_augment	kernel-src/mm/vmalloc.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12255	find_vmap_area	kernel-src/mm/vmalloc.c	verifier_reject	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+12309	remove_vma	kernel-src/mm/vma.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12310	unmap_region	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __tlb_gather_mmu is not allowed	-
+12311	vma_merge_new_range	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function vma_expand is not allowed	-
+12314	vma_expand	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __vma_start_write is not allowed	-
+12315	commit_merge	kernel-src/mm/vma.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+12316	vma_prepare	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function uprobe_munmap is not allowed	-
+12317	vma_complete	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function vma_interval_tree_insert is not allowed	-
+12318	__remove_shared_vm_struct	kernel-src/mm/vma.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+12319	__vma_link_file	kernel-src/mm/vma.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+12321	vma_shrink	kernel-src/mm/vma.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12322	do_vmi_align_munmap	kernel-src/mm/vma.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12323	vms_gather_munmap_vmas	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __split_vma is not allowed	-
+12324	vms_complete_munmap_vmas	kernel-src/mm/vma.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mmap_lock_acquire_returned' in section '__tracepoints'	-
+12326	__split_vma	kernel-src/mm/vma.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+12327	do_vmi_munmap	kernel-src/mm/vma.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12329	vma_modify_flags	kernel-src/mm/vma.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12330	vma_modify	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __split_vma is not allowed	-
+12336	unlink_file_vma_batch_add	kernel-src/mm/vma.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	calling kernel function unlink_file_vma_batch_process is not allowed
+12337	unlink_file_vma_batch_process	kernel-src/mm/vma.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function down_write is not allowed
+12340	vma_link	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mas_preallocate is not allowed	-
+12341	vma_link_file	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_write is not allowed	-
+12342	find_mergeable_anon_vma	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mas_walk is not allowed	-
+12350	__mmap_complete	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function perf_event_mmap is not allowed	-
+12351	do_brk_flags	kernel-src/mm/vma.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12353	unmapped_area_topdown	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mas_empty_area_rev is not allowed	-
+12354	expand_downwards	kernel-src/mm/vma.c	verifier_reject	outside	import_or_program_form	calling kernel function mas_prev is not allowed	-
+12356	__vm_munmap	kernel-src/mm/vma.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed_do_vmi_munmap': -2	-
+12357	insert_vm_struct	kernel-src/mm/vma.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mt_find is not allowed	-
+12359	relocate_vma_down	kernel-src/mm/vma_exec.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12360	create_init_stack_vma	kernel-src/mm/vma_exec.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mmap_lock_start_locking' in section '__tracepoints'	-
+12369	get_free_pages_noprof	kernel-src/mm/page_alloc.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __alloc_frozen_pages_noprof is not allowed	-
+12370	__alloc_frozen_pages_noprof	kernel-src/mm/page_alloc.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_mm_page_alloc' in section '__tracepoints'	-
+12385	__get_pfnblock_flags_mask	kernel-src/mm/page_alloc.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	-
+12393	prep_new_page	kernel-src/mm/page_alloc.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R1 pointer arithmetic with <<= operator prohibited	only read is supported
+12398	___free_pages	kernel-src/mm/page_alloc.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __free_frozen_pages is not allowed	-
+12405	free_tail_page_prepare	kernel-src/mm/page_alloc.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function bad_page is not allowed	-
+12563	__kvmalloc_node_noprof	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12568	slab_free	kernel-src/mm/slub.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function free_to_pcs is not allowed	-
+12570	free_to_partial_list	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12571	free_slab	kernel-src/mm/slub.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -22	-
+12573	__free_slab	kernel-src/mm/slub.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	-
+12579	new_slab	kernel-src/mm/slub.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12581	__kmalloc_node_track_caller_noprof	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12583	kvfree	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	calling kernel function kfree is not allowed	-
+12600	__kmalloc_noprof	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12601	__kmalloc_node_noprof	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12603	__kmalloc_cache_noprof	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12604	__kmalloc_cache_node_noprof	kernel-src/mm/slub.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12624	kvfree_rcu_cb	kernel-src/mm/slub.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R7 invalid mem access 'scalar'	libbpf: failed to find BTF for extern 'phys_base': -2
+12707	do_truncate	kernel-src/fs/open.c	libbpf_load_failed	outside	libbpf_load_failed		-
+12714	do_dentry_open	kernel-src/fs/open.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12722	filp_flush	kernel-src/fs/open.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12758	do_sys_open	kernel-src/fs/open.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function do_sys_openat2 is not allowed	-
+12759	do_sys_openat2	kernel-src/fs/open.c	unresolved_external_btf	outside	unresolved_external_btf		-
+12761	__x64_sys_openat	kernel-src/fs/open.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function do_sys_open is not allowed	-
+12764	__x64_sys_close	kernel-src/fs/open.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function file_close_fd is not allowed	-
+12785	kernel_read	kernel-src/fs/read_write.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __kernel_read is not allowed	-
+12786	__kernel_read	kernel-src/fs/read_write.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12796	vfs_read	kernel-src/fs/read_write.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+12797	vfs_write	kernel-src/fs/read_write.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12798	ksys_read	kernel-src/fs/read_write.c	verifier_reject	outside	import_or_program_form	The function fdget_pos return type STRUCT is unsupported.	-
+12800	ksys_write	kernel-src/fs/read_write.c	verifier_reject	outside	import_or_program_form	The function fdget_pos return type STRUCT is unsupported.	-
+12821	__x64_sys_sendfile64	kernel-src/fs/read_write.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _copy_from_user is not allowed	-
+12824	fput	kernel-src/fs/file_table.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __file_ref_put is not allowed	-
+12825	__fput_deferred	kernel-src/fs/file_table.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function file_free is not allowed	-
+12827	____fput	kernel-src/fs/file_table.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __fput is not allowed	-
+12829	__fput	kernel-src/fs/file_table.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12836	file_init_path	kernel-src/fs/file_table.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+12838	alloc_file_pseudo	kernel-src/fs/file_table.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+12839	alloc_file	kernel-src/fs/file_table.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function alloc_empty_file is not allowed	-
+12840	alloc_empty_file	kernel-src/fs/file_table.c	verifier_reject	outside	import_or_program_form	The function _printk with variable args is unsupported.	-
+12845	alloc_file_clone	kernel-src/fs/file_table.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function alloc_file is not allowed	-
+12846	fput_close_sync	kernel-src/fs/file_table.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __file_ref_put is not allowed	-
+12847	fput_close	kernel-src/fs/file_table.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __file_ref_put is not allowed	-
+12891	deactivate_super	kernel-src/fs/super.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_write is not allowed	-
+12893	mount_capable	kernel-src/fs/super.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function cap_capable is not allowed	-
+12920	exact_lock	kernel-src/fs/char_dev.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kobject_get_unless_zero is not allowed	-
+12932	chrdev_open	kernel-src/fs/char_dev.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12933	vfs_getattr_nosec	kernel-src/fs/stat.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+12934	generic_fillattr	kernel-src/fs/stat.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function fill_mg_cmtime is not allowed	-
+12947	vfs_fstatat	kernel-src/fs/stat.c	unresolved_external_btf	outside	unresolved_external_btf		-
+12948	vfs_statx	kernel-src/fs/stat.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function filename_lookup is not allowed	-
+12949	vfs_statx_path	kernel-src/fs/stat.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function vfs_getattr_nosec is not allowed	-
+12957	__x64_sys_newfstatat	kernel-src/fs/stat.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function vfs_fstatat is not allowed	-
+12966	would_dump	kernel-src/fs/exec.c	libbpf_load_failed	outside	libbpf_load_failed		-
+12968	setup_new_exec	kernel-src/fs/exec.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function arch_pick_mmap_layout is not allowed	-
+12969	setup_arg_pages	kernel-src/fs/exec.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed_mprotect_fixup': -2	-
+12972	get_arg_page	kernel-src/fs/exec.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'get_user_pages_remote': bad map relo against '__tracepoint_mmap_lock_start_locking' in section '__tracepoints'	-
+12973	put_arg_page	kernel-src/fs/exec.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R0 invalid mem access 'scalar'	R2 bitwise operator &= on pointer prohibited
+12974	acct_arg_size	kernel-src/fs/exec.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_rss_stat' in section '__tracepoints'	-
+12976	do_open_execat	kernel-src/fs/exec.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function do_file_open is not allowed	-
+12977	finalize_exec	kernel-src/fs/exec.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+12978	copy_string_kernel	kernel-src/fs/exec.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function strnlen is not allowed	-
+12980	begin_new_exec	kernel-src/fs/exec.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_sched_prepare_exec' in section '__tracepoints'	-
+12983	unshare_sighand	kernel-src/fs/exec.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	-
+12984	set_dumpable	kernel-src/fs/exec.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	infinite loop detected at insn 29	only read is supported
+12985	__set_task_comm	kernel-src/fs/exec.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_task_rename' in section '__tracepoints'	-
+12993	alloc_bprm	kernel-src/fs/exec.c	verifier_reject	outside	import_or_program_form	The function kasprintf with variable args is unsupported.	-
+12997	bprm_execve	kernel-src/fs/exec.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+12998	free_bprm	kernel-src/fs/exec.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function acct_arg_size is not allowed	-
+13000	__x64_sys_execve	kernel-src/fs/exec.c	unresolved_external_btf	outside	unresolved_external_btf		-
+13001	do_execveat_common	kernel-src/fs/exec.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	The function _printk with variable args is unsupported.
+13005	pipe_unlock	kernel-src/fs/pipe.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __mutex_unlock_slowpath is not allowed	-
+13006	pipe_lock	kernel-src/fs/pipe.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __mutex_lock_slowpath is not allowed	-
+13021	alloc_pipe_info	kernel-src/fs/pipe.c	verifier_reject	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	-
+13022	free_pipe_info	kernel-src/fs/pipe.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13024	put_pipe_info	kernel-src/fs/pipe.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13025	anon_pipe_read	kernel-src/fs/pipe.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13026	anon_pipe_write	kernel-src/fs/pipe.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13030	pipe_release	kernel-src/fs/pipe.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __mutex_lock_slowpath is not allowed	-
+13033	anon_pipe_put_page	kernel-src/fs/pipe.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	R4 bitwise operator &= on pointer prohibited
+13034	anon_pipe_buf_release	kernel-src/fs/pipe.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function anon_pipe_put_page is not allowed	-
+13037	__do_pipe_flags	kernel-src/fs/pipe.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function create_pipe_files is not allowed	-
+13051	inode_permission	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13061	__filename_parentat	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+13062	path_parentat	kernel-src/fs/namei.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function path_init is not allowed	-
+13063	restore_nameidata	kernel-src/fs/namei.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	only read is supported
+13064	path_init	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	The function fdget_raw return type STRUCT is unsupported.	-
+13065	link_path_walk	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13066	complete_walk	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13067	terminate_walk	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function drop_links is not allowed	-
+13069	try_to_unlazy	kernel-src/fs/namei.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function drop_links is not allowed	-
+13070	legitimize_links	kernel-src/fs/namei.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __legitimize_path is not allowed	-
+13071	__legitimize_path	kernel-src/fs/namei.c	verifier_pointer_type	a_candidate	scalar_or_unknown_pointer	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	calling kernel function __legitimize_mnt is not allowed
+13072	legitimize_root	kernel-src/fs/namei.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __legitimize_path is not allowed	-
+13075	lookup_fast	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13076	lookup_slow	kernel-src/fs/namei.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_read is not allowed	-
+13077	step_into_slowpath	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function __follow_mount_rcu is not allowed	-
+13078	__follow_mount_rcu	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13081	pick_link	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13083	path_put	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function fast_dput is not allowed	-
+13084	nd_jump_root	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function fast_dput is not allowed	-
+13085	set_root.14189	kernel-src/fs/namei.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	infinite loop detected at insn 135	-
+13086	path_get	kernel-src/fs/namei.c	verifier_pointer_type	a_candidate	scalar_or_unknown_pointer	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	access beyond struct vfsmount at off 56 size 8
+13092	filename_lookup	kernel-src/fs/namei.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	Caller passes invalid args into func#1 ('filename_lookup')
+13094	path_lookupat	kernel-src/fs/namei.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function path_init is not allowed	-
+13099	end_dirop	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function up_write is not allowed	-
+13103	user_path_at	kernel-src/fs/namei.c	unresolved_external_btf	outside	unresolved_external_btf		-
+13104	do_getname	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -22	-
+13115	lookup_one_qstr_excl	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function lookup_dcache is not allowed	-
+13116	lookup_dcache	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13121	__start_dirop	kernel-src/fs/namei.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_write is not allowed	-
+13127	filename_create	kernel-src/fs/namei.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed___filename_parentat': -2	-
+13148	may_open	kernel-src/fs/namei.c	libbpf_load_failed	outside	libbpf_load_failed		-
+13156	end_creating_path	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function end_dirop is not allowed	-
+13170	nd_jump_link	kernel-src/fs/namei.c	verifier_reject	outside	import_or_program_form	calling kernel function path_put is not allowed	-
+13177	do_file_open	kernel-src/fs/namei.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	only read is supported	only read is supported
+13178	path_openat	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13181	lookup_open	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13194	filename_symlinkat	kernel-src/fs/namei.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13196	__x64_sys_symlink	kernel-src/fs/namei.c	unresolved_external_btf	outside	unresolved_external_btf		-
+13205	kill_fasync	kernel-src/fs/fcntl.c	verifier_reject	outside	import_or_program_form	The function _printk with variable args is unsupported.	-
+13215	file_f_owner_release	kernel-src/fs/fcntl.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R7 invalid mem access 'scalar'	calling kernel function put_pid is not allowed
+13258	shrink_dentry_list	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13259	lock_for_kill	kernel-src/fs/dcache.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	unmatched attempt to enable preemption (kernel function bpf_preempt_enable)	calling kernel function _raw_spin_trylock is not allowed
+13260	dentry_free	kernel-src/fs/dcache.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13261	__dentry_kill	kernel-src/fs/dcache.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13262	d_lru_del	kernel-src/fs/dcache.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R0 cannot write into rdonly_mem	only read is supported
+13264	dentry_unlink_inode	kernel-src/fs/dcache.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13266	__d_free	kernel-src/fs/dcache.c	unresolved_external_btf	outside	unresolved_external_btf		-
+13270	shrink_dcache_tree	kernel-src/fs/dcache.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13272	select_collect	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function to_shrink_list is not allowed	-
+13273	d_walk	kernel-src/fs/dcache.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13275	to_shrink_list	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function d_lru_del is not allowed	-
+13284	d_lru_add	kernel-src/fs/dcache.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R0 cannot write into rdonly_mem	only read is supported
+13289	__d_instantiate	kernel-src/fs/dcache.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R0 cannot write into rdonly_mem	calling kernel function d_flags_for_inode is not allowed
+13296	__d_lookup_unhash	kernel-src/fs/dcache.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R7 pointer arithmetic with >>= operator prohibited	kfunc btf_id 29730 is not registered as a KOperation
+13298	d_same_name	kernel-src/fs/dcache.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+13305	d_find_any_alias	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13312	d_make_persistent	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13314	d_lookup	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __d_lookup is not allowed	-
+13316	d_invalidate	kernel-src/fs/dcache.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13332	d_add	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13341	d_set_mounted	kernel-src/fs/dcache.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13376	touch_atime	kernel-src/fs/inode.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13378	generic_update_time	kernel-src/fs/inode.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function inode_update_time is not allowed	-
+13380	current_time	kernel-src/fs/inode.c	verifier_reject	outside	import_or_program_form	calling kernel function ktime_get_coarse_real_ts64_mg is not allowed	-
+13383	inode_set_ctime_to_ts	kernel-src/fs/inode.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_inode_set_ctime_to_ts' in section '__tracepoints'	-
+13388	new_inode	kernel-src/fs/inode.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function alloc_inode is not allowed	-
+13389	alloc_inode	kernel-src/fs/inode.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13390	inode_init_always_gfp	kernel-src/fs/inode.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	only read is supported
+13398	dentry_needs_remove_privs	kernel-src/fs/inode.c	libbpf_load_failed	outside	libbpf_load_failed		-
+13403	evict	kernel-src/fs/inode.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13404	clear_inode	kernel-src/fs/inode.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+13406	destroy_inode	kernel-src/fs/inode.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13407	i_callback	kernel-src/fs/inode.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+13434	igrab	kernel-src/fs/inode.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13438	get_next_ino	kernel-src/fs/inode.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R0 cannot write into rdonly_mem	R0 cannot write into rdonly_mem
+13439	free_inode_nonrcu	kernel-src/fs/inode.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kmem_cache_free is not allowed	-
+13466	setattr_should_drop_suidgid	kernel-src/fs/attr.c	libbpf_load_failed	outside	libbpf_load_failed		-
+13467	setattr_should_drop_sgid	kernel-src/fs/attr.c	libbpf_load_failed	outside	libbpf_load_failed		-
+13468	setattr_prepare	kernel-src/fs/attr.c	libbpf_load_failed	outside	libbpf_load_failed		-
+13499	alloc_fd	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13500	fd_install	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function fd_install_slowpath is not allowed	-
+13502	__put_unused_fd	kernel-src/fs/file.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	R0 cannot write into rdonly_untrusted_mem
+13504	expand_files	kernel-src/fs/file.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13511	__get_file_rcu	kernel-src/fs/file.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	arg#0 pointer type STRUCT file must point to scalar, or struct with scalar	kfunc btf_id 29723 is not registered as a KOperation
+13517	fdget	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __fget_files is not allowed	-
+13519	file_close_fd_locked	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __put_unused_fd is not allowed	-
+13520	__file_ref_put	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __file_ref_put_badval is not allowed	-
+13523	sane_fdtable_size	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _find_last_bit is not allowed	-
+13524	put_files_struct	kernel-src/fs/file.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R7 invalid mem access 'scalar'	only read is supported
+13525	exit_files	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13528	file_close_fd	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13529	do_close_on_exec	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13531	fdget_raw	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __fget_files is not allowed	-
+13533	fdget_pos	kernel-src/fs/file.c	verifier_reject	outside	import_or_program_form	The function fdget return type STRUCT is unsupported.	-
+13538	do_dup2	kernel-src/fs/file.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	only read is supported
+13542	__x64_sys_dup2	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __fget_files_rcu is not allowed	-
+13545	f_dupfd	kernel-src/fs/file.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function alloc_fd is not allowed	-
+13548	find_filesystem	kernel-src/fs/filesystems.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R6 invalid mem access 'scalar'	R7 invalid mem access 'scalar'
+13549	get_fs_type	kernel-src/fs/filesystems.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function strchr is not allowed	-
+13560	fc_mount	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function vfs_get_tree is not allowed	-
+13561	vfs_create_mount	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function alloc_vfsmnt is not allowed	-
+13562	alloc_vfsmnt	kernel-src/fs/namespace.c	libbpf_load_failed	outside	libbpf_load_failed		-
+13563	setup_mnt	kernel-src/fs/namespace.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	only read is supported
+13566	__lookup_mnt	kernel-src/fs/namespace.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R3 pointer arithmetic with >>= operator prohibited
+13569	mntput_no_expire	kernel-src/fs/namespace.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R1 type=map_value expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	only read is supported
+13570	mnt_add_to_ns	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function rb_insert_color is not allowed	-
+13573	namespace_unlock	kernel-src/fs/namespace.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R1 invalid mem access 'scalar'
+13596	mnt_want_write	kernel-src/fs/namespace.c	verifier_pointer_type	a_candidate	scalar_or_unknown_pointer	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+13598	mnt_put_write_access	kernel-src/fs/namespace.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R1 type=map_value expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	access beyond struct vfsmount at off 56 size 8
+13600	mnt_drop_write	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mnt_put_write_access is not allowed	-
+13619	lookup_mnt	kernel-src/fs/namespace.c	verifier_reject	outside	import_or_program_form	calling kernel function __lookup_mnt is not allowed	-
+13623	make_visible	kernel-src/fs/namespace.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+13648	__unlock_mount	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function up_write is not allowed	-
+13649	get_mountpoint	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13651	do_add_mount	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function graft_tree is not allowed	-
+13652	graft_tree	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function attach_recursive_mnt is not allowed	-
+13653	attach_recursive_mnt	kernel-src/fs/namespace.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R4 invalid mem access 'scalar'	calling kernel function get_mountpoint is not allowed
+13656	path_mount	kernel-src/fs/namespace.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+13660	do_lock_mount	kernel-src/fs/namespace.c	verifier_reject	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+13664	mount_too_revealing	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function down_read is not allowed	-
+13669	do_mount	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function user_path_at is not allowed	-
+13671	__x64_sys_mount	kernel-src/fs/namespace.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function strndup_user is not allowed	-
+13830	simple_setattr	kernel-src/fs/libfs.c	libbpf_load_failed	outside	libbpf_load_failed		-
+13844	simple_lookup	kernel-src/fs/libfs.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function d_add is not allowed	-
+13870	kfree_link	kernel-src/fs/libfs.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kfree is not allowed	-
+13886	simple_offset_add	kernel-src/fs/libfs.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed_mtree_alloc_cyclic': -2	-
+14030	inode_wait_for_writeback	kernel-src/fs/fs-writeback.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	math between map_value pointer and 7046029254386353131 is not allowed	calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+14038	sync_lazytime	kernel-src/fs/fs-writeback.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14043	__mark_inode_dirty	kernel-src/fs/fs-writeback.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14055	inode_io_list_del	kernel-src/fs/fs-writeback.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+14097	do_splice_direct_actor	kernel-src/fs/splice.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+14098	direct_file_splice_eof	kernel-src/fs/splice.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+14099	splice_direct_to_actor	kernel-src/fs/splice.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14100	iter_file_splice_write	kernel-src/fs/splice.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14101	splice_from_pipe_next	kernel-src/fs/splice.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14104	direct_splice_actor	kernel-src/fs/splice.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14110	splice_file_to_pipe	kernel-src/fs/splice.c	verifier_reject	outside	import_or_program_form	R11 is invalid	-
+14111	wait_for_space	kernel-src/fs/splice.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function pipe_wait_writable is not allowed	-
+14119	page_cache_pipe_buf_release	kernel-src/fs/splice.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R0 invalid mem access 'scalar'	R2 bitwise operator &= on pointer prohibited
+14124	page_cache_pipe_buf_confirm	kernel-src/fs/splice.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R6 invalid mem access 'scalar'	R2 bitwise operator &= on pointer prohibited
+14152	prepend_name	kernel-src/fs/d_path.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function prepend is not allowed
+14154	d_path	kernel-src/fs/d_path.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14155	prepend_path	kernel-src/fs/d_path.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R2 min value is negative, either use unsigned index or do a if (index >=0) check.	kfunc btf_id 29730 is not registered as a KOperation
+14166	free_fs_struct	kernel-src/fs/fs_struct.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function path_put is not allowed	-
+14170	exit_fs	kernel-src/fs/fs_struct.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+14216	vfs_parse_fs_qstr	kernel-src/fs/fs_context.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function vfs_parse_fs_param is not allowed	-
+14219	vfs_parse_fs_param_source	kernel-src/fs/fs_context.c	verifier_reject	outside	import_or_program_form	The function logfc with variable args is unsupported.	-
+14225	alloc_fs_context	kernel-src/fs/fs_context.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14232	lookup_constant	kernel-src/fs/fs_parser.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function strcmp is not allowed	-
+14245	__fs_parse	kernel-src/fs/fs_parser.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14300	pidfs_free_pid	kernel-src/fs/pidfs.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function kfree is not allowed	-
+14309	pidfs_exit	kernel-src/fs/pidfs.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irq is not allowed	-
+14375	load_script	kernel-src/fs/binfmt_script.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function strnchr is not allowed	-
+14378	load_elf_binary	kernel-src/fs/binfmt_elf.c	unresolved_external_btf	outside	unresolved_external_btf	libbpf: failed to find BTF for extern '__ebpfos_packed_elf_load': -2	-
+14379	load_elf_phdrs	kernel-src/fs/binfmt_elf.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __kmalloc_noprof is not allowed	-
+14436	proc_invalidate_siblings_dcache	kernel-src/fs/proc/inode.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+14450	proc_alloc_inode	kernel-src/fs/proc/inode.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -22	-
+14451	proc_free_inode	kernel-src/fs/proc/inode.c	verifier_invalid_access	b_observed	full_type_alone_cannot_clear_first_failure	R6 min value is outside of the allowed memory range	R7 is ptr_inode invalid negative access: off=-72
+14452	proc_evict_inode	kernel-src/fs/proc/inode.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function truncate_inode_pages_final is not allowed	-
+14466	proc_root_lookup	kernel-src/fs/proc/root.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function proc_pid_lookup is not allowed	-
+14472	task_dump_owner	kernel-src/fs/proc/base.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	calling kernel function _raw_spin_lock is not allowed
+14473	proc_pid_evict_inode	kernel-src/fs/proc/base.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+14476	has_pid_permissions	kernel-src/fs/proc/base.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	R0 is ptr_group_info invalid variable offset: off=8, var_off=(0x0; 0x1fffffffc)	calling kernel function in_group_p is not allowed
+14483	proc_pident_instantiate	kernel-src/fs/proc/base.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function proc_pid_make_inode is not allowed	-
+14484	pid_revalidate	kernel-src/fs/proc/base.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function task_dump_owner is not allowed	-
+14490	proc_exe_link	kernel-src/fs/proc/base.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function get_task_exe_file is not allowed	-
+14506	call_proc_get_link	kernel-src/fs/proc/base.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14536	proc_pid_make_base_inode	kernel-src/fs/proc/base.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function proc_pid_make_inode is not allowed	-
+14540	proc_pident_lookup	kernel-src/fs/proc/base.c	verifier_pointer_type	b_observed	full_type_alone_cannot_clear_first_failure	Caller passes invalid args into func#1 ('get_pid_task')	calling kernel function get_pid_task is not allowed
+14542	proc_pid_permission	kernel-src/fs/proc/base.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14545	proc_pid_lookup	kernel-src/fs/proc/base.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+14546	proc_pid_instantiate	kernel-src/fs/proc/base.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function proc_pid_make_base_inode is not allowed	-
+14547	proc_tgid_base_lookup	kernel-src/fs/proc/base.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function proc_pident_lookup is not allowed	-
+14663	proc_self_get_link	kernel-src/fs/proc/self.c	verifier_reject	outside	import_or_program_form	The function sprintf with variable args is unsupported.	-
+14751	kernfs_iop_permission	kernel-src/fs/kernfs/inode.c	verifier_reject	outside	import_or_program_form	map is exclusively owned by another BPF program	-
+14801	kernfs_dop_revalidate	kernel-src/fs/kernfs/dir.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R7 invalid mem access 'scalar'	calling kernel function down_read is not allowed
+14948	tracefs_permission	kernel-src/fs/tracefs/inode.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R5 invalid mem access 'scalar'	-
+14949	tracefs_setattr	kernel-src/fs/tracefs/inode.c	libbpf_load_failed	outside	libbpf_load_failed		-
+15001	cap_capable	kernel-src/security/commoncap.c	libbpf_open_failed	outside	libbpf_open_failed	libbpf: prog 'f_probe_entry': bad map relo against '__tracepoint_cap_capable' in section '__tracepoints'	-
+15012	get_vfs_caps_from_disk	kernel-src/security/commoncap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function __vfs_getxattr is not allowed	-
+15013	cap_bprm_creds_from_file	kernel-src/security/commoncap.c	libbpf_load_failed	outside	libbpf_load_failed		-
+15023	cap_mmap_addr	kernel-src/security/commoncap.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function cap_capable is not allowed	-
+15379	blake2s_compress	kernel-src/lib/crypto/x86/blake2s.h	unresolved_external_btf	outside	unresolved_external_btf		-
+17513	tty_wakeup	kernel-src/drivers/tty/tty_io.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+17517	redirected_tty_write	kernel-src/drivers/tty/tty_io.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+17537	file_tty_write	kernel-src/drivers/tty/tty_io.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+17538	tty_write_lock	kernel-src/drivers/tty/tty_io.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function mutex_trylock is not allowed	-
+17539	tty_update_time	kernel-src/drivers/tty/tty_io.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock is not allowed	-
+17604	n_tty_write	kernel-src/drivers/tty/n_tty.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+17613	process_echoes	kernel-src/drivers/tty/n_tty.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+17666	tty_ldisc_ref_wait	kernel-src/drivers/tty/tty_ldisc.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function ldsem_down_read is not allowed	-
+17705	tty_port_tty_get	kernel-src/drivers/tty/tty_port.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+17720	tty_port_default_wakeup	kernel-src/drivers/tty/tty_port.c	verifier_reject	outside	import_or_program_form	calling kernel function tty_port_tty_get is not allowed	-
+17738	ldsem_down_read	kernel-src/drivers/tty/tty_ldsem.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+17759	disassociate_ctty	kernel-src/drivers/tty/tty_jobctrl.c	verifier_reject	outside	import_or_program_form	calling kernel function get_current_tty is not allowed	-
+18081	uart_write	kernel-src/drivers/tty/serial/serial_core.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R6 invalid mem access 'scalar'	kfunc btf_id 29730 is not registered as a KOperation
+18083	uart_flush_chars	kernel-src/drivers/tty/serial/serial_core.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function uart_start is not allowed	-
+18084	uart_write_room	kernel-src/drivers/tty/serial/serial_core.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R2 invalid mem access 'scalar'	kfunc btf_id 29730 is not registered as a KOperation
+18091	uart_start	kernel-src/drivers/tty/serial/serial_core.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R9 invalid mem access 'scalar'	kfunc btf_id 29730 is not registered as a KOperation
+18191	serial8250_interrupt	kernel-src/drivers/tty/serial/8250/8250_core.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+18220	serial8250_tx_chars	kernel-src/drivers/tty/serial/8250/8250_port.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+18243	serial8250_default_handle_irq	kernel-src/drivers/tty/serial/8250/8250_port.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+18244	serial8250_handle_irq	kernel-src/drivers/tty/serial/8250/8250_port.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+18245	serial8250_handle_irq_locked	kernel-src/drivers/tty/serial/8250/8250_port.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+18247	serial8250_modem_status	kernel-src/drivers/tty/serial/8250/8250_port.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+18255	serial8250_start_tx	kernel-src/drivers/tty/serial/8250/8250_port.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+18325	memory_open	kernel-src/drivers/char/mem.c	verifier_unknown_opcode	outside	verifier_unknown_opcode	unknown opcode 8d	-
+18331	mix_pool_bytes	kernel-src/drivers/char/random.c	verifier_reject	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+18333	crng_reseed	kernel-src/drivers/char/random.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function queue_delayed_work_on is not allowed	-
+18350	add_device_randomness	kernel-src/drivers/char/random.c	verifier_reject	outside	import_or_program_form	calling kernel function _raw_spin_lock_irqsave is not allowed	-
+18362	get_random_bytes_user	kernel-src/drivers/char/random.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function crng_make_state is not allowed	-
+18795	kobj_lookup	kernel-src/drivers/base/map.c	libbpf_open_failed	outside	libbpf_open_failed	OPEN_FAIL -95	-
+19069	devtmpfs_get_tree	kernel-src/drivers/base/devtmpfs.c	verifier_invalid_access	a_candidate	scalar_or_unknown_pointer	R1 invalid mem access 'scalar'	R1 invalid mem access 'scalar'
+19073	devtmpfs_init_fs_context	kernel-src/drivers/base/devtmpfs.c	verifier_pointer_type	outside	import_or_program_form	calling kernel function shmem_init_fs_context is not allowed	-
