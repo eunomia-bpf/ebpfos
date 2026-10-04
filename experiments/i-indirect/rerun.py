@@ -33,6 +33,8 @@ def main():
     parser.add_argument('--addresses', type=Path, required=True)
     parser.add_argument('--kop-ids', type=Path, required=True)
     parser.add_argument('--pairs', type=Path, required=True)
+    parser.add_argument('--component-exports', type=Path,
+                        help='native-to-provider bindings with bodies supplied in extracted IR')
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--dispatch-stage', choices=('codegen', 'pre-abi'), default='pre-abi',
                         help='codegen runs after specialization; pre-abi uses source signatures')
@@ -78,6 +80,10 @@ def main():
         kwargs.pop(key, None)
     kwargs['entry_mode'] = inputs['global_data_probe']
     command = driver.command
+    dispatch_env = {'EBPFOS_NATIVE_ADDRESSES': str(args.addresses.resolve()),
+                    'U_BOUND_PAIRS': str(args.pairs.resolve())}
+    if args.component_exports:
+        dispatch_env['EBPFOS_COMPONENT_EXPORTS'] = str(args.component_exports.resolve())
     lowered = set()
     def late_dispatch_command(argv, log, env=None, timeout=120):
         if str(argv[0]) == 'llc' and '-filetype=obj' in argv:
@@ -88,8 +94,7 @@ def main():
                               '-load-pass-plugin=' + str(plugins['abi']),
                               '-passes=ebpfos-indirect-dispatch,ebpfos-pack-defined-return,ebpfos-pack-defined-abi,verify', current, '-o', revised],
                              log.with_name('indirect-' + log.name),
-                             {**(env or os.environ), 'EBPFOS_NATIVE_ADDRESSES': str(args.addresses.resolve()),
-                              'U_BOUND_PAIRS': str(args.pairs.resolve())}, timeout)
+                             {**(env or os.environ), **dispatch_env}, timeout)
                 if rc:
                     log.write_text('indirect_dispatch_failed; see indirect-' + log.name + '\n')
                     return rc
@@ -109,9 +114,7 @@ def main():
         argv = list(argv)
         argv[passes] = '-passes=ebpfos-indirect-dispatch,' + str(argv[passes])[8:]
         argv.insert(1, '-load-pass-plugin=' + str(args.plugin.resolve()))
-        lowering_env = dict(env or os.environ,
-                            EBPFOS_NATIVE_ADDRESSES=str(args.addresses.resolve()),
-                            U_BOUND_PAIRS=str(args.pairs.resolve()))
+        lowering_env = {**(env or os.environ), **dispatch_env}
         return command(argv, log, lowering_env, timeout)
     driver.command = dispatch_command
     names = set((out / 'functions.txt').read_text().splitlines())
@@ -133,6 +136,7 @@ def main():
                         '-o', str(annotated)], stdout=log, stderr=log, check=True)
     (out / 'inputs.json').write_text(json.dumps(dict(inputs, indirect_plugin=str(args.plugin.resolve()),
         native_addresses=str(args.addresses.resolve()), kop_ids=str(args.kop_ids.resolve()),
+        component_exports=str(args.component_exports.resolve()) if args.component_exports else None,
         pipeline=str(base), dispatch_stage=args.dispatch_stage), indent=2) + '\n')
     stream = work / 'stream'
     stream.mkdir(exist_ok=True)

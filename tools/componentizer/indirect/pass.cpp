@@ -655,9 +655,16 @@ struct Dispatch : PassInfoMixin<Dispatch> {
         std::string kind = target && !target->isDeclaration() ? "compiled_subprogram" : "native_import";
         std::string resolved = name.str();
         if (kind == "native_import" && exports.count(name.str())) {
-          resolved = exports[name.str()]; kind = "component_export";
-          target = module.getFunction(resolved);
-        } else if (kind == "native_import" && bound.count(name.str())) {
+          Function *provider = module.getFunction(exports[name.str()]);
+          // Composition supplies callable provider bodies before dispatch.
+          // A name alone is not a compiled export: importing it as a ksym
+          // would silently bypass native accounting (or fail relocation).
+          if (provider && !provider->isDeclaration()) {
+            resolved = exports[name.str()]; kind = "component_export";
+            target = provider;
+          }
+        }
+        if (kind == "native_import" && bound.count(name.str())) {
           resolved = "bpf_ebpfos_import_" + name.str();
           target = module.getFunction(resolved);
         }

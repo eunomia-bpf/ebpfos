@@ -78,6 +78,10 @@ A relocating deployment must supply its actual runtime addresses. A
 missing target address is an explicit compiler failure. This experiment does
 not implement a runtime resolver. Component exports use a two-column
 `native_symbol export_symbol` table; their actual callable ABI must match.
+An export is bound only when its provider definition is supplied in the IR
+before dispatch (for example through the existing composition linker). An
+unavailable provider retains the original candidate's counted native import;
+a symbol mapping alone never becomes an uncounted kernel-symbol call.
 
 Build and host diagnostic:
 
@@ -96,6 +100,7 @@ The adapter is experimental orchestration, not a new verifier or interpreter.
 frozen compiler plugins, splitter and preflight exclusions. This avoids keeping
 another complete LTO/build tree and permits a paired compiler-only comparison.
 Its native addresses, KOperation IDs and bound-import pairs must match the image.
+Both runners accept `--component-exports` for the same provider binding table.
 
 `experiments/i-indirect/fixture.c` checks a nested compiled caller, two compiled
 callbacks, one actual native KOperation, native-call counting and missed-target

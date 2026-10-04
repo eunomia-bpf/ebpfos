@@ -146,7 +146,9 @@ def main():
         (work / 'source.c').write_text(SOURCE)
         (work / 'host.c').write_text(HOST)
         (work / 'addresses.tsv').write_text('a 1000\nb 2000\nc 3000\nd 4000\ne 5000\nwide 6000\n__SCT__fixture 8000\n__SCK__fixture 9000\n__SCT__relay a000\n__SCK__relay b000\n')
-        (work / 'exports.tsv').write_text('e component_e\n')
+        # Only e has a supplied provider body. An unavailable d export must
+        # retain its original native import and count the executed calls.
+        (work / 'exports.tsv').write_text('e component_e\nd unavailable_component_d\n')
         command('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
                 '-passes=ebpfos-indirect-candidates,verify', work / 'source.bc', '-o', work / 'annotated.bc')

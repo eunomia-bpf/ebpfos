@@ -321,3 +321,42 @@ result remains 276 compiled / 109 admitted / 999, +0 composed canonical
 functions**. Six fixture loads and executions pass in four-vCPU KVM; these are
 compiler diagnostics and do not add canonical functions. Arena compat provides
 isolation, not verification.
+
+## Step 7: count native calls when an export provider is unavailable
+
+Previously an `EBPFOS_COMPONENT_EXPORTS` mapping could create a `.ksyms`
+declaration for a provider with no supplied body, label it a component export,
+and omit native-call accounting. Dispatch now binds an export only when that
+provider definition is present in the IR. Otherwise it retains the original
+candidate's counted native import (or existing native wrapper binding).
+Compiled-in candidates still take priority. The paired census runner also
+accepts `--component-exports`, matching the ordinary indirect runner.
+
+The 2,001-input host diagnostic supplies one real export and one unavailable
+export. The real provider executes as compiled code; the unavailable provider
+keeps the native result and counter. Static target updates, transitive adapters,
+query pointer identity and fault propagation still pass. BPF backend diagnostics
+have no `callx` or unresolved static trampoline/key imports. Raw:
+`results/i-indirect-20261004/step7/host-test.log`.
+
+The four-vCPU KVM fixture supplies unavailable mappings for a compiled callback
+and its native TSC target. All six stock-verifier loads and executions pass;
+compiled results remain 24 and 21, the native call is counted exactly once,
+and null/foreign/current-key target misses fault with no result publication.
+Counters are 0, 0, 1, 0, 0, 0. The stock complexity limit remains 1,000,000.
+This uses the same preserved full-config fixture image as Step 6, not the
+missing canonical image. Raw:
+`results/i-indirect-20261004/step7/fixture-kvm/guest.log`.
+
+The canonical rerun again stops before compilation because the pinned image
+is absent; raw `results/i-indirect-20261004/step7/canonical-rerun-attempt.log`.
+Candidate selection is unchanged: the last canonical discovery remains 222
+sites / 142 owners / 64,594 edges / maximum 1,368, with static sets 3--965.
+The fixture has three targets per site. No new full-set size measurement is
+claimed while whole-program IR is unavailable.
+
+Measured movement: **this step's canonical delta is unmeasured; the last
+completed paired census remains 276 compiled / 109 admitted / 999,
++0 composed canonical functions**. The accounting bug is fixed and tested;
+fixture execution does not add canonical functions. Arena compat provides
+isolation, not verification.
