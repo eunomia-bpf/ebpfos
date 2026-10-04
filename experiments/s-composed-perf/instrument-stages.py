@@ -45,6 +45,27 @@ def main():
          '\ts_stage_mark(4);\n\tslot = s_root_lookup ? NULL : READ_ONCE(route->root_slot);'),
         ('\tif (!error)\n\t\treturn true;', '\ts_stage_mark(11);\n\tif (!error)\n\t\treturn true;'),
     ])
+    # Restore the former nine-argument C call boundary as a same-image
+    # control. Inlined entry wrappers can fold their constant interface
+    # fields; this direct noinline wrapper keeps every field dynamic.
+    control_signature = '''static noinline bool s_outline_scope_call(
+    struct ebpfos_function_route *route, u64 args[12], bool full,
+    u32 arg, u32 size, bool copyin, u32 offset, u32 field_size, u64 *result)
+{
+    return ebpfos_function_route_call_inner(route, args, full, arg, size,
+                                          copyin, offset, field_size, result);
+}
+'''
+    scope_source = changes[base / 'function_route.c']
+    calls = re.findall(r'\treturn ebpfos_function_route_call_inner\([^;]+;\n', scope_source)
+    if len(calls) != 4:
+        raise ValueError('expected four generic scope entry shapes')
+    for call in calls:
+        restored = call.replace('ebpfos_function_route_call_inner', 's_outline_scope_call')
+        scope_source = scope_source.replace(call, '\tif (s_outline_scope)\n\t' + restored + call, 1)
+    scope_source = scope_source.replace('\nbool ebpfos_function_route_call(',
+        '\n' + control_signature + '\nbool ebpfos_function_route_call(', 1)
+    changes[base / 'function_route.c'] = scope_source
     changes[base / 'irq_route_dispatch.c'] = patch(base / 'irq_route_dispatch.c', [
         ('\tif (!frame || !epoch || !provider_id || !status)',
          '\tif (s_zero_scope) memset(&lease, 0, sizeof(lease));\n\tif (!frame || !epoch || !provider_id || !status)'),

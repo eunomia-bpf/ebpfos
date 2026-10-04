@@ -32,6 +32,7 @@ def generate(types, symbols):
     out += ['bool s_zero_scope;', 'core_param(s_zero_scope, s_zero_scope, bool, 0444);', '']
     out += ['bool s_gate_mb;', 'core_param(s_gate_mb, s_gate_mb, bool, 0444);', '']
     out += ['bool s_root_count;', 'core_param(s_root_count, s_root_count, bool, 0444);', '']
+    out += ['bool s_outline_scope;', 'core_param(s_outline_scope, s_outline_scope, bool, 0444);', '']
     for index, symbol in enumerate(symbols):
         ret, args = signature(types, symbol)
         if ret not in {f'{sign}{bits}' for sign in ('u', 's') for bits in (8, 16, 32, 64)}:

@@ -16,6 +16,7 @@ extern bool s_root_lookup;
 extern bool s_zero_scope;
 extern bool s_gate_mb;
 extern bool s_root_count;
+extern bool s_outline_scope;
 static __always_inline void s_stage_mark(unsigned int stage)
 {
 	struct s_stage_sample *sample;

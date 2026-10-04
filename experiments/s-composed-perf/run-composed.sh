@@ -126,6 +126,7 @@ echo "S_ROOT_LOOKUP requested=$(cat /sys/module/kernel/parameters/s_root_lookup 
 echo "S_ZERO_SCOPE requested=$(cat /sys/module/kernel/parameters/s_zero_scope 2>/dev/null)"
 echo "S_GATE_MB requested=$(cat /sys/module/kernel/parameters/s_gate_mb 2>/dev/null)"
 echo "S_ROOT_COUNT requested=$(cat /sys/module/kernel/parameters/s_root_count 2>/dev/null)"
+echo "S_OUTLINE_SCOPE requested=$(cat /sys/module/kernel/parameters/s_outline_scope 2>/dev/null)"
 busybox --install -s /bin
 uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.

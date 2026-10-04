@@ -17,6 +17,95 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Specialize the generic scope entry shapes (2026-10-04)
+
+Kernel `b00c2f03a` forces `ebpfos_function_route_call_inner()` inline into
+its four existing public wrappers: scalar result, word writeback, copy-in/out
+and field writeback. The former nine-argument C call kept unused interface
+fields dynamic. Ordinary compiler constant folding now removes those fields'
+branches and argument passing in each wrapper. Scope completion, copy-in
+comparison, result commit, root leasing, binding retirement, rollback and
+fallback conditions are unchanged. This is one generic compiler annotation,
+with no function-specific implementation or verifier change. The canonical
+size optimization, full LTO and stack initialization configuration remain.
+
+R's provider contracts and generated stubs are unchanged. LK uses the common
+root/IRQ entry whose RCU lease optimization is described below; this second
+step improves callers of the generic scope wrappers. Neither experiment
+measures an actual BPF caller crossing a component boundary. Native caller
+CALL instructions still enter a callee fentry-slot JMP to the generated stub.
+
+Private `s_outline_scope=1` restores a direct noinline nine-argument wrapper
+around the exact same logic; `=0` selects the specialized wrappers. All other
+private controls are zero in both modes. The control is experiment-only and
+introduces no kernel product parameter. Both modes use one four-vCPU KVM
+image, SHA-256
+`a0d5066fbc947953eb154a19dd68b4826a6febbd55961c0a53f9fd7e15253ee3`.
+The source snapshot and native/BPF bodies match the preceding RCU experiment.
+Raw ABBA: `results/s-inline-scope-entry-20261004/{outline-a,inline-a,inline-b,outline-b}/`.
+
+| Stage, calibrated estimate ns | Outline A | Inline A | Inline B | Outline B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.865 | 1.680 | 1.826 | 1.836 |
+| Route gate and epoch lease | 14.375 | 13.350 | 13.448 | 14.063 |
+| Argument frame and scope staging | 11.319 | 8.711 | 8.662 | 11.690 |
+| Program entry and invocation acquisition | 8.281 | 7.832 | 7.783 | 8.242 |
+| Compiled body including result kfunc | 9.424 | 8.135 | 8.145 | 8.164 |
+| Return including invocation and route-gate release | 15.762 | 14.756 | 14.785 | 16.153 |
+
+| Ordinary per-call median ns | Outline A | Inline A | Inline B | Outline B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 2.754 | 2.754 | 2.754 |
+| Linked | 13.438 | 13.438 | 14.062 | 13.750 |
+| Native-to-compiled entry | 84.835 | 77.805 | 77.844 | 84.504 |
+| BusyBox composed command, ms | 7.218 | 2.927 | 3.053 | 4.574 |
+
+Mean guest medians: **84.670 → 77.825 ns (-8.1%)**. Argument staging estimate:
+**11.505 → 8.687 ns**; return: **15.958 → 14.771 ns**. Return remains the
+largest estimated group, closely followed by gate/lease. Ordered-TSC probes
+serialize execution and alter layout; subtracting their adjacent calibration
+makes these estimates **nonadditive**, not an exact partition of 77.825 ns.
+Pointer accessors/writeback remain unmeasured on this scalar timed target.
+Entry remains substantially above the linked 13–14 ns control. All phase
+clock observations are TSC; Inline A and Outline B retain late TSC instability
+warnings, and Outline A/Inline A/Inline B retain remote watchdog-read timeouts.
+No BusyBox speedup is established on this shared host. All four ordinary
+BusyBox windows have zero native fallbacks and identical full stdout. The
+separate call-plus-profile windows retain 0/2/2/4 stock-recursion fallbacks.
+
+The good `breadth/` guest reports **25 composed / 22 exercised / 508 compiled
+calls / 0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1 / guest exit 0**. Reboot printk splits the summary; the
+raw fragments are retained. Composed count changes by **+0**; exercised
+counts vary with the observed path (the preceding run observed 23). The
+latest selected cut remains 869 compiled / 204 stock admitted, unchanged
+by this runtime annotation (+0/+0). R's selected-204 result cited below is
+still the matching broader-set reference; no newly admitted function is
+claimed here.
+
+`drain-replace/` combines a real root lease held on CPU 1 for **200.020 ms**,
+CPU 0 quiesce waiting **199.989 ms**, second-quiesce EBUSY, closed-root native
+fallback without compiled commit, and control-close resume. It then passes
+independently loaded epochs 2/3, stale candidate epoch-4 ESTALE, simultaneous
+full-result call checks on CPUs 0–3, forced fallback, and native calls and
+full BusyBox stdout after drain. Its ordinary BusyBox window has zero
+fallbacks. The concurrent replacement window retains **14 fallbacks**;
+intentional closed-root calls are outside that window. This correctness run
+uses `acpi_pm` and is not mixed into the TSC cost comparison.
+`incomplete/` reruns the stock-verified missing-result and missing-word-output
+negative providers: 119 and 190 native fallbacks respectively, zero compiled
+commits, identical output. These intentional fallbacks are separate from the good-set
+oracle. The preceding gate-abort, blocked-pipe rollback and lazy-root checks
+remain the latest evidence for those unchanged mechanisms.
+
+A separate forced-inline root-lease experiment was discarded: outlined
+82.403/83.195 ns versus inlined 103.596/79.650 ns did not establish an
+improvement. Raw `results/s-inline-lease-entry-20261004/` retains that result;
+no causal explanation or production gain is claimed. This step reuses the
+same owned source and kernel build directories. About 96 MiB of obsolete S
+diagnostic objects and intermediate IR were deleted; active matching provider
+inputs and objects remain. Images and large IR stay outside results.
+
 ### Drain non-sleepable root leases through RCU (2026-10-04)
 
 Kernel `73956b48b`: the non-sleepable executor-root lease already holds RCU through provider
