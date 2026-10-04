@@ -15,6 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
 from run import guest_results  # noqa: E402
+from normalize_map_exports import normalize  # noqa: E402
 
 
 def loaded(ident, detail):
@@ -44,6 +45,8 @@ def main():
     parser.add_argument("--batch", type=int, default=100)
     parser.add_argument("--reuse-logs", action="store_true",
                         help="reuse completed matching guest batches and run missing ones")
+    parser.add_argument("--no-normalize-map-exports", action="store_true",
+                        help="load original objects as a control")
     args = parser.parse_args()
     image_hash = hashlib.sha256(args.image.read_bytes()).hexdigest()
     source = list(csv.DictReader((args.cut / "coverage.tsv").open(), delimiter="\t"))
@@ -54,6 +57,27 @@ def main():
             bindings = {row["id"]: row["object"] for row in
                         csv.DictReader(stream, delimiter="\t")}
     args.out.mkdir(parents=True, exist_ok=True)
+    staged = args.out / "map-exports"
+    if not args.no_normalize_map_exports:
+        staged.mkdir(exist_ok=True)
+    objects = {}
+    with (args.out / "map-exports.tsv").open("w") as report:
+        report.write("id\tsource\tloader_object\texported_maps\n")
+        for row in compiled:
+            source_obj = Path(bindings.get(row["id"]) or
+                              args.cut / "objects" / (row["id"] + ".o")).resolve()
+            loader_obj = source_obj
+            exported = []
+            if not args.no_normalize_map_exports:
+                candidate = (staged / (row["id"] + ".o")).resolve()
+                exported = normalize(source_obj, candidate)
+                if exported:
+                    loader_obj = candidate
+                else:
+                    candidate.unlink()
+            objects[row["id"]] = str(loader_obj)
+            report.write(f"{row['id']}\t{source_obj}\t{loader_obj}\t"
+                         f"{','.join(exported)}\n")
     # Other lanes rebuild the shared archive during long censuses. Keep one
     # loader implementation for every batch in this paired measurement.
     frozen_libbpf = args.out.resolve() / "libbpf.a"
@@ -70,10 +94,8 @@ def main():
         folder.mkdir(exist_ok=True)
         cases = []
         for row in batch:
-            obj = bindings.get(row["id"]) or str(
-                (args.cut / "objects" / (row["id"] + ".o")).resolve())
             cases.append({"unit": row["id"], "function": "unit",
-                          "mode": "closure", "object": obj})
+                          "mode": "closure", "object": objects[row["id"]]})
         if args.reuse_logs and (folder / "guest.log").exists():
             if json.loads((folder / "cases.json").read_text()) != cases:
                 raise RuntimeError(f"guest {number} cases differ from selected objects")
