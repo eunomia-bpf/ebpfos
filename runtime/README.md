@@ -352,3 +352,14 @@ When generating a route image for many objects, `runtime/prune_unused_route_kfun
 that no selected object references. It leaves the BPF objects untouched and
 checks that every retained registration has a matching definition. The stock
 kernel registration limit still applies to the combined kfunc sets.
+
+`runtime/share_route_arg_kfuncs.py --generated <generated-stubs.c>
+--output <shared-stubs.c> --mapping <shared-names.json>` groups generated
+pointer accessors by their exact BTF-derived C return type and argument slot.
+Use `entry.py --shared-arg-kfuncs <shared-names.json>` when compiling each
+provider for that image. A shared accessor tries only routes whose argument
+has that type at that slot; the existing L1 accessor also checks the active
+route and call token. The provider receives the same typed kernel pointer
+in place and the stock verifier checks its uses. This does not turn staged
+pointer writeback into direct writes; that requires a verifier-provable
+write interface.

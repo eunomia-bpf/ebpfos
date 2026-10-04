@@ -284,7 +284,8 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
 
 def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
                      output_contract=None, identity_result_arg=None,
-                     pointer_refinements=None, field_contract=None):
+                     pointer_refinements=None, field_contract=None,
+                     shared_arg_kfuncs=None):
     pointer_refinements = pointer_refinements or {}
     pair_result = ret == 'struct ebpfos_route_pair64'
     copyin_words = bool(output_contract and len(output_contract) == 3 and
@@ -298,6 +299,8 @@ def build_arg_helper(symbol, ret, args, needed_pointer_args=None,
     for index, arg in pointers:
         arg = pointer_refinements.get(str(index), arg)
         name = arg_kfunc(symbol, index)
+        if shared_arg_kfuncs is not None:
+            name = shared_arg_kfuncs[name]
         out += [
             f'extern {arg} {name}(u64 token) __attribute__((section(".ksyms")));',
             f'{arg} ebpfos_function_arg_{index}(u64 token)',
@@ -416,6 +419,8 @@ def main():
                         help='source-checked void pointer BTF types')
     parser.add_argument('--field-contracts', type=Path,
                         help='source-checked scalar struct field writebacks')
+    parser.add_argument('--shared-arg-kfuncs', type=Path,
+                        help='typed route accessor names shared by type and slot')
     parser.add_argument('--abi-plugin', type=Path,
                         help='compiler ABI pass plugin for constant-table lowering')
     parser.add_argument('--indirect-plugin', type=Path,
@@ -457,6 +462,8 @@ def main():
     pointer_refinements = refinements.get(args.symbol, {})
     fields = json.loads(args.field_contracts.read_text()) if args.field_contracts else {}
     field_contract = fields.get(args.symbol)
+    shared_arg_kfuncs = (json.loads(args.shared_arg_kfuncs.read_text())
+                         if args.shared_arg_kfuncs else None)
     tagged = tagged_pointer_args(btf, args.symbol)
     if ((output_contract and output_contract[0] in tagged) or
             (field_contract and field_contract[0] in tagged) or
@@ -492,7 +499,8 @@ def main():
         inputs.append(license_bitcode)
     if (arg_source := build_arg_helper(args.symbol, ret, params, needed_pointer_args,
                                       output_contract, identity_result_arg,
-                                      pointer_refinements, field_contract)):
+                                      pointer_refinements, field_contract,
+                                      shared_arg_kfuncs)):
         arg_c = work / 'function-args.c'
         btf_header = work / 'vmlinux.h'
         btf_header.write_text(subprocess.check_output(

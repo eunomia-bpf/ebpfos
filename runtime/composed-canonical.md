@@ -917,3 +917,39 @@ and the guest exited 0. Raw:
 `results/r-uv-composed-20261004/final25-llvm/`. The new combined census
 therefore changed the measured composed count by **+0**, leaving 25. Arena
 compatibility provides isolation, not verification.
+
+## Shared BTF-typed pointer accessors, 2026-10-04
+
+The current selected per-function cut for the pinned 1,031-function cohort
+has **867 BPF objects / 167 stock-verifier admissions**. The route rebuilt
+all 129 available real-argument objects from matching linked IR. The
+generated argument kfuncs previously numbered 166 for those objects;
+`share_route_arg_kfuncs.py` groups an accessor only with others of the
+same BTF-derived pointer type and argument slot. Its generated kernel body
+asks the existing L1 route/token-checked accessor for each eligible route.
+This reduced argument kfuncs to 87, and total generated registrations
+from **195 to 116**. Provider BPF uses the corresponding shared names;
+pointer accesses remain typed and in place, and the stock verifier remains
+unchanged. The helper grouping also passed its type/slot checks and the
+existing 25 entry tests.
+
+The rebuilt image uses Clang/LLD 18.1.3, four vCPUs and 3 GiB RAM. Its
+SHA-256 is
+`d92c360903605e4968f385bfb4bd21d959c8e7f0b9c8467ee8d3ed9fa9aaf0e8`.
+The 129-object diagnostic enabled **25** and exited 1 because the other
+104 did not all load. Its 1,155 compiled calls and equal output are
+diagnostic, not a 129-function composed success. Raw:
+`results/r-shared-route-20261004/diagnostic129/`.
+
+The final guest ran exactly those 25 enabled providers together. It
+reported **25 composed, 22 exercised, 480 compiled calls, zero native
+fallbacks, zero native-import calls**, byte-identical native and composed
+BusyBox output (`first_divergence=-1`), and guest exit 0. Raw:
+`results/r-shared-route-20261004/final25-selected/`. Call totals vary with
+guest scheduling. This route change moves the selected-cut metrics **+0
+compiled / +0 admitted / +0 composed**; it reduces the generated typed
+accessor count and keeps the existing composed result. Direct BTF-typed
+pointer reads remain in place. Pointer outputs that currently use staged
+writeback still need a verifier-provable direct write interface as V's type
+recovery progresses. Arena compatibility provides isolation, not
+verification.
