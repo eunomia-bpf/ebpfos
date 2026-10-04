@@ -8,29 +8,31 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   unresolved types: **418**.
   BTF typedefs name **131** anonymous struct layouts.
 - Functions per component: median **3**;
-  maximum **943**. Every component's count is in `components.tsv`.
+  maximum **941**. Every component's count is in `components.tsv`.
 - Struct fields with exact recorded accesses: **8239**;
   **1498** fields have writers in multiple source files.
-- Binding-evidenced ops-table candidates: **1038**; unassigned or tied tables:
-  **1582**.
+- Binding-evidenced ops-table candidates: **1016**; unassigned or tied tables:
+  **1604**.
   Of the bound candidates, **140** have a direct
   store, **805** have an exact typed initializer field,
-  and **909** occur in a global initializer;
-  **516** table definitions have no observed binding.
-  **1038** bound candidates have a unique BTF type version.
+  and **877** occur in a global initializer;
+  **782** table definitions have no observed binding.
+  Of those, **266** have only
+  compiler-retention references, not runtime registration evidence.
+  **1016** bound candidates have a unique BTF type version.
   **86** table owners follow an exact
   IR store into a matching BTF field; **776**
   follow a typed initializer field; remaining links use writer overlap.
   **8** tables have multiple typed field targets and no single assignment.
-- BTF-typed cross-component import edges: **13938**;
+- BTF-typed cross-component import edges: **13929**;
   unresolved type edges: **176**.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **61**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **576/1031**;
+- BusyBox functions assigned to at least one candidate: **574/1031**;
   assigned to multiple: **235**;
-  unassigned: **455**.
+  unassigned: **457**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
@@ -38,14 +40,14 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 
 | Object type | Member functions | Ops tables | Ownership |
 | --- | ---: | ---: | --- |
-| `list_head` | 943 | 6 | shared_or_unresolved |
-| `task_struct` | 711 | 18 | shared_or_unresolved |
+| `list_head` | 941 | 5 | shared_or_unresolved |
+| `task_struct` | 702 | 17 | shared_or_unresolved |
 | `trace_event_call` | 433 | 208 | shared_or_unresolved |
 | `tracepoint` | 314 | 312 | single_source_candidate |
 | `inode` | 266 | 44 | shared_or_unresolved |
 | `pt_regs` | 256 | 0 | shared_or_unresolved |
 | `trace_event` | 237 | 221 | single_source_candidate |
-| `perf_event` | 152 | 1 | shared_or_unresolved |
+| `perf_event` | 152 | 0 | shared_or_unresolved |
 | `seq_file` | 135 | 3 | shared_or_unresolved |
 | `file` | 133 | 8 | shared_or_unresolved |
 | `rq` | 124 | 2 | shared_or_unresolved |
@@ -59,12 +61,13 @@ reader/writer set, component member,
 typed export/import, read/write type-version set, associated ops table,
 cross-component import edge and BusyBox assignment. `components.tsv`,
 `field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,
+`unassigned-ops.tsv`,
 `callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`
 are generated views.
 `registration-stores.tsv` and `initializer-stores.tsv` record IR targets
 and resolved BTF fields.
-`table-evidence.tsv` separates direct
-stores and static bindings from call-argument references. The latter
+`table-evidence.tsv` separates direct stores and static bindings from
+compiler-retention and call-argument references. The latter
 are not treated as registration functions or component members.
 Cross-component binding requires
 a matching BTF function prototype; unresolved edges are kept separate.

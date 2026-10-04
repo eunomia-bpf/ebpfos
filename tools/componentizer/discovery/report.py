@@ -43,6 +43,9 @@ def render(manifest, out):
           manifest["cross_component_imports"])
     table(out / "unresolved-imports.tsv", ("importer", "exporter", "symbol", "reason"),
           manifest["unresolved_cross_component_imports"])
+    table(out / "unassigned-ops.tsv", ("table", "reason", "candidate_types"),
+          ((item["table"], item["reason"], ",".join(item.get("types", [])))
+           for item in manifest["unassigned_ops_tables"]))
     table(out / "callback-registrations.tsv",
           ("registrar", "api", "argument_index", "callback", "occurrences", "status",
            "btf_callback_type", "registrar_components", "callback_components"),
@@ -59,6 +62,7 @@ def render(manifest, out):
            for kind, sites in (("direct_store", t["registration_functions"]),
                                ("typed_initializer", [s["global"] for s in t["initializer_sites"]]),
                                ("static_binding", t["static_bindings"]),
+                               ("compiler_retention_reference", t["compiler_retention_references"]),
                                ("call_argument_reference", t["call_argument_users"]))
            for site in sites))
     table(out / "registration-stores.tsv",
@@ -116,6 +120,8 @@ def render(manifest, out):
         f"  store, **{summary['assigned_tables_with_static_store']}** have an exact typed initializer field,",
         f"  and **{summary['assigned_tables_with_static_binding']}** occur in a global initializer;",
         f"  **{summary['tables_without_binding_evidence']}** table definitions have no observed binding.",
+        f"  Of those, **{summary['tables_with_compiler_retention_only']}** have only",
+        "  compiler-retention references, not runtime registration evidence.",
         f"  **{summary['assigned_tables_with_btf_type']}** bound candidates have a unique BTF type version.",
         f"  **{summary['assigned_tables_with_typed_store_owner']}** table owners follow an exact",
         f"  IR store into a matching BTF field; **{summary['assigned_tables_with_typed_initializer_owner']}**",
@@ -147,12 +153,13 @@ def render(manifest, out):
         "typed export/import, read/write type-version set, associated ops table,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
         "`field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
+        "`unassigned-ops.tsv`,",
         "`callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`",
         "are generated views.",
         "`registration-stores.tsv` and `initializer-stores.tsv` record IR targets",
         "and resolved BTF fields.",
-        "`table-evidence.tsv` separates direct",
-        "stores and static bindings from call-argument references. The latter",
+        "`table-evidence.tsv` separates direct stores and static bindings from",
+        "compiler-retention and call-argument references. The latter",
         "are not treated as registration functions or component members.",
         "Cross-component binding requires",
         "a matching BTF function prototype; unresolved edges are kept separate.",

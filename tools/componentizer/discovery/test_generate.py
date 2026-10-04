@@ -78,7 +78,8 @@ def main():
             "PPLAN\ttable_use\tunit\twrite_other\tother_ops\tstore\tstruct.other\t1\t8\t16\n"
             "PPLAN\ttable_use\tunit\tread_state\tstate_ops\tcall_arg\tregister_ops\t0\t-1\t-1\n"
             "PPLAN\ttable_use\tunit\tread_state\tunbound_ops\tcall_arg\tunknown_use\t0\t-1\t-1\n"
-            "PPLAN\ttable_binding\tunit\tstate_ops\tstate_descriptor\n")
+            "PPLAN\ttable_binding\tunit\tstate_ops\tstate_descriptor\n"
+            "PPLAN\ttable_binding\tunit\tunbound_ops\tllvm.compiler.used\n")
         with (ops / "unit.tsv").open("a") as stream:
             stream.write("PPLAN\tcallback_arg\tunit\twrite_state\t"
                          "register_state\t0\twrite_other\n")
@@ -226,8 +227,9 @@ def main():
         assert old["summary"]["assigned_tables_with_binding_evidence"] == 2
         assert old["summary"]["assigned_tables_with_typed_store_owner"] == 1
         assert old["summary"]["tables_without_binding_evidence"] == 1
+        assert old["summary"]["tables_with_compiler_retention_only"] == 1
         assert {t["table"] for t in old["unassigned_ops_tables"]
-                if t["reason"] == "no_observed_binding"} == {"unbound_ops"}
+                if t["reason"] == "compiler_retention_only"} == {"unbound_ops"}
         new_component = next(c for c in new["components"] if c["object_type"] == "state")
         assert component["owned_type_version"] != new_component["owned_type_version"]
         assert new["type_versions"]["state"][0]["fields"][1][0] == "generation"

@@ -638,8 +638,8 @@ mutex_trylock	0	<unassigned>
 n_tty_write	3	struct:list_head,struct:n_tty_data,struct:wait_queue_entry
 name_to_int	0	<unassigned>
 namespace_unlock	2	struct:list_head,struct:mount
-native_send_call_func_single_ipi	1	struct:task_struct
-native_smp_send_reschedule	1	struct:task_struct
+native_send_call_func_single_ipi	0	<unassigned>
+native_smp_send_reschedule	0	<unassigned>
 nd_jump_link	1	struct:nameidata
 nd_jump_root	1	struct:nameidata
 new_inode	3	struct:inode,struct:list_head,struct:super_block

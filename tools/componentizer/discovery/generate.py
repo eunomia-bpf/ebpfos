@@ -150,7 +150,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                   "stores": set(), "store_sites": set(),
                                   "static_store_sites": set(),
                                   "call_users": set(),
-                                  "static_bindings": set()})
+                                  "static_bindings": set(),
+                                  "retention_refs": set()})
     signatures = {}
     callback_sites = Counter()
     for row in records(ops, "PPLAN"):
@@ -171,7 +172,10 @@ def generate(ownership, ops, btf, bpftool, busybox):
             elif row[4] == "call_arg":
                 tables[row[3]]["call_users"].add(row[2])
         elif kind == "table_binding" and len(row) == 4:
-            tables[row[2]]["static_bindings"].add(row[3])
+            if row[3] in {"llvm.used", "llvm.compiler.used"}:
+                tables[row[2]]["retention_refs"].add(row[3])
+            else:
+                tables[row[2]]["static_bindings"].add(row[3])
         elif kind == "table_static_store" and len(row) == 8:
             tables[row[2]]["static_store_sites"].add(
                 (row[7], row[3], int(row[4]), int(row[5]), int(row[6])))
@@ -224,7 +228,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
     assignment_basis = {}
     for table, item in sorted(tables.items()):
         if not item["stores"] and not item["static_bindings"] and not item["static_store_sites"]:
-            ambiguous_tables.append({"table": table, "reason": "no_observed_binding"})
+            ambiguous_tables.append({"table": table,
+                                     "reason": "compiler_retention_only" if item["retention_refs"]
+                                     else "no_observed_binding"})
             continue
         targets = [typed_store(table, site) for site in item["store_sites"]]
         targets += [typed_store(table, site, static=True)
@@ -293,7 +299,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                  "typed_target": typed_store(table, site, static=True)}
                                 for site in sorted(tables[table]["static_store_sites"])],
                             "call_argument_users": sorted(tables[table]["call_users"]),
-                            "static_bindings": sorted(tables[table]["static_bindings"])}
+                            "static_bindings": sorted(tables[table]["static_bindings"]),
+                            "compiler_retention_references": sorted(tables[table]["retention_refs"])}
                            for table in sorted(assignments[struct])],
         }
         component["read_type_versions"] = {name: type_version(name)
@@ -370,7 +377,10 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                          if c["ownership"] != "single_source_candidate"],
         "unassigned_ops_tables": len(ambiguous_tables),
         "tables_without_binding_evidence": sum(
-            item["reason"] == "no_observed_binding" for item in ambiguous_tables),
+            item["reason"] in {"no_observed_binding", "compiler_retention_only"}
+            for item in ambiguous_tables),
+        "tables_with_compiler_retention_only": sum(
+            item["reason"] == "compiler_retention_only" for item in ambiguous_tables),
         "assigned_tables_with_direct_store": sum(
             bool(tables[t]["stores"]) for group in assignments.values() for t in group),
         "assigned_tables_with_static_store": sum(

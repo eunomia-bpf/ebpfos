@@ -61,6 +61,9 @@ Ops tables enter a component only when the IR shows a direct table-pointer
 store or a global initializer binding. Call-argument references remain
 separate evidence. The `table-evidence.tsv` view names each binding site and
 the table's BTF type version; these links are still discovery candidates.
+LLVM's `llvm.used` and `llvm.compiler.used` globals only retain definitions;
+their references are reported separately and cannot establish a runtime
+registration. `unassigned-ops.tsv` records tables left without an owner.
 When every direct store of a table names the same struct field, that field's
 BTF pointer type matches the table, and E2 records the store function as an
 exact writer of the struct, the table belongs to that struct's candidate.
