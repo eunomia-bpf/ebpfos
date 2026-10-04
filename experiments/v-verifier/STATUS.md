@@ -1,5 +1,39 @@
 # Verifier rejection lane, 2026-10-03
 
+## Native global identity comparison trial (discarded, 2026-10-04)
+
+The retained `set_task_cpu` unit compares a task's scheduler-class pointer
+with the live `fair_sched_class` address. The splitter copied that constant
+global into its native `__fair_sched_class` section, so libbpf could not
+relocate the BPF comparison. I tested a generic splitter rule restricted to
+global addresses used only by direct equality comparisons and absent from
+copied initializers. It substituted the unique matching-image `System.map`
+address, without giving the scalar any verifier pointer type. The generated
+unit no longer contains `fair_sched_class` and compares against that image
+address.
+
+The focused Linux 7.1.8 / Clang-LLVM 18.1.3 four-vCPU KVM run is
+`results/v-address-identity-one-20261004/`. It used the retained original
+image (SHA-256 `65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`)
+and a previously extracted exact-image `set_task_cpu` unit, indexed as 0 in
+this one-unit input. It compiled **1/1** and admitted **0/1**. The first
+libbpf failure moved from `__fair_sched_class` to the mutable
+`__tracepoints` section, whose live contents cannot be copied into a BPF
+map. I discarded the candidate rule and restored the committed splitter.
+This was a focused diagnostic, not a 999-function canonical rerun. Measured
+gain: **0 verifier admissions and 0 composed BusyBox functions**.
+
+The exact canonical linked IR remains unavailable. Two concurrent rebuilds
+produced linked IR SHA-256 values
+`9293eb77c7054a2a29ef5ba6124c707648bbfb421684adb77a8a663345559c94`
+and `16f05b089f65441cf6a03ad7baeac2dede4c760eea9c57ca77eb1002878caa5c`,
+neither the manifest's
+`6711fdb806cada815cbcc36441cfd07128a445c75a3a8328a47993f7d574b726`.
+The last completed 999-function combined result therefore remains **260
+BPF / 101 stock-verifier admissions / 4 composed**. No pointer-type or
+invalid-access fix was landed; their last comparable first-failure counts
+remain 34 and 31. Arena compat isolation is not verification.
+
 ## Native callback addresses in copied initializers (2026-10-04)
 
 The splitter now accepts a matching-image `symbol HEX_ADDRESS` table and
