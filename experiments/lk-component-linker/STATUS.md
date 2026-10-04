@@ -34,7 +34,7 @@ execution gain over that baseline.
 | --- | --- |
 | Initially published component programs | 25: 5 linked entries + 20 per-function providers |
 | Cumulative successful component loads during epochs | 31, including 2 stale unpublished programs |
-| Cumulative observer loads / all BPF loads | 13 / 44 |
+| Cumulative observer loads / component-plus-observer loads | 13 / 44 (excluding libbpf capability probes) |
 | Linked source admissions | 5/5; R's real-argument per-function providers also admit these 5 |
 | Older paired cut admissions for these members | 3/5; it lacks R's typed-entry recovery |
 | Source copies / overall duplication factor | 7 / 1.4 |

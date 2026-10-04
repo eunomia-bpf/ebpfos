@@ -73,7 +73,7 @@ def summarize(console, coverage):
         "raw_console": str(console), "cpus": int(re.search(r"^LK_CPUS (\d+)$", text, re.M)[1]),
         "programs_loaded": done["programs_loaded"],
         "observer_programs_loaded": observers,
-        "all_programs_loaded": done["programs_loaded"] + observers,
+        "component_and_observer_programs_loaded": done["programs_loaded"] + observers,
         "linked_component_objects": len(initial),
         "active_component_programs": phases[0]["programs"],
         "linked_members": len(members),
