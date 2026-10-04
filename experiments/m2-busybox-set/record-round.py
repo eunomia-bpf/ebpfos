@@ -90,6 +90,11 @@ def operation_label(kind, encoded):
 
 
 def x86_residue(run, coverage):
+    # Some full-set MC trials deliberately bypass preflight. They have no
+    # unmapped_x86_operation first failures or preflight/form inventory.
+    if not any(row["first_failure"] == "unmapped_x86_operation"
+               for row in coverage):
+        return Counter()
     rules = {tuple(row[key] for key in FORM_KEYS): row["lowering"]
              for row in rows(run / "machine-table.tsv")}
     direct = {}
@@ -199,13 +204,15 @@ def main():
         change = (f"; vs prior {compiled-before_compiled:+d} compiled / "
                   f"{verified-before_verified:+d} verified")
     residue = ", ".join(f"{name}={count}" for name, count in failures.most_common())
-    leading = ", ".join(f"{name}={count}" for name, count in split.most_common(5))
+    leading = (", ".join(f"{name}={count}" for name, count in split.most_common(5))
+               or "none (0 first failures)")
     driver_file = run / "driver-revision.txt"
     driver = driver_file.read_text().strip()[:12] if driver_file.exists() else "unrecorded"
     feature_hash = inputs.get("section_features_sha256")
     cut = inputs.get("cut_native_callees", False)
     identity = (f"{'per-function cut' if cut else 'whole closure'}, "
                 f"pass `{inputs['revision'][:12]}`, driver `{driver}`, "
+                f"preflight {'on' if (run / 'preflight.tsv').exists() else 'off'}, "
                 f"sections {'on' if inputs.get('section_conventions') else 'off'}"
                 + (f", guest features `{feature_hash[:12]}`" if feature_hash else ""))
     native_sites = (f"static native sites: "
