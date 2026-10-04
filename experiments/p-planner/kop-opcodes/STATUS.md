@@ -950,3 +950,36 @@ This is a reproducible ranking, not a new compilation or admission. No
 executable recipe landed and no KVM batch was run. **Measured movement from
 this change: zero roots unblocked, zero additional BPF compilations,
 verifier admissions, or composed BusyBox functions.**
+
+## Hub audit after the CR3 reload landing (2026-10-04)
+
+Rejoining the pinned matching-image 1,031-root rerun at
+`results/q-kop-reload-cr3-canonical-fullfeatures-20261004/` with the
+guest-selected opcode census gives the same **four-root upper bound**:
+`handle_mm_fault` has two STAC and two CLAC sites across three first-reason
+roots, and `switch_mm_irqs_off` has two CR3 writes across one. The selected
+INVLPGB, TLBSYNC and PKRU site counts remain zero, even though ordinary
+preflight still names the TLB and pkey functions. The refreshed table is
+`results/p-kop-opcodes/selected-hub-opcodes-20261004/ranked-after-cr3.tsv`.
+
+The two selected CR3 operands in `switch_mm_irqs_off` are physical addresses
+computed from `mm->pgd`, with the CR3 no-flush bit added on one path. They
+are neither the current CR3 nor values whose page-table authority the stock
+verifier can prove from an unrestricted scalar. The two `mov $0,%cr4` sites in
+`native_write_cr4` use the function's input and a modified value, respectively;
+neither is a read of current CR4 followed by an unchanged write. The existing
+nullary CR3 reload proof therefore cannot be extended to these writes. The
+extracted CR4 body is at
+`results/p-kop-opcodes/selected-hub-opcodes-20261004/native-write-cr4-body.ll`.
+STAC/CLAC sites still lack verifier-coupled AC lifetime tracking. In the
+per-function-cut diagnostic, these named roots also have independent per-CPU
+or backend-select blockers, so a single system-opcode recipe would not yet
+produce a compiled root.
+
+No executable recipe was added in this audit. The last complete pinned
+standard-closure run remains **269/1,031 compiled and 95/1,031 admitted**;
+its preceding comparable run was 268/94, with neither difference attributable
+to the CR3 reload recipe. There is no new four-vCPU opcode batch or canonical
+rerun in this audit, and no new composed execution claim. **Movement
+attributable to this audit: zero roots unblocked, zero additional BPF
+compilations or verifier admissions, and zero additional composed functions.**
