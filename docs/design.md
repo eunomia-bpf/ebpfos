@@ -140,6 +140,22 @@ and falls back to native on failure instead of returning substitute values.
 Per-call copy-in with staged writeback (the current route for pointer
 outputs) is a transition, replaced by direct typed access.
 
+Code the verifier cannot accept as compiled is handled by the compiler and L1,
+not left native:
+
+- **Writes follow field ownership.** A component may write the fields it
+  owns (from the ownership analysis), declared through the standard
+  per-program-type field access declaration; offsets, sizes and types are
+  still checked. This replaces per-call copy-in with staged writeback.
+- **Pointer-tag idioms** (flag bits kept in pointer low bits) become typed
+  KOperations that return a typed pointer.
+- **Paired scopes split across functions** are linked into one component
+  program, or tracked by L1 as caller-held state.
+- **Loops without a provable bound** run as resumable bounded steps: the
+  compiled loop keeps its state, returns after a bounded number of
+  iterations, and the L1 entry re-enters it on the same CPU until it
+  finishes. Each step is verified; no step falls back to native.
+
 Attach mechanisms (fentry, freplace, ftrace redirection, `struct_ops`) are
 only the vehicle for loading and verification. At run time a compiled
 function is entered through its own entry: compiled-to-compiled calls are
