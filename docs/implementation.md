@@ -18,6 +18,11 @@ stock verifier, and run composed in KVM with output identical to native.
   round (`c7172f31`) compiles 260 to BPF and admits 101 on the stock verifier
   (`experiments/m2-busybox-set/STATUS.md`). The prior 993-function set used a
   different image and is not comparable.
+- Lane I's completed opt-in live static-call-key pipeline (`677feac1`) uses
+  the same 999 functions and image: 276 BPF objects and 109 stock-verifier
+  admissions, +4/+13 versus its own Step 4. Its frozen base compiler differs
+  from the preceding standard-driver round; no composed-function gain is
+  claimed.
 - U's guest-feature-aware section pass gains one verifier admission over the
   comparable section-off round (260/101 versus 260/100). Later P/U/Q rounds
   through `c7172f31` remain 260/101; P changed five first-failure classes
@@ -27,7 +32,7 @@ stock verifier, and run composed in KVM with output identical to native.
   native (`experiments/m2-busybox-set/composed-oracle.md`).
 - Pipe-write call path (`experiments/m2-busybox-set/slice.md`): 4/16
   compiled, 3/16 verified.
-- Residue: 671 stop at `unmapped_x86_operation`; 159 compile but are
+- Standard-driver residue: 671 stop at `unmapped_x86_operation`; 159 compile but are
   unadmitted (75 `unresolved_external_btf`, 34 pointer type, 31 invalid
   access, 12 unknown opcode, and seven other first failures).
 
