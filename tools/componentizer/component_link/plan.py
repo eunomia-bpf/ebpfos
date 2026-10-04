@@ -21,6 +21,18 @@ def versions(component):
     return result
 
 
+def interface_versions(entries):
+    if any("type_versions" not in entry for entry in entries):
+        raise ValueError("missing interface type versions")
+    candidates = {tuple(sorted(entry["type_versions"].items())) for entry in entries}
+    if len(candidates) != 1:
+        raise ValueError("ambiguous interface type versions")
+    result = dict(next(iter(candidates)))
+    if any(version is None for version in result.values()):
+        raise ValueError("unknown interface type version")
+    return result
+
+
 def binding(importer, item, exporter):
     matches = [e for e in exporter["exports"] if e["symbol"] == item["symbol"]]
     if len(matches) != 1:
@@ -29,6 +41,10 @@ def binding(importer, item, exporter):
     exported = {e["prototype"] for e in matches[0]["btf"]}
     if len(imported) != 1 or imported != exported:
         raise ValueError("missing, ambiguous or mismatched BTF function type")
+    import_types = interface_versions(item["btf"])
+    export_types = interface_versions(matches[0]["btf"])
+    if import_types != export_types:
+        raise ValueError("interface type version mismatch")
     left, right = versions(importer), versions(exporter)
     shared = left.keys() & right.keys()
     for name in sorted(shared):
@@ -36,6 +52,7 @@ def binding(importer, item, exporter):
             raise ValueError(f"shared type version mismatch or unknown: {name}")
     return {"importer": importer["id"], "exporter": exporter["id"],
             "symbol": item["symbol"], "btf_prototype": next(iter(imported)),
+            "interface_type_versions": import_types,
             "shared_type_versions": {name: left[name] for name in sorted(shared)}}
 
 

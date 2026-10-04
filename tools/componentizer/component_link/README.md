@@ -54,7 +54,9 @@ an unresolved import; no replacement value or uncounted boundary is generated.
 
 `plan.py` consumes M3's manifest and a cohort coverage table. It refuses
 ambiguous owners, missing/ambiguous BTF prototypes, and unequal or unknown
-shared read/write type versions. It reports dependency-first SCC order for the
+shared read/write or callable interface type versions. A matching function
+prototype alone cannot bind different object layouts. It reports
+dependency-first SCC order for the
 full candidate graph and the importers requiring relinking after replacement.
 SCCs are a proposed stub-first schedule, **not implemented dynamic cycles**.
 The current manifest is a discovery inventory, not an exclusive ownership proof.

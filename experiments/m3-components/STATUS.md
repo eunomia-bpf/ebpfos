@@ -21,9 +21,9 @@
   components and two BusyBox assignments. Raw comparison:
   `results/m3-component-discovery-20261004/typedef-alias-refinement.json`.
   No replacement or execution claim from discovery.
-- 9,096/11,157 distinct BTF function signatures now carry named object type
-  versions at callable interfaces, separate from observed read/write sets.
-  Raw: `results/m3-component-interface-versions-20261004/comparison.json`.
+- 9,096/11,157 BTF signatures carry object versions. The link planner checks
+  them: 3,981/4,488 accepted bindings carry versions; a changed layout is
+  refused. Raw: `results/m3-component-interface-binding-20261004/summary.json`.
 - Callback inventory now keeps 103 direct registration sites (91 distinct),
   61 with exact BTF parameter matches and seven crossing component candidates;
   42 remain mismatched/unresolved. Raw:
