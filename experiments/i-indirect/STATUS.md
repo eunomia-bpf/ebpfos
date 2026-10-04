@@ -568,7 +568,10 @@ arguments, source and binary identities are retained with the raw run.
 
 Real four-vCPU KVM, nine completed guest batches: **857 compiled / 140
 stock-verifier admitted of 1,031**. `do_mmap` and `d_set_mounted` now compile;
-both are rejected by the verifier. No previous admission was lost or new
+both are rejected by the verifier. A fresh two-root control without the map
+export fix also compiled both and admitted neither, so the observed +2 is
+not attributed to this fix (`results/i-cut-20261004/counter-control-two/`).
+No previous admission was lost or new
 admission gained. Static counter-map errors are zero. Open failures fall
 **178 to 68**: another 16 unsupported native-section relocations were masked
 by the old counter error. Raw: `results/i-cut-20261004/map-export/`, including
@@ -595,3 +598,46 @@ selection rule changed in the map-export step.
 Measured movement: **+2 compiled / +0 admitted / +0 composed gain** against
 the 855/140 cut control. Composed BusyBox was not rerun and no new composed
 participation is claimed. Arena compatibility isolates; it does not verify.
+
+
+## Step 12: full cut with whole-program dispatch and native-data imports
+
+The combined prototype completed all nine four-vCPU KVM load batches on the
+same pinned 1,031-function cohort: **847 compiled / 133 stock admitted**.
+It uses the Step 11 frozen driver and b691a797 lowering sources, whole-LTO
+callback/static-call discovery, the corrected 846a3c8d ABI, and an experimental
+special-section native-data import rule. This combines changes; its delta is
+not attributed to the data rule alone. Raw:
+`results/i-cut-20261004/typed-data/` (`argv.json`, `inputs.json`, source/plugin
+snapshots, `comparison.json`, `summary.json`, all guest logs; completed compiler
+work and objects compressed in place).
+
+All 68 prior open failures advanced: 64 missing external BTF names, three
+stock verifier timeouts and one invalid access. There were zero open failures,
+but no admission gain among those cases. Native tracepoint variables are absent
+from the pinned kernel BTF; a linker address alone does not provide a typed
+binding. A three-root KVM smoke confirms successful opens followed by explicit
+missing-VAR failures (`results/i-cut-20261004/native-data-load-smoke/`).
+
+`special_mapping_close` gained admission after removal of callx. Eight prior
+admissions were lost: `native_send_call_func_single_ipi` has recursive static
+adapter call edges; `sched_fork` lacks BTF for the scheduler-class variables;
+`__hrtimer_run_queues` encountered an exclusive-arena ownership error;
+`rcu_free_slab` has a negative map offset; three slab allocation roots stop at
+LLVM's unimplemented RETURNADDR opcode; `vfs_get_tree` times out. The full
+comparison lists eleven compiled losses and one compiled gain. Three other
+large dispatch units exceed LLVM 18 v3 branch offsets. These are raw failures,
+not grounds for changing verifier limits or omitting candidate targets.
+
+Candidate discovery is unchanged: **218 canonical sites / 142 owners /
+64,658 candidate edges**, median 16, maximum 1,370; fifteen static-call sites
+have 3--965 candidates. Direct cut-import sites each have one target. The
+compiler diagnostics still cover compiled subprograms, supplied component
+exports, counted native imports, live static keys and fault propagation.
+An initial hidden-visibility prototype was interrupted before KVM, corrected
+and excluded; raw `results/i-cut-20261004/typed-data-failed-visibility/`.
+
+Measured movement: **-10 compiled / -7 admitted / +0 composed gain** against
+Step 11's 857/140, or **-8 / -7 / +0** against the original 855/140 cut.
+Composed BusyBox was not rerun. Arena compatibility isolates; it does not
+verify. This combined prototype is not selected as a coverage improvement.
