@@ -1,8 +1,60 @@
 # Verifier rejection lane, 2026-10-04
 
-## Current pinned-image cut decision table (2026-10-04)
+## Current pinned-image selected cut: one static-stack admission (2026-10-04)
 
-M2's newer selected cut of the pinned 1,031-function cohort has **888
+The pinned 1,031-function per-function cut now has **888 compiled / 222
+stock-verifier diagnostic admissions / 666 compiled but rejected** after
+selecting one generic static-stack retry. All nine four-vCPU KVM batches
+completed with the exact image SHA-256
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`
+and frozen libbpf SHA-256
+`cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
+The [current 666-row decision table](cut-decision-table-pinned222.tsv)
+records each terminal message, source pattern, owner, and typed-entry
+effect. First barriers are **(a) 92 type/provenance loss, (b) 50 source
+proof failures, (c) 524 imports, ELF/map, arena, or emitted-form failures**.
+The emitted forms are 13 R11, 13 `callx`, and four invalid terminal forms.
+
+The [generic static-stack pass](static_stack_save.cpp) removed one balanced
+`stacksave`/`stackrestore` pair from `do_mmap` (id 12021) with no dynamic
+stack allocation. A same-input control compiled without the pass still
+emitted R11 and failed the stock verifier; the retry had no executable R11
+and passed in the **same matching-image KVM guest**. Both control and retry
+used the same pinned IR, compiler pass revision `cd66fbfe`, provider
+coverage and targets, image, and loader. The 14-root provider-variant trial
+compiled 13 retries; 12 compiled retries met later import or access
+barriers, and one stopped at P-owned inline assembly. Only `do_mmap` was
+selected. Raw pass logs and paired guest cases are in
+`results/v-cut-forms-20261004/r11-pinned221/`.
+
+The full reload used M2's 888 selected objects with only `do_mmap` replaced
+(`results/v-cut-forms-20261004/r11-pinned221/selected222/`). It admitted
+**222 versus 221**, with **no lost verdicts**; all 888 case decisions and
+the frozen loader are under `r11-pinned221/full-selected-load/`.
+The earlier selected `do_mmap` object has eight native calls and 36 closure
+definitions, while the replacement has seven and 24. Thus the full-cohort
+admission delta belongs to this replacement variant; only the same-input
+control pair isolates the static-stack rule's admission effect. No composed
+equivalence was measured. Two unchanged objects changed *first diagnostic*
+without changing verdict:
+`delayed_vfree_work` recovered a terminal scalar error missing from the
+earlier guest log, while `find_vmap_area` stopped earlier at missing extern
+BTF. The current table follows the new raw messages; the first-barrier
+counts move **(a)/(b)/(c) 92/50/525 → 92/50/524**. This is one additional
+stock-verifier admission, not a composed BusyBox execution gain.
+
+A matching-image BTF-typed entry was also tested for the newly visible
+`delayed_vfree_work` scalar row: it reached a negative `work_struct`
+container offset and was rejected. Across all **92 current (a)** rows,
+typed entries compiled **77 and admitted 0**; next decisions are **19
+(a), 27 (b), 31 (c), and 15 codegen failures**. The prior typed trials and
+new guest log are in `results/v-cut-typed-20261004/{pinned221,pinned222}/`.
+No runtime-checked fallback or arena compat result is counted as
+verification. V did not rerun the composed BusyBox oracle in this step.
+
+## Prior pinned-image cut decision table (2026-10-04)
+
+M2's prior selected cut of the pinned 1,031-function cohort has **888
 compiled / 221 stock-verifier diagnostic admissions / 667 compiled but
 rejected** in nine complete four-vCPU KVM batches. Its
 [per-function decision table](cut-decision-table-pinned221.tsv) contains
