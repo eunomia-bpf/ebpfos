@@ -10,6 +10,15 @@ not the source assembly string; spelling variants with the same bytes share a
 recipe. Different control-register numbers share LLVM's `MOV64rc` opcode class
 but require separate recipe IDs and typed effects. The generated header carries proof
 instructions, native bytes, and a semantic digest for an L1 descriptor.
+
+The whole-kernel preflight requests `P_X86_READY_RECORD` alongside
+`P_X86_RECORD` and passes the image's KOperation BTF IDs to the same inventory
+plugin used for lowering. A ready sidecar row is the zero-based inventory row
+index followed by its seven unchanged inventory fields. P writes it only when
+the source call matches the same MC opcode and operand predicate as lowering
+and the matching image supplies that descriptor ID. Preflight skips only that
+indexed row; duplicate asm forms at other callsites remain blocked. This
+currently covers balanced `PUSHF64`/`POP64r` and scalar-address `INVLPG`.
 Each recipe also pins the concrete MC encoding used by its native ABI; a
 different register or control-register number must receive a separate review
 even when LLVM reports the same opcode class.

@@ -26,6 +26,12 @@
   pass the verifier. The latest separate composed route remains 23
   substituted / 20 exercised; no composed-count change or workload `D_L`
   was measured here.
+- V's cut decision table has 276 denied native imports, 20 map leases and
+  three stale KOperation IDs. Image-matched IDs remove all three first
+  KOperation stops, then reach later failures: the paired 868/175 full KVM
+  admission is unchanged; native permission 277, map lease 20, KOperation 0.
+  The 276/277 difference is one formerly interrupted terminal. Raw:
+  `results/u-cut-barriers-20261004/`; see `CUT-BARRIERS.md`.
 - Next: typed pointer imports with lifetime contracts and missing-BTF
   fallbacks, then composed execution. Synthetic-entry admission is not live
   execution; arena isolation is not verification.

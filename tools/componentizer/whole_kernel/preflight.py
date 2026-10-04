@@ -7,7 +7,7 @@ from collections import deque
 from pathlib import Path
 
 
-def blocked_functions(functions, forms, table, classify=None):
+def blocked_functions(functions, forms, table, classify=None, ready_forms=None):
     rules = {(row["kind"], row["asm_or_intrinsic_b64"],
               row["constraints_b64"], row["signature_b64"],
               row["side_effect"], row["call_kind"]): row["lowering"]
@@ -24,8 +24,13 @@ def blocked_functions(functions, forms, table, classify=None):
                 continue
             parents[int(callee)].append(int(row["id"]))
     direct = {}
-    for kind, form, constraints, signature, name, effect, call in csv.reader(
-            forms, delimiter="\t"):
+    ready = (set((int(row[0]), tuple(row[1:])) for row in
+                 csv.reader(ready_forms, delimiter="\t"))
+             if ready_forms is not None else set())
+    for index, row in enumerate(csv.reader(forms, delimiter="\t")):
+        kind, form, constraints, signature, name, effect, call = row
+        if (index, tuple(row)) in ready:
+            continue
         if kind == "module_asm" or name not in names:
             continue
         # An empty asm template emits no x86 instruction. LLVM's BPF backend

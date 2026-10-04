@@ -830,6 +830,19 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "objects").mkdir(exist_ok=True)
+    if args.kop_ids:
+        expected = subprocess.check_output(
+            ["sh", str(ROOT / "tools/componentizer/plan/koperation_image_ids.sh"),
+             str(args.image.resolve())], cwd=ROOT, text=True,
+            stderr=subprocess.DEVNULL)
+        image_ids = dict(csv.reader(expected.splitlines(), delimiter="\t"))
+        with args.kop_ids.open() as stream:
+            supplied_ids = dict(csv.reader(stream, delimiter="\t"))
+        stale = {name: (value, image_ids.get(name))
+                 for name, value in supplied_ids.items()
+                 if image_ids.get(name) != value}
+        if stale:
+            raise ValueError(f"KOperation IDs do not match --image: {stale}")
     revision = subprocess.check_output(
         ["git", "rev-parse", args.pass_revision or "HEAD"], cwd=ROOT,
         text=True).strip()
@@ -1126,14 +1139,17 @@ def main():
     completed = {row["id"] for row in rows}
     if args.preflight:
         forms = out / "whole-forms.tsv"
+        ready_forms = out / "whole-ready-forms.tsv"
         if command(["opt", "-load-pass-plugin=" + str(plugins["p"]),
                     "-passes=p-x86-inventory", "-disable-output",
                     args.ir.resolve()], out / "preflight.log",
-                   {**os.environ, "P_X86_RECORD": str(forms)}, timeout=900):
+                   {**os.environ, **kop_env, "P_X86_RECORD": str(forms),
+                    "P_X86_READY_RECORD": str(ready_forms)}, timeout=900):
             raise RuntimeError("P x86 inventory failed")
-        with forms.open() as form_stream, table_path.open() as table_stream:
+        with (forms.open() as form_stream, table_path.open() as table_stream,
+              ready_forms.open() as ready_stream):
             blocked, direct = blocked_functions(
-                all_rows, form_stream, table_stream, classify)
+                all_rows, form_stream, table_stream, classify, ready_stream)
         with (out / "preflight.tsv").open("w") as stream:
             stream.write("id\treason_id\treason_function\tkoperation_class\n")
             for ident, (reason, operation) in sorted(blocked.items()):

@@ -7,9 +7,14 @@ import shlex
 import subprocess
 import tempfile
 import unittest
-
+from io import StringIO
+import sys
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from tools.componentizer.whole_kernel.preflight import blocked_functions
+
+
 SOURCE = r'''
 #include <stdint.h>
 uint64_t pair(void) {
@@ -23,6 +28,9 @@ uint64_t extra(void) {
     __asm__ __volatile__("pushf ; pop %0 ; nop"
                          : "=r"(value) :: "memory");
     return value;
+}
+void invalidate(uint64_t address) {
+    __asm__ __volatile__("invlpg (%0)" :: "r"(address) : "memory");
 }
 '''
 
@@ -65,6 +73,49 @@ class PushfBinding(unittest.TestCase):
                             "-passes=p-x86-lower", "-S", str(original),
                             "-o", str(absent)], env=env, cwd=ROOT, check=True)
             self.assertIn("pushf ; pop $0", absent.read_text())
+
+            forms = path / "forms.tsv"
+            ready = path / "ready.tsv"
+            env.update(P_X86_RECORD=str(forms), P_X86_READY_RECORD=str(ready),
+                       P_X86_KOP_PUSHF64_BTF_ID="12345")
+            subprocess.run(["opt", "-load-pass-plugin=" + str(plugin),
+                            "-passes=p-x86-inventory", "-disable-output",
+                            str(original)], env=env, cwd=ROOT, check=True)
+            recorded = forms.read_text().splitlines()
+            self.assertEqual(len(recorded), 3)
+            self.assertEqual(ready.read_text().splitlines(),
+                             ["0\t" + recorded[0]])
+            functions = [{"id": "0", "function": "pair", "internal_callees": ""},
+                         {"id": "1", "function": "extra", "internal_callees": ""},
+                         {"id": "2", "function": "invalidate", "internal_callees": ""}]
+            header = ("kind\tasm_or_intrinsic_b64\tconstraints_b64\t"
+                      "signature_b64\tside_effect\tcall_kind\tlowering\n")
+            with forms.open() as form_stream, ready.open() as ready_stream:
+                blocked, direct = blocked_functions(
+                    functions, form_stream, StringIO(header),
+                    ready_forms=ready_stream)
+            self.assertEqual((blocked, direct),
+                             ({1: (1, ""), 2: (2, "")}, 2))
+            # A repeated form is a distinct callsite; the sidecar cannot
+            # clear an unbound neighbor merely because its row text matches.
+            with ready.open() as ready_stream:
+                blocked, direct = blocked_functions(
+                    functions, StringIO(forms.read_text() + recorded[0] + "\n"),
+                    StringIO(header), ready_forms=ready_stream)
+            self.assertEqual((blocked, direct),
+                             ({0: (0, ""), 1: (1, ""), 2: (2, "")}, 3))
+            env["P_X86_KOP_INVLPG_BTF_ID"] = "54321"
+            subprocess.run(["opt", "-load-pass-plugin=" + str(plugin),
+                            "-passes=p-x86-inventory", "-disable-output",
+                            str(original)], env=env, cwd=ROOT, check=True)
+            self.assertEqual(ready.read_text().splitlines(),
+                             ["0\t" + recorded[0], "2\t" + recorded[2]])
+            env.pop("P_X86_KOP_PUSHF64_BTF_ID")
+            env.pop("P_X86_KOP_INVLPG_BTF_ID")
+            subprocess.run(["opt", "-load-pass-plugin=" + str(plugin),
+                            "-passes=p-x86-inventory", "-disable-output",
+                            str(original)], env=env, cwd=ROOT, check=True)
+            self.assertEqual(ready.read_text(), "")
 
 
 if __name__ == "__main__":

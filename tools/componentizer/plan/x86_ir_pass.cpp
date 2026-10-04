@@ -26,6 +26,7 @@
 #include <cstdio>
 #include <fstream>
 #include <map>
+#include <memory>
 #include <set>
 #include <string>
 
@@ -155,6 +156,9 @@ static void describeAtomicXchg16Effect(Module &M, FunctionCallee callee) {
   debug.finalize();
 }
 
+static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
+static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
+
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     const char *path = std::getenv("P_X86_RECORD");
@@ -162,11 +166,27 @@ struct Inventory : PassInfoMixin<Inventory> {
     std::error_code error;
     raw_fd_ostream out(path, error, sys::fs::OF_None);
     if (error) { errs() << error.message() << '\n'; return PreservedAnalyses::all(); }
+    std::unique_ptr<raw_fd_ostream> ready;
+    if (const char *readyPath = std::getenv("P_X86_READY_RECORD")) {
+      ready = std::make_unique<raw_fd_ostream>(readyPath, error,
+                                                sys::fs::OF_None);
+      if (error) report_fatal_error(Twine("cannot write ready record: ") +
+                                     error.message());
+    }
+    unsigned pushf64BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
+      pushf64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned invlpgBtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_INVLPG_BTF_ID"))
+      invlpgBtfId = std::strtoul(id, nullptr, 10);
     SmallVector<StringRef> moduleLines;
     StringRef(M.getModuleInlineAsm()).split(moduleLines, '\n');
+    uint64_t rowIndex = 0;
     for (StringRef line : moduleLines)
-      if (!line.empty())
+      if (!line.empty()) {
         out << "module_asm\t" << encodeBase64(line) << "\t\t\t<module>\t1\tmodule\n";
+        ++rowIndex;
+      }
     for (Function &F : M)
       for (BasicBlock &B : F)
         for (Instruction &I : B) {
@@ -181,17 +201,28 @@ struct Inventory : PassInfoMixin<Inventory> {
               if (record->getNumOperands() == 1)
                 if (auto *saved = dyn_cast<MDString>(record->getOperand(0)))
                   lookupAsm = saved->getString();
-            out << "asm\t" << encodeBase64(lookupAsm) << '\t'
-                << encodeBase64(assembly->getConstraintString()) << '\t'
-                << encodeBase64(sig.str()) << '\t' << F.getName() << '\t'
-                << (assembly->hasSideEffects() ? 1 : 0) << '\t'
-                << (isa<CallBrInst>(call) ? "callbr" : "call") << '\n';
+            std::string record;
+            raw_string_ostream entry(record);
+            entry << "asm\t" << encodeBase64(lookupAsm) << '\t'
+                  << encodeBase64(assembly->getConstraintString()) << '\t'
+                  << encodeBase64(sig.str()) << '\t' << F.getName() << '\t'
+                  << (assembly->hasSideEffects() ? 1 : 0) << '\t'
+                  << (isa<CallBrInst>(call) ? "callbr" : "call") << '\n';
+            out << entry.str();
+            if (ready && ((pushf64BtfId &&
+                           matchPushfPopKoperation(call, assembly)) ||
+                          (invlpgBtfId &&
+                           matchInvlpgKoperation(call, assembly))))
+              *ready << rowIndex << '\t' << entry.str();
+            ++rowIndex;
           } else if (Function *callee = call->getCalledFunction()) {
             StringRef name = callee->getName();
             if (name.starts_with("llvm.x86.") || name.starts_with("llvm.read_register") ||
-                name.starts_with("llvm.write_register") || name.starts_with("llvm.thread.pointer"))
+                name.starts_with("llvm.write_register") || name.starts_with("llvm.thread.pointer")) {
               out << "intrinsic\t" << encodeBase64(name) << "\t\t"
                   << encodeBase64(sig.str()) << '\t' << F.getName() << "\t0\tcall\n";
+              ++rowIndex;
+            }
           }
         }
     return PreservedAnalyses::all();
@@ -333,9 +364,8 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
 // A balanced PUSHF64/POP64r pair returns RFLAGS without changing the source
 // stack. Bind the decoded pair, not its assembly spelling, to the nullary
 // RFLAGS-read KOperation. A standalone push still needs a stack model.
-static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,
-                                  unsigned btfId) {
-  if (!btfId || !isa<CallInst>(call) || !assembly->hasSideEffects() ||
+static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
       !call->getType()->isIntegerTy(64) || call->arg_size() != 0)
     return false;
   auto constraints = assembly->ParseConstraints();
@@ -377,6 +407,13 @@ static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,
       StringRef(registers->getName(instructions[1].getOperand(0).getReg())) !=
           "R11")
     return false;
+  return true;
+}
+
+static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,
+                                  unsigned btfId) {
+  if (!btfId || !matchPushfPopKoperation(call, assembly))
+    return false;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
   Value *flags = emitKoperation(builder, btfId, btfId, {}, 64);
@@ -388,9 +425,8 @@ static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,
 // Bind an address-only INVLPG through its MC identity and memory operands.
 // The KOperation proof accepts the original scalar linear address; no host
 // pointer dereference or fabricated BPF pointer is involved.
-static bool liftInvlpgKoperation(CallBase *call, InlineAsm *assembly,
-                                unsigned btfId) {
-  if (!btfId || !isa<CallInst>(call) || !assembly->hasSideEffects() ||
+static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
       !call->getType()->isVoidTy() || call->arg_size() != 1 ||
       !call->getArgOperand(0)->getType()->isIntegerTy(64))
     return false;
@@ -439,6 +475,13 @@ static bool liftInvlpgKoperation(CallBase *call, InlineAsm *assembly,
       instruction.getOperand(3).getImm() != 0 ||
       !instruction.getOperand(4).isReg() ||
       instruction.getOperand(4).getReg() != 0)
+    return false;
+  return true;
+}
+
+static bool liftInvlpgKoperation(CallBase *call, InlineAsm *assembly,
+                                unsigned btfId) {
+  if (!btfId || !matchInvlpgKoperation(call, assembly))
     return false;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
