@@ -196,8 +196,8 @@ headline measurements of problem 2.
 
 Units:
 
-- **Compilation and verification unit: one function.** Each function is its
-  own BPF program. A callee that exists natively is an import, bound to the
+- **Compilation unit: one function.** Each function is compiled and
+  diagnosed as its own unit. A callee that exists natively is an import, bound to the
   callee's compiled export when that verifies, otherwise a counted native call
   (`D_L`); indirect and static calls go through typed dispatch over their
   whole-program candidate set. Progress accumulates per function, not per
@@ -222,6 +222,7 @@ Units:
   dependency order (cycles: stubs first, patched after). Replacing a component
   relinks its importers under L1 epochs with rollback. Calls into native code
   remain counted transitions until the callee is compiled.
+
 Data placement: Linux objects stay in Linux memory in native layout and are
 shared, never copied per call. Compiled code reaches them through BTF-typed
 pointers. Component-private state lives in maps or an arena. An object that
