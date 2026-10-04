@@ -48,6 +48,21 @@ selected. The original 30 emitted-form cases and their two admitted
 diagnostic retries are documented below. No composed BusyBox run or new
 workload `D_L` result was measured.
 
+The integrated load also exposed `shmem_file_splice_read` (id 11332) as an
+untested R11 case. The existing generic static-stack pass compiled its pinned
+source unit, removed one balanced snapshot, and emitted an entry with no R11.
+In the same matching-image KVM guest, the baseline object failed with `R11 is
+invalid`; the retry reached `R7 invalid mem access 'scalar'` after
+`bpf_arena_alloc_pages`. Both completed cases failed admission. The guest
+printed `F_GUEST_END`, but the harness exited nonzero because its `f-exit`
+path panicked after the cases; this is a focused verifier diagnostic, not a
+completed full-cohort rerun. Raw objects, pass log, and guest output are in
+`results/v-cut-forms-20261004/r11-shmem-static-stack/` and
+`r11-shmem-pair-load/`. With this case and the earlier `lookup_open` codegen
+failure, all 18 current R11 first failures have a static-stack trial. No
+retry was selected; the completed integrated cohort stays **867/187**, with
+**(a)/(b)/(c) 95/50/535** first barriers.
+
 The 867/187 count uses one frozen integrated libbpf archive. A full load
 that used a shared archive while it was being rebuilt also printed 187;
 that run is diagnostic and excluded. A separate matched loader pair on
