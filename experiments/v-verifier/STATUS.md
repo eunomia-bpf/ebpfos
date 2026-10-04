@@ -1,26 +1,31 @@
 # Verifier rejection lane, 2026-10-03
 
-## Decision table after the generic map-export emission (2026-10-04)
+## Invalid map-export diagnostic and later barriers (2026-10-04)
 
-I's completed, matching-image map-export load is the latest **full** cut load
-with that ELF repair: **867 compiled / 174 diagnostic admissions / 693
-rejected**. The [post-export decision table](cut-decision-table-map-export.tsv)
-lists every rejection with its terminal guest message, source path, source
-pattern, class, and BTF-typed-entry comparison. Its first-barrier split is
-**(a) 87 / (b) 50 / (c) 556**.
+The current **valid** V selected cut is **867 compiled / 175 diagnostic
+admissions / 692 rejected**, with first barriers **(a) 79 / (b) 43 / (c)
+570**; its complete decision table is below. I's later 867/174 map-export
+load was invalidated: section-symbol relocations bound private maps to the
+first map instead of their own identities. Its
+[exploratory decision table](cut-decision-table-invalid-map-export.tsv)
+retains all 693 guest diagnostics and the observed split **(a) 87 / (b) 50 /
+(c) 556**, but it is **not a valid value-preserving compiler result**.
+For example, repaired object `927.o` has three `.maps` definitions but its
+three executable map relocations still name the `.maps` section symbol;
+their distinct map identities are not encoded in the relocation symbol.
 Here (a) is lost source/BTF pointer type, (b) is a source operation that
 full pointer types do not prove to the stock verifier, and (c) is an import,
 loader, map, or emitted-instruction barrier owned by another lane or by V's
 emitted-form work. These are first observed barriers; later ones remain.
 
-The 119 static-map ELF failures cleared,
-exposing eight more scalar type-loss cases, seven more observed (b) proof
-barriers, and 53 more emitted-form errors behind those maps. The emitted-form
-first failures are now 62 indirect `callx`, 16 invalid R11, and three
-helper-ended entries. The full admission count did not rise from the map
-repair. Raw KVM logs are in `results/i-loader-20261004/map-exports-guest/`.
+The invalid attempt made 119 static-map ELF errors disappear and exposed
+eight apparent scalar type-loss cases, seven apparent (b) proof barriers,
+and 53 more emitted-form errors. The diagnostic first failures included 62
+indirect `callx`, 16 invalid R11, and three helper-ended entries. These
+movements cannot be promoted to valid cohort gains. Raw KVM logs are in
+`results/i-loader-20261004/map-exports-guest/`.
 
-All **87** (a) rows have now been tried with a matching-image BTF-typed
+All **87** exploratory (a) rows were tried with a matching-image BTF-typed
 fentry: **82 compiled / 0 admitted**; 75 changed their first diagnostic,
 seven did not, and five failed codegen. The eight newly exposed rows compiled
 **7/8 and admitted 0/7** in
@@ -34,7 +39,7 @@ image. This comparison remains diagnostic against the map-export controls,
 which use a different cut compiler revision. Neither compiler casts scalar
 data into trusted pointers nor counts runtime checks as proof.
 
-The largest (a) cluster is now **71 scalar dereferences**. Typed entries
+The exploratory table's largest (a) cluster is **71 scalar dereferences**. Typed entries
 compiled 66 and admitted zero: their next barriers split into 14 further
 type/provenance errors, 34 source proof errors, and 18 import/loader or
 other-lane errors. Twenty-six of the 66 are read-only/write-authority
@@ -48,16 +53,17 @@ the access. The 22 residual (a) errors after typed entry include such
 scalar loads, per-CPU provenance, and variable or negative container
 offsets. No new compiler retry passed the verifier in this round.
 
-V's separate, earlier full selection completed at **867/175** before map
-normalization. A full load of that 175-selection after map normalization
+V's valid full selection completed at **867/175** before map normalization.
+A full load of that 175-selection after map normalization
 completed its first five 100-object batches, then stopped when its frozen
 bindings pointed to a now-removed `canonical-provider/objects/12370.o`.
 That partial run is in
 `results/v-cut-forms-20261004/map-export-selected-load/`; **175 is not a
-measured post-export full-cohort result**. The 174-admission map-export
-census and the earlier 175-admission V census are kept distinct.
+measured post-export full-cohort result**. I's 174-admission diagnostic
+also uses the invalid map identity transformation and is excluded from the
+valid admission trend.
 
-The map repair also exposed four more invalid R11 entries. The existing
+The invalid map-export attempt also exposed four more invalid R11 entries. The existing
 generic static-stack pass compiled all four from the pinned IR and removed
 the stack snapshot from each synthetic entry; their BPF disassembly contains
 no executable R11 instruction. A four-case matching-image KVM load admitted
@@ -65,10 +71,10 @@ no executable R11 instruction. A four-case matching-image KVM load admitted
 dereference, and one indirect `callx`. Raw objects and guest output are in
 `results/v-cut-forms-20261004/r11-after-map/` and
 `results/v-cut-forms-20261004/r11-after-map-load/`. No verified retry was
-selected. The completed post-export cohort remains **867/174**, with
-**(a) 87 / (b) 50 / (c) 556**; no composed BusyBox run was performed.
+selected. The last valid full cohort remains **867/175**, with
+**(a) 79 / (b) 43 / (c) 570**; no composed BusyBox run was performed.
 
-## Decision table for V's pre-map selected cut (2026-10-04)
+## Decision table for V's valid selected cut (2026-10-04)
 
 The original publish-before-trial census was **867 compiled / 173 admitted /
 694 rejected** on U's provider-selected, wide-ABI-retried cut. After the
