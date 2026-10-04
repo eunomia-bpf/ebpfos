@@ -30,6 +30,7 @@ def audited_denials(run, manifest):
             digest(Path(inputs["ir"])) != manifest["ir_sha256"]:
         raise SystemExit(f"noncanonical cut source: {run}")
     denied = set()
+    tested = set()
     guests = sorted(run.glob("guests/*/guest.log"))
     if not guests:
         raise SystemExit(f"source has no guest batches: {run}")
@@ -40,10 +41,12 @@ def audited_denials(run, manifest):
             raise SystemExit(f"incomplete or wrong-image guest batch: {log}")
         current = None
         begins = ends = 0
-        for line in log.read_text(errors="replace").splitlines():
+        data = log.read_text(errors="replace")
+        for line in data.splitlines():
             begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
             if begin:
                 current = begin.group(1)
+                tested.add(current)
                 begins += 1
             if "calling kernel function " in line and " is not allowed" in line:
                 if current is None:
@@ -52,9 +55,9 @@ def audited_denials(run, manifest):
             if "F_CASE_END " in line:
                 current = None
                 ends += 1
-        if begins != ends or "F_GUEST_END" not in log.read_text(errors="replace"):
+        if begins != ends or "F_GUEST_END" not in data:
             raise SystemExit(f"incomplete guest case markers: {log}")
-    return denied, len(guests)
+    return denied, tested, len(guests)
 
 
 def main():
@@ -81,6 +84,10 @@ def main():
             raise SystemExit(f"missing compiled object: {row['object']}")
     sources = {source_run(row["object"]) for row in bindings if row["object"]}
     denials = {source: audited_denials(source, manifest) for source in sources}
+    for row in bindings:
+        if row["object"] and row["id"] not in \
+                denials[source_run(row["object"])][1]:
+            raise SystemExit(f"selected object lacks its guest case: {row['id']}")
     chosen = sum(row["id"] in denials[source_run(row["object"])][0]
                  for row in bindings if row["object"])
     failures = Counter(row["first_failure"] for row in coverage
@@ -97,7 +104,7 @@ def main():
         raise SystemExit("compiled object lacks a guest verdict")
     print(f"functions={len(names)} compiled={compiled} admitted={admitted} "
           f"selected_import_denials={chosen} "
-          f"source_guest_batches={sum(count for _, count in denials.values())} "
+          f"source_guest_batches={sum(count for _, _, count in denials.values())} "
           f"compiled_native_sites={sum(int(row['native_call_sites']) for row in bindings if row['bpf_codegen'] == 'pass')} "
           f"admitted_native_sites={sum(int(row['native_call_sites']) for row in bindings if row['verified'] == 'pass')}")
     print("first_failures=" + ", ".join(f"{key}:{value}" for key, value in
