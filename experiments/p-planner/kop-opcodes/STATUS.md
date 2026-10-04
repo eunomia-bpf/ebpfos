@@ -490,3 +490,33 @@ function comparison in
 `results/p-kop-opcodes/invlpg-address-kvm/canonical-compare.txt`.
 This matching image predates the new INVLPG ABI and does not exercise the
 new descriptor. No new composed BusyBox function was measured.
+
+## Current-cohort hub priority after the native-callee cut
+
+The old 112/33/29 closure-hub ranking is historical. On the 1,031-function
+matching-image cohort, the standard closure preflight includes the named
+hub functions in 1/39/47 roots respectively. With U's per-function
+native-callee cut (`results/u-closure-20261004/canonical-cut/`), only
+`switch_mm_irqs_off` and `flush_tlb_mm_range` remain as one executed root
+each; `flush_tlb_kernel_range` is not itself an executed root. Likewise,
+`handle_mm_fault` remains one executed root and
+`arch_set_user_pkey_access` zero. The exact comparison is in
+`results/p-kop-opcodes/hub-cut-audit-20261004/summary.tsv`. These are
+preflight memberships, not verifier admissions or composed execution.
+
+The current-image body audit finds two CR3 writes in
+`switch_mm_irqs_off`; two `INVLPGB` and two `TLBSYNC` sites in
+`flush_tlb_kernel_range`; three `INVLPGB` and two `TLBSYNC` sites in
+`flush_tlb_mm_range`; and one `RDPKRU` plus two selected-alternative
+`STAC`/`CLAC` sites each in `handle_mm_fault`. PKRU read/write sites also
+occur in `arch_set_user_pkey_access`. The MC candidate manifest binds each
+encoding but keeps these descriptors unready. CR3 write needs a
+verifier-checkable valid address-space value; `STAC`/`CLAC` need a proof
+that AC is restored on every exit. A typed scalar effect alone proves
+neither property. This host lacks INVLPGB, INVPCID, PKU and OSPKE support,
+so its four-vCPU KVM cannot execute the remaining TLB and PKRU opcodes.
+Raw body counts and host feature audit are beside `summary.tsv`.
+
+No new native recipe landed in this audit. **The measured result remains
+265/1,031 BPF and 101/1,031 stock-verifier admitted, with zero newly
+unblocked roots and no newly composed BusyBox function.**
