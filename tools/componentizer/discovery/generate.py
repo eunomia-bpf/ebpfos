@@ -280,6 +280,32 @@ def generate(ownership, ops, btf, bpftool, busybox):
         version, field = next(iter(matches))
         return {"object_type": struct, "type_version": version, "field": field}
 
+    def callback_field_owner(table):
+        """Resolve an opaque direct store using its BTF field and callbacks."""
+        item = tables[table]
+        table_type = resolved_table_types[table]
+        if not table_type or not item["stores"]:
+            return None
+        first_args = []
+        for fn in item["slots"]:
+            for entry in btf_functions.get(fn, []):
+                signature = json.loads(entry["prototype"])
+                if signature[0] == "fn" and signature[2]:
+                    first_args.append(signature[2][0])
+        if not first_args:
+            return None
+        candidates = []
+        for struct, members in writers.items():
+            if not item["stores"] <= members or not all(
+                    arg == f"ptr(struct {struct})" for arg in first_args):
+                continue
+            layouts = versions[struct]
+            if any(any(field[1].startswith("ptr(") and
+                       f"struct {table_type})" in field[1]
+                       for field in layout["fields"]) for layout in layouts):
+                candidates.append(struct)
+        return candidates[0] if len(candidates) == 1 else None
+
     assignments, ambiguous_tables = defaultdict(list), []
     assignment_basis = {}
     for table, item in sorted(tables.items()):
@@ -302,6 +328,11 @@ def generate(ownership, ops, btf, bpftool, busybox):
             assignments[owner].append(table)
             assignment_basis[table] = ("typed_store" if item["store_sites"]
                                        else "typed_initializer")
+            continue
+        owner = callback_field_owner(table)
+        if owner and (not typed_targets or typed_targets == {owner}):
+            assignments[owner].append(table)
+            assignment_basis[table] = "callback_field_registration"
             continue
         participants = item["slots"] | item["stores"]
         scores = {struct: len(participants & members) + len(item["stores"] & members)
@@ -456,6 +487,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
             for group in assignments.values() for t in group),
         "assigned_tables_with_typed_initializer_owner": sum(
             assignment_basis[t] == "typed_initializer"
+            for group in assignments.values() for t in group),
+        "assigned_tables_with_callback_field_owner": sum(
+            assignment_basis[t] == "callback_field_registration"
             for group in assignments.values() for t in group),
         "assigned_tables_with_btf_type": sum(
             ops_interface(t)["btf_type_version"] is not None

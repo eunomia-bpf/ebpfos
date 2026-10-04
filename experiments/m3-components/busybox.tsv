@@ -822,7 +822,7 @@ serial8250_handle_irq	0	<unassigned>
 serial8250_handle_irq_locked	1	struct:uart_8250_port
 serial8250_interrupt	0	<unassigned>
 serial8250_modem_status	2	struct:uart_8250_port,struct:uart_port
-serial8250_start_tx	2	struct:uart_8250_em485,struct:uart_8250_port
+serial8250_start_tx	3	struct:uart_8250_em485,struct:uart_8250_port,struct:uart_port
 serial8250_tx_chars	1	struct:uart_port
 set_cred_ucounts	1	struct:cred
 set_dumpable	0	<unassigned>
@@ -848,7 +848,7 @@ shmem_fault	1	struct:vm_fault
 shmem_file_open	1	struct:file
 shmem_file_read_iter	1	struct:kiocb
 shmem_file_splice_read	2	struct:file,struct:pipe_inode_info
-shmem_free_fc	1	struct:shmem_options
+shmem_free_fc	1	struct:fs_context
 shmem_get_folio_gfp	2	struct:page,struct:shmem_sb_info
 shmem_get_inode	2	struct:address_space,struct:inode
 shmem_get_unmapped_area	0	<unassigned>
@@ -856,8 +856,8 @@ shmem_getattr	2	struct:inode,struct:kstat
 shmem_init_fs_context	2	struct:fs_context,struct:shmem_options
 shmem_init_inode	1	struct:shmem_inode_info
 shmem_mmap_prepare	1	struct:vm_area_desc
-shmem_parse_monolithic	1	struct:shmem_options
-shmem_parse_one	1	struct:shmem_options
+shmem_parse_monolithic	1	struct:fs_context
+shmem_parse_one	2	struct:fs_context,struct:shmem_options
 shmem_reserve_inode	1	struct:shmem_sb_info
 shmem_symlink	3	struct:address_space,struct:dentry,struct:inode
 shrink_dcache_tree	3	struct:completion_list,struct:dentry,struct:select_data

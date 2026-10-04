@@ -1326,7 +1326,6 @@ dev_sysfs_ops	no_exact_writer_overlap	<none>
 device_ktype	no_observed_binding	<none>
 device_uevent_ops	no_observed_binding	<none>
 devinfo_ops	no_observed_binding	<none>
-devlink_class	tied_writer_overlap	device,device_link,kobject
 devlink_class_intf	no_observed_binding	<none>
 devpts_fs_type	no_observed_binding	<none>
 disable_freq_invariance_work	no_observed_binding	<none>
@@ -1692,7 +1691,6 @@ processor_cooling_ops	no_observed_binding	<none>
 processor_handler	tied_writer_overlap	acpi_device,acpi_processor,perf_regs
 profile_seq_op	no_observed_binding	<none>
 prot_none_walk_ops	no_observed_binding	<none>
-pseudo_fs_context_ops	tied_writer_overlap	fs_context,pseudo_fs_context
 psmouse_attr_disable_gesture	no_observed_binding	<none>
 psmouse_attr_draghys	no_exact_writer_overlap	<none>
 psmouse_attr_drift_time	no_exact_writer_overlap	<none>

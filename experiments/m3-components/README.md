@@ -16,17 +16,17 @@ Reproduce with LLVM 18 and the local matching-image `bpftool`:
 ```sh
 run=results/m3-component-discovery-20261004
 canon=/workspaces/canonical/20261004-f696333e3
-mkdir -p "$run/ownership-whole" "$run/ops-binding"
+mkdir -p "$run/ownership-whole" "$run/ops-callback-arg"
 sh tools/ownership/build-ir-pass.sh "$run/ownership-whole.so"
 sh tools/componentizer/plan/build.sh "$run/inventory-binding.so"
 E2_WHOLE_IR=1 E2_OWNERSHIP_DIR="$PWD/$run/ownership-whole" \
   opt -load-pass-plugin="$run/ownership-whole.so" -passes='default<O0>' \
   -disable-output "$canon/linked-ir.bc"
-P_PLAN_DIR="$PWD/$run/ops-binding" \
+P_PLAN_DIR="$PWD/$run/ops-callback-arg" \
   opt -load-pass-plugin="$run/inventory-binding.so" -passes='default<O0>' \
   -disable-output "$canon/linked-ir.bc"
 python3 tools/componentizer/discovery/generate.py \
-  --ownership "$run/ownership-whole" --ops "$run/ops-binding" \
+  --ownership "$run/ownership-whole" --ops "$run/ops-callback-arg" \
   --btf "$canon/vmlinux.btf" --bpftool .build/tools/s-bpftool/bpftool \
   --busybox experiments/m2-busybox-set/canonical-executed.tsv \
   --out experiments/m3-components/manifest.json.gz
@@ -82,6 +82,10 @@ initializers. Other bound tables use writer overlap;
 `registration-stores.tsv` and `initializer-stores.tsv` show resolved BTF
 fields. Tables placed into multiple typed object fields remain unassigned
 because those stores do not name one owner.
+An opaque direct store can name an owner when the matching BTF table type
+appears in exactly one candidate object's field, every observed direct
+registrar writes that object type, and every typed callback takes that object
+as its first argument. Conflicting typed stores still prevent this inference.
 
 ## BTF versioned live-state trial
 

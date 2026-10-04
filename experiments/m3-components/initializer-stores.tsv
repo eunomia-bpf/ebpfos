@@ -30,6 +30,7 @@ struct:bpf_iter_seq_info	task_vma_seq_ops	typed_initializer	task_vma_seq_info	st
 struct:cpu_hw_events	pmu	typed_initializer	cpu_hw_events	struct.cpu_hw_events	59	6728	6736	cpu_hw_events	57f6d4a3cbf92ab19ce5010ba17615ff3a1512e0b7166aa14df89dff6c7c7be1	pmu
 struct:cpuidle_device	cpuidle_state_sysfs_ops	writer_overlap	ktype_state_cpuidle	struct.x86_guest	1	8	48	<unresolved>	<unresolved>	<unresolved>
 struct:cyclecounter	proc_root_operations	writer_overlap	proc_root	union.anon.58	0	0	8	<unresolved>	<unresolved>	<unresolved>
+struct:device	devlink_class	callback_field_registration	devlink_class_intf	struct.acpi_device_properties	1	16	40	<unresolved>	<unresolved>	<unresolved>
 struct:device_driver	alarmtimer_pm_ops	typed_initializer	alarmtimer_driver	struct.device_driver	16	120	152	device_driver	0f29ee9c2c2777199501968b551fee9ebcb31d651390292dfd9eebdb963a1049	pm
 struct:file	null_fops	writer_overlap	devlist	struct.memdev	1	8	24	<unresolved>	<unresolved>	<unresolved>
 struct:file	proc_auxv_operations	writer_overlap	tgid_base_stuff	struct.pid_entry	4	24	40	<unresolved>	<unresolved>	<unresolved>

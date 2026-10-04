@@ -265,6 +265,40 @@ def main():
         assert static_table["assignment_basis"] == "typed_initializer"
         assert static_table["initializer_sites"][0]["typed_target"]["field"] == "ops"
         assert initialized["summary"]["assigned_tables_with_typed_initializer_owner"] == 1
+        opaque = json.loads((root / "old.json").read_text())
+        opaque["types"].extend([
+            {"id": 18, "kind": "STRUCT", "name": "context", "size": 8,
+             "members": [{"name": "ops", "type_id": 25, "bits_offset": 0}]},
+            {"id": 19, "kind": "FUNC_PROTO", "name": "(anon)",
+             "ret_type_id": 1, "params": [{"name": "ctx", "type_id": 26}]},
+            {"id": 20, "kind": "FUNC", "name": "context_cb1", "type_id": 19},
+            {"id": 21, "kind": "FUNC", "name": "context_cb2", "type_id": 19},
+            {"id": 22, "kind": "FUNC", "name": "context_register", "type_id": 19},
+            {"id": 23, "kind": "STRUCT", "name": "context_ops", "size": 16,
+             "members": [{"name": "first", "type_id": 24, "bits_offset": 0},
+                         {"name": "second", "type_id": 24, "bits_offset": 64}]},
+            {"id": 24, "kind": "PTR", "name": "(anon)", "type_id": 19},
+            {"id": 25, "kind": "PTR", "name": "(anon)", "type_id": 23},
+            {"id": 26, "kind": "PTR", "name": "(anon)", "type_id": 18},
+        ])
+        opaque_path = root / "opaque.json"
+        opaque_path.write_text(json.dumps(opaque))
+        with (ownership / "unit.tsv").open("a") as stream:
+            stream.write("E2IR\taccess\tunit\tcontext_cb1\tother\tvalue\tW\texact\tfile.c:6\t-\tdef\n"
+                         "E2IR\taccess\tunit\tcontext_cb2\tother\tvalue\tW\texact\tfile.c:7\t-\tdef\n"
+                         "E2IR\taccess\tunit\tcontext_register\tcontext\tops\tW\texact\tfile.c:8\t-\tdef\n")
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\tfunction_source\tunit\tcontext_register\t/src/driver/context.c\n"
+                         "PPLAN\ttable\tunit\tcontext_table\tstruct.folded\t0\tcontext_cb1\n"
+                         "PPLAN\ttable\tunit\tcontext_table\tstruct.folded\t1\tcontext_cb2\n"
+                         "PPLAN\ttable_use\tunit\tcontext_register\tcontext_table\tstore\t"
+                         "<unknown>\t-1\t-1\t-1\n")
+        resolved = generate(ownership, ops, opaque_path, bpftool, busybox)
+        context = next(c for c in resolved["components"] if c["object_type"] == "context")
+        table = next(t for t in context["ops_tables"] if t["symbol"] == "context_table")
+        assert table["btf_type"] == "context_ops"
+        assert table["assignment_basis"] == "callback_field_registration"
+        assert resolved["summary"]["assigned_tables_with_callback_field_owner"] == 1
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 
