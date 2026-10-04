@@ -28,13 +28,13 @@
 - On the pinned 1,031-function cohort, ordinary closure is 265/95 on first
   pass (265/101 with M2 retry); the per-function native cut is 855/140.
   Binding admitted providers and selecting a passing object per root yields
-  866/160 (+11/+20). Raw four-vCPU KVM: `results/u-closure-20261004/`
-  (`canonical-cut`, `canonical-provider`); selected per-root counts and native
-  callsites in `selected/`.
-  Summary: `CLOSURE-PROVIDERS.md`. Static provider composition re-verifies
+  866/160 after provider binding; a 33-root propagation gives 867/166
+  (+12/+26 versus the cut). Raw four-vCPU KVM and selected per-root counts:
+  `results/u-closure-20261004/` (`canonical-cut`, `canonical-provider`,
+  `canonical-provider-round3`, `selected-round3`). Summary:
+  `CLOSURE-PROVIDERS.md`. Static provider composition re-verifies
   the combined body; it is not cross-program dispatch. Runtime D_L still
   needs composed execution and the native-call counter.
-- Next: propagate the twenty new admissions through remaining provider
-  edges, then resume remaining exception-table classes with P.
-- Synthetic-entry admission is not live execution. Arena compatibility
-  provides isolation, not verification.
+- Next: propagate six new admissions through six roots, then resume
+  remaining exception-table classes with P.
+- Synthetic-entry admission is not live execution; arena isolation is not verification.

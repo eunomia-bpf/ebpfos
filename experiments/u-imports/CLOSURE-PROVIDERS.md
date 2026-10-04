@@ -54,3 +54,19 @@ Selected coverage and per-root bindings:
 `results/u-closure-20261004/selected/`. The new twenty admissions have 37
 first-cut import edges into 32 other roots, so another dependency round may
 move the count.
+
+The third pass reevaluated the 33 roots whose bindings could change after
+the twenty new admissions. The same pinned image loaded the 31 new BPF
+objects in one four-vCPU KVM batch. Ten passed the stock verifier; the
+per-root selector retained earlier passing objects where needed. Merging
+these results into all 1,031 roots gives **867 compiled / 166 admitted**:
+**+1/+6** against the prior selected result, or **+602/+65** against the
+matching full M2 standard result (265/101). Newly admitted providers are
+`copy_files`, `copy_fs`, `crng_fast_key_erasure`, `d_alloc`,
+`d_alloc_parallel` and `prepend`. Raw guest and cases:
+`results/u-closure-20261004/canonical-provider-round3/`; merged coverage,
+binding decisions and object paths:
+`results/u-closure-20261004/selected-round3/`. These selected objects have
+3,548 static native sites in compiled objects and 403 in admitted objects.
+The six new providers have candidate bindings in six roots for a fourth
+round. Runtime `D_L` remains unmeasured.

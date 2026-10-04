@@ -12,6 +12,15 @@ def rows(path):
         return {row["function"]: row for row in csv.DictReader(stream, delimiter="\t")}
 
 
+def binding_objects(path):
+    table = path / "bindings.tsv"
+    if not table.exists():
+        return {}
+    with table.open(newline="") as stream:
+        return {row["function"]: row["object"] for row in
+                csv.DictReader(stream, delimiter="\t")}
+
+
 def write_table(path, fields, data):
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fields, delimiter="\t", lineterminator="\n")
@@ -32,14 +41,17 @@ def main():
             parser.error(f"{key} differs between cut rounds")
     base = rows(args.base)
     provider = rows(args.provider)
-    if set(base) != set(provider) or any(base[name]["id"] != provider[name]["id"]
-                                         for name in base):
-        parser.error("cut rounds contain different functions or IDs")
+    prior_objects = binding_objects(args.base)
+    if not provider or not set(provider) <= set(base) or any(
+            base[name]["id"] != provider[name]["id"] for name in provider):
+        parser.error("provider round has unknown functions or mismatched IDs")
     chosen = []
     decisions = []
     for name in sorted(base, key=lambda name: int(base[name]["id"])):
-        old, new = base[name], provider[name]
-        if new["verified"] == "pass":
+        old, new = base[name], provider.get(name)
+        if new is None:
+            source, row = "native", old
+        elif new["verified"] == "pass":
             source, row = "provider", new
         elif old["verified"] == "pass":
             source, row = "native", old
@@ -54,16 +66,21 @@ def main():
                           "verified": row["verified"],
                           "native_call_sites": row["native_calls"],
                           "compiled_exports": row.get("compiled_exports", "0") or "0",
-                          "object": (str((args.provider if source == "provider" else args.base)
-                                         .resolve() / "objects" / (row["id"] + ".o"))
+                          "object": ((str(args.provider.resolve() / "objects" /
+                                          (row["id"] + ".o")) if source == "provider"
+                                      else prior_objects.get(name) or
+                                      str(args.base.resolve() / "objects" /
+                                          (row["id"] + ".o")))
                                      if row["bpf_codegen"] == "pass" else "")})
     args.out.mkdir(parents=True, exist_ok=True)
     fields = list(next(iter(provider.values())))
     write_table(args.out / "coverage.tsv", fields, chosen)
     write_table(args.out / "bindings.tsv", list(decisions[0]), decisions)
+    (args.out / "inputs.json").write_text(json.dumps(base_input, indent=2) + "\n")
     print(f"functions={len(chosen)} bpf={sum(row['bpf_codegen'] == 'pass' for row in chosen)} "
           f"verified={sum(row['verified'] == 'pass' for row in chosen)} "
-          f"provider_variant={sum(row['variant'] == 'provider' for row in decisions)}")
+          f"provider_variant={sum(row['variant'] == 'provider' for row in decisions)} "
+          f"reevaluated={len(provider)}")
 
 
 if __name__ == "__main__":
