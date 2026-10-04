@@ -110,9 +110,12 @@ def classify(kind, message, origin):
         return "b", "preemption_scope", "source effect scope", "V"
     if "map is exclusively owned" in message:
         return "c", "map_ownership", "BPF map ownership or lifetime", "U"
-    if "known opcode" in message or "R11 is invalid" in message or \
-            "last insn is not an exit" in message:
-        return "c", "invalid_bpf_form", "compiler-emitted instruction or program form", "I"
+    if "known opcode" in message:
+        return "c", "invalid_bpf_form", "indirect function pointer emitted as BPF callx", "V"
+    if "R11 is invalid" in message:
+        return "c", "invalid_bpf_form", "LLVM stack snapshot emitted as pseudo-register R11", "V"
+    if "last insn is not an exit" in message:
+        return "c", "invalid_bpf_form", "diagnostic entry ends after a helper call", "V"
     if "variable args is unsupported" in message or \
             "return type STRUCT is unsupported" in message or \
             "Caller passes invalid args" in message or \
