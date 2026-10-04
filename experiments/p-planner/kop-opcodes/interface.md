@@ -144,7 +144,12 @@ python3 tools/componentizer/plan/opcode_koperation.py \
 `candidate-opcodes.tsv` contains MC identities and exemplar encodings for the
 requested instruction families. Those encodings are observations for bound
 operands, not general native emitters. A `semantic_proof_needed` row cannot be
-lowered or loaded as a KOperation. `MOV64rr` appears twice for the `rsp`
-intrinsics because register binding is part of its meaning here.
+lowered or loaded as a KOperation. A `ready` descriptor row still requires
+the listed `source_requirement` before P may lower the source operation:
+`CLI` needs a matched IRQ region, `POPF64` needs its verifier-tracked token,
+and `PUSHF64` needs a modeled stack push. The `source_kind`, `source_name`,
+and `bound_register` columns keep the two `rsp` intrinsics distinct from
+ordinary `MOV64rr` instructions and from each other. The intrinsics remain
+unready without a stack ownership and continuation proof.
 
 Execution evidence and the ranked BusyBox residue are in `STATUS.md`.

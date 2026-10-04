@@ -117,6 +117,12 @@ HOST_BINDINGS = {
 }
 GPR64 = {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp",
          *(f"r{index}" for index in range(8, 16))}
+SOURCE_REQUIREMENTS = {
+    "PUSHF64": "modeled_stack_push",
+    "CLI": "matched_irq_save_restore_region",
+    "POPF64": "same_verified_irq_token",
+    "INVLPG": "verified_pointer_provenance",
+}
 
 
 def mc_instruction(assembly, llvm_mc="llvm-mc"):
@@ -278,19 +284,26 @@ def emit_manifest(recipes, path):
 
 
 def emit_candidates(path, recipes, output, llvm_mc):
-    ready = {(item["opcode"], item["instruction"]) for item in recipes}
+    ready = {(item["opcode"], item["instruction"]): item for item in recipes}
     candidates = json.loads(path.read_text())
     with output.open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerow(("family", "bound_assembly", "mc_opcode", "encoding_hex",
-                         "descriptor_status"))
+        writer.writerow(("family", "source_kind", "source_name", "bound_register",
+                         "bound_assembly", "mc_opcode", "encoding_hex",
+                         "descriptor_status", "source_requirement"))
         for item in candidates:
+            intrinsic = "intrinsic" in item
             assembly = (intrinsic_assembly(item["intrinsic"], item["register"])
-                        if "intrinsic" in item else item["bound_assembly"])
+                        if intrinsic else item["bound_assembly"])
             opcode, encoded = mc_instruction(assembly, llvm_mc)
-            writer.writerow((item["family"], assembly, opcode,
-                             encoded.hex(), "ready" if (opcode, encoded) in ready else
-                             "semantic_proof_needed"))
+            recipe = ready.get((opcode, encoded))
+            writer.writerow((item["family"], "intrinsic" if intrinsic else "asm",
+                             item["intrinsic"] if intrinsic else item["bound_assembly"],
+                             item["register"] if intrinsic else "", assembly, opcode,
+                             encoded.hex(), "ready" if recipe else "semantic_proof_needed",
+                             (SOURCE_REQUIREMENTS.get(recipe["id"], "bind_recipe_abi")
+                              if recipe else ("stack_ownership_and_continuation_proof"
+                                              if intrinsic else "semantic_proof_needed"))))
 
 
 def intrinsic_assembly(name, register):

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that MC identity and proof scope gate descriptor generation."""
 
+import csv
 import json
 import pathlib
 import sys
@@ -127,12 +128,42 @@ class GeneratorTest(unittest.TestCase):
                 {"family": "register", "bound_assembly": "mov %rax, %rbx"},
                 {"family": "register", "bound_assembly": "mov %rax, %rcx"},
             ]))
-            emit_candidates(candidates, [{"opcode": opcode,
+            emit_candidates(candidates, [{"id": "SYNTHETIC", "opcode": opcode,
                                           "instruction": encoded}], output,
                             "llvm-mc")
-            rows = output.read_text().splitlines()
-            self.assertTrue(rows[1].endswith("\tready"))
-            self.assertTrue(rows[2].endswith("\tsemantic_proof_needed"))
+            with output.open() as stream:
+                rows = list(csv.DictReader(stream, delimiter="\t"))
+            self.assertEqual(rows[0]["descriptor_status"], "ready")
+            self.assertEqual(rows[0]["source_requirement"], "bind_recipe_abi")
+            self.assertEqual(rows[1]["descriptor_status"], "semantic_proof_needed")
+
+    def test_irq_and_intrinsic_candidates_retain_source_contract(self):
+        recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = pathlib.Path(temporary)
+            candidates = folder / "candidates.json"
+            output = folder / "candidates.tsv"
+            candidates.write_text(json.dumps([
+                {"family": "irq_flags", "bound_assembly": "cli"},
+                {"family": "irq_flags", "bound_assembly": "popfq"},
+                {"family": "irq_flags", "bound_assembly": "pushfq"},
+                {"family": "register_intrinsic", "intrinsic": "llvm.read_register.i64",
+                 "register": "rsp"},
+                {"family": "register_intrinsic", "intrinsic": "llvm.write_register.i64",
+                 "register": "rsp"},
+            ]))
+            emit_candidates(candidates, recipes, output, "llvm-mc")
+            with output.open() as stream:
+                rows = list(csv.DictReader(stream, delimiter="\t"))
+        self.assertEqual([row["source_requirement"] for row in rows[:3]],
+                         ["matched_irq_save_restore_region", "same_verified_irq_token",
+                          "modeled_stack_push"])
+        self.assertEqual([row["source_name"] for row in rows[3:]],
+                         ["llvm.read_register.i64", "llvm.write_register.i64"])
+        self.assertTrue(all(row["bound_register"] == "rsp" for row in rows[3:]))
+        self.assertTrue(all(row["source_requirement"] ==
+                            "stack_ownership_and_continuation_proof"
+                            for row in rows[3:]))
 
 
 if __name__ == "__main__":
