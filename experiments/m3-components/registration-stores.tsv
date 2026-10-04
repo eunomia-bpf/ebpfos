@@ -80,7 +80,6 @@ struct:inode	proc_fdinfo_file_operations	writer_overlap	proc_fdinfo_instantiate	
 struct:inode	proc_iter_file_ops	writer_overlap	proc_get_inode	struct.inode	39	304	504	<unresolved>	<unresolved>	<unresolved>
 struct:inode	proc_map_files_link_inode_operations	typed_store	proc_map_files_instantiate	struct.inode	5	16	504	inode	0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec	i_op
 struct:inode	proc_ns_link_inode_operations	typed_store	proc_ns_instantiate	struct.inode	5	16	504	inode	0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec	i_op
-struct:inode	proc_pid_link_inode_operations	writer_overlap	proc_fd_instantiate	struct.inode	5	16	504	inode	0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec	i_op
 struct:inode	proc_reg_file_ops	writer_overlap	proc_get_inode	struct.inode	39	304	504	<unresolved>	<unresolved>	<unresolved>
 struct:inode	proc_self_inode_operations	typed_store	proc_setup_self	struct.inode	5	16	504	inode	0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec	i_op
 struct:inode	proc_sys_inode_operations	typed_store	proc_sys_make_inode	struct.inode	5	16	504	inode	0f58fe9ead42fd85c7da0f0bd971e86a2ae931fe0b77ed7c6bddc8329f57c6ec	i_op

@@ -3,13 +3,14 @@
 Source: pinned canonical linked IR, matching BTF, E2 exact field-access
 analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 
-- Versioned candidate components: **1234**; single-source
+- Versioned candidate components: **1238**; single-source
   writer candidates: **817**; shared or
-  unresolved types: **417**.
+  unresolved writer types: **417**;
+  typed table-only candidates: **4**.
   BTF typedefs name **131** anonymous struct layouts.
-- Functions per component: median **3**;
+- Functions per component: median **4**;
   maximum **941**. Every component's count is in `components.tsv`.
-- Struct fields with exact recorded accesses: **7961**;
+- Struct fields with exact recorded accesses: **7989**;
   **1416** fields have writers in multiple source files.
   **86** exact IR offsets resolve to a unique named BTF field, including anonymous aggregates;
   `resolved-offsets.tsv` records those matches.
@@ -17,36 +18,36 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
   **61** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.
-- Binding-evidenced ops-table candidates: **502**; unassigned or tied tables:
-  **2118**.
-  Of the bound candidates, **142** have a direct
-  store, **290** have an exact typed initializer field,
-  and **362** occur in a global initializer;
+- Binding-evidenced ops-table candidates: **522**; unassigned or tied tables:
+  **2098**.
+  Of the bound candidates, **141** have a direct
+  store, **310** have an exact typed initializer field,
+  and **382** occur in a global initializer;
   **782** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **278** assigned tables have a unique BTF type
+  **298** assigned tables have a unique BTF type
   corroborated by callback slots and, for ambiguous matches, BTF binding fields;
   the rest remain untyped candidates.
   **89** table owners follow an exact
-  IR store into a matching BTF field; **57**
+  IR store into a matching BTF field; **91**
   follow a typed initializer field; **11**
   use matching BTF table fields, direct registrar writes and callback object types.
   Remaining links use writer overlap.
-  **7** tables have multiple typed field targets and no single assignment.
+  **9** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
-- BTF-typed cross-component import edges: **14717**;
+- BTF-typed cross-component import edges: **14779**;
   unresolved type edges: **174**.
-  **8674** of
-  **10629** distinct BTF function signatures carry named object
+  **8703** of
+  **10660** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **61**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **571/1031**;
+- BusyBox functions assigned to at least one candidate: **570/1031**;
   assigned to multiple: **233**;
-  unassigned: **460**.
+  unassigned: **461**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
@@ -55,14 +56,14 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 | Object type | Member functions | Ops tables | Ownership |
 | --- | ---: | ---: | --- |
 | `list_head` | 941 | 5 | shared_or_unresolved |
-| `task_struct` | 692 | 15 | shared_or_unresolved |
-| `inode` | 266 | 44 | shared_or_unresolved |
+| `task_struct` | 687 | 9 | shared_or_unresolved |
+| `inode` | 265 | 43 | shared_or_unresolved |
 | `pt_regs` | 249 | 1 | shared_or_unresolved |
 | `perf_event` | 152 | 0 | shared_or_unresolved |
-| `seq_file` | 135 | 3 | shared_or_unresolved |
-| `file` | 127 | 7 | shared_or_unresolved |
+| `seq_file` | 134 | 2 | shared_or_unresolved |
 | `rq` | 124 | 2 | shared_or_unresolved |
 | `ma_state` | 115 | 0 | shared_or_unresolved |
+| `file` | 111 | 1 | shared_or_unresolved |
 | `vm_area_struct` | 99 | 7 | shared_or_unresolved |
 | `super_block` | 91 | 13 | shared_or_unresolved |
 | `bpf_insn` | 88 | 22 | shared_or_unresolved |
@@ -92,7 +93,8 @@ parameter names do not affect a callable type.
 Inline child struct layouts contribute to their container's version;
 pointers to named types retain separate pointee versions.
 
-Exact IR writes are candidate ownership evidence. A single source file,
-table-slot overlap or BTF type match does not prove exclusive ownership,
-lifetime, synchronization, or safe replacement. Ambiguous types remain
-explicitly shared. No compiled execution is claimed by this inventory.
+Exact IR writes and typed table placements are candidate component evidence.
+Neither proves exclusive ownership, lifetime, synchronization or safe
+replacement. Table-only descriptors have no recorded runtime field writer.
+Ambiguous types remain explicitly shared. This inventory makes no
+compiled execution claim.

@@ -1790,6 +1790,22 @@ struct:bunzip_data	writeCount	read_bunzip	get_next_block,read_bunzip	lib/decompr
 struct:bunzip_data	writeCurrent	read_bunzip	get_next_block,read_bunzip	lib/decompress_bunzip2.c
 struct:bunzip_data	writePos	read_bunzip	get_next_block,read_bunzip	lib/decompress_bunzip2.c
 struct:bunzip_data	writeRunCountdown	read_bunzip	get_next_block,read_bunzip	lib/decompress_bunzip2.c
+struct:bus_type	bus_groups	bus_register,bus_unregister		<none>
+struct:bus_type	dev_groups	bus_add_device,bus_remove_device		<none>
+struct:bus_type	dev_name	device_add		<none>
+struct:bus_type	dma_cleanup	device_release_driver_internal,really_probe		<none>
+struct:bus_type	dma_configure	really_probe		<none>
+struct:bus_type	driver_override	bus_add_device,bus_remove_device		<none>
+struct:bus_type	drv_groups	bus_add_driver,bus_remove_driver		<none>
+struct:bus_type	match	__device_attach_driver,__driver_attach,bind_store		<none>
+struct:bus_type	need_parent_lock	__device_driver_lock,__device_driver_unlock,bus_rescan_devices_helper		<none>
+struct:bus_type	offline	acpi_scan_is_offline,device_add_attrs,device_change_owner,device_check_offline,device_offline,device_online		<none>
+struct:bus_type	online	acpi_scan_is_offline,device_add_attrs,device_change_owner,device_check_offline,device_offline,device_online		<none>
+struct:bus_type	probe	driver_register,really_probe		<none>
+struct:bus_type	remove	device_remove,driver_register		<none>
+struct:bus_type	shutdown	device_shutdown,driver_register		<none>
+struct:bus_type	sync_state	__device_links_queue_sync_state,__device_links_supplier_defer_sync,device_links_flush_sync_list,fw_devlink_dev_sync_state,really_probe,state_synced_store		<none>
+struct:bus_type	uevent	dev_uevent		<none>
 struct:byd_data	abs_x	byd_process_byte,byd_report_input	byd_clear_touch,byd_process_byte	drivers/input/mouse/byd.c
 struct:byd_data	abs_y	byd_process_byte,byd_report_input	byd_clear_touch,byd_process_byte	drivers/input/mouse/byd.c
 struct:byd_data	btn_left	byd_report_input	byd_process_byte	drivers/input/mouse/byd.c
@@ -3688,6 +3704,13 @@ struct:ld_semaphore	read_wait	__ldsem_wake,__ldsem_wake_readers,ldsem_down_read	
 struct:ld_semaphore	wait_lock		__init_ldsem	drivers/tty/tty_ldsem.c
 struct:ld_semaphore	wait_readers	__ldsem_wake_readers,ldsem_down_read	__init_ldsem,__ldsem_wake_readers,ldsem_down_read	drivers/tty/tty_ldsem.c
 struct:ld_semaphore	write_wait	__ldsem_wake,ldsem_down_write	__init_ldsem,ldsem_down_write	drivers/tty/tty_ldsem.c
+struct:legacy_pic	chip	init_ISA_irqs		<none>
+struct:legacy_pic	init	check_timer,init_ISA_irqs		<none>
+struct:legacy_pic	irq_pending	startup_ioapic_irq		<none>
+struct:legacy_pic	make_irq	check_timer,setup_IO_APIC		<none>
+struct:legacy_pic	mask	check_timer,mp_irqdomain_alloc,startup_ioapic_irq		<none>
+struct:legacy_pic	probe	arch_probe_nr_irqs		<none>
+struct:legacy_pic	unmask	check_timer		<none>
 struct:linux_binprm	argc	bprm_stack_limits,create_elf_tables,do_execveat_common,kernel_execve,load_script,remove_arg_zero	do_execveat_common,kernel_execve,load_script,remove_arg_zero	fs/binfmt_script.c,fs/exec.c
 struct:linux_binprm	argmin	copy_string_kernel,copy_strings	bprm_stack_limits	fs/exec.c
 struct:linux_binprm	buf	load_elf_binary,load_script		<none>
@@ -4488,6 +4511,11 @@ struct:pid	numbers	copy_process,exchange_tids,perf_trace_itimer_expire,perf_trac
 struct:pid	pidfs_hash	pidfs_remove_pid	pidfs_add_pid	fs/pidfs.c
 struct:pid	tasks	__do_SAK,__do_wait,__kill_pgrp_info,__x64_sys_getpriority,__x64_sys_setns,__x64_sys_setpgid,__x64_sys_setpriority,bpf_pid_task_storage_delete_elem,bpf_pid_task_storage_lookup_elem,bpf_pid_task_storage_update_elem,copy_process,exchange_tids,find_task_by_pid_ns,find_task_by_vpid,kill_orphaned_pgrp,kill_pid_info_type,kill_pid_usb_asyncio,ksys_setsid,next_tgid,pid_delete_dentry,pid_getattr,pid_revalidate,pidfd_poll,pidfd_prepare,pidfd_show_fdinfo,pidfs_file_release,proc_fd_permission,proc_task_readdir,send_sigio,send_sigurg,session_clear_tty,tty_jobctrl_ioctl,tty_signal_session_leader,will_become_orphaned_pgrp	copy_process,exchange_tids	kernel/fork.c,kernel/pid.c
 struct:pid	wait_pidfd		alloc_pid	kernel/pid.c
+struct:pid_entry	fop	proc_pident_instantiate		<none>
+struct:pid_entry	iop	proc_pident_instantiate		<none>
+struct:pid_entry	len	proc_pident_lookup,proc_pident_readdir		<none>
+struct:pid_entry	mode	proc_pident_instantiate		<none>
+struct:pid_entry	op	proc_pident_instantiate		<none>
 struct:pid_namespace	child_reaper	alloc_pid,do_exit,free_pid	copy_process,do_exit	kernel/exit.c,kernel/fork.c
 struct:pid_namespace	level	__task_pid_nr_ns,alloc_pid,bpf_iter_attach_task,do_task_stat,kernel_clone,next_tgid,pid_nr_ns,pid_vnr,pidfd_ioctl,pidfd_show_fdinfo,proc_pid_status,ptrace_event_pid,task_seq_get_next		<none>
 struct:pid_namespace	ns	bpf_get_ns_current_pid_tgid		<none>

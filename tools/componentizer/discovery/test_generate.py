@@ -400,6 +400,24 @@ def main():
         owner_conflict = generate(ownership, ops, root / "old.json", bpftool, busybox)
         assert {t["reason"] for t in owner_conflict["unassigned_ops_tables"]
                 if t["table"] == "conflicting_owner"} == {"conflicting_typed_target"}
+        descriptor = json.loads((root / "old.json").read_text())
+        descriptor["types"].append({
+            "id": 31, "kind": "STRUCT", "name": "descriptor", "size": 8,
+            "members": [{"name": "ops", "type_id": 10, "bits_offset": 0}]})
+        descriptor_path = root / "descriptor.json"
+        descriptor_path.write_text(json.dumps(descriptor))
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tdescriptor_ops\tstruct.state_ops\t"
+                         "0\twrite_state\n"
+                         "PPLAN\ttable_binding\tunit\tdescriptor_ops\tdescriptor_global\n"
+                         "PPLAN\ttable_static_store\tunit\tdescriptor_ops\t"
+                         "struct.descriptor\t0\t0\t8\tdescriptor_global\n")
+        table_only = generate(ownership, ops, descriptor_path, bpftool, busybox)
+        candidate = next(c for c in table_only["components"]
+                         if c["object_type"] == "descriptor")
+        assert candidate["ownership"] == "table_only_candidate"
+        assert candidate["writer_functions"] == []
+        assert candidate["ops_tables"][0]["symbol"] == "descriptor_ops"
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

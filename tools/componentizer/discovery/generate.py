@@ -351,7 +351,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
                 index < 0 or offset < 0 or size < 0:
             return None
         struct = ir_type.removeprefix("struct.")
-        if struct not in writers or (not static and fn not in writers[struct]):
+        if type_version(struct) is None or (not static and
+                                            fn not in writers.get(struct, set())):
             return None
         target = f"struct {table_type})"
         matches = {(entry["version"], field[0])
@@ -440,7 +441,8 @@ def generate(ownership, ops, btf, bpftool, busybox):
         assignment_basis[table] = "writer_overlap"
 
     components = []
-    for struct, writer_set in sorted(writers.items()):
+    for struct in sorted(set(writers) | set(assignments)):
+        writer_set = writers.get(struct, set())
         writer_sources = sorted({sources.get(fn, "<unknown>") for fn in writer_set})
         member_set = set(writer_set)
         for table in assignments[struct]:
@@ -455,8 +457,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
             for field, access in sorted(fields[struct].items())}
         component = {
             "id": f"struct:{struct}", "object_type": struct,
-            "ownership": "single_source_candidate" if len(writer_sources) == 1 and
-                         writer_sources[0] != "<unknown>" else "shared_or_unresolved",
+            "ownership": ("table_only_candidate" if not writer_set else
+                          "single_source_candidate" if len(writer_sources) == 1 and
+                          writer_sources[0] != "<unknown>" else "shared_or_unresolved"),
             "writer_sources": source_counts, "owned_type_version": version,
             "writer_functions": sorted(writer_set), "member_functions": sorted(member_set),
             "field_accesses": {field: access for field, access in accesses.items()
@@ -564,8 +567,10 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "component_candidates": len(components),
         "single_source_candidates": sum(c["ownership"] == "single_source_candidate"
                                         for c in components),
+        "table_only_candidates": sum(c["ownership"] == "table_only_candidate"
+                                     for c in components),
         "shared_types_no_single_owner": [c["object_type"] for c in components
-                                         if c["ownership"] != "single_source_candidate"],
+                                         if c["ownership"] == "shared_or_unresolved"],
         "unassigned_ops_tables": len(ambiguous_tables),
         "tables_without_binding_evidence": sum(
             item["reason"] in {"no_observed_binding", "compiler_retention_only"}

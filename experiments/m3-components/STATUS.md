@@ -2,13 +2,13 @@
 
 - Pinned canonical linked IR/BTF feed whole-IR E2/P discovery. Generated
   manifest and report are here; raw: `results/m3-component-discovery-20261004/`.
-- 1,234 versioned candidates: 817 single-source, 417 shared/unresolved.
-  502 ops tables assigned, 278 BTF-typed; 2,118 unassigned or tied.
-  Typed-field conflict unassigns `pnp_bus_type`; raw:
-  `results/m3-component-typed-target-conflict-20261004/comparison.json`.
+- 1,238 versioned candidates: 817 single-source, 417 shared, four table-only.
+  522 ops tables assigned, 298 BTF-typed; 2,098 unassigned or tied.
+  Typed initializers add `memdev` and three other descriptor types; raw:
+  `results/m3-component-table-only-20261004/comparison.json`.
 - Compiler retention cannot bind ops: 266 tables and 751 initializer sites
   excluded. Raw: `results/m3-component-retention-sites-20261004/comparison.json`.
-- Callback-slot BTF matching corrects provisional IR table types; 57 typed
+- Callback-slot BTF matching corrects provisional IR table types; 91 typed
   initializers and 89 typed direct stores now establish owners.
 - Opaque direct stores plus BTF table fields, registrar writes and callback
   object types resolve 12 tables: 2 new owners, 5 corrected owners. Raw:
@@ -16,15 +16,15 @@
 - BTF byte offsets reveal `idle_sched_class` writes two object types, so it
   loses its sole owner. Raw: `results/m3-component-offset-field-match-20261004/comparison.json`.
 - Anonymous BTF aggregates resolve 48 more exact IR offsets, adding 40 named
-  field accesses: 7,961 named and 222 unresolved in-bounds offsets. Raw:
+  field accesses: 7,989 named and 222 unresolved in-bounds offsets. Raw:
   `results/m3-component-anonymous-fields-20261004/comparison.json`.
 - 61 out-of-bounds offsets remain excluded; the bounds fix removed one
   component and three BusyBox assignments.
-- 14,717 cross-component imports have matching BTF function types; 174 remain
-  unresolved. 571/1,031 BusyBox functions map to a candidate; 233 map to more
-  than one; 460 remain unassigned. Typedef aliases added eight components and
+- 14,779 cross-component imports have matching BTF function types; 174 remain
+  unresolved. 570/1,031 BusyBox functions map to a candidate; 233 map to more
+  than one; 461 remain unassigned. Typedef aliases added eight components and
   two BusyBox assignments. Discovery makes no execution claim.
-- 8,674/10,629 BTF signatures carry object versions. The link planner checks
+- 8,703/10,660 BTF signatures carry object versions. The link planner checks
   versions and refuses changed layouts; prior static plan raw:
   `results/m3-component-offset-field-match-20261004/link-plan.json`.
 - Callback inventory keeps 103 direct sites (91 distinct), 61 with exact BTF
