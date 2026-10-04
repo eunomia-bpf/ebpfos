@@ -5,6 +5,72 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Expanded entry set and eight composed linked sources
+
+The linker now accepts explicit signature/shared-accessor manifests and an ABI
+plugin, including R's existing generic wide multiply comparison/shift passes.
+The incremental driver forwards these inputs to compilation instead of planning
+with newer signatures but compiling with the fixed 129-entry set. With R's
+current inputs the full pinned plan has **144 entry-ready / 887 unavailable**
+functions in **108 ready groups**. Completed jobs contribute to an incremental
+`summary.json`; rejected objects contribute no complete-object admissions.
+
+Four-vCPU KVM on the same `4deace9532802c24f6fc0db28c1673fee41321db42b2554cbe4e46254d6e2473`
+R image, LLVM/Clang 18.1.3, stock Linux 7.1.8 #14, measures five additional
+sources in three diagnostic groups:
+
+| Group | Sources | Individual admissions | Complete linked-object admissions | Result |
+| --- | ---: | ---: | ---: | --- |
+| Cut `vruntime_eligible` | 1 | 1 | 1 | Wide comparison lowered; global UNKNOWN-reference rejection, static retry passes |
+| Partial `super_block` | 2 | 2 | 2 | One global, one static member after localized retry |
+| Partial `hrtimer_cpu_base` | 2 | 0 | 0 | `hrtimer_bases_first` is not an allowed kernel function |
+
+All five compile; **3/5** admit individually and in complete linked objects.
+Admitted policy is **1 global / 2 static** and admitted-object verification
+totals **1.907 ms**; all linked attempts total **4.335 ms**, single observations.
+Together with the preceding thirteen distinct probes, the incremental coverage
+is **18/1,031 compiled sources tested, 6/18 individually admitted versus 4/18
+in complete linked objects**. This is not the full linked census. Failed-object
+transient entry-load counts remain unknown. No rejected member is dropped.
+An obsolete request for the old standalone `calc_wheel_index` group stopped the
+first driver after two completed groups: the expanded call graph merges it into
+`cut:__anon_vma_prepare`. The raw failure is retained; the hrtimer continuation
+and aggregate report consume the actual retained plan.
+
+The composed collection adds `vruntime_eligible` and the previously admitted
+PELT leaf, and uses the fresh two-entry `super_block` object. It loads five
+linked objects beside 18 unchanged R providers:
+
+- **25 active / 28 cumulative component programs**, plus **12 cumulative
+  diagnostic fentry observers**. One active program is saved versus R's
+  26-provider layout by keeping the VMA helper internal.
+- **26 admitted source functions**, including **8/8 linked** with **2 global /
+  6 static** policy. Selected initial verification is **21.244 ms**, one
+  observation. The summary's 6/8 old-cut paired column remains a different
+  entry model; all eight have admitted R typed per-function providers.
+- **24 confirmed source functions in every phase**, including all eight
+  linked members. `vruntime_eligible` receives 20/23/42/29 calls and the PELT
+  leaf 14/18/14/22 across initial/replaced/stale-refused/rollback. Provider IDs
+  18 and 22 remain at epoch 1 while the first package is replaced/rolled back.
+- Zero source native-function imports/fallbacks, equal 32-byte BusyBox output,
+  stale refusal and stateless rollback with `importer_routes_reloaded=0`.
+- **9/8 body copies**, duplication **1.125**, **3,851 source JIT bytes**.
+  The VMA helper's measured choice stays two per-entry copies / 1,243 bytes.
+
+R already admits 26 providers with its wide-arithmetic rule; this integrates
+that gain into LK, not a separate LK admission gain. R's entry-only exercised
+count omits the internal helper that LK's fentry observer confirms. Call costs
+are not rerun: retained separate-image estimates remain **50–60 ns copied /
+960–1,170 ns via L1**, including body/setup, next to S's separate **13.4–14.1 /
+141–149 ns** references. Full 1,031-function linked admission/composition,
+arbitrary cycles and stateful replacement remain unfinished.
+
+Raw: `results/lk-cohort-144-20261004/` (plan, incremental summary, paired stock
+logs and `r-composed/`). All paired/composed image hashes match. Host tests cover
+incremental rejection/admission accounting, member retry and typed bindings;
+Python/shell checks pass. The KVM runner builds with warnings as errors. No
+Linux body, verifier semantics/budget or kernel checkout is changed.
+
 ## Incremental cohort census and sixth composed source
 
 `cohort.py` inventories all **1,031** pinned source names. The current typed

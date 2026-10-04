@@ -57,6 +57,14 @@ def main():
     parser.add_argument("--cut", type=Path, default=ROOT / ".build/lk-component-linker/cut")
     parser.add_argument("--canonical", type=Path, default=Path("/workspaces/canonical/20261004-f696333e3"))
     parser.add_argument("--route", type=Path, default=ROOT / ".build/r-f696-route")
+    parser.add_argument("--signatures", type=Path,
+                        help="real-argument entry signatures (default: route's 129-entry set)")
+    parser.add_argument("--shared-args", type=Path,
+                        help="shared argument accessor bindings for the loading image")
+    parser.add_argument("--abi-plugin", type=Path,
+                        help="ABI lowering plugin (default: cut's abi.so)")
+    parser.add_argument("--lower-wide-arithmetic", action="store_true",
+                        help="apply R's generic wide multiply comparison/shift rules")
     parser.add_argument("--bpftool", type=Path, default=ROOT / ".build/tools/s-bpftool/bpftool")
     parser.add_argument("--native-addresses", type=Path,
                         help="addresses for the loading image (default: canonical snapshot)")
@@ -104,13 +112,13 @@ def main():
             "read_type_versions": component["read_type_versions"],
             "write_type_versions": component["write_type_versions"],
         }, indent=2) + "\n")
-    signatures = json.loads((args.route / "cut-signatures-129.json").read_text())
+    signatures = json.loads((args.signatures or args.route / "cut-signatures-129.json").read_text())
     btf = parse_btf(subprocess.check_output([args.bpftool, "btf", "dump", "file",
                                            args.canonical / "vmlinux", "format", "raw"], text=True))
     contracts = {}
     for kind in ("output", "identity", "refinements", "field"):
         contracts[kind] = json.loads((args.route / "cut-contracts" / (kind + ".json")).read_text())
-    shared = json.loads((args.route / "cut-shared-129.json").read_text())
+    shared = json.loads((args.shared_args or args.route / "cut-shared-129.json").read_text())
     native_addresses = args.native_addresses or args.canonical / "native-addresses.tsv"
     type_versions, function_types, _ = discovery.load_btf(args.bpftool, args.canonical / "vmlinux")
     with (gzip.open(args.manifest, "rt") if args.manifest.suffix == ".gz" else
@@ -228,8 +236,12 @@ def main():
             "--target", target, "--collectors", work / "collectors.tsv", "--out", work / "timed.bc")
         (work / "timed.bc").replace(work / "linked.bc")
     opt("imports", "linked.bc", "indirect.so", "ebpfos-indirect-dispatch")
-    opt("abi", "imports.bc", "abi.so",
-        "ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-const-tables")
+    abi_passes = "ebpfos-pack-defined-return,ebpfos-pack-defined-abi,"
+    if args.lower_wide_arithmetic:
+        abi_passes += "ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,"
+    abi_passes += "ebpfos-lower-const-tables,verify"
+    run("abi", "opt", "-load-pass-plugin=" + str((args.abi_plugin or args.cut / "abi.so").resolve()),
+        "-passes=" + abi_passes, work / "imports.bc", "-o", work / "abi.bc")
     final_ir = subprocess.check_output(["llvm-dis", work / "abi.bc", "-o", "-"], text=True)
     all_functions = set(re.findall(r"^define .*?@([\w.$]+)\(", final_ir, re.M)) - set(entries)
     (work / "all-members.txt").write_text("\n".join(sorted(all_functions)) + "\n")

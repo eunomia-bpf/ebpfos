@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the observed staged-helper collision and cohort accounting."""
 import importlib.util
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -50,4 +51,21 @@ planned = cohort.plan(manifest, coverage, {'owned':None,'left':None,'right':None
 assert planned['cohort_functions']==4 and planned['entry_unavailable']==1
 assert {g['id']:g['members'] for g in planned['groups']} == {'struct:owned':['owned'], 'cut:left':['left','right']}
 assert not next(g for g in planned['groups'] if g['id']=='struct:owned')['complete_candidate']
-print('LK_COHORT_HOST_PASS staged helper definitions resolve separately, stock-only/member accounting, partial candidates')
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    for ident, passed, names in [('struct:owned', False, ['owned']), ('cut:left', True, ['left','right'])]:
+        folder = root / ident.replace(':', '-')
+        folder.mkdir()
+        (folder/'summary.json').write_text(json.dumps({
+            'members': names, 'baseline': [{'pass': True, 'programs':1, 'verification_us':3} for _ in names],
+            'build_rc':0, 'linked_admitted':len(names) if passed else 0,
+            'admitted_global_members':1 if passed else 0, 'admitted_static_members':1 if passed else 0,
+            'admission_rounds':[{'pass':passed, 'programs':1 if passed else 0, 'verification_us':7}]}))
+    summary = cohort.summarize(planned, root)
+    assert summary['measured_source_functions']==3 and summary['entry_unavailable']==1
+    assert summary['paired_individual_admitted']==3 and summary['linked_admitted']==2
+    assert summary['linked_programs_in_admitted_objects']==1
+    assert summary['linked_verification_us_all_attempts']==14 and summary['linked_verification_us_admitted_objects']==7
+    assert summary['admitted_global_members']==summary['admitted_static_members']==1
+    assert summary['composed_count'] is None
+print('LK_COHORT_HOST_PASS staged helpers, stock-only/member accounting, partial candidates, incremental census totals')

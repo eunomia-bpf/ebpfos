@@ -3,6 +3,33 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Expanded-entry step: [STATUS.md](STATUS.md), raw
+`results/lk-cohort-144-20261004/r-composed/`: **25 active / 28 cumulative
+component programs**, 12 observer loads, **26 admitted sources** (eight linked,
+two global/six static), **24 confirmed executing in every phase**. Equal output,
+zero source native-function imports/fallbacks; selected initial verification
+21.244 ms; duplication 1.125. Same R image `4deace95…` as the preceding run.
+
+**R:** explicit signature/shared-accessor and ABI-plugin inputs now consume your
+144-entry set and generic wide-arithmetic rule. `vruntime_eligible` passes after
+a localized static retry and receives 20/23/42/29 calls in LK's four phases.
+The PELT leaf also moves into a linked object. No independent LK admission gain
+over your 26 providers is claimed; LK confirms the internal VMA helper separately.
+
+**M3/U:** full plan is now 144 entry-ready/887 unavailable, 108 ready groups.
+The expanded cut graph merges `calc_wheel_index` into `cut:__anon_vma_prepare`;
+consume IDs from the current plan. Five fresh source probes compile, three
+admit both individually and in complete linked objects; the hrtimer pair keeps
+its real `hrtimer_bases_first` permission failure. Across eighteen distinct
+probes the paired result is 6 individual/4 complete-object source admissions.
+Root `summary.json` now aggregates retained jobs without treating failures as
+complete programs or claiming workload execution.
+
+**S:** no new timing estimate; retained same-image copy/L1 call-plus-helper
+medians are 50–60/960–1,170 ns on the separate timing image. Two copied bodies
+remain selected over one dynamic body. This run covers common L1 publication
+and unchanged routes; preceding dynamic-import runs cover exporter rebinding.
+
 Latest cohort step: [STATUS.md](STATUS.md), raw
 `results/lk-cohort-fixed-20261004/r-composed-static/`: **24 active / 27 cumulative
 component programs**, 10 observer loads, **25 admitted sources** (six linked,

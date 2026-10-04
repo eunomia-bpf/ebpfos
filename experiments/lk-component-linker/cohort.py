@@ -84,6 +84,34 @@ def admitted(console, stock_only=False):
             'verification_us': sum(map(int, re.findall(r'^verification time (\d+) usec', text, re.M)))}
 
 
+def summarize(planned, out):
+    measured = []
+    for group in planned['groups']:
+        path = out / group['id'].replace(':', '-') / 'summary.json'
+        if path.exists(): measured.append(json.loads(path.read_text()))
+    baseline = [row for group in measured for row in group['baseline']]
+    rounds = [row for group in measured for row in group['admission_rounds']]
+    return {
+        'cohort_functions': planned['cohort_functions'],
+        'entry_ready': planned['entry_ready'], 'entry_unavailable': planned['entry_unavailable'],
+        'planned_groups': len(planned['groups']), 'measured_groups': len(measured),
+        'measured_source_functions': sum(len(group['members']) for group in measured),
+        'members_in_codegen_complete_objects': sum(len(group['members']) for group in measured
+                                                   if group['build_rc'] == 0),
+        'paired_individual_admitted': sum(row['pass'] for row in baseline),
+        'linked_admitted': sum(group['linked_admitted'] for group in measured),
+        'baseline_programs_in_admitted_objects': sum(row['programs'] for row in baseline if row['pass']),
+        'linked_programs_in_admitted_objects': sum(row['programs'] for row in rounds if row['pass']),
+        'admitted_global_members': sum(group.get('admitted_global_members', 0) for group in measured),
+        'admitted_static_members': sum(group.get('admitted_static_members', 0) for group in measured),
+        'baseline_verification_us_all_attempts': sum(row['verification_us'] for row in baseline),
+        'linked_verification_us_all_attempts': sum(row['verification_us'] for row in rounds),
+        'linked_verification_us_admitted_objects': sum(row['verification_us'] for row in rounds if row['pass']),
+        'call_cost_ns': None, 'composed_count': None,
+        'limit': 'incremental admission only; failed-object transient program counts unknown; no source workload executed',
+    }
+
+
 def measure(group, out, args):
     out.mkdir(parents=True, exist_ok=True)
     members = out / 'members.txt'
@@ -105,8 +133,13 @@ def measure(group, out, args):
         (folder / 'component.o').unlink()
     build = out / 'linked'
     command = ['python3', HERE / 'route.py', '--members', members, '--manifest', args.manifest,
+               '--signatures', args.signatures,
                '--derive-exports', '--native-addresses', args.native_addresses,
                '--kop-ids', args.kop_ids, '--out', build]
+    for option in ('shared_args', 'abi_plugin'):
+        value = getattr(args, option)
+        if value: command += ['--' + option.replace('_', '-'), value]
+    if args.lower_wide_arithmetic: command += ['--lower-wide-arithmetic']
     if group['m3_candidate']: command += ['--component', group['m3_candidate']]
     rc = invoke(out / 'build.log', command)
     rounds = []
@@ -146,6 +179,9 @@ def main():
     parser.add_argument('--coverage', type=Path, default=ROOT / '.build/lk-component-linker/cut/coverage.tsv')
     parser.add_argument('--manifest', type=Path, default=ROOT / 'experiments/m3-components/manifest.json.gz')
     parser.add_argument('--signatures', type=Path, default=ROOT / '.build/r-f696-route/cut-signatures-129.json')
+    parser.add_argument('--shared-args', type=Path)
+    parser.add_argument('--abi-plugin', type=Path)
+    parser.add_argument('--lower-wide-arithmetic', action='store_true')
     parser.add_argument('--inventory', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--run', action='append', default=[], help='component id to measure; repeat to extend the census')
@@ -167,11 +203,18 @@ def main():
     if not (args.out / 'libbpf.a').exists():
         shutil.copyfile(ROOT / '.build/libbpf-syscall-probe/build/libbpf.a', args.out / 'libbpf.a')
     for ident in args.run:
-        group = next(g for g in planned['groups'] if g['id'] == ident)
+        group = next((g for g in planned['groups'] if g['id'] == ident), None)
+        if group is None:
+            parser.error('component group absent from retained plan: ' + ident +
+                         '; inspect ' + str(args.out / 'plan.json'))
         out = args.out / ident.replace(':', '-')
         if (out / 'summary.json').exists():
             print('retained completed component ' + ident, flush=True)
         else: measure(group, out, args)
+        (args.out / 'summary.json').write_text(json.dumps(summarize(planned, args.out), indent=2) + '\n')
+    summary = summarize(planned, args.out)
+    (args.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary), flush=True)
 
 
 if __name__ == '__main__':

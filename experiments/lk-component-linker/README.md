@@ -245,3 +245,26 @@ execution. `LK_OBJECT_ADMITTED` is distinct from component `LK_ADMITTED`.
 Cached R objects without entry BTF can thus be counted as stock-admitted without
 making false member-verification claims. Live components retain the BTF checks.
 `LK_LIBBPF_STATIC` selects the retained archive for paired runs.
+
+For R's expanded 144-entry set and generic wide-arithmetic lowering, use a new
+output directory so the plan reflects the expanded call graph:
+
+```sh
+python3 experiments/lk-component-linker/cohort.py \
+  --inventory results/lk-cohort-20261004/native-inventory.tsv \
+  --signatures .build/r-f696-route/normal-entry/signatures-144.json \
+  --shared-args .build/r-f696-route/normal-entry/shared-144.json \
+  --abi-plugin .build/r-f696-route/normal-entry/abi.so \
+  --lower-wide-arithmetic \
+  --other-baseline .build/r-f696-route/normal-entry/objects-144 \
+  --out results/lk-cohort-144-next \
+  --run cut:vruntime_eligible --run struct:super_block \
+  --run struct:hrtimer_cpu_base
+```
+
+`route.py` accepts the same signature/shared-accessor/ABI options for individual
+packages. These select existing compiler rules, not kernel-specific body edits.
+The driver updates its root `summary.json` after completed groups; invoking it
+without `--run` refreshes totals from retained results. Verification totals
+distinguish all attempts from admitted objects. Costs and composed count stay
+null for these load-only probes; composed evidence uses the collection runner.
