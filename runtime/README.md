@@ -345,3 +345,10 @@ diagnostic, add `--enabled-log <console.log>` with the same arguments to
 produce `admitted-objects/` for the all-admitted composed run. The diagnostic
 must still be read for stock-verifier and load failures; selecting an object
 does not claim admission.
+
+When generating a route image for many objects, `runtime/prune_unused_route_kfuncs.py
+--generated <generated-stubs.c> --objects <flat-route-object-dir>
+--output <trimmed-stubs.c>` drops generated accessor definitions and BTF IDs
+that no selected object references. It leaves the BPF objects untouched and
+checks that every retained registration has a matching definition. The stock
+kernel registration limit still applies to the combined kfunc sets.

@@ -876,3 +876,44 @@ No verifier settings changed. The latest pinned selected cut remains
 **867 compiled / 167 admitted**; this loader correction changed neither
 count, and composed participation remains **25 (+0)**. The call count differs
 from the earlier 710-call window because guest scheduling varies.
+
+## Combined cut variants and route capacity, 2026-10-04
+
+The newest per-root selection across U and V has **868 compiled / 196
+stock-verifier-admitted** functions on the same pinned 1,031-function cohort
+(`results/v-cut-denied-fallback-20261004/combined-u-v/`). This is +1 compiled
+and +29 admitted relative to U round5; those gains came from the compiler
+and verifier experiments, not this route. The BTF selector supports 192/196
+signatures. Matching linked-IR route compilation produced 141 candidate
+objects, including twelve from V's newly admitted roots; another seventeen
+new roots failed route code generation.
+
+The first Clang-built, four-vCPU diagnostic tried the prior 25 providers
+together with those twelve new objects. All 25 prior providers loaded;
+none of the twelve new ones did. Their failures included stock-verifier
+pointer and write checks, unavailable BTF externs and tracepoint relocation.
+The incomplete trial exited 1; its raw log is
+`results/r-uv-composed-20261004/diagnostic37-llvm/`.
+
+The generated route has a separate registration constraint. For 141 candidate
+objects, `prune_unused_route_kfuncs.py` removed unused generated accessors
+from the kernel registration table, reducing it from 217 to 209 entries.
+It changes no BPF object or verifier rule. This still exceeds the space left
+under the stock 256-entry per-hook kfunc limit once the other registered
+sets are included. The guest denied typed accessor calls and enabled only
+eight pointer-free providers. Its 1,369 compiled calls and byte-identical
+BusyBox output are diagnostic only: the incomplete selection exited 1, so
+141 is not a composed count. Raw:
+`results/r-uv-composed-20261004/diagnostic141/`.
+
+The complete 25-provider route was rerun with Clang/LLD 18.1.3 on the same
+pinned source/config, with four vCPUs and 3 GiB RAM. Its generated-stub image
+SHA-256 is
+`963ef87b969e0c19c5662034c93ea26f1ec7cea60e6ef1f2250f0a3d1fce7176`.
+All **25 composed providers** loaded; **21 were exercised** with **800
+compiled calls, 19 native fallbacks and zero native-import calls**. Native
+and composed BusyBox output matched byte-for-byte (`first_divergence=-1`),
+and the guest exited 0. Raw:
+`results/r-uv-composed-20261004/final25-llvm/`. The new combined census
+therefore changed the measured composed count by **+0**, leaving 25. Arena
+compatibility provides isolation, not verification.
