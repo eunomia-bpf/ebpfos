@@ -112,8 +112,8 @@ def check_field_ranges(fields, struct_size, layout):
 def migration(bpftool, old_path, new_path, old_name, new_name, observe_field=None):
     old_types, new_types = types_in(bpftool, old_path), types_in(bpftool, new_path)
     old, new = one_struct(old_types, old_name), one_struct(new_types, new_name)
-    old_versions, _ = load_btf(bpftool, old_path)
-    new_versions, _ = load_btf(bpftool, new_path)
+    old_versions, _, _ = load_btf(bpftool, old_path)
+    new_versions, _, _ = load_btf(bpftool, new_path)
     old_hashes = {v["version"] for v in old_versions[old_name]}
     new_hashes = {v["version"] for v in new_versions[new_name]}
     if len(old_hashes) != 1 or len(new_hashes) != 1:

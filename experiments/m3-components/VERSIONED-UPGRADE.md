@@ -21,6 +21,12 @@ execution, and a read returned the original eventfd count **17**. The guest exit
 successfully through the debug-exit device. Raw:
 `results/m3-component-version-gate-20261004/guest.log`, `versions.json`, and `qemu-exit-code.txt`.
 
+After discovery added anonymous-field lookup metadata to `load_btf`, the
+migration generator's tuple unpacking was corrected. The four-vCPU KVM rerun
+again recorded the staged count/epoch probe and mutation, rollback to native
+count 17, `G_VERSION_RC 0`, and `G_GUEST_EXIT status=0`. Raw:
+`results/m3-component-version-api-20261004/`.
+
 This demonstrates a staged type-version upgrade and abort/rollback for one live
 object. It does not publish a replacement eventfd provider or execute its
 read/write methods; provider cutover remains a separate requirement. Arena

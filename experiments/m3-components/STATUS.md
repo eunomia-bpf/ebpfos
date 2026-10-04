@@ -30,10 +30,11 @@
   matches and seven crossing component candidates; 42 remain unresolved.
 - Type hashes cover enums, callbacks, inline layouts and integer bit widths;
   pointers keep separate versions. Migration rejects unsafe field changes.
+- BTF loader return-shape fix restores migration generation; test and KVM rerun pass.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
   G's quiesce point. Stock-verifier BPF read and mutated copied `count` and the
   new field; read-back saw both increments. A concurrent write to the same FD
   stayed blocked through migration and candidate execution, then completed
   after abort resumed native count 17 in four-vCPU KVM. BTF generation rejects
-  overlapping/out-of-bounds fields. Raw: `results/m3-component-version-gate-20261004/`.
+  overlapping/out-of-bounds fields. Raw: `results/m3-component-version-api-20261004/`.
   See `VERSIONED-UPGRADE.md`. Next: publish a versioned provider and prove read/write.
