@@ -407,6 +407,26 @@ static bool lowerAuxFeature(CallBrInst *branch, StringRef body,
   return true;
 }
 
+// Machine imports may lower an alternative branch before this pass runs.
+// The declared effect reads the same boot CPU bits as the alternatives, so
+// preserve image specialization after that lowering as well.
+static bool lowerFeatureEffect(CallBase *call,
+                               const std::map<unsigned, bool> &features) {
+  auto *plain = dyn_cast<CallInst>(call);
+  Function *callee = call->getCalledFunction();
+  if (!plain || !callee || !callee->isDeclaration() ||
+      callee->getName() != "bpf_ebpfos_effect_cpu_feature" ||
+      !call->getType()->isIntegerTy(32) || call->arg_size() != 1)
+    return false;
+  auto *feature = dyn_cast<ConstantInt>(call->getArgOperand(0));
+  if (!feature || !feature->getType()->isIntegerTy(32)) return false;
+  auto present = features.find(feature->getZExtValue());
+  if (present == features.end()) return false;
+  call->replaceAllUsesWith(ConstantInt::get(call->getType(), present->second));
+  call->eraseFromParent();
+  return true;
+}
+
 // EX_TYPE_UACCESS identifies the exception handler, not the address space:
 // copy_from_kernel_nofault also uses it. A raw scalar load can address either
 // domain, so try both stock nofault readers and take the entry's fixup only
@@ -525,6 +545,10 @@ struct SectionConventions : PassInfoMixin<SectionConventions> {
         for (Instruction &instruction : make_early_inc_range(block)) {
           auto *call = dyn_cast<CallBase>(&instruction);
           if (!call) continue;
+          if (!early && lowerFeatureEffect(call, features)) {
+            changed = true;
+            continue;
+          }
           auto *old = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!old) continue;
           if (auto *branch = dyn_cast<CallBrInst>(call))

@@ -1193,3 +1193,36 @@ No native sequence, BPF object, or descriptor changed, so there was no new
 four-vCPU opcode batch or canonical rerun. **Measured movement: zero
 additional canonical roots unblocked, BPF compilations, stock-verifier
 admissions, or composed functions.**
+
+## Lowered boot-feature query specialization (2026-10-04)
+
+Three matching-image cuts exposed the remaining hub failures. The
+`switch_mm_irqs_off` cut lowered five sites and left six unmapped; codegen
+failed on `mov r8,%cr3` (0/1 objects, no verifier run). The two access-control
+roots also produced 0/2 objects: `handle_mm_fault` hit unsupported memcpy and
+named-register failures, while `arch_set_user_pkey_access` hit a WRPKRU
+`{ax}` constraint. Raw outputs are in
+`results/q-switch-mm-selected-20261004/run/` and
+`results/q-ac-pkey-selected-20261004/two-roots-coverage.tsv`.
+
+Capturing the latter root's final IR found the pass-order bug: machine imports
+had already converted its OSPKE alternative into the declared
+`bpf_ebpfos_effect_cpu_feature(516)` service. Section selection specialized
+inline asm but left that service dynamic, retaining WRPKRU on the pinned
+OSPKE=0 image. The generic section pass now folds constant queries covered
+by the target vector. Regression checks retain WRPKRU for an enabled feature,
+unknown or dynamic queries, and a local definition with the same name.
+The existing native alternative differentials still pass.
+
+A paired retry with the same compiler snapshot, image, and inputs changes
+`arch_set_user_pkey_access` from 0/1 compiled to 1/1 compiled and admitted in
+a real four-vCPU KVM guest. Raw before/after IR, logs, and the diagnostic-only
+IR recorder are under `results/q-ac-pkey-selected-20261004/`. Its generated
+entry is a two-instruction constant-return probe because the feature is
+absent and the diagnostic caller discards the source return. This function
+is outside the canonical executed set; no source execution or composed gain
+is claimed. INVPCID native testing is separately blocked by the KVM host's
+missing feature, recorded in `invpcid-capability.log`. No new opcode
+descriptor landed. **Measured movement so far: zero additional canonical
+roots unblocked, compiled, admitted, or composed; +1 diagnostic probe
+compilation/admission outside the cohort.**

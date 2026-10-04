@@ -197,6 +197,63 @@ def run_aux_case(folder, plugin, present):
     subprocess.run([str(folder / "aux-run")], check=True)
 
 
+def run_feature_effect_case(folder, plugin, present):
+    # This is the ordering observed in arch_set_user_pkey_access: machine
+    # imports have already replaced the feature callbr, leaving a WRPKRU
+    # branch that must disappear only when the image says OSPKE is absent.
+    source = '''target triple = "bpf"
+declare i32 @bpf_ebpfos_effect_cpu_feature(i32) section ".ksyms"
+define i32 @feature_gate() {
+  %enabled = call i32 @bpf_ebpfos_effect_cpu_feature(i32 516)
+  %yes = icmp ne i32 %enabled, 0
+  br i1 %yes, label %pkru, label %absent
+pkru:
+  call void asm sideeffect "wrpkru", "{ax},{cx},{dx}"(i32 0, i32 0, i32 0)
+  ret i32 0
+absent:
+  ret i32 -22
+}
+define i32 @unknown_feature() {
+  %value = call i32 @bpf_ebpfos_effect_cpu_feature(i32 999)
+  ret i32 %value
+}
+define i32 @dynamic_feature(i32 %feature) {
+  %value = call i32 @bpf_ebpfos_effect_cpu_feature(i32 %feature)
+  ret i32 %value
+}
+'''
+    (folder / "effect.ll").write_text(source)
+    (folder / "features.tsv").write_text(
+        "" if present is None else f"516\t{present}\tOSPKE\n")
+    selected_path = folder / "effect-selected.ll"
+    subprocess.run(["opt", "-load-pass-plugin=" + str(plugin),
+                    "-passes=u-section-conventions,instcombine,simplifycfg,adce,verify", "-S",
+                    str(folder / "effect.ll"), "-o", str(selected_path)],
+                   env={**os.environ, "U_SECTION_FEATURES": str(folder / "features.tsv")},
+                   check=True)
+    selected = selected_path.read_text()
+    assert ('asm sideeffect "wrpkru"' in selected) == (present != 0)
+    assert 'call i32 @bpf_ebpfos_effect_cpu_feature(i32 999)' in selected
+    assert 'call i32 @bpf_ebpfos_effect_cpu_feature(i32 %feature)' in selected
+    assert ('call i32 @bpf_ebpfos_effect_cpu_feature(i32 516)' in selected) == (present is None)
+    if present == 0:
+        assert 'ret i32 -22' in selected
+        subprocess.run(["llc", "-mtriple=bpf", "-filetype=obj", str(selected_path),
+                        "-o", str(folder / "effect.o")], check=True)
+        # A local definition with this spelling does not have the imported
+        # boot-feature service's contract and must retain its call.
+        (folder / "effect-defined.ll").write_text(source.replace(
+            'declare i32 @bpf_ebpfos_effect_cpu_feature(i32) section ".ksyms"',
+            'define i32 @bpf_ebpfos_effect_cpu_feature(i32 %bit) { ret i32 1 }'))
+        defined = subprocess.check_output(
+            ["opt", "-load-pass-plugin=" + str(plugin),
+             "-passes=u-section-conventions,verify", "-S",
+             str(folder / "effect-defined.ll"), "-o", "-"],
+            env={**os.environ, "U_SECTION_FEATURES": str(folder / "features.tsv")},
+            text=True)
+        assert 'call i32 @bpf_ebpfos_effect_cpu_feature(i32 516)' in defined
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="alt-instr-") as temporary:
         folder = Path(temporary)
@@ -224,7 +281,10 @@ def main():
         run_aux_case(folder, plugin, 0)
         run_aux_case(folder, plugin, 1)
         run_aux_case(folder, plugin, None)
-    print("alt_instr single, nested, exception-spanning, and auxiliary selection native execution: match")
+        run_feature_effect_case(folder, plugin, 0)
+        run_feature_effect_case(folder, plugin, 1)
+        run_feature_effect_case(folder, plugin, None)
+    print("alt_instr single, nested, exception-spanning, and auxiliary selection native execution: match; lowered boot-feature specialization: pass")
 
 
 if __name__ == "__main__":

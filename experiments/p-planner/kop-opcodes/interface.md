@@ -42,6 +42,13 @@ still inventories the original whole IR, so its first-reason hub counts can
 include instructions on unreachable guest-feature branches. This metadata
 alignment is not a KOperation recipe or an admission result.
 
+Machine-import lowering can replace an alternative's feature branch with
+`bpf_ebpfos_effect_cpu_feature(constant_bit)` before section selection.
+The section pass now specializes that declared boot-feature service with
+the same target feature vector. Unknown and dynamic queries remain calls.
+P must inventory the resulting live CFG: the observed unfurled OSPKE query
+kept WRPKRU in `arch_set_user_pkey_access` even on an OSPKE=0 image.
+
 `llvm.read_register.i64` and `llvm.write_register.i64` in the measured IR use
 metadata `rsp`. Map them to register-read and register-write machine operations
 with the bound `RSP` operand. They need a stack ownership and continuation
