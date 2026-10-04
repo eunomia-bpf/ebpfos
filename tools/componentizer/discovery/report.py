@@ -41,6 +41,12 @@ def render(manifest, out):
             ",".join(access["writers"]),
             ",".join(access["writer_sources"]) or "<none>")
            for c in components for offset, access in c["offset_accesses"].items()))
+    table(out / "resolved-offsets.tsv",
+          ("object_type", "bit_offset", "btf_field", "readers", "writers"),
+          ((row["object_type"], row["bit_offset"], row["btf_field"],
+            ",".join(row["readers"]) or "<none>",
+            ",".join(row["writers"]) or "<none>")
+           for row in manifest["resolved_named_offset_accesses"]))
     table(out / "out-of-bounds-offsets.tsv",
           ("object_type", "bit_offset", "btf_sizes_bits", "readers", "writers"),
           ((row["object_type"], row["bit_offset"],
@@ -130,6 +136,8 @@ def render(manifest, out):
         f"  maximum **{max(sizes)}**. Every component's count is in `components.tsv`.",
         f"- Struct fields with exact recorded accesses: **{exact_fields}**;",
         f"  **{multisource_fields}** fields have writers in multiple source files.",
+        f"  **{summary['resolved_named_offset_accesses']}** exact IR offsets resolve to a unique named BTF field;",
+        "  `resolved-offsets.tsv` records those matches.",
         f"  **{offset_accesses}** exact E2 offsets lack a BTF field name and are listed",
         "  separately in `offset-accesses.tsv`; they remain type-level writer evidence.",
         f"  **{summary['out_of_bounds_offset_accesses']}** offsets exceed their BTF object size;",
@@ -180,7 +188,7 @@ def render(manifest, out):
         "typed export/import, read/write type-version set, associated ops table,",
         "per-signature referenced object type versions,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
-        "`field-accesses.tsv`, `offset-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
+        "`field-accesses.tsv`, `offset-accesses.tsv`, `resolved-offsets.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
         "`unassigned-ops.tsv`,",
         "`callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`",
         "are generated views.",

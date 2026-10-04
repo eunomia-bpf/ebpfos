@@ -161,6 +161,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
     reads, writes = defaultdict(set), defaultdict(set)
     fields = defaultdict(lambda: defaultdict(lambda: {"readers": set(), "writers": set()}))
     out_of_bounds = defaultdict(lambda: {"readers": set(), "writers": set()})
+    resolved_offsets = defaultdict(lambda: {"readers": set(), "writers": set()})
     calls = defaultdict(set)
     for row in records(ownership, "E2IR"):
         kind = row[0]
@@ -174,6 +175,19 @@ def generate(ownership, ops, btf, bpftool, busybox):
                     if "W" in mode:
                         out_of_bounds[(struct, field)]["writers"].add(fn)
                     continue
+                matches = {(member[0], member[1], member[3])
+                           for entry in versions.get(struct, [])
+                           for member in entry["fields"]
+                           if member[2] == int(field[4:])}
+                if len(matches) == 1:
+                    name, _, bitfield_size = next(iter(matches))
+                    if name not in {"", "(anon)"} and not bitfield_size:
+                        access = resolved_offsets[(struct, field, name)]
+                        if "R" in mode:
+                            access["readers"].add(fn)
+                        if "W" in mode:
+                            access["writers"].add(fn)
+                        field = name
             if "R" in mode:
                 reads[fn].add(struct)
                 fields[struct][field]["readers"].add(fn)
@@ -515,6 +529,10 @@ def generate(ownership, ops, btf, bpftool, busybox):
                          "readers": sorted(access["readers"]),
                          "writers": sorted(access["writers"])}
                         for (struct, field), access in sorted(out_of_bounds.items())]
+    named_offsets = [{"object_type": struct, "bit_offset": int(offset[4:]),
+                      "btf_field": field, "readers": sorted(access["readers"]),
+                      "writers": sorted(access["writers"])}
+                     for (struct, offset, field), access in sorted(resolved_offsets.items())]
     summary = {
         "component_candidates": len(components),
         "single_source_candidates": sum(c["ownership"] == "single_source_candidate"
@@ -551,6 +569,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
             for group in assignments.values() for t in group),
         "unversioned_ir_writer_types": unversioned,
         "out_of_bounds_offset_accesses": len(excluded_offsets),
+        "resolved_named_offset_accesses": len(named_offsets),
         "typedef_struct_aliases": sum(
             "layout_btf_id" in entry for entries in versions.values() for entry in entries),
         "cross_component_import_edges": len(cross),
@@ -579,6 +598,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,
             "out_of_bounds_offset_accesses": excluded_offsets,
+            "resolved_named_offset_accesses": named_offsets,
             "unassigned_ops_tables": ambiguous_tables,
             "cross_component_imports": sorted(cross), "busybox": busybox_rows,
             "unresolved_cross_component_imports": sorted(unresolved_cross),

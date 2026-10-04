@@ -12,13 +12,13 @@
 - Opaque direct stores plus BTF table fields, registrar writes and callback
   object types resolve 12 tables: 2 new owners, 5 corrected owners. Raw:
   `results/m3-component-opaque-registration-20261004/comparison.json`.
-- BTF binding fields disambiguate three `syscore_ops` initializers; no prior
-  owner changes. Raw: `results/m3-component-field-inferred-tables-20261004/comparison.json`.
 - BTF byte offsets reveal `idle_sched_class` writes two object types, so it
   loses its sole owner. Raw: `results/m3-component-offset-field-match-20261004/comparison.json`.
-- 7,896 BTF-named fields and 287 in-bounds E2 offsets remain; 61 out-of-bounds
-  offsets are reported but excluded as ownership evidence. This removes one
-  component and three BusyBox assignments. Raw: `results/m3-component-offset-bounds-20261004/comparison.json`.
+- 38 exact IR offsets resolve to named BTF fields, adding 25 named accesses:
+  7,921 named fields and 262 unresolved in-bounds offsets remain. Raw:
+  `results/m3-component-named-offsets-20261004/comparison.json`.
+- 61 out-of-bounds offsets remain excluded; the bounds fix removed one
+  component and three BusyBox assignments.
 - 14,730 cross-component imports have matching BTF function types; 174 remain
   unresolved. 571/1,031 BusyBox functions map to a candidate; 233 map to more
   than one; 460 remain unassigned. Typedef aliases added eight components and
@@ -36,5 +36,4 @@
   stayed blocked through migration and candidate execution, then completed
   after abort resumed native count 17 in four-vCPU KVM. BTF generation rejects
   overlapping/out-of-bounds fields. Raw: `results/m3-component-version-gate-20261004/`.
-  See `VERSIONED-UPGRADE.md`.
-- Next: publish a versioned provider and prove read/write; current trial stages and aborts.
+  See `VERSIONED-UPGRADE.md`. Next: publish a versioned provider and prove read/write.
