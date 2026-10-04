@@ -12,23 +12,24 @@ kernel functions a BusyBox run executes (one canonical matching-image set,
 `experiments/m2-busybox-set/STATUS.md`), how many compile to BPF, pass the
 stock verifier, and run composed in KVM with output identical to native.
 
-## Current numbers (2026-10-03)
+## Current numbers (2026-10-04)
 
-- Canonical 999-function matching-image set: the latest pinned P/U/Q round
-  compiles 260 to BPF and admits 101 on the stock verifier
+- Canonical 999-function matching-image set: the latest completed pinned U
+  round (`c7172f31`) compiles 260 to BPF and admits 101 on the stock verifier
   (`experiments/m2-busybox-set/STATUS.md`). The prior 993-function set used a
   different image and is not comparable.
 - U's guest-feature-aware section pass gains one verifier admission over the
-  comparable section-off round (260/101 versus 260/100). The later P/Q round
-  remains 260/101, with no per-function codegen or admission changes.
+  comparable section-off round (260/101 versus 260/100). Later P/U/Q rounds
+  through `c7172f31` remain 260/101; P changed five first-failure classes
+  without changing codegen or admission.
 - Earlier composed run: 4 verified functions with 32-bit integer interfaces replaced
   their native versions in a 4-vCPU KVM BusyBox run; output identical to
   native (`experiments/m2-busybox-set/composed-oracle.md`).
 - Pipe-write call path (`experiments/m2-busybox-set/slice.md`): 4/16
   compiled, 3/16 verified.
-- Residue: 676 stop at `unmapped_x86_operation`; 159 compile but are
-  unadmitted (75 `unresolved_external_btf`, 33 pointer type, 31 invalid
-  access, 12 unknown opcode, and eight other first failures).
+- Residue: 671 stop at `unmapped_x86_operation`; 159 compile but are
+  unadmitted (75 `unresolved_external_btf`, 34 pointer type, 31 invalid
+  access, 12 unknown opcode, and seven other first failures).
 
 ## Current plan: lift inline assembly generically
 
@@ -46,8 +47,8 @@ pass order:
    selects the variant for the target CPU's feature bits; `__ex_table` becomes
    a fault-tolerant access plus a fixup branch; for fuller configs,
    `__jump_table` reads the key and branches and `__bug_table` becomes a warn
-   call or a trap. Static calls (63 of 73 missing-BTF first failures in the
-   latest measured snapshot) are
+   call or a trap. Static calls (63 of 73 missing-BTF first failures in an
+   earlier snapshot) are
    indirect calls through their key and belong to lane I.
 2. Instruction lifter (P): each template is parsed with LLVM's X86 MC parser
    and translated per opcode into IR; LOCK read-modify-write becomes atomics,

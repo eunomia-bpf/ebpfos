@@ -5,7 +5,9 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 
 
 LANE = Path(__file__).resolve().parent
@@ -17,6 +19,26 @@ def digest(path):
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             value.update(block)
     return value.hexdigest()
+
+
+def retain_input(path, expected, cached):
+    """Keep a verified copy when the source is on temporary storage."""
+    if path.is_file():
+        if digest(path) != expected:
+            raise SystemExit(f"canonical input differs: {path}")
+        if not cached.is_file() or digest(cached) != expected:
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            temporary = cached.with_name(f"{cached.name}.{os.getpid()}.tmp")
+            try:
+                shutil.copyfile(path, temporary)
+                if digest(temporary) != expected:
+                    raise SystemExit(f"canonical input changed while copying: {path}")
+                temporary.replace(cached)
+            finally:
+                temporary.unlink(missing_ok=True)
+    if not cached.is_file() or digest(cached) != expected:
+        raise SystemExit(f"canonical input unavailable: {path} or {cached}")
+    return cached
 
 
 def selection():
@@ -38,10 +60,16 @@ def main():
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--ir", type=Path, required=True)
     parser.add_argument("--functions-out", type=Path)
+    parser.add_argument("--cache-dir", type=Path,
+                        help="retain the image and IR outside temporary storage")
     args = parser.parse_args()
     manifest, names = selection()
     for label, path in (("image", args.image), ("ir", args.ir)):
-        if digest(path) != manifest[label + "_sha256"]:
+        expected = manifest[label + "_sha256"]
+        if args.cache_dir:
+            cached = args.cache_dir / ("image.bzImage" if label == "image" else "linked-ir.bc")
+            retain_input(path, expected, cached)
+        elif digest(path) != expected:
             raise SystemExit(f"{label} differs from the canonical matching-image set")
     if args.functions_out:
         args.functions_out.write_text("".join(name + "\n" for name in names))

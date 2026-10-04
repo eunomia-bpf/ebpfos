@@ -52,8 +52,14 @@ if [ -n "${M2_SECTION_FEATURES:-}" ]; then
   fi
   M2_SECTION_FEATURES=$raw/section-features.tsv
 fi
+cache_dir=$root/.build/m2-busybox-canonical
 python3 "$root/experiments/m2-busybox-set/canonical.py" \
-  --ir "$ir" --image "$image" --functions-out "$raw/functions.txt"
+  --ir "$ir" --image "$image" --cache-dir "$cache_dir" \
+  --functions-out "$raw/functions.txt"
+if [ ! -f "$raw/coverage.tsv" ] || [ ! -f "$ir" ] || [ ! -f "$image" ]; then
+  ir=$cache_dir/linked-ir.bc
+  image=$cache_dir/image.bzImage
+fi
 python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
   --table "$table" \
   --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
