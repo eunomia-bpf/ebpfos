@@ -2,9 +2,11 @@
 """Load an existing cut cohort in one kernel image with real KVM batches."""
 import argparse
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -17,6 +19,11 @@ from run import guest_results  # noqa: E402
 def loaded(ident, detail):
     # A successful load and completed case are the admission result. Console
     # printk can splice text into the runner's human-readable PROGRAM line.
+    # It can also splice the LOAD_RESULT and case-return lines. The first
+    # complete PROGRAM result is printed after bpf_object__load() returns.
+    program = re.search(r"(?m)^PROGRAM f_probe_entry (PASS|FAIL) fd=-?\d+$", detail)
+    if program:
+        return program.group(1) == "PASS"
     return ("LOAD_RESULT 0" in detail and
             f"F_CASE_RC {ident}__unit__closure 0" in detail)
 
@@ -27,7 +34,10 @@ def main():
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--batch", type=int, default=100)
+    parser.add_argument("--reuse-logs", action="store_true",
+                        help="reparse completed matching guest batches")
     args = parser.parse_args()
+    image_hash = hashlib.sha256(args.image.read_bytes()).hexdigest()
     source = list(csv.DictReader((args.cut / "coverage.tsv").open(), delimiter="\t"))
     compiled = [row for row in source if row["bpf_codegen"] == "pass"]
     bindings = {}
@@ -47,13 +57,19 @@ def main():
                 (args.cut / "objects" / (row["id"] + ".o")).resolve())
             cases.append({"unit": row["id"], "function": "unit",
                           "mode": "closure", "object": obj})
-        (folder / "cases.json").write_text(json.dumps(cases) + "\n")
-        env = {**os.environ, "F_USE_L1": "1", "F_CASE_TIMEOUT": "60",
-               "F_LIBBPF_STATIC": str((ROOT / ".build/libbpf-syscall-probe/build/libbpf.a"))}
-        with (folder / "driver.log").open("w") as log:
-            subprocess.run(["sh", str(ROOT / "experiments/f-per-function/run-kvm.sh"),
-                            str(folder), str(args.image.resolve())], cwd=ROOT,
-                           env=env, stdout=log, stderr=subprocess.STDOUT)
+        if args.reuse_logs:
+            if json.loads((folder / "cases.json").read_text()) != cases:
+                raise RuntimeError(f"guest {number} cases differ from selected objects")
+            if (folder / "kernel-image.sha256").read_text().split()[0] != image_hash:
+                raise RuntimeError(f"guest {number} used a different kernel image")
+        else:
+            (folder / "cases.json").write_text(json.dumps(cases) + "\n")
+            env = {**os.environ, "F_USE_L1": "1", "F_CASE_TIMEOUT": "60",
+                   "F_LIBBPF_STATIC": str((ROOT / ".build/libbpf-syscall-probe/build/libbpf.a"))}
+            with (folder / "driver.log").open("w") as log:
+                subprocess.run(["sh", str(ROOT / "experiments/f-per-function/run-kvm.sh"),
+                                str(folder), str(args.image.resolve())], cwd=ROOT,
+                               env=env, stdout=log, stderr=subprocess.STDOUT)
         raw = (folder / "guest.log").read_text(errors="replace")
         if "F_GUEST_BEGIN" not in raw or "F_GUEST_END" not in raw:
             raise RuntimeError(f"guest {number} did not complete its cases")

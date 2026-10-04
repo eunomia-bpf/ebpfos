@@ -32,6 +32,9 @@
   admission is unchanged; native permission 277, map lease 20, KOperation 0.
   The 276/277 difference is one formerly interrupted terminal. Raw:
   `results/u-cut-barriers-20261004/`; see `CUT-BARRIERS.md`.
+- Exact denied-import/provider matching admits `vfs_create_mount`: the full
+  KVM cut is **868/176**, native permission 276, map lease 20, KOperation 0.
+  Raw: `results/u-provider-tail-20261004/`; see `PROVIDER-TAIL.md`.
 - Next: typed pointer imports with lifetime contracts and missing-BTF
   fallbacks, then composed execution. Synthetic-entry admission is not live
   execution; arena isolation is not verification.
