@@ -800,3 +800,34 @@ movement attributable to this landing: one additional BPF-compiled root in
 the focused canonical cut, zero additional stock-verifier admissions, zero
 additional composed BusyBox functions, and zero first-reason hub roots
 unblocked in the ordinary standard closure.**
+
+## Image-bound opcode preflight (2026-10-04)
+
+The compiler's inventory and lowering now share the same LLVM MC predicate
+for balanced `PUSHF64`/`POP64r` and scalar-address `INVLPG`. Inventory writes
+an indexed ready sidecar only when the matching image supplies the descriptor
+BTF ID. Preflight skips that individual callsite, leaving any duplicate
+unbound form blocked. The fixture checks the positive forms, extra-instruction
+rejection, missing IDs, and duplicate-row isolation. The opcode bytes and L1
+descriptors did not change. This code landed in parent commit `d3a743d9`.
+
+On the pinned canonical image (SHA256
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`),
+387 balanced flag-read callsites have an image-bound ready record. The image
+lacks the current scalar-address INVLPG descriptor, so none of its sites is
+marked ready. With the identical graph, machine table, and 1,031 executed
+roots, direct unmapped functions fell from 1,112 to 999 and blocked closures
+from 12,586 to 12,583. Canonical roots blocked at preflight remained 737;
+the first-reason `switch_mm_irqs_off` and TLB hub counts did not move.
+
+The complete matching-image standard-closure rerun at `d3a743d9` compiled
+265/1,031 BPF objects and admitted 95 in three real four-vCPU KVM guest
+batches. The 84-case dead-entry BTF retry compiled 84 and admitted six more,
+giving 101/1,031 stock-verifier admissions after merging. These equal the
+previous standard-closure totals. Raw compiler, verifier, boot, input hashes,
+ready sidecar, and coverage output are in
+`results/q-kop-ready-canonical-20261004/standard/`; the console summary is
+`results/q-kop-ready-canonical-20261004/run.log`. The rerun did not measure
+composed BusyBox execution. **Measured movement: zero newly compiled roots,
+zero newly verifier-admitted roots, zero newly composed functions, and zero
+newly unblocked canonical roots.**
