@@ -26,6 +26,11 @@ def rows(path):
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
+def original_ir(run, inputs):
+    origin = run / "indirect-origin.json"
+    return json.loads(origin.read_text())["ir"] if origin.exists() else inputs["ir"]
+
+
 @cache
 def encoded_opcode(line):
     if not re.fullmatch(r"\.byte\s+(?:0x[0-9a-fA-F]+\s*,\s*)*0x[0-9a-fA-F]+", line):
@@ -94,7 +99,7 @@ def main():
     manifest, names = selection()
     inputs = json.loads((run / "inputs.json").read_text())
     if digest(Path(inputs["image"])) != manifest["image_sha256"] or \
-            digest(Path(inputs["ir"])) != manifest["ir_sha256"]:
+            digest(Path(original_ir(run, inputs))) != manifest["ir_sha256"]:
         raise SystemExit("census image or linked IR differs from canonical set")
     selected = next((run / suffix for suffix in
                      ("root-retry-merged", "abi-memory-merged", "btf-merged")
@@ -140,7 +145,7 @@ def main():
         previous_run = args.previous_run.resolve()
         previous_inputs = json.loads((previous_run / "inputs.json").read_text())
         if digest(Path(previous_inputs["image"])) != manifest["image_sha256"] or \
-                digest(Path(previous_inputs["ir"])) != manifest["ir_sha256"]:
+                digest(Path(original_ir(previous_run, previous_inputs))) != manifest["ir_sha256"]:
             raise SystemExit("previous round used a different image or linked IR")
         previous = next((previous_run / suffix for suffix in
                          ("root-retry-merged", "abi-memory-merged", "btf-merged")

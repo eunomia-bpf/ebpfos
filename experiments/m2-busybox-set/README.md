@@ -72,6 +72,13 @@ rows and four-vCPU guest completion before comparing subsystem counts and
 first failures. The rerun uses the saved IR/image, not the traced BusyBox
 image; `current.md` describes the comparison and its limits.
 
+For the canonical matching-image set, set `M2_TYPED_DISPATCH_PLUGIN` to lane I's
+built pass and `M2_NATIVE_ADDRESSES` to the native symbol-address table for
+that exact guest image before invoking `run-current.sh`. This selects the
+typed-dispatch adapter before the ordinary ABI pass for both the initial and
+BTF-retry batches. `record-round.py` checks the original linked IR recorded by
+the adapter; ordinary rounds continue through the standard driver.
+
 ## Matching-image LTO execution set
 
 `same-image.md` removes the trace-to-LTO configuration mismatch. Build a
