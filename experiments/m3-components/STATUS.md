@@ -5,7 +5,8 @@
   raw analyzer output is `results/m3-component-discovery-20261004/`.
 - 1,227 versioned candidate components; 812 have exact writers in one source
   file and 415 are shared/unresolved. 633 ops tables associated; 1,987 have
-  no unique exact-writer overlap. 15,193 candidate cross-component import edges.
+  no unique exact-writer overlap. 15,005 cross-component imports have matching
+  BTF function types; 188 candidate edges lack a BTF type and stay unresolved.
 - 570/1,031 BusyBox functions map to at least one candidate; 236 map to more
   than one; 461 remain unassigned. No replacement or execution claim.
 - Generated add-field migration from two BTF layouts staged a live eventfd at

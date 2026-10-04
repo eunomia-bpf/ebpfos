@@ -10,8 +10,8 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   maximum **957**. Every component's count is in `components.tsv`.
 - Associated ops tables: **633**; unassigned or tied tables:
   **1987**.
-- Candidate cross-component import edges: **15193**
-  (source component, destination component, symbol).
+- BTF-typed cross-component import edges: **15005**;
+  unresolved type edges: **188**.
 - BusyBox functions assigned to at least one candidate: **570/1031**;
   assigned to multiple: **236**;
   unassigned: **461**.
@@ -41,7 +41,9 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 `manifest.json.gz` holds every BTF struct layout hash, component member,
 typed export/import, read/write type-version set, associated ops table,
 cross-component import edge and BusyBox assignment. `components.tsv`,
-`cross-imports.tsv`, `shared-types.tsv` and `busybox.tsv` are generated views.
+`cross-imports.tsv`, `unresolved-imports.tsv`, `shared-types.tsv` and
+`busybox.tsv` are generated views. Cross-component binding requires
+a matching BTF function prototype; unresolved edges are kept separate.
 
 Exact IR writes are candidate ownership evidence. A single source file,
 table-slot overlap or BTF type match does not prove exclusive ownership,

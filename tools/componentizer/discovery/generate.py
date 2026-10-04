@@ -54,7 +54,7 @@ def load_btf(bpftool, path):
                       for m in item.get("members", [])]
             return json.dumps([kind, item["size"], fields], separators=(",", ":"))
         if kind == "FUNC_PROTO":
-            params = [(p["name"], shape(p["type_id"], visiting))
+            params = [shape(p["type_id"], visiting)
                       for p in item.get("params", [])]
             return json.dumps(["fn", shape(item["ret_type_id"], visiting), params],
                               separators=(",", ":"))
@@ -181,15 +181,29 @@ def generate(ownership, ops, btf, bpftool, busybox):
         components.append(component)
 
     memberships = defaultdict(list)
+    exported_types = {}
     for component in components:
+        exported_types[component["id"]] = {
+            item["symbol"]: {entry["prototype"] for entry in item["btf"]}
+            for item in component["exports"]}
         for fn in component["member_functions"]:
             memberships[fn].append(component["id"])
-    cross = set()
+    cross, unresolved_cross = set(), set()
     for component in components:
         for item in component["imports"]:
             for destination in memberships[item["symbol"]]:
-                if destination != component["id"]:
-                    cross.add((component["id"], destination, item["symbol"]))
+                if destination == component["id"]:
+                    continue
+                typed = {entry["prototype"] for entry in item["btf"]}
+                exported = exported_types[destination][item["symbol"]]
+                matched = typed & exported
+                if matched:
+                    for prototype in matched:
+                        cross.add((component["id"], destination, item["symbol"], prototype))
+                else:
+                    unresolved_cross.add((component["id"], destination, item["symbol"],
+                                          "missing_btf_type" if not typed or not exported
+                                          else "btf_type_mismatch"))
     with busybox.open() as stream:
         executed = [row["function"] for row in csv.DictReader(stream, delimiter="\t")]
     busybox_rows = [{"function": fn, "components": sorted(memberships[fn])}
@@ -203,6 +217,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "unassigned_ops_tables": len(ambiguous_tables),
         "unversioned_ir_writer_types": unversioned,
         "cross_component_import_edges": len(cross),
+        "unresolved_cross_component_import_edges": len(unresolved_cross),
         "member_functions_per_component": {c["id"]: len(c["member_functions"])
                                            for c in components},
         "busybox_functions": len(executed),
@@ -216,6 +231,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
             "type_versions": dict(sorted(versions.items())), "components": components,
             "unassigned_ops_tables": ambiguous_tables,
             "cross_component_imports": sorted(cross), "busybox": busybox_rows,
+            "unresolved_cross_component_imports": sorted(unresolved_cross),
             "summary": summary}
 
 

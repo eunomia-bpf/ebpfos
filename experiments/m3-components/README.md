@@ -37,6 +37,11 @@ proof of exclusive ownership; aliases, pointer escapes, synchronization and
 lifetime remain separate obligations. No KVM execution is implied by this
 static inventory.
 
+Cross-component imports match an exported symbol and its BTF function type.
+The generated `unresolved-imports.tsv` keeps candidate edges without a BTF
+type separate; `cross-imports.tsv` includes the matched prototype. Parameter
+names are omitted from function types because they do not change the call ABI.
+
 ## BTF versioned live-state trial
 
 Run `sh experiments/m3-components/run-version-kvm.sh`. It reuses G's existing

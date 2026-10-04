@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from generate import generate
+from generate import generate, load_btf
 
 
 def fixture(directory, extra_field):
@@ -22,6 +22,11 @@ def fixture(directory, extra_field):
          "params": [{"name": "state", "type_id": 2}]},
         {"id": 4, "kind": "FUNC", "name": "write_state", "type_id": 3},
         {"id": 5, "kind": "FUNC", "name": "read_state", "type_id": 3},
+        {"id": 6, "kind": "STRUCT", "name": "other", "size": 4,
+         "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
+        {"id": 7, "kind": "FUNC", "name": "write_other", "type_id": 3},
+        {"id": 8, "kind": "STRUCT", "name": "missing", "size": 4,
+         "members": [{"name": "value", "type_id": 1, "bits_offset": 0}]},
     ]}))
     return path
 
@@ -42,22 +47,43 @@ def main():
             "E2IR\taccess\tunit\twrite_state\tstate\tvalue\tW\texact\tfile.c:1\t-\tdef\n"
             "E2IR\taccess\tunit\tread_state\tstate\tvalue\tR\texact\tfile.c:2\t-\tuse\n"
             "E2IR\taccess\tunit\tread_state\tstate\tvalue\tW\tmay-alias\tfile.c:2\t-\tdef\n"
-            "E2IR\tcall\tunit\twrite_state\tread_state\n")
+            "E2IR\taccess\tunit\twrite_other\tother\tvalue\tW\texact\tfile.c:3\t-\tdef\n"
+            "E2IR\taccess\tunit\twrite_missing\tmissing\tvalue\tW\texact\tfile.c:4\t-\tdef\n"
+            "E2IR\tcall\tunit\twrite_state\tread_state\n"
+            "E2IR\tcall\tunit\twrite_state\twrite_other\n"
+            "E2IR\tcall\tunit\twrite_state\twrite_missing\n")
         (ops / "unit.tsv").write_text(
             "PPLAN\tfunction_source\tunit\twrite_state\t/src/driver/file.c\n"
             "PPLAN\tfunction_source\tunit\tread_state\t/src/driver/file.c\n"
+            "PPLAN\tfunction_source\tunit\twrite_other\t/src/driver/other.c\n"
+            "PPLAN\tfunction_source\tunit\twrite_missing\t/src/driver/missing.c\n"
             "PPLAN\ttable\tunit\tstate_ops\tstruct.state_ops\t0\twrite_state\n"
             "PPLAN\ttable_use\tunit\twrite_state\tstate_ops\tstore\tstruct.state\t0\t0\t8\n")
         busybox = root / "busybox.tsv"
-        busybox.write_text("function\nwrite_state\nread_state\n")
+        busybox.write_text("function\nwrite_state\nread_state\nwrite_other\nwrite_missing\n")
         old = generate(ownership, ops, fixture(root, False), bpftool, busybox)
         new = generate(ownership, ops, fixture(root, True), bpftool, busybox)
-        assert old["summary"]["component_candidates"] == 1
-        assert old["summary"]["busybox_in_one_or_more_components"] == 1
-        component = old["components"][0]
+        renamed = json.loads((root / "old.json").read_text())
+        renamed["types"][2]["params"][0]["name"] = "renamed_argument"
+        renamed_path = root / "renamed.json"
+        renamed_path.write_text(json.dumps(renamed))
+        assert load_btf(bpftool, root / "old.json")[0] == \
+            load_btf(bpftool, renamed_path)[0]
+        assert load_btf(bpftool, root / "old.json")[1] == \
+            load_btf(bpftool, renamed_path)[1]
+        assert old["summary"]["component_candidates"] == 3
+        assert old["summary"]["busybox_in_one_or_more_components"] == 3
+        assert old["summary"]["cross_component_import_edges"] == 1
+        assert old["summary"]["unresolved_cross_component_import_edges"] == 1
+        assert old["cross_component_imports"][0][:3] == \
+            ("struct:state", "struct:other", "write_other")
+        assert old["unresolved_cross_component_imports"][0] == \
+            ("struct:state", "struct:missing", "write_missing", "missing_btf_type")
+        component = next(c for c in old["components"] if c["object_type"] == "state")
         assert component["writer_functions"] == ["write_state"]
         assert component["ops_tables"][0]["symbol"] == "state_ops"
-        assert component["owned_type_version"] != new["components"][0]["owned_type_version"]
+        new_component = next(c for c in new["components"] if c["object_type"] == "state")
+        assert component["owned_type_version"] != new_component["owned_type_version"]
         assert new["type_versions"]["state"][0]["fields"][1][0] == "generation"
     print("BTF added-field version and exact-write grouping: OK")
 
