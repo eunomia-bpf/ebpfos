@@ -117,6 +117,8 @@ def main():
                         help="committed P, U, Q, I, or V change that triggered this rerun")
     parser.add_argument("--previous-run", type=Path,
                         help="preceding full round on this same image and function set")
+    parser.add_argument("--hub-table", type=Path,
+                        help="preflight hub ranking for this round")
     args = parser.parse_args()
     run = args.run.resolve()
     manifest, names = selection()
@@ -153,6 +155,20 @@ def main():
     split = x86_residue(run, coverage)
     if sum(split.values()) != failures["unmapped_x86_operation"]:
         raise SystemExit("x86 residue split does not add up")
+    hub_link = ""
+    if args.hub_table:
+        hubs = rows(args.hub_table)
+        reasons = {row["id"]: row["reason_function"]
+                   for row in rows(run / "preflight.tsv")}
+        actual = Counter(reasons.get(row["id"], "") for row in coverage
+                         if row["first_failure"] == "unmapped_x86_operation")
+        expected = {row["blocking_callee"]: int(row["roots_blocked"])
+                    for row in hubs}
+        if actual != expected:
+            raise SystemExit("hub table does not match this round's x86 blockers")
+        hub_link = (f"[hub table](hubs/{args.hub_table.name}), "
+                    if args.hub_table.parent.resolve() == (LANE / "hubs").resolve()
+                    else f"hub table `{args.hub_table}`, ")
     split_path = LANE / "residue" / (landing[:12] + ".tsv")
     split_path.parent.mkdir(exist_ok=True)
     with split_path.open("w", newline="") as stream:
@@ -203,6 +219,7 @@ def main():
             f"{change}; "
             f"first failures: {residue}; x86 opcode/section "
             f"split: {leading} ([all](residue/{split_path.name})); "
+            f"{hub_link}"
             f"denied native imports: {import_rejections} load cases; "
             f"{native_sites}"
             f"{len(guests)} four-vCPU KVM batches; raw `{run.relative_to(ROOT)}`. "
