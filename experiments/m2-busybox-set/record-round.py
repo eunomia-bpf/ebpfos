@@ -124,6 +124,10 @@ def main():
                         help="preceding full round on this same image and function set")
     parser.add_argument("--hub-table", type=Path,
                         help="preflight hub ranking for this round")
+    parser.add_argument("--source-objects", type=Path,
+                        help="published selected objects, otherwise use coverage evidence")
+    parser.add_argument("--composed-log", type=Path,
+                        help="latest completed BusyBox composed guest; label its separate image")
     args = parser.parse_args()
     run = args.run.resolve()
     manifest, names = selection()
@@ -182,6 +186,27 @@ def main():
         writer.writerows(sorted(split.items(), key=lambda item: (-item[1], item[0])))
     compiled = sum(row["bpf_codegen"] == "pass" for row in coverage)
     verified = sum(row["verified"] == "pass" for row in coverage)
+    audit_path = run / "source-bodies.tsv"
+    audit_command = ["python3", str(LANE / "audit-source-bodies.py"),
+                     "--coverage", str(selected / "coverage.tsv"),
+                     "--output", str(audit_path)]
+    if args.source_objects:
+        audit_command += ["--objects", str(args.source_objects)]
+    subprocess.run(audit_command, check=True)
+    audit_counts = Counter(row["status"] for row in rows(audit_path))
+    admission_split = (f"source-bearing admissions {audit_counts['source_body']}, "
+                       f"probe-only {audit_counts['probe_only']}, "
+                       f"other {dict((key, count) for key, count in audit_counts.items() if key not in ('source_body', 'probe_only'))}; ")
+    composition = "composed functions and admission gap unmeasured; "
+    if args.composed_log:
+        composed_log = args.composed_log.read_text(errors="replace")
+        matches = re.findall(r"(?m)^COMPOSED_RESULT\b[^\n]*\bsubstituted=(\d+)\b", composed_log)
+        if not matches or "COMPOSED_GUEST_EXIT 0" not in composed_log:
+            raise SystemExit("composed guest has no completed successful result")
+        composed = int(matches[-1])
+        composition = (f"latest separate route-image composed functions {composed}, "
+                       f"source-bearing admission gap {audit_counts['source_body'] - composed}; "
+                       f"composed raw `{args.composed_log}`; ")
     baseline = rows(run / "coverage.tsv")
     baseline_compiled = sum(row["bpf_codegen"] == "pass" for row in baseline)
     baseline_verified = sum(row["verified"] == "pass" for row in baseline)
@@ -222,7 +247,7 @@ def main():
                     f"in admitted objects; "
                     if cut and not (run / "indirect-origin.json").exists()
                     else "")
-    line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/{len(names)}**, stock verified "
+    line = (f"- `{landing[:12]}` ({identity}): compiled **{compiled}/{len(names)}**, reported loader admissions "
             f"**{verified}/{len(names)}** (ordinary {baseline_compiled}/{baseline_verified}; "
             f"dead-entry retry {compiled-baseline_compiled:+d}/{verified-baseline_verified:+d})"
             f"{change}; "
@@ -230,6 +255,7 @@ def main():
             f"split: {leading} ([all](residue/{split_path.name})); "
             f"{hub_link}"
             f"denied native imports: {import_rejections} load cases; "
+            f"{admission_split}{composition}"
             f"{native_sites}"
             f"{len(guests)} four-vCPU KVM batches; raw `{run.relative_to(ROOT)}`. "
             "Arena compat isolates; it does not verify.\n")

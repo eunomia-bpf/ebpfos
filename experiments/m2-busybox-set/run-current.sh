@@ -198,5 +198,8 @@ if [ -n "${M2_ROOT_RETRY_REVISION:-}" ]; then
       "$@" --checked-output-root-revision "$M2_ROOT_RETRY_REVISION"
     python3 "$root/experiments/m2-busybox-set/select-root-retry.py" \
       select "$current" "$raw/root-retry" "$raw/root-retry-merged"
+    current=$raw/root-retry-merged
   fi
 fi
+python3 "$root/experiments/m2-busybox-set/audit-source-bodies.py" \
+  --coverage "$current/coverage.tsv" --output "$raw/source-bodies.tsv"
