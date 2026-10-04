@@ -136,3 +136,26 @@ generic compilation rule can admit one, but it rules out treating BTF
 metadata alone as the missing rule for this measured cluster. The cohort
 remains **867 compiled / 167 admitted**, with **72 (a) first-failure
 candidates / 53 (b) observed first barriers**, plus 575 other failures.
+
+## Typed entry with the existing native-import source fallback
+
+The first typed-entry test left denied native imports as a later barrier.
+I reran the same 125 memory/type roots in four-vCPU KVM with the existing
+generic `--denied-native-imports` source fallback and its matching-image
+preflight-safe filter (`denied-third-union.txt`). All roots used the same
+pinned image, cut splitter, BTF entry, and compiler revisions as the prior
+typed-entry trial. Raw coverage, emitted objects and guest logs are in
+`results/v-type-proof-20261004/fentry-denied/run/`.
+
+This variant compiled **77/125** and the stock verifier admitted **0/77**.
+Within the 72 first-failure (a) candidates, **45** compiled and **0** were
+admitted. Expanding imported source exposed 34 unmapped inline-assembly
+first failures and eight LLVM errors; among the compiled objects the first
+failures were 35 general verifier rejects, 25 pointer-type rejects, 12
+invalid accesses, four unresolved extern BTF names, and one libbpf load
+failure. The per-root selector therefore has no verified object to add.
+The measured 1,031-function result remains **867 compiled / 167 admitted**,
+with **72 (a) first-failure candidates / 53 (b) observed first barriers**
+and 575 other failures. No composed execution was claimed. This paired
+trial confirms that the prior zero admission was not solely caused by the
+denied-import barrier; it does not justify retyping map-loaded scalars.
