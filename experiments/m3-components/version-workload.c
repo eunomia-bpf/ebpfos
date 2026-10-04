@@ -5,7 +5,9 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/ebpfos_fops_route.h>
+#include <pthread.h>
 #include <stdint.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,6 +20,24 @@
 
 #define BLOB_BYTES 4096
 #define HANDLE 1003
+
+struct gated_write {
+	int fd;
+	uint64_t value;
+	ssize_t result;
+	atomic_int started;
+	atomic_int done;
+};
+
+static void *write_while_quiesced(void *opaque)
+{
+	struct gated_write *call = opaque;
+
+	atomic_store(&call->started, 1);
+	call->result = write(call->fd, &call->value, sizeof(call->value));
+	atomic_store(&call->done, 1);
+	return NULL;
+}
 
 static int route_call(int control, int fd, unsigned long command, uint32_t flags)
 {
@@ -81,12 +101,14 @@ int main(void)
 {
 	struct gm_live_arena live;
 	struct g_export_request request = {};
+	struct gated_write call = {};
+	pthread_t writer;
 	unsigned char *original = NULL, *upgraded = NULL;
 	uint32_t origin = 0, relative, used;
 	uint64_t epoch = 0x12345678, initial_count = 17, zero = 0, count = 0;
 	uint64_t copied_count = 0, migrated_count = 0;
 	int route = -1, migrate = -1, fd = -1, rc = 1;
-	int attached = 0, quiesced = 0;
+	int attached = 0, quiesced = 0, writer_started = 0, join_error;
 
 	if (GM_ADDED_SIZE != sizeof(epoch) ||
 	    GM_OBSERVED_SIZE != sizeof(copied_count) ||
@@ -105,6 +127,14 @@ int main(void)
 	attached = 1;
 	if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_QUIESCE, 0)) goto out;
 	quiesced = 1;
+	call.fd = fd;
+	if (pthread_create(&writer, NULL, write_while_quiesced, &call)) goto out;
+	writer_started = 1;
+	for (int i = 0; i < 1000 && !atomic_load(&call.started); i++) usleep(1000);
+	if (!atomic_load(&call.started)) goto out;
+	usleep(50000);
+	if (atomic_load(&call.done)) goto out;
+	printf("G_VERSION_GATE queued=1 blocked=1\n");
 	request = (struct g_export_request){.fd = fd, .origin = origin,
 		.capacity = BLOB_BYTES, .data = (uintptr_t)original};
 	if (ioctl(migrate, G_EXPORT, &request)) goto out;
@@ -138,10 +168,15 @@ int main(void)
 	printf("G_VERSION_STAGE old=%s new=%s old_bytes=%u new_bytes=%u root=%u\n",
 	       GM_FROM_VERSION, GM_TO_VERSION, request.used, used,
 	       request.root_offset);
+	if (atomic_load(&call.done)) goto out;
 	/* Abort candidate publication; the authoritative native object is retained. */
 	if (ioctl(migrate, G_RELEASE)) goto out;
 	if (route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0)) goto out;
 	quiesced = 0;
+	join_error = pthread_join(writer, NULL);
+	writer_started = 0;
+	if (join_error || call.result != (ssize_t)sizeof(call.value)) goto out;
+	printf("G_VERSION_GATE released=1 zero_write=%zd\n", call.result);
 	if (read(fd, &count, sizeof(count)) != sizeof(count) || count != initial_count)
 		goto out;
 	printf("G_VERSION_ROLLBACK native_count=%llu candidate_discarded=1\n",
@@ -151,6 +186,7 @@ out:
 	if (rc) printf("G_VERSION_FAIL errno=%d\n", errno);
 	if (migrate >= 0) ioctl(migrate, G_RELEASE);
 	if (quiesced) route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_RESUME, 0);
+	if (writer_started) pthread_join(writer, NULL);
 	if (attached) route_call(route, fd, EBPFOS_FOPS_ROUTE_IOC_DETACH, 0);
 	if (fd >= 0) close(fd);
 	if (migrate >= 0) close(migrate);

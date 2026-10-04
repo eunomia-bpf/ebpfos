@@ -82,8 +82,10 @@ version hashes from the old and new arena BTF layouts. The fixture quiesces
 a live eventfd, exports it through G, migrates the staged arena object, and
 checks that the BTF-selected `count` field was copied. Admitted BPF programs
 read both `count` and the new field, increment them in the staged object, and
-read back the result. The fixture discards the dirty candidate, resumes the
-native route, and checks the original count. The runner uses four vCPUs
-and writes small raw logs to `results/m3-component-version-20261004/`; build
+read back the result. A concurrent zero-value write on the same live FD stays
+blocked by the route gate during migration and candidate execution. The fixture
+discards the dirty candidate, resumes the native route, confirms that the
+write completes, and checks the original count. The runner uses four vCPUs
+and writes small raw logs to `results/m3-component-version-gate-20261004/`; build
 outputs stay in `.build/m3-g-migrate/`. The generated result is in
 `VERSIONED-UPGRADE.md`.

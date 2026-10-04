@@ -31,6 +31,9 @@ def main():
     retval, expected = map(int, one(r"^G_VERSION_PROBE retval=(\d+) expected=(\d+)", guest))
     if retval != expected or expected != ((copied ^ epoch) & 0xffffffff):
         raise ValueError("BPF probe did not read the copied and added fields")
+    queued, blocked = map(int, one(r"^G_VERSION_GATE queued=(\d+) blocked=(\d+)", guest))
+    if queued != 1 or blocked != 1:
+        raise ValueError("live file call was not held during migration")
     dirty_expected = ((copied + 1) ^ (epoch + 1)) & 0xffffffff
     for phase in ("MUTATE", "DIRTY"):
         actual, expected_after = map(int, one(
@@ -41,6 +44,10 @@ def main():
                 r"old_bytes=(\d+) new_bytes=(\d+) root=(\d+)", guest)
     if stage[0] != versions["from"] or stage[1] != versions["to"]:
         raise ValueError("guest staged different BTF versions")
+    released, written = map(int, one(
+        r"^G_VERSION_GATE released=(\d+) zero_write=(\d+)", guest))
+    if released != 1 or written != versions["observed"]["size"]:
+        raise ValueError("gated file call did not complete after rollback")
     count, discarded = map(int, one(r"^G_VERSION_ROLLBACK native_count=(\d+) "
                                     r"candidate_discarded=(\d+)", guest))
     if count != copied or discarded != 1 or \
@@ -55,11 +62,14 @@ The generated BTF layout adds `{name}` at byte {offset} ({size} bytes) to
 `eventfd_ctx_v2`. The old arena layout version is `{versions['from']}`;
 the new version is `{versions['to']}`. The generated one-time migration copies
 {versions['copied']} unchanged fields by BTF name/type/offset and zeroes the added
-field. Object sizes are {versions['old_size']} and {versions['new_size']} bytes.
+field; the trial then sets that field to {epoch} for the candidate probe.
+Object sizes are {versions['old_size']} and {versions['new_size']} bytes.
 
 `experiments/m3-components/run-version-kvm.sh` ran a real four-vCPU KVM guest
 with Linux `{kernel}` and G's eventfd route gate. The live eventfd was quiesced and exported through
 `G_EXPORT`; migration staged {stage[2]} -> {stage[3]} arena bytes at root {stage[4]}.
+A concurrent write on the same FD stayed blocked behind the gate throughout
+migration and candidate execution. It completed after the route resumed.
 A program admitted by the stock verifier read both copied `{field}` = **{copied}**
 and the added field = **{epoch}** from the staged arena. It returned their
 32-bit XOR, **{retval}**. A second admitted BPF program incremented both staged

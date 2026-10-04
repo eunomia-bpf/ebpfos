@@ -2,7 +2,7 @@
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 work=${M3_VERSION_WORK:-"$root/.build/m3-g-migrate"}
-run=${M3_VERSION_RUN:-"$root/results/m3-component-version-20261004"}
+run=${M3_VERSION_RUN:-"$root/results/m3-component-version-gate-20261004"}
 build=${M3_VERSION_BUILD:-"$root/.build/kernel-x86_64"}
 bpftool=${M3_BPFTOOL:-"$root/.build/tools/s-bpftool/bpftool"}
 mkdir -p "$work" "$run"
@@ -38,7 +38,7 @@ python3 "$root/tools/componentizer/migrate/version_gen.py" \
 variant="$work/version-run"
 mkdir -p "$variant/root"
 cp -a "$baseline/root/." "$variant/root/"
-cc -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
   -I"$baseline/headers/include" -I"$root/kernel/tools/lib" \
   -I"$build/tools/bpf/resolve_btfids/libbpf/include" \
   -I"$root/experiments/g-migrate" \

@@ -30,9 +30,10 @@
   Generic add-field migration rejects callback changes and unsafe field ranges.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
   G's quiesce point. Stock-verifier BPF read and mutated copied `count` and the
-  new field; read-back saw both increments, then abort resumed native count 17
-  in four-vCPU KVM. BTF generation now rejects overlapping/out-of-bounds
-  fields. Raw: `results/m3-component-version-dirty-20261004/`.
+  new field; read-back saw both increments. A concurrent write to the same FD
+  stayed blocked through migration and candidate execution, then completed
+  after abort resumed native count 17 in four-vCPU KVM. BTF generation rejects
+  overlapping/out-of-bounds fields. Raw: `results/m3-component-version-gate-20261004/`.
   See `VERSIONED-UPGRADE.md`.
 - Next: bind the versioned state to a full eventfd provider package and prove
   read/write after publication; the current trial stages and aborts only.
