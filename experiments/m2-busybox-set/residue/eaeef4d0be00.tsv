@@ -1,0 +1,17 @@
+opcode_or_section	functions
+opcode:pushf	304
+opcode:sti	279
+section:.altinstructions	48
+opcode:cli	29
+opcode:shrl	26
+opcode:invlpgb	19
+section:__ex_table	13
+opcode:wrpkru	6
+opcode:divq	3
+opcode:fnclex	2
+opcode:movl	2
+section:.smp_locks	2
+opcode:invlpg	1
+opcode:lar	1
+opcode:rdseed	1
+opcode:xaddw	1
