@@ -68,6 +68,9 @@ def main():
     exec(compile(source, driver.__file__, 'exec'), driver.__dict__)
     plugins = {}
     for key in ('f', 'p', 'u', 'abi', 'machine', 'prune', 'root', 'context', 'inline', 'irq'):
+        if key == 'abi' and args.abi_plugin:
+            plugins[key] = args.abi_plugin.resolve()
+            continue
         path = base / (key + '.so')
         if not path.exists(): continue
         frozen = work / (key + '.so')
@@ -117,6 +120,11 @@ def main():
                 lowered.add(current)
         return command(argv, log, env, timeout)
     def dispatch_command(argv, log, env=None, timeout=120):
+        argv = list(argv)
+        for i, option in enumerate(argv):
+            if str(option).startswith('-internalize-public-api-list=') and \
+                    'i_native_calls' not in str(option).split('=', 1)[1].split(','):
+                argv[i] = str(option) + ',i_native_calls'
         if args.dispatch_stage == 'codegen':
             return late_dispatch_command(argv, log, env, timeout)
         # Dispatch must see source signatures. The ordinary ABI pass then packs

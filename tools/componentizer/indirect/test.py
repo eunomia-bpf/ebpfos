@@ -205,17 +205,26 @@ def main():
         command('clang', work / 'host-packed.bc', work / 'host.c', '-o', work / 'host-packed')
         command(work / 'host-packed')
         command('opt', '-mtriple=bpf', '-passes=verify', work / 'extracted.bc', '-o', work / 'bpf.bc')
+        # A used counter alone acquires different ELF section flags from the
+        # other maps. Exercise the real multi-map loader interface too.
+        (work / 'map.c').write_text('''
+struct map { int (*type)[2]; int (*max_entries)[1]; int *key; int *value; };
+struct map second_map __attribute__((section(".maps"))) = {};
+''')
+        command('clang', '-target', 'bpf', '-g', '-O2', '-emit-llvm', '-c',
+                work / 'map.c', '-o', work / 'map.bc')
+        command('llvm-link', work / 'bpf.bc', work / 'map.bc', '-o', work / 'bpf-maps.bc')
         command('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
-                '-passes=ebpfos-indirect-dispatch,verify', work / 'bpf.bc', '-o', work / 'bpf-lowered.bc',
+                '-passes=ebpfos-indirect-dispatch,verify', work / 'bpf-maps.bc', '-o', work / 'bpf-lowered.bc',
                 env={**os.environ, 'EBPFOS_NATIVE_ADDRESSES': str(work / 'addresses.tsv'),
                      'EBPFOS_COMPONENT_EXPORTS': str(work / 'exports.tsv')})
         command('opt', '-load-pass-plugin=' + str(args.abi_plugin.resolve()),
                 '-passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,verify',
                 work / 'bpf-lowered.bc', '-o', work / 'packed.bc')
-        # Match the census's callback specialization. Its public API list
-        # excludes the newly generated map; the map must retain its export.
+        # Match the census's callback specialization. Loader maps are exports
+        # in the public API list, including the generated counter.
         command('opt', '-passes=internalize,ipsccp<func-spec>,globaldce,verify',
-                '-internalize-public-api-list=entry,open_entry,wide_entry,pack_args_entry,pack_result_entry,static_entry,query_entry,selected_query_entry,relay_entry,query_identity_entry,query_address_entry',
+                '-internalize-public-api-list=entry,open_entry,wide_entry,pack_args_entry,pack_result_entry,static_entry,query_entry,selected_query_entry,relay_entry,query_identity_entry,query_address_entry,i_native_calls,second_map',
                 work / 'packed.bc', '-o', work / 'specialized.bc')
         command('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'specialized.bc', '-o', work / 'lowered.o')
         obj = subprocess.check_output(['llvm-objdump', '-d', str(work / 'lowered.o')], text=True)
@@ -229,6 +238,11 @@ def main():
         symbols = subprocess.check_output(['llvm-nm', str(work / 'lowered.o')], text=True)
         if not any(line.split()[-2:] == ['D', 'i_native_calls'] for line in symbols.splitlines()):
             raise RuntimeError('native-call map export lost during specialization')
+        if not any(line.split()[-2:] == ['D', 'second_map'] for line in symbols.splitlines()):
+            raise RuntimeError('loader map export lost during specialization')
+        sections = subprocess.check_output(['llvm-readelf', '-S', str(work / 'lowered.o')], text=True)
+        if sum(line.split().count('.maps') for line in sections.splitlines()) != 1:
+            raise RuntimeError('counter retention split the loader maps section')
         print('PASS BPF backend: no callx; stock verifier admission is measured in KVM')
 
 

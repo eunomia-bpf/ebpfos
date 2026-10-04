@@ -69,9 +69,10 @@ map with a 64-bit atomic add. Lookup reuses one four-byte key slot per function;
 the synchronous helper consumes key zero before the next branch/site uses it. Compiled targets, bound component exports and
 misses do not increment it. A failed counter lookup propagates the same fault.
 Host diagnostics use an ordinary counter global.
-The generated BPF counter descriptor is retained as an exported loader map
-through ordinary `llvm.used` metadata, so callback specialization cannot turn
-it into a static map rejected by libbpf. ABI packing preserves each call's
+The generated BPF counter descriptor is an exported loader map in the
+specialization driver's public API list. `llvm.used` splits ELF `.maps`
+sections, and `llvm.compiler.used` permits internalization; neither marker
+implements this loader interface. ABI packing preserves each call's
 calling convention and adds the argument-frame reads or result-frame writes
 to the function's memory effects before subsequent optimization.
 Assembly declarations without
@@ -104,6 +105,9 @@ python3 tools/componentizer/indirect/test.py --plugin .build/i-indirect/indirect
 LTO once and retains ordinary preflight and compiler stages. Its stage option
 selects dispatch before packing or before the BPF backend. `--canonical` checks the original image/IR against
 the canonical BusyBox set; arguments after `--` go to the existing driver.
+In cut mode the adapter supplies its dispatcher to the cut driver, which lowers
+discovered callbacks and one-target native imports together before ABI packing.
+It avoids inserting a second dispatch pass into that stage.
 The adapter is experimental orchestration, not a new verifier or interpreter.
 `experiments/i-indirect/rerun.py` instead reuses a completed canonical control's
 frozen compiler plugins, splitter and preflight exclusions. This avoids keeping

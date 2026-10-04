@@ -50,6 +50,15 @@ def main():
     module.__file__ = str(ROOT / 'tools/componentizer/whole_kernel/run.py')
     exec(compile(source, module.__file__, 'exec'), module.__dict__)
     command = module.command
+    if '--cut-native-callees' in driver_args:
+        # Cut drivers dispatch their one-target imports in the same ABI stage.
+        # Supply this plugin so discovered callbacks and cut imports share it.
+        if '--native-addresses' not in driver_args:
+            driver_args += ['--native-addresses', str(args.native_addresses.resolve())]
+        if '--indirect-plugin' not in driver_args:
+            driver_args += ['--indirect-plugin', str(args.plugin.resolve())]
+        if args.component_exports and '--component-exports' not in driver_args:
+            driver_args += ['--component-exports', str(args.component_exports.resolve())]
     lowered = set()
     def late_dispatch_command(argv, log, env=None, timeout=120):
         if str(argv[0]) == 'llc' and '-filetype=obj' in argv:
@@ -74,6 +83,15 @@ def main():
                 lowered.add(current)
         return command(argv, log, env, timeout)
     def dispatch_command(argv, log, env=None, timeout=120):
+        # Frozen drivers can predate the generated counter's loader export.
+        # Keep it public without llvm.used, which splits the ELF maps section.
+        argv = list(argv)
+        for i, option in enumerate(argv):
+            prefix = '-internalize-public-api-list='
+            if str(option).startswith(prefix):
+                names = str(option)[len(prefix):].split(',')
+                if 'i_native_calls' not in names:
+                    argv[i] = str(option) + ',i_native_calls'
         if args.dispatch_stage == 'codegen':
             return late_dispatch_command(argv, log, env, timeout)
         # Dispatch must see source signatures. The ordinary ABI pass then packs
@@ -81,7 +99,8 @@ def main():
         passes = next((i for i, value in enumerate(argv)
                        if str(value).startswith('-passes=') and
                        'ebpfos-arena-abi' in str(value)), None)
-        if str(argv[0]) != 'opt' or passes is None:
+        if str(argv[0]) != 'opt' or passes is None or \
+                'ebpfos-indirect-dispatch' in str(argv[passes]):
             return command(argv, log, env, timeout)
         argv = list(argv)
         argv[passes] = '-passes=ebpfos-indirect-dispatch,' + str(argv[passes])[8:]

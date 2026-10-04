@@ -270,7 +270,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             "-passes=u-irq-pairs,globaldce,verify", folder / "abi.bc",
             "-o", folder / "irq.bc"], {}))
     if active_callbacks:
-        public_api = "f_probe_entry,f_probe_fent,f_probe_license,ebpfos_component_arena"
+        public_api = "f_probe_entry,f_probe_fent,f_probe_license,ebpfos_component_arena,i_native_calls"
         if checked_output_root:
             public_api += ",p_entry_root"
         stages.insert(-1, ("constant_callbacks", [
@@ -292,7 +292,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         source = folder / ("inline.bc" if entry_inline_target else
                            "callbacks.bc" if active_callbacks else
                            "irq.bc" if irq_pairs else "abi.bc")
-        public_api = "f_probe_entry,f_probe_fent,f_probe_license,ebpfos_component_arena"
+        public_api = "f_probe_entry,f_probe_fent,f_probe_license,ebpfos_component_arena,i_native_calls"
         if checked_output_root:
             public_api += ",p_entry_root"
         stages.insert(-1, ("entry_optimize", [
