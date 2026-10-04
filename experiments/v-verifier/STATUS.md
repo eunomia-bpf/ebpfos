@@ -1,6 +1,52 @@
 # Verifier rejection lane, 2026-10-04
 
-## Current pinned-image cut after merging M2 and V selections (2026-10-04)
+## Current pinned-image cut and terminal-form retry (2026-10-04)
+
+The latest pinned 1,031-function selection has **891 compiled / 222
+stock-verifier diagnostic admissions / 669 compiled but rejected**. The
+[current per-function decision table](cut-decision-table-pinned891-222.tsv)
+contains all 669 rejected roots: **(a) 93 type/provenance loss / (b) 50
+source proof failures / (c) 526 import, ELF/map, arena, or emitted-form
+failures**. M2's new `cputime_adjust` object stops at the denied
+`_raw_spin_lock_irqsave` import (c/U). It contributes one compilation and
+zero admissions relative to the preceding 890/222 selection. The 93 (a)
+objects and their typed-entry comparisons are unchanged.
+
+This table uses M2's completed nine-batch KVM load in
+`results/m2-p-div64-merged-20261004/full-load/` and its exact-object
+`io_serial_in` focused admission in `focused-io-serial-load/`: the full
+console parser alone counted 221 admissions, and the focused case supplies
+the 222nd. The image and frozen libbpf are the same pinned identities
+documented below. The raw results have been compressed in place to `.tar.gz`.
+
+Console NMI output split both the case end for `direct_file_splice_eof`
+and the next case's begin/object markers. The table parser previously
+attached `splice_direct_to_actor`'s static-map error to the preceding root.
+[cut_decision_table.py](cut_decision_table.py) now uses intact libbpf
+loading/license object identities to delimit the cases. A raw-log regression
+confirmed that neither case includes the other's terminal diagnostic. The
+preceding root's verifier output itself is interleaved, so its table row
+explicitly cites its earlier clean KVM terminal (`unknown opcode 8d`);
+all 668 previously rejected objects are byte-identical between the 890 and
+891 selections. Its latest load verdict remains failure.
+
+For the remaining helper-ended terminal forms, a focused generic native-cut
+and standard LLVM entry-inlining/O2 retry compiled `prepare_creds` into a
+well-formed program with terminal exits/jumps. Its source and generated
+entry IR retain returns. The real KVM load admitted **0/1**, ending at
+`calling kernel function kmem_cache_alloc_noprof is not allowed` (c/U).
+The retry imports the allocator whereas the older selected closure retained
+allocator source, so this comparison does not isolate a terminator-lowering
+rule. No retry was selected. The object, IR excerpts, disassembly, coverage,
+and completed guest log are in
+`results/v-cut-forms-20261004/terminal-debug/`. No exit was appended and no
+substitute result or runtime-check fallback was introduced.
+
+**Measured movement: M2's new compilation moves 890/222 with (a)/(b)/(c)
+93/50/525 to 891/222 with 93/50/526; V's focused retry adds zero admissions.
+No composed rerun was made by V.**
+
+## Earlier pinned-image cut after merging M2 and V selections (2026-10-04)
 
 The pinned 1,031-function per-function cut now has **890 compiled / 222
 stock-verifier diagnostic admissions / 668 compiled but rejected**. This

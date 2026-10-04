@@ -14,7 +14,6 @@ import re
 
 
 PROCESSED = re.compile(r"^processed \d+ insns ")
-CASE = "F_CASE_BEGIN {}__unit__closure"
 
 
 def read_tsv(path):
@@ -23,23 +22,28 @@ def read_tsv(path):
 
 
 def case_text(log, ident):
-    marker = CASE.format(ident)
-    start = log.find(marker)
-    if start < 0:
-        # Console printk can split the human-readable F_CASE_BEGIN line.
-        # Recover only when the loader's exact object marker and the matching
-        # case-end marker still bound a unique, completed case.
-        obj = log.find(f"OBJECT /objects/{ident}__unit__closure.o")
-        end = log.find(f"F_CASE_END {ident}__unit__closure", obj)
-        if obj < 0 or end < 0:
-            return ""
-        prior = log.rfind("F_CASE_END ", 0, obj)
-        start = log.find("\n", prior) + 1 if prior >= 0 else 0
-        return log[start:end]
-    end = log.find(f"F_CASE_END {ident}__unit__closure", start)
-    if end < 0:
-        end = log.find("F_CASE_BEGIN ", start + len(marker))
-    return log[start:end if end >= 0 else len(log)]
+    # Console printk can split both human-readable case boundaries. Exact
+    # libbpf object identities also delimit cases, including a later case
+    # whose BEGIN and OBJECT lines were both interrupted. Never include its
+    # terminal diagnostic in the preceding case.
+    start = None
+    offset = 0
+    for line in log.splitlines(keepends=True):
+        begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
+        obj = re.search(r"^(?:OBJECT |libbpf: (?:loading object from|license of) )"
+                        r"/objects/(\d+)__unit__closure\.o(?:\s|$)", line)
+        marker = begin or obj
+        if marker:
+            current = marker.group(1)
+            if start is not None and current != str(ident):
+                return log[start:offset]
+            if start is None and current == str(ident):
+                start = offset
+        if start is not None and re.search(
+                r"F_CASE_END " + re.escape(str(ident)) + r"__unit__closure(?:\s|$)", line):
+            return log[start:offset]
+        offset += len(line)
+    return log[start:] if start is not None else ""
 
 
 def terminal(case):
