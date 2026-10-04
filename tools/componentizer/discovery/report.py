@@ -34,6 +34,11 @@ def render(manifest, out):
            for row in manifest["busybox"]))
     table(out / "cross-imports.tsv", ("importer", "exporter", "symbol"),
           manifest["cross_component_imports"])
+    table(out / "shared-types.tsv",
+          ("component", "object_type", "version", "writer_sources", "writers"),
+          ((c["id"], c["object_type"], c["owned_type_version"],
+            ",".join(sorted(c["writer_sources"])), len(c["writer_functions"]))
+           for c in components if c["ownership"] == "shared_or_unresolved"))
     top = sorted(components, key=lambda c: (-len(c["member_functions"]), c["id"]))[:15]
     lines = [
         "# Generated component discovery",
@@ -68,7 +73,7 @@ def render(manifest, out):
         "`manifest.json.gz` holds every BTF struct layout hash, component member,",
         "typed export/import, read/write type-version set, associated ops table,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
-        "`cross-imports.tsv` and `busybox.tsv` are generated views.",
+        "`cross-imports.tsv`, `shared-types.tsv` and `busybox.tsv` are generated views.",
         "",
         "Exact IR writes are candidate ownership evidence. A single source file,",
         "table-slot overlap or BTF type match does not prove exclusive ownership,",
