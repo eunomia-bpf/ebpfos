@@ -100,6 +100,12 @@ def main():
             load_btf(bpftool, renamed_path)[0]
         assert load_btf(bpftool, root / "old.json")[1] == \
             load_btf(bpftool, renamed_path)[1]
+        narrow = json.loads((root / "old.json").read_text())
+        narrow["types"][0]["nr_bits"] = 16
+        narrow_path = root / "narrow-int.json"
+        narrow_path.write_text(json.dumps(narrow))
+        assert load_btf(bpftool, root / "old.json")[0]["state"][0]["version"] != \
+            load_btf(bpftool, narrow_path)[0]["state"][0]["version"]
         enum_types = {"types": [
             {"id": 1, "kind": "ENUM", "name": "mode", "size": 4,
              "encoding": "UNSIGNED", "values": [{"name": "ACTIVE", "val": 1}]},

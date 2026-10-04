@@ -53,6 +53,10 @@ def type_shape(types, type_id, visiting=frozenset()):
         return (kind, item.get("name"), item.get("size"), item.get("encoding"),
                 tuple((value["name"], value["val"])
                       for value in item.get("values", [])))
+    if kind == "INT":
+        return (kind, item.get("name"), item["size"], item.get("encoding"),
+                item.get("bits_offset", 0),
+                item.get("nr_bits", item["size"] * 8))
     return (kind, item.get("name"), item.get("size"), item.get("encoding"))
 
 

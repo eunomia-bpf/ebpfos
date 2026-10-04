@@ -59,7 +59,8 @@ stores and static bindings from call-argument references. The latter
 are not treated as registration functions or component members.
 Cross-component binding requires
 a matching BTF function prototype; unresolved edges are kept separate.
-BTF field types include callback signatures and enum values in layout hashes;
+BTF field types include callback signatures, enum values, and integer bit
+offsets and widths in layout hashes;
 parameter names do not affect a callable type.
 Inline child struct layouts contribute to their container's version;
 pointers to named types retain separate pointee versions.

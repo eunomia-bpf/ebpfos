@@ -1,8 +1,8 @@
 # Versioned live eventfd state trial
 
 The generated BTF layout adds `component_epoch` at byte 48 (8 bytes) to
-`eventfd_ctx_v2`. The old arena layout version is `ea0e038ca481dc231fa640f400c53b1d33b6d45e6833badeae1d6e8b45b3b4b1`;
-the new version is `da7d5ef2241eb60096b06f0dccc046c4787415d7bb6780f6e5c4c92a55477640`. The generated one-time migration copies
+`eventfd_ctx_v2`. The old arena layout version is `da60cf81c63c87ccd6fde849388784cf50516954fa5910648ad2950f73eda19d`;
+the new version is `effe015dc4a583b5130d9a7b3b0557462d117b937d744d3542b83a3a8fe98204`. The generated one-time migration copies
 5 unchanged fields by BTF name/type/offset and zeroes the added
 field. Object sizes are 48 and 56 bytes.
 

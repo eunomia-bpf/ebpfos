@@ -74,6 +74,11 @@ def load_btf(bpftool, path):
                       for value in item.get("values", [])]
             return json.dumps([kind, name, item.get("size"), item.get("encoding"), values],
                               separators=(",", ":"))
+        if kind == "INT":
+            return json.dumps([kind, name, item["size"], item.get("encoding"),
+                               item.get("bits_offset", 0),
+                               item.get("nr_bits", item["size"] * 8)],
+                              separators=(",", ":"))
         return f"{kind.lower()} {name} size={item.get('size', 0)} encoding={item.get('encoding', '')}"
 
     versions = defaultdict(list)

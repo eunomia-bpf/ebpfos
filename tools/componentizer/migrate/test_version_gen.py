@@ -56,12 +56,22 @@ def main():
             assert "changed field type callback" in str(error)
         else:
             raise AssertionError("changed callback signature was copied")
+        narrow = json.loads(safe.read_text())
+        narrow["types"][1]["nr_bits"] = 32
+        narrow_path = root / "narrow-int.json"
+        narrow_path.write_text(json.dumps(narrow))
+        try:
+            migration(bpftool, old, narrow_path, "state", "state_v2")
+        except ValueError as error:
+            assert "changed field type count" in str(error)
+        else:
+            raise AssertionError("changed integer bit width was copied")
         enum_old = {1: {"kind": "ENUM", "name": "mode", "size": 4,
                         "encoding": "UNSIGNED",
                         "values": [{"name": "ACTIVE", "val": 1}]}}
         enum_new = {1: {**enum_old[1], "values": [{"name": "ACTIVE", "val": 2}]}}
         assert type_shape(enum_old, 1) != type_shape(enum_new, 1)
-    print("BTF migration accepts parameter rename and rejects callback type change: OK")
+    print("BTF migration accepts parameter rename and rejects callback or integer type change: OK")
 
 
 if __name__ == "__main__":

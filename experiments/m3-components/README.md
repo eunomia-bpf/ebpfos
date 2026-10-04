@@ -44,6 +44,7 @@ The generated `unresolved-imports.tsv` keeps candidate edges without a BTF
 type separate; `cross-imports.tsv` includes the matched prototype. Parameter
 names are omitted from function types because they do not change the call ABI.
 Enum names, values and encoding are included in field type versions.
+Integer bit offsets and widths are included alongside size and encoding.
 An inline child struct contributes its layout to the containing type version.
 Pointers to named structs keep the pointee as a separate versioned type;
 exact dereferences recorded by E2 appear in the component's read/write sets.
