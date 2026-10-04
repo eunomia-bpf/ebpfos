@@ -160,11 +160,20 @@ def generate(ownership, ops, btf, bpftool, busybox):
     versions, btf_functions = load_btf(bpftool, btf)
     reads, writes = defaultdict(set), defaultdict(set)
     fields = defaultdict(lambda: defaultdict(lambda: {"readers": set(), "writers": set()}))
+    out_of_bounds = defaultdict(lambda: {"readers": set(), "writers": set()})
     calls = defaultdict(set)
     for row in records(ownership, "E2IR"):
         kind = row[0]
         if kind == "access" and len(row) == 10 and row[6] == "exact":
             _, _, fn, struct, field, mode, _, *_ = row
+            if re.fullmatch(r"@bit\d+", field):
+                sizes = {entry["size"] * 8 for entry in versions.get(struct, [])}
+                if sizes and int(field[4:]) >= max(sizes):
+                    if "R" in mode:
+                        out_of_bounds[(struct, field)]["readers"].add(fn)
+                    if "W" in mode:
+                        out_of_bounds[(struct, field)]["writers"].add(fn)
+                    continue
             if "R" in mode:
                 reads[fn].add(struct)
                 fields[struct][field]["readers"].add(fn)
@@ -500,6 +509,12 @@ def generate(ownership, ops, btf, bpftool, busybox):
         executed = [row["function"] for row in csv.DictReader(stream, delimiter="\t")]
     busybox_rows = [{"function": fn, "components": sorted(memberships[fn])}
                     for fn in executed]
+    excluded_offsets = [{"object_type": struct, "bit_offset": int(field[4:]),
+                         "btf_sizes_bits": sorted({v["size"] * 8
+                                                   for v in versions[struct]}),
+                         "readers": sorted(access["readers"]),
+                         "writers": sorted(access["writers"])}
+                        for (struct, field), access in sorted(out_of_bounds.items())]
     summary = {
         "component_candidates": len(components),
         "single_source_candidates": sum(c["ownership"] == "single_source_candidate"
@@ -535,6 +550,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
             ops_interface(t)["btf_type_version"] is not None
             for group in assignments.values() for t in group),
         "unversioned_ir_writer_types": unversioned,
+        "out_of_bounds_offset_accesses": len(excluded_offsets),
         "typedef_struct_aliases": sum(
             "layout_btf_id" in entry for entries in versions.values() for entry in entries),
         "cross_component_import_edges": len(cross),
@@ -558,10 +574,11 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-3", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-4", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,
+            "out_of_bounds_offset_accesses": excluded_offsets,
             "unassigned_ops_tables": ambiguous_tables,
             "cross_component_imports": sorted(cross), "busybox": busybox_rows,
             "unresolved_cross_component_imports": sorted(unresolved_cross),

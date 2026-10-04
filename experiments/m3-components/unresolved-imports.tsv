@@ -142,8 +142,6 @@ struct:task_struct	struct:perf_event_context	inherit_event	missing_btf_type
 struct:task_struct	struct:perf_event_header	perf_event_exit_event	missing_btf_type
 struct:task_struct	struct:perf_output_handle	perf_event_exit_event	missing_btf_type
 struct:task_struct	struct:perf_read_event	perf_event_exit_event	missing_btf_type
-struct:task_struct	struct:pt_regs	__x64_sys_uprobe	missing_btf_type
-struct:task_struct	struct:pt_regs	__x64_sys_uretprobe	missing_btf_type
 struct:task_struct	struct:rq	set_preempt_buddy	missing_btf_type
 struct:task_struct	struct:rq_flags	task_rq_unlock.4934	missing_btf_type
 struct:task_struct	struct:sched_entity	update_protect_slice	missing_btf_type

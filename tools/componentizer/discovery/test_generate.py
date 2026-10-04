@@ -224,7 +224,10 @@ def main():
             "writers": ["write_state", "write_state2", "write_state3"],
             "writer_sources": ["driver/file.c"]}
         assert "@bit32" not in component["field_accesses"]
-        assert component["offset_accesses"]["@bit32"]["writers"] == ["write_state"]
+        assert "@bit32" not in component["offset_accesses"]
+        assert old["out_of_bounds_offset_accesses"] == [{
+            "object_type": "state", "bit_offset": 32, "btf_sizes_bits": [32],
+            "readers": [], "writers": ["write_state"]}]
         assert component["ops_tables"][0]["symbol"] == "state_ops"
         assert component["ops_tables"][0]["registration_functions"] == ["write_state"]
         assert component["ops_tables"][0]["call_argument_users"] == ["read_state"]
@@ -248,6 +251,7 @@ def main():
         assert {t["table"] for t in old["unassigned_ops_tables"]
                 if t["reason"] == "compiler_retention_only"} == {"unbound_ops"}
         new_component = next(c for c in new["components"] if c["object_type"] == "state")
+        assert new_component["offset_accesses"]["@bit32"]["writers"] == ["write_state"]
         assert component["owned_type_version"] != new_component["owned_type_version"]
         new_export = next(e for e in new_component["exports"]
                           if e["symbol"] == "write_state")

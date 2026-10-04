@@ -41,6 +41,12 @@ def render(manifest, out):
             ",".join(access["writers"]),
             ",".join(access["writer_sources"]) or "<none>")
            for c in components for offset, access in c["offset_accesses"].items()))
+    table(out / "out-of-bounds-offsets.tsv",
+          ("object_type", "bit_offset", "btf_sizes_bits", "readers", "writers"),
+          ((row["object_type"], row["bit_offset"],
+            ",".join(map(str, row["btf_sizes_bits"])),
+            ",".join(row["readers"]), ",".join(row["writers"]))
+           for row in manifest["out_of_bounds_offset_accesses"]))
     table(out / "busybox.tsv", ("function", "component_count", "components"),
           ((row["function"], len(row["components"]),
             ",".join(row["components"]) or "<unassigned>")
@@ -126,6 +132,8 @@ def render(manifest, out):
         f"  **{multisource_fields}** fields have writers in multiple source files.",
         f"  **{offset_accesses}** exact E2 offsets lack a BTF field name and are listed",
         "  separately in `offset-accesses.tsv`; they remain type-level writer evidence.",
+        f"  **{summary['out_of_bounds_offset_accesses']}** offsets exceed their BTF object size;",
+        "  `out-of-bounds-offsets.tsv` retains them without claiming field ownership.",
         f"- Binding-evidenced ops-table candidates: **{assigned}**; unassigned or tied tables:",
         f"  **{summary['unassigned_ops_tables']}**.",
         f"  Of the bound candidates, **{summary['assigned_tables_with_direct_store']}** have a direct",
