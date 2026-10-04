@@ -23,7 +23,7 @@ PROOFS = {
                      "BPF_PSEUDO_KFUNC_CALL, 0, 0)",),
 }
 PROOF_OPCODES = {"return_zero": {"PAUSE"},
-                 "typed_effect": {"PUSHF64", "CLI", "POPF64", "RDTSC", "RDTSCP", "CPUID",
+                 "typed_effect": {"PUSHF64", "CLI", "POPF64", "STI", "RDTSC", "RDTSCP", "CPUID",
                                   "MOV64rc", "READ_CR0", "READ_CR2", "READ_CR4",
                                   "CLFLUSH", "CLFLUSHOPT", "CLWB", "INVLPG",
                                   "PREFETCHT0", "PREFETCHW"}}
@@ -40,6 +40,9 @@ TYPED_EFFECTS = {
                (("movq (%rdi), %rax", "MOV64rm"),
                 ("pushq %rax", "PUSH64r"),
                 ("{opcode}", "POPF64"))),
+    "STI": ("void=enable-IF-from-verified-irq-token;requires-initial-IF=1",
+            (("{opcode}", "STI"),
+             ("movl $0, %eax", "MOV32ri"))),
     "MOV64rc": ("u64=CR3;source=cr3;destination=rax", ()),
     "READ_CR0": ("u64=CR0;source=cr0;destination=rax", ()),
     "READ_CR2": ("u64=CR2;source=cr2;destination=rax", ()),
@@ -81,6 +84,7 @@ KFUNC_ABI = {
     "PUSHF64": ("bpf_ebpfos_kop_pushf64", "u64()"),
     "CLI": ("bpf_ebpfos_kop_cli_save", "void(unsigned long*)"),
     "POPF64": ("bpf_ebpfos_kop_popf64_restore", "void(unsigned long*)"),
+    "STI": ("bpf_ebpfos_kop_sti_restore", "void(unsigned long*)"),
     "MOV64rc": ("bpf_ebpfos_kop_read_cr3", "u64()"),
     "READ_CR0": ("bpf_ebpfos_kop_read_cr0", "u64()"),
     "READ_CR2": ("bpf_ebpfos_kop_read_cr2", "u64()"),
@@ -101,6 +105,7 @@ HOST_BINDINGS = {
     "PUSHF64": ("true", False),
     "CLI": ("true", True),
     "POPF64": ("true", True),
+    "STI": ("true", True),
     "MOV64rc": ("true", True),
     "READ_CR0": ("true", True),
     "READ_CR2": ("true", True),
@@ -121,6 +126,7 @@ SOURCE_REQUIREMENTS = {
     "PUSHF64": "modeled_stack_push",
     "CLI": "matched_irq_save_restore_region",
     "POPF64": "same_verified_irq_token",
+    "STI": "same_verified_irq_token_and_initial_IF_enabled",
     "INVLPG": "verified_pointer_provenance",
 }
 

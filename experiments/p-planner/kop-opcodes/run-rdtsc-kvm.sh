@@ -57,6 +57,12 @@ grep -q 'IRQ_PAIR_UNMATCHED_PROG_LOAD=-1' "$out/guest.log"
 grep -q 'IRQ_SYSCALL_JIT_NATIVE_HITS=1,1' "$out/guest.log"
 grep -q 'IRQ_SYSCALL_CPU_PASS=3 rounds=16' "$out/guest.log"
 grep -q 'IRQ_SYSCALL_UNMATCHED_PROG_LOAD=-1' "$out/guest.log"
+for label in IRQ_STI_TC IRQ_STI_SYSCALL; do
+	grep -q "${label}_JIT_NATIVE_HITS=1,1" "$out/guest.log"
+	grep -q "${label}_CPU_PASS=3 rounds=16" "$out/guest.log"
+	grep -q "${label}_UNMATCHED_PROG_LOAD=-1" "$out/guest.log"
+	grep -q "${label}_RESTORE_ONLY_PROG_LOAD=-1" "$out/guest.log"
+done
 for number in 0 2 3 4; do
 	grep -q "READ_CR${number}_JIT_NATIVE_HITS=1" "$out/guest.log"
 	grep -q "READ_CR${number}_CPU_PASS=3 rounds=16" "$out/guest.log"

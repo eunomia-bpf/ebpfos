@@ -32,6 +32,14 @@
     "semantic": "void=restore-RFLAGS-from-verified-irq-token"
   },
   {
+    "opcode": "STI",
+    "abi_asm": "sti",
+    "encoding_hex": "fb",
+    "proof": "typed_effect",
+    "semantic_id": "kop-sti-restore-v1:void=enable-IF-from-verified-irq-token;requires-initial-IF=1",
+    "semantic": "void=enable-IF-from-verified-irq-token;requires-initial-IF=1"
+  },
+  {
     "opcode": "MOV64rc",
     "abi_asm": "mov %cr3, %rax",
     "encoding_hex": "0f20d8",

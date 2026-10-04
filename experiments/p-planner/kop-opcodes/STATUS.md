@@ -420,3 +420,36 @@ those native instructions. No descriptor was promoted without a checked
 proof and native four-vCPU execution. The prior `INVLPG` descriptor remains
 ready for a verifier-visible pointer operand; it does not model the encoded
 `INVLPGB` operation.
+
+## Matched CLI/STI in the TLB flush closure
+
+`flush_tlb_mm_range` contains a local IRQ disable/enable region. The new
+MC-bound `STI` recipe is restricted to a matched `CLI`/`STI` region where
+source control flow establishes IF was initially enabled. Its proof uses
+the stock verifier's `bpf_local_irq_restore` token; its generated native
+sequence is `fb b8 00 00 00 00` (`sti; movl $0,%eax`). The entry condition
+is required because the proof service restores the saved IF, whereas `sti`
+enables it unconditionally.
+
+The real four-vCPU KVM image SHA256 was
+`8eb2e6259615808d3ae8c0f9b5f738a5bbce3e3a0eb8e62713dd90293b71af90`.
+Both TC and sleepable syscall probes loaded under the stock verifier; each
+JIT contained one bound `CLI` and one bound `STI` sequence. Sixteen paired
+executions on each of four vCPUs preserved the observed IF. The verifier
+rejected both an unmatched save (`BPF_EXIT instruction ... inside
+bpf_local_irq_save-ed region`) and a restore without a token (`expected an
+initialized irq flag as arg#0`). Raw guest and verifier output is in
+`results/p-kop-opcodes/sti-kvm/guest.log`, with build logs and image hash
+beside it. This is bounded execution evidence, not a general proof about
+all IRQ contexts.
+
+This descriptor alone unblocks **0** of the 29 roots whose first reason is
+`flush_tlb_mm_range`: P has not yet bound the source pair, and the same
+closure contains other asm and intrinsic stops. The exact canonical linked
+IR at the path pinned by `canonical.json` is still missing; the matching
+image remains cached. The attempted canonical preflight stopped with
+`canonical input unavailable` in
+`results/p-kop-opcodes/sti-kvm/canonical-preflight.log`; the 999-function
+rerun could not execute for this batch. The last completed 260/101
+BPF/admission result remains the comparison point. No composed BusyBox gain
+was measured; composed execution was not rerun.

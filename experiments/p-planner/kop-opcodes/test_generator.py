@@ -19,12 +19,13 @@ class GeneratorTest(unittest.TestCase):
     def test_pause_encoding(self):
         self.assertEqual(mc_instruction("pause"), ("PAUSE", bytes.fromhex("f390")))
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))
-        self.assertEqual(len(recipes), 17)
+        self.assertEqual(len(recipes), 18)
         by_opcode = {recipe["id"]: recipe for recipe in recipes}
         self.assertEqual(by_opcode["PAUSE"]["native"], bytes.fromhex("f39031c0"))
         self.assertEqual(by_opcode["PUSHF64"]["native"], bytes.fromhex("9c58"))
         self.assertEqual(by_opcode["CLI"]["native"], bytes.fromhex("9c58488907fa"))
         self.assertEqual(by_opcode["POPF64"]["native"], bytes.fromhex("488b07509d"))
+        self.assertEqual(by_opcode["STI"]["native"], bytes.fromhex("fbb800000000"))
         self.assertEqual(by_opcode["MOV64rc"]["native"], bytes.fromhex("0f20d8"))
         self.assertEqual(by_opcode["READ_CR0"]["native"], bytes.fromhex("0f20c0"))
         self.assertEqual(by_opcode["READ_CR2"]["native"], bytes.fromhex("0f20d0"))
@@ -61,6 +62,7 @@ class GeneratorTest(unittest.TestCase):
                 generated.read_text())
             self.assertIn("X(cli_save, CLI, true);", generated.read_text())
             self.assertIn("X(popf64_restore, POPF64, true);", generated.read_text())
+            self.assertIn("X(sti_restore, STI, true);", generated.read_text())
             self.assertIn(
                 "X(read_cr3, MOV64rc, true);",
                 generated.read_text())
@@ -147,6 +149,7 @@ class GeneratorTest(unittest.TestCase):
                 {"family": "irq_flags", "bound_assembly": "cli"},
                 {"family": "irq_flags", "bound_assembly": "popfq"},
                 {"family": "irq_flags", "bound_assembly": "pushfq"},
+                {"family": "irq_flags", "bound_assembly": "sti"},
                 {"family": "register_intrinsic", "intrinsic": "llvm.read_register.i64",
                  "register": "rsp"},
                 {"family": "register_intrinsic", "intrinsic": "llvm.write_register.i64",
@@ -155,15 +158,16 @@ class GeneratorTest(unittest.TestCase):
             emit_candidates(candidates, recipes, output, "llvm-mc")
             with output.open() as stream:
                 rows = list(csv.DictReader(stream, delimiter="\t"))
-        self.assertEqual([row["source_requirement"] for row in rows[:3]],
+        self.assertEqual([row["source_requirement"] for row in rows[:4]],
                          ["matched_irq_save_restore_region", "same_verified_irq_token",
-                          "modeled_stack_push"])
-        self.assertEqual([row["source_name"] for row in rows[3:]],
+                          "modeled_stack_push",
+                          "same_verified_irq_token_and_initial_IF_enabled"])
+        self.assertEqual([row["source_name"] for row in rows[4:]],
                          ["llvm.read_register.i64", "llvm.write_register.i64"])
-        self.assertTrue(all(row["bound_register"] == "rsp" for row in rows[3:]))
+        self.assertTrue(all(row["bound_register"] == "rsp" for row in rows[4:]))
         self.assertTrue(all(row["source_requirement"] ==
                             "stack_ownership_and_continuation_proof"
-                            for row in rows[3:]))
+                            for row in rows[4:]))
 
     def test_hub_system_instructions_are_bound_but_unready(self):
         recipes = validated_recipes(pathlib.Path(__file__).with_name("recipes.json"))

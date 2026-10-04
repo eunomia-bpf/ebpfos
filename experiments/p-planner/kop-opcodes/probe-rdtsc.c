@@ -5,6 +5,7 @@
 #include <errno.h>
 #include <linux/bpf.h>
 #include <sched.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -515,24 +516,29 @@ static int run_read_cr(struct btf *btf, int number, uint8_t modrm)
 }
 
 static int run_irq_pair(struct btf *btf, enum bpf_prog_type prog_type,
-			const char *label)
+			const char *label, bool use_sti)
 {
 	static const uint8_t cli_native[] = {0x9c, 0x58, 0x48, 0x89, 0x07, 0xfa};
 	static const uint8_t popf_native[] = {0x48, 0x8b, 0x07, 0x50, 0x9d};
+	static const uint8_t sti_native[] = {0xfb, 0xb8, 0, 0, 0, 0};
 	static const uint8_t packet[14] = {};
+	const uint8_t *restore_native = use_sti ? sti_native : popf_native;
+	size_t restore_len = use_sti ? sizeof(sti_native) : sizeof(popf_native);
 	struct bpf_insn insns[24];
 	struct bpf_prog_info info = {};
 	union bpf_attr attr = {};
 	uint32_t info_len = sizeof(info), jit_len;
 	uint8_t *jit;
 	char log[1 << 20] = {};
-	int cli_id, popf_id, flags_id, prog, n = 0, cli_hits = 0, popf_hits = 0;
+	int cli_id, restore_id, flags_id, prog, n = 0, cli_hits = 0, restore_hits = 0;
 
 	cli_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_cli_save", BTF_KIND_FUNC);
-	popf_id = btf__find_by_name_kind(btf, "bpf_ebpfos_kop_popf64_restore", BTF_KIND_FUNC);
+	restore_id = btf__find_by_name_kind(btf,
+		use_sti ? "bpf_ebpfos_kop_sti_restore" :
+			  "bpf_ebpfos_kop_popf64_restore", BTF_KIND_FUNC);
 	flags_id = btf__find_by_name_kind(btf, "bpf_ebpfos_x86_pushf64", BTF_KIND_FUNC);
-	printf("%s_BTF_IDS=%d,%d,%d\n", label, cli_id, popf_id, flags_id);
-	if (cli_id <= 0 || popf_id <= 0 || flags_id <= 0) return 1;
+	printf("%s_BTF_IDS=%d,%d,%d\n", label, cli_id, restore_id, flags_id);
+	if (cli_id <= 0 || restore_id <= 0 || flags_id <= 0) return 1;
 	insns[n++] = CALL(flags_id, BPF_PSEUDO_KFUNC_CALL);
 	insns[n++] = MOV(6,0);
 	insns[n++] = MOV(1,10);
@@ -542,9 +548,9 @@ static int run_irq_pair(struct btf *btf, enum bpf_prog_type prog_type,
 	insns[n++] = CALL(cli_id,4);
 	insns[n++] = MOV(1,10);
 	insns[n++] = ADDI(1,-8);
-	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K,popf_id&15,3,
-			  (popf_id>>4)&65535,popf_id>>20);
-	insns[n++] = CALL(popf_id,4);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K,restore_id&15,3,
+			  (restore_id>>4)&65535,restore_id>>20);
+	insns[n++] = CALL(restore_id,4);
 	insns[n++] = CALL(flags_id, BPF_PSEUDO_KFUNC_CALL);
 	insns[n++] = INSN(BPF_ALU64|BPF_AND|BPF_K,0,0,0,0x200);
 	insns[n++] = INSN(BPF_ALU64|BPF_AND|BPF_K,6,0,0,0x200);
@@ -577,10 +583,10 @@ static int run_irq_pair(struct btf *btf, enum bpf_prog_type prog_type,
 	if (bpf_obj_get_info_by_fd(prog, &info, &info_len)) return 1;
 	for (uint32_t i = 0; i + sizeof(cli_native) <= info.jited_prog_len; i++)
 		if (!memcmp(jit + i, cli_native, sizeof(cli_native))) cli_hits++;
-	for (uint32_t i = 0; i + sizeof(popf_native) <= info.jited_prog_len; i++)
-		if (!memcmp(jit + i, popf_native, sizeof(popf_native))) popf_hits++;
-	printf("%s_JIT_NATIVE_HITS=%d,%d\n", label, cli_hits, popf_hits);
-	if (cli_hits != 1 || popf_hits != 1) return 1;
+	for (uint32_t i = 0; i + restore_len <= info.jited_prog_len; i++)
+		if (!memcmp(jit + i, restore_native, restore_len)) restore_hits++;
+	printf("%s_JIT_NATIVE_HITS=%d,%d\n", label, cli_hits, restore_hits);
+	if (cli_hits != 1 || restore_hits != 1) return 1;
 	free(jit);
 	for (int cpu = 0; cpu < 4; cpu++) {
 		cpu_set_t set;
@@ -588,6 +594,7 @@ static int run_irq_pair(struct btf *btf, enum bpf_prog_type prog_type,
 		CPU_ZERO(&set);
 		CPU_SET(cpu, &set);
 		if (sched_setaffinity(0, sizeof(set), &set)) return 1;
+		if (use_sti && !(read_flags() & 0x200)) return 1;
 		for (int round = 0; round < 16; round++) {
 			attr = (union bpf_attr){};
 			attr.test.prog_fd = prog;
@@ -627,7 +634,34 @@ static int run_irq_pair(struct btf *btf, enum bpf_prog_type prog_type,
 	printf("%s_UNMATCHED_PROG_LOAD=%d errno=%d\nVERIFIER_%s_UNMATCHED_BEGIN\n%s\nVERIFIER_%s_UNMATCHED_END\n",
 	       label, prog, errno, label, log, label);
 	if (prog >= 0) close(prog);
-	return prog >= 0 || !strstr(log, "inside bpf_local_irq_save-ed region");
+	if (prog >= 0 || !strstr(log, "inside bpf_local_irq_save-ed region"))
+		return 1;
+	if (!use_sti)
+		return 0;
+	n = 0;
+	insns[n++] = MOV(1,10);
+	insns[n++] = ADDI(1,-8);
+	insns[n++] = INSN(BPF_ALU64|BPF_MOV|BPF_K,restore_id&15,3,
+			  (restore_id>>4)&65535,restore_id>>20);
+	insns[n++] = CALL(restore_id,4);
+	insns[n++] = MOVI(0,0);
+	insns[n++] = EXIT;
+	memset(log, 0, sizeof(log));
+	attr = (union bpf_attr){};
+	attr.prog_type = prog_type;
+	if (prog_type == BPF_PROG_TYPE_SYSCALL)
+		attr.prog_flags = BPF_F_SLEEPABLE;
+	attr.insns = (uintptr_t)insns;
+	attr.insn_cnt = n;
+	attr.license = (uintptr_t)"GPL";
+	attr.log_buf = (uintptr_t)log;
+	attr.log_size = sizeof(log);
+	attr.log_level = 2;
+	prog = bpf_cmd(BPF_PROG_LOAD, &attr);
+	printf("%s_RESTORE_ONLY_PROG_LOAD=%d errno=%d\nVERIFIER_%s_RESTORE_ONLY_BEGIN\n%s\nVERIFIER_%s_RESTORE_ONLY_END\n",
+	       label, prog, errno, label, log, label);
+	if (prog >= 0) close(prog);
+	return prog >= 0;
 }
 
 int main(void)
@@ -727,8 +761,10 @@ int main(void)
 	if (run_rdtscp(btf)) return 1;
 	if (run_cpuid(btf)) return 1;
 	if (run_pushf64(btf)) return 1;
-	if (run_irq_pair(btf, BPF_PROG_TYPE_SCHED_CLS, "IRQ_PAIR")) return 1;
-	if (run_irq_pair(btf, BPF_PROG_TYPE_SYSCALL, "IRQ_SYSCALL")) return 1;
+	if (run_irq_pair(btf, BPF_PROG_TYPE_SCHED_CLS, "IRQ_PAIR", false)) return 1;
+	if (run_irq_pair(btf, BPF_PROG_TYPE_SYSCALL, "IRQ_SYSCALL", false)) return 1;
+	if (run_irq_pair(btf, BPF_PROG_TYPE_SCHED_CLS, "IRQ_STI_TC", true)) return 1;
+	if (run_irq_pair(btf, BPF_PROG_TYPE_SYSCALL, "IRQ_STI_SYSCALL", true)) return 1;
 	if (run_read_cr(btf, 0, 0xc0)) return 1;
 	if (run_read_cr(btf, 2, 0xd0)) return 1;
 	if (run_read_cr(btf, 3, 0xd8)) return 1;

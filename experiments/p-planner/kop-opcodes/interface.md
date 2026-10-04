@@ -116,6 +116,14 @@ data flow gives it that same stack token. The existing standalone `PUSHF64`
 read does not create the token. A bare `cli`, `popf` with arbitrary flags, or
 `sti` is not covered by this pair.
 
+`STI` is a second restore recipe for a matched `CLI`/`STI` region when source
+control flow establishes IF was enabled on entry (as in the local IRQ
+disable/enable path of `flush_tlb_mm_range`). It consumes the same stock
+verifier IRQ token and emits MC `sti` followed by a flag-preserving zero
+return. Its source requirement is
+`same_verified_irq_token_and_initial_IF_enabled`. P must keep a bare `sti`
+or a region with unknown initial IF as a stop.
+
 The `MOV64rc` CR3 recipe and `READ_CR0`, `READ_CR2`, `READ_CR4` recipes bind
 `mov %crN,%rax` to the respective `0f20c0`, `0f20d0`, `0f20d8`, and `0f20e0`
 encodings. Each has a separate typed `u64()` read service and its MC instruction
