@@ -305,12 +305,19 @@ static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target) {
     base = ge->getPointerOperand()->stripPointerCasts();
   }
   auto *global = dyn_cast<GlobalVariable>(base);
-  if (!global || !global->getSection().starts_with(".data..percpu") ||
+  if (!global ||
+      (!global->getSection().starts_with(".data..percpu") &&
+       !global->getMetadata("ebpfos.percpu_ksym")) ||
       global->getName() == "this_cpu_off")
     return nullptr;
-  // U still needs the original section to recognize other per-CPU asm.
-  // It changes this marked symbol into a BTF ksym after those calls lower.
-  global->setMetadata("ebpfos.gs_lift", MDNode::get(global->getContext(), {}));
+  // U runs first. It marks globals already converted for its own imports;
+  // convert any remaining named per-CPU global before emitting helper 154.
+  global->setInitializer(nullptr);
+  global->setLinkage(GlobalValue::ExternalLinkage);
+  global->setVisibility(GlobalValue::DefaultVisibility);
+  global->setSection(".ksyms");
+  global->setMetadata("ebpfos.percpu_ksym",
+                      MDNode::get(global->getContext(), {}));
   FunctionType *type = FunctionType::get(builder.getPtrTy(),
                                          {builder.getPtrTy()}, false);
   Value *helper = ConstantExpr::getIntToPtr(

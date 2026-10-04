@@ -227,22 +227,27 @@ trial must use bytes matching `experiments/m2-busybox-set/canonical.json`.
 ## GS per-CPU arithmetic and moves (2026-10-04)
 
 P now binds a parsed `%gs` memory operand to helper 154 when its IR address
-comes from a named `.data..percpu` global, including GEP field offsets. U
-converts only P-marked globals to typed `.ksyms` after its own per-CPU import
-rules run. Runtime-loaded and unknown pointers, other segments, and section
+comes from a named `.data..percpu` global, including GEP field offsets. The
+canonical driver runs U first; U marks per-CPU globals it converts to typed
+`.ksyms`, and P converts any remaining named globals before its helper call.
+Runtime-loaded and unknown pointers, other segments, and section
 directives remain unchanged inline asm. The MC `ADD32/64mr` and immediate ADD
 forms use sequentially consistent `atomicrmw` at proved natural alignment;
 `MOV32mr/mi` uses one volatile store. GS INC/DEC still belong to U's existing
 preemption effects. Once P matched the former exact `addl` and `addq` forms
 under both volatile and nonvolatile modes, their U text matchers were removed.
 
-Native x86 differential fixtures compared the original asm with P/U-lifted
+Native x86 differential fixtures compared the original asm with U/P-lifted
 IR on 100,000 seeded inputs each for GS ADD32/64 register and immediate,
 field-offset ADD32, MOV32 register and immediate, and U's existing GS read.
 They passed; the positive fixture also emitted BPF ELF, while unknown,
 runtime-loaded, and `%fs` operands stayed asm. The existing P memory MOV/RMW,
 P scalar MC, and U machine counter/lowering fixtures passed. Raw output:
-`results/p-asm-lifter-20261004/gs-native-differential.log`.
+`results/p-asm-lifter-20261004/gs-native-differential-production-order.log`.
+This rerun uses the production U-before-P pass order and verifies all three
+named globals end in `.ksyms`; the earlier P-before-U fixture order missed
+that requirement. The pinned canonical inputs are still absent, so this
+binding correction has no measured compiled or verifier-admitted delta.
 
 The 958-form MC probe now conditionally accepts GS forms 276, 277, 708, 709,
 762, and 934 (78 source sites, 22 previously `unmapped`). Its synthetic

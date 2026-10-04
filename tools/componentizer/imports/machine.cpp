@@ -796,7 +796,8 @@ static void declarePerCpuKsym(GlobalVariable *global) {
   global->setLinkage(GlobalValue::ExternalLinkage);
   global->setVisibility(GlobalValue::DefaultVisibility);
   global->setSection(".ksyms");
-  global->setMetadata("ebpfos.gs_lift", nullptr);
+  global->setMetadata("ebpfos.percpu_ksym",
+                      MDNode::get(global->getContext(), {}));
 }
 
 static Value *thisCpuPointer(IRBuilder<> &builder, GlobalVariable *global) {
@@ -1320,11 +1321,6 @@ struct MachineImports : PassInfoMixin<MachineImports> {
         }
       removePreemptScheduleThunks(preemptThunks);
     }
-    for (GlobalVariable *global : percpu)
-      if (global->getMetadata("ebpfos.gs_lift")) {
-        declarePerCpuKsym(global);
-        changed = true;
-      }
     if (changed) describeImports(module);
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }

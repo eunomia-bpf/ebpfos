@@ -133,22 +133,23 @@ def main():
         (out / "native.ll").write_text(
             (out / "input.ll").read_text().replace("@lift_", "@native_"))
         env = dict(os.environ, P_X86_TABLE=str(out / "table.tsv"))
-        run("opt-18", "-load-pass-plugin=" + str(out / "p.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "input.ll",
-            "-o", out / "p.ll", env=env)
-        p_ir = (out / "p.ll").read_text()
-        if p_ir.count("inttoptr (i64 154 to ptr)") != 10:
-            raise RuntimeError("ten parsed GS operations did not use helper 154")
-        if p_ir.count('!ebpfos.gs_lift') != 3:
-            raise RuntimeError("the native per-CPU symbols were not marked")
         run("opt-18", "-load-pass-plugin=" + str(out / "u.so"),
-            "-passes=u-machine-imports,verify", "-S", out / "p.ll",
-            "-o", out / "lowered.ll")
+            "-passes=u-machine-imports,verify", "-S", out / "input.ll",
+            "-o", out / "u.ll")
+        u_ir = (out / "u.ll").read_text()
+        if u_ir.count("inttoptr (i64 154 to ptr)") != 3:
+            raise RuntimeError("U helper count: " +
+                               str(u_ir.count("inttoptr (i64 154 to ptr)")))
+        run("opt-18", "-load-pass-plugin=" + str(out / "p.so"),
+            "-passes=p-x86-lower,verify", "-S", out / "u.ll",
+            "-o", out / "lowered.ll", env=env)
         lowered = (out / "lowered.ll").read_text()
         if lowered.count("inttoptr (i64 154 to ptr)") != 11 or \
                 lowered.count(" asm sideeffect ") != 3 or \
-                '@named = external' not in lowered or \
-                'section ".ksyms"' not in lowered:
+                lowered.count('!ebpfos.percpu_ksym') != 3 or any(
+                    not re.search(rf'@{name} = external[^\n]*section "\.ksyms"',
+                                  lowered)
+                    for name in ("named", "named64", "named_pair")):
             raise RuntimeError("P/U per-CPU lowering or guarded forms changed")
         lowered = lowered.replace("inttoptr (i64 154 to ptr)",
                                   "@test_this_cpu_ptr")
