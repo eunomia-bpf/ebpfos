@@ -159,6 +159,13 @@ recipe needs verifier-visible validity and authority for the new page table,
 not only a scalar argument. Hardware feature alternatives must be selected
 before P asks for a KOperation.
 
+On the pinned four-vCPU guest feature vector, section selection and CFG
+cleanup remove the `INVLPGB64`/`TLBSYNC` sites from both TLB flush hubs and
+the PKRU sites from `handle_mm_fault` and `arch_set_user_pkey_access`.
+`switch_mm_irqs_off` still has two CR3 writes, and `handle_mm_fault` still
+has two `STAC` and two `CLAC` sites. The TLB opcode candidates remain unready
+for other CPU feature vectors; a selected-away site needs no opcode binding.
+
 For those two raw-byte TLB forms, the generator now decodes the **source
 bytes** through LLVM MC, checks that they form exactly one instruction, and
 requires the decoded identity and bytes to match the bound ABI assembly.

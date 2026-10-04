@@ -608,3 +608,29 @@ whole IR. **Measured BPF/admission/composed gain from this change is zero.**
 The comparable standard-closure result remains 265/1,031 compiled and
 101/1,031 stock-verifier admitted; the separately recorded selected-provider
 cut is 867/1,031 compiled and 166/1,031 admitted.
+
+## Selected hub opcode audit
+
+Using the pinned four-vCPU guest feature vector, the section pass followed by
+`simplifycfg,adce` removes all four `INVLPGB64`/`TLBSYNC` calls from
+`flush_tlb_kernel_range` and all five from `flush_tlb_mm_range`. It also
+removes the one `RDPKRUr` call from `handle_mm_fault` and all three PKRU calls
+from `arch_set_user_pkey_access`. The two CR3 writes in
+`switch_mm_irqs_off` and the two `STAC` plus two `CLAC` calls in
+`handle_mm_fault` remain. Raw selected IR and before/after counts are in
+`results/p-kop-opcodes/selected-hub-opcodes-20261004/`; the kernel-range
+selected IR is in the earlier feature-selected preflight result.
+
+The selected `flush_tlb_mm_range` body still has eight asm sites, including
+per-CPU access, `LOCK XADD`, and `RSP` continuation forms. Its 19 current
+first-reason roots therefore do not represent live `INVLPGB`/`TLBSYNC`
+opportunities on this guest. The current per-function native-callee cut
+contains one executed `switch_mm_irqs_off` root, no executed kernel-range
+root, one executed mm-range root, and one executed `handle_mm_fault` root.
+The remaining CR3 write needs a verifier-checkable address-space authority;
+the AC-state pair needs a verifier-checkable balanced scope. Neither has a
+reviewed proof, so no new executable recipe or KVM opcode batch landed.
+**Measured movement this run: zero newly BPF compiled, stock-verifier
+admitted, or composed BusyBox functions.** The last comparable standard
+closure remains 265/1,031 compiled and 101/1,031 admitted; the separate
+selected-provider cut remains 867/1,031 compiled and 166/1,031 admitted.
