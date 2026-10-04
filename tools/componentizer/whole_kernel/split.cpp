@@ -50,6 +50,7 @@ static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(
 static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
 static cl::opt<std::string> ProviderTargets("provider-targets", cl::init(""));
 static cl::opt<std::string> DeniedNativeImports("denied-native-imports", cl::init(""));
+static cl::opt<std::string> DeniedNativeTargets("denied-native-targets", cl::init(""));
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
   std::map<std::string, uint64_t> addresses;
@@ -90,6 +91,25 @@ static std::set<std::string> readDeniedNativeImports() {
   std::string name;
   while (input >> name) names.insert(name);
   return names;
+}
+
+static std::map<unsigned, std::set<std::string>> readDeniedNativeTargets() {
+  std::map<unsigned, std::set<std::string>> targets;
+  if (DeniedNativeTargets.empty()) return targets;
+  std::ifstream input(DeniedNativeTargets);
+  if (!input) report_fatal_error("cannot read denied native targets");
+  std::string line;
+  if (!std::getline(input, line) || line != "id\tcallee")
+    report_fatal_error("denied native targets require id and callee columns");
+  while (std::getline(input, line)) {
+    SmallVector<StringRef, 2> cells;
+    StringRef(line).split(cells, '\t');
+    unsigned id;
+    if (cells.size() != 2 || cells[0].getAsInteger(10, id) || cells[1].empty())
+      report_fatal_error("malformed denied native target");
+    targets[id].insert(cells[1].str());
+  }
+  return targets;
 }
 
 static std::set<std::string> readVerifiedProviders() {
@@ -452,6 +472,7 @@ int main(int argc, char **argv) {
   auto verifiedProviders = readVerifiedProviders();
   auto providerTargets = readProviderTargets(verifiedProviders);
   auto deniedNativeImports = readDeniedNativeImports();
+  auto deniedNativeTargets = readDeniedNativeTargets();
   if (CutNativeCallees && nativeAddresses.empty())
     report_fatal_error("cut-native-callees requires matching-image native addresses");
   if (CutNativeCallees && NativeBtfFunctions.empty())
@@ -464,6 +485,10 @@ int main(int argc, char **argv) {
     report_fatal_error("provider-targets requires provider-coverage");
   if (!CutNativeCallees && !DeniedNativeImports.empty())
     report_fatal_error("denied-native-imports requires cut-native-callees");
+  if (!CutNativeCallees && !DeniedNativeTargets.empty())
+    report_fatal_error("denied-native-targets requires cut-native-callees");
+  if (!DeniedNativeImports.empty() && !DeniedNativeTargets.empty())
+    report_fatal_error("use either global or per-root denied native imports");
   errs() << "parse_seconds=" << std::chrono::duration<double>(
       std::chrono::steady_clock::now() - startTime).count() << '\n';
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
@@ -498,6 +523,8 @@ int main(int argc, char **argv) {
     Function *function = functions[index];
     const auto &rootProviders = ProviderTargets.empty() ? verifiedProviders :
         providerTargets[index];
+    const auto &rootDenied = DeniedNativeTargets.empty() ? deniedNativeImports :
+        deniedNativeTargets[index];
     unsigned internalCalls = 0, donorCalls = 0, indirectCalls = 0, asmSites = 0;
     std::vector<unsigned> calleeIds;
     for (Instruction &instruction : instructions(function))
@@ -530,7 +557,7 @@ int main(int argc, char **argv) {
                    nativeBtfFunctions.count(name.str()) &&
                    (!WideAbiFallback || functions[callee]->arg_size() <= 5) &&
                    !rootProviders.count(name.str()) &&
-                   !deniedNativeImports.count(name.str());
+                   !rootDenied.count(name.str());
           }), calleeIds.end());
     std::string edges;
     for (unsigned callee : calleeIds) {
@@ -542,7 +569,7 @@ int main(int argc, char **argv) {
       closure.nativeAddresses = &nativeAddresses;
       closure.nativeBtfFunctions = &nativeBtfFunctions;
       closure.verifiedProviders = &rootProviders;
-      closure.deniedNativeImports = &deniedNativeImports;
+      closure.deniedNativeImports = &rootDenied;
     }
     bool selected = SelectionFile.empty()
                         ? (Count && index >= Start && index - Start < Count)

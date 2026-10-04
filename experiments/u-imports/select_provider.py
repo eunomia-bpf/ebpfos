@@ -33,11 +33,15 @@ def main():
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--provider", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--candidate-label", default="provider",
+                        help="variant label for the reverified candidate")
     parser.add_argument("--binding-table", type=Path, action="append", default=[],
                         help="prior split binding table for the next dependency round")
     parser.add_argument("--next-functions", type=Path,
                         help="write roots importing newly admitted providers")
     args = parser.parse_args()
+    if args.candidate_label == "native":
+        parser.error("candidate label must differ from native")
     if args.next_functions and not args.binding_table:
         parser.error("--next-functions requires --binding-table")
     base_input = json.loads((args.base / "inputs.json").read_text())
@@ -58,9 +62,9 @@ def main():
         if new is None:
             source, row = "native", old
         elif new["verified"] == "pass":
-            source, row = "provider", new
+            source, row = args.candidate_label, new
         elif old["bpf_codegen"] != "pass" and new["bpf_codegen"] == "pass":
-            source, row = "provider", new
+            source, row = args.candidate_label, new
         else:
             source, row = "native", old
         chosen.append(row)
@@ -71,7 +75,7 @@ def main():
                           "native_call_sites": row["native_calls"],
                           "compiled_exports": row.get("compiled_exports", "0") or "0",
                           "object": ((str(args.provider.resolve() / "objects" /
-                                          (row["id"] + ".o")) if source == "provider"
+                                          (row["id"] + ".o")) if source == args.candidate_label
                                       else prior_objects.get(name) or
                                       str(args.base.resolve() / "objects" /
                                           (row["id"] + ".o")))
@@ -99,7 +103,7 @@ def main():
                                                sorted(frontier)))
     print(f"functions={len(chosen)} bpf={sum(row['bpf_codegen'] == 'pass' for row in chosen)} "
           f"verified={sum(row['verified'] == 'pass' for row in chosen)} "
-          f"provider_variant={sum(row['variant'] == 'provider' for row in decisions)} "
+          f"candidate_variant={sum(row['variant'] == args.candidate_label for row in decisions)} "
           f"reevaluated={len(provider)} next_roots={len(frontier)}")
 
 

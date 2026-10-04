@@ -44,6 +44,7 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
 
         def extract(label, cut, btf_file=btf, provider_coverage=None,
                     provider_targets=None, denied_imports=None,
+                    denied_targets=None,
                     wide_fallback=False):
             folder = out / label
             args = [split, "--input", ir, "--out", folder, "--count=1"]
@@ -56,6 +57,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                 args += ["--provider-targets", provider_targets]
             if denied_imports:
                 args += ["--denied-native-imports", denied_imports]
+            if denied_targets:
+                args += ["--denied-native-targets", denied_targets]
             if wide_fallback:
                 args += ["--wide-abi-fallback"]
             run(*args)
@@ -113,6 +116,16 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         assert "!ebpfos.indirect.targets" not in denied_body
         assert "native\tcompiled_denied_kfunc" in (
             denied_folder / "bindings.tsv").read_text()
+        denied_targets = out / "denied-targets.tsv"
+        denied_targets.write_text("id\tcallee\n")
+        unbound, _, _ = extract("untargeted-denied", True,
+                                denied_targets=denied_targets)
+        assert unbound["native_imports"] == "1"
+        denied_targets.write_text("id\tcallee\n0\tnative\n")
+        targeted, body, _ = extract("targeted-denied", True,
+                                    denied_targets=denied_targets)
+        assert targeted["native_imports"] == "0"
+        assert "define internal i32 @native" in body
 
         coverage = out / "provider-coverage.tsv"
         coverage.write_text("function\tbpf_codegen\tverified\n"
