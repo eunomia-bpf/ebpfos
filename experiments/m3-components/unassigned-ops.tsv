@@ -898,7 +898,6 @@ amd_pstate_max_freq	no_exact_writer_overlap	<none>
 amd_pstate_prefcore_ranking	no_exact_writer_overlap	<none>
 amd_pstate_profile_ops	no_observed_binding	<none>
 anon_inode_fs_type	no_observed_binding	<none>
-anon_pipe_buf_ops	tied_writer_overlap	page,pipe_inode_info,wait_queue_entry
 apd_handler	tied_writer_overlap	acpi_device,x86_init_timers
 apic_noop	no_observed_binding	<none>
 apic_physflat	no_exact_writer_overlap	<none>

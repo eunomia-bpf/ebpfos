@@ -176,10 +176,10 @@ alloc_pid	4	struct:idr,struct:pid,struct:pid_namespace,struct:task_struct
 alloc_pipe_info	3	struct:mutex,struct:pipe_inode_info,struct:task_struct
 alloc_vfsmnt	1	struct:mount
 alloc_vmap_area	3	struct:list_head,struct:vm_struct,struct:vmap_area
-anon_pipe_buf_release	0	<unassigned>
+anon_pipe_buf_release	1	struct:pipe_buffer
 anon_pipe_put_page	0	<unassigned>
 anon_pipe_read	2	struct:pipe_inode_info,struct:wait_queue_entry
-anon_pipe_write	3	struct:page,struct:pipe_inode_info,struct:wait_queue_entry
+anon_pipe_write	4	struct:page,struct:pipe_buffer,struct:pipe_inode_info,struct:wait_queue_entry
 anon_vma_clone	4	struct:anon_vma,struct:anon_vma_chain,struct:list_head,struct:vm_area_struct
 anon_vma_fork	4	struct:anon_vma,struct:anon_vma_chain,struct:list_head,struct:vm_area_struct
 anon_vma_interval_tree_insert	2	struct:anon_vma_chain,struct:rb_root_cached

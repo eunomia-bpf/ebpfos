@@ -5,14 +5,17 @@
   are in this directory. Raw inputs: `results/m3-component-discovery-20261004/`.
 - 1,243 versioned candidates: 817 single-source writers, 417 shared or
   unresolved writer types, nine typed table-only descriptors. Median three
-  member functions; maximum 941. Raw comparison:
-  `results/m3-component-self-descriptor-20261004/comparison.json`.
-- 985 ops tables assigned, 977 BTF-typed; 1,635 unassigned or tied.
+  member functions; maximum 941.
+- 986 ops tables assigned, 978 BTF-typed; 1,634 unassigned or tied.
   8,057 BTF-named fields, 222 in-bounds unresolved offsets, and 61 excluded
   out-of-bounds offsets. Table-only descriptors have no recorded writer.
-- 13,983 BTF-typed cross-component imports; 174 unresolved. 9,240/11,216
-  distinct BTF signatures carry object versions. 570/1,031 BusyBox functions
-  map to a candidate, 233 to multiple candidates, and 461 to none.
+- 13,992 BTF-typed cross-component imports; 174 unresolved. 9,242/11,218
+  distinct BTF signatures carry object versions. 571/1,031 BusyBox functions
+  map to a candidate, 233 to multiple candidates, and 460 to none.
+- Indexed `pipe_buffer.ops` store resolution assigned `anon_pipe_buf_ops` and
+  `anon_pipe_buf_release`; raw P/manifest diff:
+  `results/m3-indexed-table-store-20261004/`. The regenerated manifest still
+  binds and passes G's four-vCPU migration/rollback KVM trial in `kvm/`.
 - `pipe_buffer` has the same BTF layout hash in the pinned canonical image and
   G's arena image. A generated add-field migration copied all 16 live buffer
   entries and repointed the staged pipe owner. Stock-verifier BPF confirmed

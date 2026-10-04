@@ -463,6 +463,20 @@ def main():
         assert descriptor["ops_tables"][0]["assignment_basis"] == "typed_descriptor"
         assert {item["reason"] for item in self_owned["unassigned_ops_tables"]
                 if item["table"] == "retained_descriptor"} == {"compiler_retention_only"}
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tindexed_ops\tstruct.state_ops\t"
+                         "0\twrite_state\n"
+                         "PPLAN\ttable_use\tunit\twrite_indexed\tindexed_ops\t"
+                         "store\tstruct.other\t1\t8\t16\n"
+                         "PPLAN\tfunction_source\tunit\twrite_indexed\t"
+                         "/src/driver/other.c\n")
+        indexed = generate(ownership, ops, root / "old.json", bpftool, busybox)
+        other = next(c for c in indexed["components"] if c["object_type"] == "other")
+        assert "write_indexed" in other["writer_functions"]
+        assert other["field_accesses"]["ops"]["writers"] == [
+            "write_indexed", "write_other"]
+        assert next(t for t in other["ops_tables"] if t["symbol"] ==
+                    "indexed_ops")["assignment_basis"] == "typed_store"
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

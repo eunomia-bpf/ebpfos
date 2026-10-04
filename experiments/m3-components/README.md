@@ -40,7 +40,10 @@ python3 tools/componentizer/discovery/report.py \
   experiments/m3-components/manifest.json.gz experiments/m3-components
 ```
 
-The analyzer admits only exact E2 field accesses as writer evidence. It keeps
+The analyzer admits exact E2 field accesses and P direct ops-table stores into
+uniquely typed BTF fields as writer evidence. A GEP's dynamic struct-array
+index does not change its constant member offset; the inventory records that
+member offset for BTF matching. It keeps
 unversioned LLVM type names and tables with tied or absent writer overlap out
 of assigned components. A single writer source is a discovery candidate, not
 proof of exclusive ownership; aliases, pointer escapes, synchronization and

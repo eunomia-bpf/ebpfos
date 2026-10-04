@@ -254,7 +254,7 @@ struct:perf_sample_data	perf_sample_data	ca3a33d0fcde2b8bf8347a2d673b0114f67a9f7
 struct:pglist_data	pglist_data	1d80911a66cf65a9160a583dc089ff57b652ec374aa97f79904abba8019b842b	mm/mm_init.c,mm/vmscan.c	6
 struct:pid	pid	08d9eab2ac06cdfdae3c1a73b43a55a1bf260c1e878af1939ca8e1cceb140054	fs/pidfs.c,fs/proc/base.c,kernel/fork.c,kernel/pid.c	8
 struct:pid_namespace	pid_namespace	ee575eb9cedcf1d3c39bc1196de35034e48ec5878925a6cc1f796a8cce08ec57	kernel/exit.c,kernel/fork.c,kernel/pid.c	6
-struct:pipe_buffer	pipe_buffer	1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77	fs/splice.c,kernel/trace/trace.c	6
+struct:pipe_buffer	pipe_buffer	1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77	fs/pipe.c,fs/splice.c,kernel/trace/trace.c	7
 struct:pipe_inode_info	pipe_inode_info	3559125633445cd9534c87d37ef38575bd5e9dd5ea5e7f6cdfea269f1b53656d	fs/pipe.c,fs/splice.c,mm/filemap.c,mm/shmem.c	16
 struct:platform_device	platform_device	c76010b3be16d41ae79d4e3ce13f6256d0029ce094c93e4b53b9a6bcb418d1c5	drivers/acpi/ac.c,drivers/acpi/battery.c,drivers/acpi/button.c,drivers/acpi/ec.c,drivers/acpi/evged.c,drivers/acpi/fan_core.c,drivers/acpi/thermal.c,drivers/base/platform.c	15
 struct:platform_device_info	platform_device_info	6003c30bc2de3b2291e8927575e3478fc489f4bccc511807be41af742dd49e83	drivers/acpi/acpi_platform.c,drivers/acpi/acpi_processor.c,drivers/acpi/x86/utils.c	3

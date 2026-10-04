@@ -121,9 +121,10 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
                       const StructLayout *layout = M.getDataLayout().getStructLayout(type);
                       type_size = layout->getSizeInBytes();
                       if (gep->getNumIndices() == 2) {
-                        auto *base = dyn_cast<ConstantInt>(gep->getOperand(1));
                         auto *field = dyn_cast<ConstantInt>(gep->getOperand(2));
-                        if (base && base->isZero() && field &&
+                        // The first index selects a struct in an array. Its
+                        // value does not change the member's byte offset.
+                        if (field &&
                             field->getZExtValue() < type->getNumElements()) {
                           field_index = field->getZExtValue();
                           field_offset = layout->getElementOffset(field_index);

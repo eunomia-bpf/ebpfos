@@ -385,8 +385,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
                 index < 0 or offset < 0 or size < 0:
             return None
         struct = ir_type.removeprefix("struct.")
-        if type_version(struct) is None or (not static and
-                                            fn not in writers.get(struct, set())):
+        if type_version(struct) is None:
             return None
         target = f"struct {table_type})"
         matches = {(entry["version"], field[0])
@@ -399,6 +398,19 @@ def generate(ownership, ops, btf, bpftool, busybox):
             return None
         version, field = next(iter(matches))
         return {"object_type": struct, "type_version": version, "field": field}
+
+    # A direct IR store into a uniquely typed BTF field is exact writer
+    # evidence even when E2 could not follow an indexed owned-array element.
+    p_store_field_writes = set()
+    for table, item in tables.items():
+        for site in item["store_sites"]:
+            target = typed_store(table, site)
+            if target:
+                fn, struct, field = site[0], target["object_type"], target["field"]
+                writes[fn].add(struct)
+                fields[struct][field]["writers"].add(fn)
+                writers.setdefault(struct, set()).add(fn)
+                p_store_field_writes.add((fn, struct, field))
 
     def callback_field_owner(table):
         """Resolve an opaque direct store using its BTF field and callbacks."""
@@ -652,6 +664,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "unversioned_ir_writer_types": unversioned,
         "out_of_bounds_offset_accesses": len(excluded_offsets),
         "resolved_named_offset_accesses": len(named_offsets),
+        "typed_direct_store_field_writes": len(p_store_field_writes),
         "typedef_struct_aliases": sum(
             "layout_btf_id" in entry for entries in versions.values() for entry in entries),
         "cross_component_import_edges": len(cross),
