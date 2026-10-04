@@ -726,7 +726,7 @@ proc_pid_permission	2	struct:inode,struct:task_struct
 proc_pid_readlink	1	struct:inode
 proc_pident_instantiate	1	struct:inode
 proc_pident_lookup	1	struct:task_struct
-proc_root_lookup	1	struct:kstat
+proc_root_lookup	1	struct:proc_dir_entry
 proc_self_get_link	2	struct:inode,struct:list_head
 proc_tgid_base_lookup	1	struct:inode
 process_echoes	1	struct:n_tty_data

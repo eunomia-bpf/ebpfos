@@ -148,6 +148,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
     sources = {}
     tables = defaultdict(lambda: {"type": "", "slots": set(),
                                   "stores": set(), "store_sites": set(),
+                                  "static_store_sites": set(),
                                   "call_users": set(),
                                   "static_bindings": set()})
     signatures = {}
@@ -170,6 +171,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
                 tables[row[3]]["call_users"].add(row[2])
         elif kind == "table_binding" and len(row) == 4:
             tables[row[2]]["static_bindings"].add(row[3])
+        elif kind == "table_static_store" and len(row) == 8:
+            tables[row[2]]["static_store_sites"].add(
+                (row[7], row[3], int(row[4]), int(row[5]), int(row[6])))
     writers = defaultdict(set)
     for fn, structs in writes.items():
         for struct in structs:
@@ -190,7 +194,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
     writers = {struct: members for struct, members in writers.items()
                if type_version(struct) is not None}
 
-    def typed_store(table, site):
+    def typed_store(table, site, static=False):
         fn, ir_type, index, offset, size = site
         table_type = tables[table]["type"]
         if not ir_type.startswith("struct.") or not table_type.startswith("struct.") or \
@@ -199,7 +203,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         if type_version(table_type.removeprefix("struct.")) is None:
             return None
         struct = ir_type.removeprefix("struct.")
-        if fn not in writers.get(struct, set()):
+        if struct not in writers or (not static and fn not in writers[struct]):
             return None
         target = f"struct {table_type.removeprefix('struct.')})"
         matches = {(entry["version"], entry["fields"][index][0])
@@ -216,20 +220,23 @@ def generate(ownership, ops, btf, bpftool, busybox):
     assignments, ambiguous_tables = defaultdict(list), []
     assignment_basis = {}
     for table, item in sorted(tables.items()):
-        if not item["stores"] and not item["static_bindings"]:
+        if not item["stores"] and not item["static_bindings"] and not item["static_store_sites"]:
             ambiguous_tables.append({"table": table, "reason": "no_observed_binding"})
             continue
         targets = [typed_store(table, site) for site in item["store_sites"]]
+        targets += [typed_store(table, site, static=True)
+                    for site in item["static_store_sites"]]
         typed_targets = {target["object_type"] for target in targets if target}
         if len(typed_targets) > 1:
             ambiguous_tables.append({"table": table,
-                                     "reason": "multiple_typed_store_targets",
+                                     "reason": "multiple_typed_field_targets",
                                      "types": sorted(typed_targets)})
             continue
         if targets and all(targets):
             owner = next(iter(typed_targets))
             assignments[owner].append(table)
-            assignment_basis[table] = "typed_store"
+            assignment_basis[table] = ("typed_store" if item["store_sites"]
+                                       else "typed_initializer")
             continue
         participants = item["slots"] | item["stores"]
         scores = {struct: len(participants & members) + len(item["stores"] & members)
@@ -276,6 +283,12 @@ def generate(ownership, ops, btf, bpftool, busybox):
                                  "target_size": site[4],
                                  "typed_target": typed_store(table, site)}
                                 for site in sorted(tables[table]["store_sites"])],
+                            "initializer_sites": [
+                                {"global": site[0], "ir_target_type": site[1],
+                                 "field_index": site[2], "field_offset": site[3],
+                                 "target_size": site[4],
+                                 "typed_target": typed_store(table, site, static=True)}
+                                for site in sorted(tables[table]["static_store_sites"])],
                             "call_argument_users": sorted(tables[table]["call_users"]),
                             "static_bindings": sorted(tables[table]["static_bindings"])}
                            for table in sorted(assignments[struct])],
@@ -333,6 +346,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
             item["reason"] == "no_observed_binding" for item in ambiguous_tables),
         "assigned_tables_with_direct_store": sum(
             bool(tables[t]["stores"]) for group in assignments.values() for t in group),
+        "assigned_tables_with_static_store": sum(
+            bool(tables[t]["static_store_sites"])
+            for group in assignments.values() for t in group),
         "assigned_tables_with_static_binding": sum(
             bool(tables[t]["static_bindings"]) for group in assignments.values() for t in group),
         "assigned_tables_with_binding_evidence": sum(
@@ -340,6 +356,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
             for group in assignments.values() for t in group),
         "assigned_tables_with_typed_store_owner": sum(
             assignment_basis[t] == "typed_store"
+            for group in assignments.values() for t in group),
+        "assigned_tables_with_typed_initializer_owner": sum(
+            assignment_basis[t] == "typed_initializer"
             for group in assignments.values() for t in group),
         "assigned_tables_with_btf_type": sum(
             ops_interface(t)["btf_type_version"] is not None

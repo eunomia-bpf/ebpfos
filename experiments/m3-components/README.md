@@ -59,10 +59,11 @@ the table's BTF type version; these links are still discovery candidates.
 When every direct store of a table names the same struct field, that field's
 BTF pointer type matches the table, and E2 records the store function as an
 exact writer of the struct, the table belongs to that struct's candidate.
-Other bound tables use writer overlap; `registration-stores.tsv` shows which
-IR destinations resolved to typed BTF fields. Tables stored into multiple
-typed object fields remain unassigned because those stores do not name one
-owner.
+The same field/type match applies to table pointers in named struct global
+initializers. Other bound tables use writer overlap;
+`registration-stores.tsv` and `initializer-stores.tsv` show resolved BTF
+fields. Tables placed into multiple typed object fields remain unassigned
+because those stores do not name one owner.
 
 ## BTF versioned live-state trial
 

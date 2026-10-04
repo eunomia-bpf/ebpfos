@@ -91,7 +91,7 @@ def main():
                          "struct.missing\t1\t8\t16\n")
         shared = generate(ownership, ops, root / "old.json", bpftool, busybox)
         assert {t["table"] for t in shared["unassigned_ops_tables"]
-                if t["reason"] == "multiple_typed_store_targets"} == {"other_ops"}
+                if t["reason"] == "multiple_typed_field_targets"} == {"other_ops"}
         renamed = json.loads((root / "old.json").read_text())
         renamed["types"][2]["params"][0]["name"] = "renamed_argument"
         renamed_path = root / "renamed.json"
@@ -207,6 +207,17 @@ def main():
         new_component = next(c for c in new["components"] if c["object_type"] == "state")
         assert component["owned_type_version"] != new_component["owned_type_version"]
         assert new["type_versions"]["state"][0]["fields"][1][0] == "generation"
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tstatic_ops\tstruct.state_ops\t0\tread_state\n"
+                         "PPLAN\ttable_binding\tunit\tstatic_ops\tdriver_desc\n"
+                         "PPLAN\ttable_static_store\tunit\tstatic_ops\tstruct.other\t"
+                         "1\t8\t16\tdriver_desc\n")
+        initialized = generate(ownership, ops, root / "old.json", bpftool, busybox)
+        other = next(c for c in initialized["components"] if c["object_type"] == "other")
+        static_table = next(t for t in other["ops_tables"] if t["symbol"] == "static_ops")
+        assert static_table["assignment_basis"] == "typed_initializer"
+        assert static_table["initializer_sites"][0]["typed_target"]["field"] == "ops"
+        assert initialized["summary"]["assigned_tables_with_typed_initializer_owner"] == 1
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

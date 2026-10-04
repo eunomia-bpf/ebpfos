@@ -59,6 +59,22 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
       while (!pending.empty()) {
         const Constant *value = pending.pop_back_val();
         if (!seen.insert(value).second) continue;
+        if (const auto *fields = dyn_cast<ConstantStruct>(value)) {
+          StructType *type = fields->getType();
+          if (type->hasName() && !type->isOpaque()) {
+            const StructLayout *layout = M.getDataLayout().getStructLayout(type);
+            for (unsigned i = 0; i < fields->getNumOperands(); ++i) {
+              const Value *target = fields->getOperand(i)->stripPointerCasts();
+              const auto *table = dyn_cast<GlobalVariable>(target);
+              if (!table || !tables.contains(table)) continue;
+              out << "PPLAN\ttable_static_store\t" << source << '\t'
+                  << table->getName() << '\t' << type->getName() << '\t'
+                  << i << '\t' << layout->getElementOffset(i) << '\t'
+                  << layout->getSizeInBytes() << '\t'
+                  << destination.getName() << '\n';
+            }
+          }
+        }
         for (const Use &operand : value->operands()) {
           const Value *raw = operand.get();
           const Value *stripped = raw->stripPointerCasts();

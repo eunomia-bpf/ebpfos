@@ -64,6 +64,7 @@ struct:list_head	struct:task_struct	bpf_enable_instrumentation.9756	missing_btf_
 struct:list_head	struct:task_struct	put_task_struct.7152	missing_btf_type
 struct:lzma_header	struct:rc	process_bit0	missing_btf_type
 struct:ma_state	struct:vm_area_struct	vma_end_read.13169	missing_btf_type
+struct:miscdevice	struct:ebpfos_fops_route	ebpfos_fops_route_switch	missing_btf_type
 struct:mm_walk	struct:pebs_record_nhm	smaps_page_accumulate	missing_btf_type
 struct:mount	struct:mnt_namespace	alloc_mnt_ns	missing_btf_type
 struct:mount	struct:ns_common	alloc_mnt_ns	missing_btf_type

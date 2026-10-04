@@ -4,15 +4,15 @@
   pinned canonical image. Generated manifest and report are in this directory;
   raw analyzer output is `results/m3-component-discovery-20261004/`.
 - 1,235 versioned candidate components; 817 have exact writers in one source
-  file and 418 are shared/unresolved. 476 ops tables have observed binding
-  evidence and unique BTF type versions (142 direct stores, 347 static bindings);
-  2,144 remain unassigned or tied, including 520 with no observed binding.
-- 88 tables use an exact IR destination/BTF field match for ownership; 43
-  gained assignments, 16 moved from overlap guesses, and 2 with conflicting
-  typed targets became unassigned.
+  file and 418 are shared/unresolved. 1,038 ops tables have observed binding
+  evidence and unique BTF type versions; 1,582 remain unassigned or tied.
+- Generic initializer field matching found 5,256 IR sites; 776 table owners
+  now follow an exact BTF field there, alongside 86 from direct stores. Relative
+  to the prior manifest, 564 tables gained owners, two lost ambiguous owners,
+  and 210 changed owner. Raw: `results/m3-component-discovery-20261004/ops-typed-init/`.
 - The manifest now retains 8,239 fields with exact accesses, including 1,498
   fields written from multiple source files; see `field-accesses.tsv`.
-- 14,749 cross-component imports have matching BTF function types; 175 remain
+- 13,938 cross-component imports have matching BTF function types; 176 remain
   unresolved. 576/1,031 BusyBox functions map to a candidate; 235 map to more
   than one; 455 remain unassigned. Typedef-backed anonymous structs added eight
   components and two BusyBox assignments. Raw comparison:
