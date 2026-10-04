@@ -182,6 +182,19 @@ or typed L1 effect service. A `return_zero` proof for any of these would be
 false. Keep their opcodes visible as stops until a semantic proof and bound
 native path both pass the verifier and execute in four-vCPU KVM.
 
+The existing stock `bpf_preempt_disable` / `bpf_preempt_enable` verifier state
+cannot, by itself, serve as the `STAC` / `CLAC` proof. If `STAC` simulated a
+disable, an ordinary `bpf_preempt_enable` call could clear that state before
+`CLAC`; the verifier would then permit sleep or exit with AC still set. An
+opaque `KF_ACQUIRE` reference independently forces a release, but it does
+not tie that release to the preemption state or forbid sleep while AC is set.
+The earlier four-vCPU probe in `results/p-kop-opcodes/ac-scope-kvm-20261004/`
+used a non-sleepable syscall program, which the stock verifier rejects before
+checking the pair. A future recipe must make the AC lifetime itself visible
+to the stock verifier and ensure its native emission has the same lifetime.
+P should continue reporting these opcodes as unmapped in sleepable syscall
+components.
+
 Generate the initial header and manifest with:
 
 ```sh

@@ -653,3 +653,26 @@ roots unblocked, zero additional BPF compilations, verifier admissions, or
 composed BusyBox functions.** The standard closure remains 265/1,031 compiled
 and 101/1,031 admitted; the independently updated selected-provider cut is
 867/1,031 compiled and 167/1,031 admitted.
+
+## AC scope with stock preemption tracking (2026-10-04)
+
+The stock verifier tracks `bpf_preempt_disable` / `bpf_preempt_enable` calls
+and rejects sleep in that region, but that balance is independent of AC. A
+proposed `STAC` proof that calls `bpf_preempt_disable` can be balanced by an
+ordinary `bpf_preempt_enable` call before the matching `CLAC` opcode. The
+verifier would then regard the program as preemptible while AC is set. Adding
+an opaque `KF_ACQUIRE` token only checks a separate release and does not
+couple it to the preemption state. This follows directly from the two
+independent state updates in the pinned stock verifier's
+`kernel/kernel/bpf/verifier.c`; no descriptor was registered or native AC
+instruction executed for this diagnostic. The interface note now makes this
+failure mode explicit for P. `STAC` and `CLAC` remain unready.
+
+The latest completed matching-image measurement in
+`experiments/m2-busybox-set/STATUS.md` is 265/1,031 BPF compiled and
+101/1,031 stock-verifier admitted for the standard closure, or 868/1,031
+compiled and 196/1,031 admitted for the separate combined cut selection.
+The latest composed run observed 25 substituted providers, 21 exercised.
+**Movement attributable to this lane step: zero roots unblocked, zero new
+compiled, admitted, or composed BusyBox functions.** No executable opcode
+batch landed, so there was no new four-vCPU KVM or canonical rerun.
