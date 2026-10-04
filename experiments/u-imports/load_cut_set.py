@@ -58,23 +58,19 @@ def main():
                         csv.DictReader(stream, delimiter="\t")}
     args.out.mkdir(parents=True, exist_ok=True)
     staged = args.out / "map-exports"
-    if not args.no_normalize_map_exports:
-        staged.mkdir(exist_ok=True)
+    staged.mkdir(exist_ok=True)
     objects = {}
     with (args.out / "map-exports.tsv").open("w") as report:
         report.write("id\tsource\tloader_object\texported_maps\n")
         for row in compiled:
             source_obj = Path(bindings.get(row["id"]) or
                               args.cut / "objects" / (row["id"] + ".o")).resolve()
-            loader_obj = source_obj
+            loader_obj = (staged / (row["id"] + ".o")).resolve()
             exported = []
-            if not args.no_normalize_map_exports:
-                candidate = (staged / (row["id"] + ".o")).resolve()
-                exported = normalize(source_obj, candidate)
-                if exported:
-                    loader_obj = candidate
-                else:
-                    candidate.unlink()
+            if args.no_normalize_map_exports:
+                shutil.copy2(source_obj, loader_obj)
+            else:
+                exported = normalize(source_obj, loader_obj)
             objects[row["id"]] = str(loader_obj)
             report.write(f"{row['id']}\t{source_obj}\t{loader_obj}\t"
                          f"{','.join(exported)}\n")

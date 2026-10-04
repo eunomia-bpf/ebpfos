@@ -21,20 +21,20 @@
   Native-permission first barriers fell **105 to 87**; exclusive map and
   KOperation barriers stayed **0**. See `DENIED-TARGETS.md`; raw
   `results/u-denied-targets-20261004/`.
-- Provider feedback on 17 rejected roots gave no new admissions. See
-  `PROVIDER-FEEDBACK.md`; raw `results/u-provider-feedback-20261004/`.
 - Generated registration now requires explicit BTF buffer bounds and handles
-  RCU-tagged const arguments. A paired full KVM run stays **872 / 223** with
-  **87 / 0 / 0** native/map/KOperation first barriers. Six unsized native
-  imports leave the bounded set. See `CUT-BOUNDS.md`; raw
-  `results/u-register-audit-20261004/`.
+  RCU-tagged const arguments. Six unsized imports leave the bounded set;
+  paired KVM stayed **872 / 223**. See `CUT-BOUNDS.md`.
 - The cut loader now stages old local map definitions through the generic
   map-export normalizer. Full KVM stays **872 / 223**; static-map linkage
   falls **120 to 0**, exposing 100 native-permission, 130 invalid-map-FD,
   and zero ownership/KOperation first barriers. See `LOADER-MAP-EXPORTS.md`;
   raw `results/u-loader-map-20261004/full/`.
-- The 223 admitted objects have 1,077 static native sites; latest composed
-  route remains 23 substituted / 20 exercised, with `D_L` not rerun.
+- Cumulative registration priority and a complete object snapshot moved a
+  paired pinned 891-object run **208 / 123 to 208 / 121** admitted/native
+  permission; map ownership and KOperation stayed zero. Two calls reached
+  lane V's `struct qstr` type barrier. See `REGISTRATION-FEEDBACK.md`; raw
+  `results/u-register-feedback-20261004/`.
+- Latest separate composed route: 25 substituted / 21 exercised; `D_L` not rerun.
 - Next: source-backed native import effects, then exception-table classes.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.

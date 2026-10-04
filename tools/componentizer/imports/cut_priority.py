@@ -20,6 +20,8 @@ def main():
     parser.add_argument("output")
     parser.add_argument("--baseline-coverage",
                         help="count only admissions gained over this guest image")
+    parser.add_argument("--previous-priority", action="append", default=[],
+                        help="retain observed priorities from earlier cut rounds")
     args = parser.parse_args()
 
     admitted = {row["id"] for row in rows(args.load_coverage)
@@ -40,6 +42,15 @@ def main():
                           row["terminal_message"])
         if match:
             denied_uses[match.group(1)] += 1
+
+    # A later selected variant may no longer call an import that earned an
+    # earlier admission. Keep the strongest observed evidence for each name;
+    # summing rounds would count the same root more than once.
+    for path in args.previous_priority:
+        for row in rows(path):
+            name = row["symbol"]
+            admitted_uses[name] = max(admitted_uses[name], int(row["admitted_roots"]))
+            denied_uses[name] = max(denied_uses[name], int(row["denied_roots"]))
 
     with open(args.output, "w", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
