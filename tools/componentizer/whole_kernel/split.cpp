@@ -47,6 +47,7 @@ static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<bool> CutNativeCallees("cut-native-callees", cl::init(false));
 static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
+static cl::opt<std::string> DeniedNativeImports("denied-native-imports", cl::init(""));
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
   std::map<std::string, uint64_t> addresses;
@@ -74,6 +75,16 @@ static std::set<std::string> readNativeBtfFunctions() {
   if (NativeBtfFunctions.empty()) return names;
   std::ifstream input(NativeBtfFunctions);
   if (!input) report_fatal_error("cannot read matching-image BTF functions");
+  std::string name;
+  while (input >> name) names.insert(name);
+  return names;
+}
+
+static std::set<std::string> readDeniedNativeImports() {
+  std::set<std::string> names;
+  if (DeniedNativeImports.empty()) return names;
+  std::ifstream input(DeniedNativeImports);
+  if (!input) report_fatal_error("cannot read stock-verifier denied imports");
   std::string name;
   while (input >> name) names.insert(name);
   return names;
@@ -116,9 +127,11 @@ struct Closure {
   DenseSet<const Function *> nativeImports;
   DenseSet<const Function *> missingBtf;
   DenseSet<const Function *> compiledExports;
+  DenseSet<const Function *> deniedFallbacks;
   const std::map<std::string, uint64_t> *nativeAddresses = nullptr;
   const std::set<std::string> *nativeBtfFunctions = nullptr;
   const std::set<std::string> *verifiedProviders = nullptr;
+  const std::set<std::string> *deniedNativeImports = nullptr;
   unsigned constantCallbackArgs = 0;
 
   void visitData(Value *value) {
@@ -143,6 +156,10 @@ struct Closure {
       if (!function->isDeclaration() && verifiedProviders &&
           verifiedProviders->count(function->getName().str())) {
         compiledExports.insert(function);
+      } else if (deniedNativeImports->count(function->getName().str())) {
+        if (function->isDeclaration())
+          report_fatal_error("denied native import lacks a source body");
+        deniedFallbacks.insert(function);
       } else if (nativeBtfFunctions->count(function->getName().str())) {
         nativeImports.insert(function);
         return;
@@ -401,12 +418,15 @@ int main(int argc, char **argv) {
   auto nativeAddresses = readNativeAddresses();
   auto nativeBtfFunctions = readNativeBtfFunctions();
   auto verifiedProviders = readVerifiedProviders();
+  auto deniedNativeImports = readDeniedNativeImports();
   if (CutNativeCallees && nativeAddresses.empty())
     report_fatal_error("cut-native-callees requires matching-image native addresses");
   if (CutNativeCallees && NativeBtfFunctions.empty())
     report_fatal_error("cut-native-callees requires matching-image BTF functions");
   if (!CutNativeCallees && !ProviderCoverage.empty())
     report_fatal_error("provider-coverage requires cut-native-callees");
+  if (!CutNativeCallees && !DeniedNativeImports.empty())
+    report_fatal_error("denied-native-imports requires cut-native-callees");
   errs() << "parse_seconds=" << std::chrono::duration<double>(
       std::chrono::steady_clock::now() - startTime).count() << '\n';
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
@@ -469,7 +489,8 @@ int main(int argc, char **argv) {
             StringRef name = functions[callee]->getName();
             return nativeAddresses.count(name.str()) &&
                    nativeBtfFunctions.count(name.str()) &&
-                   !verifiedProviders.count(name.str());
+                   !verifiedProviders.count(name.str()) &&
+                   !deniedNativeImports.count(name.str());
           }), calleeIds.end());
     std::string edges;
     for (unsigned callee : calleeIds) {
@@ -481,6 +502,7 @@ int main(int argc, char **argv) {
       closure.nativeAddresses = &nativeAddresses;
       closure.nativeBtfFunctions = &nativeBtfFunctions;
       closure.verifiedProviders = &verifiedProviders;
+      closure.deniedNativeImports = &deniedNativeImports;
     }
     bool selected = SelectionFile.empty()
                         ? (Count && index >= Start && index - Start < Count)
@@ -524,6 +546,13 @@ int main(int argc, char **argv) {
       std::sort(imports.begin(), imports.end());
       for (const std::string &name : imports)
         bindings << index << '\t' << name << "\tcompiled_export\t"
+                 << utohexstr(nativeAddresses.at(name)) << '\n';
+      imports.clear();
+      for (const Function *callee : closure.deniedFallbacks)
+        imports.push_back(callee->getName().str());
+      std::sort(imports.begin(), imports.end());
+      for (const std::string &name : imports)
+        bindings << index << '\t' << name << "\tcompiled_denied_kfunc\t"
                  << utohexstr(nativeAddresses.at(name)) << '\n';
     }
     manifest << index << '\t' << function->getName() << '\t' << file << '\t'

@@ -769,6 +769,8 @@ def main():
                         help="native symbol to callable compiled-export bindings")
     parser.add_argument("--provider-coverage", type=Path,
                         help="prior same-image coverage whose admitted functions are linked as providers")
+    parser.add_argument("--denied-native-imports", type=Path,
+                        help="stock-verifier denied native callees whose preflight-clear source bodies are retained")
     parser.add_argument("--chunk", type=int, default=500,
                         help="completed function rows per checkpoint")
     parser.add_argument("--workers", type=int, default=3)
@@ -787,7 +789,8 @@ def main():
         parser.error("--cut-native-callees requires --native-addresses")
     if args.cut_native_callees and not (args.pack_defined_abi and args.pack_defined_return):
         parser.error("--cut-native-callees requires packed defined-call arguments and returns")
-    if (args.indirect_plugin or args.component_exports or args.provider_coverage) and \
+    if (args.indirect_plugin or args.component_exports or args.provider_coverage or
+            args.denied_native_imports) and \
             not args.cut_native_callees:
         parser.error("dispatch and provider options require --cut-native-callees")
     if args.section_features:
@@ -858,6 +861,9 @@ def main():
         "component_exports": str(args.component_exports.resolve()) if args.component_exports else None,
         "provider_coverage_sha256": (hashlib.sha256(args.provider_coverage.read_bytes()).hexdigest()
                                      if args.provider_coverage else None),
+        "denied_native_imports_sha256": (
+            hashlib.sha256(args.denied_native_imports.read_bytes()).hexdigest()
+            if args.denied_native_imports else None),
         "section_conventions": args.section_conventions,
         "section_features_sha256": (hashlib.sha256(args.section_features.read_bytes()).hexdigest()
                                     if args.section_features else None),
@@ -901,6 +907,7 @@ def main():
         previous.setdefault("cut_native_callees", False)
         previous.setdefault("component_exports", None)
         previous.setdefault("provider_coverage_sha256", None)
+        previous.setdefault("denied_native_imports_sha256", None)
         previous.setdefault("section_features_sha256", None)
         previous.setdefault("root_after_lowering", False)
         previous.setdefault("entry_context", False)
@@ -918,7 +925,7 @@ def main():
         previous.setdefault("lower_dynamic_memset", False)
         previous.setdefault("memset_revision", None)
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "cut_native_callees", "component_exports", "provider_coverage_sha256", "kop_ids_sha256",
+               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "cut_native_callees", "component_exports", "provider_coverage_sha256", "denied_native_imports_sha256", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
@@ -949,6 +956,8 @@ def main():
                   if native_btf else []),
                 *(["--provider-coverage", args.provider_coverage.resolve()]
                   if args.provider_coverage else []),
+                *(["--denied-native-imports", args.denied_native_imports.resolve()]
+                  if args.denied_native_imports else []),
                 *(["--constant-callbacks"] if args.constant_callbacks else [])],
                out / "inventory.log", timeout=600):
         raise RuntimeError("whole IR inventory failed")
@@ -1135,6 +1144,8 @@ def main():
                    if native_btf else []),
                  *(["--provider-coverage", str(args.provider_coverage.resolve())]
                    if args.provider_coverage else []),
+                 *(["--denied-native-imports", str(args.denied_native_imports.resolve())]
+                   if args.denied_native_imports else []),
                  *(["--constant-callbacks"] if args.constant_callbacks else [])],
                 cwd=ROOT, stdout=subprocess.PIPE, stderr=split_log,
                 text=True, bufsize=1)

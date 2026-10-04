@@ -42,7 +42,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         btf = out / "btf.txt"
         btf.write_text("native\n")
 
-        def extract(label, cut, btf_file=btf, provider_coverage=None):
+        def extract(label, cut, btf_file=btf, provider_coverage=None,
+                    denied_imports=None):
             folder = out / label
             args = [split, "--input", ir, "--out", folder, "--count=1"]
             if cut:
@@ -50,6 +51,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                          "--native-btf-functions", btf_file]
             if provider_coverage:
                 args += ["--provider-coverage", provider_coverage]
+            if denied_imports:
+                args += ["--denied-native-imports", denied_imports]
             run(*args)
             rows = list(csv.DictReader((folder / "functions.tsv").open(), delimiter="\t"))
             text = run("llvm-dis", folder / "units/0.bc", "-o", "-").stdout
@@ -95,6 +98,17 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                 fallback["missing_btf_fallbacks"]) == ("3", "0", "1")
         assert "define internal i32 @native" in compiled
 
+        denied = out / "denied.txt"
+        denied.write_text("native\n")
+        denied_row, denied_body, denied_folder = extract(
+            "denied", True, denied_imports=denied)
+        assert (denied_row["closure_defs"], denied_row["native_imports"],
+                denied_row["missing_btf_fallbacks"]) == ("3", "0", "0")
+        assert "define internal i32 @native" in denied_body
+        assert "!ebpfos.indirect.targets" not in denied_body
+        assert "native\tcompiled_denied_kfunc" in (
+            denied_folder / "bindings.tsv").read_text()
+
         coverage = out / "provider-coverage.tsv"
         coverage.write_text("function\tbpf_codegen\tverified\n"
                             "native\tpass\tpass\n")
@@ -114,7 +128,7 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         btf.write_text("root\n")
         recursive, body, _ = extract("recursive", True)
         assert recursive["native_imports"] == "0" and "call i32 @root" in body
-        print("closure, native cut, BTF fallback, counted and export dispatch, recursion: pass")
+        print("closure, native cut, denied/BTF fallback, counted and export dispatch, recursion: pass")
 
 
 if __name__ == "__main__":
