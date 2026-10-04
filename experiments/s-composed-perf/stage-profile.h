@@ -13,6 +13,7 @@ DECLARE_PER_CPU(struct s_stage_sample *, s_stage_current);
  */
 extern bool s_binding_refs;
 extern bool s_root_lookup;
+extern bool s_zero_scope;
 static __always_inline void s_stage_mark(unsigned int stage)
 {
 	struct s_stage_sample *sample;

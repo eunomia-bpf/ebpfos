@@ -116,6 +116,7 @@ echo "S_DIRECT_FTRACE requested=$(cat /sys/module/function_route/parameters/dire
 echo "S_OWN_ENTRY requested=$(cat /sys/module/function_route/parameters/own_entry 2>/dev/null)"
 echo "S_BINDING_REFS requested=$(cat /sys/module/kernel/parameters/s_binding_refs 2>/dev/null)"
 echo "S_ROOT_LOOKUP requested=$(cat /sys/module/kernel/parameters/s_root_lookup 2>/dev/null)"
+echo "S_ZERO_SCOPE requested=$(cat /sys/module/kernel/parameters/s_zero_scope 2>/dev/null)"
 busybox --install -s /bin
 uname -a
 # Let the kernel's normal TSC calibration finish before comparing groups.

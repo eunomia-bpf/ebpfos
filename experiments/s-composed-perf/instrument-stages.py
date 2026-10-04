@@ -32,6 +32,7 @@ def main():
     base = args.source / 'kernel/ebpfos'
     changes = {}
     changes[base / 'function_route.c'] = patch(base / 'function_route.c', [
+        ('\tscope.written = false;', '\tif (s_zero_scope) {\n\t\tmemset(&scope, 0, sizeof(scope));\n\t\tmemset(before, 0, sizeof(before));\n\t}\n\tscope.written = false;'),
         ('\tif (!READ_ONCE(route->enabled) ||', '\ts_stage_mark(2);\n\tif (!READ_ONCE(route->enabled) ||'),
         ('\tif (writeback_size && (writeback_arg', '\ts_stage_mark(3);\n\tif (writeback_size && (writeback_arg'),
         ('\tslot = READ_ONCE(route->root_slot);',
@@ -39,6 +40,8 @@ def main():
         ('\tif (!error)\n\t\treturn true;', '\ts_stage_mark(11);\n\tif (!error)\n\t\treturn true;'),
     ])
     changes[base / 'irq_route_dispatch.c'] = patch(base / 'irq_route_dispatch.c', [
+        ('\tif (!frame || !epoch || !provider_id || !status)',
+         '\tif (s_zero_scope) memset(&lease, 0, sizeof(lease));\n\tif (!frame || !epoch || !provider_id || !status)'),
         ('\tbinding = lease.binding;', '\ts_stage_mark(5);\n\tbinding = lease.binding;'),
         ('\tstart = bpf_trampoline_enter(provider)', '\ts_stage_mark(6);\n\tstart = bpf_trampoline_enter(provider)'),
         ('\t*status = bpf_prog_run(provider, frame);', '\ts_stage_mark(7);\n\t*status = bpf_prog_run(provider, frame);\n\ts_stage_mark(8);'),
@@ -47,10 +50,14 @@ def main():
          '\tebpfos_executor_root_lease_end(&lease);\n\ts_stage_mark(10);\n\treturn error;'),
     ])
     changes[base / 'executor_root.c'] = patch(base / 'executor_root.c', [
+        ('\t/* Only a successful acquisition makes lease_end own anything. */',
+         '\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\t/* Only a successful acquisition makes lease_end own anything. */'),
         ('slot, role_type, &lease->epoch, snapshot, false);',
          'slot, role_type, &lease->epoch, snapshot, s_binding_refs);'),
         ('if (!lease->rcu_held)\n\t\tebpfos_binding_put(lease->binding);',
          'if (!lease->rcu_held || s_binding_refs)\n\t\tebpfos_binding_put(lease->binding);'),
+        ('\tif (lease->rcu_held)\n\t\trcu_read_unlock();\n\tlease->slot = NULL;',
+         '\tif (lease->rcu_held)\n\t\trcu_read_unlock();\n\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\tlease->slot = NULL;'),
     ])
     # Only the timer target stub is instrumented: ordinary BusyBox and nested
     # calls do not overwrite the sampled entry/return stamps.

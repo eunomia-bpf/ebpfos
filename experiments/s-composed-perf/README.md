@@ -17,6 +17,101 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Initialize observable scope/lease state (2026-10-04)
+
+Kernel `6d3ca3c74` removes blanket clearing of private result scopes,
+copy-in snapshots and IRQ leases. The canonical
+`CONFIG_INIT_STACK_ALL_ZERO=y` configuration remains enabled. These private
+locals use the kernel's standard `__uninitialized` annotation; every control
+field is assigned before exposure, and existing completion guards prevent
+reading an unwritten payload. The BPF-visible 12-word argument frame remains
+fully initialized. No verifier, BPF source body, budget or native function
+body changes. R's provider/entry interfaces are unchanged.
+
+| Data | Existing condition before its read |
+| --- | --- |
+| Full-width result value | `written`, set only after the helper stores the value |
+| Single-field payload | `field_written`, set only after the helper stores the value |
+| Writeback bytes | Complete required word mask; each helper stores a full word before setting its bit |
+| Copy-in snapshot | Native bytes copied before any comparison, using the same bounded size |
+| Lease binding/epoch/RCU state | Successful acquisition fills every field; `slot` is its validity/ownership sentinel |
+
+The three scope completion fields start false/zero on every call. Ending a
+lease sets its slot to NULL, preserving idempotent release without clearing
+unused metadata. Sleepable lease acquisition retains its full initialization
+and reference. Gates, invocation retirement, output commit and fallback
+checks remain intact.
+
+The same-image control `s_zero_scope=1` restores the old clearing operations;
+`=0` initializes only observable state. Both resolve slots and borrow under
+RCU. Image SHA-256:
+`66fb97b05eb5f3b62daf30803060dc36ff6414464a42f7b52d2ce954245ea9eb`.
+Raw ABBA: `results/s-scope-entry-20261004/{zero-a-1,flags-a-1,flags-b-1,zero-b-1}/`.
+
+| Stage, calibrated estimate ns | Zero A | Flags A | Flags B | Zero B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.826 | 1.738 | 1.611 | 1.816 |
+| Route gate and epoch lease | 27.383 | 24.297 | 23.643 | 27.061 |
+| Argument frame and scope staging | 25.333 | 9.317 | 9.112 | 25.176 |
+| Program entry and invocation acquisition | 8.281 | 7.920 | 7.461 | 8.037 |
+| Compiled body including result kfunc | 8.926 | 7.842 | 7.891 | 7.901 |
+| Return, including invocation and route-gate release | 21.124 | 20.899 | 19.903 | 21.358 |
+
+| Ordinary per-call median ns | Zero A | Flags A | Flags B | Zero B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 2.754 | 2.754 | 2.745 |
+| Linked | 13.438 | 14.062 | 20.625 | 13.438 |
+| Native-to-compiled entry | 98.099 | 82.961 | 83.255 | 99.035 |
+| BusyBox composed command, ms | 3.183 | 2.933 | 2.888 | 3.049 |
+
+Mean guest medians: **98.567 → 83.108 ns (-15.7%)**; frame/scope staging
+estimate **25.255 → 9.215 ns**. The linked Flags B observation is slower
+and remains in the report. The instrumented estimates are probe-adjusted,
+not additive uninstrumented costs. Pointer accessors and native writeback
+costs are zero on this scalar target; pointer-provider stage costs remain
+unmeasured. Gates/leases (about 24 ns) and return (about 20 ns) are now the
+largest groups. Entry remains substantially above linked execution.
+
+The good composed guest in `breadth/` reports **25 composed / 22 exercised /
+1,064 compiled calls / 0 load-attach failures / 0 native fallbacks / 0 native
+imports / first_divergence=-1**. Composed count is unchanged; exercised
+counts fluctuate with scheduling. All ordinary BusyBox timing windows have
+identical stdout and zero fallbacks. R's latest report independently retains
+25 composed / 22 exercised from the committed **869 compiled / 203 admitted**
+cut (`results/r-selected203-route-20261004/final/console.log`); the earlier
+867/167 census below is historical. This S step adds no admissions.
+
+`check-scope-flags.sh` loads two generic, deliberately incomplete probes
+through the stock verifier. They do not implement or receive execution credit
+for the native function: a missing full-width result produces **119 native
+fallbacks**, and a supplied result with no required writeback words produces
+**184 native fallbacks**, with zero successful compiled commits for those
+routes and unchanged full stdout. These negative diagnostics are separate
+from the good set's zero-fallback oracle. Raw: `incomplete/`.
+
+`lazy-root/` passes enable-before-publication and drain. The four-CPU
+`live-replace-reject/` passes epochs 2/3, admitted stale epoch-4 rejection
+with ESTALE, unchanged full checksums, forced fallback and native execution
+after drain; it retains **two transition-window fallbacks**. It uses
+`acpi_pm`, and its timings are not included in the TSC comparison.
+
+The older `tests/component-runtime-replace` sleepable fixture fails with
+`runtime replace errno=5` both with this initialization and with the
+same-image `s_zero_scope=1` control restoring the former clearing. Its ISA
+debug exit is unavailable (`errno=38`) on the canonical configuration and
+the guest then times out. Raw `sleepable-{replace,control}/` logs are kept;
+this fixture is **not a passing regression claim**. The composed replacement
+oracle above passes. Zero A/Flags B/Zero B retain late TSC instability
+warnings; Flags A does not. Call-plus-profile windows record 0/2/2/2
+fallbacks, with zero in ordinary BusyBox windows. No clock warning, legacy
+fixture failure or intentional fallback is suppressed.
+
+The discarded unannotated private build made no execution claim: canonical
+automatic stack initialization would still clear the payloads. Reproduction
+uses the same source refresh/instrument/build procedure below, with
+`s_binding_refs=0 s_root_lookup=0 s_zero_scope=0` (or `=1` for the control).
+One kernel build directory is reused and raw logs remain untracked.
+
 ### Resolve the root slot outside the boundary (2026-10-04)
 
 Kernel `ac310b83a` resolves a stable executor-root slot when enabling a
