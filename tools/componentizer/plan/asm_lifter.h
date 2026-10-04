@@ -4,6 +4,7 @@
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Intrinsics.h"
+#include "llvm/IR/Metadata.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCContext.h"
@@ -560,6 +561,138 @@ static bool liftWideMultiply(CallBase *call, InlineAsm *assembly,
   Value *result = builder.CreateInsertValue(PoisonValue::get(resultType), low, 0);
   result = builder.CreateInsertValue(result, high, 1);
   call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+
+static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
+                           std::string *liftedOpcode = nullptr) {
+  auto *resultType = dyn_cast<StructType>(call->getType());
+  if (!isa<CallInst>(call) || assembly->hasSideEffects() || !resultType ||
+      resultType->getNumElements() != 2 || call->arg_size() != 3)
+    return false;
+  for (Type *type : {resultType->getElementType(0),
+                     resultType->getElementType(1),
+                     call->getArgOperand(0)->getType(),
+                     call->getArgOperand(1)->getType(),
+                     call->getArgOperand(2)->getType()})
+    if (!type->isIntegerTy(64)) return false;
+  std::vector<BoundOperand> operands;
+  unsigned output = 0, argument = 0;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{cc}")) return false;
+      continue;
+    }
+    if (constraint.isIndirect || constraint.isMultipleAlternative ||
+        constraint.Codes.empty()) return false;
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput) {
+      if (output >= 2 || constraint.Codes.size() != 1 ||
+          constraint.Codes.front() != (output ? "{dx}" : "{ax}"))
+        return false;
+      bound.text = output++ ? "%rdx" : "%rax";
+    } else if (constraint.Type == InlineAsm::isInput) {
+      if (argument >= 3) return false;
+      if (argument == 0 &&
+          ((constraint.Codes.size() == 1 &&
+            constraint.Codes.front() == "r") ||
+           (constraint.Codes.size() == 2 &&
+            constraint.Codes[0] == "r" && constraint.Codes[1] == "m")))
+        bound.text = "%r12";
+      else if (argument == 1 && constraint.Codes.size() == 1 &&
+               constraint.Codes.front() == "0")
+        bound.text = "%rax";
+      else if (argument == 2 && constraint.Codes.size() == 1 &&
+               constraint.Codes.front() == "1")
+        bound.text = "%rdx";
+      else return false;
+      ++argument;
+    } else return false;
+    operands.push_back(std::move(bound));
+  }
+  if (output != 2 || argument != 3 || operands.size() != 5) return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+      instructions.size() != 1) return false;
+  const MCInst &instruction = instructions.front();
+  if (instruction.getFlags() ||
+      instructionInfo->getName(instruction.getOpcode()) != "DIV64r" ||
+      instruction.getNumOperands() != 1 ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) !=
+          "R12") return false;
+  if (liftedOpcode) *liftedOpcode = "DIV64r";
+
+  // Build a private subprogram instead of changing the caller's CFG while
+  // the outer lowering pass is iterating that caller's instructions.
+  auto *type = FunctionType::get(Type::getInt64Ty(call->getContext()),
+      {Type::getInt64Ty(call->getContext()), Type::getInt64Ty(call->getContext()),
+       Type::getInt64Ty(call->getContext()), PointerType::getUnqual(call->getContext())},
+      false);
+  Function *helper = Function::Create(type, GlobalValue::PrivateLinkage,
+                                      "p.lift.div64", call->getModule());
+  BasicBlock *before = BasicBlock::Create(call->getContext(), "div.entry", helper);
+  BasicBlock *loop = BasicBlock::Create(call->getContext(), "div.loop", helper);
+  BasicBlock *after = BasicBlock::Create(call->getContext(), "div.exit", helper);
+  IRBuilder<>(before).CreateBr(loop);
+  IRBuilder<> builder(loop);
+  auto helperArgs = helper->arg_begin();
+  Value *divisor = &*helperArgs++;
+  Value *low = &*helperArgs++;
+  Value *high = &*helperArgs++;
+  Value *remainderOut = &*helperArgs;
+  auto *bit = builder.CreatePHI(builder.getInt64Ty(), 2, "div.bit");
+  auto *remainder = builder.CreatePHI(builder.getInt64Ty(), 2, "div.rem");
+  auto *quotient = builder.CreatePHI(builder.getInt64Ty(), 2, "div.quot");
+  bit->addIncoming(builder.getInt64(63), before);
+  remainder->addIncoming(high, before);
+  quotient->addIncoming(builder.getInt64(0), before);
+  // For the defined x86 DIV domain (divisor != 0 and high < divisor), each
+  // doubled partial remainder is below 2 * divisor, so one subtraction is
+  // enough. Track the 65th bit explicitly; every emitted operation is i64.
+  Value *carry = builder.CreateLShr(remainder, 63);
+  Value *next = builder.CreateOr(builder.CreateShl(remainder, 1),
+      builder.CreateAnd(builder.CreateLShr(low, bit), builder.getInt64(1)));
+  Value *subtract = builder.CreateOr(
+      builder.CreateICmpNE(carry, builder.getInt64(0)),
+      builder.CreateICmpUGE(next, divisor));
+  Value *nextRemainder = builder.CreateSelect(subtract,
+      builder.CreateSub(next, divisor), next);
+  Value *nextQuotient = builder.CreateOr(quotient,
+      builder.CreateShl(builder.CreateZExt(subtract, builder.getInt64Ty()), bit));
+  Value *done = builder.CreateICmpEQ(bit, builder.getInt64(0));
+  Value *nextBit = builder.CreateSub(bit, builder.getInt64(1));
+  auto *branch = builder.CreateCondBr(done, after, loop);
+  bit->addIncoming(nextBit, loop);
+  remainder->addIncoming(nextRemainder, loop);
+  quotient->addIncoming(nextQuotient, loop);
+  MDNode *noUnroll = MDNode::get(call->getContext(),
+      {MDString::get(call->getContext(), "llvm.loop.unroll.disable")});
+  MDNode *loopID = MDNode::getDistinct(call->getContext(), {nullptr, noUnroll});
+  loopID->replaceOperandWith(0, loopID);
+  branch->setMetadata(LLVMContext::MD_loop, loopID);
+  IRBuilder<> resultBuilder(after);
+  resultBuilder.CreateStore(nextRemainder, remainderOut);
+  resultBuilder.CreateRet(nextQuotient);
+  IRBuilder<> site(call);
+  Value *slot = site.CreateAlloca(site.getInt64Ty());
+  Value *quotientValue = site.CreateCall(helper,
+      {call->getArgOperand(0), call->getArgOperand(1),
+       call->getArgOperand(2), slot});
+  Value *replacement = site.CreateInsertValue(PoisonValue::get(resultType),
+                                              quotientValue, 0);
+  replacement = site.CreateInsertValue(replacement,
+                                      site.CreateLoad(site.getInt64Ty(), slot), 1);
+  call->replaceAllUsesWith(replacement);
   call->eraseFromParent();
   return true;
 }
@@ -1330,6 +1463,7 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftUserRead(call, assembly)) return true;
   if (liftDeadLea(call, assembly)) return true;
   if (liftWideMultiply(call, assembly)) return true;
+  if (liftWideDivide(call, assembly)) return true;
   if (liftCmpxchg(call, assembly)) return true;
   if (liftXchg(call, assembly)) return true;
   if (liftXadd(call, assembly)) return true;
