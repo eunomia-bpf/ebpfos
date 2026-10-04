@@ -498,3 +498,66 @@ configuration reports **276/999 and 109/999** and has not been composed with
 these stubs. This image is non-LTO with provider IR from an earlier LTO image,
 so it is not a strict matching-image LTO result. The remaining 76 verified
 functions are not claimed as composed.
+
+## Six-argument entry and boolean return lowering
+
+The generic entry linker now inlines source bodies whose calls need more than
+five BPF argument registers, and uses the source LLVM return width when BTF
+describes a narrower C boolean as an integer. The P x86 pass lowered three
+signed divisions in `__zone_watermark_ok`, allowing it to compile to BPF.
+This is a code-generation result only: the stock verifier rejected that
+provider's unbounded trusted-pointer offset.
+
+Three 26-provider KVM attempts had different new-provider blockers:
+`avg_vruntime` wrote to a read-only `cfs_rq` pointer
+(`results/r-avg-vruntime-20261004/twentysix/console.log`);
+`__zone_watermark_ok` computed an unbounded trusted-pointer offset
+(`results/r-zone-watermark-20261004/twentysix/console.log`);
+`pid_child_should_wake` used an invalid variable offset into
+`signal_struct` (`results/r-pid-child-20261004/twentysix/console.log`).
+The candidate sequence stopped at the third blocker. None of these three
+was admitted, so none contributes compiled calls.
+
+The rebuilt `timestamp_truncate` provider, using the changed entry linker,
+passed with the established 25-provider set in a real four-vCPU, 3-GiB KVM
+guest. All **25/25** providers admitted, **23** were exercised, and they made
+**833** compiled calls with zero native fallbacks. BusyBox native and
+compiled output matched byte for byte: `first_divergence=-1`,
+`COMPOSED_GUEST_EXIT 0`; output included EBPFOS, the initramfs hello,
+SHMEM, and the `ls -l /hello` line. All trace reports had zero dropped and
+overrun events. Raw:
+`results/r-entry-inline-20261004/final25/console.log`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 57 |
+| `__x64_sys_rseq` | 8 |
+| `arch_cpu_idle_exit` | 86 |
+| `bprm_stack_limits` | 8 |
+| `calc_wheel_index` | 8 |
+| `can_vma_merge_left` | 58 |
+| `can_vma_merge_right` | 34 |
+| `choose_idle_cpu` | 27 |
+| `d_flags_for_inode` | 16 |
+| `d_op_flags` | 12 |
+| `exact_match` | 0 |
+| `fast_mix` | 7 |
+| `inode_just_drop` | 12 |
+| `irq_fpu_usable` | 3 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 24 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 222 |
+| `rw_verify_area` | 71 |
+| `set_normalized_timespec64` | 14 |
+| `shmem_file_open` | 11 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 17 |
+| `timestamp_truncate` | 98 |
+| `tracefs_d_revalidate` | 18 |
+
+The measured route count remains **25/101 admitted and 23 exercised**
+(**+0/+0** this step). The latest full standard-driver set remains
+**260/999 compiled and 101/999 stock verified** (**+0/+0** this step).
+This route image is non-LTO with provider IR from an earlier LTO image,
+so it does not establish a matching-image LTO result.

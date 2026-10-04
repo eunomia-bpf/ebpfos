@@ -34,6 +34,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         raise ValueError(f'{symbol}: definition missing from lowered IR')
     if pair_result and match[2] != '{ i64, i64 }':
         raise ValueError(f'{symbol}: BTF pair disagrees with source return')
+    source_ret = match[2]
     depth = 0
     params = []
     start = match.end()
@@ -95,12 +96,19 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         if '*' in value:
             return 'ptr'
         return 'i' + value[1:]
+    btf_ret = llvm_type(ret)
+    if source_ret != btf_ret and not (
+            re.fullmatch(r'i\d+', source_ret) and
+            re.fullmatch(r'i\d+', btf_ret) and
+            int(source_ret[1:]) < int(btf_ret[1:])):
+        raise ValueError(f'{symbol}: BTF return {btf_ret} disagrees with '
+                         f'source {source_ret}')
     decl = ', '.join(llvm_type(arg) for arg in args)
     out = [
         '; Generated real-argument entry; the source body is linked separately.',
         'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"',
         'target triple = "bpf"',
-        f'declare {calling}{llvm_type(ret)} @{symbol}({decl})',
+        f'declare {calling}{source_ret} @{symbol}({decl})',
         'declare void @ebpfos_function_output(i64, i64)',
         *(['declare void @ebpfos_function_result_identity(i64, ptr)']
           if identity_result_arg is not None else
@@ -221,7 +229,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
         if any('*' in arg for arg in args):
             out.append('  call void @ebpfos_function_output(i64 %token, i64 0)')
     else:
-        out.append(f'  %result = call {calling}{llvm_type(ret)} @{symbol}({", ".join(values)})')
+        out.append(f'  %result = call {calling}{source_ret} @{symbol}({", ".join(values)})')
         out += writeback()
         if pair_result:
             out += [
@@ -237,8 +245,9 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
                            '(i64 %token, ptr %result)')
             else:
                 out.append('  call void @ebpfos_function_result_ptr(i64 %token, ptr %result)')
-        elif ret not in ('u64', 's64'):
-            out.append(f'  %return = zext {llvm_type(ret)} %result to i64')
+        elif source_ret != 'i64':
+            extension = 'sext' if ret.startswith('s') else 'zext'
+            out.append(f'  %return = {extension} {source_ret} %result to i64')
             value = '%return'
         else:
             value = '%result'
@@ -342,14 +351,27 @@ def export_source_body(ir, symbol):
     return exported if count else ir
 
 
-def inline_pair_source(ir, symbol):
-    """Let LLVM inline a two-register return unsupported as a BPF subcall."""
+def inline_source(ir, symbol):
+    """Inline source calls whose ABI exceeds BPF subcall registers."""
     escaped = re.escape(symbol)
-    pattern = rf'(?m)^define[^\n]*@{escaped}\([^\n]*\)'
-    inlined, count = re.subn(pattern, lambda match: match[0] + ' alwaysinline', ir,
-                             count=1)
+    pattern = rf'(?m)^define[^\n]*@{escaped}\([^\n]*\)[^\n]*'
+    def mark_inline(match):
+        header = match[0]
+        start = header.index(f'@{symbol}(') + len(symbol) + 2
+        depth = 1
+        for close in range(start, len(header)):
+            depth += (header[close] == '(') - (header[close] == ')')
+            if depth == 0:
+                break
+        else:
+            raise ValueError(f'{symbol}: unterminated source prototype')
+        prefix, suffix = header[:close + 1], header[close + 1:]
+        marker = re.search(r'\s+(?:#\d+|section\b|align\b|!dbg\b|\{)', suffix)
+        position = marker.start() if marker else len(suffix)
+        return prefix + suffix[:position] + ' alwaysinline' + suffix[position:]
+    inlined, count = re.subn(pattern, mark_inline, ir, count=1)
     if count != 1:
-        raise ValueError(f'{symbol}: source definition missing for aggregate inline')
+        raise ValueError(f'{symbol}: source definition missing for inline')
     return inlined
 
 
@@ -421,8 +443,9 @@ def main():
     source_body = export_source_body(
         stage_store(ir, args.symbol, field_contract) if field_contract else ir,
         args.symbol)
-    if ret == 'struct ebpfos_route_pair64':
-        source_body = inline_pair_source(source_body, args.symbol)
+    inline = ret == 'struct ebpfos_route_pair64' or len(params) > 5
+    if inline:
+        source_body = inline_source(source_body, args.symbol)
     source_ir.write_text(source_body)
     run('llvm-as', str(source_ir), '-o', str(source))
     run('clang', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
@@ -457,7 +480,7 @@ def main():
             '-passes=ebpfos-lower-const-tables,verify', str(linked),
             '-o', str(lowered))
         linked = lowered
-    passes = ('always-inline,' if ret == 'struct ebpfos_route_pair64' else '') + \
+    passes = ('always-inline,' if inline else '') + \
              'internalize,globaldce,verify'
     run('opt', '-passes=' + passes,
         '-internalize-public-api-list=ebpfos_function_entry,f_probe_license,p_entry_root,ebpfos_component_arena',

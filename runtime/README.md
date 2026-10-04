@@ -300,3 +300,12 @@ The linker uses LLVM's inliner because the BPF backend cannot emit an aggregate
 subprogram return; the original source body and its verifier-visible
 instructions remain intact. The four-vCPU `timestamp_truncate` result is in
 `runtime/composed-canonical.md`.
+
+When a source function has more than five scalar or pointer arguments, the
+entry linker asks LLVM to inline its body into the single-argument BPF entry;
+this preserves the source operations while avoiding BPF's five-register
+subprogram call limit. It also calls the source at its actual LLVM return
+width, zero- or sign-extending a narrow integer into the route's 64-bit result
+word. BTF still determines the native stub signature. Compilation does not
+imply stock-verifier admission; the six-argument trial and verifier log are
+recorded in `runtime/composed-canonical.md`.

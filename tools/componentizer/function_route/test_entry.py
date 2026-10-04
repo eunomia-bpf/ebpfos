@@ -3,7 +3,7 @@
 
 import unittest
 
-from entry import build_arg_helper, build_entry
+from entry import build_arg_helper, build_entry, inline_source
 from output_contract import contract, scalar_inout_contract, word_array_inout_contract
 from generate import arg_word_kfunc, generate, signature
 from pointer_refinement import refinements
@@ -12,6 +12,18 @@ from field_contract import contract as field_contract, stage_store
 
 
 class SourcePrototypeTest(unittest.TestCase):
+    def test_six_argument_boolean_source_uses_inlinable_llvm_abi(self):
+        ir = ('define i1 @target(ptr %p, i32 %a, i64 %b, i32 %c, '
+              'i32 %d, i64 %e) local_unnamed_addr #1 {\n'
+              ' ret i1 true\n}\nattributes #1 = { nounwind }\n')
+        args = ['struct zone *', 'u32', 'u64', 's32', 'u32', 's64']
+        entry = build_entry(ir, 'target', 'u8', args)
+        self.assertIn('declare i1 @target(', entry)
+        self.assertIn('%result = call i1 @target(', entry)
+        self.assertIn('%return = zext i1 %result to i64', entry)
+        marked = inline_source(ir, 'target')
+        self.assertIn('local_unnamed_addr alwaysinline #1', marked)
+
     def test_two_register_struct_argument_and_result(self):
         btf = {
             1: ['INT', 'long', 'size=8 bits_offset=0 nr_bits=64 encoding=SIGNED', []],
