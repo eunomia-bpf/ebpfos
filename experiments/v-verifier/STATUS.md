@@ -1,8 +1,51 @@
 # Verifier rejection lane, 2026-10-04
 
-## Current pinned-image selected cut: one static-stack admission (2026-10-04)
+## Current pinned-image cut after merging M2 and V selections (2026-10-04)
 
-The pinned 1,031-function per-function cut now has **888 compiled / 222
+The pinned 1,031-function per-function cut now has **890 compiled / 222
+stock-verifier diagnostic admissions / 668 compiled but rejected**. This
+selection combines M2's two newly compiled, rejected objects with V's
+stock-verifier-admitted `do_mmap` static-stack retry. All 890 objects were
+loaded in nine completed four-vCPU KVM batches using the exact image
+SHA-256 `7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`
+and frozen libbpf SHA-256
+`cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
+The [current per-function decision table](cut-decision-table-merged890-222.tsv)
+records every rejected function's terminal guest or loader message, source
+pattern, owner, and typed-entry comparison. First barriers are **(a) 93
+type/provenance loss / (b) 50 source proof failures / (c) 525 import,
+ELF/map, arena, or emitted-form failures**.
+
+The merged selection is in `results/v-cut-forms-20261004/merged890-222/`.
+Its full load admitted **222 versus M2's 221** on the same 890 compiled
+roots; `do_mmap` was the sole changed admission verdict. Relative to V's
+earlier 888/222 selection, two more roots compile and neither admits. The
+one-variable static-stack control for `do_mmap` is documented below; the
+older selected object differs in closure shape, so the full-cohort gain
+belongs to the replacement variant. No composed BusyBox rerun was made.
+
+M2's new `alloc_pid` object first fails a denied
+`kmem_cache_alloc_noprof` native import in the raw guest case (c/U).
+`mnt_get_write_access` first fails a per-CPU pointer provenance check
+(a/V); a matching-image BTF-typed entry stopped at P's `atomic_add32`
+descriptor requirement before BPF codegen. Across the **93 current (a)**
+rows, typed entries compiled **77 and admitted 0**; their next outcomes
+are **19 (a), 27 (b), 31 (c), and 16 codegen failures**. The latter include
+`mnt_get_write_access`. The new typed compile record is in
+`results/v-cut-typed-20261004/selected890-q/`.
+
+One unchanged row, `set_next_task_idle`, had its `F_CASE_BEGIN` text split
+by a clocksource printk. [cut_decision_table.py](cut_decision_table.py)
+now recovers a completed case only when its intact exact object marker and
+matching case-end marker bound the raw verifier log. That row's terminal
+message is `R1 invalid mem access 'scalar'`; the stock-verifier verdict
+did not change. No runtime check, arena compat behavior, or loader success
+is counted as admission. **Measured movement this run: 888/222 with
+(a)/(b)/(c) 92/50/524 → 890/222 with 93/50/525.**
+
+## Earlier V selected cut: one static-stack admission (2026-10-04)
+
+The pinned 1,031-function per-function cut had **888 compiled / 222
 stock-verifier diagnostic admissions / 666 compiled but rejected** after
 selecting one generic static-stack retry. All nine four-vCPU KVM batches
 completed with the exact image SHA-256

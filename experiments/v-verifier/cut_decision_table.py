@@ -26,7 +26,16 @@ def case_text(log, ident):
     marker = CASE.format(ident)
     start = log.find(marker)
     if start < 0:
-        return ""
+        # Console printk can split the human-readable F_CASE_BEGIN line.
+        # Recover only when the loader's exact object marker and the matching
+        # case-end marker still bound a unique, completed case.
+        obj = log.find(f"OBJECT /objects/{ident}__unit__closure.o")
+        end = log.find(f"F_CASE_END {ident}__unit__closure", obj)
+        if obj < 0 or end < 0:
+            return ""
+        prior = log.rfind("F_CASE_END ", 0, obj)
+        start = log.find("\n", prior) + 1 if prior >= 0 else 0
+        return log[start:end]
     end = log.find(f"F_CASE_END {ident}__unit__closure", start)
     if end < 0:
         end = log.find("F_CASE_BEGIN ", start + len(marker))
