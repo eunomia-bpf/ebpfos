@@ -30,6 +30,124 @@ That last regression reproduced an unchecked secondary ABI before `d247957c`.
 The scalar fixture is experimental code, not a hand-written replacement for
 a Linux function. Host diagnostics do not establish execution.
 
+## Twenty-five providers: reuse the caller's frame
+
+Kernel `e4d1ebfe1` removes the function route's 96-byte argument-frame copy.
+Generated stubs already own initialized writable twelve-word stack frames;
+the dispatcher now runs the provider on that frame. Native argument words
+0..10 stay unchanged, and word 11 is reserved token scratch. The C header
+makes this ownership contract explicit. The global token, zero-initialized
+result scope, per-CPU nesting, gate/epoch leases, pointer checks, full-result
+checks and staged field/writeback validation remain in place. No verifier,
+JIT or budget changes; no Linux function body is rewritten.
+
+The frozen live set is R's `0cbef164` **25 providers**, including the rebuilt
+boolean-argument entries and the paired `timestamp_truncate` result. Native
+source/config, Linux 7.1.8 / Clang 18.1.3, L1 gate `f696333e3`, original
+one-branch direct trampoline, generated stubs and provider objects are fixed.
+All **96 generated BTF signatures match** the native image. These diagnostic
+images have `CONFIG_LTO_NONE=y`; provider IR came from an earlier LTO image.
+They **do not establish matching-image LTO coverage**. Arena compat isolation
+is not verification.
+
+The final command extends the tmpfs/null-device workload with `touch -t
+202001020304.05 /hello` and `stat -c '%s %Y %y' /hello`, both under `TZ=UTC`.
+It checks the fixed mtime's seconds and nanoseconds, alongside file size,
+with **88 exact stdout bytes** and successful exit under `set -e`. Raw
+`busybox-command.txt` and `busybox-expected.txt` contain the complete oracle.
+This replaces R's time-dependent `ls -l` formatting with deterministic output.
+It changes the command from the 24-provider row, so cross-cohort BusyBox
+elapsed times cannot isolate the cost of adding a provider.
+
+Final longer-batch ABBA results, four real four-vCPU / 3-GiB KVM guests:
+
+| Pooled retained metric | Copied frame | Reused frame | Change |
+| --- | ---: | ---: | ---: |
+| Native ns/call, 1,024 calls/batch | 2.588 | 2.671 | +3.2% |
+| Redirected compiled ns/call, 1,024 calls/batch | 197.876 | 181.059 | −8.5% |
+| Linked compiled ns/call, 32 calls/batch | 13.750 | 13.453 | −2.2% |
+| Concurrent redirected ns/call | 1,663.339 | 1,690.256 | +1.6% |
+| Composed BusyBox ms | 16.348 | 14.233 | −12.9% |
+| Native BusyBox control ms | 16.561 | 13.722 | −17.1% |
+
+Each pooled mode retains 62 ordinary, 248 concurrent and 42 BusyBox samples
+following two warmups per guest. Longer native/redirected batches investigate
+the short-batch variation below; the linked BPF timer stays at 32 calls
+because 1,024 exceeds the unchanged stock complexity limit. Batch sizes and
+clock/loop amortization differ between native and linked paths; these are
+body-plus-loop costs, not isolated CALL instruction costs. The unchanged
+PELT source closure uses ordinary BPF subprogram calls, without redirection;
+its stock admission still processes **348,386/1,000,000** instructions.
+The native and redirected representative result is **189**. Every guest
+phase uses `tsc`. Native BusyBox control variation exceeds the composed
+movement, so **no causal BusyBox speedup is established**.
+
+Short-batch results are retained, including the contradictory repeat:
+
+| Workload / kernel batch | Redirected ns/call | Concurrent ns/call | Composed BusyBox ms |
+| --- | ---: | ---: | ---: |
+| Size-only stdout, 32 | 205.469→184.688 (−10.1%) | 1,145.431→2,116.826 (+84.8%) | 19.712→14.962 (−24.1%) |
+| Fixed-mtime stdout, 32 | 208.906→232.031 (+11.1%) | 1,328.239→2,066.871 (+55.6%) | 13.064→12.846 (−1.7%) |
+
+The fixed-mtime candidate's individual ordinary medians are **252.188** and
+**179.688 ns**; baseline **213.125** and **206.562**. Native/linked controls
+are unchanged at pooled **3.438 / 13.750 ns** in that round. Shared-host
+scheduling, background routed calls and overlap remain in these timings.
+Long-batch repeats give **197.358→178.833** and **199.976→183.745 ns**.
+The fixed-mtime single handler pair moves **216.562→182.188 ns (−15.9%)**,
+BusyBox **14.019→13.161 ms (−6.1%)**, native control **4.688→3.438 ns**.
+That pair is diagnostic, not a replicated handler speedup.
+
+All full runs admit **25/25** on the stock verifier. The longer-batch BusyBox
+windows exercise **23/25**, with candidate compiled/fallback deltas
+**22,509/0** and **22,205/0**. `timestamp_truncate` contributes **5,443** and
+**5,444** compiled entries; `shmem_file_open` **599** each. Counts include
+phase-query and scheduler activity, not just the command process. The
+fixed-mtime 32-call candidate windows exercise **23/25** and **22/25**;
+`should_flush_tlb` has a zero delta in the latter. `is_mergeable_anon_vma`
+and `tracefs_d_revalidate` remain unexercised. All BusyBox windows have zero
+fallbacks. Each long concurrent window has **two PELT fallbacks**, and the
+`reused-b` ordinary kernel-call window also has **two**. Counter windows
+include background calls and cannot attribute each fallback to a timed call;
+the samples retain them. Coordinated common intervals in ABBA
+order are **105.591 / 65.175 / 57.740 / 86.741 ms**. Full return, stdout/exit,
+forced native fallback with the stock function tracer, re-enable and
+post-drain checks all pass.
+
+The attempted direct-trampoline hot fall-through layout was **reverted**:
+ordinary cost **207.812→210.469 ns (+1.3%)**, concurrent **+20.7%**, BusyBox
+**−2.4%**. It is not part of the committed frame change. Its host ten-argument
+ABI fixture passed, which is a host diagnostic, not kernel execution evidence.
+
+On the fixed earlier native graph, R24→R25 projected native→compiled calls
+increase **393→473**, compiled→native stays **0**, compiled→compiled **6**,
+and compiled roots with unobserved parents **12**. This root-set projection
+is neither measured compiled transitions nor D_L; linking requires resolution
+inside the same admitted compiled root and does not merge independent epochs.
+
+Raw base: `results/s-composed-perf-20261004/`. Completed runs/reports:
+`twentyfive-long-frame/`, `twentyfive-mtime-frame/`, `twentyfive-frame-reuse/`,
+and discarded `twentyfive-hot-fallthrough/` (including `boundaries/`). Each
+run saves generated C/contracts, route/gate source, native BTF audit, config,
+compiler identity and object/image hashes. Reproduction uses
+`run-composed.sh` with the frozen 25-object directory, unchanged source-direct
+object, saved command/expected-file inputs, `S_PARALLEL_CALLS=1`,
+`S_KERNEL_CALLS=32` or `1024`, and `tsc=reliable clocksource=tsc`; direct patching
+remains opt-in via `function_route.direct_calls=1`. Image SHA-256, copied /
+reused: `b4345498b1c0ca2c7430b08c5d0e9d65d082e7516cad454443da9fed02b69437` /
+`2078753b65f1fb2094f9e38f307e7321740ff90c87cafdb87378ec89852e5f1d`.
+One kernel build/source directory is reused; large images/IR stay outside results.
+
+The new matching-image M2 cohort is **1,031 functions**. Its latest complete
+standard closure round (`b691a79765ff`,
+`results/m2-canonical-f696-20261004/standard-b691`) reports
+**265 compiled / 101 stock verified**; the dead-entry retry added six admissions
+to the ordinary phase’s 265/95.
+The older cohort's final standard counts were **260/999 / 101/999**. These
+are different cohorts, not a before/after comparison. This route-performance
+change claims **+0/+0** compilation/admission gains and **+0/+0** live-set
+gains relative to R's established 25-provider set.
+
 ## Twenty-four providers and a one-branch direct trampoline
 
 The generic x86 direct-entry generator now recognizes native fallback with
