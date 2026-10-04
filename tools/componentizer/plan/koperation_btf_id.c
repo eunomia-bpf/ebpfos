@@ -2,14 +2,28 @@
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <linux/btf.h>
+#include <stdbool.h>
 #include <stdio.h>
+#include <string.h>
+
+static bool scalar_u64(struct btf *btf, int id)
+{
+	const struct btf_type *type;
+
+	id = btf__resolve_type(btf, id);
+	if (id <= 0)
+		return false;
+	type = btf__type_by_id(btf, id);
+	return type && btf_kind(type) == BTF_KIND_INT && type->size == 8;
+}
 
 int main(int argc, char **argv)
 {
 	struct btf *btf;
+	const struct btf_type *func, *proto;
 	int id;
 
-	if (argc != 3)
+	if (argc != 3 && argc != 4)
 		return 2;
 	btf = btf__parse(argv[1], NULL);
 	if (libbpf_get_error(btf))
@@ -17,6 +31,17 @@ int main(int argc, char **argv)
 	id = btf__find_by_name_kind(btf, argv[2], BTF_KIND_FUNC);
 	if (id <= 0)
 		return 1;
+	if (argc == 4) {
+		if (strcmp(argv[3], "u64-scalar"))
+			return 2;
+		func = btf__type_by_id(btf, id);
+		proto = func ? btf__type_by_id(btf, func->type) : NULL;
+		if (!proto || btf_kind(proto) != BTF_KIND_FUNC_PROTO ||
+		    btf_vlen(proto) != 1 ||
+		    !scalar_u64(btf, proto->type) ||
+		    !scalar_u64(btf, btf_params(proto)[0].type))
+			return 1;
+	}
 	printf("%d\n", id);
 	btf__free(btf);
 	return 0;

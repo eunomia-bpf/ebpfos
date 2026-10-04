@@ -107,6 +107,14 @@ pointer provenance. A noncanonical address is a no-op under the x86 INVLPG
 contract ([Intel SDM Volume 2](https://cdrdv2-public.intel.com/774492/325383-sdm-vol-2abcd.pdf));
 the four-vCPU probe includes one such address. `INVLPGB` and `INVPCID` have
 different opcode identities and remain unready.
+The current compiler binds a single MC `INVLPG` with base-register-only
+addressing to this descriptor. Its image-ID discovery advertises the opcode
+only when both the KOperation and its verifier proof service have the
+`u64(u64)` BTF signature. The pinned canonical image has an older pointer
+proof ABI and therefore keeps this source opcode unmapped; the newer
+four-vCPU image has the scalar ABI and admits the binding. P can move this
+MC predicate into the shared instruction lifter without changing the recipe
+or accepting the old pointer ABI.
 
 `PUSHF64` has one typed `u64()` KOperation. Its generated native sequence is
 the MC `pushfq` byte followed by `popq %rax`, matching the kernel's

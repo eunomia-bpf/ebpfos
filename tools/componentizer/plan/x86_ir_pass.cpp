@@ -330,6 +330,68 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
 }
 
+// Bind an address-only INVLPG through its MC identity and memory operands.
+// The KOperation proof accepts the original scalar linear address; no host
+// pointer dereference or fabricated BPF pointer is involved.
+static bool liftInvlpgKoperation(CallBase *call, InlineAsm *assembly,
+                                unsigned btfId) {
+  if (!btfId || !isa<CallInst>(call) || !assembly->hasSideEffects() ||
+      !call->getType()->isVoidTy() || call->arg_size() != 1 ||
+      !call->getArgOperand(0)->getType()->isIntegerTy(64))
+    return false;
+  auto constraints = assembly->ParseConstraints();
+  bool input = false;
+  for (const auto &constraint : constraints) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}"))
+        return false;
+    } else if (constraint.Type == InlineAsm::isInput && !input &&
+               !constraint.isIndirect && !constraint.isMultipleAlternative &&
+               constraint.Codes.size() == 1 &&
+               (constraint.Codes.front() == "r" ||
+                constraint.Codes.front() == "q" ||
+                constraint.Codes.front() == "er")) {
+      input = true;
+    } else {
+      return false;
+    }
+  }
+  if (!input) return false;
+  asm_lifter::BoundOperand bound{"%r11", "R11", call->getArgOperand(0)};
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(), {bound}, expanded))
+    return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
+      instructions.size() != 1 ||
+      opcodes->getName(instructions[0].getOpcode()) != "INVLPG")
+    return false;
+  const MCInst &instruction = instructions[0];
+  if (instruction.getFlags() || instruction.getNumOperands() != 5 ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registers->getName(instruction.getOperand(0).getReg())) != "R11" ||
+      !instruction.getOperand(1).isImm() ||
+      instruction.getOperand(1).getImm() != 1 ||
+      !instruction.getOperand(2).isReg() ||
+      instruction.getOperand(2).getReg() != 0 ||
+      !instruction.getOperand(3).isImm() ||
+      instruction.getOperand(3).getImm() != 0 ||
+      !instruction.getOperand(4).isReg() ||
+      instruction.getOperand(4).getReg() != 0)
+    return false;
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  emitKoperation(builder, btfId, btfId, {call->getArgOperand(0)}, 64);
+  call->eraseFromParent();
+  return true;
+}
+
 struct Lower : PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
     const char *path = std::getenv("P_X86_TABLE");
@@ -398,6 +460,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned currentTaskBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_CURRENT_TASK_BTF_ID"))
       currentTaskBtfId = std::strtoul(id, nullptr, 10);
+    unsigned invlpgBtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_INVLPG_BTF_ID"))
+      invlpgBtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     for (Function &F : M)
       for (BasicBlock &B : F)
@@ -462,6 +527,9 @@ struct Lower : PassInfoMixin<Lower> {
             }
           auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!assembly) continue;
+          if (liftInvlpgKoperation(call, assembly, invlpgBtfId)) {
+            ++changed; continue;
+          }
           if (asm_lifter::lift(call, assembly)) { ++changed; continue; }
           std::string signature;
           raw_string_ostream sig(signature);
