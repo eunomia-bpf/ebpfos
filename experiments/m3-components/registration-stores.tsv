@@ -120,7 +120,9 @@ struct:linux_binprm	script_format	writer_overlap	__initstub__kmod_binfmt_script_
 struct:list_head	trace_uprobe_ops	writer_overlap	alloc_trace_uprobe	struct.blacklist_entry	1	16	24	<unresolved>	<unresolved>	<unresolved>
 struct:mbox_controller	pcc_chan_ops	typed_store	pcc_mbox_probe	struct.mbox_controller	1	8	160	mbox_controller	05361a4ee8132d49cd9852fdd08ee91126f8168c6540a67df97412303b0fcfba	ops
 struct:pipe_buffer	anon_pipe_buf_ops	typed_store	anon_pipe_write	struct.pipe_buffer	3	16	40	pipe_buffer	1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77	ops
+struct:pipe_buffer	page_cache_pipe_buf_ops	typed_store	splice_folio_into_pipe	struct.pipe_buffer	3	16	40	pipe_buffer	1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77	ops
 struct:pipe_buffer	user_page_pipe_buf_ops	typed_store	__x64_sys_vmsplice	struct.pipe_buffer	3	16	40	pipe_buffer	1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77	ops
+struct:pipe_buffer	zero_pipe_buf_ops	typed_store	shmem_file_splice_read	struct.pipe_buffer	3	16	40	pipe_buffer	1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77	ops
 struct:pipe_inode_info	pipeanon_fops	writer_overlap	create_pipe_files	struct.inode	39	304	504	<unresolved>	<unresolved>	<unresolved>
 struct:platform_driver	platform_bus_type	writer_overlap	__initstub__kmod_acpi__189_195_ged_driver_init6	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:platform_driver	platform_bus_type	writer_overlap	__initstub__kmod_fan__222_697_acpi_fan_driver_init6	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>

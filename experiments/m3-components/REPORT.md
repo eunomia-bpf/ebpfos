@@ -18,42 +18,42 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
   **61** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.
-  **118** direct ops-table stores resolve to
+  **121** direct ops-table stores resolve to
   exact BTF fields, including indexed struct-array elements.
-- Binding-evidenced ops-table candidates: **986**; unassigned or tied tables:
-  **1634**.
-  Of the bound candidates, **142** have a direct
+- Binding-evidenced ops-table candidates: **988**; unassigned or tied tables:
+  **1632**.
+  Of the bound candidates, **144** have a direct
   store, **531** have an exact typed initializer field,
   and **845** occur in a global initializer;
   **782** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **978** assigned tables have a unique BTF type
+  **980** assigned tables have a unique BTF type
   corroborated by callback slots, nominal IR type, or BTF binding fields;
   **437** use a nominal IR type
   checked against every BTF slot (opaque callbacks require another exact slot);
   the rest remain untyped candidates.
-  **93** table owners follow an exact
+  **95** table owners follow an exact
   IR store into a matching BTF field; **524**
   follow a typed initializer field; **11**
   use matching BTF table fields, direct registrar writes and callback object types.
   **242** are self-typed static descriptors
   with a real initializer binding and no competing typed owner.
   Remaining links use writer overlap.
-  **9** tables have multiple typed field targets and no single assignment.
+  **10** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
-- BTF-typed cross-component import edges: **13992**;
-  unresolved type edges: **174**.
-  **9242** of
-  **11218** distinct BTF function signatures carry named object
+- BTF-typed cross-component import edges: **13996**;
+  unresolved type edges: **176**.
+  **9246** of
+  **11222** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **61**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **571/1031**;
-  assigned to multiple: **233**;
-  unassigned: **460**.
+- BusyBox functions assigned to at least one candidate: **572/1031**;
+  assigned to multiple: **234**;
+  unassigned: **459**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 

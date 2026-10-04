@@ -99,6 +99,8 @@ struct:perf_event_header	struct:task_struct	poll_schedule_timeout	missing_btf_ty
 struct:perf_regs	struct:acpi_processor	acpi_processor_get_platform_limit.20990	missing_btf_type
 struct:perf_regs	struct:device	__device_attach	missing_btf_type
 struct:perf_regs	struct:kobject	__device_attach	missing_btf_type
+struct:pipe_buffer	struct:page	shmem_get_folio_gfp	missing_btf_type
+struct:pipe_buffer	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
 struct:pipe_inode_info	struct:page	shmem_get_folio_gfp	missing_btf_type
 struct:pipe_inode_info	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
 struct:poll_wqueues	struct:task_struct	poll_schedule_timeout	missing_btf_type

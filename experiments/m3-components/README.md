@@ -90,11 +90,13 @@ LLVM's `llvm.used` and `llvm.compiler.used` globals only retain definitions;
 their references are reported separately, and typed initializer sites beneath
 them cannot establish a runtime registration. `unassigned-ops.tsv` records
 tables left without an owner.
-When every direct store of a table names the same struct field, that field's
-BTF pointer type matches the table, and E2 records the store function as an
-exact writer of the struct, the table belongs to that struct's candidate.
+When every direct store of a table names the same struct field and that
+field's BTF pointer type matches the table, the table belongs to that struct's
+candidate. The direct IR store is also exact writer evidence for that field.
 The field match uses the unique BTF byte offset and pointer type: LLVM and
 BTF field indices can differ for the same object layout.
+The inventory recovers a constant byte offset from a byte GEP rooted in a
+typed struct-array element only when it lands on an exact LLVM member boundary.
 The same field/type match applies to table pointers in named struct global
 initializers. Other bound tables use writer overlap;
 `registration-stores.tsv` and `initializer-stores.tsv` show resolved BTF

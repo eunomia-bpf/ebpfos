@@ -650,7 +650,7 @@ note_interrupt	1	struct:irq_desc
 notifier_call_chain	0	<unassigned>
 notify_change	2	struct:iattr,struct:inode
 override_release	0	<unassigned>
-page_cache_pipe_buf_confirm	0	<unassigned>
+page_cache_pipe_buf_confirm	1	struct:pipe_buffer
 page_cache_pipe_buf_release	1	struct:pipe_buffer
 path_get	0	<unassigned>
 path_init	2	struct:nameidata,struct:task_struct
@@ -847,7 +847,7 @@ shmem_alloc_inode	1	struct:super_block
 shmem_fault	1	struct:vm_fault
 shmem_file_open	1	struct:file
 shmem_file_read_iter	1	struct:kiocb
-shmem_file_splice_read	2	struct:file,struct:pipe_inode_info
+shmem_file_splice_read	3	struct:file,struct:pipe_buffer,struct:pipe_inode_info
 shmem_free_fc	1	struct:fs_context
 shmem_get_folio_gfp	2	struct:page,struct:shmem_sb_info
 shmem_get_inode	2	struct:address_space,struct:inode
@@ -876,7 +876,7 @@ special_mapping_close	1	struct:vm_area_struct
 special_mapping_fault	2	struct:vm_area_struct,struct:vm_fault
 splice_direct_to_actor	3	struct:pipe_inode_info,struct:splice_desc,struct:task_struct
 splice_file_to_pipe	0	<unassigned>
-splice_folio_into_pipe	1	struct:pipe_inode_info
+splice_folio_into_pipe	2	struct:pipe_buffer,struct:pipe_inode_info
 splice_from_pipe_next	1	struct:splice_desc
 start_dl_timer	0	<unassigned>
 start_thread	1	struct:pt_regs

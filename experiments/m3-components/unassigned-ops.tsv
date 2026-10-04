@@ -1098,7 +1098,7 @@ data_node_path	no_exact_writer_overlap	<none>
 datasec_ops	tied_writer_overlap	btf_show,btf_verifier_env
 default_affinity_proc_ops	no_observed_binding	<none>
 default_cpu	no_exact_writer_overlap	<none>
-default_pipe_buf_ops	tied_writer_overlap	page,pipe_inode_info,splice_pipe_desc,trace_iterator
+default_pipe_buf_ops	multiple_typed_field_targets	pipe_buffer,splice_pipe_desc
 default_table	no_observed_binding	<none>
 default_xol_ops	no_observed_binding	<none>
 deferred_probe_work	no_observed_binding	<none>
@@ -1385,7 +1385,6 @@ nullfs_fs_type	no_observed_binding	<none>
 num_pstates	no_observed_binding	<none>
 oops_count_attr	no_observed_binding	<none>
 p6_pmu_init.__quirk	tied_writer_overlap	pmu,x86_hybrid_pmu
-page_cache_pipe_buf_ops	tied_writer_overlap	pipe_buffer,pipe_inode_info
 pagemap_ops	no_observed_binding	<none>
 pagemap_scan_ops	no_observed_binding	<none>
 pagetypeinfo_op	no_observed_binding	<none>
@@ -1455,7 +1454,7 @@ ptr_ops	tied_writer_overlap	btf_show,btf_verifier_env
 push_xol_ops	no_observed_binding	<none>
 ramfs_file_operations	tied_writer_overlap	address_space,inode
 ramfs_fs_type	no_observed_binding	<none>
-random_fops	tied_writer_overlap	pipe_inode_info,splice_desc,task_struct
+random_fops	tied_writer_overlap	pipe_buffer,pipe_inode_info,splice_desc,task_struct
 raw_tracepoint_verifier_ops	no_exact_writer_overlap	<none>
 raw_tracepoint_writable_verifier_ops	no_exact_writer_overlap	<none>
 rb_meta_seq_ops	no_observed_binding	<none>
@@ -1629,7 +1628,6 @@ x86_apic_ops	no_observed_binding	<none>
 x86_cpuinit	no_observed_binding	<none>
 x86_platform	compiler_retention_only	<none>
 xol_mapping	no_observed_binding	<none>
-zero_pipe_buf_ops	tied_writer_overlap	file,pipe_inode_info
 zhaoxin_cpu_dev	compiler_retention_only	<none>
 zhaoxin_pmu_init.__quirk	no_exact_writer_overlap	<none>
 zoneinfo_op	no_observed_binding	<none>

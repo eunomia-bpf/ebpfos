@@ -114,13 +114,34 @@ struct InventoryPass : PassInfoMixin<InventoryPass> {
               if (G && tables.contains(G)) {
                 StringRef destination = "<unknown>";
                 long long field_index = -1, field_offset = -1, type_size = -1;
-                if (auto *gep = dyn_cast<GetElementPtrInst>(S->getPointerOperand())) {
-                  if (auto *type = dyn_cast<StructType>(gep->getSourceElementType())) {
+                if (auto *gep = dyn_cast<GetElementPtrInst>(
+                        S->getPointerOperand()->stripPointerCasts())) {
+                  auto *type = dyn_cast<StructType>(gep->getSourceElementType());
+                  long long byte_offset = -1;
+                  if (!type && gep->getSourceElementType()->isIntegerTy(8) &&
+                      gep->getNumIndices() == 1) {
+                    auto *byte = dyn_cast<ConstantInt>(gep->getOperand(1));
+                    auto *base = dyn_cast<GetElementPtrInst>(
+                        gep->getPointerOperand()->stripPointerCasts());
+                    if (byte && !byte->isNegative() && base &&
+                        base->getNumIndices() == 1) {
+                      type = dyn_cast<StructType>(base->getSourceElementType());
+                      byte_offset = byte->getZExtValue();
+                    }
+                  }
+                  if (type) {
                     if (type->hasName() && !type->isOpaque()) {
                       destination = type->getName();
                       const StructLayout *layout = M.getDataLayout().getStructLayout(type);
                       type_size = layout->getSizeInBytes();
-                      if (gep->getNumIndices() == 2) {
+                      if (byte_offset >= 0 && byte_offset < type_size) {
+                        for (unsigned member = 0; member < type->getNumElements(); ++member)
+                          if (layout->getElementOffset(member) == byte_offset) {
+                            field_index = member;
+                            field_offset = byte_offset;
+                            break;
+                          }
+                      } else if (gep->getNumIndices() == 2) {
                         auto *field = dyn_cast<ConstantInt>(gep->getOperand(2));
                         // The first index selects a struct in an array. Its
                         // value does not change the member's byte offset.
