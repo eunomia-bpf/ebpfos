@@ -15,35 +15,35 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
   **61** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.
-- Binding-evidenced ops-table candidates: **504**; unassigned or tied tables:
-  **2116**.
-  Of the bound candidates, **144** have a direct
+- Binding-evidenced ops-table candidates: **503**; unassigned or tied tables:
+  **2117**.
+  Of the bound candidates, **143** have a direct
   store, **290** have an exact typed initializer field,
   and **362** occur in a global initializer;
   **782** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **280** assigned tables have a unique BTF type
+  **279** assigned tables have a unique BTF type
   corroborated by callback slots and, for ambiguous matches, BTF binding fields;
   the rest remain untyped candidates.
-  **87** table owners follow an exact
+  **89** table owners follow an exact
   IR store into a matching BTF field; **57**
-  follow a typed initializer field; **12**
+  follow a typed initializer field; **11**
   use matching BTF table fields, direct registrar writes and callback object types.
   Remaining links use writer overlap.
-  **6** tables have multiple typed field targets and no single assignment.
-- BTF-typed cross-component import edges: **14735**;
+  **7** tables have multiple typed field targets and no single assignment.
+- BTF-typed cross-component import edges: **14730**;
   unresolved type edges: **174**.
-  **8684** of
-  **10642** distinct BTF function signatures carry named object
+  **8677** of
+  **10635** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **61**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **572/1031**;
+- BusyBox functions assigned to at least one candidate: **571/1031**;
   assigned to multiple: **233**;
-  unassigned: **459**.
+  unassigned: **460**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
@@ -52,7 +52,7 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 | Object type | Member functions | Ops tables | Ownership |
 | --- | ---: | ---: | --- |
 | `list_head` | 941 | 5 | shared_or_unresolved |
-| `task_struct` | 700 | 16 | shared_or_unresolved |
+| `task_struct` | 692 | 15 | shared_or_unresolved |
 | `inode` | 266 | 44 | shared_or_unresolved |
 | `pt_regs` | 249 | 1 | shared_or_unresolved |
 | `perf_event` | 152 | 0 | shared_or_unresolved |

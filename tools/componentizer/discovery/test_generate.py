@@ -315,6 +315,17 @@ def main():
                      if t["symbol"] == "untyped_callback_table")
         assert table["btf_type"] == "context_ops"
         assert table["assignment_basis"] == "typed_initializer"
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tshifted_index\tstruct.folded\t"
+                         "0\tcontext_cb1\n"
+                         "PPLAN\ttable_binding\tunit\tshifted_index\tcontext_global\n"
+                         "PPLAN\ttable_static_store\tunit\tshifted_index\t"
+                         "struct.context\t5\t0\t8\tcontext_global\n")
+        shifted = generate(ownership, ops, opaque_path, bpftool, busybox)
+        context = next(c for c in shifted["components"] if c["object_type"] == "context")
+        table = next(t for t in context["ops_tables"] if t["symbol"] == "shifted_index")
+        assert table["assignment_basis"] == "typed_initializer"
+        assert table["initializer_sites"][0]["typed_target"]["field"] == "ops"
         opaque["types"].append(
             {"id": 27, "kind": "STRUCT", "name": "ambiguous_ops", "size": 16,
              "members": [{"name": "first", "type_id": 24, "bits_offset": 0},

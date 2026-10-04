@@ -318,12 +318,12 @@ def generate(ownership, ops, btf, bpftool, busybox):
         if struct not in writers or (not static and fn not in writers[struct]):
             return None
         target = f"struct {table_type})"
-        matches = {(entry["version"], entry["fields"][index][0])
+        matches = {(entry["version"], field[0])
                    for entry in versions.get(struct, [])
-                   if entry["size"] == size and index < len(entry["fields"]) and
-                   entry["fields"][index][2] == offset * 8 and
-                   entry["fields"][index][1].startswith("ptr(") and
-                   target in entry["fields"][index][1]}
+                   if entry["size"] == size
+                   for field in entry["fields"]
+                   if field[2] == offset * 8 and field[1].startswith("ptr(") and
+                   target in field[1]}
         if len(matches) != 1:
             return None
         version, field = next(iter(matches))

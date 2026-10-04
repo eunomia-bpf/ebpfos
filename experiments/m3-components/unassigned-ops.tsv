@@ -1516,6 +1516,7 @@ i8042_pnp_aux_driver	no_observed_binding	<none>
 i8042_pnp_kbd_driver	no_observed_binding	<none>
 i8253_clockevent	no_exact_writer_overlap	<none>
 i8259A_chip	no_exact_writer_overlap	<none>
+idle_sched_class	multiple_typed_field_targets	rq,task_struct
 init_hw_perf_events.perf_event_nmi_handler_na	no_exact_writer_overlap	<none>
 input_devices_proc_ops	no_observed_binding	<none>
 input_devices_seq_ops	no_observed_binding	<none>

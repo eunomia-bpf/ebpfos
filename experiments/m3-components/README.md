@@ -82,6 +82,8 @@ tables left without an owner.
 When every direct store of a table names the same struct field, that field's
 BTF pointer type matches the table, and E2 records the store function as an
 exact writer of the struct, the table belongs to that struct's candidate.
+The field match uses the unique BTF byte offset and pointer type: LLVM and
+BTF field indices can differ for the same object layout.
 The same field/type match applies to table pointers in named struct global
 initializers. Other bound tables use writer overlap;
 `registration-stores.tsv` and `initializer-stores.tsv` show resolved BTF

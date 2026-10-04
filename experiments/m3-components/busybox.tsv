@@ -1020,7 +1020,7 @@ wait_for_space	0	<unassigned>
 wake_up_new_task	3	struct:rq,struct:task_struct,struct:thread_info
 wakeup_preempt	1	struct:rq
 wakeup_preempt_fair	2	struct:rq,struct:task_struct
-wakeup_preempt_idle	1	struct:task_struct
+wakeup_preempt_idle	0	<unassigned>
 woken_wake_function	0	<unassigned>
 worker_enter_idle	3	struct:list_head,struct:worker,struct:worker_pool
 workingset_activation	0	<unassigned>

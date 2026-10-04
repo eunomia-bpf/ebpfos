@@ -154,9 +154,9 @@ struct:pseudo_fs_context	ns_dentry_operations	typed_store	nsfs_init_fs_context	s
 struct:pseudo_fs_context	pidfs_dentry_operations	typed_store	pidfs_init_fs_context	struct.pseudo_fs_context	3	24	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	dops
 struct:pseudo_fs_context	pipefs_dentry_operations	typed_store	pipefs_init_fs_context	struct.pseudo_fs_context	3	24	48	pseudo_fs_context	2c1c03efca6f2c5f8d4842906fe5bb192461e1494e20829f21b47d2dae335953	dops
 struct:pseudo_fs_context	pipefs_ops	writer_overlap	pipefs_init_fs_context	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
-struct:rq	balance_push_callback	callback_field_registration	balance_push	struct.rq	31	2584	2944	<unresolved>	<unresolved>	<unresolved>
-struct:rq	balance_push_callback	callback_field_registration	sched_init	struct.rq	31	2584	2944	<unresolved>	<unresolved>	<unresolved>
-struct:rq	fair_sched_class	writer_overlap	pick_next_task_fair	struct.rq	16	2448	2944	<unresolved>	<unresolved>	<unresolved>
+struct:rq	balance_push_callback	typed_store	balance_push	struct.rq	31	2584	2944	rq	66d80a4b6910bfdb08d9566e4934059991d93341d3941af1bddc51eba3126100	balance_callback
+struct:rq	balance_push_callback	typed_store	sched_init	struct.rq	31	2584	2944	rq	66d80a4b6910bfdb08d9566e4934059991d93341d3941af1bddc51eba3126100	balance_callback
+struct:rq	fair_sched_class	typed_store	pick_next_task_fair	struct.rq	16	2448	2944	rq	66d80a4b6910bfdb08d9566e4934059991d93341d3941af1bddc51eba3126100	next_class
 struct:splice_pipe_desc	buffer_pipe_buf_ops	typed_store	tracing_buffers_splice_read	struct.splice_pipe_desc	4	24	40	splice_pipe_desc	23e7ecff3e66a3cda1242ac1bd2d3e3969a1c049660a74f1bf2b91f997a9b22c	ops
 struct:super_block	bpf_super_ops	typed_store	bpf_fill_super	struct.super_block	6	48	1280	super_block	f2b9a15f157a4d7d5f18eed46fa01748f5365fc6fd446b3809e236ac871b9e82	s_op
 struct:super_block	devpts_sops	typed_store	devpts_fill_super	struct.super_block	6	48	1280	super_block	f2b9a15f157a4d7d5f18eed46fa01748f5365fc6fd446b3809e236ac871b9e82	s_op
@@ -173,8 +173,6 @@ struct:super_block	tracefs_dentry_operations	typed_store	tracefs_fill_super	stru
 struct:super_block	tracefs_super_operations	typed_store	tracefs_fill_super	struct.super_block	6	48	1280	super_block	f2b9a15f157a4d7d5f18eed46fa01748f5365fc6fd446b3809e236ac871b9e82	s_op
 struct:task_struct	elf_format	writer_overlap	__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:task_struct	elf_format	writer_overlap	load_elf_binary	struct.anon.9	46	1040	1216	<unresolved>	<unresolved>	<unresolved>
-struct:task_struct	idle_sched_class	writer_overlap	init_idle	struct.task_struct	23	712	2368	task_struct	c828c990ff65e579d38a4da3d7880de4a73a7feb9f5792537125af82b44ee610	sched_class
-struct:task_struct	idle_sched_class	writer_overlap	sched_init	struct.rq	16	2448	2944	<unresolved>	<unresolved>	<unresolved>
 struct:task_struct	rt_sched_class	typed_store	sched_set_stop_task	struct.task_struct	23	712	2368	task_struct	c828c990ff65e579d38a4da3d7880de4a73a7feb9f5792537125af82b44ee610	sched_class
 struct:task_struct	stop_sched_class	typed_store	sched_set_stop_task	struct.task_struct	23	712	2368	task_struct	c828c990ff65e579d38a4da3d7880de4a73a7feb9f5792537125af82b44ee610	sched_class
 struct:trace_array	funcgraph_ops	writer_overlap	ftrace_init_global_array_ops	struct.trace_array	46	456	592	<unresolved>	<unresolved>	<unresolved>
