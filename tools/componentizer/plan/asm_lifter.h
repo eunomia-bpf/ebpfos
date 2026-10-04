@@ -680,7 +680,8 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     return false;
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *duplicate = nullptr, *source = nullptr;
-  bool sourceImmediate = false, signFlag = false, memoryClobber = false;
+  bool sourceImmediate = false, signFlag = false, zeroFlag = false;
+  bool memoryClobber = false;
   unsigned argument = 0, outputs = 0;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
@@ -697,9 +698,12 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
       if (!constraint.isIndirect && constraint.Codes.size() == 1 &&
-          constraint.Codes.front() == "{@ccs}" && outputs == 1 &&
+          (constraint.Codes.front() == "{@ccs}" ||
+           constraint.Codes.front() == "{@ccz}" ||
+           constraint.Codes.front() == "{@cce}") && outputs == 1 &&
           call->getType()->isIntegerTy(8)) {
-        signFlag = true;
+        signFlag = constraint.Codes.front() == "{@ccs}";
+        zeroFlag = !signFlag;
         ++outputs;
         operands.push_back(std::move(bound));
         continue;
@@ -750,9 +754,9 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     }
     operands.push_back(std::move(bound));
   }
-  if (outputs != (signFlag ? 2U : 1U) ||
-      signFlag != call->getType()->isIntegerTy(8) ||
-      (memoryClobber && !signFlag) ||
+  if (outputs != (signFlag || zeroFlag ? 2U : 1U) ||
+      (signFlag || zeroFlag) != call->getType()->isIntegerTy(8) ||
+      (memoryClobber && !signFlag && !zeroFlag) ||
       !memory || !duplicate ||
       argument != call->arg_size() || !memory->getType()->isPointerTy() ||
       !duplicate->getType()->isPointerTy() ||
@@ -799,7 +803,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(
           instruction.getOperand(4).getReg())) != "GS")
     return false;
-  if (gs && (!binary ||
+  if (gs && (
       getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value()
           < bits / 8))
     return false;
@@ -834,10 +838,10 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   Value *updated;
   if (gs) {
     Value *old = builder.CreateAtomicRMW(
-        sub ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
+        (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
             AtomicRMWInst::Add, memory, amount,
         MaybeAlign(bits / 8), AtomicOrdering::SequentiallyConsistent);
-    updated = sub ? builder.CreateSub(old, amount) :
+    updated = (decrement || sub) ? builder.CreateSub(old, amount) :
               bitOr ? builder.CreateOr(old, amount) :
                       builder.CreateAdd(old, amount);
   } else {
@@ -853,9 +857,11 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);
     builder.CreateCall(InlineAsm::get(barrierType, "", "~{memory}", true));
   }
-  if (signFlag) {
-    Value *negative = builder.CreateICmpSLT(updated, builder.getIntN(bits, 0));
-    call->replaceAllUsesWith(builder.CreateZExt(negative, builder.getInt8Ty()));
+  if (signFlag || zeroFlag) {
+    Value *flag = signFlag ?
+        builder.CreateICmpSLT(updated, builder.getIntN(bits, 0)) :
+        builder.CreateICmpEQ(updated, builder.getIntN(bits, 0));
+    call->replaceAllUsesWith(builder.CreateZExt(flag, builder.getInt8Ty()));
   }
   call->eraseFromParent();
   return true;
