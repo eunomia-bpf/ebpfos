@@ -20,9 +20,12 @@ import subprocess
 from preflight import blocked_functions
 
 ROOT = Path(__file__).resolve().parents[3]
+# native_calls counts emitted native dispatch sites. Runtime D_L needs the
+# indirect pass's counter map read during a composed workload.
 FIELDS = ("link_unit", "id", "function", "source", "internal_calls",
           "internal_callees",
           "donor_calls", "indirect_calls", "asm_sites", "closure_defs",
+          "native_imports", "missing_btf_fallbacks", "native_calls",
           "bpf_codegen", "guest_load", "verified", "first_failure",
           "koperation_classes", "evidence")
 
@@ -84,6 +87,29 @@ def snapshot_splitter(revision, output, log):
     if command(["clang++", "-g", "-rdynamic", source, "-o", output,
                 *flags, "-Wl,-z,defs"], log, timeout=180):
         raise RuntimeError(f"cannot build pinned splitter: {log}")
+
+
+def matching_btf_functions(image, out):
+    """Read importable FUNC names from this run's actual guest image."""
+    elf = out / "btf-vmlinux"
+    names = out / "native-btf-functions.txt"
+    helper = out / "btf-functions"
+    with elf.open("wb") as output, (out / "extract-vmlinux.log").open("w") as log:
+        subprocess.run(["sh", str(ROOT / "kernel/scripts/extract-vmlinux"),
+                        str(image)], stdout=output, stderr=log, check=True)
+    try:
+        if command(["cc", "-O2", "-Wall", "-Wextra", "-Werror",
+                    "-I" + str(ROOT / "kernel/tools/lib"),
+                    ROOT / "tools/componentizer/whole_kernel/btf_functions.c",
+                    "-l:libbpf.so.1", "-lelf", "-lz", "-o", helper],
+                   out / "btf-functions-build.log"):
+            raise RuntimeError("cannot build matching-image BTF reader")
+        with names.open("w") as output, (out / "btf-functions.log").open("w") as log:
+            subprocess.run([str(helper), str(elf)], stdout=output,
+                           stderr=log, check=True)
+    finally:
+        elf.unlink(missing_ok=True)
+    return names
 
 
 def failure(stage, detail):
@@ -180,7 +206,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                  entry_graph_arguments=False, entry_inline_target=False,
                  optimize_entry=False, prune_dead_entry=False,
                  lower_cttz=False, lower_dynamic_memset=False,
-                 root_after_lowering=False):
+                 root_after_lowering=False, native_addresses=None,
+                 component_exports=None):
     ident = row["id"]
     active_callbacks = constant_callbacks and (
         int(row["constant_callback_args"]) > 0 or int(row["indirect_calls"]) > 0)
@@ -226,6 +253,17 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                                "irq.bc" if irq_pairs else "abi.bc"),
                      "-o", base / "objects" / (ident + ".o")], {}),
     ]
+    if "indirect" in plugins:
+        stage = next(item for item in stages if item[0] == "arena_abi")
+        stage[1].insert(1, "-load-pass-plugin=" + str(plugins["indirect"]))
+        passes = next(i for i, arg in enumerate(stage[1])
+                      if str(arg).startswith("-passes="))
+        stage[1][passes] = stage[1][passes].replace(
+            "-passes=", "-passes=ebpfos-indirect-dispatch,", 1)
+        stage[2].update(EBPFOS_NATIVE_ADDRESSES=str(native_addresses),
+                        U_BOUND_PAIRS=str(bound_pairs))
+        if component_exports:
+            stage[2]["EBPFOS_COMPONENT_EXPORTS"] = str(component_exports)
     if irq_pairs:
         stages.insert(-1, ("irq_pairs", [
             "opt", "-load-pass-plugin=" + str(plugins["irq"]),
@@ -329,7 +367,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             ({"U_SECTION_FEATURES": str(plugins["section_features"])}
              if "section_features" in plugins else {})))
     result = dict(row, bpf_codegen="fail", guest_load="not_run",
-                  verified="not_run", first_failure="",
+                  verified="not_run", native_calls="0", first_failure="",
                   koperation_classes="", evidence=str(folder))
     for stage, argv, extra in stages:
         if stage == "u_sections_early":
@@ -341,6 +379,14 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                 continue
         log = folder / (stage + ".log")
         rc = command(argv, log, {**os.environ, **extra}, timeout=90)
+        if stage == "arena_abi" and "indirect" in plugins:
+            native = 0
+            for line in log.read_text(errors="replace").splitlines():
+                parts = line.split("\t")
+                if len(parts) == 4 and parts[0] == "indirect_target" and \
+                        parts[3] == "native_import":
+                    native += 1
+            result["native_calls"] = str(native)
         if stage == "u_sections_early" and not rc and \
                 "U_SECTION_EX_LOWERED=0" in log.read_text():
             # Use the original input when no exception entry was lowered.
@@ -712,6 +758,14 @@ def main():
                         help="one exact defined function name per line")
     parser.add_argument("--native-addresses", type=Path,
                         help="unique symbol/address pairs from the matching non-relocatable guest image")
+    parser.add_argument("--cut-native-callees", action="store_true",
+                        help="import direct callees with matching-image addresses and BTF")
+    parser.add_argument("--indirect-plugin", type=Path,
+                        help="locally built typed import dispatcher for a paired cut trial")
+    parser.add_argument("--splitter", type=Path,
+                        help="locally built splitter for a paired cut trial")
+    parser.add_argument("--component-exports", type=Path,
+                        help="native symbol to callable compiled-export bindings")
     parser.add_argument("--chunk", type=int, default=500,
                         help="completed function rows per checkpoint")
     parser.add_argument("--workers", type=int, default=3)
@@ -726,6 +780,12 @@ def main():
     parser.add_argument("--retry-incomplete", action="store_true",
                         help="on resume, retry cases from a failed guest batch")
     args = parser.parse_args()
+    if args.cut_native_callees and not args.native_addresses:
+        parser.error("--cut-native-callees requires --native-addresses")
+    if args.cut_native_callees and not (args.pack_defined_abi and args.pack_defined_return):
+        parser.error("--cut-native-callees requires packed defined-call arguments and returns")
+    if (args.indirect_plugin or args.component_exports) and not args.cut_native_callees:
+        parser.error("--indirect-plugin and --component-exports require --cut-native-callees")
     if args.section_features:
         if not (args.section_conventions or args.section_plugin):
             parser.error("--section-features needs a section-convention pass")
@@ -790,6 +850,8 @@ def main():
         "ir": str(args.ir.resolve()),
         "image": str(args.image.resolve()), "link_unit": args.link_unit,
         "native_addresses": str(args.native_addresses.resolve()) if args.native_addresses else None,
+        "cut_native_callees": args.cut_native_callees,
+        "component_exports": str(args.component_exports.resolve()) if args.component_exports else None,
         "section_conventions": args.section_conventions,
         "section_features_sha256": (hashlib.sha256(args.section_features.read_bytes()).hexdigest()
                                     if args.section_features else None),
@@ -830,6 +892,8 @@ def main():
         previous = json.loads(input_path.read_text())
         previous.setdefault("section_conventions", False)
         previous.setdefault("native_addresses", None)
+        previous.setdefault("cut_native_callees", False)
+        previous.setdefault("component_exports", None)
         previous.setdefault("section_features_sha256", None)
         previous.setdefault("root_after_lowering", False)
         previous.setdefault("entry_context", False)
@@ -847,7 +911,7 @@ def main():
         previous.setdefault("lower_dynamic_memset", False)
         previous.setdefault("memset_revision", None)
         if any(previous.get(name) != inputs[name] for name in
-               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "kop_ids_sha256",
+               ("revision", "f_revision", "prune_revision", "abi_revision", "ir", "image", "link_unit", "native_addresses", "cut_native_callees", "component_exports", "kop_ids_sha256",
                 "normalize_btf_lines", "prune_dead_data", "pack_defined_abi",
                 "pack_defined_return", "lower_wide_mul_compare",
                 "machine_imports", "irq_pairs", "entry_context", "entry_context_revision", "checked_output_root",
@@ -865,11 +929,17 @@ def main():
             raise ValueError("resume inputs differ from the saved run")
     input_path.write_text(json.dumps(inputs, indent=2) + "\n")
     splitter = out / "split"
-    snapshot_splitter(revision, splitter, out / "split-build.log")
+    if args.splitter:
+        splitter = args.splitter.resolve()
+    else:
+        snapshot_splitter(revision, splitter, out / "split-build.log")
+    native_btf = matching_btf_functions(args.image.resolve(), out) if args.cut_native_callees else None
     inventory = out / "inventory"
     if command([splitter, "--input", args.ir.resolve(), "--out", inventory,
                 *(["--native-addresses", args.native_addresses.resolve()]
                   if args.native_addresses else []),
+                *(["--cut-native-callees", "--native-btf-functions", native_btf]
+                  if native_btf else []),
                 *(["--constant-callbacks"] if args.constant_callbacks else [])],
                out / "inventory.log", timeout=600):
         raise RuntimeError("whole IR inventory failed")
@@ -908,6 +978,12 @@ def main():
         snapshot_plugin(f_revision if key == "f" else
                         abi_revision if key == "abi" else revision,
                         source, plugins[key], out / (key + "-build.log"))
+    if args.cut_native_callees:
+        plugins["indirect"] = (args.indirect_plugin.resolve() if args.indirect_plugin
+                                else out / "indirect.so")
+        if not args.indirect_plugin:
+            snapshot_plugin(revision, "tools/componentizer/indirect/pass.cpp",
+                            plugins["indirect"], out / "indirect-build.log")
     if args.machine_imports:
         plugins["machine"] = out / "machine.so"
         snapshot_plugin(revision, "tools/componentizer/imports/machine.cpp",
@@ -1021,7 +1097,7 @@ def main():
                 continue
             row = dict(all_rows[ident], link_unit=args.link_unit,
                        bpf_codegen="fail", guest_load="not_run",
-                       verified="not_run",
+                       verified="not_run", native_calls="0",
                        first_failure="unmapped_x86_operation",
                        koperation_classes=operation,
                        evidence=str(out / "preflight.tsv"))
@@ -1046,6 +1122,8 @@ def main():
                  "--out", str(stream_dir), "--selection-file", str(selection),
                  *(["--native-addresses", str(args.native_addresses.resolve())]
                    if args.native_addresses else []),
+                 *(["--cut-native-callees", "--native-btf-functions", str(native_btf)]
+                   if native_btf else []),
                  *(["--constant-callbacks"] if args.constant_callbacks else [])],
                 cwd=ROOT, stdout=subprocess.PIPE, stderr=split_log,
                 text=True, bufsize=1)
@@ -1077,7 +1155,8 @@ def main():
                     folder.mkdir(parents=True, exist_ok=True)
                     (folder / "driver-error.log").write_text(repr(exc) + "\n")
                     result = dict(row, bpf_codegen="fail", guest_load="not_run",
-                                  verified="not_run", first_failure="driver_exception",
+                                  verified="not_run", native_calls="0",
+                                  first_failure="driver_exception",
                                   koperation_classes="", evidence=str(folder))
                 append_result(result, unit)
 
@@ -1102,6 +1181,7 @@ def main():
                     if not unit:
                         append_result(dict(row, bpf_codegen="fail",
                                            guest_load="not_run", verified="not_run",
+                                           native_calls="0",
                                            first_failure="split_invalid_ir",
                                            koperation_classes="",
                                            evidence=str(out / "split.log")))
@@ -1120,7 +1200,9 @@ def main():
                         args.entry_graph_arguments, args.entry_inline_target,
                         args.optimize_entry, args.prune_dead_entry,
                         args.lower_cttz, args.lower_dynamic_memset,
-                        args.root_after_lowering)
+                        args.root_after_lowering, args.native_addresses.resolve()
+                        if args.native_addresses else None,
+                        args.component_exports.resolve() if args.component_exports else None)
                     pending.append((row, future, unit))
                     if len(pending) >= args.workers * 2:
                         finish_one()

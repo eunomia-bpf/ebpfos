@@ -3,6 +3,8 @@
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/STLExtras.h"
+#include "llvm/ADT/StringExtras.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/GlobalIFunc.h"
@@ -28,6 +30,7 @@
 #include <fstream>
 #include <memory>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -40,6 +43,8 @@ static cl::opt<unsigned> Count("count", cl::init(0));
 static cl::opt<std::string> SelectionFile("selection-file", cl::init(""));
 static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
+static cl::opt<bool> CutNativeCallees("cut-native-callees", cl::init(false));
+static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(""));
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
   std::map<std::string, uint64_t> addresses;
@@ -55,14 +60,30 @@ static std::map<std::string, uint64_t> readNativeAddresses() {
     uint64_t address = std::stoull(hex, &parsed, 16);
     if (parsed != hex.size())
       report_fatal_error(Twine("invalid native address for ") + name);
-    addresses.emplace(name, address);
+    auto [found, inserted] = addresses.emplace(name, address);
+    if (!inserted && found->second != address)
+      report_fatal_error(Twine("ambiguous native address for ") + name);
   }
   return addresses;
+}
+
+static std::set<std::string> readNativeBtfFunctions() {
+  std::set<std::string> names;
+  if (NativeBtfFunctions.empty()) return names;
+  std::ifstream input(NativeBtfFunctions);
+  if (!input) report_fatal_error("cannot read matching-image BTF functions");
+  std::string name;
+  while (input >> name) names.insert(name);
+  return names;
 }
 
 struct Closure {
   DenseSet<const GlobalValue *> globals;
   DenseSet<const Function *> functions;
+  DenseSet<const Function *> nativeImports;
+  DenseSet<const Function *> missingBtf;
+  const std::map<std::string, uint64_t> *nativeAddresses = nullptr;
+  const std::set<std::string> *nativeBtfFunctions = nullptr;
   unsigned constantCallbackArgs = 0;
 
   void visitData(Value *value) {
@@ -80,8 +101,18 @@ struct Closure {
     }
   }
 
-  void visitFunction(Function *function) {
-    if (!functions.insert(function).second || function->isDeclaration()) return;
+  void visitFunction(Function *function, bool root = false) {
+    if (functions.contains(function)) return;
+    if (!root && nativeAddresses &&
+        nativeAddresses->count(function->getName().str())) {
+      if (nativeBtfFunctions->count(function->getName().str())) {
+        nativeImports.insert(function);
+        return;
+      }
+      missingBtf.insert(function);
+    }
+    functions.insert(function);
+    if (function->isDeclaration()) return;
     globals.insert(function);
     for (Instruction &instruction : instructions(function)) {
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
@@ -296,6 +327,27 @@ static std::unique_ptr<Module> slice(
       copy->setSection(".text");
     }
   }
+  // Lane I's typed dispatch already implements counted native calls and
+  // component-export binding. Describe a cut direct edge as a one-target
+  // dispatch before BPF codegen, preserving the source prototype in metadata.
+  for (const Function *native : closure.nativeImports) {
+    if (!map.count(native)) report_fatal_error("cut import lost declaration");
+    auto *declaration = cast<Function>(map[native]);
+    auto address = nativeAddresses.find(native->getName().str());
+    if (address == nativeAddresses.end()) report_fatal_error("cut import lost native address");
+    for (User *user : make_early_inc_range(declaration->users())) {
+      auto *call = dyn_cast<CallInst>(user);
+      if (!call || call->getCalledOperand() != declaration) continue;
+      auto *record = MDNode::get(source.getContext(), {
+          MDString::get(source.getContext(), native->getName()),
+          native->getSubprogram() ? native->getSubprogram()->getType() : nullptr});
+      call->setMetadata("ebpfos.indirect.targets", MDNode::get(source.getContext(), {
+          MDString::get(source.getContext(), "direct-native"), record}));
+      call->setCalledOperand(ConstantExpr::getIntToPtr(
+          ConstantInt::get(Type::getInt64Ty(source.getContext()), address->second),
+          declaration->getType()));
+    }
+  }
   return result;
 }
 
@@ -308,6 +360,11 @@ int main(int argc, char **argv) {
   std::unique_ptr<Module> source = parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
   auto nativeAddresses = readNativeAddresses();
+  auto nativeBtfFunctions = readNativeBtfFunctions();
+  if (CutNativeCallees && nativeAddresses.empty())
+    report_fatal_error("cut-native-callees requires matching-image native addresses");
+  if (CutNativeCallees && NativeBtfFunctions.empty())
+    report_fatal_error("cut-native-callees requires matching-image BTF functions");
   errs() << "parse_seconds=" << std::chrono::duration<double>(
       std::chrono::steady_clock::now() - startTime).count() << '\n';
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
@@ -334,7 +391,10 @@ int main(int argc, char **argv) {
   std::error_code ec;
   raw_fd_ostream manifest(Out + "/functions.tsv", ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }
-  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tconstant_callback_args\tunit\n";
+  raw_fd_ostream bindings(Out + "/bindings.tsv", ec);
+  if (ec) { errs() << ec.message() << '\n'; return 1; }
+  bindings << "id\tcallee\tbinding\tnative_address\n";
+  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tnative_imports\tmissing_btf_fallbacks\tconstant_callback_args\tunit\n";
   for (unsigned index = 0; index < functions.size(); ++index) {
     Function *function = functions[index];
     unsigned internalCalls = 0, donorCalls = 0, indirectCalls = 0, asmSites = 0;
@@ -361,16 +421,27 @@ int main(int argc, char **argv) {
     std::sort(calleeIds.begin(), calleeIds.end());
     calleeIds.erase(std::unique(calleeIds.begin(), calleeIds.end()),
                     calleeIds.end());
+    if (CutNativeCallees)
+      calleeIds.erase(std::remove_if(calleeIds.begin(), calleeIds.end(),
+          [&](unsigned callee) {
+            StringRef name = functions[callee]->getName();
+            return nativeAddresses.count(name.str()) &&
+                   nativeBtfFunctions.count(name.str());
+          }), calleeIds.end());
     std::string edges;
     for (unsigned callee : calleeIds) {
       if (!edges.empty()) edges += ',';
       edges += std::to_string(callee);
     }
     Closure closure;
+    if (CutNativeCallees) {
+      closure.nativeAddresses = &nativeAddresses;
+      closure.nativeBtfFunctions = &nativeBtfFunctions;
+    }
     bool selected = SelectionFile.empty()
                         ? (Count && index >= Start && index - Start < Count)
                         : requested.contains(index);
-    if (selected) closure.visitFunction(function);
+    if (selected) closure.visitFunction(function, true);
     std::string file = "";
     if (DISubprogram *debug = function->getSubprogram())
       file = debug->getFilename().str();
@@ -389,11 +460,27 @@ int main(int argc, char **argv) {
       }
       errs() << "unit " << index << " seconds=" << std::chrono::duration<double>(
           std::chrono::steady_clock::now() - unitStart).count() << '\n';
+      std::vector<std::string> imports;
+      for (const Function *callee : closure.nativeImports)
+        imports.push_back(callee->getName().str());
+      std::sort(imports.begin(), imports.end());
+      for (const std::string &name : imports)
+        bindings << index << '\t' << name << "\tnative_candidate\t"
+                 << utohexstr(nativeAddresses.at(name)) << '\n';
+      imports.clear();
+      for (const Function *callee : closure.missingBtf)
+        imports.push_back(callee->getName().str());
+      std::sort(imports.begin(), imports.end());
+      for (const std::string &name : imports)
+        bindings << index << '\t' << name << "\tcompiled_missing_btf\t"
+                 << utohexstr(nativeAddresses.at(name)) << '\n';
     }
     manifest << index << '\t' << function->getName() << '\t' << file << '\t'
              << internalCalls << '\t' << edges << '\t' << donorCalls << '\t'
              << indirectCalls << '\t' << asmSites << '\t'
              << closure.globals.size() << '\t'
+             << closure.nativeImports.size() << '\t'
+             << closure.missingBtf.size() << '\t'
              << closure.constantCallbackArgs << '\t'
              << unit << '\n';
     if (selected) {

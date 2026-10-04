@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Exercise a direct-call cut, its BTF fallback, and counted native binding."""
+from pathlib import Path
+import csv
+import os
+import subprocess
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def run(*args, env=None):
+    return subprocess.run([str(arg) for arg in args], check=True, text=True,
+                          capture_output=True, env=env)
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix="whole-cut-") as scratch:
+        out = Path(scratch)
+        flags = run("llvm-config", "--cxxflags", "--ldflags", "--libs",
+                    "core", "irreader", "bitwriter", "transformutils", "ipo").stdout.split()
+        split = out / "split"
+        run("clang++", ROOT / "tools/componentizer/whole_kernel/split.cpp",
+            "-o", split, *flags, "-Wl,-z,defs")
+        flags = run("llvm-config", "--cxxflags", "--ldflags", "--libs",
+                    "core", "passes").stdout.split()
+        indirect = out / "indirect.so"
+        run("clang++", "-fPIC", "-shared", ROOT / "tools/componentizer/indirect/pass.cpp",
+            "-o", indirect, *flags, "-Wl,-z,defs")
+        source = out / "fixture.c"
+        source.write_text('''
+static __attribute__((noinline)) int native(int x) { return x + 1; }
+static __attribute__((noinline)) int local(int x) { return x * 2; }
+int root(int x) { return native(x) + native(x + 1) + local(x); }
+''')
+        ir = out / "fixture.bc"
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses = out / "addresses.txt"
+        addresses.write_text("native ffffffff81001000\n")
+        btf = out / "btf.txt"
+        btf.write_text("native\n")
+
+        def extract(label, cut, btf_file=btf):
+            folder = out / label
+            args = [split, "--input", ir, "--out", folder, "--count=1"]
+            if cut:
+                args += ["--cut-native-callees", "--native-addresses", addresses,
+                         "--native-btf-functions", btf_file]
+            run(*args)
+            rows = list(csv.DictReader((folder / "functions.tsv").open(), delimiter="\t"))
+            text = run("llvm-dis", folder / "units/0.bc", "-o", "-").stdout
+            return rows[0], text, folder
+
+        closure, whole, _ = extract("closure", False)
+        assert closure["closure_defs"] == "3" and "define internal i32 @native" in whole
+        cut, imported, folder = extract("cut", True)
+        assert (cut["closure_defs"], cut["native_imports"],
+                cut["missing_btf_fallbacks"], cut["internal_callees"]) == ("2", "1", "0", "2")
+        assert "declare" in imported and "@native" in imported
+        assert "!ebpfos.indirect.targets" in imported
+        assert "native\tnative_candidate" in (folder / "bindings.tsv").read_text()
+        lowered = run("opt", "-load-pass-plugin=" + str(indirect),
+                      "-passes=ebpfos-indirect-dispatch,verify", "-S",
+                      folder / "units/0.bc", "-o", "-",
+                      env={**os.environ, "EBPFOS_NATIVE_ADDRESSES": str(addresses)})
+        assert "indirect_target\troot\tnative\tnative_import" in lowered.stderr
+        assert lowered.stderr.count("indirect_target\troot\tnative\tnative_import") == 2
+        assert "@__ebpfos_indirect_native_calls" in lowered.stdout
+
+        provider = out / "provider.c"
+        provider.write_text("int provider(int x) { return x + 1; }\n")
+        provider_ir = out / "provider.bc"
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            provider, "-o", provider_ir)
+        linked = out / "linked.bc"
+        run("llvm-link", folder / "units/0.bc", provider_ir, "-o", linked)
+        exports = out / "exports.txt"
+        exports.write_text("native provider\n")
+        composed = run("opt", "-load-pass-plugin=" + str(indirect),
+                       "-passes=ebpfos-indirect-dispatch,verify", "-S",
+                       linked, "-o", "-",
+                       env={**os.environ, "EBPFOS_NATIVE_ADDRESSES": str(addresses),
+                            "EBPFOS_COMPONENT_EXPORTS": str(exports)})
+        assert "indirect_target\troot\tprovider\tcomponent_export" in composed.stderr
+        assert "@__ebpfos_indirect_native_calls" not in composed.stdout
+
+        empty_btf = out / "empty-btf.txt"
+        empty_btf.write_text("")
+        fallback, compiled, _ = extract("fallback", True, empty_btf)
+        assert (fallback["closure_defs"], fallback["native_imports"],
+                fallback["missing_btf_fallbacks"]) == ("3", "0", "1")
+        assert "define internal i32 @native" in compiled
+
+        source.write_text("int root(int x) { return x ? root(x - 1) : 0; }\n")
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text("root ffffffff81001000\n")
+        btf.write_text("root\n")
+        recursive, body, _ = extract("recursive", True)
+        assert recursive["native_imports"] == "0" and "call i32 @root" in body
+        print("closure, native cut, BTF fallback, counted and export dispatch, recursion: pass")
+
+
+if __name__ == "__main__":
+    main()

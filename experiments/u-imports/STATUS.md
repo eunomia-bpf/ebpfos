@@ -21,13 +21,19 @@
   auxiliary feature branches had known bits in the old vector. The matching
   guest capture now records all 768 kernel capability and bug bits, including
   previously unknown FSRS=0.
-- Conditional fault-load fallback: 261/999 BPF before and after; first 200
-  KVM cases 68/200 verifier before and after. Final 61 cases are pending:
-  matching image and IR were removed from `/tmp` after compilation. Raw:
+- Conditional fault-load fallback: 261/999 BPF and 94/999 stock verifier
+  before and after in exact-image four-vCPU KVM. Raw:
   `results/u-sections-20261003/canonical-conditional/`; summary:
   `SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md`.
-- Next: restore the exact matching image to load the last batch, then address
-  fault-tolerant stores and other extable types with P. The image disables
-  `CONFIG_JUMP_LABEL` and `CONFIG_BUG`.
+- On the new pinned 1,031-function cohort, closure compiled/admitted 265/95;
+  the per-function native cut compiled/admitted 855/140 in exact-image
+  four-vCPU KVM (+590/+45). The cut emits 3,428 static native callsites in
+  compiled objects, 266 in admitted objects; per-root data:
+  `results/u-closure-20261004/canonical-cut/native-call-sites.tsv`.
+  The stock verifier rejects ordinary BTF-visible functions as unregistered
+  kfuncs (324 cut cases). Summary: `CLOSURE-CUT.md`.
+- Next: resolve native import eligibility and compiled-export composition;
+  then lower remaining exception-table classes with P. Runtime D_L needs
+  composed execution.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.
