@@ -27,6 +27,7 @@ def generate(types, symbols):
            'DEFINE_STATIC_KEY_FALSE(s_stage_enabled);',
            'DEFINE_PER_CPU(struct s_stage_sample *, s_stage_current);', '']
     out += ['bool s_binding_refs;', 'core_param(s_binding_refs, s_binding_refs, bool, 0444);', '']
+    out += ['bool s_root_lookup;', 'core_param(s_root_lookup, s_root_lookup, bool, 0444);', '']
     for index, symbol in enumerate(symbols):
         ret, args = signature(types, symbol)
         if ret not in {f'{sign}{bits}' for sign in ('u', 's') for bits in (8, 16, 32, 64)}:

@@ -119,6 +119,9 @@ def main():
             ("struct:state", "struct:missing", "write_missing", "missing_btf_type")
         component = next(c for c in old["components"] if c["object_type"] == "state")
         assert component["writer_functions"] == ["write_state"]
+        assert component["field_accesses"]["value"] == {
+            "readers": ["read_state"], "writers": ["write_state"],
+            "writer_sources": ["driver/file.c"]}
         assert component["ops_tables"][0]["symbol"] == "state_ops"
         assert component["ops_tables"][0]["registration_functions"] == ["write_state"]
         assert component["ops_tables"][0]["call_argument_users"] == ["read_state"]

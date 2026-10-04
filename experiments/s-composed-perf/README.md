@@ -17,6 +17,76 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Resolve the root slot outside the boundary (2026-10-04)
+
+Kernel `ac310b83a` resolves a stable executor-root slot when enabling a
+function route. If a route is enabled before its root exists, it falls back
+normally and resolves the slot lazily after publication. The retained
+pointer names **only the root slot**: each invocation still acquires the
+gate and an RCU lease, loads the current bundle, selects its role/binding,
+and performs the normal invocation retirement checks. No provider, program
+entry, epoch, generated code or state is cached. The handle-based IRQ API
+continues to work. R's providers and BTF contracts require no changes.
+
+The same-image experiment control `s_root_lookup=1` repeats the XArray
+lookup on every invocation; `=0` uses the resolved slot. Both borrow under
+RCU (`s_binding_refs=0`). Image SHA-256:
+`aeb5ab63b5192ea3f878b8a32832a7adfa8277d8c17464f738783e99170a9bda`.
+Raw ABBA: `results/s-root-entry-20261004/{lookup-a,slot-a-2,slot-b-2,lookup-b-3}/`.
+
+| Stage, calibrated estimate ns | Lookup A | Slot A | Slot B | Lookup B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.816 | 1.875 | 1.934 | 1.807 |
+| Route gate and epoch lease | 65.783 | 28.008 | 31.075 | 65.500 |
+| Argument frame and scope staging | 25.333 | 25.743 | 32.559 | 25.157 |
+| Program entry and invocation acquisition | 8.399 | 8.848 | 9.287 | 8.145 |
+| Compiled body including result kfunc | 8.252 | 9.834 | 14.727 | 9.121 |
+| Return, including invocation and route-gate release | 20.850 | 21.524 | 22.090 | 20.245 |
+
+| Ordinary per-call median ns | Lookup A | Slot A | Slot B | Lookup B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.754 | 2.783 | 3.389 | 2.754 |
+| Linked | 14.062 | 13.438 | 14.062 | 13.438 |
+| Native-to-compiled entry | 130.032 | 95.988 | 96.721 | 129.896 |
+| BusyBox composed command, ms | 3.095 | 3.660 | 3.089 | 3.274 |
+
+Mean guest medians: **129.964 → 96.355 ns (-25.9%)**. The gate/lease
+estimate moves **65.642 → 29.542 ns**. The separate ordinary-loop and
+instrumented-stage limitations below still apply. Slot B has more variable
+native/profiling observations; those values are retained. These are
+same-image control comparisons; the previous image's approximately 138 ns
+result is not substituted for this image's control. The native frame/scopes
+and lease remain much more expensive than the linked call; no BusyBox
+speedup is established. Pointer accessor/writeback costs are still zero on
+the timed scalar target, and are not measured for pointer providers here.
+
+The composed oracle in `breadth/` reports **25 composed / 23 exercised /
+499 compiled calls / 0 selected load-attach failures / 0 native fallbacks /
+0 native imports / first_divergence=-1**. Its summary is split by a kernel
+printk; both raw fragments and the zero guest-exit marker are retained.
+All four ordinary BusyBox timing windows also have zero fallbacks and
+identical output. The composed count remains 25 (+0).
+
+`check-root-locator.sh` runs the existing function-route regression on this
+direct-entry image with the matching syscall-probe libbpf: `lazy-root-fixed/`
+observes **36 native fallbacks before publication, then 47 compiled calls**,
+epoch 1/provider 3, and successful drain. `live-replace-reject/` exercises
+epochs 2/3, an admitted stale epoch-4 publication rejected with ESTALE,
+four CPU groups finishing at epoch 3/provider 59 with identical checksums,
+forced fallback and native execution after drain. The stress retains **ten
+transition-window fallbacks**, with zero ordinary BusyBox fallbacks; it uses
+`acpi_pm` and its timings are not the TSC comparison.
+
+Failures are retained: `slot-a/` and `lookup-b-2/` rejected unavailable TSC
+before measurement; `lazy-root/` lacked the fixture's sysfs mount, so libbpf
+could not read vmlinux BTF. The committed fixture mounts sysfs/proc and the
+corrected test passes. Lookup A/Slot A warn of late TSC instability; Slot B/
+Lookup B retain remote-CPU watchdog timeouts without an unstable warning.
+The ordinary call-plus-profile windows record 0/0/6/2 fallbacks; they are
+not reported as universally fallback-free. The good composed set remains
+free of load/attach exclusions and native fallbacks. One build directory
+is reused; no large images or IR are put under `results/`.
+
 ### Stage profile and RCU lease reference removal (2026-10-04)
 
 Kernel `fbf31f3d9` removes the extra binding reference increment/decrement

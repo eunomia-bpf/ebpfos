@@ -106,7 +106,7 @@ def records(directory, marker):
 def generate(ownership, ops, btf, bpftool, busybox):
     versions, btf_functions = load_btf(bpftool, btf)
     reads, writes = defaultdict(set), defaultdict(set)
-    fields = defaultdict(lambda: defaultdict(set))
+    fields = defaultdict(lambda: defaultdict(lambda: {"readers": set(), "writers": set()}))
     calls = defaultdict(set)
     for row in records(ownership, "E2IR"):
         kind = row[0]
@@ -114,9 +114,10 @@ def generate(ownership, ops, btf, bpftool, busybox):
             _, _, fn, struct, field, mode, _, *_ = row
             if "R" in mode:
                 reads[fn].add(struct)
+                fields[struct][field]["readers"].add(fn)
             if "W" in mode:
                 writes[fn].add(struct)
-            fields[struct][fn].add((field, mode))
+                fields[struct][field]["writers"].add(fn)
         elif kind == "call" and len(row) == 4:
             calls[row[2]].add(row[3])
     sources = {}
@@ -194,6 +195,12 @@ def generate(ownership, ops, btf, bpftool, busybox):
                          writer_sources[0] != "<unknown>" else "shared_or_unresolved",
             "writer_sources": source_counts, "owned_type_version": version,
             "writer_functions": sorted(writer_set), "member_functions": sorted(member_set),
+            "field_accesses": {
+                field: {"readers": sorted(access["readers"]),
+                        "writers": sorted(access["writers"]),
+                        "writer_sources": sorted({sources.get(fn, "<unknown>")
+                                                  for fn in access["writers"]})}
+                for field, access in sorted(fields[struct].items())},
             "ops_tables": [{"symbol": table, **ops_interface(table),
                             "slot_functions": sorted(tables[table]["slots"]),
                             "registration_functions": sorted(tables[table]["stores"]),

@@ -34,7 +34,8 @@ def main():
     changes[base / 'function_route.c'] = patch(base / 'function_route.c', [
         ('\tif (!READ_ONCE(route->enabled) ||', '\ts_stage_mark(2);\n\tif (!READ_ONCE(route->enabled) ||'),
         ('\tif (writeback_size && (writeback_arg', '\ts_stage_mark(3);\n\tif (writeback_size && (writeback_arg'),
-        ('\terror = ebpfos_irq_route_call(', '\ts_stage_mark(4);\n\terror = ebpfos_irq_route_call('),
+        ('\tslot = READ_ONCE(route->root_slot);',
+         '\ts_stage_mark(4);\n\tslot = s_root_lookup ? NULL : READ_ONCE(route->root_slot);'),
         ('\tif (!error)\n\t\treturn true;', '\ts_stage_mark(11);\n\tif (!error)\n\t\treturn true;'),
     ])
     changes[base / 'irq_route_dispatch.c'] = patch(base / 'irq_route_dispatch.c', [

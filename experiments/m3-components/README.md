@@ -2,10 +2,12 @@
 
 `manifest.json.gz` is generated from the pinned canonical Clang 18.1.3
 linked IR and matching image BTF in `/workspaces/canonical/20261004-f696333e3/`.
-It contains BTF struct layout versions, exact writer sets, binding-evidenced ops
-tables, member functions, typed exports and imports, read/write type-version
-sets, and all 1,031 BusyBox function assignments. `REPORT.md` and the TSV
-views are generated from that manifest.
+It contains BTF struct layout versions, exact per-field readers and writers,
+binding-evidenced ops tables, member functions, typed exports and imports,
+read/write type-version sets, and all 1,031 BusyBox function assignments.
+`REPORT.md` and the TSV views are generated from that manifest.
+`field-accesses.tsv` shows each exact
+field's reader functions, writer functions and writer source files.
 
 Reproduce with LLVM 18 and the local matching-image `bpftool`:
 

@@ -24,11 +24,16 @@ def render(manifest, out):
     assigned = sum(len(c["ops_tables"]) for c in components)
     table(out / "components.tsv",
           ("component", "object_type", "ownership", "version", "writers",
-           "members", "ops_tables", "read_types", "write_types"),
+           "members", "ops_tables", "read_types", "write_types", "exact_fields"),
           ((c["id"], c["object_type"], c["ownership"], c["owned_type_version"],
             len(c["writer_functions"]), len(c["member_functions"]),
             len(c["ops_tables"]), len(c["read_type_versions"]),
-            len(c["write_type_versions"])) for c in components))
+            len(c["write_type_versions"]), len(c["field_accesses"])) for c in components))
+    table(out / "field-accesses.tsv",
+          ("component", "field", "readers", "writers", "writer_sources"),
+          ((c["id"], field, ",".join(access["readers"]),
+            ",".join(access["writers"]), ",".join(access["writer_sources"]))
+           for c in components for field, access in c["field_accesses"].items()))
     table(out / "busybox.tsv", ("function", "component_count", "components"),
           ((row["function"], len(row["components"]),
             ",".join(row["components"]) or "<unassigned>")
@@ -51,6 +56,9 @@ def render(manifest, out):
             ",".join(sorted(c["writer_sources"])), len(c["writer_functions"]))
            for c in components if c["ownership"] == "shared_or_unresolved"))
     top = sorted(components, key=lambda c: (-len(c["member_functions"]), c["id"]))[:15]
+    exact_fields = sum(len(c["field_accesses"]) for c in components)
+    multisource_fields = sum(len(access["writer_sources"]) > 1
+                             for c in components for access in c["field_accesses"].values())
     lines = [
         "# Generated component discovery",
         "",
@@ -62,6 +70,8 @@ def render(manifest, out):
         f"  unresolved types: **{len(summary['shared_types_no_single_owner'])}**.",
         f"- Functions per component: median **{statistics.median(sizes):g}**;",
         f"  maximum **{max(sizes)}**. Every component's count is in `components.tsv`.",
+        f"- Struct fields with exact recorded accesses: **{exact_fields}**;",
+        f"  **{multisource_fields}** fields have writers in multiple source files.",
         f"- Binding-evidenced ops-table candidates: **{assigned}**; unassigned or tied tables:",
         f"  **{summary['unassigned_ops_tables']}**.",
         f"  Of the bound candidates, **{summary['assigned_tables_with_direct_store']}** have a direct",
@@ -85,11 +95,13 @@ def render(manifest, out):
               f"{len(c['ops_tables'])} | {c['ownership']} |" for c in top]
     lines += [
         "",
-        "`manifest.json.gz` holds every BTF struct layout hash, component member,",
+        "`manifest.json.gz` holds every BTF struct layout hash, exact field",
+        "reader/writer set, component member,",
         "typed export/import, read/write type-version set, associated ops table,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
-        "`cross-imports.tsv`, `unresolved-imports.tsv`, `shared-types.tsv` and",
-        "`busybox.tsv` are generated views. `table-evidence.tsv` separates direct",
+        "`field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
+        "`shared-types.tsv` and `busybox.tsv` are generated views.",
+        "`table-evidence.tsv` separates direct",
         "stores and static bindings from call-argument references. The latter",
         "are not treated as registration functions or component members.",
         "Cross-component binding requires",

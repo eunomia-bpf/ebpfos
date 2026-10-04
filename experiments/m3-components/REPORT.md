@@ -8,6 +8,8 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   unresolved types: **415**.
 - Functions per component: median **4**;
   maximum **943**. Every component's count is in `components.tsv`.
+- Struct fields with exact recorded accesses: **8175**;
+  **1492** fields have writers in multiple source files.
 - Binding-evidenced ops-table candidates: **435**; unassigned or tied tables:
   **2185**.
   Of the bound candidates, **101** have a direct
@@ -42,11 +44,13 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 | `wait_queue_entry` | 78 | 0 | shared_or_unresolved |
 | `page` | 77 | 0 | shared_or_unresolved |
 
-`manifest.json.gz` holds every BTF struct layout hash, component member,
+`manifest.json.gz` holds every BTF struct layout hash, exact field
+reader/writer set, component member,
 typed export/import, read/write type-version set, associated ops table,
 cross-component import edge and BusyBox assignment. `components.tsv`,
-`cross-imports.tsv`, `unresolved-imports.tsv`, `shared-types.tsv` and
-`busybox.tsv` are generated views. `table-evidence.tsv` separates direct
+`field-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,
+`shared-types.tsv` and `busybox.tsv` are generated views.
+`table-evidence.tsv` separates direct
 stores and static bindings from call-argument references. The latter
 are not treated as registration functions or component members.
 Cross-component binding requires
