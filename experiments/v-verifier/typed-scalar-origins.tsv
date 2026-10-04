@@ -21,3 +21,5 @@ id	function	origin	source_pattern
 13623	make_visible	compiler_arena_pointer	R1 derives from scalar bpf_arena_alloc_pages return
 14055	inode_io_list_del	compiler_arena_pointer	R6 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
 14751	kernfs_iop_permission	compiler_arena_pointer	R8 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+4472	task_fork_fair	compiler_arena_pointer	R1 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits
+12330	vma_modify	compiler_arena_pointer	R5 derives from scalar bpf_arena_alloc_pages return then truncates to 32 bits

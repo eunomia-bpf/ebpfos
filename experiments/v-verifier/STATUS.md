@@ -1,8 +1,91 @@
 # Verifier rejection lane, 2026-10-04
 
-## Current completed cut decision table (2026-10-04)
+## Current pinned-image cut decision table (2026-10-04)
 
-U's latest completed selection of the pinned 1,031-function per-function cut
+M2's newer selected cut of the pinned 1,031-function cohort has **888
+compiled / 221 stock-verifier diagnostic admissions / 667 compiled but
+rejected** in nine complete four-vCPU KVM batches. Its
+[per-function decision table](cut-decision-table-pinned221.tsv) contains
+all 667 terminal guest or loader messages, source paths, patterns, and
+first-barrier classes: **(a) 92 type/provenance lost by lowering or entry,
+(b) 50 source operations that full types do not prove, (c) 525 import,
+loader, map, compiler-generated arena, or emitted-form barriers**.
+The exact pinned image SHA-256 is
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`;
+the frozen libbpf SHA-256 is
+`cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
+Selection and raw guest coverage are
+`/workspaces/canonical/20261004-f696333e3/selected221/` and
+`results/m2-u-provider-pinned-20261004/selected-full-load/`.
+
+| First barrier / owner | Terminal message family and source pattern | Rows | BTF-typed-entry result |
+| --- | --- | ---: | --- |
+| a / V | `invalid mem access 'scalar'`; map-backed entry, source/global pointer transfer, or `void *` field | 71 | See aggregate below. |
+| a / V | Map pointer arithmetic with unbounded diagnostic index | 9 | See aggregate below. |
+| a / V | Per-CPU pointer provenance lost at entry or transfer | 7 | See aggregate below. |
+| a / V | Unknown effect pointer type | 3 | See aggregate below. |
+| a / V | Typed embedded container or field offset | 2 | See aggregate below. |
+| b / V | Read-only permission (25), bound/loop/alignment (16), pointer-integer operation (9) | 50 | Full types do not prove the first operation. |
+| c / U | Native kfunc permission | 147 | Import denied. |
+| c / I | Static map linkage (120), missing extern BTF (110), native-data relocation (63), unsupported call ABI (17), loader/other diagnostic (28) | 338 | Import, loader, or incomplete diagnostic. |
+| c / V | Invalid BPF form (31), compiler-generated arena scalar access (9) | 40 | 14 R11, 13 `callx`, four invalid terminal forms; arena has no trusted pointer type. |
+
+Of the 92 (a) rows, 90 use native cut objects and two use provider
+variants. A matching-image BTF-typed-entry trial originally included 92
+native candidates, two of which register-flow review reclassified as
+compiler-generated arena (c). The **92 actual (a) rows compiled 77 and
+admitted 0**. The first terminal message changed for 71, stayed the same
+for six, and 15 failed codegen. The next decisions were **18 (a), 27 (b),
+32 (c), and 15 codegen failures**. Both provider rows (`free_to_pcs`,
+`alloc_from_pcs`) changed from unbounded map-pointer arithmetic to
+unbounded per-CPU-pointer arithmetic, a subsequent (b) proof failure, and
+neither was admitted.
+The 18 remaining (a) decisions comprise nine scalar
+pointer transfers, six typed container/offset accesses, two per-CPU
+provenance failures, and one unbounded map-pointer offset. Those 18 and
+the 27 (b) rows are import/loader-clear typed trials; none was admitted.
+The diagnostic entry comparison used the same pinned LTO IR, guest image,
+CPU features, and static libbpf archive; the two provider variants also
+used M2's exact prior coverage and per-root target files. It tests a
+BTF-typed verification entry, not execution in place or composed behavior.
+All **78 compiled trial cases, including one reclassified (c)**,
+have complete `F_CASE_BEGIN/END` and `F_GUEST_END`
+markers in `results/v-cut-typed-20261004/pinned221/load/guest-0/guest.log`
+and `load-provider/guest-0/guest.log`;
+the harness returned nonzero after the completed cases when its `f-exit`
+path panicked. No runtime-checked fallback or arena compat access counts as
+verification.
+
+Nine first scalar failures trace to compiler-generated
+`bpf_arena_alloc_pages` scratch addresses and are classified **(c), V**,
+not source/BTF type-loss (a). The rejected register is a scalar allocator
+return or its truncated derivative. The remaining 92 (a) rows retain
+source/BTF provenance candidates, but the typed trial admitted none. No
+generic type-recovery retry was selected; a C/LLVM type annotation cannot
+grant verifier pointer ownership to a scalar map value or establish the
+enclosing object of a negative container offset. The 31 emitted-form first
+failures remain V's rule work; previous generic static-stack and indirect
+dispatch tests are documented below. **This run moved the observed
+frontier from the earlier priority-image 872 compiled / 205 admitted,
+56/32/579 to the pinned-image 888 compiled / 221 admitted,
+92/50/525.** Different images, compiler selections, and loader inputs
+preclude attributing that delta to V. V did not run a composed BusyBox
+oracle in this step.
+
+The largest import/loader-clear residual (a) subcluster is nine scalar
+dereferences: six kernel pointers copied into BPF data, two scalar output
+arguments, and one `void *` source field. For two of the six globals,
+`file_systems` and `emptied_ns`, the exact pinned kernel BTF has no `VAR`
+entry (`btf__find_by_name_kind` returned `-ENOENT`; raw probe and output:
+`results/v-cut-typed-20261004/pinned221/check_globals.{c,tsv}`). The source
+declarations provide C types, but neither a typed fentry argument nor an
+LLVM cast grants authority to a pointer loaded from a plain BPF data map.
+No verifier-approved, semantics-preserving generic rule was demonstrated
+for this cluster in the import-clear trials, so it remains rejected.
+
+## Earlier U priority-image cut decision table (2026-10-04)
+
+U's completed priority-image selection of the pinned 1,031-function per-function cut
 has **872 compiled / 205 stock-verifier diagnostic admissions / 667
 compiled but rejected** in nine matching-image KVM batches. The
 [current decision table](cut-decision-table-u-latest.tsv) records every
@@ -66,8 +149,9 @@ nonzero after its `f-exit` path panicked, so this is a complete focused
 verifier diagnostic, not a full-cohort rerun or a composed execution claim.
 
 The 26 current first invalid-form rows comprise 13 R11, nine `callx`,
-and four entries whose last instruction is not exit/jump. They are distinct
-from the original 30 cases V tested below; U's newer selection and earlier
+and four entries whose last instruction is not exit/jump. This new
+first-barrier census overlaps the original 30 cases V tested below; U's
+newer selection and earlier
 import/loader barriers change which form surfaces first. The previous
 static-stack and indirect-dispatch retries admitted two original diagnostic
 cases without establishing composed execution. No new generic type rule
@@ -77,6 +161,22 @@ earlier integrated result is 867/187 with corrected (a)/(b)/(c)
 different image, loader, and selection mean this is a cohort frontier, not
 an effect attributable to V's table correction.** No new composed BusyBox
 count was measured.
+
+Three R11 first failures are newly exposed relative to V's earlier
+integrated selection. The existing generic static-stack compiler rule was
+tried against all three on the current priority image. In the focused
+matching-image KVM guest, `alloc_file_pseudo` (12838) changed from `R11 is
+invalid` to `fd 7 is not pointing to valid bpf_map`: its snapshot was
+removed, but it was **not admitted**. `vfs_statx` (12948) changed from R11
+to denied `filename_lookup`; the pass reported no snapshot removal, so that
+change belongs to the separate cut compilation and is not attributed to the
+rule. `map_anon_folio_pte_nopf` (11937) stopped at P-owned inline assembly
+before object emission. The control and two retry cases each completed in
+the same guest, which printed `F_GUEST_END`; the harness returned nonzero
+after its `f-exit` panic. Raw objects, pass logs, and guest cases are in
+`results/v-cut-forms-20261004/r11-new-priority/`. No retry was selected:
+the completed cohort remains **872 compiled / 205 admitted**, with first
+barriers **(a)/(b)/(c) 56/32/579**. No composed count was measured.
 
 ## Earlier V integrated cut decision table (2026-10-04)
 
