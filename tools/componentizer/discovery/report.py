@@ -74,8 +74,9 @@ def render(manifest, out):
             ",".join(item["callback_components"]) or "<unassigned>")
            for item in manifest["callback_registrations"]))
     table(out / "table-evidence.tsv",
-          ("component", "table", "btf_type", "btf_version", "kind", "site"),
-          ((c["id"], t["symbol"], t["btf_type"], t["btf_type_version"], kind, site)
+          ("component", "table", "btf_type", "btf_version", "type_basis", "kind", "site"),
+          ((c["id"], t["symbol"], t["btf_type"], t["btf_type_version"],
+            t["btf_type_basis"], kind, site)
            for c in components for t in c["ops_tables"]
            for kind, sites in (("direct_store", t["registration_functions"]),
                                ("typed_initializer", [s["global"] for s in t["initializer_sites"]]),
@@ -154,7 +155,9 @@ def render(manifest, out):
         f"  Of those, **{summary['tables_with_compiler_retention_only']}** have only",
         "  compiler-retention references, not runtime registration evidence.",
         f"  **{summary['assigned_tables_with_btf_type']}** assigned tables have a unique BTF type",
-        "  corroborated by callback slots and, for ambiguous matches, BTF binding fields;",
+        "  corroborated by callback slots, nominal IR type, or BTF binding fields;",
+        f"  **{summary['assigned_tables_with_nominal_slot_type']}** use a nominal IR type",
+        "  checked against every BTF slot (opaque callbacks require another exact slot);",
         "  the rest remain untyped candidates.",
         f"  **{summary['assigned_tables_with_typed_store_owner']}** table owners follow an exact",
         f"  IR store into a matching BTF field; **{summary['assigned_tables_with_typed_initializer_owner']}**",

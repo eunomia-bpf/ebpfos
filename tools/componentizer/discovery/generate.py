@@ -277,35 +277,62 @@ def generate(ownership, ops, btf, bpftool, busybox):
                 btf_slots[(index, field[1])].add(name)
 
     def table_type_from_field(item, site):
-        _, ir_type, index, offset, size = site
+        _, ir_type, _, offset, size = site
         if not item["slot_sites"] or not ir_type.startswith("struct.") or \
-                index < 0 or offset < 0 or size < 0:
+                offset < 0 or size < 0:
             return None
         struct = ir_type.removeprefix("struct.")
         if type_version(struct) is None:
             return None
         matches = set()
         for layout in versions[struct]:
-            if layout["size"] != size or index >= len(layout["fields"]):
+            if layout["size"] != size:
                 continue
-            field = layout["fields"][index]
-            if field[2] != offset * 8 or not field[1].startswith("ptr("):
-                continue
-            pointee = re.fullmatch(r"ptr\((?:const \(anon\)\()?struct ([\w.]+)\)+",
-                                   field[1])
-            if not pointee:
-                continue
-            name = pointee[1]
-            if type_version(name) is None:
-                continue
-            if all(all(slot < len(table_layout["fields"]) and
-                       table_layout["fields"][slot][1].startswith('ptr(["fn"')
-                       for slot, _ in item["slot_sites"])
-                   for table_layout in versions[name]):
-                matches.add(name)
+            for field in layout["fields"]:
+                if field[2] != offset * 8 or not field[1].startswith("ptr("):
+                    continue
+                pointee = re.fullmatch(r"ptr\((?:const \(anon\)\()?struct ([\w.]+)\)+",
+                                       field[1])
+                if not pointee:
+                    continue
+                name = pointee[1]
+                if type_version(name) is None:
+                    continue
+                if all(all(slot < len(table_layout["fields"]) and
+                           table_layout["fields"][slot][1].startswith('ptr(["fn"')
+                           for slot, _ in item["slot_sites"])
+                       for table_layout in versions[name]):
+                    matches.add(name)
         return next(iter(matches)) if len(matches) == 1 else None
 
-    resolved_table_types = {}
+    def nominal_table_type(item):
+        if not item["type"].startswith("struct.") or not item["slot_sites"]:
+            return None
+        name = item["type"].removeprefix("struct.")
+        if type_version(name) is None:
+            return None
+        exact = 0
+        for layout in versions[name]:
+            for index, fn in item["slot_sites"]:
+                if index < 0 or index >= len(layout["fields"]):
+                    return None
+                field_type = layout["fields"][index][1]
+                while wrapper := re.fullmatch(
+                        r"(?:typedef [\w.]+|const|volatile|restrict|type_tag [\w.]+)\((.*)\)",
+                        field_type):
+                    field_type = wrapper[1]
+                if not field_type.startswith("ptr("):
+                    return None
+                if field_type == "ptr(void)":
+                    continue
+                prototypes = {entry["prototype"] for entry in btf_functions[fn]}
+                if not any(f"ptr({prototype})" in field_type
+                           for prototype in prototypes):
+                    return None
+                exact += 1
+        return name if exact else None
+
+    resolved_table_types, resolved_table_basis = {}, {}
     for table, item in tables.items():
         known = [(index, fn) for index, fn in item["slot_sites"]
                  if btf_functions.get(fn)]
@@ -325,18 +352,25 @@ def generate(ownership, ops, btf, bpftool, busybox):
         field_type = (field_types[0] if field_types and field_types[0] is not None
                       and all(name == field_types[0] for name in field_types)
                       else None)
+        nominal_match = nominal_table_type(item)
         if best and best == len(known):
-            resolved_table_types[table] = (field_type if field_type in winners
-                                           else winner)
+            chosen = field_type if field_type in winners else nominal_match or winner
+            basis = ("callback_and_field" if field_type in winners and chosen == field_type
+                     else "callback_slots" if winner and chosen == winner
+                     else "nominal_slots" if nominal_match and chosen == nominal_match
+                     else None)
         elif not known:
-            resolved_table_types[table] = field_type
+            chosen, basis = field_type, "binding_field"
         else:
-            resolved_table_types[table] = None
+            chosen, basis = nominal_match, "nominal_slots"
+        resolved_table_types[table] = chosen
+        resolved_table_basis[table] = basis if chosen else None
 
     def ops_interface(table):
         ir_type = tables[table]["type"]
         name = resolved_table_types[table]
         return {"ir_type": ir_type, "btf_type": name,
+                "btf_type_basis": resolved_table_basis[table],
                 "btf_type_version": type_version(name) if name else None,
                 "btf_type_ids": [entry["btf_id"] for entry in versions.get(name, [])]}
 
@@ -599,6 +633,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "assigned_tables_with_btf_type": sum(
             ops_interface(t)["btf_type_version"] is not None
             for group in assignments.values() for t in group),
+        "assigned_tables_with_nominal_slot_type": sum(
+            resolved_table_basis[t] == "nominal_slots"
+            for group in assignments.values() for t in group),
         "unversioned_ir_writer_types": unversioned,
         "out_of_bounds_offset_accesses": len(excluded_offsets),
         "resolved_named_offset_accesses": len(named_offsets),
@@ -625,7 +662,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-4", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-5", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,

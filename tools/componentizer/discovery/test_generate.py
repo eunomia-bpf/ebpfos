@@ -373,7 +373,7 @@ def main():
                          "1\tcontext_cb2\n"
                          "PPLAN\ttable_binding\tunit\tambiguous_static\tcontext_global\n"
                          "PPLAN\ttable_static_store\tunit\tambiguous_static\t"
-                         "struct.context\t0\t0\t8\tcontext_global\n")
+                         "struct.context\t5\t0\t8\tcontext_global\n")
         disambiguated = generate(ownership, ops, ambiguous_field_path, bpftool, busybox)
         context = next(c for c in disambiguated["components"]
                        if c["object_type"] == "context")
@@ -418,6 +418,33 @@ def main():
         assert candidate["ownership"] == "table_only_candidate"
         assert candidate["writer_functions"] == []
         assert candidate["ops_tables"][0]["symbol"] == "descriptor_ops"
+        opaque = json.loads((root / "old.json").read_text())
+        opaque["types"].extend([
+            {"id": 40, "kind": "PTR", "name": "(anon)", "type_id": 0},
+            {"id": 41, "kind": "STRUCT", "name": "opaque_ops", "size": 16,
+             "members": [{"name": "opaque", "type_id": 40, "bits_offset": 0},
+                         {"name": "typed", "type_id": 11, "bits_offset": 64}]},
+        ])
+        opaque_path = root / "opaque-slots.json"
+        opaque_path.write_text(json.dumps(opaque))
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\topaque_table\tstruct.opaque_ops\t"
+                         "0\tread_state\n"
+                         "PPLAN\ttable\tunit\topaque_table\tstruct.opaque_ops\t"
+                         "1\twrite_state\n"
+                         "PPLAN\ttable_binding\tunit\topaque_table\topaque_global\n")
+        nominal = generate(ownership, ops, opaque_path, bpftool, busybox)
+        state = next(c for c in nominal["components"] if c["object_type"] == "state")
+        table = next(t for t in state["ops_tables"] if t["symbol"] == "opaque_table")
+        assert table["btf_type"] == "opaque_ops"
+        assert table["btf_type_basis"] == "nominal_slots"
+        opaque["types"][-1]["members"][1]["type_id"] = 1
+        wrong_path = root / "nonpointer-slot.json"
+        wrong_path.write_text(json.dumps(opaque))
+        rejected = generate(ownership, ops, wrong_path, bpftool, busybox)
+        state = next(c for c in rejected["components"] if c["object_type"] == "state")
+        table = next(t for t in state["ops_tables"] if t["symbol"] == "opaque_table")
+        assert table["btf_type"] != "opaque_ops"
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

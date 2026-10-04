@@ -78,6 +78,10 @@ its indexed callback fields match all available BTF function types. A BTF-typed
 binding field can disambiguate matching layouts when every observed store or
 initializer site names the same table type and its indexed slots are function
 pointers; missing or conflicting sites leave the type unresolved.
+When BTF represents a callback slot as `void *`, the IR's nominal table type
+can identify the layout only if every occupied slot is a BTF pointer and at
+least one other slot has an exact BTF callback signature. Typed binding fields
+are resolved by their byte offset because LLVM and BTF field indices can differ.
 Unresolved tables retain no claimed BTF type version.
 LLVM's `llvm.used` and `llvm.compiler.used` globals only retain definitions;
 their references are reported separately, and typed initializer sites beneath

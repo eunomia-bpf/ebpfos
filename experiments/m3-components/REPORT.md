@@ -3,14 +3,14 @@
 Source: pinned canonical linked IR, matching BTF, E2 exact field-access
 analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 
-- Versioned candidate components: **1238**; single-source
+- Versioned candidate components: **1240**; single-source
   writer candidates: **817**; shared or
   unresolved writer types: **417**;
-  typed table-only candidates: **4**.
+  typed table-only candidates: **6**.
   BTF typedefs name **131** anonymous struct layouts.
-- Functions per component: median **4**;
+- Functions per component: median **3**;
   maximum **941**. Every component's count is in `components.tsv`.
-- Struct fields with exact recorded accesses: **7989**;
+- Struct fields with exact recorded accesses: **8040**;
   **1416** fields have writers in multiple source files.
   **86** exact IR offsets resolve to a unique named BTF field, including anonymous aggregates;
   `resolved-offsets.tsv` records those matches.
@@ -18,28 +18,30 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
   **61** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.
-- Binding-evidenced ops-table candidates: **522**; unassigned or tied tables:
-  **2098**.
+- Binding-evidenced ops-table candidates: **743**; unassigned or tied tables:
+  **1877**.
   Of the bound candidates, **141** have a direct
-  store, **310** have an exact typed initializer field,
-  and **382** occur in a global initializer;
+  store, **531** have an exact typed initializer field,
+  and **603** occur in a global initializer;
   **782** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **298** assigned tables have a unique BTF type
-  corroborated by callback slots and, for ambiguous matches, BTF binding fields;
+  **735** assigned tables have a unique BTF type
+  corroborated by callback slots, nominal IR type, or BTF binding fields;
+  **437** use a nominal IR type
+  checked against every BTF slot (opaque callbacks require another exact slot);
   the rest remain untyped candidates.
-  **89** table owners follow an exact
-  IR store into a matching BTF field; **91**
+  **92** table owners follow an exact
+  IR store into a matching BTF field; **524**
   follow a typed initializer field; **11**
   use matching BTF table fields, direct registrar writes and callback object types.
   Remaining links use writer overlap.
   **9** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
-- BTF-typed cross-component import edges: **14779**;
+- BTF-typed cross-component import edges: **13937**;
   unresolved type edges: **174**.
-  **8703** of
-  **10660** distinct BTF function signatures carry named object
+  **8948** of
+  **10906** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
@@ -57,8 +59,10 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 | --- | ---: | ---: | --- |
 | `list_head` | 941 | 5 | shared_or_unresolved |
 | `task_struct` | 687 | 9 | shared_or_unresolved |
+| `trace_event_call` | 433 | 208 | shared_or_unresolved |
 | `inode` | 265 | 43 | shared_or_unresolved |
-| `pt_regs` | 249 | 1 | shared_or_unresolved |
+| `pt_regs` | 246 | 0 | shared_or_unresolved |
+| `trace_event` | 237 | 221 | single_source_candidate |
 | `perf_event` | 152 | 0 | shared_or_unresolved |
 | `seq_file` | 134 | 2 | shared_or_unresolved |
 | `rq` | 124 | 2 | shared_or_unresolved |
@@ -68,8 +72,6 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 | `super_block` | 91 | 13 | shared_or_unresolved |
 | `bpf_insn` | 88 | 22 | shared_or_unresolved |
 | `kobject` | 79 | 1 | shared_or_unresolved |
-| `cpu_hw_events` | 78 | 1 | shared_or_unresolved |
-| `wait_queue_entry` | 78 | 0 | shared_or_unresolved |
 
 `manifest.json.gz` holds every BTF struct layout hash, exact field
 reader/writer set, component member,

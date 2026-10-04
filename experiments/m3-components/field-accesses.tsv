@@ -1137,6 +1137,14 @@ struct:bpf_iter_priv_data	prog		prepare_seq_file	kernel/bpf/bpf_iter.c
 struct:bpf_iter_priv_data	seq_info		prepare_seq_file	kernel/bpf/bpf_iter.c
 struct:bpf_iter_priv_data	seq_num		prepare_seq_file	kernel/bpf/bpf_iter.c
 struct:bpf_iter_priv_data	session_id		prepare_seq_file	kernel/bpf/bpf_iter.c
+struct:bpf_iter_reg	attach_target	bpf_iter_link_attach		<none>
+struct:bpf_iter_reg	ctx_arg_info_size	bpf_iter_prog_supported		<none>
+struct:bpf_iter_reg	detach_target	bpf_iter_link_release		<none>
+struct:bpf_iter_reg	feature	bpf_iter_link_attach		<none>
+struct:bpf_iter_reg	fill_link_info	bpf_iter_link_fill_link_info		<none>
+struct:bpf_iter_reg	get_func_proto	bpf_iter_get_func_proto		<none>
+struct:bpf_iter_reg	seq_info	prepare_seq_file		<none>
+struct:bpf_iter_reg	show_fdinfo	bpf_iter_link_show_fdinfo		<none>
 struct:bpf_iter_seq_info	fini_seq_private	acpi_ev_create_gpe_block,acpi_ev_gpe_detect,acpi_ev_update_gpes,acpi_ev_walk_gpe_list,acpi_ut_subsystem_shutdown,bpf_obj_free_fields,iter_release,remote_function	acpi_ev_create_gpe_block,acpi_ev_delete_gpe_xrupt,event_function_call,perf_event_mux_interval_ms_store,perf_event_stop,perf_install_in_context,perf_mmap_close,task_function_call	drivers/acpi/acpica/evgpeblk.c,drivers/acpi/acpica/evgpeutil.c,kernel/events/core.c
 struct:bpf_iter_seq_info	init_seq_private	acpi_ev_get_gpe_xrupt_block,acpi_ev_update_gpes,acpi_ev_walk_gpe_list,acpi_ut_subsystem_shutdown,prepare_seq_file,remote_function	acpi_ev_get_gpe_xrupt_block,event_function_call,perf_event_mux_interval_ms_store,perf_event_stop,perf_install_in_context,perf_mmap_close,task_function_call	drivers/acpi/acpica/evgpeutil.c,kernel/events/core.c
 struct:bpf_iter_seq_info	seq_priv_size	acpi_ev_delete_gpe_xrupt,acpi_ev_get_gpe_xrupt_block,bpf_obj_free_fields,btf_check_and_fixup_fields,perf_event_stop,perf_mmap_close,prepare_seq_file	acpi_ev_get_gpe_xrupt_block,event_function_call,perf_event_mux_interval_ms_store,perf_event_stop,perf_install_in_context,perf_mmap_close,remote_function	drivers/acpi/acpica/evgpeutil.c,kernel/events/core.c
@@ -1293,6 +1301,49 @@ struct:bpf_map_info	map_extra		bpf_obj_get_info_by_fd	kernel/bpf/syscall.c
 struct:bpf_map_info	map_flags		bpf_obj_get_info_by_fd	kernel/bpf/syscall.c
 struct:bpf_map_info	max_entries		bpf_obj_get_info_by_fd	kernel/bpf/syscall.c
 struct:bpf_map_info	value_size		bpf_obj_get_info_by_fd	kernel/bpf/syscall.c
+struct:bpf_map_ops	iter_seq_info	prepare_seq_file		<none>
+struct:bpf_map_ops	map_alloc	map_create		<none>
+struct:bpf_map_ops	map_btf_id	check_ptr_to_map_access		<none>
+struct:bpf_map_ops	map_check_btf	map_check_btf		<none>
+struct:bpf_map_ops	map_delete_batch	bpf_map_do_batch		<none>
+struct:bpf_map_ops	map_delete_elem	bpf_do_misc_fixups,bpf_map_delete_elem,generic_map_delete_batch,map_delete_elem		<none>
+struct:bpf_map_ops	map_direct_value_addr	bpf_compute_const_regs,bpf_map_direct_read,check_and_resolve_insns,check_bpf_snprintf_call,check_mem_access,check_reg_const_str		<none>
+struct:bpf_map_ops	map_direct_value_meta	bpf_insn_prepare_dump		<none>
+struct:bpf_map_ops	map_fd_get_ptr	bpf_fd_array_map_update_elem,bpf_fd_htab_map_update_elem		<none>
+struct:bpf_map_ops	map_fd_put_ptr	__fd_array_map_delete_elem,bpf_fd_array_map_update_elem,bpf_fd_htab_map_update_elem,free_htab_elem,htab_map_update_elem_in_place,htab_of_map_free		<none>
+struct:bpf_map_ops	map_fd_sys_lookup_elem	__htab_map_lookup_and_delete_batch,bpf_fd_array_map_lookup_elem,bpf_fd_htab_map_lookup_elem		<none>
+struct:bpf_map_ops	map_for_each_callback	bpf_do_misc_fixups,bpf_for_each_map_elem,set_map_elem_callback_state		<none>
+struct:bpf_map_ops	map_free	bpf_map_free		<none>
+struct:bpf_map_ops	map_gen_lookup	bpf_do_misc_fixups		<none>
+struct:bpf_map_ops	map_get_hash	bpf_obj_get_info_by_fd		<none>
+struct:bpf_map_ops	map_get_next_key	generic_map_lookup_batch,map_get_next_key,map_seq_next		<none>
+struct:bpf_map_ops	map_get_unmapped_area	bpf_get_unmapped_area		<none>
+struct:bpf_map_ops	map_local_storage_charge	bpf_local_storage_alloc,bpf_selem_alloc		<none>
+struct:bpf_map_ops	map_local_storage_uncharge	bpf_local_storage_alloc,bpf_local_storage_update,bpf_selem_alloc,bpf_selem_unlink_storage_nolock_misc		<none>
+struct:bpf_map_ops	map_lookup_and_delete_batch	bpf_map_do_batch		<none>
+struct:bpf_map_ops	map_lookup_and_delete_elem	map_lookup_and_delete_elem		<none>
+struct:bpf_map_ops	map_lookup_batch	bpf_map_do_batch		<none>
+struct:bpf_map_ops	map_lookup_elem	bpf_copy_insn_array_uniq,bpf_do_misc_fixups,bpf_map_copy_value,bpf_map_lookup_elem		<none>
+struct:bpf_map_ops	map_lookup_elem_sys_only	bpf_map_copy_value		<none>
+struct:bpf_map_ops	map_lookup_percpu_elem	bpf_do_misc_fixups,bpf_map_lookup_percpu_elem		<none>
+struct:bpf_map_ops	map_mem_usage	bpf_map_show_fdinfo,map_create		<none>
+struct:bpf_map_ops	map_meta_equal	bpf_map_fd_get_ptr,bpf_map_meta_alloc		<none>
+struct:bpf_map_ops	map_mmap	bpf_map_mmap		<none>
+struct:bpf_map_ops	map_owner_storage_ptr	bpf_local_storage_alloc,bpf_local_storage_update,bpf_selem_unlink_storage_nolock_misc		<none>
+struct:bpf_map_ops	map_peek_elem	bpf_do_misc_fixups,bpf_map_copy_value,bpf_map_peek_elem		<none>
+struct:bpf_map_ops	map_poke_run	__fd_array_map_delete_elem,bpf_do_misc_fixups,bpf_fd_array_map_update_elem		<none>
+struct:bpf_map_ops	map_poke_track	bpf_do_misc_fixups		<none>
+struct:bpf_map_ops	map_poke_untrack	__bpf_free_used_maps,bpf_do_misc_fixups,bpf_jit_subprogs		<none>
+struct:bpf_map_ops	map_poll	bpf_map_poll		<none>
+struct:bpf_map_ops	map_pop_elem	bpf_do_misc_fixups,bpf_map_pop_elem,map_lookup_and_delete_elem		<none>
+struct:bpf_map_ops	map_push_elem	bpf_do_misc_fixups,bpf_map_push_elem,bpf_map_update_value		<none>
+struct:bpf_map_ops	map_redirect	bpf_do_misc_fixups		<none>
+struct:bpf_map_ops	map_release	bpf_map_release		<none>
+struct:bpf_map_ops	map_release_uref	bpf_map_put_with_uref		<none>
+struct:bpf_map_ops	map_seq_show_elem	bpf_mkmap,map_seq_show		<none>
+struct:bpf_map_ops	map_set_for_each_callback_args	set_map_elem_callback_state		<none>
+struct:bpf_map_ops	map_update_batch	bpf_map_do_batch		<none>
+struct:bpf_map_ops	map_update_elem	bpf_do_misc_fixups,bpf_map_update_elem,bpf_map_update_value		<none>
 struct:bpf_map_owner	attach_func_proto	__bpf_prog_map_compatible	__bpf_prog_map_compatible	kernel/bpf/core.c
 struct:bpf_map_owner	expected_attach_type	__bpf_prog_map_compatible	__bpf_prog_map_compatible	kernel/bpf/core.c
 struct:bpf_map_owner	jited	__bpf_prog_map_compatible,bpf_map_show_fdinfo	__bpf_prog_map_compatible	kernel/bpf/core.c
