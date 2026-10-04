@@ -13,15 +13,15 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = r'''
 #include <stdint.h>
 struct result { unsigned char success; uint64_t value; };
-struct result seed(void) {
+uint64_t seed(void) {
   struct result r;
   __asm__ __volatile__("rdseed %1" : "=@ccc"(r.success), "=r"(r.value));
-  return r;
+  return r.value ^ r.success;
 }
-struct result extra(void) {
+uint64_t extra(void) {
   struct result r;
   __asm__ __volatile__("rdseed %1; nop" : "=@ccc"(r.success), "=r"(r.value));
-  return r;
+  return r.value ^ r.success;
 }
 '''
 
@@ -58,9 +58,9 @@ class RdseedBinding(unittest.TestCase):
                             str(path / "fixture.ll"), "-o", str(path / "lowered.ll")],
                            cwd=ROOT, env=env, check=True)
             text = (path / "lowered.ll").read_text()
-            seed = text.split("define dso_local { i8, i64 } @seed", 1)[1].split(
-                "define dso_local { i8, i64 } @extra", 1)[0]
-            extra = text.split("define dso_local { i8, i64 } @extra", 1)[1]
+            seed = text.split("define dso_local i64 @seed", 1)[1].split(
+                "define dso_local i64 @extra", 1)[0]
+            extra = text.split("define dso_local i64 @extra", 1)[1]
             self.assertIn(".byte 0x85,0x40", seed)
             self.assertNotIn("rdseed $1", seed)
             self.assertIn("rdseed $1; nop", extra)
