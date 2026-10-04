@@ -45,6 +45,9 @@ versioned object types; numeric LLVM anonymous names without a BTF match remain
 unassigned. The migration generator accepts these typedef names as layout inputs.
 
 Cross-component imports match an exported symbol and its BTF function type.
+Each callable BTF signature also records the versions of named object types
+referenced by its parameters and return type; these interface versions are
+separate from the member functions' observed read/write access sets.
 The generated `unresolved-imports.tsv` keeps candidate edges without a BTF
 type separate; `cross-imports.tsv` includes the matched prototype. Parameter
 names are omitted from function types because they do not change the call ABI.

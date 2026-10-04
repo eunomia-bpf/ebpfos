@@ -5,10 +5,8 @@
 - 1,235 versioned candidate components; 817 have exact writers in one source
   file and 418 are shared/unresolved. 1,016 ops tables have observed binding
   evidence and unique BTF type versions; 1,604 remain unassigned or tied.
-- Compiler-retention metadata no longer counts as runtime binding: 266 tables
-  have only such references; 22 prior owner guesses dropped, including two
-  BusyBox functions. Raw: `results/m3-component-discovery-20261004/retention-reclassified.tsv`.
-  Filtering 751 retention initializer sites changed no owner assignments; raw:
+- Compiler retention cannot bind ops: 266 retention-only tables and 751
+  initializer sites are excluded. Raw:
   `results/m3-component-retention-sites-20261004/comparison.json`.
 - Generic initializer field matching found 5,256 IR sites; 776 table owners
   now follow an exact BTF field there, alongside 86 from direct stores. Relative
@@ -23,13 +21,15 @@
   components and two BusyBox assignments. Raw comparison:
   `results/m3-component-discovery-20261004/typedef-alias-refinement.json`.
   No replacement or execution claim from discovery.
+- 9,096/11,157 distinct BTF function signatures now carry named object type
+  versions at callable interfaces, separate from observed read/write sets.
+  Raw: `results/m3-component-interface-versions-20261004/comparison.json`.
 - Callback inventory now keeps 103 direct registration sites (91 distinct),
   61 with exact BTF parameter matches and seven crossing component candidates;
   42 remain mismatched/unresolved. Raw:
   `results/m3-component-discovery-20261004/ops-callback-arg/`.
-- Type hashes include enum values, callback signatures, inline child layouts,
-  and integer bit widths/offsets; pointers retain separate pointee versions.
-  Generic add-field migration rejects callback changes and unsafe field ranges.
+- Type hashes cover enums, callbacks, inline layouts and integer bit widths;
+  pointers keep separate versions. Migration rejects unsafe field changes.
 - Generated add-field migration from two BTF layouts staged a live eventfd at
   G's quiesce point. Stock-verifier BPF read and mutated copied `count` and the
   new field; read-back saw both increments. A concurrent write to the same FD

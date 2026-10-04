@@ -112,11 +112,39 @@ def load_btf(bpftool, path):
             if target is not None:
                 versions[item["name"]].append(
                     struct_version(target, item["name"], item["id"], alias=True))
+
+    def interface_types(type_id, visiting=frozenset()):
+        if not type_id or type_id in visiting:
+            return set()
+        item = types[type_id]
+        kind = item["kind"]
+        visiting = visiting | {type_id}
+        if kind == "TYPEDEF" and anonymous_struct(item["type_id"]) is not None:
+            return {item["name"]}
+        if kind == "STRUCT" and item["name"] not in {"", "(anon)"}:
+            return {item["name"]}
+        if kind in {"PTR", "CONST", "VOLATILE", "RESTRICT", "TYPE_TAG",
+                    "TYPEDEF", "ARRAY"}:
+            return interface_types(item["type_id"], visiting)
+        if kind == "FUNC_PROTO":
+            result = interface_types(item["ret_type_id"], visiting)
+            for param in item.get("params", []):
+                result |= interface_types(param["type_id"], visiting)
+            return result
+        return set()
+
     functions = defaultdict(list)
     for item in types.values():
         if item["kind"] == "FUNC":
+            referenced = interface_types(item["type_id"])
             functions[item["name"]].append({"btf_id": item["id"],
-                                             "prototype": shape(item["type_id"])})
+                                             "prototype": shape(item["type_id"]),
+                                             "type_versions": {
+                                                 name: next(iter(hashes)) if len(hashes) == 1
+                                                 else None
+                                                 for name in sorted(referenced)
+                                                 if (hashes := {entry["version"] for entry
+                                                               in versions.get(name, [])})}})
     return versions, functions
 
 

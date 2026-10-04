@@ -28,6 +28,9 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
   **8** tables have multiple typed field targets and no single assignment.
 - BTF-typed cross-component import edges: **13929**;
   unresolved type edges: **176**.
+  **9096** of
+  **11157** distinct BTF function signatures carry named object
+  type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **61**;
@@ -61,6 +64,7 @@ analysis, P ops-table inventory, and the 1,031-function BusyBox trace set.
 `manifest.json.gz` holds every BTF struct layout hash, exact field
 reader/writer set, component member,
 typed export/import, read/write type-version set, associated ops table,
+per-signature referenced object type versions,
 cross-component import edge and BusyBox assignment. `components.tsv`,
 `field-accesses.tsv`, `offset-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,
 `unassigned-ops.tsv`,

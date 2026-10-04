@@ -107,6 +107,9 @@ def render(manifest, out):
                              for c in components for access in c["field_accesses"].values())
     shared_tables = sum(item["reason"] == "multiple_typed_field_targets"
                         for item in manifest["unassigned_ops_tables"])
+    signatures = {entry["btf_id"]: entry
+                  for c in components for direction in ("exports", "imports")
+                  for item in c[direction] for entry in item["btf"]}
     lines = [
         "# Generated component discovery",
         "",
@@ -138,6 +141,9 @@ def render(manifest, out):
         f"  **{shared_tables}** tables have multiple typed field targets and no single assignment.",
         f"- BTF-typed cross-component import edges: **{summary['cross_component_import_edges']}**;",
         f"  unresolved type edges: **{summary['unresolved_cross_component_import_edges']}**.",
+        f"  **{sum(bool(entry['type_versions']) for entry in signatures.values())}** of",
+        f"  **{len(signatures)}** distinct BTF function signatures carry named object",
+        "  type versions at their interfaces.",
         f"- Direct callback registration sites: **{summary['callback_registration_sites']}**",
         f"  across **{summary['distinct_callback_registrations']}** distinct registrar/API/argument/callback tuples;",
         f"  BTF-typed: **{summary['typed_callback_registration_sites']}**;",
@@ -160,6 +166,7 @@ def render(manifest, out):
         "`manifest.json.gz` holds every BTF struct layout hash, exact field",
         "reader/writer set, component member,",
         "typed export/import, read/write type-version set, associated ops table,",
+        "per-signature referenced object type versions,",
         "cross-component import edge and BusyBox assignment. `components.tsv`,",
         "`field-accesses.tsv`, `offset-accesses.tsv`, `cross-imports.tsv`, `unresolved-imports.tsv`,",
         "`unassigned-ops.tsv`,",

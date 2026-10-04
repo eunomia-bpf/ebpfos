@@ -209,6 +209,9 @@ def main():
         assert old["unresolved_cross_component_imports"][0] == \
             ("struct:state", "struct:missing", "write_missing", "missing_btf_type")
         component = next(c for c in old["components"] if c["object_type"] == "state")
+        exported = next(e for e in component["exports"] if e["symbol"] == "write_state")
+        assert exported["btf"][0]["type_versions"] == {
+            "state": component["owned_type_version"]}
         assert component["writer_functions"] == ["write_state", "write_state2",
                                                  "write_state3"]
         assert component["field_accesses"]["value"] == {
@@ -237,6 +240,10 @@ def main():
                 if t["reason"] == "compiler_retention_only"} == {"unbound_ops"}
         new_component = next(c for c in new["components"] if c["object_type"] == "state")
         assert component["owned_type_version"] != new_component["owned_type_version"]
+        new_export = next(e for e in new_component["exports"]
+                          if e["symbol"] == "write_state")
+        assert new_export["btf"][0]["type_versions"]["state"] == \
+            new_component["owned_type_version"]
         assert new["type_versions"]["state"][0]["fields"][1][0] == "generation"
         with (ops / "unit.tsv").open("a") as stream:
             stream.write("PPLAN\ttable\tunit\tstatic_ops\tstruct.state_ops\t0\tread_state\n"
