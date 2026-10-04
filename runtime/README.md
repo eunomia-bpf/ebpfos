@@ -272,12 +272,14 @@ For a source function with direct scalar stores to one field of a
 nonescaping BTF struct argument, `field_contract.py` derives the argument,
 byte offset, and width from the matching image's IR and BTF. It accepts
 multiple stores to that field, and rejects other stores, reads after a store,
-effectful calls, pointer escapes, and non-byte-aligned fields. Pass its JSON
+effectful calls, pointer escapes, and non-byte-aligned fields. An empty inline
+assembly template with a memory clobber is accepted as a compiler barrier;
+the source IR keeps it, and nonempty assembly is rejected. Pass its JSON
 to both `generate.py --field-contracts` and `entry.py --field-contracts`.
 The compiler lowers those stores to a generated, route-specific effect kfunc;
 all source reads and arithmetic remain in the provider and pass the stock
 verifier. L1 stages the field value in the active invocation, commits it to
 the native object after successful dispatch, and runs native on a failed
 call without a partial field write. The `bprm_stack_limits` and
-`d_flags_for_inode` four-vCPU BusyBox results are in
+`d_flags_for_inode`, and `shmem_file_open` four-vCPU BusyBox results are in
 `runtime/composed-canonical.md`.

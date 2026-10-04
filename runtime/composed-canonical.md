@@ -324,3 +324,59 @@ to guest scheduling and is not a controlled delta against the prior
 399-call window. The frozen full-set census stays **260 BPF compiled /
 101 stock-verifier admitted** (**+0/+0** from this route-only step); it was
 not rerun. The other 78 admissions are not claimed as composed.
+
+## Empty compiler barriers in typed field providers
+
+The field scanner accepts an empty inline-assembly template with a memory
+clobber, which is a compiler barrier with no native instruction. The barrier
+remains in the original source IR. Executable assembly and other effectful
+calls still disqualify a field contract. This admits the source-derived
+`struct file` field write in `shmem_file_open`; its field location and
+4-byte width came from BTF. It passed the guest's stock verifier and ran
+10 compiled calls with zero fallbacks.
+
+The real 4-vCPU, 3-GiB KVM run used the tmpfs BusyBox command in
+`results/r-empty-barrier-20261004/twentyfour-acpi/console.log`. Native and
+substituted output were both `EBPFOS\nhello from the initramfs\nSHMEM\n`;
+`first_divergence=-1`. All 24 selected providers admitted, 22 were exercised,
+and they made **816 compiled calls**, with zero native fallbacks and zero trace
+drops or overruns. The image SHA-256 was
+`10fea967be96e01774db37efdc4e3608b34dfff3e68118c15389a9ecbbff45d1`.
+
+| Provider | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 32 |
+| `__x64_sys_rseq` | 7 |
+| `arch_cpu_idle_exit` | 76 |
+| `bprm_stack_limits` | 7 |
+| `calc_wheel_index` | 7 |
+| `can_vma_merge_left` | 51 |
+| `can_vma_merge_right` | 30 |
+| `choose_idle_cpu` | 26 |
+| `d_flags_for_inode` | 14 |
+| `d_op_flags` | 10 |
+| `exact_match` | 0 |
+| `fast_mix` | 80 |
+| `inode_just_drop` | 10 |
+| `irq_fpu_usable` | 2 |
+| `is_mergeable_anon_vma` | 0 |
+| `is_valid_gup_args` | 21 |
+| `kernfs_active` | 20 |
+| `rcu_is_cpu_rrupt_from_idle` | 300 |
+| `rw_verify_area` | 65 |
+| `set_normalized_timespec64` | 12 |
+| `shmem_file_open` | 10 |
+| `should_flush_tlb` | 2 |
+| `sigaction_compat_abi` | 16 |
+| `tracefs_d_revalidate` | 18 |
+
+This is one more selected provider and one more exercised provider than the
+previous 23-provider route run. Total calls are scheduling and command-window
+dependent, so the 816 versus 637 total is not a controlled delta. This route
+image used `CONFIG_LTO_NONE=y` and ACPI, while the provider source units were
+split from the earlier canonical LTO image. All 93 saved selected-function
+BTF signatures matched this image, and native `mm/shmem.c` was unchanged, but
+this does **not** establish a matching-image LTO result. The frozen full-set
+census remains **260/999 compiled, 101/999 stock-verifier admitted**
+(**+0/+0** from this route-only step); it was not rerun. The remaining 77
+verified functions are not claimed as composed.

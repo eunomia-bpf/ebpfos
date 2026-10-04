@@ -60,6 +60,12 @@ class SourcePrototypeTest(unittest.TestCase):
         self.assertIsNone(field_contract(ir.replace(' ret i64 %v',
                                                   ' call void asm sideeffect "", ""()\n ret i64 %v'),
                                           'target', btf))
+        barrier = ir.replace(' ret i64 %v',
+                             ' call void asm sideeffect "", "~{memory}"()\n ret i64 %v')
+        self.assertEqual(field_contract(barrier, 'target', btf), field)
+        self.assertIsNone(field_contract(ir.replace(' ret i64 %v',
+                                                  ' call void asm sideeffect "nop", "~{memory}"()\n ret i64 %v'),
+                                          'target', btf))
 
     def test_btf_argument_count_must_match_source(self):
         ir = 'define internal fastcc i32 @target(ptr %argv) {\n ret i32 0\n}'

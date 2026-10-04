@@ -56,6 +56,10 @@ def contract(ir, symbol, btf):
     for line in body.splitlines():
         if not re.search(r'\bcall\b', line):
             continue
+        # An empty asm template with a memory clobber is a compiler barrier;
+        # it performs no native memory effect and remains in the source IR.
+        if re.search(r'\bcall\s+void asm sideeffect "", "~\{memory\}(?:,[^"\n]*)?"\(\)', line):
+            continue
         call = re.search(r'\bcall\s+[^\n]*?@([\w.$]+)\(', line)
         if not call or not re.fullmatch(
                 r'llvm\.(?:umin|umax|smin|smax)\.i\d+', call[1]):
