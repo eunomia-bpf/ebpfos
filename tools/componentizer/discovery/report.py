@@ -163,6 +163,8 @@ def render(manifest, out):
         f"  IR store into a matching BTF field; **{summary['assigned_tables_with_typed_initializer_owner']}**",
         f"  follow a typed initializer field; **{summary['assigned_tables_with_callback_field_owner']}**",
         "  use matching BTF table fields, direct registrar writes and callback object types.",
+        f"  **{summary['assigned_tables_with_typed_descriptor_owner']}** are self-typed static descriptors",
+        "  with a real initializer binding and no competing typed owner.",
         "  Remaining links use writer overlap.",
         f"  **{shared_tables}** tables have multiple typed field targets and no single assignment.",
         f"  **{typed_conflicts}** tables have a typed field target conflicting with writer overlap.",

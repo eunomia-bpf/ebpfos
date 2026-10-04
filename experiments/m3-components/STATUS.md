@@ -3,14 +3,14 @@
 - Pinned canonical linked IR/BTF feed whole-IR E2/P discovery. Generated
   manifest, per-component counts, imports, shared types, and BusyBox mapping
   are in this directory. Raw inputs: `results/m3-component-discovery-20261004/`.
-- 1,240 versioned candidates: 817 single-source writers, 417 shared or
-  unresolved writer types, six typed table-only descriptors. Median three
+- 1,243 versioned candidates: 817 single-source writers, 417 shared or
+  unresolved writer types, nine typed table-only descriptors. Median three
   member functions; maximum 941. Raw comparison:
-  `results/m3-component-nominal-20261004/comparison.json`.
-- 743 ops tables assigned, 735 BTF-typed; 1,877 unassigned or tied.
-  8,040 BTF-named fields, 222 in-bounds unresolved offsets, and 61 excluded
+  `results/m3-component-self-descriptor-20261004/comparison.json`.
+- 985 ops tables assigned, 977 BTF-typed; 1,635 unassigned or tied.
+  8,057 BTF-named fields, 222 in-bounds unresolved offsets, and 61 excluded
   out-of-bounds offsets. Table-only descriptors have no recorded writer.
-- 13,937 BTF-typed cross-component imports; 174 unresolved. 8,948/10,906
+- 13,983 BTF-typed cross-component imports; 174 unresolved. 9,240/11,216
   distinct BTF signatures carry object versions. 570/1,031 BusyBox functions
   map to a candidate, 233 to multiple candidates, and 461 to none.
 - `pipe_buffer` has the same BTF layout hash in the pinned canonical image and

@@ -458,6 +458,16 @@ def generate(ownership, ops, btf, bpftool, busybox):
         scores = {struct: len(participants & members) + len(item["stores"] & members)
                   for struct, members in writers.items() if participants & members}
         if not scores:
+            nominal = item["type"].removeprefix("struct.")
+            if (item["type"].startswith("struct.") and
+                    resolved_table_types[table] == nominal and
+                    nominal_table_type(item) == nominal and
+                    not typed_targets and
+                    not item["stores"] and not item["static_store_sites"] and
+                    item["static_bindings"]):
+                assignments[nominal].append(table)
+                assignment_basis[table] = "typed_descriptor"
+                continue
             ambiguous_tables.append({"table": table, "reason": "no_exact_writer_overlap"})
             continue
         best = max(scores.values())
@@ -630,6 +640,9 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "assigned_tables_with_callback_field_owner": sum(
             assignment_basis[t] == "callback_field_registration"
             for group in assignments.values() for t in group),
+        "assigned_tables_with_typed_descriptor_owner": sum(
+            assignment_basis[t] == "typed_descriptor"
+            for group in assignments.values() for t in group),
         "assigned_tables_with_btf_type": sum(
             ops_interface(t)["btf_type_version"] is not None
             for group in assignments.values() for t in group),
@@ -662,7 +675,7 @@ def generate(ownership, ops, btf, bpftool, busybox):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-5", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-6", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,

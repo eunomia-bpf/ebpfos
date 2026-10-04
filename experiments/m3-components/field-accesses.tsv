@@ -1201,6 +1201,15 @@ struct:bpf_kfunc_meta	id	bpf_fetch_kfunc_arg_meta	fetch_kfunc_meta	kernel/bpf/ve
 struct:bpf_kfunc_meta	kop	bpf_add_kfunc_desc	fetch_kfunc_meta	kernel/bpf/verifier.c
 struct:bpf_kfunc_meta	name	bpf_add_kfunc_desc,bpf_fetch_kfunc_arg_meta	fetch_kfunc_meta	kernel/bpf/verifier.c
 struct:bpf_kfunc_meta	proto	bpf_add_kfunc_desc,bpf_fetch_kfunc_arg_meta		<none>
+struct:bpf_kop	capability_mask	bpf_prog_kop_requirements		<none>
+struct:bpf_kop	effect_mask	bpf_prog_kop_requirements		<none>
+struct:bpf_kop	emit_x86	bpf_do_misc_fixups,do_jit		<none>
+struct:bpf_kop	instantiate_insn	bpf_add_kfunc_desc,bpf_do_misc_fixups,do_jit,lower_kop_proof_regions		<none>
+struct:bpf_kop	max_emit_bytes	do_jit		<none>
+struct:bpf_kop	max_insn_cnt	bpf_add_kfunc_desc,bpf_do_misc_fixups,bpf_validate_kop_proof_seq,do_jit,lower_kop_proof_regions		<none>
+struct:bpf_kop	noreturn_native_backedge	lower_kop_proof_regions		<none>
+struct:bpf_kop	proof_kfunc_id	bpf_validate_kop_proof_seq,lower_kop_proof_regions		<none>
+struct:bpf_kop	requirements	bpf_prog_kop_requirements		<none>
 struct:bpf_ksym	end	bpf_address_lookup	bpf_image_ksym_init,bpf_struct_ops_map_update_elem	kernel/bpf/bpf_struct_ops.c,kernel/bpf/trampoline.c
 struct:bpf_ksym	fp_end	bpf_has_frame_pointer		<none>
 struct:bpf_ksym	fp_start	bpf_has_frame_pointer		<none>
@@ -4978,6 +4987,10 @@ struct:psmouse	set_scale	psmouse_initialize	focaltech_init,psmouse_apply_default
 struct:psmouse	smartscroll	ps2pp_attr_show_smartscroll	ps2pp_attr_set_smartscroll,psmouse_connect	drivers/input/mouse/logips2pp.c,drivers/input/mouse/psmouse-base.c
 struct:psmouse	state	psmouse_handle_byte	byd_reset_touchpad,psmouse_activate,psmouse_attr_set_protocol,psmouse_connect,psmouse_deactivate,psmouse_handle_byte,psmouse_set_state	drivers/input/mouse/byd.c,drivers/input/mouse/psmouse-base.c
 struct:psmouse	vendor	im_explorer_detect,intellimouse_detect,ps2bare_detect,psmouse_switch_protocol,trackpoint_detect	alps_detect,byd_detect,cortron_detect,cypress_detect,focaltech_detect,genius_detect,im_explorer_detect,intellimouse_detect,ps2bare_detect,ps2pp_detect,psmouse_extensions,synaptics_detect,thinking_detect,trackpoint_detect	drivers/input/mouse/alps.c,drivers/input/mouse/byd.c,drivers/input/mouse/cypress_ps2.c,drivers/input/mouse/focaltech.c,drivers/input/mouse/logips2pp.c,drivers/input/mouse/psmouse-base.c,drivers/input/mouse/synaptics.c,drivers/input/mouse/trackpoint.c
+struct:psmouse_attribute	data	psmouse_attr_set_helper,psmouse_attr_show_helper		<none>
+struct:psmouse_attribute	protect	psmouse_attr_set_helper		<none>
+struct:psmouse_attribute	set	psmouse_attr_set_helper		<none>
+struct:psmouse_attribute	show	psmouse_attr_show_helper		<none>
 struct:pstate_data	max_freq	hid_add_field,hid_scan_main	hid_parser_global	drivers/hid/hid-core.c
 struct:pstate_data	max_pstate	hid_add_field	hid_parser_global	drivers/hid/hid-core.c
 struct:pstate_data	max_pstate_physical	hid_add_field,hid_parser_global	hid_parser_global	drivers/hid/hid-core.c
@@ -7963,6 +7976,10 @@ struct:xa_state	xa_sibs	xas_create_range,xas_find_conflict,xas_store	__filemap_a
 struct:xa_state	xa_update	xas_alloc,xas_create,xas_free_nodes,xas_store	__filemap_add_folio,__filemap_remove_folio,clear_shadow_entries,delete_from_page_cache_batch,truncate_folio_batch_exceptionals,xa_delete_node	lib/xarray.c,mm/filemap.c,mm/truncate.c
 struct:xarray	xa_flags	__radix_tree_delete,__radix_tree_replace,__xa_alloc,__xa_alloc_cyclic,__xa_cmpxchg,__xa_insert,__xa_store,__xas_nomem,delete_node,idr_alloc_u32,idr_destroy,idr_get_free,memfd_wait_for_pins,node_tag_clear,radix_tree_delete_item,radix_tree_extend,radix_tree_insert,radix_tree_next_chunk,radix_tree_tag_get,radix_tree_tag_set,radix_tree_tagged,xa_destroy,xa_get_mark,xas_alloc,xas_clear_mark,xas_create,xas_find_marked,xas_get_mark,xas_init_marks,xas_nomem,xas_set_mark,xas_store	__radix_tree_delete,__xa_alloc_cyclic,delete_node,devpts_init_fs_context,idr_alloc_u32,idr_destroy,node_tag_clear,radix_tree_extend,radix_tree_tag_set,xa_destroy,xas_clear_mark,xas_create,xas_set_mark,xas_store	fs/devpts/inode.c,lib/idr.c,lib/radix-tree.c,lib/xarray.c
 struct:xarray	xa_head	__radix_tree_lookup,delete_node,idr_destroy,idr_get_free,radix_tree_extend,radix_tree_insert,radix_tree_next_chunk,radix_tree_tag_clear,radix_tree_tag_get,radix_tree_tag_set,xa_destroy,xas_create,xas_find_marked,xas_start	delete_node,devpts_init_fs_context,idr_destroy,radix_tree_extend,xa_destroy,xas_create,xas_store	fs/devpts/inode.c,lib/radix-tree.c,lib/xarray.c
+struct:xattr_handler	get	__vfs_getxattr,vfs_getxattr_alloc		<none>
+struct:xattr_handler	list	generic_listxattr		<none>
+struct:xattr_handler	prefix	kernfs_vfs_user_xattr_set,kernfs_vfs_xattr_get,kernfs_vfs_xattr_set,pidfs_xattr_get,pidfs_xattr_set,xattr_full_name,xattr_resolve_name,xattr_supports_user_prefix		<none>
+struct:xattr_handler	set	__vfs_removexattr,__vfs_setxattr		<none>
 struct:xol_area	bitmap	__create_xol_area,uprobe_clear_state,uprobe_notify_resume,xol_free_insn_slot	__create_xol_area	kernel/events/uprobes.c
 struct:xol_area	page	__create_xol_area,uprobe_clear_state,uprobe_notify_resume,xol_fault	__create_xol_area	kernel/events/uprobes.c
 struct:xol_area	vaddr	__create_xol_area,__x64_sys_uretprobe,get_perf_callchain,handler_chain,uprobe_copy_process,uprobe_get_trampoline_vaddr,uprobe_notify_resume,xol_free_insn_slot	__create_xol_area	kernel/events/uprobes.c

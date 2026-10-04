@@ -445,6 +445,24 @@ def main():
         state = next(c for c in rejected["components"] if c["object_type"] == "state")
         table = next(t for t in state["ops_tables"] if t["symbol"] == "opaque_table")
         assert table["btf_type"] != "opaque_ops"
+        with (ops / "unit.tsv").open("a") as stream:
+            stream.write("PPLAN\ttable\tunit\tself_descriptor\tstruct.opaque_ops\t"
+                         "0\tread_state\n"
+                         "PPLAN\ttable\tunit\tself_descriptor\tstruct.opaque_ops\t"
+                         "1\tread_state\n"
+                         "PPLAN\ttable_binding\tunit\tself_descriptor\tself_global\n"
+                         "PPLAN\ttable\tunit\tretained_descriptor\tstruct.opaque_ops\t"
+                         "0\tread_state\n"
+                         "PPLAN\ttable\tunit\tretained_descriptor\tstruct.opaque_ops\t"
+                         "1\tread_state\n"
+                         "PPLAN\ttable_binding\tunit\tretained_descriptor\tllvm.used\n")
+        self_owned = generate(ownership, ops, opaque_path, bpftool, busybox)
+        descriptor = next(c for c in self_owned["components"]
+                          if c["object_type"] == "opaque_ops")
+        assert descriptor["ownership"] == "table_only_candidate"
+        assert descriptor["ops_tables"][0]["assignment_basis"] == "typed_descriptor"
+        assert {item["reason"] for item in self_owned["unassigned_ops_tables"]
+                if item["table"] == "retained_descriptor"} == {"compiler_retention_only"}
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

@@ -103,6 +103,11 @@ An exact BTF-typed global initializer can establish a table-only component
 when E2 finds no runtime field writer for its descriptor type. Such candidates
 are labeled `table_only_candidate`; their functions come from the bound table
 slots, and they are not counted as single-source writer ownership.
+A self-typed descriptor table also belongs to its own object type when every
+occupied callback slot matches the BTF layout, a non-retention global
+initializer binds it, and no typed parent field points to another owner.
+It can join an existing writer candidate or create a table-only candidate;
+the binding is discovery evidence, not proof of runtime registration.
 An opaque direct store can name an owner when the matching BTF table type
 appears in exactly one candidate object's field, every observed direct
 registrar writes that object type, and every typed callback takes that object
