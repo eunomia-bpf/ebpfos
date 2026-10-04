@@ -634,3 +634,22 @@ reviewed proof, so no new executable recipe or KVM opcode batch landed.
 admitted, or composed BusyBox functions.** The last comparable standard
 closure remains 265/1,031 compiled and 101/1,031 admitted; the separate
 selected-provider cut remains 867/1,031 compiled and 166/1,031 admitted.
+
+## AC-scope proof feasibility (2026-10-04)
+
+A prototype represented `STAC` as an opaque `KF_ACQUIRE` reference and `CLAC`
+as its `KF_RELEASE`, with separate LLVM MC-bound native bytes. The generator
+checks, probe build, and kernel build passed. The real four-vCPU KVM guest
+rejected the positive non-sleepable syscall BPF probe before checking the
+KOperation proof: `Syscall programs can only be sleepable`. The raw guest log
+and checkout status are in `results/p-kop-opcodes/ac-scope-kvm-20261004/`.
+Stock reference tracking requires release on all paths, but does not itself
+exclude sleep within the AC scope. Since the canonical compiler emits syscall
+programs, this prototype cannot establish the required execution-context
+property for `handle_mm_fault`. Its generator and kernel edits were reverted;
+no `STAC`/`CLAC` descriptor landed, and no native AC instruction was executed
+in that guest. No canonical rerun was warranted. **Measured movement: zero
+roots unblocked, zero additional BPF compilations, verifier admissions, or
+composed BusyBox functions.** The standard closure remains 265/1,031 compiled
+and 101/1,031 admitted; the independently updated selected-provider cut is
+867/1,031 compiled and 167/1,031 admitted.
