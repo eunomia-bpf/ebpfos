@@ -27,14 +27,29 @@ stock verifier, and run composed in KVM with output identical to native.
   comparable section-off round (260/101 versus 260/100). Later P/U/Q rounds
   through `c7172f31` remain 260/101; P changed five first-failure classes
   without changing codegen or admission.
-- Earlier composed run: 4 verified functions with 32-bit integer interfaces replaced
-  their native versions in a 4-vCPU KVM BusyBox run; output identical to
-  native (`experiments/m2-busybox-set/composed-oracle.md`).
+- Composed run (R, `73047ba6`): 22 verified providers substituted in a 4-vCPU
+  KVM BusyBox run; 20 received calls, 399 compiled calls, zero fallbacks,
+  output identical to native (`runtime/composed-canonical.md`). Per-call cost
+  (S): native 2.45 ns, redirected 211 ns, linked 13.75 ns; BusyBox 6.553 ms
+  native vs 6.777 ms with 19 providers composed.
 - Pipe-write call path (`experiments/m2-busybox-set/slice.md`): 4/16
   compiled, 3/16 verified.
 - Standard-driver residue: 671 stop at `unmapped_x86_operation`; 159 compile but are
   unadmitted (75 `unresolved_external_btf`, 34 pointer type, 31 invalid
   access, 12 unknown opcode, and seven other first failures).
+
+## First: cut closures at native callees
+
+`split.cpp` puts each root's whole same-LTO-unit direct-call closure into its
+unit, so one unlowered form anywhere in the closure stops the root. In
+`results/m2-canonical-fullfeatures-20261003`, of 671 roots stopped at
+`unmapped_x86_operation` only 53 have the form in their own body; 618 are
+blocked only by a callee. A few hub callees block most roots: `prb_reserve`
+245 (64-bit cmpxchg), `switch_mm_irqs_off` 112, `___d_drop` 63, the two TLB
+flush functions 62, `extract_entropy` 17, `refill_sheaf` 15, `__d_lookup` 12.
+Two fixes run together: U makes each function its own unit, importing a callee
+that exists natively as its compiled export or a counted native call (`D_L`);
+P and Q rank lowering work by roots unblocked, hub callees first.
 
 ## Current plan: lift inline assembly generically
 
@@ -66,12 +81,12 @@ pass order:
 
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
-| P | assistant | Instruction-level inline-asm lifter (plan step 2) | Set rerun after each step; unlifted-opcode table |
-| U | assistant | Section-convention pass (plan step 1) | Set rerun after each convention |
-| Q | assistant | Per-opcode KOperation generator for instructions with no eBPF meaning, and the x86 intrinsics left in the IR | Each batch executes in KVM; set rerun |
+| P | assistant | Instruction-level inline-asm lifter, ranked by roots unblocked (hub callees first) | Roots unblocked per landing; unlifted-opcode table |
+| U | assistant | Closure cut: a callee with a native instance becomes an import (compiled export or counted native call); then the remaining exception-table classes | Per-function compiled/verified under the cut; native calls per root |
+| Q | assistant | Per-opcode KOperation generator; first the `switch_mm_irqs_off` and TLB-flush hubs | Each batch executes in KVM; roots unblocked |
 | I | assistant (assistant model) | Indirect calls lowered to typed dispatch over whole-program candidate targets | Set rerun; candidate-set sizes |
 | V | assistant | Verifier rejections of compiled functions (missing BTF, pointer type, invalid access), fixed in compiler output | Set rerun after each class |
-| M2 | assistant | Measurement: one canonical set, rerun after each P/U/Q/I/V landing | One STATUS.md line per rerun |
+| M2 | assistant | Measurement: one canonical set, rerun after each landing, hub table each round, closure and cut modes | One STATUS.md line per rerun |
 | M3 | assistant | Pipe-write call path (`slice.md`) passing end to end | Slice pass count |
 | R | assistant | Composed route for 64-bit and typed pointer interfaces (stubs from BTF) | Verified functions taking part; BusyBox output identical in KVM |
 | S | assistant (assistant model) | Composed execution performance | Per-call and BusyBox end-to-end cost in KVM |
