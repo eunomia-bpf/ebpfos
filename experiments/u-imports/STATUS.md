@@ -32,8 +32,9 @@
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
 - Callback cut 1,367→807; 839 roots hit assembly `write_ibpb`. C++ found
   32 viable provider edges; raw `results/u-provider-cpp-20261005/`.
-- Latest typed-export cohort: 784 host opens, stock load unmeasured; older
-  raw-slot checkpoint: 13 compiled, six stock loaded, composition unmeasured.
-- M3 candidates stay review-only. Tracing authority withheld 80 typed
-  imports; 4-vCPU KVM loaded a declared scalar write. Kernel `0eb425071`.
-  `TRACING-AUTHORITY.md`, `results/u-tracing-authority-20261005/`; next: actual M3 owners and cohort admission.
+- Latest typed-export cohort: 784/1,031 compiled, six stock loaded; 711 BTF
+  resolution barriers, 67 verifier rejections, composition unmeasured.
+- M3 candidates remain review-only; tracing field KVM load passed with a
+  test declaration. See `TRACING-AUTHORITY.md`, kernel `0eb425071`.
+- Tracing atomic set: ordinary call denied, component load admitted in KVM;
+  kernel `9eb477b43`, `TRACING-ATOMIC.md`; next: actual M3 owners and matching-image admission.

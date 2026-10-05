@@ -58,7 +58,8 @@ The `TRACING` hook used by typed exports is non-sleepable: the C++ authority
 report retains source-backed calls as fallbacks and emits no sleepable native
 kfunc registrations. Its owned scalar field declarations use the same
 per-program BTF checker as the syscall and raw tracepoint hooks; see
-`TRACING-AUTHORITY.md`.
+`TRACING-AUTHORITY.md`. The existing sized atomic effect set is registered
+for component tracing programs; see `TRACING-ATOMIC.md`.
 Results are in
 `CUT-KFUNC-REGISTRATION.md`, `CUT-TYPED-REGISTRATION.md`, and
 `CUT-BOUNDS.md`; the C++ port is in `CUT-AUTHORITY-CPP.md`.

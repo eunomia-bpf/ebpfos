@@ -3,6 +3,7 @@
 #include <bpf/libbpf.h>
 #include <linux/bpf.h>
 #include <stdio.h>
+#include <string.h>
 
 static char verifier_log[1 << 20];
 
@@ -35,9 +36,12 @@ static int load(const char *path, __u32 flags)
 
 int main(int argc, char **argv)
 {
+	int tracing = argc == 3 && !strcmp(argv[1], "--tracing");
+	__u32 flags = tracing ? 0 : BPF_F_SLEEPABLE;
+	const char *path = tracing ? argv[2] : argv[1];
 	int denied, admitted;
-	if (argc != 2) return 2;
-	denied = load(argv[1], BPF_F_SLEEPABLE);
-	admitted = load(argv[1], BPF_F_SLEEPABLE | BPF_F_EBPFOS_COMPONENT);
+	if (argc != (tracing ? 3 : 2)) return 2;
+	denied = load(path, flags);
+	admitted = load(path, flags | BPF_F_EBPFOS_COMPONENT);
 	return denied < 0 && admitted == 0 ? 0 : 1;
 }
