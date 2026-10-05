@@ -111,3 +111,11 @@ The frozen producer orchestration invokes C++ plugins and compiler tools;
 its writes remain selections, tables, metadata and logs. The later draft
 `entry_abi` addition invokes a C++ validator and does not produce code in
 Python. No restored generator invocation is established by either snapshot.
+
+After the coordinator removed the restored files again, the snapshot at
+`ef1885b8` finds **0/82** cleanup paths present. Raw:
+`results/m2-unified-removal-followup-20261005/python/`. M2 comparisons consume
+recorded result tables; no deleted generator is restored, copied or called.
+The new `runtime/prepare_unified.py` draft copies complete committed C++ files,
+invokes their compiler builds and writes a JSON orchestration recipe. It does
+not interpret or rewrite source/IR and is not a restored code generator.

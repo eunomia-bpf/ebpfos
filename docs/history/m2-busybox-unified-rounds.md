@@ -154,3 +154,50 @@ changes across 101 completed roots, rather than 990 changes including the
 compiler totals and running deltas stay unknown for this partial comparison.
 18 host reporting tests pass; raw `results/m2-unified-combined-20261005/report-tests.log`.
 
+## 3064b589e095
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| codegen | <inline asm>:1:2: error: invalid register/token name (38); call_argument_limit (29); native_entry_stack_arguments (23); … | 209 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (2) | 2 |
+| Pending guest | Compiler candidate; no guest outcome | 778 |
+
+Compiler checkpoint `3064b589e095`; raw `results/m2-unified-removal-followup-20261005/r-preserved/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-round-next-20261005/r-fentry/report`: compiler candidates 369 → 778 (gained 416, lost 7); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 542; roots pending comparison 0; raw `results/m2-unified-removal-followup-20261005/r-preserved/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-removal-followup-20261005/r-preserved/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-removal-followup-20261005/r-preserved/report/summary.json`, `results/m2-unified-removal-followup-20261005/r-preserved/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+Compiler recipe for the completed combined arm: `20556063`, frozen in
+`results/m2-unified-removal-followup-20261005/r-preserved/compiler-revision.txt`
+and `compiler-config.json`. The reporting snapshot revision above is not
+a claim that later P/U landings were included. Every comparison consumes
+recorded tables; no removed generator is restored, copied or invoked.
+
+Seven former compiler candidates are lost at native entry codegen:
+
+| Function | First failure |
+| --- | --- |
+| `__filename_parentat` | Native entry stack arguments unsupported |
+| `__get_user_pages` | Native entry stack arguments unsupported |
+| `__zone_watermark_ok` | Native entry stack arguments unsupported |
+| `do_splice_direct_actor` | Native entry stack arguments unsupported |
+| `do_vmi_align_munmap` | Native entry stack arguments unsupported |
+| `free_frozen_page_commit` | Native entry stack arguments unsupported |
+| `timestamp_truncate` | Native entry aggregate return unsupported |
+
+The full backend residue has 23 stack-argument and four aggregate-return
+entry failures. The reporter now groups these diagnostics without changing
+the retained raw signatures or removing losses. All 778 emitted objects
+remain pending guest checks. Actual admission, running, exercised functions,
+compiled-call share and divergence remain unmeasured.
+
+19 host reporting tests pass; raw
+`results/m2-unified-removal-followup-20261005/report-tests.log`.
+Comparison assertions: `results/m2-unified-removal-followup-20261005/comparison.log`.
+

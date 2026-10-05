@@ -23,6 +23,8 @@ Compiler stages use the same names listed below; failure reasons are retained
 as classes. The build adapter does not translate the retired generator stages.
 Cluster reports group observed backend argument/return limits, stack limits,
 unsupported builtins and register constraints across paths and line numbers.
+Native entry stack arguments and aggregate returns have separate classes from
+private call limits; unsupported native ABIs remain compiler losses.
 The per-function table retains each concrete diagnostic unchanged.
 `--previous REPORT_DIRECTORY` compares first outcomes for the same canonical
 roots and writes `changes.tsv`. It reports compiler-candidate movement only

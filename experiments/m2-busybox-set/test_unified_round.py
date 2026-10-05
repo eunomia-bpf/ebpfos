@@ -175,6 +175,25 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertIn("Measurement retained", text)
         self.assertIsNone(summary["running"])
 
+    def test_native_entry_backend_abi_limits_cluster_without_hiding_losses(self):
+        reasons = [
+            "error: <unknown>:0:0: in function ebpfos_function_entry i64 "
+            "(ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",
+            "error: <unknown>:0:0: in function ebpfos_function_entry i1 "
+            "(ptr, i32, i64, i32, i32, i64): stack arguments are not supported",
+            "error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry "
+            "{ i64, i64 } (i64, i64, ptr): aggregate returns are not supported"]
+        names = ["__get_user_pages", "__zone_watermark_ok", "timestamp_truncate"]
+        outcomes, summary = REPORT["checkpoint"](
+            [row(name, "codegen", reason) for name, reason in zip(names, reasons)], names)
+        self.assertEqual([r["first_failure"] for r in outcomes], reasons)
+        self.assertEqual({c["failure"]: c["functions"] for c in summary["clusters"]},
+                         {"native_entry_stack_arguments": 2, "native_entry_aggregate_return": 1})
+        before, old_summary = REPORT["checkpoint"]([row(name) for name in names], names)
+        _, movement = REPORT["compare_rounds"](outcomes, summary, before, old_summary)
+        self.assertEqual(movement["compiler_lost"], sorted(names))
+        self.assertIsNone(movement["running_delta"])
+
     def test_stage_movement_does_not_turn_compiler_frontier_into_running_gain(self):
         before, old_summary = REPORT["checkpoint"]([
             row("void_root", "link", "LLVM ERROR: indirect fault entry must return integer status"),

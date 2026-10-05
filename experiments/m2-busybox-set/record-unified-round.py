@@ -61,6 +61,10 @@ def failure_class(stage, reason):
         return "call_argument_limit"
     if reason.endswith(" only small returns supported"):
         return "return_size_limit"
+    if reason.endswith(" stack arguments are not supported"):
+        return "native_entry_stack_arguments"
+    if reason.endswith(" aggregate returns are not supported"):
+        return "native_entry_aggregate_return"
     builtin = re.search(r"A call to built-in function '([^']+)' is not supported\.$", reason)
     if builtin:
         return "unsupported_builtin:" + builtin[1]

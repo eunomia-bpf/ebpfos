@@ -7,18 +7,17 @@
 
 | First end-to-end stage | Leading failure classes | Functions |
 | --- | --- | ---: |
-| link | LLVM ERROR: indirect fault entry must return integer status (523) | 523 |
-| codegen | call_argument_limit (28); <inline asm>:1:2: error: invalid register/token name (16); register_constraint_output:{cx} (14); … | 95 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (38); call_argument_limit (29); native_entry_stack_arguments (23); … | 209 |
 | entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
 | lower | LLVM ERROR: Broken module found, compilation aborted! (2) | 2 |
-| Pending guest | Compiler candidate; no guest outcome | 369 |
+| Pending guest | Compiler candidate; no guest outcome | 778 |
 
-Compiler checkpoint `6310802d821b`; raw `results/m2-unified-round-next-20261005/r-fentry/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+Compiler checkpoint `3064b589e095`; raw `results/m2-unified-removal-followup-20261005/r-preserved/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
 
-Compared with `results/m2-unified-next-20261005/report`: compiler candidates 1 → 369 (gained 368, lost 0); running not comparable; execution unmeasured in at least one report. Changed first outcomes 394; raw `results/m2-unified-round-next-20261005/r-fentry/report/changes.tsv`.
+Compared with `results/m2-unified-round-next-20261005/r-fentry/report`: compiler candidates 369 → 778 (gained 416, lost 7); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 542; roots pending comparison 0; raw `results/m2-unified-removal-followup-20261005/r-preserved/report/changes.tsv`.
 
-**Python restoration flag:** 82/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-round-next-20261005/r-fentry/report/python/restored.tsv`.
-Full classes and per-function outcomes: `results/m2-unified-round-next-20261005/r-fentry/report/summary.json`, `results/m2-unified-round-next-20261005/r-fentry/report/end-to-end.tsv`.
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-removal-followup-20261005/r-preserved/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-removal-followup-20261005/r-preserved/report/summary.json`, `results/m2-unified-removal-followup-20261005/r-preserved/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
@@ -28,10 +27,9 @@ Running means real BTF-generated entries checked in the same form that is instal
 
 The retired census and separate route totals are [historical diagnostics](../../docs/history/m2-busybox-two-pipeline-20261005.md). The interrupted census has no complete set or admission result. `record-round.py` now writes legacy diagnostics only to history.
 
-Works: final native `entry_abi` failures retain their own stage; comparisons skip unknown roots rather than counting them as changed failures (18 host reporting tests). Raw `results/m2-unified-combined-20261005/report-tests.log`; host diagnostics are not admissions.
-R's completed lowering/fentry arm (`92b0aae1`) covers all 1,031 roots: compiler candidates 1 → 369 (+368, zero lost); I's typed-fault fix is excluded. Producer `results/r-unified-fentry-20261005/`; frozen comparison `results/m2-unified-round-next-20261005/r-fentry/`. No admission or execution gain is claimed.
-Separate I entry-preservation arm (`6d49966b`, published `6310802d`): 1 candidate / 988 codegen / 42 entry failures; zero candidates gained/lost, 28 first outcomes changed. Frozen comparison `results/m2-unified-round-next-20261005/i-entry-preserved/`. These arms are not a combined result.
-[Product Python findings](PRODUCT-PYTHON.md): initial snapshot finds 0/82 restored paths; both completed reports subsequently capture 82/82. Raw snapshots are retained under `results/m2-unified-round-next-20261005/`. Unified imports remain orchestration-only; presence does not establish use.
-Combined compiler snapshot: 101 known outcomes (65 objects pending guest, 27 codegen, nine entry); 930 roots pending build. Raw `results/m2-unified-combined-20261005/combined-partial/report/`. Only 60 known first outcomes changed; no full-set or execution delta is assigned. The completed 369-object table above remains the latest full result.
-Python snapshot: 0/82 initially, 82/82 in the partial report; presence does not establish invocation. Raw `results/m2-unified-combined-20261005/{python-start,combined-partial/report/python}/`.
-Next: consume the completed combined lowering/fentry + typed-fault + preserved-entry recipe, then its direct-entry KVM oracle. S's context/u32 slot still lacks arbitrary native signatures and full typed results; see I's `COMPILER-PORT.md`. Arena compat provides isolation, not verification.
+Works: native-entry backend ABI limits cluster separately from private call limits; raw signatures and every lost candidate remain visible (19 host reporting tests). Raw `results/m2-unified-removal-followup-20261005/report-tests.log`; host diagnostics are not admissions.
+Latest complete combined compiler recipe is pinned to `20556063`: 778 candidates, +416 gained / seven lost versus 369; 209 codegen / 42 entry / two lower, zero link or final entry_abi failures. Producer `results/r-unified-preserved-20261005/`; frozen inputs and comparison `results/m2-unified-removal-followup-20261005/r-preserved/`. Later P/U landings are not included.
+All seven losses expose unsupported native entries: six stack-argument ABIs and `timestamp_truncate`'s aggregate return. Full first-failure classes include 23 native-entry stack-argument and four aggregate-return failures. No admission or execution gain is assigned.
+[Product Python findings](PRODUCT-PYTHON.md): after the coordinator's removal, both initial and completed-round snapshots find 0/82 deleted paths present. Raw `results/m2-unified-removal-followup-20261005/{python,r-preserved/report/python}/`. Comparisons use recorded tables only.
+Other compiler arms remain in progress; their partial outputs do not replace this complete canonical table. Earlier arms and partial snapshots are archived in the round history above.
+Next: consume the later P/U full reruns and measure the same accepted objects through the direct-entry KVM BusyBox oracle. The current recipe has no guest command; S's context/u32 slot still lacks arbitrary native signatures and full typed results, and the typed fault service is missing. See I's `COMPILER-PORT.md`. Arena compat provides isolation, not verification.
