@@ -10,10 +10,6 @@ import time
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
-from run import canonicalize_bpf_assembly  # noqa: E402
-sys.path.insert(0, str(ROOT / "tools/componentizer/function_route"))
-from entry import build_entry, checkpoint_entry  # noqa: E402
 
 
 def run(*args, **kwargs):
@@ -27,10 +23,13 @@ def main():
     control = "control" in sys.argv[4:]
     generated_entry = "entry" in sys.argv[4:]
     scalar_result = "returns" in sys.argv[4:]
+    stateless = "stateless" in sys.argv[4:]
     scope_root = "scope" in sys.argv[4:]
     root_name = "down_read_trylock" if scope_root else "set_dumpable" if source else "retry"
     if scalar_result and (source or generated_entry):
         raise ValueError("scalar-result fixture uses its own direct L1 entry")
+    if stateless and (source or scalar_result or generated_entry):
+        raise ValueError("stateless fixture uses its own void memory-only loop")
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p-loop-kvm-") as temporary:
         work = Path(temporary)
@@ -58,7 +57,7 @@ def main():
                 "u64 result = retry();\n\t__sync_fetch_and_add(&completions, 1);\n"
                 "\tif (result != limit) stats.progress = ~0ULL;")
         if source:
-            begin = probe.index("__attribute__((noinline)) void retry(void)")
+            begin = probe.index("#ifdef MEMORY_STATE")
             end = probe.index("static __attribute__((always_inline))", begin)
             probe = probe[:begin] + (
                 "u64 private_mm[512];\n"
@@ -70,9 +69,8 @@ def main():
                 probe = probe.replace("set_dumpable(private_mm, 1);",
                                       "down_read_trylock(private_mm);")
         if generated_entry:
-            # Exercise the production entry's argument binding and root call.
-            # Its typed accessor is backed by private fixture memory, not a
-            # writable native mm_struct claim.
+            # Exercise a fixed Clang-compiled fixture entry's argument binding
+            # and root call. This is not production native-object authority.
             declaration = "extern int ebpfos_function_entry(u64 *);\n"
             probe = probe.replace("extern void set_dumpable(void *, u32);",
                 declaration +
@@ -89,26 +87,23 @@ def main():
                 "\tebpfos_function_entry(source_args);")
         (work / "probe.c").write_text(probe)
         run("clang", "-target", "bpf", "-O1", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            *(["-DMEMORY_STATE"] if stateless else []),
             work / "probe.c", "-o", work / "probe.bc")
         if source or generated_entry:
             inputs = [work / "probe.bc"] + ([source] if source else [])
             if generated_entry:
-                source_ir = subprocess.check_output(
-                    ["llvm-dis", "-o", "-", str(source or work / "probe.bc")], text=True)
-                entry = build_entry(source_ir, "set_dumpable" if source else "retry", "void",
-                                    ["struct mm_struct *", "u32"] if source else [])
-                # This helper entry is inlined into the existing route fixture
-                # after checkpointing; it is not a second attachable provider.
-                entry = entry.replace('section "raw_tracepoint/ebpfos_function"',
-                    'alwaysinline section "raw_tracepoint/ebpfos_function"')
-                (work / "entry.ll").write_text(entry)
-                inputs.append(work / "entry.ll")
+                # Fixed fixture only: Clang emits this C ABI, and the helper
+                # is inlined into the provider before loop splitting.
+                run("clang", "-target", "bpf", "-O1", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+                    *(["-DSOURCE_ROOT"] if source else []), HERE / "kvm-entry.c",
+                    "-o", work / "entry.bc")
+                inputs.append(work / "entry.bc")
             run("llvm-link", *inputs, "-o", work / "linked.bc")
             if generated_entry:
                 # Put argument binding in the actual provider entry. A yield
                 # must skip that entry's entire completion postlude.
                 run("opt", "-passes=internalize,always-inline,verify",
-                    "-internalize-public-api-list=step_entry,step_license,stats,private_mm,completions," + root_name,
+                    "-internalize-public-api-list=step_entry,step_license,stats,private_mm,completions,loop_state," + root_name,
                     work / "linked.bc",
                     "-o", work / "bound.bc")
                 shutil.copy(work / "bound.bc", work / "linked.bc")
@@ -116,9 +111,10 @@ def main():
         if control:
             run("llvm-dis", work / "probe.bc", "-o", ir)
         else:
-            checkpoint_entry(work / "probe.bc", work / "pass.so",
-                             root_name,
-                             work / "stepped.bc")
+            run("opt", "-load-pass-plugin=" + str(work / "pass.so"),
+                "-passes=p-loop-steps,verify", work / "probe.bc",
+                "-o", work / "stepped.bc",
+                env=dict(os.environ, P_LOOP_ROOT=root_name))
             run("llvm-dis", work / "stepped.bc", "-o", ir)
         if not control and "step.yield:" not in ir.read_text():
             raise RuntimeError("fixture was not checkpointed")
@@ -129,14 +125,10 @@ def main():
             "-o", work / "inlined.bc", env=dict(os.environ,
             P_ROOT_TARGET=root_name))
         run("opt", "-passes=internalize,globaldce,verify",
-            "-internalize-public-api-list=step_entry,step_license,stats,private_mm,completions",
+            "-internalize-public-api-list=step_entry,step_license,stats,private_mm,completions,loop_state",
             work / "inlined.bc", "-o", work / "local.bc")
-        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=asm",
-            work / "local.bc", "-o", work / "probe.s")
-        # Use the census's existing LLVM 18 ALU32 move spelling repair.
-        canonicalize_bpf_assembly(work / "probe.s")
-        run("llvm-mc", "-triple=bpf", "-mcpu=v3", "-filetype=obj",
-            work / "probe.s", "-o", out / "probe.o")
+        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+            work / "local.bc", "-o", out / "probe.o")
         if ir.stat().st_size < 1024 * 1024:
             shutil.copy(ir, out / "stepped.ll")
         stage = work / "root"

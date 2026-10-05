@@ -136,7 +136,10 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
       saved.push_back({unsigned(state.size() - 1), {}});
     }
   }
-  if (state.empty()) return false;
+  // A polling loop can keep all its state in memory and have no header PHIs.
+  // The invocation still needs a nonempty frame to record that the prelude
+  // has already run; no source value is invented or serialized.
+  if (fields.empty()) fields.push_back(Type::getInt8Ty(function.getContext()));
 
   SmallVector<Value *> invariants;
   SmallPtrSet<Value *, 16> found;

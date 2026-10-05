@@ -3,12 +3,9 @@
 from pathlib import Path
 import os
 import subprocess
-import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "tools/componentizer/function_route"))
-from entry import build_entry, checkpoint_entry  # noqa: E402
 SOURCE = r'''
 #include <stdint.h>
 uint64_t prelude;
@@ -22,6 +19,19 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t see
   do {
     seed = seed * UINT64_C(6364136223846793005) + factor;
     *result = seed;
+    --*remaining;
+  } while (*remaining);
+}
+'''
+STATELESS = r'''
+#include <stdint.h>
+uint64_t prelude;
+__attribute__((noinline))
+void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t seed) {
+  ++prelude;
+  ++remaining; ++result;
+  do {
+    *result = *result * UINT64_C(6364136223846793005) + (seed | 1);
     --*remaining;
   } while (*remaining);
 }
@@ -241,6 +251,19 @@ def run(*args, **kwargs):
     subprocess.run([str(arg) for arg in args], check=True, **kwargs)
 
 
+def checkpoint_entry(source, plugin, root, output):
+    run("opt", "-load-pass-plugin=" + str(plugin),
+        "-passes=p-loop-steps,verify", source, "-o", output,
+        env=dict(os.environ, P_LOOP_ROOT=root))
+
+
+def compile_entry(output, scalar=False):
+    # The fixed C fixture replaces the deleted Python product generator.
+    run("clang", "-O1", "-g", "-emit-llvm", "-c",
+        *(["-DSCALAR_RESULT"] if scalar else []),
+        ROOT / "experiments/p-planner/loop-steps/native-entry.c", "-o", output)
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="p-loop-steps-") as directory:
         out = Path(directory)
@@ -269,12 +292,10 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "baseline.o",
             out / "stepped.o", "-o", out / "compare")
         run(out / "compare")
-        # Use the production entry's pointer binding and scalar arguments on
-        # every resume; compare the entire updated memory with the original.
-        entry = build_entry((out / "source.ll").read_text(), "retry", "void",
-                            ["u64 *", "u64 *", "u64"])
-        (out / "entry.ll").write_text(entry)
-        run("llvm-link", out / "stepped.ll", out / "entry.ll",
+        # Bind the same fixture pointers on every resume; compare the entire
+        # updated memory with the original, including the prelude count.
+        compile_entry(out / "entry.bc")
+        run("llvm-link", out / "stepped.ll", out / "entry.bc",
             "-o", out / "entry-linked.bc")
         checkpoint_entry(out / "entry-linked.bc", out / "pass.so", "retry",
                          out / "entry-stepped.bc")
@@ -331,10 +352,8 @@ void ebpfos_function_output(uint64_t token, uint64_t value) {}
             "-o", out / "cfg.ll")
         run("clang", "-O1", "-c", out / "cfg-baseline.c",
             "-o", out / "cfg-baseline.o")
-        entry = build_entry((out / "cfg.ll").read_text(), "retry", "u64",
-                            ["u64 *", "u64 *", "u64", "u64"])
-        (out / "cfg-entry.ll").write_text(entry)
-        run("llvm-link", out / "cfg.ll", out / "cfg-entry.ll",
+        compile_entry(out / "cfg-entry.bc", scalar=True)
+        run("llvm-link", out / "cfg.ll", out / "cfg-entry.bc",
             "-o", out / "cfg-linked.bc")
         checkpoint_entry(out / "cfg-linked.bc", out / "pass.so", "retry",
                          out / "cfg-stepped.bc")
@@ -351,6 +370,32 @@ void ebpfos_function_output(uint64_t token, uint64_t value) {}
             "-o", out / "cfg-inlined.bc")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
             out / "cfg-inlined.bc", "-o", out / "cfg-bpf.o")
+        (out / "stateless.c").write_text(STATELESS)
+        (out / "stateless-baseline.c").write_text(
+            STATELESS.replace("retry", "baseline")
+                     .replace("prelude", "baseline_prelude"))
+        run("clang", "-O1", "-g", "-emit-llvm", "-c", out / "stateless.c",
+            "-o", out / "stateless.bc")
+        run("clang", "-O1", "-c", out / "stateless-baseline.c",
+            "-o", out / "stateless-baseline.o")
+        run("llvm-link", out / "stateless.bc", out / "entry.bc",
+            "-o", out / "stateless-linked.bc")
+        checkpoint_entry(out / "stateless-linked.bc", out / "pass.so", "retry",
+                         out / "stateless-stepped.bc")
+        run("llvm-dis", out / "stateless-stepped.bc", "-o", out / "stateless.ll")
+        if "alloca { i8 }" not in (out / "stateless.ll").read_text():
+            raise RuntimeError("memory-only retry did not use a one-byte marker")
+        run("clang", "-O2", "-c", out / "stateless-stepped.bc",
+            "-o", out / "stateless-stepped.o")
+        (out / "stateless-harness.c").write_text(
+            harness.replace("LOOP_ENTRY_DIFFERENTIAL_PASS", "LOOP_MEMORY_DIFFERENTIAL_PASS"))
+        run("clang", "-O2", out / "stateless-harness.c", out / "stateless-baseline.o",
+            out / "stateless-stepped.o", "-o", out / "stateless-compare")
+        run(out / "stateless-compare")
+        run("opt", "-passes=always-inline,verify", out / "stateless-stepped.bc",
+            "-o", out / "stateless-inlined.bc")
+        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+            out / "stateless-inlined.bc", "-o", out / "stateless-bpf.o")
         (out / "negative.ll").write_text(NEGATIVE)
         for root in ("pointer_state", "bounded", "loaded_snapshot", "nested_root"):
             env["P_LOOP_ROOT"] = root

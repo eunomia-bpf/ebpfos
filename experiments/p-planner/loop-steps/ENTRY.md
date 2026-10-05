@@ -1,5 +1,8 @@
 # Retry steps through the real-argument entry (2026-10-05)
 
+Historical integration: `bf36c005` removed this Python generator. The active
+C++ loop pass and fixed C test entries are described in [CPP.md](CPP.md).
+
 `tools/componentizer/function_route/entry.py --loop-plugin loop-steps.so`
 now runs `p-loop-steps` after argument binding/import lowering and before
 source inlining. Inlining carries entry pointer facts into the retry body.

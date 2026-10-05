@@ -6,14 +6,18 @@ scope, re-enters the provider on the same CPU, and holds one binding invocation
 and epoch lease until completion. There is no native fallback between steps.
 Kernel substrate: `322fa3491`, pushed before the parent gitlink.
 
-The real-argument entry generator now exposes `--loop-plugin`; see
-[entry integration and paired results](ENTRY.md). It preserves direct
-in-place arguments across resumes and rejects staged output storage.
+Loop splitting and completion guarding are entirely in `loop_steps.cpp`.
+Run the pass after the compiler has linked the real entry to its root, before
+inlining and BPF code generation. Python only orchestrates test commands.
+The deleted Python entry generator is not needed. The old integration is
+recorded in [ENTRY.md](ENTRY.md); it is historical, not a current CLI.
 
 The lowering handles one natural loop with a unique latch, no nested loops,
 and a void or integer result. Integer header PHIs and integer fields read
 from aggregate PHIs are saved. Pointer arguments and pure invariants are
-recomputed, including values used by post-loop processing. Exit merges retain
+recomputed, including values used by post-loop processing. Loops whose state
+lives entirely in memory use a one-byte continuation marker, with no saved
+source values. Exit merges retain
 the original values on paths that bypass the loop. Pointers and pre-loop
 memory snapshots are not serialized. ScalarEvolution-derived bounds are left
 for iterator lowering, which this pass does not implement.
@@ -41,11 +45,20 @@ See [multiple blocks and scalar returns](CFG.md) for the latest paired checks.
 
 ## Evidence and counts
 
-`test_loop_steps.py` differentially compares original and transformed native
-code on 1,000 inputs each for scalar and aggregate state. It covers chunk
-boundaries, recomputed pointer offsets, scalar invariants shared with initial
-PHI values, and a prelude that must run once. Bounded and pointer-state loops
-remain unchanged. Both transformed fixtures emit canonical BPF.
+`test_loop_steps.py` compares original and transformed native code on 5,000
+inputs across scalar, aggregate, memory-only, late-linked entry, and scalar
+return cases. Fixed C test entries are compiled by Clang; they are not
+production entry generators. It covers chunk boundaries, recomputed pointer
+offsets, early exits, final-only publication, and a prelude that must run once.
+Bounded and pointer-state loops remain unchanged. Objects are emitted directly
+by LLVM, without assembly or ELF rewriting.
+
+The latest memory-only KVM pair moves the diagnostic fixture from infinite
+loop rejection to stock admission and execution: **132 entries / 44 logical
+calls**, three steps per call. This is private per-CPU memory, not a new
+native function replacement. See [the C++ pass result](CPP.md). The unified
+cohort has no completed round yet; no compiled, admitted or running gain is
+claimed for it. The counts below belong to earlier diagnostic pipelines.
 
 The four-vCPU KVM pair uses the original canonical `set_dumpable` body from
 `/workspaces/canonical/20261004-f696333e3/linked-ir.bc`, after the existing
@@ -85,5 +98,5 @@ programs** (115 source-bearing, 106 probe-only); latest separate route:
 selection, and the pinned image lacks the step services: **no pinned-cohort
 compiled, admitted, or composed gain is claimed**. P's last full paired census
 remains 888/159 (`results/p-asm-xadd16-20261004/canonical-paired/`).
-Next: apply the root lowering through the typed entry pipeline on a newly
-matching image, then extend CFG/state handling to the other five loop roots.
+Next: apply the pass after C++ real-entry emission in R's unified pipeline,
+rank its first failures, then extend nested-loop state and bounded iterators.
