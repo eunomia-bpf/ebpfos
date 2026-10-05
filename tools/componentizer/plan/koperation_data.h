@@ -602,27 +602,82 @@ inline void emitSimple(StringRef directory) {
   write(directory,"koperation_cmp_mask.generated.h",compare);
 }
 
+struct PointerTagRecipe {
+  unsigned mask;
+  std::vector<EncodedInstruction> instructions;
+  SmallVector<uint8_t> native;
+  std::string semantic;
+  std::vector<std::string> proof;
+  StringRef requirement = "separate_typed_pointer_and_scalar_flags";
+};
+
+// The AND acts on the scalar half in RCX. The native ABI keeps the input
+// pointer unchanged; a source AND on a raw pointer grants no typed binding.
+inline ArrayRef<PointerTagRecipe> pointerTagRecipes() {
+  static const std::vector<PointerTagRecipe> rows = [] {
+    std::vector<PointerTagRecipe> result;
+    for (unsigned mask : {1U, 3U, 7U}) {
+      PointerTagRecipe row;
+      row.mask = mask;
+      std::string assembly = "movq %rdi, %rax\nmovq %rsi, %rcx\nandq $" +
+          std::to_string(mask) + ", %rcx\nmovq %rcx, (%rdx)";
+      row.instructions = encode(assembly);
+      if (row.instructions.size() != 4 || row.instructions[2].opcode != "AND64ri8")
+        report_fatal_error("pointer/tag opcode changed");
+      for (const auto &instruction : row.instructions)
+        row.native.append(instruction.bytes.begin(), instruction.bytes.end());
+      if (row.native.size() > 15)
+        report_fatal_error("pointer/tag native exceeds descriptor");
+      row.semantic = "ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&" +
+          std::to_string(mask);
+      row.proof = {"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)",
+                   "BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)",
+                   "BPF_ALU64_IMM(BPF_AND, BPF_REG_4, " + std::to_string(mask) + ")",
+                   "BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"};
+      result.push_back(std::move(row));
+    }
+    return result;
+  }();
+  return rows;
+}
+
+inline const PointerTagRecipe *lookupPointerTagOpcode(
+    const EncodedInstruction &instruction) {
+  if (instruction.opcode != "AND64ri8") return nullptr;
+  for (const auto &row : pointerTagRecipes()) {
+    const auto &bound = row.instructions[2];
+    if (instruction.bytes == bound.bytes) return &row;
+  }
+  return nullptr;
+}
+
+// Call while the MCContext is alive, after binding the scalar half to RCX
+// and establishing the separate typed pointer/flags representation.
+inline Expected<const PointerTagRecipe *> bindPointerTagMCInstruction(
+    const MCInst &instruction, const MCInstrInfo &info, MCCodeEmitter &emitter,
+    const MCSubtargetInfo &subtarget) {
+  auto encoded = encodeInstruction(instruction, info, emitter, subtarget);
+  if (!encoded) return encoded.takeError();
+  return lookupPointerTagOpcode(*encoded);
+}
+
 inline void emitPointerTags(StringRef directory) {
   std::string text=banner(); raw_string_ostream out(text);
   out << "struct ebpfos_ptr_tag_spec {\n\tu8 mask, native_len;\n\tu8 native[15], digest[SHA256_DIGEST_SIZE];\n\tstruct bpf_insn proof[4];\n};\nstatic const struct ebpfos_ptr_tag_spec ebpfos_ptr_tag_specs[] = {\n";
   json::Array manifest;
-  for (unsigned mask : {1U,3U,7U}) {
-    std::string assembly="movq %rdi, %rax\nmovq %rsi, %rcx\nandq $"+std::to_string(mask)+", %rcx\nmovq %rcx, (%rdx)";
-    auto instructions=encode(assembly);
-    if (instructions.size()!=4 || instructions[2].opcode!="AND64ri8") report_fatal_error("pointer/tag opcode changed");
-    SmallVector<uint8_t> native; json::Array encoded;
-    for (const auto &instruction:instructions) {
-      native.append(instruction.bytes.begin(),instruction.bytes.end());
+  for (const auto &row : pointerTagRecipes()) {
+    const auto &native = row.native;
+    const auto &semantic = row.semantic;
+    const auto &proof = row.proof;
+    unsigned mask = row.mask;
+    json::Array encoded;
+    for (const auto &instruction : row.instructions)
       encoded.push_back(json::Object{{"opcode",instruction.opcode},{"encoding",hex(instruction.bytes)}});
-    }
-    if (native.size()>15) report_fatal_error("pointer/tag native exceeds descriptor");
-    std::string semantic="ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&"+std::to_string(mask);
-    std::vector<std::string> proof={"BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)","BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)","BPF_ALU64_IMM(BPF_AND, BPF_REG_4, "+std::to_string(mask)+")","BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"};
     out << "\t{\n\t\t.mask = " << mask << ",\n\t\t.native_len = " << native.size() << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.digest = { " << cBytes(digest(semantic)) << " },\n\t\t.proof = { ";
     json::Array proofJson;
     for (unsigned i=0;i<proof.size();++i) { if (i) out << ", "; out << proof[i]; proofJson.push_back(proof[i]); }
     out << " },\n\t},\n";
-    manifest.push_back(json::Object{{"mask",mask},{"opcode","AND64ri8"},{"native",hex(native)},{"instructions",std::move(encoded)},{"semantic",semantic},{"semantic_sha256",hex(digest(semantic))},{"signature","ptr(ptr pointer,u64 flags,u64 *flags_out)"},{"source_requirement","separate_typed_pointer_and_scalar_flags"},{"proof",std::move(proofJson)}});
+    manifest.push_back(json::Object{{"mask",mask},{"opcode","AND64ri8"},{"native",hex(native)},{"instructions",std::move(encoded)},{"semantic",semantic},{"semantic_sha256",hex(digest(semantic))},{"signature","ptr(ptr pointer,u64 flags,u64 *flags_out)"},{"source_requirement",row.requirement},{"proof",std::move(proofJson)}});
   }
   out << "};\n";
   write(directory,"pointer_tag.generated.h",text);

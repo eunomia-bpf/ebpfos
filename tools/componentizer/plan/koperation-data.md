@@ -49,6 +49,19 @@ RDTSC and CR0/2/3/4/8 reads, CR3/4 writes and a symbolic CALL through MC objects
 it checks operand discrimination, the CR3 reload requirement and relocation
 rejection.
 
+For the already separate pointer/flags representation, P can use
+`bindPointerTagMCInstruction(instruction, info, emitter, subtarget)` while
+the MC context is alive. Normalize the scalar AND operands to RCX after
+establishing the [pointer-pair contract](../../../experiments/p-planner/kop-pointer-tags/interface.md).
+The result is an error for unresolved fixups, null for an unreviewed encoding,
+or a `PointerTagRecipe` containing mask 1, 3 or 7, the MC-encoded native
+sequence, four vanilla BPF proof instructions and the source requirement.
+Both operand width and register encoding must match. Pack the image's
+`bpf_ebpfos_kop_ptr_tag_parts` BTF ID with the returned mask as documented in
+that contract. `pointerTagRecipes()` is also the data emitter's catalog, so
+the binder and emitted data use the same recipes. This API establishes no
+typed pointer from a scalar or raw tagged word.
+
 P's control-register-read and INVLPG binders use this API through `asm_lifter::parse`'s
 optional `ParsedInstructionObserver`. The observer runs in the streamer's
 instruction callback with the live context, target, register/instruction

@@ -224,3 +224,46 @@ This is a build integration repair with no new opcode semantics or source
 lowering. No new canonical compilation was run; the last Q incremental
 replay remains **871 compiled / 146 ordinary admissions**. Measured movement:
 **roots unblocked +0, admissions +0, composed BusyBox functions +0**.
+
+## Pointer/tag recipes bind live MCInsts (2026-10-05)
+
+The C++ data emitter's pointer/tag definitions now live in a shared
+`PointerTagRecipe` catalog. `bindPointerTagMCInstruction` accepts P's live
+MCInst, encodes it with MCCodeEmitter and selects a recipe by opcode and
+complete operand encoding. It returns mask 1, 3 or 7, the bound native
+sequence, four vanilla BPF proof instructions and the existing
+`separate_typed_pointer_and_scalar_flags` requirement. The
+[P/Q note](../../../tools/componentizer/plan/koperation-data.md) records
+normalization to the scalar RCX half and the image-ID/mask payload interface.
+The native pointer is still copied unchanged; this API does not establish
+a typed pointer from an integer or prove tagged-memory writers/lifetimes.
+No new source lowering, native descriptor or verifier rule was added.
+
+All nineteen generator/binding host tests pass. The direct-MC test accepts
+three reviewed masks; rejects seven concrete wrong-mask, wrong-register or
+wrong-width encodings; and rejects an unresolved relocation. This exercises
+MCInst callers directly, without passing caller assembly through a parser.
+All eleven headers from canonical C++ data generation match recorded output
+byte-for-byte, and the pointer/tag manifest is unchanged.
+
+The emitted header was exercised in real four-vCPU KVM. All six positive
+programs pass the stock verifier and contain one expected native sequence
+per JIT. All 384 executions pass (three masks, map-value/task pointers,
+four CPUs, sixteen rounds); four negative cases remain rejected with
+errno 13/13/13/22. The unchanged image is Linux 7.1.8+, SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`;
+LLVM is 18.1.3. This is bounded primitive execution, not source substitution
+or a general proof of pointer-tag reconstruction.
+
+A fresh canonical inventory compared against the preceding recorded
+inventory covers all 1,031 roots with the same matching-image IDs and
+lowering table. Form and readiness records are identical: 893 roots still
+have an unmapped form in their same-IR closure, 138 have none, and 120
+blocking forms remain. No full codegen/admission/composed census was repeated.
+Measured movement: **roots unblocked +0; no admission or composed-function
+gain established**. The new interface does not itself lower source idioms.
+
+Raw compiler/data output, direct-MC test source, host tests, canonical reports
+and guest output: `results/q-kop-pointer-mc-20261005/`. Temporary image,
+VM filesystem and initramfs were removed; paired TSVs compressed. No removed
+Python generator was restored, copied or invoked.

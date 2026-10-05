@@ -67,6 +67,8 @@ class DataTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn('MCINST_BINDING_PASS reviewed=6 unreviewed=2 relocation_rejected=1',
                           result.stdout)
+            self.assertIn('POINTER_TAG_MCINST_PASS reviewed=3 unreviewed=7 relocation_rejected=1',
+                          result.stdout)
 
     def test_btf_bindings_come_from_the_mc_recipe_catalog(self):
         with (self.out/'btf-bindings.tsv').open() as stream:

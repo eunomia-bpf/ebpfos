@@ -70,5 +70,38 @@ int main() {
   if (result) return 1;
   std::string failure = toString(result.takeError());
   if (failure.find("unresolved fixups") == std::string::npos) return 1;
+
+  // Pointer/tag binding selects the existing mask by concrete AND encoding.
+  // It never accepts a different width, scratch register or mask by name.
+  auto tagInstruction = [&](StringRef name, StringRef scratch, int64_t mask) {
+    MCInst instruction;
+    instruction.setOpcode(opcode(name));
+    instruction.addOperand(MCOperand::createReg(reg(scratch)));
+    instruction.addOperand(MCOperand::createReg(reg(scratch)));
+    instruction.addOperand(MCOperand::createImm(mask));
+    return instruction;
+  };
+  auto bindTag = [&](const MCInst &instruction, unsigned expectedMask) {
+    auto result = koperation_data::bindPointerTagMCInstruction(
+        instruction, *info, *emitter, *subtarget);
+    if (!result) { errs() << toString(result.takeError()) << '\n'; return false; }
+    if (!expectedMask) return *result == nullptr;
+    return *result && (*result)->mask == expectedMask &&
+        (*result)->requirement == "separate_typed_pointer_and_scalar_flags" &&
+        (*result)->proof.size() == 4;
+  };
+  for (unsigned mask : {1U, 3U, 7U})
+    if (!bindTag(tagInstruction("AND64ri8", "RCX", mask), mask)) return 1;
+  for (int64_t mask : {0, 2, 15, -1})
+    if (!bindTag(tagInstruction("AND64ri8", "RCX", mask), 0)) return 1;
+  for (StringRef scratch : {"RAX", "RSI"})
+    if (!bindTag(tagInstruction("AND64ri8", scratch, 1), 0)) return 1;
+  if (!bindTag(tagInstruction("AND32ri8", "ECX", 1), 0)) return 1;
+  auto tagRelocation = koperation_data::bindPointerTagMCInstruction(
+      relocation, *info, *emitter, *subtarget);
+  if (tagRelocation) return 1;
+  if (toString(tagRelocation.takeError()).find("unresolved fixups") == std::string::npos)
+    return 1;
   std::cout << "MCINST_BINDING_PASS reviewed=6 unreviewed=2 relocation_rejected=1\n";
+  std::cout << "POINTER_TAG_MCINST_PASS reviewed=3 unreviewed=7 relocation_rejected=1\n";
 }
