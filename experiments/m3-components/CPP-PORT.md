@@ -263,7 +263,7 @@ Latest four-vCPU migration remains `results/m3-tag-contract-20261005/kvm/`:
 16 live buffers and normal/fault rollback. Arena compatibility provides
 isolation, not verification of the migrated graph.
 
-## Current canonical census (2026-10-05)
+## Canonical census 6506 (2026-10-05)
 
 The C++ port is complete. The coordinator repinned the measured image and
 BusyBox set to `20261005-6506dee40` (990 functions). The new orchestration
@@ -312,3 +312,47 @@ The earlier four-vCPU live migration/rollback remains the execution evidence,
 now archived in `results/m3-tag-contract-20261005.tar.gz`, member
 `m3-tag-contract-20261005/kvm/guest.log`. It has not been rerun on this new pin.
 Arena compatibility provides isolation, not verification of the migrated graph.
+
+## Retaining census input across repins (2026-10-05)
+
+The coordinator repinned the canonical image/set to `20261005-d93da09c4`,
+with 1,028 measured functions. The runner previously saved canonical.json
+but placed the measured list in the reused build directory: the captured pin
+referenced a missing file in its raw directory, and a later run overwrote the
+list. The runner now retains the small TSV beside the captured pin and makes
+its `functions` path resolve there. Replaying the captured pin into a fresh
+directory preserves the list byte for byte. This is orchestration only; all
+component/type/ownership and migration production remains in C++/LLVM/libbpf.
+No removed Python generator is restored, copied or invoked.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-d93d-20261005
+```
+
+The complete C++ census passed on the new matching IR/BTF/ELF. Compared with
+the previous 990-function pin:
+
+| Measurement | Previous | New | Delta |
+| --- | ---: | ---: | ---: |
+| Components | 1,608 | 1,608 | 0 |
+| Typed / unresolved imports | 17,099 / 213 | 17,099 / 213 | 0 |
+| BusyBox functions assigned | 566 / 990 | 587 / 1,028 | +21 assigned |
+| Published field rows | 9,734 | 9,735 | +1 |
+| Field owner candidates | 6,459 | 6,460 | +1 |
+| Ambiguous field rows | 2,400 | 2,400 | 0 |
+| Fields without writers | 875 | 875 | 0 |
+
+The extra field is `ebpfos_component_call.step_active` from the native image;
+its layout hash changes from `7e99017928f8eb2f4298169c0d543e2b46c794c78f1e79e38b70ddb01093209f`
+to `d6269460775277f75975042d1915a29fc17aa68fc4e96bc3c1c2b497d53d4d6b`.
+The C++ tools discover its writer and refresh all seven published fields of
+that object version. U/LK consumers must regenerate declarations against it.
+No ambiguous owner is selected. The assignment delta reflects the new
+measured image/cohort. No compiler admission or composed running gain was
+measured; the prior four-vCPU migration evidence remains historical.
+
+Raw builds, pass and publisher logs, retained list, snapshot replay check and
+output audit: `results/m3-census-d93d-20261005/` (about 148 KiB). Full facts and
+JSON remain in the same reused `.build/` directories; no kernel build, image
+or IR copy is added. `census.json` contains the numeric comparison.

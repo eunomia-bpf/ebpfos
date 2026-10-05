@@ -31,11 +31,15 @@ reusable build directory; raw result logs stay in `results/`.
 
 ```sh
 python3 experiments/m3-components/rerun.py \
-  --run results/m3-census-6506-20261005
+  --run results/m3-census-d93d-20261005
 ```
 
 The runner builds and invokes the C++ tools, snapshots the measured function
-list, and refreshes the generated manifest, field table and reports. It reuses
+list beside the captured `canonical.json` in the run directory, and refreshes
+the generated manifest, field table and reports. The captured pin resolves its
+own list after the coordinator changes the canonical set. Pass it with
+`--canonical` and a fresh `--run` directory to replay that cohort; `--out` can
+place replay reports in a build directory. The runner reuses
 `.build/m3-cpp-port` and `.build/m3-discovery-inputs`, removing prior M3 TSV
 facts before analyzing the selected IR. Python handles subprocesses,
 compression and report rendering; discovery, BTF versions and field ownership

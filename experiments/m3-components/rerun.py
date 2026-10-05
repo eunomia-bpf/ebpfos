@@ -14,6 +14,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def snapshot_pin(canonical, run):
+    pin = json.loads(canonical.read_text())
+    functions = run / 'busybox.tsv'
+    shutil.copyfile(canonical.parent / pin['functions'], functions)
+    # The captured pin must resolve its own list after the next canonical repin.
+    pin['functions'] = functions.name
+    (run / 'canonical.json').write_text(json.dumps(pin, indent=2) + '\n')
+    return pin, functions
+
+
 def write_census(pin, run, out, before, after, fields):
     # Per-component membership lists already live in the manifest and TSVs.
     before = {key: value for key, value in before.items() if type(value) is int}
@@ -46,10 +56,8 @@ def main():
                               (args.work, args.inputs, args.out, args.run))
     for directory in (work, inputs, out, run):
         directory.mkdir(parents=True, exist_ok=True)
-    pin = json.loads(args.canonical.read_text())
-    (run / 'canonical.json').write_text(json.dumps(pin, indent=2) + '\n')
-    # Snapshot the measured function list; do not copy large IR or image files.
-    shutil.copyfile(args.canonical.parent / pin['functions'], work / 'busybox.tsv')
+    # Keep only the small measured list with raw results, not the IR or image.
+    pin, functions = snapshot_pin(args.canonical, run)
     before = {}
     if (out / 'manifest.json.gz').exists():
         with gzip.open(out / 'manifest.json.gz', 'rt') as stream:
@@ -85,7 +93,7 @@ def main():
     manifest = work / 'manifest.json'
     invoke('discovery', [work / 'discover', '--ownership', inputs / 'ownership',
                         '--ops', inputs / 'ops-callback', '--btf', pin['btf'],
-                        '--elf', pin['vmlinux'], '--busybox', work / 'busybox.tsv',
+                        '--elf', pin['vmlinux'], '--busybox', functions,
                         '--out', manifest])
     field_summary = run / 'field-summary.json'
     invoke('field-ownership', [work / 'field-ownership', '--manifest', manifest,
