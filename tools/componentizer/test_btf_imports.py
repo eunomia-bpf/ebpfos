@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import struct
 from pathlib import Path
 import subprocess
 import tempfile
@@ -222,6 +223,11 @@ def main():
 struct key { long value; struct key *next; };
 struct detail { long value; };
 int forward_parameter(struct key *p, const struct detail *q, int n) { return p->value + q->value + n; }
+void ignored_parameter(struct detail *p, struct detail *q) { __asm__ volatile("" ::: "memory"); }
+void forwards_ignored(struct detail *p, struct detail *q) { ignored_parameter(p, q); }
+long mixed_parameter(struct detail *p, struct detail *unused) { return p->value; }
+void explicit_ignored(struct detail *p __attribute__((btf_decl_tag("arg:untrusted")))) { }
+__attribute__((nonnull(1))) void nonnull_ignored(struct detail *p) { }
 ''')
         (out / 'definition-source.c').write_text('''
 struct key;
@@ -230,6 +236,11 @@ int forward_parameter(struct key *p __attribute__((btf_decl_tag("source_paramete
     const struct detail *q __attribute__((btf_decl_tag("detail_parameter"))), int n) {
   return (p != 0) + q->value + n;
 }
+__attribute__((noinline)) void ignored_parameter(struct detail *p, struct detail *q) { __asm__ volatile("" ::: "memory"); }
+void forwards_ignored(struct detail *p, struct detail *q) { ignored_parameter(p, q); }
+long mixed_parameter(struct detail *p, struct detail *unused) { return p->value; }
+void explicit_ignored(struct detail *p __attribute__((btf_decl_tag("arg:untrusted")))) { }
+__attribute__((nonnull(1))) void nonnull_ignored(struct detail *p) { }
 ''')
         run('clang', '-O1', '-g', '-target', 'bpf', '-c',
             out / 'definition-native.c', '-o', out / 'definition-native.o')
@@ -258,18 +269,28 @@ int forward_parameter(struct key *p __attribute__((btf_decl_tag("source_paramete
         admitted = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
             out / 'definition-admission.bc', '-o', out / 'definition-contract.bc',
             env=definition_env).stdout)
-        assert admitted['prototypes'] == 1 and admitted['call_parameters'] == 2, admitted
+        assert admitted['prototypes'] == 1 and admitted['call_parameters'] == 4, admitted
+        assert admitted['unused_pointer_operands'] == 2, admitted
         run(out / 'inspect', '--check-definition-variables', out / 'definition-contract.bc')
         repeated = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
             out / 'definition-contract.bc', '-o', out / 'definition-contract-twice.bc',
             env=definition_env).stdout)
         assert repeated['prototypes'] == 0 and repeated['call_parameters'] == 0, repeated
+        assert repeated['unused_pointer_operands'] == 0, repeated
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
             out / 'definition-contract.bc', '-o', out / 'definition-contract.o')
         tags = {t['name'] for t in btf_types(out / 'definition-contract.o').values() if t['kind'] == 17}
         assert {'source_parameter', 'detail_parameter', 'arg:untrusted'} <= tags, tags
+        types = btf_types(out / 'definition-contract.o')
+        for name, indices in {'ignored_parameter': set(), 'forwards_ignored': set(),
+                              'mixed_parameter': {0}, 'explicit_ignored': {0},
+                              'nonnull_ignored': {0}}.items():
+            ident = next(i for i, t in types.items() if t['kind'] == 12 and t['name'] == name)
+            actual = {struct.unpack('<i', t['payload'])[0] for t in types.values()
+                      if t['kind'] == 17 and t['target'] == ident and t['name'] == 'arg:untrusted'}
+            assert actual == indices, (name, actual, indices)
         print(json.dumps(reports))
-        print('Erased imports and forward-only definition parameters recovered from matching BTF; repeat is idempotent; executable bytes unchanged')
+        print('Erased imports and forward-only definition parameters recovered from matching BTF; repeat is idempotent; non-admission executable bytes unchanged; unused admission operands canonicalized with native signatures intact')
 
 
 if __name__ == '__main__':

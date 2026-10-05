@@ -100,6 +100,16 @@ Standalone value descriptions still require the complete graph comparison.
 Existing argument contracts are retained; anonymous, erased and incompatible
 pointees are skipped. The tag grants no pointer trust, ownership or write
 permission, and the stock checker validates callers and field accesses.
+Unused pointer parameters keep their complete native BTF signature but receive
+no generated non-null `arg:untrusted` contract. The C++ pass follows direct
+argument forwarding through defined callees; dereferences, comparisons,
+unknown calls and other uses retain the ordinary contract. Direct compiled
+calls pass NULL for an unused pointer operand, avoiding stock's whole-record
+memory-argument check without removing the published argument. Explicit source
+argument contracts, LLVM non-null/dereferenceable parameters and by-value
+copies remain unchanged. Reports distinguish `unused_pointer_operands` from
+new `call_parameters` tags. This is a dead-argument compiler optimization;
+the stock verifier checks the resulting program normally.
 This runs automatically in `ebpfos-btf-types`; the separate
 `ebpfos-btf-call-types` pass applies only the call descriptions.
 See the [global-call measurement](../../experiments/v-verifier/BTF-CALL-TYPES.md).
@@ -120,8 +130,9 @@ No pointer trust, write permission or enclosing-allocation extent is inferred.
 See the [paired d93 measurement](../../experiments/v-verifier/BTF-D93-CONTEXT.md).
 
 The additional value/access metadata is an analysis interface; no
-stock-verifier refinement consumes it yet. The pass does not change executable
-instructions. The prepared unified recipe runs
+stock-verifier refinement consumes it yet. Type recovery itself changes only
+descriptions; the admission-module dead-argument rule above can change direct
+call operands. The prepared unified recipe runs
 it on each available cut unit before entry generation and again after indirect
 dispatch, before private ABI packing. `pre_entry_steps` carries the first
 invocation; `EBPFOS_TYPE_BTF` uses the recipe's matching BTF input. Python only

@@ -607,7 +607,7 @@ static bool incompleteDefinitionParameter(ImageTypes &types, unsigned id,
       record->getName()==types.image.name(types.image.strip(pointer->type));
 }
 
-static unsigned callParameters(Module &module, ImageTypes &types);
+static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused);
 
 // Completing a definition prototype must also update its parameter variables.
 // BTF declaration tags are attached to those nodes; leaving their old types
@@ -940,15 +940,15 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         }
       }
     }
-    unsigned callTypes=callParameters(module,types);
-    changed |= callTypes!=0;
+    unsigned unused=0,callTypes=callParameters(module,types,unused);
+    changed |= callTypes!=0 || unused!=0;
     debug.finalize();
     if ((recovered || imports || globals) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_import_types",globals},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"field_accesses",fields},{"container_relations",containers},
-        {"call_parameters",callTypes}})<<'\n';
+        {"call_parameters",callTypes},{"unused_pointer_operands",unused}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -960,7 +960,50 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
 // no trust or write permission, and the verifier still checks every caller.
 // Apply this to native-ABI exports and matching original global definitions
 // in their admission module, not arbitrary pointers from value analysis.
-static unsigned callParameters(Module &module, ImageTypes &types) {
+static bool observesArgument(Argument &argument) {
+    SmallVector<Argument *,8> pending{&argument};
+    SmallPtrSet<Argument *,32> seen;
+    while (!pending.empty()) {
+      Argument *next=pending.pop_back_val();
+      if (!seen.insert(next).second)continue;
+      if (next->hasNonNullAttr() || next->getDereferenceableBytes() ||
+          next->hasByValAttr() || next->hasInAllocaAttr() ||
+          next->hasPreallocatedAttr())return true;
+      if (auto *scope=next->getParent()->getSubprogram())
+        for (DINode *node:scope->getRetainedNodes()) {
+          auto *variable=dyn_cast<DILocalVariable>(node);
+          if (!variable || variable->getArg()!=next->getArgNo()+1)continue;
+          if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
+            for (const MDOperand &operand:array->operands()) {
+              auto *tag=dyn_cast_or_null<MDNode>(operand.get());
+              if (!tag || tag->getNumOperands()!=2)continue;
+              auto *kind=dyn_cast<MDString>(tag->getOperand(0));
+              auto *value=dyn_cast<MDString>(tag->getOperand(1));
+              if (kind && value && kind->getString()=="btf_decl_tag" &&
+                  value->getString().starts_with("arg:"))return true;
+            }
+        }
+      for (Use &use:next->uses()) {
+        if (isa<DbgVariableIntrinsic>(use.getUser()))continue;
+        auto *call=dyn_cast<CallBase>(use.getUser());
+        if (!call || !call->isArgOperand(&use))return true;
+        auto *callee=call->getCalledFunction();
+        unsigned index=call->getArgOperandNo(&use);
+        // A by-value call reads the argument before entering its callee.
+        // Declarations, indirect calls and all non-forwarding uses also
+        // need their ordinary pointer contract.
+        if (!callee || callee->isDeclaration() || index>=callee->arg_size() ||
+            call->paramHasAttr(index,Attribute::NonNull) ||
+            call->paramHasAttr(index,Attribute::Dereferenceable) ||
+            call->paramHasAttr(index,Attribute::ByVal) ||
+            callee->getArg(index)->hasByValAttr())return true;
+        pending.push_back(callee->getArg(index));
+      }
+    }
+    return false;
+}
+
+static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     auto &context=module.getContext();unsigned tagged=0;
     bool admissionModule=false;
     for (Function &root:module)
@@ -1048,6 +1091,26 @@ static unsigned callParameters(Module &module, ImageTypes &types) {
                 value->getString().starts_with("arg:");
           }
         if (existing) {retained.push_back(node);continue;}
+        // Stock arg:untrusted excludes NULL. An unused pointer needs no
+        // record access contract. Keep the published native signature, but
+        // canonicalize direct compiled-call operands to NULL so stock's
+        // generic memory-argument check need not read the unused record.
+        // Source contracts and all observable uses remain unchanged.
+        if (!observesArgument(*function.getArg(index-1))) {
+          for (User *user:function.users()) {
+            auto *call=dyn_cast<CallBase>(user);
+            if (!call || call->getCalledFunction()!=&function)continue;
+            unsigned argument=index-1;
+            if (call->paramHasAttr(argument,Attribute::NonNull) ||
+                call->paramHasAttr(argument,Attribute::Dereferenceable) ||
+                call->paramHasAttr(argument,Attribute::ByVal))continue;
+            auto *value=ConstantPointerNull::get(cast<PointerType>(function.getArg(argument)->getType()));
+            if (call->getArgOperand(argument)!=value) {
+              call->setArgOperand(argument,value);++unused;
+            }
+          }
+          retained.push_back(node);continue;
+        }
         annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
@@ -1070,10 +1133,10 @@ struct CallTypes : PassInfoMixin<CallTypes> {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-call-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
-    unsigned tagged=callParameters(module,types);
+    unsigned unused=0,tagged=callParameters(module,types,unused);
     if (verifyModule(module,&errs()))report_fatal_error("invalid BTF call argument descriptions");
-    outs()<<json::Value(json::Object{{"call_parameters",tagged}})<<'\n';
-    return tagged ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    outs()<<json::Value(json::Object{{"call_parameters",tagged},{"unused_pointer_operands",unused}})<<'\n';
+    return tagged || unused ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 

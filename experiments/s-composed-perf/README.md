@@ -17,6 +17,98 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Unused pointer contracts on the matching BusyBox image (2026-10-05)
+
+The full-signature slot, native lease and fault path are already published;
+R/I retain the [existing binding interface](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+This step fixes the **17 remaining native fallbacks** in the latest completed
+R set with one C++ LLVM rule, without changing the kernel or native image.
+The compiler unnecessarily gave unused pointer arguments the stock
+`arg:untrusted` contract, which excludes NULL. The native bridge correctly
+supplied the NULL bitmap, and L1 correctly rejected those calls against the
+checked global export. Removing the tag alone failed stock verification:
+its generic memory-argument check tried to read the whole unused struct,
+including a pointer member. That rejected attempt is retained in the raw logs.
+
+The compiler now follows argument uses through direct calls to defined
+callees. An unused pointer keeps its complete native BTF/C signature, receives
+no generated non-null tag, and direct compiled calls pass NULL for that unused
+operand. Dereferences, comparisons, unknown/indirect calls and other uses
+retain their ordinary contracts. Explicit source argument tags, LLVM
+non-null/dereferenceable requirements and by-value copies remain intact.
+Stock verification checks the actual resulting program; no scalar-pointer
+conversion, verifier change, hand-written replacement or signature list is
+introduced. The diagnosed function is the original source-derived weak
+`sigaction_compat_abi` definition, not a separately written body.
+
+**Paired four-vCPU KVM, identical retained R image and loader:**
+
+| Accepted provider set | Baseline | New compiler rule |
+| --- | ---: | ---: |
+| Built / stock admitted / reloaded / bound | 19 / 19 / 19 / 19 | 19 / 19 / 19 / 19 |
+| Exercised / clean running | 17 / **16** | 17 / **17** |
+| Accepted-set load / bind failures | 0 / 0 | 0 / 0 |
+| Native fallbacks | **17** | **0** |
+| `sigaction_compat_abi` compiled calls | 2 | **19** |
+| Total compiled calls | 1,802 | 4,666 |
+| BusyBox output equals native / first divergence | yes / -1 | yes / -1 |
+
+All 19 providers are rebuilt from their original cut units with the existing
+unified `build_one` pipeline; the only compiler change relative to R's frozen
+recipe is the BTF pass above. The candidate set is stock-loaded in a separate
+guest before all accepted objects are reloaded, bound and exercised together.
+The final compiler rebuild reproduces all 19 executed ELFs byte for byte.
+Executable sections change only in the two providers with unused native
+pointers: the affected signal function and the disabled rseq syscall stub;
+the latter retains its native `-ENOSYS` result.
+Both composed guests exit zero, and native before/after-unbind controls match
+with zero bindings left. Total calls vary with background kernel activity;
+only the **2 -> 19** calls in the affected function and **17 -> 0** fallback
+movement are attributed to this fix. `kernfs_active` and
+`tracefs_d_revalidate` remain bound but unexercised.
+
+R's preceding full **994-root / 106,494-event** matching-image round built
+**751**, admitted/bound **19**, exercised **17**, and ran **16** without fallback
+(`results/r-unified-6dff-20261005.tar.gz`). This accepted-set rerun moves clean
+running **16 -> 17 (+1)**, admission **19 -> 19 (+0)**. It does not recompile
+the other 975 roots or claim new full-cohort admissions. The latest pinned
+1,031-signature slot census remains **976 accepted models (+0)**, with
+28 non-struct pointer returns, nine aggregate returns and 18 missing FUNCs;
+model coverage is not verifier admission or execution.
+
+No timing is performed in this compiler-correctness run. The latest valid S
+HPET complete-bridge measurements remain **31.199 ns scalar / 53.272 ns packed**
+on the separate S #84 image, with overlapping control ranges and no established
+speedup. Its [isolated stage measurements](#size-checked-native-contexts-from-btf-2026-10-05)
+remain gate/epoch **13.616 ns**, accounting **11.313 ns**, scope **5.178 ns**,
+held JIT **5.737 ns**; these loops are not additive attribution. Those costs
+are still above the historical 13–14 ns in-program reference. This step's
+measured improvement is composed breadth and elimination of fallback.
+
+**R / I:** rebuild the BTF pass and replace it in both `pre_entry_steps` and
+the later `ebpfos-btf-types` step. The current NULL-aware native bridge and
+slot API already work on this image; no native-image rebuild or new entry
+format is required for this fix. Full-round codegen/admission changes remain
+for R's next unified round. Four host suites pass: type recovery, imports,
+source-record matching and globals. The import regression checks unused and
+forwarded arguments, mixed used/unused arguments, preserved explicit and
+LLVM non-null contracts, and repeat-pass idempotence.
+
+Linux **7.1.8**, kernel **`6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0`**,
+frozen compiler **`cabdff8f5a6e2baf015c43435986b1376e27e805`** plus this rule,
+LLVM **18.1.3**, four vCPUs / 3 GiB / KVM. Image SHA-256
+`fe1c96e094658c523ae17f3883a434447fa567cd4a10b4c72145873c7e09fbd1`;
+executed verifier source SHA-256
+`54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1`.
+Raw stock and composed transcripts, object hashes/disassembly/BTF, compiler
+reports/configuration, the rejected tag-only attempt and a repaired subset
+report invocation are in **`results/s-unused-pointer-contract-20261005.tar.gz`**.
+The initial baseline guest completed correctly; its reporter was supplied
+the full prior load table for a 19-row subset, then replayed with the matching
+filtered table without rerunning the guest. No image or IR is in the archive.
+One S kernel variant is retained, completed results are compressed, and the
+small provider build lives under `.build/tools/s-direct-slot/unused-contract`.
+
 ### Size checked native contexts from BTF (2026-10-05)
 
 Kernel **`dd9ff6c42`** removes unused argument-slot work from the full-BTF
@@ -85,7 +177,7 @@ ranges include negative paired slopes from noise and must not be interpreted
 as physical negative stage costs. Both gate/epoch and accounting remain
 substantial costs.
 
-**Latest completed matching BusyBox remains the c775 round:** **747 built /
+**At this preceding step, matching BusyBox was the c775 round:** **747 built /
 19 admitted, reloaded and bound / 17 exercised / 16 clean running**, **3,881
 compiled calls / 17 old-image native fallbacks**, identical stdout and **zero
 accepted-set reload/bind failures**. This S change moves the main count **+0**.

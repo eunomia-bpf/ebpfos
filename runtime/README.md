@@ -85,6 +85,20 @@ ownership, steps, drain and rollback. Packed bridge medians are
 controls; overlapping ranges establish no causal speedup. Coverage remains
 **976/1,031**. [S's measurements](../experiments/s-composed-perf/README.md#size-checked-native-contexts-from-btf-2026-10-05)
 include the complete compiler bridge and isolated stages.
+
+R / I: the remaining 17 NULL-input fallbacks on the frozen `6dffecb30`
+BusyBox image come from generated `arg:untrusted` tags on unused pointer
+arguments, not a missing native lease service. Rebuild `btf-types.so` from
+`tools/componentizer/btf_type_pass.cpp` and use it in both the recipe's
+pre-entry and later BTF-recovery steps. The pass keeps the native signature,
+avoids imposing a non-null contract on unused parameters, and passes NULL for
+unused direct compiled-call operands. Source contracts and observable pointer
+uses are preserved. All 19 accepted providers rebuilt through the existing
+unified pipeline load and bind on that same image: **17 exercised / 17 clean
+running / zero fallbacks**, versus 16 clean / 17 fallbacks. Both BusyBox outputs
+match native; publication and post-unbind controls pass. There is no new slot,
+fault or entry ABI to integrate. [S's paired result](../experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05)
+includes the rejected tag-only attempt and the stock verifier logs.
 Native bridges emitted during normal Clang compilation use:
 
 ```c
