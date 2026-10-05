@@ -16,6 +16,10 @@ __attribute__((noinline)) long scalar(signed char a, unsigned short b, unsigned 
 }
 __attribute__((noinline)) void effect(long n) { observed = n; }
 __attribute__((noinline)) int *pointer(int *p) { observed = *p; return p; }
+struct node { unsigned long value; struct node *next; };
+__attribute__((noinline)) struct node *borrowed(struct node *p, int choose) {
+    return choose ? p : (void *)0;
+}
 struct pair { unsigned long first, second; };
 __attribute__((noinline)) unsigned long aggregate(struct pair p, unsigned long n) {
     observed = p.first - p.second + n; return observed;
@@ -53,6 +57,48 @@ int main(int argc, char **argv) {
 }
 '''
 
+POINTER_CHECK = r'''
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <string.h>
+int main(int argc, char **argv) {
+    if (argc != 2) return 1;
+    struct bpf_object *object = bpf_object__open_file(argv[1], 0);
+    if (libbpf_get_error(object)) return 2;
+    struct bpf_map *map = bpf_object__find_map_by_name(object,"ebpfos_result");
+    if (!map || bpf_map__type(map)!=BPF_MAP_TYPE_PERCPU_ARRAY ||
+        bpf_map__max_entries(map)!=1 || bpf_map__value_size(map)!=8) return 3;
+    const struct btf *btf=bpf_object__btf(object);
+    const struct btf_type *value=btf__type_by_id(btf,bpf_map__btf_value_type_id(map));
+    if (!btf_is_struct(value) || btf_vlen(value)!=1 || btf_member_bit_offset(value,0)) return 4;
+    const struct btf_type *pointer=btf__type_by_id(btf,btf_members(value)[0].type);
+    if (!btf_is_ptr(pointer)) return 5;
+    const struct btf_type *tag=btf__type_by_id(btf,pointer->type);
+    if (!btf_is_type_tag(tag) || strcmp(btf__name_by_offset(btf,tag->name_off),"kptr_untrusted")) return 6;
+    const struct btf_type *node=btf__type_by_id(btf,tag->type);
+    if (!btf_is_struct(node) || node->size!=16 || btf_vlen(node)!=2 ||
+        strcmp(btf__name_by_offset(btf,node->name_off),"node")) return 7;
+    const struct btf_type *next=btf__type_by_id(btf,btf_members(node)[1].type);
+    if (!btf_is_ptr(next) || next->type!=tag->type) return 8;
+    int helper=btf__find_by_name_kind(btf,"ebpfos_typed_body",BTF_KIND_FUNC);
+    if (helper<0 || btf_vlen(btf__type_by_id(btf,helper))!=BTF_FUNC_STATIC) return 9;
+    if (btf__find_by_name_kind(btf,"ebpfos_function_entry",BTF_KIND_FUNC)>=0) return 10;
+    /* libbpf changes extern FUNC linkage in its working BTF during open. */
+    struct btf *raw=btf__parse(argv[1],0);
+    if (libbpf_get_error(raw)) return 15;
+    btf=raw;
+    int capture=btf__find_by_name_kind(btf,"bpf_ebpfos_component_pointer_result",BTF_KIND_FUNC);
+    if (capture<0 || btf_vlen(btf__type_by_id(btf,capture))!=BTF_FUNC_EXTERN) return 11;
+    const struct btf_type *proto=btf__type_by_id(btf,btf__type_by_id(btf,capture)->type);
+    if (proto->type || btf_vlen(proto)!=2) return 12;
+    const struct btf_type *aux=btf__type_by_id(btf,btf_params(proto)[1].type);
+    if (!btf_is_ptr(aux)) return 13;
+    aux=btf__type_by_id(btf,aux->type);
+    if (!btf_is_struct(aux) || strcmp(btf__name_by_offset(btf,aux->name_off),"bpf_prog_aux")) return 14;
+    btf__free(raw);bpf_object__close(object);return 0;
+}
+'''
+
 
 def run(*args, **kwargs):
     return subprocess.run(list(map(str, args)), check=True, capture_output=True, text=True, **kwargs)
@@ -75,7 +121,7 @@ class PublishTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def emit(self, name):
+    def emit_bitcode(self, name):
         env = {**self.env, 'EBPFOS_ROUTE_SYMBOL': name}
         output = self.work / (name + '.bc')
         run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_entry.so'),
@@ -84,8 +130,12 @@ class PublishTest(unittest.TestCase):
                      '-passes=ebpfos-route-publish-entry,verify', output, '-o', output, env=env)
         run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_entry.so'),
             '-passes=ebpfos-route-validate-entry,verify', '-disable-output', output, env=env)
+        return output, json.loads(result.stdout)[name]
+
+    def emit(self, name):
+        output, info = self.emit_bitcode(name)
         run('clang', '-shared', '-fPIC', output, '-o', output.with_suffix('.so'))
-        return ctypes.CDLL(str(output.with_suffix('.so'))), json.loads(result.stdout)[name]
+        return ctypes.CDLL(str(output.with_suffix('.so'))), info
 
     def test_scalar_result_is_native_long_and_load_root_returns_only_zero(self):
         lib, info = self.emit('scalar')
@@ -103,20 +153,31 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(info['entry'], 'ebpfos_program')
         self.assertEqual(info['argument_words'], 3)
 
-    def test_void_and_pointer_results_preserve_actual_types(self):
+    def test_void_result_preserves_actual_type(self):
         lib, _ = self.emit('effect')
         lib.ebpfos_function_entry.argtypes = [ctypes.c_long]
         lib.ebpfos_function_entry.restype = None
         lib.ebpfos_function_entry(1 << 41)
         self.assertEqual(ctypes.c_long.in_dll(lib, 'observed').value, 1 << 41)
-        lib, _ = self.emit('pointer')
-        lib.ebpfos_function_entry.argtypes = [ctypes.POINTER(ctypes.c_int)]
-        lib.ebpfos_function_entry.restype = ctypes.c_void_p
-        value = ctypes.c_int(-123)
-        self.assertEqual(lib.ebpfos_function_entry(ctypes.byref(value)), ctypes.addressof(value))
-        frame = (ctypes.c_uint64 * 1)(ctypes.addressof(value))
-        self.assertEqual(lib.ebpfos_program(frame), 0)
-        self.assertEqual(ctypes.c_long.in_dll(lib, 'observed').value, -123)
+
+    def test_nonstruct_pointer_result_is_explicitly_unsupported(self):
+        with self.assertRaises(subprocess.CalledProcessError) as failure:
+            self.emit_bitcode('pointer')
+        self.assertIn('publish_entry_nonstruct_pointer_result',failure.exception.stderr)
+
+    def test_borrowed_pointer_channel_has_complete_recursive_native_btf(self):
+        output, info = self.emit_bitcode('borrowed')
+        self.assertEqual(info['entry_mode'],'typed-pointer-context')
+        self.assertEqual(info['typed_entry'],'ebpfos_typed_body')
+        run('opt','-passes=internalize,globaldce,verify',
+            '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license', output,'-o',output)
+        obj=self.work/'pointer-program.o'
+        run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,'-o',obj)
+        (self.work/'pointer-check.c').write_text(POINTER_CHECK)
+        run('clang','-I', ROOT/'kernel/tools/lib',self.work/'pointer-check.c',
+            '-L',ROOT/'.build/libbpf-syscall-probe/build','-lbpf',
+            '-Wl,-rpath,'+str(ROOT/'.build/libbpf-syscall-probe/build'),'-o',self.work/'pointer-check')
+        run(self.work/'pointer-check',obj)
 
     def test_by_value_pair_is_decoded_in_btf_order(self):
         lib, info = self.emit('aggregate')

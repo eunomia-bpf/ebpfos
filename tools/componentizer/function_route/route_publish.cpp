@@ -1,15 +1,96 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Stock tracing admission root. The component export keeps its native ABI.
 #include "route_btf.h"
+#include "route_result_types.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <cstdlib>
 using namespace llvm;
 namespace {
+static DICompositeType *emptyRecord(DIBuilder &debug,DIFile *file,StringRef name) {
+  return debug.createStructType(file,name,file,0,0,0,DINode::FlagZero,nullptr,debug.getOrCreateArray({}));
+}
+static Function *service(Module &module,DIBuilder &debug,DISubprogram *owner,StringRef name,
+                         Type *result,ArrayRef<Type *> arguments,ArrayRef<Metadata *> description,
+                         ArrayRef<StringRef> names) {
+  auto *shape=FunctionType::get(result,arguments,false);
+  auto *function=module.getFunction(name);
+  if (function) {
+    if (function->getFunctionType()!=shape) report_fatal_error("publish_entry_service_type_mismatch");
+    return function;
+  }
+  function=Function::Create(shape,GlobalValue::ExternalLinkage,name,module);
+  function->setSection(".ksyms");
+  auto *sp=debug.createFunction(owner->getScope(),name,name,owner->getFile(),0,
+      debug.createSubroutineType(debug.getOrCreateTypeArray(description)),0,DINode::FlagPrototyped,
+      DISubprogram::SPFlagZero);
+  function->setSubprogram(sp);
+  for (unsigned i=0;i<names.size();i++) {
+    function->getArg(i)->setName(names[i]);
+    debug.createParameterVariable(sp,names[i],i+1,owner->getFile(),0,cast<DIType>(description[i+1]),true);
+  }
+  debug.finalizeSubprogram(sp);return function;
+}
+static GlobalVariable *pointerMap(Module &module,DIBuilder &debug,DISubprogram *owner,DIType *pointee) {
+  if (module.getNamedValue("ebpfos_result")) report_fatal_error("publish_entry_result_map_already_exists");
+  auto &context=module.getContext();auto *file=owner->getFile();
+  auto *integer=debug.createBasicType("unsigned int",32,dwarf::DW_ATE_unsigned);
+  auto tag=debug.getOrCreateArray({MDTuple::get(context,{MDString::get(context,"btf_type_tag"),
+      MDString::get(context,"kptr_untrusted")})});
+  auto *pointer=debug.createPointerType(pointee,64,0,std::nullopt,"",tag);
+  auto *value=debug.createStructType(file,"ebpfos_pointer_result",file,0,64,64,DINode::FlagZero,
+      nullptr,debug.getOrCreateArray({}));
+  debug.replaceArrays(value,debug.getOrCreateArray({debug.createMemberType(value,"value",file,0,64,64,0,
+      DINode::FlagZero,pointer)}));
+  auto *definition=debug.createStructType(file,"ebpfos_pointer_result_map",file,0,256,64,DINode::FlagZero,
+      nullptr,debug.getOrCreateArray({}));
+  auto count=[&](unsigned n) {
+    return debug.createPointerType(debug.createArrayType(n*32,32,integer,
+        debug.getOrCreateArray({debug.getOrCreateSubrange(0,n)})),64);
+  };
+  SmallVector<Metadata *> members;
+  SmallVector<DIType *> fields{count(6),count(1),debug.createPointerType(integer,64),debug.createPointerType(value,64)};
+  StringRef names[]{"type","max_entries","key","value"};
+  for (unsigned i=0;i<4;i++) members.push_back(debug.createMemberType(definition,names[i],file,0,64,64,i*64,
+      DINode::FlagZero,fields[i]));
+  debug.replaceArrays(definition,debug.getOrCreateArray(members));
+  auto *storage=ArrayType::get(PointerType::getUnqual(context),4);
+  auto *map=new GlobalVariable(module,storage,false,GlobalValue::ExternalLinkage,
+      ConstantAggregateZero::get(storage),"ebpfos_result");
+  map->setSection(".maps");map->setAlignment(Align(8));
+  map->addDebugInfo(debug.createGlobalVariableExpression(owner->getUnit(),map->getName(),map->getName(),
+      file,0,definition,false,true));
+  // libbpf's BTF map definitions must retain global linkage even when the
+  // rest of the component is internalized.
+  appendToUsed(module,{map});return map;
+}
+static MDNode *privateEntry(Module &module,DIBuilder &debug,Function &entry,MDNode *record) {
+  auto *old=entry.getSubprogram();
+  entry.setName("ebpfos_typed_body");entry.setLinkage(GlobalValue::InternalLinkage);
+  auto *sp=debug.createFunction(old->getScope(),entry.getName(),entry.getName(),old->getFile(),old->getLine(),
+      old->getType(),old->getScopeLine(),old->getFlags(),
+      DISubprogram::SPFlagDefinition|DISubprogram::SPFlagOptimized|DISubprogram::SPFlagLocalToUnit);
+  sp->replaceUnit(old->getUnit());entry.setSubprogram(sp);
+  auto types=old->getType()->getTypeArray();
+  for (unsigned i=1;i<types.size();i++) if (auto *type=dyn_cast_or_null<DIType>(types[i]))
+    debug.createParameterVariable(sp,"arg"+std::to_string(i-1),i,sp->getFile(),sp->getLine(),type,true);
+  for (auto &block:entry) for (auto &instruction:block)
+    if (auto location=instruction.getDebugLoc()) instruction.setDebugLoc(DILocation::get(module.getContext(),
+        location.getLine(),location.getCol(),sp));
+  debug.finalizeSubprogram(sp);
+  SmallVector<Metadata *> contract;
+  for (auto &operand:record->operands()) contract.push_back(operand.get());
+  contract[1]=MDString::get(module.getContext(),entry.getName());
+  auto *replacement=MDNode::get(module.getContext(),contract);
+  entry.setMetadata("ebpfos.route.entry",replacement);
+  module.getNamedMetadata("ebpfos.route.entries")->setOperand(0,replacement);
+  return replacement;
+}
 static unsigned words(Type *type, const DataLayout &layout) {
   if (type->isPointerTy()) return 1;
   if (type->isIntegerTy()) return (type->getIntegerBitWidth()+63)/64;
@@ -62,6 +143,14 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     if (ids.size()!=1) report_fatal_error("publish_entry_btf_function_missing");
     auto *prototype=btf.type(btf.type(ids.front())->type);
     if (!prototype || !btf_is_func_proto(prototype)) report_fatal_error("publish_entry_btf_prototype_missing");
+    unsigned pointeeId=0;
+    if (entry->getReturnType()->isPointerTy()) {
+      auto *result=btf.type(btf.strip(prototype->type));
+      if (!result || !btf_is_ptr(result)) report_fatal_error("publish_entry_pointer_result_contract");
+      pointeeId=btf.strip(result->type);
+      auto *pointee=btf.type(pointeeId);
+      if (!pointee || !btf_is_struct(pointee)) report_fatal_error("publish_entry_nonstruct_pointer_result");
+    }
     unsigned nativeWords=0;
     for (unsigned i=0;i<btf_vlen(prototype);i++) {
       auto id=btf_params(prototype)[i].type;
@@ -90,6 +179,7 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     root->getArg(0)->setName("ctx");
     IRBuilder<> builder(BasicBlock::Create(context,"entry",root));
     DIBuilder debug(module,true);
+    if (pointeeId) record=privateEntry(module,debug,*entry,record);
     if (auto *original=entry->getSubprogram()) {
       auto *file=original->getFile();
       auto *integer=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
@@ -105,6 +195,40 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
       debug.insertDbgValueIntrinsic(root->getArg(0),arg,debug.createExpression(),location,builder.GetInsertBlock());
       debug.finalizeSubprogram(sp);
     }
+    GlobalVariable *map=nullptr;Value *resultSlot=nullptr;Function *capture=nullptr;
+    if (pointeeId) {
+      auto *owner=root->getSubprogram();
+      if (!owner) report_fatal_error("publish_entry_pointer_result_debug_missing");
+      ebpfos::ResultTypes types(btf,debug,owner->getFile());
+      auto *pointee=types.get(pointeeId);
+      map=pointerMap(module,debug,owner,pointee);
+      // The standard LLVM BPF type-ID operand retains the complete STRUCT,
+      // including when ordinary pointer debug references would emit a FWD.
+      // Use its lowered IR form because these per-function modules inherit
+      // the native triple and do not run Clang's BPF target optimizer.
+      auto *typeId=new GlobalVariable(module,builder.getInt64Ty(),false,GlobalValue::ExternalLinkage,
+          nullptr,"llvm.btf_type_id.ebpfos.result$6"); // BPF_CORE_TYPE_ID_LOCAL
+      typeId->addAttribute("btf_type_id");
+      typeId->setMetadata(LLVMContext::MD_preserve_access_index,pointee);
+      auto *id=builder.CreateLoad(builder.getInt64Ty(),typeId);
+      auto *keep=builder.CreateAlloca(builder.getInt64Ty());
+      builder.CreateStore(id,keep)->setVolatile(true);
+      auto *key=builder.CreateAlloca(builder.getInt32Ty());builder.CreateStore(builder.getInt32(0),key);
+      auto *ptr=builder.getPtrTy();
+      auto *lookup=FunctionType::get(ptr,{ptr,ptr},false);
+      resultSlot=builder.CreateCall(lookup,ConstantExpr::getIntToPtr(builder.getInt64(1),ptr),{map,key});
+      auto *body=BasicBlock::Create(context,"body",root),*failed=BasicBlock::Create(context,"no.result.slot",root);
+      builder.CreateCondBr(builder.CreateICmpEQ(resultSlot,ConstantPointerNull::get(ptr)),failed,body);
+      builder.SetInsertPoint(failed);
+      auto *signedInt=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
+      auto *fault=service(module,debug,owner,"bpf_ebpfos_component_fault",builder.getVoidTy(),
+          {builder.getInt32Ty()},{nullptr,signedInt},{"error"});
+      builder.CreateCall(fault,{builder.getInt32(-12)});builder.CreateRet(builder.getInt32(0));
+      builder.SetInsertPoint(body);
+      capture=service(module,debug,owner,"bpf_ebpfos_component_pointer_result",builder.getVoidTy(),{ptr,ptr},
+          {nullptr,debug.createPointerType(emptyRecord(debug,owner->getFile(),"bpf_map"),64),
+              debug.createPointerType(emptyRecord(debug,owner->getFile(),"bpf_prog_aux"),64)}, {"map__map","aux"});
+    }
     SmallVector<Value*> args;uint64_t offset=0;
     for (auto &arg:entry->args()) {
       args.push_back(decode(builder,root->getArg(0),arg.getType(),offset,module.getDataLayout()));
@@ -113,6 +237,10 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     auto *call=builder.CreateCall(entry->getFunctionType(),entry,args);
     call->setCallingConv(entry->getCallingConv());
     call->setAttributes(entry->getAttributes());
+    if (pointeeId) {
+      builder.CreateStore(call,resultSlot)->setAlignment(Align(8));
+      builder.CreateCall(capture,{map,ConstantPointerNull::get(builder.getPtrTy())});
+    }
     builder.CreateRet(builder.getInt32(0));
     debug.finalize();
     root->setMetadata("ebpfos.route.admission",record);
@@ -123,10 +251,10 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     }
     if (verifyModule(module,&errs())) report_fatal_error("publish_entry_invalid_ir");
     outs()<<json::Value(json::Object{{source->getString(),json::Object{
-      {"source",source->getString()},{"entry",root->getName()},{"typed_entry",name->getString()},
+      {"source",source->getString()},{"entry",root->getName()},{"typed_entry",entry->getName()},
       {"attach_btf_id",ids.front()},{"argument_words",nativeWords},
       {"role",mdconst::extract<ConstantInt>(record->getOperand(3))->getZExtValue()},
-      {"program_type",26},{"expected_attach_type",24},{"entry_mode","typed-export"}}}})<<'\n';
+      {"program_type",26},{"expected_attach_type",24},{"entry_mode",pointeeId ? "typed-pointer-context" : "typed-export"}}}})<<'\n';
     return PreservedAnalyses::none();
   }
 };

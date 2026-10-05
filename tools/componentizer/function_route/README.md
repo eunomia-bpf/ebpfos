@@ -195,3 +195,21 @@ FUNC identity in both native binding and admission compilation. The final
 live native FUNC ID is resolved separately in `.BTF_ids`. Native NULL pointer
 arguments take counted fallback before acquiring a lease, because stock
 global-function verification assumes non-null unannotated pointer arguments.
+
+Borrowed struct-pointer returns now select `typed-pointer-context` in
+`ebpfos-route-publish-entry`. The native bridge keeps the original C prototype;
+L1's checked root backend (`4a73cdb32`) marshals it under the same native lease.
+The pass keeps the actual typed helper private as `ebpfos_typed_body`, emits a
+one-entry PERCPU_ARRAY with a `kptr_untrusted` field of the complete native BTF
+STRUCT type, stores the typed pointer/NULL and calls
+`bpf_ebpfos_component_pointer_result(map, NULL)`. No pointer bits pass through
+a scalar result service. Missing map storage faults before the body executes.
+Non-struct pointer results remain an explicit publisher exclusion.
+
+`route_result_types.h` reads binary BTF through libbpf to emit recursive type
+graphs and annotations. The standard LLVM BPF local type-ID operand retains
+the complete result STRUCT; ordinary pointer debug references can emit only
+a FWD. The map stays globally visible through internalization, as required
+by libbpf. The binary-BTF regression checks recursive identity, the type tag,
+private helper linkage and extern service types, and opens the actual object
+with libbpf. This host check is not verifier admission or execution evidence.
