@@ -152,6 +152,8 @@ static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly);
 static bool matchCpuidKoperation(CallBase *call, InlineAsm *assembly);
+static const koperation_data::OpcodeRecipe *matchTimestampKoperation(
+    CallBase *call, InlineAsm *assembly);
 static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly);
 static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly);
 
@@ -181,6 +183,12 @@ struct Inventory : PassInfoMixin<Inventory> {
     unsigned cpuidBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_CPUID_BTF_ID"))
       cpuidBtfId = std::strtoul(id, nullptr, 10);
+    unsigned timestampBtfIds[2] = {};
+    for (unsigned i = 0; i < 2; ++i) {
+      const char *key = i ? "P_X86_KOP_RDTSCP_BTF_ID" : "P_X86_KOP_RDTSC_BTF_ID";
+      if (const char *id = std::getenv(key))
+        timestampBtfIds[i] = std::strtoul(id, nullptr, 10);
+    }
     unsigned readCrBtfIds[5] = {};
     for (unsigned number : {0, 2, 3, 4}) {
       std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
@@ -221,6 +229,7 @@ struct Inventory : PassInfoMixin<Inventory> {
                   << (isa<CallBrInst>(call) ? "callbr" : "call") << '\n';
             out << entry.str();
             int crNumber = matchReadCrKoperation(call, assembly);
+            const auto *timestamp = matchTimestampKoperation(call, assembly);
             bool reloadWrite = false;
             bool reloadRead = reloadCr3BtfId &&
                               matchReloadCr3Koperation(call, assembly);
@@ -231,7 +240,8 @@ struct Inventory : PassInfoMixin<Inventory> {
                 if (auto *priorAsm = dyn_cast<InlineAsm>(prior->getCalledOperand()))
                   reloadWrite = matchReloadCr3Koperation(prior, priorAsm) == call;
             }
-            if (ready && (reloadRead || reloadWrite ||
+            if (ready && ((timestamp && timestampBtfIds[timestamp->id == "RDTSCP"]) ||
+                          reloadRead || reloadWrite ||
                           (crNumber >= 0 && readCrBtfIds[crNumber]) ||
                           (pushf64BtfId &&
                            matchPushfPopKoperation(call, assembly)) ||
@@ -910,6 +920,94 @@ static bool liftCpuidKoperation(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// TSC instructions write EAX/EDX and optionally ECX. Even with 64-bit
+// source outputs, each register result is a zero-extended 32-bit word.
+static const koperation_data::OpcodeRecipe *matchTimestampKoperation(
+    CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() || !call->arg_empty())
+    return nullptr;
+  auto *result = dyn_cast<StructType>(call->getType());
+  if (!result || (result->getNumElements() != 2 && result->getNumElements() != 3))
+    return nullptr;
+  unsigned bits = result->getElementType(0)->isIntegerTy(32) ? 32 : 64;
+  for (Type *element : result->elements())
+    if (!element->isIntegerTy(bits)) return nullptr;
+  const StringRef codes[] = {"{ax}", "{dx}", "{cx}"};
+  unsigned outputs = 0;
+  bool ecxClobber = false;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1) return nullptr;
+      StringRef code = constraint.Codes.front();
+      if (code == "{ecx}") ecxClobber = true;
+      else if (code != "{dirflag}" && code != "{fpsr}" &&
+               code != "{flags}" && code != "{memory}")
+        return nullptr;
+      continue;
+    }
+    if (outputs >= result->getNumElements() ||
+        constraint.Type != InlineAsm::isOutput || constraint.isIndirect ||
+        constraint.isMultipleAlternative || constraint.Codes.size() != 1 ||
+        constraint.Codes.front() != codes[outputs])
+      return nullptr;
+    ++outputs;
+  }
+  if (outputs != result->getNumElements()) return nullptr;
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(), {}, expanded)) return nullptr;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  const koperation_data::OpcodeRecipe *recipe = nullptr;
+  auto inspect = [&](const MCInst &instruction, const MCInstrInfo &info,
+                     const MCRegisterInfo &, MCContext &context,
+                     const MCSubtargetInfo &subtarget, const Target &target) {
+    if (instruction.getFlags() || instruction.getNumOperands()) return;
+    auto emitter = std::unique_ptr<MCCodeEmitter>(target.createMCCodeEmitter(info, context));
+    auto binding = koperation_data::bindMCInstruction(instruction, info, *emitter, subtarget);
+    if (!binding) { consumeError(binding.takeError()); return; }
+    recipe = *binding;
+  };
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes, inspect) ||
+      instructions.size() != 1 || !recipe) return nullptr;
+  if (recipe->id == "RDTSC" && outputs == 2) return recipe;
+  if (recipe->id == "RDTSCP" &&
+      (outputs == 3 || (outputs == 2 && ecxClobber))) return recipe;
+  return nullptr;
+}
+
+static bool liftTimestampKoperation(CallBase *call, InlineAsm *assembly,
+                                   const unsigned *btfIds) {
+  const auto *recipe = matchTimestampKoperation(call, assembly);
+  if (!recipe) return false;
+  bool serial = recipe->id == "RDTSCP";
+  unsigned btfId = btfIds[serial];
+  if (!btfId) return false;
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  SmallVector<Value *> arguments;
+  Value *aux = nullptr;
+  if (serial) {
+    IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+    aux = entry.CreateAlloca(builder.getInt32Ty(), nullptr, "kop.tsc.aux");
+    builder.CreateStore(builder.getInt32(0), aux);
+    arguments.push_back(aux);
+  }
+  Value *timestamp = emitKoperation(builder, btfId, btfId, arguments, 64);
+  Value *words[] = {timestamp, builder.CreateLShr(timestamp, 32),
+                    serial ? builder.CreateLoad(builder.getInt32Ty(), aux) : nullptr};
+  auto *type = cast<StructType>(call->getType());
+  Value *result = PoisonValue::get(type);
+  for (unsigned i = 0; i < type->getNumElements(); ++i) {
+    Value *word = builder.CreateZExtOrTrunc(words[i], builder.getInt32Ty());
+    result = builder.CreateInsertValue(result,
+        builder.CreateZExtOrTrunc(word, type->getElementType(i)), i);
+  }
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+
 struct Lower : PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
     const char *path = std::getenv("P_X86_TABLE");
@@ -994,6 +1092,12 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned cpuidBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_CPUID_BTF_ID"))
       cpuidBtfId = std::strtoul(id, nullptr, 10);
+    unsigned timestampBtfIds[2] = {};
+    for (unsigned i = 0; i < 2; ++i) {
+      const char *key = i ? "P_X86_KOP_RDTSCP_BTF_ID" : "P_X86_KOP_RDTSC_BTF_ID";
+      if (const char *id = std::getenv(key))
+        timestampBtfIds[i] = std::strtoul(id, nullptr, 10);
+    }
     unsigned readCrBtfIds[5] = {};
     for (unsigned number : {0, 2, 3, 4}) {
       std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
@@ -1092,6 +1196,9 @@ struct Lower : PassInfoMixin<Lower> {
             ++changed; continue;
           }
           if (liftCpuidKoperation(call, assembly, cpuidBtfId)) {
+            ++changed; continue;
+          }
+          if (liftTimestampKoperation(call, assembly, timestampBtfIds)) {
             ++changed; continue;
           }
           if (asm_lifter::lift(call, assembly)) { ++changed; continue; }

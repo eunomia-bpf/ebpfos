@@ -601,6 +601,65 @@ define { i32, i32, i32, i32 } @fixture(i32 %leaf, i32 %subleaf) {
                                 'asm "cpuid"']:
                 self.assertIn(instruction, lowered)
 
+    def test_timestamp_catalog_preserves_words_and_auxiliary_register(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+define { i64, i64 } @fixture() {
+  %a = call { i64, i64 } asm sideeffect "rdtsc", "={ax},={dx},~{flags}"()
+  %b = call { i32, i32 } asm sideeffect " rdtsc ", "={ax},={dx}"()
+  %c = call { i32, i32, i32 } asm sideeffect "rdtscp", "={ax},={dx},={cx},~{memory}"()
+  %d = call { i64, i64 } asm sideeffect "rdtscp", "={ax},={dx},~{ecx}"()
+  %missing = call { i64, i64 } asm sideeffect "rdtscp", "={ax},={dx}"()
+  %swapped = call { i64, i64 } asm sideeffect "rdtsc", "={dx},={ax}"()
+  %extra = call { i64, i64 } asm sideeffect "lfence; rdtsc", "={ax},={dx}"()
+  %pad = call { i64, i64 } asm sideeffect "rdtsc; nop", "={ax},={dx}"()
+  %opcode = call { i64, i64 } asm sideeffect "cpuid", "={ax},={dx}"()
+  %narrow = call { i16, i16 } asm sideeffect "rdtsc", "={ax},={dx}"()
+  %third = call { i32, i32, i32 } asm sideeffect "rdtsc", "={ax},={dx},={cx}"()
+  %arg = call { i64, i64 } asm sideeffect "rdtsc", "={ax},={dx},r"(i64 0)
+  %pure = call { i64, i64 } asm "rdtsc", "={ax},={dx}"()
+  ret { i64, i64 } %a
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-tsc-catalog-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            def run(passes, name):
+                output = out/name
+                result = subprocess.run(['opt', '-load-pass-plugin='+str(PLUGIN),
+                                         '-passes='+passes+',verify', '-S', str(module),
+                                         '-o', str(output)], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return output.read_text()
+            self.assertIn('asm sideeffect "rdtsc"', run('p-x86-lower', 'unbound.ll'))
+            env['P_X86_KOP_RDTSC_BTF_ID'] = '131'
+            env['P_X86_KOP_RDTSCP_BTF_ID'] = '132'
+            run('p-x86-inventory', 'inventory.ll')
+            self.assertEqual([row.split('\t',1)[0] for row in
+                              (out/'ready.tsv').read_text().splitlines()], ['0','1','2','3'])
+            lowered = run('p-x86-lower', 'lowered.ll')
+            self.assertEqual(lowered.count('.byte 0x85,0x40'), 4)
+            self.assertEqual(lowered.count('alloca i32'), 2)
+            self.assertEqual(lowered.count('store i32 0'), 2)
+            self.assertEqual(lowered.count('load i32'), 2)
+            self.assertEqual(lowered.count('lshr i64'), 4)
+            self.assertEqual(lowered.count('zext i32'), 4)
+            for instruction in ['"rdtscp", "={ax},={dx}"',
+                                '"rdtsc", "={dx},={ax}"',
+                                '"lfence; rdtsc"', '"rdtsc; nop"', '"cpuid"',
+                                'call { i16, i16 } asm',
+                                '"rdtsc", "={ax},={dx},={cx}"',
+                                '"rdtsc", "={ax},={dx},r"(i64 0)',
+                                'asm "rdtsc"']:
+                self.assertIn(instruction, lowered)
+
     def test_pushf_catalog_requires_a_balanced_64_bit_pair(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"

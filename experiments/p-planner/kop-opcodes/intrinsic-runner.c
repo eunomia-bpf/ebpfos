@@ -18,6 +18,8 @@ struct intrinsic_result {
   uint64_t first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed, cr3_after_reload;
   uint32_t aux, completed, seed_valid, asm_seed_valid;
   uint32_t cpuid[4][4];
+  uint64_t asm_tsc_low, asm_tsc_high, asm_serial_low, asm_serial_high;
+  uint32_t asm_aux, asm_tsc32_low, asm_tsc32_high, asm_serial32_low, asm_serial32_high;
 };
 
 static uint64_t ordered_tsc(void)
@@ -98,8 +100,9 @@ static int check_jit(int fd)
   int failed = 0;
   for (unsigned n = 0; n < count; ++n) {
     printf("INTRINSIC_JIT_%s_HITS=%u\n", labels[n], hits[n]);
-    unsigned expected = indices[n] == EBPFOS_KOP_OPCODE_CPUID ? 4 :
-                        indices[n] == EBPFOS_KOP_OPCODE_RDTSC ||
+    unsigned expected = indices[n] == EBPFOS_KOP_OPCODE_CPUID ||
+                        indices[n] == EBPFOS_KOP_OPCODE_RDTSC ? 4 :
+                        indices[n] == EBPFOS_KOP_OPCODE_RDTSCP ? 3 :
                         indices[n] == EBPFOS_KOP_OPCODE_RDSEED64 ||
                         indices[n] == EBPFOS_KOP_OPCODE_MOV64rc ? 2 : 1;
     if (hits[n] != expected) failed = 1;
@@ -183,6 +186,19 @@ int main(int argc, char **argv)
       }
       seed_successes += observed.seed_valid;
       asm_seed_successes += observed.asm_seed_valid;
+      uint64_t asm_first = observed.asm_tsc_high << 32 | observed.asm_tsc_low;
+      uint64_t asm_serial = observed.asm_serial_high << 32 | observed.asm_serial_low;
+      uint64_t asm_next = (uint64_t)observed.asm_tsc32_high << 32 | observed.asm_tsc32_low;
+      uint64_t asm_last = (uint64_t)observed.asm_serial32_high << 32 | observed.asm_serial32_low;
+      if (observed.asm_tsc_low > UINT32_MAX || observed.asm_tsc_high > UINT32_MAX ||
+          observed.asm_serial_low > UINT32_MAX || observed.asm_serial_high > UINT32_MAX ||
+          observed.last > asm_first || asm_first > asm_serial ||
+          asm_serial > asm_next || asm_next > asm_last || asm_last > after ||
+          observed.asm_aux != aux) {
+        printf("ASM_TSC_FAIL cpu=%u round=%u aux=%u expected=%u\n",
+               cpu, round, observed.asm_aux, aux);
+        return 1;
+      }
       for (unsigned i = 0; i < 4; ++i) {
         uint32_t expected[4];
         uint32_t leaf = i == 0 ? 0 : i == 1 ? 1 : 7;
@@ -203,6 +219,7 @@ int main(int argc, char **argv)
   printf("INTRINSIC_RDSEED_SUCCESSES=%u/64\n", seed_successes);
   printf("ASM_RDSEED_SUCCESSES=%u/64\n", asm_seed_successes);
   printf("CPUID_PASS queries=256 words=1024\n");
+  printf("ASM_TSC_PASS executions=64 width32=2 width64=2\n");
   if (reject_scalar_pointer(argv[1], log)) return 1;
   printf("INTRINSIC_PASS executions=64\n");
   bpf_object__close(object);

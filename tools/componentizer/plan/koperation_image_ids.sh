@@ -49,3 +49,11 @@ if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_rdseed64 u64-u8-poin
    "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_rdseed64 u64-u8-pointer >/dev/null; then
   printf 'rdseed64\t%s\n' "$id"
 fi
+if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_rdtsc u64-nullary) &&
+   "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_rdtsc u64-nullary >/dev/null; then
+  printf 'rdtsc\t%s\n' "$id"
+fi
+if id=$("$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_kop_rdtscp u64-u32-pointer) &&
+   "$scratch/btf-id" "$scratch/vmlinux" bpf_ebpfos_x86_rdtscp u64-u32-pointer >/dev/null; then
+  printf 'rdtscp\t%s\n' "$id"
+fi

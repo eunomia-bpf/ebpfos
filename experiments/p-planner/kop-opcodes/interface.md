@@ -329,6 +329,16 @@ call. The C++ lifter reconstructs the four words from the descriptor's
 packed return and initialized eight-byte output slot. Wrong register/tie
 contracts, widths or additional instructions do not bind.
 
+RDTSC/RDTSCP assembly calls now use the same live MC binding API as their
+LLVM intrinsics. RDTSC returns AX/DX words; RDTSCP additionally returns CX,
+or requires an explicit ECX clobber when AUX is discarded. Source outputs
+are uniformly i32 or i64; each i64 register result is zero-extended from its
+32-bit architectural word. IDs are `P_X86_KOP_RDTSC_BTF_ID` and
+`P_X86_KOP_RDTSCP_BTF_ID`, now exported by `koperation_image_ids.sh` when the
+matching image has the descriptor and simulation-service ABI. Alternative
+sections and fenced multi-instruction sequences still require upstream
+selection/composition; this binder accepts only the single decoded opcode.
+
 The `flush_tlb_one_user` development-image trial exposes a pass-order
 requirement for P's opcode inventory: classify the IR **after** section
 conventions choose the guest CPU's active alternative. The raw source has an

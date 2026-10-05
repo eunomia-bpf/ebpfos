@@ -11,6 +11,8 @@ struct intrinsic_result {
   __u64 first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed, cr3_after_reload;
   __u32 aux, completed, seed_valid, asm_seed_valid;
   __u32 cpuid[4][4];
+  __u64 asm_tsc_low, asm_tsc_high, asm_serial_low, asm_serial_high;
+  __u32 asm_aux, asm_tsc32_low, asm_tsc32_high, asm_serial32_low, asm_serial32_high;
 };
 
 struct {
@@ -31,6 +33,12 @@ int intrinsic_fixture(void *context)
   out->serial = __builtin_ia32_rdtscp(&aux);
   out->aux = aux;
   out->last = __builtin_ia32_rdtsc();
+  __asm__ __volatile__("rdtsc" : "=a"(out->asm_tsc_low), "=d"(out->asm_tsc_high));
+  __asm__ __volatile__("rdtscp" : "=a"(out->asm_serial_low),
+                      "=d"(out->asm_serial_high) :: "ecx");
+  __asm__ __volatile__("rdtsc" : "=a"(out->asm_tsc32_low), "=d"(out->asm_tsc32_high));
+  __asm__ __volatile__("rdtscp" : "=a"(out->asm_serial32_low),
+                      "=d"(out->asm_serial32_high), "=c"(out->asm_aux));
   unsigned long long seed;
   out->seed_valid = __builtin_ia32_rdseed64_step(&seed);
   out->seed = seed;

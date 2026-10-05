@@ -188,6 +188,19 @@ wrong input ties/register outputs/widths and extra instructions stay unbound.
 The existing vanilla BPF proof checks the typed output memory and calls the
 registered CPUID simulation service; descriptor data and L1 are unchanged.
 
+The timestamp assembly binder also selects its recipe through the live MC
+observer. A nullary, side-effecting RDTSC call has two AX/DX register outputs;
+RDTSCP has AX/DX/CX outputs, or AX/DX plus an explicit ECX clobber. All result
+elements must be uniformly `i32` or `i64`. Lowering splits the recipe's
+timestamp into two 32-bit words and zero-extends each for a 64-bit source
+result; RDTSCP uses the initialized four-byte AUX slot. Inventory uses the
+same binding. Fences, padding, alternative sections, missing ECX contracts,
+wrong registers and other widths remain unbound by this binder. Section
+selection and per-instruction fence composition belong to their respective
+passes. The image-ID discovery script now exports RDTSC and RDTSCP after
+checking descriptor/service prototypes through libbpf's C API. Its output
+can be supplied as `--kop-ids`; frozen ID tables remain frozen inputs.
+
 For a built-in snapshot with this header, `whole_kernel/run.py` now runs
 `p-x86-koperation-data,verify` on the input module automatically, placing the
 headers and manifests under the run's `koperation-data/`. Historical snapshots

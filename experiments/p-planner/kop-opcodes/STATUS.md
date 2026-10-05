@@ -1866,3 +1866,50 @@ movement from this report repair: **roots unblocked +0, admissions +0,
 composed functions +0**. The remaining deleted-generator caller found by the
 audit is the other lane's dirty `experiments/m2-busybox-set/rerun.py`; it was
 not invoked or edited in this step.
+
+## Timestamp assembly outputs bind through the MC catalog (2026-10-05)
+
+The C++ lifter now connects plain RDTSC/RDTSCP assembly calls to their
+existing MC-encoded recipes, using the same descriptor semantics as the
+LLVM intrinsic bindings. The source contract is a nullary side-effecting
+call with fixed AX/DX outputs and uniformly i32 or i64 result elements.
+RDTSCP additionally needs a CX output or explicit ECX clobber. Each i64
+register result is rebuilt by zero-extending its architectural 32-bit word;
+RDTSCP's AUX uses an initialized four-byte slot. Inventory calls the same
+binder. Missing IDs, wrong registers/widths, extra instructions, fenced
+sequences and unselected alternatives remain unbound here. No source-text
+rule, Python generator, descriptor-data change or kernel edit is involved.
+
+The normal image-ID discovery script also exports RDTSC/RDTSCP IDs. Its
+libbpf C prototype reader now recognizes the u64(u32*) ABI. Both the
+canonical and development images resolve the matching descriptor/service
+prototypes; the canonical BTF diagnostics reject a byte-pointer RDTSCP ABI,
+a pointer-taking RDTSC ABI, and a four-byte RDSEED success slot. Frozen
+supplied ID tables are not rewritten: callers must supply the newly emitted
+table to enable these optional bindings.
+
+All 17 host tests pass, including positive i32/i64 timestamp contracts and
+negative opcode, register, result-width, AUX-contract and extra-instruction
+cases. The actual C fixture lowers 26 operations with zero unmapped forms
+and compiles through the ordinary llc BPF backend. The stock verifier accepts
+it in four-vCPU KVM; 64 executions (16 per CPU) preserve timestamp ordering,
+zero-extension and native TSC_AUX. JIT matching finds four complete RDTSC
+recipes and three RDTSCP recipes, plus the other thirteen expected native
+recipe patterns. Existing CPUID, random carry, RFLAGS and CR observations
+pass; the scalar cache-pointer negative remains rejected before execution
+(load rc -13). These are bounded fixture results, not a general proof.
+
+Compiler: LLVM 18.1.3. Guest: unchanged Linux 7.1.8+ development image,
+SHA-256 `2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Raw source snapshots, tests, actual image IDs, C BTF diagnostics, generated
+data, compiled object, verifier/guest log and paired canonical inventory:
+`results/q-kop-tsc-asm-20261005/`.
+
+Fresh paired inventory on the canonical linked IR adds 44 ready sites
+(43 RDTSC, one RDTSCP) in 26 functions. Among the 1,031 recorded BusyBox
+roots, 649 closures lose a blocking form, but zero roots become clear.
+Both reports retain 893 blocked roots; the distinct blocking-form count
+changes from 121 to 120. This is a closure diagnostic, not an admission
+or composed-function gain. No full codegen/admission/composed census was
+repeated. Measured BusyBox movement: **roots unblocked +0, admissions +0,
+composed functions +0**.
