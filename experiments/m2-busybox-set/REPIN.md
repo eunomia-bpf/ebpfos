@@ -1,4 +1,64 @@
-# Current canonical input handoff: dd9ff6c42 / complete assembly arrays
+# Current canonical input handoff: 636e0e8a3 / publication-retry L1
+
+R/I/S/P/U/Q/V/LK: use `/workspaces/canonical/20261005-636e0e8a3/`, committed
+kernel `636e0e8a308936e7d0c5ec5813f4930997dae733`, stock Linux7.1.8,
+LLVM18.1.3. Matching image, optimized linked IR, map, native ELF/BTF/config,
+System.map, actual features/symbols/service and operation IDs, libbpf and
+lossless four-vCPU KVM trace are persistent on PVC. New canonical selection:
+**990 exact roots /107,309 events**,20,960 IR definitions,zero unmatched/loss.
+Previous1,062 array cohort is archived; in-progress I/R recipes frozen to it
+keep their source identity and must not be relabeled as this new cohort.
+
+Includes current-at-freeze L1 fault/lease/context/reference services and S's
+direct-slot retry serialization with publication. Native metadata is frozen
+at498d8caf:10 scalar declarations/122 aggregate declarations/58 narrowed
+definitions in both image and retained-IR links. Patched paholev1.31 emits
+9,517 native VARs/ten DATASECs. No M2 kernel or verifier changes.
+
+The PVC retains `native-metadata/` and `native-encoder/`, including the latter's
+libdwarves dependencies. For new recipes select `--native-var-revision 498d8caf`
+and `--pahole /workspaces/canonical/20261005-636e0e8a3/native-encoder/pahole`.
+That relocatable wrapper selects the encoder's retained shared libraries.
+An earlier R encoder executable resolved older libdwarves from another build;
+freezing the executable alone did not include array completion. The refresh
+harness now also prefers libraries beside an explicitly supplied encoder.
+Host ldd resolves all three private libraries; the actual native/trace/load
+guests used the equivalent private wrapper. Build outputs are reused, not
+restored from removed Python generators.
+
+Actual fault32986,typed enter/exit38749/38754,context export/free38733/38734,
+pointer result32987. Service and KOperation ID tables equal the preceding array
+pin; future instrumented images must still read their own actual IDs/addresses.
+Minimal canonical image has no generated native-import authority table.
+
+## Unchanged-object baseline and canonical projection
+
+All761 final eb543980 real-entry objects on source1,009 were recovered from
+R's validated compiled-binary archive and reloaded in four-vCPU/3GiB KVM:
+**18 admitted /three BTF-resolution /740 verifier-load**,QEMU0,all761 cases
+and guest end complete. Same admission names and every per-root outcome as
+preceding array image;compiled/admitted0/0,resolve3→3/load740→740.
+Missing fault failures0. Remaining VARs:__end_rodata,__per_cpu_start;
+FUNC:pcpu_block_refresh_hint. Native permission238/container119/instruction
+at log end110/scalar68/KOperation48. No new binding or composition claimed.
+
+New990-root projection selects985/1,009 rows:741 emitted/18 admitted,
+24 excluded/five missing. Stages:load720/codegen161/entry69/extract11/lower3/
+resolve3/pending build5/substitute18;permission232. Hubs spinlock23/kmemcache9/
+irqsave6. Full missing/excluded names retained; no matching-source rebuild.
+Latest completed clean running remains16/1,009 on R's frozen dd9 variant,
+761 compiled/18 admitted and bound/17 exercised/2,099 calls/17 fallbacks,
+identical BusyBox output,divergence-1;share unknown. New-pin composed delta
+unmeasured. Arena compat isolates,not verifies.
+
+Raw results/m2-repin-636e-20261005.tar.gz retains native/tool commands,
+private-library diagnosis,full trace/feature/stock logs,frozen inputs,paired
+outcomes and per-stage/hub reports. 54 reporting tests pass. Removed Python
+paths0/82; none restored/copied/called. One owned Kbuild reused at two jobs;
+temporary guest/object copies retired,completed raw compressed,IR/images on PVC.
+Next:prepare the current matching-source unified recipe and compose all admissions.
+
+# Previous canonical input handoff: dd9ff6c42 / complete assembly arrays
 
 R, M2, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-dd9ff-i-arrays/`, kernel

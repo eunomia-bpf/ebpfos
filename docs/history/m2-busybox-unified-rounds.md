@@ -2674,3 +2674,56 @@ Raw results/m2-retire-census-20261005.tar.gz retains the dependency audit,
 tests, canonical manifest, restored-path snapshot0/82 and cited latest results.
 One active owned kernel build remains; completed own evidence compressed,
 large images/IR only on PVC. Arena compat isolates,not verifies.
+
+## M2 repins current publication-retry kernel (2026-10-05)
+
+The kernel advanced to committed636e0e8a3 (S's direct-slot retry serialized
+with publication). M2 refreshes its existing private Kbuild from that commit
+using two jobs, without touching the kernel submodule or verifier. The new
+pin `/workspaces/canonical/20261005-636e0e8a3/` retains image,optimized linked
+IR,map,ELF/BTF/config,System.map,actual features/symbols/service and operation
+IDs,libbpf,trace,manifest and cohort. A matching four-vCPU KVM BusyBox trace
+joins **990 functions /107,309 events**,zero unmatched/loss,to20,960 IR
+definitions. Earlier1,062 cohort is archived; I/R's frozen rounds stay named.
+
+Image and retained-IR links use one private committed498d8caf LLVM native
+metadata plugin:10 scalar declarations/122 aggregate declarations/58 narrowed
+definitions. The private patched paholev1.31 encoder includes retained
+libdwarves dependencies; both encoder and LLVM snapshots also stay on PVC.
+Native BTF remains9,517 VARs/ten DATASECs. No full-BTF BTF_LOAD fixture was
+run separately on this pin; its actual boot/feature/stock-load guests are the
+execution evidence. Services fault32986,typed enter/exit38749/38754,context
+export/free38733/38734,pointer result32987;service/operation tables equal the
+preceding array image. Future instrumented variants still need actual IDs.
+
+The refresh harness now selects libraries beside an explicitly supplied
+pahole. This addresses the observed old-R encoder executable resolving
+pre-array-completion libdwarves from another directory. Host ldd confirms
+all three private library paths. This round's native link used the equivalent
+relocatable private wrapper; subsequent refreshes can supply the binary.
+No Python source/IR/ELF generation or post-codegen repair is introduced.
+
+All761 final eb543980 objects are recovered from R's validated binary archive,
+with no deleted Python restored, and stock-loaded in four-vCPU/3GiB KVM:
+**18 admitted /three BTF-resolution /740 verifier-load**,all761 cases complete,
+QEMU0/guest end. Every source1,009 outcome is identical to preceding array
+control;compiled761→761/admitted18→18,resolve3→3/load740→740,fault-missing0.
+Remaining VARs __end_rodata/__per_cpu_start and FUNC pcpu_block_refresh_hint.
+Largest classes permission238/container119/instruction-at-end110/scalar68/
+KOperation48. This minimal image contains no generated native authority table.
+
+Canonical990 projection joins985/1,009 source rows:741 emitted/18 admitted,
+24 excluded/five missing;stages load720/codegen161/entry69/extract11/lower3/
+resolve3/pending build5/substitute18. Permission232;hubs spinlock23/kmemcache9/
+irqsave6. Full missing/excluded names retained. No fresh matching-source build,
+binding or composition inferred. Latest composed remains16/1,009 on R's
+frozen dd9 variant:761/18,17 exercised/2,099 calls/17 fallbacks,stdout identical,
+divergence-1,share unknown. Supporting compiled/admitted movement0/0;new-pin
+composed movement unmeasured. Arena compat isolates,not verifies.
+
+54 reporting tests pass. R/I/S/P/U/Q/V/LK current input/encoder handoff and
+canonical STATUS updated. Removed product Python paths0/82,none restored or
+called. Raw `results/m2-repin-636e-20261005.tar.gz` retains native commands,
+dependency diagnosis,trace/feature/load logs,inputs,per-root clusters/hubs and
+comparison. One active owned kernel build reused;completed guest/object copies
+retired,raw compressed;large images/IR only on persistent PVC.

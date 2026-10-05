@@ -48,7 +48,7 @@ def saved_command(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True,
-                        help='existing private prepare.py Kbuild directory')
+                        help='existing private Kbuild directory')
     parser.add_argument('--commit', required=True)
     parser.add_argument('--pin', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
@@ -72,6 +72,11 @@ def main():
     build = work / 'build'
     if args.pahole:
         os.environ['PAHOLE_BINARY'] = str(args.pahole.resolve())
+        # Retained encoders include their libdwarves dependencies. Prefer
+        # those to a build-directory RPATH that another lane can replace.
+        directory = str(args.pahole.resolve().parent)
+        inherited = os.environ.get('LD_LIBRARY_PATH', '')
+        os.environ['LD_LIBRARY_PATH'] = directory + (':' + inherited if inherited else '')
     if args.native_var_plugin:
         os.environ['EBPFOS_NATIVE_VAR_DEBUG_PLUGIN'] = str(args.native_var_plugin.resolve())
         # Native metadata lives in the full-LTO object as well as final BTF.
