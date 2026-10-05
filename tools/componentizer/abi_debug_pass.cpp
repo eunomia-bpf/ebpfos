@@ -10,10 +10,58 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
-#include "llvm/Transforms/Utils/ValueMapper.h"
+#include "llvm/ADT/DenseMap.h"
 
 using namespace llvm;
 namespace {
+// A callable's linkage is local metadata. Map its scope tree and inline
+// locations without cloning recursive source types or compile units, and
+// without remapping (or losing) the SSA operands of debug intrinsics.
+class LocalScopes {
+  DISubprogram *old;
+  LLVMContext &context;
+  DenseMap<Metadata *, Metadata *> mapped;
+public:
+  LocalScopes(DISubprogram *source, DISubprogram *replacement)
+      : old(source), context(source->getContext()) { mapped[source] = replacement; }
+  Metadata *map(Metadata *node) {
+    if (!node) return nullptr;
+    auto found = mapped.find(node);
+    if (found != mapped.end()) return found->second;
+    Metadata *result = node;
+    if (auto *block = dyn_cast<DILexicalBlock>(node)) {
+      if (block->getSubprogram() == old)
+        result = DILexicalBlock::getDistinct(context,
+            cast<DILocalScope>(map(block->getScope())), block->getFile(),
+            block->getLine(), block->getColumn());
+    } else if (auto *file = dyn_cast<DILexicalBlockFile>(node)) {
+      if (file->getSubprogram() == old)
+        result = DILexicalBlockFile::getDistinct(context,
+            cast<DILocalScope>(map(file->getScope())), file->getFile(),
+            file->getDiscriminator());
+    } else if (auto *location = dyn_cast<DILocation>(node)) {
+      auto *scope = cast<DILocalScope>(map(location->getScope()));
+      auto *inlined = cast_or_null<DILocation>(map(location->getInlinedAt()));
+      if (scope != location->getScope() || inlined != location->getInlinedAt())
+        result = DILocation::get(context, location->getLine(), location->getColumn(),
+                                scope, inlined, location->isImplicitCode());
+    } else if (auto *variable = dyn_cast<DILocalVariable>(node)) {
+      auto *scope = cast<DILocalScope>(map(variable->getScope()));
+      if (scope != variable->getScope())
+        result = DILocalVariable::get(context, scope, variable->getName(),
+            variable->getFile(), variable->getLine(), variable->getType(),
+            variable->getArg(), variable->getFlags(), variable->getAlignInBits(),
+            variable->getAnnotations());
+    } else if (auto *label = dyn_cast<DILabel>(node)) {
+      auto *scope = cast<DILocalScope>(map(label->getScope()));
+      if (scope != label->getScope())
+        result = DILabel::get(context, scope, label->getName(), label->getFile(),
+                              label->getLine());
+    }
+    mapped[node] = result;
+    return result;
+  }
+};
 struct AbiDebug : PassInfoMixin<AbiDebug> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     DIBuilder debug(module, true);
@@ -37,12 +85,20 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
             flags, scope->getUnit(), scope->getTemplateParams(),
             scope->getDeclaration(), nullptr, scope->getThrownTypes(),
             scope->getAnnotations(), scope->getTargetFuncName());
-        ValueToValueMapTy map;
-        map.MD()[scope] = TrackingMDRef(revised);
-        revised->replaceRetainedNodes(cast_or_null<MDTuple>(
-            MapMetadata(scope->getRetainedNodes().get(), map, RF_IgnoreMissingLocals)));
-        for (Instruction &instruction : instructions(function))
-          RemapInstruction(&instruction, map, RF_IgnoreMissingLocals);
+        LocalScopes scopes(scope, revised);
+        SmallVector<Metadata *, 8> retained;
+        for (DINode *node : scope->getRetainedNodes())
+          retained.push_back(scopes.map(node));
+        revised->replaceRetainedNodes(MDTuple::get(module.getContext(), retained));
+        for (Instruction &instruction : instructions(function)) {
+          if (auto location = instruction.getDebugLoc())
+            instruction.setDebugLoc(DebugLoc(cast<DILocation>(scopes.map(location.get()))));
+          if (auto *variable = dyn_cast<DbgVariableIntrinsic>(&instruction))
+            variable->setVariable(cast<DILocalVariable>(scopes.map(variable->getVariable())));
+          else if (auto *label = dyn_cast<DbgLabelInst>(&instruction))
+            label->setArgOperand(0, MetadataAsValue::get(
+                module.getContext(), scopes.map(label->getLabel())));
+        }
         function.setSubprogram(revised);
         scope = revised;
         errs() << "abi_debug_linkage\t" << function.getName() << '\t'

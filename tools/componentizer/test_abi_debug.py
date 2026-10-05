@@ -4,13 +4,10 @@ import argparse
 from pathlib import Path
 import struct
 import subprocess
-import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
-from normalize_btf_ext import sections
-from native_global_btf import FIXED, VARIABLE
+from test_elf_types import sections, FIXED, VARIABLE
 
 
 def run(*args):
@@ -65,7 +62,17 @@ def main():
         source = out / "fixture.c"
         source.write_text('''
 struct pair { long value, status; };
-__attribute__((noinline)) long original_global(long x) { return x + 11; }
+static inline __attribute__((always_inline)) long inherited_local(long x) {
+    struct nested { long value; struct nested *next; };
+    volatile struct nested item = {x, 0};
+    return item.value;
+}
+__attribute__((noinline)) long original_global(long x) {
+    struct local { long value; struct local *next; };
+    static volatile struct local state = {11, 0};
+    volatile struct local scratch = {x, 0};
+    return inherited_local(scratch.value) + state.value;
+}
 static __attribute__((noinline)) struct pair pair_result(long x) {
     return (struct pair){x + 1, x * 2};
 }
@@ -82,6 +89,16 @@ __attribute__((section("syscall"))) long entry(long x) {
             "-passes=ebpfos-abi-debug,verify", out / "control.bc", "-o", out / "named.bc")
         run("opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
             "-passes=ebpfos-abi-debug,verify", out / "named.bc", "-o", out / "twice.bc")
+        # A local static links the function scope back into its CU's globals.
+        # Scope repair must retain the registered CU, recursive source types,
+        # and existing SSA locations rather than discarding their debug info.
+        described = run("llvm-dis", out / "named.bc", "-o", "-")
+        assert "ignoring invalid debug info" not in described.stderr
+        assert "DICompileUnit not listed" not in described.stderr
+        flags = run('llvm-config', '--cxxflags', '--ldflags', '--libs', 'core', 'irreader').stdout.split()
+        run('clang++', ROOT / 'tools/componentizer/test_abi_debug_ir.cpp',
+            '-o', out / 'inspect-ir', *flags, '-Wl,-z,defs')
+        run(out / 'inspect-ir', out / 'named.bc')
         for name in ("control", "named", "twice"):
             run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", out / (name + ".bc"),
                 "-o", out / (name + ".o"))

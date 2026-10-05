@@ -4,23 +4,30 @@ import argparse
 from pathlib import Path
 import struct
 import subprocess
-import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'tools/componentizer/whole_kernel'))
-from normalize_btf_ext import sections
-from native_global_btf import FIXED, VARIABLE
+from test_elf_types import sections, FIXED, VARIABLE
 
 SOURCE = '''
 struct node { unsigned long value; struct node *next; };
-__attribute__((noinline)) unsigned long wide(unsigned char tag, struct node *n,
+#ifndef TAG_TYPE
+#define TAG_TYPE unsigned char
+#endif
+#ifdef UNUSED_ARGUMENT
+#define PREFIX const char *unused,
+#define CALL_PREFIX 0,
+#else
+#define PREFIX
+#define CALL_PREFIX
+#endif
+__attribute__((noinline)) unsigned long wide(PREFIX TAG_TYPE tag, struct node *n,
     unsigned salt, int bias, unsigned long mask, struct node *next) {
   return (n->value + salt + bias + next->value + tag) ^ mask;
 }
 unsigned long entry(unsigned long x) {
   struct node n = {x, 0}, next = {x >> 3, &n};
-  return wide(x, &n, x >> 7, x >> 13, x << 9, &next);
+  return wide(CALL_PREFIX x, &n, x >> 7, x >> 13, x << 9, &next);
 }
 '''
 HARNESS = '''
@@ -71,8 +78,8 @@ def main():
                 '-o', plugin, *flags, '-Wl,-z,defs')
         (out / 'source.c').write_text(SOURCE)
         run('clang', '-O1', '-g', '-emit-llvm', '-S', out / 'source.c', '-o', out / 'source.ll')
-        original = (out / 'source.ll').read_text()
-        (out / 'native.ll').write_text(original.replace('@entry(', '@native_entry(').replace('@wide(', '@native_wide('))
+        run('clang', '-O1', '-g', '-emit-llvm', '-S', '-Dentry=native_entry',
+            '-Dwide=native_wide', out / 'source.c', '-o', out / 'native.ll')
         run('opt', '-load-pass-plugin=' + str(plugin), '-passes=ebpfos-pack-defined-abi,verify',
             '-S', out / 'source.ll', '-o', out / 'packed.ll')
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'packed.ll', '-o', out / 'packed.o')
@@ -94,10 +101,8 @@ def main():
         assert types[types[arg_type]['target']] == frame
         # Dead-argument elimination retains original DWARF parameter numbers.
         # A discarded pointer preceding the live byte must not shift types.
-        (out / 'unused.c').write_text(SOURCE.replace(
-            'wide(unsigned char tag', 'wide(const char *unused, unsigned char tag').replace(
-            'wide(x,', 'wide(0, x,'))
-        run('clang', '-O1', '-g', '-emit-llvm', '-S', out / 'unused.c', '-o', out / 'unused.ll')
+        run('clang', '-O1', '-g', '-emit-llvm', '-S', '-DUNUSED_ARGUMENT',
+            out / 'source.c', '-o', out / 'unused.ll')
         run('opt', '-load-pass-plugin=' + str(plugin), '-internalize-public-api-list=entry',
             '-passes=internalize,deadargelim,ebpfos-pack-defined-abi,verify',
             out / 'unused.ll', '-o', out / 'unused-packed.bc')
@@ -138,10 +143,8 @@ unsigned long entry(unsigned long x) {
         assert pair_types[pair_types[result_pointer]['target']]['name'] == 'pair'
         # A source type whose width differs from the lowered value is not a
         # description of that frame field (e.g. ABI coercion or optimization).
-        coerced = original.replace('name: "unsigned char", size: 8',
-                                   'name: "unsigned char", size: 16')
-        assert coerced != original
-        (out / 'coerced.ll').write_text(coerced)
+        run('clang', '-O1', '-g', '-emit-llvm', '-S', '-DTAG_TYPE=_Bool',
+            out / 'source.c', '-o', out / 'coerced.ll')
         run('opt', '-load-pass-plugin=' + str(plugin), '-passes=ebpfos-pack-defined-abi,verify',
             '-S', out / 'coerced.ll', '-o', out / 'coerced-packed.ll')
         run('llc', '-mtriple=bpf', '-filetype=obj', out / 'coerced-packed.ll', '-o', out / 'coerced.o')
@@ -156,8 +159,8 @@ unsigned long entry(unsigned long x) {
         (out / 'harness.c').write_text(HARNESS)
         run('clang', out / 'harness.c', out / 'native-native.o', out / 'packed-native.o', '-o', out / 'compare')
         print(run(out / 'compare').stdout.strip())
-        (out / 'pair-native.ll').write_text((out / 'pair.ll').read_text().replace(
-            '@entry(', '@native_entry(').replace('@wide(', '@native_wide('))
+        run('clang', '-O1', '-g', '-emit-llvm', '-S', '-Dentry=native_entry',
+            '-Dwide=native_wide', out / 'pair.c', '-o', out / 'pair-native.ll')
         for name in ('pair-native', 'pair-packed'):
             run('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / (name + '.ll'), '-o', out / (name + '.o'))
         run('clang', out / 'harness.c', out / 'pair-native.o', out / 'pair-packed.o', '-o', out / 'pair-compare')
