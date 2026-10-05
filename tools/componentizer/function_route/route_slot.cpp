@@ -72,11 +72,20 @@ static void debugEntry(Module &module,Function &entry,DISubprogram *source,
     DINode::FlagPrototyped,DISubprogram::SPFlagDefinition|DISubprogram::SPFlagOptimized);
   sp->replaceUnit(source->getUnit());entry.setSubprogram(sp);
   auto types=prototype->getTypeArray();
-  for(unsigned i=1;i<types.size();i++)if(auto *type=dyn_cast_or_null<DIType>(types[i]))
-    debug.createParameterVariable(sp,"arg"+std::to_string(i-1),i,source->getFile(),source->getLine(),type,true);
+  for(unsigned i=1;i<types.size() && i<=entry.arg_size();i++)
+    if(auto *type=dyn_cast_or_null<DIType>(types[i])) {
+      auto *argument=entry.getArg(i-1);argument->setName("arg"+std::to_string(i-1));
+      auto *variable=debug.createParameterVariable(sp,argument->getName(),i,
+        source->getFile(),source->getLine(),type,true);
+      debug.insertDbgValueIntrinsic(argument,variable,debug.createExpression(),
+        DILocation::get(module.getContext(),source->getLine(),0,sp),
+        &*entry.getEntryBlock().getFirstInsertionPt());
+    }
   for(auto &instruction:instructions(entry))
     instruction.setDebugLoc(DILocation::get(module.getContext(),source->getLine(),0,sp));
-  debug.finalize();
+  // The module already owns its compile unit. DIBuilder::finalize() alone
+  // does not attach tracked parameters when it did not create that unit.
+  debug.finalizeSubprogram(sp);debug.finalize();
 }
 static GlobalVariable *global(Module &module,Type *type,StringRef name,Constant *initial) {
   if(module.getNamedValue(name))report_fatal_error("slot binding symbol already exists");

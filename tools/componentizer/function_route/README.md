@@ -110,3 +110,9 @@ kernel stubs. `test_route_slot.py` exercises direct calls, address-taken calls,
 normal Clang emission, scalar extension, fallback counting and dispatch faults
 on the host; these diagnostics do not establish verifier admission or KVM
 execution.
+
+Emitted debug subprograms explicitly finalize their retained parameters in
+the existing compile unit. LLVM's BTF backend reads that list for function
+argument names; omitting it produced a real kernel `Invalid arg#1` BTF load
+failure. The slot test reads the actual BPF object's BTF through libbpf to
+check the generated context parameter, rather than inspecting IR text.

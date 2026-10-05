@@ -38,6 +38,26 @@ int ebpfos_component_call_slot(void *slot, uint64_t role, const void *context, u
 int fault_count, fault_error;
 void bpf_ebpfos_component_fault(int error) { fault_count++; fault_error=error; }
 '''
+BTF_CHECK = r'''
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <string.h>
+int main(int argc, char **argv) {
+    if (argc != 2) return 1;
+    struct btf *btf = btf__parse(argv[1], 0);
+    if (libbpf_get_error(btf)) return 2;
+    int id = btf__find_by_name_kind(btf, "ebpfos_function_entry", BTF_KIND_FUNC);
+    if (id < 0) return 3;
+    const struct btf_type *function = btf__type_by_id(btf, id);
+    const struct btf_type *prototype = btf__type_by_id(btf, function->type);
+    if (!btf_is_func_proto(prototype) || btf_vlen(prototype) != 1) return 4;
+    const struct btf_param *param = btf_params(prototype);
+    const char *name = btf__name_by_offset(btf, param->name_off);
+    int error = !name || strcmp(name, "arg0");
+    btf__free(btf);
+    return error ? 5 : 0;
+}
+'''
 
 
 def run(*args, **kwargs):
@@ -162,6 +182,20 @@ class SlotTest(unittest.TestCase):
         self.assertEqual(probe(frame), ctypes.c_uint32(-65526).value)
         self.assertEqual(probe(frame), oracle(frame))
         self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 2)
+
+    def test_actual_bpf_object_has_named_btf_context_parameter(self):
+        program, _ = self.emit('scalar', 'program')
+        reduced = self.work / 'bpf-program.bc'
+        run('opt', '-passes=internalize,globaldce,verify',
+            '-internalize-public-api-list=ebpfos_function_entry,ebpfos_slot_license',
+            program, '-o', reduced)
+        obj = self.work / 'bpf-program.o'
+        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', reduced, '-o', obj)
+        (self.work / 'btf-check.c').write_text(BTF_CHECK)
+        library = ROOT / '.build/libbpf-syscall-probe/build'
+        run('clang', '-I', ROOT / 'kernel/tools/lib', self.work / 'btf-check.c',
+            '-L', library, '-lbpf', '-Wl,-rpath,' + str(library), '-o', self.work / 'btf-check')
+        run(self.work / 'btf-check', obj)
 
 
 if __name__ == '__main__':

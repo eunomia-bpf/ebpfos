@@ -116,6 +116,7 @@ static Function *entry(Module &module,Function &source,Function &native,unsigned
   auto *call=builder.CreateCall(source.getFunctionType(),&source,args);
   call->setCallingConv(source.getCallingConv());call->setAttributes(callABI(source));
   if(source.getReturnType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(call);
+  if(auto *sp=result->getSubprogram())debug.finalizeSubprogram(sp);
   debug.finalize();
   auto number=[&](uint64_t n){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),n));};
   SmallVector<Metadata*> arguments;
