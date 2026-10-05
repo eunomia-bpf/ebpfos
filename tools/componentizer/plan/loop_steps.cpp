@@ -91,6 +91,11 @@ bool typedEntryFor(Function &entry, Function &source) {
   // This metadata is emitted by ebpfos-route-entry. A section name alone
   // does not turn an ordinary caller into an L1 re-entry boundary.
   MDNode *record = entry.getMetadata("ebpfos.route.entry");
+  bool context = false;
+  if (!record) {
+    record = entry.getMetadata("ebpfos.route.context.entry");
+    context = true;
+  }
   if (!record || record->getNumOperands() < 3) return false;
   auto *version = mdconst::dyn_extract<ConstantInt>(record->getOperand(0));
   auto *name = dyn_cast_or_null<MDString>(record->getOperand(1));
@@ -98,7 +103,11 @@ bool typedEntryFor(Function &entry, Function &source) {
   return version && version->equalsInt(1) && name && root &&
          name->getString() == entry.getName() &&
          root->getString() == source.getName() &&
-         entry.getFunctionType() == source.getFunctionType();
+         (context ? entry.getCallingConv() == CallingConv::C &&
+                    entry.arg_size() == 1 &&
+                    entry.getArg(0)->getType()->isPointerTy() &&
+                    entry.getReturnType()->isIntegerTy(32) :
+                    entry.getFunctionType() == source.getFunctionType());
 }
 
 bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {

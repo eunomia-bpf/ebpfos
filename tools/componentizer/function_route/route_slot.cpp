@@ -212,6 +212,49 @@ static Function *program(Module &module,Function &original,Function &old,
   }
   return entry;
 }
+struct ValidateSlot : PassInfoMixin<ValidateSlot> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    auto *records=module.getNamedMetadata("ebpfos.route.context.entries");
+    if(!records || !records->getNumOperands())report_fatal_error("slot entry contract lost");
+    const char *path=std::getenv("EBPFOS_ROUTE_BTF");
+    if(!path)report_fatal_error("slot validation needs matching BTF");
+    ebpfos::BTF btf(path);if(!btf.data)report_fatal_error(Twine(btf.error));
+    auto layout=frame(btf);if(!layout.error.empty())report_fatal_error(Twine(layout.error));
+    for(auto *record:records->operands()) {
+      if(record->getNumOperands()<5)report_fatal_error("invalid slot entry contract");
+      auto *version=mdconst::dyn_extract<ConstantInt>(record->getOperand(0));
+      auto *name=dyn_cast<MDString>(record->getOperand(1));
+      auto *source=dyn_cast<MDString>(record->getOperand(2));
+      auto *role=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
+      auto *proto=mdconst::dyn_extract<ConstantInt>(record->getOperand(4));
+      if(!version || !version->equalsInt(1) || !name || !source || !role || !proto)
+        report_fatal_error("invalid slot entry contract fields");
+      auto *entry=module.getFunction(name->getString());
+      if(!entry || entry->isDeclaration() || entry->isVarArg() ||
+          entry->getCallingConv()!=CallingConv::C || entry->arg_size()!=1 ||
+          !entry->getArg(0)->getType()->isPointerTy() ||
+          entry->getArg(0)->getType()->getPointerAddressSpace()!=0 ||
+          !entry->getReturnType()->isIntegerTy(32) ||
+          entry->getSection()!="raw_tracepoint" ||
+          entry->getMetadata("ebpfos.route.context.entry")!=record)
+        report_fatal_error("slot entry ABI changed during lowering");
+      auto *native=btf.type(role->getZExtValue());
+      auto *signature=btf.type(proto->getZExtValue());
+      if(!native || !btf_is_func(native) || native->type!=proto->getZExtValue() ||
+          btf.name(role->getZExtValue())!=source->getString() ||
+          !signature || !btf_is_func_proto(signature) ||
+          btf_vlen(signature)>layout.words ||
+          (btf.strip(signature->type) &&
+           (btf.scalarSize(signature->type)<=0 || btf.scalarSize(signature->type)>4)))
+        report_fatal_error("slot native contract changed");
+      for(unsigned i=0;i<btf_vlen(signature);i++) {
+        int size=btf.scalarSize(btf_params(signature)[i].type);
+        if(size<=0 || size>8)report_fatal_error("slot native argument is not scalar");
+      }
+    }
+    return PreservedAnalyses::all();
+  }
+};
 struct Slot : PassInfoMixin<Slot> {
   bool native=false,automatic=false;
   explicit Slot(bool isNative=false,bool isAutomatic=false):native(isNative),automatic(isAutomatic) {}
@@ -279,6 +322,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
           ArrayRef<PassBuilder::PipelineElement>) {
         if(name=="ebpfos-route-slot-program")pm.addPass(Slot{});
         else if(name=="ebpfos-route-slot-native")pm.addPass(Slot(true));
+        else if(name=="ebpfos-route-validate-slot")pm.addPass(ValidateSlot());
         else return false;return true;
       });}};
 }

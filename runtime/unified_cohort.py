@@ -209,6 +209,15 @@ def build_one(row, cfg, work, out):
             return result
         result['entry'] = record['entry']
         env = entry_environment(cfg, row['function'])
+        for index, step in enumerate(cfg.get('entry_steps', [])):
+            target = folder / ('entry-' + str(index) + '.bc')
+            log = out / (row['id'] + '-entry-' + str(index) + '.log')
+            execute([cfg.get('opt', 'opt'),
+                     *['-load-pass-plugin=' + plugin for plugin in step['plugins']],
+                     '-passes=' + step['passes'], source, '-o', target],
+                    log, env, cfg.get('compile_timeout', 180))
+            source.unlink()
+            source = target
         # These are LLVM pass invocations, supplied by their owning lanes. No
         # synthetic probe entry, signature-dependent adapter or bytecode repair.
         for index, step in enumerate(lowering_steps(cfg)):
@@ -227,8 +236,10 @@ def build_one(row, cfg, work, out):
         # that same bitcode once. Validation never rewrites the object.
         result['stage'] = 'entry_abi'
         log = out / (row['id'] + '-entry-abi.log')
-        execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + cfg['entry_plugin'],
-                 '-passes=ebpfos-route-validate-entry,verify', '-disable-output', source],
+        validator = cfg.get('entry_validation', {
+            'plugin': cfg['entry_plugin'], 'passes': 'ebpfos-route-validate-entry,verify'})
+        execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + validator['plugin'],
+                 '-passes=' + validator['passes'], '-disable-output', source],
                 log, env, cfg.get('compile_timeout', 180))
         result['stage'] = 'codegen'
         obj = work / 'objects' / (row['id'] + '.o')

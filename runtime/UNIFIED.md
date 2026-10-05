@@ -266,3 +266,35 @@ compiled calls and fallbacks remain unmeasured**. Object emission is not
 stock-verifier admission. The historical redirection result remains
 **31 composed / 29 exercised / 792 compiled calls / zero fallbacks**, equal
 BusyBox output; **composed count 31 -> 31**, with no new execution claim.
+
+## Scalar slot entry integration
+
+I's `689a3d81` adds C++ `ebpfos-route-slot-program` and native Kbuild bridges
+for S's current context/`u32` entry. `entry_steps` runs that conversion after
+the native entry pass, before section, instruction and loop lowering. Python
+only launches LLVM. The converted object is the actual slot program, not a
+probe followed by a separately generated route. Unsupported pointer arguments
+and wide/aggregate results stop explicitly in the C++ conversion.
+
+`entry_validation` supplies a C++ validator's `plugin` and `passes`. Native
+mode defaults to `ebpfos-route-validate-entry,verify`; slot mode uses
+`ebpfos-route-validate-slot,verify`. The latter checks the surviving published
+context export, its native BTF role/prototype and scalar context contract.
+This prevents the native validator's empty-metadata path from silently
+accepting a deleted or altered context export.
+
+P's loop pass now recognizes compiler-produced `ebpfos.route.context.entry`
+metadata as an L1 boundary. Without that support the native-only recognition
+skipped context entry re-entry. Context conversion runs first: checkpoint
+lowering may erase the original root and retain its private continuation.
+Four host integration tests cover actual scalar object emission, resumable
+service retention, discarded-export rejection before codegen and explicit
+wide-result rejection. Eight existing orchestration tests also pass. Raw:
+`results/r-unified-slot-20261005/{slot-tests,orchestration-tests}.log`.
+
+The preceding native-entry loop attempt was stopped when this real entry form
+landed; `results/r-unified-loops-20261005/INCOMPLETE.md` marks its build prefix.
+Latest completed cohort result remains **778 built / 209 codegen / 42 entry /
+two lower**, with admission and execution unmeasured. The next compiler round
+must use the slot form; native call-site installation still requires the
+matching image compiled with I's native bridge and S's guest control path.
