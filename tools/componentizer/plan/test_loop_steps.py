@@ -3,9 +3,12 @@
 from pathlib import Path
 import os
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/componentizer/function_route"))
+from entry import build_entry, checkpoint_entry  # noqa: E402
 SOURCE = r'''
 #include <stdint.h>
 uint64_t prelude;
@@ -154,6 +157,40 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "baseline.o",
             out / "stepped.o", "-o", out / "compare")
         run(out / "compare")
+        # Use the production entry's pointer binding and scalar arguments on
+        # every resume; compare the entire updated memory with the original.
+        entry = build_entry((out / "source.ll").read_text(), "retry", "void",
+                            ["u64 *", "u64 *", "u64"])
+        (out / "entry.ll").write_text(entry)
+        run("llvm-link", out / "source.ll", out / "entry.ll",
+            "-o", out / "entry-linked.bc")
+        checkpoint_entry(out / "entry-linked.bc", out / "pass.so", "retry",
+                         out / "entry-stepped.bc")
+        run("clang", "-O2", "-c", out / "entry-stepped.bc",
+            "-o", out / "entry-stepped.o")
+        helpers = r'''
+extern int ebpfos_function_entry(uint64_t *);
+void *ebpfos_function_arg_0(uint64_t token) {
+  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[0];
+}
+void *ebpfos_function_arg_1(uint64_t token) {
+  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[1];
+}
+void ebpfos_function_output(uint64_t token, uint64_t value) {}
+'''
+        harness = HARNESS.replace("static unsigned char frame[64];",
+                                  helpers + "\nstatic unsigned char frame[64];")
+        harness = harness.replace("retry(b, y, seed);", r'''
+          uint64_t ctx[12] = {(uintptr_t)b, (uintptr_t)y, seed};
+          ctx[11] = (uintptr_t)ctx;
+          if (ebpfos_function_entry(ctx)) return 1;
+        ''')
+        harness = harness.replace("LOOP_STEPS_DIFFERENTIAL_PASS",
+                                  "LOOP_ENTRY_DIFFERENTIAL_PASS")
+        (out / "entry-harness.c").write_text(harness)
+        run("clang", "-O2", out / "entry-harness.c", out / "baseline.o",
+            out / "entry-stepped.o", "-o", out / "entry-compare")
+        run(out / "entry-compare")
         # The atomic retry's aggregate PHI needs only its observed-value field.
         (out / "aggregate.ll").write_text(AGGREGATE)
         (out / "aggregate-baseline.ll").write_text(

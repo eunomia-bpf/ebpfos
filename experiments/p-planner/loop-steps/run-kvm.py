@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
 from run import canonicalize_bpf_assembly  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/componentizer/function_route"))
+from entry import build_entry, checkpoint_entry  # noqa: E402
 
 
 def run(*args, **kwargs):
@@ -20,8 +22,10 @@ def run(*args, **kwargs):
 
 def main():
     image, out = (Path(arg).resolve() for arg in sys.argv[1:3])
-    source = Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else None
-    control = len(sys.argv) > 4 and sys.argv[4] == "control"
+    source = (Path(sys.argv[3]).resolve()
+              if len(sys.argv) > 3 and sys.argv[3] != "-" else None)
+    control = "control" in sys.argv[4:]
+    generated_entry = "entry" in sys.argv[4:]
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p-loop-kvm-") as temporary:
         work = Path(temporary)
@@ -43,16 +47,49 @@ def main():
                 "u64 private_mm[512];\n"
                 "extern void set_dumpable(void *, u32);\n\n") + probe[end:]
             probe = probe.replace("retry();", "set_dumpable(private_mm, 1);")
+        if generated_entry:
+            # Exercise the production entry's argument binding and root call.
+            # Its typed accessor is backed by private fixture memory, not a
+            # writable native mm_struct claim.
+            declaration = "extern int ebpfos_function_entry(u64 *);\n"
+            probe = probe.replace("extern void set_dumpable(void *, u32);",
+                declaration +
+                "__attribute__((always_inline)) void *ebpfos_function_arg_0(u64 token) "
+                "{ return private_mm; }\n"
+                "__attribute__((always_inline)) void ebpfos_function_output(u64 token, u64 value) {}")
+            if not source:
+                probe = probe.replace(
+                    "SEC(\"raw_tracepoint\") int step_entry", declaration +
+                    "SEC(\"raw_tracepoint\") int step_entry")
+            probe = probe.replace("set_dumpable(private_mm, 1);" if source else "retry();",
+                "u64 source_args[12];\n"
+                "\tsource_args[1] = 1; source_args[11] = 0;\n"
+                "\tebpfos_function_entry(source_args);")
         (work / "probe.c").write_text(probe)
         run("clang", "-target", "bpf", "-O1", "-g", "-fshort-wchar", "-emit-llvm", "-c",
             work / "probe.c", "-o", work / "probe.bc")
-        if source:
-            run("llvm-link", work / "probe.bc", source, "-o", work / "linked.bc")
+        if source or generated_entry:
+            inputs = [work / "probe.bc"] + ([source] if source else [])
+            if generated_entry:
+                source_ir = subprocess.check_output(
+                    ["llvm-dis", "-o", "-", str(source or work / "probe.bc")], text=True)
+                entry = build_entry(source_ir, "set_dumpable" if source else "retry", "void",
+                                    ["struct mm_struct *", "u32"] if source else [])
+                # This helper entry is inlined into the existing route fixture
+                # after checkpointing; it is not a second attachable provider.
+                entry = entry.replace('section "raw_tracepoint/ebpfos_function"',
+                    'alwaysinline section "raw_tracepoint/ebpfos_function"')
+                (work / "entry.ll").write_text(entry)
+                inputs.append(work / "entry.ll")
+            run("llvm-link", *inputs, "-o", work / "linked.bc")
             shutil.copy(work / "linked.bc", work / "probe.bc")
-        run("opt", "-load-pass-plugin=" + str(work / "pass.so"),
-            "-passes=" + ("verify" if control else "p-loop-steps,verify"),
-            "-S", work / "probe.bc", "-o", ir,
-            env=dict(os.environ, P_LOOP_ROOT="set_dumpable" if source else "retry"))
+        if control:
+            run("llvm-dis", work / "probe.bc", "-o", ir)
+        else:
+            checkpoint_entry(work / "probe.bc", work / "pass.so",
+                             "set_dumpable" if source else "retry",
+                             work / "stepped.bc")
+            run("llvm-dis", work / "stepped.bc", "-o", ir)
         if not control and "step.yield:" not in ir.read_text():
             raise RuntimeError("fixture was not checkpointed")
         # Match the cut cohort's source-root inlining: call-site map pointer

@@ -6,6 +6,10 @@ scope, re-enters the provider on the same CPU, and holds one binding invocation
 and epoch lease until completion. There is no native fallback between steps.
 Kernel substrate: `322fa3491`, pushed before the parent gitlink.
 
+The real-argument entry generator now exposes `--loop-plugin`; see
+[entry integration and paired results](ENTRY.md). It preserves direct
+in-place arguments across resumes and rejects staged output storage.
+
 The current lowering handles one single-block loop, a void return, and a
 return-only exit. Integer PHIs and integer fields read from aggregate PHIs
 are saved. Pointer arguments and pure address expressions are recomputed;

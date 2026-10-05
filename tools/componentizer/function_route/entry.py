@@ -374,6 +374,15 @@ def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
+def checkpoint_entry(linked, plugin, symbol, output):
+    """Lower a direct root after argument binding, before source inlining."""
+    subprocess.run(
+        ['opt', '-load-pass-plugin=' + str(plugin.resolve()),
+         '-passes=p-loop-steps,verify', str(linked), '-o', str(output)],
+        check=True, env={**os.environ, 'P_LOOP_ROOT': symbol})
+    return output
+
+
 def export_source_body(ir, symbol):
     # The split unit may retain the selected source body as local linkage.
     # Its entry lives in a second module, so make this one definition linkable.
@@ -445,6 +454,9 @@ def main():
                         help='measured guest CPU features for boot-patched alternatives')
     parser.add_argument('--x86-plugin', type=Path,
                         help='P x86 lowering after section and machine passes')
+    parser.add_argument('--loop-plugin', type=Path,
+                        help='checkpoint scalar retry roots for same-CPU L1 re-entry; '
+                             'requires an image with the function-step services')
     parser.add_argument('--address-plugin', type=Path,
                         help='identify address-only pointer arguments with LLVM use analysis')
     parser.add_argument('symbol')
@@ -509,6 +521,10 @@ def main():
     pointer_refinements = refinements.get(args.symbol, {})
     fields = json.loads(args.field_contracts.read_text()) if args.field_contracts else {}
     field_contract = fields.get(args.symbol)
+    if args.loop_plugin and (ret != 'void' or output_contract or field_contract):
+        raise ValueError(f'{args.symbol}: loop steps currently require a void '
+                         'root with direct in-place arguments; staged output '
+                         'storage cannot survive provider re-entry')
     shared_arg_kfuncs = (json.loads(args.shared_arg_kfuncs.read_text())
                          if args.shared_arg_kfuncs else None)
     tagged = tagged_pointer_args(btf, args.symbol)
@@ -526,7 +542,8 @@ def main():
     source_body = export_source_body(
         stage_store(ir, args.symbol, field_contract) if field_contract else ir,
         args.symbol)
-    inline = ret == 'struct ebpfos_route_pair64' or len(params) > 5
+    inline = (bool(args.loop_plugin) or ret == 'struct ebpfos_route_pair64'
+              or len(params) > 5)
     if inline:
         source_body = inline_source(source_body, args.symbol)
     source_ir.write_text(source_body)
@@ -579,6 +596,9 @@ def main():
             '-passes=' + passes, str(linked),
             '-o', str(lowered))
         linked = lowered
+    if args.loop_plugin:
+        linked = checkpoint_entry(linked, args.loop_plugin, args.symbol,
+                                  work / 'function-steps.bc')
     passes = ('always-inline,' if inline else '') + \
              'internalize,globaldce,verify'
     public_api = ('ebpfos_function_entry,f_probe_license,p_entry_root,'
