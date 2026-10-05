@@ -145,9 +145,13 @@ clang++ -g -rdynamic "$here/whole_kernel/split.cpp" -o "$host_cpp/split" \
 	$(llvm-config --cxxflags --ldflags --libs core irreader bitwriter transformutils ipo) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 clang++ -fPIC -shared "$here/indirect/pass.cpp" -o "$host_cpp/indirect.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# loop_steps.cpp is the p-loop-steps resumable-step pass that the resumable
+# slot test folds into the slot entries.
+clang++ -fPIC -shared "$here/plan/loop_steps.cpp" -o "$host_cpp/loops.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes analysis) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 bash "$here/function_route/build-compiler.sh" "$host_cpp/route" >/dev/null 2>&1 || :
 cp "$host_cpp/indirect.so" "$host_cpp/route/slot-dispatch.so" 2>/dev/null || :
-{ [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ] && [ -f "$host_cpp/route/route_slot.so" ]; } || host_ok=0
+{ [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ] && [ -f "$host_cpp/route/route_slot.so" ] && [ -f "$host_cpp/route/route_binding.so" ] && [ -f "$host_cpp/route/route_publish.so" ]; } || host_ok=0
 if [ "$host_ok" -eq 1 ]; then
 	run_host() {
 		host_test=$1; shift
@@ -155,6 +159,16 @@ if [ "$host_ok" -eq 1 ]; then
 			:
 		else
 			echo "DIFFERENTIAL_FAIL $host_test"
+			failed=1
+		fi
+	}
+	route_test() {
+		route_name=$1
+		if ROUTE_PLUGIN_DIR="$host_cpp/route" \
+		   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/$route_name"; then
+			:
+		else
+			echo "DIFFERENTIAL_FAIL $route_name"
 			failed=1
 		fi
 	}
@@ -175,15 +189,15 @@ if [ "$host_ok" -eq 1 ]; then
 	fi
 	run_host component_link/test-cut-imports.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --indirect-plugin "$host_cpp/indirect.so" --btf-versions "$host_cpp/btf-versions"
 	run_host component_link/test-units.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --entry-plugin "$host_cpp/route/route_entry.so"
+	run_host component_link/test-import-abi.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/import-abi"
+	run_host component_link/test-unit-types.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/unit-types"
+	run_host component_link/test-slots.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --plugins "$host_cpp/route" --build "$host_cpp/slot-build" --out "$host_cpp/out/slots"
+	run_host component_link/test-resumable-units.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --loops "$host_cpp/loops.so" --build "$host_cpp/resumable-build" --out "$host_cpp/out/resumable"
+	route_test function_route/test_route_binding.py
+	route_test function_route/test_route_publish.py
+	route_test function_route/test_route_slot.py
 	run_host plan/test_global_preflight.py
 	run_host plan/test_mc_probe_debug.py
-	if ROUTE_PLUGIN_DIR="$host_cpp/route" \
-	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_slot.py"; then
-		:
-	else
-		echo "DIFFERENTIAL_FAIL function_route/test_route_slot.py"
-		failed=1
-	fi
 	run_host whole_kernel/test_guest_results.py
 else
 	echo "DIFFERENTIAL_FAIL host C++ builds"
