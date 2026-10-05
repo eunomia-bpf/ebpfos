@@ -37,6 +37,8 @@ def main():
                         help='resume final-image extraction using this work directory\'s frozen source recipe')
     parser.add_argument('--native-build', type=Path,
                         help='reuse a matching instrumented image/BTF read-only; skip bootstrap and Kbuild')
+    parser.add_argument('--provider-coverage', type=Path,
+                        help='prior guest verdicts as callee-name hints; rebuild and stock-check current source')
     args = parser.parse_args()
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -47,6 +49,8 @@ def main():
     config = (out / 'compiler-config.json' if args.report_only else
               source_config if args.reuse_native_build else args.config)
     cfg = json.loads(config.read_text())
+    if args.provider_coverage and not args.report_only:
+        cfg = {**cfg, 'provider_coverage': str(args.provider_coverage.resolve())}
     btf_tool = args.btf_tool or cfg.get('btf_tool') or cfg.get('cut_authority')
     if not args.report_only and not btf_tool:
         parser.error('the recipe needs btf_tool or --btf-tool')

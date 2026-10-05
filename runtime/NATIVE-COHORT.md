@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [array metadata round](#latest-completed-round-array-metadata-2026-10-05),
-**18 clean running / 21 bound / 18 exercised**, with zero counted fallbacks.
+Latest measurement: [unified provider-hints round](#latest-completed-round-provider-hints-2026-10-05),
+**21 clean running / 23 bound / 21 exercised**, with zero counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -755,7 +755,7 @@ Largest next barrier remains native-import admission, with the nullable
 `arch_scale_freq_tick` regression also exposed for the S/V interface work.
 
 
-## Latest completed round: array metadata, 2026-10-05
+## Completed round: array metadata, 2026-10-05
 
 Frozen source pin `/workspaces/canonical/20261005-dd9ff-i-arrays/`:
 **1,062 functions / 119,085 source trace events**, kernel
@@ -908,3 +908,130 @@ M2 published the newer `636e0e8a3` / 990-function cohort during this round;
 it is excluded. Next round rebuilds executable entries on that publication.
 
 **End-to-end clean composed count: 18/1,062 (+2).**
+
+
+## Latest completed round: provider hints, 2026-10-05
+
+The full round uses frozen `/workspaces/canonical/20261005-636e0e8a3/`:
+**990 functions / 107,309 source trace events**, kernel
+`636e0e8a308936e7d0c5ec5813f4930997dae733`, Linux 7.1.8, LLVM 18.1.3,
+C++ snapshot `1b1817c199e4` and native metadata `498d8caf`.
+R reused M2's completed normal native build read-only. The entry, binding,
+registry and both shared signature headers match M2's compiler sources byte
+for byte. R's four-file snapshot is `.build/r-636e-route/native-inputs/`;
+actual executed image SHA-256:
+`ae10764a05ba4f7217dfed3beefbe6d4ad6782f4418b9cb4aa1a4e36d945638c`.
+R performed no kernel rebuild or kernel/verifier modification.
+
+`run_native_round.py --provider-coverage STOCK.tsv` exposes U's generic C++
+callee selection in the full round. The provider convenience command now
+calls this same pipeline, including actual-image metadata refresh and the
+complete first-stage report. Optional old recipe/hash metadata labels a
+control comparison; it cannot authorize generated code. Use `--native-build`
+explicitly to reuse an instrumented image, or run the normal native build.
+
+The prior array round's stock verdicts supply **names only**. C++ selected
+58 edges in 54 current-source callers, retaining 16 callee bodies from the
+current module. No prior ELF, bitcode or removed Python generator was copied.
+Every final unit went through BPF codegen once and every emitted object got
+a fresh stock load. In particular, `can_vma_merge_left` and
+`can_vma_merge_right` each contain one compiled export and zero native imports.
+Their current bodies bind `is_mergeable_anon_vma` within the BPF program.
+
+| Measurement | Result |
+| --- | ---: |
+| Cohort | 990 |
+| Built / stock load attempts | 764 / 764 |
+| Stock admitted / exact reloaded / bound together | 23 / 23 / 23 |
+| Exercised / clean running | 21 / 21 |
+| Compiled calls / counted native fallbacks | 5,242 / **0** |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both guests used real KVM, four vCPUs and 3 GiB. Both QEMU exits were zero,
+`F_GUEST_END` was present, composed guest exit was zero, and both console
+recovery lists were empty. All admitted functions were composed together.
+Uncalled roots `is_mergeable_anon_vma` and `tracefs_d_revalidate` are excluded
+from clean running. Call counters cover background/control activity as well
+as BusyBox; calls within compiled exports, native imports and trace share
+are unmeasured. This is one workload equality result, not general correctness
+or rollback proof.
+
+| First end-to-end stage | Functions |
+| --- | ---: |
+| Load | 739 |
+| Codegen | 144 |
+| Entry | 69 |
+| Running | 21 |
+| Extract | 11 |
+| Lower | 2 |
+| Resolve | 2 |
+| Workload: uncalled | 2 |
+
+Largest load failures: native kfunc permission **244**, typed container
+bounds **119**, incompletely classified terminal instruction **118**, scalar
+dereference **71**, call ABI **29**, incomplete BTF argument **24** and
+scalar-for-pointer **24**. First native permission hubs: `_raw_spin_lock`
+25 roots, `kmem_cache_alloc_noprof` 11 and `_raw_spin_lock_irqsave` eight.
+Codegen still rejects residual inline assembly (39), argument counts (38),
+BPF stack size (21) and `{cx}` output constraints (15). Entry rejects
+non-struct pointer results (26), missing native BTF functions (18) and native
+argument counts (15). Raw tables retain all other classes and exact errors.
+
+Compared with the previous R round: built **791 -> 764 (-27)**, admitted
+**21 -> 23 (+2)**, clean composed **18 -> 21 (+3)**. Cohort, image and C++
+recipe changed, so these are combined observations, not paired effects of
+this option. M2's same-pin control stopped before admission and is not used
+as a completed comparison. The fresh admissions are `can_vma_merge_left`,
+`can_vma_merge_right` and `reusable_anon_vma`; prior admission
+`cycles_to_nsec_safe` is absent from this cohort. New clean roots are the
+two merge callers, `reusable_anon_vma` and `kernfs_active`; standalone
+`is_mergeable_anon_vma` was clean previously and is uncalled here.
+
+Every bound provider and its compiled-call count (all fallbacks zero):
+
+| Function | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 12 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 144 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 33 |
+| `d_op_flags` | 4 |
+| `fault_in_kernel_space` | 229 |
+| `inode_just_drop` | 4 |
+| `io_serial_in` | 602 |
+| `io_serial_out` | 3256 |
+| `irq_fpu_usable` | 1 |
+| `is_mergeable_anon_vma` | 0 |
+| `kernfs_active` | 32 |
+| `ksoftirqd_should_run` | 9 |
+| `mm_free_global_asid` | 7 |
+| `name_to_int` | 2 |
+| `rcu_is_cpu_rrupt_from_idle` | 622 |
+| `reusable_anon_vma` | 14 |
+| `sigaction_compat_abi` | 19 |
+| `special_mapping_close` | 18 |
+| `tracefs_d_revalidate` | 0 |
+| `vruntime_eligible` | 182 |
+
+Fourteen host diagnostics pass, including current-source callee retention
+and refusal to promote old admissions to current ones. Host tests are not
+execution evidence. The filesystem snapshot found 0/82 deleted Python paths
+restored. Raw commands, stock and composed guests, per-function failures,
+counters, recipes and storage validation are in
+`results/r-unified-636e-providers-20261005.tar.gz`. Large units and objects
+remain archived under `.build/r-636e-route/unified/`; every payload hash was
+checked before expanded files were removed. Six inactive R native-image
+snapshots were likewise archived; other lanes' inputs are preserved.
+
+Next: the largest failure class remains native import authority/effects.
+Use the latest committed C++ assembly/import passes in the next full round;
+retain exact-image stock admission and compose every accepted output.
+
+The raw archive is 16,150,564 bytes, SHA-256
+`7619f58e78d94dffd01d6867cb6f8b57a8dbb1cd56427ec25eead335413a6a65`.
+All 33,049 regular-file payload hashes and the full gzip stream were checked
+before removing the expanded results. Thin verdict/report metadata remains
+at `.build/r-636e-route/round-metadata/`; the next round can pass its
+`stock-loads.tsv` as callee-name hints without expanding old code.

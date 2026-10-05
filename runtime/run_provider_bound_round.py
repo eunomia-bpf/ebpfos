@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run one unified cut with stock-admitted callees bound as compiled code.
 
-The C++ splitter and import resolver decide the bindings. This driver only
-feeds them the previous matching-image guest verdict and runs the final form.
+The C++ splitter selects current-source callee bodies by name. Old verdicts
+are compilation hints, never admission of the rebuilt caller or callee.
 """
 import argparse
 import csv
@@ -30,24 +30,26 @@ def option(command, name):
     return command[command.index(name) + 1]
 
 
-def require_matching_image(current, previous, previous_hash):
-    # An admitted provider is callable only for the source and kernel image
-    # on which the stock verifier admitted it.
-    for key in ('input', 'btf', 'runtime_btf', 'program_type'):
-        if current.get(key) != previous.get(key):
-            raise ValueError('provider verdict belongs to another ' + key)
+def matching_baseline(current, previous, previous_hash):
+    """Label comparable controls; this does not authorize generated code."""
+    if any(current.get(key) != previous.get(key)
+           for key in ('input', 'btf', 'runtime_btf', 'program_type')):
+        return False
     image = Path(option(current['load_command'], '--image'))
-    if hashlib.sha256(image.read_bytes()).hexdigest() != previous_hash.strip():
-        raise ValueError('provider verdict belongs to another kernel image')
+    return hashlib.sha256(image.read_bytes()).hexdigest() == previous_hash.strip()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--coverage-stock', type=Path, required=True)
-    parser.add_argument('--coverage-config', type=Path, required=True)
-    parser.add_argument('--coverage-image-sha256', type=Path, required=True)
-    parser.add_argument('--baseline-build', type=Path, required=True)
+    parser.add_argument('--coverage-config', type=Path,
+                        help='optional control recipe for comparison labels')
+    parser.add_argument('--coverage-image-sha256', type=Path,
+                        help='optional control image hash for comparison labels')
+    parser.add_argument('--baseline-build', type=Path)
+    parser.add_argument('--native-build', type=Path,
+                        help='reuse an instrumented image/BTF read-only; otherwise build normally')
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
@@ -55,37 +57,40 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads(args.config.read_text())
-    require_matching_image(cfg, json.loads(args.coverage_config.read_text()),
-                           args.coverage_image_sha256.read_text())
+    paired = bool(args.coverage_config and args.coverage_image_sha256 and
+                  matching_baseline(cfg, json.loads(args.coverage_config.read_text()),
+                                    args.coverage_image_sha256.read_text()))
     cfg['provider_coverage'] = str(args.coverage_stock.resolve())
     load = cfg['load_command']
     load[load.index('--work') + 1] = str(work / 'load-guest')
     config = work / 'provider-config.json'
     config.write_text(json.dumps(cfg, indent=2) + '\n')
 
-    for phase in ('extract', 'build', 'admit'):
-        run([ROOT / 'runtime/unified_cohort.py', '--config', config,
-             '--work', work / 'unified', '--out', out, '--phase', phase],
-            out / (phase + '-driver.log'))
+    # Use the same native-round orchestration and full stage report as every
+    # other round. It resolves IDs from the current image, compiles current
+    # source once, stock-loads all outputs and composes every admission.
+    run([ROOT / 'runtime/run_native_round.py', '--config', config,
+         '--work', work, '--out', out,
+         '--provider-coverage', args.coverage_stock,
+         *(['--native-build', args.native_build] if args.native_build else [])],
+        out / 'native-round-driver.log')
     composed = out / 'composed'
-    run([ROOT / 'runtime/run_unified_load.py', '--image', option(load, '--image'),
-         '--libbpf', option(load, '--libbpf'), '--component',
-         '--work', work / 'composition', '--build', out / 'build.tsv',
-         '--out', composed, '--admitted', out / 'stock-loads.tsv',
-         '--entry-reports', out], out / 'composition-driver.log')
 
     names = {row['function'] for row in rows(Path(cfg['cohort']))}
-    before_build = rows(args.baseline_build)
+    before_build = rows(args.baseline_build) if args.baseline_build else None
     before_stock = rows(args.coverage_stock)
     load_summary = json.loads((out / 'load-summary.json').read_text())
     composed_summary = json.loads((composed / 'load-summary.json').read_text())
     summary = {
         'cohort': len(names),
+        'paired_baseline': paired,
+        'seed_admitted_names': sum(row['function'] in names and row['accepted'] == '1'
+                                   for row in before_stock),
         'baseline_compiled': sum(row['function'] in names and row['stage'] == 'built'
-                                 for row in before_build),
+                                 for row in before_build) if paired and before_build else None,
         'compiled': load_summary['built'],
         'baseline_admitted': sum(row['function'] in names and row['accepted'] == '1'
-                                 for row in before_stock),
+                                 for row in before_stock) if paired else None,
         'admitted': load_summary['accepted'],
         'running': composed_summary['running'],
         'compiled_calls': composed_summary['compiled_calls'],

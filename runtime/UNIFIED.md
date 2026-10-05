@@ -45,11 +45,21 @@ A JSON configuration supplies:
   unavailable callee bodies. Every selected root stays in the outcome table;
   report that extraction barrier as well as measured admissions and execution.
 - Optional `provider_coverage` (with `cut_authority`) points to a prior
-  matching-image coverage TSV or direct guest verdict table. A guest
+  coverage TSV or direct guest verdict table. A guest
   `verified=pass` implies a built object. After the native authority cut,
   the C++ tool emits exact-name provider targets for roots with emitted
   units; the splitter recuts those edges as compiled exports.
-  The resulting units still require BPF codegen and a fresh verifier load.
+  These are callee-name hints: the splitter retains bodies from the current
+  source module, never prior ELF or bitcode. The resulting units require fresh
+  BPF codegen and stock verification on the current image. A prior admission
+  does not establish admission or execution of this form, even on the same
+  image. `run_native_round.py --provider-coverage STOCK.tsv` runs this form
+  through the same full stage report, all-object admission and composition.
+  The provider-round convenience driver delegates to that command; use its
+  `--native-build DIR` to reuse an instrumented image/BTF read-only, or omit
+  it to perform the normal native build. Its
+  optional control recipe/hash labels a paired comparison; it does not gate
+  current-source compilation or transfer a prior verdict to generated code.
 - `whole_steps`: optional LLVM plugin/pipeline invocations before the cut.
   The canonical recipe runs I's `ebpfos-indirect-candidates` on whole LTO so
   U's cut retains complete callback inventories. Temporary whole modules
