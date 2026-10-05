@@ -553,6 +553,59 @@ def render(summary, revision, raw):
     return "\n".join(lines) + "\n"
 
 
+def status_text(summary, revision, raw, existing):
+    """Keep the completed execution headline and a compact latest-stage table."""
+    before = existing.split("<!-- UNIFIED_ROUND_BEGIN -->", 1)[0]
+    if summary["running"] is None:
+        headline = next((line for line in existing.splitlines()
+                         if line.startswith("**End-to-end running:") and
+                         "not yet measured" not in line),
+                        "**End-to-end running: not yet measured.**")
+        scope = "Checkpoint; execution unmeasured. Latest completed details are in history."
+    else:
+        headline = f"**End-to-end running: {summary['running']}/{summary['cohort_size']}**"
+        scope = (f"Substituted {summary['substituted']}; exercised {summary['exercised']}; "
+                 f"compiled calls {summary['compiled_calls']}; divergence {summary['first_divergence']}. "
+                 "Call share unmeasured." if not summary.get("trace_calls") else
+                 f"Substituted {summary['substituted']}; exercised {summary['exercised']}; "
+                 f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']}; "
+                 f"divergence {summary['first_divergence']}.")
+        scope += f" Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."
+    lines = [headline, "", f"Latest table: `{summary['canonical_cohort']}`, `{revision}`. {scope}", "",
+             "| First stage | Functions | Leading failure classes |",
+             "| --- | ---: | --- |"]
+    counts = summary["first_stage_counts"]
+    for stage, count in sorted(counts.items(), key=lambda item: -item[1]):
+        if stage == "running":
+            continue
+        if stage.startswith("pending_"):
+            continue
+        classes = [c for c in summary["clusters"] if c["stage"] == stage]
+        reason = "; ".join(f"{c['failure']} {c['functions']}" for c in classes[:2]) or "Unmeasured"
+        lines.append(f"| {stage} | {count} | {reason.replace('|', '/').replace(chr(10), ' ')} |")
+    pending = {stage: count for stage, count in counts.items() if stage.startswith("pending_")}
+    if pending:
+        reason = "; ".join(f"{stage.removeprefix('pending_')} {count}" for stage, count in pending.items())
+        lines.append(f"| pending | {sum(pending.values())} | {reason} |")
+    lines += ["", f"Emitted {summary.get('compiler_emitted', 'unknown')}; stock admitted "
+              f"{summary.get('stock_loaded', 'unknown')}; native permission rejections "
+              f"{summary.get('import_rejections', 'unknown')}. Full diagnostics: `{raw}/summary.json`."]
+    hubs = summary.get("import_hubs", [])
+    if hubs:
+        lines += ["", "| Blocking callee | Roots affected | Form class |", "| --- | ---: | --- |"]
+        # The raw table retains every hub; STATUS only needs the largest ones.
+        for hub in hubs[:3]:
+            lines.append(f"| {hub['callee']} | {hub['functions']} | {hub['failure']} |")
+    snapshot = summary.get("python_restoration", {})
+    if "present" in snapshot:
+        flag = "**Python restoration flag:**" if snapshot["present"] else "Removed Python paths present:"
+        lines += ["", f"{flag} {snapshot['present']}/{snapshot['removed_python_paths']} "
+                  f"(filesystem snapshot, not a use claim); `{raw}/python/restored.tsv`."]
+    lines += ["", "Arena compat isolates, not verifies. [Inputs/handoff](REPIN.md); "
+              "[round history](../../docs/history/m2-busybox-unified-rounds.md)."]
+    return before + "<!-- UNIFIED_ROUND_BEGIN -->\n" + "\n".join(lines) + "\n<!-- UNIFIED_ROUND_END -->\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     tables = parser.add_mutually_exclusive_group(required=True)
@@ -672,6 +725,8 @@ def main():
                      ("pending_" + row["pending_stage"] if row.get("pending_stage") else "running")
                      for row in outcomes)
     summary["first_stage_counts"] = dict(stages)
+    if any("compiler_emitted" in row for row in outcomes):
+        summary["compiler_emitted"] = sum(row.get("compiler_emitted") == "1" for row in outcomes)
     (args.out / "first-stage-counts.json").write_text(json.dumps(dict(stages), indent=2) + "\n")
     with (args.out / "end-to-end.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=outcomes[0], delimiter="\t", lineterminator="\n")
@@ -683,10 +738,7 @@ def main():
     if args.publish:
         status = LANE / "STATUS.md"
         existing = status.read_text()
-        before, rest = existing.split("<!-- UNIFIED_ROUND_BEGIN -->", 1)
-        _, after = rest.split("<!-- UNIFIED_ROUND_END -->", 1)
-        status.write_text(before + "<!-- UNIFIED_ROUND_BEGIN -->\n" + text +
-                          "<!-- UNIFIED_ROUND_END -->" + after)
+        status.write_text(status_text(summary, revision[:12], args.out, existing))
         history = ROOT / "docs/history/m2-busybox-unified-rounds.md"
         if not history.exists():
             history.write_text("# Unified BusyBox rounds and compiler checkpoints\n\n")

@@ -28,6 +28,37 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_published_checkpoint_preserves_completed_execution_headline(self):
+        _, summary = REPORT["checkpoint"]([], ["new_root"])
+        summary.update(canonical_cohort="new-pin", first_stage_counts={"pending_build": 1})
+        existing = "# Measurement\n\nCanonical new-pin\n\n<!-- UNIFIED_ROUND_BEGIN -->\n" \
+                   "**End-to-end running: 18/991**\n<!-- UNIFIED_ROUND_END -->\nOld details\n"
+        text = REPORT["status_text"](summary, "snapshot", "raw", existing)
+        self.assertIn("**End-to-end running: 18/991**", text)
+        self.assertIn("Checkpoint; execution unmeasured", text)
+        self.assertIn("Latest table: `new-pin`", text)
+        self.assertNotIn("Old details", text)
+
+    def test_published_status_keeps_all_stages_under_forty_lines(self):
+        _, summary = REPORT["summarize"]([row("running"), row("load_failed")],
+                                        ["running", "load_failed"], LOG)
+        summary.update(canonical_cohort="pin", compiler_emitted=2, stock_loaded=1,
+                       first_stage_counts={stage: 1 for stage in REPORT["STAGES"]},
+                       import_hubs=[{"callee": f"callee{i}", "functions": 5,
+                                     "failure": "unavailable_native_import"} for i in range(20)],
+                       python_restoration={"present": 0, "removed_python_paths": 82})
+        summary["first_stage_counts"].update({"pending_build": 1, "pending_open": 2,
+                                             "pending_load": 3, "pending_substitute": 4})
+        existing = "# Measurement\n\nCanonical pin\n\n<!-- UNIFIED_ROUND_BEGIN -->\nold\n<!-- UNIFIED_ROUND_END -->\n"
+        text = REPORT["status_text"](summary, "snapshot", "raw", existing)
+        self.assertLessEqual(len(text.splitlines()), 40)
+        for stage in REPORT["STAGES"]:
+            self.assertIn(f"| {stage} | 1 |", text)
+        self.assertIn("| pending | 10 |", text)
+        self.assertIn("Emitted 2; stock admitted 1", text)
+        self.assertIn("callee0", text)
+        self.assertNotIn("callee19", text)
+
     def test_bound_but_uncalled_function_is_not_running(self):
         log = LOG.replace("compiled_calls=3", "compiled_calls=0").replace("exercised=1", "exercised=0")
         log = log.replace("symbol=running compiled_calls=0", "symbol=running compiled=0")

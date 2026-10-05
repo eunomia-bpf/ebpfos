@@ -83,13 +83,17 @@ counts never come from a synthetic probe or a separate rebuilt provider.
 `--publish` updates the headline and per-stage cluster table, and archives the
 round in `docs/history/m2-busybox-unified-rounds.md`. The full class split and
 per-function outcomes are `summary.json` and `end-to-end.tsv` under `--out`.
+STATUS uses a compact table; the raw `round.md` and history retain the full
+report. A checkpoint preserves the last completed running headline and labels
+the latest table's cohort and unmeasured execution explicitly. Completed
+reports retain their emitted-object count alongside stock admissions.
 Large images and linked IR remain on the persistent canonical PVC path in
 [canonical.json](canonical.json). Each round cites its actual guest image,
 compiler and source inputs through the execution pipeline's raw artifacts.
 
 While the unified compiler is still running, `--checkpoint` replaces
 `--guest-log`. It accepts a snapshot of a partial build table, fills pending
-canonical roots, and reports known first failures. The running headline is
+canonical roots, and reports known first failures. Its own running result is
 unmeasured; compiler candidates remain pending guest load. No synthetic entry
 or second compilation is introduced. Its revision names the reporting
 snapshot; the compiler recipe and identities remain in the producer's logs.

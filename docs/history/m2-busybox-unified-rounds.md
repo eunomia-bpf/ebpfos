@@ -1834,3 +1834,35 @@ control remains separate in results/m2-repin-c775-20261005.tar.gz; full current
 composition/load/projection in results/m2-current-260-20261005.tar.gz.
 Removed generators0/82; none restored/copied/called. R's source/image remain
 frozen, and next round uses current canonical inputs and actual runtime IDs.
+## 17f92ccf5cd6
+
+**End-to-end running: 18/991**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (812) | 812 |
+| load | other_verifier_or_interleaved (51); typed_container_offset (21); bounds_or_loop (9); … | 118 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (5); register_constraint_output:{rsp} (3); call_argument_limit (2); … | 18 |
+| entry | native_btf_function_count_0 (7); native_argument_count (5); LLVM ERROR: publish_entry_context_result_abi (2); … | 17 |
+| workload | not_exercised (3); native_fallback (1) | 4 |
+| resolve | missing_extern_variable_btf (3) | 3 |
+| lower | LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations (1) | 1 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 808 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-status-publication-20261005.tar.gz/completed-report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 3 load cases.
+
+Round `17f92ccf5cd6`; raw `results/m2-status-publication-20261005.tar.gz/completed-report`. Substituted 22, exercised 19, compiled calls 6629; executed-call share unmeasured (no trace denominator); first divergence -1. Workload oracle passed.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-status-publication-20261005.tar.gz/completed-report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-status-publication-20261005.tar.gz/completed-report/summary.json`, `results/m2-status-publication-20261005.tar.gz/completed-report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+Publication repair: completed summary retains emitted count143; compact STATUS and checkpoint headline retention verified with recorded 260 KVM and current c775 control. Compiled/admitted/running +0/+0/+0;51 tests. New c775 full composition remains unmeasured.
