@@ -304,6 +304,23 @@ class UnifiedReportTest(unittest.TestCase):
                 self.assertIn(label, text)
                 self.assertIn("no compiled execution count", text)
 
+    def test_pipeline_boot_failure_keeps_load_and_execution_results_separate(self):
+        outcomes, summary = REPORT["stock_checkpoint"](
+            [row("loaded")], ["loaded"],
+            [{"function": "loaded", "accepted": "1", "failure": ""}],
+            "smp: Brought up 1 node, 4 CPUs\nF_GUEST_END\n")
+        summary["pipeline_failure"] = {
+            "scope": "prior-native-image", "stage": "guest_boot",
+            "failure": "exit_before_guest_begin", "qemu_exit": 0,
+            "evidence": "raw/failure.json"}
+        text = REPORT["render"](summary, "test", "raw")
+        self.assertIn("guest_boot/exit_before_guest_begin", text)
+        self.assertIn("prior-native-image", text)
+        self.assertIn("No function cause or composed execution count", text)
+        self.assertEqual(outcomes[0]["pending_stage"], "substitute")
+        self.assertEqual(summary["stock_loaded"], 1)
+        self.assertIsNone(summary["running"])
+
     def test_stock_checkpoint_rejects_mixed_or_incomplete_evidence(self):
         rows = [row("candidate"), row("failed", "entry", "unsupported")]
         good = {"function": "candidate", "accepted": "1", "failure": ""}

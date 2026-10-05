@@ -269,3 +269,13 @@ zero bindings supply no compiled execution count. Source/IR/ELF are neither
 produced nor rewritten by this reporting change. The inspected runtime
 manifest freezing and non-sleeping import-report paths remain orchestration;
 C++ produces their code and tables. No removed generator was invoked/restored.
+
+The 6506 minimal-image refresh, matching trace join and frozen R/P reloads
+find **0/82** removed paths present (`results/m2-repin-6506-20261005/python-final/`).
+The serial-drain change affects only shell guest shutdown after tracing stops.
+The scoped pipeline-failure addition reads reporting JSON and preserves native
+boot evidence alongside function outcomes without inventing a source cause
+or running count. C++/C/upstream Kbuild still produce all code and parse BTF;
+Python neither produces nor rewrites source, IR or provider ELF. R's new
+native-cohort and target-attribute updates are C++; inspected Python preparation
+remains compiler orchestration. No deleted generator is restored/called.

@@ -1,4 +1,61 @@
-# Current canonical input handoff: c58c6a6dc
+# Current canonical input handoff: 6506dee40
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-6506dee40/`, kernel
+`6506dee4076098ae9c5215cd69e2b1fb726c8839`, LLVM 18.1.3.
+The lossless four-vCPU KVM BusyBox trace joins **990 functions / 105,900 calls**
+to 20,951 matching IR definitions. Image, IR, full linker map, BTF, config,
+actual guest features, native symbols, KOperation IDs and libbpf stay on the PVC.
+Fault, typed leases, context export/free and reference-result services are
+confirmed by the libbpf C reader; raw `results/m2-repin-6506-20261005/services.tsv`.
+
+The minimal variant includes 6506's tracing import-registration support but
+was built without `EBPFOS_CUT_TRACING_IMPORTS_INCLUDE`; no generated native
+import authority table is embedded. Do not credit new import permissions.
+
+Four-vCPU KVM compatibility loads finished on this minimal pin:
+
+| Prior de109 batch (1,015 roots) | Emitted | Admitted | BTF resolution | Verifier | Link |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen R control | 779 | 7 | 350 | 421 | 1 |
+| Frozen P x86-register batch | 780 | 7 | 350 | 422 | 1 |
+
+The unchanged R batch versus c58 has compiled/admitted +0/+0 and zero
+first-failure changes. P versus R on the same image has +1 emitted / +0
+admitted, no compiler losses: __default_send_IPI_dest_field moves from
+codegen to koperation_permission (btf_id 29792). Full raw cases, changes,
+compiler config and scoped pipeline blocker: `results/m2-repin-6506-20261005/`.
+P's frozen snapshot may include uncommitted compiler changes; this reports
+batch movement rather than an isolated committed-rule gain.
+
+Canonical projection: 986 compiler roots / 757 emitted / seven admitted /
+four pending build, 209 denied native imports. Largest first classes are
+310 missing extern variable BTF, 209 denied kfuncs, 70 broad verifier,
+58 typed container offsets. _raw_spin_lock blocks 22 roots; full classes,
+per-function table and hubs: `projection-p/report/` under the raw directory.
+The admitted seven are __accumulate_pelt_segments, arch_cpu_idle_exit,
+fault_in_kernel_space, irq_fpu_usable, rcu_is_cpu_rrupt_from_idle,
+special_mapping_close and vruntime_eligible. Their source bodies have NOT
+been substituted or executed in this compatibility load.
+
+Objects still use the prior de109 IR/BTF. Rebuild the 990 current roots
+against this pin for a matching-source composed result; admissions are not
+running. Four roots lack prior compiler outcomes. Follow canonical.json's
+native-symbols.tsv and image KOperation IDs, not older raw nm addresses.
+The old 1,016-function c58 cohort is archived in `cohorts/1016-c58c6a6dc/`.
+Trace denominators are not comparable; unchanged batches provide image controls.
+
+R's prior de109 composed native image (61146890) exited before `/init` with
+QEMU exit zero and no guest begin/end markers; running and compiled-call
+share are unknown. Its actual command and console are retained in
+`results/r-unified-de109-20261005/composed/`; scoped report
+`results/m2-repin-6506-20261005/pipeline-failure.json`. The unmodified 6506
+pin boots and traces successfully; no function culprit is inferred from R's
+separate native image failure. R owns diagnosing that native boot blocker.
+
+## Previous pin handoffs (historical inputs)
+
+### Canonical input handoff: c58c6a6dc
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-c58c6a6dc/`, kernel
@@ -44,8 +101,6 @@ non-sleeping tracing import registration support, landed after that snapshot
 and is not included in this image. Its toolchain-supplied import-table variant
 requires its own matching image/IR evidence; this result grants no imports
 from that later registration.
-
-## Previous pin handoffs (historical inputs)
 
 ### Canonical input handoff: 4a73cdb32
 

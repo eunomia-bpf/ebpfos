@@ -1056,3 +1056,58 @@ Full classes and per-function outcomes: `results/m2-repin-c58c-20261005/projecti
 Arena compat provides isolation, not verification.
 
 Full unchanged 779-object batch: seven admitted / 350 BTF-resolution / 421 verifier / one link; compiled/admitted +0/+0 compared with 4a73, 15 changed first classes. No binding or source execution occurred. Objects retain de109 IR/BTF; current-cohort projection has 21 pending roots. R native control returns before=0 after=0 equality=0 bound=0: cmp exit zero means matched output, without compiled execution credit. The new reporter preserves the actual exit statuses; 39 host report tests pass. Kernel 6506dee40 landed after the c58 snapshot and is excluded.
+
+## 6506 minimal canonical re-pin and paired R/P compatibility loads
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (209); other_verifier_or_interleaved (70); typed_container_offset (58); … | 411 |
+| resolve | missing_extern_variable_btf (310); missing_extern_function_btf (17); extern_btf_type_mismatch (11) | 338 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (32); call_argument_limit (28); native_entry_stack_arguments (23); … | 190 |
+| entry | native_btf_function_count_0 (16); native_argument_count (15); native_parameter_type (4); … | 37 |
+| lower | opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11160.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+| link | libbpf_call_relocation (1) | 1 |
+| Pending build | No compiler outcome yet | 4 |
+| Pending substitution | Stock loaded; not yet substituted | 7 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock | 22 | native_kfunc_permission |
+| init_user_ns | 15 | missing_extern_variable_btf |
+| contig_page_data | 14 | missing_extern_variable_btf |
+| page_offset_base | 13 | missing_extern_variable_btf |
+| __supported_pte_mask | 9 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-6506-20261005/projection-p/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 209 load cases.
+
+Pipeline blocker in `prior de109 1015-function composed native image`: `guest_boot/exit_before_guest_begin`; raw `/workspaces/repository/results/m2-repin-6506-20261005/pipeline-failure.json`. No function cause or composed execution count is inferred from this failure.
+
+Stock-load checkpoint `3c6aaa1ae108`; raw `results/m2-repin-6506-20261005/projection-p/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-repin-6506-20261005/projection-r-de109/report`: compiler candidates incomplete; running not comparable; execution unmeasured in at least one report. Changed known first outcomes 1; roots pending comparison 4; raw `results/m2-repin-6506-20261005/projection-p/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-6506-20261005/projection-p/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-6506-20261005/projection-p/report/summary.json`, `results/m2-repin-6506-20261005/projection-p/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+Canonical image/IR/BTF/config/map persists at /workspaces/canonical/20261005-6506dee40/;
+990 lossless exact names / 105,900 calls. The prior 1,016-function c58 denominator
+is archived. Full unchanged 779-object image control has seven admissions,
+350 resolve, 421 verifier, one link; compiled/admitted +0/+0, zero first-class
+changes versus c58. P's same-image 780-object batch gives seven admissions,
+350 resolve, 422 verifier, one link; +1 emitted/+0 admitted, no compiler loss.
+__default_send_IPI_dest_field newly compiles but fails KOperation permission.
+The 990-root projection has 757 emitted/seven admitted/four absent compiler
+roots; old de109 source inputs are retained explicitly and no fresh matching
+build is claimed. 6506 tracing support has no generated native authority table.
+Raw results/m2-repin-6506-20261005/{RECIPE.md,r-de109/load/,p/load/,cohort/}.
+Trace retry adds five-second serial drain after tracing stops, fixing observed
+lost gzip tail; first incomplete wire remains in trace-incomplete/. Forty report
+regressions pass; scoped prior R native-image boot failure remains unknown running,
+not attributed to any function or the successfully booting 6506 minimal pin.
+0/82 removed generators present, none restored/copied/invoked. Large completed
+own rootfs/initrds removed; shared compiler outputs and canonical inputs retained.

@@ -41,6 +41,8 @@ echo TRACE_STATS_END
 echo TRACE_DATA_BEGIN
 cat /sys/kernel/tracing/trace | gzip -1 | base64
 echo TRACE_DATA_END
+# Drain the serial tail before force reboot; otherwise gzip/end markers vanish.
+sleep 5
 reboot -f
 INIT
 chmod +x "$run/rootfs/init"

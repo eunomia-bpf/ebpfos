@@ -454,6 +454,11 @@ def render(summary, revision, raw):
                   f"full table `{raw}/import-hubs.tsv`."]
     if "import_rejections" in summary:
         lines += ["", f"Native kfunc permission rejections: {summary['import_rejections']} load cases."]
+    failure = summary.get("pipeline_failure")
+    if failure:
+        lines += ["", f"Pipeline blocker in `{failure['scope']}`: "
+                  f"`{failure['stage']}/{failure['failure']}`; raw `{failure['evidence']}`. "
+                  "No function cause or composed execution count is inferred from this failure."]
     for control in summary.get("native_controls", []):
         equal = "matched" if control["compare_exit"] == 0 else "did not match"
         lines += ["", f"Native BusyBox control: command exits {control['before_exit']}/"
@@ -535,6 +540,8 @@ def main():
                         help="completed four-vCPU stock-load guest log; raw gzip console supported")
     parser.add_argument("--host-opens", type=Path,
                         help="host diagnostic TSV: function, opened (0/1), failure, detail")
+    parser.add_argument("--pipeline-failure", type=Path,
+                        help="scoped pipeline failure report (scope, stage, failure); no execution credit")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     if bool(args.cut_functions) != bool(args.cut_bindings):
@@ -574,6 +581,10 @@ def main():
         "git", "rev-parse", args.revision + "^{commit}"], cwd=ROOT, text=True).strip()
     summary.update(revision=revision,
                    guest_log=str(args.guest_log.resolve()) if args.guest_log else None)
+    if args.pipeline_failure:
+        summary["pipeline_failure"] = {
+            **json.loads(args.pipeline_failure.read_text()),
+            "evidence": str(args.pipeline_failure.resolve())}
     args.out.mkdir(parents=True, exist_ok=True)
     if args.cut_functions:
         with args.cut_functions.open(newline="") as stream:

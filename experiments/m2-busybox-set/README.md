@@ -193,9 +193,9 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit c58c6a6dc --jobs 2 \
-  --pin /workspaces/canonical/20261005-c58c6a6dc \
-  --out results/m2-repin-c58c-20261005
+  --work .build/m2-canonical-de109 --commit 6506dee40 --jobs 2 \
+  --pin /workspaces/canonical/20261005-6506dee40 \
+  --out results/m2-repin-6506-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
@@ -209,3 +209,13 @@ R's guest. `before` and `after` are command exit statuses, and `equality` is
 bindings leaves compiled execution unmeasured, regardless of output equality.
 The original records remain in the raw console and the parsed fields in
 `summary.json`; they do not change admissions or the running headline.
+
+`--pipeline-failure FILE` retains a scoped pipeline blocker (JSON `scope`,
+`stage`, `failure`) alongside per-function results. A native-image boot failure
+without `/init` or composed markers leaves running unknown; it is not assigned
+to a function or to a different successfully booted image. The source command,
+console and failure report remain in raw evidence.
+
+The trace harness drains its serial tail for five seconds after trace collection
+and `TRACE_DATA_END`, before reboot. Tracing is already off; this prevents the
+observed truncated gzip/end marker without extending the workload trace window.
