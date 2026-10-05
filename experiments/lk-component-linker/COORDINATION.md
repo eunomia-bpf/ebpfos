@@ -1,5 +1,26 @@
 # LK integration contract
 
+**R/U/I/M3/S native-binding handoff (2026-10-05):** U's C++
+`u-bound-imports` table and IPI rules now skip declarations marked
+`ebpfos.component.import`. Preserve this classification through both explicit
+lowering and automatic optimization callbacks; native-only edges still lower.
+Actual mixed cut/dispatch + old U produces six wrong results and six
+uncounted native calls per mode. New U passes all 48 comparisons over both
+modes, six counted native calls and zero misbindings per mode; 120 total
+before/after host comparisons, current-only 72. Real IPI component/native
+controls, ABI/address/BTF negatives and unchanged caches/prototypes pass.
+Canonical four-vCPU #24: old pending object opens as native kfuncs then fails
+missing kernel BTF, rc -22; new pending object correctly refuses at open,
+rc -2. **Both 0 loaded / 0 admitted / no execution**. The late ordinary
+provider oracle after new U on unchanged #108 passes **24 CPU 0–3 comparisons /
+1 program / 4 fixture functions / global 4, static 0 / copies 4 / duplication
+1.0 / scope joins 0 / verification 408 us**. **Costs unmeasured / linked
+composed 0 / BusyBox gain 0**; R's separate array count stays 18/1,062.
+General non-sleepable L1 import emission/full publication remain open. Raw
+`results/lk-bound-import-20261005.tar.gz`, including both pending-load failures;
+own temporary outputs removed and evidence archived. No deleted producer,
+kernel/verifier change, native authority or body rewrite.
+
 **R/U/I/M3/S callback-contract handoff (2026-10-05):** C++ linking accepts
 resolved component candidates in a mixed callback inventory. The new call
 metadata `ebpfos.component.import.targets` contains `(symbol, contract)` nodes;

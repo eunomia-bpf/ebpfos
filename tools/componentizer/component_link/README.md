@@ -83,6 +83,12 @@ replacement results, native counters, address/ABI/contract refusals, unchanged
 caches and emitted BTF. Optional `--before OLD-LINKER --before-plugin OLD-I`
 reproduces the former refusal and legacy-map wrong result. Its late linked
 provider object is an ordinary in-program oracle, not installed L1 binding.
+U's `u-bound-imports` pass also preserves marked component declarations,
+including its automatic optimization callback and native IPI effect rule.
+Native-only declarations keep their existing lowering. Add `--bound-plugin
+U-PLUGIN [--before-bound OLD-U]` to the callback test to reproduce both wrong
+replacement results and uncounted native calls after a legacy rebind. The
+host aggregate builds this C++ plugin and exercises the current-only path.
 
 The graph labels pending local edges `compiled_indirect_candidate`. Layout
 adds `reachability`: `candidate_upper_bound` when a reachable inventory still

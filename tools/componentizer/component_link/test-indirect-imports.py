@@ -32,6 +32,8 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--before', type=Path)
     parser.add_argument('--before-plugin', type=Path)
+    parser.add_argument('--bound-plugin', type=Path)
+    parser.add_argument('--before-bound', type=Path)
     args = parser.parse_args()
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -119,6 +121,103 @@ def main():
             assert counter.value - before == int(native_call)
             comparisons += 1
     assert counter.value == 6
+    bound_records = []
+    bound_env = dict(env)
+    (work / 'native-bound.tsv').write_text('source\timport\tstatus\nb\tb\tbound\nc\tc\tbound\n')
+    bound_env['U_BOUND_PAIRS'] = str(work / 'native-bound.tsv')
+    if args.bound_plugin:
+        # This is U's actual explicit pass and automatic optimization callback,
+        # following I dispatch. Native c may bind; checked component b may not.
+        (work / 'bound-providers.c').write_text(
+            'long b(long x) { return x + 100; }\n'
+            'long c(long x) { return x - 9; }\n'
+            'volatile unsigned long native_b_calls;\n'
+            'long bpf_ebpfos_import_b(long x) { ++native_b_calls; return x + 200; }\n'
+            'long bpf_ebpfos_import_c(long x) { return x - 9; }\n')
+        plugins = [('after', args.bound_plugin, False)]
+        if args.before_bound:
+            plugins.insert(0, ('before', args.before_bound, True))
+        for label, plugin, wrong in plugins:
+            for mode, pipeline in (('explicit', 'u-bound-imports,verify'),
+                                   ('automatic', 'default<O1>,verify')):
+                name = label + '-bound-' + mode
+                artifact = work / (name + '.bc')
+                run('opt', '-load-pass-plugin=' + str(plugin.resolve()), '-passes=' + pipeline,
+                    work / 'dispatch.bc', '-o', artifact, env=bound_env)
+                text = run('llvm-dis', artifact, '-o', '-').stdout
+                declaration = next(line for line in text.splitlines() if line.startswith('declare ') and
+                                   ('@bpf_ebpfos_import_b(' if wrong else '@b(') in line)
+                assert '!ebpfos.component.import' in declaration
+                assert ('section ".ksyms"' in declaration) == wrong
+                assert '@bpf_ebpfos_import_c(' in text
+                run('clang', '-shared', '-fPIC', '-Wl,-Bsymbolic', artifact,
+                    work / 'bound-providers.c', '-o', work / (name + '.so'))
+                lib = ctypes.CDLL(str(work / (name + '.so')))
+                lib.root.argtypes, lib.root.restype = [ctypes.c_void_p], ctypes.c_int
+                selection = ctypes.c_void_p.in_dll(lib, 'current')
+                number = ctypes.c_long.in_dll(lib, 'value')
+                native_count = ctypes.c_ulong.in_dll(lib, '__ebpfos_indirect_native_calls')
+                native_b_count = ctypes.c_ulong.in_dll(lib, 'native_b_calls')
+                mismatches = 0
+                for x in (-123, -1, 0, 1, 42, 123):
+                    number.value = x
+                    for address, expected in ((0x1000, x + 7), (0x2000, x + 100),
+                                              (0x3000, x - 9), (0x9999, -14)):
+                        selection.value = address
+                        observed = lib.root(None)
+                        if wrong and address == 0x2000:
+                            assert observed == x + 200
+                            mismatches += observed != expected
+                        else:
+                            assert observed == expected
+                assert mismatches == (6 if wrong else 0) and native_count.value == 6
+                assert native_b_count.value == (6 if wrong else 0)
+                bound_records.append(dict(variant=name, comparisons=24, wrong_results=mismatches,
+                                          native_calls=native_count.value,
+                                          uncounted_native_b_calls=native_b_count.value, host_only=True))
+        (out / 'bound-results.json').write_text(json.dumps(bound_records, indent=2) + '\n')
+        # U also has a native-only IPI effect rule outside its binding table.
+        # Use real C/LLVM/BTF contracts to ensure it cannot consume a selected
+        # component's identically shaped declaration, while native-only use
+        # retains that existing rule. No IPI is executed by this control.
+        ipi = '__SCT__apic_call_send_IPI'
+        (work / 'ipi.c').write_text(
+            'volatile int observed;\n__attribute__((noinline)) void ' + ipi + '(int a, int b) { observed = a + b; }\n'
+            '__attribute__((section("syscall"),used)) int root(void *ctx) { ' + ipi + '(1, 2); return 0; }\n')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'ipi.c', '-o', work / 'ipi.bc')
+        run('clang', '-O1', '-g', '-c', work / 'ipi.c', '-o', work / 'ipi.o')
+        run('pahole', '-J', work / 'ipi.o')
+        run(args.btf_versions.resolve(), '--btf', work / 'ipi.o', '--out', work / 'ipi-types.json')
+        ipi_types = json.loads((work / 'ipi-types.json').read_text())['functions']
+        ipi_contract = work / 'ipi-manifest.json'
+        ipi_contract.write_text(json.dumps({'components': [
+            {'id': 'caller', 'member_functions': ['root'], 'exports': [],
+             'imports': [{'symbol': ipi, 'btf': ipi_types[ipi]}]},
+            {'id': 'provider', 'member_functions': [ipi], 'imports': [],
+             'exports': [{'symbol': ipi, 'btf': ipi_types[ipi]}]}]}))
+        ipi_command = [args.linker.resolve(), '--manifest', ipi_contract, '--component', 'caller',
+                       '--input', work / 'ipi.bc', '--entry', 'root', '--graph', work / 'ipi-calls.tsv']
+        run(*ipi_command, '--out', work / 'ipi-linked.bc')
+        for label, plugin, wrong in plugins:
+            for mode, pipeline in (('explicit', 'u-bound-imports,verify'),
+                                   ('automatic', 'default<O1>,verify')):
+                artifact = work / (label + '-ipi-' + mode + '.bc')
+                run('opt', '-load-pass-plugin=' + str(plugin.resolve()), '-passes=' + pipeline,
+                    work / 'ipi-linked.bc', '-o', artifact, env=bound_env)
+                text = run('llvm-dis', artifact, '-o', '-').stdout
+                symbol = 'bpf_ebpfos_effect_send_ipi' if wrong else ipi
+                declaration = next(line for line in text.splitlines() if line.startswith('declare ') and
+                                   '@' + symbol + '(' in line)
+                assert '!ebpfos.component.import' in declaration
+                assert ('section ".ksyms"' in declaration) == wrong
+        (work / 'no-providers.txt').write_text('')
+        run(*ipi_command, '--provider-components', work / 'no-providers.txt', '--out', work / 'ipi-native.bc')
+        run('opt', '-load-pass-plugin=' + str(args.bound_plugin.resolve()), '-passes=u-bound-imports,verify',
+            work / 'ipi-native.bc', '-o', work / 'ipi-native-bound.bc', env=bound_env)
+        text = run('llvm-dis', work / 'ipi-native-bound.bc', '-o', '-').stdout
+        assert '@bpf_ebpfos_effect_send_ipi(' in text and '!ebpfos.component.import' not in text
+        for name in ('ipi.c', 'ipi.o', 'ipi-manifest.json', 'ipi-types.json'):
+            shutil.copy2(work / name, out / name)
     if args.before_plugin:
         before = run('opt', '-load-pass-plugin=' + str(args.before_plugin.resolve()),
             '-passes=ebpfos-indirect-dispatch,verify', work / 'linked.bc',
@@ -165,7 +264,12 @@ def main():
     result = run('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
         '-passes=ebpfos-indirect-dispatch,verify', work / 'all.bc', '-o', work / 'all-dispatch.bc', env=env)
     assert result.stderr.count('component_entry_pending') == 2 and 'native_import' not in result.stderr
-    run('opt', '-passes=default<O1>,verify', work / 'all-dispatch.bc', '-o', work / 'all-optimized.bc')
+    all_dispatched = work / 'all-dispatch.bc'
+    if args.bound_plugin:
+        all_dispatched = work / 'all-bound.bc'
+        run('opt', '-load-pass-plugin=' + str(args.bound_plugin.resolve()), '-passes=u-bound-imports,verify',
+            work / 'all-dispatch.bc', '-o', all_dispatched, env=bound_env)
+    run('opt', '-passes=default<O1>,verify', all_dispatched, '-o', work / 'all-optimized.bc')
     run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'all-optimized.bc',
         '-o', out / 'pending.o')
     libbpf = ctypes.CDLL('libbpf.so.1', use_errno=True)
@@ -180,6 +284,17 @@ def main():
         libbpf.bpf_object__close(obj)
         raise AssertionError('pending callback component opened as a native kfunc')
     (out / 'pending-open.json').write_text(json.dumps(dict(error=error, errno=ctypes.get_errno())) + '\n')
+    if args.before_bound:
+        run('opt', '-load-pass-plugin=' + str(args.before_bound.resolve()), '-passes=u-bound-imports,verify',
+            work / 'all-dispatch.bc', '-o', work / 'before-all-bound.bc', env=bound_env)
+        run('opt', '-passes=default<O1>,verify', work / 'before-all-bound.bc', '-o', work / 'before-all-optimized.bc')
+        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'before-all-optimized.bc',
+            '-o', out / 'before-bound-pending.o')
+        obj = libbpf.bpf_object__open_file(os.fsencode(out / 'before-bound-pending.o'), None)
+        assert obj and libbpf.libbpf_get_error(obj) == 0
+        libbpf.bpf_object__close(obj)
+        (out / 'before-pending-open.json').write_text(json.dumps(dict(error=0,
+            scope='old native binding opens unresolved component calls as kfunc imports; not admission')) + '\n')
     run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'providers.c', '-o', work / 'providers.bc')
     run('llvm-link', work / 'all-optimized.bc', work / 'providers.bc', '-o', work / 'oracle.bc')
     run('opt', '-load-pass-plugin=' + str(args.linker.resolve().parent / 'subprograms.so'),
@@ -190,13 +305,20 @@ def main():
     assert all(emitted[name][0]['prototype'] == functions[name][0]['prototype'] for name in ('a', 'b', 'c', 'root'))
     assert all(path.read_bytes() == data for path, data in cached.items())
     shutil.copy2(work / 'source.c', out / 'source.c')
+    shutil.copy2(work / 'image.o', out / 'image.o')
     (out / 'inventory.tsv').write_text('function\nroot\na\nb\nc\n')
     (out / 'test-returns.tsv').write_text('root\t142\n')
     (out / 'summary.json').write_text(json.dumps(dict(host_comparisons=comparisons, native_calls=6,
+        bound_pipeline_comparisons=sum(row['comparisons'] for row in bound_records),
+        bound_wrong_results=sum(row['wrong_results'] for row in bound_records),
         before_wrong_results=6 if args.before_plugin else None,
         cached_units_unchanged=True, btf_prototypes_unchanged=True, scope_joins=0,
         programs_loaded=0, admitted_functions=0, per_call_costs=None, linked_composed_count=0), indent=2) + '\n')
     print('LK_INDIRECT_IMPORT_HOST_PASS 24 comparisons, six counted native calls, pending contracts and refusals')
+    if bound_records:
+        print('LK_BOUND_IMPORT_HOST_PASS ' + str(sum(row['comparisons'] for row in bound_records)) +
+              ' comparisons, ' + str(sum(row['wrong_results'] for row in bound_records)) +
+              ' baseline wrong results, explicit/automatic binding, component/native IPI controls')
 
 
 if __name__ == '__main__':

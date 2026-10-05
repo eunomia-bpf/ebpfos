@@ -1,5 +1,51 @@
 # LK component linker status (2026-10-05)
 
+## Preserve resolved components through U native binding (2026-10-05)
+
+U's C++ `u-bound-imports` pass now leaves declarations marked
+`ebpfos.component.import` to the component entry backend. Its binding-table
+rule and separate IPI effect rule both honor that classification. Native-only
+imports retain their existing lowering. No function body, calling ABI, BTF
+type version, kernel permission or verifier rule changes.
+
+The real cut/dispatch pipeline exposed a second override after I's fix:
+U's explicit pass and its automatic optimization callback each rename
+component `b` to a native kfunc and restore `.ksyms`. Each produces **six
+wrong replacement results and six uncounted native calls**; the native
+transition map counts only the other native branch. Current lowering passes
+all **48 comparisons** across those two modes, with six counted native calls
+and zero misbound calls per mode. With the original 24 mixed-table controls,
+this is **120 before/after host comparisons**; current-only replay passes 72.
+Real C/LLVM/BTF IPI controls preserve the selected component and retain the
+native-only effect. ABI/address/BTF negatives and direct import controls
+pass; source caches and emitted BTF prototypes stay unchanged. The extended
+test joins the host aggregate without claiming a complete aggregate rerun.
+
+On canonical four-vCPU Linux **7.1.8 #24**, image
+`c90d0c1b490b5b23bff0d3926226ff92d992ae3201f95b0f26e884345c622c48`,
+libbpf **v1.8**, flags **0**, the old binding lets the all-pending object open
+as native kfuncs, then load fails **`bpf_ebpfos_import_b: not found in kernel
+or module BTFs`**, rc **-22**. Current binding refuses that unresolved object
+at open (**extern `b` has no BTF extern section, -2**). Both load **0 programs /
+0 admitted functions**, with no execution or verifier-time measurement.
+Both raw guest logs, including the current expected failed guest exit, remain.
+
+An ordinary late-provider oracle after the current U pass loads in four-vCPU
+Linux **7.1.8-00303-g48cdc9785170 #108**, image
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`,
+LLVM **18.1.3**, libbpf **v1.8**, flags **0**: **1 program / 4 fixture functions /
+global 4, static 0 / copies 4 / duplication 1.0 / scope joins 0**; **24 CPU
+0–3 comparisons**, verification **408 us**, load wall **1,711,310 ns**.
+This is an in-program oracle, not an installed dynamic L1 import or native
+BusyBox substitution. No performance improvement is established.
+
+**Programs loaded 1 / admitted fixture functions 4 / intra- and cross-component
+costs unmeasured / linked composed count 0 / BusyBox gain 0.** R's separate
+array run remains **18 clean running / 21 bound of 1,062**. General
+non-sleepable L1 import emission/full linked publication remain open.
+Raw `results/lk-bound-import-20261005.tar.gz`; own completed outputs archived
+and temporary build directories removed. No deleted producer restored/called.
+
 ## Resolve component candidates through typed callback dispatch (2026-10-05)
 
 The C++ linker now resolves manifest imports named in callback inventories,

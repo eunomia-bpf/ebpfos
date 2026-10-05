@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Bind imports selected by the BTF/AST generator to registered kfuncs. */
+/* Bind native-only imports to registered kfuncs after component resolution. */
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -31,7 +31,8 @@ public:
     // the non-sleeping IPI effect without changing either argument.
     if (Function *ipi = module.getFunction("__SCT__apic_call_send_IPI")) {
       FunctionType *type = ipi->getFunctionType();
-      if (ipi->isDeclaration() && type->getReturnType()->isVoidTy() &&
+      if (ipi->isDeclaration() && !ipi->getMetadata("ebpfos.component.import") &&
+          type->getReturnType()->isVoidTy() &&
           type->getNumParams() == 2 && type->getParamType(0)->isIntegerTy(32) &&
           type->getParamType(1)->isIntegerTy(32)) {
         ipi->setName("bpf_ebpfos_effect_send_ipi");
@@ -98,7 +99,10 @@ public:
       for (const std::string &name : {row.substr(0, first),
                                       row.substr(first + 1, second - first - 1)}) {
         Function *function = module.getFunction(name);
-        if (!function || !function->isDeclaration()) continue;
+        // Component resolution owns this edge. A legacy native binding is
+        // not its handle-bound L1 entry, even if the source names match.
+        if (!function || !function->isDeclaration() ||
+            function->getMetadata("ebpfos.component.import")) continue;
         function->setName("bpf_ebpfos_import_" + name);
         if (DISubprogram *old = function->getSubprogram())
           function->setSubprogram(DISubprogram::get(
