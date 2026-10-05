@@ -2,6 +2,7 @@
 #define _GNU_SOURCE
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
+#include <bpf/btf.h>
 #include <linux/ebpfos.h>
 #include <linux/ebpfos_root.h>
 #include <errno.h>
@@ -24,6 +25,7 @@
 static char log_buffer[4 * 1024 * 1024];
 static int ctl, device;
 struct provider { struct bpf_object *object; int grant, prog; };
+static struct ebpfos_ioc_admission_runtime_info info(struct provider *p);
 static void require(int ok, const char *what)
 {
     if (!ok) { fprintf(stderr, "S_SLOT_FAIL %s errno=%d\n", what, errno); exit(1); }
@@ -68,10 +70,11 @@ static struct provider load(const char *path, int component)
     seal.descriptor.total_size = sizeof(seal.descriptor);
     seal.descriptor.domain = EBPFOS_COMPONENT_DOMAIN_COMPONENT;
     seal.descriptor.use = 12;
-    seal.descriptor.abi_id = UINT64_C(0x454243414c4c0002);
+    seal.descriptor.abi_id = bpf_program__type(program) == BPF_PROG_TYPE_TRACING ?
+        UINT64_C(0x454243414c4c0003) : UINT64_C(0x454243414c4c0002);
     seal.descriptor.abi_version = 1;
     seal.descriptor.context_size = 96;
-    seal.descriptor.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
+    seal.descriptor.prog_type = bpf_program__type(program);
     struct bpf_map *map;
     bpf_object__for_each_map(map, p.object) seal.map_count++;
     int *map_fds = calloc(seal.map_count ? seal.map_count : 1, sizeof(*map_fds));
@@ -123,6 +126,138 @@ static void samples(void)
                 mode == 4 ? s.calls * 32 : s.calls,
                 (unsigned long long)s.ns, (unsigned long long)s.checksum);
         }
+}
+static void native_samples(const char *mode)
+{
+    for (unsigned i = 0; i < 33; i++) {
+        struct s_slot_sample s = call(6, 1024, S_SLOT_SAMPLE);
+        require(!s.error && s.result == s_slot_mix(s.seed) &&
+                s.checksum == (uint64_t)s.result * s.calls, "native marshalling sample");
+        printf("S_SLOT_SAMPLE mode=%s sample=%u calls=%u ns=%llu checksum=%llu\n",
+               mode, i, s.calls, (unsigned long long)s.ns, (unsigned long long)s.checksum);
+    }
+}
+static void model_census(int canonical)
+{
+    FILE *cohort = fopen("/cohort.tsv", "r");
+    char line[1024];
+    unsigned total = 0, accepted = 0, missing = 0, rejected = 0;
+    struct btf *btf = canonical ? btf__parse("/canonical.btf", NULL) : btf__load_vmlinux_btf();
+    require(!libbpf_get_error(btf), "matching guest BTF");
+    if (canonical) require(!btf__load_into_kernel(btf), "canonical BTF type load");
+    require(cohort && fgets(line, sizeof(line), cohort), "cohort header");
+    while (fgets(line, sizeof(line), cohort)) {
+        char *tab = strchr(line, '\t');
+        require(tab != NULL, "cohort TSV"); *tab = 0;
+        struct s_slot_model model = {};
+        model.btf_fd = canonical ? btf__fd(btf) : -1;
+        require(strlen(line) < sizeof(model.name), "cohort function name");
+        strcpy(model.name, line);
+        require(!ioctl(device, canonical ? S_SLOT_MODEL_FROM_BTF : S_SLOT_MODEL, &model), "stock BTF model");
+        total++;
+        if (!model.error) accepted++;
+        else if (!model.func_id) missing++;
+        else rejected++;
+        const char *reason = "accepted";
+        if (model.error) {
+            reason = "stock_model_or_arch_limit";
+            if (!model.func_id) reason = "missing_matching_btf";
+            else {
+                const struct btf_type *function = btf__type_by_id(btf, model.func_id);
+                const struct btf_type *prototype = btf__type_by_id(btf, function->type);
+                const struct btf_type *result = btf__type_by_id(btf, btf__resolve_type(btf, prototype->type));
+                if (result && btf_is_ptr(result)) reason = "pointer_result_authority";
+                else if (result && (btf_is_struct(result) || btf_is_union(result))) reason = "aggregate_result";
+                else {
+                    const struct btf_param *parameters = btf_params(prototype);
+                    for (unsigned a = 0; a < btf_vlen(prototype); a++) {
+                        const struct btf_type *type = btf__type_by_id(btf, btf__resolve_type(btf, parameters[a].type));
+                        if (!parameters[a].type) reason = "variadic";
+                        else if (type && btf_is_union(type)) reason = "union_argument";
+                        else if (type && btf_is_struct(type) && type->size > 16) reason = "large_struct_argument";
+                    }
+                }
+            }
+        }
+        printf("S_SLOT_MODEL btf=%s function=%s id=%u error=%d args=%u result_bytes=%u reason=%s\n",
+               canonical ? "canonical" : "guest", model.name, model.func_id,
+               model.error, model.nr_args, model.ret_size, reason);
+    }
+    fclose(cohort);
+    btf__free(btf);
+    require(total == 1031, "complete pinned cohort");
+    printf("S_SLOT_CENSUS btf=%s total=%u accepted=%u missing=%u rejected=%u\n",
+           canonical ? "canonical" : "guest", total, accepted, missing, rejected);
+}
+static void aggregate_calls(void)
+{
+    struct provider provider = load("/aggregate.o", 1);
+    require(!publish(&provider, 9, 10), "aggregate publish");
+    require(!ioctl(device, S_SLOT_NATIVE_CHECK), "wide aggregate differential calls");
+    struct ebpfos_ioc_admission_runtime_info counted = info(&provider);
+    require(!counted.active_invocations && counted.invocation_entries == 1000,
+            "aggregate invocation accounting");
+    uint64_t epoch = 10;
+    require(!ioctl(device, S_SLOT_QUIESCE, &epoch), "aggregate gate close");
+    require(!ioctl(device, S_SLOT_NATIVE_CHECK), "restore registers and stack for native fallback");
+    counted = info(&provider);
+    require(!counted.active_invocations && counted.invocation_entries == 1000,
+            "native fallback does not enter provider");
+    require(!ioctl(device, S_SLOT_RESUME), "aggregate gate reopen");
+    printf("S_SLOT_NATIVE_ABI_PASS compiled=1000 fallback=1000 wide_result=1 mixed_register_stack_struct=1 active=0\n");
+    struct provider typed = load("/typed-aggregate.o", 1);
+    require(!publish(&typed, 10, 11), "stock typed aggregate publish");
+    require(!ioctl(device, S_SLOT_NATIVE_CHECK), "stock typed aggregate calls");
+    counted = info(&typed);
+    require(!counted.active_invocations && counted.invocation_entries == 1000,
+            "typed aggregate invocation accounting");
+    struct provider pointer = load("/typed-pointer.o", 1);
+    require(!publish_at(&pointer, S_SLOT_OBJECT + 3, 0, 1), "typed pointer publish");
+    require(!ioctl(device, S_SLOT_POINTER_PREPARE), "typed pointer native entry");
+    require(!ioctl(device, S_SLOT_POINTER_CHECK), "stock verified pointer reads");
+    counted = info(&pointer);
+    require(!counted.active_invocations && counted.invocation_entries == 1000,
+            "typed pointer accounting");
+    struct provider wrong = load("/typed-pointer.o", 1);
+    require(!publish(&wrong, 11, 12), "different typed contract publish");
+    require(!ioctl(device, S_SLOT_NATIVE_CHECK), "different prototype native fallback");
+    counted = info(&wrong);
+    require(!counted.active_invocations && !counted.invocation_entries,
+            "wrong prototype never executes");
+    puts("S_SLOT_TYPED_PASS aggregate_calls=1000 pointer_calls=1000 wrong_prototype_fallback=1000 attach_links=0 active=0");
+    struct provider cpp = load("/cpp-provider.o", 1);
+    require(!publish(&cpp, 12, 13), "compiler emitted provider publish");
+    struct s_slot_sample actual = call(6, 1000, S_SLOT_SAMPLE);
+    require(!actual.error && actual.result == s_slot_mix(actual.seed) &&
+            actual.checksum == (uint64_t)actual.result * 1000, "compiler entry native calls");
+    counted = info(&cpp);
+    require(!counted.active_invocations && counted.invocation_entries == 1000,
+            "compiler entry accounting");
+    puts("S_SLOT_COMPILER_ENTRY_PASS compiled=1000 fallback=0 actual_kbuild_definition=1 cpp_context_adapter=1 attach_links=0");
+    struct provider typed_scalar = load("/typed-scalar.o", 1);
+    require(!publish(&typed_scalar, 13, 14), "typed scalar performance publish");
+    native_samples("btf-native");
+    counted = info(&typed_scalar);
+    require(!counted.active_invocations && counted.invocation_entries == 33 * 1024,
+            "typed native timing accounting");
+    puts("S_SLOT_TYPED_TIMING_PASS calls=33792 errors=0 fallbacks=0 attach_links=0 active=0");
+}
+static void pointer_result_negative(void)
+{
+    struct bpf_object *object = bpf_object__open_file("/pointer-result-negative.o", NULL);
+    require(!libbpf_get_error(object), "pointer result negative ELF");
+    struct bpf_program *program = bpf_object__next_program(object, NULL);
+    require(program != NULL, "pointer result negative program");
+    log_buffer[0] = 0;
+    require(!bpf_program__set_log_buf(program, log_buffer, sizeof(log_buffer)) &&
+            !bpf_program__set_log_level(program, 1) &&
+            !bpf_program__set_flags(program, 1U << 10), "pointer result negative options");
+    int error = bpf_object__load(object);
+    printf("S_SLOT_POINTER_RESULT_VERIFIER_BEGIN\n%s\nS_SLOT_POINTER_RESULT_VERIFIER_END\n", log_buffer);
+    require(error == -EINVAL && strstr(log_buffer, "is not a scalar"),
+            "stock scalar result rejects pointer authority");
+    bpf_object__close(object);
+    puts("S_SLOT_POINTER_RESULT_REJECT_PASS expected_verifier_rejection=1");
 }
 static void linked_samples(struct provider *p)
 {
@@ -180,7 +315,7 @@ static void *parallel_thread(void *argument)
     int status = pthread_barrier_wait(&parallel_start);
     require(!status || status == PTHREAD_BARRIER_SERIAL_THREAD, "parallel start");
     for (unsigned i = 0; i < 64; i++) {
-        struct s_slot_sample sample = call(i % 2 ? 3 : 2, 1024, S_SLOT_SAMPLE);
+        struct s_slot_sample sample = call((unsigned[]){2, 3, 6}[i % 3], 1024, S_SLOT_SAMPLE);
         require(!sample.error && sample.checksum == (uint64_t)s_slot_mix(sample.seed) * 1024,
                 "parallel result");
     }
@@ -240,12 +375,19 @@ static void lifecycle(struct provider *p, struct provider *next, unsigned mode, 
     require(!held.error && held.result == s_slot_mix(held.seed) && drain_ns > 150000000,
             "drain held call");
     struct s_slot_sample closed = call(mode, 1, S_SLOT_SAMPLE);
-    require(closed.error == -EAGAIN && !closed.checksum, "closed gate");
+    require(mode == 6 ? !closed.error && closed.result == held.result :
+            closed.error == -EAGAIN && !closed.checksum, "closed gate");
+    if (mode == 6) {
+        struct ebpfos_ioc_admission_runtime_info closed_info = info(p);
+        require(!closed_info.active_invocations && closed_info.invocation_entries == 1,
+                "native thunk fallback executes no program");
+    }
     struct s_slot_sample fallback = call(0, 1, S_SLOT_SAMPLE);
     require(!fallback.error && fallback.result == held.result, "native fallback");
     require(!ioctl(device, S_SLOT_RESUME), "resume");
-    printf("S_SLOT_DRAIN_PASS mode=%u call_ns=%llu drain_ns=%llu closed=EAGAIN fallback_equal=1\n",
-           mode, (unsigned long long)held.ns, (unsigned long long)drain_ns);
+    printf("S_SLOT_DRAIN_PASS mode=%u call_ns=%llu drain_ns=%llu closed=%s fallback_equal=1\n",
+           mode, (unsigned long long)held.ns, (unsigned long long)drain_ns,
+           mode == 6 ? "native" : "EAGAIN");
     thread = hold_start();
     require(publish(next, 0, base + 2) == -1 && errno == ESTALE, "stale rollback");
     struct ebpfos_ioc_admission_runtime_info before = info(p);
@@ -389,6 +531,9 @@ int main(void)
     require(missing.error == -ENOENT && !missing.checksum, "unpublished fallback");
     struct provider p = load("/provider.o", 1), linked = load("/linked.o", 0);
     require(!publish(&p, 0, 1), "initial publish");
+    require(!ioctl(device, S_SLOT_NATIVE_PREPARE), "prepare BTF native entries");
+    model_census(0);
+    model_census(1);
     struct provider parent = load("/parent.o", 1);
     require(!publish_at(&parent, S_SLOT_OBJECT + 1, 0, 1), "parent publish");
     require(!scope_info(S_SLOT_OBJECT) && scope_info(S_SLOT_OBJECT + 1),
@@ -403,6 +548,7 @@ int main(void)
             "exact parent invocation count");
     printf("S_SLOT_COMPONENT_PASS parent_calls=%llu child_calls=%u errors=0\n",
            (unsigned long long)parents.invocation_entries, 33 * 32 * 32);
+    native_samples("typed-native");
     parallel(&p);
     stages(&p);
     recursion();
@@ -414,6 +560,10 @@ int main(void)
     component_rebind(&old_component, &next_component);
     stepped_calls();
     subprogram_steps();
+    aggregate_calls();
+    pointer_result_negative();
+    struct provider native_hold = load("/hold.o", 1), native_next = load("/next.o", 1);
+    lifecycle(&native_hold, &native_next, 6, 14);
     puts("S_SLOT_PASS");
     return 0;
 }

@@ -30,4 +30,17 @@ struct s_slot_scope_info {
 #define S_SLOT_STAGE_STEPS 3U
 #define S_SLOT_STAGE_JIT 4U
 #define S_SLOT_STAGE_CALLBACKS_DIRECT 5U
+struct s_slot_model {
+    char name[128];
+    __s32 error;
+    __u32 func_id;
+    __u8 nr_args, ret_size, arg_size[12], arg_flags[12];
+    __s32 btf_fd;
+};
+#define S_SLOT_MODEL _IOWR('S', 17, struct s_slot_model)
+#define S_SLOT_NATIVE_PREPARE _IO('S', 18)
+#define S_SLOT_NATIVE_CHECK _IO('S', 19)
+#define S_SLOT_POINTER_PREPARE _IO('S', 20)
+#define S_SLOT_POINTER_CHECK _IO('S', 21)
+#define S_SLOT_MODEL_FROM_BTF _IOWR('S', 22, struct s_slot_model)
 #endif

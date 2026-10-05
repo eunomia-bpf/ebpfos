@@ -4,10 +4,12 @@ The unified cohort driver is documented in [UNIFIED.md](UNIFIED.md). It runs
 C++ compiler passes and records outcomes; it generates no product code in
 Python. Its new direct-entry execution result is currently unmeasured.
 
-## Typed export integration contract
+## Compiler proposal for native typed exports
 
-The coordinator's current requirement is a native typed export, not the
-context/u32 export used by the earlier scalar experiment. I's LLVM passes
+I's compiler proposal below has **unverified L1 integration in progress**.
+The completed S KVM implementation is the BTF marshalling interface in the
+next section. These are distinct interfaces; the unified cohort must not treat
+the proposed lease API as executed before matching KVM evidence exists. I's LLVM passes
 emit `ebpfos_function_entry` with the source's actual native LLVM argument and
 result types and ABI attributes. Its BTF FUNC and `ebpfos.route.entry`
 metadata identify that export. Private-call ABI packing must preserve it.
@@ -54,6 +56,88 @@ duplicate them and does not establish a safe composed result. The current
 context-marshalling implementation and result service described below are
 an intermediate implementation, not completion of this contract. The typed
 export selection, fault service and real KVM integration remain outstanding.
+
+## Implemented BTF marshalling interface (S)
+
+The product path uses a stable native-call entry from
+`include/linux/ebpfos_entry.h`. S owns the kernel slot and architecture
+marshalling; I owns LLVM entry generation and native call-site bindings.
+The old Python entry/stub/contract generators are removed and must not be
+restored or used. Ftrace redirection is a diagnostic only.
+
+The native side calls `ebpfos_component_entry_create(slot, role, btf,
+func_id, native_fallback)` once, before installing its call sites. `func_id`
+is a real BTF FUNC from the matching kernel BTF. Creation distills its
+FUNC_PROTO with stock `btf_distill_func_proto`; the x86 entry uses the stock
+trampoline argument marshaller, including stack arguments and by-value
+structs. `ebpfos_component_entry_address(entry)` is called with that original
+C prototype. The entry caches the stable slot, never the JIT address. Every
+invocation loads one published bundle and retains its RCU epoch through
+return; publication, drain, retirement counts and rollback remain unchanged.
+Creation installs no tracing/ftrace link. Call-site installation and removal
+are compiler/native-owner responsibilities. Destroy only after removing and
+draining **all native call sites**; root drain alone cannot protect a caller
+still in the marshalling prologue. Root drain also does not drain native
+fallback bodies. Stateful export requires the native owner's gate, as in the
+E3 handoff below; the direct-entry guest checks stateless fallback.
+
+The executable BPF entry on this implemented path has **one context argument**,
+representing the full
+native BTF prototype. The context is the stock trampoline layout: concatenate
+each native argument, rounding its size to eight bytes. A pointer occupies
+one word; a 16-byte struct occupies two consecutive words. Argument order is
+BTF order, even when a struct is passed on the stack and a following argument
+still uses a register. The storage is twelve words, with the unused tail
+zeroed. The word immediately before context holds the flattened word count,
+as in the stock tracing trampoline; the preceding word holds the native
+fallback IP for the stock tracing helpers. The LLVM pass decodes this context and
+calls the intact compiled definition using its actual lowered LLVM ABI;
+private-call packing must not change the exported context contract.
+
+For typed pointer arguments, load as **BPF_PROG_TYPE_TRACING / FENTRY**, with
+`attach_btf_id=func_id`, the component flag and the matching kernel BTF. Do
+**not** attach the program. Stock tracing verification checks context loads
+against that native FUNC_PROTO and supplies the usual pointer types. Seal
+with ABI `0x454243414c4c0003`, version 1, context size 96 and program type
+TRACING; publish the admission FD in the selected role. Before entering, L1
+requires the bound program's attach BTF and FUNC ID to match the native
+entry's contract. A different prototype takes native fallback before any
+program instruction executes. No scalar-to-pointer authority conversion or
+verifier change is involved. Pointer dereferences, nullability, writes and
+native imports still face the stock verifier's existing rules.
+
+Stock FENTRY must return zero. The compiler writes a successful native
+**scalar** result through
+`void bpf_ebpfos_component_result(u64, struct bpf_prog_aux *)` and returns
+zero from the BPF entry. The service stores the complete result in the current
+logical invocation; nested invocations have separate scopes. As for the step
+services, the compiler passes a null auxiliary argument and declares the
+`bpf_prog_aux` STRUCT in BTF; stock verification replaces it with the actual
+program owner. The service cannot overwrite another invocation's result. Void results
+need no service call. The stock argument checks on this kfunc prohibit
+transporting a verifier pointer as a scalar result. Raw-tracepoint/context
+providers remain supported with their old ABI; `ebpfos_component_call_slot64`
+preserves their full scalar R0, and the old u32 APIs retain compatibility.
+Pointer/aggregate native results need a checked ownership/result contract;
+they are currently explicit entry-model exclusions, not truncated results.
+
+The stock model currently limits arguments to twelve flattened words,
+by-value structs to 16 bytes, and scalar results to eight bytes. Variadics,
+unions, larger aggregates and aggregate returns are stock-model failures.
+Native i128 arguments also remain excluded: size alone does not describe their
+stack alignment/class, which the stock function model does not encode.
+There is no per-signature list or generated kernel stub. The signature census
+must distinguish model acceptance from compiler success and stock admission.
+Existing 778 **native-ABI** objects are not executable through this interface
+until I emits and checks their context entries in the same compilation round.
+
+Faults after execution starts are not pre-entry errors. In particular, a
+native replay after partial effects can duplicate them. The compiler's
+`bpf_ebpfos_component_fault(s32)` integration remains outstanding; do not call
+it a successful result or automatically replay a faulting program. This entry
+change does not establish a new composed cohort count. Current KVM evidence
+and limitations are recorded in
+[the S experiment](../experiments/s-composed-perf/README.md).
 
 `include/ebpfos_runtime.h` is a userspace control API. Register each stable
 object handle with a contract and schema, then replace its 1..N-program package
@@ -220,241 +304,3 @@ during rollback preparation; no pipe provider is published.
 A BTF-derived upstream struct_ops route comparison for mem devices and dummy,
 including real KVM feasibility probes and per-call timing, is in
 `structops-eval/README.md`.
-
-## Ordinary direct function calls
-
-`tools/componentizer/function_route/generate.py` reads the matching image's
-vmlinux BTF and emits a typed native stub for each selected function. It
-supports integer arguments and results through 64 bits, void results, and
-typed pointer arguments and results. By-value aggregates and functions with
-no BTF prototype still need an ABI rule. The generated stub receives the
-original caller's arguments through ftrace IP redirection. Pointer arguments
-stay in an invocation-scoped, type-specific kfunc; the verifier sees their
-actual BTF type. The non-sleepable L1 root carries scalar arguments and an
-invocation token in the 12-slot IRQ frame. A result kfunc returns the full
-width value, and missing output or failed dispatch executes the native
-function. The original source and its direct call sites are unchanged.
-
-`runtime/select_verified_routes.py` takes a matching-image verifier coverage
-table and that image's `vmlinux` BTF, then lists verified functions whose
-scalar and pointer ABIs the stub generator can represent. It records every
-unsupported BTF signature. The canonical-set composed KVM result and the
-distinction between ABI eligibility and live execution are in
-`runtime/composed-canonical.md`.
-
-For a read-only `void *` argument, `pointer_refinement.py` can infer a single
-concrete struct from direct source IR GEPs and require that struct in the
-matching image's BTF. Passing its JSON to both `generate.py` and `entry.py`
-keeps the native `void *` ABI while giving the provider a typed accessor.
-The source cannot pass the argument elsewhere or use it as another type;
-the stock verifier still checks each dereference. The `should_flush_tlb`
-four-vCPU result is in `runtime/composed-canonical.md`.
-
-`entry.py` links a real-argument raw-tracepoint entry to the lowered source
-function in a matching-image ABI module and removes the former zero-argument
-load probe. It uses the generated type-specific kfuncs for pointers and
-promotes a local source definition only for linkage to the entry module.
-With `--abi-plugin PATH`, it runs the existing `ebpfos-lower-const-tables`
-pass on the linked source before BPF codegen; this keeps constant lookup
-semantics while avoiding an unsupported BPF map relocation. The canonical
-KVM result is in `runtime/composed-canonical.md`.
-Add `--lower-wide-arithmetic` with that plugin to run the census's generic
-wide multiplication comparison and shift passes on the real-argument body.
-They preserve both product words where needed; no arena rebinding is used.
-For a normal source unit, `--section-plugin PATH --section-features PATH`
-applies boot-patched section conventions before `--machine-plugin PATH`.
-Use features captured from the running guest with
-`tools/componentizer/sections/capture-features.sh`; these describe the text
-variant selected at boot. `--x86-plugin PATH` then runs P's instruction
-lowering, using its usual `P_X86_TABLE` environment. The volatile register-MOV
-rule preserves the selected integer value; memory clobbers and other volatile
-instruction streams retain their existing lowering. The four-vCPU composed
-result is in [composed-section-entry.md](composed-section-entry.md).
-For pointer arguments used only as numeric addresses, build
-`tools/componentizer/function_route/address_arguments.cpp` as an LLVM pass
-plugin and pass it with `entry.py --address-plugin PATH`. Its use analysis
-follows pointer offsets and integer address calculations, rejecting memory
-access, pointer escape and conversion back to a memory pointer. The entry
-passes the original call-frame bits to the unchanged source, including null;
-other live pointer arguments keep their typed accessors. The stock verifier
-checks the resulting scalar arithmetic and every remaining memory access.
-The real-argument KVM result and build command are in
-[composed-address-entry.md](composed-address-entry.md).
-Its output still passes through the stock verifier. Root loads,
-seals, and publishes that provider with the existing IRQ ABI.
-`entry.py --nullable-checked-pointers` lets a source body receive null through
-a typed pointer accessor when its IR explicitly checks that argument for null.
-The stock verifier must prove every later dereference; output pointers keep
-their nonnull guard and native fallback. Other pointers keep the nonnull guard.
-This is an optional entry variant; the stock verifier must admit it before
-publication. A verifier rejection leaves the guarded variant available.
-The privileged
-`EBPFOS_IOC_FUNCTION_ROUTE` ioctl enables a pre-registered symbol for a root
-handle and role; disabling it stops new redirections and drains active calls.
-The ioctl returns compiled-call, native-fallback, epoch and provider counters.
-`ebpfosctl route-on SYMBOL HANDLE ROLE` and `ebpfosctl route-off SYMBOL`
-expose those controls and print the counters.
-For replacement, disable and drain the route, quiesce the root, publish or
-abort, resume the root, then re-enable the route. Calls while the root is
-unpublished or unavailable execute natively. The current raw-tracepoint ABI
-reports dispatch failures but has no separate channel for a provider's
-semantic fault. The composed BusyBox oracle compares native and substituted
-output; each candidate still needs a compatible live pointer and effect
-contract. Stock verification permits reads of borrowed BTF pointers but
-rejects direct writes to them.
-
-For a typed pointer result that is exactly a `void *` argument, use
-`identity_contract.py` on the matching-image BTF and source IR, then pass its
-JSON to `generate.py --identity-contracts` and `entry.py --identity-contracts`.
-The analyzer requires the source to return the original `returned readnone`
-argument directly. The generated result kfunc accepts the verifier's pointer
-representation and L1 compares its bits with that original argument in the
-active invocation. A mismatch or missing result executes the native function.
-The source body remains subject to the stock verifier. The four-vCPU proof
-and the current coverage limit are in `runtime/composed-identity.md`.
-
-For a single write-only pointer, `output_contract.py` can derive a bounded
-output contract from matching-image BTF and source IR. It requires
-`nocapture writeonly` and either a struct of 8–32 bytes whose final block
-writes every 64-bit word, or a 64-bit scalar whose every return predecessor
-writes it. Scalar results are supported. Pass the JSON file to both
-`generate.py --output-contracts` and `entry.py --output-contracts`. The entry
-passes BPF stack storage to the unchanged source. Generated kfuncs stage each
-word in the active invocation; L1 copies the complete output to the original
-argument only after successful dispatch. A missing word or failed call runs
-native without committing a partial output. If the source has paired
-constant-step loops, the entry bounds signed 64-bit inputs and sends values
-outside that range to native. The stock verifier still checks the loop body.
-The first four-vCPU result is in `runtime/composed-writeback.md`.
-
-For a directly read and written scalar pointer, `output_contract.py` also
-derives a copy-in contract when the source has one nonvolatile store, no other
-stores or external effects, and does not pass the pointer elsewhere. The BTF
-type sets its byte width. `entry.py` copies the typed native value to BPF
-stack storage and stages the result through a generated kfunc. L1 commits it
-only if the native value still matches the copy-in snapshot; otherwise it
-runs the native function. An unchanged result needs no write. The four-vCPU
-BusyBox result is in `runtime/composed-canonical.md`.
-
-The same copy-in route handles a source-checked span of two to four 64-bit
-words. The scanner requires direct, nonvolatile reads and writes of every
-word, constant offsets, and no other stores or effectful calls. BTF-generated
-accessors return one typed native word at a time; the unchanged source body
-runs on a BPF stack copy. L1 stages the resulting 16–32 bytes and checks the
-native snapshot before committing. The `fast_mix` KVM result is in
-`runtime/composed-canonical.md`.
-
-For a source function with direct scalar stores to one field of a
-nonescaping BTF struct argument, `field_contract.py` derives the argument,
-byte offset, and width from the matching image's IR and BTF. It accepts
-multiple stores to that field, and rejects other stores, reads after a store,
-effectful calls, pointer escapes, and non-byte-aligned fields. An empty inline
-assembly template with a memory clobber is accepted as a compiler barrier;
-the source IR keeps it, and nonempty assembly is rejected. Pass its JSON
-to both `generate.py --field-contracts` and `entry.py --field-contracts`.
-The compiler lowers those stores to a generated, route-specific effect kfunc;
-all source reads and arithmetic remain in the provider and pass the stock
-verifier. L1 stages the field value in the active invocation, commits it to
-the native object after successful dispatch, and runs native on a failed
-call without a partial field write. The `bprm_stack_limits` and
-`d_flags_for_inode`, and `shmem_file_open` four-vCPU BusyBox results are in
-`runtime/composed-canonical.md`.
-
-`generate.py` also accepts a by-value BTF struct containing exactly one
-integer field at offset zero when the field fills the complete 1-, 2-, 4-,
-or 8-byte struct. The generated x86-64 stub carries that field in its scalar
-argument or result register, matching the linked LLVM prototype. Larger,
-multi-field, pointer-field, and union values remain unsupported. ABI
-eligibility alone does not imply stock-verifier admission; the KVM trial is
-recorded in `runtime/composed-canonical.md`.
-
-For a by-value BTF struct of exactly two 64-bit integer fields at offsets
-zero and eight, the x86-64 stub carries each argument word in its own register.
-For such a result, L1 stages both words through the existing writeback kfuncs
-into a stub-local return value and commits them only after a successful call.
-The linker uses LLVM's inliner because the BPF backend cannot emit an aggregate
-subprogram return; the original source body and its verifier-visible
-instructions remain intact. The four-vCPU `timestamp_truncate` result is in
-`runtime/composed-canonical.md`.
-
-When a source function has more than five scalar or pointer arguments, the
-entry linker asks LLVM to inline its body into the single-argument BPF entry;
-this preserves the source operations while avoiding BPF's five-register
-subprogram call limit. It also calls the source at its actual LLVM return
-width, zero- or sign-extending a narrow integer into the route's 64-bit result
-word. BTF still determines the native stub signature. Compilation does not
-imply stock-verifier admission; the six-argument trial and verifier log are
-recorded in `runtime/composed-canonical.md`.
-
-The linker also matches every source parameter against the BTF stub. A C
-boolean passed in an 8-bit ABI register is truncated to LLVM `i1` before
-calling its source body; other type disagreements stop linking. This rule
-preserves the real source call type for `can_vma_merge_right` and
-`is_mergeable_anon_vma`.
-
-BTF `TYPE_TAG` wrappers (including user and per-CPU annotations) do not
-change a C argument's register layout. Stub generation preserves that ABI
-but exposes tagged pointers as opaque `void *` values to BPF argument
-helpers, so they cannot be mistaken for trusted kernel struct pointers. Run
-`tools/componentizer/function_route/select_verified.py --canonical
-experiments/m2-busybox-set/canonical.json --bpftool <bpftool> --output <dir>`
-to audit the pinned image's BTF ABI. Add `--coverage <coverage.tsv> --inputs
-<inputs.json>` only after M2's complete matching-image census; the selector
-then writes the supported verified names to `selected.txt` for one composed
-package run. It rejects an incomplete census or an image/IR mismatch.
-
-For U's per-function cut, `entry.py --indirect-plugin <pass.so>
---native-addresses <matching-addresses.tsv>` lowers typed imported calls
-before BPF codegen. It packs the resulting defined-call ABI and keeps the
-native-import counter map. The composed guest loader seals exactly the maps
-reported as used by each loaded program and reports native-import calls
-separately from whole-function fallbacks. A one-register by-value wrapper or
-union whose alternatives are pointers uses the same native pointer register
-and an opaque BPF accessor; forward-declared pointees remain opaque.
-
-Extract those route units with `runtime/extract_route_units.py`, which runs
-whole-LTO callback discovery before the native cut. Use the same matching
-image's address table for extraction and `entry.py`; callback comparisons
-must use the image being executed. See [the callback route result and
-handoff](composed-callback-route.md): 30 composed functions, 27 exercised,
-1,128 compiled calls, zero fallbacks/imports, identical output in four-vCPU
-KVM. The route image remains a labelled variant of the native census image.
-
-For a completed cut census, run `runtime/select_verified_routes.py
---coverage <selected/coverage.tsv> --vmlinux <matching-vmlinux>
---bpftool <bpftool> --objects <flat-route-object-dir> --out <selection>`.
-The `objects/` directory then contains every verified name with both a
-representable BTF signature and a compiled route object. After one guest
-diagnostic, add `--enabled-log <console.log>` with the same arguments to
-produce `admitted-objects/` for the all-admitted composed run. The diagnostic
-must still be read for stock-verifier and load failures; selecting an object
-does not claim admission.
-
-When generating a route image for many objects, `runtime/prune_unused_route_kfuncs.py
---generated <generated-stubs.c> --objects <flat-route-object-dir>
---output <trimmed-stubs.c>` drops generated accessor definitions and BTF IDs
-that no selected object references. It leaves the BPF objects untouched and
-checks that every retained registration has a matching definition. The stock
-kernel registration limit still applies to the combined kfunc sets.
-
-`runtime/share_route_arg_kfuncs.py --generated <generated-stubs.c>
---output <shared-stubs.c> --mapping <shared-names.json>` groups generated
-pointer accessors by their exact BTF-derived C return type and argument slot.
-Use `entry.py --shared-arg-kfuncs <shared-names.json>` when compiling each
-provider for that image. A shared accessor tries only routes whose argument
-has that type at that slot; the existing L1 accessor also checks the active
-route and call token. The provider receives the same typed kernel pointer
-in place and the stock verifier checks its uses. This does not turn staged
-pointer writeback into direct writes; that requires a verifier-provable
-write interface.
-
-## Native aggregate object bindings
-
-`tools/componentizer/function_route/native_objects.cpp` replaces references
-to externally linked native struct/union globals with typed accessor calls.
-`generate_native_objects.py` checks the matching image's BTF and System.map
-and emits the kernel accessors and BPF declarations. The accessor returns the
-live object's address; source field reads remain ordinary verifier-checked
-BTF accesses. No initializer snapshot, scalar-to-pointer cast or write grant
-is involved. See [composed-native-objects.md](composed-native-objects.md) for
-the build sequence, KVM result and current field-write transition constraint.

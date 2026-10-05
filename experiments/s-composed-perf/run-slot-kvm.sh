@@ -27,6 +27,9 @@ cmp -s "$bpf_header" "$source/include/linux/bpf.h" ||
     cp "$bpf_header" "$source/include/linux/bpf.h"
 cmp -s "$root/kernel/kernel/bpf/trampoline.c" "$source/kernel/bpf/trampoline.c" ||
     cp "$root/kernel/kernel/bpf/trampoline.c" "$source/kernel/bpf/"
+arch_jit=${S_SLOT_ARCH_JIT_FILE:-$root/kernel/arch/x86/net/bpf_jit_comp.c}
+cmp -s "$arch_jit" "$source/arch/x86/net/bpf_jit_comp.c" ||
+    cp "$arch_jit" "$source/arch/x86/net/bpf_jit_comp.c"
 cmp -s "$root/experiments/s-composed-perf/slot-bench.c" "$work/slot-bench.c" ||
     cp "$root/experiments/s-composed-perf/slot-bench.c" "$work/"
 # Same-image control: compile the actual prior generic runtime unchanged,
@@ -47,7 +50,7 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive step-subprogram; do
+for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative; do
     case "$mode" in
         provider) flags= ;;
         linked) flags=-DS_SLOT_LINKED ;;
@@ -56,6 +59,11 @@ for mode in provider linked hold next parent recursive step-subprogram; do
         parent) flags=-DS_SLOT_PARENT ;;
         recursive) flags=-DS_SLOT_RECURSION ;;
         step-subprogram) flags=-DS_SLOT_STEP_SUBPROGRAM ;;
+        aggregate) flags=-DS_SLOT_AGGREGATE ;;
+        typed-aggregate) flags='-DS_SLOT_AGGREGATE -DS_SLOT_TYPED_AGGREGATE' ;;
+        typed-pointer) flags=-DS_SLOT_TYPED_POINTER ;;
+        typed-scalar) flags=-DS_SLOT_TYPED_SCALAR ;;
+        pointer-result-negative) flags=-DS_SLOT_POINTER_RESULT_NEGATIVE ;;
     esac
     clang -target bpf -mcpu=v3 -O2 -g $flags \
         -c "$root/experiments/s-composed-perf/slot-program.bpf.c" -o "$work/root/$mode.o"
@@ -77,6 +85,58 @@ opt -passes=always-inline,internalize,globaldce,verify \
     "$work/steps-stepped.bc" -o "$work/steps-final.bc"
 llc -mtriple=bpf -mcpu=v3 -filetype=obj "$work/steps-final.bc" -o "$work/root/steps.o"
 llvm-objdump -dr "$work/root/steps.o" > "$result/steps.disassembly.txt"
+# Exercise I's actual LLVM-emitted entry through the native L1 marshaller.
+# Extract the untouched native definition from the fixture's Kbuild bitcode;
+# all code production and ABI adaptation below are existing C++ passes.
+compiler=${S_SLOT_COMPILER_DIR:-$work/compiler}
+compiler_root=$work/compiler-snapshot
+mkdir -p "$compiler_root/tools/componentizer/function_route" "$compiler_root/tools/componentizer/plan" \
+    "$compiler_root/kernel/tools"
+cp "$root/tools/componentizer/function_route"/*.cpp "$root/tools/componentizer/function_route"/*.h \
+    "$root/tools/componentizer/function_route/build-compiler.sh" \
+    "$compiler_root/tools/componentizer/function_route/"
+cp "$root/tools/componentizer/plan"/*.h "$root/tools/componentizer/plan/x86_ir_pass.cpp" \
+    "$compiler_root/tools/componentizer/plan/"
+ln -snf "$root/kernel/tools/lib" "$compiler_root/kernel/tools/lib"
+"$compiler_root/tools/componentizer/function_route/build-compiler.sh" "$compiler" \
+    "$root/.build/libbpf-syscall-probe/build" \
+    > "$result/compiler-entry-build.log" 2>&1
+llvm-extract --recursive --func=s_slot_native_body "$work/slot-bench.o" -o "$work/compiler-source.bc"
+printf '%s\n' s_slot_native_body > "$work/compiler-cohort.txt"
+export EBPFOS_ROUTE_BTF="$output/vmlinux"
+export EBPFOS_ROUTE_COHORT="$work/compiler-cohort.txt"
+export EBPFOS_ROUTE_NATIVE_DECLARATIONS="$work/compiler-native.c"
+opt -load-pass-plugin="$compiler/route_native_abi.so" -passes=ebpfos-route-native-abi \
+    -disable-output "$work/compiler-source.bc" > "$result/compiler-native.json"
+clang -O2 -g -mno-sse -mno-sse2 -mno-mmx -mno-red-zone -fno-pic -fno-pie \
+    -mcmodel=kernel -ffreestanding -fno-builtin -emit-llvm -c \
+    "$work/compiler-native.c" -o "$work/compiler-native.bc" \
+    >> "$result/compiler-entry-build.log" 2>&1
+export EBPFOS_ROUTE_NATIVE_ABI="$work/compiler-native.bc"
+export EBPFOS_ROUTE_SYMBOL=s_slot_native_body
+unset EBPFOS_ROUTE_COHORT
+opt -load-pass-plugin="$compiler/route_entry.so" -passes=ebpfos-route-entry,verify \
+    "$work/compiler-source.bc" -o "$work/compiler-entry.bc" > "$result/compiler-entry.json"
+opt -load-pass-plugin="$compiler/route_slot.so" -passes=ebpfos-route-slot-program,verify \
+    "$work/compiler-entry.bc" -o "$work/compiler-slot.bc" > "$result/compiler-slot.json"
+clang++ -fPIC -shared "$compiler_root/tools/componentizer/plan/x86_ir_pass.cpp" \
+    -o "$work/compiler-lifter.so" $(llvm-config --cxxflags --ldflags --libs core passes mc mcparser) \
+    -Wl,-z,defs >> "$result/compiler-entry-build.log" 2>&1
+P_X86_TABLE=${S_SLOT_X86_TABLE:-/workspaces/canonical/20261004-f696333e3/p-source-table.tsv} \
+opt -load-pass-plugin="$work/compiler-lifter.so" -passes=p-x86-lower,verify \
+    "$work/compiler-slot.bc" -o "$work/compiler-slot-lifted.bc" \
+    >> "$result/compiler-entry-build.log" 2>&1
+opt -passes=always-inline,internalize,globaldce,verify \
+    -internalize-public-api-list=ebpfos_function_entry,ebpfos_slot_license \
+    "$work/compiler-slot-lifted.bc" -o "$work/compiler-slot-final.bc"
+opt -load-pass-plugin="$compiler/route_slot.so" -passes=ebpfos-route-validate-slot,verify \
+    -disable-output "$work/compiler-slot-final.bc" > "$result/compiler-slot-validation.json"
+llc -mtriple=bpf -mcpu=v3 -filetype=obj "$work/compiler-slot-final.bc" -o "$work/root/cpp-provider.o" \
+    >> "$result/compiler-entry-build.log" 2>&1
+llvm-objdump -dr "$work/root/cpp-provider.o" > "$result/cpp-provider.disassembly.txt"
+sha256sum "$compiler"/*.so "$work/compiler-lifter.so" "$compiler_root/tools/componentizer/function_route"/*.cpp \
+    "$compiler_root/tools/componentizer/function_route"/*.h "$compiler_root/tools/componentizer/plan"/* \
+    > "$result/compiler-entry.sha256"
 libbpf=${COMPOSED_LIBBPF_STATIC:-$root/.build/libbpf-syscall-probe/build/libbpf.a}
 test -f "$libbpf"
 gcc -O2 -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
@@ -84,6 +144,8 @@ gcc -O2 -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
     "$root/experiments/s-composed-perf/slot-run.c" -o "$work/root/slot-run" \
     "$libbpf" -lelf -lz -lzstd > "$result/driver-build.log" 2>&1
 cp /bin/busybox "$work/root/bin/busybox"
+cp "$root/experiments/m2-busybox-set/canonical-executed.tsv" "$work/root/cohort.tsv"
+cp /workspaces/canonical/20261004-f696333e3/vmlinux.btf "$work/root/canonical.btf"
 ldd "$work/root/slot-run" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
     mkdir -p "$work/root$(dirname "$lib")"

@@ -28,6 +28,10 @@ __attribute__((section("raw_tracepoint/sys_enter"), used)) int s_slot_linked(voi
 }
 #else
 struct frame { unsigned long long args[12]; };
+#if defined(S_SLOT_TYPED_POINTER) || defined(S_SLOT_TYPED_AGGREGATE) || defined(S_SLOT_TYPED_SCALAR) || defined(S_SLOT_POINTER_RESULT_NEGATIVE)
+struct bpf_prog_aux {};
+extern void bpf_ebpfos_component_result(unsigned long long, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
+#endif
 #ifdef S_SLOT_STEP_SUBPROGRAM
 struct {
     int (*type)[6]; /* BPF_MAP_TYPE_PERCPU_ARRAY */
@@ -56,6 +60,48 @@ __attribute__((noinline)) static unsigned s_slot_checkpoint(unsigned long long s
     return s_slot_mix(saved);
 }
 #endif
+#ifdef S_SLOT_POINTER_RESULT_NEGATIVE
+__attribute__((section("fentry/s_slot_pointer_body"), used)) int s_slot_program(struct frame *ctx)
+{
+    bpf_ebpfos_component_result(ctx->args[0], (void *)0);
+    return 0;
+}
+#elif defined(S_SLOT_TYPED_SCALAR)
+static unsigned long long (*function_ip)(void *) = (void *)173;
+static unsigned long long (*argument_count)(void *) = (void *)185;
+__attribute__((section("fentry/s_slot_native_body"), used)) int s_slot_program(struct frame *ctx)
+{
+    unsigned result = s_slot_mix(ctx->args[0]);
+    if (!function_ip(ctx) || argument_count(ctx) != 1)
+        result = ~result;
+    bpf_ebpfos_component_result(result, (void *)0);
+    return 0;
+}
+#elif defined(S_SLOT_TYPED_POINTER)
+struct s_native_object { unsigned long long value; };
+__attribute__((section("fentry/s_slot_pointer_body"), used)) int s_slot_program(struct frame *ctx)
+{
+    struct s_native_object *object = (void *)ctx->args[0];
+    bpf_ebpfos_component_result(object->value + (long long)(int)ctx->args[1], (void *)0);
+    return 0;
+}
+#elif defined(S_SLOT_AGGREGATE)
+#ifdef S_SLOT_TYPED_AGGREGATE
+__attribute__((section("fentry/s_slot_aggregate_body"), used)) int s_slot_program(struct frame *ctx)
+#else
+__attribute__((section("raw_tracepoint"), used)) unsigned long long s_slot_program(struct frame *ctx)
+#endif
+{
+    unsigned long long result = ctx->args[0] + ctx->args[1] * 3 + ctx->args[2] * 5 + ctx->args[3] * 7 +
+           ctx->args[4] * 11 + ctx->args[5] * 13 + ctx->args[6] * 17 + ctx->args[7] * 19;
+#ifdef S_SLOT_TYPED_AGGREGATE
+    bpf_ebpfos_component_result(result, (void *)0);
+    return 0;
+#else
+    return result;
+#endif
+}
+#else
 __attribute__((section("raw_tracepoint"), used)) int s_slot_program(struct frame *ctx)
 {
 #ifdef S_SLOT_STEP_SUBPROGRAM
@@ -91,5 +137,6 @@ __attribute__((section("raw_tracepoint"), used)) int s_slot_program(struct frame
 #endif
 #endif
 }
+#endif
 #endif
 char s_slot_license[] __attribute__((section("license"), used)) = "GPL";

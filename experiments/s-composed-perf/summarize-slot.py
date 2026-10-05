@@ -19,7 +19,7 @@ for line in console:
     if int(row["sample"]) >= 2:
         target = stages if line.startswith("S_SLOT_STAGE ") else samples
         target[row["mode"]].append(int(row["ns"]) / int(row["calls"]))
-for mode in ("native", "control", "direct", "borrowed", "component", "linked"):
+for mode in ("native", "control", "direct", "borrowed", "component", "linked", "typed-native", "btf-native"):
     values = samples[mode]
     if len(values) != 31:
         raise SystemExit(f"incomplete {mode}: {len(values)} samples")

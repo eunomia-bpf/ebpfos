@@ -17,6 +17,91 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### BTF-native slot: correctness landing (2026-10-05)
+
+Kernel **`96a4d35fd`** generalizes the slot's native entry using the actual
+BTF FUNC prototype and stock `btf_distill_func_proto` / `btf_func_model`.
+The x86 entry reuses stock trampoline argument save/restore, accounting for
+an ordinary call's stack frame. It calls the stable bound slot directly;
+there is no ftrace handler, tracing registration or attach link on this path.
+The slot retains its immutable bundle, RCU epoch, exact invocation count,
+stock run scope, drain and rollback. Full scalar results travel separately
+from pre-entry errors. The old context/u32 API remains compatible.
+
+| Pinned 1,031-function BTF census in real KVM | Functions |
+| --- | ---: |
+| Entry model accepted | **862** |
+| Pointer result needs a checked result contract | 142 |
+| Stock model rejects aggregate result | 9 |
+| Missing BTF FUNC | 18 |
+
+Both the pinned canonical BTF, loaded into the guest, and the guest's live
+BTF give **862 / 142 / 9 / 18**. This is signature transport coverage,
+**not** compiler success, verifier admission or composed execution. It cannot
+be compared numerically with R's 60 emitted narrow-slot objects. There is no
+per-shape list. The stock model limits arguments to twelve flattened words,
+struct arguments to 16 bytes and scalar results to eight bytes. Native i128
+stack alignment, unions and variadics remain unsupported; none adds a new
+exclusion class in this census. Pointer returns remain explicitly excluded
+until they have checked pointer transport, rather than scalar bit casting.
+
+The executed interface is documented in [runtime/README.md](../../runtime/README.md):
+create a stable native entry with its BTF FUNC, call its address using that
+native C prototype, and bind a stock-verified context entry to its role.
+Typed pointer providers load as nonsleepable TRACING/FENTRY components with
+the actual native BTF ID; they are never attached. L1 rejects a prototype
+mismatch before executing any program instruction. Stock FENTRY requires a
+zero program return, so `bpf_ebpfos_component_result(u64, implicit_aux)` stores
+the full scalar result in the logical invocation. Stock verification rejects
+pointer arguments to that scalar service. An observed EACCES load failure was
+fixed generically: RAW_TRACEPOINT and TRACING share a kfunc hook, so the
+KOperation filter must return neutral for IDs outside its own registered sets.
+
+**Correctness evidence:** `results/s-native-btf-entry-20261005/final-d/`
+contains the final build; `final-e/` through `final-l/` replay its unchanged
+image/initramfs. All complete correctness checks pass in four-vCPU/3-GiB KVM,
+Linux **7.1.8 #49**, Clang/LLVM **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO. **20 positive fixture loads, zero ordinary load/attach
+failures or native fallbacks.** Checks include 135,168 ordinary calls,
+262,144 calls across four CPUs, full-width results, pointer dereferences,
+a by-value struct on the stack with a following argument still in R9,
+1,000 compiler-adapted calls from an intact Kbuild definition, context IP and
+argument-count helpers, nested step re-entry, held-call drain, stale rollback
+and old/new epoch results through the native thunk. Deliberate gate/prototype
+fallbacks and the expected pointer-to-scalar verifier rejection are reported
+separately. Caller removal/drain of native call sites is required before
+freeing an entry; root drain alone does not cover the entry prologue or native
+fallback bodies. Stateful substitution still requires the native owner's gate.
+
+Image SHA-256 is
+`a171d13ed60fdb40cc69362cb8475fb7775941435bd23ed81204dbf0d61044af`.
+Raw source/image/fixture identities and the kernel patch are in `evidence/`.
+The reused build pair remains `.build/s-entry-src` / `.build/kernel-s-entry`;
+image and IR stay outside results. This owned variant uses the canonical
+f696 verifier, P's step service and S's runtime files; it does not test the
+live tree's newer field-access API or generated import authority. The C++
+fixture build records `P_X86_LOWER changed=0 unmapped=1` for retained native
+BTF-ID metadata; its actual object passes stock load and execution.
+
+**Timing is deferred by coordinator instruction.** Replays repeatedly detect
+inter-CPU TSC skew; HPET timings are unusable for the previous comparison.
+The watchdog remains enabled. No final-image per-call improvement is claimed.
+The last pre-metadata-fix TSC result (`final-c/`, image #48) was 23.232 ns for
+native-to-raw and 28.380 ns for native-to-BTF-typed entry; those are recorded
+history, not final-image performance evidence or attainment of the 13–14 ns
+reference. Isolated stage pairs there were gate 8.281, callbacks 6.738,
+accounting 10.586, step scope 5.859 and JIT/return 4.951 ns, non-additive.
+
+**R/I handoff:** the marshalling interface is now committed. I's separate
+native typed-export/lease implementation is in progress and was not executed
+in this guest; its fault integration and the unified cohort remain unmeasured.
+The latest set checkpoint is **13 candidates / 6 stock loads**, with all six
+pending substitution ([M2 status](../m2-busybox-set/STATUS.md)); S claims no
+change to those counts. The historical diagnostic BusyBox count remains
+**31 composed / 29 exercised / 792 calls / zero fallbacks**, identical output,
+`results/r-native-object-route-20261005.tar.gz`. This landing establishes
+**862 model-compatible signatures and no composed-count gain yet**.
+
 ### Select continuation support at publication (2026-10-05)
 
 Kernel **`10b4ce6ca` + `7ac5293e5`** selects a role's continuation support before

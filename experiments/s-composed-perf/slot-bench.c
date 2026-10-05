@@ -23,6 +23,65 @@ int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
 static atomic_t hold_state = ATOMIC_INIT(0);
 static struct ebpfos_executor_root_slot *import_slot;
 static atomic64_t import_errors = ATOMIC64_INIT(0);
+static struct ebpfos_native_entry *native_entry, *aggregate_entry;
+static struct ebpfos_native_entry *pointer_entry;
+static unsigned (*native_call)(u64);
+struct s_native_pair { u64 a, b; };
+static u64 (*aggregate_call)(u64, u64, u64, u64, u64, struct s_native_pair, u64);
+struct s_native_object { u64 value; };
+static u64 (*pointer_call)(struct s_native_object *, s32);
+u64 s_slot_pointer_body(struct s_native_object *object, s32 tag);
+noinline u64 s_slot_pointer_body(struct s_native_object *object, s32 tag)
+{
+    return object->value + (s64)tag;
+}
+
+/* ABI oracles only: these are not Linux function replacements. The product
+ * entry has no knowledge of these prototypes or argument/return values.
+ */
+unsigned s_slot_native_body(u64 seed);
+u64 s_slot_aggregate_body(u64 a, u64 b, u64 c, u64 d, u64 e,
+                          struct s_native_pair pair, u64 f);
+noinline unsigned s_slot_native_body(u64 seed) { return s_slot_mix(seed); }
+noinline u64 s_slot_aggregate_body(u64 a, u64 b, u64 c, u64 d, u64 e,
+                                  struct s_native_pair pair, u64 f)
+{
+    return a + b * 3 + c * 5 + d * 7 + e * 11 + pair.a * 13 + pair.b * 17 + f * 19;
+}
+
+static struct ebpfos_native_entry *native_prepare(struct ebpfos_executor_root_slot *slot,
+                                                 const char *name, u64 role, void *fallback)
+{
+    struct btf *btf = bpf_get_btf_vmlinux();
+    int id;
+    if (IS_ERR_OR_NULL(btf)) return ERR_PTR(-ENOENT);
+    id = btf_find_by_name_kind(btf, name, BTF_KIND_FUNC);
+    if (id < 0) return ERR_PTR(id);
+    return ebpfos_component_entry_create(slot, role, btf, id, fallback);
+}
+
+static int native_model(unsigned long arg, bool external)
+{
+    struct s_slot_model info;
+    struct btf_func_model model;
+    struct btf *btf;
+    int id;
+    if (copy_from_user(&info, (void __user *)arg, sizeof(info))) return -EFAULT;
+    btf = external ? btf_get_by_fd(info.btf_fd) : bpf_get_btf_vmlinux();
+    info.name[sizeof(info.name) - 1] = 0;
+    if (IS_ERR_OR_NULL(btf)) return -ENOENT;
+    id = btf_find_by_name_kind(btf, info.name, BTF_KIND_FUNC);
+    info.func_id = id > 0 ? id : 0;
+    info.error = id < 0 ? id : ebpfos_component_entry_model(btf, id, &model);
+    if (!info.error) {
+        info.nr_args = model.nr_args;
+        info.ret_size = model.ret_size;
+        memcpy(info.arg_size, model.arg_size, sizeof(info.arg_size));
+        memcpy(info.arg_flags, model.arg_flags, sizeof(info.arg_flags));
+    }
+    if (external) btf_put(btf);
+    return copy_to_user((void __user *)arg, &info, sizeof(info)) ? -EFAULT : 0;
+}
 
 int bpf_ebpfos_function_step_read(void *dst, u32 dst__sz, struct bpf_prog_aux *aux);
 void bpf_ebpfos_function_step_save(const void *src, u32 src__sz, struct bpf_prog_aux *aux);
@@ -197,8 +256,51 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     unsigned i;
     int error = 0;
 
+    if (cmd == S_SLOT_MODEL || cmd == S_SLOT_MODEL_FROM_BTF)
+        return native_model(arg, cmd == S_SLOT_MODEL_FROM_BTF);
+    if (cmd == S_SLOT_NATIVE_PREPARE) {
+        if (native_entry || aggregate_entry) return -EALREADY;
+        slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT);
+        native_entry = native_prepare(slot, "s_slot_native_body", S_SLOT_ROLE, s_slot_native_body);
+        if (IS_ERR(native_entry)) { error = PTR_ERR(native_entry); native_entry = NULL; return error; }
+        native_call = ebpfos_component_entry_address(native_entry);
+        aggregate_entry = native_prepare(slot, "s_slot_aggregate_body", S_SLOT_ROLE, s_slot_aggregate_body);
+        if (IS_ERR(aggregate_entry)) {
+            error = PTR_ERR(aggregate_entry); aggregate_entry = NULL; return error;
+        }
+        aggregate_call = ebpfos_component_entry_address(aggregate_entry);
+        return 0;
+    }
+    if (cmd == S_SLOT_NATIVE_CHECK) {
+        if (!aggregate_call) return -ENOENT;
+        for (unsigned n = 0; n < 1000; n++) {
+            u64 a = 0xfedcba9812345678ULL + n;
+            struct s_native_pair pair = {a * 13, a * 17};
+            u64 actual = aggregate_call(a, a * 3, a * 5, a * 7, a * 11, pair, a * 19);
+            u64 wanted = s_slot_aggregate_body(a, a * 3, a * 5, a * 7, a * 11, pair, a * 19);
+            if (actual != wanted) return -EILSEQ;
+        }
+        return 0;
+    }
     if (cmd == S_SLOT_SCOPE_INFO)
         return slot_scope_info(arg);
+    if (cmd == S_SLOT_POINTER_PREPARE) {
+        if (pointer_entry) return -EALREADY;
+        slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT + 3);
+        pointer_entry = native_prepare(slot, "s_slot_pointer_body", S_SLOT_ROLE, s_slot_pointer_body);
+        if (IS_ERR(pointer_entry)) { error = PTR_ERR(pointer_entry); pointer_entry = NULL; return error; }
+        pointer_call = ebpfos_component_entry_address(pointer_entry);
+        return 0;
+    }
+    if (cmd == S_SLOT_POINTER_CHECK) {
+        if (!pointer_call) return -ENOENT;
+        for (unsigned n = 0; n < 1000; n++) {
+            struct s_native_object object = {0xfedcba9812345678ULL + n};
+            s32 tag = (s32)n - 500;
+            if (pointer_call(&object, tag) != s_slot_pointer_body(&object, tag)) return -EILSEQ;
+        }
+        return 0;
+    }
     if (cmd == S_SLOT_HOLD_STATE) {
         result = atomic_read_acquire(&hold_state);
         return copy_to_user((void __user *)arg, &result, sizeof(result)) ? -EFAULT : 0;
@@ -217,7 +319,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample)))
         return -EFAULT;
     if (!sample.calls || sample.calls > 4096 ||
-        (cmd != S_SLOT_STAGE && sample.mode > 5))
+        (cmd != S_SLOT_STAGE && sample.mode > 6))
         return -EINVAL;
     if (cmd == S_SLOT_STAGE) {
         error = slot_stage(ebpfos_executor_root_lookup(S_SLOT_OBJECT), &sample);
@@ -242,7 +344,10 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         rcu_read_lock();
     start = ktime_get_ns();
     for (i = 0; i < sample.calls; i++) {
-        if (sample.mode == 0)
+        if (sample.mode == 6) {
+            if (!native_call) { error = -ENOENT; break; }
+            result = native_call(sample.seed);
+        } else if (sample.mode == 0)
             result = s_slot_mix(sample.seed);
         else if (sample.mode == 1)
             error = s_slot_original_call(slot, S_SLOT_ROLE, &frame, &result);
