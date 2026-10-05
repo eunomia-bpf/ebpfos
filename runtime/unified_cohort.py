@@ -96,11 +96,31 @@ def extract(cfg, work, out):
         rows = cohort_rows(cfg, units)
         selection = work / 'selection.txt'
         selection.write_text(''.join(row['id'] + '\n' for row in rows if row['id']))
-        execute([*common, '--selection-file', selection, '--cut-native-callees',
-                 '--native-addresses', cfg['native_addresses'],
-                 '--native-btf-functions', cfg['native_btf_functions'],
-                 *cfg.get('split_args', [])], out / 'extract.log',
-                timeout=cfg.get('extract_timeout', 900))
+        cut = [*common, '--selection-file', selection, '--cut-native-callees',
+               '--native-addresses', cfg['native_addresses'],
+               '--native-btf-functions', cfg['native_btf_functions'],
+               *cfg.get('split_args', [])]
+        execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900))
+        if cfg.get('cut_authority'):
+            program_type = cfg['program_type']
+            authority = work / 'native-authority.tsv'
+            execute([cfg['cut_authority'], cfg['btf'], units / 'bindings.tsv',
+                     work / 'native-imports.inc', authority,
+                     str(cfg.get('cut_authority_max_entries', 256)),
+                     '--program-type', program_type], out / 'cut-authority.log')
+            # The provisional cut supplied import sites only. Reuse its unit
+            # directory for the authoritative cut without retaining stale IR.
+            for row in table(units / 'functions.tsv'):
+                if row['unit']:
+                    Path(row['unit']).unlink(missing_ok=True)
+            execute([*cut, '--native-authority-report', authority],
+                    out / 'extract-authorized.log',
+                    timeout=cfg.get('extract_timeout', 900))
+            if cfg.get('field_ownership'):
+                execute([cfg['cut_authority'], '--field-declarations', cfg['btf'],
+                         units / 'functions.tsv', cfg['field_ownership'],
+                         out / 'field-declarations.tsv', out / 'field-load',
+                         program_type], out / 'field-declarations.log')
     finally:
         for path in temporary:
             path.unlink(missing_ok=True)
@@ -260,6 +280,8 @@ def run_guest(cfg, work, out):
     env = {**os.environ, **cfg.get('env', {}), 'UNIFIED_OBJECTS': str(work / 'objects'),
            'UNIFIED_BUILD_TABLE': str(out / 'build.tsv'), 'UNIFIED_OUT': str(out),
            'UNIFIED_COHORT': cfg['cohort'], 'UNIFIED_OUTCOMES': str(out / 'outcomes.tsv')}
+    if (out / 'field-load').exists():
+        env['UNIFIED_FIELD_DECLS'] = str(out / 'field-load')
     if not cfg.get('guest_command'):
         raise ValueError('direct-entry guest runner not configured; execution remains unmeasured')
     output = execute(cfg['guest_command'], out / 'guest-driver.log', env,

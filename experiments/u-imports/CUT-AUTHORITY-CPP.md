@@ -124,3 +124,23 @@ edges have source bodies, so this branch affects zero current roots. Raw
 count: `results/u-unavailable-import-20261005/`. There was no new cohort
 codegen or guest load; the latest unified checkpoint is 369 built objects,
 with admitted and composed counts unmeasured.
+
+The unified orchestrator now uses the C++ authority build as an optional
+two-cut step. The first cut supplies import sites; `cut_authority.cpp` emits
+the matching-image BTF registration include and admission report. A second
+cut consumes that report, and the same C++ binary emits M3-owned scalar
+field declarations from the final function table. The generated registration
+include is a kernel build input; field files are passed to the guest loader.
+The hook type is explicit, so a syscall-only registration cannot authorize
+raw tracepoint imports.
+
+On a matching-image two-root diagnostic, raw tracepoint registration had
+zero eligible imports. `arch_align_stack` hit an unavailable source-less
+native import and emitted no unit; `rw_verify_area` emitted and compiled one
+object. Stopping traversal at the first unavailable import reduced the
+discarded root's visited closure from 35,004 to 1,174 definitions without
+changing that 1/2 build result. Raw:
+`results/u-authorized-unified-20261005/round-short/`. This is a host build;
+no guest admission or composed execution was run. The last full unified
+checkpoint remains 369 built with admission and composition unmeasured;
+historical exact-image cut remains 891 compiled / 224 admitted.

@@ -224,7 +224,7 @@ struct Closure {
   }
 
   void visitFunction(Function *function, bool root = false) {
-    if (functions.contains(function) || unavailableImports.contains(function)) return;
+    if (!unavailableImports.empty() || functions.contains(function)) return;
     if (!root && nativeAddresses &&
         nativeAddresses->count(function->getName().str())) {
       if (!function->isDeclaration() && verifiedProviders &&
@@ -267,6 +267,7 @@ struct Closure {
     if (function->isDeclaration()) return;
     globals.insert(function);
     for (Instruction &instruction : instructions(function)) {
+      if (!unavailableImports.empty()) return;
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
         if (Function *callee = call->getCalledFunction())
           visitFunction(callee);
@@ -302,6 +303,7 @@ struct Closure {
   void visitDispatchTargets(Module *module, MDNode *inventory) {
     if (!inventory) return;
     for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+      if (!unavailableImports.empty()) return;
       auto *record = cast<MDNode>(inventory->getOperand(i));
       StringRef name = cast<MDString>(record->getOperand(0))->getString();
       Function *target = module->getFunction(name);

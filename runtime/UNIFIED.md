@@ -15,6 +15,14 @@ A JSON configuration supplies:
   executable and its matching-image inputs; optional `split_args` adds its
   documented flags. The driver joins the C++ inventory to cohort names and
   passes selected numeric IDs back to that executable.
+- Optional `cut_authority` and required `program_type` (`SYSCALL` or
+  `RAW_TRACEPOINT`) make a provisional cut, run U's C++ BTF authority tool,
+  then re-cut with its permitted native imports. Build the tool with
+  `tools/componentizer/imports/build-cut-register.sh`. Optional
+  `field_ownership` makes the same C++ tool emit per-program field files from
+  the final cut; the guest receives their directory as `UNIFIED_FIELD_DECLS`.
+  The raw tracepoint hook currently has no generated native kfunc set, so its
+  authority report retains source bodies for those calls.
 - `whole_steps`: optional LLVM plugin/pipeline invocations before the cut.
   The canonical recipe runs I's `ebpfos-indirect-candidates` on whole LTO so
   U's cut retains complete callback inventories. Temporary whole modules
