@@ -48,3 +48,23 @@ authority for matching BTF imports. New migration, image-link, discovery and
 KOperation scripts invoke C++/LLVM tools and write test fixtures or reports.
 R's whole-source preparation launches LLVM passes; native declarations are
 emitted by the C++ pass and compiled by Clang. No product generator reappeared.
+
+## Transient restoration observed after `6fdf3106`
+
+The turn's initial `git status` again listed removed paths as untracked,
+including `function_route/{entry,generate}.py`, `plan/opcode_koperation.py`,
+`whole_kernel/normalize_btf_ext.py` and runtime generator helpers. They were
+removed before the subsequent file reads, so they are flagged as a transient
+reappearance, not currently active product code. The unified driver still
+imports orchestration libraries only. M2 did not delete another lane's files.
+
+`report-python-restoration.py` records future filesystem snapshots under the
+measurement raw path. It reports reappearing paths from `bf36c005`, separating
+test names from implementation names; presence does not establish execution
+or product use. It neither imports these files nor gates a run.
+
+The follow-up report at `ce362c67` finds 0/82 removed Python paths present;
+raw `results/m2-unified-restoration-20261005/python/`. The full unified
+compiler table now has 524 link failures, 464 codegen failures, 42 entry
+failures and one object pending guest load. No admission or execution count
+is inferred from that object.

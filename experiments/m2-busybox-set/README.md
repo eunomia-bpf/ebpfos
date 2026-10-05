@@ -82,3 +82,6 @@ cannot update the unified headline. Arena compat isolates; it does not verify.
 
 [Product Python findings](PRODUCT-PYTHON.md) record the removed drafts and
 the orchestration-only replacement. A host entry inspection is not a round.
+`report-python-restoration.py --out results/m2-ROUND/python` reports cleanup
+paths that have reappeared in the checkout. It reads git paths and filesystem
+presence, never source or IR, and does not gate compilation or execution.
