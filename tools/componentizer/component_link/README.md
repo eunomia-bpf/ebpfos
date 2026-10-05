@@ -6,8 +6,9 @@ Rules: [AGENTS.md](../../../AGENTS.md). Integration and measured limits:
 The product toolchain is LLVM C++ ([design](../../../docs/design.md#kernel-versus-toolchain)).
 `link.cpp` owns manifest resolution and IR member extraction. The removed
 Python planner and bridge/package generators are not product dependencies.
-The interrupted prepared-unit prototype was reverted; its completed KVM run
-is retained as historical evidence in LK's report.
+The interrupted Python-dependent prepared-unit prototype was reverted; its
+completed KVM run is retained as historical evidence in LK's report. Current
+unit assembly consumes the C++ cut and C++-emitted entries directly.
 
 `link.cpp` extracts one member set from source LLVM IR before native-import
 lowering. A member's body occurs once in the object, remains a non-inlined BPF
@@ -101,6 +102,36 @@ LLVM metadata instead of creating entry-name files or parsing IR text:
   --compiled-entries --input with-entries.bc --out component.bc \
   --graph calls.tsv --entries-out entries.tsv
 ```
+
+To assemble already-cut per-function units, replace `--input` with `--units`:
+
+```sh
+.build/lk-component-linker/link --manifest manifest.json.gz --component component_id \
+  --units prepared-units.tsv --compiled-entries --out component.bc \
+  --native-addresses native-addresses.tsv --native-btf-functions native-functions.txt \
+  --graph calls.tsv --layout layout.tsv --entries-out entries.tsv
+```
+
+The TSV has `function` and `unit` columns; extra census columns are ignored.
+Relative paths resolve against the TSV directory. Orchestration supplies each
+member's C++ entry-emitted bitcode before dispatch/private ABI packing. All
+manifest members require their own unit; a caller's copied closure is never
+used as another member's definition. LLVM's C++ linker merges those definitions,
+namespaces entries using their source symbol, and restores single-target
+`direct-native` calls to members after checking native addresses and actual
+call/member ABI, including calling conventions and ABI attributes. Those calls
+lose native dispatch metadata. Outside edges retain the usual contract/native
+binding path. Identical constant data can merge; duplicate writable definitions
+are refused until state binding is supplied. This stage does not rebind native
+state or produce a second entry wrapper.
+
+Both `ebpfos.route.entry` and `ebpfos.route.context.entry` records are consumed;
+their corresponding named inventories are rebuilt from surviving definitions.
+Context entries retain their actual types and sections. Apply R's normal C++
+lowering once to the linked module, preserving all emitted entry names and the
+selected global members through internalization. Validate native entries with
+R's C++ entry-ABI pass. A valid linked module/ELF is a host diagnostic, not stock
+verifier admission or L1 publication.
 
 `--compiled-entries` preserves every emitted entry whose source symbol is a
 manifest export, and refuses exports without an entry definition. It replaces
@@ -245,3 +276,7 @@ Native-cut controls: `python3 tools/componentizer/component_link/test-cut-import
 --linker LINKER --splitter U-SPLITTER --indirect-plugin I-PLUGIN
 --btf-versions BUILD-DIR/btf-versions`. Optional `--baseline-linker` reproduces
 the preceding linker defect; `--out` retains diagnostic IR/logs.
+Unit assembly controls: `python3 tools/componentizer/component_link/test-units.py
+--linker LINKER --splitter U-SPLITTER --entry-plugin R-ENTRY-PLUGIN --out RESULTS`.
+These exercise the actual C++ producers, LLVM/BPF ELF member sharing, global/static
+policy, ABI preservation, context metadata and state/identity/ABI refusals.

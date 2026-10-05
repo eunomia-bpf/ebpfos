@@ -3,6 +3,26 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/U/I/S unit assembly (2026-10-05):** C++ `link --units TABLE` now replaces
+whole-module `--input`. Supply `function,unit` TSV for each manifest member, after
+C++ entry emission and before I dispatch/private ABI packing. Selected definitions
+come from their own units; compiled entries are namespaced and manifest exports
+select them. Same-component single-target native-cut calls restore to local calls
+after address/type/calling convention/ABI-attribute checks. Outside contract/native
+edges are preserved. Duplicate writable definitions refuse until state binding.
+Both native and context entry metadata are supported; final entry tables are
+written by C++.
+
+R's retained C++ lowering/entry validator passes on the three existing canonical
+VMA units (two entries/one helper, five global ELF functions). Preserve every
+selected entry and global member through internalization; do not hardcode the
+former single `ebpfos_function_entry`. Actual C++ U/R host fixture controls pass,
+including global/static policy and context entries. Raw
+`results/lk-cpp-units-20261005/`. No deleted generator was restored/called. This
+does not emit L1 contract calls or publish components. No fresh KVM/admission/R
+gain: historical 29 active/32 cumulative loads, 30 admitted, 28 initially composed;
+old 50–60/960–1,170 ns call-plus-helper, duplication 1.071.
+
 **U/I/R cut-import correction (2026-10-05):** U's cut uses constant-address call
 operands plus `ebpfos.indirect.targets`; the preceding linker missed resolved/
 refused imports when declarations had no uses. Run C++ manifest component linking

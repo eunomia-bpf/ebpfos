@@ -8,6 +8,9 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
+#include "llvm/Linker/Linker.h"
+#include "llvm/Support/SHA256.h"
+#include "llvm/ADT/StringExtras.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
@@ -26,6 +29,7 @@
 #include <zlib.h>
 using namespace llvm;
 static cl::opt<std::string> Input("input");
+static cl::opt<std::string> Units("units", cl::desc("Per-function unit TSV (function, unit); replaces input"));
 static cl::opt<std::string> Members("members");
 static cl::opt<std::string> Output("out");
 static cl::opt<std::string> Graph("graph");
@@ -760,8 +764,13 @@ static bool scalarSignature(const Function &function) {
   return true;
 }
 
+static MDNode *entryRecord(const Function &function) {
+  auto *record = function.getMetadata("ebpfos.route.context.entry");
+  return record ? record : function.getMetadata("ebpfos.route.entry");
+}
+
 static StringRef entrySource(const Function &function) {
-  auto *record = function.getMetadata("ebpfos.route.entry");
+  auto *record = entryRecord(function);
   if (!record || record->getNumOperands() < 3) return {};
   auto *source = dyn_cast_or_null<MDString>(record->getOperand(2));
   return source ? source->getString() : StringRef();
@@ -774,7 +783,7 @@ static bool compiledEntries(Module &source, const std::set<std::string> &members
   for (Function &function : source) {
     std::string symbol = entrySource(function).str();
     if (!members.count(symbol) || !exports.count(symbol)) continue;
-    auto *record = function.getMetadata("ebpfos.route.entry");
+    auto *record = entryRecord(function);
     auto *name = dyn_cast_or_null<MDString>(record->getOperand(1));
     if (function.isDeclaration() || !name || name->getString() != function.getName()) {
       errs() << "compiled entry definition mismatch: " << function.getName() << '\n'; return false;
@@ -795,18 +804,180 @@ static bool compiledEntries(Module &source, const std::set<std::string> &members
 static void retainDefinedEntryRecords(Module &module) {
   // CloneModule copies string-only named metadata even when the corresponding
   // body is discarded. Never advertise entries removed by component extraction.
-  if (auto *records = module.getNamedMetadata("ebpfos.route.entries")) {
-    records->clearOperands();
-    for (Function &function : module)
-      if (!function.isDeclaration())
-        if (auto *entry = function.getMetadata("ebpfos.route.entry")) records->addOperand(entry);
-    if (!records->getNumOperands()) records->eraseFromParent();
+  for (StringRef kind : {"ebpfos.route.entry", "ebpfos.route.context.entry"}) {
+    StringRef table = kind == "ebpfos.route.entry" ? "ebpfos.route.entries" : "ebpfos.route.context.entries";
+    if (auto *records = module.getNamedMetadata(table)) {
+      records->clearOperands();
+      for (Function &function : module)
+        if (!function.isDeclaration())
+          if (auto *entry = function.getMetadata(kind)) records->addOperand(entry);
+      if (!records->getNumOperands()) records->eraseFromParent();
+    }
   }
+}
+
+// Type equality alone misses extension and pointer argument ABI attributes.
+// Do not let LLVM's declaration coalescing silently adapt a source ABI.
+static bool sameABI(FunctionType *left, CallingConv::ID cc, AttributeList attrs,
+                    const Function &right) {
+  if (left != right.getFunctionType() || cc != right.getCallingConv()) return false;
+  for (unsigned index = AttributeList::ReturnIndex; index <= left->getNumParams(); ++index)
+    for (auto kind : {Attribute::SExt, Attribute::ZExt, Attribute::InReg,
+                      Attribute::StructRet, Attribute::ByVal, Attribute::ByRef,
+                      Attribute::InAlloca, Attribute::Preallocated, Attribute::Nest,
+                      Attribute::SwiftSelf, Attribute::SwiftError, Attribute::SwiftAsync})
+      if (attrs.getAttributeAtIndex(index, kind) !=
+          right.getAttributes().getAttributeAtIndex(index, kind)) return false;
+  return true;
+}
+
+static std::unique_ptr<Module> readUnits(LLVMContext &context,
+                                       const std::set<std::string> &members) {
+  std::ifstream input(Units);
+  if (!input) { errs() << "cannot read units table\n"; return nullptr; }
+  std::string line;
+  if (!std::getline(input, line)) { errs() << "empty units table\n"; return nullptr; }
+  SmallVector<StringRef> columns;
+  StringRef(line).trim().split(columns, '\t');
+  auto column = [&](StringRef name) -> unsigned {
+    auto found = llvm::find(columns, name);
+    return std::distance(columns.begin(), found);
+  };
+  unsigned symbolColumn = column("function"), pathColumn = column("unit");
+  if (symbolColumn == columns.size() || pathColumn == columns.size()) {
+    errs() << "units table needs function and unit columns\n"; return nullptr;
+  }
+  std::map<std::string, std::string> paths;
+  while (std::getline(input, line)) {
+    SmallVector<StringRef> fields;
+    StringRef(line).rtrim("\r").split(fields, '\t');
+    if (fields.size() <= symbolColumn || !members.count(fields[symbolColumn].str())) continue;
+    if (fields.size() <= pathColumn || fields[pathColumn].empty() ||
+        !paths.emplace(fields[symbolColumn].str(), fields[pathColumn].str()).second) {
+      errs() << "missing or duplicate member unit: " << fields[symbolColumn] << '\n'; return nullptr;
+    }
+  }
+  std::unique_ptr<Module> result;
+  for (const auto &symbol : members) {
+    auto found = paths.find(symbol);
+    if (found == paths.end()) { errs() << "missing member unit: " << symbol << '\n'; return nullptr; }
+    SmallString<256> path(found->second);
+    if (!sys::path::is_absolute(path)) {
+      path = sys::path::parent_path(Units);
+      sys::path::append(path, found->second);
+    }
+    SMDiagnostic error;
+    auto unit = parseIRFile(path, error, context);
+    if (!unit) { error.print("component unit", errs()); return nullptr; }
+    auto *root = unit->getFunction(symbol);
+    if (!root || root->isDeclaration()) {
+      errs() << "missing unit root definition: " << symbol << '\n'; return nullptr;
+    }
+    // Each member's authoritative body is its own cached unit, never a copied
+    // closure in a caller unit. Preserve its compiled entries, without wrappers.
+    for (Function &function : *unit) {
+      bool selected = &function == root || entrySource(function) == symbol;
+      if (!selected && !function.isDeclaration()) function.deleteBody();
+      if (function.isDeclaration()) {
+        function.setMetadata("ebpfos.route.entry", nullptr);
+        function.setMetadata("ebpfos.route.context.entry", nullptr);
+      } else if (&function != root) {
+        SHA256 hash; hash.update(symbol);
+        std::string name = "ebpfos_entry_" + toHex(hash.final(), true).substr(0, 12);
+        if (function.getName() != name && unit->getNamedValue(name)) {
+          errs() << "compiled unit entry collision: " << symbol << '\n'; return nullptr;
+        }
+        function.setName(name);
+        for (StringRef kind : {"ebpfos.route.entry", "ebpfos.route.context.entry"})
+          if (auto *old = function.getMetadata(kind)) {
+            SmallVector<Metadata *> fields;
+            for (const auto &operand : old->operands()) fields.push_back(operand.get());
+            if (fields.size() < 3) { errs() << "invalid unit entry record\n"; return nullptr; }
+            fields[1] = MDString::get(context, name);
+            function.setMetadata(kind, MDNode::get(context, fields));
+          }
+      }
+      if (!function.isIntrinsic()) function.setLinkage(GlobalValue::ExternalLinkage);
+    }
+    retainDefinedEntryRecords(*unit);
+    // Component membership/entry records replace native retention tables.
+    // Drop them before merging, as extraction already does for whole IR.
+    for (StringRef used : {"llvm.used", "llvm.compiler.used"})
+      if (auto *global = unit->getGlobalVariable(used, true)) global->eraseFromParent();
+    if (result && (unit->getTargetTriple() != result->getTargetTriple() ||
+                   unit->getDataLayout() != result->getDataLayout())) {
+      errs() << "component unit target/layout mismatch: " << symbol << '\n'; return nullptr;
+    }
+    for (Function &function : *unit)
+      if (result)
+        if (auto *previous = result->getFunction(function.getName()))
+          if (!sameABI(function.getFunctionType(), function.getCallingConv(),
+                       function.getAttributes(), *previous)) {
+            errs() << "component unit ABI mismatch: " << function.getName() << '\n'; return nullptr;
+          }
+    for (GlobalVariable &global : unit->globals()) {
+      auto *previous = result ? result->getGlobalVariable(global.getName(), true) : nullptr;
+      if (previous && (global.getValueType() != previous->getValueType() ||
+                       global.getAddressSpace() != previous->getAddressSpace() ||
+                       global.isConstant() != previous->isConstant())) {
+        errs() << "component unit data type mismatch: " << global.getName() << '\n'; return nullptr;
+      }
+      if (previous && global.hasInitializer() && previous->hasInitializer() &&
+          (!global.isConstant() || global.getInitializer() != previous->getInitializer())) {
+        errs() << "component unit duplicate state needs binding: " << global.getName() << '\n'; return nullptr;
+      }
+      // Identical constants can be coalesced; writable state must have one
+      // binding, not independently renamed copies from each source unit.
+      global.setLinkage(global.hasInitializer() && global.isConstant()
+        ? GlobalValue::LinkOnceODRLinkage : GlobalValue::ExternalLinkage);
+    }
+    if (verifyModule(*unit, &errs())) return nullptr;
+    if (!result) result = std::move(unit);
+    else if (Linker::linkModules(*result, std::move(unit))) return nullptr;
+  }
+  return result;
+}
+
+static bool restoreMemberCalls(Module &module, const std::set<std::string> &members,
+                               const std::map<std::string, uint64_t> &addresses) {
+  for (Function &caller : module)
+    for (Instruction &instruction : instructions(caller)) {
+      auto *call = dyn_cast<CallBase>(&instruction);
+      auto *inventory = call ? call->getMetadata("ebpfos.indirect.targets") : nullptr;
+      if (!inventory) continue;
+      for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+        auto *target = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
+        auto *name = target && target->getNumOperands() ? dyn_cast_or_null<MDString>(target->getOperand(0)) : nullptr;
+        if (!name || !members.count(name->getString().str())) continue;
+        auto *kind = dyn_cast_or_null<MDString>(inventory->getOperand(0));
+        if (!isa<CallInst>(call) || !kind || kind->getString() != "direct-native" || inventory->getNumOperands() != 2) {
+          errs() << "component member needs typed indirect lowering: " << name->getString() << '\n'; return false;
+        }
+        auto found = addresses.find(name->getString().str());
+        auto *pointer = dyn_cast<ConstantExpr>(call->getCalledOperand()->stripPointerCasts());
+        auto *integer = pointer && pointer->getOpcode() == Instruction::IntToPtr
+          ? dyn_cast<ConstantInt>(pointer->getOperand(0)) : nullptr;
+        if (!integer || integer->getBitWidth() > 64 || found == addresses.end() || integer->getZExtValue() != found->second) {
+          errs() << "component member address identity mismatch or unavailable: " << name->getString() << '\n'; return false;
+        }
+        auto *member = module.getFunction(name->getString());
+        if (!member || member->isDeclaration() || !sameABI(call->getFunctionType(),
+            call->getCallingConv(), call->getAttributes(), *member)) {
+          errs() << "component member call ABI mismatch: " << name->getString() << '\n'; return false;
+        }
+        call->setCalledFunction(member);
+        call->setMetadata("ebpfos.indirect.targets", nullptr);
+        break;
+      }
+    }
+  return true;
 }
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
-  if (!Packages.empty() && (!Manifest.empty() || !Input.empty() || !Component.empty() || !Coverage.empty())) {
+  if (!Input.empty() && !Units.empty()) { errs() << "units replaces input\n"; return 1; }
+  bool hasInput = !Input.empty() || !Units.empty();
+  if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty())) {
     errs() << "packages replaces manifest and is a selected-package diagnostic, not IR linking\n"; return 1;
   }
   if (CompiledEntries && (Component.empty() || !Entries.empty() || Scalar || ScalarEntries)) {
@@ -819,7 +990,7 @@ int main(int argc, char **argv) {
   if (!Manifest.empty() || !Packages.empty()) {
     if (!plan.read()) return 1;
     std::string path = PlanOutput;
-    if (Input.empty() && path.empty()) path = Output;
+    if (!hasInput && path.empty()) path = Output;
     if (!Packages.empty()) {
       if (!plan.acceptedPackages()) {
         if (!path.empty()) plan.write(path);
@@ -828,12 +999,12 @@ int main(int argc, char **argv) {
       if (!plan.verifyPackages()) return 1;
     }
     if (!path.empty() && !plan.write(path)) return 1;
-    if (Input.empty()) {
+    if (!hasInput) {
       if (path.empty()) { errs() << "plan-out required without input\n"; return 1; }
       return 0;
     }
   }
-  if (Input.empty() || Output.empty() || Graph.empty() ||
+  if (!hasInput || Output.empty() || Graph.empty() ||
       (Members.empty() && Component.empty())) {
     errs() << "IR linking requires input, out, graph and members or component\n"; return 1;
   }
@@ -843,9 +1014,6 @@ int main(int argc, char **argv) {
   LLVMContext context;
   std::map<std::string, uint64_t> nativeAddresses;
   if (!readNativeAddresses(nativeAddresses)) return 1;
-  SMDiagnostic error;
-  auto source = parseIRFile(Input, error, context);
-  if (!source) { error.print(argv[0], errs()); return 1; }
   std::set<std::string> names;
   std::string name;
   if (!Component.empty()) {
@@ -856,6 +1024,10 @@ int main(int argc, char **argv) {
     while (list >> name) names.insert(name);
   }
   if (names.empty()) { errs() << "empty component\n"; return 1; }
+  SMDiagnostic error;
+  auto source = Units.empty() ? parseIRFile(Input, error, context) : readUnits(context, names);
+  if (!source) { if (Units.empty()) error.print(argv[0], errs()); return 1; }
+  if (!restoreMemberCalls(*source, names, nativeAddresses)) return 1;
   if (!Inventory.empty()) {
     std::error_code ec;
     raw_fd_ostream inventory(Inventory, ec);
@@ -1126,7 +1298,8 @@ int main(int argc, char **argv) {
     function.removeFnAttr(Attribute::AlwaysInline);
     function.addFnAttr(Attribute::NoInline);
     if (auto *old = function.getSubprogram()) {
-      auto *updated = DISubprogram::getDistinct(context, old->getScope(), old->getName(),
+      auto *updated = DISubprogram::getDistinct(context, old->getScope(),
+        entries.count(function.getName().str()) ? function.getName() : old->getName(),
         function.getName(), old->getFile(), old->getLine(), old->getType(), old->getScopeLine(),
         old->getContainingType(), old->getVirtualIndex(), old->getThisAdjustment(),
         old->getFlags(), local ? old->getSPFlags() | DISubprogram::SPFlagLocalToUnit

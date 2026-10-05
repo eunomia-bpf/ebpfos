@@ -7,6 +7,45 @@ remain historical diagnostics after `bf36c005` / `c2f61029`; they do not
 establish the new L1 direct-entry product path. The full linked cohort remains
 unfinished.
 
+## Assemble C++ per-function units (2026-10-05)
+
+`link.cpp --units TSV` replaces the interrupted Python-dependent preparation
+prototype with LLVM C++ assembly. It reads `function,unit` columns itself, chooses
+each member's own cached definition, namespaces compiled entries, and restores
+same-component native-cut calls to local subprogram calls. Native address, actual
+LLVM type/calling convention and ABI attributes must agree. Outside imports still
+use manifest contracts or counted U/I transitions. Identical constant data can
+merge; duplicate writable definitions require state binding and are refused.
+Native and context entry metadata/sections survive, with stale inventories pruned.
+No removed generator was restored or called.
+
+Clang/LLVM **18.1.3** host controls use the actual C++ U cut and R entry emitter:
+three members, two published entries, one shared LLVM/BPF ELF helper body used at
+three call sites. Default global and selected static linkage both pass; host
+native calls return 218/110. Missing units, duplicate rows, stale addresses,
+source ABI disagreements and duplicated mutable state refuse. Context-entry
+metadata also survives assembly and BPF codegen. Raw:
+`results/lk-cpp-units-20261005/`.
+
+The recorded Linux VMA subgroup (`can_vma_merge_left`, `can_vma_merge_right`,
+`is_mergeable_anon_vma`) links from three existing U units after C++ entry emission,
+against the canonical matching-image BTF/native ABI. Two exports retain entries;
+the helper's unused standalone entry is discarded. Both helper calls become
+local, and R's retained C++ lowering produces one object with **five global ELF
+functions: three members/two entries**. R's final native entry-ABI validation
+passes. The first, pre-lowering backend failure (`Not supported instr: <MCInst
+26>`) remains in `linux-vma/llc.log`; the lowered backend succeeds. Preserve all
+selected entries/global members in internalization when integrating this stage.
+
+**No fresh KVM run or unified running-count gain.** This host subgroup is not the
+full M3/cohort manifest or an admission census. Historical measured counts remain
+**29 active / 32 cumulative component programs loaded**, **30 admitted source
+functions**, **28 initially composed**, with 14 linked members (**3 global / 11
+static**), duplication **15/14 = 1.071**, one scope pair joined/zero admitted.
+Historical intra/cross call-plus-helper medians remain **50–60 / 960–1,170 ns**;
+no new per-call timing, verification time or paired-scope result. Independent R
+composed gain is **zero**. L1 contract-call emission/publication remains unfinished.
+
 ## Resolve imports after the native cut (2026-10-05)
 
 Actual U splitter output reproduces a linker boundary defect: a manifest-resolved
