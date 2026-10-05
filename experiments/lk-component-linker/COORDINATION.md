@@ -3,6 +3,21 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/U/M3 compiled dependency handoff (2026-10-05):** collection scheduling
+now uses each ELF's checked `export_check.component_import_symbols`, not all
+imports in the full component manifest. The old planner falsely required an
+unused third component and classified a manifest-only reverse edge as a
+cycle. Both are corrected; an actual two-way ELF import still produces a
+`stubs_first` SCC, and a missing actual dependency still refuses. Top-level
+`dependency_order` retains the full manifest graph; use
+`linked_collection.dependency_order` for these compiled objects. Future L1
+thunks require emitted binding records. No runtime binding/stub installation
+or epoch execution is claimed. Raw
+`results/lk-represented-imports-20261005.tar.gz`. **New loads/admissions 0/0 /
+costs unmeasured / linked BusyBox composed 0**; R's recorded 11/993 and the
+current 1,004-root matching-source pipeline remain separate. Completed LK
+host outputs were removed before the build; deleted producers stay absent.
+
 **R/U/M3 actual import-BTF handoff (2026-10-05):** `link.cpp` now checks a
 compiled caller's represented cross-component source imports against the
 resolved BTF prototype and interface layout versions. The previous plan

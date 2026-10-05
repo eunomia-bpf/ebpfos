@@ -68,10 +68,14 @@ Compiled collections also use that C++ resolver:
 
 The TSV has `component`, `object`, `entry_pairs` and `inventory` columns. File
 paths resolve relative to its directory. C++ checks each object's actual typed
-exports against the manifest and image, refuses selected importers with
-incompatible contracts or missing component dependencies, and writes
+exports and represented source imports against the manifest and image, refuses
+incompatible contracts or missing dependencies of actual imports, and writes
 `linked_collection.components` plus its dependency-first SCC order. The input
-row order has no effect. Native candidates retain the counted-U requirement;
+row order has no effect. Each `export_check.component_import_symbols` records
+the actual checked imports used for this order; unused manifest imports do not
+require another object or create a cycle. The top-level `dependency_order`
+still describes the full manifest. Future lowered L1 thunks require emitted
+binding records rather than source-import BTF. Native candidates retain the counted-U requirement;
 planning does not bind them. Cyclic groups retain `stubs_first`, and replacement
 rebinds the exporter handle without reloading importers. These are compiler
 plans, not runtime binding, stub installation or epoch-publication evidence.
@@ -81,7 +85,8 @@ ordered list to the stock admission runner; Python computes no graph, contract
 or membership policy. It does not publish or execute the admitted components.
 `test-collection.py --linker LINKER --btf-versions BTF-TOOL --out RESULTS`
 exercises actual Clang ELF/BTF, dependency closure, contract refusals, reversed
-input order and cyclic schedules on the host.
+input order, unused manifest edges and actual cyclic schedules on the host.
+`--before OLD-LINKER` records the former unused-dependency refusal.
 
 Early native-global binding retains its original source section in
 `ebpfos.native.section` LLVM metadata. U's machine pass consumes that fact for

@@ -6,6 +6,39 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Compiled collection dependency order (2026-10-05)
+
+The C++ collection planner previously required every dependency in the full
+component manifest, even when its source import was absent from the compiled
+object. A two-object control with an unused third-component import reproduces
+the false missing-dependency refusal. A manifest-only reverse edge also
+incorrectly creates a cyclic group despite no such call in the exporter ELF.
+
+`link.cpp` now checks the actual objects first and builds the collection graph
+from their checked `component_import_symbols`. The same two-object subset
+passes; the absent reverse edge yields an ordinary dependency-first order.
+Adding an actual reverse import to the exporter restores the two-component
+`stubs_first` SCC. Required dependencies and stale scalar/pointee contracts
+still refuse. The full manifest graph remains a separate diagnostic. These
+are BTF-backed source-import plans, not runtime binding or installed stubs;
+future L1 thunk emission must supply its own binding records.
+
+Manifest/member/native-counting controls, actual export/import BTF controls,
+and compiled collection controls pass with LLVM **18.1.3** and host libbpf
+**v1.3** (reported by `libbpf_version_string`).
+Raw old refusal, new subset/cycle plans and logs (including a corrected C++
+JSON-copy build error) are archived at
+`results/lk-represented-imports-20261005.tar.gz`. The completed host-test
+directory was removed before rebuilding; the sole active runtime image/BTF
+and entry inputs remain. No deleted generator was restored or called.
+
+**New programs loaded 0 / new admitted functions 0 / verification time and
+per-call costs unmeasured / linked BusyBox composed 0**. No new KVM run was
+needed for this scheduling fix. R's recorded **11/993** clean running count
+on 5ed remains separate; the current **1,004-function / 12cafedb2** matching
+cohort is still unmeasured end-to-end. General L1 component-import emission
+and unified linked publication remain open.
+
 ## Actual caller import contracts and disk cleanup (2026-10-05)
 
 C++ binding previously compared importer/exporter manifest records and the

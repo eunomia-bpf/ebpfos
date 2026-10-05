@@ -1064,7 +1064,7 @@ public:
         }
       }
     }
-    unsigned checkedImports = 0;
+    Strings checkedImports;
     for (const auto &value : *result.getArray("bindings")) {
       const auto &binding = *value.getAsObject();
       if (string(binding, "importer") != ident || string(binding, "exporter") == ident) continue;
@@ -1086,13 +1086,14 @@ public:
       if (!interfaceVersions(actual, actualTypes, reason) || actualTypes != expectedTypes) {
         errs() << "actual linked import interface type version mismatch: " << name << '\n'; return false;
       }
-      ++checkedImports;
+      checkedImports.insert(name);
     }
     if (checked.size() != pairs.size()) { errs() << "entry pair outside component exports\n"; return false; }
     result["linked_object_check"] = json::Object{{"component", ident.str()},
       {"exports", checked.size()}, {"pointer_context_exports", pointerContexts},
       {"native_context_exports", nativeContexts},
-      {"component_imports", checkedImports},
+      {"component_imports", checkedImports.size()},
+      {"component_import_symbols", array(checkedImports)},
       {"scope", "actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"}};
     return true;
   }
@@ -1136,25 +1137,32 @@ public:
                << ": " << string(record, "reason") << '\n'; return false;
       }
     }
+    // Manifest imports cover all component members. Only imports represented
+    // in these compiled objects constrain this collection's load order.
+    // Keep the full manifest graph separately in result.dependency_order.
+    json::Array inventory;
+    std::map<std::string, Strings> representedImports;
+    for (auto &[ident, record] : selected) {
+      if (!verifyLinkedObject(ident, string(record, "object"), string(record, "entry_pairs"))) return false;
+      const auto &check = *result.getObject("linked_object_check");
+      for (const auto &symbol : *check.getArray("component_import_symbols"))
+        representedImports[ident].insert(symbol.getAsString()->str());
+      record["export_check"] = json::Object(check);
+    }
+    result.erase("linked_object_check");
     Dependencies dependencies;
     for (const auto &[ident, record] : selected) dependencies[ident];
     for (const auto &value : *result.getArray("bindings")) {
       const auto &record = *value.getAsObject();
       std::string importer = string(record, "importer"), exporter = string(record, "exporter");
-      if (!selected.count(importer)) continue;
+      if (!selected.count(importer) || !representedImports[importer].count(string(record, "symbol"))) continue;
       if (!selected.count(exporter)) {
         errs() << "linked collection missing component dependency: " << importer << " -> " << exporter << '\n';
         return false;
       }
       if (importer != exporter) dependencies[importer].insert(exporter);
     }
-    json::Array inventory;
-    for (auto &[ident, record] : selected) {
-      if (!verifyLinkedObject(ident, string(record, "object"), string(record, "entry_pairs"))) return false;
-      record["export_check"] = *result.get("linked_object_check");
-      inventory.push_back(std::move(record));
-    }
-    result.erase("linked_object_check");
+    for (auto &[ident, record] : selected) inventory.push_back(std::move(record));
     result["linked_collection"] = json::Object{{"components", std::move(inventory)},
       {"dependency_order", loadOrder(dependencies)},
       {"replacement", "rebind exporter handle; importer programs remain loaded"},

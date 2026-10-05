@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('linker', 'btf-versions', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--before', type=Path, help='previous linker for the unused-import refusal reproducer')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     logs = []
@@ -27,7 +28,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='lk-collection-') as directory:
         work = Path(directory)
-        (work / 'image.c').write_text('__attribute__((noinline)) long foo(long x) { return x + 7; }\nlong root(long x) { return foo(x) + 3; }\n')
+        (work / 'image.c').write_text('__attribute__((noinline)) long foo(long x) { return x + 7; }\nlong root(long x) { return foo(x) + 3; }\nlong unused(long x) { return x; }\n')
         run('clang', '-g', '-O1', '-c', work / 'image.c', '-o', work / 'image.o')
         run('pahole', '-J', work / 'image.o')
         run(args.btf_versions.resolve(), '--btf', work / 'image.o', '--out', work / 'types.json')
@@ -50,8 +51,8 @@ def main():
             (work / (symbol + '-pairs.tsv')).write_text('symbol\tentry\ttyped_entry\n' +
                 f'{symbol}\tadmission_{symbol}\ttyped_{symbol}\n')
             (work / (symbol + '-inventory.tsv')).write_text('function\n' + symbol + '\n')
-        compiled('foo', 'return x + 7;')
-        compiled('root', 'return foo(x) + 3;')
+        compiled('foo', 'return x + 7;', capture='matching-exporter')
+        compiled('root', 'return foo(x) + 3;', capture='matching-caller')
         entries = work / 'components.tsv'
         header = 'component\tobject\tentry_pairs\tinventory\n'
         caller = 'a-caller\troot.o\troot-pairs.tsv\troot-inventory.tsv\n'
@@ -80,6 +81,19 @@ def main():
         assert collection['components'][0]['object'] == str(work / 'root.o')
         assert plan['replacement_importers']['z-callee'] == ['a-caller']
         assert not plan['native_candidates']
+        subset = copy.deepcopy(manifest)
+        subset['components'][0]['imports'].append(interface('unused'))
+        subset['components'].append({'id': 'unused-component', 'member_functions': ['unused'],
+                                     'exports': [interface('unused')], 'imports': []})
+        if args.before:
+            source.write_text(json.dumps(subset))
+            old = run(args.before.resolve(), *command[1:], ok=False)
+            assert old.returncode and 'linked collection missing component dependency: a-caller -> unused-component' in old.stderr, old.stderr
+        subset_plan = resolve(subset)
+        assert subset_plan['linked_collection'] == collection
+        (args.out / 'subset-plan.json').write_text(json.dumps(subset_plan, indent=2) + '\n')
+        assert collection['components'][0]['export_check']['component_import_symbols'] == ['foo']
+        assert collection['components'][1]['export_check']['component_import_symbols'] == []
         # The manifest still advertises foo(long), but a stale actual caller
         # may truncate that argument. Export checks alone cannot catch this.
         compiled('root', 'return foo(x) + 3;', argument='int', capture='stale-width')
@@ -100,8 +114,16 @@ def main():
         (work / 'foo-pairs.tsv').write_text('symbol\tentry\ttyped_entry\nfoo\tadmission_foo\ttyped_foo\n')
         cyclic = copy.deepcopy(manifest)
         cyclic['components'][1]['imports'] = [interface('root')]
-        assert resolve(cyclic)['linked_collection']['dependency_order'] == [
+        # A manifest-only reverse edge is not a cycle in the actual objects.
+        manifest_cycle = resolve(cyclic)
+        assert manifest_cycle['linked_collection']['dependency_order'] == collection['dependency_order']
+        (args.out / 'manifest-cycle-plan.json').write_text(json.dumps(manifest_cycle, indent=2) + '\n')
+        compiled('foo', 'extern long root(long); return root(x) + 7;', capture='actual-cycle-exporter')
+        actual_cycle = resolve(cyclic)
+        assert actual_cycle['linked_collection']['dependency_order'] == [
             {'components': ['a-caller', 'z-callee'], 'stubs_first': True}]
+        (args.out / 'actual-cycle-plan.json').write_text(json.dumps(actual_cycle, indent=2) + '\n')
+        compiled('foo', 'return x + 7;')
         # Native candidates remain an explicit counted-U requirement in the plan.
         native = copy.deepcopy(manifest)
         native['components'][0]['imports'].append({'symbol': 'outside', 'btf': []})
@@ -128,7 +150,7 @@ def main():
                  capture='stale-layout')
         resolve(layout, 'actual linked import interface type version mismatch: foo')
         (args.out / 'plan.json').write_text(json.dumps(plan, indent=2) + '\n')
-    print('LK_COLLECTION_HOST_PASS actual compiled export/import BTF, stale caller width/layout refused, reversed-input dependency order, SCC stub-first schedule, missing dependency and contract refusals; no runtime binding/execution')
+    print('LK_COLLECTION_HOST_PASS actual compiled export/import BTF, stale caller width/layout refused, represented-import dependency order, unused manifest edges omitted, actual SCC stub-first schedule, missing dependency and contract refusals; no runtime binding/execution')
 
 
 if __name__ == '__main__':
