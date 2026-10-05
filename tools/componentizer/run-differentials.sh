@@ -282,6 +282,7 @@ if [ "$host_ok" -eq 1 ]; then
 	fi
 	run_host component_link/test-map-exports.py --linker "$host_cpp/link" --work "$host_cpp/out/map-exports-work" --out "$host_cpp/out/map-exports"
 	run_host component_link/test-native-context.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --abi-plugin "$host_cpp/abi.so" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/native-context-work" --out "$host_cpp/out/native-context"
+	run_host component_link/test-caller-context.py --linker "$host_cpp/link" --work "$host_cpp/out/caller-context-work" --out "$host_cpp/out/caller-context" --btf-versions "$host_cpp/btf-versions"
 	run_host indirect/test_native_identity.py --tool "$host_cpp/native-identity"
 	run_host component_link/test-private-storage.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/private-storage-work" --out "$host_cpp/out/private-storage" --bpftool "$here/../../kernel/tools/bpf/bpftool/bpftool"
 	P_CALLER_PLUGINS="$host_cpp/route" run_host plan/test_source_caller.py
