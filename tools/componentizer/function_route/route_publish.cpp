@@ -252,6 +252,11 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
       ebpfos::ResultTypes types(btf,debug,owner->getFile());
       auto *pointee=types.get(pointeeId);
       map=pointerMap(module,debug,owner,pointee);
+      // This storage belongs to this compiled entry, not native shared state.
+      // A component linker can give it a stable per-source identity before
+      // merging independently published units with the same local spelling.
+      auto *storageOwner=MDNode::get(context,source);
+      map->setMetadata("ebpfos.entry.private",storageOwner);
       // The standard LLVM BPF type-ID operand retains the complete STRUCT,
       // including when ordinary pointer debug references would emit a FWD.
       // Use its lowered IR form because these per-function modules inherit
@@ -260,6 +265,7 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
           nullptr,"llvm.btf_type_id.ebpfos.result$6"); // BPF_CORE_TYPE_ID_LOCAL
       typeId->addAttribute("btf_type_id");
       typeId->setMetadata(LLVMContext::MD_preserve_access_index,pointee);
+      typeId->setMetadata("ebpfos.entry.private",storageOwner);
       auto *id=builder.CreateLoad(builder.getInt64Ty(),typeId);
       auto *keep=builder.CreateAlloca(builder.getInt64Ty());
       builder.CreateStore(id,keep)->setVolatile(true);

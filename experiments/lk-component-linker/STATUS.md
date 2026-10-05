@@ -6,6 +6,52 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Private storage for multiple pointer entries (2026-10-05)
+
+The C++ planner remains the owner of members, symbol/type/version resolution
+and dependency/SCC load order. Assembly's next observed collision was two
+pointer entries' independently generated `ebpfos_result` maps. The publisher
+now marks its map and BTF type-ID declaration with the source entry's private
+storage identity. C++ unit assembly namespaces only that marked storage,
+updates BTF variable names, and retains each pointee and relocation kind.
+Native writable globals still need one binding; the existing conflicting
+layout/value/GEP/symbol/writable-state controls continue to refuse.
+
+The actual two-pointer C++ publisher control moves from **duplicate state
+refusal** to **one opened object / two entry programs / two distinct maps**,
+one `.maps` section. Binary BTF retains separate `node` (16-byte) and `other`
+(24-byte) pointees. Source policy is **0 global / 2 static**, duplication
+**1.0**, scope joins **0**. Reversing input rows gives identical bitcode;
+single pointer/scalar contracts and manifest resolution controls pass. This
+host control claims no stock admission or execution for either fixture member.
+
+The real linked `s_slot_pointer_return_body` is also compiled from unchanged
+matching Kbuild bitcode, with its renamed map, and runs I/S's unchanged native
+pointer oracle in **four-vCPU / 3-GiB KVM**, stock Linux **7.1.8 #59**, LLVM
+**18.1.3**, libbpf **1.8**, flags **1024**. **4 cumulative program loads / 1
+unique fixture source admitted**, **4,000 native comparisons**, pointer/NULL
+identity, exporter rebind, separate **EIO** first fault, rollback and zero
+active invocations pass. Kernel BTF confirms **0 global / 1 static source**
+plus its private typed helper in each entry copy; source duplication **1.0**,
+scope joins **0**. Verification **834/262/248/246 us**, total **1,590 us**;
+object-load wall total **59.715 ms**. The image is the retained diagnostic
+`4f4fa1185cb9e29c67a90b277817a7be9bae076d0011af5d8648003c6a487c52`,
+not the current canonical image.
+
+Raw `results/lk-private-storage-20261005/` includes the initial metadata
+replacement assertion, missing diagnostic bpftool, and refused synthetic fault
+record/typedef contracts. The final synthetic fault fixture retains the
+image's exact BTF typedefs and complete debug types; no contract check was
+weakened. The native body and verifier are unchanged. No removed producer was
+restored/called and no Python code or ELF generation was used.
+
+**Programs loaded 4 / admitted fixture sources 1 / per-call costs unmeasured /
+fixture composed 1 / linked BusyBox composed 0 / cohort gain 0**. The current
+993-root canonical end-to-end running count is unmeasured. R's completed c58
+round is **10/1,016**, a separate per-function native-binding run; this step
+does not claim a linked-cohort gain. General L1 component-import emission and
+full linked-cohort publication remain open.
+
 ## C++ checked-context entries (2026-10-05)
 
 I's `6e39f1eb` adds `typed-native-context` for wide/by-value native signatures.

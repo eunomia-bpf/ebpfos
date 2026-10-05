@@ -77,7 +77,10 @@ def main():
         scalar = next(row for row in rows if row['symbol'] == 'scalar')
         assert policy[pointer['typed_entry']] == 'static'
         public = [row['symbol'] for row in csv.DictReader((args.out / 'public-api.tsv').open(), delimiter='\t')]
-        assert 'ebpfos_result' in public and pointer['typed_entry'] not in public
+        maps = [row['symbol'] for row in csv.DictReader((args.out / 'public-api.tsv').open(), delimiter='\t')
+                if row['kind'] == '.maps']
+        assert len(maps) == 1 and maps[0].startswith('ebpfos_result')
+        assert pointer['typed_entry'] not in public
         run('opt', '-passes=internalize,globaldce,verify',
             '-internalize-public-api-list=' + ','.join(public), work / 'linked.bc', '-o', work / 'linked.bc')
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'linked.bc', '-o', work / 'linked.o')
@@ -88,7 +91,7 @@ def main():
         assert symbols[scalar['typed_entry']]['Binding']['Name'] == 'Global'
         # C++ names the map as an ELF data export through internalization;
         # llvm.compiler.used retains it without splitting .maps sections.
-        assert symbols['ebpfos_result']['Binding']['Name'] == 'Global'
+        assert symbols[maps[0]]['Binding']['Name'] == 'Global'
         lib = ctypes.CDLL('libbpf.so.1')
         lib.bpf_object__open_file.argtypes = [ctypes.c_char_p, ctypes.c_void_p]
         lib.bpf_object__open_file.restype = ctypes.c_void_p

@@ -59,4 +59,8 @@ static int lk_load(struct bpf_object *object)
 }
 #define bpf_program__set_log_level lk_log
 #define bpf_object__load lk_load
+#ifdef LK_POINTER_ENTRY
+#include "../i-indirect/typed-entry/pointer-run.c"
+#else
 #include "../i-indirect/typed-entry/wide-run.c"
+#endif

@@ -17,12 +17,25 @@ driver consumes that table instead of selecting public functions itself. Maps
 use `llvm.compiler.used` for retention. `llvm.used` caused LLVM to emit a
 separate `.maps` section per map and libbpf refused the linked object with
 `bad map relo`. Native writable state still needs one binding; this does not
-rename or coalesce duplicate mutable state. Maps introduced after extraction
+rename or coalesce duplicate native mutable state. Maps introduced after extraction
 remain the lowering producer's responsibility (I's
 `ebpfos-route-finalize-maps` runs after internalization).
 `test-map-exports.py --linker LINKER --work BUILD --out RESULTS` checks two
 actual linked maps, ordinary codegen/internalization and libbpf opening;
 `--before OLD-LINKER` records the failing previous C++ implementation.
+
+The entry publisher marks its private pointer-result map and BTF type-ID
+declaration with `ebpfos.entry.private` (source symbol). Unit assembly gives
+that storage a stable per-source name, updates its BTF variable name, and
+preserves the type-ID relocation kind and the entry's pointee metadata.
+Two pointer entries can therefore retain distinct maps and different pointer
+types in one object. This applies only to compiler-declared private storage;
+unmarked native writable-state conflicts still refuse. Existing unmarked
+publisher outputs are not guessed or repaired. `test-private-storage.py`
+checks actual C++ publishers, distinct binary BTF pointees, libbpf opening,
+the previous collision and input-order stability. Its arguments are
+`--linker LINKER --plugins ENTRY-PLUGIN-DIRECTORY --btf-versions BTF-TOOL
+--work BUILD --out RESULTS [--before OLD-LINKER] [--bpftool BPFTOOL]`.
 
 `build.sh LINKER [PLUGIN]` also builds `subprograms.so` beside the linker by
 default. After lowering, before BPF codegen, run:

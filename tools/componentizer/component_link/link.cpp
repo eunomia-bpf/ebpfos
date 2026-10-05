@@ -1422,6 +1422,47 @@ static void importDebug(Function &function, DISubprogram *source) {
     flags, nullptr, source->getTemplateParams(), source->getDeclaration()));
 }
 
+// Only compiler-declared entry-private storage receives a per-entry identity.
+// Native mutable globals still need one actual binding; never infer privacy
+// from a spelling, identical initializer, or the number of referring roots.
+static bool identifyEntryStorage(Module &module, StringRef source) {
+  for (GlobalVariable &global : module.globals()) {
+    auto *record = global.getMetadata("ebpfos.entry.private");
+    if (!record) continue;
+    auto *owner = record->getNumOperands() == 1
+      ? dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
+    if (!owner || owner->getString() != source) {
+      errs() << "component entry storage owner mismatch: " << global.getName() << '\n';
+      return false;
+    }
+    SHA256 hash; hash.update(source);
+    std::string suffix = "_" + toHex(hash.final(), true).substr(0, 12);
+    std::string name = global.getName().str();
+    // LLVM's BTF type-ID spelling ends in $<relocation-kind>. Keep that suffix
+    // while preserving each entry's own pointee metadata on its declaration.
+    size_t insertion = global.hasAttribute("btf_type_id") ? name.rfind('$') : name.size();
+    if (insertion == std::string::npos) {
+      errs() << "component entry type-ID lacks relocation kind: " << name << '\n'; return false;
+    }
+    if (!StringRef(name).take_front(insertion).ends_with(suffix)) name.insert(insertion, suffix);
+    if (auto *previous = module.getNamedValue(name); previous && previous != &global) {
+      errs() << "component entry storage collision: " << name << '\n'; return false;
+    }
+    global.setName(name);
+    SmallVector<DIGlobalVariableExpression *> expressions;
+    global.getDebugInfo(expressions);
+    for (auto *expression : expressions) {
+      auto *variable = expression->getVariable();
+      auto *replacement = DIGlobalVariable::getDistinct(module.getContext(), variable->getScope(), name, name,
+        variable->getFile(), variable->getLine(), variable->getType(), variable->isLocalToUnit(),
+        variable->isDefinition(), variable->getStaticDataMemberDeclaration(),
+        variable->getTemplateParams(), variable->getAlignInBits(), variable->getAnnotations());
+      expression->replaceOperandWith(0, replacement);
+    }
+  }
+  return true;
+}
+
 static std::unique_ptr<Module> readUnits(LLVMContext &context,
                                        const std::set<std::string> &members,
                                        std::set<std::string> &entryOnly) {
@@ -1485,6 +1526,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     SMDiagnostic error;
     auto unit = parseIRFile(path, error, context);
     if (!unit) { error.print("component unit", errs()); return nullptr; }
+    if (!identifyEntryStorage(*unit, symbol)) return nullptr;
     if (!prepareEntryImplementations(*unit, {symbol}, entryOnly)) return nullptr;
     auto *root = unit->getFunction(symbol);
     if ((!root || root->isDeclaration()) && !(CompiledEntries && entryOnly.count(symbol))) {

@@ -3,6 +3,31 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**I/R/M3 private pointer-storage handoff (2026-10-05):** the C++ publisher
+marks its result map and BTF type-ID declaration `ebpfos.entry.private` with
+the source symbol. LK namespaces only that marked entry-private storage
+before merging units. Two pointer entries with different pointees now open
+as one object/two programs/two maps, instead of colliding at `ebpfos_result`.
+Their binary BTF keeps distinct 16/24-byte records. Unmarked cached publishers
+retain their existing collision refusal; regenerate through the C++ publisher
+to obtain the marker. Native writable state is not renamed/coalesced. Public
+API map names come from C++, so loaders should enumerate actual program maps.
+
+Four-vCPU #59 KVM executes the unchanged real pointer body with the namespaced
+map: **4 cumulative loads / 1 unique fixture admission / 4,000 native
+comparisons**, rebind/EIO first fault/rollback, zero active invocations.
+Source policy **0 global / 1 static**, duplication **1.0**, scope joins **0**,
+verification **1,590 us**. Raw `results/lk-private-storage-20261005/`; reusable
+host/control outputs `.build/lk-component-linker/private-storage/` and
+pointer provider/pairs `.build/lk-component-linker/pointer-storage/guest/`.
+`run-native-context-kvm.sh` supports `LK_ENTRY_VARIANT=pointer-storage` and
+`LK_ENTRY_COMPILER` for this recorded compiler snapshot. The synthetic fault
+provider matches exact image BTF typedefs; mismatches remain refused.
+
+**Costs unmeasured / fixture composed 1 / linked BusyBox composed 0**. No
+canonical gain. Current 993-root running is unmeasured; R's completed c58
+10/1,016 result remains separate. General L1 import emission is still open.
+
 **I/R/S/M3 checked-native-context handoff (2026-10-05):** C++ linking now
 consumes I's `6e39f1eb` wide/by-value entry mode. `pairs.tsv` uses
 `typed-native-context` with an empty `typed_entry`, since publication invokes
