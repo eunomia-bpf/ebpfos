@@ -209,3 +209,18 @@ directory was created; raw diagnostic:
 `results/u-hook-authority-20261005/reject.log`. The latest full slot-form
 checkpoint remains **60/1,031 compiler candidates** with stock admission and
 composition unmeasured; this recipe correction has no measured count change.
+
+BTF type ID zero denotes a void function result. The C++ classifier now
+continues through the ordinary argument checks for such imports, then keeps
+effect-unknown void calls out of the generated kfunc set. On the pinned 1,507
+imports, this resolves the old 728 `unsupported_return` first reasons into
+590 mutable-pointer effects, 113 void results needing effect semantics, 12
+unsized pointers, two foreign pointers and one unsupported argument; ten
+aggregate returns remain unsupported. The generated 80-entry syscall include
+is byte-identical to the prior one, and the raw-tracepoint include still has
+zero registrations. Thus this improves the decision table without asserting
+that BTF alone can safely register lock, release, scheduling or IRQ effects.
+Raw reports: `results/u-void-authority-20261005/`. The latest full validated
+slot-form cohort remains **60/1,031 compiler candidates**, with admitted and
+composed counts unmeasured; compiled/admitted/composed movement from this
+classifier change is **0 / unmeasured / unmeasured**.

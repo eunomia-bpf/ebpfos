@@ -27,8 +27,9 @@
 - Unified extraction consumes C++ authority and field tables. Indirect
   declarations enter its import manifest: 51 versus 2 on three roots, with
   1/3 built in both versions. Raw: `results/u-authority-paired-20261005/`.
-- The pinned recipe found 1,507 raw-hook imports, zero registrations and
-  423 field rows for 160 programs. See `CUT-AUTHORITY-CPP.md`.
+- BTF classification of 1,507 imports separates 590 mutable-pointer and
+  113 effect-unknown void returns from 728 ambiguous rows. The 80 syscall
+  entries are unchanged; raw hook has zero. Raw `results/u-void-authority-20261005/`.
 - Kernel `aa8878771` consumes a generated kfunc include at build time.
   C++ emitted 80 syscall-hook entries; default and generated object builds
   passed. Raw: `results/u-kernel-authority-20261005/`.

@@ -108,9 +108,11 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 	int width;
 	if (!proto || !btf_is_func_proto(proto)) return "invalid_proto";
 	if (btf_vlen(proto) > 5) return "wide_abi";
-	result = qualified(btf, proto->type, &is_const, &is_rcu, &is_foreign);
-	if (!result || is_foreign) return "foreign_pointer";
-	if (btf_is_ptr(result)) {
+	/* BTF type ID zero is void, including a void function result. */
+	result = proto->type ? qualified(btf, proto->type, &is_const,
+					   &is_rcu, &is_foreign) : NULL;
+	if (proto->type && (!result || is_foreign)) return "foreign_pointer";
+	if (result && btf_is_ptr(result)) {
 		if (!pointer_tags_present) return "missing_pointer_tags";
 		const struct btf_type *pointee = qualified(btf, result->type,
 					&is_const, &is_rcu, &is_foreign);
@@ -118,7 +120,7 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 		if (!is_rcu || !btf_is_struct(pointee))
 			return "pointer_return_needs_lifetime";
 		*flags |= RETURN_RCU; /* Emit KF_RET_NULL | KF_RCU_PROTECTED. */
-	} else if (!proto->type || !(btf_is_int(result) ||
+	} else if (result && !(btf_is_int(result) ||
 				      btf_is_enum(result) ||
 				      btf_is_enum64(result)))
 		return "unsupported_return";
@@ -159,7 +161,10 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 				return "unsupported_argument";
 		}
 	}
-	return "eligible";
+	/* A void result says nothing about effects. A zero-argument unlock,
+	 * scheduler or IRQ operation would otherwise appear safe to expose as a
+	 * plain kfunc, losing the stock verifier's pairing constraints. */
+	return proto->type ? "eligible" : "void_return_needs_effect";
 }
 
 static int by_priority(const void *left, const void *right)
