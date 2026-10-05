@@ -17,6 +17,131 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Inline the shared root acquisition; correct probe overhead (2026-10-05)
+
+Kernel `61d54132f` moves the private root layout and the **unchanged** lookup
+and non-sleepable lease bodies into `executor_root.h`. Typed entries inline
+the caller-held acquisition instead of calling its exported wrapper. Public
+APIs, gate/epoch ordering, ownership, provider checks, stock callbacks,
+retirement retry and exact invocation accounting remain. The compiler can
+fold unused lease/snapshot outputs without changing the interface. A separate
+**host diagnostic**, `production-entry.s` in the raw run, shows no lease or
+role-snapshot allocation in the uninstrumented entry. The profile/control
+image retains some of these stores; bare production cost is **not timed**.
+No verifier, budget, JIT, compiled body or native provider body changed.
+
+**R/LK split:** S owns the shared entry/root plumbing; R owns new providers,
+interfaces and resumable bodies. This image includes R/P's committed
+`322fa3491` single-lease step dispatch and the frozen **28-provider** R
+address-entry set (`runtime/composed-address-entry.md`). It excludes later
+concurrent field-declaration/pointer-tag changes. LK reaches the same entry;
+this timer is still a native carrier, **not a measured BPF importer**. The
+native CALL is unchanged; the stock patcher installs the callee entry-slot
+jump to the BTF-generated stub.
+
+The fixture now uses stock inline static calls for ordered-TSC and scope-drain
+probes. Guest text observations show **all 56 stage and scope sites patched
+to `0f1f440000` NOPs** when disabled. `__preserve_most` reduces caller register
+spills; enabled probes use the same adjacent-call calibration. Patch-update
+time is excluded from profiled batch elapsed time. Lean instrumentation is
+the default; obsolete restoration controls require `--legacy-controls` and
+a pre-inline root snapshot. Ordinary samples do not enable the probes.
+Argument setup, NOPs, layout and the single private comparison control still
+remain. The previous **66.608 ns** included disabled-key conditions and
+historical controls: the lower new baseline is a **measurement correction**,
+not a demonstrated production-runtime reduction of that size.
+
+Image `.build/tools/s-inline-root/bzImage`, SHA-256
+`a76adae55a8388a72ed411373ca541b32e5f9dc4515a588c3c45a264185c5e50`,
+uses the canonical `f696333e3` native snapshot, Clang/LLVM 18.1.3, Os/full LTO,
+INIT_STACK_ALL_ZERO and R's 144 generated BTF stubs. The existing
+`.build/s-entry-src` / `.build/kernel-s-entry` directories are reused.
+Private `s_outline_root=1` uses the exported acquisition; `=0` inlines it.
+Both modes share the inlined role lookup. Raw same-image four-vCPU, 3-GiB KVM:
+`results/s-inline-root-entry-20261005/{outline-a,inline-a,inline-b,outline-b}/`.
+
+| Stage, calibrated estimate ns | Exported A | Inline A | Inline B | Exported B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.270 | 1.406 | 1.318 | 1.270 |
+| Route gate and epoch lease | 3.984 | 4.219 | 1.680 | 2.940 |
+| Argument frame and scope staging | 8.330 | 9.414 | 7.598 | 7.588 |
+| Program entry and invocation acquisition | 7.578 | 7.666 | 6.299 | 6.436 |
+| Compiled body including result kfunc | 8.985 | 8.184 | 7.783 | 8.047 |
+| Return including invocation and scope release | 9.238 | 8.555 | 6.631 | 9.112 |
+
+| Ordinary per-call median ns | Exported A | Inline A | Inline B | Exported B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.764 | 2.773 | 2.745 | 2.744 |
+| Linked | 13.438 | 14.375 | 14.062 | 14.062 |
+| Native-to-compiled entry | 57.188 | 54.991 | 55.772 | 57.589 |
+| BusyBox native command, ms | 4.950 | 5.238 | 3.320 | 3.062 |
+| BusyBox composed command, ms | 5.977 | 3.657 | 5.127 | 8.304 |
+
+Mean medians: **57.389 → 55.382 ns (-3.5%)**, improving in both orders.
+Inline stage means: jump **1.362**, gate/epoch **2.950**, staging **8.506**,
+program entry **6.983**, body/result **7.984**, return **7.593** ns.
+Estimates are **nonadditive**, with serialization/calibration/layout effects;
+the grouped epoch estimate includes release. Pointer accessors and native
+writeback are unmeasured on this scalar timer. Staging is now the largest
+estimated group; the locked scope-token increment and remaining argument /
+result plumbing are the next entry targets. The **55.382 vs 14.219 ns** gap
+remains. BusyBox timings on the shared host do not establish a speedup.
+
+Every timed phase reports TSC. All four guests retain watchdog remote-read
+timeouts and late TSC-instability warnings in their raw output; no watchdog
+or clock checks were bypassed. Call-plus-profile fallback totals are
+**0/4/2/0**. Every ordinary BusyBox window has **zero** fallbacks and identical
+full 32-byte stdout. Native calls use 1,024-call batches (31 samples after two
+warmups); linked calls use 32 because the larger timer exceeded the unchanged
+stock verifier budget. Commands use 21 samples after two warmups, on the same
+image. Inputs remain `1 128 64`, all full scalar results **189**.
+
+`breadth/`: **28 composed / 25 exercised / 1,089 compiled calls /
+0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1 / guest exit 0**, identical BusyBox output. The **27 → 28**
+provider gain belongs to R's address-only transport rule, not this S change.
+S changes compiled/admitted/provider counts by **+0/+0/+0**. The latest
+separate audited M2 source-preferred cut reports **892 compiled / 222 actual
+admissions** (115 source-bearing / 107 probe-only;
+[latest M2 STATUS](../m2-busybox-set/STATUS.md)); this run reloads the 28-provider set,
+not that census. Source retention after specialization is not a proof for
+all native inputs; arena isolation is not verification.
+
+Correctness-only runs use `acpi_pm` and are separate from timing:
+
+- `drain-replace/`: borrowed root lease ends while its caller keeps RCU;
+  **200.019 ms held / 196.008 ms drain**, with drain starting after hold began,
+  closed-root fallback and close/resume PASS. Complete typed scope holds after
+  IRQ dispatch, before commit: **200.026 / 242.742 ms**, native-after-disable,
+  re-enable and full result PASS. Epochs 2/3 publish; stale epoch 4 rejects
+  with ESTALE. Four CPU groups preserve result 189. Replacement/parallel
+  window: **147,239 compiled / 8 transition fallbacks**; ordinary kernel and
+  BusyBox windows have zero fallbacks. Forced-fallback and post-drain stdout
+  pass.
+- `owned-drain/`: unchanged standalone owned lease holds **200.020 ms**;
+  root drain **200.228 ms**, closed fallback and close/resume PASS.
+- `resumable/`: stock-admitted private counter fixture completes **147
+  provider steps / 49 logical calls**, final progress **128**, epoch 1.
+  Native fallback count stays **37 before and after publication**. This
+  tests the shared R step path, not an additional composed Linux provider.
+- `incomplete/`: missing full return and incomplete writeback intentionally
+  fall back **122 / 183** times, with zero compiled successes for those
+  diagnostic providers and identical stdout.
+- `lazy-root/`: **42 compiled / 46 intentional pre-publication native
+  fallbacks**, late publication and guest exit 0 PASS.
+- `native-drain/`: pipe `first=A second=B entries=2 waited=1`; rollback
+  `buffered=1 restored=B gates=3`, guest exit 0 PASS.
+
+Rejected optional-snapshot API experiment:
+`results/s-optional-snapshot-entry-20261005/`. The initial lean image suggested
+**58.679 → 57.687 ns**, but the final probe convention gave **57.101 →
+57.394 ns (+0.51%)**, not an improvement in both orders. No optional-output
+API or code is adopted. A boot that timed out before TSC measurements is
+retained and excluded. Its images and the temporary host IR were deleted;
+raw source, assembly, failures and summaries remain. No large image or IR
+was added to results. The intermediate pre-step inline image was built but
+not executed; only the final step-capable image above is claimed.
+
 ### Borrow the complete-scope RCU hold for root dispatch (2026-10-05)
 
 Kernel `38d069e71` adds a non-sleepable root-lease acquisition that borrows

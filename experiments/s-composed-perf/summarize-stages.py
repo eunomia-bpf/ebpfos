@@ -48,8 +48,8 @@ def main():
     if not rows:
         raise ValueError('no complete stage samples')
     calibration = statistics.median(overhead)
-    print(f'Adjacent ordered-TSC calibration: {calibration:.3f} ns; {len(rows)} samples.')
-    print('Intervals are instrumented observations; corrected values subtract one timestamp calibration per interval.')
+    print(f'Adjacent probe-call ordered-TSC calibration: {calibration:.3f} ns; {len(rows)} samples.')
+    print('Intervals are instrumented observations; corrected values subtract one adjacent probe-call calibration per interval.')
     print('Probes serialize execution and alter code layout; corrected values are estimates, not additive uninstrumented costs.')
     print('| Interval | Raw ns | Corrected estimate ns |')
     print('| --- | ---: | ---: |')

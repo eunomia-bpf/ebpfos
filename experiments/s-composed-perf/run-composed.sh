@@ -142,6 +142,8 @@ echo "S_NESTED_ROOT requested=$(cat /sys/module/kernel/parameters/s_nested_root 
 echo "S_OUTLINE_IRQ requested=$(cat /sys/module/kernel/parameters/s_outline_irq 2>/dev/null)"
 busybox --install -s /bin
 uname -a
+# Read-only native text observations from the profiling fixture.
+dmesg | grep S_PROBE_SITE || true
 # Let the kernel's normal TSC calibration finish before comparing groups.
 busybox sleep 2
 # A fixed delay was insufficient on two observed guests: tsc-early changed

@@ -23,11 +23,15 @@ def generate(types, symbols):
            '#include <linux/fs.h>', '#include <linux/sched.h>',
            '#include <linux/uaccess.h>', '#include "bench.h"',
            '#include <linux/moduleparam.h>',
+           f'#include "{ROOT}/experiments/s-composed-perf/stage-profile.h"',
            '#include "lease-probe.h"',
            '#include "scope-probe.h"',
-           f'#include "{ROOT}/experiments/s-composed-perf/stage-profile.h"',
-           'DEFINE_STATIC_KEY_FALSE(s_stage_enabled);',
-           'DEFINE_PER_CPU(struct s_stage_sample *, s_stage_current);', '']
+           'DEFINE_STATIC_CALL_NULL(s_stage_probe, s_stage_observe);',
+           'DEFINE_PER_CPU(struct s_stage_sample *, s_stage_current);',
+           'void noinline __preserve_most s_stage_observe(unsigned int stage)', '{',
+           '\tstruct s_stage_sample *sample = this_cpu_read(s_stage_current);',
+           '\tif (sample && !sample->stamp[stage])',
+           '\t\tsample->stamp[stage] = rdtsc_ordered();', '}', '']
     out += ['bool s_binding_refs;', 'core_param(s_binding_refs, s_binding_refs, bool, 0444);', '']
     out += ['bool s_root_lookup;', 'core_param(s_root_lookup, s_root_lookup, bool, 0444);', '']
     out += ['bool s_zero_scope;', 'core_param(s_zero_scope, s_zero_scope, bool, 0444);', '']
@@ -40,6 +44,7 @@ def generate(types, symbols):
     out += ['bool s_borrowed_lease_probe;', 'core_param(s_borrowed_lease_probe, s_borrowed_lease_probe, bool, 0444);', '']
     out += ['bool s_nested_root;', 'core_param(s_nested_root, s_nested_root, bool, 0444);', '']
     out += ['bool s_outline_irq;', 'core_param(s_outline_irq, s_outline_irq, bool, 0444);', '']
+    out += ['bool s_outline_root;', 'core_param(s_outline_root, s_outline_root, bool, 0444);', '']
     for index, symbol in enumerate(symbols):
         ret, args = signature(types, symbol)
         if ret not in {f'{sign}{bits}' for sign in ('u', 's') for bits in (8, 16, 32, 64)}:
@@ -49,18 +54,18 @@ def generate(types, symbols):
         values = ', '.join(f'({arg})request->args[{i}]' for i, arg in enumerate(args))
         out += [f'static {ret} (*target_{index})({prototype});',
                 f'static noinline notrace void profile_{index}(struct s_bench_request *request)',
-                '{', '\tu64 checksum = 0, result = 0, start = ktime_get_ns();',
-                '\tu32 i, j;', '\tif (request->profile) static_branch_enable(&s_stage_enabled);',
-                '\trequest->tsc_khz = tsc_khz;',
+                '{', '\tu64 checksum = 0, result = 0, start;',
+                '\tu32 i, j;', '\tif (request->profile) static_call_update(s_stage_probe, s_stage_observe);',
+                '\trequest->tsc_khz = tsc_khz;', '\tstart = ktime_get_ns();',
                 '\tfor (i = 0; i < request->calls; i++) {',
                 '\t\tstruct s_stage_sample stages;',
-                '\t\tu64 calibration;',
                 '\t\tif (request->profile) {',
                 '\t\t\tmemset(&stages, 0, sizeof(stages));',
                 '\t\t\tpreempt_disable();',
-                '\t\t\tcalibration = rdtsc_ordered();',
-                '\t\t\trequest->stamp_cycles += rdtsc_ordered() - calibration;',
                 '\t\t\tthis_cpu_write(s_stage_current, &stages);',
+                '\t\t\ts_stage_mark(0); s_stage_mark(1);',
+                '\t\t\trequest->stamp_cycles += stages.stamp[1] - stages.stamp[0];',
+                '\t\t\tmemset(&stages, 0, sizeof(stages));',
                 '\t\t\ts_stage_mark(0);', '\t\t}',
                 f'\t\tresult = ({unsigned_ret})target_{index}({values});',
                 '\t\tif (request->profile) {',
@@ -75,8 +80,8 @@ def generate(types, symbols):
                 '\t\t}',
                 '\t\tchecksum += result;',
                 '\t\tif (!(i & 4095)) cond_resched();', '\t}',
-                '\tif (request->profile) static_branch_disable(&s_stage_enabled);',
                 '\trequest->elapsed_ns = ktime_get_ns() - start;',
+                '\tif (request->profile) static_call_update(s_stage_probe, NULL);',
                 '\trequest->checksum = checksum;', '\trequest->result = result;', '}', '']
         out += [f'static noinline notrace void sample_{index}(struct s_bench_request *request)',
                 '{', '\tu64 checksum = 0, result = 0, start;', '\tu32 i;',
@@ -87,6 +92,17 @@ def generate(types, symbols):
                 '\t\tif (!(i & 4095)) cond_resched();', '\t}',
                 '\trequest->elapsed_ns = ktime_get_ns() - start;',
                 '\trequest->checksum = checksum;', '\trequest->result = result;', '}', '']
+    out += ['static void s_probe_sites(void)', '{',
+            '\textern struct static_call_site __start_static_call_sites[], __stop_static_call_sites[];',
+            '\tstruct static_call_site *site;',
+            '\tfor (site = __start_static_call_sites; site < __stop_static_call_sites; site++) {',
+            '\t\tunsigned long key = ((unsigned long)&site->key + site->key) & ~STATIC_CALL_SITE_FLAGS;',
+            '\t\tunsigned char *code = (void *)((unsigned long)&site->addr + site->addr);',
+            '\t\tif (key == (unsigned long)&STATIC_CALL_KEY(s_stage_probe) ||',
+            '\t\t    key == (unsigned long)&STATIC_CALL_KEY(s_scope_probe))',
+            '\t\t\tpr_info("S_PROBE_SITE disabled=1 key=%s site=%ps code=%5phN\\n",',
+            '\t\t\t\tkey == (unsigned long)&STATIC_CALL_KEY(s_stage_probe) ? "stage" : "scope", code, code);',
+            '\t}', '}', '']
     out += ['static long s_bench_ioctl(struct file *file, unsigned int command, unsigned long arg)',
             '{', '\tstruct s_bench_request request;',
             '\tvoid __user *user = (void __user *)arg;',
@@ -115,7 +131,7 @@ def generate(types, symbols):
     for index, symbol in enumerate(symbols):
         out += [f'\ttarget_{index} = (void *)kallsyms_lookup_name("{symbol}");',
                 f'\tif (!target_{index}) return -ENOENT;']
-    out += ['\treturn misc_register(&s_bench_device);', '}',
+    out += ['\ts_probe_sites();', '\treturn misc_register(&s_bench_device);', '}',
             'late_initcall(s_bench_init);', '']
     return '\n'.join(out)
 

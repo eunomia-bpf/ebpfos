@@ -1,19 +1,19 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Experiment-only hold of a genuine scope, after its root lease is released. */
 #include <linux/interrupt.h>
-#include <linux/jump_label.h>
+#include <linux/static_call.h>
 #include <linux/sched.h>
 #include <linux/string.h>
 
-DEFINE_STATIC_KEY_FALSE(s_scope_enabled);
+DEFINE_STATIC_CALL_NULL(s_scope_probe, s_scope_hold);
 static atomic_t s_scope_state = ATOMIC_INIT(0);
 static struct task_struct *s_scope_task;
 static const char *s_scope_symbol;
 static u64 s_scope_entered, s_scope_exited;
 
-void notrace s_scope_hold(const char *symbol);
+void __preserve_most s_scope_hold(const char *symbol);
 
-void notrace s_scope_hold(const char *symbol)
+void __preserve_most s_scope_hold(const char *symbol)
 {
 	if (in_interrupt() || current != READ_ONCE(s_scope_task) ||
 	    strcmp(symbol, s_scope_symbol) || atomic_read(&s_scope_state) != -1)
@@ -34,13 +34,13 @@ static int s_scope_arm(const char *symbol)
 		return -EBUSY;
 	WRITE_ONCE(s_scope_task, current);
 	s_scope_symbol = symbol;
-	static_branch_enable(&s_scope_enabled);
+	static_call_update(s_scope_probe, s_scope_hold);
 	return 0;
 }
 
 static int s_scope_finish(void)
 {
-	static_branch_disable(&s_scope_enabled);
+	static_call_update(s_scope_probe, NULL);
 	WRITE_ONCE(s_scope_task, NULL);
 	return atomic_read(&s_scope_state) == 2 ? 0 : -ENOENT;
 }
