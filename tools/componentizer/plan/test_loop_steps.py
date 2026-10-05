@@ -36,6 +36,22 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t see
   } while (*remaining);
 }
 '''
+SNAPSHOT = r'''
+#include <stdint.h>
+uint64_t prelude;
+__attribute__((noinline))
+void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t seed) {
+  ++prelude;
+  ++remaining; ++result;
+  const uint64_t factor = *remaining + seed;
+  do {
+    seed = seed * UINT64_C(6364136223846793005) + factor;
+    *result = seed;
+    --*remaining;
+  } while (*remaining);
+  *result ^= factor;
+}
+'''
 HARNESS = r'''
 #include <stdint.h>
 #include <stdio.h>
@@ -99,9 +115,9 @@ loop:
 exit:
   ret void
 }
-define void @loaded_snapshot(ptr %input, ptr %out) {
+define void @loaded_pointer(ptr %input, ptr %out) {
 entry:
-  %snapshot = load volatile i64, ptr %input
+  %snapshot = load volatile ptr, ptr %input
   br label %loop
 loop:
   %n = phi i64 [ 0, %entry ], [ %next, %loop ]
@@ -109,7 +125,27 @@ loop:
   %again = load volatile i1, ptr %input
   br i1 %again, label %loop, label %exit
 exit:
-  store i64 %snapshot, ptr %out
+  store ptr %snapshot, ptr %out
+  ret void
+}
+declare void @consume(i64, i64, i64, i64, i64, i64, i64, i64, i64)
+define void @oversized_snapshot(ptr %input) {
+entry:
+  %s0 = load volatile i64, ptr %input
+  %s1 = load volatile i64, ptr %input
+  %s2 = load volatile i64, ptr %input
+  %s3 = load volatile i64, ptr %input
+  %s4 = load volatile i64, ptr %input
+  %s5 = load volatile i64, ptr %input
+  %s6 = load volatile i64, ptr %input
+  %s7 = load volatile i64, ptr %input
+  %s8 = load volatile i64, ptr %input
+  br label %loop
+loop:
+  call void @consume(i64 %s0, i64 %s1, i64 %s2, i64 %s3, i64 %s4, i64 %s5, i64 %s6, i64 %s7, i64 %s8)
+  %again = load volatile i1, ptr %input
+  br i1 %again, label %loop, label %exit
+exit:
   ret void
 }
 define void @nested_root(ptr %input) {
@@ -396,8 +432,33 @@ void ebpfos_function_output(uint64_t token, uint64_t value) {}
             "-o", out / "stateless-inlined.bc")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
             out / "stateless-inlined.bc", "-o", out / "stateless-bpf.o")
+        (out / "snapshot.c").write_text(SNAPSHOT)
+        (out / "snapshot-baseline.c").write_text(
+            SNAPSHOT.replace("retry", "baseline").replace("prelude", "baseline_prelude"))
+        run("clang", "-O1", "-g", "-emit-llvm", "-c", out / "snapshot.c",
+            "-o", out / "snapshot.bc")
+        run("clang", "-O1", "-c", out / "snapshot-baseline.c",
+            "-o", out / "snapshot-baseline.o")
+        run("llvm-link", out / "snapshot.bc", out / "entry.bc",
+            "-o", out / "snapshot-linked.bc")
+        checkpoint_entry(out / "snapshot-linked.bc", out / "pass.so", "retry",
+                         out / "snapshot-stepped.bc")
+        run("llvm-dis", out / "snapshot-stepped.bc", "-o", out / "snapshot.ll")
+        if "step.yield:" not in (out / "snapshot.ll").read_text():
+            raise RuntimeError("scalar snapshot was not checkpointed")
+        run("clang", "-O2", "-c", out / "snapshot-stepped.bc",
+            "-o", out / "snapshot-stepped.o")
+        (out / "snapshot-harness.c").write_text(
+            harness.replace("LOOP_ENTRY_DIFFERENTIAL_PASS", "LOOP_SNAPSHOT_DIFFERENTIAL_PASS"))
+        run("clang", "-O2", out / "snapshot-harness.c", out / "snapshot-baseline.o",
+            out / "snapshot-stepped.o", "-o", out / "snapshot-compare")
+        run(out / "snapshot-compare")
+        run("opt", "-passes=always-inline,verify", out / "snapshot-stepped.bc",
+            "-o", out / "snapshot-inlined.bc")
+        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+            out / "snapshot-inlined.bc", "-o", out / "snapshot-bpf.o")
         (out / "negative.ll").write_text(NEGATIVE)
-        for root in ("pointer_state", "bounded", "loaded_snapshot", "nested_root"):
+        for root in ("pointer_state", "bounded", "loaded_pointer", "oversized_snapshot", "nested_root"):
             env["P_LOOP_ROOT"] = root
             run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
                 "-passes=p-loop-steps,verify", "-S", out / "negative.ll",

@@ -136,6 +136,9 @@ int main(void)
 			struct p_step_call call = {.iterations = edges[i % (sizeof(edges) / sizeof(*edges))], .seed = seed};
 			require(!ioctl(device, P_STEP_CALL, &call), "direct call");
 			uint64_t n = call.iterations, wanted = seed + n * (n + 1) / 2;
+#ifdef P_LOOP_SNAPSHOT
+			wanted += n * (cpu_entries + 1);
+#endif
 			require(!call.error && call.result == (uint32_t)wanted, "exact final return");
 			struct p_step_counts a[4], b[4];
 			counts(&parent, a); counts(&child, b);

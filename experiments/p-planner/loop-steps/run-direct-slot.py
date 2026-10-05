@@ -19,7 +19,12 @@ def main():
     build, out = (Path(arg).resolve() for arg in sys.argv[1:3])
     reuse_image = "--reuse-image" in sys.argv[3:]
     iterators = "--iterators" in sys.argv[3:]
+    snapshots = "--snapshots" in sys.argv[3:]
+    if iterators and snapshots:
+        raise ValueError("snapshot fixture exercises resumable steps, not iterators")
     options = ["-DP_BOUNDED_ITERATOR"] if iterators else []
+    if snapshots:
+        options.append("-DP_LOOP_SNAPSHOT")
     out.mkdir(parents=True, exist_ok=True)
     work = ROOT / ".build/p-loop-direct-slot"
     stage = work / "root"

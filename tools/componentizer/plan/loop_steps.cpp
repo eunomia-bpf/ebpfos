@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Checkpoint scalar retry loops; the L1 entry owns dispatch and the call lease.
 #include "llvm/Analysis/LoopInfo.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
@@ -53,7 +54,7 @@ void describe(FunctionCallee callee, bool returnsInt) {
 }
 
 // Resume pointers are recomputed from the current call's typed arguments.
-// Never serialize a pointer, reload a pre-loop memory read, or repeat an effect.
+// Scalar snapshots retain pre-loop reads/results; their effects run once.
 bool canRecompute(Value *value, Loop &loop,
                   SmallPtrSetImpl<Value *> &seen) {
   if (isa<Argument>(value) || isa<Constant>(value)) return true;
@@ -160,12 +161,8 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
       saved.push_back({unsigned(state.size() - 1), {}});
     }
   }
-  // A polling loop can keep all its state in memory and have no header PHIs.
-  // The invocation still needs a nonempty frame to record that the prelude
-  // has already run; no source value is invented or serialized.
-  if (fields.empty()) fields.push_back(Type::getInt8Ty(function.getContext()));
-
   SmallVector<Value *> invariants;
+  DenseMap<Value *, unsigned> snapshots;
   SmallPtrSet<Value *, 16> found;
   SmallPtrSet<BasicBlock *, 32> continuation;
   SmallVector<BasicBlock *> pending{header};
@@ -192,14 +189,24 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
       auto *external = dyn_cast<Instruction>(operand);
       if (!external || !dominators.dominates(external, header)) continue;
       if (loop.contains(external->getParent())) continue;
+      if (!found.insert(operand).second) continue;
       SmallPtrSet<Value *, 16> seen;
-      if (!canRecompute(operand, loop, seen)) return false;
-      if (found.insert(operand).second) invariants.push_back(operand);
+      if (!canRecompute(operand, loop, seen)) {
+        // Preserve the value, not another execution of a volatile load or
+        // call. Pointer snapshots need typed L1 storage, not byte checkpoints.
+        if (!operand->getType()->isIntegerTy() ||
+            operand->getType()->getIntegerBitWidth() > 64) return false;
+        snapshots[operand] = fields.size();
+        fields.push_back(operand->getType());
+      }
+      invariants.push_back(operand);
     }
   }
 
   Module &module = *function.getParent();
   LLVMContext &context = module.getContext();
+  // A memory-only loop without snapshots still needs a resume marker.
+  if (fields.empty()) fields.push_back(Type::getInt8Ty(context));
   auto *frameType = StructType::get(context, fields);
   uint64_t bytes = module.getDataLayout().getTypeAllocSize(frameType);
   if (bytes > 64) return false;
@@ -232,8 +239,13 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   builder.SetInsertPoint(resume);
   ValueToValueMapTy map;
   SmallVector<std::pair<Value *, Value *>> recovered;
-  for (Value *value : invariants)
-    recovered.emplace_back(value, recompute(value, builder, map));
+  for (Value *value : invariants) {
+    auto slot = snapshots.find(value);
+    recovered.emplace_back(value, slot == snapshots.end() ?
+        recompute(value, builder, map) :
+        builder.CreateLoad(value->getType(),
+            builder.CreateStructGEP(frameType, frame, slot->second)));
+  }
   SmallVector<Value *> restored;
   for (PHINode *phi : state) restored.push_back(PoisonValue::get(phi->getType()));
   for (unsigned i = 0; i < saved.size(); ++i) {
@@ -248,7 +260,8 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   builder.CreateBr(header);
 
   // The merge retains the original pre-loop value on the first entry, and
-  // the reconstructed value on resume. Backedges keep that same invariant.
+  // the restored/reconstructed value on resume. Backedges keep that invariant.
+  SmallVector<std::pair<unsigned, Value *>> snapshotValues;
   for (auto [original, value] : recovered) {
     SmallVector<Use *> uses;
     for (Use &use : original->uses()) {
@@ -261,6 +274,8 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
     phi->addIncoming(original, outside);
     phi->addIncoming(value, resume);
     phi->addIncoming(phi, budget);
+    auto slot = snapshots.find(original);
+    if (slot != snapshots.end()) snapshotValues.emplace_back(slot->second, phi);
     // Exit blocks can also have predecessors that bypass the loop. Preserve
     // their first-entry value, rather than using a non-dominating header PHI.
     SSAUpdater updater;
@@ -292,6 +307,8 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
       value = builder.CreateExtractValue(value, saved[i].path);
     builder.CreateStore(value, builder.CreateStructGEP(frameType, frame, i));
   }
+  for (auto [slot, value] : snapshotValues)
+    builder.CreateStore(value, builder.CreateStructGEP(frameType, frame, slot));
   builder.CreateCall(save, {frame, builder.getInt32(bytes), aux});
   if (resultType->isVoidTy()) builder.CreateRetVoid();
   else builder.CreateRet(Constant::getNullValue(resultType));

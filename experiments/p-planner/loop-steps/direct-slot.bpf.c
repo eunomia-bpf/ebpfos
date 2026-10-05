@@ -15,8 +15,14 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 	++state->starts;
 	state->cpu = cpu_id();
 	__u64 i = 0, value = seed;
+#if defined(P_LOOP_SNAPSHOT) && !defined(P_STEP_CHILD_BODY)
+	__u64 snapshot = *(volatile __u64 *)&state->entries;
+#endif
 	do {
 		value += ++i;
+#if defined(P_LOOP_SNAPSHOT) && !defined(P_STEP_CHILD_BODY)
+		value += snapshot;
+#endif
 #ifdef P_BOUNDED_ITERATOR
 		*(volatile __u64 *)&state->value = value;
 	} while (i < P_ITERATIONS);
