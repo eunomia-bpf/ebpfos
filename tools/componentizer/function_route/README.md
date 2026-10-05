@@ -156,6 +156,14 @@ without a source type fails explicitly. Available native BTF VAR storage
 sizes are checked against LLVM. This repairs object opening; actual kernel
 BTF resolution, authority and verification are still loader/verifier work.
 
+Immutable integer scalars/arrays are retained as ordinary `.rodata` when
+their addresses are used exclusively for nonvolatile, nonatomic integer
+loads through GEP/bitcast operations. This uses LLVM use-def information:
+there is no native storage or address identity to preserve on those uses.
+Mutable storage, externally initialized data, escaping addresses and pointer
+tables still become live imports. This fixes PELT's readonly table, which has
+no BTF VAR in the kernel image, without copying mutable Linux state.
+
 `test_route_globals.py` reproduces a missing-extern-BTF open failure and
 checks that the corrected object opens with libbpf. It reads the emitted
 binary BTF separately to check native globals retain their actual sizes and
@@ -174,6 +182,11 @@ same typed call with the same lease. The five host tests exercise direct and
 address-taken calls, wide/void/pointer/aggregate results, re-entry, separate
 fault status and ordinary Clang plugin emission. The L1 lease API in the
 runtime README must land before these native bindings can execute in KVM.
+
+For diagnostics only, `EBPFOS_ROUTE_TYPED_ORACLE=1` emits a native oracle alias
+for the untouched original body, including static functions. This is not a
+rewritten implementation or a product entry. The four-vCPU PELT native-entry
+differential is recorded in `experiments/i-indirect/typed-entry/README.md`.
 
 `EBPFOS_ROUTE_RUNTIME_BTF` optionally selects the bootstrap runtime image for
 the opaque lease layout and service prototypes. `EBPFOS_ROUTE_BTF` continues

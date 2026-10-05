@@ -12,8 +12,11 @@ struct object { unsigned long count; const char *name; };
 struct object live __attribute__((section("__tracepoints"))) = {7, "live"};
 unsigned long counter __attribute__((section(".data..native"))) = 11;
 extern unsigned long assembler_word;
+const unsigned long integer_table[4] = {3, 17, 29, 61};
+const unsigned long escaping_table[4] = {7, 11, 13, 19};
+const unsigned long *table_address(void) { return escaping_table; }
 __attribute__((section("fentry/fixture"))) int entry(void *ctx) {
-    return live.count + counter + assembler_word;
+    return live.count + counter + assembler_word + integer_table[(unsigned long)ctx & 3];
 }
 char entry_license[] __attribute__((section("license"))) = "GPL";
 '''
@@ -28,14 +31,14 @@ int main(int argc, char **argv) {
        compiler's emitted BTF independently, before that normal mutation. */
     struct btf *btf = btf__parse(argv[1], 0);
     if (libbpf_get_error(btf)) return 5;
-    const char *names[] = {"live", "counter", "assembler_word"};
-    for (int n=0; n<3; n++) {
+    const char *names[] = {"live", "counter", "assembler_word", "integer_table", "escaping_table"};
+    for (int n=0; n<5; n++) {
         int id = btf__find_by_name_kind(btf,names[n],BTF_KIND_VAR);
         if (id<0) return 2;
         const struct btf_type *t=btf__type_by_id(btf,id);
-        if (btf_var(t)->linkage != BTF_VAR_GLOBAL_EXTERN) return 3;
+        if (btf_var(t)->linkage != (n==3 ? BTF_VAR_GLOBAL_ALLOCATED : BTF_VAR_GLOBAL_EXTERN)) return 3;
         long size=btf__resolve_size(btf,t->type);
-        if (size != (n ? 8 : 16)) return 4;
+        if (size != (n>=3 ? 32 : n ? 8 : 16)) return 4;
     }
     btf__free(btf); bpf_object__close(obj); return 0;
 }
@@ -56,7 +59,7 @@ class NativeGlobalsTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
             result = run('pahole', '-J', work / 'source.o')
             self.assertEqual(result.returncode, 0, result.stderr)
-            (work / 'symbols.tsv').write_text('live 1000\ncounter 2000\nassembler_word 3000\n')
+            (work / 'symbols.tsv').write_text('live 1000\ncounter 2000\nassembler_word 3000\ninteger_table 4000\nescaping_table 5000\n')
             env = {**os.environ, 'EBPFOS_ROUTE_BTF': str(work / 'source.o'),
                    'EBPFOS_NATIVE_ADDRESSES': str(work / 'symbols.tsv')}
             plugin = Path(os.environ.get('ROUTE_PLUGIN_DIR', ROOT / '.build/i-indirect/loader-frozen'))

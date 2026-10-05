@@ -148,7 +148,8 @@ class BindingTest(unittest.TestCase):
     def test_native_binding_emits_in_normal_clang_pipeline(self):
         (self.work / 'cohort').write_text('wide\n')
         env = {**self.env, 'EBPFOS_ROUTE_COHORT': str(self.work / 'cohort'),
-               'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1'}
+               'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1',
+               'EBPFOS_ROUTE_TYPED_ORACLE': '1'}
         run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c',
             '-fpass-plugin=' + str(self.plugins / 'route_entry.so'),
             '-fpass-plugin=' + str(self.plugins / 'route_binding.so'),
@@ -159,6 +160,10 @@ class BindingTest(unittest.TestCase):
         lib = ctypes.CDLL(str(self.work / 'automatic.so'))
         lib.caller.argtypes, lib.caller.restype = [ctypes.c_long], ctypes.c_long
         self.assertEqual(lib.caller(1 << 40), (1 << 40) - 20)
+        _, info = self.emit('wide')
+        oracle = getattr(lib, info['native_oracle'])
+        oracle.argtypes, oracle.restype = [ctypes.c_long], ctypes.c_long
+        self.assertEqual(oracle(1 << 40), (1 << 40) - 20)
 
     def test_runtime_layout_uses_separate_btf_without_changing_source_role(self):
         # A bootstrap runtime has additional types and different source IDs.

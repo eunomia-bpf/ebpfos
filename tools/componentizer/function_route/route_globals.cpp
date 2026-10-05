@@ -5,6 +5,8 @@
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/Instructions.h"
+#include "llvm/IR/Operator.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
@@ -12,6 +14,30 @@
 #include <fstream>
 using namespace llvm;
 namespace {
+// An immutable integer table whose address is used only to load its values
+// has no live storage or pointer identity contract. Retain the source table
+// as ordinary verifier-visible constant data, not a missing native BTF VAR.
+static bool integerStorage(Type *type) {
+  if (type->isIntegerTy()) return true;
+  if (auto *array=dyn_cast<ArrayType>(type)) return integerStorage(array->getElementType());
+  return false;
+}
+static bool loadsOnly(Value *address, SmallPtrSetImpl<Value *> &seen) {
+  if (!seen.insert(address).second) return true;
+  for (User *user:address->users()) {
+    if (auto *load=dyn_cast<LoadInst>(user)) {
+      if (load->getPointerOperand()!=address || load->isVolatile() || load->isAtomic() ||
+          !integerStorage(load->getType())) return false;
+      continue;
+    }
+    if (isa<GEPOperator>(user) || isa<BitCastOperator>(user)) {
+      if (!loadsOnly(user,seen)) return false;
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
 class StorageTypes {
   DIBuilder &debug;
   DIFile *file;
@@ -83,6 +109,13 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
       // Keep compiler-owned maps, counters, licenses and constants. An
       // address from the matching image identifies an actual native object.
       if (!symbols.count(global.getName().str())) continue;
+      SmallPtrSet<Value *,16> seen;
+      if (global.isConstant() && global.hasInitializer() &&
+          !global.isExternallyInitialized() && integerStorage(global.getValueType()) &&
+          loadsOnly(&global,seen)) {
+        global.setSection(".rodata");global.setComdat(nullptr);
+        continue;
+      }
       SmallVector<DIGlobalVariableExpression *,2> descriptions;
       global.getDebugInfo(descriptions);
       DIType *type=nullptr;DIGlobalVariable *original=nullptr;

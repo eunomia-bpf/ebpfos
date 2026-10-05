@@ -65,3 +65,59 @@ pass. No additional product-path Python or regex was added or restored.
 Opening performs no verifier load, admission, publication or execution. The
 measured movement is compiled **+0**, host-open successes **+784**; no running
 gain is claimed until R's KVM round.
+
+## Native typed-entry integration
+
+L1 kernel `de109b8a1` implements the agreed enter/exit lease and fault channel
+in [runtime/README.md](../../../runtime/README.md#native-typed-export-interface-i--s).
+S's independent KVM lease tests are in `results/s-typed-lease-20261005/`.
+I's compiler-emitted canonical PELT check is
+`results/i-typed-slot-20261005/native-kvm/console.log`:
+
+- **1 compiled / 1 stock-admitted / 1 composed / 1 BusyBox-exercised**.
+- **13,100** native differential calls, zero mismatches; ordinary BusyBox
+  workload **60 compiled calls / 0 fallbacks**, identical SHA256 output.
+- Synthetic fault before effects: **1,000** separately counted native
+  fallbacks; its typed result is ignored. The fixture is not a cohort unit.
+- Rollback reloads the same object as a fresh admission; a retired admission
+  cannot be republished. It checks 100 compiled calls after rollback.
+- Drain prevents compiled entry; native callers reach counted fallback.
+
+The same actual LLVM/BTF signature is used by the native bridge and the
+verified export. The stock fentry root is loaded but never attached or called
+for native execution. No context/result adapter is on this path. Existing
+context size 96 is solely the admission descriptor constant.
+
+The first KVM attempt exposed a real pre-verifier native-global barrier:
+`runnable_avg_yN_inv` has no VAR in kernel BTF. The generic globals pass now
+retains immutable integer tables whose addresses are used only for ordinary
+integer loads as verifier-visible constant data. Mutable/escaping globals,
+including static-call keys and ops pointer tables, stay live imports. The
+failed console is retained as `pelt-native-global-console.log`.
+
+For this focused probe the movement is **1/0/0 -> 1/1/1** for compiled,
+admitted and composed, with one BusyBox-exercised function on the native typed
+path. This is not a full 1,031-function census or an increment to historical
+redirection counts. The complete frozen-recipe compile is running under
+`results/i-typed-slot-20261005/cohort/`, reusing the same cohort build directory.
+
+Reproduce against an owned kernel snapshot and its reused output directory:
+
+```sh
+# Bootstrap L1 first; the compiler reads its opaque call layout from BTF.
+cp BUILD/vmlinux .build/i-indirect/typed-runtime.vmlinux
+EBPFOS_ROUTE_BTF=/workspaces/canonical/20261004-f696333e3/vmlinux \
+EBPFOS_ROUTE_RUNTIME_BTF=$PWD/.build/i-indirect/typed-runtime.vmlinux \
+EBPFOS_ROUTE_TYPED_ORACLE=1 \
+opt -load-pass-plugin=.build/i-indirect/typed-live/route_binding.so \
+  -passes=ebpfos-route-native-binding,verify ENTRY.bc -o NATIVE.bc > CONTRACT.json
+experiments/i-indirect/typed-entry/run-kvm.sh SOURCE BUILD PROVIDER.o CONTRACT.json RESULTS
+```
+
+`ENTRY.bc` is emitted by `ebpfos-route-entry` from the canonical PELT unit and
+native ABI dictionary. The runner emits native bindings in normal Clang
+Kbuild, using the same source contract and the bootstrap runtime layout.
+Its C fixture is diagnostic and declares the actual PELT prototype; it does
+not reproduce the Linux body. The synthetic BPF fault fixture is handwritten
+test code, excluded from the compilation/BusyBox metric. Product-path Python
+and regex added/restored/removed in this integration step: **0 / 0 / 0**.

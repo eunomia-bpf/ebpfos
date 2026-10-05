@@ -8,9 +8,14 @@ Python. Its new direct-entry execution result is currently unmeasured.
 
 The agreed interface calls the compiler-emitted export with its actual native
 C signature. L1's implementation is `kernel/ebpfos/typed_entry.c`; the
-compiler emits the call in `route_binding.cpp`. KVM execution of this native
-interface is being tested separately from S's context-marshalling diagnostics.
-The unified count remains unmeasured until its real load-and-substitute run.
+compiler emits the call in `route_binding.cpp`. The focused four-vCPU KVM
+check substitutes one canonical function, PELT: **1 compiled / 1 admitted /
+1 composed / 1 BusyBox-exercised**, with 60 ordinary BusyBox compiled calls
+and zero workload fallbacks. Its 13,100 differential calls include pre-entry
+fallback, a synthetic fault before effects, fresh-admission rollback and
+drain. Raw output is under `results/i-typed-slot-20261005/native-kvm/`.
+This is separate from the full unified load-and-substitute count, which is
+still unmeasured.
 
 LLVM emits `ebpfos_function_entry` with the source argument/result types and
 ABI attributes. `ebpfos.route.entry` identifies that export. Private-call

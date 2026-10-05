@@ -1522,3 +1522,42 @@ exercised remain null for this run**, since host opening loads no program and
 executes no kernel code. No end-to-end running gain is claimed; R owns the KVM
 round on these exact objects. Product-path Python/regex added or restored:
 **0 / 0**.
+
+## Step 29 — native typed export, epoch lease and separate faults
+
+Kernel `de109b8a1`, compiler `eb63e2c6` and runtime contract `7a71513f` agree
+on `ebpfos_component_typed_enter/exit`: the compiler calls the actual typed
+export, L1 retains one published epoch and stock execution scope, and fault
+status travels separately from the typed result. S independently exercised
+this lease in four-vCPU KVM (`50399b92`). The opaque stack storage is read
+from bootstrap runtime BTF independently of source-contract BTF; native IDs
+use final-image `.BTF_ids`. Native NULL pointer arguments take pre-entry
+fallback. Pointer/aggregate returns and ABI forms requiring main-entry setup
+remain explicit limits; no scalar bits are reclassified as pointers.
+
+I's canonical PELT native-entry KVM probe completes: **1 compiled / 1
+stock-admitted / 1 composed / 1 BusyBox-exercised**, **13,100** differential
+calls with zero mismatches, **60 ordinary BusyBox compiled calls / 0 workload
+fallbacks**, matching SHA256 output. A synthetic provider faults before
+effects: 1,000 calls take counted native fallback while ignoring its typed
+result. Fresh-admission rollback and drain succeed. Native replay after
+partial effects is still not a safe general fallback and is not tested or
+claimed here. Raw `results/i-typed-slot-20261005/native-kvm/console.log`.
+
+The first run stopped before the verifier at missing kernel VAR BTF for
+`runnable_avg_yN_inv`. A generic LLVM use-def rule retains immutable integer
+storage whose address is used only for ordinary integer loads; mutable,
+externally initialized and escaping storage remains live native imports.
+This is normal constant data/constant-table lowering, not bytecode repair,
+new pointer authority, changed Linux bodies or weakened verification.
+The failed consoles remain in the raw directory. All 27 compiler-route host
+tests complete, with four optional tests skipped; no skipped check is claimed
+as passing. Kernel build and actual four-vCPU KVM run complete.
+
+Focused measured movement: **compiled 1 -> 1, admitted 0 -> 1, composed 0 -> 1,
+BusyBox-exercised 0 -> 1** on the native typed-entry variant. Full unified
+counts remain separate. The full 1,031-function frozen-recipe compile is in
+progress, reusing `.build/i-indirect/entry-preserved-cohort/`; results will be
+recorded under `results/i-typed-slot-20261005/cohort/`. Indirect/static dispatch
+is unchanged; the 218-site candidate inventory remains median 16, max 1,370.
+No product-path Python generators or regex were restored, invoked or added.
