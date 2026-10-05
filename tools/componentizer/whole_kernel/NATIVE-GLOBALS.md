@@ -29,11 +29,11 @@ component-export and counted native-call dispatch retain their existing ABI
 and fault behavior.
 
 The target image needs real BTF VAR records for these imports. Upstream pahole
-v1.28's optional `global_var` feature supplies them, but the measured full-LTO
+v1.31's optional `global_var` feature supplies them, but the measured full-LTO
 image initially failed stock BTF validation: optimized DWARF described discarded
 objects, stale pre-LTO storage sizes and duplicate definitions from multiple
 CUs. [pahole-native-vars.patch](pahole-native-vars.patch) applies to dwarves
-v1.28 (`1cb4202ed2cbd591734f6b7fb1d2b8aa8eb5a1c3`). It emits a variable only
+v1.31 (`1f2805b6eef104df3125143c949b391f6122e5b9`). It emits a variable only
 when its name, section, address and size match an actual ELF `STT_OBJECT`, and
 emits an identical DATASEC placement once. Rejected metadata is diagnosed.
 It does not change native instructions, BPF instructions, source types or the
@@ -42,17 +42,20 @@ those remain explicit missing-BTF barriers after import lowering.
 Assembly-only globals without a defining debug type still
 need a real type provider; they are not guessed by this pass.
 
-Build dwarves v1.28 with its libbpf submodule, apply the patch with
-`git apply --unidiff-zero /absolute/path/to/pahole-native-vars.patch`, and run the usual
-pinned-image build with:
+`scripts/build-pahole-globals.sh` builds this upstream release with its pinned
+libbpf submodule and the patch. `scripts/pahole-globals.sh` selects that build
+and adds `global_var` to Kbuild's normal feature set. `PAHOLE_BINARY` can select
+another compatible encoder. Canonical preparation/refresh and the native
+typed-binding build use this wrapper by default. It adds real DWARF-derived
+VARs at native image generation; it generates no BPF stubs or copied globals.
+For a direct Kbuild invocation:
 
 ```sh
-make -C SOURCE O=BUILD LLVM=-18 PAHOLE=/absolute/path/to/pahole \
-  PAHOLE_FLAGS='-j2 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs,global_var --lang_exclude=rust' \
+make -C SOURCE O=BUILD LLVM=1 PAHOLE=/absolute/path/to/scripts/pahole-globals.sh \
   -j2 bzImage
 ```
 
-This compiler identity is **pahole v1.28 plus the linked patch**. The resulting
+This compiler identity is **pahole v1.31 plus the linked patch**. The resulting
 image is a metadata variant, not the original canonical image. Capture fresh
 native addresses, feature bits and KOperation IDs from that image before
 compiling objects. Numeric IDs from another BTF image are not interchangeable.

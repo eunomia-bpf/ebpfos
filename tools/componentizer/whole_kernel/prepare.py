@@ -63,12 +63,13 @@ def main():
              *(argument for name in (() if args.no_modules else MODULES)
                for argument in ("-m", name))],
             out / "config-edit.log")
-        run(["make", "-C", source, f"O={build}", "LLVM=1", "olddefconfig"],
+        run(["make", "-C", source, f"O={build}", "LLVM=1",
+             "PAHOLE=" + str(ROOT / "scripts/pahole-globals.sh"), "olddefconfig"],
             out / "config.log")
         if "CONFIG_LTO_CLANG_FULL=y" not in (build / ".config").read_text():
             raise RuntimeError("upstream Clang full LTO was not selected")
         run(["nice", "-n", "10", "make", "-C", source, f"O={build}",
-             "LLVM=1", f"-j{args.jobs}", "bzImage",
+             "LLVM=1", "PAHOLE=" + str(ROOT / "scripts/pahole-globals.sh"), f"-j{args.jobs}", "bzImage",
              *([] if args.no_modules else ["modules"])],
             out / "build.log")
     saved = build / ".vmlinux.o.cmd"

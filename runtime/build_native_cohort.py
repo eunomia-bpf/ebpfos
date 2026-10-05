@@ -59,7 +59,8 @@ def main():
            'EBPFOS_ROUTE_NATIVE_ABI': cfg['native_abi']}
     env.pop('EBPFOS_ROUTE_SYMBOL', None)
     env.pop('EBPFOS_ROUTE_TYPED_ORACLE', None)
-    base = ['nice', '-n', '10', 'make', '-C', str(source), 'O=' + str(output), 'LLVM=1']
+    base = ['nice', '-n', '10', 'make', '-C', str(source), 'O=' + str(output), 'LLVM=1',
+            'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh')]
     commands = [base + ['olddefconfig'],
                 base + ['-j4', 'prepare'],
                 base + ['M=' + str(owner), 'cohort_bindings.o'],

@@ -1,53 +1,47 @@
 diff --git a/btf_encoder.c b/btf_encoder.c
-index 3754884..4db05d7 100644
+index 03bc3c7..926814e 100644
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
-@@ -209 +209 @@ static int btf_var_secinfo_cmp(const void *a, const void *b)
+@@ -271 +271 @@ static int btf_var_secinfo_cmp(const void *a, const void *b)
 -	return av->offset - bv->offset;
 +	return av->offset != bv->offset ? av->offset - bv->offset : av->type - bv->type;
-@@ -862,0 +863,19 @@ static int32_t btf_encoder__add_datasec(struct btf_encoder *encoder, size_t shnd
-+        /* One ELF object can have defining DWARF in several LTO CUs.
-+         * Keep its first VAR identity, matching BTF's name lookup, once.
-+         */
-+        bool duplicate = false;
-+        for (int j = 0; j < i; j++) {
-+            struct btf_var_secinfo *previous = (struct btf_var_secinfo *)var_secinfo_buf->entries + j;
-+            const struct btf_type *a, *b;
-+            if (previous->offset != vsi->offset || previous->size != vsi->size)
-+                continue;
-+            a = btf__type_by_id(btf, previous->type);
-+            b = btf__type_by_id(btf, vsi->type);
-+            if (!strcmp(btf__name_by_offset(btf, a->name_off),
-+                        btf__name_by_offset(btf, b->name_off))) {
-+                duplicate = true;
-+                break;
-+            }
-+        }
-+        if (duplicate)
-+            continue;
-@@ -2191,0 +2211,19 @@ static bool filter_variable_name(const char *name)
-+/* Optimized DWARF can describe discarded objects or pre-LTO storage
-+ * larger than the actual ELF allocation. Never expose those as typed VARs.
-+ */
+@@ -955,0 +956,16 @@ static int32_t btf_encoder__add_datasec(struct btf_encoder *encoder, size_t shnd
++		/* A linked object can have duplicate defining DWARF in LTO CUs. */
++		bool duplicate = false;
++		for (int j = 0; j < i; ++j) {
++			struct btf_var_secinfo *previous = (struct btf_var_secinfo *)var_secinfo_buf->entries + j;
++			if (previous->offset != vsi->offset || previous->size != vsi->size)
++				continue;
++			const struct btf_type *a = btf__type_by_id(btf, previous->type);
++			const struct btf_type *b = btf__type_by_id(btf, vsi->type);
++			if (!strcmp(btf__name_by_offset(btf, a->name_off),
++				    btf__name_by_offset(btf, b->name_off))) {
++				duplicate = true;
++				break;
++			}
++		}
++		if (duplicate)
++			continue;
+@@ -2366,0 +2383,16 @@ bool variable_in_sec(struct btf_encoder *encoder, const char *name, size_t shndx
++/* Never describe discarded objects or pre-LTO allocation sizes as VARs. */
 +static bool variable_has_storage(struct btf_encoder *encoder, const char *name,
 +                                size_t section, uint64_t offset, size_t size)
 +{
-+    uint32_t index, shndx;
-+    GElf_Sym sym;
-+    elf_symtab__for_each_symbol_index(encoder->symtab, index, sym, shndx) {
-+        if (shndx != section || elf_sym__type(&sym) != STT_OBJECT ||
-+            sym.st_value != encoder->secinfo[section].addr + offset ||
-+            sym.st_size != size)
-+            continue;
-+        if (!strcmp(elf_sym__name(&sym, encoder->symtab), name))
-+            return true;
-+    }
-+    return false;
++	uint32_t index, shndx;
++	GElf_Sym sym;
++	elf_symtab__for_each_symbol_index(encoder->symtab, index, sym, shndx) {
++		if (shndx != section || elf_sym__type(&sym) != STT_OBJECT ||
++		    sym.st_value != encoder->secinfo[section].addr + offset || sym.st_size != size)
++			continue;
++		if (!strcmp(elf_sym__name(&sym, encoder->symtab), name))
++			return true;
++	}
++	return false;
 +}
 +
-@@ -2294,0 +2333,5 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
-+        if (!variable_has_storage(encoder, name, shndx, addr, size)) {
-+            fprintf(stderr, "Ignoring variable '%s': DWARF has no matching ELF storage\n", name);
-+            continue;
-+        }
+@@ -2476,0 +2509,5 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
++		if (!variable_has_storage(encoder, name, shndx, addr, size)) {
++			fprintf(stderr, "Ignoring variable '%s': DWARF has no matching ELF storage\n", name);
++			continue;
++		}
 +
