@@ -17,6 +17,110 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Direct-slot publication retry without native fallback (2026-10-05)
+
+Kernel **`636e0e8a3`** fixes the publication race in the older context/direct-C
+slot, using the slow-path scheme already deployed for native typed leases.
+Previously a reader could select a binding, lose its count-acquisition race
+to publication, retry once, and lose again to another replacement. A raw
+direct call then returned `-ESHUTDOWN`; a native full-BTF marshalling entry
+silently called its native fallback. The argument model and output could
+both be correct while the function was not running compiled.
+
+**Real four-vCPU KVM reproductions on the unchanged #85 image:** two raw
+stress runs fail during replacement; the diagnostic rerun records
+`cpu=0 mode=2 error=-108`. The full-BTF native entry runs 6,144 calls in its
+fourth round but counts only 6,143 compiled entries: **one native fallback**.
+These failures are retained. No gate closure or explicit fallback is involved.
+
+On retirement-before-entry only, the direct slot now takes the publication
+lock and repeats selection, gate, role and native BTF checks under the same
+RCU hold. The lock is released before entering compiled code and on every
+rejection. The ordinary path acquires no new lock. A closed gate, an absent
+role or a mismatched native contract still rejects before BPF execution;
+stale publication still leaves the current route intact. No verifier rule,
+argument/result contract, reference transfer or native lease ABI changes.
+
+**Candidate #87 correctness:**
+
+| Entry backend | Replacements / callers | Exact compiled calls | Ordinary fallback / active |
+| --- | ---: | ---: | ---: |
+| Raw direct, borrowed-RCU and full-BTF native entry | 512 / 3 | **33,792** | **0 / 0** |
+| Checked-context full-BTF native entry | 512 / 3 | **41,984** | **0 / 0** |
+
+Each test preloads 64 stock-verified replacements per round, then publishes
+them rapidly while callers run on three other vCPUs. Eight rounds check
+every provider's exact cumulative entries and zero active calls. Each backend
+also passes stale rollback, current-epoch drain/resume, and **1,000 intentional
+closed-gate native fallbacks** that advance no compiled count. This is bounded
+execution evidence, not a proof over every interleaving. One candidate test
+initially passed zero instead of the current epoch to drain; L1 correctly
+returned ESTALE. The test is corrected and rerun; that transcript is retained.
+
+The separate complete suite passes **50 positive stock loads / seven expected
+verifier rejections**, borrowed/referenced/NULL pointer results, ownership,
+first faults, steps, stale rollback and three four-CPU checks of 262,144 calls
+each. Held-call drains are **188.172–200.171 ms**, plus the owned-reference
+drain **204.026 ms**, with the existing 150 ms assertion unchanged. Both guest
+and canonical model censuses remain **976/1,031 (+0)**: 28 non-struct pointer
+results, nine aggregate results and 18 missing FUNCs. Model acceptance is not
+program admission or BusyBox execution.
+
+**HPET paired medians, ns/call, on the respective images:**
+
+| Complete diagnostic path | Before #85 | After #87 |
+| --- | ---: | ---: |
+| Native oracle | 5.803 | 8.030 |
+| In-program linked call | 6.176 | 5.763 |
+| Full-BTF native slot, raw provider | **28.851** | **25.397** |
+| Full-BTF native slot, checked-context provider | **45.242** | **39.590** |
+| Native typed lease, direct global export | 27.832 | 38.825 |
+| Native typed lease, checked-context export | 44.395 | 52.209 |
+
+The measured native-slot movements are **-3.454 / -5.652 ns**, but their ranges
+overlap and the unchanged typed-lease controls vary in the other direction.
+**No causal speedup is established.** The demonstrated improvement is removal
+of publication-induced errors/fallbacks. Each new slot timing accounts for
+**1,622,016 exact entries**, zero active leases or fallback, with eight checked
+sub-batches, paired 16,384/32,768 calls, two warmups and 31 retained pairs.
+Raw/checked slot p10–p90 after the fix are **19.313–33.699 / 33.986–46.682 ns**.
+The same-image tiny linked control differs from the historical 13–14 ns body.
+
+After-image isolated stage medians: gate/epoch **9.470 ns**, invocation
+accounting **10.761 ns**, stock indirect/direct callbacks **3.972 / 4.417 ns**,
+step/result scope **4.647 ns**, held JIT **5.325 ns**. These loops are not
+additive attribution; patch/jump, argument packing and return are not
+individually isolated. Negative paired tails in raw logs reflect measurement
+noise, not physical negative stage costs. Complete compiler-emitted
+pointer-bridge costs remain the preceding **64.038 / 67.314 ns** controls;
+this run does not remeasure that different fixture.
+
+**R / I:** no integration or entry-format change is required. The published
+[binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+typed lease/fault API, checked pointer channel and opaque call layout remain
+unchanged. Use `636e0e8a3` for callers of the context/direct-C slot; typed leases
+already had the publication-locked retry. This does not fix the frozen dd9ff
+BusyBox round's separate unused-pointer fallback cause: include the compiler
+rule from `8975dffb` in both BTF stages of R's next round.
+
+**Latest main metric, cited rather than rerun:** frozen R dd9ff round has
+**761 built / 18 admitted and bound / 17 exercised / 16 clean**, zero accepted
+load/bind failures and **17 native fallbacks**, with identical BusyBox output.
+The earlier fixed S 6dff subset has **19 bound / 17 exercised and clean /
+zero failures and fallbacks**. This kernel step changes cohort running and
+admission counts by **+0**; diagnostic replacement fallback moves **1 -> 0**.
+
+Linux **7.1.8**, LLVM/LLD **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO,
+four vCPUs / 3 GiB / KVM; HPET throughout. The retained S variant uses the
+same frozen verifier/BTF decoder as the preceding report, with only this
+L1 retry change from the control image. Candidate image SHA-256
+`82ea677afbf90bf7dd4e33ab4ce14ffc76c662de8d75065c07564bd2d37e8a78`.
+Raw failures, corrected test, stock logs, timing, configuration, commands and
+identities are in **`results/s-context-rebind-20261005.tar.gz`**. A first timing
+launcher invocation lacked `sh` for its non-executable script and was retried;
+no guest ran in that failed invocation. One S source/build variant is reused,
+completed results are compressed, and images/IR stay out of results.
+
 ### Complete typed-pointer bridge cost and concurrent rebind (2026-10-05)
 
 The full-signature slot and native lease/fault services are published; R/I

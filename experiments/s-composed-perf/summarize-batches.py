@@ -35,6 +35,11 @@ argument_names = ("native-lease-global-args", "native-lease-context-args")
 observed_names = {name for name, _ in rows}
 if observed_names & set(argument_names):
     names += argument_names
+slot_names = ("native-slot-raw", "native-slot-context")
+if observed_names & set(slot_names):
+    names += slot_names
+    for name in slot_names:
+        assert f"S_SLOT_TIMING_COUNTS backend={name} entries=1622016 active=0" in lines
 assert observed_names == set(names)
 assert set(rows) == {(name, round) for name in names for round in range(33)}
 print(f"HPET, 4 vCPUs; paired {small}/{large} calls, {repeats} sub-batches, "

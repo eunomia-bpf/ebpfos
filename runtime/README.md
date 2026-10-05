@@ -347,6 +347,19 @@ runtime's lease tests check release without replaying the faulting body.
 
 ## Implemented BTF marshalling interface (S)
 
+Kernel `636e0e8a3` brings the context/direct-C slot's publication retry into
+line with native typed leases. A reader that loses count acquisition to
+binding retirement retries under the publication lock, rechecking its gate
+and native contract; the lock is released before BPF execution. The preceding
+single retry produced `-ESHUTDOWN` on raw calls and one counted native fallback
+in the full-BTF native entry. Four-vCPU KVM passes 512 replacements with three
+callers on each backend, exact entries and zero ordinary fallbacks, plus
+drain/resume and stale rollback. Argument layout, native lease/fault API,
+pointer ownership and the binding recipe are unchanged. Diagnostic native-slot
+costs measure **25.397 ns raw / 39.590 ns checked context**; overlapping controls
+establish no causal speedup. [S's result](../experiments/s-composed-perf/README.md#direct-slot-publication-retry-without-native-fallback-2026-10-05)
+records failures, stock correctness, timing and unchanged cohort counts.
+
 S's intermediate context-marshalling path uses a stable native-call entry from
 `include/linux/ebpfos_entry.h`. S owns the kernel slot and architecture
 marshalling; I owns LLVM entry generation and native call-site bindings.

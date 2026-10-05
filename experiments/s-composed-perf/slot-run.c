@@ -10,6 +10,7 @@
 #include <pthread.h>
 #include <sched.h>
 #include <stdbool.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -540,6 +541,96 @@ static void parallel(struct provider *p, unsigned mode)
     printf("S_SLOT_PARALLEL_PASS mode=%s workers=4 calls=262144 active=0 errors=0\n",
            mode ? "native-lease" : "context-slot");
 }
+struct rebind_caller { unsigned cpu, mode; uint64_t calls; };
+static atomic_bool rebind_stop;
+static pthread_barrier_t rebind_start;
+static void *rebind_thread(void *argument)
+{
+    struct rebind_caller *caller = argument;
+    pin(caller->cpu);
+    int status = pthread_barrier_wait(&rebind_start);
+    require(!status || status == PTHREAD_BARRIER_SERIAL_THREAD, "rebind barrier");
+    do {
+        struct s_slot_sample sample = call(caller->mode, 1024, S_SLOT_SAMPLE);
+        if (sample.error || sample.checksum != (uint64_t)s_slot_mix(sample.seed) * 1024)
+            printf("S_SLOT_RAPID_CALL_FAIL cpu=%u mode=%u error=%d calls=%u checksum=%llu\n",
+                caller->cpu, caller->mode, sample.error, sample.calls,
+                (unsigned long long)sample.checksum);
+        require(!sample.error && sample.checksum == (uint64_t)s_slot_mix(sample.seed) * 1024,
+                "rebind native result");
+        caller->calls += 1024;
+    } while (!atomic_load_explicit(&rebind_stop, memory_order_acquire));
+    return NULL;
+}
+static void context_rebind(bool tracing)
+{
+    enum { rounds = 8, replacements = 64 };
+    const char *path = tracing ? "/typed-scalar.o" : "/provider.o";
+    struct provider current = load(path, 1);
+    uint64_t epoch = 1, total = 0;
+    require(!publish(&current, 0, epoch), "rebind initial publish");
+    require(!ioctl(device, S_SLOT_NATIVE_PREPARE), "rebind native entry");
+    for (unsigned round = 0; round < rounds; round++) {
+        struct provider providers[replacements + 1];
+        providers[0] = current;
+        uint64_t before = info(&current).invocation_entries;
+        for (unsigned i = 1; i <= replacements; i++) providers[i] = load(path, 1);
+        struct rebind_caller callers[3] = {{.cpu=0,.mode=tracing ? 6 : 2},
+            {.cpu=2,.mode=tracing ? 6 : 3}, {.cpu=3,.mode=6}};
+        pthread_t threads[3];
+        atomic_store_explicit(&rebind_stop, false, memory_order_relaxed);
+        require(!pthread_barrier_init(&rebind_start, NULL, 4), "rebind start");
+        for (unsigned i = 0; i < 3; i++)
+            require(!pthread_create(&threads[i], NULL, rebind_thread, &callers[i]), "rebind create");
+        int status = pthread_barrier_wait(&rebind_start);
+        require(!status || status == PTHREAD_BARRIER_SERIAL_THREAD, "publisher barrier");
+        for (unsigned i = 1; i <= replacements; i++) {
+            require(!publish(&providers[i], epoch, epoch + 1), "rapid context publish");
+            epoch++;
+        }
+        atomic_store_explicit(&rebind_stop, true, memory_order_release);
+        uint64_t calls = 0, entries = 0;
+        for (unsigned i = 0; i < 3; i++) {
+            require(!pthread_join(threads[i], NULL), "rebind join");
+            calls += callers[i].calls;
+        }
+        require(!pthread_barrier_destroy(&rebind_start), "rebind destroy");
+        for (unsigned i = 0; i <= replacements; i++) {
+            struct ebpfos_ioc_admission_runtime_info state = info(&providers[i]);
+            require(!state.active_invocations, "retired context drain");
+            entries += state.invocation_entries;
+        }
+        entries -= before;
+        printf("S_SLOT_RAPID_REBIND backend=%s round=%u replacements=%u callers=3 calls=%llu entries=%llu fallbacks=%llu active=0 errors=0\n",
+            tracing ? "typed-context" : "raw-context", round, replacements,
+            (unsigned long long)calls, (unsigned long long)entries,
+            (unsigned long long)(calls - entries));
+        require(calls == entries, "publication causes no native fallback");
+        total += calls;
+        require(publish(&providers[0], epoch - 1, epoch + 1) == -1 && errno == ESTALE,
+                "rapid stale publication retains current route");
+        current = providers[replacements];
+        for (unsigned i = 0; i < replacements; i++) {
+            close(providers[i].grant);
+            bpf_object__close(providers[i].object);
+        }
+    }
+    uint64_t before = info(&current).invocation_entries;
+    struct s_slot_sample sample = call(6, 1000, S_SLOT_SAMPLE);
+    require(!sample.error && sample.checksum == (uint64_t)s_slot_mix(sample.seed) * 1000 &&
+            info(&current).invocation_entries == before + 1000, "stale rollback native calls");
+    require(!ioctl(device, S_SLOT_QUIESCE, &epoch), "rapid current epoch drain");
+    before = info(&current).invocation_entries;
+    sample = call(6, 1000, S_SLOT_SAMPLE);
+    require(!sample.error && sample.checksum == (uint64_t)s_slot_mix(sample.seed) * 1000 &&
+            info(&current).invocation_entries == before, "closed native fallback is not compiled");
+    require(!ioctl(device, S_SLOT_RESUME), "rapid current epoch resume");
+    sample = call(6, 1000, S_SLOT_SAMPLE);
+    require(!sample.error && info(&current).invocation_entries == before + 1000 &&
+            !info(&current).active_invocations, "resumed native entry");
+    printf("S_SLOT_RAPID_REBIND_PASS backend=%s replacements=%u callers=3 calls=%llu ordinary_fallbacks=0 intentional_fallbacks=1000 rollback=ESTALE drain=1 active=0\n",
+        tracing ? "typed-context" : "raw-context", rounds * replacements, (unsigned long long)total);
+}
 static void stages(struct provider *p)
 {
     static const char *const names[] = {
@@ -876,10 +967,25 @@ static void timing_entry_pair(const char *legacy, const char *null_aware)
         }
     }
 }
+static void timing_native_slot(struct provider *provider, const char *name)
+{
+    uint64_t before = info(provider).invocation_entries;
+    for (unsigned round = 0; round < TIMING_ROUNDS; round++)
+        for (unsigned pair = 0; pair < 2; pair++) {
+            unsigned count = (round % 2 == pair) ? 2048 : 4096;
+            timing_sample(name, 6, S_SLOT_SAMPLE, round, count);
+        }
+    struct ebpfos_ioc_admission_runtime_info counts = info(provider);
+    require(counts.invocation_entries - before == TIMING_ROUNDS * (2048 + 4096) * TIMING_REPEATS &&
+            !counts.active_invocations, "native slot timing exact entries");
+    printf("S_SLOT_TIMING_COUNTS backend=%s entries=%llu active=0\n", name,
+           (unsigned long long)(counts.invocation_entries - before));
+}
 static void timing_batches(void)
 {
     struct provider raw = load("/provider.o", 1);
     require(!publish(&raw, 0, 1), "timing raw publish");
+    require(!ioctl(device, S_SLOT_NATIVE_PREPARE), "timing full-signature slot entry");
     const char *names[] = {"gate-lease", "callbacks-indirect", "accounting", "step-scope", "jit", "callbacks-direct"};
     for (unsigned round = 0; round < TIMING_ROUNDS; round++) {
         for (unsigned pair = 0; pair < 2; pair++) {
@@ -889,6 +995,7 @@ static void timing_batches(void)
                 timing_sample(names[stage], stage, S_SLOT_STAGE, round, count);
         }
     }
+    timing_native_slot(&raw, "native-slot-raw");
     struct provider global = load("/export.o", 1);
     require(!publish(&global, 1, 2), "timing typed export publish");
     printf("S_SLOT_TIMING_SCOPE mode=native-lease-global needed=%d\n", scope_info(S_SLOT_OBJECT));
@@ -909,6 +1016,7 @@ static void timing_batches(void)
     printf("S_SLOT_TIMING_COUNTS backend=context entries=%llu active=%llu APIs=2\n",
            (unsigned long long)counts.invocation_entries,
            (unsigned long long)counts.active_invocations);
+    timing_native_slot(&context, "native-slot-context");
     timing_linked();
     puts("S_SLOT_TIMING_PASS failures=0 fallbacks=0 active=0 attach_links_on_entry=0");
 }
@@ -922,6 +1030,10 @@ int main(int argc, char **argv)
     require(ctl >= 0 && device >= 0, "devices");
     if (argc == 2 && !strcmp(argv[1], "--timing")) {
         timing_batches();
+        return 0;
+    }
+    if (argc == 2 && (!strcmp(argv[1], "--rebind-raw") || !strcmp(argv[1], "--rebind-context"))) {
+        context_rebind(!strcmp(argv[1], "--rebind-context"));
         return 0;
     }
     require(argc == 1, "arguments");

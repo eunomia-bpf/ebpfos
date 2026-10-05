@@ -6,8 +6,15 @@ result=${1:?raw result directory required}
 mkdir -p "$result"
 result=$(realpath "$result")
 work=$root/.build/tools/s-direct-slot
+mode=${S_SLOT_RUN_MODE:-}
+case "$mode" in
+    '') expected='S_SLOT_PASS' ;;
+    --rebind-raw|--rebind-context) expected='S_SLOT_RAPID_REBIND_PASS' ;;
+    *) echo "unsupported fixture mode: $mode" >&2; exit 2 ;;
+esac
 cp "$work/root/init" "$work/slot-image-init-previous"
 trap 'cp "$work/slot-image-init-previous" "$work/root/init"' EXIT
+printf '%s\n' "$mode" > "$work/root/slot-run-mode"
 cat > "$work/root/init" <<'INIT'
 #!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -17,7 +24,7 @@ cat > "$work/root/init" <<'INIT'
 /bin/busybox sleep 2
 echo "S_SLOT_KERNEL $(/bin/busybox uname -a)"
 echo "S_SLOT_CLOCK $(/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
-/bin/busybox env S_SLOT_TIMING=0 /slot-run
+/bin/busybox env S_SLOT_TIMING=0 /slot-run $(/bin/busybox cat /slot-run-mode)
 status=$?
 echo "S_SLOT_GUEST_EXIT status=$status"
 /bin/busybox sleep 2
@@ -37,5 +44,5 @@ set -e
 printf '%s\n' "$status" > "$result/qemu-exit.txt"
 test "$status" -eq 0
 rg -q '^S_SLOT_GUEST_EXIT status=0' "$result/console.log"
-rg -q '^S_SLOT_PASS' "$result/console.log"
+rg -q "^$expected" "$result/console.log"
 rg '^S_SLOT_(CENSUS|PASS|GUEST_EXIT|PARALLEL_PASS|DRAIN_PASS|POINTER_CHANNEL)' "$result/console.log"
