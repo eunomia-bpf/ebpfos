@@ -3,10 +3,6 @@
 - C++ cut resolves direct and indirect native imports, source fallbacks and
   verified component providers; C++ BTF authority emits kfunc and M3 scalar
   field tables. Kernel consumes generated syscall and tracing kfunc includes.
-- New non-sleeping tracing set: four typed imports across nine cut sites on
-  `de109b8a1`. A matching-BTF kernel variant retained one; four-vCPU KVM
-  denied ordinary load and admitted the component probe. Raw:
-  `results/u-import-audit-20261005/`; details: `TRACING-IMPORTS.md`.
 - C++ dead-extern cleanup removed 24/24 metadata-only missing VAR first
   barriers in a paired KVM round, with zero admission gain. Raw:
   `results/u-unused-extern-2-20261005/`; see `UNUSED-EXTERNS.md`.
@@ -27,8 +23,16 @@
   `shmem_getattr` moves from FWD argument-size failure to typed container
   offset rejection. Raw: `results/u-c58-btf-{before,after,outer}-20261005/`;
   see `DEFINITION-RECORDS.md`.
-- Current canonical a306 cohort is 1,020 functions, with no completed matching
-  round. Latest completed 5ed round: 730 compiled, 12 admitted, 11 running;
-  this selected c58 step does not measure a full-cohort change.
-- Next: resolve missing native VAR BTF generically, then the cut's unavailable
-  imports without changing stock verifier limits.
+- Tracing L1 non-sleeping effects and C++ cut authority now feed the native
+  image's standard kfunc sets. Paired four-vCPU load probes admit both an
+  existing L1 effect and a generated scalar import only as components.
+  Raw: `results/u-tracing-{nonsleep,generated}-20261005/`;
+  see `TRACING-CUT-AUTHORITY.md` for the 216-row audit.
+- Matching-source 12cafe KVM: 145/1,004 compiled, 22 admitted/substituted,
+  18 clean running, 6,177 compiled calls. Permission first barriers 3;
+  unavailable imports at extraction 824; typed container offsets 21. Raw:
+  `results/u-12cafe-native-20261005/`. The 5ed 730/12/11 and 216 permission
+  rows use different source/runtime inputs, so their delta is not paired.
+- Current canonical 26081 cohort is 991 functions, unmeasured by this lane.
+- Next: two non-sleeping TSC permission rows, then missing VAR BTF and
+  unavailable native import contracts without weakening verifier semantics.

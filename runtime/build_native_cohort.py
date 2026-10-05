@@ -18,6 +18,8 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--registry-plugin', type=Path, required=True)
+    parser.add_argument('--imports-include', type=Path,
+                        help='C++ authority include for this image and program type')
     args = parser.parse_args()
     cfg = json.loads(args.config.read_text())
     manifest = args.manifest or Path(cfg.get('canonical_manifest',
@@ -61,6 +63,15 @@ def main():
     env.pop('EBPFOS_ROUTE_TYPED_ORACLE', None)
     base = ['nice', '-n', '10', 'make', '-C', str(source), 'O=' + str(output), 'LLVM=1',
             'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh')]
+    if args.imports_include:
+        include = args.imports_include.resolve()
+        if not include.is_file():
+            raise ValueError('native import authority include is missing')
+        hook = {'SYSCALL': 'EBPFOS_CUT_IMPORTS_INCLUDE',
+                'TRACING': 'EBPFOS_CUT_TRACING_IMPORTS_INCLUDE'}.get(cfg.get('program_type'))
+        if not hook:
+            raise ValueError('no native import kfunc set for this program type')
+        base.append(hook + '=' + str(include))
     commands = [base + ['olddefconfig'],
                 base + ['-j4', 'prepare'],
                 base + ['M=' + str(owner), 'cohort_bindings.o'],

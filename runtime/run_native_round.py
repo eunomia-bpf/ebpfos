@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -41,16 +42,44 @@ def main():
             subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
 
     if not args.report_only:
-        run('runtime/build_native_cohort.py',
-            ['--config', source_config, '--work', work / 'native', '--out', out / 'native',
-             '--registry-plugin', compiler / 'route_registry.so'], 'native-driver.log')
+        include = None
+        if cfg.get('cut_authority') and cfg.get('program_type') in ('SYSCALL', 'TRACING'):
+            bootstrap = work / 'authority-bootstrap'
+            bootstrap_out = out / 'authority-bootstrap'
+            run('runtime/unified_cohort.py',
+                ['--config', source_config, '--work', bootstrap,
+                 '--out', bootstrap_out, '--phase', 'extract'], 'authority-bootstrap.log')
+            include = work / 'authority-bootstrap.inc'
+            shutil.copyfile(bootstrap / 'native-imports.inc', include)
+            shutil.copyfile(bootstrap / 'native-authority.tsv',
+                            bootstrap_out / 'native-authority.tsv')
+            shutil.rmtree(bootstrap)
+
+        def build_native():
+            run('runtime/build_native_cohort.py',
+                ['--config', source_config, '--work', work / 'native', '--out', out / 'native',
+                 '--registry-plugin', compiler / 'route_registry.so',
+                 *(['--imports-include', include] if include else [])], 'native-driver.log')
+
+        build_native()
         native = work / 'native/kernel-build'
         runtime_config = work / 'runtime-config.json'
-        run('runtime/prepare_native_runtime.py',
-            ['--config', source_config, '--native-build', native, '--btf-tool', args.btf_tool,
-             '--metadata', work / 'runtime-inputs', '--output', runtime_config],
-            'runtime-inputs-driver.log')
-        for phase in ('extract', 'build', 'admit'):
+        for attempt in range(3 if include else 1):
+            run('runtime/prepare_native_runtime.py',
+                ['--config', source_config, '--native-build', native, '--btf-tool', args.btf_tool,
+                 '--metadata', work / 'runtime-inputs', '--output', runtime_config],
+                'runtime-inputs-driver.log')
+            run('runtime/unified_cohort.py',
+                ['--config', runtime_config, '--work', units, '--out', out,
+                 '--phase', 'extract'], 'extract-driver.log')
+            if not include or include.read_bytes() == (units / 'native-imports.inc').read_bytes():
+                break
+            if attempt == 2:
+                raise RuntimeError('native import authority did not converge with runtime BTF')
+            include = work / ('authority-round-' + str(attempt + 1) + '.inc')
+            shutil.copyfile(units / 'native-imports.inc', include)
+            build_native()
+        for phase in ('build', 'admit'):
             run('runtime/unified_cohort.py',
                 ['--config', runtime_config, '--work', units, '--out', out, '--phase', phase],
                 phase + '-driver.log')
