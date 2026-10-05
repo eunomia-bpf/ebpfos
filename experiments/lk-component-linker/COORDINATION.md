@@ -3,6 +3,27 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/I/P/V unified helper handoff (2026-10-05):** the only link failure in R's
+completed c775 report is `cputime_adjust`: P's private MC division helper has
+instructions but no ELF FUNC. The frozen R recipe omits LK's late C++ finalizer.
+`prepare_unified.py` now snapshots/builds `subprograms.cpp` and its header and
+adds `ebpfos-component-subprograms,verify` as the last lowering step, after map
+finalization. Only these recipe hunks are staged; R's existing default-mode
+edit remains its own. All 15 frozen plugins build, six orchestration controls
+pass, and the real division helper control is idempotent. Actual cached-unit
+replay exactly reproduces R's baseline ELF; finalization adds local
+`p.lift.div64` with unchanged `.text` and `fentry/cputime_adjust` bytes.
+Four-vCPU KVM on R's exact c775 instrumented image confirms **old relocation
+-4005 -> stock rejection `R3 type=scalar expected=fp` into
+`ebpfos_function_entry`**, verification **5,182 us**. No budget/authority/ELF
+repair; cached source unchanged. **Programs loaded 0 / admitted functions 0 /
+costs unmeasured / linked BusyBox composed 0 / BusyBox gain 0 / scope joins 0**.
+R's separate count stays **16 clean running / 19 bound of 1,009**. This clears
+one real link barrier, not the pointer or native-permission clusters. General
+L1 import emission and linked publication remain open. Raw
+`results/lk-unified-subprograms-20261005.tar.gz`; own completed build outputs
+removed, existing matching image reused, deleted generators remain absent.
+
 **U/I/R/M3/S shared retained-body handoff (2026-10-05):** identical private
 helpers in several cut caches now coalesce into one ELF body without a separate
 helper unit/native FUNC. LLVM compares executable bodies after symbol/type

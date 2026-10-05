@@ -6,6 +6,51 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Unified recipe retains compiler-private helper symbols (2026-10-05)
+
+R's completed c775 end-to-end report has one link failure: `cputime_adjust`,
+where libbpf returns `-4005` while relocating calls. Its object contains P's
+private MC division helper instructions without an ELF FUNC at that target.
+The component build already runs LK's source-level C++ finalizer, but the
+prepared unified per-function recipe did not. Preparation now snapshots and
+builds that same plugin/header and invokes it last, after map finalization and
+before native entry ABI validation/codegen. No product code is generated or
+rewritten by Python, and no emitted ELF is repaired.
+
+A real cached-unit replay using R's frozen c775 compiler recipe reproduces
+the recorded baseline **ELF exactly** (SHA-256
+`c2ba0d62253387eb0eb3209902c3013c43b37550c319359d23a95f372486086a`).
+Finalization adds local `p.lift.div64` and static lowered-ABI BTF while leaving
+the `.text` and `fentry/cputime_adjust` executable sections **byte-for-byte
+unchanged**. Source cache unchanged. All **15 frozen compiler plugins** build
+through preparation; six orchestration controls and the idempotent MC helper
+symbol/BTF control pass. The replay using the freshly prepared plugin matches
+the exact object already loaded in the guest.
+
+Real **four-vCPU / 3-GiB KVM** on R's matching c775 native image, Linux
+**7.1.8 #1**, LLVM **18.1.3**, guest libbpf **v1.8**, component flags **1024**,
+confirms the original relocation failure. The finalized object clears that
+barrier and the stock verifier rejects **`R3 type=scalar expected=fp`**, followed
+by **`Caller passes invalid args into func#1 ('ebpfos_function_entry')`**.
+Verification time **5,182 us**; final load wall time **9,505,059 ns** is one
+diagnostic sample. No program is admitted, invoked or published. The private
+helper remains caller-context/static; source/global entry policy is unchanged.
+No scope pairs are joined by this per-function diagnostic.
+
+**Programs loaded 0 / admitted functions 0 / per-call costs unmeasured /
+linked BusyBox composed 0 / BusyBox gain 0**. R's completed count remains
+**16 clean running / 19 bound / 17 exercised of 1,009**. This removes the one
+observed link barrier; it does not fix the larger native-permission or pointer
+clusters. General L1 import emission and full linked publication remain open.
+
+Raw `results/lk-unified-subprograms-20261005.tar.gz` retains both exact objects,
+compiler/configuration logs, executable-byte comparison, fresh preparation and
+controls, and the matching-image guest console/commands/hash. Image SHA-256:
+`182a3e9a3359f254540456d05a26ae58e734f57cd43dcca5b6182046cf1e08d5`.
+Existing R image/caches reused read-only; completed LK host/guest build outputs
+removed and results compressed. R's pre-existing preparation default-mode hunk
+is left unstaged. No removed producer restored/called or verifier/kernel change.
+
 ## Shared private bodies coalesce across entry caches (2026-10-05)
 
 Two real U cut units retain the same helper whose image address lacks native

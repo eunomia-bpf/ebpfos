@@ -19,6 +19,7 @@ PASSES = {
     'route_registry': 'function_route/route_registry.cpp',
     'route_globals': 'function_route/route_globals.cpp',
     'btf_types': 'btf_type_pass.cpp',
+    'subprograms': 'component_link/subprograms.cpp',
 }
 
 
@@ -72,7 +73,7 @@ def prepare(args):
         (build / name).write_bytes(subprocess.check_output(['git', 'show', revision + ':' + source], cwd=ROOT))
     for source in ('plan/asm_lifter.h', 'plan/koperation_data.h',
                    'plan/loop_iterators.h', 'function_route/route_btf.h',
-                   'function_route/route_result_types.h'):
+                   'function_route/route_result_types.h', 'component_link/subprograms.h'):
         copy('tools/componentizer/' + source, Path(source).name)
     copy('tools/componentizer/function_route/route_btf.h', 'function_route/route_btf.h')
     for name, source in PASSES.items():
@@ -206,6 +207,11 @@ def prepare(args):
     if args.entry_mode == 'typed-export':
         cfg['steps'].append({'stage': 'lower', 'plugins': [plugin('route_publish')],
                              'passes': 'ebpfos-route-finalize-maps,verify'})
+    # Lowering can introduce private direct-call helpers. Retain their ELF
+    # FUNC symbols and caller-context BTF before codegen, as component linking
+    # already does; an omitted symbol stopped cputime_adjust at relocation.
+    cfg['steps'].append({'stage': 'lower', 'plugins': [plugin('subprograms')],
+                         'passes': 'ebpfos-component-subprograms,verify'})
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(cfg, indent=2) + '\n')
     (build / 'revision.txt').write_text(revision + '\n')

@@ -75,6 +75,17 @@ lowered-ABI BTF. Static verification keeps caller facts; executable bodies are
 unchanged. Existing producer-supplied signatures retain their types and gain
 missing parameter names required by kernel BTF. Other helper ABI shapes need
 producer metadata; this pass does not recover native pointer interfaces.
+The prepared unified recipe builds this same C++ plugin from its frozen
+revision and runs it after map finalization, before entry ABI validation and
+codegen. R's recorded `cputime_adjust` object omitted the MC division helper's
+symbol and failed call relocation. Finalization preserves both executable
+sections byte for byte and exposes its actual stock pointer-argument rejection;
+it does not gain admission. `test-unified-subprograms.py --config RECIPE --units
+UNITS --function NAME --plugin PLUGIN --work BUILD --out RESULTS
+[--reference-object RECORDED-OBJECT]` rebuilds that real cached unit with and
+without the finalizer, compares executable bytes and added local symbols, and
+optionally requires exact reproduction of the recorded ELF. This is a host
+compiler diagnostic; matching-image KVM supplies actual load verdicts.
 `link.cpp` applies it during extraction; the late standalone invocation catches
 helpers introduced by lowering. `build-component.py` launches that invocation
 automatically (`--subprograms-plugin` overrides its sibling-plugin default).
