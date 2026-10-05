@@ -195,9 +195,9 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit 12cafedb2 --jobs 2 \
-  --pin /workspaces/canonical/20261005-12cafedb2 \
-  --out results/m2-repin-12cafe-20261005
+  --work .build/m2-canonical-de109 --commit 26081f95a --jobs 2 \
+  --pin /workspaces/canonical/20261005-26081f95a \
+  --out results/m2-repin-260-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR

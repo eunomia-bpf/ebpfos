@@ -86,3 +86,5 @@ set -e
 printf '%s\n' "$status" > "$raw/qemu-exit.txt"
 test "$status" -eq 0
 grep -q '^F_GUEST_END' "$raw/guest-wire.log"
+rm -rf "$root"
+rm -f "$work/initramfs.cpio.gz"

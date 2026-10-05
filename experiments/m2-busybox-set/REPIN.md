@@ -1,4 +1,62 @@
-# Current canonical input handoff: 12cafedb2 with native-variable BTF
+# Current canonical input handoff: 26081f95a
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-26081f95a/`, kernel
+`26081f95a6968db2e97d83665eb1436755f3baf5`, LLVM 18.1.3, stock Linux 7.1.8.
+Four-vCPU KVM trace: **991 functions / 106,078 calls**, exact and lossless,
+matching 20,953 IR definitions. Image, linked IR, full map, BTF, config,
+raw trace, actual features/symbols/native BTF functions/operation IDs and
+cc0b libbpf remain on PVC. Fault/typed lease/context/reference services are
+present; services.tsv records actual IDs. Native-variable BTF stays at
+8,815 VARs / ten DATASECs, I 3be0319b / pahole v1.31. No native tracing-import
+authority table is generated. Prior cohort: cohorts/1004-12cafedb2/.
+
+All **730 unchanged 5ed/82dea67e real-entry objects** reach stock-load
+outcomes: **14 admitted, 96 BTF-resolution, 619 verifier/load rejections,
+one libbpf call relocation** (cputime_adjust); zero ELF opens fail, zero
+pending cases, complete guest end / QEMU 0. Resolution remains 44 type
+mismatches/43 missing variables/nine missing functions; native permission 294.
+Compared with 12cafe: compiled+0/admissions+0/resolve+0/load+0. Two first classes
+swap: __default_send_IPI_dest_field other->KOperation permission;
+flush_tlb_one_user KOperation permission->other. Descriptor IDs shifted:
+INVLPG 32941 / compiler_barrier 32938 / current_task 32940. No body is bound or
+executed in this control, no source proof/semantic gain is inferred.
+
+Current 991-root projection: 988 producer rows/727 emitted/14 admissions,
+five producer roots excluded, three missing new roots (init_once.15491,
+rcu_accelerate_cbs_unlocked, set_root.14220). First stages617 load / 95 resolve /
+141 codegen / 63 entry / 45 link / 11 extract / two lower; 292 native permission.
+Hubs _raw_spin_lock 29 and _raw_spin_lock_irqsave 9 native permission;
+jiffies 15 / phys_base 7 missing VAR BTF. Every original failure and scoped
+projection is archived in results/m2-repin-260-20261005.tar.gz.
+
+Latest completed main count stays **11/993 on the frozen 5ed native image**:
+730 emitted/12 admitted-substituted-exercised; sigaction_compat_abi's 17 native
+fallbacks exclude it from running. Identical stdout, first divergence-1,
+1,241 compiled calls; trace share/import counts unmeasured. 260 composition
+is unmeasured. Arena compat isolates, not verifies. R's active a306 native
+round retains its frozen inputs; use this pin for the next source/native
+recipe. P 3297336a and V d4d3c202 are not in the old 82dea67e object batch.
+S's later 983303c45 kernel landing is outside this frozen measurement.
+
+## Disk cleanup and repeatability
+
+Before building, removed obsolete .build/m2-unified (including old rootfs,
+IR/compiler snapshots), m2-busybox-canonical and m2-boot-features-20261004.
+The retired cache's actual image was already preserved in the f696 PVC pin;
+no historical 999 matching-image claim is made from the reused cache.
+Compressed completed 4bce/12cafe/current evidence; about 1.3 GiB reclaimed,
+19 GiB free after pre-build cleanup. Only one active M2 minimal build remains.
+Published canonical inputs and R's 730 exact objects are retained.
+Trace/load scripts now remove successful rootfs/initrd outputs themselves;
+this trace and all 730 loads verify cleanup as well as guest completion.
+Raw cleanup.json records actual paths. Large image/IR inputs stay on PVC.
+All 49 reporter tests pass after another lane fixed its concurrent test typo;
+M2 did not stage that lane's reporter/test edits. 0/82 removed generators
+present; none restored/copied/called. Python orchestrates/reports only.
+
+# Previous canonical input handoff: 12cafedb2
+
 
 R, I, S, P, U, Q, V and LK: canonical.json selects
 `/workspaces/canonical/20261005-12cafedb2/`, kernel

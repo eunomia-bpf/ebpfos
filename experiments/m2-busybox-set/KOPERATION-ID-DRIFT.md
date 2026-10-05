@@ -50,3 +50,12 @@ PVC koperation-ids.tsv. The stock control admits fourteen (+2 I/O service
 permission changes), but executes/binds no provider. Before composition,
 compile with that runtime's BTF/addresses/operation IDs; no ELF patch or new
 identity gate is added, and load alone establishes no semantics.
+
+## 260 export-tag refresh
+
+Same730 object load:14 admissions remain unchanged. Actual IDs move to
+INVLPG32941/compiler_barrier32938/current_task32940. First failures swap
+for __default_send_IPI_dest_field (other->permission) and flush_tlb_one_user
+(permission->other). Both remain rejected, and no body executes. Raw
+results/m2-repin-260-20261005.tar.gz retains original failures and changes;
+use the executed image's IDs when compiling fresh, without ELF rewriting.

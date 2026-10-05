@@ -1642,3 +1642,51 @@ tests pass; 0/82 removed Python generators present, none restored/copied/called.
 Python only orchestrates C/C++/Kbuild and consumes structured metadata/logs.
 Completed own rootfs/initrd/LTO outputs removed; no shared kernel edit copied
 or gitlink staged. This step publishes measurement, not a compiler gain.
+
+## 2026-10-05: disk cleanup, 260 pin and unchanged 730-object round
+
+Before building, removed obsolete owned .build/m2-unified (1.2 GiB including
+old stock17c rootfs and retired compiler/IR copies), m2-busybox-canonical
+(142 MiB) and m2-boot-features-20261004. The retired cache image/IR duplicated
+retained f696 PVC inputs; no 999-cohort matching claim follows from that
+reused cache. Compressed completed 4bce/12cafe results and this round.
+About 1.3 GiB reclaimed; 19 GiB free before building. One active M2 build
+and R's exact 730 objects remain. Trace/load runners now remove successful
+rootfs/initrd outputs; verified by this real trace and 730-case KVM load.
+
+Frozen kernel 26081f95a6968db2e97d83665eb1436755f3baf5 (LK export-tag lookup),
+LLVM 18.1.3, stock Linux 7.1.8, pahole 1.31/global_var: persistent inputs
+/workspaces/canonical/20261005-26081f95a/. BTF has 8,815 VARs/ten DATASECs.
+Four-vCPU KVM trace: 991 functions / 106,078 calls, exact against 20,953 IR
+records; CPU counts 57171/7462/24809/16636, zero overrun/drop/unmatched.
+Booted image hash equals the pin. Only committed source is archived; no
+shared kernel source, gitlink or verifier edit is staged by M2.
+
+All 730 unchanged 5ed/82dea67e real-entry objects reach stock outcomes:
+14 admitted, 96 resolve, 619 verifier/load failures, one libbpf relocation
+(cputime_adjust), zero ELF opens/pending, QEMU 0 and complete guest end.
+Versus 12cafe: compiled +0 / admitted +0 / resolve +0 / load +0. First classes
+swap for __default_send_IPI_dest_field (other -> KOperation permission) and
+flush_tlb_one_user (permission -> other). Current IDs: INVLPG 32941,
+compiler_barrier 32938, current_task 32940. Native permission 294; missing
+fault service zero. No provider binds/executes, no semantic/source-proof gain.
+
+Canonical 991 projection: 988 rows / 727 emitted / 14 raw admissions,
+five excluded, three pending roots (init_once.15491, rcu_accelerate_cbs_unlocked,
+set_root.14220). Stages: load 617, resolve 95, codegen 141, entry 63, link 45,
+extract 11, lower two. Native permission 292. Hubs: _raw_spin_lock 29 and
+_raw_spin_lock_irqsave nine permission; jiffies 15 and phys_base seven missing
+VAR BTF. Frozen-producer stages: 619/96/141/65/45/11/2, 14 pending substitution.
+Case originals, clusters, changes and cleanup paths:
+results/m2-repin-260-20261005.tar.gz. No fresh source rebuild is claimed.
+Latest completed main count remains 11/993 on R's 5ed native runtime:
+730 compiled / 12 admitted/substituted/exercised, 1,241 compiled calls,
+17 fallbacks from one excluded provider, identical stdout. This pin's
+running/share/imports are unmeasured. R's active a306 native round and later
+P/V/S landings retain separate inputs; S 983303c45 is outside this round.
+
+The initial concurrent 49-test reporting suite had one NameError in a new
+R test; that lane fixed it before final validation. Final 49 tests pass.
+M2 did not edit/stage R's reporter/test work. Snapshot: 0/82 deleted generators
+present; none restored/copied/called. Python only orchestrates/reports/tests;
+code production is C++/C/Kbuild. No new composed execution is claimed.

@@ -346,3 +346,11 @@ reports/orchestration. Removed paths 0/82; none restored/copied/called.
 Concurrent plan.py changes inspected are report wording, not production.
 Raw results/m2-repin-12cafe-20261005/; current stock admissions are 14, but
 running remains unmeasured on this pin. Latest completed native count is 11.
+
+260 pin/730-object load and owned disk cleanup: 0/82 removed paths present;
+no restored/copied/called generators. Successful rootfs/initrd removal is
+shell orchestration; code production remains C++/C/native Kbuild. Current
+metadata/reporting snapshots and every case are archived as
+results/m2-repin-260-20261005.tar.gz. Forty-nine reporting tests pass after
+another lane corrected a transient NameError in its new test; those edits
+are not staged by M2. No new composed execution is claimed.

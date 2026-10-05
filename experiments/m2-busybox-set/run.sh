@@ -60,4 +60,6 @@ set -e
 printf '%s\n' "$rc" > "$run/qemu-exit.txt"
 grep -q BUSYBOX_TEST_DONE "$run/console.log"
 grep -q '^TRACE_DATA_END' "$run/console.log"
+rm -rf "$run/rootfs"
+rm -f "$run/initramfs.cpio.gz"
 echo "BUSYBOX_TRACE_PASS $run"
