@@ -338,3 +338,11 @@ no restored/copied/called generators. Publisher copies the validated raw
 trace to the PVC and reports exact joins; it emits no source, IR or BPF code.
 The I global-variable BTF wrapper is native pahole, not Python. Raw snapshot
 and reports: results/m2-repin-4bce-20261005/. All 48 reporting tests pass.
+
+12cafe refresh uses committed I 3be0319b's native pahole encoder wrapper and
+normal upstream Kbuild. Python generates no code or ELF metadata. Matching
+trace, structured BTF kind counts and unchanged 730-object KVM reload are
+reports/orchestration. Removed paths 0/82; none restored/copied/called.
+Concurrent plan.py changes inspected are report wording, not production.
+Raw results/m2-repin-12cafe-20261005/; current stock admissions are 14, but
+running remains unmeasured on this pin. Latest completed native count is 11.

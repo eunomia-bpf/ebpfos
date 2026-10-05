@@ -39,3 +39,14 @@ loss is inferred from this metadata drift. Raw case and unchanged-object
 comparison: results/m2-repin-a306-20261005/current/flush_tlb_one_user.log
 and current/report/changes.tsv. The actual a306 descriptor table is retained
 at /workspaces/canonical/20261005-a306306fe/koperation-ids.tsv.
+
+## 12cafe native-global BTF refresh
+
+I's native-variable encoder changes descriptor numbering again: the matching
+12cafe image reports INVLPG 32940, compiler_barrier 32937, current_task 32939.
+The unchanged 5ed batch has eighteen first KOperation permission rejections.
+Raw results/m2-repin-12cafe-20261005/ retains every diagnostic and actual
+PVC koperation-ids.tsv. The stock control admits fourteen (+2 I/O service
+permission changes), but executes/binds no provider. Before composition,
+compile with that runtime's BTF/addresses/operation IDs; no ELF patch or new
+identity gate is added, and load alone establishes no semantics.

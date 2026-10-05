@@ -1593,3 +1593,52 @@ path in the manifest. Verified by this real join and matching hashes. Forty-eigh
 reporting tests pass; deleted production Python paths present0/82, no calls or
 restoration. Reused two-job private Kbuild; removed completed own load/trace
 rootfs/initrd/LTO temporary outputs. No shared source/kernel gitlink staged.
+
+## 2026-10-05: 12cafe native-variable BTF pin and 730-object load
+
+While the 4bce control ran, I 3be0319b enabled its pahole v1.31 global_var
+encoder (generic native ELF-storage/duplicate-placement fix) in the canonical
+builder; kernel 12cafedb2a102bee1fe478a29bc226a4dee42718 registered nonsleeping
+L1 effects for tracing. Refreshed the same private two-job Kbuild once more.
+All inputs are /workspaces/canonical/20261005-12cafedb2/. Native BTF has
+8,815 VARs / ten DATASECs. Four-vCPU KVM trace exact-joins 1,004 functions /
+110,667 calls to 20,953 IR defs; CPUs8501/49957/18318/33891, zero losses.
+The actual booted-image hash equals the pin. Raw trace persists on PVC.
+
+The same 730 emitted 5ed/82dea67e objects, never patched/rebuilt/attached,
+all reach stock-load outcomes: admitted14, resolve96, verifier619, late
+libbpf link-relocation1 (cputime_adjust), ELF-open0, pending0, QEMU0/guest end.
+Against 4bce: compiled+0, admissions+2, resolve-212, verifier+210; 271 first
+outcomes move. New admissions io_serial_in/io_serial_out previously stopped
+at denied I/O effects; new L1 tracing registration removes that boundary.
+BTF encoder/registrations/runtime IDs all changed, so the two admissions are
+not attributed solely to BTF. Missing variable first failures296->43, mismatch
+12->44, newly exposed missing functions9; permission210->294. No missing
+fault-service failure remains. No native provider is bound or executed;
+operation descriptor IDs changed again, INVLPG32940/compiler_barrier32937.
+No source proof, semantic gain or composed delta follows from this control.
+
+Full frozen-producer stages: load619/resolve96/codegen141/entry65/link45/
+extract11/lower2, fourteen pending substitution. Load classes: native permission
+294, other/interleaved162, container offsets65, KOperation permission18,
+call ABI15, readonly12, scalar dereference11, incomplete BTF9, pointer/int9,
+bounds7, unknown effect pointers6, scalar/pointer5, global ABI3, nullable RCU2,
+nullable pointer1. Hubs _raw_spin_lock29, _raw_spin_lock_irqsave9 (permission),
+jiffies15, phys_base7 (variable BTF). Full current/report preserves each case.
+Projection onto the new 1,004 roots: 990 producer rows/730 emitted/14 raw
+admissions; three excluded roots, fourteen missing new roots. First stages:
+load619/resolve96/codegen140/entry63/link45/extract11/lower2. Original source
+ABI/native addresses/descriptor IDs remain 5ed; no fresh source build claimed.
+
+Latest completed end-to-end count remains 11/993 on R's instrumented 5ed
+runtime: 730 compiled/12 stock admitted/substituted/exercised, one of twelve
+has 17 native fallbacks and is excluded. Stdout identical, first divergence-1,
+1,241 compiled calls; call share/native-import count unknown. 12cafe running
+is unmeasured. A later LK 26081f95a export-tag kernel commit is outside this
+frozen round. R's already active a306 native round retains its inputs.
+Raw results/m2-repin-12cafe-20261005/ and PVC services/metadata identify the
+new inputs for the next matching-source native round. Forty-eight reporter
+tests pass; 0/82 removed Python generators present, none restored/copied/called.
+Python only orchestrates C/C++/Kbuild and consumes structured metadata/logs.
+Completed own rootfs/initrd/LTO outputs removed; no shared kernel edit copied
+or gitlink staged. This step publishes measurement, not a compiler gain.

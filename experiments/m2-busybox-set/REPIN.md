@@ -1,4 +1,69 @@
-# Current canonical input handoff: 4bce8dbbb
+# Current canonical input handoff: 12cafedb2 with native-variable BTF
+
+R, I, S, P, U, Q, V and LK: canonical.json selects
+`/workspaces/canonical/20261005-12cafedb2/`, kernel
+`12cafedb2a102bee1fe478a29bc226a4dee42718`, LLVM 18.1.3, stock Linux 7.1.8.
+Four-vCPU KVM lossless trace: **1,004 functions / 110,667 calls**, exact
+joins to 20,953 matching IR definitions. Image, IR, full map, native BTF,
+config, raw trace, actual guest features, symbols, native BTF functions,
+KOperation IDs and cc0b libbpf all remain on the PVC. Fault/typed lease/
+context/reference services are present; services.tsv retains actual IDs.
+No generated native tracing-import authority table is supplied.
+
+This matching build incorporates I 3be0319b's global-variable pahole encoder:
+**8,815 VARs / ten DATASECs** (structured bpftool BTF metadata diagnostic),
+pahole v1.31 with the native storage/duplicate-placement patch. Kbuild, not
+ELF rewriting, emits metadata; the image boots and all stock cases complete.
+The previous 997-root 4bce cohort is archived in cohorts/997-4bce8dbbb/.
+A later LK 26081f95a kernel landing is outside this frozen round.
+
+## Same 730-object control: where failures move
+
+All **730 exact real-entry objects** from R's frozen 5ed/82dea67e batch reload
+without patch/rebuild/attachment: **14 admitted, 96 BTF-resolution, 619
+verifier**, plus one libbpf link-relocation failure; no ELF opens fail, no missing/pending case, four-vCPU KVM/QEMU 0.
+Resolution: 44 type mismatches, 43 missing variable BTF, nine missing function
+BTF. Native permission rejects 294; KOperation permission 18. Missing fault
+service count zero. Every raw case and producer recipe is retained under
+results/m2-repin-12cafe-20261005/.
+
+Against the same objects on 4bce: compiled +0, raw admissions +2,
+BTF-resolution -212, verifier +210; 271 first outcomes change. The newly
+admitted io_serial_in/out formerly stopped at the L1 I/O kfunc permission
+boundary; kernel 12cafe registers nonsleeping effects for tracing. These
+admissions are not a composed gain, and no source-typing/semantic proof is
+inferred from a cross-image load. The BTF encoder and registrations both
+changed. Operation IDs now differ, e.g. INVLPG 32940 vs old producer IDs;
+recompile against the actual executed image before composing.
+
+Largest current first-load hubs: _raw_spin_lock 29 and _raw_spin_lock_irqsave
+nine native permission; jiffies 15 and phys_base seven missing variable BTF.
+I/U/V: full per-root original diagnostics, first classes, hubs and changed
+outcomes are in current/report/. New canonical projection: **990 compiler
+rows / 730 emitted / 14 admissions**, 14 roots pending build, three producer
+roots outside trace. First stages load619/resolve96/codegen140/entry63/link45/
+extract11/lower2. Missing current roots: __put_task_struct,
+__put_task_struct_rcu_cb, add_timer_on, arch_release_task_struct,
+bpf_task_storage_free, crng_fast_key_erasure, exit_creds, free_task,
+mix_interrupt_randomness, mix_pool_bytes, rcu_watching_snap_save,
+set_root.14219, task_work_cancel_match, task_work_match. This projection is
+not a matching-source rebuild. Full projection/report/ keeps exclusions.
+
+Latest completed unified headline remains **11/993 on 5ed**: 730 compiled /
+12 admitted/substituted/exercised, one sigaction_compat_abi with 17 fallbacks
+excluded from running, identical stdout, 1,241 compiled calls, first divergence
+-1. Trace-call share/native imports unmeasured; 12cafe composition unmeasured.
+Arena compat isolates, not verifies. R's in-progress a306 native round retains
+its frozen inputs; use this pin for the next fresh source/native recipe.
+
+Raw pin/build/features/trace/load and every first-stage case:
+results/m2-repin-12cafe-20261005/. One private incremental two-job Kbuild is
+reused. Large inputs stay on the PVC; completed own rootfs/initrd/LTO outputs
+removed. 48 reporting tests pass; 0/82 deleted generators present and none
+restored/copied/called. Python orchestrates C/C++/Kbuild and reports records.
+
+# Previous canonical input handoff: 4bce8dbbb
+
 
 R, I, S, P, U, Q, V and LK: canonical.json selects
 `/workspaces/canonical/20261005-4bce8dbbb/`, kernel
