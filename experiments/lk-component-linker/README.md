@@ -234,6 +234,29 @@ Placement requires a matching image, recorded stable clock and complete sample
 ranges. No negative sample or outlier is discarded. Report these as instrumented
 call-plus-body estimates; S's scalar reference is a separate measurement.
 
+Component extraction can consume I's whole-kernel candidate metadata, which
+must be computed before discarding outside function bodies:
+
+```sh
+opt -load-pass-plugin=.build/r-f696-route/callback-entry/indirect.so \
+  -passes=ebpfos-indirect-candidates,verify \
+  /workspaces/canonical/20261004-f696333e3/linked-ir.bc \
+  -o .build/lk-component-linker/current-image/candidates.bc
+```
+
+Pass `--source-ir .build/lk-component-linker/current-image/candidates.bc` and
+`--indirect-plugin .build/r-f696-route/callback-entry/indirect.so` to `route.py`
+or `cohort.py`. The extractor preserves the candidate metadata; dispatch uses
+the existing compiler pass. No unlowered register call is encoded or hidden
+from the verifier. An object lacking valid member BTF cannot be admitted as a
+linked component even if libbpf's optional-BTF ordinary load succeeds.
+
+`run-bundle-kvm.sh` freezes the image under its reusable-build lock before
+hashing and booting it. Native addresses and KOperation IDs used for compilation
+must still match that image. Snapshot those inputs before compiling a package
+collection; another lane can replace the shared route image. Archived older
+result inputs can be recovered selectively rather than unpacking full trees.
+
 For incremental real-argument admission, `cohort.py` uses the pinned cut names,
 M3 candidate membership, native-IR call inventory and R's available typed entry
 signatures. It retains unavailable entries in `plan.json`; diagnostic groups

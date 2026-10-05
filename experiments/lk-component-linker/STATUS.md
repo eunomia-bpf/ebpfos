@@ -5,6 +5,80 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Refreshed thirty-provider collection (2026-10-05)
+
+`route.py` and the census accept `--source-ir` and `--indirect-plugin`, so
+I's whole-kernel candidate metadata is attached before component extraction.
+The same generic dispatch pass then lowers member calls. This matters for
+`special_mapping_close`: canonical IR alone retains `callx r3` and LLVM 18
+refuses object emission; the annotated input compiles without a register call.
+No source body is hand-rewritten and no call instruction is hidden.
+
+Two new linked candidates, `mm_free_global_asid` and `special_mapping_close`,
+compile but **neither is admitted as a component**. Native kernel BTF rejects
+`FUNC ... Invalid arg#2`: the generated fault-result parameter lacks a name.
+Libbpf treats BTF as optional and both stock program loads succeed (0.470 /
+0.494 ms verification), but the component loader refuses missing member BTF.
+Those loads are not global-member admissions; the complete-object result is
+**0/2**. R's existing per-function providers remain in the collection. A
+metadata repair must retain the actual lowered prototype, including its
+result parameter; signature checks are not relaxed here.
+
+All nine previously admitted linked packages are recompiled for the current
+R image, with refreshed native addresses and KOperation IDs. Four-vCPU/3-GiB
+KVM on Linux **7.1.8 #15**, Clang/LLVM **18.1.3**, image
+`edca11712467dd8e910454b6f3c04a1e45f0b6ab7e0435c9821d39cb45aa8194`,
+confirms:
+
+- **29 active / 32 cumulative component programs**, plus **16 cumulative
+  diagnostic fentry observers**. Nine linked objects contain eleven entry
+  programs; 18 unchanged R providers supply the remainder. Keeping the VMA
+  helper internal saves one active program against R's thirty-provider layout.
+- **30 admitted functions**, **12 linked (three global / nine static)**;
+  **13 copies / duplication 1.083**, **4,215 source JIT bytes**. All twelve
+  linked members execute in every epoch. No independent admission gain over
+  R's thirty providers is claimed.
+- **28 confirmed distinct functions executing initially**, phases **28 / 28 /
+  27 / 29** (initial, replacement, stale refusal, rollback). These combine
+  entry hits with the observed internal helper without counting it twice.
+  Compiled entry calls: **802 / 891 / 888 / 890**.
+- Equal 32-byte BusyBox output, zero native fallbacks and source-native imports
+  each phase. Stateless replacement, ESTALE refusal and rollback pass;
+  importer routes reloaded **zero**.
+
+Fresh paired individual loads admit **14/14** selected providers on that same
+image; complete linked packages admit **12/14** selected members, with the two
+BTF failures above explicit. Initial linked-object verification totals
+**54.064 ms**; all linked epoch loads **60.399 ms**. Fourteen separate individual
+loads total **261.504 ms**. These are noisy single observations across different
+load groupings and entry layouts, not a verification-speedup claim.
+
+The refreshed full plan consumes M3's latest generated manifest: **184
+entry-ready / 847 unavailable**, **131** groups across the pinned 1,031 names.
+Candidates remain partial/diagnostic, not exclusive ownership. M2's separate
+pinned-image census is **892 compiled / 222 actually admitted**, comprising
+115 source-bearing and 107 probe-only entries. This step is not a full linked
+cohort admission run. Native scope evidence remains **one pair physically
+joined / zero admitted**, not rerun; finite sleepable SCC evidence is below.
+
+No fresh call timing in this observer-enabled guest. Retain separate-image
+call-plus-helper costs **50–60 ns copied / 960–1,170 ns L1** and measured helper
+placement: two copies / 1,243 bytes versus one dynamic copy / 626 bytes.
+S's **13.4–14.1 / 141–149 ns** references use another body/path. Updated typed
+import timing, native IRQ cycles and the full linked cohort remain unfinished.
+
+The runner now freezes its image before hashing/booting under its build lock,
+fixing the observed shared-image replacement risk. Older result inputs had
+been archived during shared disk cleanup; only eleven required metadata files
+and the prior guest feature vector were recovered. Current image/BTF/address/
+KOperation inputs and R providers are copied into one reusable input directory.
+Completed builds are reused while direct-only groups avoid the unnecessary
+whole-program annotation overhead. No kernel checkout/build change is made.
+
+Raw: `results/lk-refresh-20261005/` (all first failures, annotated candidate
+inventory, frozen manifest, plan, fresh individual consoles, package builds,
+composed console and summaries). Host census regression and KVM checks pass.
+
 ## Cyclic dependency loading and handle replacement (2026-10-05)
 
 The package planner now describes SCC loading through stable L1 entry stubs:

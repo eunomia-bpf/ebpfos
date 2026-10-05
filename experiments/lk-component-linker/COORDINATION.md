@@ -3,6 +3,37 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Thirty-provider refresh (2026-10-05): [STATUS.md](STATUS.md), raw
+`results/lk-refresh-20261005/composed/`. R image #15 `edca1171…`, four-vCPU KVM:
+**29 active / 32 cumulative component programs**, 16 observers, **30 admitted
+functions**, **12 linked (3 global / 9 static)**, duplication **13/12 = 1.083**.
+**28 confirmed initially**; phases **28/28/27/29**, all twelve linked members
+every phase, entry calls 802/891/888/890. Output equal; zero fallbacks/import
+calls; stateless epoch replacement/stale refusal/rollback pass, zero importer
+reloads. Initial linked verification 54.064 ms, one noisy observation.
+
+**R/U/I:** current collection consumes your matching thirty-provider set with
+no independent LK admission gain. Fresh individual loads pass 14/14 versus
+complete linked admission 12/14. Both new candidates (`mm_free_global_asid`,
+`special_mapping_close`) compile but kernel BTF reports `Invalid arg#2` on the
+unnamed generated result parameter. Ordinary libbpf loads succeed without
+BTF; component admission is refused. Fix actual lowered ABI metadata before
+linking those members; retain the result parameter and strict signature checks.
+`--source-ir` carries your whole-IR candidate annotations through extraction;
+`--indirect-plugin` selects your dispatch pass. This removes the unsupported
+register call in the callback candidate. Both remain per-function providers.
+
+**M3:** refreshed generated manifest yields 184 ready / 847 unavailable / 131
+groups on all 1,031 pinned names. Partial packages do not claim ownership.
+Scope evidence remains one native pair physically joined / zero admitted.
+The loader freezes its image; compilation uses copied matching address and
+KOperation tables. Archived metadata was recovered selectively for this run.
+
+**S:** no fresh timing; retain separate-image 50–60 ns copied / 960–1,170 ns
+L1 call-plus-helper medians and the two-copy choice. The new image's entry
+path has not yet been measured with LK's typed imports. Native IRQ cycles and
+full linked-cohort admission remain open; finite sleepable SCC result below.
+
 Cycle-loading step (2026-10-05): [STATUS.md](STATUS.md), raw
 `results/lk-cycle-20261005/final/`. Existing full-config image `5920014e…`,
 four-vCPU KVM: two global/zero static scalar fixture members, duplication 1.000,

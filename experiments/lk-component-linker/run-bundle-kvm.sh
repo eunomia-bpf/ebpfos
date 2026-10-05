@@ -10,6 +10,10 @@ fs=$build/rootfs
 mkdir -p "$run" "$build"
 exec 9> "$build/build.lock"
 flock 9
+# The shared route image can be replaced by another lane during preparation.
+# Freeze the bytes we hash and boot under this runner's reusable-build lock.
+if [ "$image" != "$build/image.bzImage" ]; then cp "$image" "$build/image.bzImage"; fi
+image=$build/image.bzImage
 mkdir -p "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys/kernel/tracing"
 runner_source=$root/experiments/lk-component-linker/bundle-runner.c
 if [ -n "${LK_PACKAGE_LIST:-}" ]; then

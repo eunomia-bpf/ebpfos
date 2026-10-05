@@ -56,6 +56,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cut", type=Path, default=ROOT / ".build/lk-component-linker/cut")
     parser.add_argument("--canonical", type=Path, default=Path("/workspaces/canonical/20261004-f696333e3"))
+    parser.add_argument("--source-ir", type=Path,
+                        help="whole-kernel IR with compiler candidate metadata (default: canonical linked IR)")
     parser.add_argument("--route", type=Path, default=ROOT / ".build/r-f696-route")
     parser.add_argument("--signatures", type=Path,
                         help="real-argument entry signatures (default: route's 129-entry set)")
@@ -71,6 +73,8 @@ def main():
                         help="P instruction lowering plugin (default: cut's p.so)")
     parser.add_argument("--address-plugin", type=Path,
                         help="R's LLVM analysis for address-only pointer arguments")
+    parser.add_argument("--indirect-plugin", type=Path,
+                        help="typed indirect dispatch plugin (default: cut's indirect.so)")
     parser.add_argument("--lower-wide-arithmetic", action="store_true",
                         help="apply R's generic wide multiply comparison/shift rules")
     parser.add_argument("--join-scopes", action="store_true",
@@ -107,7 +111,7 @@ def main():
     exports = sorted(set(args.exports.read_text().split())) if args.exports else sorted(requested_members)
     if args.derive_exports:
         subprocess.run([str(ROOT / '.build/lk-component-linker/link'), '--input',
-                        str(args.canonical / 'linked-ir.bc'), '--members', str(source_members.resolve()),
+                        str(args.source_ir or args.canonical / 'linked-ir.bc'), '--members', str(source_members.resolve()),
                         '--out', str(work / 'unused.bc'), '--graph', str(work / 'unused.tsv'),
                         '--inventory', str(args.out / 'entry-census.tsv')], check=True)
         with (args.out / 'entry-census.tsv').open() as census:
@@ -187,7 +191,7 @@ def main():
             "-passes=" + passes + ",verify", work / source, "-o", work / (name + ".bc"))
 
     run("extract", ROOT / ".build/lk-component-linker/link", "--input",
-        args.canonical / "linked-ir.bc", "--members", source_members.resolve(),
+        args.source_ir or args.canonical / "linked-ir.bc", "--members", source_members.resolve(),
         "--native-addresses", native_addresses.resolve(),
         "--native-btf-functions", (args.cut / "native-btf-functions.txt").resolve(),
         *import_options,
@@ -270,7 +274,8 @@ def main():
         run("timing", ROOT / ".build/lk-component-linker/time-calls", "--input", work / "linked.bc",
             "--target", target, "--collectors", work / "collectors.tsv", "--out", work / "timed.bc")
         (work / "timed.bc").replace(work / "linked.bc")
-    opt("imports", "linked.bc", "indirect.so", "ebpfos-indirect-dispatch")
+    run("imports", "opt", "-load-pass-plugin=" + str((args.indirect_plugin or args.cut / "indirect.so").resolve()),
+        "-passes=ebpfos-indirect-dispatch,verify", work / "linked.bc", "-o", work / "imports.bc")
     abi_passes = "ebpfos-pack-defined-return,ebpfos-pack-defined-abi,"
     if args.lower_wide_arithmetic:
         abi_passes += "ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,"
