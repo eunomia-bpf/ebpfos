@@ -140,9 +140,12 @@ console remains `source-global-rejection-console.log` in
 
 The corrected compiler-produced entry runs through S's checked native lease
 backend in four-vCPU KVM: **one diagnostic fixture compiled, stock-admitted
-and composed**, 3,000 native pointer/NULL differential calls, zero mismatches,
+and composed**, 4,000 native pointer/NULL differential calls, zero mismatches,
 zero fallbacks and zero active invocations after return. Rebinding a fresh
-copy of the identical object leaves the old epoch's count unchanged. LLVM
+copy of the identical object leaves the old epoch's count unchanged. A
+synthetic fault before effects returns `EIO` independently of the typed
+pointer result, preserves the first fault and releases the lease. Fresh
+admission rollback restores 1,000 correct calls. LLVM
 extracts S's untouched Kbuild fixture definition, emits the entry and result
 map, validates the actual ABI and produces the loaded object. The driver
 uses S's existing typed native-call oracle; it generates no kernel stub.

@@ -59,7 +59,7 @@ static struct ebpfos_ioc_admission_runtime_info info(int ctl,int admission)
 }
 int main(int argc,char **argv)
 {
-    setbuf(stdout,NULL);require(argc==2,"usage POINTER_OBJECT");
+    setbuf(stdout,NULL);require(argc==3,"usage POINTER_OBJECT FAULT_OBJECT");
     require(sysconf(_SC_NPROCESSORS_ONLN)==4,"four vCPUs");
     cpu_set_t cpus;CPU_ZERO(&cpus);CPU_SET(1,&cpus);
     require(!sched_setaffinity(0,sizeof(cpus),&cpus),"CPU pin");
@@ -88,7 +88,19 @@ int main(int argc,char **argv)
     require(counted.invocation_entries==1000 && !counted.active_invocations,"rebind accounting");
     counted=info(ctl,first);
     require(counted.invocation_entries==2000 && !counted.active_invocations,"old epoch unchanged");
-    printf("I_POINTER_PASS fixture_compiled=1 fixture_admitted=1 fixture_composed=1 compared=3000 "
-           "pointer_identity=1 null_result=1 rebind=1 active=0 fallbacks=0 cohort_running_gain=0\n");
+    int fault=load(ctl,argv[2]);publish.expected_epoch=2;publish.target_epoch=3;
+    publish.roles[0].admission_fd=fault;
+    require(!ioctl(ctl,EBPFOS_IOC_ROOT_PUBLISH,&publish),"publish synthetic pointer fault");
+    require(ioctl(device,S_SLOT_LEASE_POINTER_RETURN_CHECK)==-1 && errno==EIO,"first separate fault survives typed pointer result");
+    counted=info(ctl,fault);
+    require(counted.invocation_entries==1 && !counted.active_invocations,"fault releases lease");
+    int rollback=load(ctl,argv[1]);publish.expected_epoch=3;publish.target_epoch=4;
+    publish.roles[0].admission_fd=rollback;
+    require(!ioctl(ctl,EBPFOS_IOC_ROOT_PUBLISH,&publish),"rollback to identical fresh admission");
+    require(!ioctl(device,S_SLOT_LEASE_POINTER_RETURN_CHECK),"pointer calls after fault rollback");
+    counted=info(ctl,rollback);
+    require(counted.invocation_entries==1000 && !counted.active_invocations,"rollback accounting");
+    printf("I_POINTER_PASS fixture_compiled=1 fixture_admitted=1 fixture_composed=1 compared=4000 "
+           "pointer_identity=1 null_result=1 rebind=1 fault=EIO rollback=1 active=0 fallbacks=0 cohort_running_gain=0\n");
     return 0;
 }

@@ -35,6 +35,16 @@ opt -load-pass-plugin="$compiler/route_entry.so" -passes=ebpfos-route-validate-e
 llc -mtriple=bpf -mcpu=v3 -filetype=obj "$work/provider.bc" -o "$work/root/provider.o"
 cp "$work/root/provider.o" "$result/provider.o"
 llvm-objdump -dr "$work/root/provider.o" > "$result/provider.disassembly.txt"
+# A separate synthetic provider tests status independently of a typed pointer.
+clang -O1 -g -emit-llvm -c "$root/experiments/i-indirect/typed-entry/pointer-fault.c" -o "$work/fault.bc"
+opt -load-pass-plugin="$compiler/route_entry.so" -passes=ebpfos-route-entry,verify \
+    "$work/fault.bc" -o "$work/fault.bc" > "$result/fault-entry.json"
+opt -load-pass-plugin="$compiler/route_publish.so" -passes=ebpfos-route-publish-entry,verify \
+    "$work/fault.bc" -o "$work/fault.bc" > "$result/fault-program.json"
+opt -passes=internalize,globaldce,verify -internalize-public-api-list=ebpfos_program,ebpfos_entry_license \
+    "$work/fault.bc" -o "$work/fault.bc"
+llc -mtriple=bpf -mcpu=v3 -filetype=obj "$work/fault.bc" -o "$work/root/fault.o"
+cp "$work/root/fault.o" "$result/fault.o"
 gcc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I "$root/kernel/tools/lib" \
     -I "$root/kernel/include/uapi" "$root/experiments/i-indirect/typed-entry/pointer-run.c" \
     -o "$work/root/pointer-run" "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd
@@ -51,7 +61,7 @@ cat > "$work/root/init" <<'INIT'
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
 echo "I_POINTER_KERNEL $(/bin/busybox uname -a)"
-/pointer-run /provider.o
+/pointer-run /provider.o /fault.o
 status=$?
 echo "I_POINTER_GUEST_EXIT status=$status"
 /bin/busybox sleep 2
@@ -59,7 +69,7 @@ echo "I_POINTER_GUEST_EXIT status=$status"
 INIT
 chmod +x "$work/root/init"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) | gzip -1 > "$work/initramfs.gz"
-sha256sum "$work/bzImage" "$work/vmlinux" "$work/native.bc" "$result/provider.o" \
+sha256sum "$work/bzImage" "$work/vmlinux" "$work/native.bc" "$result/provider.o" "$result/fault.o" \
     "$compiler/route_entry.so" "$compiler/route_publish.so" > "$result/identities.sha256"
 clang --version > "$result/compiler.txt"
 set +e
