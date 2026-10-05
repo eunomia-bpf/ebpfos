@@ -47,6 +47,18 @@ std::string clean(StringRef s) {
   return v;
 }
 
+// Keep explicit member paths, including field zero. stripPointerCasts() also
+// removes all-zero GEPs, losing that evidence or attributing a nested field to
+// an outer pointer. Only casts are transparent for exact field identity.
+const Value *fieldPointer(const Value *V) {
+  while (const auto *op = dyn_cast<Operator>(V)) {
+    if (op->getOpcode() != Instruction::BitCast &&
+        op->getOpcode() != Instruction::AddrSpaceCast) break;
+    V = op->getOperand(0);
+  }
+  return V;
+}
+
 std::string className(Type *T) {
   auto *S = dyn_cast<StructType>(T);
   if (!S || !S->hasName()) return {};
@@ -405,7 +417,7 @@ public:
                          store->getPointerOperand(), LocationSize::precise(DL.getPointerSize())) !=
                 AliasResult::MustAlias) continue;
             for (const Field &field : fields)
-              if (store->getValueOperand()->stripPointerCasts() == field.pointer)
+              if (fieldPointer(store->getValueOperand()) == field.pointer)
                 forwarded[L].push_back(&field);
           }
       // MemorySSA can stop at a phi or a non-store clobber. Resolve straight-line
@@ -425,7 +437,7 @@ public:
                     continue;
                   if (AA.alias(slot.Ptr, slot.Size, S->getPointerOperand(),
                                LocationSize::precise(DL.getPointerSize())) == AliasResult::MustAlias) {
-                    const Value *value = S->getValueOperand()->stripPointerCasts();
+                    const Value *value = fieldPointer(S->getValueOperand());
                     for (const Field &field : fields)
                       if (value == field.pointer) forwarded[L].push_back(&field);
                     for (const Field *field : forwarded[value])
@@ -515,8 +527,8 @@ public:
               matches[{tbaaClass, fieldName(types, tbaaClass, tbaaBits)}] = true;
             } else {
               for (const Field &field : fields) {
-                bool exact = ptr->stripPointerCasts() == field.pointer;
-                for (const Field *flow : forwarded[ptr->stripPointerCasts()])
+                bool exact = fieldPointer(ptr) == field.pointer;
+                for (const Field *flow : forwarded[fieldPointer(ptr)])
                   if (flow == &field) exact = true;
                 if (whole && !exact) continue;
                 AliasResult alias = AA.alias(ptr, size, field.pointer, field.size);
@@ -556,10 +568,10 @@ public:
                   if (tbaaClass != key.first)
                     for (const Field &field : fields)
                       if (field.cls == key.first && field.name == key.second &&
-                          (ptr->stripPointerCasts() == field.pointer ||
-                           std::find(forwarded[ptr->stripPointerCasts()].begin(),
-                                     forwarded[ptr->stripPointerCasts()].end(), &field) !=
-                               forwarded[ptr->stripPointerCasts()].end())) {
+                          (fieldPointer(ptr) == field.pointer ||
+                           std::find(forwarded[fieldPointer(ptr)].begin(),
+                                     forwarded[fieldPointer(ptr)].end(), &field) !=
+                               forwarded[fieldPointer(ptr)].end())) {
                         bits = field.offset;
                         break;
                       }
@@ -593,7 +605,7 @@ public:
             }
           if (auto *S = dyn_cast<StoreInst>(&I))
             for (const Field &field : fields)
-              if (S->getValueOperand()->stripPointerCasts() == field.pointer)
+              if (fieldPointer(S->getValueOperand()) == field.pointer)
                 out << "E2IR\tescape\t" << clean(M.getSourceFileName()) << '\t'
                     << clean(F.getName()) << '\t' << field.cls << '\t' << field.name
                     << "\t<stored-pointer>\t" << location(I) << '\t' << scope(active) << '\n';
@@ -611,7 +623,7 @@ public:
                     AA.alias(arg.get(), LocationSize::beforeOrAfterPointer(),
                              field.pointer, field.size) != AliasResult::NoAlias)
                   related = true;
-                if (arg.get()->stripPointerCasts() == field.pointer) {
+                if (fieldPointer(arg.get()) == field.pointer) {
                   out << "E2IR\tescape\t" << clean(M.getSourceFileName()) << '\t'
                          << clean(F.getName()) << '\t' << field.cls << '\t' << field.name
                          << '\t' << clean(name) << '\t' << location(I) << '\t'

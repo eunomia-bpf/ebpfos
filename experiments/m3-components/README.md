@@ -379,6 +379,31 @@ composed gain is claimed. Latest live upgrade/rollback evidence remains
 `results/m3-bulk-ownership-20261004/kvm/` (four vCPUs, diagnostic accessors;
 arena compat provides isolation, not verification).
 
+## Exact first-field paths
+
+E2's exact field matching now strips pointer casts only. LLVM's
+`stripPointerCasts()` also removes all-zero GEPs: it erased an explicit first
+member path, and could attribute a nested first-member access to the outer
+member. The same path-preserving rule applies to stored-pointer forwarding,
+escapes and instrumentation offsets. A whole-object address without a member
+path still establishes no exact first-field access.
+`test_first_field_ir.py` fails with the previous plugin and passes after the
+fix: direct reads/writes, an atomic access and cast/store/reload forwarding
+retain the first field; unused member GEPs cannot turn separate base accesses
+into field evidence, and nested accesses retain the inner type.
+
+The canonical rerun in `results/m3-first-field-20261005/` is byte-identical
+for the reusable E2 TSV, decompressed manifest, field table and U's scalar
+declaration inputs. This optimized linked IR has no affected access records.
+All six E2 and four discovery tests pass. Counts remain 1,289 components
+(827 single-source, 453 shared/unresolved, nine table-only), 16,201 typed
+imports, 584/1,031 assigned BusyBox functions, and 9,037 field rows (5,873
+owner candidates, 2,325 ambiguous, 839 without writers). U retains 3,373
+scalar inputs, not installed authority. All BTF layout versions are unchanged.
+The duplicate whole-IR output is deleted after comparison. Measured census,
+compiled, verifier and composed gains are zero. The latest four-vCPU live
+upgrade/rollback remains the diagnostic G trial cited above.
+
 ## Fixed-array field recovery
 
 The BTF join resolves an exact IR offset at an element boundary of a
