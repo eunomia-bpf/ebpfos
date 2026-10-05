@@ -1,10 +1,10 @@
 {
-  "cohort": "20261005-09ec4fd40",
-  "kernel_gitlink": "09ec4fd40f614adb65cbc81cbcaf1ebb00695c9d",
-  "ir": "/workspaces/canonical/20261005-09ec4fd40/linked-ir.bc",
-  "btf": "/workspaces/canonical/20261005-09ec4fd40/vmlinux.btf",
-  "elf": "/workspaces/canonical/20261005-09ec4fd40/vmlinux",
-  "raw": "results/m3-census-09ec-20261005",
+  "cohort": "20261005-9acfc86b3",
+  "kernel_gitlink": "9acfc86b37cb0380423dd839b034a4c34e3bdbe9",
+  "ir": "/workspaces/canonical/20261005-9acfc86b3/linked-ir.bc",
+  "btf": "/workspaces/canonical/20261005-9acfc86b3/vmlinux.btf",
+  "elf": "/workspaces/canonical/20261005-9acfc86b3/vmlinux",
+  "raw": "results/m3-census-9acf-20261005",
   "summary": {
     "assigned_tables_with_binding_evidence": 994,
     "assigned_tables_with_btf_type": 990,
@@ -18,9 +18,9 @@
     "assigned_tables_with_typed_store_owner": 98,
     "bulk_field_access_functions": 1633,
     "bulk_field_access_records": 12418,
-    "busybox_functions": 1008,
-    "busybox_in_multiple_components": 253,
-    "busybox_in_one_or_more_components": 578,
+    "busybox_functions": 981,
+    "busybox_in_multiple_components": 241,
+    "busybox_in_one_or_more_components": 564,
     "callback_registration_sites": 103,
     "component_candidates": 1608,
     "cross_component_callback_registration_sites": 7,
@@ -67,9 +67,9 @@
     "assigned_tables_with_typed_store_owner": 98,
     "bulk_field_access_functions": 1633,
     "bulk_field_access_records": 12418,
-    "busybox_functions": 990,
-    "busybox_in_multiple_components": 243,
-    "busybox_in_one_or_more_components": 567,
+    "busybox_functions": 1008,
+    "busybox_in_multiple_components": 253,
+    "busybox_in_one_or_more_components": 578,
     "callback_registration_sites": 103,
     "component_candidates": 1608,
     "cross_component_callback_registration_sites": 7,
@@ -78,7 +78,7 @@
     "external_slot_component_links": 1,
     "external_slot_functions": 1,
     "fields_with_ambiguous_source_type": 300,
-    "out_of_bounds_offset_accesses": 99,
+    "out_of_bounds_offset_accesses": 100,
     "resolved_named_offset_accesses": 69,
     "single_source_candidates": 1114,
     "table_only_candidates": 10,
@@ -91,10 +91,9 @@
     "unresolved_cross_component_import_edges": 190
   },
   "count_delta": {
-    "busybox_functions": 18,
-    "busybox_in_multiple_components": 10,
-    "busybox_in_one_or_more_components": 11,
-    "out_of_bounds_offset_accesses": 1
+    "busybox_functions": -27,
+    "busybox_in_multiple_components": -12,
+    "busybox_in_one_or_more_components": -14
   },
   "note": "Static census; deltas can reflect a changed image/cohort. No composed running gain measured."
 }

@@ -960,3 +960,37 @@ Python generator was restored or invoked. This static refresh measures no
 compiler admission, unified running gain or live migration on the new pin.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing regenerated image bindings: 9acf (2026-10-05)
+
+The canonical pin moved to `20261005-9acfc86b3`, with 981 measured
+functions. C++ builds and complete whole-IR ownership, ops inventory,
+discovery and field publication passed against matching IR/BTF/ELF.
+All layout hash sets are unchanged; 3,362 type-name records refresh
+image-local BTF bindings, changing all 1,608 component records. This
+publishes generated product contracts for U/LK; compiler source is unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-9acf-20261005
+```
+
+Components remain **1,608** (1,114 single-source candidates, 484 shared or
+unresolved, 10 table-only), median/max members **2/769**. Typed/unresolved
+imports remain **17,130/190**; bound tables **994** (**990** typed),
+unassigned/tied **1,633**. BusyBox assignments move **578/1,008→564/981**
+(-14 across measured image cohorts), with **241** multi-component and
+**417** unassigned functions. Field publication remains **9,740 rows**,
+**6,460 owner candidates**, **2,406 ambiguous**, and **874 without writers**.
+Excluded nominal BTF offsets remain 100. The audit matches all 981 measured
+names, verifies zero ambiguous rows with selected owners, and compares layout
+hash sets independently of BTF IDs.
+
+Raw logs, captured pin/list and audit are archived in
+`results/m3-census-9acf-20261005.tar.gz`. The two retained M3 build
+directories are reused; completed scratch facts and uncompressed manifest
+are removed after publication. No IR/image copy is added, and no retired
+Python generator was restored or invoked. This static refresh measures no
+compiler admission, unified running gain or live migration on the new pin.
+Four-vCPU migration evidence remains historical; arena compatibility provides
+isolation, not verification.
