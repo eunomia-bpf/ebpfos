@@ -1299,3 +1299,42 @@ Stock-load checkpoint `33cb32e20364`; raw `results/m2-repin-5ed-20261005/project
 Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-5ed-20261005/projection/report/python/restored.tsv`.
 Full classes and per-function outcomes: `results/m2-repin-5ed-20261005/projection/report/summary.json`, `results/m2-repin-5ed-20261005/projection/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
+
+## 2182814c: first completed native unified oracle (prior c58 cohort)
+
+The 1,016-root source cohort and its native instrumented runtime stay explicit.
+R reports 743 emissions / ten admissions; all ten run. The prior failed guest
+had unknown running/call totals, so no numerical paired running delta follows.
+M2 reporter now leaves absent executed-call denominators unmeasured and
+retains composed native permission rejection counts. This reporting change
+moves no compiled, admitted or running count.
+
+**End-to-end running: 10/1016**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (181); other_verifier_or_interleaved (72); typed_container_offset (57); … | 371 |
+| resolve | missing_extern_variable_btf (268); extern_btf_type_mismatch (8) | 276 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (32); call_argument_limit (26); native_entry_stack_arguments (21); … | 151 |
+| open | missing_object_btf (79); bad_native_data_relocation (6) | 85 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (15); … | 65 |
+| link | LLVM ERROR: missing native address for indirect target: device_create_release.22623 (16); LLVM ERROR: missing native address for indirect target: btf_id_cmp_func.10397 (14); LLVM ERROR: missing native address for indirect target: event_function.11303 (8); … | 45 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| __static_call_return | 5 | unavailable_native_import |
+| asm_load_gs_index | 3 | unavailable_native_import |
+| copy_mc_enhanced_fast_string | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 1 | unavailable_native_import |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-5ed-20261005/prior-c58-composed/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 181 load cases.
+
+Round `2182814c59ef`; raw `results/m2-repin-5ed-20261005/prior-c58-composed/report`. Substituted 10, exercised 10, compiled calls 977; executed-call share unmeasured (no trace denominator); first divergence -1. Workload oracle passed.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-5ed-20261005/prior-c58-composed/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-5ed-20261005/prior-c58-composed/report/summary.json`, `results/m2-repin-5ed-20261005/prior-c58-composed/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.

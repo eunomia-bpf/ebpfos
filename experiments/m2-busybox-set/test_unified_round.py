@@ -28,6 +28,21 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_composed_round_keeps_missing_call_denominator_unknown(self):
+        names = ["running", "denied"]
+        _, summary = REPORT["summarize"](
+            [row("running"), row("denied", "load", "native_kfunc_permission")],
+            names, LOG.replace("trace_calls=10", "trace_calls=0"))
+        self.assertEqual(summary["running"], 1)
+        self.assertEqual(summary["compiled_calls"], 3)
+        self.assertEqual(summary["import_rejections"], 1)
+        text = REPORT["render"](summary, "fixture", "raw")
+        self.assertIn("executed-call share unmeasured (no trace denominator)", text)
+        self.assertNotIn("compiled calls 3/0", text)
+        _, traced = REPORT["summarize"](
+            [row("running"), row("denied", "load", "native_kfunc_permission")], names, LOG)
+        self.assertIn("compiled calls 3/10 (30.0000%)", REPORT["render"](traced, "fixture", "raw"))
+
     def test_frozen_manifest_keeps_the_source_cohort_when_another_pin_is_published(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

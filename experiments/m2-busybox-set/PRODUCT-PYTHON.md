@@ -308,3 +308,9 @@ orchestrates upstream Kbuild and C++/C tools or consumes tables/logs. The
 inspected prepare_native_runtime.py orchestrates metadata tools and structured
 recipe updates; it neither parses nor rewrites source/IR/ELF. No removed
 generator was restored/copied/called or product Python producer observed.
+
+M2's independent read of R's completed c58 native oracle reports ten running
+functions while keeping the new canonical cohort distinct. The denominator
+and composed permission-count fixes consume logs/outcome classes only;
+44 host reporting tests pass. No code generation or source/IR/ELF rewriting
+is added; the real KVM provider bytes remain those R already executed.

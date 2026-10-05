@@ -138,7 +138,9 @@ open delta separately from compilation; partial audits keep that delta
 unknown. Host open never supplies admission, substitution or running counts.
 Use the stock-load checkpoint when those objects subsequently reach KVM.
 
-No unified round has completed at this transition. The old census and route
+R has completed a native unified round on the prior c58 cohort (ten running;
+see runtime/STATUS.md and the separately labelled STATUS.md result). The new
+canonical cohort still needs its matching-source native round. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);
 [retired recipes](../../docs/history/m2-busybox-two-pipeline-recipes.md) retain
 their diagnostic commands. `record-round.py` archives legacy diagnostics and
@@ -234,3 +236,10 @@ actual `canonical_cohort`; a concurrent publication cannot change the selected
 denominator. The default remains the published canonical set. Keep a copy of
 the table beside the frozen manifest, rather than pointing at a build directory
 that will be reused for another round.
+
+A composed guest may record trace_calls=0 when no total call census was taken.
+The reporter retains the compiled-call count but labels executed-call share
+unmeasured, rather than displaying an undefined ratio. The composed first-stage
+table also retains native kfunc permission rejection counts. Older c58 counters
+span controls/background calls; their native_imports=0 is an unmeasured
+placeholder, not a measured native dependency count.

@@ -16,6 +16,27 @@ no generated native import authority table. Neither extra import permission
 nor a verifier change is claimed. Prior 1,028-function d93 inputs remain in
 `cohorts/1028-d93da09c4/`; the changed trace denominator is not a compiler gain.
 
+## Newly completed prior-cohort native oracle
+
+R's 2182814c landed during this image round: the frozen c58/1,016-root pipeline
+built 743, admitted ten, then loaded/substituted/exercised the same ten objects
+in one four-vCPU native-binding BusyBox guest. All ten execute, 977 compiled
+calls, zero native fallbacks, matching stdout, first divergence -1, QEMU 0.
+The instrumented c58 runtime's own BTF/addresses/KOperation IDs were used.
+Counters include control boundaries/background calls; trace_calls=0 and
+native_imports=0 are unmeasured placeholders, not measured shares or D_L.
+M2 independently re-read its frozen outcomes/guest logs: first stages load
+371, resolve 276, codegen 151, open 85, entry 65, link 45, extract 11, lower two;
+181 native permission failures. Raw R guest: results/r-unified-c58-20261005/
+composed/; M2 report: results/m2-repin-5ed-20261005/prior-c58-composed/report/.
+The largest extraction hubs are __static_call_return five, asm_load_gs_index
+three, copy_mc_enhanced_fast_string two. Source/compiler/cut recipe differs
+from M2's d93 147-object round, so neither denominator nor admission movement
+is a paired comparison. The former de109 native boot blocker is historical;
+no new-pin execution is inferred. This is the first completed unified native
+oracle; the 993-root cohort still needs its own matching-source composition.
+Kernel 6566d5b6 landed after the frozen 5ed build; it is outside this pin.
+
 ## Same-object image comparison
 
 The complete d93 matching-source batch (C++ bf607796, 1,028 producer roots)

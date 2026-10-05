@@ -417,6 +417,7 @@ def summarize(rows, names, log):
         if "compiler_emitted" in row:
             outcome["compiler_emitted"] = row["compiler_emitted"]
         outcomes.append(outcome)
+    clusters = failure_clusters(outcomes)
     return outcomes, {
         "running": sum(not r["first_failure_stage"] for r in outcomes),
         "cohort_size": len(names), "substituted": len(enabled),
@@ -427,7 +428,10 @@ def summarize(rows, names, log):
         "native_imports": int(result["native_imports"]),
         "first_divergence": int(result["first_divergence"]),
         "workload_ok": workload_ok,
-        "clusters": failure_clusters(outcomes),
+        "clusters": clusters,
+        "import_rejections": sum(c["functions"] for c in clusters
+                                 if c["stage"] == "load" and
+                                 c["failure"] == "native_kfunc_permission"),
     }
 
 
@@ -501,11 +505,14 @@ def render(summary, revision, raw):
         lines += ["", f"{label} `{revision}`; raw `{raw}`. "
                   "No completed KVM BusyBox oracle. " + evidence]
     else:
-        share = (f" ({100 * summary['compiled_calls'] / summary['trace_calls']:.4f}%)"
-                 if summary["trace_calls"] else "")
+        calls = (f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']} "
+                 f"({100 * summary['compiled_calls'] / summary['trace_calls']:.4f}%)"
+                 if summary["trace_calls"] else
+                 f"compiled calls {summary['compiled_calls']}; executed-call share unmeasured "
+                 "(no trace denominator)")
         lines += ["", f"Round `{revision}`; raw `{raw}`. "
                   f"Substituted {summary['substituted']}, exercised {summary['exercised']}, "
-                  f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']}{share}; "
+                  f"{calls}; "
                   f"first divergence {summary['first_divergence']}. "
                   f"Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."]
     movement = summary.get("movement")
