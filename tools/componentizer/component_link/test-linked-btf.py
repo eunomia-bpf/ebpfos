@@ -72,6 +72,9 @@ def main():
         check(scalar, 'actual linked export BTF function type mismatch: foo')
         compiled('__attribute__((noinline)) static long typed(long x) { return x + 7; }')
         check(scalar, 'linked export lacks global function BTF: typed')
+        pairs.write_text('symbol\tentry\ttyped_entry\tentry_mode\nfoo\tadmission\ttyped\ttyped-pointer-context\n')
+        check(scalar, 'linked pointer context requires struct-pointer result: foo')
+        pairs.write_text('symbol\tentry\ttyped_entry\nfoo\tadmission\ttyped\n')
         compiled('__attribute__((noinline)) long typed(long x) { return x + 7; }')
         bad = copy.deepcopy(scalar)
         bad['components'][0]['exports'][0]['btf'][0]['prototype'] = 'wrong'

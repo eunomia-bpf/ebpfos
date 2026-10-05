@@ -17,6 +17,7 @@
 #include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -913,15 +914,21 @@ public:
     }
     unsigned si = symbol - columns.begin(), ei = entry - columns.begin(),
              ti = typed - columns.begin(), width = columns.size();
-    std::map<std::string, std::pair<std::string, std::string>> pairs;
+    auto mode = llvm::find(columns, "entry_mode");
+    unsigned mi = mode - columns.begin();
+    struct Pair { std::string root, typed; bool pointerContext; };
+    std::map<std::string, Pair> pairs;
     Strings roots, targets, members;
     if (!this->members(ident, members)) return false;
     while (std::getline(input, line)) {
       SmallVector<StringRef> fields;
       StringRef(line).rtrim("\r").split(fields, '\t');
+      StringRef entryMode = fields.size() == width && mi < width ? fields[mi] : "typed-export";
       if (fields.size() != width || !members.count(fields[si].str()) ||
           fields[ei].empty() || fields[ti].empty() ||
-          !pairs.emplace(fields[si].str(), std::make_pair(fields[ei].str(), fields[ti].str())).second ||
+          (entryMode != "typed-export" && entryMode != "typed-pointer-context") ||
+          !pairs.emplace(fields[si].str(), Pair{fields[ei].str(), fields[ti].str(),
+              entryMode == "typed-pointer-context"}).second ||
           !roots.insert(fields[ei].str()).second || !targets.insert(fields[ti].str()).second) {
         errs() << "invalid or duplicate entry pair\n"; return false;
       }
@@ -933,6 +940,7 @@ public:
     std::string reason;
     if (!versions(component, shared, reason)) { errs() << reason << '\n'; return false; }
     Strings checked;
+    unsigned pointerContexts = 0;
     for (const auto &value : *exports) {
       auto *item = value.getAsObject();
       std::string name = item ? string(*item, "symbol") : "";
@@ -951,17 +959,30 @@ public:
       if (!imageBinding(record, reason)) {
         errs() << "linked export refused: " << name << ": " << reason << '\n'; return false;
       }
-      for (const auto &function : {pair->second.first, pair->second.second}) {
+      for (unsigned slot = 0; slot != 2; ++slot) {
+        const auto &function = slot ? pair->second.typed : pair->second.root;
         auto actual = local.functions.find(function);
         auto id = actual != local.functions.end() && actual->second.size() == 1
           ? actual->second.front().getInteger("btf_id") : std::nullopt;
         const auto *type = id ? local.type(*id) : nullptr;
-        if (!type || !btf_is_func(type) || btf_vlen(type) != BTF_FUNC_GLOBAL) {
-          errs() << "linked export lacks global function BTF: " << function << '\n'; return false;
+        bool contextHelper = slot && pair->second.pointerContext;
+        if (!type || !btf_is_func(type) ||
+            btf_vlen(type) != (contextHelper ? BTF_FUNC_STATIC : BTF_FUNC_GLOBAL)) {
+          errs() << "linked export lacks " << (contextHelper ? "static" : "global")
+                 << " function BTF: " << function << '\n'; return false;
+        }
+        if (contextHelper) {
+          const auto *proto = local.type(type->type);
+          const auto *pointer = proto && btf_is_func_proto(proto) ? local.type(local.resolve(proto->type)) : nullptr;
+          const auto *pointee = pointer && btf_is_ptr(pointer) ? local.type(local.resolve(pointer->type)) : nullptr;
+          if (!pointee || !btf_is_struct(pointee)) {
+            errs() << "linked pointer context requires struct-pointer result: " << name << '\n'; return false;
+          }
+          ++pointerContexts;
         }
       }
       json::Array actual;
-      actual.push_back(json::Object(local.functions.at(pair->second.second).front()));
+      actual.push_back(json::Object(local.functions.at(pair->second.typed).front()));
       Versions actualTypes;
       if (prototypes(&actual) != signatures) {
         errs() << "actual linked export BTF function type mismatch: " << name << '\n'; return false;
@@ -982,7 +1003,8 @@ public:
     }
     if (checked.size() != pairs.size()) { errs() << "entry pair outside component exports\n"; return false; }
     result["linked_object_check"] = json::Object{{"component", ident.str()},
-      {"exports", checked.size()}, {"scope", "actual compiled typed-export BTF, manifest and loading image; not verifier admission or execution"}};
+      {"exports", checked.size()}, {"pointer_context_exports", pointerContexts},
+      {"scope", "actual compiled export/helper BTF, manifest and loading image; not verifier admission or execution"}};
     return true;
   }
   bool linkedCollection() {
@@ -1444,7 +1466,13 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         if (!admission) renamedEntries.emplace(function.getName().str(), name);
         function.setName(name);
       }
-      if (!function.isIntrinsic()) function.setLinkage(GlobalValue::ExternalLinkage);
+      // The publisher makes pointer-returning bodies/helpers private because
+      // stock global subprograms return scalars. Keep that caller-context
+      // policy through assembly; ordinary entries and scalar members remain
+      // eligible for the linker's normal global policy.
+      if (!function.isIntrinsic() &&
+          !(function.hasLocalLinkage() && function.getReturnType()->isPointerTy()))
+        function.setLinkage(GlobalValue::ExternalLinkage);
     }
     // Admission records refer to the typed export, not the program root.
     // Update both records together after all names have been assigned.
@@ -1711,6 +1739,10 @@ int main(int argc, char **argv) {
   names.insert(entries.begin(), entries.end());
   names.insert(typedEntries.begin(), typedEntries.end());
   std::set<std::string> statics;
+  for (const std::string &member : names)
+    if (auto *function = source->getFunction(member))
+      if (!entries.count(member) && function->hasLocalLinkage() &&
+          function->getReturnType()->isPointerTy()) statics.insert(member);
   if (!StaticMembers.empty()) {
     std::ifstream policy(StaticMembers);
     if (!policy) { errs() << "cannot read static members\n"; return 1; }
@@ -1883,6 +1915,13 @@ int main(int argc, char **argv) {
   }
   for (StringRef used : {"llvm.used", "llvm.compiler.used"})
     if (auto *global = module->getGlobalVariable(used, true)) global->eraseFromParent();
+  // BTF map definitions need global linkage even after ordinary downstream
+  // internalization. Rebuild their retention from surviving definitions,
+  // rather than carrying stale per-unit llvm.used records through merging.
+  SmallVector<GlobalValue *> maps;
+  for (GlobalVariable &global : module->globals())
+    if (global.hasInitializer() && global.getSection() == ".maps") maps.push_back(&global);
+  if (!maps.empty()) appendToUsed(*module, maps);
   if (EntryDebug) {
     DIBuilder debug(*module);
     auto *file = debug.createFile("component-entry", ".");
@@ -2135,7 +2174,7 @@ int main(int argc, char **argv) {
   if (!EntryPairsOutput.empty()) {
     raw_fd_ostream table(EntryPairsOutput, ec);
     if (ec) { errs() << ec.message() << '\n'; return 1; }
-    table << "symbol\tentry\ttyped_entry\n";
+    table << "symbol\tentry\ttyped_entry\tentry_mode\n";
     for (const auto &name : entries) {
       Function *function = module->getFunction(name);
       auto *record = function->getMetadata("ebpfos.route.admission");
@@ -2146,7 +2185,9 @@ int main(int argc, char **argv) {
         errs() << "compiled admission/export mismatch: " << name << '\n'; return 1;
       }
       table << admissionSource(*function) << '\t' << name << '\t'
-            << typedName->getString() << '\n';
+            << typedName->getString() << '\t'
+            << (typed->hasLocalLinkage() && typed->getReturnType()->isPointerTy()
+                ? "typed-pointer-context" : "typed-export") << '\n';
     }
     table.flush();
     if (table.has_error()) { errs() << "entry pair table write failed\n"; return 1; }

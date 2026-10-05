@@ -61,6 +61,27 @@ admission. A matching nominal prototype alone cannot hide a changed or
 incompletely emitted pointee layout. Source members' private ABI lowering is
 separate from this typed boundary.
 
+Pointer-context entries retain I's private pointer-returning helper/source
+linkage. Their C++ pair row has `entry_mode=typed-pointer-context`; the root
+remains global and the helper's native prototype/layout is still checked.
+Legacy three-column rows mean ordinary global typed exports. BTF map definitions
+retain global linkage through normal internalization. LK does not coalesce
+duplicate mutable result maps or claim independent global verification for
+the pointer source member.
+
+The linked pointer fixture can execute against I/S's existing native oracle:
+
+```sh
+sh experiments/lk-component-linker/run-pointer-entry-kvm.sh \
+  I-S-pointer-oracle.bzImage linked-pointer.o pointer-run results/lk-pointer-run
+```
+
+Use the single-object, 3,000-comparison `pointer-run` oracle committed in
+`428600c3`, built with matching L1 headers/libbpf, and its existing I/S diagnostic
+image. This packages the supplied object without changing it or building a
+kernel. It checks native pointer identity, NULL returns and exporter-handle
+rebind; the fixture adds no BusyBox composed functions or per-call timing.
+
 The loader accepts repeated object/inventory pairs and attempts each whole
 object. It records raw refusal or loaded kernel function BTF, counts unique
 source members separately from copies, retains all successful objects through

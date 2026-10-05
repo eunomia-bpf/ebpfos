@@ -6,6 +6,52 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Preserve pointer-context member policy (2026-10-05)
+
+I's C++ publisher makes pointer-returning source bodies and its typed helper
+private because stock global subprograms only return scalars or void. LK unit
+assembly and placement previously made them global again. A real four-vCPU /
+3-GiB KVM control rejects the resulting linked I/S pointer fixture with
+`Global function ebpfos_entry_f3eca586d87c() return value not void or scalar`:
+**0 loaded / 0 admitted**, verifier **322 us**. Preserving that compiler-selected
+private pointer policy admits the identical source member: **1 active program /
+1 admitted fixture function**, **0 global / 1 static source member**, duplication
+**1.0**, explicit scope joins **0**. Its typed helper is also static, confirmed
+from actual kernel BTF. Verifier **500 us**; object-load wall **18.015 ms**.
+Both controls use stock Linux **7.1.8 #58**, LLVM **18.1.3**, guest libbpf **1.8**,
+component flag **1024**, image SHA-256
+`cc88e5ddcb23f1ee7c3172dd1cc09af02ee26f7d0fedbe2bafbcac3cf670c0f1`.
+
+C++ adds `entry_mode` to its emitted pair table. `typed-pointer-context` checks
+the global admission root plus the static struct-pointer helper; the same
+actual prototype, manifest, image and layout-version comparisons apply.
+Ordinary `typed-export` retains its global requirement, including for legacy
+three-column tables. Static scalar helpers and unknown modes still refuse.
+The linker also rebuilds retention for surviving `.maps` definitions so normal
+internalization keeps the BTF map global. Actual C++ mixed pointer/scalar units
+compile, pass contract checks and open with libbpf; scalar admission, scope
+policy and collection-order regressions pass. No source/IR regex, object patch,
+native implementation rewrite or verifier change is used.
+
+The linked object executes against I/S's existing native pointer oracle in
+four-vCPU KVM: **2 loaded program copies / 1 unique fixture source function**,
+**3,000 comparisons**, pointer identity/NULL results preserved, exporter-handle
+rebind succeeds, **0 fallbacks / 0 active invocations** at the checks. Execution
+uses frozen stock Linux **7.1.8 #59**, image SHA-256
+`4f4fa1185cb9e29c67a90b277817a7be9bae076d0011af5d8648003c6a487c52`, and the
+committed `428600c3` oracle. The initial execution harness failed argument
+validation after another lane changed the shared runner; no provider ran in
+that attempt. Raw `results/lk-pointer-link-20261005/` retains it, both admission
+controls, final execution and `summary.json`. Large BTF reports are compressed
+losslessly. Multiple pointer entries still need distinct compiler-owned result
+map identities; duplicate mutable state continues to refuse.
+
+This fixture is outside the BusyBox cohort. **Programs loaded 1 in the admission
+collection / admitted fixture functions 1 / intra- and cross-component costs
+unmeasured / linked BusyBox composed 0**. Current pin is **992 / 4a73**; no fresh
+matching-image running count or cohort gain is claimed. No removed generator
+was restored or called.
+
 ## C++ compiled-collection load plan (2026-10-05)
 
 The admission runner previously accepted caller-ordered object pairs even

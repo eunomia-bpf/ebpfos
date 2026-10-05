@@ -151,7 +151,11 @@ generating a historical package or Python interface file:
 
 `pairs.tsv` is the linker's `--entry-pairs-out` table. Every declared export
 must have one source/admission-root/typed-export pair; extra pairs are refused.
-Both compiled functions need actual global FUNC BTF. The typed export's
+The root needs actual global FUNC BTF. With `entry_mode=typed-export` (the
+default for legacy tables), its typed export also needs global FUNC BTF.
+`typed-pointer-context` instead checks a static struct-pointer helper: I's
+publisher exposes the global context root and retains pointer identity through
+its typed result map. The helper's
 prototype and interface layout versions must match the manifest and binary
 loading image, including scalar width/signedness and the component's shared
 versions. This checks the emitted boundary, not compiler-private member ABIs.
@@ -161,6 +165,11 @@ or execution. No ELF bytes are changed. `build-component.py` runs this check
 after BPF codegen and before libbpf opening, with an `export_contract` failure
 stage. `test-linked-btf.py` uses actual Clang ELF/BTF positive and negative
 controls; the existing binary package checks remain available below.
+Static scalar helpers and unknown entry modes refuse. `pointer_context_exports`
+reports how many checked helpers use the context backend; it does not establish
+runtime map/result transport. `test-pointer-units.py --linker LINKER --plugins
+I-PLUGINS --btf-versions BTF-TOOL --out RESULTS` exercises actual mixed
+pointer/scalar C++ units, ELF linkage, retained map BTF and these contract checks.
 
 For selected packages already on disk, the same C++ planner accepts a directory
 list directly:
@@ -296,17 +305,25 @@ each native typed export. Run it on each function unit before linking. LK keeps
 the `ebpfos.route.admission` root and its `ebpfos.route.entry` export together,
 namespaces them separately, and updates both their contract references and BTF
 debug names. `--compiled-entries` then selects the root as the program entry;
-the typed export remains a global `.text` subprogram with its native signature.
+the ordinary typed export remains a global `.text` subprogram with its native
+signature. For pointer-context entries, the publisher's pointer-returning helper
+and source member retain static linkage and caller-context verification; LK
+does not make those functions global again. No source body is inlined by this
+policy. Surviving `.maps` definitions regain `llvm.used` retention so downstream
+internalization preserves the global linkage required for BTF map definitions.
+Duplicate writable map definitions still refuse; multiple pointer entries need
+distinct compiler-owned result maps.
 Source members still use the selected global/static policy. Internal members'
 unused roots and typed wrappers are excluded. Existing context and unpublished
 typed-entry units retain their previous selection behavior.
 
 `--entries-out` names the selected program root for published native units.
-`--entry-pairs-out pairs.tsv` additionally writes `symbol,entry,typed_entry` for
+`--entry-pairs-out pairs.tsv` additionally writes `symbol,entry,typed_entry,entry_mode` for
 these admission/export pairs, so a loader can select the typed function in the
 loaded program's BTF. Refresh pre-link report names from this C++ output; their
 original `ebpfos_program` / `ebpfos_function_entry` names no longer identify the
-linked functions. Preserve both names through later internalization. The pair
+linked functions. Preserve ordinary global typed exports through later
+internalization; pointer-context helpers remain private. The pair
 table is a compiler mapping, not evidence of verifier admission or publication.
 
 Unit merging retains compiler-emitted license metadata while coalescing duplicate

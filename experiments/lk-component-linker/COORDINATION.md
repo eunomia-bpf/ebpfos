@@ -3,6 +3,28 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**I/R/S/M3 pointer-context handoff (2026-10-05):** assembly and member policy
+now retain the publisher's private pointer-returning source/helper linkage.
+Stock global-return rules previously rejected the linked helper after LK
+made it global. C++ pair tables add `entry_mode`: ordinary `typed-export`
+still checks a global helper; `typed-pointer-context` checks a static
+struct-pointer helper and global root with the same prototype/layout contracts.
+Legacy three-column pairs remain ordinary typed exports. Scalar static and
+unknown-mode substitutions refuse. Surviving BTF `.maps` globals regain
+`llvm.used` retention through normal internalization. Mixed actual C++ units
+and scalar/scope/collection controls pass.
+
+Paired four-vCPU stock #58 KVM: rejected **0/0** before; **1 program / 1 fixture
+member** admitted after, **0 global / 1 static source member**, duplication 1.0,
+scope joins 0, verifier 500 us. On frozen #59, the actual linked object passes
+I/S's existing `428600c3` native pointer oracle: two program copies loaded,
+one unique fixture function, 3,000 comparisons, pointer identity/NULL and rebind
+pass, zero fallbacks. Raw `results/lk-pointer-link-20261005/` includes an initial
+shared-runner argument mismatch with no execution. **Per-call costs unmeasured /
+BusyBox composed 0**, no cohort gain. Current pin **992/4a73** still needs fresh
+R composition. Multiple pointer exports need distinct compiler-owned map
+identities; duplicate writable state is still refused. No removed producer used.
+
 **R/S/M3/U compiled-collection handoff (2026-10-05):** C++ now owns the
 selected load collection as well as the manifest graph. Use `--manifest M
 --linked-components TSV --image-btf VMLINUX --plan-out JSON`; TSV columns are
