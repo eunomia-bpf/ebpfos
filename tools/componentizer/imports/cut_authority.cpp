@@ -408,13 +408,16 @@ static int emit_provider_targets(const char *coverage_path,
 		return 1;
 	auto header = cells(line);
 	auto name = column(header, "function");
-	auto compiled = column(header, "bpf_codegen");
 	auto verified = column(header, "verified");
+	auto compiled_column = std::find(header.begin(), header.end(), "bpf_codegen");
+	size_t compiled = compiled_column - header.begin();
 	std::set<std::string> providers;
 	while (std::getline(coverage, line)) {
 		auto row = cells(line);
 		if (row.size() != header.size()) return 1;
-		if (row[compiled] == "pass" && row[verified] == "pass")
+		/* A successful guest load already proves an object was built. */
+		if (row[verified] == "pass" &&
+		    (compiled == header.size() || row[compiled] == "pass"))
 			providers.insert(row[name]);
 	}
 	if (!std::getline(bindings, line)) return 1;

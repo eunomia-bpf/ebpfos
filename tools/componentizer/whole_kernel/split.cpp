@@ -156,8 +156,9 @@ static std::set<std::string> readVerifiedProviders() {
     return unsigned(found - header.begin());
   };
   unsigned function = column("function");
-  unsigned compiled = column("bpf_codegen");
   unsigned verified = column("verified");
+  auto compiledColumn = std::find(header.begin(), header.end(), "bpf_codegen");
+  unsigned compiled = compiledColumn - header.begin();
   unsigned columns = header.size();
   header.clear();
   while (std::getline(input, line)) {
@@ -165,7 +166,9 @@ static std::set<std::string> readVerifiedProviders() {
     StringRef(line).split(cells, '\t');
     if (cells.size() != columns)
       report_fatal_error("malformed provider coverage row");
-    if (cells[compiled] == "pass" && cells[verified] == "pass")
+    // A successful stock-verifier guest load already implies codegen passed.
+    if (cells[verified] == "pass" &&
+        (compiled == columns || cells[compiled] == "pass"))
       names.insert(cells[function].str());
   }
   return names;

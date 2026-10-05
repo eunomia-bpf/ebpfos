@@ -33,8 +33,8 @@
   Four-vCPU guest denied ordinary syscall and admitted component
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
 - Callback cut narrowed the largest set 1,367→807; 839 roots hit assembly
-  `write_ibpb`. C++ provider cut found 823 targets from 222 prior admissions;
-  337 edges bound, 24 surviving affected units built 0/24 before and after.
+  `write_ibpb`. Provider cut bound 337 edges; 24 surviving units built 0/24
+  before and after. Direct guest coverage now reads 224 admissions in C++.
   Canonical stays 13/1,031; admission/composition unmeasured. Raw:
-  `results/u-provider-cpp-20261005/`.
+  `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`.
   Next: typed assembly import effects; `results/u-callback-cut-20261005/`.

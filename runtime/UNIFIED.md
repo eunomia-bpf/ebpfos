@@ -25,7 +25,8 @@ A JSON configuration supplies:
   The raw tracepoint hook currently has no generated native kfunc set, so its
   authority report retains source bodies for those calls.
 - Optional `provider_coverage` (with `cut_authority`) points to a prior
-  matching-image coverage TSV with stock-verifier results. After the
+  matching-image coverage TSV or direct guest verdict table. A guest
+  `verified=pass` implies a built object. After the
   provisional cut, the C++ authority
   tool emits exact-name provider targets from its binding table; the splitter
   recuts those edges as compiled exports before the native authority pass.
@@ -231,6 +232,26 @@ the plugins with LLVM and libbpf, and writes an orchestration configuration.
 It does not interpret or transform source, IR or ELF. One revision is captured
 before preparation so concurrent edits cannot mix compiler versions. The
 splitter and native BTF inventory are supplied from their C++/C tools.
+
+Entry modes are explicit:
+
+- `native` (default) retains the 778-object compiler baseline.
+- `slot` is the earlier narrow context/u32 diagnostic.
+- `typed-export` invokes I's C++ `ebpfos-route-publish-entry` after native
+  entry emission. Each object retains the actual `ebpfos_function_entry`
+  and a separate `ebpfos_program` in `fentry/<native-function>`. Both exports
+  and the license survive private ABI packing and dead-code elimination.
+  Its import authority must use `TRACING`; the current authority tool supports
+  only syscall/raw-tracepoint selectors and cannot yet re-cut for this mode.
+
+For `typed-export`, the tracing program is solely the stock verifier's load
+entry, loaded against its matching native BTF function and never attached.
+Runtime invocation must select the verified typed export under S's native
+lease API. The compiler's JSON supplies both names and the load parameters;
+Python records those values without interpreting the signature. Preparation
+also builds the C++ native binding pass for the matching kernel build. See
+the [S/I integration contract](README.md#typed-export-integration-contract).
+The guest command remains unset until that kernel interface lands.
 
 ```sh
 nice -n 10 python3 runtime/prepare_unified.py \

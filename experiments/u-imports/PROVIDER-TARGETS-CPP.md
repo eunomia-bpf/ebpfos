@@ -37,3 +37,23 @@ admission and composed BusyBox execution remain unmeasured in the unified
 pipeline. Historical exact-image cut admission is a separate 891 compiled /
 224 admitted result. Arena compatibility provides isolation, not
 verification.
+
+## Direct guest coverage input
+
+The recorded guest reload table has `function` and `verified` but no
+`bpf_codegen` column. The C++ target generator previously rejected that
+table, even though `verified=pass` means an object was built and loaded. Both
+the generator and splitter now accept this guest form; a combined compiler
+table still requires `bpf_codegen=pass` as well. The LLVM fixture passes both
+formats through target emission and the cut.
+
+Against the recorded guest table, the generator reads **224 admitted
+providers** and emits **111 edges** on the partial feedback bindings, versus
+222 providers and the same 111 edges from the older combined coverage. The
+two additional admissions are `arch_align_stack` and
+`randomize_stack_top`; neither has an edge in that partial table. On the
+full authoritative cut binding table, it emits 4,986 candidate edges,
+including source fallbacks unavailable to the provisional frontier. These
+are host decisions only: the current canonical compiler count remains
+13/1,031, and unified admission/composed execution remain unmeasured. Raw
+tables: `results/u-provider-guest-table-20261005/`.
