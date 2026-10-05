@@ -99,6 +99,73 @@ static int native_model(unsigned long arg, bool external)
     return copy_to_user((void __user *)arg, &info, sizeof(info)) ? -EFAULT : 0;
 }
 
+extern void bpf_ebpfos_component_fault(s32 error);
+/* Negative entry diagnostics, not a product call route. Both entries have
+ * the very same native prototype; only their leased program/backend differs.
+ */
+static int entry_rejection(unsigned long arg)
+{
+    struct s_slot_sample sample;
+    struct btf *btf = bpf_get_btf_vmlinux();
+    struct ebpfos_component_call *parent = NULL, *child = NULL;
+    void *parent_entry = NULL, *child_entry = NULL, *image = NULL;
+    struct bpf_prog *prog = NULL;
+    bool parent_live = false, child_live = false;
+    int id, storage, error;
+
+    if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;
+    if (sample.mode > 2 || sample.calls != 1) return -EINVAL;
+    id = btf_find_by_name_kind(btf, "s_slot_native_body", BTF_KIND_FUNC);
+    storage = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
+    if (id < 0 || storage < 0) return -ENOENT;
+    parent = kzalloc(btf_type_by_id(btf, storage)->size, GFP_KERNEL);
+    child = kzalloc(btf_type_by_id(btf, storage)->size, GFP_KERNEL);
+    if (!parent || !child) { error = -ENOMEM; goto out; }
+    if (sample.mode == 2) {
+        prog = bpf_prog_get(sample.result);
+        if (IS_ERR(prog)) { error = PTR_ERR(prog); prog = NULL; goto out; }
+        if (prog->aux->attach_btf != btf || prog->aux->attach_btf_id != id) {
+            error = -EPROTOTYPE;
+            goto out;
+        }
+        /* Deliberately prepare a context entry around a direct export's
+         * admission root. Publication does not select this backend for it.
+         */
+        error = ebpfos_component_context_export(prog, &parent_entry, &image);
+        if (error || !parent_entry) { error = error ?: -EPROTOTYPE; goto out; }
+    } else {
+        error = ebpfos_component_typed_enter(
+            ebpfos_executor_root_lookup(S_SLOT_CONTEXT_OBJECT), S_SLOT_ROLE,
+            id, parent, &parent_entry);
+        if (error) goto out;
+        parent_live = true;
+    }
+    error = ebpfos_component_typed_enter(ebpfos_executor_root_lookup(S_SLOT_OBJECT),
+                                         S_SLOT_ROLE, id, child, &child_entry);
+    if (error) goto out;
+    child_live = true;
+    if (sample.mode == 1) bpf_ebpfos_component_fault(-EIO);
+    sample.result = ((unsigned (*)(u64))parent_entry)(sample.seed);
+    sample.error = ebpfos_component_typed_exit(child);
+    child_live = false;
+    sample.checksum = 0;
+    if (parent_live) {
+        sample.checksum = ((unsigned (*)(u64))parent_entry)(sample.seed);
+        error = ebpfos_component_typed_exit(parent);
+        parent_live = false;
+        if (error) goto out;
+    }
+    error = copy_to_user((void __user *)arg, &sample, sizeof(sample)) ? -EFAULT : 0;
+out:
+    if (child_live) ebpfos_component_typed_exit(child);
+    if (parent_live) ebpfos_component_typed_exit(parent);
+    ebpfos_component_context_free(image);
+    if (prog) bpf_prog_put(prog);
+    kfree(child);
+    kfree(parent);
+    return error;
+}
+
 static int lease_shape_check(unsigned cmd)
 {
     struct btf *btf = bpf_get_btf_vmlinux();
@@ -379,6 +446,8 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     int error = 0;
     struct ebpfos_component_call *typed_call = NULL;
     int native_id = 0;
+
+    if (cmd == S_SLOT_ENTRY_REJECTION) return entry_rejection(arg);
 
     if (cmd == S_SLOT_OWNED_POINTER_CHECK) {
         if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;

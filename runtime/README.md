@@ -97,6 +97,19 @@ never successful native results. Replay after earlier effects can duplicate
 them; this interface does not establish safe replay of partially effectful
 functions.
 
+Kernel `5ed9fab6c` propagates context-entry rejection into the matching active
+lease's fault status. A context stub from another program, or a context stub
+called under a direct-global-export lease, returns only an unwind placeholder
+and makes typed exit report `-EPROTOTYPE`; it preserves any earlier fault.
+An unrelated BPF run cannot fault an interrupted lease. Use the address
+returned by enter with that same currently active lease. A parent address
+becomes usable again after its nested child exits; do not call it under the
+child's lease. This fixes the observed zero-result/zero-fault rejection, not
+general safe replay after effects. The native binding recipe below is unchanged.
+The isolated S image retains 216-byte opaque storage and passes 300 rejection
+checks, 200 parent calls and 300 fresh-lease calls in real four-vCPU KVM:
+`results/s-entry-fault-propagation-20261005/fault-only/`.
+
 Direct-global-export publication supports the stock x86 subprogram C ABI
 with scalar/void results. Stock global BPF returns prohibit pointer results;
 a matching pointer declaration alone cannot authorize scalar bits as a native

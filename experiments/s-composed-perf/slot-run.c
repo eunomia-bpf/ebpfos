@@ -656,6 +656,29 @@ static void typed_exports(void)
             "wrong target executes no program");
     s = call(2, 1, S_SLOT_SAMPLE);
     require(s.error == -EPROTOTYPE && !s.checksum, "context slot rejects typed admission root");
+    struct provider parent = load("/typed-scalar.o", 1);
+    require(!publish_at(&parent, S_SLOT_CONTEXT_OBJECT, 0, 1), "entry rejection parent publish");
+    before = info(&p);
+    for (unsigned mode = 0; mode < 3; mode++) {
+        for (unsigned round = 0; round < 100; round++) {
+            s = (struct s_slot_sample){.mode = mode, .calls = 1,
+                .seed = UINT64_C(0xfedcba9812345678), .result = p.prog};
+            require(!ioctl(device, S_SLOT_ENTRY_REJECTION, &s), "entry rejection ioctl");
+            printf("S_SLOT_ENTRY_REJECTION mode=%u round=%u error=%d result=%u parent_result=%llu\n",
+                   mode, round, s.error, s.result, (unsigned long long)s.checksum);
+            require(s.error == (mode == 1 ? -EIO : -EPROTOTYPE) && !s.result &&
+                    s.checksum == (mode == 2 ? 0 : s_slot_mix(s.seed)),
+                    "entry rejection faults child and preserves parent");
+            s = call(7, 1, S_SLOT_SAMPLE);
+            require(!s.error && s.result == s_slot_mix(s.seed), "fresh lease clears entry fault");
+        }
+    }
+    after = info(&p);
+    require(!after.active_invocations && after.invocation_entries == before.invocation_entries + 600,
+            "entry rejection child lease accounting");
+    after = info(&parent);
+    require(!after.active_invocations && after.invocation_entries == 200, "entry rejection parent accounting");
+    puts("S_SLOT_ENTRY_REJECTION_PASS mismatched_program=100 first_fault=100 wrong_backend=100 parent_calls=200 fresh_calls=300 active=0 replay=0");
     struct provider fault = load("/export-fault.o", 1);
     require(!publish(&fault, 17, 18), "fault export publish");
     require(scope_info(S_SLOT_OBJECT), "opaque call in global export retains scope");

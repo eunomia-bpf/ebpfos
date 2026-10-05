@@ -17,6 +17,108 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Context entry rejection reaches the native lease fault (2026-10-05)
+
+Kernel **`5ed9fab6c`** fixes a reproduced native-entry fault-path bug. A
+context marshaller correctly rejected another active program, but its zero
+unwind placeholder was followed by typed exit reporting success. The baseline
+four-vCPU KVM run records **`error=0 result=0`**, while the retained parent
+still returns **1684185300**:
+`results/s-entry-fault-propagation-20261005/before/console.log`.
+
+The callback now records **EPROTOTYPE** in the matching active run context
+when its program or selected backend differs. The first fault survives.
+An unrelated interrupted BPF run remains unable to fault its parent. The
+lease records whether publication selected a checked context root, so a
+direct-global lease cannot execute its discarded-result admission root or
+read an uninitialized result scope through a context stub. Rejection executes
+no checked root. The native return register remains an unwind placeholder,
+with failure available through the independent typed-exit status. No native
+function replay is added, and this does not make replay after effects safe.
+
+**R / I handoff:** the full-signature enter/native-C-call/exit interface and
+[binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+are unchanged. Call the selected entry under the same currently active lease.
+A parent entry can be used again after its nested child exits, not while that
+child owns the active run context. Opaque call storage remains **216 bytes**
+on the isolated tested image; its backend flag consumes existing padding.
+Always derive storage from matching runtime BTF. I's **`6e39f1eb`** also now
+emits wide/byval checked roots through this same interface, with 3,000 actual
+native comparisons, rebind, fault and rollback in its separate four-vCPU KVM
+fixture. Neither lane needs a context/u32 native call form or an attach link.
+
+**Passing isolated KVM:**
+`results/s-entry-fault-propagation-20261005/fault-only/`, Linux **7.1.8 #63**,
+LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO, four vCPUs/3 GiB, HPET.
+All **40 positive fixture loads** pass (39 → 40), alongside five stock
+negative cases. New checks cover **100** mismatched-program rejections,
+**100** first-fault-preservation cases and **100** wrong-backend rejections,
+with **200** valid parent calls and **300** fresh-lease recovery calls.
+Child/parent invocation counts are exact, active leases finish at zero,
+and no rejection is replayed. Earlier scalar and aggregate/pointer arguments,
+borrowed/referenced pointer returns, 6,000 logical ownership calls, steps,
+recursion, four-CPU stress, statistics, gate, rollback and drain checks pass.
+Held-reference drain is **204 ms**, closed gate EAGAIN, stale rollback ESTALE.
+Ordinary fixture load/attach failures and native fallbacks remain zero.
+
+The first fixed replay (`after/`, **#62**) also passes, but included another
+lane's concurrent, uncommitted logical-caller metadata. It is retained as
+combined-variant evidence, with its **224-byte** layout/source identified.
+The final replay freezes only this fault patch over the prior S runtime,
+retaining the existing source/build pair. The kernel commit stages only that
+verified patch; concurrent caller source/header edits remain untouched. This
+step neither commits nor claims verification of that caller API. Images and
+IR stay in the existing `.build` cache, outside results.
+
+Image #63 SHA-256:
+`d7b2d3f5feee2812bdf8a88fd1f211a99d1475aba7848609690de8d51b95866b`.
+The frozen variant uses the unchanged f696 verifier source SHA-256
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`;
+later live import/field authority changes are not covered. `evidence/` stores
+the tested source, patch, config, call layout and identities.
+
+**Per-call HPET slope estimates on this isolated image:**
+`results/s-entry-fault-propagation-20261005/timing/`, using the paired-batch
+method below, two warmups and 31 retained pairs. All five timer fixtures
+stock-load; each native backend records 202,752 exact calls, zero failures,
+zero fallbacks and zero active leases. Clock watchdog behavior is unchanged.
+
+| Diagnostic | Median ns/call | p10–p90 |
+| --- | ---: | ---: |
+| Native tiny body | 3.354 | -2.793–4.551 |
+| Linked tiny subprogram | 2.402 | 1.602–2.852 |
+| Native global-export lease | **25.322** | 17.788–33.008 |
+| Native checked-context lease | **47.168** | 40.967–57.798 |
+| Isolated gate/epoch pair | 7.988 | 1.299–11.680 |
+| Isolated stock callbacks, indirect | 7.114 | 2.280–13.755 |
+| Isolated stock callbacks, direct | 7.583 | -0.879–14.321 |
+| Isolated invocation accounting | 10.332 | 4.683–17.549 |
+| Isolated step-scope pair | 10.571 | 4.692–17.290 |
+| JIT root under one batch-wide stock scope | 10.000 | 4.839–13.228 |
+
+Stage rows are not additive attribution; neither patch/jump nor return-only
+cost is isolated. Shared-host variation prevents assigning the global
+**24.65–24.76 → 25.32 ns** difference to this safety fix. Context **47.17 ns**
+lies within the previous **45.92–47.22 ns** repeat range. No performance gain,
+historical 13–14 ns Linux-callee equivalence, cross-component caller timing
+or BusyBox command-time gain is claimed. The measured change is rejection
+status **success → EPROTOTYPE**, with the first EIO fault and parent retained.
+
+**Counts:** archived model coverage remains **976/1,031 (+0)**; exclusions
+are 28 non-struct pointer results, nine aggregate returns and 18 absent FUNCs.
+Latest main-set handoff is M2 **`4d6d9f1e`**, pin `d93da09c4`, **1,028 traced
+functions**: prior R-cut projection **146 emitted / ten admitted**, 30 roots
+pending that build. The full prior R batch is 150 emitted, ten admitted,
+48 resolution failures, 83 verifier rejections and nine open failures;
+the unchanged P control is 780 emitted / seven admitted (+0/+0 versus 6506).
+These different compiler/cut recipes are not an isolated gain from S's patch.
+Raw: `results/m2-repin-d93-20261005/{r-c58/,p/}`; see
+[REPIN.md](../m2-busybox-set/REPIN.md). Full unified composed remains zero,
+with exercised calls and native fallbacks unmeasured pending R's native
+rebuild. I's separate PELT oracle remains one composed / one exercised,
+60 ordinary BusyBox compiled calls, zero workload fallbacks, identical output.
+This fault fix claims **+0 compiled / +0 admissions / +0 BusyBox running**.
+
 ### Omit unused result scopes for native global exports (2026-10-05)
 
 Kernel **`d93da09c4`** applies the existing conservative loaded-call scan to
