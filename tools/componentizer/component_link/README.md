@@ -125,6 +125,13 @@ binding path. Identical constant data can merge; duplicate writable definitions
 are refused until state binding is supplied. This stage does not rebind native
 state or produce a second entry wrapper.
 
+Read-only aggregate initializers are compared using LLVM's constant mapper in
+the destination's type and symbol space. Identical named structs from separately
+parsed units can therefore coalesce, including GEP references to other constants.
+Field layout, values, expression flags/indices and referenced symbol identities
+must still match. Initializers remain ordinary LLVM IR for the standard linker
+and backend; duplicate writable state is still refused, even with equal bytes.
+
 Identified structs parsed from separate cached units have different LLVM type
 identities. Before LLVM's normal type remapping, unit ABI comparison checks their
 IR shapes, including nested fields, packing, array/vector dimensions and typed

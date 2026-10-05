@@ -102,6 +102,27 @@ static bool sameUnitType(Type *left, Type *right,
   return true;
 }
 
+// Compare initializers in the destination's type/name space with LLVM's normal
+// constant mapper. This retains expression flags, GEP types, aggregate values
+// and referenced symbol identities without serializing or rewriting IR text.
+class UnitConstantTypes : public ValueMapTypeRemapper {
+  std::map<Type *, Type *> mapped;
+public:
+  bool match(Type *left, Type *right) {
+    std::set<std::pair<Type *, Type *>> seen;
+    if (!sameUnitType(left, right, seen)) return false;
+    for (auto [source, destination] : seen) {
+      auto [found, inserted] = mapped.emplace(source, destination);
+      if (!inserted && found->second != destination) return false;
+    }
+    return true;
+  }
+  Type *remapType(Type *type) override {
+    auto found = mapped.find(type);
+    return found == mapped.end() ? type : found->second;
+  }
+};
+
 // Type equality alone misses extension and compiler-owned argument storage.
 static bool sameABI(FunctionType *left, CallingConv::ID cc, AttributeList attrs,
                     const Function &right, bool separateUnits = false) {
@@ -1131,15 +1152,27 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
                        function.getAttributes(), *previous, true)) {
             errs() << "component unit ABI mismatch: " << function.getName() << '\n'; return nullptr;
           }
+    UnitConstantTypes constantTypes;
+    ValueToValueMapTy constantNames;
+    // Include forward references before comparing any initializer. Function
+    // ABIs were checked above; data layout must match before names can coalesce.
+    if (result)
+      for (GlobalValue &value : unit->global_values())
+        if (auto *previous = result->getNamedValue(value.getName())) {
+          if (value.getAddressSpace() != previous->getAddressSpace() ||
+              !constantTypes.match(value.getValueType(), previous->getValueType())) {
+            errs() << "component unit data type mismatch: " << value.getName() << '\n'; return nullptr;
+          }
+          constantNames[&value] = previous;
+        }
     for (GlobalVariable &global : unit->globals()) {
       auto *previous = result ? result->getGlobalVariable(global.getName(), true) : nullptr;
-      if (previous && (global.getValueType() != previous->getValueType() ||
-                       global.getAddressSpace() != previous->getAddressSpace() ||
-                       global.isConstant() != previous->isConstant())) {
+      if (previous && global.isConstant() != previous->isConstant()) {
         errs() << "component unit data type mismatch: " << global.getName() << '\n'; return nullptr;
       }
       if (previous && global.hasInitializer() && previous->hasInitializer() &&
-          (!global.isConstant() || global.getInitializer() != previous->getInitializer())) {
+          (!global.isConstant() || MapValue(global.getInitializer(), constantNames,
+              RF_IgnoreMissingLocals, &constantTypes) != previous->getInitializer())) {
         errs() << "component unit duplicate state needs binding: " << global.getName() << '\n'; return nullptr;
       }
       // Identical constants can be coalesced; writable state must have one

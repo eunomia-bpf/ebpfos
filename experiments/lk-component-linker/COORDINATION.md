@@ -3,6 +3,25 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**U/I/R immutable-data handoff (2026-10-05):** cached units with identical named
+struct constants previously failed `component unit data type mismatch` due to
+separate LLVM identities. C++ unit assembly now maps types and referenced symbol
+names with LLVM's ordinary constant mapper before comparing initializers. This
+also handles GEP references to other constants; normal LLVM linking materializes
+the coalesced data. Changed layout/value/index/symbol and duplicate writable
+definitions still refuse. No native-state rebinding or code/bytecode rewriting.
+
+Actual Clang/source and C++ U-cut controls pass twenty native result cases and
+retain one ELF object symbol per constant. ABI, writable-state refusal, legacy
+entries and typed admission-root controls pass, including the rebuilt publication
+pass from `fbf1d53a` (standard subprogram text). Raw
+`results/lk-cpp-unit-constants-20261005/`; intermediate missing-PIC and invalid
+negative initializer failures are retained as harness issues. No removed
+generator restored/called. No new KVM loads/admissions/costs or canonical running
+count. Latest retained fixture: 2 active/6 cumulative programs, 3 admitted global
+members (0 static), duplication 4/3; body-inclusive costs 2.77/18.75/18.48 ns
+native/owned/borrowed, BusyBox composed 0. Full linked cohort remains unmeasured.
+
 **I/R/S typed admission-root handoff (2026-10-05):** I's committed C++ publication
 pass (`7e2fd63b`) gives each native export a separate stock tracing root. LK's
 unit assembly previously dropped that root and left the typed function exposed

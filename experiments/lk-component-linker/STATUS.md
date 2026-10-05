@@ -6,6 +6,35 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Coalesce immutable aggregate data across units (2026-10-05)
+
+Identical Clang named-struct constants previously failed unit assembly with
+`component unit data type mismatch`: each parsed unit had a different struct
+identity, and its initializer could reference a different LLVM instance of the
+same symbol. The C++ linker now compares layouts and uses LLVM's constant mapper
+to compare initializers in the destination's type/name space. GEP expressions,
+their flags/indices, nested values and referenced symbols remain significant.
+Ordinary LLVM linking coalesces matching constants. Duplicate writable data
+still refuses even when its initializer is equal; native-state rebinding is
+unchanged. No text/bytecode rewrite or verifier change is involved.
+
+LLVM/Clang 18.1.3 host source and actual C++ U-cut controls pass twenty native
+result cases. Aggregate constants referencing another constant coalesce to one
+ELF object symbol each. Changed fields, values, GEP offsets, symbols and writable
+definitions refuse. Existing unit ABI/state, legacy entry and typed admission-root
+controls pass; admission-current/ also passes with the rebuilt publication pass
+from `fbf1d53a` (standard subprogram text). Raw
+`results/lk-cpp-unit-constants-20261005/`: before/ records the
+original type-identity rejection; after/ lacks the host fixture's PIC setting;
+after-final/ records an invalid negative initializer. Both harness issues are
+corrected in final/. No removed generator was restored, copied or called.
+
+**No fresh KVM programs loaded; admitted functions/costs not remeasured; full
+linked BusyBox composed count unmeasured.** Latest retained fixture: 2 active/
+6 cumulative programs, 3 admitted/executed global members (0 static), duplication
+4/3; TSC body-inclusive costs 2.77/18.75/18.48 ns native/owned/borrowed, BusyBox
+composed 0. This host linker fix establishes no canonical running-count gain.
+
 ## Link typed exports with stock admission roots (2026-10-05)
 
 I's new C++ publication pass emits `ebpfos_program` plus a native typed export.
