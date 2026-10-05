@@ -1053,6 +1053,20 @@ static void retainDefinedEntryRecords(Module &module) {
   }
 }
 
+static void importDebug(Function &function, DISubprogram *source) {
+  if (!source) return;
+  // deleteBody/CloneModule discard definition metadata. Imports still need
+  // their source prototype, emitted as an extern FUNC rather than a definition.
+  auto flags = source->getSPFlags() & ~DISubprogram::SPFlagDefinition &
+               ~DISubprogram::SPFlagLocalToUnit;
+  function.setSubprogram(DISubprogram::get(function.getContext(), source->getScope(),
+    source->getName(), function.getName(), source->getFile(), source->getLine(),
+    source->getType(), source->getScopeLine(), source->getContainingType(),
+    source->getVirtualIndex(), source->getThisAdjustment(),
+    source->getFlags() & ~DINode::FlagAllCallsDescribed,
+    flags, nullptr, source->getTemplateParams(), source->getDeclaration()));
+}
+
 static std::unique_ptr<Module> readUnits(LLVMContext &context,
                                        const std::set<std::string> &members,
                                        std::set<std::string> &entryOnly) {
@@ -1126,7 +1140,11 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     std::map<std::string, std::string> renamedEntries;
     for (Function &function : *unit) {
       bool selected = &function == root || entrySource(function) == symbol || admissionSource(function) == symbol;
-      if (!selected && !function.isDeclaration()) function.deleteBody();
+      if (!selected && !function.isDeclaration()) {
+        auto *debug = function.getSubprogram();
+        function.deleteBody();
+        importDebug(function, debug);
+      }
       if (function.isDeclaration()) {
         function.setMetadata("ebpfos.route.entry", nullptr);
         function.setMetadata("ebpfos.route.context.entry", nullptr);
@@ -1452,6 +1470,13 @@ int main(int argc, char **argv) {
   auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) {
     return definitions.contains(value);
   });
+  // CloneModule omits function debug attachments when cloning declarations.
+  // Reattach mapped source signatures before downstream BTF recovery/dispatch.
+  for (Function &function : *module)
+    if (function.isDeclaration())
+      if (auto *original = source->getFunction(function.getName()))
+        if (auto *debug = original->getSubprogram())
+          importDebug(function, cast<DISubprogram>(MapMetadata(debug, mapping)));
   if (!Component.empty() && !plan.annotate(*module, names, nativeAddresses)) return 1;
   if (!ComponentImports.empty()) {
     std::ifstream imports(ComponentImports);
@@ -1587,7 +1612,10 @@ int main(int argc, char **argv) {
   ValueToValueMapTy debugMap;
   SmallVector<std::pair<DISubprogram *, DISubprogram *>, 8> debugUpdates;
   for (Function &function : *module) {
-    if (function.isDeclaration()) continue;
+    if (function.isDeclaration()) {
+      importDebug(function, function.getSubprogram());
+      continue;
+    }
     if (!entries.count(function.getName().str()) &&
         (!function.getSubprogram() || !function.getSubprogram()->getType())) {
       errs() << "member lacks BTF source signature: " << function.getName() << '\n';

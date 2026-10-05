@@ -29,6 +29,14 @@ for the existing state lowering; outside functions remain imports. This is not
 a native-state rebinding mechanism. Run P/U and the ordinary BPF backend on the
 result; linked admission still requires the stock verifier.
 
+Extraction preserves outside functions' source debug signatures as declaration
+records. LLVM's body deletion and module cloning otherwise drop those attachments,
+leaving native `.ksyms` imports without extern FUNC BTF. Definition-only flags and
+compile-unit ownership are removed from the declaration; its prototype is retained.
+`test-import-debug.py --linker LINKER --out RESULTS` checks both extraction paths
+through actual BPF codegen, libbpf BTF inspection and object opening. A pending
+component import still needs L1 lowering and is not made a native kfunc by this fix.
+
 ```sh
 sh tools/componentizer/component_link/build.sh .build/lk-component-linker/link
 .build/lk-component-linker/link --input source.bc --members members.txt \
