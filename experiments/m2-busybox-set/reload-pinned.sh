@@ -5,7 +5,7 @@ set -eu
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 image=${1:?image required}
 build=${2:?compiler table required}
-objects=${3:?existing ID__unit__closure.o directory required}
+objects=${3:?existing object directory required}
 libbpf=${4:?libbpf archive required}
 work=${5:?private work directory required}
 raw=${6:?raw result directory required}
@@ -35,9 +35,14 @@ with build.open() as source, (root / 'cases').open('w') as cases:
         if row['stage'] != 'built':
             continue
         key = row['id'] + '__unit__closure'
+        # Current unified tables name their exact emitted object explicitly.
+        # Older frozen tables use the retained ID__unit__closure convention.
+        source = objects / (key + '.o')
+        if not source.is_file():
+            source = Path(row['object'])
         target = root / 'objects' / (key + '.o')
         target.unlink(missing_ok=True)
-        os.link(objects / (key + '.o'), target)
+        os.link(source, target)
         cases.write(key + '\n')
 PY
 cat > "$root/init" <<'INIT'

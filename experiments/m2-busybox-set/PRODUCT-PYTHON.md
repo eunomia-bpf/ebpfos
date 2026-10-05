@@ -249,3 +249,13 @@ report tables. reload-pinned.sh builds the C loader and copies existing objects;
 stock-load.c uses the libbpf C API. The Python case index and new import-hub
 patterns inspect console diagnostics only. No source/IR/ELF Python producer,
 removed generator invocation or provider object rewrite was introduced.
+
+The 4a73 current-L1 refresh and both KVM reloads find **0/82** removed
+paths present (`results/m2-repin-4a73-20261005/{python,python-final}/`).
+refresh-pin.py orchestrates committed git archive snapshots, upstream
+Kbuild/LLD and artifact copies; its symbol comparison reads native nm output,
+not source or IR. Code production and BTF parsing remain C++/C. The new
+runtime/build_native_cohort.py was inspected read-only: it copies whole native
+source files and launches Kbuild with C++ passes; no source/IR producer was
+found. The reload harness only selects exact emitted object paths and
+hardlinks their unchanged bytes. No removed generator was restored or called.

@@ -984,3 +984,40 @@ Compiler checkpoint `b4dfa9495a67`; raw `results/m2-measurement-handoff-20261005
 Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-measurement-handoff-20261005/fresh-build/python/restored.tsv`.
 Full classes and per-function outcomes: `results/m2-measurement-handoff-20261005/fresh-build/summary.json`, `results/m2-measurement-handoff-20261005/fresh-build/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
+
+## Current-L1 4a73 pin and existing-object loads
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (215); other_verifier_or_interleaved (74); typed_container_offset (60); … | 410 |
+| resolve | missing_extern_variable_btf (310); missing_extern_function_btf (17); extern_btf_type_mismatch (11) | 338 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (33); call_argument_limit (28); native_entry_stack_arguments (23); … | 191 |
+| entry | native_btf_function_count_0 (16); native_argument_count (15); native_parameter_type (4); … | 37 |
+| lower | opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11160.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+| link | libbpf_call_relocation (1) | 1 |
+| Pending build | No compiler outcome yet | 6 |
+| Pending substitution | Stock loaded; not yet substituted | 7 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock | 24 | native_kfunc_permission |
+| init_user_ns | 15 | missing_extern_variable_btf |
+| contig_page_data | 14 | missing_extern_variable_btf |
+| page_offset_base | 13 | missing_extern_variable_btf |
+| __supported_pte_mask | 9 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-4a73-20261005/projection-r-de109/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 215 load cases.
+
+Stock-load checkpoint `b4dfa9495a67`; raw `results/m2-repin-4a73-20261005/projection-r-de109/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-repin-4a73-20261005/projection-frozen/report`: compiler candidates incomplete; running not comparable; execution unmeasured in at least one report. Changed known first outcomes 35; roots pending comparison 6; raw `results/m2-repin-4a73-20261005/projection-r-de109/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-4a73-20261005/projection-r-de109/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-4a73-20261005/projection-r-de109/report/summary.json`, `results/m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+Scope: 992 current traced roots; objects remain from R's completed de109 recipe. Six current roots have no build result. Frozen 784-object control: 7 admitted / 362 BTF / 414 verifier / 1 link, unchanged from de109. Full R batch: 779 objects / 7 admitted / 350 BTF / 421 verifier / 1 link. No substitution or compiled BusyBox execution occurred. Inputs and recipe: `results/m2-repin-4a73-20261005/`.

@@ -15,8 +15,29 @@ The prior 1,015-function de109 cohort is archived in `cohorts/1015-de109b8a1/`.
 R's completed build at `results/r-unified-de109-20261005/` emits 779 objects
 on that prior cohort (195 codegen, 39 entry, two lower failures). It is retained
 as a prior-cohort result; do not relabel its image/IR as the current pin.
-The 784-object frozen batch is currently reloading on the new image. Neither
-that load nor R's compiler result establishes composed BusyBox execution.
+Two completed four-vCPU KVM reloads now have full per-object outcomes:
+
+| Unchanged batch | Emitted | Admitted | BTF resolution | Verifier | Link |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen f696 control | 784 | 7 | 362 | 414 | 1 |
+| R's completed de109 build | 779 | 7 | 350 | 421 | 1 |
+
+The control has no first-outcome or admission change from de109. No missing
+fault-service failure remains. R's entire batch raw output is `r-de109/load/`.
+The current canonical projection has 986 compiler outcomes, 756 emitted and
+seven admitted; six new-trace roots are pending compilation. Full class/root
+records and import hubs: `projection-r-de109/report/`. The leading canonical
+failures are 310 missing extern variables and 215 denied native kfuncs.
+
+Accepted real-entry functions in the current trace: `__accumulate_pelt_segments`,
+`arch_cpu_idle_exit`, `fault_in_kernel_space`, `irq_fpu_usable`,
+`rcu_is_cpu_rrupt_from_idle`, `special_mapping_close`, `vruntime_eligible`.
+R's object paths are retained in `r-de109/load/build.tsv` and hardlinked to
+its completed emitted files; the harness never rewrites or recompiles them.
+Neither load publishes or binds entries. End-to-end running, compiled calls
+and output comparison remain unmeasured. Rebuild the current cohort against this
+pin (including the six absent roots), then load and bind every accepted real
+entry in one BusyBox guest.
 Raw new pin: `results/m2-repin-4a73-20261005/`. Reuses the private existing
 `.build/m2-canonical-de109/build` with two incremental Kbuild jobs; the shared
 kernel checkout and other lanes' uncommitted changes were not used.
