@@ -154,11 +154,12 @@ def extract(cfg, work, out):
             if program_type == 'TRACING':
                 command.extend(['--non-sleeping-functions', non_sleeping])
             execute(command, out / 'cut-authority.log')
-            clear_units()
-            cut.extend(['--native-authority-report', authority])
-            execute(cut,
-                    out / 'extract-authorized.log',
-                    timeout=cfg.get('extract_timeout', 900))
+            if cfg.get('filter_native_authority', True):
+                clear_units()
+                cut.extend(['--native-authority-report', authority])
+                execute(cut,
+                        out / 'extract-authorized.log',
+                        timeout=cfg.get('extract_timeout', 900))
         if cfg.get('provider_coverage'):
             if not cfg.get('cut_authority'):
                 raise ValueError('provider_coverage requires cut_authority')

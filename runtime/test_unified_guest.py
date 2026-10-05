@@ -88,6 +88,33 @@ class AuthorityImageTest(unittest.TestCase):
                     self.assertEqual(cfg['btf'], 'source-vmlinux')
                 cfg.pop('runtime_btf', None)
 
+    def test_full_cut_keeps_units_and_still_emits_authority(self):
+        with tempfile.TemporaryDirectory(prefix='r-full-cut-authority-') as directory:
+            work = Path(directory)
+            units = work / 'units'
+            units.mkdir()
+            unit = units / 'example.bc'
+            (units / 'functions.tsv').write_text('id\tfunction\tunit\n0\texample\t' + str(unit) + '\n')
+            (work / 'cohort.tsv').write_text('function\nexample\n')
+            cfg = dict(input='source.bc', btf='source-vmlinux',
+                       runtime_btf='executed-vmlinux', cohort=work / 'cohort.tsv',
+                       splitter='splitter', native_addresses='addresses.tsv',
+                       native_btf_functions='functions.txt', cut_authority='authority',
+                       program_type='TRACING')
+            for filtered in (True, False):
+                commands = []
+                def capture(command, *args, **kwargs):
+                    commands.append(list(command))
+                    return ''
+                with self.subTest(filtered=filtered), patch.object(pipeline, 'execute', side_effect=capture):
+                    unit.write_bytes(b'diagnostic unit; mock tools do not parse it')
+                    cfg['filter_native_authority'] = filtered
+                    pipeline.extract(cfg, work, work)
+                    self.assertEqual(sum(command[0] == 'authority' for command in commands), 1)
+                    self.assertEqual(sum('--native-authority-report' in command for command in commands),
+                                     int(filtered))
+                    self.assertEqual(unit.exists(), not filtered)
+
 
 if __name__ == '__main__':
     unittest.main()

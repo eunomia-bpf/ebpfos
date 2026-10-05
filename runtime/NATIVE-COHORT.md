@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [260 round](#latest-completed-round-26081f95a-2026-10-05),
-**18 clean running / 22 bound / 19 exercised**, with 17 counted fallbacks.
+Latest measurement: [c775 round](#latest-completed-round-c775e673d-2026-10-05),
+**16 clean running / 19 bound / 17 exercised**, with 17 counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -387,3 +387,114 @@ otherwise unavailable imports before codegen; those roots stay counted at
 extraction. Cohort, image, compiler and cut configuration changed, so this is
 not a paired gain. Compiled calls 989 -> 6,629 reflect different windows,
 including serial I/O; native fallbacks remain 17.
+
+
+## Latest completed round: c775e673d, 2026-10-05
+
+Frozen source pin `/workspaces/canonical/20261005-c775e673d/`:
+**1,009 functions / 109,951 source trace events**. Kernel
+`c775e673d54f00c2f58ebe32889e535c8271d96c`, LLVM 18.1.3,
+C++ snapshot `e89cec600f66895a3973398c1872b7b0ce537cba`.
+R reused U's completed matching native build, copied unchanged into
+`.build/r-c775-route/native-image/`; no additional kernel build or submodule
+edit. Its executed `arch/x86/boot/bzImage` SHA-256 is
+`182a3e9a3359f254540456d05a26ae58e734f57cd43dcca5b6182046cf1e08d5`.
+This is the instrumented image, not the uninstrumented source pin's binary.
+Producer commands, frozen cohort and effective compiler recipe accompany
+both guest commands and image hashes in the raw archive.
+
+The orchestration now supports `--keep-native-cut`: C++ still emits the
+conservative native authority table, but every available native-cut unit
+reaches real-entry compilation instead of an authority re-cut discarding
+roots beforehand. The stock verifier decides admission of the emitted form.
+The image still registers only **27 typed imports**; its include matches
+R's live-BTF authority include byte for byte. No unavailable import was
+silently authorized, no second route object was built, and no ELF was edited.
+`run_native_round.py --native-build PATH` consumes a completed matching
+instrumented image read-only, resolving runtime IDs from its actual BTF.
+
+| Measurement | Functions / calls |
+|---|---:|
+| Source cohort / available cut units | 1,009 / 998 |
+| Built once / stock load attempts | 747 / 747 |
+| Stock admitted / exact-object reloaded / bound together | 19 / 19 / 19 |
+| Exercised / clean running | 17 / **16** |
+| Compiled calls / counted native fallbacks | 3,881 / 17 |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both guests completed on real **four-vCPU / 3 GiB KVM**, QEMU exit zero,
+`F_GUEST_END` present; the composed loader returns zero. Each provider binding
+is cleared and its epoch quiesced/resumed before comparison. The workload is
+the same `echo EBPFOS | busybox cat; busybox cat /hello` shell command. Output
+equality is measured after all bindings have been installed together.
+
+| Function | Compiled calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 8 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 78 | 0 |
+| arch_scale_freq_tick | 106 | 0 |
+| choose_idle_cpu | 22 | 0 |
+| d_op_flags | 4 | 0 |
+| fault_in_kernel_space | 228 | 0 |
+| inode_just_drop | 4 | 0 |
+| io_serial_in | 413 | 0 |
+| io_serial_out | 2,242 | 0 |
+| irq_fpu_usable | 2 | 0 |
+| is_mergeable_anon_vma | 5 | 0 |
+| kernfs_active | 0 | 0 |
+| mm_free_global_asid | 5 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 643 | 0 |
+| sigaction_compat_abi | 2 | 17 |
+| special_mapping_close | 18 | 0 |
+| tracefs_d_revalidate | 0 | 0 |
+| vruntime_eligible | 97 | 0 |
+| **Total** | **3,881** | **17** |
+
+`kernfs_active` and `tracefs_d_revalidate` were bound but uncalled.
+`sigaction_compat_abi` made two compiled calls and all 17 fallbacks. These
+three are excluded from the 16 clean running functions. Counters include
+control/background activity, particularly serial I/O; native import counts
+and composed trace share were not measured. This workload is not a general
+correctness proof or a fault-injection/partially-effectful replay proof.
+
+First end-to-end stages: **660 load / 178 codegen / 71 entry / 67 resolve /
+16 running / 11 extract / 3 workload / 2 lower / 1 link**, totaling 1,009.
+Largest first-failure cluster: **native kfunc permission 322**; conservative
+registration does not cover these imports. First denied names include
+`_raw_spin_lock` 31, `_raw_spin_lock_irqsave` 14 and `_raw_spin_lock_irq` four.
+The next generic work needs compiler-visible locking/effect/lifetime
+contracts or compilation of those bodies, not broader unproved authority.
+Other/interleaved verifier diagnostics 182 remain an explicitly imprecise
+cluster; typed-container offsets 49; missing variable BTF 38; extern BTF
+mismatch 29. Compiler failures include residual inline assembly 53, call
+argument limit 39, nonstruct pointer results 26 and stack limit 21.
+There are no pending stock verdicts or ELF-open failures.
+
+Stock raw serial output contains two RCU stall warnings interleaved with
+compressed case logs. The retained console recovery records both warnings,
+checks gzip CRCs, and recovers all 747 verdicts without parse errors. The
+composed console needs no recovery. One earlier extraction was interrupted
+before codegen/KVM and restarted from the same frozen recipe/image; its
+partial logs are retained without measurement claims. Six host orchestration
+regressions pass, including preserving full-cut units while still emitting
+authority. No deleted Python generator was restored or invoked (snapshot
+0/82); all production steps use C++ LLVM/libbpf.
+
+Raw **`results/r-unified-c775-20261005.tar.gz`** contains all compiler
+failure logs (including LLVM diagnostic IR dumps), `build.tsv`,
+`stock-loads.tsv`, raw/decoded guests, actual commands/hashes, producer
+metadata, per-provider counters, output comparison, recovery diagnostics,
+`round-summary.json` and `report/end-to-end.tsv`. Large build IR and images
+remain under `.build`, and cold completed outputs/results are compressed.
+
+**Successive movement vs R 260: built 143 -> 747 (+604), admitted/bound
+22 -> 19 (-3), exercised 19 -> 17 (-2), clean running 18 -> 16 (-2).**
+Cohort, image, compiler and authority-cut configuration changed, so this is
+not a paired gain. Four previously clean roots now fail native import
+permission (`can_vma_merge_left/right`, `check_vma_flags`,
+`vma_wants_writenotify`); `atime_needs_update` now fails aggregate return
+codegen. Three new clean roots are `arch_scale_freq_tick`,
+`mm_free_global_asid`, and the previously uncalled `is_mergeable_anon_vma`.
+The full-cut orchestration exposes the actual admission wall while preserving
+the running metric: **16 clean composed functions** this round.

@@ -193,6 +193,8 @@ def prepare(args):
         cfg['splitter'] = str(splitter)
     if args.build_cut_authority:
         cfg.update(cut_authority=str(authority), program_type=program_type)
+        if args.keep_native_cut:
+            cfg['filter_native_authority'] = False
         if args.field_ownership:
             cfg['field_ownership'] = str(args.field_ownership.resolve())
     elif args.field_ownership:
@@ -226,6 +228,8 @@ if __name__ == '__main__':
                         help='native ABI baseline (default), narrow scalar slot, or typed export with tracing load entry')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
     parser.add_argument('--build-cut-authority', action='store_true')
+    parser.add_argument('--keep-native-cut', action='store_true',
+                        help='emit authority while keeping full-cut units for stock verification')
     parser.add_argument('--build-btf-tools', action='store_true',
                         help='build splitter and BTF inventory tools without authority filtering')
     parser.add_argument('--program-type', choices=('SYSCALL', 'RAW_TRACEPOINT', 'TRACING'))

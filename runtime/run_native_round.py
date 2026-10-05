@@ -33,6 +33,8 @@ def main():
                         help='replay completed guest evidence without rebuilding or booting')
     parser.add_argument('--reuse-native-build', action='store_true',
                         help='resume final-image extraction using this work directory\'s frozen source recipe')
+    parser.add_argument('--native-build', type=Path,
+                        help='reuse a matching instrumented image/BTF read-only; skip bootstrap and Kbuild')
     args = parser.parse_args()
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -57,7 +59,8 @@ def main():
 
     if not args.report_only:
         include = None
-        if cfg.get('cut_authority') and cfg.get('program_type') in ('SYSCALL', 'TRACING'):
+        if (not args.native_build and cfg.get('cut_authority') and
+                cfg.get('program_type') in ('SYSCALL', 'TRACING')):
             include = work / 'authority-bootstrap.inc'
             if not args.reuse_native_build:
                 bootstrap = work / 'authority-bootstrap'
@@ -76,9 +79,9 @@ def main():
                  '--registry-plugin', compiler / 'route_registry.so',
                  *(['--imports-include', include] if include else [])], 'native-driver.log')
 
-        if not args.reuse_native_build:
+        if not args.reuse_native_build and not args.native_build:
             build_native()
-        native = work / 'native/kernel-build'
+        native = args.native_build.resolve() if args.native_build else work / 'native/kernel-build'
         runtime_config = work / 'runtime-config.json'
         for attempt in range(3 if include else 1):
             run('runtime/prepare_native_runtime.py',

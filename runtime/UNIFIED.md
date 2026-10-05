@@ -29,8 +29,13 @@ A JSON configuration supplies:
   extraction; generated registration does not bypass effect/lifetime rules.
   `runtime_btf`, when present, supplies authority and field declarations;
   `btf` stays the frozen source ABI. Bootstrap extraction has no runtime BTF
-  and uses the source image. Five host orchestration tests cover this split
+  and uses the source image. Six host orchestration tests cover this split
   and failed-guest reporting; they make no verifier or execution claim.
+  `prepare_unified.py --build-cut-authority --keep-native-cut` sets
+  `filter_native_authority: false`: emit the same conservative authority table
+  but keep every native-cut unit for codegen and stock-verifier loading. This
+  avoids discarding roots before the verifier sees their real executable form.
+  It does not grant calls omitted from the image's registered kfunc table.
   The raw tracepoint hook has no generated native kfunc set, so its authority
   report retains source bodies for those calls.
 - `prepare_unified.py --build-btf-tools` builds that same splitter and BTF
@@ -127,6 +132,13 @@ include `build.tsv`, `outcomes.tsv`, compiler logs and entry metadata JSON.
 `compiler-config.json` records the effective recipe, including the native ABI
 dictionary produced for that build. Native call-site compilation consumes
 that dictionary and those C++ plugins.
+`run_native_round.py --native-build PATH` reuses a matching completed native
+Kbuild image, BTF and symbol map without rebuilding or modifying that directory.
+The producer must use the same frozen kernel source, cohort and native compiler
+recipe. The runner resolves actual runtime IDs from that image, builds all cut
+units once, loads every emitted object, and composes every admitted object.
+Keep the executed image hash and producer commands with the raw evidence; the
+source pin's uninstrumented image hash does not identify this guest.
 `built` means BPF object emission only. Accepted, loaded, running, compiled-call
 and fallback counts remain `null` until a real guest measures them.
 
