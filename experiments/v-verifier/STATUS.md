@@ -1,5 +1,34 @@
 # Verifier rejection lane, 2026-10-05
 
+## Resumable implementation type scopes (2026-10-05)
+
+The C++ LLVM cloning rule now preserves recovered parameter type nodes in
+private resumable implementations and emits their actual local signature,
+including the continuation pointer. Real-cut LLVM/libbpf checks and the
+6,000-case native route differential pass. Both whole-record barriers in
+`mutex_trylock` and `down_read_trylock` clear, but atomic compare-exchange
+still rejects them. Checker semantics and limits remain unchanged.
+
+The fresh original cut remains **784 compiled / 9 accepted**, classes
+**24/17/734**, with identical verdicts; its frozen recipe produces no steps.
+The full authorized c775 replay remains **747/19**; classes move
+**74/46/608 → 72/46/610** with exactly two changed rejection diagnostics.
+Real KVM composition binds 19, exercises 17 and runs **16** without fallback;
+BusyBox stdout equals native, with 2,868 compiled calls and 17 sigaction
+fallbacks. **V composed gain 0.**
+
+Emitted-form audits are clean on both full object sets. The actual newer
+image registers its private terminal-call target `KF_NORETURN`; 80 KOperation
+sidecars are metadata rather than invalid registers. An unreachable-to-return
+trial produced 20 new stock-checker failures and was reverted completely.
+Its 747/19, classes 71/45/612 result is a rejected trial, not the final census.
+[Report](BTF-STEP-SCOPES.md), [all roots](btf-step-scopes-20261005.tsv).
+
+Raw: `results/v-btf-intrinsic-params-20261005.tar.gz`, hash/content checked;
+expanded results and owned build outputs removed after verification.
+**End counts: original 784/9, (a)/(b)/(c) 24/17/734; authorized c775
+747/19, classes 72/46/610; 16 clean composed, V gain 0.**
+
 ## Native pointer-global type recovery (2026-10-05)
 
 The C++/libbpf BTF pass now recovers erased `.ksyms` pointer globals from

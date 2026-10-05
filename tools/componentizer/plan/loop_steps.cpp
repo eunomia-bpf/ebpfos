@@ -436,6 +436,7 @@ void guardEntryReturn(Function &function, CallInst &call) {
   // The continuation flag is private to this linked root/entry pair. It is
   // never a native ABI argument, and no yielded source result is published.
   Module &module = *function.getParent();
+  LLVMContext &context = module.getContext();
   SmallVector<Type *> parameters;
   for (Argument &arg : function.args()) parameters.push_back(arg.getType());
   parameters.push_back(PointerType::getUnqual(module.getContext()));
@@ -452,6 +453,65 @@ void guardEntryReturn(Function &function, CallInst &call) {
   SmallVector<ReturnInst *> returns;
   CloneFunctionInto(stepped, &function, map,
                     CloneFunctionChangeType::LocalChangesOnly, returns);
+  if (auto *old = stepped->getSubprogram(); old && old->getType()) {
+    // The clone has a different, private ABI. Keeping the source's global
+    // debug signature makes BTF describe a one-argument native function
+    // even though this implementation also receives a continuation pointer.
+    // Preserve the source graph, locals and locations, but describe the
+    // actual implementation's signature and internal linkage.
+    auto signature = old->getType()->getTypeArray();
+    if (signature.size() == function.arg_size() + 1) {
+      DIBuilder debug(module, true);
+      SmallVector<Metadata *> types(signature.begin(), signature.end());
+      auto *boolean = debug.createBasicType("bool", 8, dwarf::DW_ATE_boolean);
+      auto *pendingType = debug.createPointerType(boolean,
+          module.getDataLayout().getPointerSizeInBits());
+      types.push_back(pendingType);
+      auto flags = static_cast<DISubprogram::DISPFlags>(
+          old->getSPFlags() | DISubprogram::SPFlagLocalToUnit);
+      auto *scope = DISubprogram::getDistinct(context, old->getScope(),
+          stepped->getName(), stepped->getName(), old->getFile(), old->getLine(),
+          debug.createSubroutineType(debug.getOrCreateTypeArray(types),
+              old->getType()->getFlags(), old->getType()->getCC()),
+          old->getScopeLine(), old->getContainingType(), old->getVirtualIndex(),
+          old->getThisAdjustment(), old->getFlags(), flags, old->getUnit(),
+          old->getTemplateParams(), old->getDeclaration(), nullptr,
+          old->getThrownTypes(), old->getAnnotations(), old->getTargetFuncName());
+      ValueToValueMapTy metadata;
+      metadata.MD()[old] = TrackingMDRef(scope);
+      if (auto *source = function.getSubprogram())
+        metadata.MD()[source] = TrackingMDRef(scope);
+      if (auto *units = module.getNamedMetadata("llvm.dbg.cu"))
+        for (auto *unit : units->operands())
+          metadata.MD()[unit] = TrackingMDRef(unit);
+      for (auto &argument : stepped->args()) metadata[&argument] = &argument;
+      for (auto &block : *stepped) {
+        metadata[&block] = &block;
+        for (auto &instruction : block) metadata[&instruction] = &instruction;
+      }
+      stepped->setSubprogram(scope);
+      metadata.MD()[scope] = TrackingMDRef(scope);
+      // Recovered native records can themselves be scoped to the source
+      // subprogram. Remap the signature through the same graph as its
+      // parameter variables, so their type nodes remain identical.
+      scope->replaceType(cast<DISubroutineType>(MapMetadata(scope->getType(),
+          metadata, RF_IgnoreMissingLocals)));
+      for (auto &instruction : instructions(*stepped))
+        RemapInstruction(&instruction, metadata, RF_IgnoreMissingLocals);
+      SmallVector<Metadata *> retained;
+      for (auto *node : old->getRetainedNodes())
+        retained.push_back(MapMetadata(node, metadata, RF_IgnoreMissingLocals));
+      auto *variable = debug.createParameterVariable(scope, "step_pending",
+          stepped->arg_size(), old->getFile(), old->getLine(), pendingType);
+      retained.push_back(variable);
+      debug.insertDbgValueIntrinsic(flag, variable, debug.createExpression(),
+          DILocation::get(context, old->getLine(), 0, scope),
+          &*stepped->getEntryBlock().getFirstInsertionPt());
+      debug.finalizeSubprogram(scope);
+      debug.finalize();
+      scope->replaceRetainedNodes(debug.getOrCreateArray(retained));
+    }
+  }
   stepped->removeFnAttr(Attribute::NoInline);
   stepped->addFnAttr(Attribute::AlwaysInline);
   // The source ABI disappears below: only the entry can propagate a yield.

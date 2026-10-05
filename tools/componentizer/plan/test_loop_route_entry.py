@@ -78,6 +78,11 @@ def main():
             '-Wl,-z,defs', '-o', work / 'publish.so')
         run('clang++', '-fPIC', '-shared', ROOT / 'tools/componentizer/plan/loop_steps.cpp',
             '-o', work / 'loops.so', *flags, '-Wl,-z,defs')
+        run('clang++', *flags, '-std=c++17',
+            '-I' + str(ROOT / 'kernel/tools/lib'),
+            ROOT / 'tools/componentizer/plan/test_loop_step_types.cpp',
+            '-L' + str(library), '-lbpf', '-Wl,-rpath,' + str(library),
+            '-o', work / 'check-loop-types')
         signed = MULTIBLOCK.replace('uint64_t retry(', 'int8_t retry(')
         for name, source, scalar in [('void', SOURCE, False), ('result', MULTIBLOCK, True),
                                      ('signed', signed, True)]:
@@ -88,6 +93,9 @@ def main():
                                                    .replace('prelude', 'baseline_prelude'))
             run('clang', '-O1', '-g', '-emit-llvm', '-c', folder / 'source.c',
                 '-o', folder / 'source.bc')
+            run(work / 'check-loop-types', '--scope-pointer-types',
+                folder / 'source.bc', folder / 'scoped-source.bc')
+            (folder / 'scoped-source.bc').replace(folder / 'source.bc')
             run('clang', '-O1', '-g', '-c', folder / 'source.c', '-o', folder / 'source.o')
             run('pahole', '-J', folder / 'source.o')
             run('clang', '-O1', '-c', folder / 'baseline.c', '-o', folder / 'baseline.o')
@@ -104,6 +112,9 @@ def main():
                 raise RuntimeError(report)
             run('opt', '-load-pass-plugin=' + str(work / 'loops.so'),
                 '-passes=p-loop-steps,verify', folder / 'entry.bc', '-o', folder / 'stepped.bc', env=env)
+            run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                folder / 'stepped.bc', '-o', folder / 'step-types.o')
+            run(work / 'check-loop-types', folder / 'stepped.bc', folder / 'step-types.o')
             ir = subprocess.check_output(['llvm-dis', folder / 'stepped.bc', '-o', '-'], text=True)
             if 'step.return:' not in ir or '"ebpfos.resumable"' not in ir:
                 raise RuntimeError('compiler typed entry was not checkpointed: ' + name)
