@@ -25,6 +25,50 @@ def rows(path):
         return list(csv.DictReader(stream, delimiter='\t'))
 
 
+def compile_configuration(compile_unit, inputs, table, kop_env, recorded=None):
+    """Adapt saved driver APIs; classification is report metadata only."""
+    fields = ('kind', 'asm_or_intrinsic_b64', 'constraints_b64',
+              'signature_b64', 'side_effect', 'call_kind')
+    table_rows = {tuple(row[name] for name in fields): row for row in rows(table)}
+    reports = {row['form_id']: row for row in rows(recorded)} if recorded else {}
+    def classify(row):
+        # Older reporting callbacks omit side_effect/call_kind. Copy metadata
+        # only when the fields they supply select one recorded table row.
+        matches = [saved for key,saved in table_rows.items()
+                   if all(name not in row or row[name] == value
+                          for name,value in zip(fields, key))]
+        saved = matches[0] if len(matches) == 1 else {}
+        metadata = reports.get(saved.get('id'), saved)
+        return (metadata.get('semantic_class', 'not_recorded'),
+                metadata.get('status', 'not_recorded'))
+    parameters = inspect.signature(compile_unit).parameters
+    reserved = {'row', 'base', 'plugins', 'bound_pairs', 'p_table', 'runtime',
+                'form_rules', 'classify', 'kop_env'}
+    options = {key:value for key,value in inputs.items()
+               if key in parameters and key not in reserved}
+    options['kop_env'] = kop_env
+    options['entry_mode'] = inputs.get('global_data_probe',
+                                      inputs.get('entry_mode', 'syscall'))
+    if 'form_rules' in parameters:
+        options['form_rules'] = {key:row['lowering'] for key,row in table_rows.items()}
+    if 'classify' in parameters:
+        options['classify'] = classify
+    return options
+
+
+def emit_cpp_data(base, plugin, module, out):
+    # The frozen header accompanies snapshots with the compiled C++ data pass.
+    # Historical plugins still use their retained data; no generator is loaded.
+    if not (base / 'koperation_data.h').is_file():
+        return
+    with (out / 'koperation-data.log').open('w') as log:
+        subprocess.run(['opt', '-load-pass-plugin=' + str(plugin),
+                        '-passes=p-x86-koperation-data,verify', '-disable-output',
+                        str(module)], stdout=log, stderr=log,
+                       env={**os.environ, 'P_X86_KOP_DATA_OUT': str(out / 'koperation-data')},
+                       check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pipeline', type=Path, required=True)
@@ -34,6 +78,8 @@ def main():
                         help='override the frozen ABI packer for a measured compiler fix')
     parser.add_argument('--addresses', type=Path, required=True)
     parser.add_argument('--kop-ids', type=Path, required=True)
+    parser.add_argument('--recorded-koperations', type=Path,
+                        help='saved candidates.tsv metadata; IDs refer to the frozen machine table')
     parser.add_argument('--pairs', type=Path, required=True)
     parser.add_argument('--component-exports', type=Path,
                         help='native-to-provider bindings with bodies supplied in extracted IR')
@@ -82,21 +128,13 @@ def main():
         shutil.copyfile(base / name, work / name)
     plugins['root_map'] = work / 'root-map.bc'
     table, runtime = work / 'machine-table.tsv', work / 'arena.ll'
-    rules = {(x['kind'], x['asm_or_intrinsic_b64'], x['constraints_b64'],
-              x['signature_b64'], x['side_effect'], x['call_kind']): x['lowering']
-             for x in rows(table)}
-    import runpy
-    classify = runpy.run_path(str(base / 'koperation_generate.py'))['operation']
+    emit_cpp_data(base, plugins['p'], source_ir, out)
     kop = {}
     for line in args.kop_ids.read_text().splitlines():
         name, ident = line.split('\t')
         kop['P_X86_KOP_' + name.upper() + '_BTF_ID'] = ident
-    kwargs = {key: value for key, value in inputs.items()
-              if key in inspect.signature(driver.compile_unit).parameters}
-    for key in ('row', 'base', 'plugins', 'bound_pairs', 'p_table', 'runtime',
-                'form_rules', 'classify', 'kop_env'):
-        kwargs.pop(key, None)
-    kwargs['entry_mode'] = inputs['global_data_probe']
+    kwargs = compile_configuration(driver.compile_unit, inputs, table, kop,
+                                   args.recorded_koperations)
     command = driver.command
     dispatch_env = {'EBPFOS_NATIVE_ADDRESSES': str(args.addresses.resolve()),
                     'U_BOUND_PAIRS': str(args.pairs.resolve())}
@@ -161,7 +199,9 @@ def main():
         abi_plugin=str(plugins['abi']),
         native_addresses=str(args.addresses.resolve()), kop_ids=str(args.kop_ids.resolve()),
         component_exports=str(args.component_exports.resolve()) if args.component_exports else None,
-        pipeline=str(base), dispatch_stage=args.dispatch_stage), indent=2) + '\n')
+        pipeline=str(base), dispatch_stage=args.dispatch_stage,
+        recorded_koperations=str(args.recorded_koperations.resolve())
+            if args.recorded_koperations else None), indent=2) + '\n')
     stream = work / 'stream'
     stream.mkdir(exist_ok=True)
     try:
@@ -194,7 +234,7 @@ def main():
                     raise RuntimeError('annotation changed splitter id ' + ident + ': ' +
                                        original[ident]['function'] + ' -> ' + row['function'])
                 future = pool.submit(driver.compile_unit, row, out, plugins, args.pairs.resolve(),
-                    table, runtime, rules, classify, kop, **kwargs)
+                    table, runtime, **kwargs)
                 pending.append((row, future, unit))
                 if len(pending) >= args.workers: finish()
             while pending: finish()

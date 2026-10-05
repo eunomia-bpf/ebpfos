@@ -1764,3 +1764,34 @@ pass, with the stock-verifier/four-vCPU execution batches recorded above.
 No fresh codegen, admission or composed census was run. Measured BusyBox
 movement from this reporting/orchestration repair: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## Indirect adapter consumes C++ data and saved metadata (2026-10-05)
+
+The clean indirect-rerun adapter still loaded the removed classifier and
+passed its obsolete positional arguments to the compiler driver. It now
+uses named KOperation arguments for current and historical driver signatures.
+Historical reporting callbacks copy recorded metadata from the frozen table
+or optional saved candidates; missing or ambiguous joins are `not_recorded`.
+No source classifier or compiler rule is generated in Python. Modern frozen
+lifter snapshots launch their C++ data pass directly. Historical snapshots
+without that pass use retained data. No deleted generator was restored or
+invoked.
+
+Three host regressions pass: current driver arguments, historical report
+metadata (including omitted fields and ambiguous matches), and actual C++
+data emission with eleven headers matching the pinned data. The adapter's
+C++ pass also runs on the canonical linked IR and emits eleven headers
+identical byte-for-byte to the recorded output. These tests establish the
+orchestration/data handoff, not compiler or verifier admission of an indirect
+cohort. Compiler code, descriptor data and kernel code are unchanged here;
+no KVM execution was repeated.
+
+Raw caller/tests, C++ data, canonical data comparison and remaining caller
+references: `results/q-kop-indirect-caller-20261005/`. The only remaining
+non-documentation reference found by the audit is the other lane's dirty
+`experiments/m2-busybox-set/rerun.py`; that wrapper was not invoked. Canonical
+IR input: `/workspaces/canonical/20261004-f696333e3/linked-ir.bc`.
+
+No fresh codegen, admission or composed census was run. Measured BusyBox
+movement from this caller repair: **roots unblocked +0, admissions +0,
+composed functions +0**.

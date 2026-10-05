@@ -199,3 +199,13 @@ passes its recorded source table unchanged to the pinned whole-kernel driver,
 which snapshots the C++ lifter and emits KOperation data itself. It no longer
 retrieves the deleted generator, applies Python effect rules or builds a
 Python-generated lowering table.
+
+The indirect frozen-pipeline adapter also launches the C++ data pass when its
+snapshot contains `koperation_data.h`. Its compiler-driver handoff uses named
+arguments for current and historical signatures. A historical `classify`
+reporting callback copies metadata from the frozen machine table or optional
+`--recorded-koperations`; missing or ambiguous metadata is `not_recorded`.
+It creates no compiler rule and never loads the removed classifier. Source
+selection and the frozen preflight exclusions remain the C++ pipeline's
+existing inputs, so this adapter repair does not establish a fresh admission
+or composed-execution result.
