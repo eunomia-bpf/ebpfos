@@ -73,18 +73,29 @@ std::string fieldName(const std::map<std::string, DICompositeType *> &types,
                       StringRef cls, uint64_t bits) {
   auto it = types.find(cls.str());
   if (it == types.end()) return (Twine("@bit") + Twine(bits)).str();
-  std::string name;
-  uint64_t best = 0;
+  std::set<std::string> names;
+  bool anonymous = false;
   for (DINode *n : it->second->getElements()) {
     auto *field = dyn_cast<DIDerivedType>(n);
     if (!field || field->getTag() != dwarf::DW_TAG_member) continue;
-    if (field->getOffsetInBits() <= bits &&
-        (name.empty() || field->getOffsetInBits() >= best)) {
-      best = field->getOffsetInBits();
-      name = field->getName().str();
+    uint64_t start = field->getOffsetInBits(), width = field->getSizeInBits();
+    bool arrayBase = false;
+    if (!width && bits == start) {
+      DIType *base = field->getBaseType();
+      while (auto *derived = dyn_cast_or_null<DIDerivedType>(base))
+        base = derived->getBaseType();
+      auto *array = dyn_cast_or_null<DICompositeType>(base);
+      arrayBase = array && array->getTag() == dwarf::DW_TAG_array_type;
     }
+    if (!arrayBase && (bits < start || bits - start >= width)) continue;
+    if (field->getName().empty()) anonymous = true;
+    else names.insert(field->getName().str());
   }
-  return name.empty() ? (Twine("@bit") + Twine(bits)).str() : name;
+  // A nearest predecessor is insufficient: padding, empty members and
+  // overlapping anonymous aggregates cannot identify a named field. A
+  // zero-extent array's declared base identifies its name, not its capacity.
+  return !anonymous && names.size() == 1 ? *names.begin() :
+         (Twine("@bit") + Twine(bits)).str();
 }
 
 std::string calleeName(const CallBase &C) {

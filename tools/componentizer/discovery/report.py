@@ -58,7 +58,7 @@ def render(manifest, out):
           ("object_type", "bit_offset", "btf_sizes_bits", "readers", "writers"),
           ((row["object_type"], row["bit_offset"],
             ",".join(map(str, row["btf_sizes_bits"])),
-            ",".join(row["readers"]), ",".join(row["writers"]))
+            ",".join(row["readers"]) or "<none>", ",".join(row["writers"]) or "<none>")
            for row in manifest["out_of_bounds_offset_accesses"]))
     table(out / "busybox.tsv", ("function", "component_count", "components"),
           ((row["function"], len(row["components"]),
@@ -158,6 +158,8 @@ def render(manifest, out):
         "  separately in `offset-accesses.tsv`; they remain type-level writer evidence.",
         f"  **{summary['out_of_bounds_offset_accesses']}** offsets exceed their BTF object size;",
         "  `out-of-bounds-offsets.tsv` retains them without claiming field ownership.",
+        "  This is the nominal layout size: variable-sized tails and other object",
+        "  instances can be valid natively, but the offset alone does not name a field.",
         f"  **{summary['typed_direct_store_field_writes']}** direct ops-table stores resolve to",
         "  exact BTF fields, including indexed struct-array elements.",
         f"  **{summary.get('bulk_field_access_records', 0)}** bulk field-access records across",

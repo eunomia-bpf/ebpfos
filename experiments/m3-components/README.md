@@ -318,6 +318,35 @@ four-vCPU G migration/rollback evidence still applies to those layouts.
 No new runtime or verifier gain is claimed. The corrected ownership TSV
 replaces its superseded input in `.build/m3-discovery-inputs/ownership/`.
 
+## Debug field extent recovery
+
+E2 names an offset only when one named debug member contains it. The preceding
+member is insufficient: padding, addresses beyond a member, empty structs and
+overlapping anonymous members stay as raw offsets for the BTF join. A
+zero-extent array's exact declared base retains its name, with no assumption
+about capacity; later offsets need separate allocation evidence.
+`test_field_bounds_ir.py` reproduces the old padding, one-past, empty-member
+and flexible-interior misnaming, while retaining real members and the
+flexible-array base. Existing pointer-forwarding, bulk and lock tests pass,
+as do all four discovery tests.
+
+The canonical rerun in `results/m3-field-bounds-20261005/` renames 1,362 exact
+records and retains 119,366 unchanged; 35 additional bulk records no longer
+collapse under an incorrect shared field name. Candidate components move
+1,266 to 1,264 (815 single-source, 440 shared, nine table-only), typed imports
+15,064 to 15,033. Assigned tables move 1,004 to 1,005, of which 1,003 are
+BTF-typed. BusyBox coverage stays 581/1,031; multiple assignments fall 248 to
+246. All BTF hashes are unchanged. The generated field table has 8,922 rows:
+5,789 owner candidates (-6), 2,287 ambiguous (+15), 846 without writers (-2).
+U's 3,325 scalar inputs are byte-identical. Nominal out-of-bounds offsets
+move 61 to 335; variable-sized tails and other object instances may be valid
+natively, so these are unassigned layout evidence, not native memory errors.
+Generated record, field, component and BusyBox deltas retain the changes.
+The corrected TSV replaces its previous input in `.build/m3-discovery-inputs/`;
+the temporary duplicate is removed. This changes static candidate evidence,
+with no compiled, verifier or composed gain. Latest four-vCPU G evidence
+remains `results/m3-bulk-ownership-20261004/kvm/`.
+
 ## Fixed-array field recovery
 
 The BTF join resolves an exact IR offset at an element boundary of a

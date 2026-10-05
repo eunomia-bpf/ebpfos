@@ -1388,13 +1388,12 @@ param_ops_ushort	compiler_retention_only	<none>
 pcc_mbox_driver	no_observed_binding	<none>
 pcpu_balance_work	no_observed_binding	<none>
 per_cpu_count_attr	no_exact_writer_overlap	<none>
-percpu_array_map_ops	tied_writer_overlap	bpf_array,bpf_insn,bpf_map,btf_show,seq_file
+percpu_array_map_ops	tied_writer_overlap	bpf_array,bpf_map,btf_show,seq_file
 perf_breakpoint	no_observed_binding	<none>
 perf_cpu_clock	no_observed_binding	<none>
 perf_duration_work	no_observed_binding	<none>
 perf_event_array_map_ops	tied_writer_overlap	bpf_array,bpf_event_entry,bpf_map
 perf_event_ibs_init.perf_ibs_nmi_handler_na	no_exact_writer_overlap	<none>
-perf_event_verifier_ops	tied_writer_overlap	bpf_insn,bpf_insn_access_aux
 perf_fops	no_observed_binding	<none>
 perf_ibs_fetch	no_observed_binding	<none>
 perf_ibs_op	no_observed_binding	<none>

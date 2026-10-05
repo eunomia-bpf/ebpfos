@@ -159,6 +159,7 @@ x86_pmu_handle_irq	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	ker
 x86_pmu_handle_irq	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/core.c:1710
 x86_pmu_handle_irq	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/core.c:1710
 x86_pmu_handle_irq	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/core.c:1710
+x86_pmu_handle_irq	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/core.c:1710
 perf_callchain_kernel	unwind_state	stack_info	stack_info	W	memset	0	64	0	32	kernel-src/arch/x86/events/core.c:2858
 perf_callchain_kernel	unwind_state	stack_mask	stack_mask	W	memset	0	64	32	8	kernel-src/arch/x86/events/core.c:2858
 perf_callchain_kernel	unwind_state	task	task	W	memset	0	64	40	8	kernel-src/arch/x86/events/core.c:2858
@@ -229,6 +230,7 @@ amd_pmu_v2_handle_irq	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	
 amd_pmu_v2_handle_irq	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/amd/core.c:959
 amd_pmu_v2_handle_irq	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/amd/core.c:959
 amd_pmu_v2_handle_irq	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/amd/core.c:959
+amd_pmu_v2_handle_irq	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/amd/core.c:959
 perf_ibs_handle_irq	perf_sample_data	sample_flags	sample_flags	W	memset	0	256	0	8	kernel-src/arch/x86/events/amd/ibs.c:1410
 perf_ibs_handle_irq	perf_sample_data	period	period	W	memset	0	256	8	8	kernel-src/arch/x86/events/amd/ibs.c:1410
 perf_ibs_handle_irq	perf_sample_data	dyn_size	dyn_size	W	memset	0	256	16	8	kernel-src/arch/x86/events/amd/ibs.c:1410
@@ -255,6 +257,7 @@ perf_ibs_handle_irq	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	ke
 perf_ibs_handle_irq	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/amd/ibs.c:1410
 perf_ibs_handle_irq	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/amd/ibs.c:1410
 perf_ibs_handle_irq	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/amd/ibs.c:1410
+perf_ibs_handle_irq	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/amd/ibs.c:1410
 perf_ibs_handle_irq	pt_regs	r15	r15	W	memset	0	168	0	8	kernel-src/arch/x86/events/amd/ibs.c:1412
 perf_ibs_handle_irq	pt_regs	r14	r14	W	memset	0	168	8	8	kernel-src/arch/x86/events/amd/ibs.c:1412
 perf_ibs_handle_irq	pt_regs	r13	r13	W	memset	0	168	16	8	kernel-src/arch/x86/events/amd/ibs.c:1412
@@ -355,6 +358,7 @@ intel_pmu_handle_irq	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	k
 intel_pmu_handle_irq	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/intel/core.c:3529
 intel_pmu_handle_irq	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/intel/core.c:3529
 intel_pmu_handle_irq	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/intel/core.c:3529
+intel_pmu_handle_irq	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/intel/core.c:3529
 intel_pmu_pebs_data_source_adl	x86_hybrid_pmu	pebs_data_source	pebs_data_source	W	memcpy	4400	2048	4400	2048	kernel-src/arch/x86/events/intel/ds.c:185
 intel_pmu_pebs_data_source_adl	x86_hybrid_pmu	pebs_data_source	pebs_data_source	W	memcpy	1176	2048	1176	2048	kernel-src/arch/x86/events/intel/ds.c:189
 intel_pmu_pebs_data_source_mtl	x86_hybrid_pmu	pebs_data_source	pebs_data_source	W	memcpy	4400	2048	4400	2048	kernel-src/arch/x86/events/intel/ds.c:208
@@ -399,6 +403,7 @@ intel_pmu_drain_bts_buffer	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	1
 intel_pmu_drain_bts_buffer	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/intel/ds.c:1168
 intel_pmu_drain_bts_buffer	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/intel/ds.c:1168
 intel_pmu_drain_bts_buffer	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/intel/ds.c:1168
+intel_pmu_drain_bts_buffer	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/intel/ds.c:1168
 intel_pmu_drain_bts_buffer	pt_regs	r15	r15	W	memset	0	168	0	8	kernel-src/arch/x86/events/intel/ds.c:1184
 intel_pmu_drain_bts_buffer	pt_regs	r14	r14	W	memset	0	168	8	8	kernel-src/arch/x86/events/intel/ds.c:1184
 intel_pmu_drain_bts_buffer	pt_regs	r13	r13	W	memset	0	168	16	8	kernel-src/arch/x86/events/intel/ds.c:1184
@@ -526,6 +531,7 @@ knc_pmu_handle_irq	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	ker
 knc_pmu_handle_irq	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/intel/knc.c:216
 knc_pmu_handle_irq	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/intel/knc.c:216
 knc_pmu_handle_irq	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/intel/knc.c:216
+knc_pmu_handle_irq	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/intel/knc.c:216
 intel_pmu_arch_lbr_init	kmem_cache_args	use_freeptr_offset	use_freeptr_offset	W	memset	16	24	16	1	kernel-src/include/linux/slab.h:394
 intel_pmu_arch_lbr_init	kmem_cache_args	ctor	ctor	W	memset	16	24	24	8	kernel-src/include/linux/slab.h:394
 intel_pmu_arch_lbr_init	kmem_cache_args	sheaf_capacity	sheaf_capacity	W	memset	16	24	32	4	kernel-src/include/linux/slab.h:394
@@ -559,6 +565,7 @@ p4_pmu_handle_irq	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	kern
 p4_pmu_handle_irq	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/intel/p4.c:1036
 p4_pmu_handle_irq	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/intel/p4.c:1036
 p4_pmu_handle_irq	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/intel/p4.c:1036
+p4_pmu_handle_irq	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/intel/p4.c:1036
 pt_buffer_setup_aux	pt_buffer	stop_pos	stop_pos	W	memset	88	16	88	8	kernel-src/arch/x86/events/intel/pt.c:1354
 pt_buffer_setup_aux	pt_buffer	intr_pos	intr_pos	W	memset	88	16	96	8	kernel-src/arch/x86/events/intel/pt.c:1354
 zhaoxin_pmu_handle_irq	perf_sample_data	sample_flags	sample_flags	W	memset	0	256	0	8	kernel-src/arch/x86/events/zhaoxin/core.c:357
@@ -587,6 +594,7 @@ zhaoxin_pmu_handle_irq	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8
 zhaoxin_pmu_handle_irq	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/arch/x86/events/zhaoxin/core.c:357
 zhaoxin_pmu_handle_irq	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/arch/x86/events/zhaoxin/core.c:357
 zhaoxin_pmu_handle_irq	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/arch/x86/events/zhaoxin/core.c:357
+zhaoxin_pmu_handle_irq	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/arch/x86/events/zhaoxin/core.c:357
 arch_do_signal_or_restart	sigaction	sa_handler	sa_handler	W	memset	0	88	0	8	kernel-src/arch/x86/kernel/signal.c:335
 arch_do_signal_or_restart	sigaction	sa_flags	sa_flags	W	memset	0	88	8	8	kernel-src/arch/x86/kernel/signal.c:335
 arch_do_signal_or_restart	sigaction	sa_restorer	sa_restorer	W	memset	0	88	16	8	kernel-src/arch/x86/kernel/signal.c:335
@@ -1137,6 +1145,7 @@ setup_APIC_timer	clock_event_device	bound_on	bound_on	W	memcpy	0	256	184	4	kerne
 setup_APIC_timer	clock_event_device	cpumask	cpumask	W	memcpy	0	256	192	8	kernel-src/arch/x86/kernel/apic/apic.c:589
 setup_APIC_timer	clock_event_device	list	list	W	memcpy	0	256	200	16	kernel-src/arch/x86/kernel/apic/apic.c:589
 setup_APIC_timer	clock_event_device	owner	owner	W	memcpy	0	256	216	8	kernel-src/arch/x86/kernel/apic/apic.c:589
+setup_APIC_timer	clock_event_device	@bit1792	@bit1792	W	memcpy	0	256	224	32	kernel-src/arch/x86/kernel/apic/apic.c:589
 init_irq_alloc_info	irq_alloc_info	type	type	W	memset	0	72	0	4	kernel-src/arch/x86/kernel/apic/vector.c:77
 init_irq_alloc_info	irq_alloc_info	flags	flags	W	memset	0	72	4	4	kernel-src/arch/x86/kernel/apic/vector.c:77
 init_irq_alloc_info	irq_alloc_info	devid	devid	W	memset	0	72	8	4	kernel-src/arch/x86/kernel/apic/vector.c:77
@@ -1452,6 +1461,7 @@ dup_task_struct	task_struct	rt	rt	W	memcpy	0	2368	384	48	kernel-src/lib/string_h
 dup_task_struct	task_struct	dl	dl	W	memcpy	0	2368	432	272	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	dl_server	dl_server	W	memcpy	0	2368	704	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	sched_class	sched_class	W	memcpy	0	2368	712	8	kernel-src/lib/string_helpers.c:1008
+dup_task_struct	task_struct	@bit5760	@bit5760	W	memcpy	0	2368	720	48	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	policy	policy	W	memcpy	0	2368	768	4	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	max_allowed_capacity	max_allowed_capacity	W	memcpy	0	2368	776	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	nr_cpus_allowed	nr_cpus_allowed	W	memcpy	0	2368	784	4	kernel-src/lib/string_helpers.c:1008
@@ -1482,7 +1492,7 @@ dup_task_struct	task_struct	pdeath_signal	pdeath_signal	W	memcpy	0	2368	1012	4	k
 dup_task_struct	task_struct	jobctl	jobctl	W	memcpy	0	2368	1016	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	personality	personality	W	memcpy	0	2368	1024	4	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	sched_reset_on_fork	sched_reset_on_fork	W	memcpy	0	2368	1028	1	kernel-src/lib/string_helpers.c:1008
-dup_task_struct	task_struct	sched_task_hot	sched_task_hot	W	memcpy	0	2368	1029	3	kernel-src/lib/string_helpers.c:1008
+dup_task_struct	task_struct	@bit8232	@bit8232	W	memcpy	0	2368	1029	3	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	sched_remote_wakeup	sched_remote_wakeup	W	memcpy	0	2368	1032	1	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	atomic_flags	atomic_flags	W	memcpy	0	2368	1040	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	restart_block	restart_block	W	memcpy	0	2368	1048	56	kernel-src/lib/string_helpers.c:1008
@@ -1588,6 +1598,7 @@ dup_task_struct	task_struct	bpf_net_context	bpf_net_context	W	memcpy	0	2368	2112
 dup_task_struct	task_struct	l1d_flush_kill	l1d_flush_kill	W	memcpy	0	2368	2120	16	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	unwind_info	unwind_info	W	memcpy	0	2368	2136	40	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	thread	thread	W	memcpy	0	2368	2176	152	kernel-src/lib/string_helpers.c:1008
+dup_task_struct	task_struct	@bit18624	@bit18624	W	memcpy	0	2368	2328	40	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	thread_info	flags	flags	W	memcpy	0	2368	0	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	thread_info	syscall_work	syscall_work	W	memcpy	0	2368	8	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	thread_info	status	status	W	memcpy	0	2368	16	4	kernel-src/lib/string_helpers.c:1008
@@ -1616,6 +1627,7 @@ dup_task_struct	task_struct	rt	rt	R	memcpy	0	2368	384	48	kernel-src/lib/string_h
 dup_task_struct	task_struct	dl	dl	R	memcpy	0	2368	432	272	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	dl_server	dl_server	R	memcpy	0	2368	704	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	sched_class	sched_class	R	memcpy	0	2368	712	8	kernel-src/lib/string_helpers.c:1008
+dup_task_struct	task_struct	@bit5760	@bit5760	R	memcpy	0	2368	720	48	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	policy	policy	R	memcpy	0	2368	768	4	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	max_allowed_capacity	max_allowed_capacity	R	memcpy	0	2368	776	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	nr_cpus_allowed	nr_cpus_allowed	R	memcpy	0	2368	784	4	kernel-src/lib/string_helpers.c:1008
@@ -1646,7 +1658,7 @@ dup_task_struct	task_struct	pdeath_signal	pdeath_signal	R	memcpy	0	2368	1012	4	k
 dup_task_struct	task_struct	jobctl	jobctl	R	memcpy	0	2368	1016	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	personality	personality	R	memcpy	0	2368	1024	4	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	sched_reset_on_fork	sched_reset_on_fork	R	memcpy	0	2368	1028	1	kernel-src/lib/string_helpers.c:1008
-dup_task_struct	task_struct	sched_task_hot	sched_task_hot	R	memcpy	0	2368	1029	3	kernel-src/lib/string_helpers.c:1008
+dup_task_struct	task_struct	@bit8232	@bit8232	R	memcpy	0	2368	1029	3	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	sched_remote_wakeup	sched_remote_wakeup	R	memcpy	0	2368	1032	1	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	atomic_flags	atomic_flags	R	memcpy	0	2368	1040	8	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	restart_block	restart_block	R	memcpy	0	2368	1048	56	kernel-src/lib/string_helpers.c:1008
@@ -1752,6 +1764,7 @@ dup_task_struct	task_struct	bpf_net_context	bpf_net_context	R	memcpy	0	2368	2112
 dup_task_struct	task_struct	l1d_flush_kill	l1d_flush_kill	R	memcpy	0	2368	2120	16	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	unwind_info	unwind_info	R	memcpy	0	2368	2136	40	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	thread	thread	R	memcpy	0	2368	2176	152	kernel-src/lib/string_helpers.c:1008
+dup_task_struct	task_struct	@bit18624	@bit18624	R	memcpy	0	2368	2328	40	kernel-src/lib/string_helpers.c:1008
 dup_task_struct	task_struct	splice_pipe	splice_pipe	W	memset	1896	16	1896	8	kernel-src/kernel/fork.c:973
 dup_task_struct	task_struct	task_frag	task_frag	W	memset	1896	16	1904	16	kernel-src/kernel/fork.c:973
 copy_sighand	sighand_struct	action	action	W	memcpy	32	2048	32	2048	kernel-src/kernel/fork.c:1667
@@ -2448,6 +2461,7 @@ init_pwq	pool_workqueue	mayday_cursor	mayday_cursor	W	memset	0	512	168	32	kernel
 init_pwq	pool_workqueue	stats	stats	W	memset	0	512	200	64	kernel-src/kernel/workqueue.c:5248
 init_pwq	pool_workqueue	release_work	release_work	W	memset	0	512	264	40	kernel-src/kernel/workqueue.c:5248
 init_pwq	pool_workqueue	rcu	rcu	W	memset	0	512	304	16	kernel-src/kernel/workqueue.c:5248
+init_pwq	pool_workqueue	@bit2560	@bit2560	W	memset	0	512	320	192	kernel-src/kernel/workqueue.c:5248
 init_pwq	pool_workqueue	release_work	release_work	W	memset	288	16	264	40	kernel-src/kernel/workqueue.c:5258
 __flush_work	wq_barrier	done	done	W	memset	32	16	32	32	kernel-src/kernel/workqueue.c:4322
 process_scheduled_works	worker	@bit0	@bit0	W	memset	0	16	0	16	kernel-src/include/linux/list.h:986
@@ -3917,6 +3931,7 @@ bpf_obj_get_info_by_fd	bpf_prog_info	recursion_misses	recursion_misses	W	memset	
 bpf_obj_get_info_by_fd	bpf_prog_info	verified_insns	verified_insns	W	memset	0	232	216	4	kernel-src/kernel/bpf/syscall.c:5133
 bpf_obj_get_info_by_fd	bpf_prog_info	attach_btf_obj_id	attach_btf_obj_id	W	memset	0	232	220	4	kernel-src/kernel/bpf/syscall.c:5133
 bpf_obj_get_info_by_fd	bpf_prog_info	attach_btf_id	attach_btf_id	W	memset	0	232	224	4	kernel-src/kernel/bpf/syscall.c:5133
+bpf_obj_get_info_by_fd	bpf_prog_info	@bit1824	@bit1824	W	memset	0	232	228	4	kernel-src/kernel/bpf/syscall.c:5133
 bpf_obj_get_info_by_fd	bpf_prog_info	name	name	W	memcpy	64	16	64	16	kernel-src/kernel/bpf/syscall.c:5145
 bpf_obj_get_info_by_fd	bpf_prog_aux	name	name	R	memcpy	1064	16	1064	16	kernel-src/kernel/bpf/syscall.c:5145
 bpf_obj_get_info_by_fd	arch_pebs_cap	caps	caps	W	memset	0	24	0	8	kernel-src/kernel/bpf/syscall.c:5122
@@ -3940,6 +3955,7 @@ bpf_obj_get_info_by_fd	bpf_map_info	btf_vmlinux_id	btf_vmlinux_id	W	memset	0	104
 bpf_obj_get_info_by_fd	bpf_map_info	map_extra	map_extra	W	memset	0	104	80	8	kernel-src/kernel/bpf/syscall.c:5419
 bpf_obj_get_info_by_fd	bpf_map_info	hash	hash	W	memset	0	104	88	8	kernel-src/kernel/bpf/syscall.c:5419
 bpf_obj_get_info_by_fd	bpf_map_info	hash_size	hash_size	W	memset	0	104	96	4	kernel-src/kernel/bpf/syscall.c:5419
+bpf_obj_get_info_by_fd	bpf_map_info	@bit800	@bit800	W	memset	0	104	100	4	kernel-src/kernel/bpf/syscall.c:5419
 bpf_obj_get_info_by_fd	bpf_map_info	name	name	W	memcpy	24	16	24	16	kernel-src/kernel/bpf/syscall.c:5430
 bpf_obj_get_info_by_fd	bpf_map	name	name	R	memcpy	120	16	120	16	kernel-src/kernel/bpf/syscall.c:5430
 bpf_obj_get_info_by_fd	bpf_struct_ops_map	map	map	R	memcpy	120	16	0	320	kernel-src/kernel/bpf/syscall.c:5430
@@ -5061,9 +5077,11 @@ bpf_iter_task_vma_next	vm_area_struct	vm_ops	vm_ops	R	memcpy	0	192	72	8	kernel-s
 bpf_iter_task_vma_next	vm_area_struct	vm_pgoff	vm_pgoff	R	memcpy	0	192	80	8	kernel-src/kernel/bpf/task_iter.c:974
 bpf_iter_task_vma_next	vm_area_struct	vm_file	vm_file	R	memcpy	0	192	88	8	kernel-src/kernel/bpf/task_iter.c:974
 bpf_iter_task_vma_next	vm_area_struct	vm_private_data	vm_private_data	R	memcpy	0	192	96	8	kernel-src/kernel/bpf/task_iter.c:974
+bpf_iter_task_vma_next	vm_area_struct	@bit832	@bit832	R	memcpy	0	192	104	24	kernel-src/kernel/bpf/task_iter.c:974
 bpf_iter_task_vma_next	vm_area_struct	vm_refcnt	vm_refcnt	R	memcpy	0	192	128	4	kernel-src/kernel/bpf/task_iter.c:974
 bpf_iter_task_vma_next	vm_area_struct	shared	shared	R	memcpy	0	192	136	32	kernel-src/kernel/bpf/task_iter.c:974
 bpf_iter_task_vma_next	vm_area_struct	pfnmap_track_ctx	pfnmap_track_ctx	R	memcpy	0	192	168	8	kernel-src/kernel/bpf/task_iter.c:974
+bpf_iter_task_vma_next	vm_area_struct	@bit1408	@bit1408	R	memcpy	0	192	176	16	kernel-src/kernel/bpf/task_iter.c:974
 task_vma_seq_get_next	bpf_iter_seq_task_vma_info	task	task	W	memset	24	16	24	8	kernel-src/kernel/bpf/task_iter.c:566
 task_vma_seq_get_next	bpf_iter_seq_task_vma_info	mm	mm	W	memset	24	16	32	8	kernel-src/kernel/bpf/task_iter.c:566
 task_vma_seq_get_next	bpf_iter_seq_task_vma_info	task	task	W	memset	24	24	24	8	kernel-src/kernel/bpf/task_iter.c:574
@@ -5658,6 +5676,7 @@ perf_tp_event	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	kernel-s
 perf_tp_event	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/kernel/events/core.c:11427
 perf_tp_event	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/kernel/events/core.c:11427
 perf_tp_event	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/kernel/events/core.c:11427
+perf_tp_event	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/kernel/events/core.c:11427
 perf_tp_event	perf_raw_frag	@bit0	@bit0	W	memset	0	16	0	8	kernel-src/kernel/events/core.c:11436
 perf_tp_event	perf_raw_frag	copy	copy	W	memset	0	16	8	8	kernel-src/kernel/events/core.c:11436
 perf_tp_event	perf_raw_record	frag	frag	W	memset	0	16	0	28	kernel-src/kernel/events/core.c:11436
@@ -5856,6 +5875,7 @@ ___perf_sw_event	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	kerne
 ___perf_sw_event	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/kernel/events/core.c:11067
 ___perf_sw_event	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/kernel/events/core.c:11067
 ___perf_sw_event	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/kernel/events/core.c:11067
+___perf_sw_event	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/kernel/events/core.c:11067
 ___perf_sw_event	perf_sample_data	period	period	W	memset	8	16	8	8	kernel-src/include/linux/perf_event.h:1366
 ___perf_sw_event	perf_sample_data	dyn_size	dyn_size	W	memset	8	16	16	8	kernel-src/include/linux/perf_event.h:1366
 perf_bp_event	perf_sample_data	sample_flags	sample_flags	W	memset	0	256	0	8	kernel-src/kernel/events/core.c:11764
@@ -5884,6 +5904,7 @@ perf_bp_event	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	kernel-s
 perf_bp_event	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/kernel/events/core.c:11764
 perf_bp_event	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/kernel/events/core.c:11764
 perf_bp_event	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/kernel/events/core.c:11764
+perf_bp_event	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/kernel/events/core.c:11764
 perf_bp_event	perf_sample_data	period	period	W	memset	8	16	8	8	kernel-src/include/linux/perf_event.h:1366
 perf_bp_event	perf_sample_data	dyn_size	dyn_size	W	memset	8	16	16	8	kernel-src/include/linux/perf_event.h:1366
 __x64_sys_perf_event_open	perf_event_attr	type	type	W	memset	0	144	0	4	kernel-src/kernel/events/core.c:13853
@@ -5971,6 +5992,7 @@ perf_swevent_hrtimer	perf_sample_data	phys_addr	phys_addr	W	memset	0	256	192	8	k
 perf_swevent_hrtimer	perf_sample_data	data_page_size	data_page_size	W	memset	0	256	200	8	kernel-src/kernel/events/core.c:12218
 perf_swevent_hrtimer	perf_sample_data	code_page_size	code_page_size	W	memset	0	256	208	8	kernel-src/kernel/events/core.c:12218
 perf_swevent_hrtimer	perf_sample_data	aux_size	aux_size	W	memset	0	256	216	8	kernel-src/kernel/events/core.c:12218
+perf_swevent_hrtimer	perf_sample_data	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/kernel/events/core.c:12218
 perf_callchain_deferred_output	perf_output_handle	event	event	W	memset	0	56	0	8	kernel-src/kernel/events/core.c:10368
 perf_callchain_deferred_output	perf_output_handle	rb	rb	W	memset	0	56	8	8	kernel-src/kernel/events/core.c:10368
 perf_callchain_deferred_output	perf_output_handle	wakeup	wakeup	W	memset	0	56	16	8	kernel-src/kernel/events/core.c:10368
@@ -6056,6 +6078,7 @@ uprobe_copy_process	return_instance	next	next	W	memcpy	0	128	48	8	kernel-src/mm/
 uprobe_copy_process	return_instance	rcu	rcu	W	memcpy	0	128	56	16	kernel-src/mm/util.c:140
 uprobe_copy_process	return_instance	consumer	consumer	W	memcpy	0	128	72	16	kernel-src/mm/util.c:140
 uprobe_copy_process	return_instance	extra_consumers	extra_consumers	W	memcpy	0	128	88	8	kernel-src/mm/util.c:140
+uprobe_copy_process	return_instance	@bit768	@bit768	W	memcpy	0	128	96	32	kernel-src/mm/util.c:140
 uprobe_copy_process	hprobe	state	state	W	memcpy	0	128	0	4	kernel-src/mm/util.c:140
 uprobe_copy_process	hprobe	srcu_idx	srcu_idx	W	memcpy	0	128	4	4	kernel-src/mm/util.c:140
 uprobe_copy_process	hprobe	uprobe	uprobe	W	memcpy	0	128	8	8	kernel-src/mm/util.c:140
@@ -6069,6 +6092,7 @@ uprobe_copy_process	return_instance	next	next	R	memcpy	0	128	48	8	kernel-src/mm/
 uprobe_copy_process	return_instance	rcu	rcu	R	memcpy	0	128	56	16	kernel-src/mm/util.c:140
 uprobe_copy_process	return_instance	consumer	consumer	R	memcpy	0	128	72	16	kernel-src/mm/util.c:140
 uprobe_copy_process	return_instance	extra_consumers	extra_consumers	R	memcpy	0	128	88	8	kernel-src/mm/util.c:140
+uprobe_copy_process	return_instance	@bit768	@bit768	R	memcpy	0	128	96	32	kernel-src/mm/util.c:140
 uprobe_handle_trampoline	anon.1780	@bit64	@bit64	W	memset	8	40	8	4	kernel-src/include/linux/signal.h:23
 uprobe_handle_trampoline	anon.1780	@bit128	@bit128	W	memset	8	40	16	32	kernel-src/include/linux/signal.h:23
 find_active_uprobe_rcu	ma_state	index	index	W	memset	8	80	8	8	kernel-src/kernel/events/uprobes.c:2381
@@ -6484,6 +6508,7 @@ snapshot_page	page	flags	flags	R	memcpy	0	64	0	8	kernel-src/mm/util.c:1327
 snapshot_page	page	@bit64	@bit64	R	memcpy	0	64	8	40	kernel-src/mm/util.c:1327
 snapshot_page	page	@bit384	@bit384	R	memcpy	0	64	48	4	kernel-src/mm/util.c:1327
 snapshot_page	page	_refcount	_refcount	R	memcpy	0	64	52	4	kernel-src/mm/util.c:1327
+snapshot_page	page	@bit448	@bit448	R	memcpy	0	64	56	8	kernel-src/mm/util.c:1327
 snapshot_page	page_snapshot	folio_snapshot	folio_snapshot	W	memcpy	0	64	0	256	kernel-src/mm/util.c:1334
 snapshot_page	folio	@bit0	@bit0	W	memcpy	0	64	0	64	kernel-src/mm/util.c:1334
 snapshot_page	page_snapshot	page_snapshot	page_snapshot	R	memcpy	256	64	256	64	kernel-src/mm/util.c:1334
@@ -6516,6 +6541,7 @@ wb_update_bandwidth_workfn	dirty_throttle_control	dirty_exceeded	dirty_exceeded	
 __init_single_page	page	@bit64	@bit64	W	memset	24	40	8	40	kernel-src/include/linux/mm.h:178
 __init_single_page	page	@bit384	@bit384	W	memset	24	40	48	4	kernel-src/include/linux/mm.h:178
 __init_single_page	page	_refcount	_refcount	W	memset	24	40	52	4	kernel-src/include/linux/mm.h:178
+__init_single_page	page	@bit448	@bit448	W	memset	24	40	56	8	kernel-src/include/linux/mm.h:178
 free_area_init_node	zone	spanned_pages	spanned_pages	W	memset	136	16	136	8	kernel-src/mm/mm_init.c:1297
 free_area_init_node	zone	present_pages	present_pages	W	memset	136	16	144	8	kernel-src/mm/mm_init.c:1297
 kmem_dump_obj	kmem_obj_info	kp_ptr	kp_ptr	W	memset	0	304	0	8	kernel-src/mm/slab_common.c:644
@@ -6538,10 +6564,12 @@ dump_page	page_snapshot	page_snapshot	page_snapshot	W	memset	0	352	256	64	kernel
 dump_page	page_snapshot	pfn	pfn	W	memset	0	352	320	8	kernel-src/mm/debug.c:132
 dump_page	page_snapshot	idx	idx	W	memset	0	352	328	8	kernel-src/mm/debug.c:132
 dump_page	page_snapshot	flags	flags	W	memset	0	352	336	8	kernel-src/mm/debug.c:132
+dump_page	page_snapshot	@bit2752	@bit2752	W	memset	0	352	344	8	kernel-src/mm/debug.c:132
 dump_page	page	flags	flags	W	memset	0	352	0	8	kernel-src/mm/debug.c:132
 dump_page	page	@bit64	@bit64	W	memset	0	352	8	40	kernel-src/mm/debug.c:132
 dump_page	page	@bit384	@bit384	W	memset	0	352	48	4	kernel-src/mm/debug.c:132
 dump_page	page	_refcount	_refcount	W	memset	0	352	52	4	kernel-src/mm/debug.c:132
+dump_page	page	@bit448	@bit448	W	memset	0	352	56	8	kernel-src/mm/debug.c:132
 dump_page	anon.22.11076	@bit0	@bit0	W	memset	0	352	0	8	kernel-src/mm/debug.c:132
 dump_page	anon.22.11076	@bit64	@bit64	W	memset	0	352	8	16	kernel-src/mm/debug.c:132
 dump_page	anon.22.11076	@bit192	@bit192	W	memset	0	352	24	8	kernel-src/mm/debug.c:132
@@ -6573,9 +6601,11 @@ vm_area_alloc	vm_area_struct	vm_ops	vm_ops	W	memset	0	192	72	8	kernel-src/includ
 vm_area_alloc	vm_area_struct	vm_pgoff	vm_pgoff	W	memset	0	192	80	8	kernel-src/include/linux/mm.h:970
 vm_area_alloc	vm_area_struct	vm_file	vm_file	W	memset	0	192	88	8	kernel-src/include/linux/mm.h:970
 vm_area_alloc	vm_area_struct	vm_private_data	vm_private_data	W	memset	0	192	96	8	kernel-src/include/linux/mm.h:970
+vm_area_alloc	vm_area_struct	@bit832	@bit832	W	memset	0	192	104	24	kernel-src/include/linux/mm.h:970
 vm_area_alloc	vm_area_struct	vm_refcnt	vm_refcnt	W	memset	0	192	128	4	kernel-src/include/linux/mm.h:970
 vm_area_alloc	vm_area_struct	shared	shared	W	memset	0	192	136	32	kernel-src/include/linux/mm.h:970
 vm_area_alloc	vm_area_struct	pfnmap_track_ctx	pfnmap_track_ctx	W	memset	0	192	168	8	kernel-src/include/linux/mm.h:970
+vm_area_alloc	vm_area_struct	@bit1408	@bit1408	W	memset	0	192	176	16	kernel-src/include/linux/mm.h:970
 vm_area_dup	vm_area_struct	shared	shared	W	memcpy	136	32	136	32	kernel-src/mm/vma_init.c:59
 vm_area_dup	vm_area_struct	shared	shared	R	memcpy	136	32	136	32	kernel-src/mm/vma_init.c:59
 __zap_vma_range	mmu_gather	start	start	W	memset	16	16	16	8	kernel-src/include/asm-generic/tlb.h:411
@@ -7356,6 +7386,7 @@ build_all_zonelists_init	per_cpu_pages	flags	flags	W	memset	0	256	24	1	kernel-sr
 build_all_zonelists_init	per_cpu_pages	alloc_factor	alloc_factor	W	memset	0	256	25	1	kernel-src/mm/page_alloc.c:6019
 build_all_zonelists_init	per_cpu_pages	free_count	free_count	W	memset	0	256	26	2	kernel-src/mm/page_alloc.c:6019
 build_all_zonelists_init	per_cpu_pages	lists	lists	W	memset	0	256	32	192	kernel-src/mm/page_alloc.c:6019
+build_all_zonelists_init	per_cpu_pages	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/mm/page_alloc.c:6019
 setup_zone_pageset	per_cpu_pages	lock	lock	W	memset	0	256	0	4	kernel-src/mm/page_alloc.c:6019
 setup_zone_pageset	per_cpu_pages	count	count	W	memset	0	256	4	4	kernel-src/mm/page_alloc.c:6019
 setup_zone_pageset	per_cpu_pages	high	high	W	memset	0	256	8	4	kernel-src/mm/page_alloc.c:6019
@@ -7366,6 +7397,7 @@ setup_zone_pageset	per_cpu_pages	flags	flags	W	memset	0	256	24	1	kernel-src/mm/p
 setup_zone_pageset	per_cpu_pages	alloc_factor	alloc_factor	W	memset	0	256	25	1	kernel-src/mm/page_alloc.c:6019
 setup_zone_pageset	per_cpu_pages	free_count	free_count	W	memset	0	256	26	2	kernel-src/mm/page_alloc.c:6019
 setup_zone_pageset	per_cpu_pages	lists	lists	W	memset	0	256	32	192	kernel-src/mm/page_alloc.c:6019
+setup_zone_pageset	per_cpu_pages	@bit1792	@bit1792	W	memset	0	256	224	32	kernel-src/mm/page_alloc.c:6019
 kmem_cache_free_bulk	detached_freelist	slab	slab	W	memset	0	40	0	8	kernel-src/mm/slub.c:7071
 kmem_cache_free_bulk	detached_freelist	tail	tail	W	memset	0	40	8	8	kernel-src/mm/slub.c:7071
 kmem_cache_free_bulk	detached_freelist	freelist	freelist	W	memset	0	40	16	8	kernel-src/mm/slub.c:7071
@@ -8705,16 +8737,19 @@ stable_page_flags	page	flags	flags	W	memset	0	352	0	8	kernel-src/fs/proc/page.c:
 stable_page_flags	page	@bit64	@bit64	W	memset	0	352	8	40	kernel-src/fs/proc/page.c:149
 stable_page_flags	page	@bit384	@bit384	W	memset	0	352	48	4	kernel-src/fs/proc/page.c:149
 stable_page_flags	page	_refcount	_refcount	W	memset	0	352	52	4	kernel-src/fs/proc/page.c:149
+stable_page_flags	page	@bit448	@bit448	W	memset	0	352	56	8	kernel-src/fs/proc/page.c:149
 stable_page_flags	page_snapshot	folio_snapshot	folio_snapshot	W	memset	0	352	0	256	kernel-src/fs/proc/page.c:149
 stable_page_flags	page_snapshot	page_snapshot	page_snapshot	W	memset	0	352	256	64	kernel-src/fs/proc/page.c:149
 stable_page_flags	page_snapshot	pfn	pfn	W	memset	0	352	320	8	kernel-src/fs/proc/page.c:149
 stable_page_flags	page_snapshot	idx	idx	W	memset	0	352	328	8	kernel-src/fs/proc/page.c:149
 stable_page_flags	page_snapshot	flags	flags	W	memset	0	352	336	8	kernel-src/fs/proc/page.c:149
+stable_page_flags	page_snapshot	@bit2752	@bit2752	W	memset	0	352	344	8	kernel-src/fs/proc/page.c:149
 kpage_read	page_snapshot	folio_snapshot	folio_snapshot	W	memset	0	352	0	256	kernel-src/fs/proc/page.c:47
 kpage_read	page_snapshot	page_snapshot	page_snapshot	W	memset	0	352	256	64	kernel-src/fs/proc/page.c:47
 kpage_read	page_snapshot	pfn	pfn	W	memset	0	352	320	8	kernel-src/fs/proc/page.c:47
 kpage_read	page_snapshot	idx	idx	W	memset	0	352	328	8	kernel-src/fs/proc/page.c:47
 kpage_read	page_snapshot	flags	flags	W	memset	0	352	336	8	kernel-src/fs/proc/page.c:47
+kpage_read	page_snapshot	@bit2752	@bit2752	W	memset	0	352	344	8	kernel-src/fs/proc/page.c:47
 kpage_read	folio	@bit0	@bit0	W	memset	0	352	0	64	kernel-src/fs/proc/page.c:47
 kpage_read	folio	@bit512	@bit512	W	memset	0	352	64	64	kernel-src/fs/proc/page.c:47
 kpage_read	folio	@bit1024	@bit1024	W	memset	0	352	128	64	kernel-src/fs/proc/page.c:47
