@@ -1,36 +1,31 @@
 # P status (2026-10-05)
 
-- Latest: dynamic GS MOV stores use stock helper 154 for pointer operands, retaining its per-CPU BTF input proof. LLVM constraint/MC decoding and volatile writes are unchanged; no cast or kernel/verifier change. Six native fixtures pass 600,000 comparisons per compiler; 900,000 existing MOV comparisons pass. Summary `x86-dynamic-gs.md`.
-- **Paired R 6dff 994-root cohort: 751 to 764 compiled (+13), 19 to 19 admitted (+0). Observed clean running 16 to 17; no gain attributed to this change.** All 751 prior objects and stock verdicts are unchanged. All 19 admissions bound together, 18 exercised / 3,595 compiled calls / 17 existing sigaction fallbacks; output matches / first divergence -1. Existing `kernfs_active` is exercised this round; both KVM exits zero.
-- Census: 36 parsed GS stores across 18 roots; all eligible units rebuilt. Eleven new objects hit the stock kfunc descriptor-count limit, one varargs, one missing extern BTF; none executed. Next P form: MOV8mr in `rcu_core`; type-safe non-affine loop state remains open. Raw `results/p-instruction-20261005.tar.gz`; older build outputs retired, active objects compressed. Archived R entry reports recovered after an initial composed setup failure; no removed generator restored.
-- Latest: caller-context lowering accepts the checked-context entry after publication folds the ABI forwarder. Matching source/exclusive entry use remains required. Current and frozen plugins pass 400,000 native comparisons total across typed/context entries; ordinary callers, mismatched contracts, helpers/deeper frames remain excluded. Summary `source-caller/CONTEXT-ENTRY.md`.
-- **Paired R c775 1,009-root cohort: 747 to 748 compiled (+1), 19 to 19 admitted (+0), 16 to 16 clean running (+0).** LLVM API inventory rebuilds all 24 caller-observation roots; every prior object and verdict is unchanged. Full stock KVM loads 748 objects, then all 19 admissions are bound together; 17 exercised, 3,542 compiled calls / 17 existing sigaction fallbacks, stdout matches / first divergence -1. Both QEMU exits zero.
-- `kick_process` newly compiles, then fails BTF (Invalid arg#2) and recursive-call admission before instruction processing. `uprobe_copy_process` clears RETURNADDR then fails memcpy in the frozen recipe. Raw `results/p-caller-residue-20261005.tar.gz`; completed own probes/guest builds removed and objects compressed. No kernel/verifier changes; no gain projected onto the newer pin.
-- Latest: C++ dynamic/large memset becomes LLVM loops for the existing iterator/step analysis. Six native fixtures / 60,000 comparisons pass on current and frozen plugins, including fill truncation, zero lengths, tails and guards; LLVM verification/BPF emission pass. Summary `loop-steps/FILL-LOOPS.md`.
-- **Paired frozen 993-root 5ed cohort: 739 to 746 compiled (+7), 13 to 13 admitted (+0), 12 to 12 running without fallback (+0).** Full stock KVM attempts 746 objects; all 13 admissions substituted/exercised together, 1,268 compiled calls / 17 existing sigaction fallbacks, stdout matches, first divergence -1. Both QEMU exits zero; no losses, every prior admission byte-identical and unchanged.
-- Six new roots lack variable BTF; prepend has EACCES at a typed-field write (no final verifier explanation). All nine memset failures clear; two retain CX constraints. Raw `results/p-memset-20261005.tar.gz`; retired caller/target builds deleted, completed raw archived, one kernel variant retained. Current R/pin inputs differ; the paired gain is not projected onto them.
-- Prior copy landing: C++ MC MOV loads bind constant per-CPU address operands by `i`/`:a`; unsupported memcpy widths/lengths become LLVM loops, then stock iterator/step forms. Compiler fixpoint normalization follows generated arithmetic. Summary `loop-steps/COPY-LOOPS.md`.
-- **Paired frozen 993-root 5ed cohort: 730 to 739 compiled (+9), 13 to 13 admitted (+0), 12 to 12 running without fallback (+0).** Full stock KVM attempts 739 objects; all 13 admissions substituted/exercised together. 1,026 compiled calls / 17 existing sigaction fallbacks, stdout matches, first divergence -1; QEMU zero for both guests. All prior admissions are byte-identical and unchanged.
-- Six new roots stop at missing extern variable BTF; the others stop at native permission, scalar dereference and readonly write. Tests: one million native GS comparisons, 50,000 memcpy comparisons, 11,000 iterator regressions and 12 large-bound cases. GS fixture inspection/adaptation uses LLVM APIs, with no IR regex. Raw `results/p-x86-next-20261005.tar.gz`; completed own builds deleted, earlier raw archived, one reused kernel variant.
-- Remaining plain-opcode residue: CLI 32 sites / 30 failed roots, STI 36 / 28, FNINIT 1 / 1 (Q); section/fixed-register conventions remain separately recorded. Current 12cafe canonical differs from this paired recipe; no gain is projected onto it.
-- Prior large-bound landing: C++ proven bounds use two stock numeric iterators (each span <= 8,388,608; total bound <= span squared). Guarded loop entry gets a dedicated initialization edge; both iterators clean up on source exits. No source predicates or verifier limits change. Summary `loop-steps/LARGE-BOUNDS.md`.
-- **Paired R 5ed native cohort: 993 roots, 730 to 730 compiled (+0), 12 to 13 admitted (+1), 11 to 12 running without fallback (+1).** `name_to_int` is new: two compiled calls, zero fallback. All 13 admissions substituted/exercised together; 1,308 compiled calls, 17 existing sigaction fallbacks, stdout matches, first divergence -1. Full stock and composed KVM both exit zero.
-- All prior admissions are byte-identical and unchanged. 702 objects match bytes; 28 differ. Twenty-five roots receive large-bound lowering; readiness is not admission. `d_same_name` clears complexity then lacks proc_sys_compare permission. Three tree-removal infinite loops still need typed pointer state.
-- Verification: 12 randomized native state/boundary/early-exit cases plus 11,000 iterator regressions. Actual C++ producer KVM admits at 153 instructions, executes 28 calls on four CPUs / 268,435,516 source iterations, zero fallback, one lease/call. Raw `results/p-loop-large-20261005/`; completed large failures compressed, one reused kernel variant.
-- At that landing, canonical a306 had 1,020 roots and no fresh composed result. That gain belongs to the paired 993-root 5ed recipe, not a cross-image projection.
-- Lane: C++ x86 lifting and resumable loop splitting. Removed product Python generators are not restored or used.
-- Prior caller-context landing: selected-root `llvm.returnaddress(0)` lowers to a generic invocation caller query; native binding captures the original PC, retains it across nested scopes/re-entry, and preserves it with musttail fallback. Kernel **6b53d9253** pushed first; current pinned runtime includes it. Summary `source-caller/README.md`.
-- Scope: root depth zero only. Helpers/ordinary callers/recursion/deeper frames stay unsupported. Private implementation and existing entry-only composition metadata prevent use under another root's caller context. Address observation supplies no pointer authority. Missing legacy context faults before source effects.
-- Native binding uses updated runtime BTF for the grown opaque invocation scope; old images cannot resolve the new query. Physical step calls drop logical source progress/effect promises, including noreturn.
-- Loop correction: fixed prelude allocas move to the actual checkpoint entry; source initializers/effects remain first-entry-only. Live borrowed storage stays excluded.
-- **Paired matching-source d93 cut: 1,028 functions, 147 to 147 compiled / 12 to 12 admitted (+0/+0)**. Full matching-image KVM reload, zero bindings. Composed/exercised unmeasured. 146 objects match bytes; one differs, with identical disassembled instructions/relocations. Caller roots stop earlier at extraction.
-- Older de109 independent-cut diagnostic: 1,015 roots, **780 to 787 compiled (+7)**; all 12 RETURNADDR roots clear that failure. Five retain argument/memcpy/dynamic-stack blockers. Full rebuild plus final 12-root entry-only overlay. **7 to 7 admitted (+0)** in a full matching-image KVM reload; prior admission outcomes unchanged. Seven new objects fail BTF lookup (two caller query, five globals); the older image lacks the caller service; no current-cohort or composed gain is claimed.
-- Tests: 100,000 full-width native comparisons; 100 unbound fallbacks, missing-context before-effects, three-entry repeat and nested restoration. Seven binding regressions include noreturn physical steps. Existing 11,000 loop cases pass; LLVM verification and BPF emission pass.
-- Actual C++ producer KVM fixture: stock admission at 589 instructions; 24-byte checkpoint, 64 iterations/entry; 10,000 calls on four CPUs preserve caller observation/complete loop result, zero fallbacks, one lease/logical call, drained invocations. Guest/QEMU exit zero. Fixture, not BusyBox composition.
-- Raw `results/p-source-caller-20261005/`: current/cohort+load, final-build.tsv, final-overlay, de109-load, native/binding/loop logs, kvm. Completed large compiler logs compressed intact; reused `.build/p-loop-kernel`, no images/large IR in results.
-- Prior MOV landing **514f47c1**: tied outputs/repeated memory constraints, 900,000 native comparisons; de109 779 to 780 compiled, 7 admitted. Summary `x86-tied-move.md` and raw `results/p-x86-registers-20261005/`.
-- Prior published-loop landing **b08ae086**: actual wrapper suspension propagation; 6,000 native producer comparisons, KVM 280 calls/57,192 iterations; archived cohort unchanged 784 compiled/6 admitted. Summary `loop-steps/PUBLISHED.md`.
-- Works: one natural scalar retry loop, integer/void result, scalar/aggregate PHIs, scalar snapshots and affine argument-derived pointer offsets; at most 64 iterations and 64 checkpoint bytes. Bounded numeric iterator forms and early cleanup remain supported.
-- Unsupported: nested/multiple resumable loops, loaded/non-affine/persistent borrowed pointers, live stack, noninteger snapshots, oversized frames, ABI-owned copies and ordinary yielding callers. Resource scopes cannot span yields. No source predicate or verifier budget is changed.
-- Residue/handoff: prior diagnostic MC counts CLI 38/34 roots, STI 41/32, architectural/user-access forms and fixed CX/RSP/AX conventions in `x86-tied-move.md`; section-wrapped dcache shifts stay U's. IRQ/control/TLB stays Q. Backend RETURNADDR is ISD opcode 22, not an MC identity.
-- Next: typed pointer state for three unbounded tree-walk rejects and memcpy-derived scalar/readonly rejects; native permissions/BTF stay R/V. Consume R's next matching-source canonical run; retain the frozen 993-root comparison as a paired result.
+- Lane: C++ LLVM x86 instruction lifting and resumable loop splitting.
+- Latest: byte/word MOV memory stores bind constraints, decode LLVM MC opcodes,
+  and become volatile LLVM stores. GS keeps helper 154's per-CPU BTF proof.
+  Two exact GS byte/word template rules retired; native fixtures retained.
+- Paired 994-root R 6dff/cabd producer: **764 -> 764 compiled (+0),
+  19 -> 19 stock admitted (+0), 19 bound together, observed running 17 -> 16**.
+  No compiler-attributed running change: unchanged kernfs_active was uncalled;
+  clean running equals R's baseline 16. All prior verdicts/admitted objects match.
+- 763 prior objects byte-identical; the other's instructions/relocations match.
+  Both KVM exits zero; 17 exercised, 2,703 compiled calls, 17 existing sigaction
+  fallbacks, BusyBox output equal / first divergence -1. No new root unblocked.
+- Native checks: 1.6 million comparisons per current/frozen/combined invocation;
+  900,000 MOV and 600,000 GS regressions. LLVM verify/BPF emission pass.
+- Census: 31 sites / 29 roots. rcu_core clears MOV8mr then retains 3 CLI / 3 STI.
+  Other residue: FNINIT, AX/RSP/CX, stack and two entry ABI failures; Q/U handoff.
+- Summary `x86-narrow-move.md`; raw `results/p-narrow-mov-20261005.tar.gz`.
+  Current objects compressed; completed guests/functions and old archive retired.
+  One P kernel fixture build retained; no images/large IR in raw results.
+- Prior dynamic GS landing c007f949: 751 -> 764 compiled, 19 admitted;
+  observed running 17 (coverage), no compiler running gain. `x86-dynamic-gs.md`.
+- Loops work: one natural scalar retry loop, integer/void result, scalar/aggregate
+  PHIs, snapshots, affine argument-pointer offsets; <=64 iterations / 64 bytes.
+  Source effects/prelude initialize once; numeric iterators cover proven bounds.
+  Large-bound paired 5ed result: 12 -> 13 admitted, 11 -> 12 running (name_to_int).
+- Open: nested/multiple resumable loops, loaded/non-affine persistent pointers,
+  live borrowed stack, oversized frames and resource scopes across yields.
+  Next: typed persistent-pointer state for tree walks and R's next completed pin.
+- Removed product Python generators are neither restored nor called.
+  No verifier semantics/budget changes, custom JIT/interpreter or bytecode hiding.

@@ -101,7 +101,8 @@ static bool bounded_buffer(const struct btf *btf,
 }
 
 static const char *classify(const struct btf *btf, const struct btf_type *proto,
-			    bool pointer_tags_present, unsigned *flags)
+			    bool pointer_tags_present, bool read_only_body,
+			    unsigned *flags)
 {
 	const struct btf_type *result;
 	bool is_const = false, is_rcu = false, is_foreign = false;
@@ -145,9 +146,11 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 			if (!pointee || is_foreign ||
 			    (pointer_rcu && !btf_is_struct(pointee)))
 				return "foreign_pointer";
-			/* A mutable pointer can transfer a ref or lock state, which
-			 * a prototype alone cannot describe to the verifier. */
-			if (!is_const) return "mutable_pointer_needs_effect";
+			/* The split pass proves this exact native body has no calls,
+			 * stores, atomics or volatile accesses. Only then can a
+			 * mutable argument be treated as a read-only input. */
+			if (!is_const && !read_only_body)
+				return "mutable_pointer_needs_effect";
 			if (btf_is_struct(pointee)) {
 				if (pointer_rcu) *flags |= ARGUMENT_RCU;
 			} else if (!bounded_buffer(btf, proto, i, arg, pointee)) {
@@ -164,7 +167,8 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 	/* A void result says nothing about effects. A zero-argument unlock,
 	 * scheduler or IRQ operation would otherwise appear safe to expose as a
 	 * plain kfunc, losing the stock verifier's pairing constraints. */
-	return proto->type ? "eligible" : "void_return_needs_effect";
+	return proto->type || read_only_body ? "eligible" :
+		"void_return_needs_effect";
 }
 
 static int by_priority(const void *left, const void *right)
@@ -645,6 +649,7 @@ int main(int argc, char **argv)
 		const struct btf_type *proto = function ? btf__type_by_id(btf, function->type) : NULL;
 		imports[i].status = imports[i].btf_matches == 1 ?
 			classify(btf, proto, pointer_tags_present,
+				 non_sleeping.count(imports[i].name),
 				 &imports[i].flags) : "ambiguous_or_missing_btf";
 	}
 	qsort(imports, unique, sizeof(*imports), by_priority);

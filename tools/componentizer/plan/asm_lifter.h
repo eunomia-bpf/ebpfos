@@ -80,7 +80,8 @@ struct BoundOperand {
 
 static std::string registerText(unsigned number, unsigned bits) {
   std::string base = "r" + std::to_string(number);
-  return "%" + base + (bits == 32 ? "d" : "");
+  return "%" + base + (bits == 8 ? "b" : bits == 16 ? "w" :
+                        bits == 32 ? "d" : "");
 }
 
 static std::string registerKey(StringRef name) {
@@ -1319,7 +1320,9 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
 static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
                            std::string *liftedOpcode = nullptr) {
   if (!isa<CallInst>(call)) return false;
-  bool returnsRegister = call->getType()->isIntegerTy(32) ||
+  bool returnsRegister = call->getType()->isIntegerTy(8) ||
+                         call->getType()->isIntegerTy(16) ||
+                         call->getType()->isIntegerTy(32) ||
                          call->getType()->isIntegerTy(64);
   if (!call->getType()->isVoidTy() && !returnsRegister) return false;
   std::vector<BoundOperand> operands;
@@ -1346,7 +1349,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
         (constraint.Codes.front() == "r" || constraint.Codes.front() == "q")) {
       if (outputRegister || !operands.empty()) return false;
       outputRegister = true;
-      operands.push_back({call->getType()->isIntegerTy(32) ? "%r12d" : "%r12",
+      operands.push_back({registerText(12, call->getType()->getIntegerBitWidth()),
                           "R12", nullptr});
       continue;
     }
@@ -1379,26 +1382,29 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
     } else if (constraint.Type == InlineAsm::isInput &&
                !returnsRegister && !constraint.isIndirect && !source &&
                value->getType()->isIntegerTy() &&
-               (value->getType()->getIntegerBitWidth() == 32 ||
+               (value->getType()->getIntegerBitWidth() == 8 ||
+                value->getType()->getIntegerBitWidth() == 16 ||
+                value->getType()->getIntegerBitWidth() == 32 ||
                 value->getType()->getIntegerBitWidth() == 64) &&
                ((constraint.Codes.size() == 1 &&
                  (constraint.Codes.front() == "r" ||
+                  constraint.Codes.front() == "q" ||
                   constraint.Codes.front() == "i")) ||
                 (constraint.Codes.size() == 2 &&
-                 constraint.Codes[0] == "r" && constraint.Codes[1] == "i") ||
+                 (constraint.Codes[0] == "r" || constraint.Codes[0] == "q") &&
+                 constraint.Codes[1] == "i") ||
                 (constraint.Codes.size() == 2 &&
-                 constraint.Codes[0] == "i" && constraint.Codes[1] == "r"))) {
+                 constraint.Codes[0] == "i" &&
+                 (constraint.Codes[1] == "r" || constraint.Codes[1] == "q")))) {
       source = value;
-      immediate = constraint.Codes.front() != "r" && isa<ConstantInt>(value);
-      if (constraint.Codes.size() == 2 && isa<ConstantInt>(value))
-        immediate = true;
+      immediate = isa<ConstantInt>(value) &&
+          (constraint.Codes.front() == "i" || constraint.Codes.size() == 2);
       if (immediate)
         bound.text = "$" + std::to_string(cast<ConstantInt>(value)->getSExtValue());
       else {
         if (constraint.Codes.size() == 1 && constraint.Codes.front() == "i")
           return false;
-        bound.text = value->getType()->getIntegerBitWidth() == 32 ?
-            "%r12d" : "%r12";
+        bound.text = registerText(12, value->getType()->getIntegerBitWidth());
       }
     } else {
       return false;
@@ -1419,9 +1425,13 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
     return false;
   const MCInst &instruction = instructions.front();
   StringRef opcode = instructionInfo->getName(instruction.getOpcode());
-  unsigned bits = opcode.contains("64") ? 64 : 32;
-  if (source && source->getType()->getIntegerBitWidth() != bits)
-    return false;
+  unsigned bits = opcode.starts_with("MOV8") ? 8 :
+                  opcode.starts_with("MOV16") ? 16 :
+                  opcode.starts_with("MOV32") ? 32 : 64;
+  if (source && source->getType()->getIntegerBitWidth() != bits &&
+      !(immediate && bits < 32 &&
+        source->getType()->getIntegerBitWidth() > bits))
+    return false; // Promoted byte/word immediates are truncated by MOV.
   if (returnsRegister)
     for (unsigned index : memoryArguments)
       if (call->getParamElementType(index) != call->getType()) return false;
@@ -1448,7 +1458,8 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   if (opcode == stem + "mr") {
     if (!source || immediate || !encoded.isReg() ||
         StringRef(registerInfo->getName(encoded.getReg())) !=
-            (bits == 32 ? "R12D" : "R12"))
+            (bits == 8 ? "R12B" : bits == 16 ? "R12W" :
+             bits == 32 ? "R12D" : "R12"))
       return false;
   } else if (!encoded.isImm() || (source && !immediate && !returnsRegister)) {
     return false;

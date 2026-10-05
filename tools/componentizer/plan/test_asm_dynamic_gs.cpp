@@ -13,7 +13,9 @@
 
 using namespace llvm;
 int main(int argc, char **argv) {
-  if (argc != 3) return 2;
+  if (argc != 3 && argc != 5) return 2;
+  unsigned expectedHelpers = argc == 5 ? std::stoul(argv[3]) : 6;
+  unsigned expectedStores = argc == 5 ? std::stoul(argv[4]) : 6;
   LLVMContext context;
   SMDiagnostic error;
   auto module = parseIRFile(argv[1], error, context);
@@ -35,19 +37,24 @@ int main(int argc, char **argv) {
       if (!target || target->getOpcode() != Instruction::IntToPtr) continue;
       auto *number = dyn_cast<ConstantInt>(target->getOperand(0));
       if (!number || !number->equalsInt(154) || call->arg_size() != 1) return 5;
-      // These fixtures pass a dynamic offset directly or derive it with GEP.
+      // Fixture inputs are arguments/GEPs or named per-CPU globals.
       Value *base = call->getArgOperand(0);
       while (auto *gep = dyn_cast<GetElementPtrInst>(base))
         base = gep->getPointerOperand();
-      if (!isa<Argument>(base)) return 6;
+      auto *global = dyn_cast<GlobalVariable>(base);
+      if (!isa<Argument>(base) &&
+          !(global && global->getMetadata("ebpfos.percpu_ksym") &&
+            global->getSection() == ".ksyms")) return 6;
       call->setCalledFunction(module->getOrInsertFunction(
           "test_this_cpu_ptr", call->getFunctionType()));
       ++helpers;
     }
-  if (helpers != 6 || stores != 6 || verifyModule(*module, &errs())) return 7;
+  if (helpers != expectedHelpers || stores != expectedStores ||
+      verifyModule(*module, &errs())) return 7;
   std::error_code failure;
   raw_fd_ostream output(argv[2], failure, sys::fs::OF_None);
   if (failure) return 8;
   WriteBitcodeToFile(*module, output);
-  outs() << "six dynamic GS stores: helper provenance input and volatile writes checked\n";
+  outs() << helpers << " GS inputs / " << stores
+         << " volatile stores checked\n";
 }
