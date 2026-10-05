@@ -135,6 +135,13 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
           report_fatal_error(Twine("native_global_btf_storage_mismatch: ")+global.getName());
       }
       if (!unit) unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS native globals",true,"",0);
+      // Early component-unit binding must retain the source per-CPU storage
+      // convention for U's later instruction lowering. ELF placement changes
+      // to .ksyms; the LLVM source fact is not a native address or a snapshot.
+      if (!global.getSection().empty() && global.getSection() != ".ksyms" &&
+          !global.getMetadata("ebpfos.native.section"))
+        global.setMetadata("ebpfos.native.section", MDNode::get(module.getContext(),
+          MDString::get(module.getContext(), global.getSection())));
       global.setInitializer(nullptr);
       global.setLinkage(GlobalValue::ExternalLinkage);
       global.setVisibility(GlobalValue::DefaultVisibility);

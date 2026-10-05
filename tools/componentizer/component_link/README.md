@@ -10,6 +10,15 @@ The interrupted Python-dependent prepared-unit prototype was reverted; its
 completed KVM run is retained as historical evidence in LK's report. Current
 unit assembly consumes the C++ cut and C++-emitted entries directly.
 
+Early native-global binding retains its original source section in
+`ebpfos.native.section` LLVM metadata. U's machine pass consumes that fact for
+per-CPU storage even after the ELF section becomes `.ksyms`. Otherwise linked
+units lose per-CPU instruction lowering. The metadata carries no native address
+or copied initializer. `test-percpu-binding.py --globals-plugin GLOBALS
+--machine-plugin MACHINE --out RESULTS` checks that early/repeated and normal
+late binding emit identical executable bytes, while unclassified gs storage
+still fails codegen.
+
 `link.cpp` extracts one member set from source LLVM IR before native-import
 lowering. A member's body occurs once in the object, remains a non-inlined BPF
 subprogram, and retains its source signature. Members default to global;

@@ -1107,9 +1107,15 @@ struct MachineImports : PassInfoMixin<MachineImports> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
     SmallPtrSet<GlobalVariable *, 32> percpu;
-    for (GlobalVariable &global : module.globals())
-      if (global.getSection().starts_with(".data..percpu"))
+    for (GlobalVariable &global : module.globals()) {
+      StringRef section = global.getSection();
+      if (auto *source = global.getMetadata("ebpfos.native.section"))
+        if (source->getNumOperands() == 1)
+          if (auto *name = dyn_cast_or_null<MDString>(source->getOperand(0)))
+            section = name->getString();
+      if (section.starts_with(".data..percpu"))
         percpu.insert(&global);
+    }
     for (Function &function : module)
       changed |= lowerIndexedPerCpuPointers(function, percpu);
     // Resolve offset arithmetic before turning any per-CPU symbol into a
