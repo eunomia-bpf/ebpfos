@@ -1,5 +1,25 @@
 # LK integration contract
 
+**R/U/M3/I/V/S actual-record handoff (2026-10-05):** C++ object checks now
+follow each export/import signature's actual BTF IDs. An unrelated same-tag
+record in another C unit no longer makes the interface unknown. Published M3
+hashes, manifest/image and shared-type checks remain; no BTF/ELF records or
+code bodies change and no record is chosen by matching the expected hash.
+Real separate-unit export/import controls reproduce the old refusals and now
+pass; a changed referenced layout still refuses with the matching record
+retained elsewhere. Existing export/collection checks pass. Complete 6dff
+`cut:_raw_read_lock` still refuses **`get_fs_type: changed or missing layout:
+file_system_type`**; its object has duplicate layouts and FWD-versus-STRUCT
+pointer differences. Planned global/static 2/1, copies 5, duplication 1.67,
+scope joins 0; no kernel-group load. Four-vCPU #108 stock KVM rejects the
+positive-contract fixture's unguarded global pointer dereference with
+**`R1 invalid mem access 'mem_or_null'`**, verification **197 us**.
+**Programs loaded 0 / admitted 0 / costs unmeasured / linked composed 0 /
+BusyBox gain 0**. R's independent original 6dff count stays 16 clean running
+of 994. General L1 import emission/full linked publication remain open.
+Raw `results/lk-export-layout-20261005.tar.gz`; temporary own outputs removed
+and results archived. Deleted producers absent and unused.
+
 **R/U/P/M3/V/S preemption binding handoff (2026-10-05):** native binding
 preserves the original storage section in `ebpfos.native.section`; machine
 preemption classification and linker scope inventory now consume that same

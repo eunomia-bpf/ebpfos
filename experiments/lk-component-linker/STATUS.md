@@ -1,5 +1,47 @@
 # LK component linker status (2026-10-05)
 
+## Check the signature's actual BTF records (2026-10-05)
+
+Object contract checking now follows the BTF type IDs referenced by each
+function signature. Previously, any different same-tag record anywhere in the
+linked object made the function's version unknown. Separate C translation
+units can legitimately use the same tag with different layouts; the contract
+must check the referenced record. This C++ rule retains M3's exact hashes,
+manifest/image comparisons and shared-type checks. It neither selects a record
+by matching the desired hash nor changes, removes or renames BTF/ELF records.
+Several differently versioned records of one name within a signature still
+refuse. No code body, linkage or verifier semantics change.
+
+Real Clang separate-unit controls reproduce the old export and import
+refusals. Both now pass with an unrelated different record retained. Changing
+the referenced export/import layout still refuses even when the correct
+record remains elsewhere; a stale manifest refuses too. ELF and cached IR
+stay unchanged. Existing linked-export and component-collection controls pass,
+including actual import prototypes/versions, dependency order and SCC plans.
+These are contracts, not installed L1 bindings or verifier admissions.
+
+The complete recorded 6dff `cut:_raw_read_lock` ELF has three
+`file_system_type` records with two hashes. The referenced layout still does
+not match its pinned-image contract. The new check correctly refuses
+**`get_fs_type: changed or missing layout: file_system_type`** rather than
+the former unknown-version message. Callback and nested pointer records have
+FWD-versus-STRUCT differences; they remain visible, and no layout mismatch is
+ignored. Planned counts remain **3 exports / global 2, static 1 / copies 5 /
+duplication 1.67 / scope joins 0**; kernel-group programs loaded/admitted **0**.
+
+The four-vCPU #108 stock verifier independently rejects the positive-contract
+fixture's global `typed` function: **`R1 invalid mem access 'mem_or_null'`**,
+verification **197 us**, load wall **1,444,560 ns**, flags **0**, libbpf **v1.8**,
+LLVM **18.1.3**. The original C helper dereferences its pointer without a null
+guard; independent global verification loses the caller's non-null stack
+fact. No source rewrite, retry, admission or execution is claimed here.
+**Programs loaded 0 / admitted functions 0 / intra- and cross-component costs
+unmeasured / linked composed count 0 / BusyBox gain 0**. R's separate original
+6dff count stays **16 clean running / 19 bound of 994**. General L1 import
+emission, full linked publication and measured shared-member placement remain
+open. Raw `results/lk-export-layout-20261005.tar.gz`; own completed results
+archived and temporary outputs removed, retaining one active build variant.
+
 ## Preserve native scope facts after early binding (2026-10-05)
 
 The complete recorded `cut:_raw_read_lock` build exposed an ordering defect:

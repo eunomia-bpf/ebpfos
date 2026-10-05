@@ -345,6 +345,16 @@ or execution. No ELF bytes are changed. `build-component.py` runs this check
 after BPF codegen and before libbpf opening, with an `export_contract` failure
 stage. `test-linked-btf.py` uses actual Clang ELF/BTF positive and negative
 controls; the existing binary package checks remain available below.
+Actual object interface versions follow each function's signature-referenced
+BTF IDs. Unrelated records with the same C tag in another cached unit do not
+change that interface. Different referenced versions within one signature
+still refuse, as do mismatches with the manifest or loading image. Published
+M3 hashes and component shared-type checks are unchanged; no record is
+renamed, dropped or selected by matching the expected hash.
+`test-interface-records.py --linker LINKER --before BEFORE-LINKER
+--btf-versions BTF-TOOL --work BUILD --out RESULTS` compiles actual separate
+C units containing same-tag records and checks export/import matches and
+refusals. Its stock-verifier result is reported separately from contracts.
 Static scalar helpers and unknown entry modes refuse. `pointer_context_exports`
 reports how many checked helpers use the context backend; it does not establish
 runtime map/result transport. `test-pointer-units.py --linker LINKER --plugins

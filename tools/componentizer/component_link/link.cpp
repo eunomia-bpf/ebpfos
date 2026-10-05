@@ -990,6 +990,50 @@ public:
     }
     return false;
   }
+  static json::Object objectFunction(const e2::BtfModel &model,
+                                     const json::Object &signature) {
+    // Independently compiled units can contain different records with the same
+    // tag. A function's contract is its referenced BTF graph, not every record
+    // with that spelling anywhere in the object. Keep M3's published hashes;
+    // neither coalesce layouts nor choose a version by matching the manifest.
+    json::Object result(signature), versions;
+    std::set<uint32_t> seen;
+    auto layout = [&](uint32_t id) {
+      std::string name = model.name(id);
+      auto found = model.layouts.find(name);
+      const e2::Layout *referenced = nullptr;
+      if (found != model.layouts.end())
+        for (const auto &candidate : found->second)
+          if (candidate.id == id) referenced = &candidate;
+      auto *previous = versions.get(name);
+      if (!referenced || (previous && *previous != json::Value(referenced->version)))
+        versions[name] = nullptr;
+      else versions[name] = referenced->version;
+    };
+    std::function<void(uint32_t)> visit = [&](uint32_t id) {
+      if (!id || !seen.insert(id).second) return;
+      const auto *type = model.type(id);
+      if (btf_is_typedef(type)) {
+        auto root = model.resolve(type->type);
+        if (root && btf_is_struct(model.type(root)) && model.name(root) == "(anon)") {
+          layout(id); return;
+        }
+      }
+      if (btf_is_struct(type) && model.name(id) != "(anon)") {
+        layout(id); return;
+      }
+      if (btf_is_ptr(type) || btf_is_mod(type) || btf_is_typedef(type) || btf_is_type_tag(type))
+        visit(type->type);
+      else if (btf_is_array(type)) visit(btf_array(type)->type);
+      else if (btf_is_func_proto(type)) {
+        visit(type->type);
+        for (unsigned i = 0; i < btf_vlen(type); ++i) visit(btf_params(type)[i].type);
+      }
+    };
+    visit(model.type(*signature.getInteger("btf_id"))->type);
+    result["type_versions"] = std::move(versions);
+    return result;
+  }
   bool verifyLinkedObject(StringRef ident, StringRef objectFile, StringRef pairsFile) {
     const auto found = components.find(ident.str());
     if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
@@ -1107,7 +1151,7 @@ public:
         continue;
       }
       json::Array actual;
-      actual.push_back(json::Object(local.functions.at(pair->second.typed).front()));
+      actual.push_back(objectFunction(local, local.functions.at(pair->second.typed).front()));
       Versions actualTypes;
       if (prototypes(&actual) != signatures) {
         errs() << "actual linked export BTF function type mismatch: " << name << '\n'; return false;
@@ -1158,7 +1202,7 @@ public:
       if (!representedImport(local, name)) continue;
       auto imported = local.functions.find(name);
       json::Array actual;
-      for (const auto &signature : imported->second) actual.push_back(json::Object(signature));
+      for (const auto &signature : imported->second) actual.push_back(objectFunction(local, signature));
       auto signatures = prototypes(&actual);
       if (signatures.size() != 1 || *signatures.begin() != string(binding, "btf_prototype")) {
         errs() << "actual linked import BTF function type mismatch: " << name << '\n'; return false;
