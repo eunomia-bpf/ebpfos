@@ -108,10 +108,27 @@ static bool flexibleAllocation(const ebpfos::BTF &image, unsigned variable,
   return allocations==1;
 }
 
+static DIBasicType *scalarType(DIType *type) {
+  while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+    unsigned tag=derived->getTag();
+    if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type &&
+        tag!=dwarf::DW_TAG_atomic_type) return nullptr;
+    type=derived->getBaseType();
+  }
+  auto *basic=dyn_cast_or_null<DIBasicType>(type);
+  if (!basic) return nullptr;
+  unsigned encoding=basic->getEncoding();
+  return encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_unsigned ||
+         encoding==dwarf::DW_ATE_signed_char || encoding==dwarf::DW_ATE_unsigned_char ||
+         encoding==dwarf::DW_ATE_boolean ? basic : nullptr;
+}
+
 struct NativeGlobals : PassInfoMixin<NativeGlobals> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     const char *addresses=std::getenv("EBPFOS_NATIVE_ADDRESSES");
-    const char *path=std::getenv("EBPFOS_ROUTE_BTF");
+    const char *path=std::getenv("EBPFOS_ROUTE_RUNTIME_BTF");
+    if (!path) path=std::getenv("EBPFOS_ROUTE_BTF");
     if (!path) path=std::getenv("EBPFOS_TYPE_BTF");
     if (!addresses || !path) report_fatal_error("native_globals_require_matching_image");
     ebpfos::BTF image(path);
@@ -162,6 +179,19 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
         auto size=btf__resolve_size(image.data,image.type(ids.front())->type);
         if (size>=0 && uint64_t(size)!=bytes && !flexibleAllocation(image,ids.front(),bytes))
           report_fatal_error(Twine("native_global_btf_storage_mismatch: ")+global.getName());
+        auto id=image.strip(image.type(ids.front())->type);
+        auto *native=image.type(id);
+        auto *source=scalarType(type);
+        if (global.getValueType()->isIntegerTy() && source &&
+            source->getSizeInBits()>bytes*8 && source->getSizeInBits()<=64 &&
+            native && btf_is_int(native) && native->size==bytes &&
+            !btf_int_offset(native) && btf_int_bits(native)==bytes*8) {
+          // The matching image describes LLVM's narrowed scalar allocation.
+          // Import that storage type, keeping value reconstruction in IR.
+          type=debug.createBasicType(image.name(id),bytes*8,
+              btf_int_encoding(native)&BTF_INT_SIGNED ? dwarf::DW_ATE_signed : dwarf::DW_ATE_unsigned);
+          ++recovered;
+        }
       }
       if (!unit) unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS native globals",true,"",0);
       // Early component-unit binding must retain the source per-CPU storage

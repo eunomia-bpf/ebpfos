@@ -1976,3 +1976,112 @@ active R image: 5,232 resolved / 69 renamed / zero unavailable).
 Measured movement in this metadata step is **compiled +0 / admitted +0 /
 composed +0 / clean running +0**; latest completed unified result remains
 **747 / 19 / 19 / 16**. A fresh-image unified effect remains pending.
+
+## Step 38 — LLVM-narrowed native scalar storage
+
+The full-link C++ debug pass now describes scalar definitions whose optimized
+LLVM storage is smaller than their original C integer. It accepts only one
+non-fragmented debug record for an integer/boolean scalar up to 64 bits;
+opaque pointers and aggregates keep their original descriptions. The emitted
+unsigned bit-storage type has the actual LLVM allocation width. The source
+value-reconstruction expression is removed from the storage description;
+the native and component instructions that reconstruct that value are kept.
+Pahole still requires the exact final ELF name, section, address and size.
+Normal C definitions and assembly declarations retain the prior behavior.
+
+The C++ import pass uses the actual runtime BTF for storage validation. When
+that BTF records an integer of the actual LLVM allocation size, it replaces a
+wider source scalar debug type with that matching storage type. Source ABI
+and function signatures remain supplied by source BTF. This fixes the generic
+cause observed for the one-byte `vmap_zone_size` and
+`warn_setuid_and_fcaps_mixed.warned` allocations; their old wider C records
+cannot truthfully describe those allocations as VARs. Actual-image emission
+for these two globals remains **unmeasured**: R already retired its native
+link intermediates, so the read-only replay could not start. No duplicate
+kernel build was made.
+
+Two host regressions test a multi-CU whole-LTO fixture whose unsigned-long
+and function-local int state are each optimized to one byte. Native instructions and the
+complete symbol map stay identical; both zero/nonzero C states execute
+correctly. The two previously omitted VARs now have one-byte type/allocation.
+The same optimized IR imports them as one-byte `.ksyms` globals and still
+reconstructs both original C values in the host diagnostic. The genuine wider
+source BTF contains no VARs; the matching runtime BTF supplies the storage.
+Nine existing scalar, static, flexible-array and import regressions also pass.
+The final fixture's complete BTF passes **stock BTF_LOAD in four-vCPU/2-GiB
+KVM**: 20 types / two VARs / one DATASEC / zero overlaps / status zero.
+No compiled BusyBox provider is bound or executed in that metadata probe.
+
+Default builders already load this pass through upstream LLD. M2/R must build
+the next actual image with it, keep that image's BTF/IDs and re-pin before
+claiming a program-level resolution gain. R's completed fresh-image round uses
+the preceding native pass and reports **751 compiled / 19 admitted / 19
+composed / 16 clean running out of 994**. It has zero compiler-link failures;
+this new narrowed-scalar image change is not part of those counts.
+Typed indirect/static dispatch is unchanged. Product-path Python/regex added
+or restored **0 / 0**; the new Python is host test orchestration only.
+
+Raw tools, source-layout API diagnostic, native/IR semantics, failed replay
+constraint, regression logs and stock guest console:
+**`results/i-narrow-var-btf-20261005.tar.gz`**. Own completed host and guest
+outputs are retired after archival. This metadata step's measured movement
+is **compiled +0 / admitted +0 / composed +0 / clean running +0**; latest
+completed unified counts are **751 / 19 / 19 / 16**.
+
+## Fresh-image unified result — resolve cluster drops to six
+
+R's frozen 994-root `cabdff8f` compiler round, with native kernel **6dffecb30**
+and the default global/scalar/flexible-array image tooling, is complete:
+**751 compiled / 19 stock admitted / 19 composed / 17 exercised / 16 clean
+running**. Both four-vCPU/3-GiB QEMU runs exit zero. BusyBox output equals
+native, first divergence is -1, with 3,818 compiled calls and 17 counted
+native fallbacks in the excluded signal provider; two providers are uncalled.
+The actual image identity and raw stock/composed consoles are retained.
+
+| First stage | Functions |
+| --- | ---: |
+| load | 725 |
+| codegen | 160 |
+| entry | 70 |
+| running | 16 |
+| extract | 11 |
+| resolve | 6 |
+| workload | 3 |
+| lower | 2 |
+| link | 1 |
+
+Missing-variable first failures are **38 -> 6** against the preceding c775
+round; all earlier `jiffies`, `phys_base` and `init_mm` failures in the shared
+cohort pass resolution. Of the 38 preceding rows, 36 remain in the new cohort:
+**31 reach the verifier and reject later, five still fail resolution**. Two
+preceding rows are absent, and `pgd_alloc` newly exposes `init_top_pgt`. The
+remaining six names are `__end_rodata`, `__per_cpu_start`,
+`__start___ex_table`, `init_top_pgt`, `vmap_zone_size` and
+`warn_setuid_and_fcaps_mixed.warned`. The last two have the narrowed scalar
+cause fixed above, requiring a subsequent native image; the first three are
+linker boundaries without allocated object storage, and `init_top_pgt` is
+assembly-defined aggregate storage with no variable debug record. No extent
+or pointee is invented for these names.
+
+The preceding round's 29 first type-mismatch rows also disappear: 28 shared
+rows now reject at load, and one is outside the new cohort. This movement
+includes R's image/ABI work and is not solely the VAR encoder's effect.
+The two cohorts differ (1,009 -> 994), as do compiler/source/authority inputs.
+M2's independent unchanged-object control already isolated a **38 -> 12**
+missing-variable reduction with admissions unchanged at 19.
+
+All **44 former missing-native-address compiler link failures remain cleared**.
+The full fresh build has zero compiler-link failures; the single reported
+link row is the separate `cputime_adjust` libbpf call relocation failure.
+Native identity discovery resolves **5,232 locals / 69 renamed / zero
+unavailable**. Dispatch retains **216 sites / 140 roots, candidate sizes
+min 0 / median 15 / max 807**, with 15 static / 96 ops / 105 type-only sites.
+The 11 extraction failures are unresolved native import types, rather than
+missing dispatch addresses; five name `__static_call_return`.
+
+Completed raw R evidence and the per-root transition/candidate inventory are
+also captured in `results/i-narrow-var-btf-20261005.tar.gz/unified/` before
+R retires its files. Main-metric movement versus the preceding completed
+round is **compiled +4 / admitted +0 / composed +0 / clean running +0**, to
+**751 / 19 / 19 / 16**. The image tooling clears resolution barriers; later
+verifier rejections prevent an end-to-end increase.
