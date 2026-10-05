@@ -1,7 +1,7 @@
 # Generated component discovery
 
 Source: pinned canonical linked IR, matching BTF, E2 field-access
-analysis, P exact ops-table stores, and the 990-function BusyBox trace set.
+analysis, P exact ops-table stores, and the 1,008-function BusyBox trace set.
 
 - Versioned candidate components: **1608**; single-source
   writer candidates: **1114**; shared or
@@ -20,7 +20,7 @@ analysis, P exact ops-table stores, and the 990-function BusyBox trace set.
   `resolved-offsets.tsv` records those matches.
   **233** exact E2 offsets lack a BTF field name and are listed
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
-  **99** offsets exceed their BTF object size;
+  **100** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.
   This is the nominal layout size: variable-sized tails and other object
   instances can be valid natively, but the offset alone does not name a field.
@@ -67,9 +67,9 @@ analysis, P exact ops-table stores, and the 990-function BusyBox trace set.
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **61**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **567/990**;
-  assigned to multiple: **243**;
-  unassigned: **423**.
+- BusyBox functions assigned to at least one candidate: **578/1008**;
+  assigned to multiple: **253**;
+  unassigned: **430**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 

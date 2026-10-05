@@ -915,3 +915,48 @@ copy added. No retired Python generator was restored or invoked. This
 static refresh measures no compiler admission or unified running gain.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing changed layout versions: 09ec (2026-10-05)
+
+The canonical pin moved to `20261005-09ec4fd40`, with 1,008 measured
+functions. C++ builds and complete whole-IR ownership, ops inventory,
+discovery and field publication passed against matching IR/BTF/ELF.
+The `ebpfos_executor_root_role` layout adds `pointer_value_percpu` at bit
+640 with type `ptr(type_tag percpu(void))`, growing from 80 to 88 bytes.
+Its version changes from `01d483d6a78b10d415a66bab5a39578e09d80cf5ba8f9986b6a8b7b28dfdacf6`
+to `32bf9cf5e81e3f06d5dab241d55103ef4dc8bd558b0ff6dd2f351ac9d0e1d729`.
+The containing `ebpfos_executor_root_bundle` flexible-array element layout
+changes its version from `016ee0c85d6ab1727e791ddc3bd8ac1dad3db2b8572498edc249e41abe5eb728`
+to `68317c15ce05c1d673c8166e1706e748503c381ebf261f95e75e9c15e0545bba`;
+the bundle's fixed size remains 72 bytes. All other layout hash sets are
+unchanged. 3,362 type-name records refresh image bindings, changing all
+1,608 component records. The generated layout delta retains the old/new
+BTF fields and versions. This publishes product contracts for U/LK;
+compiler source is unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-09ec-20261005
+```
+
+Components remain **1,608** (1,114 single-source candidates, 484 shared or
+unresolved, 10 table-only), median/max members **2/769**. Typed/unresolved
+imports remain **17,130/190**; bound tables **994** (**990** typed),
+unassigned/tied **1,633**. BusyBox assignments move **567/990→578/1,008**
+(+11 across measured image cohorts), with **253** multi-component and
+**430** unassigned functions. Field publication remains **9,740 rows**,
+**6,460 owner candidates**, **2,406 ambiguous**, and **874 without writers**.
+An additional read offset at bit 2,688 of nominal `bpf_array` equals its
+fixed BTF size and stays excluded from field ownership; excluded offsets
+move 99→100. Such offsets are layout evidence, not a native memory-error claim.
+The audit matches all 1,008 measured names and verifies zero ambiguous rows
+with selected owners.
+
+Raw logs, captured pin/list, audit and layout delta are archived in
+`results/m3-census-09ec-20261005.tar.gz`. The two retained M3 build
+directories are reused; completed scratch facts and uncompressed manifest
+are removed after publication. No IR/image copy is added, and no retired
+Python generator was restored or invoked. This static refresh measures no
+compiler admission, unified running gain or live migration on the new pin.
+Four-vCPU migration evidence remains historical; arena compatibility provides
+isolation, not verification.
