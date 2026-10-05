@@ -2217,3 +2217,36 @@ unblocked +0; no new admission or composed-function gain established.**
 Raw reproductions, failing and passing tests, canonical data and guest
 output: `results/q-kop-section-encoding-20261005/`. Temporary image, VM
 filesystem and initramfs were removed after execution.
+
+## Preserve explicit relocations in MC binding decisions (2026-10-05)
+
+The C++ data encoder accepted `rdtsc; .reloc 0, R_X86_64_16, target` as
+concrete RDTSC. An ordinary LLVM MC object records a relocation over the
+instruction's two bytes, but MCStreamer's default relocation callback silently
+discards it. Instruction-operand fixup checks do not see this directive. The
+encoder now marks that callback unresolved and rejects the binding, without
+classifying source text. The regression covers the directive before and after
+the instruction and after literal bytes: all three fail against the preceding
+recorded plugin and pass after the fix. All twenty-two host tests pass.
+
+Fresh data emission on both plugins against the new matching
+`20261005-c58c6a6dc` IR (1,016 roots, 113,133 traced calls) produces identical
+sixteen files, including eleven runtime headers and 4,659 intrinsic rows.
+No native recipe, source lowering rule or kernel code changed.
+
+Two real four-vCPU KVM runs are retained. On the newly pinned image
+(`3af13b1747d4a5442ed2bb6f5343b619b486f779b3327063bdb6525a4a56a472`),
+the intrinsic fixture passes stock admission and matches all fifteen native
+recipe kinds, but test-run returns -524 before any execution. This image has
+`CONFIG_NET=n`, which selects the unsupported syscall test-run implementation.
+The reused Linux 7.1.8+ test-enabled image
+(`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`)
+passes stock admission and 64 executions, sixteen on each CPU; the scalar
+cache pointer remains rejected (-13). LLVM is 18.1.3.
+
+Raw reproductions, ordinary MC relocation output, red/green tests, matching
+canonical data and both guest logs are in
+`results/q-kop-explicit-reloc-20261005/`. Temporary development image, guest
+filesystems and initramfs files were removed after execution. No full
+codegen/admission/composed census was repeated. **Measured movement: roots
+unblocked +0; no new admission or composed-function gain established.**

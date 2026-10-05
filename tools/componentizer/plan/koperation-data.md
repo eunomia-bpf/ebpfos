@@ -19,7 +19,9 @@ native recipe. An absent or empty value removes `candidate-opcodes.tsv`
 from a reused output directory; other files are retained. The reviewed
 catalog is C++; LLVM's MC parser produces MCInsts
 and MCCodeEmitter produces every native byte. Encoding happens while the
-MCContext is alive. Unresolved fixups are rejected. Literal source bytes are
+MCContext is alive. Unresolved fixups and explicit `.reloc` directives are
+rejected: the latter reach a separate MC callback whose default implementation
+discards the relocation. Literal source bytes are
 decoded with MCDisassembler and must represent one instruction; source and
 bound encodings must agree. Fill, padding, alignment, offset and LEB directives,
 and symbolic data expressions, require source lifting and are rejected here.

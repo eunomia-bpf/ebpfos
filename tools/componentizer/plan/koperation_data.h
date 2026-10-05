@@ -97,6 +97,14 @@ struct EncodingStreamer final : MCStreamer {
   }
   void emitULEB128Value(const MCExpr *) override { unresolved = true; }
   void emitSLEB128Value(const MCExpr *) override { unresolved = true; }
+  std::optional<std::pair<bool, std::string>> emitRelocDirective(
+      const MCExpr &, StringRef, const MCExpr *, SMLoc,
+      const MCSubtargetInfo &) override {
+    // Unlike an instruction operand fixup, .reloc reaches only this
+    // callback. Its default implementation discards the relocation.
+    unresolved = true;
+    return std::nullopt;
+  }
   void emitInstruction(const MCInst &instruction,
                        const MCSubtargetInfo &subtarget) override {
     auto encoded = encodeInstruction(instruction, info, *emitter, subtarget);

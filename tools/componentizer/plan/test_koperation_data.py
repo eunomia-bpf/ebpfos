@@ -221,6 +221,20 @@ class DataTest(unittest.TestCase):
                 else:
                     self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_explicit_relocations_cannot_borrow_a_concrete_opcode(self):
+        forms = ['rdtsc\n.reloc 0, R_X86_64_16, target',
+                 '.reloc 0, R_X86_64_16, target\nrdtsc',
+                 '.byte 0x0f, 0x31\n.reloc 0, R_X86_64_16, target']
+        for form in forms:
+            with self.subTest(source=form), tempfile.TemporaryDirectory(prefix='kop-reloc-') as temp:
+                out = Path(temp)
+                candidates = out/'candidates.json'
+                candidates.write_text(json.dumps([dict(
+                    family='test', source_form=form, bound_assembly='rdtsc')]))
+                result = generate(PLUGIN, out, candidates)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('unbound KOperation assembly', result.stderr)
+
     def test_real_intrinsic_sites_use_mc_encodings_without_mutating_ir(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"
