@@ -5,8 +5,8 @@
 - C++ joins whole-IR E2/P LLVM-pass facts; libbpf traverses BTF directly.
   No source/IR text parsing or regular expressions on the product path.
 - Fresh E2/P passes on pinned canonical linked IR reproduce the complete
-  manifest JSON payload byte for byte. All 3,357 BTF layout entries and
-  versions match, including typedefs, bitfields and callable interfaces.
+  manifest JSON payload byte for byte. All 3,520 layout records across 3,357
+  named BTF types match, including typedefs, bitfields and callable interfaces.
 - Components: 1,605 (1,113 single-source, 482 shared/unresolved, 10 table-only).
   Median/max members 2/769. Assigned tables 1,001 (999 typed); unassigned 1,619.
   Typed/unresolved imports 17,083/213. BusyBox 584/1,031 assigned, 256 multi,
@@ -27,5 +27,8 @@
   Reproduction and complete comparison: README.md and CPP-PORT.md.
 - Arena diagnostics provide isolation, not verification. Original pipe
   methods remain native; aliases, lifetime and synchronization remain unproved.
-- Next: U/LK consume the unchanged version-bound manifest and field table.
-  R unified running count is unmeasured; this port adds zero composed functions.
+- C++ stdout query replaces LK diagnostics' removed discovery metadata import;
+  all 11,752 interface symbols match. Field report now uses C++ summary only.
+  Raw integration: `results/m3-cpp-consumers-20261005/`; all census deltas zero.
+- Next: U/LK consume the version-bound manifest and field table. No unified
+  end-to-end running gain is measured; this port adds zero composed functions.

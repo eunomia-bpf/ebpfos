@@ -88,7 +88,7 @@ unrelated bases do not establish exact accesses. This does not infer types
 for opaque objects without field GEPs or follow dynamic array indices.
 
 The record retains the operation, range start/length and field start/size.
-`tools/componentizer/discovery/generate.py` resolves the fields against BTF
+`tools/componentizer/discovery/discover.cpp` resolves the fields against BTF
 and includes these accesses in candidate ownership and read/write version
 sets. `bulk-accesses.tsv` is generated evidence, not a synchronization or
 exclusive-ownership proof. Run `python3 tools/ownership/test_bulk_ir.py

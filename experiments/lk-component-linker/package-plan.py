@@ -11,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from member_abi import verify_member
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/ownership'))
+from btf_report import read_btf
 spec = importlib.util.spec_from_file_location("lk_plan", ROOT / "tools/componentizer/component_link/plan.py")
 planner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(planner)
@@ -61,17 +63,13 @@ def verify_image(paths, image_btf, bpftool):
         'lk_bridges', ROOT / 'experiments/lk-component-linker/import-bridges.py')
     bridges = importlib.util.module_from_spec(bridge_spec)
     bridge_spec.loader.exec_module(bridges)
-    discovery_spec = importlib.util.spec_from_file_location(
-        'lk_discovery', ROOT / 'tools/componentizer/discovery/generate.py')
-    discovery = importlib.util.module_from_spec(discovery_spec)
-    discovery_spec.loader.exec_module(discovery)
 
     def raw(path):
         return bridges.parse_btf(subprocess.check_output(
             [str(bpftool), 'btf', 'dump', 'file', str(path), 'format', 'raw'], text=True))
 
     native = raw(image_btf)
-    _, image_functions, _ = discovery.load_btf(bpftool, image_btf)
+    image_functions = read_btf(image_btf)['functions']
     for path in paths:
         contract = path / 'interfaces.json'
         if not contract.exists():

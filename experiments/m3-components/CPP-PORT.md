@@ -22,7 +22,7 @@ sh tools/ownership/build-btf-tools.sh .build/m3-cpp-port
 python3 tools/ownership/test_btf_cpp.py .build/m3-cpp-port
 ```
 
-All **3,357** named BTF layout entries equal the retained manifest's entries;
+All **3,520** BTF layout records under **3,357** named types equal the retained manifest;
 no version changes. The model preserves the established bpftool enum encoding
 so existing hashes remain stable, including unsigned ENUM values stored as
 negative signed 32-bit numbers. The tool does not execute bpftool.
@@ -119,7 +119,7 @@ remain outside BTF size, matching the existing excluded-offset inventory.
 | Typed / unresolved import edges | 17,083 / 213 | 17,083 / 213 | 0 |
 | BusyBox assigned / multi-assigned | 584 / 256 | 584 / 256 | 0 |
 | BusyBox unassigned (of 1,031) | 447 | 447 | 0 |
-| BTF named layout entries | 3,357 | 3,357 | 0 |
+| BTF type names / layout records | 3,357 / 3,520 | 3,357 / 3,520 | 0 |
 | Field candidates / ambiguous / no-writer | 6,444 / 2,390 / 874 | 6,444 / 2,390 / 874 | 0 |
 
 Members per component remain median **2**, maximum **769**. Field-owner data
@@ -133,3 +133,34 @@ unified cohort result remains unmeasured.
 Raw: `results/m3-cpp-port-20261005/` (`discovery-comparison.json`,
 `discovery-summary.json`, both pass logs, `discovery-tests.log`, field summary
 and table). Large JSON and full pass facts stay in `.build/` and are reused.
+
+
+## C++ metadata consumers and field report (2026-10-05)
+
+`btf-versions --out -` emits JSON on stdout with counts on stderr, allowing
+Python orchestration to consume C++ BTF reports without temporary data files or
+Python type/version analysis. `tools/ownership/btf_report.py` launches that tool.
+LK's legacy diagnostics (`route.py` and `package-plan.py`) now query it instead
+of importing the removed discovery generator for M3 interface metadata. This
+change covers the M3 metadata query; it does not port LK's other diagnostic
+compiler operations. The C++ LK linker remains its separate product path.
+
+The real Clang BTF tests compare file and streaming reports. On the matching
+canonical image, all **3,520** layout records across **3,357** named types and
+all **11,752** manifest interface symbols equal the published data. The image
+has **20,536** BTF function names. Earlier prose called the 3,357 name keys
+“layout entries”; this audit corrects that unit without changing any hashes.
+
+`field_report.py` renders only the C++ summary. The generated field report now
+instructs U to consume the TSV directly, removing its deleted Python accessor
+reference. Counts remain **9,708** rows, **6,444** candidates, **2,390** ambiguous
+with no selected owner, and **874** no-writer. Reproduction is in `README.md`.
+Raw query comparison and tests: `results/m3-cpp-consumers-20261005/`.
+
+Latest whole-IR census: `results/m3-cpp-port-20261005/`, **1,605** components,
+**584/1,031** BusyBox assignments, **17,083** typed imports plus **213** unresolved.
+All census deltas are **zero**. No new KVM execution is claimed for this metadata
+integration; the last four-vCPU migration remains
+`results/m3-cpp-migration-20261005/kvm/` (16 buffers, epochs 1/2/3 and normal/fault
+rollback). Arena compatibility provides isolation, not verification. No unified
+end-to-end running gain is measured.

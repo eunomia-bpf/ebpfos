@@ -55,6 +55,11 @@ python3 tools/componentizer/discovery/report.py \
   --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
   --out experiments/m3-components/field-ownership.tsv \
   --summary "$run/field-summary.json"
+python3 tools/componentizer/discovery/field_report.py \
+  --summary "$run/field-summary.json" \
+  --manifest experiments/m3-components/manifest.json.gz \
+  --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
+  --out experiments/m3-components/FIELD-OWNERSHIP.md
 python3 tools/componentizer/discovery/test_discover.py \
   "$work/discover" "$work/ownership.so" "$work/inventory.so" "$work/field-ownership"
 ```

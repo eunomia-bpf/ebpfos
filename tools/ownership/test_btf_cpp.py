@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import csv
+from btf_report import read_btf
 
 
 def main():
@@ -40,6 +41,8 @@ int access(struct sample *p) { return p->value; }
             subprocess.run([tools/'btf-versions', '--btf', obj, '--elf', obj,
                             '--out', out], check=True, stdout=subprocess.DEVNULL)
             outputs.append(json.loads(out.read_text()))
+            # Consumers need a JSON-only stdout stream, with diagnostics separate.
+            assert read_btf(obj, elf=obj, tool=tools/'btf-versions') == outputs[-1]
         old, new = (item['type_versions'] for item in outputs)
         assert old['sample'][0]['version'] != new['sample'][0]['version']
         assert old['wrapped'] == new['wrapped']

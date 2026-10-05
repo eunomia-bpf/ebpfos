@@ -24,11 +24,8 @@ from field_contract import contract, stage_store  # noqa: E402
 from generate import parse_btf, tagged_pointer_args  # noqa: E402
 from timing import collectors  # noqa: E402
 from member_abi import lowered_members  # noqa: E402
-import importlib.util
-discovery_spec = importlib.util.spec_from_file_location(
-    "lk_discovery", ROOT / "tools/componentizer/discovery/generate.py")
-discovery = importlib.util.module_from_spec(discovery_spec)
-discovery_spec.loader.exec_module(discovery)
+sys.path.insert(0, str(ROOT / "tools/ownership"))
+from btf_report import read_btf  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
 from run import canonicalize_bpf_assembly  # noqa: E402
 
@@ -149,7 +146,7 @@ def main():
         contracts[kind] = json.loads((args.route / "cut-contracts" / (kind + ".json")).read_text())
     shared = json.loads((args.shared_args or args.route / "cut-shared-129.json").read_text())
     native_addresses = args.native_addresses or args.canonical / "native-addresses.tsv"
-    type_versions, function_types, _ = discovery.load_btf(args.bpftool, args.canonical / "vmlinux")
+    function_types = read_btf(args.canonical / "vmlinux", elf=args.canonical / "vmlinux")["functions"]
     with (gzip.open(args.manifest, "rt") if args.manifest.suffix == ".gz" else
           args.manifest.open()) as manifest_file:
         interface_manifest = json.load(manifest_file)
