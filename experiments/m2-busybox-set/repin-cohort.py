@@ -12,6 +12,14 @@ from analyze import category, extract_trace, trace_entries
 from canonical import LANE, digest
 
 
+def archive_previous(lane, previous):
+    # A kernel commit can have several distinct traces and native toolchains.
+    archive = lane / 'cohorts' / f"{previous['count']}-{previous['cohort']}"
+    archive.mkdir(parents=True, exist_ok=True)
+    for filename in ('canonical.json', 'canonical-executed.tsv'):
+        shutil.copyfile(lane / filename, archive / filename)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pin', type=Path, required=True)
@@ -74,10 +82,7 @@ def main():
     if args.publish:
         previous = json.loads((LANE / 'canonical.json').read_text())
         if previous['cohort'] != manifest['cohort']:
-            archive = LANE / 'cohorts' / f"{previous['count']}-{previous['kernel_gitlink'][:9]}"
-            archive.mkdir(parents=True, exist_ok=True)
-            for filename in ('canonical.json', 'canonical-executed.tsv'):
-                shutil.copyfile(LANE / filename, archive / filename)
+            archive_previous(LANE, previous)
         for filename in ('canonical.json', 'canonical-executed.tsv'):
             shutil.copyfile(args.out / filename, LANE / filename)
     print(f"cohort={len(counts)} calls={sum(counts.values())} pin={pin}")

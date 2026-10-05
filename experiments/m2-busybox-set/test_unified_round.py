@@ -28,6 +28,20 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_same_kernel_and_size_cohorts_keep_separate_archives(self):
+        archive = runpy.run_path(str(Path(__file__).with_name('repin-cohort.py')))['archive_previous']
+        with tempfile.TemporaryDirectory() as directory:
+            lane = Path(directory)
+            for cohort in ('20261005-6dffecb30', '20261005-6dffecb30-5f847271'):
+                previous = {'count': 994, 'kernel_gitlink': '6dffecb30', 'cohort': cohort}
+                (lane / 'canonical.json').write_text(json.dumps(previous))
+                (lane / 'canonical-executed.tsv').write_text(cohort)
+                archive(lane, previous)
+            for cohort in ('20261005-6dffecb30', '20261005-6dffecb30-5f847271'):
+                saved = lane / 'cohorts' / ('994-' + cohort)
+                self.assertEqual(json.loads((saved / 'canonical.json').read_text())['cohort'], cohort)
+                self.assertEqual((saved / 'canonical-executed.tsv').read_text(), cohort)
+
     def test_completed_composition_keeps_stock_import_failure_hubs(self):
         rows = [row('running'),
                 {**row('load_failed', 'load', 'native_kfunc_permission'),
