@@ -327,11 +327,15 @@ static __attribute__((noinline)) int native(int x) { return x + 7; }
         assert "define internal i32 @native" in callback_body
         assert "native\tcompiled_denied_kfunc" in (
             callback_folder / "bindings.tsv").read_text()
+        retained = callback_folder / "before-dispatch.bc"
+        run("opt", "-passes=globaldce,verify", callback_folder / "units/0.bc",
+            "-o", retained)
+        assert "define internal i32 @native" in run("llvm-dis", retained, "-o", "-").stdout
         lowered_fallback = run("opt", "-load-pass-plugin=" + str(indirect),
                                "-passes=ebpfos-indirect-dispatch,verify", "-S",
-                               callback_folder / "units/0.bc", "-o", "-",
+                               retained, "-o", "-",
                                env={**os.environ, "EBPFOS_NATIVE_ADDRESSES": str(addresses)})
-        assert "indirect_target\troot\tnative\tnative_import" not in lowered_fallback.stderr
+        assert "indirect_target\troot\tnative\tcompiled_subprogram" in lowered_fallback.stderr
         assert "@__ebpfos_indirect_native_calls" not in lowered_fallback.stdout
         callback_provider, provider_body, provider_folder = extract(
             "callback-provider", True, provider_coverage=coverage)

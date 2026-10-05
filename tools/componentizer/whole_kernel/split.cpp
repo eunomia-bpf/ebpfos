@@ -610,15 +610,17 @@ static std::unique_ptr<Module> slice(
       replaceAddresses(copy);
     }
   // Candidate names in !ebpfos.indirect.targets are metadata, so globaldce
-  // cannot see their eventual direct calls. Keep copied definitions that
-  // have an image address but no BTF FUNC alive until indirect dispatch can
-  // select the compiled subprogram instead of creating an unresolvable ksym.
+  // cannot see their eventual direct calls. Keep every source-backed target
+  // selected for compiled dispatch alive until that dispatch is lowered.
+  // This includes BTF-present callees denied a native kfunc contract.
   if (closure.nativeBtfFunctions) {
     SmallVector<GlobalValue *, 8> retained;
     for (const Function *function : closure.functions)
       if (!function->isDeclaration() &&
-          nativeAddresses.count(function->getName().str()) &&
-          !closure.nativeBtfFunctions->count(function->getName().str())) {
+          (closure.missingBtf.contains(function) ||
+           closure.deniedFallbacks.contains(function) ||
+           closure.abiFallbacks.contains(function) ||
+           closure.compiledExports.contains(function))) {
         Function *copy = cast<Function>(map[function]);
         copy->setMetadata("ebpfos.cut.retain", MDNode::get(source.getContext(), {}));
         retained.push_back(copy);

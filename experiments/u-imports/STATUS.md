@@ -3,9 +3,6 @@
 - C++ cut resolves direct and indirect native imports, source fallbacks and
   verified component providers; C++ BTF authority emits kfunc and M3 scalar
   field tables. Kernel consumes generated syscall and tracing kfunc includes.
-- C++ dead-extern cleanup removed 24/24 metadata-only missing VAR first
-  barriers in a paired KVM round, with zero admission gain. Raw:
-  `results/u-unused-extern-2-20261005/`; see `UNUSED-EXTERNS.md`.
 - C++ cut/dispatch now preserves BTF-less candidate bodies until binding,
   resolves exact image address uses, and gives LTO-renamed statics distinct
   BTF names. In a paired de109 17-root KVM set, 13/13 old missing FUNC BTF
@@ -37,4 +34,7 @@
   set. Paired four-vCPU KVM load: component denied→admitted, ordinary denied
   on both images. Raw: `results/u-tsc-20261005.tar.gz`.
 - Direct stock feedback: a306 17 providers, 50 edges, 0/5 limit roots.
-  Raw: `results/u-provider-stock-20261005.tar.gz`. Next: unified KVM and offsets.
+  Raw: `results/u-provider-stock-20261005.tar.gz`.
+- Compiled indirect fallback retention moves `special_mapping_fault` from
+  denied native kfunc to missing VAR BTF in KVM; 1 built, 0 admitted.
+  Raw: `results/u-vdso-retain-20261005.tar.gz`. Next: c775 round, offsets.
