@@ -31,10 +31,9 @@
   libbpf read all three tested effect tags; raw host evidence is
   `results/u-effect-tags-20261005.tar.gz`. No KVM admission claim yet;
   the latest 1,062-root result stays 791/21/18 (change 0/0/0).
-- C++ generator now emits typed raw-spinlock acquire/release pairs from BTF
-  effect tags and imported bindings. Host fixture: one pair, mutex and orphan
-  rejected; pinned 636e image: zero tags/pairs. Raw
-  `results/u-context-pairs-20261005.tar.gz`; details in
-  `CONTEXT-PAIR-GENERATOR.md`. Latest measured set stays 791/21/18 and
-  263 permission (change 0/0/0). Next: build current tagged pin, bind
-  wrappers and rerun KVM. Keep stock verifier limits unchanged.
+- BTF generator and LLVM pass emit/call typed raw-spinlock pairs; Kbuild
+  compiled generated `KF_ACQUIRE`/`KF_RELEASE` wrappers. Ambiguous IR calls
+  stay native. Host raw: `results/u-context-pairs-20261005.tar.gz` and
+  `results/u-context-lowering-20261005.tar.gz`; see both CONTEXT-PAIR docs.
+  Published 636e image has zero tags; latest set stays 791/21/18 and 263
+  permission (change 0/0/0). Next: tagged image and matching KVM round.

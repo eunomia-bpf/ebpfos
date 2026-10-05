@@ -6,8 +6,8 @@ tags with identical one-argument `void(struct raw_spinlock *)` prototypes,
 then emits typed wrapper definitions, `KF_ACQUIRE`/`KF_RELEASE` ID entries,
 and a pair table. The raw-spinlock type limits this first TRACING rule to a
 non-sleeping context. Mutexes and unmatched imports produce no wrappers.
-The wrappers are build outputs; they are not yet loaded or bound by the
-production pipeline.
+The wrappers are build outputs; the compiler and kernel build paths consume
+them as described in `CONTEXT-PAIR-LOWERING.md`.
 
 Clang 18.1.3, retained pahole 1.31, and libbpf decoded a test image with
 both raw-spinlock and mutex context tags. The generator emitted the one

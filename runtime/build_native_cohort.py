@@ -30,6 +30,10 @@ def main():
     parser.add_argument('--registry-plugin', type=Path, required=True)
     parser.add_argument('--imports-include', type=Path,
                         help='C++ authority include for this image and program type')
+    parser.add_argument('--context-defs', type=Path,
+                        help='C++ generated typed context wrapper definitions')
+    parser.add_argument('--context-ids', type=Path,
+                        help='C++ generated context kfunc ID entries')
     args = parser.parse_args()
     cfg = json.loads(args.config.read_text())
     manifest = args.manifest or Path(cfg.get('canonical_manifest',
@@ -84,6 +88,15 @@ def main():
         if not hook:
             raise ValueError('no native import kfunc set for this program type')
         base.append(hook + '=' + str(include))
+    if args.context_defs or args.context_ids:
+        if not (args.context_defs and args.context_ids) or cfg.get('program_type') != 'TRACING':
+            raise ValueError('context wrappers require paired TRACING build outputs')
+        for option, path in (('EBPFOS_CONTEXT_DEFS_INCLUDE', args.context_defs),
+                             ('EBPFOS_CONTEXT_IDS_INCLUDE', args.context_ids)):
+            include = path.resolve()
+            if not include.is_file():
+                raise ValueError('context wrapper include is missing: ' + str(include))
+            base.append(option + '=' + str(include))
     commands = [base + ['olddefconfig'],
                 base + ['-j4', 'prepare'],
                 base + ['M=' + str(owner), 'cohort_bindings.o'],

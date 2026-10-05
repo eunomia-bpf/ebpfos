@@ -99,6 +99,9 @@ def lowering_steps(cfg):
         loops.append(step('loops', 'p-loop-iterators,p-loop-steps,verify'))
     return [step('sections', 'u-section-conventions,verify', env={'U_SECTION_EARLY': '1'}),
             step('machine', 'u-machine-imports,verify'),
+            *([step('context_pairs', 'u-context-pairs,verify',
+                    env={'U_CONTEXT_PAIRS': cfg['context_pairs']})]
+              if plugins.get('context_pairs') and cfg.get('context_pairs') else []),
             step('sections', 'u-section-conventions,verify'),
             step('lifter', 'p-x86-lower,p-x86-aggregate-imports,globaldce,verify'),
             *loops,
@@ -181,6 +184,11 @@ def extract(cfg, work, out):
             # image registration table from the final binding manifest too.
             # The native-round driver compares this exact table with Kbuild.
             execute(command, out / 'cut-authority-final.log')
+            if program_type == 'TRACING' and cfg.get('lowering', {}).get('context_pairs'):
+                execute([cfg['cut_authority'], '--context-pairs',
+                         cfg.get('runtime_btf', cfg['btf']), units / 'bindings.tsv',
+                         work / 'context-defs.inc', work / 'context-ids.inc',
+                         work / 'context-pairs.tsv'], out / 'context-pairs.log')
             if cfg.get('field_ownership'):
                 execute([cfg['cut_authority'], '--field-declarations', cfg.get('runtime_btf', cfg['btf']),
                          units / 'functions.tsv', cfg['field_ownership'],
@@ -357,6 +365,9 @@ def build_one(row, cfg, work, out):
 
 
 def build(cfg, work, out):
+    pairs = work / 'context-pairs.tsv'
+    if pairs.exists() and cfg.get('lowering', {}).get('context_pairs'):
+        cfg = {**cfg, 'context_pairs': str(pairs)}
     cfg = prepare_koperation_data(cfg, out)
     cfg = prepare_abi(cfg, work, out)
     # Native call-site compilation needs this same ABI dictionary and C++

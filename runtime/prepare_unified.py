@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PASSES = {
     'sections': 'sections/pass.cpp', 'machine': 'imports/machine.cpp',
     'lifter': 'plan/x86_ir_pass.cpp', 'indirect': 'indirect/pass.cpp',
+    'context_pairs': 'imports/context_pairs.cpp',
     'module_asm': 'indirect/module_asm.cpp',
     'loops': 'plan/loop_steps.cpp',
     'abi': 'arena_abi_pass.cpp', 'route_entry': 'function_route/route_entry.cpp',
@@ -172,7 +173,8 @@ def prepare(args):
                 'U_SECTION_FEATURES': inputs['features'],
                 'EBPFOS_NATIVE_ADDRESSES': inputs['native_addresses'],
                 'EBPFOS_TYPE_BTF': inputs['btf']},
-        'lowering': {name: plugin(name) for name in ('sections', 'machine', 'lifter')},
+        'lowering': {name: plugin(name) for name in ('sections', 'machine',
+                                                    'context_pairs', 'lifter')},
         'whole_steps': [{'plugins': [plugin('indirect')] +
                          ([plugin('module_asm')] if module_assembly else []),
                          'passes': 'ebpfos-indirect-candidates,' +
