@@ -1,40 +1,40 @@
 # Lane R status
 
-- C++ LLVM/libbpf production; Python orchestration/reports/tests only.
-  No deleted generators, source/IR regex, kernel or verifier changes.
-- Completed frozen dd9ff pin: 1,009 roots / 107,020 source trace events;
-  LLVM 18.1.3 / C++ eb543980 / kernel dd9ff6c42; later landings excluded.
-- Private native metadata plugin 0cb378f0; actual link scalar_declarations=10.
-  Early immutable pin/cohort/BTF inventory snapshot prevents observed repin race.
-  Native round uses prepared C++ BTF tool by default; stale CLI override repaired.
-- Default typed-export / stock tracing root; full native cut kept.
-  Normal nice -j4 build; actual image SHA in runtime/NATIVE-COHORT.md.
-  Bootstrap/live-BTF authority matches: 27 typed imports, one native build.
-- Built 761; all 761 attempted on stock verifier in four-vCPU / 3 GiB KVM.
-  Exact objects/image reload for composition: admitted/loaded/bound 18.
-- Exercised 17; clean running 16. Compiled calls 2,099; native fallbacks 17,
-  all sigaction_compat_abi (two compiled calls); tracefs_d_revalidate uncalled.
-  Both excluded from clean count. kernfs_active now compiled 32 / fallback zero.
-- BusyBox stdout identical, divergence -1; both QEMU / composed exits zero.
-  Successful per-binding clear/quiesce/resume before comparison.
-  Background/control included; native imports and trace share unmeasured.
-  No general correctness or partially-effectful replay proof.
-- First stages: load 736, codegen 164, entry 70, running 16, extract 11,
-  resolve seven, lower three, workload two; total 1,009. No open/link/pending.
-- Largest cluster: denied native kfuncs 249. First hubs _raw_spin_lock 24,
-  kmem_cache_alloc_noprof ten, irqsave eight; generic contracts/lowering needed.
-  Typed-container 124, incomplete terminal diagnostic 116, scalar deref 74.
-- arch_scale_freq_tick admission lost: R6 invalid mem access mem_or_null.
-  Retained real failure; kernfs_active exercise offsets it in clean count.
-- Nine guest/metadata/log-retention host tests plus two pin/path tests pass.
-  Forty logs 655 MB -> 13 MB; older R objects 889 MB -> 347 MB, SHA verified.
-  Native intermediates pruned to 110 MB; all four runtime files unchanged.
-  Shared P inputs preserved; large IR/images remain in .build.
-- Raw results/r-unified-dd9ff-20261005.tar.gz: both raw/decoded guests,
-  commands/hashes, tables/counters, diagnostics, retries, comparison and tests.
-  Two host preparation retries; no KVM failure; recovery empty; 0/82 restored.
-- Vs 6dff: built 751 -> 761 (+10), admitted/bound 19 -> 18 (-1), exercised
-  17 -> 17, clean composed 16 -> 16 (+0). Different cohort/image/compiler.
-  980 common names; two common emission gains / seven losses retained.
-- Next: latest committed import/type contracts; repeat complete real-entry
-  build, all stock loads and all-admitted composition on the current pin.
+- Production: committed C++ LLVM/libbpf; Python orchestration/reports/tests.
+  No removed generators, source/IR regex, kernel or verifier changes.
+- Completed frozen array pin: 1,062 roots / 119,085 source trace events;
+  kernel dd9ff6c42 / Linux 7.1.8 / LLVM 18.1.3 / C++ 49127d63.
+- Reused I's normal nice -j4 native image; no duplicate R kernel build.
+  Entry/binding/registry sources byte-identical; native metadata 498d8caf.
+  Four-file snapshot .build/r-array-route/native-inputs; actual image hash
+  90717257cc01231afc0f804d1a68d87e6d615e990d37382ec4b4399e2f226897.
+- Actual image has 161 generated typed imports; newer proposal 256 was not
+  installed. Unsupported imports remain honest stock-load failures.
+- Built once 791; all 791 stock loads in real four-vCPU / 3 GiB KVM.
+  Admitted/exact-reloaded/bound together 21; exercised/clean running 18/18.
+  Compiled calls 2,739; native fallbacks ZERO; BusyBox stdout identical.
+  Divergence -1; both QEMU exits/composed exit zero; F_GUEST_END present.
+- Uncalled/excluded: cycles_to_nsec_safe, kernfs_active, tracefs_d_revalidate.
+  sigaction_compat_abi now 19 compiled / zero fallback calls.
+  Counts include background/control; trace share/import calls unmeasured.
+  One workload equality result, not general correctness/rollback proof.
+- First stages: load 768, codegen 180, entry 76, running 18, extract 12,
+  lower three, resolve two, workload three. No open/link/pending/bind failure.
+- Largest load cluster: native kfunc permission 263; first hubs spinlock 25,
+  kmem_cache_alloc_noprof ten, irqsave eight. Typed offset 127, scalar 74;
+  120 terminal-instruction diagnostics remain incompletely classified.
+- Missing VARs: __end_rodata / __per_cpu_start. arch_scale_freq_tick still
+  fails R6 invalid mem access mem_or_null; no workaround hides it.
+- Per-function completed logs now compressed in workers, including failures;
+  exact bytes preserved; retention errors stop with originals intact.
+  Twelve host checks pass. 41 logs: 665 MB -> 13 MB; old object archives
+  reclaim 572 MB; current units/objects another 1.82 GB, all SHAs verified.
+- Raw results/r-unified-array-20261005.tar.gz: both raw/decoded guests,
+  counters/tables/diagnostics, recipes, same-image control, storage and tests.
+  Zero retries/KVM recoveries; recovery lists []; 0/82 deleted paths restored.
+- Same-image I control: built 791 -> 791, admitted 19 -> 21 (+2), clean
+  composed 16 -> 18 (+2). New admissions: __x64_sys_rseq and name_to_int.
+  Combined recipe observation; one control-exercised root uncalled here.
+- Vs prior R: built 761 -> 791 (+30), admitted 18 -> 21 (+3), clean
+  composed 16 -> 18 (+2). Cohort/image/recipe changed: not a paired gain.
+- Next: current 636e0e8a3 pin (990 roots), full build/load/all-admitted run.

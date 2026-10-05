@@ -14,6 +14,8 @@ from pathlib import Path
 import resource
 import subprocess
 
+from completed_logs import compress_completed_logs
+
 
 def table(path):
     with Path(path).open(newline='') as stream:
@@ -346,6 +348,11 @@ def build_one(row, cfg, work, out):
             program_metadata.unlink(missing_ok=True)
         for path in folder.glob('*.bc'):
             path.unlink()
+        # The diagnostic has been recorded and every compiler log is closed.
+        # Do this in the worker: ordered pool.map may still await an earlier
+        # function while other workers finish large dumps. Retention errors
+        # propagate out of finally instead of becoming compiler rejections.
+        compress_completed_logs(out, row['id'] or row['function'])
     return result
 
 

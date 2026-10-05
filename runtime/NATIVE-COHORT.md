@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [dd9ff round](#latest-completed-round-dd9ff6c42-2026-10-05),
-**16 clean running / 18 bound / 17 exercised**, with 17 counted fallbacks.
+Latest measurement: [array metadata round](#latest-completed-round-array-metadata-2026-10-05),
+**18 clean running / 21 bound / 18 exercised**, with zero counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -753,3 +753,158 @@ and eight excluded roots previously emitted. Image/compiler/reporting also
 change, so this is a combined round observation, not a paired causal gain.
 Largest next barrier remains native-import admission, with the nullable
 `arch_scale_freq_tick` regression also exposed for the S/V interface work.
+
+
+## Latest completed round: array metadata, 2026-10-05
+
+Frozen source pin `/workspaces/canonical/20261005-dd9ff-i-arrays/`:
+**1,062 functions / 119,085 source trace events**, kernel
+`dd9ff6c42c11a39e22ef626fdb3e7bfc72da8f8c`, Linux 7.1.8, LLVM 18.1.3.
+C++ recipe `49127d63d798e80b20d9f3c60858d7f017332190` includes the committed
+MOV-store lowering and checked native pointer-contract recovery. Python only
+orchestrates LLVM/libbpf tools, guests and reports; no removed generator,
+source/IR regex, per-function hand code or BPF object rewriting is used.
+
+R reused I's completed normal `nice -j4` native build rather than duplicating
+Kbuild. Its native entry/binding/registry C++ sources are byte-identical to
+R's selected sources. Native metadata is `498d8caf`; source ABI and cohort
+remain the immutable array pin. The executed four-file snapshot is
+`.build/r-array-route/native-inputs/`; actual image SHA-256:
+`90717257cc01231afc0f804d1a68d87e6d615e990d37382ec4b4399e2f226897`.
+Both guests report that hash. Runtime IDs and addresses are read from its
+BTF/System.map, not borrowed from the uninstrumented source image.
+
+The reused image contains **161 generated typed native imports**. The newer
+C++ authority pass proposes 256, with 55 additional capacity deferrals; that
+proposed table was **not** installed. This round measures the actual image's
+authority through stock loads, including unsupported imports. Every emitted
+object is attempted and every admitted object is reloaded and bound together;
+there is no admission-based rebuilding or second route object.
+
+| Measurement | Functions / calls |
+|---|---:|
+| Cohort | 1,062 |
+| Built once / stock load attempts | 791 / 791 |
+| Stock admitted / exact-object reloaded / bound | 21 / 21 / 21 |
+| Exercised / clean running | 18 / **18** |
+| Compiled calls / native fallbacks | 2,739 / **0** |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both real KVM guests use **four vCPUs / 3 GiB**, complete with QEMU exit zero
+and `F_GUEST_END`; composed guest exit is zero. The existing runner clears,
+quiesces and resumes bindings before comparing captured BusyBox stdout.
+The workload remains `echo EBPFOS | busybox cat; busybox cat /hello`.
+Counters include control/background activity, particularly serial I/O;
+compiled-call share and native-import calls remain unmeasured. This is one
+workload equality result, not a general semantic, rollback or safe-replay proof.
+Three admitted providers are uncalled and excluded from the clean metric.
+
+| Function | Compiled calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 11 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 56 | 0 |
+| choose_idle_cpu | 19 | 0 |
+| cycles_to_nsec_safe | 0 | 0 |
+| d_op_flags | 4 | 0 |
+| fault_in_kernel_space | 229 | 0 |
+| inode_just_drop | 4 | 0 |
+| io_serial_in | 262 | 0 |
+| io_serial_out | 1370 | 0 |
+| irq_fpu_usable | 6 | 0 |
+| is_mergeable_anon_vma | 5 | 0 |
+| kernfs_active | 0 | 0 |
+| ksoftirqd_should_run | 11 | 0 |
+| mm_free_global_asid | 6 | 0 |
+| name_to_int | 2 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 592 | 0 |
+| sigaction_compat_abi | 19 | 0 |
+| special_mapping_close | 18 | 0 |
+| tracefs_d_revalidate | 0 | 0 |
+| vruntime_eligible | 121 | 0 |
+
+### First end-to-end stages
+
+| First stage | Functions |
+|---|---:|
+| load | 768 |
+| codegen | 180 |
+| entry | 76 |
+| clean running | 18 |
+| extract | 12 |
+| lower | 3 |
+| resolve | 2 |
+| workload: uncalled | 3 |
+
+No open, link, pending, reload or binding failure. First load clusters:
+**native kfunc permission 263**, typed-container offset 127, incomplete
+terminal diagnostic 120, scalar dereference 74, call ABI 29, incomplete BTF
+argument 28, scalar-for-pointer 28, recursive call 22, readonly memory 19,
+bounds/loops 15, pointer/integer operations 12 and other/interleaved 11.
+The 120 terminal-instruction cases remain incompletely classified; they are
+not invented specific verifier reasons. Remaining load clusters total 20.
+First denied hubs: `_raw_spin_lock` 25 roots, `kmem_cache_alloc_noprof` ten,
+`_raw_spin_lock_irqsave` eight. Native import contracts remain the largest wall.
+
+Compiler clusters include residual inline-asm token errors 50, call-argument
+limit 40, stack 22, stack-trace-only diagnostics 19 and `{cx}` output
+constraints 16. Nonstruct pointer results account for 29 entry failures.
+Three lowering failures are invalid `no_cfi` records. Missing BTF variables
+are now only `__end_rodata` and `__per_cpu_start`.
+`arch_scale_freq_tick` still fails `R6 invalid mem access 'mem_or_null'`.
+
+### Same-image control and successive movement
+
+I's completed control uses the **same 1,062 names, source IR and executed
+image**, older C++ recipe `eb543980`, and the same native metadata producer.
+Emitted-name sets are identical: **791 -> 791 (+0)**. Stock admissions rise
+**19 -> 21 (+2)** with no admission loss. The gains are `__x64_sys_rseq`
+(previously beyond member `r15` in `pt_regs`, size 168) and `name_to_int`
+(previously beyond an anonymous struct, size 16). The combined newer recipe
+moves these stock pointer checks; this round does not isolate one pass.
+
+Clean running rises **16 -> 18 (+2)**. Gains are `__x64_sys_rseq`,
+`name_to_int` and `sigaction_compat_abi`; `cycles_to_nsec_safe` was exercised
+in the control but uncalled here. Sigaction now completes all 19 observed
+calls compiled, with zero fallbacks; the control recorded two compiled and
+17 fallback calls. Total calls vary with the control/background window:
+6,665 -> 2,739, so this is not a performance comparison. This code change
+compresses diagnostics and does not itself change compiler semantics.
+
+Vs R's previous dd9 round: **built 761 -> 791 (+30), admitted/bound
+18 -> 21 (+3), exercised 17 -> 18 (+1), clean running 16 -> 18 (+2)**.
+That successive comparison changes cohort, source/native metadata, authority
+and recipe; it is not a paired causal gain.
+
+### Orchestration, storage and raw evidence
+
+Each worker now compresses its closed large logs, including early entry
+failures, after recording diagnostics and deleting temporary IR. Ordered
+reporting no longer delays compression of later completed workers. Failed
+compression preserves the original and stops the build. Twelve host checks
+pass, including exact bytes, active sibling isolation and failed compression.
+During codegen at 441 completed rows, 20 logs were already compressed and
+plain logs totaled 20,099,941 bytes. Final **41 logs retain 664,635,320 bytes
+in 13,092,365 gzip bytes**. Prior dd9/6dff objects were archived with every
+SHA verified, reclaiming 571,794,570 bytes; shared P/U inputs remain intact.
+No R kernel rebuild, host preparation retry or KVM recovery was needed;
+both recovery lists are empty. The deletion snapshot finds **0/82** paths
+restored. Large IR, objects and images stay in `.build`.
+
+Raw **`results/r-unified-array-20261005.tar.gz`** contains both raw/decoded
+guests, actual commands/image hashes, source/effective recipes, complete
+build/stock/end-to-end tables, every diagnostic, per-provider counters,
+proposed/actual authority tables, the same-image comparison, storage records
+and host tests. All **35,338** regular-file SHA-256s and payload sizes match
+after a full archive read; the expanded directory is removed. Validation is
+retained in `.build/r-array-route/archive-validation.json` (17,100,566 bytes).
+The completed 791 objects retain 472,237,200 bytes in a 185,565,661-byte
+archive; 1,052 source-unit files retain 3,513,671,549 bytes in a
+1,961,476,924-byte archive. Every payload SHA matches before expanded outputs
+are removed. Small cut TSVs remain for report replay. Restore source units
+with `tar -xzf .build/r-array-route/unified/units.tar.gz -C .build/r-array-route/unified`;
+the exact object archive is adjacent as `objects.tar.gz`.
+M2 published the newer `636e0e8a3` / 990-function cohort during this round;
+it is excluded. Next round rebuilds executable entries on that publication.
+
+**End-to-end clean composed count: 18/1,062 (+2).**

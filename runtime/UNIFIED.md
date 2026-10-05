@@ -147,10 +147,13 @@ nice -n 10 python3 runtime/unified_cohort.py --config CONFIG.json \
 
 The build emits exactly one object per successful function. It does not use
 legacy probe admissions to select candidates and does not generate a second
-route object. Per-function temporary IR is removed after codegen. The native round driver
-compresses completed diagnostics of at least 1 MiB as `.log.gz` before loading
-objects; bytes are preserved, and the original stays intact until gzip output
-has closed and replaced its temporary file. Smaller logs stay directly readable. Results
+route object. Per-function temporary IR is removed after codegen. Each worker
+compresses its completed diagnostics of at least 1 MiB as `.log.gz`, including
+failed entries and codegen, before it takes another function. This bounds
+accumulated dumps even when an earlier function delays ordered reporting.
+Bytes are preserved, and the original stays intact until gzip output has
+closed and replaced its temporary file. Compression failures stop the build
+with the original evidence retained. Smaller logs stay directly readable. Results
 include `build.tsv`, `outcomes.tsv`, compiler logs and entry metadata JSON.
 `compiler-config.json` records the effective recipe, including the native ABI
 dictionary produced for that build. Native call-site compilation consumes

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Orchestrate one frozen C++ recipe through native bindings and composed KVM."""
 import argparse
-import gzip
 import json
 from pathlib import Path
 import shutil
@@ -9,6 +8,7 @@ import subprocess
 import sys
 
 from unified_cohort import prepare_abi, require_guest
+from completed_logs import compress_completed_logs
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,23 +22,6 @@ def summarize_round(admission, composition, report):
             'first_divergence': report['first_divergence'],
             'trace_calls': report['trace_calls'],
             'native_imports': report['native_imports']}
-
-
-def compress_completed_logs(out):
-    """Keep exact large diagnostics without accumulating uncompressed dumps."""
-    for path in out.glob('*.log'):
-        if path.stat().st_size < 1024 * 1024:
-            continue
-        compressed = path.with_suffix('.log.gz')
-        temporary = compressed.with_suffix('.gz.tmp')
-        try:
-            with path.open('rb') as source, gzip.open(temporary, 'wb', compresslevel=1) as target:
-                shutil.copyfileobj(source, target)
-            temporary.replace(compressed)
-        except OSError:
-            temporary.unlink(missing_ok=True)
-            raise
-        path.unlink()
 
 
 def main():
