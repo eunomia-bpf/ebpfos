@@ -15,6 +15,11 @@ PASSES = {
 
 
 def prepare(args):
+    # The generated kfunc set is registered for one BPF hook. A slot entry
+    # is a raw tracepoint program even when its native ABI donor is a syscall.
+    if (args.build_cut_authority and getattr(args, 'entry_mode', 'native') == 'slot'
+            and args.program_type != 'RAW_TRACEPOINT'):
+        raise ValueError('slot entry requires RAW_TRACEPOINT import authority')
     build = args.build.resolve()
     build.mkdir(parents=True, exist_ok=True)
     if not args.build_cut_authority and not args.splitter:

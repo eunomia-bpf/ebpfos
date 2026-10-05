@@ -200,3 +200,12 @@ include, report, build logs and command:
 that a full kernel linked, booted, or admitted any new BPF program; the
 latest full unified compiler checkpoint remains 776/1,031 with stock
 admission and composed execution unmeasured.
+
+The slot-form recipe now rejects `--program-type SYSCALL` when generating
+authority for a `RAW_TRACEPOINT` slot entry. Without this check the recipe
+overwrote the entry hook's program type and could select the syscall-only
+kfunc set for a raw tracepoint program. The mismatch failed before any build
+directory was created; raw diagnostic:
+`results/u-hook-authority-20261005/reject.log`. The latest full slot-form
+checkpoint remains **60/1,031 compiler candidates** with stock admission and
+composition unmeasured; this recipe correction has no measured count change.

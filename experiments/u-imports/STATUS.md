@@ -32,6 +32,8 @@
 - Kernel `aa8878771` consumes a generated kfunc include at build time.
   C++ emitted 80 syscall-hook entries; default and generated object builds
   passed. Raw: `results/u-kernel-authority-20261005/`.
-- Full unified checkpoint is 776 built; admitted/composed unmeasured.
-  Historical exact-image cut is 891/224. Next: link and boot the matching
-  image, then measure stock admission and direct-entry composition.
+- Slot-form unified checkpoint is 60/1,031 compiler candidates; admitted
+  and composed remain unmeasured. A recipe check rejects syscall kfunc
+  authority for raw-tracepoint slot entries before building. Raw:
+  `results/u-hook-authority-20261005/reject.log`. Historical exact-image
+  cut is 891/224. Next: run the matching direct-entry guest oracle.
