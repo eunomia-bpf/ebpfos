@@ -3,6 +3,25 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/U/M3 actual import-BTF handoff (2026-10-05):** `link.cpp` now checks a
+compiled caller's represented cross-component source imports against the
+resolved BTF prototype and interface layout versions. The previous plan
+accepted caller `foo(int)` with manifest/exporter `foo(long)` because its
+exported entry ABI was unchanged. That actual ELF is now refused, as is a
+16->24-byte imported-pointee layout change behind a scalar entry. Matching
+contracts count **1 actual import in the caller / 0 in the exporter**; normal
+dependency/SCC and native-counting requirements are unchanged. Source imports
+absent from the compiled subset are not counted. Future lowered L1 thunks need
+their own emitted binding records; no runtime binding is established here.
+Raw `results/lk-actual-imports-20261005.tar.gz` retains the pre-fix acceptance
+and corrected binary controls. **New loads/admissions 0/0 / costs unmeasured /
+linked BusyBox composed 0**; no canonical running gain claimed.
+
+LK deleted 23 inactive build directories before rebuilding (**824->96 MiB**,
+99 MiB after rebuild). The old kernel build is gone; its cited runtime image
+and BTF are retained in `.build/lk-component-linker/runtime-typed-export/`.
+Completed raw results are archived. No deleted generator restored/called.
+
 **S/R/I/M3 typed publication handoff (2026-10-05):** the observed namespaced
 export failure is fixed by C++ `DISubprogram` annotations emitting the BTF
 declaration tag `ebpfos.component.typed_entry` on global typed helpers only.

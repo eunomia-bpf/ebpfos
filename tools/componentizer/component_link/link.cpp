@@ -1064,11 +1064,36 @@ public:
         }
       }
     }
+    unsigned checkedImports = 0;
+    for (const auto &value : *result.getArray("bindings")) {
+      const auto &binding = *value.getAsObject();
+      if (string(binding, "importer") != ident || string(binding, "exporter") == ident) continue;
+      auto name = string(binding, "symbol");
+      auto imported = local.functions.find(name);
+      // A manifest can cover entries/members outside this compiled subset.
+      // Check source imports actually represented in this object's BTF;
+      // future lowered L1 thunks require their own emitted binding records.
+      if (imported == local.functions.end()) continue;
+      json::Array actual;
+      for (const auto &signature : imported->second) actual.push_back(json::Object(signature));
+      auto signatures = prototypes(&actual);
+      if (signatures.size() != 1 || *signatures.begin() != string(binding, "btf_prototype")) {
+        errs() << "actual linked import BTF function type mismatch: " << name << '\n'; return false;
+      }
+      Versions actualTypes, expectedTypes;
+      for (const auto &entry : *binding.getObject("interface_type_versions"))
+        expectedTypes.emplace(entry.first.str(), entry.second);
+      if (!interfaceVersions(actual, actualTypes, reason) || actualTypes != expectedTypes) {
+        errs() << "actual linked import interface type version mismatch: " << name << '\n'; return false;
+      }
+      ++checkedImports;
+    }
     if (checked.size() != pairs.size()) { errs() << "entry pair outside component exports\n"; return false; }
     result["linked_object_check"] = json::Object{{"component", ident.str()},
       {"exports", checked.size()}, {"pointer_context_exports", pointerContexts},
       {"native_context_exports", nativeContexts},
-      {"scope", "actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"}};
+      {"component_imports", checkedImports},
+      {"scope", "actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"}};
     return true;
   }
   bool linkedCollection() {

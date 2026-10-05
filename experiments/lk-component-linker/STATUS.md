@@ -6,6 +6,41 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Actual caller import contracts and disk cleanup (2026-10-05)
+
+C++ binding previously compared importer/exporter manifest records and the
+actual compiled export, but did not inspect a compiled caller's import BTF.
+The two-component control reproduces an accepted plan for `foo(int)` in the
+caller ELF while the manifest and exporter require `foo(long)`. Its exported
+entry ABI remains unchanged, so the old export-only check misses truncation.
+`link.cpp` now compares represented cross-component source imports against
+their resolved prototype and interface layout versions using binary BTF.
+
+The stale scalar width is refused; a second control keeps the caller's
+scalar entry ABI unchanged while changing its imported `struct object` from
+16 to 24 bytes, and is also refused. Matching contracts pass, with actual
+component-import counts **1 caller / 0 exporter**. Reversed collection order,
+dependency closure, SCC stub-first scheduling, stale manifest refusals,
+counted-native separation and the existing binary export/type controls pass.
+ELF objects are read only. Imports absent from the compiled subset are not
+counted; future lowered L1 thunks still require emitted binding records.
+This is a host planner result, not loaded-program or runtime-binding evidence.
+
+Before building, LK removed **23 inactive build directories**, reducing its
+footprint from **824 MiB to 96 MiB** (99 MiB after the C++ rebuild). Only
+active entry inputs/compiler tools and one runtime image/BTF variant remain;
+the completed 646-MiB kernel build tree was removed. Reusable runtime files
+are `.build/lk-component-linker/runtime-typed-export/{bzImage,vmlinux}`.
+All completed LK result directories are compressed. Raw reproduction and
+refusals, including small actual caller objects, are in
+`results/lk-actual-imports-20261005.tar.gz`; no large IR/image was added.
+
+**New programs loaded 0 / new admitted functions 0 / per-call costs unmeasured /
+linked BusyBox composed 0**. No new KVM run was needed for this contract-reader
+fix; R's completed running count remains separate. General L1 component-import
+emission and unified linked publication remain open. No deleted producer was
+restored/called and no source/IR text parser or kernel change was introduced.
+
 ## Typed export publication after unit assembly (2026-10-05)
 
 The previous run's namespaced helper stock-verified but L1 published its

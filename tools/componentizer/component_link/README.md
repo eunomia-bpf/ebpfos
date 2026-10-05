@@ -389,6 +389,16 @@ ambiguity, parameter/root markers and static candidates. The original producer
 name remains compatible. This closes the measured publication gap on the new
 diagnostic image; older images still need the original-name path.
 
+Compiled-object checking also compares each represented cross-component source
+import's actual binary BTF with its resolved contract: function prototype and
+interface layout versions must agree. Matching manifest/exporter records alone
+cannot authorize a stale caller declaration (`foo(int)` versus `foo(long)`) or
+a changed pointee layout hidden behind an unchanged entry ABI. The check uses
+libbpf's BTF model and leaves the ELF unchanged. `component_imports` in the
+object-check report counts those represented imports; absent source imports
+are not counted. Lowered L1 thunks will need their own emitted binding records;
+this does not establish runtime binding or native-transition accounting.
+
 Both `ebpfos.route.entry` and `ebpfos.route.context.entry` records are consumed;
 their corresponding named inventories are rebuilt from surviving definitions.
 Context entries retain their actual types and sections. Apply R's normal C++
