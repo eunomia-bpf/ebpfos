@@ -1,5 +1,38 @@
 # Verifier rejection lane, 2026-10-05
 
+## Native pointer-global type recovery (2026-10-05)
+
+The C++/libbpf BTF pass now recovers erased `.ksyms` pointer globals from
+unique matching native VARs, preserves source annotations/scopes, and retains
+an existing source CU when recovery makes it reachable. It skips incompatible
+storage and ambiguous VARs. Actual emitted native graphs, nested qualifiers
+and tags, incomplete stored-pointer targets and repeat idempotence pass;
+the committed control fails the new type regression. No removed generator
+is restored or called; checker semantics and limits remain unchanged.
+
+The full original pinned 1,031-function rebuild and ordinary FENTRY KVM
+reload remain **784 compiled / 9 accepted**, classes **24/17/734**. All
+compiler stages and admission verdicts match the recorded baseline. Paired
+frozen matching 12cafe builds/loads remain **145/22**, classes **27/17/79**;
+all 145 pairs have identical executable bytes. The separate 29-root native
+import diagnostic clears every original pointer-global mismatch but admits
+**0/29**, classes **1/1/27**, with actual next failures retained. It changes
+no authority or verifier rule and is not a composed cohort.
+
+The 784-object / 2,893-function original form audit is clean, with all 784
+published entries ending in exits. The earlier 30 form fixes remain at LLVM
+origins. The final 12cafe composition attempt ends in real KVM with missing
+composition devices/manifest; no functions are bound or run. The initial
+original reload's unsupported L1 flag and abandoned scope trials are retained
+apart from the final recorded-flag result. [Report](BTF-GLOBAL-IMPORTS.md),
+[complete comparison](btf-global-imports-20261005.tsv).
+
+Raw: `results/v-btf-global-imports-20261005.tar.gz`, hash/content checked;
+completed trials compressed, expanded results and owned build outputs removed.
+**End counts: original 784/9, (a)/(b)/(c) 24/17/734; frozen matching
+12cafe 145/22, classes 27/17/79; diagnostic 29/0, classes 1/1/27.
+No newer repin is claimed. V composed gain 0.**
+
 ## Keep recovered definition parameter nodes consistent (2026-10-05)
 
 The C++ type pass now updates retained parameter variables and debug-value

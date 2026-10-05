@@ -13,10 +13,14 @@
 #include "llvm/Support/SourceMgr.h"
 using namespace llvm;
 static bool sameType(ebpfos::BTF &a,unsigned x,ebpfos::BTF &b,unsigned y,
-                     std::set<std::pair<unsigned,unsigned>> &seen) {
+                     std::set<std::pair<unsigned,unsigned>> &seen,bool partial=false,
+                     bool pointerTarget=false) {
   if (!x || !y)return x==y;
-  if (!seen.insert({x,y}).second)return true;
   auto *s=a.type(x),*t=b.type(y);
+  if (s && t && partial && btf_is_fwd(t) &&
+      (btf_is_struct(s) || btf_is_union(s)))
+    return pointerTarget && a.name(x)==b.name(y) && bool(btf_is_union(s))==bool(btf_kflag(t));
+  if (!seen.insert({x,y}).second)return true;
   if (!s || !t || btf_kind(s)!=btf_kind(t) || a.name(x)!=b.name(y) ||
       btf_vlen(s)!=btf_vlen(t) || btf_kflag(s)!=btf_kflag(t))return false;
   unsigned kind=btf_kind(s);
@@ -28,19 +32,19 @@ static bool sameType(ebpfos::BTF &a,unsigned x,ebpfos::BTF &b,unsigned y,
       if (StringRef(btf__name_by_offset(a.data,p.name_off))!=btf__name_by_offset(b.data,q.name_off) ||
           btf_member_bit_offset(s,i)!=btf_member_bit_offset(t,i) ||
           btf_member_bitfield_size(s,i)!=btf_member_bitfield_size(t,i) ||
-          !sameType(a,p.type,b,q.type,seen))return false;
+          !sameType(a,p.type,b,q.type,seen,partial))return false;
     }
     return true;
   }
   if (kind==BTF_KIND_FUNC_PROTO) {
-    if (!sameType(a,s->type,b,t->type,seen))return false;
+    if (!sameType(a,s->type,b,t->type,seen,partial))return false;
     for (unsigned i=0;i<btf_vlen(s);++i)
-      if (!sameType(a,btf_params(s)[i].type,b,btf_params(t)[i].type,seen))return false;
+      if (!sameType(a,btf_params(s)[i].type,b,btf_params(t)[i].type,seen,partial))return false;
     return true;
   }
   if (kind==BTF_KIND_ARRAY) {
     auto *p=btf_array(s),*q=btf_array(t);
-    return p->nelems==q->nelems && sameType(a,p->type,b,q->type,seen);
+    return p->nelems==q->nelems && sameType(a,p->type,b,q->type,seen,partial);
   }
   if (kind==BTF_KIND_ENUM) {
     if (s->size!=t->size)return false;
@@ -51,12 +55,105 @@ static bool sameType(ebpfos::BTF &a,unsigned x,ebpfos::BTF &b,unsigned y,
     }
     return true;
   }
-  return sameType(a,s->type,b,t->type,seen);
+  return sameType(a,s->type,b,t->type,seen,partial,kind==BTF_KIND_PTR || pointerTarget);
 }
 static uint64_t number(MDNode *node,unsigned index) {
   return mdconst::extract<ConstantInt>(node->getOperand(index))->getZExtValue();
 }
 int main(int argc,char **argv) {
+  if (argc==5 && StringRef(argv[1])=="--describe-global-types") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!module)return 2;
+    auto *storage=module->getGlobalVariable("component_storage");
+    SmallVector<DIGlobalVariableExpression *,2> descriptions;
+    if (!storage)return 1;storage->getDebugInfo(descriptions);
+    if (descriptions.size()!=1)return 1;
+    auto *source=descriptions[0]->getVariable();
+    auto *pointer=dyn_cast<DIDerivedType>(source->getType());
+    if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type)return 1;
+    DIBuilder debug(*module,true);bool lost=StringRef(argv[4]).starts_with("lost");
+    DIScope *scope=source->getScope();
+    for (StringRef name:{"native_pointer","native_const","native_tag"}) {
+      auto *global=module->getGlobalVariable(name);if (!global)return 1;
+      DIType *type=lost ? debug.createPointerType(nullptr,64) : pointer;
+      if (!lost && name=="native_const")
+        type=debug.createPointerType(debug.createQualifiedType(dwarf::DW_TAG_const_type,
+            pointer->getBaseType()),64);
+      if (!lost && name=="native_tag") {
+        auto *tag=MDTuple::get(context,{MDString::get(context,"btf_type_tag"),MDString::get(context,"borrowed")});
+        type=debug.createPointerType(pointer->getBaseType(),64,0,std::nullopt,"",debug.getOrCreateArray({tag}));
+      }
+      DINodeArray annotations;
+      if (name=="native_pointer") {
+        auto *tag=MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,"source_global")});
+        annotations=debug.getOrCreateArray({tag});
+      }
+      global->addDebugInfo(debug.createGlobalVariableExpression(scope,name,name,
+          source->getFile(),source->getLine(),type,false,false,nullptr,nullptr,nullptr,64,annotations));
+    }
+    auto *wrong=module->getGlobalVariable("wrong_abi");if (!wrong)return 1;
+    wrong->addDebugInfo(debug.createGlobalVariableExpression(source->getFile(),"wrong_abi","wrong_abi",
+        source->getFile(),source->getLine(),debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned),false,false));
+    debug.finalize();
+    if (verifyModule(*module,&errs()))return 1;
+    std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);
+    if (errorCode)return 2;WriteBitcodeToFile(*module,out);return 0;
+  }
+  if (argc==4 && StringRef(argv[1])=="--duplicate-var") {
+    ebpfos::BTF image(argv[2]);if (!image.data)return 2;
+    auto ids=image.find(BTF_KIND_VAR,"native_pointer");
+    if (ids.size()!=1 || btf__add_var(image.data,"native_pointer",BTF_VAR_GLOBAL_ALLOCATED,
+        image.type(ids[0])->type)<0)return 1;
+    __u32 size;auto *data=btf__raw_data(image.data,&size);
+    std::error_code error;raw_fd_ostream out(argv[3],error,sys::fs::OF_None);
+    if (error || !data)return 2;out.write(static_cast<const char *>(data),size);return 0;
+  }
+  if (argc==4 && StringRef(argv[1])=="--erase-global-types") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!module)return 2;
+    SmallPtrSet<DIGlobalVariableExpression *,8> erased;
+    for (auto &global:module->globals())if (global.getSection()==".ksyms") {
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
+      erased.insert(descriptions.begin(),descriptions.end());global.eraseMetadata(LLVMContext::MD_dbg);
+    }
+    if (auto *units=module->getNamedMetadata("llvm.dbg.cu"))
+      for (auto *node:units->operands())if (auto *cu=dyn_cast<DICompileUnit>(node)) {
+        SmallVector<Metadata *,8> retained;
+        for (auto *expression:cu->getGlobalVariables())
+          if (!erased.count(expression))retained.push_back(expression);
+        cu->replaceGlobalVariables(DIGlobalVariableExpressionArray(MDTuple::get(context,retained)));
+      }
+    if (verifyModule(*module,&errs()))return 1;
+    std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);
+    if (errorCode)return 2;WriteBitcodeToFile(*module,out);return 0;
+  }
+  if (argc==5 && (StringRef(argv[4])=="globals-only" || StringRef(argv[4])=="globals-partial")) {
+    ebpfos::BTF image(argv[1]),emitted(argv[3]);
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!image.data || !emitted.data || !module)return 2;
+    unsigned checked=0;
+    for (auto &global:module->globals()) {
+      if (!global.isDeclaration() || global.getSection()!=".ksyms" ||
+          !global.getValueType()->isPointerTy())continue;
+      auto source=image.find(BTF_KIND_VAR,global.getName());
+      if (source.size()!=1)continue;
+      auto target=emitted.find(BTF_KIND_VAR,global.getName());
+      std::set<std::pair<unsigned,unsigned>> seen;
+      bool partial=StringRef(argv[4])=="globals-partial";
+      if (partial && target.size()==1) {
+        auto *pointer=emitted.type(emitted.strip(emitted.type(target[0])->type));
+        if (!pointer || !btf_is_ptr(pointer))return 1;
+        auto *record=emitted.type(emitted.strip(pointer->type));
+        if (!record || !(btf_is_struct(record) || btf_is_union(record)))return 1;
+      }
+      if (target.size()!=1 || !sameType(image,image.type(source[0])->type,
+          emitted,emitted.type(target[0])->type,seen,partial)) {
+        errs()<<"global type differs from native VAR: "<<global.getName()<<'\n';return 1;
+      }
+      ++checked;
+    }
+    return checked ? 0 : 1;
+  }
   if (argc==4 && StringRef(argv[1])=="--add-admission-root") {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if (!module)return 2;
