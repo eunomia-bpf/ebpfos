@@ -612,6 +612,21 @@ Unit assembly controls: `python3 tools/componentizer/component_link/test-units.p
 --linker LINKER --splitter U-SPLITTER --entry-plugin R-ENTRY-PLUGIN --out RESULTS`.
 These exercise the actual C++ producers, LLVM/BPF ELF member sharing, global/static
 policy, ABI preservation, context metadata and state/identity/ABI refusals.
+
+Before merging cached units, C++ also compares retained source type layouts on
+duplicate function declarations/definitions. Opaque LLVM pointers alone allowed
+a caller to write one layout while its authoritative member read another: a
+same-size field reorder produced 100 instead of the source result 7. Complete
+debug pointees, including recursive records and array dimensions, now detect
+that conflict before LLVM remapping. Typedef aliases and file/line identities
+are ignored. Missing records and forward declarations supply no complete-layout
+evidence; actual BTF contracts and stock verification remain required. This
+changes neither member bodies nor the global/static verification policy.
+`test-unit-pointees.py --linker LINKER --out RESULTS [--before OLD-LINKER]`
+reproduces the wrong native host result and checks refusals, matching layouts,
+typedef aliases, input-order stability and unchanged cached inputs. Its host
+differentials do not establish KVM execution or a BusyBox running gain.
+
 Actual slot-emitter control: `python3 tools/componentizer/component_link/test-slots.py
 --linker LINKER --splitter U-SPLITTER --plugins I-PLUGINS --build BUILD --out RESULTS`.
 KVM: `sh experiments/lk-component-linker/run-slots-kvm.sh S-DIRECT-SLOT-IMAGE RESULTS`.

@@ -24,6 +24,7 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "scopes.h"
 #include "subprograms.h"
+#include "unit_types.h"
 #include "../../ownership/btf_model.h"
 #include <bpf/libbpf.h>
 #include <fstream>
@@ -1656,11 +1657,15 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     }
     for (Function &function : *unit)
       if (result)
-        if (auto *previous = result->getFunction(function.getName()))
+        if (auto *previous = result->getFunction(function.getName())) {
           if (!sameABI(function.getFunctionType(), function.getCallingConv(),
                        function.getAttributes(), *previous, true)) {
             errs() << "component unit ABI mismatch: " << function.getName() << '\n'; return nullptr;
           }
+          if (!component_link::sameUnitSourceTypes(function, *previous)) {
+            errs() << "component unit source type mismatch: " << function.getName() << '\n'; return nullptr;
+          }
+        }
     UnitConstantTypes constantTypes;
     ValueToValueMapTy constantNames;
     // Include forward references before comparing any initializer. Function

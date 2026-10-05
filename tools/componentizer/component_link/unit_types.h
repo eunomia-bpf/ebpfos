@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/Function.h"
+#include <set>
+
+namespace component_link {
+// Opaque LLVM pointers do not describe an interface's pointee layout. Compare
+// retained source types before the ordinary linker coalesces declarations.
+// File/line/scope identities and typedef aliases do not change the layout.
+inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
+                          std::set<std::pair<llvm::DIType *, llvm::DIType *>> &seen) {
+  using namespace llvm;
+  auto stripAliases = [](DIType *type) {
+    std::set<DIType *> visited;
+    while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+      if (derived->getTag() != dwarf::DW_TAG_typedef || !visited.insert(type).second) break;
+      type = derived->getBaseType();
+    }
+    return type;
+  };
+  left = stripAliases(left); right = stripAliases(right);
+  if (left == right) return true;
+  if (!left || !right || left->getTag() != right->getTag()) return false;
+  if (!seen.emplace(left, right).second) return true;
+  auto *a = dyn_cast<DICompositeType>(left), *b = dyn_cast<DICompositeType>(right);
+  // A forward declaration has no field-layout evidence. Preserve that limit:
+  // it is not evidence of a complete layout match or verifier admission.
+  if (a && b && (a->isForwardDecl() || b->isForwardDecl()))
+    return a->getName() == b->getName();
+  if (left->getSizeInBits() != right->getSizeInBits() ||
+      left->getOffsetInBits() != right->getOffsetInBits() ||
+      (left->getAlignInBits() && right->getAlignInBits() &&
+       left->getAlignInBits() != right->getAlignInBits())) return false;
+  if (auto *basic = dyn_cast<DIBasicType>(left)) {
+    auto *other = dyn_cast<DIBasicType>(right);
+    return other && basic->getEncoding() == other->getEncoding();
+  }
+  if (auto *derived = dyn_cast<DIDerivedType>(left)) {
+    auto *other = dyn_cast<DIDerivedType>(right);
+    if (!other || (derived->getTag() == dwarf::DW_TAG_member &&
+                   derived->getName() != other->getName())) return false;
+    return sameSourceType(derived->getBaseType(), other->getBaseType(), seen);
+  }
+  if (auto *signature = dyn_cast<DISubroutineType>(left)) {
+    auto *other = dyn_cast<DISubroutineType>(right);
+    if (!other || signature->getCC() != other->getCC()) return false;
+    auto types = signature->getTypeArray(), others = other->getTypeArray();
+    if (types.size() != others.size()) return false;
+    for (unsigned i = 0; i < types.size(); ++i)
+      if (!sameSourceType(dyn_cast_or_null<DIType>(types[i]),
+                          dyn_cast_or_null<DIType>(others[i]), seen)) return false;
+    return true;
+  }
+  if (!a || !b || a->getName() != b->getName() ||
+      !sameSourceType(a->getBaseType(), b->getBaseType(), seen)) return false;
+  auto elements = a->getElements(), others = b->getElements();
+  if (elements.size() != others.size()) return false;
+  for (unsigned i = 0; i < elements.size(); ++i) {
+    auto *element = elements[i], *other = others[i];
+    if (element == other) continue;
+    if (auto *type = dyn_cast<DIType>(element)) {
+      if (!sameSourceType(type, dyn_cast<DIType>(other), seen)) return false;
+    } else if (auto *range = dyn_cast<DISubrange>(element)) {
+      auto *next = dyn_cast<DISubrange>(other);
+      if (!next || range->getRawCountNode() != next->getRawCountNode() ||
+          range->getRawLowerBound() != next->getRawLowerBound() ||
+          range->getRawUpperBound() != next->getRawUpperBound() ||
+          range->getRawStride() != next->getRawStride()) return false;
+    } else if (auto *enumerator = dyn_cast<DIEnumerator>(element)) {
+      auto *next = dyn_cast<DIEnumerator>(other);
+      if (!next || enumerator->getName() != next->getName() ||
+          enumerator->getValue() != next->getValue() ||
+          enumerator->isUnsigned() != next->isUnsigned()) return false;
+    } else return false; // No guessed layout for unmodelled metadata.
+  }
+  return true;
+}
+
+inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function &right) {
+  auto *a = left.getSubprogram(), *b = right.getSubprogram();
+  // Imports without source type records still face actual BTF/stock checks;
+  // do not invent a pointee description from their opaque LLVM pointer.
+  if (!a || !b || !a->getType() || !b->getType()) return true;
+  std::set<std::pair<llvm::DIType *, llvm::DIType *>> seen;
+  return sameSourceType(a->getType(), b->getType(), seen);
+}
+} // namespace component_link

@@ -3,6 +3,21 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/U/M3/V cached member-type handoff (2026-10-05):** C++ unit assembly now
+compares retained source pointee layouts before ordinary LLVM type remapping.
+Opaque pointer ABIs alone accepted a stale callee's same-size field reorder:
+the linked host returned 100 instead of the source result 7. Recursive records
+and array dimensions reproduce the defect and now refuse. Matching types and
+typedef aliases pass 24 linked host comparisons; actual U/R, pointer-storage
+and wide/byval entry controls pass. Keep source debug contracts on cut units;
+missing/forward records are incomplete evidence, not proof of a layout match.
+No bodies, global/static policy, BTF contracts or verifier rules changed.
+Raw `results/lk-unit-pointees-20261005.tar.gz`. **New loads/admissions 0/0 /
+costs unmeasured / linked BusyBox composed 0**. R's newest a306 observation is
+758/17/14 clean running of 1,020; current 991-root / 260 matching-source running
+is still unmeasured. General L1 import emission remains open. Completed own
+host outputs are removed and archived; no deleted producer restored/called.
+
 **R/U/M3 compiled dependency handoff (2026-10-05):** collection scheduling
 now uses each ELF's checked `export_check.component_import_symbols`, not all
 imports in the full component manifest. The old planner falsely required an

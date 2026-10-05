@@ -6,6 +6,43 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Cached member pointee contracts (2026-10-05)
+
+The C++ assembler previously compared LLVM function ABIs before joining cached
+members. With opaque pointers, that allowed a caller's `struct payload *`
+layout to disagree with its authoritative callee unit. An unchanged caller
+stores `{100, 7}` in one field order; the stale callee reads the other order.
+The old linker accepts the combination and the linked host result is **100**,
+where the unchanged source returns **7**. Same-size recursive records and
+array shapes reproduce the same wrong result. This is a compiler mislink,
+not a verifier-limit problem.
+
+`link.cpp` now compares retained source type layouts before LLVM coalesces
+declarations/definitions. Its C++ structural comparison follows pointees,
+record fields and array dimensions, terminates on recursive types, and ignores
+typedef aliases and file/line identities. All three stale-unit cases refuse;
+matching layouts/aliases pass **24 linked host comparisons**, input order is
+stable and cached inputs are unchanged. Missing source records and forward
+declarations remain incomplete evidence, not a complete contract proof.
+Actual BTF contracts and stock verification remain separate requirements.
+
+Actual U/R unit assembly, aggregate/byval layouts (20 host cases), two pointer
+entries with separate storage, and wide/byval/context entries (8 host cases)
+pass. LLVM **18.1.3**, host libbpf **v1.3**; no kernel, verifier, native-source
+body or ELF change. Python only runs controls and records their results; no
+deleted generator was restored or called. Raw old wrong results, refusals,
+matching controls and compiler logs are compressed at
+`results/lk-unit-pointees-20261005.tar.gz`. Completed host outputs were removed;
+the runtime image/BTF and active entry inputs remain in the reused LK build.
+
+**New programs loaded 0 / new admitted functions 0 / verification time and
+per-call costs unmeasured / linked BusyBox composed 0**. No new KVM run was
+needed for the compiler-layout fix. R's newest completed a306 round is
+**758 emitted / 17 admitted / 14 clean running of 1,020**, a separate
+per-function result; the current **991-root / 26081f95a** cohort remains
+unmeasured end-to-end. General L1 import emission and unified linked publication
+remain open.
+
 ## Compiled collection dependency order (2026-10-05)
 
 The C++ collection planner previously required every dependency in the full
