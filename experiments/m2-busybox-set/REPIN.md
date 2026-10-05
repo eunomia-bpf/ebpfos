@@ -1,4 +1,83 @@
-# Current canonical input handoff: 09ec4fd40 / bound pointer-return storage
+# Current canonical input handoff: 9acfc86b3 / current L1 context and aggregate entry
+
+R/I/S/P/U/Q/V/LK: use `/workspaces/canonical/20261005-9acfc86b3/`, committed
+kernel9acfc86b37cb0380423dd839b034a4c34e3bdbe9,stock Linux7.1.8,
+LLVM18.1.3. **981 exact executed roots /105,863 events**, lossless
+four-vCPU/2GiB KVM;CPU events24,727/7,379/48,031/25,726,zero unmatched/drop/overrun.
+Image,matching optimized linked IR,full native linker map,ELF/BTF/config,
+System.map,features,symbols,services,operation IDs,cohort,compiler table and
+encoder dependencies are persistent on PVC. Previous1,008 cohort archived.
+Image SHA85214f724cd247f6d1e7665d8f42b52f6cd7faf15d18febbee9b6833ca157dae.
+
+Current fault/lease/pointer-return binding/aggregate entry and context support
+are included. Generated context wrapper definitions/IDs are accepted by Kbuild;
+the minimal pin has no cohort-specific generated tracing authority or wrappers.
+Build an instrumented variant from the frozen recipe for composition. Source
+was refreshed from committed git at two jobs;no M2 kernel/verifier change.
+Image and retained IR metadata agree:ten scalar declarations,122 aggregate
+declarations,58 narrowed definitions. Native BTF9,517 VARs/ten DATASECs,
+375 DECL_TAGs/20,538 FUNCs. Retained metadata498d8caf and encoder dependencies.
+Actual service IDs:fault32986,typed enter/exit38861/38866,context export/free
+38845/38846,pointer result32987;read each instrumented variant's own IDs/addresses.
+
+## Latest completed end-to-end oracle (frozen comparison)
+
+The interrupted990-root M2 round is complete:compilerd3d7c33a/kernel636e,
+763 built/21 admitted and bound together/20 clean running,4,606 compiled calls,
+zero fallbacks. BusyBox output identical,divergence-1;both guests QEMU0 and all
+cases complete. tracefs_d_revalidate is the sole uncalled binding. Counts
+include control/background calls;call share and native import calls unmeasured.
+First stages:load719/codegen144/entry69/extract11/lower3/resolve23/workload1.
+Permission244/container119/instruction at log end117/scalar71. First native
+hubs:_raw_spin_lock25,kmem_cache_alloc_noprof10,irqsave8;static-call import5.
+Resolve prototype mismatches21 concentrate on acpi_thermal_zone_device_hot12,
+bad_inode_permission4,bad_inode_set_acl3,anon_inode_setattr1,bad_inode_getattr1.
+Two missing VARs remain. These diagnostic callees are typed-dispatch imports,
+not evidence those native bodies ran during BusyBox.
+
+Previous completed headline18/1,062 →20/990;compiled791→763/admitted21→21.
+Among988 common roots,clean kernfs_active/reusable_anon_vma gained,no clean
+loss. Source cohort/native image/C++ recipe changed;no isolated pass credit.
+Resume orchestration retained764 completed rows unchanged and built226 remaining
+roots through the recorded frozen recipe. Native Kbuild and completed C++
+builds were reused;admission and composition consumed the same emitted objects.
+
+## Current-pin unchanged-object controls
+
+All763 final current M2 objects loaded in four-vCPU/3GiB KVM:22 admitted,
+24 BTF-resolution,717 verifier-load,QEMU0/all763 cases/F_GUEST_END. Missing
+fault names0. Resolve21 prototype mismatches/two missing VARs/one missing FUNC;
+missing names __end_rodata/__per_cpu_start/pcpu_block_refresh_hint. First
+classes:permission232/container114/instruction at end111/scalar65. Same objects
+on the frozen instrumented image admitted21:choose_new_asid now clears the
+unsupported aggregate return. Compiled delta0/admitted+1;no new-pin composition.
+All791 final R49127d63 objects were also reloaded:22 admitted/three resolve/766
+verifier-load,versus21/three/767 on09ec. Same admission gain;23 raw per-root first
+outcomes changed. Actual completed guest evidence,not inferred L1 compatibility.
+
+Current981 projection from M2 selects981/990,excludes9,missing0;755 emitted,
+21 admitted. Load710/codegen143/entry69/resolve24/extract11/lower3/substitution21;
+permission231,hubs spinlock23/kmemcache9/irqsave6. Excluded:do_softirq,
+ksoftirqd_should_run,kvfree_rcu_cb,put_cred_rcu,rcu_accelerate_cbs_unlocked,
+rcu_free_slab,rcu_segcblist_extract_done_cbs,tlb_remove_table_rcu,wakeup_preempt_fair.
+This is an unchanged-object projection,not a matching-source rebuild.
+R-object projection selects979/1,062,excludes83,missing2;737 emitted/20 admitted.
+The missing names and complete per-root outcomes are retained in its report.
+
+Raw results/m2-repin-9acf-20261005.tar.gz retains actual build/IR/map/trace/
+feature and both stock controls,commands,frozen inputs,paired outcomes and asset
+verification. results/m2-unified-636e-20261005.tar.gz retains actual full frozen
+admission/composed guests,compiler rows/diagnostics/recipe,resume and counters.
+Final763 objects are compressed in .build/m2-unified-636e/unified/objects.tar.gz.
+Actual composed native inputs are retained under the preceding PVC pin's
+unified-d3d7c33a/;completed cut bitcode and native Kbuild intermediates retired.
+Temporary control objects/guests removed. Large IR/images remain outside results.
+No removed generators restored/copied/called(0/82);Python only orchestrates and
+reports. Two default-path tests pass;actual full resume and all KVM guests verify
+this step. Next:prepare this981 cohort with current committed C++ proof landings
+and compose every admission together. Arena compat isolates,not verifies.
+
+# Previous canonical input handoff: 09ec4fd40 / bound pointer-return storage
 
 R/I/S/P/U/Q/V/LK: use `/workspaces/canonical/20261005-09ec4fd40/`, committed
 kernel09ec4fd40f614adb65cbc81cbcaf1ebb00695c9d, stock Linux7.1.8,
