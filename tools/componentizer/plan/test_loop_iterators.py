@@ -17,6 +17,9 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *out, uint64_t seed) 
   if (!seed) return;
 #endif
   uint64_t value = seed, i = 0;
+#ifdef STACK_INDEX
+  volatile uint32_t local[3] = {seed, seed ^ 0x55, seed + 0x99};
+#endif
 #ifdef AFFINE_STATE
   int32_t descending = ITERATIONS * 3;
 #endif
@@ -32,6 +35,10 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *out, uint64_t seed) 
 #endif
     if (i & 1) value ^= seed;
     else value += UINT64_C(0x123456789);
+#ifdef STACK_INDEX
+    value ^= local[i];
+    local[i] = value;
+#endif
 #ifdef AFFINE_STATE
     value += descending;
     descending -= 3;
@@ -149,7 +156,7 @@ def main():
             "-o", work / "pass.so", *flags, "-Wl,-z,defs")
         (work / "source.c").write_text(SOURCE)
         (work / "harness.c").write_text(HARNESS)
-        for count, extra in ((63, []), (257, []), (1024, []),
+        for count, extra in ((3, ["-DSTACK_INDEX"]), (63, []), (257, []), (1024, []),
                              (1024, ["-DAFFINE_STATE", "-DVARIABLE_STOP"]),
                              (257, ["-DMULTIPLE_LOOPS"]),
                              (1024, ["-DMULTIPLE_LOOPS", "-DAFFINE_STATE", "-DVARIABLE_STOP"]),

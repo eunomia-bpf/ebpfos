@@ -128,6 +128,8 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   }
   BasicBlock *budget = BasicBlock::Create(context, "loop.iterator.next",
                                          &function, cleanup);
+  BasicBlock *check = BasicBlock::Create(context, "loop.iterator.range",
+                                        &function, cleanup);
   BasicBlock *resume = BasicBlock::Create(context, "loop.iterator.resume",
                                          &function, cleanup);
   branch->setSuccessor(backedge, budget);
@@ -146,7 +148,7 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
     advance = BasicBlock::Create(context, "loop.outer.next", &function, cleanup);
   }
   Value *item = builder.CreateCall(next, {state});
-  builder.CreateCondBr(builder.CreateIsNotNull(item), resume, outer ? advance : cleanup);
+  builder.CreateCondBr(builder.CreateIsNotNull(item), check, outer ? advance : cleanup);
   BasicBlock *exhaustion = budget;
   if (outer) {
     builder.SetInsertPoint(advance);
@@ -168,11 +170,20 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   // exhaustion edge carries the same last-iteration values as the latch.
   for (PHINode &phi : cleanup->phis())
     phi.addIncoming(phi.getIncomingValueForBlock(latch), exhaustion);
+  builder.SetInsertPoint(check);
+  Value *ordinal = builder.CreateZExt(
+      builder.CreateLoad(builder.getInt32Ty(), item), builder.getInt64Ty());
+  if (outer) ordinal = builder.CreateAdd(currentChunk, ordinal);
+  // Iterator termination is known to the verifier, but the loaded ordinal's
+  // range is not. Expose the proven source bound before rebuilding PHIs or
+  // using their values in addresses. Valid iterator/source traversals always
+  // satisfy this guard, including the last partial chunk of a large bound.
+  builder.CreateCondBr(builder.CreateICmpULT(ordinal, builder.getInt64(backedges)),
+                       resume, cleanup);
+  for (PHINode &phi : cleanup->phis())
+    phi.addIncoming(phi.getIncomingValueForBlock(latch), check);
   builder.SetInsertPoint(resume);
-  Value *ordinal = builder.CreateAdd(
-      builder.CreateLoad(builder.getInt32Ty(), item), builder.getInt32(1));
-  if (outer) ordinal = builder.CreateAdd(currentChunk,
-      builder.CreateZExt(ordinal, builder.getInt64Ty()));
+  ordinal = builder.CreateAdd(ordinal, builder.getInt64(1));
   // An independent incrementing counter prevents iterator-state convergence.
   // Reconstruct affine PHIs from the iterator ordinal instead; the first
   // source iteration remains untouched. Arithmetic keeps the source width.
