@@ -1465,3 +1465,27 @@ This is a source-binding correctness fix with unchanged descriptor data,
 not a new source-root binding. No full canonical admission or composed run
 was repeated. Measured BusyBox movement: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## Saved preflight reports without deleted generators (2026-10-05)
+
+`global_preflight.py` still imported the deleted product classifier and could
+restore it from git history with `--classifier-revision`. That dependency and
+option are removed. The reporter now copies family names from the supplied
+strict table, optionally joins saved KOperation candidate metadata by table
+form ID, and reports absent semantic/status metadata as `not_recorded`.
+It does no classification of source or IR text. Ranking also skips empty
+asm, matching the actual preflight behavior; otherwise an empty asm preceding
+a real blocker was incorrectly credited with its callee's closure weight.
+
+The report regression checks a shared blocked callee, a released function,
+empty-asm ranking and metadata presence/absence. A diagnostic replay over
+retained canonical inventories compares the same saved table on both sides:
+20,895 definitions, 3,677 direct stops, 15,120 closure stops, zero releases
+and zero new stops. These are whole-module report counts, not BusyBox root
+admissions. Raw output and input references:
+`results/q-kop-recorded-preflight-20261005/`.
+
+No compiler data, verifier behavior or executable code changed, so no fresh
+KVM or canonical admission/composed run was performed for this reporting
+repair. Measured BusyBox movement: **roots unblocked +0, admissions +0,
+composed functions +0**.

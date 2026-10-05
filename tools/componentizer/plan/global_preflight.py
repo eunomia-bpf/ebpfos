@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
-"""Compare legacy and strict KOperation preflight on saved whole-LTO inventories."""
+"""Compare saved preflight tables and report their recorded KOperation metadata."""
 import argparse
 import base64
 import collections
 import csv
 import hashlib
 import pathlib
-import runpy
-import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "whole_kernel"))
 from preflight import blocked_functions
-from koperation_generate import operation
-from x86_ir_round import family
 
 
 def table_rules(path):
     with path.open() as stream:
         return {(row["kind"], row["asm_or_intrinsic_b64"], row["constraints_b64"],
                  row["signature_b64"], row["side_effect"], row["call_kind"]):
-                row["lowering"] for row in csv.DictReader(stream, delimiter="\t")}
+                row for row in csv.DictReader(stream, delimiter="\t")}
+
+
+def recorded_operations(path, rules):
+    """Join saved classifier reports by the supplied table's form IDs."""
+    if path is None:
+        return {}
+    with path.open() as stream:
+        rows = {row["form_id"]: row for row in csv.DictReader(stream, delimiter="\t")}
+    return {key: rows[row["id"]] for key, row in rules.items() if row["id"] in rows}
 
 
 def first_forms(functions, forms, rules, reason_ids):
@@ -30,10 +35,11 @@ def first_forms(functions, forms, rules, reason_ids):
         for kind, asm, constraints, signature, name, side_effect, call_kind in csv.reader(
                 stream, delimiter="\t"):
             ident = names.get(name)
-            if kind == "module_asm" or ident not in reason_ids or ident in first:
+            if (kind == "module_asm" or (kind == "asm" and not asm) or
+                    ident not in reason_ids or ident in first):
                 continue
             key = kind, asm, constraints, signature, side_effect, call_kind
-            if rules.get(key, "unmapped") == "unmapped":
+            if rules.get(key, {}).get("lowering", "unmapped") == "unmapped":
                 first[ident] = key
     return first
 
@@ -43,21 +49,13 @@ def main():
     parser.add_argument("--census", type=pathlib.Path, required=True)
     parser.add_argument("--legacy-table", type=pathlib.Path, required=True)
     parser.add_argument("--strict-table", type=pathlib.Path, required=True)
-    parser.add_argument("--classifier-revision",
-                        help="repository commit containing the KOperation classifier used by the table")
+    parser.add_argument("--recorded-koperations", type=pathlib.Path,
+                        help="saved candidates.tsv with form_id, semantic_class and status; IDs refer to --strict-table")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    classify = operation
-    if args.classifier_revision:
-        repository = pathlib.Path(__file__).resolve().parents[3]
-        source = subprocess.check_output(
-            ["git", "show", args.classifier_revision + ":tools/componentizer/plan/koperation_generate.py"],
-            cwd=repository)
-        snapshot = args.out / "classifier.py"
-        snapshot.write_bytes(source)
-        classify = runpy.run_path(str(snapshot))["operation"]
     rules = table_rules(args.strict_table)
+    operations = recorded_operations(args.recorded_koperations, rules)
     ranked = collections.defaultdict(lambda: [0, 0, 0])
     totals = collections.Counter()
     with (args.census / "modules.tsv").open() as stream:
@@ -113,12 +111,10 @@ def main():
             kind, asm_b64, constraints_b64, signature_b64, _, _ = key
             asm = base64.b64decode(asm_b64).decode(errors="replace")
             signature = base64.b64decode(signature_b64).decode(errors="replace")
-            category = family(kind, asm)
-            semantic, status = classify({"kind": kind, "family": category,
-                                         "asm_or_intrinsic_b64": asm_b64,
-                                         "constraints_b64": constraints_b64,
-                                         "signature_b64": signature_b64,
-                                         "lowering": "unmapped"})
+            recorded = operations.get(key, rules.get(key, {}))
+            category = rules.get(key, {}).get("family", "not_recorded")
+            semantic = recorded.get("semantic_class", "not_recorded")
+            status = recorded.get("status", "not_recorded")
             digest = hashlib.sha256("\t".join(key).encode()).hexdigest()[:16]
             writer.writerow((digest, *counts, category, semantic, status,
                              signature, " ".join(asm.split())[:100]))

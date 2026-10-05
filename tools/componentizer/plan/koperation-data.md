@@ -121,3 +121,10 @@ before the C++ pass and explicit `--p-plugin` overrides skip that invocation;
 the latter provide a lowering interface only. The driver no longer retrieves
 or executes the deleted Python classifier. This changes data production and
 reports, not source selection or verifier admission.
+
+`global_preflight.py` compares saved inventory and lowering tables only. It
+reads family names from the strict table and can join an existing
+`candidates.tsv` using `--recorded-koperations`; its `form_id` values refer to
+that table's IDs. Missing semantic/status metadata is reported as
+`not_recorded`. The reporter never restores or runs a source classifier from
+git history. Empty asm is skipped consistently with preflight.
