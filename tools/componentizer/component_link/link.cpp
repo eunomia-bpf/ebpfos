@@ -1346,6 +1346,7 @@ public:
                 const std::map<std::string, uint64_t> &addresses) const {
     LLVMContext &context = module.getContext();
     bool hasImports = false;
+    std::set<std::string> inventoryImports;
     std::map<std::string, const json::Object *> resolved, refused;
     for (const auto &value : *result.getArray("bindings")) {
       const auto &record = *value.getAsObject();
@@ -1366,6 +1367,7 @@ public:
         auto *call = dyn_cast<CallBase>(&instruction);
         auto *inventory = call ? call->getMetadata("ebpfos.indirect.targets") : nullptr;
         if (!inventory) continue;
+        SmallVector<Metadata *> importTargets;
         for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
           auto *target = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
           auto *name = target && target->getNumOperands() ? dyn_cast_or_null<MDString>(target->getOperand(0)) : nullptr;
@@ -1377,16 +1379,17 @@ public:
           }
           if (!resolved.count(symbol)) continue; // Native-only imports stay counted.
           auto *kind = inventory->getNumOperands() ? dyn_cast_or_null<MDString>(inventory->getOperand(0)) : nullptr;
-          if (!isa<CallInst>(call) || !kind || kind->getString() != "direct-native" ||
-              inventory->getNumOperands() != 2) {
+          if (!isa<CallInst>(call) || !kind || kind->getString().empty() ||
+              (kind->getString() == "direct-native" && inventory->getNumOperands() != 2)) {
             errs() << "component import needs typed indirect entry lowering: " << symbol << '\n'; return false;
           }
           auto *address = dyn_cast<ConstantExpr>(call->getCalledOperand()->stripPointerCasts());
           auto *integer = address && address->getOpcode() == Instruction::IntToPtr
             ? dyn_cast<ConstantInt>(address->getOperand(0)) : nullptr;
           auto found = addresses.find(symbol);
-          if (!integer || integer->getBitWidth() > 64 || found == addresses.end() ||
-              integer->getZExtValue() != found->second) {
+          bool direct = kind->getString() == "direct-native";
+          if (found == addresses.end() || (direct && (!integer || integer->getBitWidth() > 64 ||
+              integer->getZExtValue() != found->second))) {
             errs() << "component cut import address identity mismatch or unavailable: " << symbol << '\n'; return false;
           }
           auto *function = module.getFunction(symbol);
@@ -1399,12 +1402,26 @@ public:
                 call->getCallingConv(), call->getAttributes(), *function)) {
             errs() << "component cut import ABI mismatch: " << symbol << '\n'; return false;
           }
+          inventoryImports.insert(symbol);
+          if (!direct) {
+            // Keep the complete runtime candidate inventory. Dispatch selects
+            // by native address, then emits this pending typed component edge.
+            // Instruction metadata survives globaldce even if the otherwise
+            // unused declaration does not; it is not a native kfunc licence.
+            auto *contract = MDNode::get(context, MDString::get(context,
+                formatv("{0}", json::Value(json::Object(*resolved.at(symbol)))).str()));
+            importTargets.push_back(MDNode::get(context, {
+                MDString::get(context, symbol), contract}));
+            continue;
+          }
           call->setCalledFunction(function);
           // Leaving the native inventory here lets I lower the resolved edge
           // back to a native transition. Only the pending L1 contract survives.
           call->setMetadata("ebpfos.indirect.targets", nullptr);
           break;
         }
+        if (!importTargets.empty())
+          call->setMetadata("ebpfos.component.import.targets", MDNode::get(context, importTargets));
       }
     }
     for (const auto &value : *result.getArray("refused_bindings")) {
@@ -1421,7 +1438,8 @@ public:
       if (string(record, "importer") != Component) continue;
       std::string symbol = string(record, "symbol");
       auto *function = module.getFunction(symbol);
-      if (names.count(symbol) || !function || function->use_empty()) continue;
+      if (names.count(symbol) || !function ||
+          (function->use_empty() && !inventoryImports.count(symbol))) continue;
       if (!function->isDeclaration()) { errs() << "component import retains body: " << symbol << '\n'; return false; }
       // The L1 entry pass consumes this contract. Keep a typed unresolved
       // declaration until then; never turn a resolved component into native.
@@ -2618,9 +2636,19 @@ int main(int argc, char **argv) {
               auto *target = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
               auto *name = target && target->getNumOperands()
                 ? dyn_cast_or_null<MDString>(target->getOperand(0)) : nullptr;
-              if (name && names.count(name->getString().str()))
+              if (!name) continue;
+              bool pending = false;
+              if (auto *imports = call->getMetadata("ebpfos.component.import.targets"))
+                for (const auto &operand : imports->operands()) {
+                  auto *record = dyn_cast_or_null<MDNode>(operand);
+                  auto *symbol = record && record->getNumOperands()
+                    ? dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
+                  pending |= symbol && symbol->getString() == name->getString();
+                }
+              if (pending || names.count(name->getString().str()))
                 graph << caller.getName() << '\t' << name->getString()
-                      << "\tcompiled_indirect_candidate\n";
+                      << (pending ? "\tcomponent_indirect_entry_pending\n"
+                                  : "\tcompiled_indirect_candidate\n");
             }
       }
   if (!Layout.empty()) {

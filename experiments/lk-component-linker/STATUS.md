@@ -1,5 +1,58 @@
 # LK component linker status (2026-10-05)
 
+## Resolve component candidates through typed callback dispatch (2026-10-05)
+
+The C++ linker now resolves manifest imports named in callback inventories,
+including mixed local/component/native tables. It checks each component
+candidate's actual call ABI and native identity, preserves runtime pointer
+selection and the complete inventory, and carries its BTF/type-version
+contract through metadata-only declaration removal. I's C++ dispatch emits
+pending typed component calls with that contract and an empty section;
+native alternatives keep their transition counter. No member body is copied
+into a call site, native authority granted, or unresolved import installed.
+
+The previous linker refuses the real U-cut fixture's component callback.
+The previous I dispatch, given the newly annotated cut, lets a legacy export
+map substitute unrelated local member `a` for checked import `b`: **six
+wrong results**. Current dispatch preserves the contract despite those legacy
+maps. **24 bounded host comparisons** pass over local, replaced component,
+native and unknown targets, with exactly **six counted native transitions**.
+Missing identity, changed scalar ABI and stale manifest BTF still refuse.
+Cached units and all four emitted BTF prototypes stay unchanged. An actual
+all-pending ELF refuses libbpf open (`-2`), rather than becoming native kfunc
+calls. Existing direct imports, provider availability, collection/SCC planning,
+72 local/mixed callback comparisons and 8,004 wide/narrow/static callback
+comparisons pass. The new test joins the host aggregate; no full aggregate
+rerun is claimed. No deleted producer was restored or invoked.
+
+Four-vCPU KVM on canonical Linux **7.1.8 #24**, image
+`c90d0c1b490b5b23bff0d3926226ff92d992ae3201f95b0f26e884345c622c48`,
+LLVM **18.1.3**, libbpf **v1.8**, flags **0**, admits the late-provider oracle:
+**1 program / 4 functions / global 4, static 0 / four member copies /
+duplication 1.0 / scope joins 0**; verification **218 us**, load wall
+**6,187,875 ns**. Test execution returns **-524 / ENOTSUPP**: the canonical
+`CONFIG_NET=n` build uses the stock syscall test-run stub. The failed guest
+logs are retained (first verification 174 us; diagnostic repeat 220 us), and
+the diagnostic runner now prints the actual invocation error.
+
+The identical object on existing Linux
+**7.1.8-00303-g48cdc9785170 #108**, image
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`,
+with `CONFIG_NET=y`, passes **24 comparisons across CPU 0–3**, verification
+**253 us**, load wall **1,529,360 ns**, same admission and linkage counts.
+Providers were linked after dispatch/optimization as ordinary in-program
+oracles. This is neither L1 dynamic binding nor native BusyBox substitution.
+
+**Programs loaded 1 / admitted fixture functions 4 / intra- and cross-component
+costs unmeasured / linked composed count 0 / BusyBox gain 0.** R's separate
+completed array count remains **18 clean running / 21 bound of 1,062**;
+U's separate exact dd9 1,009-root provider-bound result is **17 clean running /
+20 bound**, using per-importer static copies. General non-sleepable L1 import
+emission, full linked publication and shared-member placement measurement
+remain open. Handoff for R/U/I/M3/S is committed below; raw
+`results/lk-indirect-import-20261005.tar.gz`. Completed own outputs archived
+and temporary build directories removed, retaining the active linker variant.
+
 ## Preserve nullable replacement results (2026-10-05)
 
 C++ import linking now drops inferred result `nonnull`, alignment,

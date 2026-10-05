@@ -188,7 +188,7 @@ define i64 @root(i64 %x) {
         control[control.index('--input') + 1] = bad_unit
         failure = run(linker, *control, ok=False)
         assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
-        for text in (fixture.replace('!"direct-native"', '!"indirect"'),
+        for text in (fixture.replace('!"direct-native"', '!""'),
                      fixture.replace('!0 = !{!"direct-native", !1}', '!0 = !{!"direct-native", !1, !1}')):
             bad_unit.write_text(text)
             failure = run(linker, *control, ok=False)

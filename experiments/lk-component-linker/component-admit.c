@@ -5,6 +5,7 @@
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
+#include <errno.h>
 #include <stdint.h>
 #include <sched.h>
 #include <stdio.h>
@@ -83,7 +84,11 @@ static void invoke(struct bpf_program *program)
                 require(!sched_setaffinity(0, sizeof(affinity), &affinity), "test CPU affinity");
                 for (unsigned repeat = 0; repeat < 6; repeat++) {
                     LIBBPF_OPTS(bpf_test_run_opts, opts);
-                    require(!bpf_prog_test_run_opts(bpf_program__fd(program), &opts), "stock test invocation");
+                    int error = bpf_prog_test_run_opts(bpf_program__fd(program), &opts);
+                    if (error)
+                        fprintf(stderr, "LK_COMPONENT_TEST_ERROR program=%s error=%d errno=%d\n",
+                                bpf_program__name(program), error, errno);
+                    require(!error, "stock test invocation");
                     require(opts.retval == expected, "source test result");
                     comparisons++;
                 }

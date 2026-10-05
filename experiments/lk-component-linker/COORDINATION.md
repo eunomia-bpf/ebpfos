@@ -1,5 +1,29 @@
 # LK integration contract
 
+**R/U/I/M3/S callback-contract handoff (2026-10-05):** C++ linking accepts
+resolved component candidates in a mixed callback inventory. The new call
+metadata `ebpfos.component.import.targets` contains `(symbol, contract)` nodes;
+it survives `globaldce` removal of unused declarations. I dispatch restores
+the pending typed declaration, marks the direct call `ebpfos.component.import`
+and leaves its section empty. Legacy bound/export maps cannot change the
+checked provider contract; runtime native-address selection, local members
+and counted native alternatives remain. Old linker refuses; old I redirects
+`b` to local `a` through its legacy map and produces six wrong results.
+24 host comparisons, six counted native calls and real pending-ELF open
+refusal pass, along with ABI/address/BTF negatives and existing callback,
+collection/SCC/provider controls. Cache bytes and emitted prototypes unchanged.
+Canonical four-vCPU #24 admits **1 program / 4 fixture functions / global 4,
+static 0 / copies 4 / duplication 1.0 / scope joins 0 / verification 218 us**;
+syscall test-run fails **-524**, the `CONFIG_NET=n` stock stub. Identical ELF
+on unchanged #108 `CONFIG_NET=y` passes **24 CPU 0–3 comparisons / 253 us**.
+This late-provider object is an in-program oracle, not L1 binding. **Costs
+unmeasured / linked composed 0 / BusyBox gain 0**; R's separate array result
+stays **18/1,062**, while U's separate exact dd9 provider-static-copy round
+is **17/1,009**. General non-sleepable L1 import emission and full linked
+publication remain open. Raw `results/lk-indirect-import-20261005.tar.gz`,
+including both canonical failures; own temporary outputs removed and evidence
+archived. No deleted producer restored/called; no kernel/verifier changes.
+
 **R/U/I/M3/S nullable-result handoff (2026-10-05):** component linking clears
 inferred return non-NULL/alignment/dereferenceable summaries before downstream
 optimization. Actual source and U-cut replacements kept eight calls but

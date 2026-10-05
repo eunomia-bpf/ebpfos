@@ -761,6 +761,13 @@ struct Dispatch : PassInfoMixin<Dispatch> {
     for (size_t site = 0; site < calls.size(); ++site) {
       CallInst *call = calls[site];
       MDNode *metadata = call->getMetadata("ebpfos.indirect.targets");
+      std::map<std::string, MDNode *> componentImports;
+      if (auto *imports = call->getMetadata("ebpfos.component.import.targets"))
+        for (const auto &operand : imports->operands()) {
+          auto *record = cast<MDNode>(operand);
+          componentImports[cast<MDString>(record->getOperand(0))->getString().str()] =
+              cast<MDNode>(record->getOperand(1));
+        }
       SmallVector<Function *> targets;
       SmallVector<uint64_t> nativeAddresses;
       SmallVector<std::string> targetKinds;
@@ -771,6 +778,9 @@ struct Dispatch : PassInfoMixin<Dispatch> {
           report_fatal_error("missing native address for indirect target: " + name);
         Function *target = module.getFunction(name);
         std::string kind = target && !target->isDeclaration() ? "compiled_subprogram" : "native_import";
+        if (componentImports.count(name.str()) ||
+            (target && target->getMetadata("ebpfos.component.import")))
+          kind = "component_entry_pending";
         std::string resolved = name.str();
         if (kind == "native_import" && exports.count(name.str())) {
           Function *provider = module.getFunction(exports[name.str()]);
@@ -793,7 +803,10 @@ struct Dispatch : PassInfoMixin<Dispatch> {
         if (target->getFunctionType() != call->getFunctionType() ||
             target->getCallingConv() != call->getCallingConv())
           report_fatal_error("indirect candidate ABI changed before dispatch");
-        if (target->isDeclaration() && staticCalls.count(name.str()) && resolved == name) {
+        if (componentImports.count(name.str()))
+          target->setMetadata("ebpfos.component.import", componentImports.at(name.str()));
+        if (kind != "component_entry_pending" && target->isDeclaration() &&
+            staticCalls.count(name.str()) && resolved == name) {
           MDNode *inventory = staticCalls.at(name.str());
           StringRef keyName = cast<MDString>(inventory->getOperand(1))->getString();
           auto *prototype = dyn_cast_or_null<DISubroutineType>(record->getOperand(1));
@@ -834,7 +847,7 @@ struct Dispatch : PassInfoMixin<Dispatch> {
             errs() << "indirect_abi_prototype\t" << name << "\tIR scalar ABI; pointee types unknown\n";
           }
           if (!target->getSubprogram()) declarationDebug(module, target, prototype);
-          target->setSection(".ksyms");
+          target->setSection(kind == "component_entry_pending" ? "" : ".ksyms");
         }
         targets.push_back(target);
         nativeAddresses.push_back(addresses.at(name.str()));
@@ -896,6 +909,8 @@ struct Dispatch : PassInfoMixin<Dispatch> {
         CallInst *direct = invoke.CreateCall(target->getFunctionType(), target, arguments, bundles);
         direct->setCallingConv(call->getCallingConv());
         direct->setAttributes(call->getAttributes());
+        if (auto *contract = target->getMetadata("ebpfos.component.import"))
+          direct->setMetadata("ebpfos.component.import", contract);
         // The dispatch adds a continuation, so a tail-call marker is no longer valid.
         invoke.CreateBr(continuation);
         if (result) result->addIncoming(direct, invoke.GetInsertBlock());

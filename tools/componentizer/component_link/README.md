@@ -68,7 +68,21 @@ This includes static members from explicit authoritative units. Dispatch
 releases the `ebpfos.cut.retain` roots after emitting real direct calls;
 native candidates keep I's counted transition. LK only restores a
 `direct-native` single-target edge after checking its constant address.
-Cross-component indirect imports still require L1 entry lowering and refuse.
+Resolved cross-component candidates carry `ebpfos.component.import.targets`
+contracts on the call inventory. They survive removal of metadata-only
+declarations by `globaldce`; dispatch recreates the typed declaration and marks
+the direct call `ebpfos.component.import`, with an empty section. Runtime
+address selection and the full candidate list remain intact. Legacy U bound
+names and I export maps cannot override these checked contracts. Native
+alternatives retain their counters. Actual L1 entry emission remains open:
+an object with pending declarations refuses libbpf open instead of loading
+them as native kfuncs. The graph reports `component_indirect_entry_pending`.
+`test-indirect-imports.py --linker LINKER --splitter CUT --plugin INDIRECT
+--btf-versions BTF-TOOL --work BUILD --out RESULTS` checks a real mixed cut,
+replacement results, native counters, address/ABI/contract refusals, unchanged
+caches and emitted BTF. Optional `--before OLD-LINKER --before-plugin OLD-I`
+reproduces the former refusal and legacy-map wrong result. Its late linked
+provider object is an ordinary in-program oracle, not installed L1 binding.
 
 The graph labels pending local edges `compiled_indirect_candidate`. Layout
 adds `reachability`: `candidate_upper_bound` when a reachable inventory still
