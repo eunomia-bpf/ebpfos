@@ -279,3 +279,13 @@ or running count. C++/C/upstream Kbuild still produce all code and parse BTF;
 Python neither produces nor rewrites source, IR or provider ELF. R's new
 native-cohort and target-attribute updates are C++; inspected Python preparation
 remains compiler orchestration. No deleted generator is restored/called.
+
+The d93 minimal canonical refresh and exact R/P loads find **0/82** removed
+paths present (`results/m2-repin-d93-20261005/{python,python-final}/`).
+The new explicit projection joins compiler-report TSV names to the canonical
+report table, retaining excluded/missing roots; it produces no source/IR/ELF.
+The completed OPEN_FAIL classification reads libbpf console diagnostics only,
+without altering compiler or provider bytes. The inspected runtime preparation,
+load launch and component-linker helpers remain C++ compiler orchestration;
+the planner diff changes a report description. No product Python producer
+was observed, and no removed generator was restored/copied/invoked.

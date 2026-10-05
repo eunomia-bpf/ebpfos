@@ -1111,3 +1111,59 @@ regressions pass; scoped prior R native-image boot failure remains unknown runni
 not attributed to any function or the successfully booting 6506 minimal pin.
 0/82 removed generators present, none restored/copied/invoked. Large completed
 own rootfs/initrds removed; shared compiler outputs and canonical inputs retained.
+
+## d93 current-L1 canonical re-pin and explicit retained-table projections
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (815) | 815 |
+| load | typed_container_offset (44); other_verifier_or_interleaved (9); scalar_for_pointer_argument (9); … | 83 |
+| resolve | missing_extern_variable_btf (44) | 44 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (5); register_constraint_output:{rsp} (3); call_argument_limit (2); … | 21 |
+| entry | native_btf_function_count_0 (7); native_argument_count (5); LLVM ERROR: publish_entry_nonstruct_pointer_result (1); … | 15 |
+| open | missing_object_btf (9) | 9 |
+| lower | LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations (1) | 1 |
+| Pending build | No compiler outcome yet | 30 |
+| Pending substitution | Stock loaded; not yet substituted | 10 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 811 | unavailable_native_import |
+| clocksource_read_inlined | 3 | missing_extern_variable_btf |
+| contig_page_data | 3 | missing_extern_variable_btf |
+| pcpu_chunk_lists | 3 | missing_extern_variable_btf |
+| __per_cpu_offset | 2 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-d93-20261005/r-c58/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 4 load cases.
+
+Retained compiler table: 998 of 1016 rows join this cohort; 18 outside it, 30 missing. This projection does not establish a fresh matching-image build.
+
+Pipeline blocker in `prior de109 1015-function composed native image`: `guest_boot/exit_before_guest_begin`; raw `/workspaces/repository/results/m2-repin-d93-20261005/pipeline-failure.json`. No function cause or composed execution count is inferred from this failure.
+
+Stock-load checkpoint `514f47c165b7`; raw `results/m2-repin-d93-20261005/r-c58/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-d93-20261005/r-c58/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-d93-20261005/r-c58/report/summary.json`, `results/m2-repin-d93-20261005/r-c58/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+Persistent current image/IR/map/BTF/config: /workspaces/canonical/20261005-d93da09c4/.
+Lossless exact KVM join: 1028 functions / 109254 calls; prior 990 cohort archived.
+Full R c58 cut: 150 emitted / ten admitted / 48 resolve / 83 verifier / nine open.
+Native-import fallback grows closures: write_ibpb blocks 825 of 1016 producer
+roots, 811 in the new canonical projection. Full frozen P control: 780 emitted /
+seven admitted / 350 resolve / 422 verifier / one link, +0/+0 and no first-class
+changes versus same bytes on 6506. R/P recipes/cohorts differ, so this is not
+an isolated compiler or admission gain. No generated tracing-import authority
+is embedded. Raw cases/recipes/scope: results/m2-repin-d93-20261005/.
+Reporter --project-build exposes original input stages and every excluded or
+missing root; no projection is relabelled as a fresh matching-source build.
+Nine observed OPEN_FAIL cases move from pending to open/missing_object_btf,
+without admission/execution credit. 42 reporter tests pass; old 6506 result
+replay retains identical clusters/counts. Composed/running and delta remain
+unmeasured due R's separate native boot blocker; minimal d93 boots successfully.
+0/82 removed generators present, none restored/copied/invoked. Completed own
+large guest outputs removed; matching canonical inputs and shared objects retained.

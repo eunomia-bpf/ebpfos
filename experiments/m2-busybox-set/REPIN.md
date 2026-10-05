@@ -1,4 +1,64 @@
-# Current canonical input handoff: 6506dee40
+# Current canonical input handoff: d93da09c4
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-d93da09c4/`, kernel
+`d93da09c40a239cf9bc14d4c271e090e913b550c`, LLVM 18.1.3.
+The lossless four-vCPU KVM BusyBox trace joins **1,028 functions / 109,254 calls**
+to 20,951 matching IR definitions. Image, linked IR, full linker map, BTF,
+config, actual guest feature bits, native symbols, KOperation IDs and libbpf
+are retained on the PVC. Existing fault, typed lease, context export/free and
+pointer-result services are present in BTF; raw services.tsv.
+
+This minimal variant includes scope-free native global-export support but
+supplies no EBPFOS_CUT_TRACING_IMPORTS_INCLUDE; no generated native import
+authority table is embedded, and no extra import permission is claimed.
+The prior 990-function 6506 cohort is archived under `cohorts/990-6506dee40/`;
+new trace denominators are not compared as a compiler/admission gain.
+
+Two complete four-vCPU stock loads on this minimal pin:
+
+| Retained batch | Producer roots | Emitted | Admitted | BTF resolution | Verifier | Open | Link |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current R cut (c58 source) | 1,016 | 150 | 10 | 48 | 83 | 9 | 0 |
+| Frozen P control (de109 source) | 1,015 | 780 | 7 | 350 | 422 | 0 | 1 |
+
+The same P batch versus 6506 has compiled/admitted +0/+0, zero first-failure
+changes. R's newer compiler/cut recipe differs from P's independent-import
+recipe; 150/10 versus 780/7 is not an isolated gain/loss measurement. Both
+retain their prior IR/BTF source inputs, without rewriting any provider ELF.
+No missing fault-service failure occurs. No binding or compiled source
+execution is claimed. Full first-stage classes and raw cases:
+`results/m2-repin-d93-20261005/{r-c58/load,p/load}/`.
+
+Canonical R projection: 998 prior compiler roots / 146 emitted / ten admitted /
+30 missing current roots; 18 producer roots lie outside the new trace. Its
+first failures: 815 extract, 83 verifier, 44 BTF resolution, 21 codegen,
+15 entry, nine open and one lower. write_ibpb blocks 811 current roots.
+The ten admissions are __accumulate_pelt_segments, arch_cpu_idle_exit,
+can_vma_merge_left, can_vma_merge_right, fault_in_kernel_space, irq_fpu_usable,
+is_mergeable_anon_vma, rcu_is_cpu_rrupt_from_idle, special_mapping_close,
+vruntime_eligible. Canonical P projection: 772 emitted / seven admitted /
+24 missing roots. The reporter now projects retained full tables explicitly;
+all excluded/missing names and input-stage counts remain in summary.json.
+Raw `r-c58/report/` and `p/report/` under the same run directory.
+
+Nine actual OPEN_FAIL -2 cases (missing/corrupt object BTF) were previously
+left pending by the load parser; they now reach open/missing_object_btf,
+with no change to compiler emission, stock admission or running. Each load
+has zero undecided cases, complete guest end and QEMU exit zero. A fresh
+matching-source build of this pin is still required for a composed result.
+
+R's cut compiler table stops 829 roots at unavailable_native_import, with
+write_ibpb blocking 825 (remaining assembly leaves: asm_load_gs_index 2,
+blake2s_compress_avx512 2). This recipe compiles denied imports into the
+closure; compare it separately from the previous independent-import recipe.
+R owns native boot diagnosis and rebuilding the new matching cohort; no
+source execution count is inferred from load admissions or the old failed
+native image. The minimal d93 pin boots successfully.
+
+## Previous pin handoffs (historical inputs)
+
+### Canonical input handoff: 6506dee40
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-6506dee40/`, kernel
@@ -52,8 +112,6 @@ share are unknown. Its actual command and console are retained in
 `results/m2-repin-6506-20261005/pipeline-failure.json`. The unmodified 6506
 pin boots and traces successfully; no function culprit is inferred from R's
 separate native image failure. R owns diagnosing that native boot blocker.
-
-## Previous pin handoffs (historical inputs)
 
 ### Canonical input handoff: c58c6a6dc
 

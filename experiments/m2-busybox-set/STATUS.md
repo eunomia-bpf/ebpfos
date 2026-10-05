@@ -1,40 +1,39 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 990 executed functions, 105,900 calls; Linux `6506dee40`, LLVM 18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-6506dee40/` (image, IR, map, BTF, config, guest features, symbols, KOperation IDs).
+**Canonical cohort:** 1,028 executed functions, 109,254 calls; Linux `d93da09c4`, LLVM 18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-d93da09c4/` (image, IR, map, BTF, config, features, symbols, KOperation IDs).
 
 <!-- UNIFIED_ROUND_BEGIN -->
-**End-to-end running: not yet measured.** Stock real-entry loads completed; the prior composed native image exits before `/init`.
+**End-to-end running: not yet measured.** Current real-entry cut loads completed; R’s composed native boot remains unresolved.
 
 | First end-to-end stage | Leading failure classes | Functions |
 | --- | --- | ---: |
-| load | native_kfunc_permission 209; other_verifier_or_interleaved 70; typed_container_offset 58; … | 411 |
-| resolve | missing_extern_variable_btf 310; missing_extern_function_btf 17; extern_btf_type_mismatch 11 | 338 |
-| codegen | <inline asm>:1:2: error: invalid register/token name 32; call_argument_limit 28; native_entry_stack_arguments 23; … | 190 |
-| entry | native_btf_function_count_0 16; native_argument_count 15; native_parameter_type 4; … | 37 |
-| lower | Invalid no_cfi record | 2 |
-| link | libbpf_call_relocation 1 | 1 |
-| Pending build | Absent from prior de109 compiler cohort | 4 |
-| Pending substitution | Stock loaded, not bound or run | 7 |
+| extract | unavailable_native_import 815 | 815 |
+| load | typed_container_offset 44; other_verifier_or_interleaved 9; … | 83 |
+| resolve | missing_extern_variable_btf 44 | 44 |
+| codegen | <inline asm>:1:2: error: invalid register/token name 5; register_constraint_output:{rsp} 3; … | 21 |
+| entry | native_btf_function_count_0 7; native_argument_count 5; … | 15 |
+| open | missing_object_btf 9 | 9 |
+| lower | Invalid no_cfi record | 1 |
+| Pending build | Absent from prior c58 compiler cohort | 30 |
+| Pending substitution | Stock loaded, not bound/run | 10 |
 
 | Blocking callee | Roots affected | Form class |
 | --- | ---: | --- |
-| _raw_spin_lock | 22 | native_kfunc_permission |
-| init_user_ns | 15 | missing_extern_variable_btf |
-| contig_page_data | 14 | missing_extern_variable_btf |
-| page_offset_base | 13 | missing_extern_variable_btf |
-| __supported_pte_mask | 9 | missing_extern_variable_btf |
+| write_ibpb | 811 | unavailable_native_import |
+| clocksource_read_inlined | 3 | missing_extern_variable_btf |
+| contig_page_data | 3 | missing_extern_variable_btf |
 
-Import rejection: 209 canonical load cases; hubs overlap. Full classes/roots: `results/m2-repin-6506-20261005/projection-p/report/`. Arena compat provides isolation, not verification.
+Import rejection: four canonical load cases. Hubs overlap; full classes/roots: `results/m2-repin-d93-20261005/r-c58/report/`. Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
-Image control (full prior 1,015 roots): unchanged R 779 emitted / seven admitted / 350 BTF-resolution / 421 verifier / one link. Same batch versus c58: compiled/admitted +0/+0; no first-failure change. Raw `results/m2-repin-6506-20261005/r-de109/load/`.
+Current R cut (full prior 1,016 roots): 150 emitted / ten admitted / 48 BTF-resolution / 83 verifier / nine open failures. 829 roots stop at unavailable imports; write_ibpb blocks 825. This recipe compiles denied imports into its closure; it differs from the prior independent-import recipe.
 
-P batch on the same image/roots: 780 emitted / seven admitted / 350 resolve / 422 verifier / one link; compiled/admitted +1/+0. __default_send_IPI_dest_field moved from codegen to KOperation permission rejection; no compiler losses. Raw `p/load/` under the same run directory.
+New-cohort projection: 998 compiler roots / 146 emitted / ten admitted / 30 pending. Objects retain c58 IR/BTF; no fresh matching-image build is claimed. The explicit projection retains 18 outside roots and all missing names in summary.json.
 
-Current projection: 986 compiler roots / 757 emitted / seven admitted / four pending; observed emitted +1, admissions unchanged. Frozen objects use de109 IR/BTF, not fresh matching-image sources. P’s compiler config records its actual snapshot; no isolated committed-rule gain is claimed.
+Image control: unchanged full P780 batch has seven admitted / 350 resolve / 422 verifier / one link; compiled/admitted +0/+0 and zero first-failure changes versus 6506. Its current projection is 772 emitted / seven admitted / 24 pending. Raw `results/m2-repin-d93-20261005/p/`.
 
-Prior de109 composed image: `guest_boot/exit_before_guest_begin`, QEMU exit 0, no composed markers. Scoped raw `results/m2-repin-6506-20261005/pipeline-failure.json`; R owns native boot diagnosis. Running and its delta remain unmeasured; the unmodified 6506 pin boots successfully.
+Prior de109 native image exits before /init (QEMU exit 0); scoped raw `results/m2-repin-d93-20261005/pipeline-failure.json`. R owns native boot diagnosis; d93’s unmodified pin boots successfully.
 
-[R/lane handoff](REPIN.md). Current L1 services confirmed; zero trace loss. Tracing-registration support has no generated import table (`EBPFOS_CUT_TRACING_IMPORTS_INCLUDE` unset), granting no extra imports. Old c58 cohort archived under `cohorts/`.
+[R/lane handoff](REPIN.md). Current fault/lease services confirmed; zero trace loss. No generated tracing-import table is embedded, granting no extra permissions. Previous 990-function cohort archived.
 
-Next: R rebuilds these 990 roots against this pin and runs all accepted entries together. 40 report tests pass; 0/82 removed generator paths present, none restored/called.
+Next: R builds these 1,028 roots against this pin and composes all accepted entries; running/delta remain unmeasured. Reporter fixes nine completed OPEN_FAIL cases previously left pending; admission/running unchanged. 42 tests pass; 0/82 removed generators present/called.

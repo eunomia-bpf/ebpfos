@@ -26,6 +26,43 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_guest_open_failure_is_a_terminal_open_stage_not_pending_load(self):
+        build = [{"function": "missing_btf", "id": "1", "stage": "built", "reason": ""}]
+        log = ("smp: Brought up 1 node, 4 CPUs\nF_CASE_BEGIN 1__unit__closure\n"
+               "libbpf: BTF is required, but is missing or corrupted.\nOPEN_FAIL -2\n"
+               "F_CASE_END 1__unit__closure\nF_GUEST_END\n")
+        loads, pending = REPORT["stock_verdicts"](build, log)
+        outcomes, summary = REPORT["stock_checkpoint"](
+            REPORT["build_outcomes"](build), ["missing_btf"], loads, log)
+        self.assertEqual(pending, [])
+        self.assertEqual(outcomes[0]["first_failure_stage"], "open")
+        self.assertEqual(outcomes[0]["first_failure"], "missing_object_btf")
+        self.assertIn("BTF is required", outcomes[0]["detail"])
+        self.assertEqual(summary["pending_guest"], 0)
+        self.assertEqual(summary["compiler_emitted"], 1)
+        self.assertEqual(summary["stock_loaded"], 0)
+        self.assertIsNone(summary["running"])
+
+    def test_retained_build_projection_does_not_credit_foreign_or_missing_roots(self):
+        build = [{"function": "current", "id": "1", "stage": "built", "reason": ""},
+                 {"function": "old_only", "id": "2", "stage": "built", "reason": ""}]
+        selected, projection = REPORT["project_build"](build, ["current", "new_only"])
+        loads, pending = REPORT["stock_verdicts"](selected,
+            "F_CASE_BEGIN 1__unit__closure\nPROGRAM entry PASS fd=4\nLOAD_RESULT 0\n"
+            "F_CASE_END 1__unit__closure\nF_CASE_BEGIN 2__unit__closure\n"
+            "PROGRAM entry PASS fd=5\nLOAD_RESULT 0\nF_CASE_END 2__unit__closure\n")
+        _, summary = REPORT["stock_checkpoint"](REPORT["build_outcomes"](selected),
+            ["current", "new_only"], loads, "smp: Brought up 1 node, 4 CPUs\nF_GUEST_END\n")
+        summary["build_projection"] = projection
+        self.assertEqual(pending, [])
+        self.assertEqual(summary["stock_loaded"], 1)
+        self.assertEqual(summary["pending_build"], 1)
+        self.assertEqual(projection["excluded_functions"], ["old_only"])
+        self.assertEqual(projection["missing_functions"], ["new_only"])
+        self.assertIsNone(summary["running"])
+        self.assertIn("does not establish a fresh matching-image build",
+                      REPORT["render"](summary, "test", "raw"))
+
     def test_stock_case_index_matches_interrupted_object_boundaries(self):
         decision = runpy.run_path(str(Path(__file__).parents[1] /
                                       "v-verifier/cut_decision_table.py"))

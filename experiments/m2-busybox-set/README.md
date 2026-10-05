@@ -193,9 +193,9 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit 6506dee40 --jobs 2 \
-  --pin /workspaces/canonical/20261005-6506dee40 \
-  --out results/m2-repin-6506-20261005
+  --work .build/m2-canonical-de109 --commit d93da09c4 --jobs 2 \
+  --pin /workspaces/canonical/20261005-d93da09c4 \
+  --out results/m2-repin-d93-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
@@ -219,3 +219,11 @@ console and failure report remain in raw evidence.
 The trace harness drains its serial tail for five seconds after trace collection
 and `TRACE_DATA_END`, before reboot. Tracing is already off; this prevents the
 observed truncated gzip/end marker without extending the workload trace window.
+
+For a completed retained build from a prior cohort, use `--project-build`
+with `--build --checkpoint` and, when available, `--stock-log`. The reporter
+joins names to the current canonical table, records all excluded/missing roots
+and the original input-stage totals, and leaves absent roots pending. Existing
+objects and their source identities are unchanged; a projection does not
+establish a fresh build of the current image. Explicit stock/open verdict
+tables keep their existing exact-cohort interface.

@@ -30,16 +30,21 @@ def stock_verdicts(build, log):
             continue
         case = cases.get(row["id"], "")
         codes = re.findall(r"(?m)^LOAD_RESULT (-?\d+)$", case)
-        if len(codes) != 1:
+        open_errors = re.findall(r"(?m)^OPEN_FAIL (-?\d+)$", case)
+        open_failed = not codes and len(open_errors) == 1 and int(open_errors[0]) < 0
+        if len(codes) != 1 and not open_failed:
             pending.append({"function": row["function"], "id": row["id"],
                             "reason": "missing_or_multiple_load_results"})
             continue
-        accepted = codes[0] == "0"
+        accepted = not open_failed and codes[0] == "0"
         if accepted and not re.search(r"(?m)^PROGRAM \S+ PASS fd=\d+$", case):
             pending.append({"function": row["function"], "id": row["id"],
                             "reason": "missing_loaded_program"})
             continue
         kind, detail = decision["terminal"](case)
+        missing_btf = "libbpf: BTF is required, but is missing or corrupted."
+        if open_failed and missing_btf in case.splitlines():
+            detail = missing_btf
         loads.append({"function": row["function"], "accepted": "1" if accepted else "0",
                       "failure": "" if accepted else decision["classify"](kind, detail, "")[1],
                       "diagnostic_kind": kind,
@@ -73,6 +78,17 @@ def build_outcomes(rows):
                        "detail": row["reason"],
                        "compiler_emitted": "1" if stage == "built" else "0"})
     return result
+
+
+def project_build(rows, names):
+    """Join a retained compiler table to this cohort, recording both scopes."""
+    canonical = set(names)
+    present = {row["function"] for row in rows}
+    selected = [row for row in rows if row["function"] in canonical]
+    return selected, {"input_rows": len(rows), "selected_rows": len(selected),
+                      "input_stages": dict(Counter(row["stage"] for row in rows)),
+                      "excluded_functions": sorted(present - canonical),
+                      "missing_functions": sorted(canonical - present)}
 
 
 def failure_class(stage, reason):
@@ -134,6 +150,8 @@ def import_hubs(outcomes, inventory, bindings):
 
 def load_failure(failure, detail):
     """Split kernel-BTF resolution from verifier failures using loader diagnostics."""
+    if detail == "libbpf: BTF is required, but is missing or corrupted.":
+        return "open", "missing_object_btf"
     missing = re.search(r"libbpf: extern \((func|var) ksym\) '[^']+': not found", detail)
     if missing:
         return "resolve", "missing_extern_" + ("function" if missing[1] == "func" else "variable") + "_btf"
@@ -454,6 +472,13 @@ def render(summary, revision, raw):
                   f"full table `{raw}/import-hubs.tsv`."]
     if "import_rejections" in summary:
         lines += ["", f"Native kfunc permission rejections: {summary['import_rejections']} load cases."]
+    projection = summary.get("build_projection")
+    if projection:
+        lines += ["", f"Retained compiler table: {projection['selected_rows']} of "
+                  f"{projection['input_rows']} rows join this cohort; "
+                  f"{len(projection['excluded_functions'])} outside it, "
+                  f"{len(projection['missing_functions'])} missing. "
+                  "This projection does not establish a fresh matching-image build."]
     failure = summary.get("pipeline_failure")
     if failure:
         lines += ["", f"Pipeline blocker in `{failure['scope']}`: "
@@ -542,6 +567,8 @@ def main():
                         help="host diagnostic TSV: function, opened (0/1), failure, detail")
     parser.add_argument("--pipeline-failure", type=Path,
                         help="scoped pipeline failure report (scope, stage, failure); no execution credit")
+    parser.add_argument("--project-build", action="store_true",
+                        help="join a retained build table to the current cohort; report excluded/missing roots")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     if bool(args.cut_functions) != bool(args.cut_bindings):
@@ -552,9 +579,15 @@ def main():
         parser.error("--stock-log requires --checkpoint and --stock-loads or --build")
     if args.host_opens and (not args.checkpoint or args.stock_log):
         parser.error("--host-opens requires --checkpoint without --stock-log")
+    if args.project_build and (not args.build or not args.checkpoint or
+                               args.stock_loads or args.host_opens):
+        parser.error("--project-build requires --build --checkpoint; stock verdicts come from --stock-log")
     _, names = selection()
     with (args.outcomes or args.build).open(newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
+    projection = None
+    if args.project_build:
+        rows, projection = project_build(rows, names)
     build = rows
     if args.build:
         rows = build_outcomes(rows)
@@ -581,6 +614,8 @@ def main():
         "git", "rev-parse", args.revision + "^{commit}"], cwd=ROOT, text=True).strip()
     summary.update(revision=revision,
                    guest_log=str(args.guest_log.resolve()) if args.guest_log else None)
+    if projection is not None:
+        summary["build_projection"] = projection
     if args.pipeline_failure:
         summary["pipeline_failure"] = {
             **json.loads(args.pipeline_failure.read_text()),
