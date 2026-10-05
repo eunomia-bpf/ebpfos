@@ -212,6 +212,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-admission-units.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --plugins "$host_cpp/route" --out "$host_cpp/out/admission-units"
 	run_host component_link/test-import-effects.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/import-effects"
 	run_host component_link/test-unit-constants.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/unit-constants"
+	run_host component_link/test-unit-passes.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --globals-plugin "$host_cpp/route/route_globals.so" --out "$host_cpp/out/unit-passes"
 	route_test function_route/test_route_binding.py
 	route_test function_route/test_route_publish.py
 	route_test function_route/test_route_globals.py
