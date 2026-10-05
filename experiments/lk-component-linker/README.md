@@ -13,6 +13,21 @@ selection, binding, load ordering and binary ELF/image checks. Build the linker
 first; `LK_LINKER` can select the executable. No direct-entry execution is
 established by package planning.
 
+To run an already C++-linked P source-caller object against its retained native
+oracle, without rebuilding the image:
+
+```sh
+sh experiments/lk-component-linker/run-source-caller-kvm.sh \
+  MATCHING-P-CALLER-IMAGE LINKED.o LK-SOURCE-CALLER-RUNNER ROLE results/lk-caller
+```
+
+Build `native-context-run.c` with `-DLK_SOURCE_CALLER_ENTRY` and the existing
+libbpf/UAPI includes. Obtain `ROLE` from the matching C++ binding report. The
+runner uses P's native oracle and adds actual loaded BTF/verifier timing.
+The retained image supports the original typed-helper name only; per-unit
+namespaced helpers fail publication there, as recorded in STATUS.md. This
+diagnostic measures no BusyBox count or per-call cost.
+
 `build-component.py` also runs the linker's C++ subprogram finalizer after
 lowering. Build with `tools/componentizer/component_link/build.sh LINKER`; its
 sibling `subprograms.so` is the default, or use `--subprograms-plugin PLUGIN`.

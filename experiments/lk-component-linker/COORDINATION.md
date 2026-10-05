@@ -3,6 +3,32 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**P/S/R entry-only handoff (2026-10-05):** LK's C++ layout census now counts
+source-caller and resumable members folded into reachable typed helpers as
+`inlined_entry`, with one copy per reachable program. The resumable two-source
+host control changes duplication 0.5 -> **1.0**, with global/folded 1/1 and
+224 comparisons. Native byval controls remain intact. Actual P producer
+assembly bitcode is byte-identical; contracts and caller/nonexport refusals
+are unchanged. Raw `results/lk-entry-only-20261005.tar.gz`.
+
+The retained P #15 image stock-verifies both actual linked forms (**2 loads /
+1 unique fixture source**, verification **6,019 us**). Whole-module linking
+retains `ebpfos_function_entry` and runs 10,000 comparisons on four CPUs with
+zero fallbacks, original caller PC, complete steps and one logical-call lease.
+Per-unit assembly names the typed helper `ebpfos_entry_3caa91cff62e`; it
+passes object/image BTF contracts but **fails native execution**. L1's
+`ebpfos_component_typed_export` currently selects only the literal producer
+name and falls through to a context root, whose result is zero here. This is
+an observed publication bug, not a verifier rejection. S/R need generic,
+unambiguous checked typed-export selection; do not compose the namespaced
+object on this image. No kernel or native source was changed by LK.
+
+Source policy **0 global / 0 static / 1 folded**, duplication **1.0**, scope
+joins **0**; kernel FUNC records are the global root/helper, not the folded
+source. **Costs unmeasured / fixture composed 1 (whole-module only) / linked
+BusyBox composed 0**. Current 1,020-root end-to-end remains unmeasured; R/I
+c58 recorded composed remains 10/1,016. No deleted generator restored/called.
+
 **R/M2 unified census handoff (2026-10-05):** C++ consumes `compiler_emitted`
 when present. This corrects R's recorded c58 compiler count **787 -> 743**;
 44 compiler-side `link` failures had been counted as emitted objects. Actual

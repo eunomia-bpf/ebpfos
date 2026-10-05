@@ -355,7 +355,7 @@ even after its callee gains a pending L1 import. LLVM intrinsics keep their fixe
 effects; modules with only native imports keep the original optimization facts.
 ABI attributes, component contracts and counted-native inventories are preserved.
 
-P's resumable-loop lowering may remove a source member's ordinary-call ABI and
+P's resumable-loop or source-caller lowering may remove a source member's ordinary-call ABI and
 retain its implementation only behind its compiled entry. Its C++ producer marks
 the entry with `ebpfos.component.entry-only` and its private helper with
 `ebpfos.component.implementation` (version 1 and source symbol). LK consumes these
@@ -367,6 +367,17 @@ propagate a yield. `entries.tsv` reports `entry_context` rather than counting it
 as an independently verified global source subprogram. L1 retains the invocation
 arguments/lease and publishes only the final result. Host tests of this handoff
 do not establish stock-verifier admission or kernel re-entry execution.
+
+`layout.tsv` also reports these folded source members as `inlined_entry`, whether
+their placement is in the program root or in its reachable typed helper. Each
+reachable program contributes one source copy; this does not invent a source
+BTF FUNC or independently verified global. `test-resumable-units.py` checks
+whole-module, assembled-unit and previously inlined inputs against the producer.
+The retained P caller-oracle image recognizes only `ebpfos_function_entry` for
+typed publication: uniquely named helpers from unit assembly stock-verify there
+but do not execute correctly through publication. See the measured handoff in
+[LK status](../../../experiments/lk-component-linker/STATUS.md); object contract
+checks alone do not establish that the runtime selected the typed export.
 
 Both `ebpfos.route.entry` and `ebpfos.route.context.entry` records are consumed;
 their corresponding named inventories are rebuilt from surviving definitions.

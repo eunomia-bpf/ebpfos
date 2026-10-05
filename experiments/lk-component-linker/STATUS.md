@@ -6,6 +6,55 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Folded source-member placement (2026-10-05)
+
+P's C++ source-caller and resumable producers retain some source bodies only
+inside `ebpfos.component.entry-only` entries. LK already folds their private
+implementations with LLVM's ordinary inliner. Its layout census now follows
+entry-only metadata on every reachable function, including typed helpers,
+and reports the source as `inlined_entry`. Previously those bodies disappeared
+from source-copy counts. The two-source resumable control now reports one
+global source and one folded source, duplication **1.0** instead of **0.5**.
+Its 224 host comparisons, ordinary-caller/nonexport refusals, whole-module and
+previously inlined controls pass; the mixed checked-context control still
+passes eight host comparisons. Assembly bitcode for the actual P caller unit
+is byte-identical before/after this reporting fix.
+
+Actual P producer output was linked and loaded on its retained Linux
+**7.1.8+ #15**, four-vCPU / 3-GiB diagnostic image, LLVM **18.1.3**, libbpf
+**1.8**, flags **1024**. Both the assembled-unit and whole-module objects
+stock-verify: **2 cumulative loads / 1 unique fixture source admitted**.
+Verification times **2,129 / 3,890 us** (total **6,019 us**); object-load wall
+times **9.035 / 45.750 ms**. Each reports two global kernel BTF FUNC records
+(root and typed helper); source policy is **0 global / 0 static / 1 folded**,
+source duplication **1.0**, scope joins **0**. This does not invent an
+independently verified source FUNC.
+
+The assembled-unit object passes C++ binary export/image contracts but fails
+the native differential oracle after publication. The retained L1 image finds
+typed exports only by the literal name `ebpfos_function_entry`; LK namespaces
+helpers as `ebpfos_entry_<hash>` for multi-entry objects. Consequently it
+publishes the context root, whose result is zero, instead of the typed helper.
+No kernel/oracle/name workaround was applied to that object. The supported
+whole-module path retains the producer's original name and passes **10,000
+native comparisons across all four CPUs**, original caller PC, complete
+resumable loops, zero fallbacks and one lease per logical call, with zero
+active invocations. This is a single-entry diagnostic, not multi-entry
+publication evidence or a BusyBox gain.
+
+Raw `results/lk-entry-only-20261005.tar.gz` retains both objects, placement tables,
+the failed guest (including its poweroff timeout), and the successful guest.
+Image SHA-256:
+`5f2b208461b55636abc4a96eaf4aa85dc183de89fdb7de25b971383cef24acdd`.
+No removed producer was restored/called, native source rewritten, source/IR
+text parsed, or verifier semantics/limits changed. **Per-call costs unmeasured /
+fixture composed 1 (whole-module only) / linked BusyBox composed 0**. R/I's
+recorded c58 composed **10/1,016** stays separate; current canonical
+**1,020 / 6566** end-to-end running remains unmeasured. S/R need generic typed
+export selection that uses the checked export identity, and refuses missing
+or ambiguous exports rather than silently choosing a context root. General
+L1 component-import emission and full linked publication remain open.
+
 ## Consume unified compiler emission facts (2026-10-05)
 
 R's completed c58 table distinguishes compiler-side link failure from emitted

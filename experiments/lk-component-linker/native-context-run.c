@@ -61,6 +61,8 @@ static int lk_load(struct bpf_object *object)
 #define bpf_object__load lk_load
 #ifdef LK_POINTER_ENTRY
 #include "../i-indirect/typed-entry/pointer-run.c"
+#elif defined(LK_SOURCE_CALLER_ENTRY)
+#include "../p-planner/source-caller/run.c"
 #else
 #include "../i-indirect/typed-entry/wide-run.c"
 #endif

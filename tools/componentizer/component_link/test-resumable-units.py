@@ -68,6 +68,10 @@ def main():
                '--compiled-entries', '--out', build / 'linked.bc', '--graph', out / 'calls.tsv',
                '--layout', out / 'layout.tsv', '--entries-out', out / 'entries.tsv']
     run('link', *command)
+    layout = {row['function']: row for row in csv.DictReader((out / 'layout.tsv').open(), delimiter='\t')}
+    assert layout['retry']['policy'] == 'inlined_entry' and layout['retry']['entry_programs'] == '1'
+    assert layout['other']['policy'] == 'global' and layout['other']['entry_programs'] == '1'
+    assert sum(int(layout[name]['entry_programs']) for name in ('retry', 'other')) == 2
     run('verify', 'opt', '-passes=verify', build / 'linked.bc', '-disable-output')
     entries = {row['symbol']: row for row in csv.DictReader((out / 'entries.tsv').open(), delimiter='\t')}
     assert set(entries) == {'retry', 'other'}
@@ -94,13 +98,17 @@ def main():
         member_functions=['retry'], exports=[{'symbol': 'retry'}])]}))
     run('whole-module', linker, '--manifest', manifest, '--component', 'resumable',
         '--compiled-entries', '--input', build / 'retry.bc', '--out', build / 'whole.bc',
-        '--graph', out / 'whole-calls.tsv')
+        '--graph', out / 'whole-calls.tsv', '--layout', out / 'whole-layout.tsv')
+    layout = {row['function']: row for row in csv.DictReader((out / 'whole-layout.tsv').open(), delimiter='\t')}
+    assert layout['retry']['policy'] == 'inlined_entry' and layout['retry']['entry_programs'] == '1'
     run('whole-backend', 'llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', build / 'whole.bc',
         '-o', build / 'whole.o')
     manifest.write_text(json.dumps({'components': [component]}))
     run('inline', 'opt', '-passes=always-inline,verify', build / 'retry.bc', '-o', build / 'retry-inlined.bc')
     units.write_text('function\tunit\nretry\tretry-inlined.bc\nother\tother.bc\n')
     run('inlined-link', *command)
+    layout = {row['function']: row for row in csv.DictReader((out / 'layout.tsv').open(), delimiter='\t')}
+    assert layout['retry']['policy'] == 'inlined_entry' and layout['retry']['entry_programs'] == '1'
     run('inlined-backend', 'llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', build / 'linked.bc',
         '-o', build / 'inlined.o')
     units.write_text('function\tunit\nretry\tretry.bc\nother\tother.bc\n')

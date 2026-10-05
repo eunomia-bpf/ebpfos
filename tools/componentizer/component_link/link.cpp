@@ -2257,23 +2257,22 @@ int main(int argc, char **argv) {
         if (!function || function->isDeclaration() ||
             !visited.insert(function->getName().str()).second) return;
         users[function->getName().str()].insert(root);
+        auto symbol = entrySource(*function).str();
+        if (nativeContextEntry(*function) || entryOnly.count(symbol)) {
+          auto *member = module->getFunction(symbol);
+          // Native byval, caller-observation and resumable implementations
+          // can be folded into an entry or its typed helper. Count the source
+          // placement reached by this program without inventing a FUNC record.
+          if (!member || member->isDeclaration()) {
+            users[symbol].insert(root);
+            inlinedEntries.insert(symbol);
+          }
+        }
         for (Instruction &instruction : instructions(function))
           if (auto *call = dyn_cast<CallBase>(&instruction))
             self(self, dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()));
       };
       walk(walk, module->getFunction(root));
-      auto *entry = module->getFunction(root);
-      if (nativeContextEntry(*entry)) {
-        auto symbol = entrySource(*entry).str();
-        auto *member = module->getFunction(symbol);
-        // The publisher folds native byval bodies into the checked root.
-        // Report their placement explicitly; they have no subprogram FUNC
-        // record and must not disappear from the component duplication count.
-        if (!member || member->isDeclaration()) {
-          users[symbol].insert(root);
-          inlinedEntries.insert(symbol);
-        }
-      }
     }
     layout << "function\tentry_programs\tentry_users\tpolicy\n";
     for (const auto &[member, roots] : users) {
