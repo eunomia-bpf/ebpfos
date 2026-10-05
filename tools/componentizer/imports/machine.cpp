@@ -17,6 +17,7 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/Local.h"
+#include "native_section.h"
 
 #include <optional>
 
@@ -659,7 +660,7 @@ static int preemptCountKind(const InlineAsm &assembly, const CallBase &call) {
     return -1;
   auto *global = dyn_cast<GlobalVariable>(call.getArgOperand(0)->stripPointerCasts());
   if (!global || global->getName() != "__preempt_count" ||
-      !global->getSection().starts_with(".data..percpu"))
+      !ebpfos::nativeSection(*global).starts_with(".data..percpu"))
     return -1;
   if (assembly.getAsmString() == "incl %gs:$0" &&
       call.getType()->isVoidTy() &&
@@ -1088,12 +1089,7 @@ struct MachineImports : PassInfoMixin<MachineImports> {
     bool changed = false;
     SmallPtrSet<GlobalVariable *, 32> percpu;
     for (GlobalVariable &global : module.globals()) {
-      StringRef section = global.getSection();
-      if (auto *source = global.getMetadata("ebpfos.native.section"))
-        if (source->getNumOperands() == 1)
-          if (auto *name = dyn_cast_or_null<MDString>(source->getOperand(0)))
-            section = name->getString();
-      if (section.starts_with(".data..percpu"))
+      if (ebpfos::nativeSection(global).starts_with(".data..percpu"))
         percpu.insert(&global);
     }
     for (Function &function : module)

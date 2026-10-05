@@ -1,5 +1,48 @@
 # LK component linker status (2026-10-05)
 
+## Preserve native scope facts after early binding (2026-10-05)
+
+The complete recorded `cut:_raw_read_lock` build exposed an ordering defect:
+native global binding changes `.data..percpu` to `.ksyms` while preserving
+`ebpfos.native.section`. General GS lowering consumed that fact, but the
+preemption classifier and linker scope inventory read only the new section.
+Both now use the same C++ source-section reader. Existing exact asm matching
+and stock verification stay unchanged; no new instruction forms are accepted.
+The runtime compiler snapshot includes the header, with older revisions still
+replayable. No deleted Python producer was restored or used.
+
+With only this machine-pass change to R's frozen 6dff recipe, the real group
+clears its prior `{@cce}` / `{rsp}` codegen failure. It then refuses at export
+contract checking: **`get_fs_type: unknown interface type version`**. No object
+is retained, loaded or published. Planned counts remain **3 exports / global
+2, static 1 / 5 copies / duplication 1.67 / scope joins 0**. This corrects
+the earlier attribution to missing P instruction forms: the observed assembly
+failure came from losing the storage convention during early binding.
+
+A real native-asm test fixture reproduces the old early-binding failure.
+Updated early/repeated binding and late binding produce identical executable
+sections. Scope inventory preserves both effects, and C++ linking joins **1
+split preemption pair**. Ordinary storage and a different symbol still fail
+codegen; source caches stay unchanged. Both frozen and current committed
+compiler forms pass these controls; existing per-CPU and scope-policy controls
+and runtime pin tests also pass. Initial fixture setup and test-import failures
+are retained alongside corrected runs.
+
+Four-vCPU KVM on unchanged Linux **7.1.8-00303-g48cdc9785170 #108**, LLVM
+**18.1.3**, libbpf **v1.8**, flags **0** admits **1 program / 3 fixture source
+functions / global 1, static 2 / 3 copies / duplication 1.0** and passes **24
+CPU 0–3 comparisons**. Verification **517 us**; load wall time **7,129,650 ns**.
+These are fixture executions, not Linux substitution or a BusyBox gain.
+
+**Programs loaded 1 / admitted fixture functions 3 (BusyBox gain 0) / intra-
+and cross-component costs unmeasured / linked composed count 0.** No new
+comparison with S's historical 13.4–14.1 ns and 141–149 ns costs. R's separate
+original 6dff run remains **16 clean running / 19 bound of 994**; this step
+does not change that count. General L1 import emission, full linked publication
+and measured shared-member placement remain open. Raw results:
+`results/lk-preempt-binding-20261005.tar.gz`; completed own outputs archived
+and temporary builds removed, retaining one active variant.
+
 ## Cut groups can precede per-function admission (2026-10-05)
 
 C++ `--derive-cut-components --cut-selection compiled` now groups unassigned
@@ -45,9 +88,9 @@ copies / duplication 1.67 / scope joins 0 / pending component imports 0**.
 Building its recorded R typed-export form with unavailable outside providers
 on counted native paths fails ordinary `llc` on retained x86 `{@cce}` and
 `{rsp}` constraints in `_raw_read_unlock`. Raw compiler output and the crash
-stack are preserved. No object remains or stock admission is claimed. P's
-instruction lifter must account for these forms in the linked body; independent
-per-function codegen success does not imply the linked form succeeds.
+stack are preserved. No object remains or stock admission is claimed. The
+early-binding section defect identified and corrected above caused this
+failure; independent per-function codegen success does not imply linked success.
 
 **Programs loaded 2 / admitted fixture functions 3 (BusyBox gain 0) /
 intra- and cross-component costs unmeasured / linked composed count 0.**

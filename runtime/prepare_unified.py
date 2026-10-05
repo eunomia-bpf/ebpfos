@@ -75,6 +75,10 @@ def prepare(args):
                    'plan/loop_iterators.h', 'function_route/route_btf.h',
                    'function_route/route_result_types.h', 'component_link/subprograms.h'):
         copy('tools/componentizer/' + source, Path(source).name)
+    section_header = 'tools/componentizer/imports/native_section.h'
+    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + section_header],
+                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        copy(section_header, 'native_section.h')
     copy('tools/componentizer/function_route/route_btf.h', 'function_route/route_btf.h')
     storage_header = 'tools/componentizer/whole_kernel/native_storage_debug.h'
     # Earlier committed recipes predate this compiler include. Keep them

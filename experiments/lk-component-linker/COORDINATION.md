@@ -1,5 +1,25 @@
 # LK integration contract
 
+**R/U/P/M3/V/S preemption binding handoff (2026-10-05):** native binding
+preserves the original storage section in `ebpfos.native.section`; machine
+preemption classification and linker scope inventory now consume that same
+C++ fact as GS lowering. This clears the complete 6dff `cut:_raw_read_lock`
+group's assembly failure without adding asm forms. The next failure is the
+preserved actual export contract refusal **`get_fs_type: unknown interface
+type version`**; no kernel-group object/admission/publication is claimed.
+Planned global/static 2/1, copies 5, duplication 1.67, scope joins 0. Earlier
+P attribution was incorrect: early native binding hid the section convention.
+Runtime snapshots carry the new header and retain old-revision compatibility.
+Real-asm early/late instruction equality and negative controls pass. Unchanged
+four-vCPU #108 stock KVM joins **1 split preemption pair**, loads **1 program /
+3 fixture functions / global 1, static 2 / copies 3 / duplication 1.0**, passes
+**24 comparisons**, verification **517 us**, load wall **7,129,650 ns**.
+**Costs unmeasured / linked composed 0 / BusyBox gain 0**. R's independent
+original 6dff count remains 16 clean running of 994. General L1 import emission,
+full linked publication and shared-member placement measurement remain open.
+Raw `results/lk-preempt-binding-20261005.tar.gz`; completed own outputs archived
+and temporary builds removed. Deleted Python producers remain absent and unused.
+
 **R/P/U/M3/S compiled-cut handoff (2026-10-05):** C++
 `--derive-cut-components --cut-selection compiled` derives unassigned groups
 from emitted-object evidence before independent admission. Default `admitted`
@@ -14,7 +34,8 @@ programs / 3 fixture sources / global 2, static 1 / copies 4 / duplication
 Its two syscall entries are a diagnostic subset, not all manifest exports or
 Linux publication. Complete real three-member `cut:_raw_read_lock` build
 fails `llc` on `_raw_read_unlock` x86 `{@cce}` / `{rsp}` constraints; no ELF
-or admission remains. P can reproduce the linked-body failure from raw
+or admission remains. The subsequent section-fact fix above resolves this
+codegen failure; its original reproduction is raw
 `locking/codegen.log` in `results/lk-compiled-cut-20261005.tar.gz`. Planned
 global/static 2/1, copies 5, duplication 1.67, scope joins 0. **Programs loaded
 2 / admitted fixture functions 3 / costs unmeasured / linked composed 0 /

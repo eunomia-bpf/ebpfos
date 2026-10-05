@@ -13,6 +13,27 @@ selection, binding, load ordering and binary ELF/image checks. Build the linker
 first; `LK_LINKER` can select the executable. No direct-entry execution is
 established by package planning.
 
+The early-native-binding regression uses real Clang asm and the C++ linker:
+
+```sh
+python3 tools/componentizer/component_link/test-preempt-binding.py \
+  --linker LINKER --scope-inventory SCOPE-INVENTORY \
+  --globals-plugin NATIVE-GLOBALS.so --machine-plugin MACHINE.so \
+  --before-machine RECORDED-BEFORE-MACHINE.so \
+  --work .build/lk-component-linker/preempt-binding \
+  --out results/lk-preempt-binding-control
+LK_TEST_RETURNS=results/lk-preempt-binding-control/test-returns.tsv \
+  sh experiments/lk-component-linker/run-components-kvm.sh \
+  EXISTING-CONFIG_NET-Y-IMAGE results/lk-preempt-binding-kvm \
+  results/lk-preempt-binding-control/early.o \
+  results/lk-preempt-binding-control/inventory.tsv
+```
+
+The old machine plugin is a recorded C++ snapshot, not a deleted generator.
+Host controls compare executable sections and preserved scope facts; KVM
+executes the joined pair. Neither establishes native publication or BusyBox
+execution. See STATUS for the separate real component's export-type refusal.
+
 To run an already C++-linked P source-caller object against its retained native
 oracle, without rebuilding the image:
 

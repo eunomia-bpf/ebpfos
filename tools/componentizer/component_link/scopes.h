@@ -7,6 +7,7 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Module.h"
+#include "../imports/native_section.h"
 #include <array>
 #include <functional>
 #include <map>
@@ -85,7 +86,7 @@ class Analysis {
         call.getArgOperand(0) != call.getArgOperand(1)) return -1;
     auto *global = llvm::dyn_cast<llvm::GlobalVariable>(call.getArgOperand(0)->stripPointerCasts());
     if (!global || global->getName() != "__preempt_count" ||
-        !global->getSection().starts_with(".data..percpu")) return -1;
+        !ebpfos::nativeSection(*global).starts_with(".data..percpu")) return -1;
     if (assembly->getAsmString() == "incl %gs:$0" && call.getType()->isVoidTy() &&
         assembly->getConstraintString() == "=*m,*m,~{dirflag},~{fpsr},~{flags}") return 0;
     if (assembly->getAsmString() == "decl %gs:$0" && call.getType()->isIntegerTy(8) &&
