@@ -16,6 +16,8 @@ def main():
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--plugins', type=Path, help='Also check an actual typed admission boundary')
+    parser.add_argument('--source', type=Path, default=ROOT / 'experiments/lk-component-linker/scope-fixture.bpf.c')
+    parser.add_argument('--expected-joins', type=int, default=2)
     args = parser.parse_args()
     linker, work, out = [p.resolve() for p in (args.linker, args.build, args.out)]
     work.mkdir(parents=True, exist_ok=True)
@@ -32,7 +34,7 @@ def main():
 
     source = work / 'input.bc'
     run('clang', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
-        ROOT / 'experiments/lk-component-linker/scope-fixture.bpf.c', '-o', source)
+        args.source.resolve(), '-o', source)
     original = source.read_bytes()
     members = work / 'members.txt'
     members.write_text('lk_scope_open\nlk_scope_use\nlk_rcu_open\nlk_rcu_use\n')
@@ -57,6 +59,7 @@ def main():
     assert (out / 'default-layout.tsv').read_bytes() == (out / 'reported-layout.tsv').read_bytes()
     assert (out / 'default-calls.tsv').read_bytes() == (out / 'reported-calls.tsv').read_bytes()
     joins = list(csv.DictReader((out / 'joins.tsv').open(), delimiter='\t'))
+    assert len(joins) == args.expected_joins, joins
     assert {(row['scope'], row['open_function'], row['close_function']) for row in joins} == {
         ('preempt', 'lk_scope_open', 'lk_scope_use'), ('rcu', 'lk_rcu_open', 'lk_rcu_use')}
     # The entry still contains its unmatched scope. Policy cannot synthesize
@@ -73,7 +76,7 @@ def main():
         # even though its ordinary source member requires caller context.
         # It still needs stock rejection; do not weaken it to make it publish.
         plugins = args.plugins.resolve()
-        run('clang', '-O2', '-g', '-c', ROOT / 'experiments/lk-component-linker/scope-fixture.bpf.c',
+        run('clang', '-O2', '-g', '-c', args.source.resolve(),
             '-o', work / 'image.o')
         run('pahole', '-J', work / 'image.o')
         env = {**os.environ, 'EBPFOS_ROUTE_SYMBOL': 'lk_scope_open',
@@ -99,7 +102,7 @@ def main():
         assert rows[pair[0]['typed_entry']]['policy'] == 'global'
         assert rows[pair[0]['entry']]['policy'] == 'global'
     assert source.read_bytes() == original
-    print('LK_SCOPE_POLICY_HOST_PASS report-independent ELF; two explicit joined pairs; two global/two static members; unmatched entry retained; cached input unchanged; KVM unmeasured')
+    print(f'LK_SCOPE_POLICY_HOST_PASS report-independent ELF; {len(joins)} explicit joined pairs; two global/two static members; unmatched entry retained; cached input unchanged; KVM unmeasured')
 
 
 if __name__ == '__main__':

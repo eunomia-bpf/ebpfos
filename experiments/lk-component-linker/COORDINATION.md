@@ -3,6 +3,23 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/P/U/M3 scope-placement handoff (2026-10-05):** the LLVM resolver now
+retains alternative scope sites across equal-depth branches. Previously a
+conditional opener stayed global, zero joins were reported, and its linked
+caller failed stock verification at the close. Four-vCPU KVM on retained #17
+now admits **2 programs / 4 fixture members**, **2 global / 2 static**, duplication
+**1.0**; old linked/Clang controls and the unmatched entry still reject. Stock
+verification **355 us**, load wall time **3.882 ms**. **4 site-pair candidates /
+2 function pairs** are joined. Alternative-site combinations can overapproximate
+correlated paths; these are placement reports, not executed-pair counts or proofs.
+Unequal depths, loops, recursion and native-import effects remain unresolved;
+keep the stock verifier as oracle. Host typed boundaries remain global and
+cached input bodies are unchanged. No kernel or removed producer used.
+Raw `results/lk-scope-branches-20261005.tar.gz`; completed own outputs removed.
+**Costs unmeasured / linked BusyBox composed 0 / BusyBox admission gain 0**;
+R's separate a306 clean running count remains 14/1,020. General L1 import emission
+and matching-cohort linked publication/execution remain open.
+
 **R/U/M3/V cached member-type handoff (2026-10-05):** C++ unit assembly now
 compares retained source pointee layouts before ordinary LLVM type remapping.
 Opaque pointer ABIs alone accepted a stale callee's same-size field reorder:

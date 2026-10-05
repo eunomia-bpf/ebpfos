@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Compiler placement evidence for explicit stock scope kfuncs, not a proof.
 // Cyclic CFGs/call graphs and unequal exit effects remain unresolved. Native
-// imports may have additional effects; the stock verifier remains the oracle.+#pragma once
+// imports may have additional effects; the stock verifier remains the oracle.
+#pragma once
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InlineAsm.h"
@@ -17,15 +18,29 @@
 namespace component_scopes {
 struct Site {
   std::string function, location;
-  bool operator==(const Site &other) const {
-    return function == other.function && location == other.location;
+  bool operator<(const Site &other) const {
+    return function < other.function ||
+           (function == other.function && location < other.location);
   }
 };
+using Sites = std::set<Site>;
 struct Effect {
-  std::array<std::vector<Site>, 2> opens, closes;
+  // Each stack position retains alternative sites from equal-depth branches.
+  // Pair combinations are placement candidates, not path-feasibility proofs.
+  std::array<std::vector<Sites>, 2> opens, closes;
   std::set<std::string> pairs;
-  bool operator==(const Effect &other) const {
-    return opens == other.opens && closes == other.closes;
+  bool merge(const Effect &other) {
+    for (unsigned kind = 0; kind < 2; ++kind)
+      if (opens[kind].size() != other.opens[kind].size() ||
+          closes[kind].size() != other.closes[kind].size()) return false;
+    for (unsigned kind = 0; kind < 2; ++kind) {
+      for (unsigned i = 0; i < opens[kind].size(); ++i)
+        opens[kind][i].insert(other.opens[kind][i].begin(), other.opens[kind][i].end());
+      for (unsigned i = 0; i < closes[kind].size(); ++i)
+        closes[kind][i].insert(other.closes[kind][i].begin(), other.closes[kind][i].end());
+    }
+    pairs.insert(other.pairs.begin(), other.pairs.end());
+    return true;
   }
   bool balanced() const {
     return opens[0].empty() && opens[1].empty() &&
@@ -35,14 +50,16 @@ struct Effect {
 inline Effect then(Effect left, const Effect &right) {
   left.pairs.insert(right.pairs.begin(), right.pairs.end());
   for (unsigned kind = 0; kind < 2; ++kind) {
-    for (const Site &close : right.closes[kind]) {
-      if (left.opens[kind].empty()) left.closes[kind].push_back(close);
+    for (const Sites &closers : right.closes[kind]) {
+      if (left.opens[kind].empty()) left.closes[kind].push_back(closers);
       else {
-        Site open = left.opens[kind].back(); left.opens[kind].pop_back();
-        if (open.function != close.function)
-          left.pairs.insert(std::string(kind ? "rcu" : "preempt") + '\t' +
-              open.function + '\t' + open.location + '\t' +
-              close.function + '\t' + close.location);
+        Sites openers = left.opens[kind].back(); left.opens[kind].pop_back();
+        for (const Site &open : openers)
+          for (const Site &close : closers)
+            if (open.function != close.function)
+              left.pairs.insert(std::string(kind ? "rcu" : "preempt") + '\t' +
+                  open.function + '\t' + open.location + '\t' +
+                  close.function + '\t' + close.location);
       }
     }
     left.opens[kind].insert(left.opens[kind].end(), right.opens[kind].begin(), right.opens[kind].end());
@@ -124,7 +141,7 @@ public:
         if (op >= 0) {
           unsigned kind = op / 2;
           bool opening = !(op % 2);
-          (opening ? next.opens[kind] : next.closes[kind]).push_back(sites[&instruction]);
+          (opening ? next.opens[kind] : next.closes[kind]).push_back({sites[&instruction]});
         } else {
           auto effect = this->function(callee);
           if (!effect) return std::nullopt;
@@ -140,9 +157,9 @@ public:
       std::optional<Effect> suffix;
       for (unsigned i = 0; i < end->getNumSuccessors(); ++i) {
         auto next = block(end->getSuccessor(i));
-        if (!next || (suffix && !(*suffix == *next))) return std::nullopt;
+        if (!next) return std::nullopt;
         if (!suffix) suffix = next;
-        else suffix->pairs.insert(next->pairs.begin(), next->pairs.end());
+        else if (!suffix->merge(*next)) return std::nullopt;
       }
       if (!suffix) return std::nullopt;
       Effect result = then(prefix, *suffix);

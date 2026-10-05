@@ -6,6 +6,46 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Alternative scope sites in linked members (2026-10-05)
+
+The C++ resolver's scope analysis lost caller-held effects when a helper opened
+one scope on either branch at different instruction sites. The old linker
+reported zero joins and left the opener global. Its freshly emitted preemption
+and RCU programs both fail stock verification: their separately checked callers
+reach an unmatched enable/unlock because a global callee supplies no caller-held
+scope. This is an observed member-placement failure, not a verifier budget issue.
+
+The LLVM analysis now merges equal-depth effects while retaining alternative
+sites. Caller-held openers become static; balanced callers remain global.
+Unequal depths, CFG loops and recursion remain unresolved. Alternative pair
+combinations are placement candidates and can overapproximate correlated paths;
+they are not executed-pair counts or a proof. The branch fixture reports **4
+site pairs** (two preemption, two RCU), joining **2 function pairs**. Source
+bodies and stock verifier semantics are unchanged.
+
+Real **four-vCPU / 3-GiB KVM**, Linux **7.1.8+ #17**, LLVM **18.1.3**, guest
+libbpf **v1.8**, ordinary stock syscall-program loads: the old linked entries
+and ordinary Clang global controls reject; the new component object admits
+**2 programs / 4 fixture source members**, with **2 global / 2 static** members,
+**4 copies / duplication 1.0**. Loaded kernel FUNC records confirm that policy.
+Stock verification is **192 + 163 = 355 us**; accepted object-load wall time is
+**3.882 ms**, reported separately. The unmatched entry still rejects at its exit
+inside a disabled region. Straight-line/typed-boundary, alternative closer,
+unequal-depth, cycle, recursion and manifest-resolution host controls pass.
+The runner now consumes the tested compiler pair count instead of hard-coding it
+and labels load wall time accurately.
+
+Raw old/new objects, placement reports and stock logs are compressed at
+`results/lk-scope-branches-20261005.tar.gz`. Completed guest staging and host
+build outputs were removed; the single active runtime image/BTF remains.
+No deleted generator was restored/called and no kernel change was needed.
+
+**Programs loaded 2 / admitted fixture functions 4 (BusyBox gain 0) / per-call
+costs unmeasured / linked BusyBox composed 0**. This admission diagnostic does
+not execute the fixture. R's completed a306 result remains **14 clean running
+of 1,020**, separately; current matching-cohort linked execution, general L1
+import emission and unified linked publication remain open.
+
 ## Cached member pointee contracts (2026-10-05)
 
 The C++ assembler previously compared LLVM function ABIs before joining cached

@@ -12,7 +12,7 @@
 #include <unistd.h>
 
 static unsigned loaded, globals, statics;
-static uint64_t verification_ns;
+static uint64_t load_wall_ns;
 static void require(int ok, const char *why)
 {
     if (!ok) { fprintf(stderr, "LK_SCOPE_FAIL %s\n", why); exit(1); }
@@ -69,7 +69,7 @@ static struct bpf_object *check(const char *path, const char *selected, int acce
         require(count < 2, "program count");
         logs[count] = calloc(1, 1024 * 1024);
         require(logs[count] != NULL, "verifier log allocation");
-        require(!bpf_program__set_log_level(program, 6), "log level");
+        require(!bpf_program__set_log_level(program, 5), "log level");
         require(!bpf_program__set_log_buf(program, logs[count++], 1024 * 1024), "log buffer");
     }
     require(count != 0, "selected program exists");
@@ -89,25 +89,33 @@ static struct bpf_object *check(const char *path, const char *selected, int acce
     }
     require(accepted ? error == 0 : error < 0, "stock verdict");
     if (!accepted) { bpf_object__close(object); return NULL; }
-    loaded += count; verification_ns += elapsed;
+    loaded += count; load_wall_ns += elapsed;
     bpf_object__for_each_program(program, object) members(program);
     return object;
 }
-int main(void)
+int main(int argc, char **argv)
 {
+    require(argc == 2, "compiler pair count argument");
+    char *end;
+    unsigned long joined = strtoul(argv[1], &end, 10);
+    require(*argv[1] && !*end, "compiler pair count");
     setbuf(stdout, NULL);
     printf("LK_SCOPE_CPUS %ld\n", sysconf(_SC_NPROCESSORS_ONLN));
     printf("LK_SCOPE_LIBBPF %s\n", libbpf_version_string());
     check("/baseline.o", "lk_scope_entry", 0);
     check("/baseline.o", "lk_rcu_entry", 0);
+    if (!access("/before.o", F_OK)) {
+        check("/before.o", "lk_scope_entry", 0);
+        check("/before.o", "lk_rcu_entry", 0);
+    }
     struct bpf_object *positive = check("/default.o", NULL, 1);
     check("/unbalanced.o", NULL, 0);
     require(loaded == 2 && globals == 2 && statics == 2, "admitted source totals");
     printf("LK_SCOPE_PASS programs_loaded=%u active=%u admitted_members=%u global=%u static=%u "
-           "joined_pairs=2 member_copies=4 duplication=1.0 verification_ns=%llu "
+           "joined_pair_candidates=%lu member_copies=4 duplication=1.0 load_wall_ns=%llu "
            "execution=not_run per_call_cost=unmeasured composed_count=0\n",
            loaded, loaded, globals + statics, globals, statics,
-           (unsigned long long)verification_ns);
+           joined, (unsigned long long)load_wall_ns);
     bpf_object__close(positive);
     return 0;
 }

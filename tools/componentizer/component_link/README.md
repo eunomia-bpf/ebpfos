@@ -106,6 +106,13 @@ preemption/RCU effects are static regardless of whether `--scope-joins` is
 requested; that option only writes
 placement evidence. Program roots and typed component exports remain global
 boundaries, so an unmatched scope at a boundary still faces stock rejection.
+Equal-depth branches retain alternative opener/closer sites instead of making
+the member unresolved solely because site identities differ. Pair combinations
+are placement candidates; correlated alternatives can overapproximate feasible
+pairs. They are not an execution count or a proof. `test-scope-effects.py
+--inventory SCOPE-INVENTORY --out RESULTS` checks both alternatives and unresolved
+unequal depths, loops and recursion. `test-scope-policy.py` accepts `--source`
+and `--expected-joins` for the branch fixture; default controls retain two pairs.
 Cycles, unequal exits and unmodelled native effects remain unresolved. ELF
 visibility is explicitly default: libbpf otherwise demotes hidden globals to static, including Linux IR
 definitions. The linker updates debug linkage to match the selected policy.
