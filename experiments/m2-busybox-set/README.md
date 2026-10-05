@@ -12,6 +12,18 @@ here consumes outcome tables and execution logs for reporting. It does not
 generate or rewrite source, IR or BPF objects. L1 direct entries are the
 runtime path; ftrace redirection remains a diagnostic.
 
+## Refreshing retained native inputs
+
+`measure-pin.py` captures the compiler table, cut inventory and source cohort
+before booting, then retains those copies with the result. It traces the new
+native image and reloads unchanged real-entry objects; this compatibility
+control does not compose or execute their source bodies.
+`refresh-pin.py --force-native-link` regenerates native BTF after an encoder
+change by removing the owned build's `vmlinux.unstripped` target. Removing
+stripped `vmlinux` only copies the cached BTF. `--linker ld.lld` can freeze a
+baseline without the later native-variable metadata plugin; the default uses
+the committed plugin wrapper. Record the encoder and linker used with the pin.
+
 ## Round interface
 
 R owns the build and execution pipeline. The measurement reporter consumes

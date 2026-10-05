@@ -52,6 +52,10 @@ def main():
     parser.add_argument('--pin', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--linker', default=str(ROOT / 'scripts/lld-native-vars.sh'),
+                        help='native linker command; use ld.lld to exclude the metadata plugin')
+    parser.add_argument('--force-native-link', action='store_true',
+                        help='regenerate native BTF after changing the pahole encoder')
     args = parser.parse_args()
     work, pin, raw = args.work.resolve(), args.pin.resolve(), args.out.resolve()
     pin.mkdir(parents=True, exist_ok=True)
@@ -61,9 +65,13 @@ def main():
         text=True).strip()
     source = refresh_source(work, commit, raw)
     build = work / 'build'
+    if args.force_native_link:
+        # Removing the stripped vmlinux only copies cached native BTF. Force
+        # its upstream link target instead when the encoder has changed.
+        (build / 'vmlinux.unstripped').unlink(missing_ok=True)
     make = ['nice', '-n', '10', 'make', '-C', source, f'O={build}', 'LLVM=1',
             'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh'),
-            'LD=' + str(ROOT / 'scripts/lld-native-vars.sh')]
+            'LD=' + args.linker]
     run([*make, 'olddefconfig'], raw / 'config.log')
     run([*make, f'-j{args.jobs}', 'bzImage'], raw / 'build.log')
 

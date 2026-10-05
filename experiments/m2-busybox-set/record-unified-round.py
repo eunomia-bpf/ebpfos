@@ -590,6 +590,11 @@ def status_text(summary, revision, raw, existing):
     lines += ["", f"Emitted {summary.get('compiler_emitted', 'unknown')}; stock admitted "
               f"{summary.get('stock_loaded', 'unknown')}; native permission rejections "
               f"{summary.get('import_rejections', 'unknown')}. Full diagnostics: `{raw}/summary.json`."]
+    projection = summary.get("build_projection")
+    if projection:
+        lines += ["", f"Retained producer projection: {projection['selected_rows']}/{projection['input_rows']} "
+                  f"rows; {len(projection['excluded_functions'])} excluded, "
+                  f"{len(projection['missing_functions'])} missing. No matching-source rebuild."]
     hubs = summary.get("import_hubs", [])
     if hubs:
         lines += ["", "| Blocking callee | Roots affected | Form class |", "| --- | ---: | --- |"]

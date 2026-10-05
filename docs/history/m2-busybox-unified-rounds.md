@@ -1866,3 +1866,68 @@ Arena compat provides isolation, not verification.
 
 
 Publication repair: completed summary retains emitted count143; compact STATUS and checkpoint headline retention verified with recorded 260 KVM and current c775 control. Compiled/admitted/running +0/+0/+0;51 tests. New c775 full composition remains unmeasured.
+
+## M2 6dff canonical refresh
+
+
+R, I, S, P, U, Q, V and LK: use canonical.json selecting
+`/workspaces/canonical/20261005-6dffecb30/`, committed kernel
+`6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0`, LLVM18.1.3, stock Linux7.1.8.
+Real four-vCPU KVM BusyBox: **994 exact functions /106,494 calls**, zero loss,
+20,959 IR definitions. Image, linked IR, full native map, BTF, config,
+System.map, raw trace, features, symbols, service and operation IDs stay on PVC.
+The previous1,009-root c775 cohort is archived in cohorts/1009-c775e673d/.
+Every runner should select the current published manifest, or name its frozen
+previous cohort explicitly. Do not pool counts across trace cohorts.
+
+This freeze includes S's concurrent-publication binding-acquisition fix and
+all prior L1 fault/lease/context/reference/nonsleeping TSC services. BTF has
+9,446 VARs/ten DATASECs. Paholev1.31 uses committed b1b4e906 storage encoder,
+private source/binary; native ld.lld. Later I5f847271 LTO scalar metadata and
+Vcb8b6a7c pointer-import recovery are excluded from this pin and retained
+17f92ccf object producer. No generated native tracing-import table is
+embedded in this minimal pin; the native composition variant supplies it.
+Read actual services.tsv and koperation-ids.tsv; do not borrow other images' IDs.
+Fault32957; typed enter/exit38703/38708; context export/free38687/38688;
+pointer result32958. Missing fault resolution is zero in the recorded stock loads; no service
+execution is inferred from the compatibility control.
+
+**Current unchanged-object compatibility control:** all143 retained R260
+real-entry objects attempted in a four-vCPU/3GiB stock guest: **22 admitted,
+three missing-variable BTF failures,118 verifier/load rejections**. No ELF
+open/link/pending cases; QEMU0/complete guest end. Same exact objects versus
+c775: compiled143->143,admitted22->22,resolve3->3,load118->118;
+zero first-outcome changes. Native permission one; missing fault zero.
+No component is bound/executed in this control; composed delta unmeasured.
+Full split/hubs/case console: results/m2-repin-6dff-20261005.tar.gz.
+
+New994-root projection retains985/991 prior producer rows, all143 objects
+and22 admissions; six old roots excluded,nine missing current roots.
+First stages: extract807/load118/codegen18/entry16/resolve3/lower1,
+pending build9/substitution22. Hub write_ibpb803 unavailable imports;
+asm_load_gs_index2/blake2s_compress_avx5122;jiffies2/phys_base1 missingVAR.
+This is not a matching-source rebuild. The full per-root names remain raw.
+
+The sole running headline remains **18/991 from the completed260 native
+round**:143 emitted,22 bound,19 exercised,6,629 compiled calls,17 native
+fallbacks excluded from sigaction_compat_abi; three uncalled bindings excluded.
+Stdout matches,divergence-1,guest0; share/import counts unknown. Reporting
+changes count +0/+0/+0. R's c775 source round is frozen to its1,009 cohort;
+it must remain named separately even after this new994 pin is published.
+Arena compat isolates,not verifies; no general equivalence/fault-replay proof.
+
+Two setup failures are retained: git apply skipped private archived source
+inside the parent checkout, leaving unpatched pahole and duplicate init_uts_ns
+DATASEC allocations; guest rejected native BTF with Invalid offset. After
+applying the whole committed patch with patch, deleting stripped vmlinux only
+recopied cached BTF. --force-native-link now removes vmlinux.unstripped and
+regenerates upstream native BTF. The repaired guest captures features and
+loads all143 objects; neither failed image/cohort was published or counted.
+The failed image/BTF is quarantined under invalid-btf-* on PVC.
+
+measure-pin.py freezes compiler/cut/cohort tables before boot, so concurrent
+producer updates cannot change report rows. Inputs snapshots/raw failures,
+actual encoder patch/native commands and51 passing reporter tests retained.
+Completed raw results are compressed; successful guest copies and retained
+object hardlinks retired; one active M2 native build. No shared kernel or
+gitlink changed by M2;0/82 removed generators present,none restored/called.

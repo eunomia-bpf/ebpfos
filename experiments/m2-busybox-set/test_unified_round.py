@@ -47,6 +47,9 @@ class UnifiedReportTest(unittest.TestCase):
                        import_hubs=[{"callee": f"callee{i}", "functions": 5,
                                      "failure": "unavailable_native_import"} for i in range(20)],
                        python_restoration={"present": 0, "removed_python_paths": 82})
+        summary['build_projection'] = {'selected_rows': 1, 'input_rows': 2,
+                                       'excluded_functions': ['old_root'],
+                                       'missing_functions': ['new_root']}
         summary["first_stage_counts"].update({"pending_build": 1, "pending_open": 2,
                                              "pending_load": 3, "pending_substitute": 4})
         existing = "# Measurement\n\nCanonical pin\n\n<!-- UNIFIED_ROUND_BEGIN -->\nold\n<!-- UNIFIED_ROUND_END -->\n"
@@ -56,6 +59,7 @@ class UnifiedReportTest(unittest.TestCase):
             self.assertIn(f"| {stage} | 1 |", text)
         self.assertIn("| pending | 10 |", text)
         self.assertIn("Emitted 2; stock admitted 1", text)
+        self.assertIn("No matching-source rebuild", text)
         self.assertIn("callee0", text)
         self.assertNotIn("callee19", text)
 

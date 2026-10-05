@@ -27,6 +27,20 @@ def main():
     pin, work, raw = args.pin, args.work, args.out
     work.mkdir(parents=True, exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
+    # R may advance its tables while the guest boots; reports must use the
+    # same root identities and cut inventory that the loader consumed.
+    inputs = raw / 'inputs'
+    inputs.mkdir(exist_ok=True)
+    for name in ('build', 'cut_functions', 'cut_bindings'):
+        target = inputs / (name.replace('_', '-') + '.tsv')
+        shutil.copyfile(getattr(args, name), target)
+        setattr(args, name, target)
+    manifest = json.loads(args.canonical_manifest.read_text())
+    shutil.copyfile(args.canonical_manifest.parent / manifest['functions'],
+                    inputs / 'canonical-executed.tsv')
+    manifest['functions'] = 'canonical-executed.tsv'
+    args.canonical_manifest = inputs / 'canonical.json'
+    args.canonical_manifest.write_text(json.dumps(manifest, indent=2) + '\n')
 
     def run(argv, log):
         print('START ' + log, flush=True)
