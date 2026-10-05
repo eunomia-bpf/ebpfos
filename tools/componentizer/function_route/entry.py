@@ -20,7 +20,7 @@ from field_contract import contract as infer_field_contract, stage_store
 
 def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
                 nullable_checked_pointers=True, output_contract=None,
-                identity_result_arg=None):
+                identity_result_arg=None, address_args=()):
     pair_result = ret == 'struct ebpfos_route_pair64'
     if pair_result and (output_contract or identity_result_arg is not None):
         raise ValueError(f'{symbol}: pair result cannot share an output contract')
@@ -69,7 +69,7 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
     needed = set()
     nullable = set()
     for index, (param, arg) in enumerate(zip(params, args)):
-        if '*' not in arg:
+        if '*' not in arg or index in address_args:
             continue
         if output_contract and index == output_contract[0]:
             continue
@@ -229,6 +229,13 @@ def build_entry(ir, symbol, ret, args, needed_pointer_args=None,
                     f'  br i1 %nonnull{index}, label %arg_ok{index}, label %fallback',
                     f'arg_ok{index}:',
                 ]
+            value = f'%a{index}'
+        elif index in address_args:
+            out += [
+                f'  %p{index} = getelementptr i64, ptr %ctx, i64 {index}',
+                f'  %v{index} = load i64, ptr %p{index}, align 8',
+                f'  %a{index} = inttoptr i64 %v{index} to ptr',
+            ]
             value = f'%a{index}'
         elif '*' in arg:
             value = 'null'
@@ -438,6 +445,8 @@ def main():
                         help='measured guest CPU features for boot-patched alternatives')
     parser.add_argument('--x86-plugin', type=Path,
                         help='P x86 lowering after section and machine passes')
+    parser.add_argument('--address-plugin', type=Path,
+                        help='identify address-only pointer arguments with LLVM use analysis')
     parser.add_argument('symbol')
     args = parser.parse_args()
     if bool(args.indirect_plugin) != bool(args.native_addresses):
@@ -477,6 +486,14 @@ def main():
             '-passes=p-x86-lower,p-x86-aggregate-imports,verify',
             str(x86_input), '-o', str(source_abi))
     ir = subprocess.check_output(['llvm-dis', '-o', '-', str(source_abi)], text=True)
+    address_args = ()
+    if args.address_plugin:
+        report = subprocess.check_output(
+            ['opt', '-load-pass-plugin=' + str(args.address_plugin.resolve()),
+             '-passes=ebpfos-route-address-arguments', '-disable-output',
+             str(source_abi)], text=True)
+        (work / 'address-arguments.json').write_text(report)
+        address_args = json.loads(report).get(args.symbol, ())
     entry = work / 'function-entry.ll'
     helper = work / 'function-output.bc'
     arg_helper = work / 'function-args.bc'
@@ -504,7 +521,7 @@ def main():
             raise ValueError(f'{args.symbol}: field contract disagrees with source or BTF')
     entry.write_text(build_entry(ir, args.symbol, ret, params, needed_pointer_args,
                                  args.nullable_checked_pointers, output_contract,
-                                 identity_result_arg))
+                                 identity_result_arg, address_args))
     source_ir = work / 'function-source.ll'
     source_body = export_source_body(
         stage_store(ir, args.symbol, field_contract) if field_contract else ir,

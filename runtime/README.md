@@ -216,6 +216,16 @@ lowering, using its usual `P_X86_TABLE` environment. The volatile register-MOV
 rule preserves the selected integer value; memory clobbers and other volatile
 instruction streams retain their existing lowering. The four-vCPU composed
 result is in [composed-section-entry.md](composed-section-entry.md).
+For pointer arguments used only as numeric addresses, build
+`tools/componentizer/function_route/address_arguments.cpp` as an LLVM pass
+plugin and pass it with `entry.py --address-plugin PATH`. Its use analysis
+follows pointer offsets and integer address calculations, rejecting memory
+access, pointer escape and conversion back to a memory pointer. The entry
+passes the original call-frame bits to the unchanged source, including null;
+other live pointer arguments keep their typed accessors. The stock verifier
+checks the resulting scalar arithmetic and every remaining memory access.
+The real-argument KVM result and build command are in
+[composed-address-entry.md](composed-address-entry.md).
 Its output still passes through the stock verifier. Root loads,
 seals, and publishes that provider with the existing IRQ ABI.
 `entry.py --nullable-checked-pointers` lets a source body receive null through
