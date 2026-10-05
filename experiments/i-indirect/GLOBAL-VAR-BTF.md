@@ -303,3 +303,64 @@ This image fix moves **compiled/admitted/composed/clean running +0/+0/+0/+0**
 and paired diagnostic resolution **3 -> 0**. Successive completed R rounds
 move **143/22/22/18 -> 747/19/19/16**; different cohort/compiler/authority
 preclude attributing that movement to this encoder.
+
+## Initialized flexible-array storage
+
+The upstream encoder now emits a VAR for an initialized flexible-array object
+whose real ELF allocation is larger than its nominal DWARF/BTF struct prefix.
+It requires the exact name, section and address of an allocated STT_OBJECT, a
+last zero-length array at the prefix end, integral tail elements and an extent
+within the actual ELF section. The struct's genuine type stays unchanged;
+only its DATASEC allocation records the real ELF size. Discarded allocations,
+ambiguous statics, undersized objects and unbacked aliases remain omitted.
+
+On the Step 36 native ELF, VARs move **9,451 -> 9,454**, with no removed names:
+
+| Variable | BTF prefix bytes | ELF allocation bytes | Section |
+| --- | ---: | ---: | --- |
+| init_mm | 1,216 | 1,224 | .data |
+| init_struct_pid | 128 | 144 | .data |
+| bpf_empty_prog_array | 16 | 40 | .bss |
+
+The default production encoder reproduces the exact detached BTF SHA256
+loaded successfully by the stock kernel in **four-vCPU/2-GiB KVM**:
+59,190 types, 9,454 VARs, ten DATASECs, zero overlaps, BTF_LOAD status zero.
+This metadata probe attaches or executes no compiled providers.
+
+The C++ native-global import pass also accepts an extended LLVM allocation
+only when this exact VAR has one matching DATASEC extent and a valid flexible
+tail. Its emitted import keeps the genuine prefix type. The old pass rejects
+the positive fixture with `native_global_btf_storage_mismatch: extended`;
+the fixed pass compiles it through BPF codegen. A different, shorter image
+allocation remains rejected. Eight targeted metadata/semantic regressions and
+the existing native-global import regression pass; product-path Python/regex
+added or restored **0 / 0**.
+
+R's in-progress 994-root `r-unified-6dff-20261005` round has already built its
+native image with the default encoder: **61,910 types / 9,460 VARs / ten
+DATASECs / zero overlaps**. Its actual embedded BTF includes all three
+extended allocations. Image SHA256:
+`fe1c96e094658c523ae17f3883a434447fa567cd4a10b4c72145873c7e09fbd1`.
+That round's route plugin was built before this import change; a later round
+must rebuild the plugin for units retaining extended LLVM definitions.
+Program resolution and composition for that round are still **unmeasured**.
+
+M2's separately published unchanged-747-object control already drops missing
+variable first failures **38 -> 12**, with admitted **19 -> 19** and no
+composition test. The newly supplied `init_mm` covers the first names of five
+more c775 rows; later verifier/admission results remain unknown. Remaining
+missing names include genuinely unallocated linker boundaries and globals
+whose optimized ELF storage is smaller than their old C debug type; this
+change does not invent their extent or replace their type.
+
+Raw commands, identities, exact allocation inventories, regression logs and
+stock guest console are archived in
+**`results/i-flexible-var-btf-20261005.tar.gz`**. The experimental encoder,
+detached BTF and completed guest are retired; only the production encoder,
+small plugin cache and host fixtures remain. The original 44 missing-native-
+address compiler failures remain cleared (`native_identity_summary` for the
+active R image: 5,232 resolved / 69 renamed / zero unavailable).
+
+Measured movement in this metadata step is **compiled +0 / admitted +0 /
+composed +0 / clean running +0**; latest completed unified result remains
+**747 / 19 / 19 / 16**. A fresh-image unified effect remains pending.

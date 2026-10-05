@@ -1,5 +1,5 @@
 diff --git a/btf_encoder.c b/btf_encoder.c
-index 03bc3c7..0249520 100644
+index 03bc3c7..f806c39 100644
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
 @@ -271 +271 @@ static int btf_var_secinfo_cmp(const void *a, const void *b)
@@ -63,10 +63,33 @@ index 03bc3c7..0249520 100644
 @@ -2123,0 +2177,2 @@ int btf_encoder__encode(struct btf_encoder *encoder, struct conf_load *conf)
 +	btf_encoder__prefer_defining_variable_types(encoder);
 +
-@@ -2366,0 +2422,40 @@ bool variable_in_sec(struct btf_encoder *encoder, const char *name, size_t shndx
+@@ -2366,0 +2422,73 @@ bool variable_in_sec(struct btf_encoder *encoder, const char *name, size_t shndx
 +/* Never describe discarded objects or pre-LTO allocation sizes as VARs. */
++static size_t variable_flexible_element_size(struct btf *btf, uint32_t id)
++{
++	int resolved = btf__resolve_type(btf, id);
++	if (resolved <= 0)
++		return 0;
++	const struct btf_type *type = btf__type_by_id(btf, resolved);
++	if (!btf_is_struct(type) || !btf_vlen(type))
++		return 0;
++	unsigned last = btf_vlen(type) - 1;
++	if (btf_member_bitfield_size(type, last) ||
++	    btf_member_bit_offset(type, last) != (uint64_t)type->size * 8)
++		return 0;
++	resolved = btf__resolve_type(btf, btf_members(type)[last].type);
++	if (resolved <= 0)
++		return 0;
++	const struct btf_type *tail = btf__type_by_id(btf, resolved);
++	if (!btf_is_array(tail) || btf_array(tail)->nelems)
++		return 0;
++	int64_t size = btf__resolve_size(btf, btf_array(tail)->type);
++	return size > 0 ? size : 0;
++}
++
 +static const char *variable_storage_name(struct btf_encoder *encoder, const char *name,
-+                                        size_t section, uint64_t offset, size_t size,
++                                        size_t section, uint64_t offset, size_t *size,
++                                        size_t flexible_element,
 +                                        bool scoped, bool allow_alias, bool *alias)
 +{
 +	uint32_t index, shndx;
@@ -84,7 +107,17 @@ index 03bc3c7..0249520 100644
 +		if (!scoped && allow_alias && !strcmp(symbol, name) && !sym.st_size &&
 +		    strcmp(encoder->secinfo[section].name, PERCPU_SECTION))
 +			named_alias = true;
-+		if (sym.st_size != size)
++		if (sym.st_size > *size && flexible_element && !strcmp(symbol, name) &&
++		    sym.st_size <= UINT32_MAX &&
++		    !((sym.st_size - *size) % flexible_element) &&
++		    offset <= encoder->secinfo[section].sz &&
++		    sym.st_size <= encoder->secinfo[section].sz - offset) {
++			/* A defining flexible array can extend the nominal DWARF
++			 * prefix. Preserve its type; describe only the real ELF extent. */
++			*size = sym.st_size;
++			return symbol;
++		}
++		if (sym.st_size != *size)
 +			continue;
 +		allocation = true;
 +		if (!strcmp(symbol, name))
@@ -104,21 +137,23 @@ index 03bc3c7..0249520 100644
 +	return scoped && !ambiguous ? unique : NULL;
 +}
 +
-@@ -2388,0 +2484 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
+@@ -2388,0 +2517 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
 +		bool scoped = !var->top_level;
-@@ -2410 +2506,2 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
+@@ -2410 +2539,2 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
 -		if (!var->top_level || var->artificial || var->scope != VSCOPE_GLOBAL)
 +		if ((scoped && !(encoder->encode_vars & BTF_VAR_GLOBAL)) ||
 +		    var->artificial || var->scope != VSCOPE_GLOBAL)
-@@ -2476,0 +2574,21 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
+@@ -2476,0 +2607,23 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
 +		const struct btf_type *storage_type = btf__type_by_id(encoder->btf,
 +							   var->ip.tag.type + encoder->type_id_off);
 +		bool allow_alias = btf_is_int(storage_type) &&
 +			!strncmp(btf__name_by_offset(encoder->btf, storage_type->name_off),
 +				 "__ebpfos_llvm_scalar_i", strlen("__ebpfos_llvm_scalar_i"));
 +		bool alias;
++		size_t flexible_element = variable_flexible_element_size(encoder->btf,
++				var->ip.tag.type + encoder->type_id_off);
 +		const char *storage_name = variable_storage_name(encoder, name, shndx, addr,
-+							      size, scoped, allow_alias, &alias);
++							      &size, flexible_element, scoped, allow_alias, &alias);
 +		if (!storage_name) {
 +			fprintf(stderr, "Ignoring variable '%s': DWARF has no matching ELF storage\n", name);
 +			continue;
@@ -132,7 +167,7 @@ index 03bc3c7..0249520 100644
 +			return -1;
 +		}
 +
-@@ -2501,0 +2620,6 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
+@@ -2501,0 +2655,6 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
 +		/* Do not add a second DATASEC allocation for this scalar alias.
 +		 * Its exact ELF backing allocation was checked above. Per-CPU
 +		 * aliases are never accepted, so membership is not lost. */

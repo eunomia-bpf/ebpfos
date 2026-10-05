@@ -79,6 +79,35 @@ public:
   }
 };
 
+// A flexible-array definition can occupy more bytes than sizeof its genuine
+// C/BTF prefix. Accept that allocation only when the matching image records
+// exactly this VAR's real DATASEC extent and a whole number of tail elements.
+static bool flexibleAllocation(const ebpfos::BTF &image, unsigned variable,
+                               uint64_t bytes) {
+  auto *type=image.type(image.strip(image.type(variable)->type));
+  if (!type || !btf_is_struct(type) || !btf_vlen(type) || bytes<=type->size)
+    return false;
+  unsigned last=btf_vlen(type)-1;
+  if (btf_member_bitfield_size(type,last) ||
+      btf_member_bit_offset(type,last)!=uint64_t(type->size)*8) return false;
+  auto *tail=image.type(image.strip(btf_members(type)[last].type));
+  if (!tail || !btf_is_array(tail) || btf_array(tail)->nelems) return false;
+  auto element=btf__resolve_size(image.data,btf_array(tail)->type);
+  if (element<=0 || (bytes-type->size)%uint64_t(element)) return false;
+  unsigned allocations=0;
+  for (unsigned id=1;id<btf__type_cnt(image.data);id++) {
+    auto *section=image.type(id);
+    if (!btf_is_datasec(section)) continue;
+    auto *values=btf_var_secinfos(section);
+    for (unsigned index=0;index<btf_vlen(section);index++)
+      if (values[index].type==variable) {
+        if (values[index].size!=bytes) return false;
+        ++allocations;
+      }
+  }
+  return allocations==1;
+}
+
 struct NativeGlobals : PassInfoMixin<NativeGlobals> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     const char *addresses=std::getenv("EBPFOS_NATIVE_ADDRESSES");
@@ -131,7 +160,7 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
       auto ids=image.find(BTF_KIND_VAR,global.getName());
       if (ids.size()==1) {
         auto size=btf__resolve_size(image.data,image.type(ids.front())->type);
-        if (size>=0 && uint64_t(size)!=bytes)
+        if (size>=0 && uint64_t(size)!=bytes && !flexibleAllocation(image,ids.front(),bytes))
           report_fatal_error(Twine("native_global_btf_storage_mismatch: ")+global.getName());
       }
       if (!unit) unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS native globals",true,"",0);
