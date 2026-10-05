@@ -57,6 +57,45 @@ implemented`, init panic, QEMU exit 0), so its nonzero driver status is
 retained. All individual case decisions precede that failure.
 **Selected cohort: 891 compiled / 221 admitted; (a)/(b)/(c) 101/56/513.
 V selected admission gain: 0. No composed BusyBox rerun or gain claimed.**
+Arena scratch provides isolation, not verification of kernel-object accesses;
+no arena compat result is counted as a new type recovery admission.
+
+The remaining dynamic frame is now repaired at its origin in the generic
+[defined-call ABI lowering](../../tools/componentizer/arena_abi_pass.cpp).
+Adding an argument-decoding prologue previously left original static allocas
+in the second block. LLVM's inliner then generated a dynamic frame and stack
+snapshots. The clone now moves only allocations that were static in the
+original entry to the new prologue; variable-size and originally conditional
+allocations retain their placement. The [regression](../../tools/componentizer/test_abi_static_alloca.py)
+checks both cases, emits BPF, and compares 100,000 native inputs. It is part
+of the aggregate differential suite.
+
+A same-input control/candidate for `ksys_mmap_pgoff` isolates this eight-line
+ABI change: control stops at unsupported dynamic stack allocation; candidate
+compiles and has no `callx`, R11, or invalid terminal section. Its real KVM
+load admits **0/1**, stopping at missing extern BTF for
+`__ebpfos_packed_vm_mmap_pgoff`. Together with the preceding 29-object
+census, **all 30 targeted retries emit valid forms, and 0 are admitted**.
+No failed candidate replaces a selected object. This is a focused compiler
+form result; the current frozen selection exposes 88 emitted-form first
+barriers after map normalization, so it is not a claim that every selected
+object's forms have been repaired.
+
+The eight newly exposed (a) rows were also compiled with the same typed-entry
+pipeline and cached compiler plugins: **8 compiled / 0 admitted**. Across
+**all 101 current (a) rows**, typed entries compile **100 and admit 0**;
+next decisions are **21 (a), 37 (b), 42 (c), and one codegen failure**.
+The [fresh 670-row table](cut-decision-table-pinned891-221-20261005.tsv)
+includes these actual typed guest diagnostics and every fresh full-load
+terminal. The empty object's `LOAD_RESULT 0` is a class (c) loader result,
+not admission. Its lack of any loadable program is recorded by M2's existing
+source audit.
+
+Compiler form integration was committed and pushed as `81e40e4b`; the ABI
+control/candidate, updated typed cases, and nine-batch full-load evidence are
+in `results/v-type-lowering-20261004/` (compressed in place when complete).
+**After the ABI change, selected counts remain 891 compiled / 221 admitted;
+(a)/(b)/(c) 101/56/513, with zero V admission or composed gain.**
 
 ## Current pinned-image cut and terminal-form retry (2026-10-04)
 

@@ -81,6 +81,11 @@ unchanged. `--no-dead-stackframes` supplies a control. The final stack pass
 defaults to HEAD independently of `--pass-revision`, like the intrinsic
 retry passes; `--dead-stackframes-revision` or `--dead-stackframes-plugin`
 pins it explicitly.
+Defined-call ABI packing keeps original entry-block fixed allocations in the
+new argument-decoding prologue. Leaving them in the cloned body would make
+LLVM treat them as dynamic and introduce stack snapshots during inlining.
+Variable-size and originally conditional allocations keep their original
+placement.
 After every successful codegen path, `normalize_map_exports.py` exports all
 live map definitions in `.maps`/`maps` through ELF symbol binding and BTF VAR
 storage linkage. LLVM internalization can make these definitions local;

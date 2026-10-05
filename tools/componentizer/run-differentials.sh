@@ -40,6 +40,7 @@ plan/test_asm_xchg.py
 sections/test.py
 sections/test_alternative.py
 plan/test_dead_stackframes.py
+test_abi_static_alloca.py
 plan/test.py
 imports/test_machine_lower.py
 whole_kernel/test_cut.py

@@ -238,6 +238,14 @@ public:
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(packed, old, values,
                         CloneFunctionChangeType::LocalChangesOnly, returns);
+      // Adding the argument prologue must not turn the original entry's
+      // fixed allocations into dynamic frames. They already execute once
+      // per invocation, and their constant sizes need no decoded arguments.
+      for (Instruction &instruction : old->getEntryBlock())
+        if (auto *allocation = dyn_cast<AllocaInst>(&instruction))
+          if (allocation->isStaticAlloca())
+            cast<AllocaInst>(values[allocation])->moveBefore(
+                &*prologue->getFirstInsertionPt());
       // The source may be memory(none); its packed ABI reads the frame.
       packed->setMemoryEffects(old->getMemoryEffects() |
                               MemoryEffects::argMemOnly(ModRefInfo::Ref));
