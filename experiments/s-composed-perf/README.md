@@ -17,6 +17,101 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Bind per-CPU pointer return storage at publication (2026-10-05)
+
+Kernel **`09ec4fd40`** binds the selected result channel's immutable per-CPU
+array anchor into the published role. Entry selects the current CPU's value
+with `this_cpu_ptr`, after the existing scope pins that CPU, instead of an
+indirect `map_lookup_elem` call with key zero on every invocation. Publication
+already checks the one-entry PERCPU_ARRAY, exact native BTF pointee, field
+layout and ownership metadata. The admitted program and RCU epoch retain the
+map and its storage. This is a data binding; no code cache, verifier change,
+new admission check or compiler-generated signature case is introduced.
+Pointer capture, reference destruction/transfer, first faults, steps,
+publication retry, drain and rollback are unchanged.
+
+The complete suite initially exposed a separate entry-selection regression:
+the shared tagged-export selector treated an untagged RAW_TRACEPOINT context
+root named `ebpfos_function_entry` as a native typed export, rejecting its
+publication with **EPROTOTYPE**. S's preceding retained variant did not have
+that selector. Legacy-name recognition now applies to TRACING exports;
+explicitly tagged exports still face every existing contract check. The
+failed #89 guest is retained; corrected **#90** passes the entire suite.
+
+**Correctness, real four-vCPU KVM:** 50 positive stock loads and seven expected
+verifier rejections; exact borrowed/owned/NULL pointer results, stale-channel
+cleanup, wrong-map faults, ownership, continuations and stale rollback pass.
+Three parallel checks each execute **262,144** calls with zero errors or
+active leases. Held-call drains are **179.279–200.067 ms**, plus owned-result
+drain **201.809 ms**, with the existing 150 ms assertion unchanged. Guest and
+canonical signature models both remain **976/1,031 (+0)**: 28 non-struct
+pointer returns, nine aggregate returns and 18 missing FUNCs. A model pass
+is not stock program admission or a BusyBox running function.
+
+Each complete-bridge guest has **262 stock loads**, three diagnostic functions
+bound and exercised, **12,000 ordinary compiled / zero ordinary fallback**
+calls, 7,000 intentional pre-entry fallbacks, byte-identical native results,
+zero active leases and **no attach links**. Each timing provider accounts
+for 1,622,016 exact entries. The two candidate guests also pass 128 scalar and
+128 pointer replacements with two concurrent callers; pointer totals are
+**24,730,000 / 22,324,000**, scalar **55,114,000 / 46,479,000**, each with exact
+provider entries and zero mismatches, ordinary fallback or active calls.
+
+**HPET paired medians, ns/call:**
+
+| Complete LLVM bridge | Control #87 | Control repeat | Candidate #90 | Candidate repeat | Control afterward |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Scalar | 31.597 | 30.774 | 33.134 | 31.025 | 36.595 |
+| Packed by-value arguments | 57.873 | 57.079 | 51.662 | 51.568 | 54.050 |
+| Native pointer oracle | 3.409 | 3.745 | 4.047 | 4.300 | 4.302 |
+| Pointer return | **68.080** | **63.772** | **71.806** | **64.828** | **65.849** |
+
+The pointer run-median summary moves **65.849 -> 68.317 ns (+2.468 ns)**.
+Ranges overlap substantially and some paired tails include host scheduling
+outliers; **no causal speedup or regression is established**. The change
+removes the indirect lookup structurally but does not demonstrate lower
+complete-call cost. The packed control also moves despite not using a
+pointer channel. All samples are retained: eight checked sub-batches,
+paired 16,384/32,768 calls, two warmups and 31 retained pairs per path; HPET
+is checked before and after, with no TSC timing.
+
+On that same #90 image, isolated stage medians are gate/epoch **8.861 ns**,
+invocation accounting **10.983 ns**, stock callbacks indirect/direct
+**3.559/3.841 ns**, step/result scope **4.218 ns**, and held JIT **5.082 ns**.
+These are separate loops, **not additive attribution**. Argument marshalling,
+call-site transfer and return are not individually isolated. Complete tiny
+native-slot paths measure **25.024 ns raw / 44.473 ns checked context**;
+typed global/context leases **28.727/45.716 ns**. Native and in-program tiny
+linked controls are **6.423/4.598 ns**; this is a different body from the
+historical 13–14 ns in-program call. The boundary still costs materially more.
+
+**R / I:** the [native typed-export binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+lease/fault API, opaque call storage and exact typed-pointer channel are
+unchanged. The new anchor is private kernel layout, bound before publication
+and retained through old epochs; do not bind the publication CPU's value.
+Rebuild private-layout diagnostic consumers with matching kernel headers.
+
+**Latest end-to-end BusyBox result, cited:** R's frozen dd9ff full round has
+**761 built / 18 admitted and bound / 17 exercised / 16 clean**, zero accepted
+reload/bind failures and **17 native fallbacks**, with identical output. The
+earlier S 6dff subset rebuilt with `8975dffb` has **19 bound / 17 exercised and
+clean / zero failures and fallbacks**. This L1 step changes those counts by
+**+0**; it restores one rejected diagnostic raw-root publication. Include the
+unused-pointer compiler rule in R's next full build rather than treating
+these frozen fallbacks as a new kernel capability requirement.
+
+Linux **7.1.8**, LLVM/LLD **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO,
+four vCPUs / 3 GiB / KVM. Stock verifier/BTF decoder and compiler/provider
+identities are retained in **`results/s-pointer-channel-binding-20261005.tar.gz`**,
+with all raw logs, the initial rejection, configuration, executed patch and
+native entry disassembly. Candidate image SHA-256:
+`08ded2a0484e4f7fe5953040dc391c88acdb3d2a7630e5a879dbcb9172122a78`.
+One S source/build variant is reused; completed results are compressed,
+comparison images are deleted, and images/IR remain outside results.
+The archive has 74 files / 349,099 bytes, SHA-256
+`b52973564367f3c11febf434a3dd2174a7a6cebdfa6b6eb95c1fcdc8af73e80f`;
+every archived file was byte-verified before removing its uncompressed copy.
+
 ### Direct-slot publication retry without native fallback (2026-10-05)
 
 Kernel **`636e0e8a3`** fixes the publication race in the older context/direct-C

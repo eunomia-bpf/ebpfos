@@ -347,6 +347,25 @@ runtime's lease tests check release without replaying the faulting body.
 
 ## Implemented BTF marshalling interface (S)
 
+Kernel `09ec4fd40` binds a typed-pointer channel's immutable per-CPU storage
+anchor at publication. After CPU pinning, native and context entry select
+that CPU's value directly; they do not call the map lookup operation each
+time or reuse the publication CPU's value. Exact native BTF, channel layout,
+reference transfer/fault cleanup and epoch lifetime checks are unchanged.
+The role's admitted program and the call's RCU lease retain the map through
+rebind and drain. This is private kernel layout: the native lease/fault API,
+matching-BTF opaque call storage and binding recipe above remain unchanged.
+Legacy-name export recognition now applies only to tracing exports, preserving
+an untagged raw context root named `ebpfos_function_entry`; explicitly tagged
+exports retain all native checks. Four-vCPU KVM passes 50 positive stock loads,
+seven expected verifier rejections, owned/borrowed/NULL results, faults,
+drain/rollback, and two pointer rebind runs of 24.73/22.324 million exact calls.
+Signature model coverage stays 976/1,031. Complete pointer bridges measure
+64.828/71.806 ns; overlapping controls establish no causal speedup.
+[S's report](../experiments/s-composed-perf/README.md#bind-per-cpu-pointer-return-storage-at-publication-2026-10-05)
+records the initial rejection, final correctness and all timing samples.
+
+
 Kernel `636e0e8a3` brings the context/direct-C slot's publication retry into
 line with native typed leases. A reader that loses count acquisition to
 binding retirement retries under the publication lock, rechecking its gate
