@@ -2,8 +2,8 @@
 
 Generated from `experiments/m3-components/manifest.json.gz` and matching BTF `/workspaces/canonical/20261004-f696333e3/vmlinux.btf`.
 
-- Observed field/offset rows: **9037**.
-- Single-source owner candidates: **5873**.
+- Observed field/offset rows: **9042**.
+- Single-source owner candidates: **5878**.
 - Ambiguous rows with no selected owner: **2325**.
 - Resolved fields without observed writers: **839**.
 

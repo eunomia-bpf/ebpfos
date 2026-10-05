@@ -181,6 +181,7 @@ struct:trace_probe	struct:fetch_insn	parse_probe_arg	missing_btf_type
 struct:trace_probe	struct:traceprobe_parse_context	parse_probe_arg	missing_btf_type
 struct:upid	struct:buffer_data_page	alloc_cpu_data	missing_btf_type
 struct:upid	struct:page	alloc_cpu_data	missing_btf_type
+struct:vc_data	struct:gate_struct	idt_setup_from_table	missing_btf_type
 struct:vdso_exception_table_entry	struct:list_head	visit_groups_merge	missing_btf_type
 struct:vdso_exception_table_entry	struct:perf_cpu_pmu_context	visit_groups_merge	missing_btf_type
 struct:vdso_exception_table_entry	struct:perf_event	visit_groups_merge	missing_btf_type

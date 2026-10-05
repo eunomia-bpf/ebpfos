@@ -244,6 +244,8 @@ def render(manifest, out):
         "pointers to named types retain separate pointee versions.",
         "",
         "Exact IR writes and typed table placements are candidate component evidence.",
+        "Linked LLVM struct names can be folded across source types. A matching",
+        "nominal BTF layout does not prove the accessed object's semantic type.",
         "Neither proves exclusive ownership, lifetime, synchronization or safe",
         "replacement. Table-only descriptors have no recorded runtime field writer.",
         "Ambiguous types remain explicitly shared. This inventory makes no",

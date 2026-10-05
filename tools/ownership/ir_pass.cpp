@@ -246,7 +246,8 @@ void bulkFields(const MemIntrinsic &I, const Value *pointer, StringRef mode,
   std::set<std::pair<std::string, std::string>> emitted;
   for (const Field &field : fields) {
     const auto *gep = cast<GetElementPtrInst>(field.pointer);
-    auto *structure = cast<StructType>(gep->getSourceElementType());
+    auto *structure = dyn_cast<StructType>(gep->getSourceElementType());
+    if (!structure) continue; // Derived byte paths use the original struct GEP.
     const auto *index = gep->getNumIndices() ? dyn_cast<ConstantInt>(gep->getOperand(1)) : nullptr;
     if (!index || index->getBitWidth() > 64 || index->isNegative()) continue;
     int64_t object;
@@ -383,9 +384,34 @@ public:
         for (Instruction &I : B)
           if (auto *G = dyn_cast<GetElementPtrInst>(&I)) {
             std::string cls = className(G->getSourceElementType());
-            if (cls.empty()) continue;
             APInt offset(DL.getIndexTypeSizeInBits(G->getType()), 0);
-            if (G->getNumIndices() > 1) {
+            if (cls.empty()) {
+              // As in P's ops-table stores: a typed struct-array address and
+              // constant byte displacement can identify an exact member.
+              // The object selector does not change its layout; require a
+              // real member boundary, never infer a type from an opaque base.
+              if (!G->getSourceElementType()->isIntegerTy(8) ||
+                  G->getNumIndices() != 1) continue;
+              auto *byte = dyn_cast<ConstantInt>(G->getOperand(1));
+              auto *base = dyn_cast<GEPOperator>(fieldPointer(G->getPointerOperand()));
+              if (!byte || byte->isNegative() ||
+                  byte->getValue().getActiveBits() > 63 || !base ||
+                  base->getNumIndices() != 1) continue;
+              auto *structure = dyn_cast<StructType>(base->getSourceElementType());
+              if (!structure || structure->isOpaque()) continue;
+              cls = className(structure);
+              if (cls.empty()) continue;
+              uint64_t displacement = byte->getZExtValue();
+              if (!G->accumulateConstantOffset(DL, offset) ||
+                  offset.getLimitedValue() != displacement) continue;
+              const StructLayout *layout = DL.getStructLayout(structure);
+              bool member = false;
+              for (unsigned i = 0; i < structure->getNumElements(); ++i)
+                if (layout->getElementOffset(i) == displacement &&
+                    DL.getTypeStoreSize(structure->getElementType(i)).getFixedValue())
+                  member = true;
+              if (!member || displacement >= layout->getSizeInBytes()) continue;
+            } else if (G->getNumIndices() > 1) {
               // The first index selects an object, not a field within it.
               // Compute only the member displacement. Inner dynamic indices
               // still fail; this does not establish object bounds or lifetime.

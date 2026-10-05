@@ -3,14 +3,14 @@
 Source: pinned canonical linked IR, matching BTF, E2 field-access
 analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
 
-- Versioned candidate components: **1289**; single-source
-  writer candidates: **827**; shared or
+- Versioned candidate components: **1290**; single-source
+  writer candidates: **828**; shared or
   unresolved writer types: **453**;
   typed table-only candidates: **9**.
   BTF typedefs name **131** anonymous struct layouts.
 - Functions per component: median **3**;
   maximum **984**. Every component's count is in `components.tsv`.
-- Struct fields with exact recorded accesses: **8801**;
+- Struct fields with exact recorded accesses: **8806**;
   **2087** fields have writers in multiple source files.
   **120** exact IR offsets resolve to a unique named BTF field,
   including anonymous aggregates and fixed-array element boundaries;
@@ -55,10 +55,10 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
   they are imports, not local members or exports (`external-slots.tsv`).
   **11** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
-- BTF-typed cross-component import edges: **16201**;
-  unresolved type edges: **203**.
-  **9388** of
-  **11447** distinct BTF function signatures carry named object
+- BTF-typed cross-component import edges: **16213**;
+  unresolved type edges: **204**.
+  **9389** of
+  **11452** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
@@ -116,6 +116,8 @@ Inline child struct layouts contribute to their container's version;
 pointers to named types retain separate pointee versions.
 
 Exact IR writes and typed table placements are candidate component evidence.
+Linked LLVM struct names can be folded across source types. A matching
+nominal BTF layout does not prove the accessed object's semantic type.
 Neither proves exclusive ownership, lifetime, synchronization or safe
 replacement. Table-only descriptors have no recorded runtime field writer.
 Ambiguous types remain explicitly shared. This inventory makes no

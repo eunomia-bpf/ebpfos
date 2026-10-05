@@ -781,7 +781,7 @@ def generate(ownership, ops, btf, bpftool, busybox, elf=None):
                                               for row in busybox_rows),
     }
     return {"schema": "ebpfos-component-discovery-9", "source": "pinned linked IR and BTF",
-            "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved.",
+            "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved. Linked LLVM struct names may be folded across source types; a nominal BTF name is not proof of semantic object identity.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,
             "bulk_field_accesses": bulk_accesses,

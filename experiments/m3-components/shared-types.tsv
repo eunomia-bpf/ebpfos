@@ -46,7 +46,7 @@ struct:acpi_pscope_state	acpi_pscope_state	82c2b965a03d9806f149b104713d8caf65514
 struct:acpi_resource	acpi_resource	6228d9c0f257bbda2ac10b6337d6ebdbae162878205b61f8c07f454d8a7a4e62	drivers/acpi/acpica/rsaddr.c,drivers/acpi/acpica/rsmisc.c,drivers/pnp/pnpacpi/rsparser.c	5
 struct:acpi_resource_address64	acpi_resource_address64	a58969f849c2d5f4f547e59f5e043dce71c4f097386f8f0b4fcc2804a2cc2b61	drivers/acpi/acpica/rsxface.c,drivers/acpi/resource.c,drivers/pnp/pnpacpi/rsparser.c	3
 struct:acpi_scope_state	acpi_scope_state	a8f89d79c73d368f6732c2da95b02707c4ec8eafcf292178f7c3c008db9a1268	drivers/acpi/acpica/dspkginit.c,drivers/acpi/acpica/dswscope.c,drivers/acpi/acpica/nsconvert.c,drivers/acpi/acpica/nsutils.c,drivers/acpi/acpica/utstate.c	5
-struct:acpi_subtable_header	acpi_subtable_header	584b940d6486a45fdfe5173c09087a002d68f7cb6f920009e7586b2d3ce32098	kernel/bpf/rqspinlock.c,kernel/locking/qspinlock.c,lib/maple_tree.c	4
+struct:acpi_subtable_header	acpi_subtable_header	584b940d6486a45fdfe5173c09087a002d68f7cb6f920009e7586b2d3ce32098	kernel/bpf/rqspinlock.c,kernel/locking/qspinlock.c,lib/maple_tree.c,lib/zstd/decompress/huf_decompress.c	5
 struct:acpi_subtable_proc	acpi_subtable_proc	7fdfe64b323ee36ed048886670e7d6003a239d2cf75aefdef4c569a4825876cc	arch/x86/kernel/acpi/boot.c,drivers/acpi/scan.c,drivers/acpi/tables.c,lib/fw_table.c	10
 struct:acpi_table_desc	acpi_table_desc	12ff4e5dedd67486fd685dd6b76402ca5ef7ed21256b6407661fa3abec5b4939	drivers/acpi/acpica/tbdata.c,drivers/acpi/acpica/tbinstal.c,drivers/acpi/acpica/tbutils.c	13
 struct:acpi_table_header	acpi_table_header	635d5a5bff40a9a7e8dc99a1ffe35221d2185ee2c193d01973dfeb04f5c7aa67	drivers/acpi/acpica/tbfind.c,drivers/acpi/acpica/tbprint.c,drivers/acpi/utils.c	3
@@ -442,7 +442,7 @@ struct:work_struct	work_struct	cd26a9085a4b042d9f62453d36ca803b13d8014f93b159e07
 struct:writeback_control	writeback_control	7469c868d0eb7a22ef41fc9adcc78c93d3e6b47423f935d28ea4a5e3747177f2	fs/fs-writeback.c,fs/libfs.c,mm/filemap.c,mm/page-writeback.c	8
 struct:ww_acquire_ctx	ww_acquire_ctx	31db67f1b34df4cab54441d196d49abce05547b379a93caecb4963536e3cc78d	kernel/locking/mutex.c,kernel/locking/ww_mutex.h	6
 struct:x86_hybrid_pmu	x86_hybrid_pmu	7ef0ab0e872a970472d4df2a54933d54ea45a2af3a93e3f43b25df140e98e80f	arch/x86/events/intel/core.c,arch/x86/events/intel/ds.c	6
-struct:x86_init_timers	x86_init_timers	899310ccc08f75657fa85225498668949cddeb861335685185235e15f8043739	drivers/acpi/acpi_apd.c,drivers/acpi/acpica/evxface.c,drivers/acpi/acpica/nsxfeval.c,drivers/base/swnode.c,kernel/events/core.c	6
+struct:x86_init_timers	x86_init_timers	899310ccc08f75657fa85225498668949cddeb861335685185235e15f8043739	drivers/acpi/acpi_apd.c,drivers/acpi/acpica/evxface.c,drivers/acpi/acpica/nsxfeval.c,drivers/acpi/mipi-disco-img.c,drivers/base/swnode.c,kernel/events/core.c	7
 struct:x86_mapping_info	x86_mapping_info	53bbe9d1b5c3f8980931a3419b591424f97799564b0a458ed7e28e40d33fd73b	arch/x86/kernel/acpi/madt_wakeup.c,arch/x86/mm/ident_map.c	2
 struct:x86_pmu_lbr	x86_pmu_lbr	2089a1a5a0d2c24bff60358acc9e225ef419b3321d41c68c4e2399edc7d03a24	arch/x86/events/intel/lbr.c,drivers/acpi/cppc_acpi.c,drivers/cpufreq/amd-pstate.c	4
 struct:xa_node	xa_node	4edc185557d6d33be197423d8bf006d58d47c159e6d577ebfc744ffcbb2fe065	lib/radix-tree.c,lib/xarray.c	16

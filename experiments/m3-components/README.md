@@ -404,6 +404,44 @@ The duplicate whole-IR output is deleted after comparison. Measured census,
 compiled, verifier and composed gains are zero. The latest four-vCPU live
 upgrade/rollback remains the diagnostic G trial cited above.
 
+## Constant byte member recovery
+
+E2 reuses P's typed object-selector rule for ordinary memory accesses. A
+constant byte GEP rooted in an explicit struct-array element address names a
+field only at an LLVM member boundary within that struct's allocated layout.
+Zero-size members, padding, interior offsets, negative/one-past offsets,
+dynamic byte offsets and opaque bases establish no match. Constant, negative
+and dynamic object selectors preserve the chosen object's layout; they do
+not prove bounds or lifetime. Pointer casts and exact slot reloads retain the
+member path. The existing typed GEP still supplies bulk range analysis.
+`test_byte_members_ir.py` fails with the preceding plugin and passes with
+this rule; seven E2 and four discovery tests pass.
+
+The canonical rerun in `results/m3-byte-members-20261005/` adds 161 exact IR
+access records without removing any. Components move 1,289 to 1,290 (828
+single-source, 453 shared/unresolved, nine table-only); the new candidate is
+`gate_struct`, with four member functions. Sixteen component records change.
+Typed imports move 16,201 to 16,213; unresolved imports move 203 to 204.
+All table assignments and all 584/1,031 BusyBox assignments remain unchanged.
+Median/max members remain three/984; all BTF layout hashes are unchanged.
+The field publication moves 9,037 to 9,042 rows: 5,878 owner candidates (+5),
+2,325 ambiguous and 839 without writers. Existing field statuses and owners
+do not change. U scalar inputs move 3,373 to 3,377 (+4); eight rows added and
+four removed include updated writer sets. These are declaration inputs,
+not evidence of admission or exclusive ownership.
+
+Raw records also expose whole-link LLVM type folding: for example, a
+compression-table write carries the nominal `acpi_subtable_header` type.
+This rule recovers an exact IR offset, not the original source type. The
+manifest and generated report now state that matching a nominal BTF layout
+does not prove semantic object identity. Ownership remains candidate
+analysis; BTF type recovery remains an open obligation. All field, component,
+import and declaration deltas are generated. The corrected reusable E2 TSV
+replaces its predecessor and the duplicate is deleted. Compiled, verifier and
+composed gains are zero. The latest live upgrade/rollback remains
+`results/m3-bulk-ownership-20261004/kvm/`: four vCPUs, diagnostic accessors;
+arena compat provides isolation, not verification.
+
 ## Fixed-array field recovery
 
 The BTF join resolves an exact IR offset at an element boundary of a
