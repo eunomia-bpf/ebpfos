@@ -21,13 +21,18 @@ def main():
     iterators = "--iterators" in sys.argv[3:]
     snapshots = "--snapshots" in sys.argv[3:]
     multiple = "--multiple-iterators" in sys.argv[3:]
+    early = "--early-exits" in sys.argv[3:]
     if iterators and snapshots:
         raise ValueError("snapshot fixture exercises resumable steps, not iterators")
     if multiple and not iterators:
         raise ValueError("multiple iterator fixture requires --iterators")
+    if early and (not iterators or multiple):
+        raise ValueError("early-exit fixture requires --iterators and one source loop")
     options = ["-DP_BOUNDED_ITERATOR"] if iterators else []
     if multiple:
         options.append("-DP_MULTIPLE_ITERATORS")
+    if early:
+        options.append("-DP_EARLY_ITERATOR")
     if snapshots:
         options.append("-DP_LOOP_SNAPSHOT")
     out.mkdir(parents=True, exist_ok=True)

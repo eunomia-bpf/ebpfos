@@ -42,15 +42,19 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   if (!loop.getSubLoops().empty()) return false;
   BasicBlock *preheader = loop.getLoopPreheader();
   BasicBlock *latch = loop.getLoopLatch();
-  BasicBlock *exit = loop.getExitBlock();
-  if (!preheader || !latch || !exit || loop.getExitingBlock() != latch)
-    return false;
+  if (!preheader || !latch) return false;
   auto *branch = dyn_cast<BranchInst>(latch->getTerminator());
   if (!branch || !branch->isConditional()) return false;
   unsigned backedge = branch->getSuccessor(0) == loop.getHeader() ? 0 : 1;
+  BasicBlock *exit = branch->getSuccessor(1 - backedge);
   if (branch->getSuccessor(backedge) != loop.getHeader() ||
-      branch->getSuccessor(1 - backedge) != exit)
-    return false;
+      loop.contains(exit)) return false;
+  SmallVector<std::pair<BasicBlock *, BasicBlock *>> exitEdges;
+  loop.getExitEdges(exitEdges);
+  // Cleanup belongs to each loop exit edge, not to a shared destination:
+  // a predecessor that bypasses the loop has no initialized iterator.
+  for (auto [from, to] : exitEdges)
+    if (!isa<BranchInst>(from->getTerminator())) return false;
   auto *bound = dyn_cast<SCEVConstant>(
       evolution.getConstantMaxBackedgeTakenCount(&loop));
   // bpf_iter_num_new rejects spans above BPF_MAX_LOOPS (1 << 23). A larger
@@ -89,10 +93,17 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   // Preserve the source's first iteration and original exit predicate. The
   // iterator covers only traversals of its backedge. Exhaustion cannot occur
   // before the proven source bound, but remains visible to the verifier.
-  BasicBlock *cleanup = SplitEdge(latch, exit);
-  cleanup->setName("loop.iterator.destroy");
-  builder.SetInsertPoint(cleanup->getTerminator());
-  builder.CreateCall(destroy, {state});
+  BasicBlock *cleanup = nullptr;
+  SmallVector<std::pair<BasicBlock *, BasicBlock *>> split;
+  for (auto edge : exitEdges) {
+    if (llvm::is_contained(split, edge)) continue;
+    split.push_back(edge);
+    BasicBlock *block = SplitEdge(edge.first, edge.second);
+    block->setName("loop.iterator.destroy");
+    builder.SetInsertPoint(block->getTerminator());
+    builder.CreateCall(destroy, {state});
+    if (edge.first == latch && edge.second == exit) cleanup = block;
+  }
   BasicBlock *budget = BasicBlock::Create(context, "loop.iterator.next",
                                          &function, cleanup);
   BasicBlock *resume = BasicBlock::Create(context, "loop.iterator.resume",

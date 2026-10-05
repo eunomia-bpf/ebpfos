@@ -119,8 +119,13 @@ int main(void)
 	int stats = bpf_enable_stats(BPF_STATS_RUN_TIME);
 	require(stats >= 0, "stock statistics");
 #ifdef P_BOUNDED_ITERATOR
+#ifdef P_EARLY_ITERATOR
+	const uint64_t edges[] = {1, 63, 64, 65, 128, 129, 257, P_ITERATIONS, P_ITERATIONS + 1};
+	const unsigned cases = sizeof(edges) / sizeof(*edges);
+#else
 	const uint64_t edges[] = {P_ITERATIONS};
 	const unsigned cases = 1;
+#endif
 #else
 	const uint64_t edges[] = {1, 63, 64, 65, 128, 129, 257};
 	const unsigned cases = 70;
@@ -135,7 +140,11 @@ int main(void)
 			seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17;
 			struct p_step_call call = {.iterations = edges[i % (sizeof(edges) / sizeof(*edges))], .seed = seed};
 			require(!ioctl(device, P_STEP_CALL, &call), "direct call");
-			uint64_t n = call.iterations, wanted = seed + n * (n + 1) / 2;
+			uint64_t n = call.iterations;
+#ifdef P_EARLY_ITERATOR
+			if (n > P_ITERATIONS) n = P_ITERATIONS;
+#endif
+			uint64_t wanted = seed + n * (n + 1) / 2;
 #ifdef P_LOOP_SNAPSHOT
 			wanted += n * (cpu_entries + 1);
 #endif
