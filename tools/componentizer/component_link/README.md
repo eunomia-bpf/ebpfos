@@ -69,9 +69,18 @@ the full import graph is still resolved.
 Resolution refuses ambiguous owners, missing/ambiguous BTF prototypes and
 unequal or unknown interface/shared read-write type versions. M3 supplies
 the BTF-derived signatures and versions; this stage compares their records,
-not BTF IDs or regex matches of native source/IR. It does not validate an
-actual loaded object's BTF against a kernel image. Missing component owners
+not BTF IDs or regex matches of native source/IR. Missing component owners
 are reported as native candidates requiring U's counted binding.
+
+Add `--image-btf matching-vmlinux` (or its raw binary BTF) to check otherwise
+resolved bindings against the supplied loading image. The linker uses M3's
+`BtfModel` and libbpf's C API directly: symbol/prototype including integer
+encoding, callable interface layout versions and shared read/write layout
+versions must agree. A stale image produces a refused binding, which stops IR
+linking if that import is used. Numeric BTF IDs are not compared across images.
+`image_binding_check` reports accepted/refused checks; this does not inspect
+the final program's ELF BTF, load it, or establish verifier admission. Without
+this option the original manifest-only diagnostic is preserved.
 
 The report retains schema `ebpfos-component-link-plan-1`, including full-graph
 dependency-first SCCs and `stubs_first` for cyclic groups. SCC scheduling
@@ -148,3 +157,6 @@ the L1 direct entry and C++ compilation path.
 
 Host diagnostics: `sh tools/componentizer/component_link/test-link.sh` and
 `python3 tools/componentizer/component_link/test-plan.py --linker .build/lk-component-linker/link`.
+For binary-BTF controls, build `tools/ownership/build-btf-tools.sh BUILD-DIR`,
+then run `python3 tools/componentizer/component_link/test-image.py --linker
+.build/lk-component-linker/link --btf-versions BUILD-DIR/btf-versions`.

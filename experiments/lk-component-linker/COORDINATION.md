@@ -10,6 +10,15 @@ Rules: [AGENTS.md](../../AGENTS.md). LK owns
 all manifest members for LLVM extraction. Host controls and full 1,031-row
 plan parity pass. No new KVM run, direct-entry admission or R count gain.
 
+Loading-image follow-up: add `--image-btf matching-vmlinux` to C++ planning
+and extraction. M3's `BtfModel`/libbpf binary API supplies actual prototypes
+and layout hashes; otherwise resolved imports with stale signature/interface/
+shared-state layouts become refusals. Numeric BTF IDs are ignored. All **5,238**
+retained #15-image bindings match; stale-layout/return-width/bool-encoding
+controls pass. Raw `results/lk-cpp-image-20261005/`. This checks the supplied
+image's BTF, not loaded-program BTF or admission. Remaining Python package
+planning is obsolete and is not invoked by this path.
+
 **M3:** retain `components[].{id,member_functions,imports,exports,ownership,
 read_type_versions,write_type_versions}` and each import/export's
 `btf[].{prototype,type_versions}`. The linker compares these BTF-derived

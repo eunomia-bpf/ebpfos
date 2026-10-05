@@ -9,6 +9,29 @@ unfinished.
 
 ## Manifest planning moved into the C++ linker (2026-10-05)
 
+Follow-up: `--image-btf` restores the old package planner's loading-image
+contract check in C++, using M3's committed `BtfModel` and libbpf C API.
+Otherwise resolved bindings are refused if the supplied image has a missing
+or different BTF function prototype, different callable interface type
+versions, or unavailable/unequal shared read/write layout versions. The
+decision reaches actual LLVM import extraction; a stale component import is
+not converted to a native call. BTF IDs are ignored across images. This
+protects the previously observed stale native signature/layout boundary.
+
+Binary-BTF host controls pass for matching contracts, changed return width,
+missing functions, same-width bool/unsigned-byte encoding disagreement,
+interface field offsets and shared state layouts. Manifest-only tests and
+existing IR/linkage/layout tests still pass. On the retained #15 loading
+vmlinux, **all 5,238** previously resolved bindings pass the actual-image
+check (**zero new refusals**); the census/ownership/SCC counts below are
+unchanged. Raw `results/lk-cpp-image-20261005/` contains the checked plan and
+logs. This verifies supplied-image contracts, not the final ELF, a runtime
+binding, admission or composed execution. No new KVM run or call timing;
+historical metrics remain **29 active / 32 cumulative component programs**,
+18 observers, **30 admitted**, **28 initially exercised**, duplication 1.071;
+**50–60 / 960–1,170 ns** retained call-plus-helper medians. New R running gain:
+**zero**.
+
 `tools/componentizer/component_link/link.cpp` now owns the removed `plan.py`
 logic: member ownership/census joins, import/export symbol and BTF prototype
 matching, interface and shared read/write type-version checks, reverse
@@ -24,7 +47,7 @@ component ID and the full SCC schedule are module metadata. No exporter body
 is copied. The linker's native-address pass skips resolved component imports,
 and its historical placeholder generator refuses them. They remain typed
 unresolved calls pending the C++ L1 entry compiler; no new direct-entry load,
-publication, actual-image BTF validation or epoch replacement is claimed here.
+publication, loaded-program BTF validation or epoch replacement is claimed here.
 Replacement's reverse dependency list is informational: L1 rebinds the
 exporter handle rather than reloading importers.
 

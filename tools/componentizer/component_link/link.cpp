@@ -17,6 +17,7 @@
 #include "llvm/Transforms/IPO/StripSymbols.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "scopes.h"
+#include "../../ownership/btf_model.h"
 #include <fstream>
 #include <map>
 #include <set>
@@ -31,6 +32,7 @@ static cl::opt<std::string> Manifest("manifest", cl::desc("M3 component manifest
 static cl::opt<std::string> Coverage("coverage", cl::desc("Optional per-function census TSV"));
 static cl::opt<std::string> PlanOutput("plan-out", cl::desc("Resolved component plan JSON"));
 static cl::opt<std::string> Component("component", cl::desc("Select members from this manifest component"));
+static cl::opt<std::string> ImageBtf("image-btf", cl::desc("Check resolved contracts against this loading image's binary BTF"));
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
 static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
@@ -56,6 +58,7 @@ class ComponentPlan {
   std::map<std::string, Strings> owners;
   std::map<std::string, std::pair<bool, bool>> cohort;
   json::Object result;
+  std::unique_ptr<e2::BtfModel> image;
 
   static std::string string(const json::Object &object, StringRef key) {
     auto value = object.getString(key);
@@ -159,6 +162,38 @@ class ComponentPlan {
       {"shared_type_versions", object(shared)}};
     return true;
   }
+  bool imageBinding(const json::Object &record, std::string &reason) const {
+    if (!image) return true;
+    auto found = image->functions.find(string(record, "symbol"));
+    json::Array entries;
+    if (found != image->functions.end())
+      for (const auto &entry : found->second) entries.push_back(json::Object(entry));
+    Strings actual = prototypes(&entries);
+    if (actual.size() != 1 || *actual.begin() != string(record, "btf_prototype")) {
+      reason = "loading image BTF function type mismatch or unavailable"; return false;
+    }
+    Versions expectedTypes, actualTypes;
+    for (const auto &entry : *record.getObject("interface_type_versions"))
+      expectedTypes.emplace(entry.first.str(), entry.second);
+    if (!interfaceVersions(entries, actualTypes, reason)) {
+      reason = "loading image " + reason; return false;
+    }
+    if (actualTypes != expectedTypes) {
+      reason = "loading image interface type version mismatch"; return false;
+    }
+    for (const auto &entry : *record.getObject("shared_type_versions")) {
+      Strings versions;
+      auto layouts = image->layouts.find(entry.first.str());
+      if (layouts != image->layouts.end())
+        for (const auto &layout : layouts->second) versions.insert(layout.version);
+      if (versions.size() != 1 || !entry.second.getAsString() ||
+          *versions.begin() != *entry.second.getAsString()) {
+        reason = "loading image shared type version mismatch or unavailable: " + entry.first.str();
+        return false;
+      }
+    }
+    return true;
+  }
   static json::Array loadOrder(const Dependencies &dependencies) {
     // Tarjan emits dependency SCCs before their importers. No recursive loader
     // calls: a cyclic group loads all stubs, then binds, then publishes together.
@@ -191,6 +226,7 @@ class ComponentPlan {
 
 public:
   bool read() {
+    if (!ImageBtf.empty()) image = std::make_unique<e2::BtfModel>(ImageBtf);
     gzFile file = gzopen(Manifest.c_str(), "rb");
     if (!file) { errs() << "cannot read manifest: " << Manifest << '\n'; return false; }
     std::string text;
@@ -258,6 +294,7 @@ public:
       dependencies[ident]; importers[ident];
     }
     json::Array bindings, refused, native;
+    unsigned imageRefused = 0;
     for (const auto &[ident, component] : components) {
       auto *imports = component->getArray("imports");
       if (!imports) continue;
@@ -279,6 +316,10 @@ public:
         if (!binding(*component, *item, *components.at(exporter), record, reason)) {
           refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
             {"reason", reason}}); continue;
+        }
+        if (!imageBinding(record, reason)) {
+          refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+            {"reason", reason}}); ++imageRefused; continue;
         }
         bindings.push_back(std::move(record)); importers[exporter].insert(ident);
         if (ident != exporter) dependencies[ident].insert(exporter);
@@ -306,6 +347,10 @@ public:
         {"ambiguous", ambiguousCount},
         {"unassigned", unassignedCount}, {"selected_component_candidates", selected.size()},
         {"per_function_compiled", compiled}, {"per_function_admitted", admitted}}}};
+    if (image)
+      result["image_binding_check"] = json::Object{
+        {"accepted", result.getArray("bindings")->size()}, {"refused", imageRefused},
+        {"scope", "manifest contracts against supplied binary BTF; not loaded-program admission"}};
     return true;
   }
   bool members(StringRef ident, std::set<std::string> &names) const {
@@ -385,8 +430,8 @@ static bool scalarSignature(const Function &function) {
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
-  if (Manifest.empty() && (!Coverage.empty() || !PlanOutput.empty() || !Component.empty())) {
-    errs() << "manifest required for coverage, plan-out or component\n"; return 1;
+  if (Manifest.empty() && (!Coverage.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty())) {
+    errs() << "manifest required for coverage, plan-out, component or image-btf\n"; return 1;
   }
   ComponentPlan plan;
   if (!Manifest.empty()) {
