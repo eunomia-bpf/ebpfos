@@ -401,6 +401,25 @@ static std::set<std::string> source_bodies(const char *functions_path)
 	return bodies;
 }
 
+static std::set<std::string> non_sleeping_bodies(const char *path)
+{
+	std::ifstream input(path);
+	std::set<std::string> names;
+	std::string name;
+	if (!input) {
+		fprintf(stderr, "cannot read matching-image non-sleeping functions\n");
+		exit(1);
+	}
+	while (std::getline(input, name)) {
+		if (!identifier(name.c_str())) {
+			fprintf(stderr, "invalid non-sleeping function name\n");
+			exit(1);
+		}
+		names.insert(name);
+	}
+	return names;
+}
+
 static int emit_provider_targets(const char *coverage_path,
 				 const char *bindings_path, const char *functions_path,
 				 const char *output_path)
@@ -512,9 +531,10 @@ int main(int argc, char **argv)
 	const char *ownership_path = NULL, *fields_path = NULL;
 	const char *field_load_dir = NULL;
 	const char *fallback_path = NULL;
+	const char *non_sleeping_path = NULL;
 	const char *program_type = "SYSCALL";
 	if (argc < 6) {
-		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --field-load-dir DIR --fallback-targets targets.tsv --program-type SYSCALL|RAW_TRACEPOINT|TRACING]\n", argv[0]);
+		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --field-load-dir DIR --fallback-targets targets.tsv --non-sleeping-functions names.txt --program-type SYSCALL|RAW_TRACEPOINT|TRACING]\n", argv[0]);
 		fprintf(stderr, "       %s --field-declarations vmlinux functions.tsv ownership.tsv fields.tsv load-dir SYSCALL|RAW_TRACEPOINT|TRACING\n", argv[0]);
 		return 2;
 	}
@@ -528,6 +548,7 @@ int main(int argc, char **argv)
 		else if (!strcmp(argv[option], "--fields-out")) fields_path = argv[option + 1];
 		else if (!strcmp(argv[option], "--field-load-dir")) field_load_dir = argv[option + 1];
 		else if (!strcmp(argv[option], "--fallback-targets")) fallback_path = argv[option + 1];
+		else if (!strcmp(argv[option], "--non-sleeping-functions")) non_sleeping_path = argv[option + 1];
 		else if (!strcmp(argv[option], "--program-type")) program_type = argv[option + 1];
 		else return 2;
 	}
@@ -537,6 +558,8 @@ int main(int argc, char **argv)
 	    (strcmp(program_type, "SYSCALL") &&
 	     strcmp(program_type, "RAW_TRACEPOINT") &&
 	     strcmp(program_type, "TRACING"))) return 2;
+	std::set<std::string> non_sleeping = non_sleeping_path ?
+		non_sleeping_bodies(non_sleeping_path) : std::set<std::string>{};
 	max_entries = strtoul(argv[5], &end, 10);
 	if (!*argv[5] || *end || !max_entries || max_entries > 256) return 2;
 	btf = btf__parse_elf(argv[1], NULL);
@@ -622,7 +645,9 @@ int main(int argc, char **argv)
 	for (size_t i = 0; i < unique; i++) {
 		const char *status = imports[i].status;
 		if (!strcmp(status, "eligible") &&
-		    strcmp(program_type, "SYSCALL"))
+		    strcmp(program_type, "SYSCALL") &&
+		    (strcmp(program_type, "TRACING") ||
+		     !non_sleeping.count(imports[i].name)))
 			status = "program_type_not_registered";
 		else if (!strcmp(status, "eligible") && admitted == max_entries)
 			status = "deferred_capacity";
@@ -631,8 +656,10 @@ int main(int argc, char **argv)
 			imports[i].admitted_roots, imports[i].denied_roots);
 		if (strcmp(status, "eligible")) continue;
 		registered[imports[i].name] = true;
-		fprintf(output, "BTF_ID_FLAGS(func, %s, KF_SLEEPABLE%s%s)\n",
-			imports[i].name, imports[i].flags & RETURN_RCU ?
+		fprintf(output, "BTF_ID_FLAGS(func, %s, %s%s%s)\n",
+			imports[i].name,
+			!strcmp(program_type, "SYSCALL") ? "KF_SLEEPABLE" : "0",
+			imports[i].flags & RETURN_RCU ?
 			" | KF_RET_NULL | KF_RCU_PROTECTED" : "",
 			imports[i].flags & ARGUMENT_RCU ? " | KF_RCU" : "");
 		admitted++;
@@ -645,8 +672,7 @@ int main(int argc, char **argv)
 		auto bodies = source_bodies(functions_path);
 		std::set<std::pair<unsigned, std::string>> targets;
 		for (const auto &[id, name] : binding_sites)
-			if (bodies.count(name) &&
-			    (strcmp(program_type, "SYSCALL") || !registered.count(name)))
+			if (bodies.count(name) && !registered.count(name))
 				targets.emplace(id, name);
 		fallback << "id\tcallee\n";
 		for (const auto &[id, name] : targets)

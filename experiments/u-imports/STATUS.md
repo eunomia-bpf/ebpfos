@@ -1,40 +1,20 @@
 # U status (2026-10-05)
-- One generated syscall-hook kfunc set accepts BTF-qualified const arguments
-  and RCU-tagged nullable returns. Mutable effects and other pointer returns
-  lack BTF ownership contracts. See `CUT-TYPED-REGISTRATION.md`.
-- Arena preparation moved 869/190 to 869/205; source fallback moved 872/205
-  to 872/223. See `MAP-LEASE.md` and `DENIED-TARGETS.md`.
-- Map-export normalization removed 120 static linkage failures; see `LOADER-MAP-EXPORTS.md`.
-- A global-data probe fix moved 891 / 208 to **891 / 224** on the pinned
-  1,031-function, exact-image cut. Native permission first failures are
-  **165**, exclusive map **0**, unregistered effect **0**. Raw:
-  `results/u-program-fields-20261005/`.
-- Kernel `e07ffd605` adds declared scalar field rights through the standard
-  BTF checker. A four-vCPU guest admitted one write and rejected a pointer
-  write. See `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
-- C++ authority emits BTF registration, import status and M3 field rows;
-  indirect targets use fallback/provider binding. See `CUT-AUTHORITY-CPP.md`.
-- Matching-layout BTF IDs grew field candidates 381/153→423/160
-  rows/programs; four-vCPU guest load: `results/u-field-handoff-20261005/`.
-- The C++ cut now marks denied native declarations without source as
-  unavailable per root and continues the batch. Host fixture passed; the
-  current 1,031-unit cut has 0 such edges among 3,881 native candidates.
-  Raw `results/u-unavailable-import-20261005/`.
-- Unified extraction consumes C++ authority and field tables. Indirect
-  declarations enter its import manifest: 51 versus 2 on three roots, with
-  1/3 built in both versions. Raw: `results/u-authority-paired-20261005/`.
-- BTF classification of 1,507 imports separates 590 mutable-pointer and
-  113 effect-unknown void returns from 728 ambiguous rows. The 80 syscall
-  entries are unchanged; raw hook has zero. Raw `results/u-void-authority-20261005/`.
-- Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
-  Four-vCPU guest denied ordinary syscall and admitted component
-  `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
-- Current 1,015-function image is pinned; unified build pending. Previous
-  1,031-function cohort: 784 compiled, six stock loaded, composition unmeasured.
-  A paired 24-case C++ dead-extern cleanup cleared 24 first barriers but
-  remained 24 compiled / zero admitted. See `UNUSED-EXTERNS.md`; raw
-  `results/u-unused-extern-2-20261005/`.
-- M3 candidates remain review-only; tracing field KVM load passed with a
-  test declaration (`TRACING-AUTHORITY.md`, kernel `0eb425071`). The tracing
-  atomic set admitted component but denied ordinary call (`TRACING-ATOMIC.md`,
-  kernel `9eb477b43`). Next: real M3 owners and remaining live imports.
+
+- C++ cut resolves direct and indirect native imports, source fallbacks and
+  verified component providers; C++ BTF authority emits kfunc and M3 scalar
+  field tables. Kernel consumes generated syscall and tracing kfunc includes.
+- New non-sleeping tracing set: four typed imports across nine cut sites on
+  `de109b8a1`. A matching-BTF kernel variant retained one; four-vCPU KVM
+  denied ordinary load and admitted the component probe. Raw:
+  `results/u-import-audit-20261005/`; details: `TRACING-IMPORTS.md`.
+- C++ dead-extern cleanup removed 24/24 metadata-only missing VAR first
+  barriers in a paired KVM round, with zero admission gain. Raw:
+  `results/u-unused-extern-2-20261005/`; see `UNUSED-EXTERNS.md`.
+- Current canonical cohort is 992 functions on `4a73cdb32`. Compatibility
+  reload has 756 compiled / seven admitted for 986 completed roots; no
+  matching-image admission or composed execution yet. This step changes no
+  canonical compiled/admitted count. See `experiments/m2-busybox-set/STATUS.md`.
+- Next: R's matching-image round must generate the tracing include from that
+  image, use the resulting kernel build, then measure stock admissions and
+  the composed BusyBox running count. Missing native VAR BTF (310 projected
+  roots) remains the largest import-side first barrier.

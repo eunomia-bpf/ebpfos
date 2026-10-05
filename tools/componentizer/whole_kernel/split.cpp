@@ -52,6 +52,31 @@ static cl::opt<std::string> ProviderTargets("provider-targets", cl::init(""));
 static cl::opt<std::string> DeniedNativeImports("denied-native-imports", cl::init(""));
 static cl::opt<std::string> DeniedNativeTargets("denied-native-targets", cl::init(""));
 static cl::opt<std::string> NativeAuthorityReport("native-authority-report", cl::init(""));
+static cl::opt<std::string> NonSleepingFunctions("non-sleeping-functions", cl::init(""));
+
+// BTF carries types, not sleepability. Restrict non-sleepable native imports
+// to matching-image bodies with no runtime calls or visible effects.
+static bool pureNativeLeaf(const Function &function) {
+  if (function.isDeclaration() || function.isVarArg()) return false;
+  for (const Instruction &instruction : instructions(function)) {
+    if (auto *call = dyn_cast<CallBase>(&instruction)) {
+      Function *callee = call->getCalledFunction();
+      if (!callee || !callee->isIntrinsic() ||
+          !(callee->getName().starts_with("llvm.dbg.") ||
+            callee->getName().starts_with("llvm.lifetime.") ||
+            callee->getName() == "llvm.assume" ||
+            callee->getName() == "llvm.experimental.noalias.scope.decl"))
+        return false;
+    }
+    if (isa<StoreInst>(instruction) || isa<AtomicRMWInst>(instruction) ||
+        isa<AtomicCmpXchgInst>(instruction) || isa<FenceInst>(instruction) ||
+        isa<VAArgInst>(instruction))
+      return false;
+    if (auto *load = dyn_cast<LoadInst>(&instruction))
+      if (load->isVolatile() || load->isAtomic()) return false;
+  }
+  return true;
+}
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
   std::map<std::string, uint64_t> addresses;
@@ -592,6 +617,18 @@ int main(int argc, char **argv) {
   for (Function &function : *source)
     if (!function.isDeclaration() && !function.isIntrinsic())
       functions.push_back(&function);
+  if (!NonSleepingFunctions.empty()) {
+    std::error_code error;
+    raw_fd_ostream out(NonSleepingFunctions, error);
+    if (error) report_fatal_error(Twine("cannot write non-sleeping import set: ") +
+                                  error.message());
+    for (Function *function : functions)
+      if (nativeAddresses.count(function->getName().str()) &&
+          nativeBtfFunctions.count(function->getName().str()) &&
+          pureNativeLeaf(*function))
+        out << function->getName() << '\n';
+    if (out.has_error()) report_fatal_error("cannot finish non-sleeping import set");
+  }
   DenseMap<const Function *, unsigned> indices;
   for (unsigned index = 0; index < functions.size(); ++index)
     indices[functions[index]] = index;

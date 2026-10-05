@@ -123,6 +123,9 @@ def extract(cfg, work, out):
                '--native-addresses', cfg['native_addresses'],
                '--native-btf-functions', cfg['native_btf_functions'],
                *cfg.get('split_args', [])]
+        non_sleeping = work / 'non-sleeping-functions.txt'
+        if cfg.get('cut_authority') and cfg['program_type'] == 'TRACING':
+            cut.extend(['--non-sleeping-functions', non_sleeping])
         execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900))
         def clear_units():
             for row in table(units / 'functions.tsv'):
@@ -131,10 +134,13 @@ def extract(cfg, work, out):
         if cfg.get('cut_authority'):
             program_type = cfg['program_type']
             authority = work / 'native-authority.tsv'
-            execute([cfg['cut_authority'], cfg['btf'], units / 'bindings.tsv',
-                     work / 'native-imports.inc', authority,
-                     str(cfg.get('cut_authority_max_entries', 256)),
-                     '--program-type', program_type], out / 'cut-authority.log')
+            command = [cfg['cut_authority'], cfg['btf'], units / 'bindings.tsv',
+                       work / 'native-imports.inc', authority,
+                       str(cfg.get('cut_authority_max_entries', 256)),
+                       '--program-type', program_type]
+            if program_type == 'TRACING':
+                command.extend(['--non-sleeping-functions', non_sleeping])
+            execute(command, out / 'cut-authority.log')
             clear_units()
             cut.extend(['--native-authority-report', authority])
             execute(cut,

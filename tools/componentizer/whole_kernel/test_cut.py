@@ -365,6 +365,25 @@ int root(int x) { return callback(x); }
         assert denied_rows[0]["unit"] == ""
         assert "imported\tunavailable_native_import" in (
             denied_folder / "bindings.tsv").read_text()
+        source.write_text('''
+volatile int state;
+extern int unknown(int);
+int sleep_candidate(int x) { return x + 1; }
+int calls_unknown(int x) { return unknown(x); }
+int reads_volatile(void) { return state; }
+int writes_global(int x) { state = x; return x; }
+''')
+        run("clang", "-O1", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text(''.join(
+            name + " ffffffff81001000\n" for name in
+            ("sleep_candidate", "calls_unknown", "reads_volatile", "writes_global")))
+        btf.write_text("sleep_candidate\ncalls_unknown\nreads_volatile\nwrites_global\n")
+        proof = out / "non-sleeping.txt"
+        run(split, "--input", ir, "--out", out / "non-sleeping-cut",
+            "--count=0", "--cut-native-callees", "--native-addresses", addresses,
+            "--native-btf-functions", btf, "--non-sleeping-functions", proof)
+        assert proof.read_text().splitlines() == ["sleep_candidate"]
         print("closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass")
 
 
