@@ -223,6 +223,9 @@ if [ "$host_ok" -eq 1 ]; then
 	# plan/test_memcpy_loops.py drives the p-x86-lower pass (x86_ir.so) over
 	# native memcpy loop expansion and compares guard bytes on the host.
 	P_MEMCPY_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memcpy_loops.py
+	# plan/test_memset_loops.py is the memset sibling, driving the same
+	# p-x86-lower pass over native memset loop expansion.
+	P_MEMSET_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memset_loops.py
 	if ROUTE_ENTRY_PLUGIN="$host_cpp/route/route_entry.so" \
 	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_entry.py"; then
 		:
