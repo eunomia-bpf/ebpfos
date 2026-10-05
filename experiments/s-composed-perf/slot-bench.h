@@ -24,4 +24,5 @@ struct s_slot_sample {
 #define S_SLOT_STAGE_ACCOUNTING 2U
 #define S_SLOT_STAGE_STEPS 3U
 #define S_SLOT_STAGE_JIT 4U
+#define S_SLOT_STAGE_CALLBACKS_DIRECT 5U
 #endif

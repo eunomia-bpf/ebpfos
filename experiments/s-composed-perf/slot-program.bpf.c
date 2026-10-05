@@ -30,8 +30,11 @@ __attribute__((section("raw_tracepoint/sys_enter"), used)) int s_slot_linked(voi
 struct frame { unsigned long long args[12]; };
 __attribute__((section("raw_tracepoint"), used)) int s_slot_program(struct frame *ctx)
 {
-#ifdef S_SLOT_PARENT
+#if defined(S_SLOT_PARENT) || defined(S_SLOT_RECURSION)
     extern unsigned long long bpf_s_slot_import(unsigned long long seed) __attribute__((section(".ksyms")));
+#ifdef S_SLOT_RECURSION
+    return bpf_s_slot_import(ctx->args[0]) >> 32;
+#else
     unsigned sum = 0;
     for (unsigned i = 0; i < 32; i++) {
         unsigned long long result = bpf_s_slot_import(ctx->args[0]);
@@ -40,6 +43,7 @@ __attribute__((section("raw_tracepoint"), used)) int s_slot_program(struct frame
         sum += (unsigned)result;
     }
     return sum;
+#endif
 #else
 #ifdef S_SLOT_HOLD_BODY
     extern void bpf_s_slot_hold(void) __attribute__((section(".ksyms")));

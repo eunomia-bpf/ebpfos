@@ -199,12 +199,12 @@ static void parallel(struct provider *p)
 static void stages(struct provider *p)
 {
     static const char *const names[] = {
-        "gate-lookup", "callbacks", "accounting", "step-scope", "jit-return"
+        "gate-lookup", "callbacks", "accounting", "step-scope", "jit-return", "callbacks-direct"
     };
     struct ebpfos_ioc_admission_runtime_info before = info(p);
     for (unsigned round = 0; round < 33; round++)
-        for (unsigned j = 0; j < 5; j++) {
-            unsigned mode = round % 2 ? 4 - j : j;
+        for (unsigned j = 0; j < 6; j++) {
+            unsigned mode = round % 2 ? 5 - j : j;
             struct s_slot_sample sample = call(mode, 1024, S_SLOT_STAGE);
             require(!sample.error && sample.result &&
                     sample.checksum == (uint64_t)sample.result * sample.calls,
@@ -328,6 +328,24 @@ static void stepped_calls(void)
             "stepped invocation lease");
     printf("S_SLOT_STEPS_PASS logical_calls=38 jit_entries=114 active=0 errors=0 nested_child_calls=32\n");
 }
+static void recursion(void)
+{
+    struct provider recursive = load("/recursive.o", 1);
+    require(!publish_at(&recursive, S_SLOT_OBJECT + 2, 0, 1), "recursive publish");
+    struct bpf_prog_info before = {}, after = {};
+    uint32_t len = sizeof(before);
+    require(!bpf_obj_get_info_by_fd(recursive.prog, &before, &len), "misses before");
+    struct s_slot_sample sample = call(5, 7, S_SLOT_SAMPLE);
+    require(!sample.error && sample.result == EBUSY && sample.checksum == 7 * EBUSY,
+            "stock recursion rejection");
+    len = sizeof(after);
+    require(!bpf_obj_get_info_by_fd(recursive.prog, &after, &len) &&
+            after.recursion_misses - before.recursion_misses == 7, "stock recursion misses");
+    struct ebpfos_ioc_admission_runtime_info counts = info(&recursive);
+    require(!counts.active_invocations && counts.invocation_entries == 7,
+            "rejected recursion has no binding invocation");
+    printf("S_SLOT_RECURSION_PASS logical_calls=7 rejected=7 counted_misses=7 active=0 errors=0\n");
+}
 int main(void)
 {
     setbuf(stdout, NULL);
@@ -354,6 +372,7 @@ int main(void)
            (unsigned long long)parents.invocation_entries, 33 * 32 * 32);
     parallel(&p);
     stages(&p);
+    recursion();
     struct provider hold = load("/hold.o", 1), next = load("/next.o", 1);
     lifecycle(&hold, &next, 2, 1);
     struct provider held_borrowed = load("/hold.o", 1), next_borrowed = load("/next.o", 1);

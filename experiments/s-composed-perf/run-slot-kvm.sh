@@ -21,11 +21,17 @@ cmp -s "$kbuild" "$source/kernel/ebpfos/Makefile" ||
     cp "$kbuild" "$source/kernel/ebpfos/Makefile"
 cmp -s "$root/kernel/include/linux/ebpfos_entry.h" "$source/include/linux/ebpfos_entry.h" ||
     cp "$root/kernel/include/linux/ebpfos_entry.h" "$source/include/linux/"
+# The direct path shares the existing stock callback bodies, now link-visible.
+bpf_header=${S_SLOT_BPF_HEADER:-$root/kernel/include/linux/bpf.h}
+cmp -s "$bpf_header" "$source/include/linux/bpf.h" ||
+    cp "$bpf_header" "$source/include/linux/bpf.h"
+cmp -s "$root/kernel/kernel/bpf/trampoline.c" "$source/kernel/bpf/trampoline.c" ||
+    cp "$root/kernel/kernel/bpf/trampoline.c" "$source/kernel/bpf/"
 cmp -s "$root/experiments/s-composed-perf/slot-bench.c" "$work/slot-bench.c" ||
     cp "$root/experiments/s-composed-perf/slot-bench.c" "$work/"
 # Same-image control: compile the actual prior generic runtime unchanged,
 # with a compiler symbol rename. No parsing or rewriting of source/IR.
-git -C "$root/kernel" show e31e4a38a:kernel/ebpfos/component_entry.c > "$work/slot-original.c.tmp"
+git -C "$root/kernel" show 48cdc9785:kernel/ebpfos/component_entry.c > "$work/slot-original.c.tmp"
 if ! cmp -s "$work/slot-original.c.tmp" "$work/slot-original.c"; then
     cp "$work/slot-original.c.tmp" "$work/slot-original.c"
 fi
@@ -41,13 +47,14 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent; do
+for mode in provider linked hold next parent recursive; do
     case "$mode" in
         provider) flags= ;;
         linked) flags=-DS_SLOT_LINKED ;;
         hold) flags=-DS_SLOT_HOLD_BODY ;;
         next) flags=-DS_SLOT_REPLACEMENT ;;
         parent) flags=-DS_SLOT_PARENT ;;
+        recursive) flags=-DS_SLOT_RECURSION ;;
     esac
     clang -target bpf -mcpu=v3 -O2 -g $flags \
         -c "$root/experiments/s-composed-perf/slot-program.bpf.c" -o "$work/root/$mode.o"
@@ -55,11 +62,12 @@ for mode in provider linked hold next parent; do
 done
 # Fixed continuation regression through the existing C++ loop pass. Code is
 # emitted by LLVM; no Python generator or source/IR text rewriting is used.
-clang++ -fPIC -shared "$root/tools/componentizer/plan/loop_steps.cpp" \
+planner=${S_SLOT_PLANNER_DIR:-$root}
+clang++ -fPIC -shared "$planner/tools/componentizer/plan/loop_steps.cpp" \
     -o "$work/loops.so" $(llvm-config --cxxflags --ldflags --libs core passes analysis) \
     -Wl,-z,defs > "$result/steps-build.log" 2>&1
 clang -target bpf -I/usr/include/x86_64-linux-gnu -O1 -g -emit-llvm -c \
-    -DP_STEP_CHILD_BODY "$root/experiments/p-planner/loop-steps/direct-slot.bpf.c" \
+    -DP_STEP_CHILD_BODY "$planner/experiments/p-planner/loop-steps/direct-slot.bpf.c" \
     -o "$work/steps.bc"
 P_LOOP_ROOT=retry opt -load-pass-plugin="$work/loops.so" -passes=p-loop-steps,verify \
     "$work/steps.bc" -o "$work/steps-stepped.bc" >> "$result/steps-build.log" 2>&1

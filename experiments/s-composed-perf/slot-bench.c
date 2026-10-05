@@ -5,7 +5,7 @@
 #include <linux/btf_ids.h>
 #include <linux/filter.h>
 #include <linux/ebpfos_entry.h>
-/* Frozen e31e4a38a implementation, renamed by the normal C compiler. */
+/* Frozen 48cdc9785 implementation, renamed by the normal C compiler. */
 int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
                          const void *, u32 *);
 #include <linux/fs.h>
@@ -78,7 +78,7 @@ static int slot_stage(struct ebpfos_executor_root_slot *slot,
     u32 result = 0;
     int error = 0;
 
-    if (!slot || sample->mode > S_SLOT_STAGE_JIT)
+    if (!slot || sample->mode > S_SLOT_STAGE_CALLBACKS_DIRECT)
         return -EINVAL;
     frame.args[0] = sample->seed;
     sample->checksum = 0;
@@ -111,6 +111,13 @@ static int slot_stage(struct ebpfos_executor_root_slot *slot,
         case S_SLOT_STAGE_CALLBACKS: {
             u64 token = binding->prog_enter(binding->prog, &run_ctx);
             binding->prog_exit(binding->prog, token, &run_ctx);
+            if (!token) error = -EBUSY;
+            result = !!token;
+            break;
+        }
+        case S_SLOT_STAGE_CALLBACKS_DIRECT: {
+            u64 token = __bpf_prog_enter_recur(binding->prog, &run_ctx);
+            __bpf_prog_exit_recur(binding->prog, token, &run_ctx);
             if (!token) error = -EBUSY;
             result = !!token;
             break;
@@ -172,7 +179,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample)))
         return -EFAULT;
     if (!sample.calls || sample.calls > 4096 ||
-        (cmd != S_SLOT_STAGE && sample.mode > 4))
+        (cmd != S_SLOT_STAGE && sample.mode > 5))
         return -EINVAL;
     if (cmd == S_SLOT_STAGE) {
         error = slot_stage(ebpfos_executor_root_lookup(S_SLOT_OBJECT), &sample);
@@ -182,10 +189,13 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     if (cmd == S_SLOT_HOLD)
         atomic_set(&hold_state, 0);
     slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT);
-    if (sample.mode == 4) {
+    if (sample.mode == 4 || sample.mode == 5) {
+        if (sample.mode == 5)
+            slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT + 2);
         WRITE_ONCE(import_slot, slot);
         atomic64_set(&import_errors, 0);
-        slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT + 1);
+        if (sample.mode == 4)
+            slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT + 1);
     }
     frame.args[0] = sample.seed;
     sample.checksum = 0;

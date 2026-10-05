@@ -17,6 +17,106 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Direct calls to the selected stock callbacks (2026-10-05)
+
+Kernel **`71f4446a9`** makes the existing non-sleepable recursion-aware stock
+BPF enter/exit callbacks link-visible, alongside the existing sleepable ones.
+Their bodies are **unchanged**. Executor-root publication only supplies a direct
+entry for JITed, non-sleepable component raw-tracepoint programs. Stock callback
+selection always chooses this pair for that type, so L1 calls the pair directly
+instead of dispatching through the binding's function pointers. Unsupported
+roles still have no direct entry. Other routes keep their callback selection.
+This changes neither verifier/JIT behavior nor recursion, run-context,
+migration, statistics or epoch accounting. Disassembly shows direct C calls
+to the stock callbacks and an indirect call only for the publication-bound JIT.
+
+**Two complete four-vCPU/3-GiB KVM runs on one image:**
+`results/s-stock-entry-callbacks-20261005/{run-c/,run-d/}`. Linux **7.1.8 #39**,
+Clang/LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO. This reuses the same
+f696/61d native runtime variant with P's step service and S's current entry;
+its verifier and BPF header remain the canonical **f696333e3** version, plus
+the four new callback declarations. It does not incorporate V's newer
+field-access API. Image SHA-256
+`15e37dd4453d9c7d3dceda95c007cf1ac138231c9e39afb87ccd65b56db903c5`
+is outside results at `.build/tools/s-direct-slot/bzImage`. `run-d/` replays
+the unchanged image/initramfs; build/object evidence is in `run-c/`.
+The control compiles **unchanged 48cdc9785 entry**, renamed by C compiler flags,
+on the same image. Both runs finish with TSC selected and the watchdog enabled.
+
+| Same-image median, ns/call | First run | Repeat |
+| --- | ---: | ---: |
+| Native | 3.369 | 3.369 |
+| Unchanged owned entry | 20.430 | 20.450 |
+| New owned entry | **20.146** | **20.147** |
+| New caller-held entry | 19.316 | **19.269** |
+| Actual compiled parent → typed bridge → child | 32.042 | 32.052 |
+| Matching in-program BPF call | 3.125 | 3.125 |
+
+Owned entry improves **0.283 ns / 1.39%** in the first run and
+**0.303 ns / 1.48%** in the repeat. This is a modest measured improvement.
+Caller-held entry is 0.879 ns below the new owned entry in the repeat; the
+control row owns RCU, so that difference includes borrowing the outer hold.
+The historical **13–14 ns** Linux-body cost uses another body. This change
+does not reach that target or provide a matching comparison to it. Its own
+caller-held/linked gap remains **16.144 ns**. The component row includes the
+fixed typed scalar bridge, context construction and parent entry amortization;
+it is not a new measurement of a Linux component package or native site patch.
+
+| Isolated paired stage, repeat median ns | Cost |
+| --- | ---: |
+| Gate/role lease lookup and release | 8.252 |
+| Indirect stock callbacks | 6.475 |
+| **Direct calls to the same stock callbacks** | **6.133** |
+| Exact invocation acquisition/release | 10.576 |
+| Step metadata scope and pending test | 4.297 |
+| Bound JIT body and return | 4.912 |
+
+Each path/stage retains 31 samples after two warmups, with alternating order.
+The stage pairs include loop, dispatch and clock overhead and are **not
+additive**, as explained below. Direct callback dispatch saves 0.342 ns in both
+runs. Exact invocation accounting remains the largest measured pair; its
+retirement linearization and overflow protection stay intact. This comparison
+does not time an argument accessor or a native text-patching operation.
+
+All **11 fixture objects** load with the stock verifier/JIT and their used-map
+leases. Both guests pass with **zero load/attach failures** and zero ordinary
+errors/fallbacks: 135,168 ordinary child calls, 1,056 parent calls / 33,792 child
+imports, **262,144 four-CPU calls**, held-call drain, closed-gate fallback,
+stale rollback, replacement and seven-for-seven stock statistics. A running
+importer observes one old / 31 new child calls at epoch 7 without reload.
+The C++-lowered continuation still completes **38 logical calls / 114 JIT
+entries**, including 32 imports from a compiled parent.
+
+The new recursion regression publishes a self-importing scalar fixture through
+the same slot path. **Seven outer calls** each finish with the expected inner
+`EBUSY` result; stock information reports **seven recursion misses**, while
+binding accounting records exactly seven outer entries and zero active calls.
+The rejected inner call acquires no invocation count and its cleanup restores
+the parent run context/recursion guard. Subsequent drain, replacement and
+continuation checks pass. These seven intentional diagnostic rejections are
+separate from ordinary-path errors and fallbacks.
+
+`run-a/` retains the build failure from copying the current shared header's
+newer field-access API into the older native verifier variant. `run-b/` retains
+the same failure after selecting the wrong historical header (61d). The final
+header comes from canonical f696 and differs by only the four callback
+declarations; the verifier is unchanged. For this variant, use
+`S_SLOT_BPF_HEADER=.build/tools/s-direct-slot/bpf-variant.h` alongside the
+existing runtime snapshot override. `S_SLOT_PLANNER_DIR` can select a whole
+tree of committed C++ pass/test sources while P edits the live versions; this
+run used `.build/tools/s-direct-slot/planner-snapshot/`. Python remains reports
+and orchestration only; normal LLVM emits all code. One source/output directory
+is reused, with images and IR outside results.
+
+**R/LK handoff and main metric:** the kernel entry still uses the verifier-checked
+C context/`u32` status contract; arbitrary native argument/return lowering and
+native call-site/unified-cohort integration remain C++ compiler work. Ftrace is
+diagnostic only. Latest BusyBox execution remains **31 composed / 29 exercised /
+792 compiled calls / zero ordinary native fallbacks or imports / identical
+stdout**, raw `results/r-native-object-route-20261005/final/`. This change moves
+the measured composed count **31 → 31**. R's newer 369-object compiler round is
+not a direct-entry admission or execution result; that cohort remains unmeasured.
+
 ### Avoid unused checkpoint clearing; stage measurements (2026-10-05)
 
 Kernel **`48cdc9785`** keeps P's resumable-step scope but removes redundant
