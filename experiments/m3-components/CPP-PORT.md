@@ -650,3 +650,36 @@ added. No retired Python generator was restored or invoked. No compiler
 admission or composed running gain is credited to this image/cohort refresh.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing current native import contracts: 6dff (2026-10-05)
+
+The canonical pin moved to `20261005-6dffecb30`, with 994 measured functions.
+All C++ tool builds and whole-IR ownership, ops inventory, discovery and field
+publication passed against matching IR/BTF/ELF. Type layout versions and
+image-local type bindings are unchanged. One component's contract changes:
+`ebpfos_component_call` gains typed native imports `_raw_spin_lock` and
+`_raw_spin_unlock`, discovered from the new IR. These native imports do not
+add cross-component import edges. This publishes the changed generated
+product manifest for U/LK; compiler source is unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-6dff-20261005
+```
+
+Components remain **1,608**, cross-component typed/unresolved imports
+**17,130/190**, bound tables **994** (**990** typed), and unassigned/tied
+**1,633**. BusyBox assignments move **574/1,009→568/994** (-6 across image
+cohorts), with **243** multi-component and **426** unassigned functions.
+Field counts remain **9,740 rows**, **6,460 owner candidates**, **2,406
+ambiguous**, and **874 without writers**. The audit matches all 994 measured
+names, verifies no ambiguous owner is selected, and compares all layout hash
+sets and type bindings. The native import delta is generated separately.
+
+Raw logs, retained pin/list, audit and import delta are archived in
+`results/m3-census-6dff-20261005.tar.gz`. The two active build directories
+are reused; completed results are compressed and no IR/image copy is added.
+No retired Python generator was restored or invoked. No compiler admission
+or composed running gain is credited to this refresh. Four-vCPU migration
+evidence remains historical; arena compatibility provides isolation,
+not verification.

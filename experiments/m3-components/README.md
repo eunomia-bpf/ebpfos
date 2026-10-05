@@ -31,7 +31,7 @@ reusable build directory; raw result logs stay in `results/`.
 
 ```sh
 python3 experiments/m3-components/rerun.py \
-  --run results/m3-census-c775-20261005
+  --run results/m3-census-6dff-20261005
 ```
 
 The runner builds and invokes the C++ tools, snapshots the measured function

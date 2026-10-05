@@ -30,7 +30,6 @@ __file_ref_put	0	<unassigned>
 __filename_parentat	2	struct:nameidata,struct:task_struct
 __flush_smp_call_function_queue	1	struct:__call_single_node
 __folio_batch_add_and_move	0	<unassigned>
-__folio_put	0	<unassigned>
 __follow_mount_rcu	2	struct:nameidata,struct:path
 __fput	0	<unassigned>
 __fput_deferred	1	struct:file
@@ -63,8 +62,6 @@ __mark_inode_dirty	1	struct:inode
 __mmap_complete	1	struct:vm_area_struct
 __mmdrop	0	<unassigned>
 __mod_zone_page_state	0	<unassigned>
-__mutex_lock	5	struct:list_head,struct:mutex,struct:mutex_waiter,struct:task_struct,struct:wake_q_head
-__mutex_lock_slowpath	0	<unassigned>
 __note_gp_changes	1	struct:rcu_data
 __ns_ref_active_get	0	<unassigned>
 __ns_ref_active_put	0	<unassigned>
@@ -160,7 +157,6 @@ acct_arg_size	1	struct:linux_binprm
 activate_task	1	struct:task_struct
 add_device_randomness	0	<unassigned>
 add_interrupt_randomness	1	struct:fast_pool
-add_timer_on	2	struct:timer_base,struct:timer_list
 add_wait_queue	2	struct:list_head,struct:wait_queue_entry
 alloc_bprm	1	struct:linux_binprm
 alloc_empty_file	0	<unassigned>
@@ -258,7 +254,6 @@ cputime_adjust	1	struct:prev_cputime
 create_elf_tables	1	struct:linux_binprm
 create_init_stack_vma	2	struct:timespec64,struct:vm_area_struct
 create_pipe_files	3	struct:file,struct:inode,struct:pipe_inode_info
-crng_fast_key_erasure	0	<unassigned>
 crng_make_state	1	struct:crng
 current_save_fsgs	1	struct:task_struct
 current_time	1	struct:timespec64
@@ -494,6 +489,7 @@ in_group_p	0	<unassigned>
 inc_rlimit_get_ucounts	1	struct:ucounts
 init_dl_entity	1	struct:sched_dl_entity
 init_file	2	struct:cred,struct:file
+init_once.15495	1	struct:proc_inode
 inode_init_always_gfp	1	struct:inode
 inode_init_owner	1	struct:inode
 inode_io_list_del	2	struct:inode,struct:list_head
@@ -557,7 +553,6 @@ ktime_get_update_offsets_now	0	<unassigned>
 ktime_get_with_offset	0	<unassigned>
 kvfree	0	<unassigned>
 kvfree_call_rcu	0	<unassigned>
-kvfree_rcu_cb	0	<unassigned>
 lapic_next_deadline	0	<unassigned>
 ldsem_down_read	4	struct:blacklist_entry,struct:ld_semaphore,struct:list_head,struct:task_struct
 legitimize_links	1	struct:nameidata
@@ -597,9 +592,6 @@ memalloc_apply_gfp_scope	1	struct:task_struct
 memdup_user	0	<unassigned>
 memfd_check_seals_mmap	0	<unassigned>
 memory_open	1	struct:file
-migrate_task_rq_fair	2	struct:rq,struct:task_struct
-mix_interrupt_randomness	0	<unassigned>
-mix_pool_bytes	0	<unassigned>
 mlock_drain_local	0	<unassigned>
 mlock_future_ok	1	struct:task_struct
 mm_alloc	0	<unassigned>
@@ -624,7 +616,6 @@ mount_too_revealing	0	<unassigned>
 move_page_tables	1	struct:pagetable_move_control
 mprotect_fixup	1	struct:vm_area_struct
 mprotect_folio_pte_batch	0	<unassigned>
-mutex_spin_on_owner	0	<unassigned>
 mutex_trylock	0	<unassigned>
 n_tty_write	3	struct:list_head,struct:n_tty_data,struct:wait_queue_entry
 name_to_int	0	<unassigned>
@@ -640,8 +631,6 @@ note_gp_changes	0	<unassigned>
 note_interrupt	1	struct:irq_desc
 notifier_call_chain	0	<unassigned>
 notify_change	2	struct:iattr,struct:inode
-osq_lock	1	struct:optimistic_spin_node
-osq_unlock	1	struct:optimistic_spin_node
 override_release	0	<unassigned>
 page_cache_pipe_buf_confirm	1	struct:pipe_buffer
 page_cache_pipe_buf_release	1	struct:pipe_buffer
@@ -730,7 +719,6 @@ pte_offset_map_rw_nolock	0	<unassigned>
 ptep_clear_flush	0	<unassigned>
 ptrace_may_access	0	<unassigned>
 put_arg_page	0	<unassigned>
-put_cred_rcu	0	<unassigned>
 put_files_struct	0	<unassigned>
 put_fs_context	1	struct:fs_context
 put_pid	0	<unassigned>
@@ -769,7 +757,6 @@ rcu_segcblist_extract_done_cbs	2	struct:rcu_cblist,struct:rcu_segcblist
 rcu_stall_kick_kthreads	0	<unassigned>
 rcu_start_this_gp	2	struct:rcu_data,struct:rcu_node
 rcu_watching_snap_save	1	struct:rcu_data
-read_hpet	0	<unassigned>
 recalc_sigpending	0	<unassigned>
 recalc_sigpending_tsk	0	<unassigned>
 redirected_tty_write	0	<unassigned>
@@ -818,7 +805,6 @@ set_normalized_timespec64	1	struct:timespec64
 set_personality_64bit	3	struct:pt_regs,struct:task_struct,struct:thread_info
 set_pte_range	0	<unassigned>
 set_root.14224	1	struct:nameidata
-set_task_cpu	2	struct:task_struct,struct:thread_info
 set_task_max_allowed_capacity	1	struct:task_struct
 set_tracefs_inode_owner	1	struct:inode
 setattr_copy	1	struct:inode
@@ -891,7 +877,6 @@ timestamp_truncate	0	<unassigned>
 tlb_finish_mmu	1	struct:mmu_gather
 tlb_flush_mmu	2	struct:mmu_gather,struct:mmu_gather_batch
 tlb_remove_table	2	struct:mmu_gather,struct:mmu_table_batch
-tlb_remove_table_rcu	1	struct:page
 tlb_table_flush	1	struct:mmu_gather
 to_shrink_list	2	struct:dentry,struct:list_head
 touch_atime	0	<unassigned>
