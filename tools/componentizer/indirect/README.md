@@ -12,6 +12,26 @@ An unknown pointer store keeps the entire signature set. Debug-variable types
 also recover a first member whose zero-offset GEP disappeared; ambiguous types
 retain the signature set. Null fields do not add candidates.
 
+Instrumenting the native runtime can renumber LTO-local symbols. The C++
+`native-identity` tool resolves address-taken local LLVM definitions using
+their source name, declaration file/line and compilation unit against the
+live ELF's DWARF. A match must identify one ELF function entry; inline ranges,
+missing origins and ambiguous origins supply no address. Header definitions
+remain distinct by compilation unit. Relative source paths survive different
+snapshot directories. Numeric suffixes and base names are never guessed.
+
+`prepare_unified.py` freezes this tool with the compiler. Before extraction
+or compilation, `unified_cohort.py` invokes it with `runtime_btf` (the live
+vmlinux), or the canonical vmlinux when no separate runtime exists. Its output
+supplies both the cut and dispatch address tables. Existing frozen recipes
+can set `native_identity_tool` to the built executable. Standalone use:
+
+```sh
+sh tools/componentizer/indirect/build-native-identity.sh .build/i-indirect/native-identity
+.build/i-indirect/native-identity LIVE-VMLINUX SOURCE.bc ADDRESSES.tsv RESOLVED.tsv
+python3 tools/componentizer/indirect/test_native_identity.py --tool .build/i-indirect/native-identity
+```
+
 Static calls use the same dispatch. Whole-LTO discovery maps `__SCT__name` to
 `__SCK__name`, collects its initial function and visible `__static_call_update`
 targets or direct function-field stores, and follows constants, selects/PHIs,
@@ -145,15 +165,8 @@ python3 tools/componentizer/indirect/test_cut_callbacks.py \
   --plugin .build/i-indirect/indirect-next.so --abi-plugin .build/i-indirect/abi-fixed.so
 ```
 
-The diagnostic [`normalize-btf-parameters.py`](../../../experiments/i-indirect/normalize-btf-parameters.py)
-retrofits missing definition parameter names into frozen objects so a
-metadata-only correction can be measured without recompiling their code.
-Its `--linkage` option also uses actual ELF function visibility for BTF linkage.
-It is experiment orchestration, not the product LLVM pass. It preserves all
-other ELF sections, existing type IDs and string offsets. Emission through
-LLVM can reorder type IDs; the execution fixture compares function type graphs
-and verifies both forms against the stock kernel.
-The adapter is experimental orchestration, not a new verifier or interpreter.
+Function and map BTF linkage is emitted in LLVM. The retired Python BTF
+post-processor is absent; frozen ELF objects are never repaired.
 `experiments/i-indirect/rerun.py` instead reuses a completed canonical control's
 frozen compiler plugins, splitter and preflight exclusions. This avoids keeping
 another complete LTO/build tree and permits a paired compiler-only comparison.
@@ -193,11 +206,9 @@ separate from the canonical matching-image LTO census.
 
 Host diagnostics do not establish verifier admission or live execution.
 Canonical KVM results belong in `experiments/i-indirect/STATUS.md`. Arena
-compat provides isolation, not verification. The current composed function
-route falls back when a required full output is unwritten; routes without
-that requirement accept program status as a result
-(`kernel/kernel/ebpfos/function_route.c`). The status/result contract needs
-integration before generic fault fallback or composed takeover can be claimed.
-Source effects before a fault are not rolled back. The canonical image also returns `-ENOTSUPP` from syscall program
-test-run; its stock-verifier admissions and the separate fixture execution are
-reported independently.
+compat provides isolation, not verification. Typed entries carry the first
+fault through L1 independently of the native result; dispatch unwinds before
+caller continuation effects. The agreed native entry and fault interface is
+in [runtime/README.md](../../../runtime/README.md). Source effects before a
+fault are not rolled back. The stock-verifier census and focused diagnostic
+execution remain separate from full-cohort composed BusyBox measurements.

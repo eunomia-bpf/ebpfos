@@ -72,6 +72,19 @@ def prepare_koperation_data(cfg, out):
     return {**cfg, 'koperation_data': str(data)}
 
 
+def prepare_native_identities(cfg, out):
+    """Resolve source-local callback identities using the live ELF in C++."""
+    tool = cfg.get('native_identity_tool')
+    if not tool:
+        return cfg
+    addresses = out / 'native-identities.tsv'
+    execute([tool, cfg.get('runtime_btf', cfg['btf']), cfg['input'],
+             cfg['native_addresses'], addresses], out / 'native-identities.log',
+            timeout=cfg.get('extract_timeout', 900))
+    return {**cfg, 'native_addresses': str(addresses),
+            'env': {**cfg.get('env', {}), 'EBPFOS_NATIVE_ADDRESSES': str(addresses)}}
+
+
 def lowering_steps(cfg):
     """Run the retained census's C++ lowering sequence, before link/codegen."""
     if not cfg.get('lowering'):
@@ -419,6 +432,8 @@ def main():
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    if args.phase in ('extract', 'build', 'round'):
+        cfg = prepare_native_identities(cfg, out)
     {'extract': extract, 'abi': prepare_abi, 'inspect': inspect, 'build': build,
      'admit': lambda c, w, o: run_guest(c, w, o, 'load_command'),
      'run': run_guest, 'round': round_run}[args.phase](cfg, work, out)

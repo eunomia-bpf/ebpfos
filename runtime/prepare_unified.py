@@ -86,6 +86,13 @@ def prepare(args):
                             build / (name + '.cpp'), '-o', build / (name + '.so'),
                             *flags, *extra, '-Wl,-z,defs'], stdout=log, stderr=log, check=True)
     plugin = lambda name: str(build / (name + '.so'))
+    copy('tools/componentizer/indirect/native_identity.cpp', 'native_identity.cpp')
+    identity_flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags',
+        '--libs', 'core', 'irreader', 'object', 'debuginfodwarf', '--system-libs'], text=True).split()
+    with (build / 'native-identity-build.log').open('w') as log:
+        subprocess.run(['nice', '-n', '10', 'clang++', '-O2', build / 'native_identity.cpp',
+                        '-o', build / 'native-identity', *identity_flags],
+                       stdout=log, stderr=log, check=True)
     inputs = canonical_inputs(args, build)
     copy('runtime/native_symbols.cpp', 'native_symbols.cpp')
     with (build / 'native-symbols-build.log').open('w') as log:
@@ -97,6 +104,7 @@ def prepare(args):
         subprocess.run([build / 'native-symbols', inputs['system_map'],
                         inputs['native_addresses']], stdout=log, stderr=log, check=True)
     cfg = {
+        'native_identity_tool': str(build / 'native-identity'),
         'entry_mode': args.entry_mode,
         'canonical_manifest': inputs['canonical_manifest'],
         'input': inputs['input'], 'btf': inputs['btf'],

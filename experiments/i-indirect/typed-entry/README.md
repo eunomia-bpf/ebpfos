@@ -249,3 +249,45 @@ control-plugin test skipped); indirect/static and cut-callback differentials
 still pass. No deleted Python generator was restored or called. Product-path
 Python/regex lines removed in this step: **0 / 0**.
 Measured movement: **compiled +7, admitted +0, end-to-end running gain +0**.
+
+### Native callback identity after runtime instrumentation
+
+The frozen c58 source/runtime round has **1,016** functions, separate from
+the current canonical manifest. Instrumenting its native runtime renumbered
+local LLVM symbols. C++ now resolves address-taken local definitions by their
+source declaration and compilation unit against actual callable ELF entries
+and DWARF in the live vmlinux. It adds 69 source-name address aliases; all
+5,232 such definitions resolve uniquely. No numeric-suffix or base-name
+guessing is used. `prepare_unified.py` freezes the executable and the standard
+driver calls it before extraction/build; Python only invokes the compiler.
+
+Rebuilding the 44 dispatch-link failures with R's frozen other passes gives
+**743 -> 766 compiled**, with **172 codegen / 65 entry / 11 extract / 2 lower**
+failures. All 44 link failures disappear; 21 reach later code-generation
+failures. The 743 prior object files are reused exactly. The final resolver
+also resolves three header-local identities absent from the initial trial;
+none is a symbol in the 44 affected units. Raw configuration, that audit,
+build tables, compiler logs and host-open audit are under
+`results/i-native-identity-20261005/`. The frozen recipe still has **88 host
+open failures** (81 missing/corrupt object BTF, six map relocations and one
+extern BTF error); **678/766** objects open. This recipe predates the later
+CU-root/map emission fixes; no object is repaired.
+
+A complete matching-image four-vCPU KVM census attempts all 766 objects and
+admits **10**, unchanged. All ten run substituted together through the native
+typed leases in a second KVM round: **10 composed / 10 BusyBox-exercised**,
+**637 compiled calls / zero fallbacks**, and matching workload output.
+The 23 newly compiled functions have 20 libbpf load/import failures and
+three host-open failures, including stale native-local import spellings.
+Raw `cohort-load/guest-wire.log`, `stock-loads.tsv`, and
+`composed/{guest-wire.log,composition-load-summary.json,composed-outcomes.tsv}`
+retain all verdicts. The native image is R's completed c58 instrumented build,
+not the host kernel. Dispatch candidate sizes remain **217 sites, 0..807,
+median 15**. Native/static dispatch host differentials and the identity tests
+pass. Thirteen focused orchestration tests complete (one optional skip); the
+broader suite retains five failures and one error involving frozen plugins
+and a BTF load diagnostic in `unified-tests.log`.
+
+Product-path Python/regex lines removed: **0 / 0**; no deleted generators
+were restored or invoked. Relative to R's completed c58 composed baseline,
+measured movement is **compiled +23, admitted +0, end-to-end running +0**.
