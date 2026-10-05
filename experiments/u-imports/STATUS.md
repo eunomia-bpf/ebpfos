@@ -30,10 +30,10 @@
   frozen objects have stale numeric kfunc IDs on that rebuilt image, so the
   exact-image **891 / 224** remains the canonical metric. See
   `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
-- Latest separate composition: 26 substituted / 23 exercised; field access
-  was not rerun there.
-- Pinned-header generator build repaired; its exact-image audit found no
-  BTF-only eligible call among 165 denied imports. See `IMPORT-WALL-20261005.md`.
+- Latest separate composition: 26 substituted / 23 exercised.
+- Generator repaired; no BTF-only eligible denied import. See `IMPORT-WALL-20261005.md`.
+- Source-provider selection now excludes four probe-only bindings; 115
+  retained-body exports remain. See `SOURCE-PROVIDER-SELECTION.md`.
 - Next: source-backed native effect contracts, then compiled-export binding;
   pointer field stores need typed lifetime handling.
 - Synthetic-entry admission is not live execution. Arena compatibility
