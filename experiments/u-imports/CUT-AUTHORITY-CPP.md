@@ -163,3 +163,18 @@ first unavailable target is `arch_bpf_timed_may_goto`. Raw before/after:
 This closes a manifest omission; it does not establish a compilation or
 admission gain. The latest full unified checkpoint remains 369 built, with
 stock admission and composed execution unmeasured.
+
+The unified recipe can now build `cut_authority.cpp` and its BTF model from
+the same committed C++ revision as its LLVM passes. The opt-in
+`--build-cut-authority --program-type RAW_TRACEPOINT|SYSCALL` arguments put
+the tool path and hook type in the extraction configuration; optional
+`--field-ownership` adds the C++ field output. Python only copies complete
+C++ files and invokes the compiler. On the recorded full matching-image cut
+bindings, this prepared binary reported **1,507 distinct imports** and zero
+eligible registrations for the non-sleepable raw tracepoint hook. Its field
+declaration output contained **423 rows for 160 programs** and was byte
+identical to the earlier C++ result. Raw build and tables:
+`results/u-authority-recipe-20261005/`; build directory
+`.build/u-authority-recipe/`. This builds tables only; the latest complete
+unified compiler checkpoint is now **778/1,031** objects, with stock
+admission and composed execution still unmeasured.

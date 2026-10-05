@@ -61,6 +61,35 @@ def prepare(args):
              'args': ['-internalize-public-api-list=ebpfos_function_entry,i_native_calls']},
         ],
     }
+    if args.build_cut_authority:
+        if not args.program_type:
+            raise ValueError('--build-cut-authority requires --program-type')
+        source_root = Path('cut-authority-src/tools')
+        for source in ('componentizer/imports/cut_authority.cpp',
+                       'ownership/btf_model.cpp', 'ownership/btf_model.h'):
+            (build / source_root / source).parent.mkdir(parents=True, exist_ok=True)
+            copy('tools/' + source, source_root / source)
+        authority = build / 'cut-authority'
+        flags = subprocess.check_output(
+            ['llvm-config', '--cxxflags', '--ldflags', '--libs', 'support'],
+            text=True).split()
+        with (build / 'cut-authority-build.log').open('w') as log:
+            subprocess.run(['nice', '-n', '10', 'clang++', '-O2', '-std=c++17',
+                            '-isystem', subprocess.check_output(
+                                ['llvm-config', '--includedir'], text=True).strip(),
+                            '-I' + str(ROOT / 'kernel/tools/include/uapi'),
+                            '-I' + str(ROOT / 'kernel/tools/include'),
+                            '-I' + str(ROOT / 'kernel/tools/lib'),
+                            build / source_root / 'componentizer/imports/cut_authority.cpp',
+                            build / source_root / 'ownership/btf_model.cpp',
+                            '-o', authority, *flags, '-std=c++17',
+                            '-l:libbpf.so.1', '-lelf', '-lz'],
+                           stdout=log, stderr=log, check=True)
+        cfg.update(cut_authority=str(authority), program_type=args.program_type)
+        if args.field_ownership:
+            cfg['field_ownership'] = str(args.field_ownership.resolve())
+    elif args.program_type or args.field_ownership:
+        raise ValueError('--program-type and --field-ownership require --build-cut-authority')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(cfg, indent=2) + '\n')
     (build / 'revision.txt').write_text(revision + '\n')
@@ -77,4 +106,7 @@ if __name__ == '__main__':
     parser.add_argument('--libbpf', type=Path, default=ROOT / '.build/libbpf-syscall-probe/build')
     parser.add_argument('--revision', default='HEAD')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
+    parser.add_argument('--build-cut-authority', action='store_true')
+    parser.add_argument('--program-type', choices=('SYSCALL', 'RAW_TRACEPOINT'))
+    parser.add_argument('--field-ownership', type=Path)
     prepare(parser.parse_args())
