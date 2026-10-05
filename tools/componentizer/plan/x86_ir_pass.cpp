@@ -2188,6 +2188,7 @@ struct Lower : PassInfoMixin<Lower> {
       if (F.isDeclaration()) continue;
       SmallVector<MemCpyInst *> dynamicCopies;
       SmallVector<MemCpyInst *> loopCopies;
+      SmallVector<MemSetInst *> loopSets;
       for (Instruction &I : instructions(F))
         if (auto *copy = dyn_cast<MemCpyInst>(&I)) {
           // LLVM 18's BPF MEMCPY expansion uses the alignment as its scalar
@@ -2206,6 +2207,12 @@ struct Lower : PassInfoMixin<Lower> {
                                       copy->getSourceAlign().valueOrOne()).value();
             if (length->getValue().ugt(128 * width)) loopCopies.push_back(copy);
           } else dynamicCopies.push_back(copy);
+        } else if (auto *set = dyn_cast<MemSetInst>(&I)) {
+          // Dynamic and large fills cannot rely on the BPF backend's
+          // finite store expansion. Preserve their length/value/volatility
+          // in explicit IR so the ordinary loop passes can prove or split it.
+          auto *length = dyn_cast<ConstantInt>(set->getLength());
+          if (!length || length->getValue().ugt(128)) loopSets.push_back(set);
         }
       SmallVector<std::pair<MemCpyInst *, unsigned>> copies;
       if (!dynamicCopies.empty()) {
@@ -2227,6 +2234,12 @@ struct Lower : PassInfoMixin<Lower> {
           errs() << "P_MEMCPY_LOOP\t" << F.getName() << '\n';
         }
       }
+      for (MemSetInst *set : loopSets) {
+        expandMemSetAsLoop(set);
+        set->eraseFromParent();
+        ++changed;
+        errs() << "P_MEMSET_LOOP\t" << F.getName() << '\n';
+      }
       for (auto [copy, maximum] : copies) {
         for (unsigned byte = 0; byte < maximum; ++byte) {
           IRBuilder<> test(copy);
@@ -2246,7 +2259,7 @@ struct Lower : PassInfoMixin<Lower> {
         copy->eraseFromParent();
         ++changed;
       }
-      if (!loopCopies.empty()) {
+      if (!loopCopies.empty() || !loopSets.empty()) {
         // Canonicalize newly generated loop/address arithmetic before the
         // iterator analyses and the pipeline's single-iteration fixpoint
         // check. This is compiler worklist iteration, not a verifier budget.
