@@ -15,7 +15,7 @@ from guest_results import enabled_from_log
 
 ROOT = LANE.parents[1]
 
-STAGES = ("extract", "entry", "lower", "entry_abi", "codegen", "link", "load",
+STAGES = ("extract", "entry", "slot", "lower", "entry_abi", "codegen", "link", "load",
           "substitute", "workload")
 
 
@@ -48,6 +48,11 @@ def build_outcomes(rows):
 
 def failure_class(stage, reason):
     """Group observed compiler diagnostics, leaving raw per-function text intact."""
+    if stage in ("slot", "entry", "entry_abi") and reason.startswith((
+            "LLVM ERROR: scalar slot lowering: ", "LLVM ERROR: scalar slot validation: ")):
+        code = reason.rsplit(": ", 1)[-1]
+        if code.startswith("slot_"):
+            return code
     if stage != "codegen":
         return reason
     constraint = re.fullmatch(

@@ -109,6 +109,25 @@ class UnifiedReportTest(unittest.TestCase):
             self.assertEqual(outcomes[1]["first_failure_stage"], "substitute")
             self.assertEqual(outcomes[1]["first_failure"], reason)
 
+    def test_runtime_slot_form_failures_keep_stage_and_group_diagnostic_codes(self):
+        reasons = [
+            "LLVM ERROR: scalar slot lowering: ____fput: slot_argument_not_scalar",
+            "LLVM ERROR: scalar slot lowering: ___d_drop: slot_argument_not_scalar",
+            "LLVM ERROR: scalar slot lowering: ktime_get: slot_result_not_u32_or_void"]
+        rows = REPORT["build_outcomes"]([
+            {"function": str(i), "stage": "slot", "reason": reason}
+            for i, reason in enumerate(reasons)])
+        outcomes, summary = REPORT["checkpoint"](rows, [r["function"] for r in rows])
+        self.assertEqual([r["first_failure"] for r in outcomes], reasons)
+        self.assertEqual(summary["clusters"], [
+            {"stage": "slot", "failure": "slot_argument_not_scalar", "functions": 2},
+            {"stage": "slot", "failure": "slot_result_not_u32_or_void", "functions": 1}])
+        self.assertIn("| slot |", REPORT["render"](summary, "fixture", "raw"))
+        self.assertEqual(REPORT["failure_class"]("entry", reasons[0]), "slot_argument_not_scalar")
+        self.assertEqual(REPORT["failure_class"]("slot", "unexpected compiler failure"),
+                         "unexpected compiler failure")
+        self.assertIsNone(summary["running"])
+
     def test_final_native_abi_rejection_is_not_an_emitted_candidate(self):
         rows = REPORT["build_outcomes"]([
             {"function": "candidate", "stage": "built", "reason": ""},

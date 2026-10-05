@@ -265,3 +265,41 @@ load failures. It changes no candidate or running count.
 `results/m2-unified-numeric-loops-20261005/report-tests.log`.
 Full-table assertions: `results/m2-unified-numeric-loops-20261005/comparison.log`.
 
+## 0bd89b747730
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| slot | slot_argument_not_scalar (669); slot_result_not_u32_or_void (224); slot_native_argument_count (2); … | 896 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (17); call_argument_limit (5); register_constraint_output:{rsp} (3); … | 32 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (1) | 1 |
+| Pending guest | Compiler candidate; no guest outcome | 60 |
+
+Compiler checkpoint `0bd89b747730`; raw `results/m2-unified-slot-form-20261005/i-scalar-slot/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-numeric-loops-20261005/p-loops/report`: compiler candidates 776 → 60 (gained 0, lost 716); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 896; roots pending comparison 0; raw `results/m2-unified-slot-form-20261005/i-scalar-slot/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-slot-form-20261005/i-scalar-slot/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-slot-form-20261005/i-scalar-slot/report/summary.json`, `results/m2-unified-slot-form-20261005/i-scalar-slot/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+This round changes the entry interface from native LLVM exports to the
+scalar context/u32 slot form. It covers every canonical root but explicitly
+rejects unsupported signatures. The 776 → 60 transition is a profile change,
+not an isolated compiler-rule regression or a reduction of measured running
+functions. Raw recipe: `results/m2-unified-slot-form-20261005/i-scalar-slot/RECIPE.md`.
+
+The largest slot failures are 669 non-scalar/pointer arguments, 224 results
+outside u32/void, two native argument counts and one BTF result type.
+The recipe uses the older native validator and predates R's slot-specific
+final export validator and P numeric-loop integration. All 60 emitted
+objects remain pending those integration steps and real guest outcomes.
+No guest, admission, running count or divergence is inferred.
+
+20 host reporting tests pass, including retention of the real slot stage
+and grouping by diagnostic code across different roots. Raw:
+`results/m2-unified-slot-form-20261005/report-tests.log`.
+Full-table assertions: `results/m2-unified-slot-form-20261005/comparison.log`.
+

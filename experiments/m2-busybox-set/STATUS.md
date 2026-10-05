@@ -7,17 +7,18 @@
 
 | First end-to-end stage | Leading failure classes | Functions |
 | --- | --- | ---: |
-| codegen | <inline asm>:1:2: error: invalid register/token name (38); call_argument_limit (30); native_entry_stack_arguments (23); … | 209 |
+| slot | slot_argument_not_scalar (669); slot_result_not_u32_or_void (224); slot_native_argument_count (2); … | 896 |
 | entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
-| lower | LLVM ERROR: Broken module found, compilation aborted! (4) | 4 |
-| Pending guest | Compiler candidate; no guest outcome | 776 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (17); call_argument_limit (5); register_constraint_output:{rsp} (3); … | 32 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (1) | 1 |
+| Pending guest | Compiler candidate; no guest outcome | 60 |
 
-Compiler checkpoint `249018edc513`; raw `results/m2-unified-numeric-loops-20261005/p-loops/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+Compiler checkpoint `0bd89b747730`; raw `results/m2-unified-slot-form-20261005/i-scalar-slot/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
 
-Compared with `results/m2-unified-loop-followup-20261005/i-combined/report`: compiler candidates 778 → 776 (gained 0, lost 2); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 3; roots pending comparison 0; raw `results/m2-unified-numeric-loops-20261005/p-loops/report/changes.tsv`.
+Compared with `results/m2-unified-numeric-loops-20261005/p-loops/report`: compiler candidates 776 → 60 (gained 0, lost 716); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 896; roots pending comparison 0; raw `results/m2-unified-slot-form-20261005/i-scalar-slot/report/changes.tsv`.
 
-Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-numeric-loops-20261005/p-loops/report/python/restored.tsv`.
-Full classes and per-function outcomes: `results/m2-unified-numeric-loops-20261005/p-loops/report/summary.json`, `results/m2-unified-numeric-loops-20261005/p-loops/report/end-to-end.tsv`.
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-slot-form-20261005/i-scalar-slot/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-slot-form-20261005/i-scalar-slot/report/summary.json`, `results/m2-unified-slot-form-20261005/i-scalar-slot/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
@@ -27,9 +28,10 @@ Running means real BTF-generated entries checked in the same form that is instal
 
 The retired census and separate route totals are [historical diagnostics](../../docs/history/m2-busybox-two-pipeline-20261005.md). The interrupted census has no complete set or admission result. `record-round.py` now writes legacy diagnostics only to history.
 
-Works: comparisons label compiler candidates `pending_load`, distinct from recorded load failures; raw diagnostics and every loss stay visible (19 host reporting tests). Raw `results/m2-unified-numeric-loops-20261005/report-tests.log`; host checks are not admissions.
-P's completed loop-enabled recipe covers all 1,031 pinned cut units: 778 → 776 candidates, zero gained / two lost; 209 codegen / 42 entry / four lower, zero link or final entry_abi failures. Producer `results/p-unified-loops-20261005/`; frozen recipe and comparison `results/m2-unified-numeric-loops-20261005/p-loops/`. Later fixes/landings are not included.
-Lost `folio_batch_move_lru` and `folios_put_refs`: the numeric-loop pass leaves exit PHIs with missing predecessor entries. `vfs_parse_fs_param` changes from stack-limit to call-argument-limit failure. No admission or execution delta is assigned; the prior 778-candidate control remains in history.
-[Product Python findings](PRODUCT-PYTHON.md): initial and completed P-round snapshots find 0/82 deleted paths present. Raw `results/m2-unified-numeric-loops-20261005/{python-start,p-loops/report/python}/`. Comparisons read recorded result tables only.
-R's newer loop recipe and U's authority work remain incomplete; their partial outputs do not replace this completed paired measurement.
-Next: measure the repaired loop/import recipes and the accepted objects through a direct-entry KVM BusyBox oracle. No cohort guest command is configured; scalar slot bridges are separate diagnostics, and arbitrary native ABIs/full results plus the typed fault service remain unresolved. Arena compat provides isolation, not verification.
+Works: `slot` ABI conversion failures retain their stage and group the C++ diagnostic codes across roots without discarding raw messages (20 host reporting tests). Raw `results/m2-unified-slot-form-20261005/report-tests.log`; host checks are not admissions.
+Latest full recipe emits scalar context/u32 slot objects: 60 candidates / 896 slot / 42 entry / 32 codegen / one lower, on all 1,031 pinned roots. Producer `results/i-entry-bridge-20261005/scalar-slot/`; frozen inputs and comparison `results/m2-unified-slot-form-20261005/i-scalar-slot/`.
+Entry-profile transition: prior 776 native-entry candidates → 60 scalar-slot candidates, zero gained / 716 lost. This changes the interface profile, not an isolated compiler-rule regression or an execution delta. Previous native-mode compiler counts remain historical diagnostics.
+Largest first-failure classes: 669 pointer/non-scalar arguments, 224 results outside u32/void, two native argument counts and one BTF result type. The recorded recipe predates numeric loops and R's slot-specific export validator; emission is not validation or admission.
+[Product Python findings](PRODUCT-PYTHON.md): initial and completed scalar-slot snapshots find 0/82 deleted paths present. Raw `results/m2-unified-slot-form-20261005/{python-start,i-scalar-slot/report/python}/`. Comparisons use recorded result tables only.
+R stopped its incomplete native-loop prefix when slot form landed. P's repaired native-mode loop rerun remains in progress. Neither prefix is a completed guest measurement.
+Next: measure R's complete slot-form recipe with its actual export validator, matching native-bridge Kbuild image and S's load/publish/BusyBox oracle. Wider/pointer entry contracts and typed fault service remain unresolved; no cohort guest command is configured. Arena compat provides isolation, not verification.

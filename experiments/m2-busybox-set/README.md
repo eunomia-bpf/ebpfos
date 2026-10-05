@@ -44,13 +44,16 @@ The table has one row for every name in [canonical-executed.tsv](canonical-execu
 | `first_failure` | Stable failure class, or empty when the stage is empty |
 | `detail` (optional) | Concrete diagnostic retained per function |
 
-Stages are `extract`, `entry`, `lower`, `link`, `entry_abi`, `codegen`, `load`, `substitute`
+Stages are `extract`, `entry`, `slot`, `lower`, `link`, `entry_abi`, `codegen`, `load`, `substitute`
 and `workload`. Entry/signature failures stay in the denominator. The producer
 classifies failures from their real diagnostics, including opcode or section
 conventions when relevant. Per-function reasons stay in the raw outcome table.
 `entry_abi` is the final C++ validation of the surviving native export after
 lowering and linking, before object emission. It stays separate from the
 initial `entry` check and backend `codegen` failures.
+`slot` records conversion to the runtime slot entry form. Reports group the
+C++ pass's `slot_*` diagnostic codes while retaining each original message.
+Recipes that perform that conversion within `entry` retain that stage.
 The unified guest records `UNIFIED_STOCK_LOADED` and `UNIFIED_PUBLISHED` at
 the real-entry load and publication stages, followed by `COMPOSED_ENABLED`, `COMPOSED_REJECT`,
 `COMPOSED_PROVIDER`, `COMPOSED_RESULT` and `COMPOSED_GUEST_EXIT` log records.

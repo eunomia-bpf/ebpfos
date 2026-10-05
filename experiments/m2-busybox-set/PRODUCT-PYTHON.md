@@ -132,3 +132,10 @@ find **0/82** removed paths present; the completed-round snapshot is at
 The updated saved-preflight script (`6998fb20`) consumes recorded TSV
 classifier metadata rather than calling the removed KOperation classifiers.
 No deleted generator is restored, copied or called for this comparison.
+
+The scalar-slot report snapshots find **0/82** removed paths present:
+`results/m2-unified-slot-form-20261005/{python-start,i-scalar-slot/report/python}/`.
+R's new `entry_steps` and final validator selection invoke C++ LLVM passes;
+they do not construct source or IR in Python. The measurement groups C++
+error-message codes only and preserves the original diagnostics. No removed
+generator is restored, copied or invoked for the entry-profile comparison.
