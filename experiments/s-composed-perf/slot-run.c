@@ -429,6 +429,7 @@ static struct ebpfos_ioc_admission_runtime_info info(struct provider *p)
     return request;
 }
 static pthread_barrier_t parallel_start;
+static unsigned parallel_mode;
 static void *parallel_thread(void *argument)
 {
     unsigned cpu = (unsigned)(uintptr_t)argument;
@@ -436,16 +437,18 @@ static void *parallel_thread(void *argument)
     int status = pthread_barrier_wait(&parallel_start);
     require(!status || status == PTHREAD_BARRIER_SERIAL_THREAD, "parallel start");
     for (unsigned i = 0; i < 64; i++) {
-        struct s_slot_sample sample = call((unsigned[]){2, 3, 6}[i % 3], 1024, S_SLOT_SAMPLE);
+        unsigned mode = parallel_mode ? parallel_mode : (unsigned[]){2, 3, 6}[i % 3];
+        struct s_slot_sample sample = call(mode, 1024, S_SLOT_SAMPLE);
         require(!sample.error && sample.checksum == (uint64_t)s_slot_mix(sample.seed) * 1024,
                 "parallel result");
     }
     return NULL;
 }
-static void parallel(struct provider *p)
+static void parallel(struct provider *p, unsigned mode)
 {
     struct ebpfos_ioc_admission_runtime_info before = info(p);
     pthread_t threads[4];
+    parallel_mode = mode;
     require(!pthread_barrier_init(&parallel_start, NULL, 4), "parallel barrier");
     for (unsigned cpu = 0; cpu < 4; cpu++)
         require(!pthread_create(&threads[cpu], NULL, parallel_thread, (void *)(uintptr_t)cpu),
@@ -456,7 +459,8 @@ static void parallel(struct provider *p)
     struct ebpfos_ioc_admission_runtime_info after = info(p);
     require(!after.active_invocations && after.invocation_entries - before.invocation_entries == 4 * 64 * 1024,
             "exact parallel count");
-    printf("S_SLOT_PARALLEL_PASS workers=4 calls=262144 active=0 errors=0\n");
+    printf("S_SLOT_PARALLEL_PASS mode=%s workers=4 calls=262144 active=0 errors=0\n",
+           mode ? "native-lease" : "context-slot");
 }
 static void stages(struct provider *p)
 {
@@ -648,6 +652,7 @@ static void typed_exports(void)
     struct s_slot_sample s = call(7, 1000, S_SLOT_SAMPLE);
     require(!s.error && s.result == s_slot_mix(s.seed) &&
             s.checksum == (uint64_t)s.result * 1000, "native ABI export result");
+    parallel(&p, 7);
     struct ebpfos_ioc_admission_runtime_info before = info(&p);
     s = call(8, 1, S_SLOT_SAMPLE);
     require(s.error == -EPROTOTYPE && !s.checksum, "typed export wrong native target");
@@ -696,6 +701,7 @@ static void typed_exports(void)
     s = call(7, 1000, S_SLOT_SAMPLE);
     require(!s.error && s.result == s_slot_mix(s.seed) && s.checksum == (uint64_t)s.result * 1000,
             "native lease marshals the checked context root");
+    parallel(&context, 7);
     struct provider context_fault = load("/context-fault.o", 1);
     require(!publish(&context_fault, 21, 22), "context fault publish");
     s = call(7, 1, S_SLOT_SAMPLE);
@@ -835,7 +841,7 @@ int main(int argc, char **argv)
     printf("S_SLOT_COMPONENT_PASS parent_calls=%llu child_calls=%u errors=0\n",
            (unsigned long long)parents.invocation_entries, 33 * 32 * 32);
     native_samples("typed-native");
-    parallel(&p);
+    parallel(&p, 0);
     stages(&p);
     recursion();
     struct provider hold = load("/hold.o", 1), next = load("/next.o", 1);

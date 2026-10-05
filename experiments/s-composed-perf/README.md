@@ -17,6 +17,120 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Release the typed invocation count without a CAS retry (2026-10-05)
+
+Kernel **`6566d5b6e`** makes the native typed exit use the same single, fully
+ordered atomic decrement as the existing context entry. A successful enter
+owns one active count through
+all retained steps; final exit releases it exactly once. Retirement changes
+only bit 63, and other paired exits cannot consume this call's count, so the
+decrement cannot borrow into the cumulative entry sequence. Enter's retirement
+and overflow checks, stock callbacks/statistics/recursion, gate, epoch lease,
+fault status and pointer cleanup remain in place. The public defensive exit
+API still checks for an unmatched count. There is no binding API change.
+
+**Four-vCPU correctness:**
+`results/s-native-exit-accounting-20261005/correctness/`, Linux **7.1.8 #64**,
+LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO, HPET. All **40 positive
+fixture loads** and five stock negative cases pass. The driver now also tests
+each native typed backend under four-CPU contention: **262,144 calls** for
+the global export and **262,144** for the checked-context root, in addition
+to the existing context-slot contention test. Every differential agrees and
+counts are exact, with zero active leases. The suite retains the 300 entry
+rejections, first-fault/parent recovery, 6,000 logical referenced-pointer
+calls, scalar/pointer/aggregate arguments, steps, recursion, statistics,
+stale rollback, held-epoch rebind and drain. Referenced-pointer drain is
+**204 ms**; closed gate EAGAIN, stale publication ESTALE. Ordinary fixture
+load/attach failures and native fallbacks remain zero; deliberately tested
+pre-entry native fallbacks are separate.
+
+Image #64 SHA-256:
+`fd680048c06648aef81f626148b98890341526eb921cd877b3c2a44ebe393172`.
+This isolated image adds only the accounting change over the prior S runtime,
+before the concurrent caller-metadata API. The stock verifier source remains
+SHA-256 `575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`.
+`evidence/` retains the exact tested source, patch and native exit disassembly
+(one locked xadd, with no exit CAS loop). Source/build directories are reused;
+images and IR stay under `.build`, outside results.
+
+**Replay with the published caller API:**
+`results/s-native-exit-accounting-20261005/current-correctness/`, Linux
+**7.1.8 #65**, repeats the same passing suite with `6b53d9253`'s caller
+metadata in the typed runtime. Both native contention tests, exact counts,
+fault cleanup, ownership, drain and rebind pass. Opaque storage is **224
+bytes**, derived from this image's BTF. This checks coexistence with the
+caller metadata; its source-caller behavior has its own lane's oracle.
+Image #65 SHA-256:
+`99aae094e9d6c98ad6c33c5baa9f493e1d23c826a278ab786ce4be5558d7bca7`.
+The kernel commit contains only S's eight-line accounting patch over that
+published caller API. `evidence/current/` identifies the merged tested
+source, header, call layout, disassembly and commit. Both replays freeze the
+existing S runtime variant, not later unrelated live authority-table changes.
+
+**HPET ABBA timing**, two warmups and 31 retained 2,048/4,096 pairs per run:
+`results/s-native-exit-accounting-20261005/{old-a,new-a,new-b,old-b}/`.
+All five timer programs stock-load, both native backends have **202,752**
+exact entries per run, and ordinary failures/fallbacks/active calls are zero.
+
+| Diagnostic | Old A ns/call | New A | New B | Old B |
+| --- | ---: | ---: | ---: | ---: |
+| Native tiny body | 3.276 | 3.315 | 3.340 | 3.418 |
+| Linked tiny subprogram | 2.388 | 2.114 | 2.783 | 3.086 |
+| Native global-export lease | **25.249** | **24.355** | **24.316** | **26.221** |
+| Native checked-context lease | **46.733** | **45.693** | **45.669** | **50.527** |
+| Isolated gate/epoch pair | 7.871 | 7.896 | 7.744 | 6.836 |
+| Isolated stock callbacks, indirect | 6.235 | 6.738 | 6.753 | 5.693 |
+| Isolated stock callbacks, direct | 7.378 | 7.461 | 7.241 | 6.699 |
+| Isolated invocation accounting | 11.929 | 10.767 | 10.068 | 13.496 |
+| Isolated step/result scope | 12.725 | 10.635 | 10.337 | 12.969 |
+| JIT body inside a held batch scope | 10.903 | 9.956 | 10.215 | 6.108 |
+
+Global medians decrease **0.894 ns (3.5%)** and **1.905 ns (7.3%)** in the
+forward/reverse comparisons. Context medians decrease **1.040** and **4.858
+ns**. Shared-host ranges overlap: global new-A p10–p90 **20.352–41.904 ns**,
+new-B **20.815–34.170**. This is a modest observed reduction, not a precise
+speedup guarantee. Isolated stages are not additive path attribution; their
+loops differ. In particular, the accounting diagnostic already used the fast
+decrement on both images, so its variation is not this patch's stage gain.
+The C test owner excludes compiler bridge counters and argument guards. The
+tiny linked fixture also differs from the historical Linux callee's **13–14
+ns**, which these numbers do not remeasure.
+
+The final image's separate `current-timing/` replay (including caller metadata)
+passes the same five-load, exact-count and HPET checks. It measures native
+**3.315 ns**, linked **2.476 ns**, native global lease **24.194 ns**
+(p10–p90 **20.308–34.814**), and checked-context lease **45.547 ns**
+(**28.862–67.388**). Isolated gate **7.949**, callbacks indirect/direct
+**6.724/7.065**, accounting **10.518**, scope **10.078** and batched JIT
+**7.510 ns**. This confirms timing on the final replay image; the isolated
+ABBA pair above remains the controlled accounting comparison.
+
+**Coverage and main metric:** archived slot-model coverage remains **976 /
+1,031 (+0)**: 28 non-struct pointer returns, nine aggregate returns and 18
+missing native BTF functions remain excluded. S makes no compiler/admission
+or composed-function gain claim. The latest full matching-source M2 round,
+`33cb32e2`, is **147 emitted / 12 stock admitted / 1,028 roots**, zero open
+failures, 49 BTF-resolution failures and 86 verifier rejections:
+`results/m2-fresh-d93-bf607-20261005/`. Those 12 entries are pending
+substitution; full-cohort composed/exercised counts and ordinary native
+fallbacks remain unmeasured. Its d93 image predates this change and the
+entry-fault fix. R / I should use the unchanged
+[native binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and storage sized from the matching runtime BTF.
+
+During this run R also pushed **`2182814c`** with a completed, separately
+frozen **c58 / 1,016-function** native-binding round: **743 emitted / ten
+stock admitted / ten composed / ten exercised**, **977 compiled calls**,
+**zero native fallbacks** and identical BusyBox output. All ten exact accepted
+objects reload and bind successfully in four-vCPU KVM. Raw
+`results/r-unified-c58-20261005/composed/guest.log` records
+`COMPOSED_RESULT substituted=10 exercised=10 compiled_calls=977 fallbacks=0
+first_divergence=-1`, guest exit zero and guest end. Counters include control
+and background calls; no composed trace denominator was collected. This is
+R's execution result on its own image, not a gain from S's accounting patch
+or the newer d93 cohort's running count. The 1,028-function batch's twelve
+admissions still await substitution.
+
 ### Context entry rejection reaches the native lease fault (2026-10-05)
 
 Kernel **`5ed9fab6c`** fixes a reproduced native-entry fault-path bug. A

@@ -140,6 +140,24 @@ against the historical 13–14 ns Linux callee. [S's report](../experiments/s-co
 records stage estimates, limits and the 39-load correctness suite, including
 fault, pointer ownership, steps, drain and rebind.
 
+Kernel `6566d5b6e` makes the native typed final exit use one fully ordered
+atomic decrement for its successfully acquired invocation count, matching
+the context entry.
+Retained steps keep that count; a final success or fault releases it once.
+The public defensive exit retains its unmatched-count check. Four-vCPU
+contention checks cover 262,144 calls per typed backend with exact accounting.
+HPET ABBA medians on the isolated accounting variant are **24.32–24.36 ns**
+for a global export and **45.67–45.69 ns** for a checked context root, versus
+**25.25–26.22** and **46.73–50.53** on its prior image. Ranges overlap; the
+test owner excludes compiler bridge counters. Binding and fault contracts
+are unchanged. [S's report](../experiments/s-composed-perf/README.md#release-the-typed-invocation-count-without-a-cas-retry-2026-10-05)
+retains the whole stage breakdown, correctness evidence and coverage limits.
+The final S replay with `6b53d9253`'s caller metadata passes the same native
+contention, fault, ownership and lifecycle suite; opaque storage is **224
+bytes** on that image. Its separate HPET estimates are **24.19 ns** for a
+global export and **45.55 ns** for a checked context root. This remains a C
+test-owner measurement, separate from R's actual cohort composition.
+
 ### Binding a native typed export to a slot
 
 R uses kernel `de109b8a1` for direct-global exports, or `4a73cdb32` and later
