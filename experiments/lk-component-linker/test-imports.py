@@ -60,8 +60,19 @@ with tempfile.TemporaryDirectory() as directory:
     (callee / 'interfaces.json').write_text(json.dumps(contract))
     result = packages.plan([caller, callee])
     assert result['load_order'] == [1, 0] and len(result['bindings']) == 1
+    # Both peers import each other, but load while their stable L1 handles
+    # remain unbound. SCC resolution must not turn either edge into a local
+    # subprogram copy or skip its ABI check.
+    caller_signature = {'symbol': 'caller', 'btf': signature['btf']}
+    cycle_caller = {'exports': [caller_signature], 'imports': [signature]}
+    cycle_callee = {'exports': [signature], 'imports': [caller_signature]}
+    (caller / 'interfaces.json').write_text(json.dumps(cycle_caller))
+    (callee / 'interfaces.json').write_text(json.dumps(cycle_callee))
+    cyclic = packages.plan([caller, callee])
+    assert cyclic['dependency_order'] == [{'components': ['0', '1'], 'stubs_first': True}]
+    assert len(cyclic['bindings']) == 2
     for mutation in ('prototype', 'version', 'unbound'):
-        altered = copy.deepcopy(contract)
+        altered = copy.deepcopy(cycle_callee)
         if mutation == 'prototype':
             altered['exports'][0]['btf'][0]['prototype'] = 'u8(object*,bool)'
         elif mutation == 'version':

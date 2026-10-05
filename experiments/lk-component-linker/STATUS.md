@@ -5,6 +5,68 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Cyclic dependency loading and handle replacement (2026-10-05)
+
+The package planner now describes SCC loading through stable L1 entry stubs:
+load every object before binding export handles. Host regressions exercise a
+two-component cycle and retain symbol, BTF prototype and type-version refusal
+on both edges. A separate scalar fixture derives its contracts from actual
+object BTF (`s64(u64,u64)`, no object type versions) and uses this same planner.
+These fixture contracts are diagnostic, not M3 ownership manifests.
+
+Four-vCPU/3-GiB KVM executes the cycle through the existing sleepable L1 root
+kfunc on the existing full-config image
+`5920014e53e358b3f7152deb9ce4db2998ae52705a9611934f8cae9fcb99c97d`:
+Linux `7.1.8-00292-g38d069e71fc3-dirty #102`, Clang/LLVM 18.1.3. No kernel
+checkout or build change is made. Both component objects load before handle
+publication. Actual loaded BTF reports **two global / zero static members**,
+**two copies / duplication 1.000**; neither program contains its peer's body.
+The cyclic dependency graph executes finite A-to-B and B-to-A paths, not
+recursive re-entry. This does not establish cyclic BusyBox IRQ routing.
+
+The guest loads **six programs cumulatively**: five component programs
+(initial A/B, replacement B, stale unpublished B, rollback B), plus one
+ordinary syscall controller. **Two component programs plus the controller**
+are active after binding/rollback. Initial component verification totals
+**13.950 ms**, controller **4.028 ms**, all six loads **27.686 ms**, single
+observations. Ten test calls give **eight successful results / two ENOENT
+refusals**. Unbound A and unbound peer B publish no output. Replacing B changes
+A's result from 38 to 45; rollback restores 38. B epochs advance 1/2/3 while
+A's program ID and epoch stay unchanged. Stale publication returns ESTALE;
+**importers reloaded: zero**. Synthetic Linux-source admission gain: **zero**.
+
+Initial failures are retained: a two-argument kfunc declaration mismatched
+native BTF; correcting its arity still failed with an incomplete
+`bpf_prog_aux` type. Compilation now uses the loading image's full generated
+BTF header and the actual reserved third argument, supplied by the stock
+verifier. No pointer access or verifier bypass is introduced. The minimal R
+image then admitted the objects but ordinary syscall test-run returned
+ENOTSUPP. Its `CONFIG_NET=n` selects the inline unsupported test-run stub;
+the existing full-config `CONFIG_NET=y` image provides the implementation.
+This also explains the older scope fixture's ENOTSUPP; that fixture has not
+been rerun and its execution count stays zero.
+
+No new BusyBox or timing run is claimed. Retained main evidence remains
+**27 active / 30 cumulative component programs**, 16 observer loads,
+**28 admitted sources**, **12 linked (three global / nine static)**,
+**27 confirmed executing initially** (phases 27/26/25/26), duplication 1.083.
+Retained separate-image call-plus-helper medians are **50–60 ns copied /
+960–1,170 ns L1**, versus S's separate **13.4–14.1 / 141–149 ns** references.
+Native scope pairs remain **one physically joined / zero admitted**.
+Full 1,031-function linked admission, native IRQ cycles and updated typed
+import timings remain unfinished.
+
+During this step R's shared image path changed from `4deace95…` (#14) to
+`edca11712467dd8e910454b6f3c04a1e45f0b6ab7e0435c9821d39cb45aa8194`
+(#15). The retained BusyBox result uses #14. Refresh native addresses,
+KOperation IDs and source packages before measuring the cohort on #15.
+The cycle runner freezes its own image under its reusable-build lock and
+removes its rootfs/initramfs after execution.
+
+Raw: `results/lk-cycle-20261005/`; latest passing guest and measured summary:
+`final/console.log`, `final/summary.json`. Earlier API/BTF/test-run failures
+and the first full-config success remain alongside it. Host import tests pass.
+
 ## Address transport and twelve linked sources (2026-10-05)
 
 `route.py` and `cohort.py` accept R's `--address-plugin`. The existing LLVM

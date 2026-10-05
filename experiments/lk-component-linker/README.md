@@ -3,6 +3,30 @@
 Rules: [AGENTS.md](../../AGENTS.md). Results and limitations:
 [STATUS.md](STATUS.md).
 
+To reproduce the finite cyclic-dependency diagnostic, use an existing
+L1-enabled **CONFIG_NET=y** image and its matching BTF-bearing vmlinux:
+
+```sh
+sh experiments/lk-component-linker/run-cycle-kvm.sh \
+  .build/kernel-x86_64/arch/x86/boot/bzImage \
+  results/lk-cycle-repro .build/kernel-x86_64/vmlinux
+```
+
+The reusable build directory is `.build/lk-component-linker/cycle`; its lock
+covers image freezing, compilation and guest execution. The runner generates
+a complete BTF header, matches actual scalar export/import signatures with
+the package planner, loads both peers before binding stable L1 handles, then
+tests unbound refusal, calls in both directions, replacement, stale refusal
+and rollback. It reports actual loaded global/static BTF members. Rootfs and
+initramfs are deleted after the guest. No kernel build is performed.
+
+This synthetic fixture adds no Linux-source admissions. Calls follow finite
+paths through a cyclic dependency graph; recursive re-entry and native IRQ
+cycles are not established. The existing sleepable root kfunc takes its actual
+reserved aux argument, which the stock verifier supplies. Minimal CONFIG_NET=n
+images lack ordinary syscall test-run and return ENOTSUPP even after admission.
+The diagnostic does not measure BusyBox composition or call cost.
+
 The approved runtime path is L1 package publication. To reproduce the measured
 two-export BusyBox package, reuse the paired cut plugins under
 `.build/lk-component-linker/cut` (the compressed U archive contains

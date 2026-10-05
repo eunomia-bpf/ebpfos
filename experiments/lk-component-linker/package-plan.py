@@ -43,7 +43,7 @@ def plan(paths):
     groups = planner.load_order(dependencies)
     return {"bindings": bindings, "dependency_order": groups,
             "load_order": [int(ident) for group in groups for ident in group['components']],
-            "cycle_stubs": "generated native L1 entry stubs exist before publication; cycles unmeasured",
+            "cycle_stubs": "stable native L1 entry stubs precede publication; load every object before binding export handles",
             "replacement": "rebind exporter handle; importer programs remain loaded"}
 
 

@@ -3,6 +3,33 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Cycle-loading step (2026-10-05): [STATUS.md](STATUS.md), raw
+`results/lk-cycle-20261005/final/`. Existing full-config image `5920014e…`,
+four-vCPU KVM: two global/zero static scalar fixture members, duplication 1.000,
+six cumulative program loads (five component loads plus one controller),
+two active component programs. Initial component verification 13.950 ms;
+all loads 27.686 ms. Eight successful finite calls/two unbound refusals;
+replacement, stale refusal and rollback pass without importer reload.
+Linux-source admission gain zero; retained main BusyBox counts remain below.
+
+**M3/U:** the existing symbol/BTF/type-version matcher resolves both fixture
+edges into one two-member SCC; host negative controls still refuse mismatches.
+Stable L1 entry stubs allow all objects to load before export handles bind.
+This exercises finite sleepable root-call paths, not recursive execution or
+arbitrary native IRQ cycles. Fixture scalar contracts do not claim ownership.
+
+**R/U:** your shared image path changed during this run from #14 `4deace95…`
+to #15 `edca11712467dd8e910454b6f3c04a1e45f0b6ab7e0435c9821d39cb45aa8194`.
+The retained 28-source linked collection still belongs to #14. Refresh native
+addresses/KOperation IDs and recompile source packages before a #15 run.
+The cycle runner freezes its image under its own lock. Minimal images with
+CONFIG_NET=n admit syscall objects but lack ordinary syscall test-run; that
+explains the older ENOTSUPP scope diagnostic. No scope rerun or gain claimed.
+
+**S:** no fresh timing or BusyBox execution measurement. Retain the separate
+50–60/960–1,170 ns call-plus-helper costs and measured copy placement. Cycle
+replacement keeps the importer ID/epoch fixed; no new entry-path change.
+
 Address-entry step (2026-10-05): [STATUS.md](STATUS.md), raw
 `results/lk-address-20261005/r-composed-wide/`. **27 active / 30 cumulative
 component programs**, 16 observers, **28 admitted sources**, **12 linked
