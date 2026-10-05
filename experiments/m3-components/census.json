@@ -1,10 +1,10 @@
 {
-  "cohort": "20261005-dd9ff6c42",
+  "cohort": "20261005-dd9ff6c42-0865d17a",
   "kernel_gitlink": "dd9ff6c42c11a39e22ef626fdb3e7bfc72da8f8c",
-  "ir": "/workspaces/canonical/20261005-dd9ff6c42/linked-ir.bc",
-  "btf": "/workspaces/canonical/20261005-dd9ff6c42/vmlinux.btf",
-  "elf": "/workspaces/canonical/20261005-dd9ff6c42/vmlinux",
-  "raw": "results/m3-census-dd9f-20261005",
+  "ir": "/workspaces/canonical/20261005-dd9ff6c42-0865d17a/linked-ir.bc",
+  "btf": "/workspaces/canonical/20261005-dd9ff6c42-0865d17a/vmlinux.btf",
+  "elf": "/workspaces/canonical/20261005-dd9ff6c42-0865d17a/vmlinux",
+  "raw": "results/m3-census-0865-20261005",
   "summary": {
     "assigned_tables_with_binding_evidence": 994,
     "assigned_tables_with_btf_type": 990,
@@ -18,9 +18,9 @@
     "assigned_tables_with_typed_store_owner": 98,
     "bulk_field_access_functions": 1633,
     "bulk_field_access_records": 12418,
-    "busybox_functions": 1009,
+    "busybox_functions": 1027,
     "busybox_in_multiple_components": 254,
-    "busybox_in_one_or_more_components": 578,
+    "busybox_in_one_or_more_components": 583,
     "callback_registration_sites": 103,
     "component_candidates": 1608,
     "cross_component_callback_registration_sites": 7,
@@ -67,9 +67,9 @@
     "assigned_tables_with_typed_store_owner": 98,
     "bulk_field_access_functions": 1633,
     "bulk_field_access_records": 12418,
-    "busybox_functions": 992,
-    "busybox_in_multiple_components": 242,
-    "busybox_in_one_or_more_components": 566,
+    "busybox_functions": 1009,
+    "busybox_in_multiple_components": 254,
+    "busybox_in_one_or_more_components": 578,
     "callback_registration_sites": 103,
     "component_candidates": 1608,
     "cross_component_callback_registration_sites": 7,
@@ -91,9 +91,8 @@
     "unresolved_cross_component_import_edges": 190
   },
   "count_delta": {
-    "busybox_functions": 17,
-    "busybox_in_multiple_components": 12,
-    "busybox_in_one_or_more_components": 12
+    "busybox_functions": 18,
+    "busybox_in_one_or_more_components": 5
   },
   "note": "Static census; deltas can reflect a changed image/cohort. No composed running gain measured."
 }
