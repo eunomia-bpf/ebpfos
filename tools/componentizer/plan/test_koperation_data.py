@@ -96,6 +96,30 @@ class DataTest(unittest.TestCase):
             self.assertEqual(rows[ident]['service'], 'bpf_local_irq_restore')
         self.assertEqual(rows['MOV64rc']['operation'], 'read_cr3')
 
+    def test_reused_directory_drops_unrequested_candidate_report(self):
+        with tempfile.TemporaryDirectory(prefix='kop-reuse-') as temp:
+            out = Path(temp)
+            candidates = ROOT/'experiments/p-planner/kop-opcodes/candidates.json'
+            unrelated = out/'retained.log'
+            unrelated.write_text('keep other run output\n')
+            for empty_env in (False, True):
+                result = generate(PLUGIN, out, candidates)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertTrue((out/'candidate-opcodes.tsv').is_file())
+                headers = {p.name: p.read_bytes() for p in out.glob('*.h')}
+                if empty_env:
+                    result = subprocess.run([
+                        'opt', '-load-pass-plugin='+str(PLUGIN),
+                        '-passes=p-x86-koperation-data,verify', '-disable-output', '/dev/null'],
+                        env=dict(os.environ, P_X86_KOP_DATA_OUT=str(out),
+                                 P_X86_KOP_CANDIDATES=''), capture_output=True, text=True)
+                else:
+                    result = generate(PLUGIN, out)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertFalse((out/'candidate-opcodes.tsv').exists())
+                self.assertEqual(headers, {p.name: p.read_bytes() for p in out.glob('*.h')})
+                self.assertEqual(unrelated.read_text(), 'keep other run output\n')
+
     def test_encoding_binds_control_register_and_scope(self):
         self.assertEqual(len(self.opcodes), 20)
         expected = {'MOV64rc': '0f20d8', 'READ_CR0': '0f20c0',

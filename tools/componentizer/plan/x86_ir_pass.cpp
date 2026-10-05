@@ -40,8 +40,16 @@ struct EmitKoperationData : PassInfoMixin<EmitKoperationData> {
     if (!out || !*out) report_fatal_error("P_X86_KOP_DATA_OUT required");
     koperation_data::emitAll(out);
     koperation_data::emitIntrinsicSites(module, out);
-    if (const char *candidates = std::getenv("P_X86_KOP_CANDIDATES"))
+    const char *candidates = std::getenv("P_X86_KOP_CANDIDATES");
+    if (candidates && *candidates)
       koperation_data::emitCandidates(out, candidates);
+    else {
+      SmallString<256> path(out);
+      sys::path::append(path, "candidate-opcodes.tsv");
+      if (std::error_code error = sys::fs::remove(path))
+        report_fatal_error(Twine("KOperation candidate report cleanup: ") +
+                           error.message());
+    }
     return PreservedAnalyses::all();
   }
 };

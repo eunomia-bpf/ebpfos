@@ -2163,3 +2163,29 @@ composed-function gain established.**
 Raw source snapshots, benchmark, tests, emitted data, canonical comparison
 and guest output: `results/q-kop-catalog-encoding-20261005/`. Temporary image,
 VM filesystem and initramfs were removed; raw form/readiness TSVs compressed.
+
+## Remove obsolete optional reports on directory reuse (2026-10-05)
+
+Two consecutive C++ data-pass runs reproduced a stale-report defect: after
+generating 39 candidate rows, a run without candidate input left those old
+rows in `candidate-opcodes.tsv`. The pass now removes only that report when
+`P_X86_KOP_CANDIDATES` is absent or empty. The regression fails on the
+preceding recorded plugin and passes with the fix, including unchanged
+headers and retention of unrelated output files. All twenty host tests pass.
+
+The newly pinned `20261005-4a73cdb32` canonical IR (992 executed roots) was
+run through the data pass. Its eleven headers and four constant manifests
+match recorded output byte-for-byte; the intrinsic-site report is refreshed
+for the new IR. No cross-cohort admission comparison is made. The compiled
+intrinsic fixture passes the stock verifier and 64 executions in four-vCPU
+KVM; the scalar cache address remains rejected with load RC -13. Execution
+uses LLVM 18.1.3 and the same Linux 7.1.8+ development image, SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+
+This changes diagnostic-output lifecycle only. No source binding, native
+descriptor or kernel code changed; no full codegen/admission/composed census
+was repeated. **Measured movement: roots unblocked +0; no additional
+admission or composed-function gain established.** Raw reproduction, failing
+and passing regressions, current canonical data and guest output:
+`results/q-kop-stale-report-20261005/`. Temporary image, VM filesystem and
+initramfs were removed after execution.

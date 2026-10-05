@@ -15,7 +15,9 @@ python3 tools/componentizer/plan/test_koperation_data.py --plugin results/p.so
 ```
 
 `P_X86_KOP_CANDIDATES` is optional diagnostic input. It supplies no proof or
-native recipe. The reviewed catalog is C++; LLVM's MC parser produces MCInsts
+native recipe. An absent or empty value removes `candidate-opcodes.tsv`
+from a reused output directory; other files are retained. The reviewed
+catalog is C++; LLVM's MC parser produces MCInsts
 and MCCodeEmitter produces every native byte. Encoding happens while the
 MCContext is alive. Unresolved fixups are rejected. Literal source bytes are
 decoded with MCDisassembler and must represent one instruction; source and
