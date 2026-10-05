@@ -20,12 +20,27 @@ def run(argv, log, cwd=None):
 
 def refresh_source(work, commit, raw):
     source = work / 'kernel-src'
-    previous = (work / 'gitlink.txt').read_text().strip()
+    marker = work / 'gitlink.txt'
+    previous = marker.read_text().strip() if marker.exists() else commit
     changes = subprocess.check_output([
         'git', '-C', str(ROOT / 'kernel'), 'diff', '--name-only', '-z',
         previous, commit]).split(b'\0')
     paths = [path.decode() for path in changes if path]
     (raw / 'changed-source.txt').write_text('\n'.join(paths) + '\n')
+    if not source.exists():
+        # Completed Kbuild trees may be retired to reclaim shared disk space.
+        # Bootstrap directly from the committed kernel, without a worktree.
+        source.mkdir(parents=True)
+        process = subprocess.Popen(['git', '-C', str(ROOT / 'kernel'), 'archive', commit],
+                                   stdout=subprocess.PIPE)
+        try:
+            subprocess.run(['tar', '-x', '-C', str(source)], stdin=process.stdout, check=True)
+        finally:
+            process.stdout.close()
+        if process.wait():
+            raise RuntimeError('kernel source archive failed')
+        marker.write_text(commit + '\n')
+        return source
     existing = set(subprocess.check_output([
         'git', '-C', str(ROOT / 'kernel'), 'ls-tree', '-r', '--name-only', '-z',
         commit]).decode().split('\0'))
@@ -48,7 +63,9 @@ def saved_command(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work', type=Path, required=True,
-                        help='existing private Kbuild directory')
+                        help='private Kbuild directory; retired sources can be rebuilt from git')
+    parser.add_argument('--config', type=Path,
+                        help='retained native config for a fresh build directory')
     parser.add_argument('--commit', required=True)
     parser.add_argument('--pin', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
@@ -70,6 +87,9 @@ def main():
         text=True).strip()
     source = refresh_source(work, commit, raw)
     build = work / 'build'
+    build.mkdir(exist_ok=True)
+    if args.config and not (build / '.config').exists():
+        shutil.copyfile(args.config, build / '.config')
     if args.pahole:
         os.environ['PAHOLE_BINARY'] = str(args.pahole.resolve())
         # Retained encoders include their libdwarves dependencies. Prefer

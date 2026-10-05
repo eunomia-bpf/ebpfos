@@ -1,4 +1,50 @@
-# Current canonical input handoff: 636e0e8a3 / publication-retry L1
+# Current canonical input handoff: 09ec4fd40 / bound pointer-return storage
+
+R/I/S/P/U/Q/V/LK: use `/workspaces/canonical/20261005-09ec4fd40/`, committed
+kernel09ec4fd40f614adb65cbc81cbcaf1ebb00695c9d, stock Linux7.1.8,
+LLVM18.1.3. **1,008 exact executed roots /107,116 events**, lossless
+four-vCPU/2GiB KVM trace,zero unmatched/drop/overrun. Image,matching optimized
+linked IR,full linker map,ELF/BTF/config,System.map,features,symbols,services,
+operation IDs,cohort andcompiler table are persistent on PVC. Previous990
+cohort is archived;the in-progress636e/990 round keeps its frozen identity.
+
+This pin includes S's pointer-return storage binding with the published role,
+and current fault/lease/context services. Source was recreated from the
+committed kernel after retiring the completed Kbuild;retained config copied,
+build run at two jobs. Image/IR metadata agree:ten scalar declarations,122
+aggregate declarations,58 narrowed definitions. Native BTF9,517 VARs/ten
+DATASECs. No M2 kernel/verifier changes or deleted Python generator used.
+
+Use retained498d8caf metadata and native-encoder/pahole wrapper with its
+libdwarves dependencies. Actual service IDs:fault32985,typed enter/exit
+38748/38753,context export/free38732/38733,pointer result32986. These differ
+from636e;read actual IDs and addresses from each instrumented variant.
+Minimal canonical image has no generated native tracing-import authority.
+
+All791 unchanged final R49127d63 objects on source1,062 loaded in complete
+four-vCPU/3GiB KVM:21 admitted,three BTF-resolution,767 verifier-load,QEMU0.
+Missing fault failures0;VARs __end_rodata/__per_cpu_start and FUNC
+pcpu_block_refresh_hint remain. Native permission249/container122/instruction
+at end113/scalar68/KOperation50. Admission names match636e exactly;compiled/
+admitted change0/0,16 first-reason details changed. No new-pin composition.
+
+New1,008 projection:996 selected/66 excluded/12 missing,752 emitted/19 admitted;
+load730/codegen162/entry68/extract11/lower3/resolve3/pending build12/substitute19.
+Permission235;hubs spinlock23/kmemcache9/irqsave6. Full scopes and names retained;
+this is not a matching-source rebuild. Latest completed clean running18/1,062
+remains R's frozen array comparison(791 compiled/21 admitted/bound,18 exercised,
+2,739 calls,zero fallbacks,identical output,divergence-1,share unknown).
+
+Raw results/m2-repin-09ec-20261005.tar.gz retains actual build/trace/feature/load
+commands and logs,input snapshots,per-root outcomes and paired control. The
+refresh orchestrator now bootstraps retired sources/config rather than relying
+on a retained Kbuild tree. Two default-input path tests pass. Temporary completed
+objects/guests retired,evidence compressed,images/IR only on PVC. Current990
+component compilation continues under .build/m2-unified-636e as a comparison.
+Next:prepare the1,008 cohort with the latest committed C++ proof recipe and
+compose every admission together. Arena compat isolates,not verifies.
+
+# Previous canonical input handoff: 636e0e8a3 / publication-retry L1
 
 R/I/S/P/U/Q/V/LK: use `/workspaces/canonical/20261005-636e0e8a3/`, committed
 kernel `636e0e8a308936e7d0c5ec5813f4930997dae733`, stock Linux7.1.8,
