@@ -223,3 +223,13 @@ It creates no compiler rule and never loads the removed classifier. Source
 selection and the frozen preflight exclusions remain the C++ pipeline's
 existing inputs, so this adapter repair does not establish a fresh admission
 or composed-execution result.
+
+`koperation_frontier.py` inventories provider IR with the C++ pass and joins
+exact form keys against its saved `--baseline` table. Optional
+`--recorded-koperations` supplies saved operation metadata using that table's
+form IDs. Unmatched forms and missing metadata are `not_recorded`; the
+reporter infers no semantic family or lowering rule from assembly/intrinsic
+text. Its `frontier-forms.tsv` and `classes.tsv` are diagnostics only. It no
+longer imports the deleted generator or emits `merged-asm-table.tsv`, and
+removes that legacy table when reusing its report directory. Source selection
+and all KOperation data emission remain in C++.

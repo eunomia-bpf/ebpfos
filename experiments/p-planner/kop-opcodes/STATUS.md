@@ -1833,3 +1833,36 @@ recorded BusyBox roots. Both closure reports retain 893 blocked roots and
 codegen/admission/composed census; no such census was repeated.
 Measured BusyBox movement: **roots unblocked +0, admissions +0,
 composed functions +0**.
+
+## Provider frontier uses saved metadata only (2026-10-05)
+
+The caller audit found one more clean legacy dependency:
+`tools/componentizer/plan/koperation_frontier.py` imported the removed
+KOperation generator and classified source forms with Python before emitting
+a merged lowering table. It now invokes the C++ inventory and joins exact
+form keys against its saved baseline table. Optional saved operation metadata
+is joined by that table's form IDs. Missing metadata or unmatched forms stay
+`not_recorded`. It emits diagnostic counts/forms only, and removes the old
+merged table when a report directory is reused. No deleted generator was
+restored or called.
+
+One host regression passes, running four real C++ inventories over two
+provider test modules. It checks saved metadata with and without optional
+operation records, distinct source constraints, intrinsic rows, repeated
+site/provider counts, excluded failed providers, and stale-table removal.
+These are reporting diagnostics, not compiler/verifier admission tests.
+
+The reporter also runs on the canonical linked IR represented as one
+provider unit: 37,162 sites, 355 distinct forms, zero forms absent from the
+saved table. Its raw inventory is byte-for-byte identical to the recorded
+CPUID batch inventory (`results/q-kop-cpuid-20261005/after-forms.tsv.gz`).
+Missing semantic/status metadata is reported honestly for all forms. Raw
+reporter/tests, canonical commands, compressed inventory and reports:
+`results/q-kop-provider-frontier-20261005/`.
+
+Compiler code, descriptor data and kernel code are unchanged. No KVM run or
+full canonical admission/composed census was repeated. Measured BusyBox
+movement from this report repair: **roots unblocked +0, admissions +0,
+composed functions +0**. The remaining deleted-generator caller found by the
+audit is the other lane's dirty `experiments/m2-busybox-set/rerun.py`; it was
+not invoked or edited in this step.

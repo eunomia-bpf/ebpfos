@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Inventory machine-operation forms in same-build transitive provider IR."""
+"""Report C++ provider inventories against saved lowering/operation metadata."""
 import argparse
-import base64
 import collections
 import concurrent.futures
 import csv
@@ -9,15 +8,11 @@ import os
 import pathlib
 import subprocess
 
-from koperation_generate import operation
-from x86_ir_round import family, lowering
+from global_preflight import recorded_operations, table_rules
 
 
 KEY = ("kind", "asm_or_intrinsic_b64", "constraints_b64", "signature_b64",
        "side_effect", "call_kind")
-TABLE = ("id", "kind", "family", "asm_or_intrinsic_b64", "constraints_b64",
-         "signature_b64", "side_effect", "call_kind", "sites", "sources",
-         "components", "lowering")
 
 
 def scan(row, plugin, provider_root, out):
@@ -38,26 +33,26 @@ def scan(row, plugin, provider_root, out):
         return source.as_posix(), list(csv.reader(stream, delimiter="\t"))
 
 
-def decoded(value):
-    return base64.b64decode(value).decode(errors="replace")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--providers", type=pathlib.Path, required=True)
     parser.add_argument("--baseline", type=pathlib.Path, required=True)
+    parser.add_argument("--recorded-koperations", type=pathlib.Path,
+                        help="saved candidates.tsv metadata; form IDs refer to --baseline")
     parser.add_argument("--plugin", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    # Reusing a legacy report directory must not leave its generated policy
+    # table beside the new diagnostic output.
+    (out / "merged-asm-table.tsv").unlink(missing_ok=True)
     with args.providers.open() as stream:
         providers = [row for row in csv.DictReader(stream, delimiter="\t")
                      if row["status"] == "compiled"]
-    with args.baseline.open() as stream:
-        baseline = list(csv.DictReader(stream, delimiter="\t"))
-    known = {tuple(row[column] for column in KEY): row for row in baseline}
+    known = table_rules(args.baseline)
+    operations = recorded_operations(args.recorded_koperations, known)
     forms = collections.defaultdict(lambda: {"sites": 0, "providers": set()})
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         provider_root = args.providers.resolve().parent / "providers"
@@ -73,37 +68,26 @@ def main():
                 key = kind, form, constraints, signature, side_effect, call_kind
                 forms[key]["sites"] += 1
                 forms[key]["providers"].add(source)
-    merged = baseline[:]
     classes = collections.defaultdict(lambda: [0, 0, set()])
     with (out / "frontier-forms.tsv").open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow((*KEY, "family", "lowering", "semantic_class", "status", "baseline",
                          "sites", "provider_units"))
         for key, counts in sorted(forms.items()):
-            kind, form, constraints, signature, side_effect, call_kind = key
-            text = decoded(form)
-            rule = lowering(kind, text, decoded(constraints), decoded(signature),
-                            call_kind, side_effect)
-            row = dict(zip(TABLE, (str(len(merged) + 1), kind, family(kind, text),
-                                   form, constraints, signature, side_effect, call_kind,
-                                   str(counts["sites"]), str(len(counts["providers"])),
-                                   "0", rule)))
-            semantic, status = operation(row)
+            row = known.get(key, {})
+            metadata = operations.get(key, row)
+            rule = row.get("lowering", "not_recorded")
+            category = row.get("family", "not_recorded")
+            semantic = metadata.get("semantic_class", "not_recorded")
+            status = metadata.get("status", "not_recorded")
             is_known = key in known
-            if not is_known:
-                merged.append(row)
-            writer.writerow((*key, row["family"], rule, semantic, status,
+            writer.writerow((*key, category, rule, semantic, status,
                              "yes" if is_known else "no", counts["sites"],
                              len(counts["providers"])))
             group = classes[(semantic, status, is_known)]
             group[0] += 1
             group[1] += counts["sites"]
             group[2].update(counts["providers"])
-    with (out / "merged-asm-table.tsv").open("w") as stream:
-        writer = csv.DictWriter(stream, fieldnames=TABLE, delimiter="\t",
-                                lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(merged)
     with (out / "classes.tsv").open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("semantic_class", "status", "baseline", "distinct_forms",
@@ -112,7 +96,7 @@ def main():
             writer.writerow((semantic, status, "yes" if is_known else "no",
                              distinct, sites, len(units)))
     print(f"providers={len(providers)} callsites={sum(x['sites'] for x in forms.values())} "
-          f"distinct_forms={len(forms)} new_forms={len(merged) - len(baseline)}")
+          f"distinct_forms={len(forms)} new_forms={sum(key not in known for key in forms)}")
 
 
 if __name__ == "__main__":
