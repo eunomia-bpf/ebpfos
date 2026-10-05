@@ -46,6 +46,7 @@ Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 | `run.sh` | generate + replay + diff on the host |
 | `check.sh` | comparator self-test (linux-vs-linux passes, buggy fails) |
 | `kvm-run.sh` | same diff across host and a real KVM guest |
+| `run-package-differentials.sh` | regenerate + differential every `packages.tsv` row (current generator, real KVM) |
 
 ## Trace format
 
@@ -232,6 +233,26 @@ supply its own component and guest files (lane M3's
 fallback when `/dev/ram0` is absent is a plain file and is a diagnostic, not
 a KVM result. `DIFTTEST_KERNEL` overrides the bzImage (default
 `.build/kernel-K-substrate`). Exit status 0 = zero divergences.
+`run-package-differentials.sh` runs the differential for every passing
+generated package in one repeatable step, reading `packages.tsv` (the single
+source of truth): it regenerates the fixture packages with the current generic
+ops generator (`experiments/modules/batch/run.py --generated-packages
+--package-only`), asserts each regenerated `method_mask` still equals the
+row's committed mask (generator drift fails), then runs the row's driver at
+each seed in its `seeds` cell in real KVM. Adding a passing generated package
+means adding a manifest row, not editing the script. Runs sequentially (the
+drivers share `$build`'s `headers_install`).
+
+```sh
+tools/difftest/run-package-differentials.sh            # regenerate + differential all rows
+DIFFTEST_BUILD=.build/omp-x86_64 DIFFTEST_SEEDS=7,99,1234 \
+  tools/difftest/run-package-differentials.sh          # pin build / seeds
+```
+
+`DIFFTEST_BUILD`, `DIFFTEST_NOPS`, `DIFFTEST_RUN` and `DIFFTEST_SEEDS` override
+the build, trace length, output dir and seeds. Exit status 0 =
+`DIFTTEST_PACKAGES_PASS` (every row regenerated to its committed mask and ran
+with zero divergences).
 
 ## Evidence
 
@@ -244,15 +265,14 @@ a KVM result. `DIFTTEST_KERNEL` overrides the bzImage (default
 - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
-- the `results/omp-live-{char,dummy,veth}-20261004/difftest/verdict.txt` runs and
-  their `-s99-`/`-s1234-` siblings — the three passing generated packages
-  (char mask `0xce`, dummy `0x7e`, veth `0x92`) vs a live component in real
-  KVM at seeds 7/300, 99/500 and 1234/800, 0 divergences with
-  `GUEST_LINUX_RC=0`, against a private kernel build (`-00288`) whose bzImage
-  and modules share one vermagic.  `packages.tsv` carries these as documentary
-  `evidence`; `check-coverage.sh` no longer binds the dirs' contents (which a
-  gitlink move invalidates), only that each row's driver runs a component
-  differential — see `STATUS.md`.
+- `results/omp-pkgdiff-fix-20261004/{char,dummy,veth}-s{7,99,1234}/` — the
+  current generator's packages (char mask `0xce`, dummy `0x7e`, veth `0x92`)
+  vs a live component in real KVM at seeds 7/300, 99/500 and 1234/800, 0
+  divergences, produced by `run-package-differentials.sh` against the shared
+  build.  `packages.tsv` carries these dirs as documentary `evidence`;
+  `check-coverage.sh` no longer binds the dirs' contents (which a gitlink move
+  invalidates), only that each row's driver runs a component differential —
+  see `STATUS.md`.
 
 Older cited runs above were compressed in place to `results/<dir>.tar.gz`
 after the 2026-10-02 disk cleanup; the archive holds the cited files

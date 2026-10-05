@@ -23,6 +23,14 @@ returning substitute values.
 
 ## Current numbers (2026-10-04)
 
+- V's fresh pinned-image reload (2026-10-05, compiler form integration
+  `81e40e4b`): **891 compiled / 221 admitted programs**, zero verdict changes
+  against the normalized source-audited selection; 222 previously included
+  an empty object. First rejection classes **(a)/(b)/(c) 101/56/513**.
+  All 30 targeted invalid-form retries now emit valid forms, but admit zero;
+  BTF-typed entries for all 101 (a) rows compile 100 and admit zero. No
+  composed gain. Raw `results/v-type-lowering-20261004/`; details and current
+  terminal table in `experiments/v-verifier/STATUS.md`.
 - Per-function cut (U, `0679b774`) on the re-pinned 1,031-function cohort
   (`/workspaces/canonical/20261004-f696333e3/`): 855 compile to BPF and 140
   pass the stock verifier, versus 265 / 95 when each unit carries its whole
@@ -126,9 +134,11 @@ Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis),
 G (BTF-generated state migration), first KOperation (`xadd64`, `95f9ecd`),
 per-function substitution route (R, `5a5deabe`), differentials for every
 passing generated package (char, dummy, veth; the per-run evidence gate was
-dropped so a kernel gitlink move no longer forces a re-differential) and for
-every lifted asm opcode (the aggregate now runs all 16 per-opcode
-differentials, not just the core lifter test),
+dropped so a kernel gitlink move no longer forces a re-differential, and
+`run-package-differentials.sh` regenerates the packages with the current
+generator, checks each mask still equals the manifest, and re-differentials
+them), and for every lifted asm opcode (the aggregate runs every per-opcode
+execution differential, not just the core lifter test),
 `experiments/a-asm` inventory. Paused: X (paper draft `d439246`; experiments
 first). Stopped: Z, M1, W, F, E1, H, C, E3, T.
 

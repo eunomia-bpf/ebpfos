@@ -30,6 +30,16 @@ What works:
   `DIFTTEST_COMPONENT_OBJ`; knobs (`DIFTTEST_TRACE_FILE`,
   `DIFTTEST_GUEST_FILES`, `DIFTTEST_COMPONENT_*`) let lane M3 drive its
   verifier-loaded provider (`experiments/modules/{char,net}/run-difftest-kvm.sh`).
+- `run-package-differentials.sh`: the repeatable step behind the manifest —
+  regenerates the fixture packages with the current generator
+  (`experiments/modules/batch/run.py --generated-packages --package-only`),
+  asserts each regenerated `method_mask` still equals the `packages.tsv` mask
+  (generator drift fails the row), then runs each row's driver at every seed
+  in its `seeds` cell in real KVM. Adding a passing generated package is a
+  manifest row, not a script edit. Verified `DIFTTEST_PACKAGES_PASS` on the
+  three rows (char/dummy/veth, 9 runs at seeds 7/99/1234); a wrong committed
+  mask fails that row (`DIFTTEST_PACKAGES_FAIL char: regenerated mask 0xce !=
+  manifest 0xcf`) while the others still run.
 
 Char differential (real KVM, lane M3 provider vs native mem.c): seed 7/300
 ops and seed 99/500 ops, both 0 divergences (`DIFTTEST_KVM_PASS`) —
