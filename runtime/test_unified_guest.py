@@ -82,9 +82,10 @@ class AuthorityImageTest(unittest.TestCase):
                     pipeline.extract(cfg, work, work)
                     authority = [call.args[0] for call in execute.call_args_list
                                  if call.args[0][0] == 'authority']
-                    self.assertEqual(len(authority), 2)
+                    self.assertEqual(len(authority), 3)
                     self.assertEqual(authority[0][1], expected)
-                    self.assertEqual(authority[1][1:3], ['--field-declarations', expected])
+                    self.assertEqual(authority[1][1], expected)
+                    self.assertEqual(authority[2][1:3], ['--field-declarations', expected])
                     self.assertEqual(cfg['btf'], 'source-vmlinux')
                 cfg.pop('runtime_btf', None)
 
@@ -110,10 +111,11 @@ class AuthorityImageTest(unittest.TestCase):
                     unit.write_bytes(b'diagnostic unit; mock tools do not parse it')
                     cfg['filter_native_authority'] = filtered
                     pipeline.extract(cfg, work, work)
-                    self.assertEqual(sum(command[0] == 'authority' for command in commands), 1)
+                    self.assertEqual(sum(command[0] == 'authority' for command in commands), 2)
                     self.assertEqual(sum('--native-authority-report' in command for command in commands),
                                      int(filtered))
                     self.assertEqual(unit.exists(), not filtered)
+                    self.assertEqual(commands[-1][0], 'authority')
 
 
 if __name__ == '__main__':

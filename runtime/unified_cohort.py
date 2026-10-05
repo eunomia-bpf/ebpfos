@@ -174,6 +174,11 @@ def extract(cfg, work, out):
             execute(cut, out / 'extract-provider.log',
                     timeout=cfg.get('extract_timeout', 900))
         if cfg.get('cut_authority'):
+            # The first table authorizes the provisional cut. Source fallbacks
+            # and provider bindings remove some of those imports, so emit the
+            # image registration table from the final binding manifest too.
+            # The native-round driver compares this exact table with Kbuild.
+            execute(command, out / 'cut-authority-final.log')
             if cfg.get('field_ownership'):
                 execute([cfg['cut_authority'], '--field-declarations', cfg.get('runtime_btf', cfg['btf']),
                          units / 'functions.tsv', cfg['field_ownership'],

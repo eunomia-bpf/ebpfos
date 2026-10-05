@@ -1,40 +1,37 @@
 # U status (2026-10-05)
 
 - C++ cut resolves direct and indirect native imports, source fallbacks and
-  verified component providers; C++ BTF authority emits kfunc and M3 scalar
-  field tables. Kernel consumes generated syscall and tracing kfunc includes.
-- C++ cut/dispatch now preserves BTF-less candidate bodies until binding,
-  resolves exact image address uses, and gives LTO-renamed statics distinct
-  BTF names. In a paired de109 17-root KVM set, 13/13 old missing FUNC BTF
-  first failures moved; compiled 13→13, admitted 0→0, composed 0→0. Raw:
-  `results/u-function-identity-20261005/`; see `FUNCTION-IDENTITY.md`.
-- C++ native prototype fallback preserves outer BTF record layout when a
-  deep unrelated pointer graph cannot import. Paired de109 KVM root:
-  compiled 1→1, admitted 0→0, composed 0→0; first failure moved from
-  incompatible FUNC BTF to the stock verifier's distinct-kfunc limit. Raw:
-  `results/u-proto-compat-paired-before-20261005/` and
-  `results/u-proto-compat-abi-debug-20261005/`; `PROTOTYPE-RECOVERY.md`.
-- C++ definition record recovery replaces compatible forward-only pointer
-  parameters with complete matching-image BTF, preserving body debug scopes.
-  Paired c58 nine-root KVM: compiled 8→8, admitted 0→0, composed 0→0;
-  `shmem_getattr` moves from FWD argument-size failure to typed container
-  offset rejection. Raw: `results/u-c58-btf-{before,after,outer}-20261005/`;
-  see `DEFINITION-RECORDS.md`.
-- Tracing L1 non-sleeping effects and C++ cut authority now feed the native
-  image's standard kfunc sets. Paired four-vCPU load probes admit both an
-  existing L1 effect and a generated scalar import only as components.
-  Raw: `results/u-tracing-{nonsleep,generated}-20261005/`;
-  see `TRACING-CUT-AUTHORITY.md` for the 216-row audit.
-- Matching-source 12cafe KVM: 145/1,004 compiled, 22 admitted/substituted,
-  18 clean running, 6,177 compiled calls. Permission first barriers 3;
-  unavailable imports at extraction 824; typed container offsets 21. Raw:
-  `results/u-12cafe-native-20261005/`. The 5ed 730/12/11 and 216 permission
-  rows use different source/runtime inputs, so their delta is not paired.
-- Kernel c775e673d moves the scalar TSC effect to the non-sleeping component
-  set. Paired four-vCPU KVM load: component denied→admitted, ordinary denied
+  admitted component providers. C++ BTF authority emits kfunc and M3 field
+  tables; the kernel consumes them through standard per-hook registration.
+- Source-backed callbacks remain in the unit through indirect dispatch.
+  `special_mapping_fault` moved from denied native `vdso_fault` to the next
+  VAR-BTF barrier on the old image; see `INDIRECT-FALLBACK-RETENTION.md`.
+- Kernel c775e673d registers the scalar TSC effect for non-sleeping component
+  tracing. Paired four-vCPU load: component denied→admitted, ordinary denied
   on both images. Raw: `results/u-tsc-20261005.tar.gz`.
-- Direct stock feedback: a306 17 providers, 50 edges, 0/5 limit roots.
-  Raw: `results/u-provider-stock-20261005.tar.gz`.
-- Compiled indirect fallback retention moves `special_mapping_fault` from
-  denied native kfunc to missing VAR BTF in KVM; 1 built, 0 admitted.
-  Raw: `results/u-vdso-retain-20261005.tar.gz`. Next: c775 round, offsets.
+- Final-cut authority now regenerates the C++ registration include after
+  fallback/provider binding. Provisional 27 entries became exactly three
+  final imported names on the c775 1,009-function cohort. Exact-image BTF
+  regenerated the same table; six orchestration tests passed.
+- Four-vCPU c775 filtered run: **145 compiled / 22 stock admitted / 19
+  running composed**, 6,243 compiled calls, 17 native fallbacks, identical
+  native-control output. First permission 0, typed offset 22, distinct-kfunc
+  limit 0; 824 roots stop at unavailable imports during extraction. Raw:
+  `results/u-c775-final-round-20261005.tar.gz`.
+- Previous filtered c775 image: 145/22/18, first permission 0, typed offset
+  22, distinct limit 0. Admission set unchanged; one additional bound
+  `kernfs_active` execution is workload timing. The new image also includes
+  I's native VAR metadata change. Raw:
+  `results/u-c775-retain-round-20261005.tar.gz`.
+- R broad c775 cut: 747/19/16, 322 first native permissions, 49 typed offsets,
+  five distinct-kfunc-limit failures. This uses different cut semantics;
+  filtering moves 824 roots to extraction, so 322→0 is not an admission gain.
+  See `FINAL-CUT-AUTHORITY.md` and `results/r-unified-c775-20261005.tar.gz`.
+- Direct stock feedback produced three compiled-export edges in viable units;
+  focused recut preserved 2/3 admissions and unchanged object hashes.
+  No native-call or distinct-limit reduction was measured. Raw:
+  `results/u-provider-c775-20261005.tar.gz`.
+- Next: effect/lifetime contracts for pointer imports (220 mutable-pointer,
+  64 pointer-result broad-cut permission cases), then safe provenance for
+  embedded-container and variable-offset verifier failures. Do not register
+  these from BTF spelling alone or raise verifier limits.
