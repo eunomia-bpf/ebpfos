@@ -137,7 +137,7 @@ class Discovery {
   }
   // Use libbpf's member/type graph, never parse a printed type spelling.
   uint32_t pointee(uint32_t member) {
-    auto *t=btf.type(member);return btf_is_ptr(t)?btf.resolve(t->type):0;
+    auto *t=btf.type(btf.resolve(member));return btf_is_ptr(t)?btf.resolve(t->type):0;
   }
   std::string fieldTableType(Table &table,const Site &site) {
     auto &[fn,ir,index,bytes,size]=site;auto object=structName(ir);

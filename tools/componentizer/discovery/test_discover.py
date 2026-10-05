@@ -70,6 +70,22 @@ int caller(struct child *p) { return get(p); }
         with fields.open() as stream:
             rows = list(csv.DictReader(stream, delimiter='\t'))
         assert all(row['owning_component'] == 'struct:child' for row in rows if row['field'] == 'value')
+        # A typedef around the table pointer must retain the same typed store.
+        src.write_text(src.read_text().replace(
+            'struct child { unsigned value; const struct ops *ops;',
+            'typedef const struct ops *ops_ref;\nstruct child { unsigned value; ops_ref ops;'))
+        subprocess.run(['clang', '-g', '-O0', '-Xclang', '-disable-O0-optnone',
+                        '-emit-llvm', '-c', src, '-o', ir], check=True)
+        subprocess.run(['clang', '-target', 'bpf', '-g', '-O0', '-c', src, '-o', btf], check=True)
+        for plugin in (ownership, planner):
+            subprocess.run(['opt', '-load-pass-plugin='+str(plugin), '-passes=default<O0>',
+                            '-disable-output', ir], env=env, check=True)
+        subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
+        manifest = json.loads(output.read_text())
+        child = next(c for c in manifest['components'] if c['object_type'] == 'child')
+        table = next(t for t in child['ops_tables'] if t['symbol'] == 'dispatch')
+        assert table['assignment_basis'] == 'typed_store', table['assignment_basis']
+        assert table['registration_sites'][0]['typed_target']['field'] == 'ops'
     print('C++ discovery: E2/P IR facts, typed registration, member/version sets and unsigned offset bounds: OK')
 
 

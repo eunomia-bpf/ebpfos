@@ -1,7 +1,7 @@
 # M3 C++ component toolchain port (2026-10-05)
 
-- c2f61029/bf36c005 port complete: retired Python product generators are
-  not restored or invoked. Prior route/slice work is closed history.
+- c2f61029/bf36c005 port complete: M3 invokes C++ replacements for retired
+  Python product generators. Prior route/slice work is closed history.
 - C++ joins whole-IR E2/P LLVM-pass facts; libbpf traverses BTF directly.
   No source/IR text parsing or regular expressions on the product path.
 - The initial C++ port reproduced the complete canonical manifest. The latest
@@ -13,8 +13,7 @@
   447 unassigned. All manifest counts unchanged by the port.
 - C++ field publication for U refreshes 1,088 version-bound rows: 9,708 total,
   6,444 candidates, 2,390 ambiguous, 874 no-writer. Ambiguity: 1,862 writer
-  sources, 291 source
-  types, four overlaps, 233 unresolved fields. Ambiguous rows select no owner.
+  sources, 291 source types, four overlaps, 233 unresolved fields. No ambiguous owner.
 - Real Clang IR/BTF tests pass registration, versions, offset bounds and
   ambiguity; user→rcu tag changes now differ and reject implicit migration.
 - LLVM migration pass emits native code as IR; headers contain layout data.
@@ -23,7 +22,9 @@
 - Four-vCPU KVM: sixteen live pipe buffers migrate 40→48 bytes at G quiesce;
   epochs 1/2/3 publish/rollback. Normal rollback and fault after eight entries
   each restore 14 native bytes; workload and guest statuses zero.
-- Latest raw: `results/m3-tag-contract-20261005/` and its `kvm/` directory.
+- Latest raw: `results/m3-pointer-alias-20261005/`: typedef ops-pointer
+  registration regression fixed; canonical manifest byte-identical, all deltas zero.
+  Latest KVM: `results/m3-tag-contract-20261005/kvm/`.
   Earlier port: `results/m3-cpp-port-20261005/`. Reused builds in `.build/`.
   Reproduction and complete comparison: README.md and CPP-PORT.md.
 - Arena diagnostics provide isolation, not verification. Original pipe

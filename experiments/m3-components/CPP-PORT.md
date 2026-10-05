@@ -201,3 +201,28 @@ migrated graph; original pipe methods remain native. This correction adds
 Raw: `results/m3-tag-contract-20261005/` (before/after collision reports,
 manifest delta, build/test logs, regenerated field summary and `kvm/` guest
 output). Large manifest and builds remain in reused `.build/` directories.
+
+## Ops pointer aliases (2026-10-05)
+
+A real Clang IR/BTF fixture exposed another C++ discovery gap: a typedef
+around an ops-table pointer left its registration field unresolved, reducing
+the assignment basis from an exact typed store to writer overlap. The join
+now resolves BTF modifiers and typedefs before testing the pointer kind,
+using the same libbpf type graph as its pointee resolution. Field shapes,
+tags and version hashes remain intact. The regression retains both ordinary
+and typedef pointer cases and passes through the E2/P LLVM passes.
+
+The whole canonical join rerun is **byte-identical** to the published
+manifest. Counts remain **1,605 components**, **584/1,031 BusyBox assignments**,
+**17,083 typed imports** plus **213 unresolved**, and **9,708 field rows**;
+all measured deltas are zero. The fixture's assignment basis improves from
+`writer_overlap` to `typed_store`; no canonical component changes. The current
+C++ discovery, field publication and migration runners contain no references
+to the removed Python generators. Untracked restorations elsewhere in the
+shared checkout are not part of this implementation.
+
+Raw regression and canonical comparison: `results/m3-pointer-alias-20261005/`.
+This static correction claims no new execution or unified running gain.
+Latest real four-vCPU migration evidence remains
+`results/m3-tag-contract-20261005/kvm/`: 16 live buffers and normal/fault
+rollback. Arena compatibility provides isolation, not graph verification.
