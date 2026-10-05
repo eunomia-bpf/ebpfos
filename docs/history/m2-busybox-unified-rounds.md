@@ -2617,3 +2617,33 @@ commands, immutable input tables, full old/new stock/composed wire logs,
 per-function stages, clusters, hubs and reporting comparisons. One owned
 active native build retained; completed guest/object copies retired,
 completed raw compressed; images and large IR stay only on PVC.
+
+## M2 keeps compiler failure clusters stable across rounds (2026-10-05)
+
+The measurement adapter now groups three observed classes that were split
+by incidental process addresses, root names or temporary unit paths:
+llvm_stack_trace_tail (six codegen roots), dynamic_stack_allocation (three
+codegen roots), invalid_no_cfi_record (three lower roots). The literal reason
+and first stage remain unchanged in every per-function row. A stack-trace
+tail provides no inferred LLVM crash cause; specific diagnostics still get
+their own classes. Python only parses captured diagnostic reports, never
+source/IR or ELF, and generates no product code.
+
+54 host reporting regressions pass. Independent replay of the frozen dd9
+completed stock/composed guests and current array-image stock guest preserves
+all per-root outcomes, stage totals, admissions, call counts and oracle results.
+Latest completed result remains16/1,009 clean running:761 compiled /18
+admitted and bound /17 exercised /2,099 compiled calls /17 fallback calls;
+BusyBox output identical, first divergence-1, call share unmeasured. Current
+same-object array-pin control remains761/18 with resolve3/verifier-load740.
+Canonical1,062 projection remains752/18,65 missing/12 excluded, permission235.
+Reporting-only compiled/admitted/clean-running delta0/0/0. No new guest claimed.
+
+The kernel remains dd9ff6c42 and the complete-array canonical path is unchanged.
+Lane I's new full canonical unified round is building its instrumented native
+image; no future result inferred. R/I/S/P/U/Q/V/LK handoff remains published.
+Removed product Python paths0/82, none restored/copied/called. One owned M2
+native build retained; no duplicate build or VM, completed evidence compressed.
+Arena compat isolates,not verifies. Raw results/m2-stable-clusters-20261005.tar.gz
+retains frozen canonical/source inputs, original stock/composed wire logs,
+before/after reports, commands, classifier counts and row-preservation checks.

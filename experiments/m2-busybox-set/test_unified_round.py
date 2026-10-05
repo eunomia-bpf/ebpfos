@@ -699,13 +699,28 @@ class UnifiedReportTest(unittest.TestCase):
             "error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): "
             "0x5a507a04e8e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, "
             "kernel-src/fs/xattr.c:446:9 too many arguments",
+            "#13 0x000057281d5e0d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)",
+            "#13 0x000058a3bb29ad95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)",
+            "error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation",
+            "error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",
         ]
         rows = [row(str(i), "codegen", reason) for i, reason in enumerate(reasons)]
         outcomes, summary = REPORT["checkpoint"](rows, [r["function"] for r in rows])
         self.assertEqual([r["first_failure"] for r in outcomes], reasons)
         self.assertEqual({c["failure"]: c["functions"] for c in summary["clusters"]},
-                         {"register_constraint_output:{cx}": 2, "call_argument_limit": 2})
+                         {"register_constraint_output:{cx}": 2, "call_argument_limit": 2,
+                          "llvm_stack_trace_tail": 2, "dynamic_stack_allocation": 2})
         self.assertIsNone(summary["running"])
+
+    def test_lower_diagnostic_paths_cluster_without_changing_root_outcomes(self):
+        reasons = [f"opt: /workspaces/repository/.build/run/units/{key}.bc: error: "
+                   "Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')"
+                   for key in (11177, 11185, 3563)]
+        rows = [row(str(i), "lower", reason) for i, reason in enumerate(reasons)]
+        outcomes, summary = REPORT["checkpoint"](rows, [r["function"] for r in rows])
+        self.assertEqual([r["first_failure"] for r in outcomes], reasons)
+        self.assertEqual(summary["clusters"],
+                         [{"stage": "lower", "failure": "invalid_no_cfi_record", "functions": 3}])
 
     def test_python_restoration_flag_does_not_assign_execution_or_product_use(self):
         _, summary = REPORT["checkpoint"]([row("candidate")], ["candidate"])

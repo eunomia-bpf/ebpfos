@@ -98,8 +98,14 @@ def failure_class(stage, reason):
         code = reason.rsplit(": ", 1)[-1]
         if code.startswith("slot_"):
             return code
+    if stage == "lower" and "error: Invalid no_cfi record (Producer:" in reason:
+        return "invalid_no_cfi_record"
     if stage != "codegen":
         return reason
+    if re.fullmatch(r"#\d+ 0x[0-9a-fA-F]+ .*", reason):
+        return "llvm_stack_trace_tail"
+    if reason.endswith("unsupported dynamic stack allocation"):
+        return "dynamic_stack_allocation"
     constraint = re.fullmatch(
         r"error: couldn't allocate (output register|input reg) for constraint '([^']+)' at line \d+",
         reason)

@@ -72,6 +72,21 @@ Raw results/m2-array-pin-round-20261005.tar.gz contains native image identities,
 commands, frozen inputs, stock/composed wire logs and independent reports.
 No large IR/image in results. Removed Python paths0/82; none restored or used.
 
+### Stable compiler failure clusters
+
+M2's report adapter groups the observed last LLVM stack-trace lines without
+using their process addresses, dynamic-stack diagnostics without source-root
+names, and invalid no_cfi records without temporary unit paths. The complete
+raw reason remains in each function row. A stack-trace tail is an observation,
+not an inferred crash cause. The full source1009/current1062 projection each
+has six codegen stack-trace tails /three dynamic stacks /three lower no_cfi.
+54 reporting tests pass; independent replay preserves every per-function row,
+stage total, stock admission and composed count. Compiled/admitted/running
+movement0/0/0. Raw results/m2-stable-clusters-20261005.tar.gz keeps the original
+completed KVM evidence, before/after reports and exact replay commands.
+Lane I's fresh full current-cohort round is building its instrumented native
+image; it is not yet an admission/composed measurement. Kernel dd9 is unchanged.
+
 # Previous narrowed-scalar input handoff
 
 ## Previous canonical input handoff: dd9ff6c42 / narrowed scalar BTF
