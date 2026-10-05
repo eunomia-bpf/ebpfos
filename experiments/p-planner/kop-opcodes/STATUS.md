@@ -1622,3 +1622,37 @@ Fresh paired canonical form and ready records are identical; this landing
 changes no source eligibility. No full canonical admission or composed run
 was repeated. Measured BusyBox movement: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## Balanced RFLAGS read consumes the shared MC catalog (2026-10-05)
+
+The PUSHF64/POP64r source binder now selects the PUSHF64 recipe through the
+C++ `bindMCInstruction` API while the parser context is live. The first
+instruction's emitted encoding selects the descriptor; the existing pop
+destination and stack-balance checks supply the source contract. The
+standalone push requirement is retained in the catalog. No descriptor or
+kernel data changed; no deleted Python generator was restored or called.
+
+Fourteen host tests pass: thirteen data/intrinsic tests and the existing
+balanced-pushf/preflight regression. The new test checks both 64-bit pair
+spellings and keeps extra instructions, wrong pop destinations, 16-bit pushes,
+standalone pushes and POPF64 restores unbound. Missing image IDs leave the
+original source operation intact.
+
+The expanded actual C fixture lowers fifteen sites with `changed=15
+unmapped=0`, passes the stock verifier and executes 64 times (16 per CPU)
+in four-vCPU KVM. JIT bytes match all thirteen native sequences, including
+one balanced RFLAGS read. Its output retains architectural reserved bit 1;
+the fixture makes no assumption about the interrupt flag. Existing timestamp,
+AUX, RDSEED flag and CR-state observations pass. These are bounded fixture
+observations, not a proof of arbitrary interrupt/stack transitions. The
+scalar-address cache fixture remains rejected before execution
+(`R1 type=scalar expected=fp`, load rc -13).
+
+Raw compiler inputs, tests, compressed paired canonical form/ready records,
+compiled object and guest output: `results/q-kop-pushf-catalog-20261005/`.
+Compiler LLVM 18.1.3; unchanged Linux 7.1.8+ image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Fresh paired canonical form and ready records are identical; this landing
+changes no source eligibility. No full canonical admission or composed run
+was repeated. Measured BusyBox movement: **roots unblocked +0,
+admissions +0, composed functions +0**.

@@ -101,7 +101,10 @@ compiles actual x86 intrinsic calls, invokes P and `llc`, and loads the
 resulting object normally. It checks the stock verifier, generated native
 bytes in the JIT, preserved data, timestamp ordering, AUX, RDSEED success
 flags, CR0/2/3/4 reads and a scalar-address INVLPG on four guest
-CPUs, plus rejection of a cache call with a scalar address. Native byte
+CPUs, plus a balanced PUSHF64/POP64r RFLAGS read and rejection of a cache
+call with a scalar address. The RFLAGS result must retain architectural
+reserved bit 1; the fixture makes no assumption about the interrupt flag.
+Native byte
 matches consume the longest complete recipe, so CLFLUSHOPT's CLFLUSH suffix
 is not counted twice. It neither
 rewrites the ELF nor substitutes hand-built BPF for the compiled fixture.
@@ -143,6 +146,14 @@ The whole-kernel harness snapshots `koperation_data.h` alongside
 When reusing a build directory for a revision before this header existed, it
 removes the newer header. This keeps isolated census builds usable without
 reading C++ dependencies from the changing shared checkout.
+
+The balanced PUSHF64/POP64r source binder also consumes `bindMCInstruction`
+through the live parser observer. The first instruction's encoding selects
+the PUSHF64 recipe; the existing second-instruction, output-register and
+stack-balance checks establish its source contract. No register normalization
+is needed for PUSHF64. Standalone pushes, POPF64 restores, 16-bit pushes,
+wrong pop destinations and extra instructions remain unbound. The catalog's
+standalone `modeled_stack_push` requirement remains visible.
 
 For a built-in snapshot with this header, `whole_kernel/run.py` now runs
 `p-x86-koperation-data,verify` on the input module automatically, placing the

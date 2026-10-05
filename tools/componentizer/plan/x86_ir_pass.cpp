@@ -495,9 +495,21 @@ static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly) {
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
-  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
+  const koperation_data::OpcodeRecipe *recipe = nullptr;
+  unsigned position = 0;
+  auto inspect = [&](const MCInst &instruction, const MCInstrInfo &info,
+                     const MCRegisterInfo &, MCContext &context,
+                     const MCSubtargetInfo &subtarget, const Target &target) {
+    if (position++ || instruction.getFlags() || instruction.getNumOperands())
+      return;
+    auto emitter = std::unique_ptr<MCCodeEmitter>(target.createMCCodeEmitter(info, context));
+    auto binding = koperation_data::bindMCInstruction(instruction, info, *emitter, subtarget);
+    if (!binding) { consumeError(binding.takeError()); return; }
+    recipe = *binding;
+  };
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes, inspect) ||
       instructions.size() != 2 ||
-      opcodes->getName(instructions[0].getOpcode()) != "PUSHF64" ||
+      !recipe || StringRef(recipe->id) != "PUSHF64" ||
       opcodes->getName(instructions[1].getOpcode()) != "POP64r" ||
       instructions[0].getFlags() || instructions[0].getNumOperands() != 0 ||
       instructions[1].getFlags() || instructions[1].getNumOperands() != 1 ||

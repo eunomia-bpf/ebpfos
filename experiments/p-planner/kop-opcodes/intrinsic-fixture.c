@@ -8,7 +8,7 @@ static void *(*bpf_map_lookup_elem)(const void *, const void *) =
     (void *)BPF_FUNC_map_lookup_elem;
 
 struct intrinsic_result {
-  __u64 first, serial, last, seed, cr0, cr2, cr3, cr4;
+  __u64 first, serial, last, seed, cr0, cr2, cr3, cr4, flags;
   __u32 aux, completed, seed_valid;
 };
 
@@ -33,6 +33,7 @@ int intrinsic_fixture(void *context)
   unsigned long long seed;
   out->seed_valid = __builtin_ia32_rdseed64_step(&seed);
   out->seed = seed;
+  __asm__ __volatile__("pushfq; popq %0" : "=r"(out->flags) :: "memory");
   __asm__ __volatile__("mov %%cr0,%0" : "=r"(out->cr0));
   __asm__ __volatile__("mov %%cr2,%0" : "=r"(out->cr2));
   __asm__ __volatile__("mov %%cr3,%0" : "=r"(out->cr3));
