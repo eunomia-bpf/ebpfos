@@ -51,6 +51,7 @@ static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
 static cl::opt<std::string> ProviderTargets("provider-targets", cl::init(""));
 static cl::opt<std::string> DeniedNativeImports("denied-native-imports", cl::init(""));
 static cl::opt<std::string> DeniedNativeTargets("denied-native-targets", cl::init(""));
+static cl::opt<std::string> NativeAuthorityReport("native-authority-report", cl::init(""));
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
   std::map<std::string, uint64_t> addresses;
@@ -90,6 +91,35 @@ static std::set<std::string> readDeniedNativeImports() {
   if (!input) report_fatal_error("cannot read stock-verifier denied imports");
   std::string name;
   while (input >> name) names.insert(name);
+  return names;
+}
+
+static std::set<std::string> readAuthorityDenials(const Module &source) {
+  std::set<std::string> names;
+  if (NativeAuthorityReport.empty()) return names;
+  std::ifstream input(NativeAuthorityReport);
+  if (!input) report_fatal_error("cannot read C++ native authority report");
+  std::string line;
+  if (!std::getline(input, line)) report_fatal_error("empty native authority report");
+  SmallVector<StringRef, 16> header;
+  StringRef(line).split(header, '\t');
+  auto column = [&](StringRef name) {
+    auto found = std::find(header.begin(), header.end(), name);
+    if (found == header.end())
+      report_fatal_error(Twine("native authority report lacks ") + name);
+    return unsigned(found - header.begin());
+  };
+  unsigned symbol = column("symbol"), status = column("status");
+  unsigned columns = header.size();
+  while (std::getline(input, line)) {
+    SmallVector<StringRef, 16> cells;
+    StringRef(line).split(cells, '\t');
+    if (cells.size() != columns)
+      report_fatal_error("malformed native authority report row");
+    if (cells[status] == "eligible") continue;
+    const Function *body = source.getFunction(cells[symbol]);
+    if (body && !body->isDeclaration()) names.insert(cells[symbol].str());
+  }
   return names;
 }
 
@@ -500,6 +530,8 @@ int main(int argc, char **argv) {
   auto verifiedProviders = readVerifiedProviders();
   auto providerTargets = readProviderTargets(verifiedProviders);
   auto deniedNativeImports = readDeniedNativeImports();
+  auto authorityDenials = readAuthorityDenials(*source);
+  deniedNativeImports.insert(authorityDenials.begin(), authorityDenials.end());
   auto deniedNativeTargets = readDeniedNativeTargets();
   if (CutNativeCallees && nativeAddresses.empty())
     report_fatal_error("cut-native-callees requires matching-image native addresses");
@@ -517,6 +549,9 @@ int main(int argc, char **argv) {
     report_fatal_error("denied-native-targets requires cut-native-callees");
   if (!DeniedNativeImports.empty() && !DeniedNativeTargets.empty())
     report_fatal_error("use either global or per-root denied native imports");
+  if (!NativeAuthorityReport.empty() &&
+      (!DeniedNativeImports.empty() || !DeniedNativeTargets.empty()))
+    report_fatal_error("native authority report conflicts with explicit denied imports");
   errs() << "parse_seconds=" << std::chrono::duration<double>(
       std::chrono::steady_clock::now() - startTime).count() << '\n';
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})

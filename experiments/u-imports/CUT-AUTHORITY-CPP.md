@@ -26,6 +26,15 @@ source fallback table has 3,252 edges. It still emits 307 raw-tracepoint
 field candidates, which the L1 field callback can check per loaded program.
 The syscall output remains byte-identical to the previous 18-entry set.
 
+`split.cpp --native-authority-report` now consumes the C++ status table
+directly. For root 1316 it compiled in `get_random_u16` and recursively
+resolved unavailable source-backed imports; its closure grew from 27 to 72
+definitions, leaving one native candidate and seven missing-BTF fallbacks.
+That is a host cut result, not BPF codegen or verifier admission. It exposes
+the cost of compiling effects for which no safe native kfunc contract exists;
+the per-root `--denied-native-targets` mode remains available for measured
+incremental retries. Raw split: `results/u-cpp-import-cut-20261005/cut-report/`.
+
 On the pinned `f696333e3` image and the 1,031 selected cut units, the C++
 generator found 1,363 distinct native import candidates. With the same
 18-entry syscall-hook budget, its generated kfunc include and status table

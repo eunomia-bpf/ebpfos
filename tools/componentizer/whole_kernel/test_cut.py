@@ -44,7 +44,7 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
 
         def extract(label, cut, btf_file=btf, provider_coverage=None,
                     provider_targets=None, denied_imports=None,
-                    denied_targets=None,
+                    denied_targets=None, authority_report=None,
                     wide_fallback=False):
             folder = out / label
             args = [split, "--input", ir, "--out", folder, "--count=1"]
@@ -59,6 +59,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                 args += ["--denied-native-imports", denied_imports]
             if denied_targets:
                 args += ["--denied-native-targets", denied_targets]
+            if authority_report:
+                args += ["--native-authority-report", authority_report]
             if wide_fallback:
                 args += ["--wide-abi-fallback"]
             run(*args)
@@ -116,6 +118,13 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         assert "!ebpfos.indirect.targets" not in denied_body
         assert "native\tcompiled_denied_kfunc" in (
             denied_folder / "bindings.tsv").read_text()
+        authority = out / "authority.tsv"
+        authority.write_text("symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n"
+                             "native\t1\t1\tdeferred_capacity\t0\t0\t0\n")
+        authority_row, authority_body, _ = extract(
+            "authority", True, authority_report=authority)
+        assert authority_row["native_imports"] == "0"
+        assert "define internal i32 @native" in authority_body
         denied_targets = out / "denied-targets.tsv"
         denied_targets.write_text("id\tcallee\n")
         unbound, _, _ = extract("untargeted-denied", True,

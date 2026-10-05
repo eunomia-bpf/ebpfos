@@ -42,6 +42,11 @@ loaded BPF programs. `bindings.tsv` records each choice per root.
 The C++ cut authority tool emits the exact-image BTF FUNC inventory with
 `cut-authority --btf-functions vmlinux names.txt`. The Python runner only
 orchestrates that tool; it does not inspect BTF or source text itself.
+After the C++ authority tool classifies a first cut, a second split may use
+`--native-authority-report report.tsv` directly. A source-backed import that
+the generated kfunc set cannot register stays in the compiled unit; a
+registered import stays a counted native call. This choice is recursive, so
+the second cut must be compiled and verified on its own merits.
 The cut driver runs whole-LTO callback candidate discovery before streaming
 the units. This keeps source signatures and targets established by stores
 outside a root's closure available to the existing typed dispatcher, instead
