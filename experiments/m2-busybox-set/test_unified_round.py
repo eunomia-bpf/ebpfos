@@ -73,12 +73,27 @@ class UnifiedReportTest(unittest.TestCase):
     def test_native_unified_build_table_and_unfinished_phase(self):
         rows = REPORT["build_outcomes"]([
             {"function": "running", "stage": "built", "reason": ""},
-            {"function": "signature", "stage": "btf_signature", "reason": "missing BTF FUNC"}])
+            {"function": "signature", "stage": "entry", "reason": "native_btf_function_count_0"}])
         _, summary = REPORT["summarize"](rows, ["running", "signature"], LOG)
         self.assertEqual(summary["running"], 1)
         self.assertEqual(summary["clusters"][0]["stage"], "entry")
+        self.assertEqual(summary["clusters"][0]["failure"], "native_btf_function_count_0")
         with self.assertRaisesRegex(ValueError, "no final outcome"):
             REPORT["build_outcomes"]([{"function": "running", "stage": "prepared", "reason": ""}])
+
+    def test_cpp_driver_failure_stages_and_reasons_survive(self):
+        failures = [("entry", "native_btf_function_count_0"),
+                    ("lower", "unmapped_x86_operation"),
+                    ("codegen", "Cannot select"),
+                    ("link", "native_symbol_missing")]
+        rows = REPORT["build_outcomes"]([
+            {"function": stage, "stage": stage, "reason": reason,
+             "entry": "", "object": ""}
+            for stage, reason in failures])
+        _, summary = REPORT["summarize"](rows, [r["function"] for r in rows], LOG)
+        self.assertEqual(summary["running"], 0)
+        self.assertEqual([(c["stage"], c["failure"]) for c in summary["clusters"]],
+                         failures)
 
 
 if __name__ == "__main__":

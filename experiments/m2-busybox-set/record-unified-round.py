@@ -16,9 +16,6 @@ ROOT = LANE.parents[1]
 
 STAGES = ("extract", "entry", "lower", "codegen", "link", "load",
           "substitute", "workload")
-BUILD_STAGES = {"extract": "extract", "btf_signature": "entry",
-                "real_entry": "entry", "lowering": "lower", "imports": "link",
-                "abi_lowering": "lower", "bpf_codegen": "codegen"}
 
 
 def build_outcomes(rows):
@@ -26,11 +23,11 @@ def build_outcomes(rows):
     result = []
     for row in rows:
         stage = row["stage"]
-        if stage != "built" and stage not in BUILD_STAGES:
+        if stage != "built" and stage not in STAGES:
             raise ValueError(f"build has no final outcome at stage {stage}")
         result.append({"function": row["function"],
-                       "first_failure_stage": BUILD_STAGES.get(stage, ""),
-                       "first_failure": stage if stage != "built" else "",
+                       "first_failure_stage": stage if stage != "built" else "",
+                       "first_failure": row["reason"] if stage != "built" else "",
                        "detail": row["reason"]})
     return result
 

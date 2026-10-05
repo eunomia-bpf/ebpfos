@@ -2,16 +2,25 @@
 
 Inspected after `bf36c005` and the kernel/toolchain split in `c2f61029`.
 Two untracked runtime drafts were found after the removal; neither was used
-to publish a unified measurement. `share_route_types.py` was subsequently
-removed by the concurrent cleanup. `unified_cohort.py` still contains the
-code production below and imports its now-absent dependencies. Its owner must
-port code production to the LLVM C++ toolchain before using it as a round
-producer. M2 has not overwritten another lane's draft.
+to publish a unified measurement. Both findings are now resolved:
+`share_route_types.py` was removed, and `unified_cohort.py` was ported to
+orchestration only. M2 did not overwrite another lane's drafts.
 
-| Draft | Observed code production | Deleted dependencies |
+| Retired draft | Previously observed code production | Deleted dependencies |
 | --- | --- | --- |
 | `runtime/unified_cohort.py` | `prepare()` emits `entry.ll`, `source.ll` and `args.c`; `finish()` rewrites BPF assembly with `re.sub`; `main()` emits `function_stubs_generated.c` | `generate`, `entry`, field/identity/output contract generators, `prune_unused_route_kfuncs` |
 | `runtime/share_route_types.py` | `share()` matches and rewrites generated C with regex, then emits typed accessor definitions and BTF kfunc registrations | `share_route_arg_kfuncs` |
+
+The current `runtime/unified_cohort.py` invokes LLVM passes and `llc` through
+subprocesses. Its writes are selections, outcome tables, JSON reports and
+compiler logs; it does not construct or rewrite source, IR or ELF. Its tests
+generate small C fixtures, which is test code. No product Python reappearance
+was found among the Python additions since `bf36c005` at `f5c907ae`.
+
+The host inspection in `results/r-unified-direct-20261005/summary.json`
+reports 1,013/1,031 entries ready and 18 `native_btf_function_count_0`
+failures. Built, accepted, loaded and running are explicitly null. This is
+not a completed end-to-end measurement.
 
 The measurement reporter now reads TSV and execution logs without importing
 the deleted `runtime/select_verified_routes.py`. Its regular expressions parse

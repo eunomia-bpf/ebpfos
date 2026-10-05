@@ -19,6 +19,8 @@ its full-cohort `functions.tsv` and the single guest's `console.log`.
 It also accepts `--build` with a final compiler `build.tsv`
 (`id`, `function`, `stage`, `reason`), adapting the build's first failure stage.
 An intermediate `prepared` phase cannot supply a round result.
+Compiler stages use the same names listed below; failure reasons are retained
+as classes. The build adapter does not translate the retired generator stages.
 The table has one row for every name in [canonical-executed.tsv](canonical-executed.tsv):
 
 | Column | Meaning |
@@ -62,5 +64,5 @@ counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.m
 their diagnostic commands. `record-round.py` archives legacy diagnostics and
 cannot update the unified headline. Arena compat isolates; it does not verify.
 
-[Product Python findings](PRODUCT-PYTHON.md) identify surviving drafts that
-depend on the removed generators. They are not a supported round producer.
+[Product Python findings](PRODUCT-PYTHON.md) record the removed drafts and
+the orchestration-only replacement. A host entry inspection is not a round.
