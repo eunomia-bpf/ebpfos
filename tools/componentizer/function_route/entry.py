@@ -521,8 +521,10 @@ def main():
     pointer_refinements = refinements.get(args.symbol, {})
     fields = json.loads(args.field_contracts.read_text()) if args.field_contracts else {}
     field_contract = fields.get(args.symbol)
-    if args.loop_plugin and (ret != 'void' or output_contract or field_contract):
-        raise ValueError(f'{args.symbol}: loop steps currently require a void '
+    if args.loop_plugin and (ret not in ('void', 's8', 'u8', 's16', 'u16',
+                                        's32', 'u32', 's64', 'u64') or
+                             output_contract or field_contract):
+        raise ValueError(f'{args.symbol}: loop steps require a scalar or void '
                          'root with direct in-place arguments; staged output '
                          'storage cannot survive provider re-entry')
     shared_arg_kfuncs = (json.loads(args.shared_arg_kfuncs.read_text())

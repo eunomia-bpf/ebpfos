@@ -3,12 +3,15 @@
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/SSAUpdater.h"
 #include <cstdlib>
 
 using namespace llvm;
@@ -50,17 +53,17 @@ void describe(FunctionCallee callee, bool returnsInt) {
 
 // Resume pointers are recomputed from the current call's typed arguments.
 // Never serialize a pointer, reload a pre-loop memory read, or repeat an effect.
-bool canRecompute(Value *value, BasicBlock *header,
+bool canRecompute(Value *value, Loop &loop,
                   SmallPtrSetImpl<Value *> &seen) {
   if (isa<Argument>(value) || isa<Constant>(value)) return true;
   auto *inst = dyn_cast<Instruction>(value);
-  if (!inst || inst->getParent() == header) return false;
+  if (!inst || loop.contains(inst->getParent())) return false;
   if (!seen.insert(value).second) return true;
   if (!isa<CastInst>(inst) && !isa<GetElementPtrInst>(inst) &&
       !isa<BinaryOperator>(inst) && !isa<CmpInst>(inst) &&
       !isa<SelectInst>(inst)) return false;
   for (Value *operand : inst->operands())
-    if (!canRecompute(operand, header, seen)) return false;
+    if (!canRecompute(operand, loop, seen)) return false;
   return true;
 }
 
@@ -76,25 +79,34 @@ Value *recompute(Value *value, IRBuilder<> &builder, ValueToValueMapTy &map) {
   return copy;
 }
 
-bool checkpoint(Function &function, Loop &loop) {
-  // Initial support is deliberately narrow: one scalar-state retry loop with
-  // a void exit. More general exits need a saved program counter and live-outs.
-  if (!function.getReturnType()->isVoidTy() || loop.getNumBlocks() != 1)
+void dropSourcePromises(Function &function) {
+  for (auto attribute : {Attribute::NoReturn, Attribute::WillReturn,
+                         Attribute::MustProgress, Attribute::Memory,
+                         Attribute::NoSync})
+    function.removeFnAttr(attribute);
+}
+
+bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
+  // Resume at the one loop header. Each completed traversal retains its
+  // source exits; only the unique backedge can yield.
+  Type *resultType = function.getReturnType();
+  if (!resultType->isVoidTy() &&
+      (!resultType->isIntegerTy() || resultType->getIntegerBitWidth() > 64))
     return false;
   BasicBlock *header = loop.getHeader();
+  BasicBlock *latch = loop.getLoopLatch();
+  if (!latch) return false;
   BasicBlock *outside = nullptr;
   for (BasicBlock *pred : predecessors(header))
-    if (pred != header) {
+    if (!loop.contains(pred)) {
       if (outside) return false;
       outside = pred;
     }
-  auto *branch = dyn_cast<BranchInst>(header->getTerminator());
-  if (!outside || !branch || !branch->isConditional()) return false;
+  auto *branch = dyn_cast<BranchInst>(latch->getTerminator());
+  if (!outside || !branch) return false;
   unsigned back = branch->getSuccessor(0) == header ? 0 : 1;
+  if (back >= branch->getNumSuccessors()) return false;
   if (branch->getSuccessor(back) != header) return false;
-  BasicBlock *exit = branch->getSuccessor(1 - back);
-  for (Instruction &inst : *exit)
-    if (!isa<ReturnInst>(inst) && !isa<DbgInfoIntrinsic>(inst)) return false;
 
   SmallVector<PHINode *> state;
   SmallVector<Type *> fields;
@@ -128,26 +140,35 @@ bool checkpoint(Function &function, Loop &loop) {
 
   SmallVector<Value *> invariants;
   SmallPtrSet<Value *, 16> found;
-  for (Instruction &inst : *header) {
+  SmallPtrSet<BasicBlock *, 32> continuation;
+  SmallVector<BasicBlock *> pending{header};
+  while (!pending.empty()) {
+    BasicBlock *block = pending.pop_back_val();
+    if (!continuation.insert(block).second) continue;
+    for (BasicBlock *successor : successors(block)) pending.push_back(successor);
+  }
+  for (BasicBlock *block : continuation) for (Instruction &inst : *block) {
     if (isa<DbgInfoIntrinsic>(inst)) continue;
     if (auto *call = dyn_cast<CallBase>(&inst))
-      if (call->isInlineAsm()) return false; // U/P lifting must run first.
+      if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand()))
+        if (!assembly->getAsmString().empty() || !call->arg_empty() ||
+            !call->getType()->isVoidTy()) return false;
+        // Empty compiler barriers stay in IR; U/P must lift instructions.
     SmallVector<Value *> operands;
-    if (auto *phi = dyn_cast<PHINode>(&inst))
-      operands.push_back(phi->getIncomingValueForBlock(header));
-    else
+    if (auto *phi = dyn_cast<PHINode>(&inst)) {
+      for (unsigned i = 0; i < phi->getNumIncomingValues(); ++i)
+        if (continuation.contains(phi->getIncomingBlock(i)))
+          operands.push_back(phi->getIncomingValue(i));
+    } else
       for (Value *operand : inst.operands()) operands.push_back(operand);
     for (Value *operand : operands) {
       auto *external = dyn_cast<Instruction>(operand);
-      if (!external || external->getParent() == header) continue;
+      if (!external || !dominators.dominates(external, header)) continue;
+      if (loop.contains(external->getParent())) continue;
       SmallPtrSet<Value *, 16> seen;
-      if (!canRecompute(operand, header, seen)) return false;
+      if (!canRecompute(operand, loop, seen)) return false;
       if (found.insert(operand).second) invariants.push_back(operand);
     }
-    for (User *user : inst.users())
-      if (auto *use = dyn_cast<Instruction>(user))
-        if (use->getParent() != header && !isa<DbgInfoIntrinsic>(use))
-          return false;
   }
 
   Module &module = *function.getParent();
@@ -202,21 +223,24 @@ bool checkpoint(Function &function, Loop &loop) {
   // The merge retains the original pre-loop value on the first entry, and
   // the reconstructed value on resume. Backedges keep that same invariant.
   for (auto [original, value] : recovered) {
+    SmallVector<Use *> uses;
+    for (Use &use : original->uses()) {
+      auto *inst = dyn_cast<Instruction>(use.getUser());
+      if (inst && continuation.contains(inst->getParent()) &&
+          !isa<DbgInfoIntrinsic>(inst)) uses.push_back(&use);
+    }
     auto *phi = PHINode::Create(original->getType(), 3, "step.typed",
                                &*header->getFirstInsertionPt());
     phi->addIncoming(original, outside);
     phi->addIncoming(value, resume);
     phi->addIncoming(phi, budget);
-    for (Instruction &inst : *header) {
-      if (&inst == phi) continue;
-      if (auto *statePhi = dyn_cast<PHINode>(&inst)) {
-        int backedge = statePhi->getBasicBlockIndex(header);
-        if (backedge >= 0 && statePhi->getIncomingValue(backedge) == original)
-          statePhi->setIncomingValue(backedge, phi);
-      } else {
-        inst.replaceUsesOfWith(original, phi);
-      }
-    }
+    // Exit blocks can also have predecessors that bypass the loop. Preserve
+    // their first-entry value, rather than using a non-dominating header PHI.
+    SSAUpdater updater;
+    updater.Initialize(original->getType(), "step.exit");
+    updater.AddAvailableValue(cast<Instruction>(original)->getParent(), original);
+    updater.AddAvailableValue(header, phi);
+    for (Use *use : uses) updater.RewriteUseAfterInsertions(*use);
   }
   auto *counter = PHINode::Create(i32, 3, "step.iteration",
                                  &*header->getFirstInsertionPt());
@@ -225,7 +249,7 @@ bool checkpoint(Function &function, Loop &loop) {
   branch->setSuccessor(back, budget);
   SmallVector<Value *> next;
   for (PHINode *phi : state) {
-    int index = phi->getBasicBlockIndex(header);
+    int index = phi->getBasicBlockIndex(latch);
     next.push_back(phi->getIncomingValue(index));
     phi->setIncomingBlock(index, budget);
   }
@@ -242,16 +266,71 @@ bool checkpoint(Function &function, Loop &loop) {
     builder.CreateStore(value, builder.CreateStructGEP(frameType, frame, i));
   }
   builder.CreateCall(save, {frame, builder.getInt32(bytes), aux});
-  builder.CreateRetVoid();
+  if (resultType->isVoidTy()) builder.CreateRetVoid();
+  else builder.CreateRet(Constant::getNullValue(resultType));
   // Checkpoint calls affect memory and may return even for a source that
   // never terminates. Drop source-only progress/effect promises.
-  function.removeFnAttr(Attribute::NoReturn);
-  function.removeFnAttr(Attribute::WillReturn);
-  function.removeFnAttr(Attribute::MustProgress);
-  function.removeFnAttr(Attribute::Memory);
+  dropSourcePromises(function);
   function.addFnAttr("ebpfos.resumable");
   errs() << "P_LOOP_STEP\t" << function.getName() << '\t' << bytes << "\t64\n";
   return true;
+}
+
+void guardEntryReturn(Function &function, CallInst &call) {
+  // The continuation flag is private to this linked root/entry pair. It is
+  // never a native ABI argument, and no yielded source result is published.
+  Module &module = *function.getParent();
+  SmallVector<Type *> parameters;
+  for (Argument &arg : function.args()) parameters.push_back(arg.getType());
+  parameters.push_back(PointerType::getUnqual(module.getContext()));
+  auto *stepped = Function::Create(FunctionType::get(function.getReturnType(),
+      parameters, false), GlobalValue::InternalLinkage,
+      function.getName() + ".step", module);
+  stepped->copyAttributesFrom(&function);
+  stepped->setLinkage(GlobalValue::InternalLinkage);
+  ValueToValueMapTy map;
+  auto argument = stepped->arg_begin();
+  for (Argument &arg : function.args()) map[&arg] = &*argument++;
+  Argument *flag = &*argument;
+  flag->setName("step.pending");
+  SmallVector<ReturnInst *> returns;
+  CloneFunctionInto(stepped, &function, map,
+                    CloneFunctionChangeType::LocalChangesOnly, returns);
+  stepped->removeFnAttr(Attribute::NoInline);
+  stepped->addFnAttr(Attribute::AlwaysInline);
+  for (Instruction &inst : instructions(*stepped))
+    if (auto *save = dyn_cast<CallInst>(&inst);
+        save && save->getCalledFunction() &&
+        save->getCalledFunction()->getName() == "bpf_ebpfos_function_step_save") {
+      IRBuilder<> builder(save->getNextNode());
+      builder.CreateStore(builder.getTrue(), flag);
+    }
+  Function *entry = call.getFunction();
+  dropSourcePromises(*entry);
+  IRBuilder<> builder(&*entry->getEntryBlock().getFirstInsertionPt());
+  AllocaInst *pending = builder.CreateAlloca(builder.getInt1Ty(), nullptr,
+                                             "step.pending");
+  builder.SetInsertPoint(&call);
+  builder.CreateStore(builder.getFalse(), pending);
+  SmallVector<Value *> arguments(call.args());
+  arguments.push_back(pending);
+  CallInst *replacement = builder.CreateCall(stepped, arguments);
+  replacement->setCallingConv(call.getCallingConv());
+  replacement->setDebugLoc(call.getDebugLoc());
+  call.replaceAllUsesWith(replacement);
+  call.eraseFromParent();
+  BasicBlock *before = replacement->getParent();
+  BasicBlock *complete = before->splitBasicBlock(
+      replacement->getNextNode(), "step.complete");
+  BasicBlock *yield = BasicBlock::Create(module.getContext(), "step.return",
+                                        entry);
+  IRBuilder<>(yield).CreateRet(Constant::getNullValue(entry->getReturnType()));
+  builder.SetInsertPoint(before->getTerminator());
+  Value *suspended = builder.CreateLoad(builder.getInt1Ty(), pending);
+  before->getTerminator()->eraseFromParent();
+  builder.SetInsertPoint(before);
+  builder.CreateCondBr(suspended, yield, complete);
+  function.eraseFromParent();
 }
 
 struct LoopSteps : PassInfoMixin<LoopSteps> {
@@ -261,29 +340,54 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
     auto &functions = manager.getResult<FunctionAnalysisManagerModuleProxy>(
         module).getManager();
     bool changed = false;
-    for (Function &function : module) {
-      if (function.isDeclaration() || function.getName() != root) continue;
+    Function *selected = module.getFunction(root);
+    if (!selected || selected->isDeclaration()) return PreservedAnalyses::all();
+    Function &function = *selected;
+    {
       // A yield returns to the entry, not to an ordinary compiled caller.
       // The entry must publish outputs only; arbitrary call chains need CPS.
       bool direct = function.getNumUses() <= 1;
+      CallInst *entryCall = nullptr;
       for (User *user : function.users()) {
-        auto *call = dyn_cast<CallBase>(user);
+        auto *call = dyn_cast<CallInst>(user);
         direct &= call && call->getCalledFunction() == &function &&
-                  call->getFunction()->getSection().starts_with("raw_tracepoint");
+                  call->getFunction()->getSection().starts_with("raw_tracepoint") &&
+                  call->getFunction()->getReturnType()->isIntegerTy(32);
+        if (call)
+          direct &= none_of(call->getFunction()->users(), [](User *user) {
+            return isa<CallBase>(user);
+          }); // Ordinary entry callers need continuation propagation too.
+        if (call) entryCall = call;
         if (call)
           direct &= functions.getResult<LoopAnalysis>(*call->getFunction()).empty();
       }
-      if (!direct) continue;
+      if (!direct || (!function.getReturnType()->isVoidTy() && !entryCall))
+        return PreservedAnalyses::all();
+      if (function.hasFnAttribute("ebpfos.resumable")) {
+        if (!entryCall) return PreservedAnalyses::all();
+        Function *entry = entryCall->getFunction();
+        functions.clear(function, function.getName());
+        guardEntryReturn(function, *entryCall);
+        functions.invalidate(*entry, PreservedAnalyses::none());
+        return PreservedAnalyses::none();
+      }
       auto &loops = functions.getResult<LoopAnalysis>(function);
       if (std::distance(loops.begin(), loops.end()) != 1 ||
-          !(*loops.begin())->getSubLoops().empty()) continue;
+          !(*loops.begin())->getSubLoops().empty()) return PreservedAnalyses::all();
       Loop &loop = **loops.begin();
       auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(function);
       if (!isa<SCEVCouldNotCompute>(evolution.getBackedgeTakenCount(&loop)))
-        continue; // Derivable bounds belong to the iterator lowering.
-      if (checkpoint(function, loop)) {
+        return PreservedAnalyses::all(); // Derivable bounds use iterators.
+      auto &dominators = functions.getResult<DominatorTreeAnalysis>(function);
+      if (checkpoint(function, loop, dominators)) {
         changed = true;
         functions.invalidate(function, PreservedAnalyses::none());
+        if (entryCall) {
+          Function *entry = entryCall->getFunction();
+          functions.clear(function, function.getName());
+          guardEntryReturn(function, *entryCall);
+          functions.invalidate(*entry, PreservedAnalyses::none());
+        }
       }
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();

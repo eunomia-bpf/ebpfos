@@ -26,6 +26,11 @@ def main():
               if len(sys.argv) > 3 and sys.argv[3] != "-" else None)
     control = "control" in sys.argv[4:]
     generated_entry = "entry" in sys.argv[4:]
+    scalar_result = "returns" in sys.argv[4:]
+    scope_root = "scope" in sys.argv[4:]
+    root_name = "down_read_trylock" if scope_root else "set_dumpable" if source else "retry"
+    if scalar_result and (source or generated_entry):
+        raise ValueError("scalar-result fixture uses its own direct L1 entry")
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="p-loop-kvm-") as temporary:
         work = Path(temporary)
@@ -40,6 +45,18 @@ def main():
             ROOT / "tools/componentizer/plan/entry_inline/pass.cpp",
             "-o", work / "inline.so", *flags, "-Wl,-z,defs")
         probe = (HERE / "probe.c").read_text()
+        if scalar_result:
+            probe = probe.replace("void retry(void)", "u64 retry(void)")
+            probe = probe.replace("stats.progress = n;",
+                "if (n & 1) stats.progress = n;\n"
+                "\t\telse __sync_fetch_and_add(&stats.progress, 1);")
+            probe = probe.replace("} while (n < limit);",
+                                  "} while (n < limit);\n\treturn n;")
+            probe = probe.replace('SEC("raw_tracepoint") int step_entry',
+                'u64 completions;\nSEC("raw_tracepoint") int step_entry')
+            probe = probe.replace("retry();",
+                "u64 result = retry();\n\t__sync_fetch_and_add(&completions, 1);\n"
+                "\tif (result != limit) stats.progress = ~0ULL;")
         if source:
             begin = probe.index("__attribute__((noinline)) void retry(void)")
             end = probe.index("static __attribute__((always_inline))", begin)
@@ -47,6 +64,11 @@ def main():
                 "u64 private_mm[512];\n"
                 "extern void set_dumpable(void *, u32);\n\n") + probe[end:]
             probe = probe.replace("retry();", "set_dumpable(private_mm, 1);")
+            if scope_root:
+                probe = probe.replace("extern void set_dumpable(void *, u32);",
+                                      "extern int down_read_trylock(void *);")
+                probe = probe.replace("set_dumpable(private_mm, 1);",
+                                      "down_read_trylock(private_mm);")
         if generated_entry:
             # Exercise the production entry's argument binding and root call.
             # Its typed accessor is backed by private fixture memory, not a
@@ -82,12 +104,20 @@ def main():
                 (work / "entry.ll").write_text(entry)
                 inputs.append(work / "entry.ll")
             run("llvm-link", *inputs, "-o", work / "linked.bc")
+            if generated_entry:
+                # Put argument binding in the actual provider entry. A yield
+                # must skip that entry's entire completion postlude.
+                run("opt", "-passes=internalize,always-inline,verify",
+                    "-internalize-public-api-list=step_entry,step_license,stats,private_mm,completions," + root_name,
+                    work / "linked.bc",
+                    "-o", work / "bound.bc")
+                shutil.copy(work / "bound.bc", work / "linked.bc")
             shutil.copy(work / "linked.bc", work / "probe.bc")
         if control:
             run("llvm-dis", work / "probe.bc", "-o", ir)
         else:
             checkpoint_entry(work / "probe.bc", work / "pass.so",
-                             "set_dumpable" if source else "retry",
+                             root_name,
                              work / "stepped.bc")
             run("llvm-dis", work / "stepped.bc", "-o", ir)
         if not control and "step.yield:" not in ir.read_text():
@@ -97,9 +127,9 @@ def main():
         run("opt", "-load-pass-plugin=" + str(work / "inline.so"),
             "-passes=p-entry-inline,always-inline,verify", ir,
             "-o", work / "inlined.bc", env=dict(os.environ,
-            P_ROOT_TARGET="set_dumpable" if source else "retry"))
+            P_ROOT_TARGET=root_name))
         run("opt", "-passes=internalize,globaldce,verify",
-            "-internalize-public-api-list=step_entry,step_license,stats,private_mm",
+            "-internalize-public-api-list=step_entry,step_license,stats,private_mm,completions",
             work / "inlined.bc", "-o", work / "local.bc")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=asm",
             work / "local.bc", "-o", work / "probe.s")
@@ -131,6 +161,8 @@ def main():
                         return fail("three same-call bounded steps");
         }
 '''
+        if control:
+            check = check.replace("3 * route.component_calls", "route.component_calls")
         if source:
             check = check.replace("state[0] != 3 * route.component_calls || state[1] != 128",
                                   "state[0] < route.component_calls")
@@ -147,6 +179,20 @@ def main():
                         if (mm[i] != (i == 142 ? 1U : 0U))
                                 return fail("source set_dumpable result");
                 puts("LOOP_STEP_SOURCE_PASS root=set_dumpable flags=1");
+        }
+'''
+        if scalar_result:
+            check += r'''
+        {
+                uint64_t completed;
+                uint32_t key = 0;
+                struct bpf_map *memory = bpf_object__find_map_by_name(obj, "function.bss");
+                if (!memory || bpf_map__value_size(memory) != sizeof(completed) ||
+                    bpf_map_lookup_elem(bpf_map__fd(memory), &key, &completed) ||
+                    completed != route.component_calls)
+                        return fail("yield ran the completion postlude");
+                printf("LOOP_STEP_RESULT_PASS completed=%llu\n",
+                       (unsigned long long)completed);
         }
 '''
         anchor = '\tprintf("FUNCTION_ROUTE_PASS compiled='
@@ -225,7 +271,11 @@ def main():
                 guest.wait(timeout=10)
         (out / "qemu-exit-code.txt").write_text(str(guest.returncode) + "\n")
         text = (out / "console.log").read_text(errors="replace")
-        if control and "infinite loop detected" in text:
+        scope_error = ("BPF_EXIT instruction in main prog cannot be used "
+                       "inside bpf_preempt_disable-ed region")
+        if scope_root and not control and scope_error in text:
+            print("LOOP_STEPS_SCOPE_REJECTED", out)
+        elif control and "infinite loop detected" in text:
             print("LOOP_STEPS_CONTROL_REJECTED", out)
         elif "FUNCTION_ROUTE_PASS" not in text:
             raise RuntimeError("KVM route failed; see " + str(out / "console.log"))

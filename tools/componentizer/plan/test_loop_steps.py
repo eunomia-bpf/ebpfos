@@ -89,6 +89,39 @@ loop:
 exit:
   ret void
 }
+define void @loaded_snapshot(ptr %input, ptr %out) {
+entry:
+  %snapshot = load volatile i64, ptr %input
+  br label %loop
+loop:
+  %n = phi i64 [ 0, %entry ], [ %next, %loop ]
+  %next = add i64 %n, 1
+  %again = load volatile i1, ptr %input
+  br i1 %again, label %loop, label %exit
+exit:
+  store i64 %snapshot, ptr %out
+  ret void
+}
+define void @nested_root(ptr %input) {
+entry:
+  br label %loop
+loop:
+  %n = phi i64 [ 0, %entry ], [ %next, %loop ]
+  %next = add i64 %n, 1
+  store volatile i64 %n, ptr %input
+  %again = load volatile i1, ptr %input
+  br i1 %again, label %loop, label %exit
+exit:
+  ret void
+}
+define i32 @nested_entry(ptr %ctx) section "raw_tracepoint" {
+  call void @nested_root(ptr %ctx)
+  ret i32 0
+}
+define i32 @ordinary_caller(ptr %ctx) {
+  %result = call i32 @nested_entry(ptr %ctx)
+  ret i32 %result
+}
 '''
 AGGREGATE = r'''
 target triple = "x86_64-pc-linux-gnu"
@@ -122,6 +155,85 @@ exit:
 }
 !llvm.module.flags = !{!0}
 !0 = !{i32 2, !"Debug Info Version", i32 3}
+'''
+MULTIBLOCK = r'''
+#include <stdint.h>
+uint64_t prelude;
+__attribute__((noinline))
+uint64_t retry(volatile uint64_t *remaining, volatile uint64_t *result,
+               uint64_t seed, uint64_t stop) {
+  ++prelude;
+  ++remaining; ++result;
+  const uint64_t factor = seed | 1;
+  seed = factor;
+  if (*remaining) do {
+    seed = seed * UINT64_C(6364136223846793005) + factor;
+    if (seed & 8) *result = seed;
+    else *result = seed ^ factor;
+    --*remaining;
+    if (*remaining == stop) break;
+  } while (*remaining);
+  return seed * 3 + factor;
+}
+'''
+RESULT_HARNESS = r'''
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+extern uint64_t baseline(volatile uint64_t *, volatile uint64_t *, uint64_t, uint64_t);
+extern int ebpfos_function_entry(uint64_t *);
+extern uint64_t prelude, baseline_prelude;
+static unsigned char frame[64];
+static unsigned frame_size, valid, pending, saves, publications;
+static uint64_t published;
+void *ebpfos_function_arg_0(uint64_t token) {
+  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[0];
+}
+void *ebpfos_function_arg_1(uint64_t token) {
+  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[1];
+}
+void ebpfos_function_output(uint64_t token, uint64_t value) {
+  ++publications; published = value;
+}
+int bpf_ebpfos_function_step_read(void *dst, unsigned size, void *aux) {
+  if (!valid || size != frame_size) return 0;
+  memcpy(dst, frame, size); return 1;
+}
+void bpf_ebpfos_function_step_save(const void *src, unsigned size, void *aux) {
+  if (!size || size > sizeof(frame)) __builtin_trap();
+  memcpy(frame, src, size); frame_size = size; valid = pending = 1; ++saves;
+}
+int main(void) {
+  uint64_t seed = 7;
+  for (unsigned case_id = 0; case_id < 1000; ++case_id) {
+    const unsigned edges[] = {0, 1, 63, 64, 65, 128, 129, 1024};
+    seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17;
+    uint64_t n = case_id < 8 ? edges[case_id] : seed % 1024 + 1;
+    uint64_t stop = n && case_id > 7 && case_id % 3 == 0 ? seed % n : 0;
+    uint64_t a[2] = {77, n}, b[2] = {77, n};
+    uint64_t x[2] = {99, 0}, y[2] = {99, 0};
+    uint64_t ctx[12] = {(uintptr_t)b, (uintptr_t)y, seed, stop};
+    ctx[11] = (uintptr_t)ctx;
+    prelude = baseline_prelude = valid = saves = publications = 0;
+    uint64_t expected = baseline(a, x, seed, stop);
+    do {
+      pending = 0;
+      if (ebpfos_function_entry(ctx)) return 1;
+      if (pending && publications) {
+        fputs("yield published an incomplete result\n", stderr); return 1;
+      }
+    } while (pending);
+    unsigned iterations = n - stop;
+    unsigned expected_saves = iterations ? (iterations - 1) / 64 : 0;
+    if (memcmp(a, b, sizeof(a)) || memcmp(x, y, sizeof(x)) ||
+        a[0] != 77 || x[0] != 99 || prelude != 1 || baseline_prelude != 1 ||
+        saves != expected_saves || publications != 1 || published != expected) {
+      fprintf(stderr, "result mismatch case=%u n=%llu saves=%u\n",
+              case_id, (unsigned long long)n, saves); return 1;
+    }
+  }
+  puts("LOOP_CFG_DIFFERENTIAL_PASS cases=1000 result=final-only exits=early-and-normal");
+}
 '''
 
 
@@ -162,7 +274,7 @@ def main():
         entry = build_entry((out / "source.ll").read_text(), "retry", "void",
                             ["u64 *", "u64 *", "u64"])
         (out / "entry.ll").write_text(entry)
-        run("llvm-link", out / "source.ll", out / "entry.ll",
+        run("llvm-link", out / "stepped.ll", out / "entry.ll",
             "-o", out / "entry-linked.bc")
         checkpoint_entry(out / "entry-linked.bc", out / "pass.so", "retry",
                          out / "entry-stepped.bc")
@@ -211,8 +323,36 @@ void ebpfos_function_output(uint64_t token, uint64_t value) {}
         run("clang", "-O2", out / "harness.c", out / "aggregate-baseline.o",
             out / "aggregate-stepped.o", "-o", out / "aggregate-compare")
         run(out / "aggregate-compare")
+        (out / "cfg.c").write_text(MULTIBLOCK)
+        (out / "cfg-baseline.c").write_text(
+            MULTIBLOCK.replace("retry", "baseline")
+                      .replace("prelude", "baseline_prelude"))
+        run("clang", "-O1", "-g", "-emit-llvm", "-S", out / "cfg.c",
+            "-o", out / "cfg.ll")
+        run("clang", "-O1", "-c", out / "cfg-baseline.c",
+            "-o", out / "cfg-baseline.o")
+        entry = build_entry((out / "cfg.ll").read_text(), "retry", "u64",
+                            ["u64 *", "u64 *", "u64", "u64"])
+        (out / "cfg-entry.ll").write_text(entry)
+        run("llvm-link", out / "cfg.ll", out / "cfg-entry.ll",
+            "-o", out / "cfg-linked.bc")
+        checkpoint_entry(out / "cfg-linked.bc", out / "pass.so", "retry",
+                         out / "cfg-stepped.bc")
+        run("llvm-dis", out / "cfg-stepped.bc", "-o", out / "cfg-stepped.ll")
+        if "step.return:" not in (out / "cfg-stepped.ll").read_text():
+            raise RuntimeError("multi-block result root was not checkpointed")
+        run("clang", "-O2", "-c", out / "cfg-stepped.bc",
+            "-o", out / "cfg-stepped.o")
+        (out / "cfg-harness.c").write_text(RESULT_HARNESS)
+        run("clang", "-O2", out / "cfg-harness.c", out / "cfg-baseline.o",
+            out / "cfg-stepped.o", "-o", out / "cfg-compare")
+        run(out / "cfg-compare")
+        run("opt", "-passes=always-inline,verify", out / "cfg-stepped.bc",
+            "-o", out / "cfg-inlined.bc")
+        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+            out / "cfg-inlined.bc", "-o", out / "cfg-bpf.o")
         (out / "negative.ll").write_text(NEGATIVE)
-        for root in ("pointer_state", "bounded"):
+        for root in ("pointer_state", "bounded", "loaded_snapshot", "nested_root"):
             env["P_LOOP_ROOT"] = root
             run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
                 "-passes=p-loop-steps,verify", "-S", out / "negative.ll",

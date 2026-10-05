@@ -10,16 +10,18 @@ The real-argument entry generator now exposes `--loop-plugin`; see
 [entry integration and paired results](ENTRY.md). It preserves direct
 in-place arguments across resumes and rejects staged output storage.
 
-The current lowering handles one single-block loop, a void return, and a
-return-only exit. Integer PHIs and integer fields read from aggregate PHIs
-are saved. Pointer arguments and pure address expressions are recomputed;
-pointers, pre-loop memory reads used as invariants, nested loops, and live
-return values are not serialized. ScalarEvolution-derived bounds are left
-for iterator lowering, which this step does not implement.
+The lowering handles one natural loop with a unique latch, no nested loops,
+and a void or integer result. Integer header PHIs and integer fields read
+from aggregate PHIs are saved. Pointer arguments and pure invariants are
+recomputed, including values used by post-loop processing. Exit merges retain
+the original values on paths that bypass the loop. Pointers and pre-loop
+memory snapshots are not serialized. ScalarEvolution-derived bounds are left
+for iterator lowering, which this pass does not implement.
 
-The opt-in root must have at most one direct call in an acyclic raw-tracepoint
-entry, or be an isolated body awaiting entry generation. Invoke after section
-conventions and instruction lifting:
+The opt-in root must have one direct call in an acyclic raw-tracepoint entry
+with no ordinary callers. Void bodies can also be lowered in isolation for
+diagnostics; rerunning after linking adds the entry guard. Invoke after
+section conventions and instruction lifting:
 
 ```sh
 clang++ -fPIC -shared tools/componentizer/plan/loop_steps.cpp -o loop-steps.so \
@@ -28,12 +30,14 @@ P_LOOP_ROOT=set_dumpable opt -load-pass-plugin=./loop-steps.so \
   -passes=p-loop-steps,verify lowered.bc -o stepped.bc
 ```
 
-The entry must bind the same in-place arguments on each step and only publish
-the root's final outputs. Entries that repeat copy-in or other source effects
-on resume are not supported. The `ebpfos.resumable` function attribute tells
-linker consumers that this body requires its L1 entry; ordinary compiled
-callers need continuation propagation before they can call it directly.
+The entry must bind the same in-place arguments on each step. A private
+continuation flag skips its completion postlude and output publication on
+yield. Entries that repeat copy-in or other source effects on resume are not
+supported. The `ebpfos.resumable` function attribute tells linker consumers
+that this body requires its L1 entry; ordinary compiled callers need
+continuation propagation before they can call it directly.
 Stock verification still rejects any resource scope left open at a yield.
+See [multiple blocks and scalar returns](CFG.md) for the latest paired checks.
 
 ## Evidence and counts
 
