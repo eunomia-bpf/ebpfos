@@ -87,8 +87,12 @@ def prepare(args):
             (build / destination).write_bytes(subprocess.check_output(
                 ['git', 'show', source_revision + ':' + storage_header], cwd=ROOT))
     copy_storage_header(revision, 'whole_kernel/native_storage_debug.h')
-    copy_storage_header(getattr(args, 'native_var_revision', None) or revision,
-                        'native_storage_debug.h')
+    native_revision = subprocess.check_output(['git', 'rev-parse',
+        getattr(args, 'native_var_revision', None) or revision], cwd=ROOT, text=True).strip()
+    # Keep the subsequent native CPP copy on the same revision even when HEAD
+    # advances during the component plugin builds in this shared checkout.
+    args.native_var_revision = native_revision
+    copy_storage_header(native_revision, 'native_storage_debug.h')
     for name, source in PASSES.items():
         copy('tools/componentizer/' + source, name + '.cpp')
         flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',

@@ -2154,3 +2154,16 @@ Measured movement this step: **compiled +0 / admitted +0** in the 751-object
 control. New-image composed/running counts are unmeasured; the latest full
 unified result stays **751 compiled / 19 admitted / 19 composed / 16 clean
 running**, so established end-to-end movement is **+0 / +0 / +0 / +0**.
+
+
+Step39 SDK follow-through: whole committed current route_globals/current
+native metadata pass and historical0865 native pass compile in the frozen
+SDK file layout. The native revision is resolved before component builds,
+so later shared HEAD advances cannot select a different native header/CPP
+pair. Only the owned header-copy hunk in prepare_unified.py is staged; R's
+other pending orchestration edits remain untouched. The default pahole
+bootstrap also builds the committed encoder patch. Host evidence:
+results/i-array-sdk-20261005.tar.gz. Matching canonical input hashes are
+checked again. No generated object/image code changes in this orchestration
+step: established compiled/admitted/composed/running movement+0/+0/+0/+0,
+latest completed751/19/19/16; new-pin composed execution remains unmeasured.
