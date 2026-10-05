@@ -46,6 +46,7 @@ plan/test_dead_stackframes.py
 plan/test_loop_steps.py
 plan/test_loop_route_entry.py
 plan/test_loop_iterators.py
+plan/test_loop_nested_iterators.py
 test_abi_static_alloca.py
 test_abi_frame_types.py
 plan/test.py
@@ -185,6 +186,10 @@ clang++ -std=c++17 -fPIC -shared "$here/component_link/subprograms.cpp" -o "$hos
 # drives over real wide/byval/scalar C++ entries.
 clang++ -std=c++17 -fPIC -shared "$here/arena_abi_pass.cpp" -o "$host_cpp/abi.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# The optimized private-result regression also needs the existing late
+# ABI debug pass to describe callable visibility after fault lowering.
+clang++ -std=c++17 -fPIC -shared "$here/abi_debug_pass.cpp" -o "$host_cpp/abi-debug.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 # indirect/native_identity.cpp is the host native/LTO link-order identity
 # checker that indirect/test_native_identity.py drives.
 sh "$here/indirect/build-native-identity.sh" "$host_cpp/native-identity" >/dev/null 2>&1 || host_ok=0
@@ -264,6 +269,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-scope-policy.py --linker "$host_cpp/link" --build "$host_cpp/scope-build" --plugins "$host_cpp/route" --scope-inventory "$host_cpp/scope-inventory" --out "$host_cpp/out/scope-policy"
 	run_host component_link/test-scope-effects.py --inventory "$host_cpp/scope-inventory" --out "$host_cpp/out/scope-effects"
 	run_host component_link/test-import-debug.py --linker "$host_cpp/link" --out "$host_cpp/out/import-debug"
+	run_host component_link/test-parameter-debug.py --linker "$host_cpp/link" --indirect-plugin "$host_cpp/indirect.so" --abi-plugin "$host_cpp/abi.so" --abi-debug-plugin "$host_cpp/abi-debug.so" --work "$host_cpp/out/parameter-debug-work" --out "$host_cpp/out/parameter-debug"
 	run_host component_link/test-percpu-binding.py --globals-plugin "$host_cpp/route/route_globals.so" --machine-plugin "$host_cpp/machine.so" --out "$host_cpp/out/percpu-binding"
 	run_host component_link/test-preempt-binding.py --linker "$host_cpp/link" --scope-inventory "$host_cpp/scope-inventory" --globals-plugin "$host_cpp/route/route_globals.so" --machine-plugin "$host_cpp/machine.so" --before-machine "$host_cpp/before-machine.so" --work "$host_cpp/out/preempt-binding-work" --out "$host_cpp/out/preempt-binding"
 	run_host component_link/test-cut-components.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/cut-components"
