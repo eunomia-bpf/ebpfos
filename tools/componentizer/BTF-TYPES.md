@@ -91,6 +91,29 @@ ambiguous union fields do not establish a type. A negative container offset
 can describe its enclosing type only when the source destination and the
 matching BTF member layout agree. Descriptions are recomputed on each run.
 
+Native aggregate `.ksyms` declarations can also seed address descriptions.
+The unique native VAR, actual LLVM storage size, every physical field/array
+bound and all available source fields/qualifiers must agree. Explicit LLVM
+byte padding is accepted only outside native fields; record names alone do
+not establish layout. A full-sized union representation can match a native
+alternative, but an ambiguous union pointer load still receives no fact.
+Nested source forward declarations are anchored to this exact VAR; missing
+source descriptions, reconstructed-value expressions, incompatible storage
+and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
+
+Constant-expression GEPs, full pointer-width casts and constant add/subtract
+are resolved in load/store operands with the same signed-offset and overflow
+rules as instructions. This preserves native field and loaded-pointer types
+when LLVM folds global addresses. Truncations and addresses outside the
+record/array remain untyped. Existing BTF/debug declarations and executable
+operations are unchanged. The emitted-BTF/LLVM fixture checks positive,
+forward-only, integer-address and incompatible cases:
+
+```sh
+python3 tools/componentizer/test_btf_native_storage.py \
+  --plugin .build/v-btf-types/btf-types.so
+```
+
 These annotations describe C layout; they supply no verifier provenance,
 allocation bounds, ownership, pointer trust or access authority. Their IDs
 belong to the supplied native BTF, not LLVM's newly emitted object BTF.

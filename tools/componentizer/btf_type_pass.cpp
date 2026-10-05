@@ -559,6 +559,7 @@ static bool matches(ImageTypes &types, Type *value, unsigned id) {
   return value->isIntegerTy(type->size*8) ||
       (btf_is_int(type) && btf_int_encoding(type)&BTF_INT_BOOL && value->isIntegerTy(1));
 }
+#include "btf_storage_types.h"
 static bool matches(ImageTypes &types, Function &function, const btf_type *proto) {
   if (!proto || function.isVarArg() || btf_vlen(proto)!=function.arg_size() ||
       !matches(types,function.getReturnType(),proto->type))return false;
@@ -663,6 +664,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     bool changed=false;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
+    unsigned storageRoots=nativeStorageRoots(module,types,globalFacts);
     DenseMap<DIGlobalVariableExpression *,DIGlobalVariableExpression *> replacements;
     // Section/runtime-pointer lowering can introduce a native pointer-valued
     // variable with a void* debug fallback. The actual extern symbol, unique
@@ -874,7 +876,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         for (Instruction &instruction:instructions(function)) {
           if (!types.addressValue(instruction.getType()) || facts.count(&instruction))continue;
           std::optional<Address> fact;
-          auto copy=[&](Value *value) {auto found=facts.find(value);if (found!=facts.end())fact=found->second;};
+          auto copy=[&](Value *value) {fact=constantAddress(types,value,facts);};
           if (auto *gep=dyn_cast<GetElementPtrInst>(&instruction)) {
             APInt offset(types.layout.getIndexSizeInBits(gep->getPointerAddressSpace()),0);
             if (gep->accumulateConstantOffset(types.layout,offset) && offset.isSignedIntN(64)) {
@@ -895,8 +897,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
                 if (overflow)fact.reset();else fact->offset=next;}
             }
           } else if (auto *load=dyn_cast<LoadInst>(&instruction)) {
-            auto address=facts.find(load->getPointerOperand());
-            if (address!=facts.end())if (auto member=types.field(address->second.object,address->second.offset,
+            auto address=constantAddress(types,load->getPointerOperand(),facts);
+            if (address)if (auto member=types.field(address->object,address->offset,
                 types.layout.getTypeStoreSize(load->getType()).getFixedValue()))fact=types.pointer(*member,load->getType());
           } else if (auto *call=dyn_cast<CallInst>(&instruction)) {
             if (auto *callee=call->getCalledFunction())if (auto *calleeProto=prototype(types,*callee))
@@ -952,10 +954,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         Value *address=nullptr;Type *value=nullptr;
         if (auto *load=dyn_cast<LoadInst>(&instruction)) {address=load->getPointerOperand();value=load->getType();}
         if (auto *store=dyn_cast<StoreInst>(&instruction)) {address=store->getPointerOperand();value=store->getValueOperand()->getType();}
-        auto origin=facts.find(address);
-        if (origin!=facts.end())if (auto member=types.field(origin->second.object,origin->second.offset,
+        auto origin=constantAddress(types,address,facts);
+        if (origin)if (auto member=types.field(origin->object,origin->offset,
             types.layout.getTypeStoreSize(value).getFixedValue())) {
-          auto *description=MDNode::get(context,{number(origin->second.object),number(origin->second.offset),number(*member)});
+          auto *description=MDNode::get(context,{number(origin->object),number(origin->offset),number(*member)});
           if (instruction.getMetadata("ebpfos.btf.access")!=description) {
             instruction.setMetadata("ebpfos.btf.access",description);changed=true;
           }
@@ -976,7 +978,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     if ((recovered || imports || globals) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
-    outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_import_types",globals},{"pointer_values",values},
+    outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_import_types",globals},{"global_storage_roots",storageRoots},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
