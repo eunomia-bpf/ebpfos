@@ -50,6 +50,24 @@ static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
 static cl::opt<std::string> ScopeJoins("scope-joins", cl::init(""));
 
+static bool readNativeAddresses(std::map<std::string, uint64_t> &result) {
+  if (NativeAddresses.empty()) return true;
+  std::ifstream input(NativeAddresses);
+  if (!input) { errs() << "cannot read native addresses\n"; return false; }
+  std::string symbol, hex;
+  while (input >> symbol) {
+    uint64_t address;
+    if (!(input >> hex) || StringRef(hex).getAsInteger(16, address)) {
+      errs() << "invalid native address: " << symbol << '\n'; return false;
+    }
+    auto [found, inserted] = result.emplace(symbol, address);
+    if (!inserted && found->second != address) {
+      errs() << "ambiguous native address: " << symbol << '\n'; return false;
+    }
+  }
+  return true;
+}
+
 // Manifest records come from M3's BTF discovery, not from parsing C or IR text.
 // This is a link plan, not admission or an ownership proof. Native candidates
 // still require U's counted binding; resolved components require L1 entries.
@@ -619,9 +637,70 @@ public:
     outs() << formatv("{0}\n", *result.get("summary"));
     return true;
   }
-  bool annotate(Module &module, const std::set<std::string> &names) const {
+  bool annotate(Module &module, const std::set<std::string> &names,
+                const std::map<std::string, uint64_t> &addresses) const {
     LLVMContext &context = module.getContext();
     bool hasImports = false;
+    std::map<std::string, const json::Object *> resolved, refused;
+    for (const auto &value : *result.getArray("bindings")) {
+      const auto &record = *value.getAsObject();
+      if (string(record, "importer") == Component && !names.count(string(record, "symbol")))
+        resolved[string(record, "symbol")] = &record;
+    }
+    for (const auto &value : *result.getArray("refused_bindings")) {
+      const auto &record = *value.getAsObject();
+      if (string(record, "importer") == Component && !names.count(string(record, "symbol")))
+        refused[string(record, "symbol")] = &record;
+    }
+    // U's native cut removes named call operands, retaining a typed dispatch
+    // inventory. Resolve that inventory before I can classify it as native.
+    // Do not change arbitrary indirect edges or trust a stale address identity.
+    for (Function &caller : module) {
+      if (caller.isDeclaration()) continue;
+      for (Instruction &instruction : instructions(caller)) {
+        auto *call = dyn_cast<CallBase>(&instruction);
+        auto *inventory = call ? call->getMetadata("ebpfos.indirect.targets") : nullptr;
+        if (!inventory) continue;
+        for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+          auto *target = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
+          auto *name = target && target->getNumOperands() ? dyn_cast_or_null<MDString>(target->getOperand(0)) : nullptr;
+          if (!name) continue;
+          std::string symbol = name->getString().str();
+          if (auto found = refused.find(symbol); found != refused.end()) {
+            errs() << "component import refused: " << symbol << ": " << string(*found->second, "reason") << '\n';
+            return false;
+          }
+          if (!resolved.count(symbol)) continue; // Native-only imports stay counted.
+          auto *kind = inventory->getNumOperands() ? dyn_cast_or_null<MDString>(inventory->getOperand(0)) : nullptr;
+          if (!isa<CallInst>(call) || !kind || kind->getString() != "direct-native" ||
+              inventory->getNumOperands() != 2) {
+            errs() << "component import needs typed indirect entry lowering: " << symbol << '\n'; return false;
+          }
+          auto *address = dyn_cast<ConstantExpr>(call->getCalledOperand()->stripPointerCasts());
+          auto *integer = address && address->getOpcode() == Instruction::IntToPtr
+            ? dyn_cast<ConstantInt>(address->getOperand(0)) : nullptr;
+          auto found = addresses.find(symbol);
+          if (!integer || integer->getBitWidth() > 64 || found == addresses.end() ||
+              integer->getZExtValue() != found->second) {
+            errs() << "component cut import address identity mismatch or unavailable: " << symbol << '\n'; return false;
+          }
+          auto *function = module.getFunction(symbol);
+          if (!function) {
+            function = Function::Create(call->getFunctionType(), GlobalValue::ExternalLinkage, symbol, module);
+            function->setCallingConv(call->getCallingConv());
+          }
+          if (!function->isDeclaration() || function->getFunctionType() != call->getFunctionType() ||
+              function->getCallingConv() != call->getCallingConv()) {
+            errs() << "component cut import ABI mismatch: " << symbol << '\n'; return false;
+          }
+          call->setCalledFunction(function);
+          // Leaving the native inventory here lets I lower the resolved edge
+          // back to a native transition. Only the pending L1 contract survives.
+          call->setMetadata("ebpfos.indirect.targets", nullptr);
+          break;
+        }
+      }
+    }
     for (const auto &value : *result.getArray("refused_bindings")) {
       const auto &record = *value.getAsObject();
       if (string(record, "importer") != Component) continue;
@@ -643,6 +722,9 @@ public:
       std::string contract = formatv("{0}", value).str();
       auto *metadata = MDNode::get(context, MDString::get(context, contract));
       function->setMetadata("ebpfos.component.import", metadata);
+      // A native-cut declaration can carry .ksyms. Keeping it would allow
+      // libbpf to bind the pending component call as an uncounted native kfunc.
+      function->setSection("");
       hasImports = true;
       for (User *user : function->users()) {
         if (auto *call = dyn_cast<CallBase>(user)) {
@@ -759,6 +841,8 @@ int main(int argc, char **argv) {
     errs() << "manifest component replaces members and component-imports files\n"; return 1;
   }
   LLVMContext context;
+  std::map<std::string, uint64_t> nativeAddresses;
+  if (!readNativeAddresses(nativeAddresses)) return 1;
   SMDiagnostic error;
   auto source = parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
@@ -888,7 +972,7 @@ int main(int argc, char **argv) {
   auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) {
     return definitions.contains(value);
   });
-  if (!Component.empty() && !plan.annotate(*module, names)) return 1;
+  if (!Component.empty() && !plan.annotate(*module, names, nativeAddresses)) return 1;
   if (!ComponentImports.empty()) {
     std::ifstream imports(ComponentImports);
     if (!imports) { errs() << "cannot read component imports\n"; return 1; }
@@ -948,12 +1032,11 @@ int main(int argc, char **argv) {
     function->setMetadata("ebpfos.import.stub", MDNode::get(context, MDString::get(context, symbol)));
   }
   if (!NativeAddresses.empty()) {
-    std::ifstream addresses(NativeAddresses), btf(NativeBtf);
-    if (!addresses || !btf) { errs() << "native binding files missing\n"; return 1; }
+    std::ifstream btf(NativeBtf);
+    if (!btf) { errs() << "native binding files missing\n"; return 1; }
     std::set<std::string> typed;
     while (btf >> name) typed.insert(name);
-    std::string hex;
-    while (addresses >> name >> hex) {
+    for (const auto &[name, address] : nativeAddresses) {
       Function *function = module->getFunction(name);
       if (!function || !function->isDeclaration() || !typed.count(name) ||
           function->getMetadata("ebpfos.component.import")) continue;
@@ -966,7 +1049,7 @@ int main(int argc, char **argv) {
         call->setMetadata("ebpfos.indirect.targets", MDNode::get(context, {
               MDString::get(context, "direct-native"), record}));
         call->setCalledOperand(ConstantExpr::getIntToPtr(
-              ConstantInt::get(Type::getInt64Ty(context), std::stoull(hex, nullptr, 16)),
+              ConstantInt::get(Type::getInt64Ty(context), address),
               function->getType()));
       }
     }

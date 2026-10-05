@@ -3,6 +3,24 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**U/I/R cut-import correction (2026-10-05):** U's cut uses constant-address call
+operands plus `ebpfos.indirect.targets`; the preceding linker missed resolved/
+refused imports when declarations had no uses. Run C++ manifest component linking
+before I dispatch/private ABI packing, with the matching `--native-addresses` and
+`--native-btf-functions`. Direct-native component records now resolve to typed
+pending declarations/calls after address and LLVM ABI matching; removed declarations
+are recreated without bodies. Refused contracts stop these sites too. Multi-target/
+dynamic component records need typed indirect L1 lowering and reject here.
+
+Resolved calls drop native dispatch metadata; pending declarations drop `.ksyms`,
+preventing I/libbpf native rebinding. Native-only imports remain counted. Actual
+U/I/binary-BTF controls, the preceding `5eccefb6` baseline and stock libbpf pending-
+extern open refusal pass. Raw `results/lk-cpp-cut-imports-20261005/`. L1 entry
+emission/publication remain open, not replaced by a native fallback or freplace.
+No KVM/running gain: historical 29 active / 32 cumulative loads, 30 admitted /
+28 initially composed; 3 global / 11 static linked members, duplication 1.071,
+one scope pair joined / zero admitted, old 50–60 / 960–1,170 ns call-plus-helper.
+
 **Selected-package follow-up (2026-10-05):** the historical package API's deleted
 Python planner dependency is removed. C++ `link --packages FILE --plan-out JSON`
 reads directories/entry/member/interface contracts, binds published exports and

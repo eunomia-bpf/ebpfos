@@ -7,6 +7,41 @@ remain historical diagnostics after `bf36c005` / `c2f61029`; they do not
 establish the new L1 direct-entry product path. The full linked cohort remains
 unfinished.
 
+## Resolve imports after the native cut (2026-10-05)
+
+Actual U splitter output reproduces a linker boundary defect: a manifest-resolved
+import's declaration has no uses, because its calls are constant native addresses
+with `ebpfos.indirect.targets` records. The preceding C++ linker consequently left
+the calls native, bypassing the component contract and future exporter rebinding.
+`link.cpp` now consumes the call records before I's dispatch/private ABI passes.
+It resolves single-target direct-native component calls after matching the native
+address table and LLVM declaration/call ABI, recreates a pruned typed declaration
+if needed, and annotates the call/declaration with the pending L1 contract.
+Refused contracts reject these call sites as well. Dynamic/multiple-target
+component candidates remain explicit typed-entry-lowering refusals.
+
+Resolved calls lose the native dispatch inventory, and their declarations lose
+`.ksyms`. This prevents I from restoring native dispatch and libbpf from accepting
+an unresolved component as an uncounted native kfunc. Native-only imports keep
+U/I's counted path. No callee body, status substitute or private ABI conversion
+is emitted; the compiler's L1 entry lowering remains necessary.
+
+Clang/LLVM **18.1.3** host controls use the actual U splitter, I dispatch plugin,
+binary native BTF and a baseline executable from `5eccefb6`. They reproduce the
+old constant-address component call, verify the new pending edge alongside a
+counted native-only import, and reject stale/absent addresses, signature contracts,
+LLVM ABI mismatches and unsupported indirect inventories. A separate scalar BPF
+fixture with a pending component is refused by stock libbpf **1.3.0** open:
+`failed to find BTF for extern 'foo' [5] section: -2`. It does not load or admit.
+Manifest/image/package controls pass. Raw: `results/lk-cpp-cut-imports-20261005/`.
+
+No new KVM run or end-to-end running gain. Retained LK historical metrics:
+**29 active / 32 cumulative component programs**, **30 admitted**, **28 initially
+composed**, 14 linked members (3 global / 11 static), duplication **1.071**;
+**50–60 ns copied / 960–1,170 ns L1** call-plus-helper medians; one native scope
+pair joined / zero admitted. R's direct-entry round remains unmeasured; this fix
+is not a claimed gain over its historical 31 composed / 29 exercised diagnostic.
+
 ## Selected-package planning and ELF checks in C++ (2026-10-05)
 
 The historical `package-plan.py` still imported deleted `component_link/plan.py`.

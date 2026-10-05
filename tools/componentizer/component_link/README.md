@@ -157,6 +157,26 @@ them and stub generation refuses them. Native-only imports remain available
 to counted U lowering. No cross-component callee body is copied or substitute
 return value emitted. L1 entry emission/publication is not implemented here.
 
+For U's already-cut units, run component extraction **before** I's typed
+dispatch and private ABI packing, supplying `--native-addresses` and
+`--native-btf-functions`. The cut represents direct calls as constant native
+addresses with `ebpfos.indirect.targets` symbol/signature records. C++ resolution
+now consumes those call sites even when their source declaration has no uses:
+resolved single-target `direct-native` calls become typed pending component
+calls, after the recorded address matches the supplied symbol table and the
+LLVM call/declaration ABIs agree. Missing declarations are recreated with the
+actual call type; no body or ABI adapter is synthesized. Refused contracts stop
+linking at these sites too. Dynamic/multiple-target component inventories need
+typed indirect L1 lowering and are refused at this stage.
+
+Resolved calls lose their native dispatch inventory, and pending declarations
+lose `.ksyms`; otherwise I or libbpf could send them to the native function
+instead of the replaceable export. Native-only inventories stay intact and
+counted. Pending component calls still require the L1 entry compiler: a scalar
+diagnostic emitted as BPF is refused by stock libbpf open for its unresolved
+component extern, rather than accepted as a native kfunc. This is a host parsing
+control, not verifier admission.
+
 One component object holds one program per entry. A global member is verified
 once **per loaded program**, against its BTF signature. Libbpf places one copy
 of each reachable member in each entry's program, regardless of the number of
@@ -221,3 +241,7 @@ Entry integration controls use the actual C++ plugin:
 .build/lk-component-linker/link --entry-plugin .build/i-indirect/route_entry.so`.
 Selected-package controls: `python3 tools/componentizer/component_link/test-packages.py
 --linker .build/lk-component-linker/link --btf-versions BUILD-DIR/btf-versions`.
+Native-cut controls: `python3 tools/componentizer/component_link/test-cut-imports.py
+--linker LINKER --splitter U-SPLITTER --indirect-plugin I-PLUGIN
+--btf-versions BUILD-DIR/btf-versions`. Optional `--baseline-linker` reproduces
+the preceding linker defect; `--out` retains diagnostic IR/logs.
