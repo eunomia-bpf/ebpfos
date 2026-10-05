@@ -132,9 +132,10 @@ host_cpp=$(mktemp -d "${TMPDIR:-/tmp}/p-host-cpp.XXXXXX")
 host_ok=1
 sh "$here/component_link/build.sh" "$host_cpp/link" >/dev/null 2>&1 || host_ok=0
 sh "$here/../ownership/build-btf-tools.sh" "$host_cpp" >/dev/null 2>&1 || host_ok=0
-# f4cac25b added signature-referenced interface-version checks to link.cpp;
-# test-interface-records.py uses the pre-f4cac25b linker as a control whose
-# unrelated same-tag record left a changed used layout unchecked.
+# The pre-f4cac25b linker predates both f4cac25b's signature-referenced
+# interface-version checks and d3d7c33a's replacement-result preservation, so
+# it is the control for test-interface-records.py (unchanged used layout) and
+# test-import-returned.py (inferred native returned argument).
 git -C "$here/../.." show f4cac25b^:tools/componentizer/component_link/link.cpp > "$host_cpp/before-link.cpp" 2>/dev/null || host_ok=0
 clang++ -I"$here/../../kernel/tools/lib" -I"$here/component_link" "$host_cpp/before-link.cpp" "$here/../ownership/btf_model.cpp" -o "$host_cpp/before-link" \
 	$(llvm-config --cxxflags --ldflags --libs core irreader bitwriter transformutils ipo linker passes) -Wall -Wextra -Wno-unused-parameter -Wl,-z,defs -l:libbpf.so.1 -lelf -lz >/dev/null 2>&1 || host_ok=0
@@ -266,6 +267,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-cut-components.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/cut-components"
 	run_host component_link/test-linked-btf.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/linked-btf"
 	run_host component_link/test-interface-records.py --linker "$host_cpp/link" --before "$host_cpp/before-link" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/interface-records-work" --out "$host_cpp/out/interface-records"
+	run_host component_link/test-import-returned.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --before "$host_cpp/before-link" --work "$host_cpp/out/import-returned-work" --out "$host_cpp/out/import-returned"
 	run_host component_link/test-collection.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/collection"
 	run_host component_link/test-retained-members.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --work "$host_cpp/out/retained-members-work" --out "$host_cpp/out/retained-members"
 	run_host component_link/test-retained-graph.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/retained-graph-work" --out "$host_cpp/out/retained-graph"
