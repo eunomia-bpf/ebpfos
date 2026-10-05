@@ -33,7 +33,11 @@ a continuation yield. For R's existing `steps` configuration, insert:
 Build that plugin with the command in [README.md](README.md). Python only
 orchestrates the LLVM invocations and tests; LLVM emits the objects directly.
 The step services require the L1 image documented in [DIRECT-SLOT.md](DIRECT-SLOT.md).
-Numeric iterators use the stock kernel kfuncs.
+Numeric iterators use the stock kernel kfuncs. Alternatively, set
+`lowering.loops` to the plugin path in R's configuration; the unified driver
+then inserts both loop passes immediately after the lifter, while the real
+entry/root relationship still exists and before ABI packing. The standard
+`runtime/build_unified_lowering.sh` builds this plugin as `loops.so`.
 
 ## Verified result
 
@@ -79,3 +83,8 @@ fixture calls above add zero BusyBox substitutions. Remaining inspected
 first asm failures are section/user-copy conventions (U) and IRQ/control/TLB
 operations (Q). Next: enable the documented passes in R's next unified round
 and rank its actual admission failures.
+
+The subsequent [full unified comparison](UNIFIED.md) enables the passes,
+repairs an observed cleanup-PHI regression, and measures **778 to 779 compiled**
+with no baseline loss. The added compiled root comes from DIV64 frame placement;
+stock admission and composed execution remain unmeasured.

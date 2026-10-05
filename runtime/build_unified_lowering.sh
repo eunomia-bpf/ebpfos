@@ -13,3 +13,4 @@ build() {
 build tools/componentizer/sections/pass.cpp sections
 build tools/componentizer/imports/machine.cpp machine
 build tools/componentizer/plan/x86_ir_pass.cpp lifter mc mcparser
+build tools/componentizer/plan/loop_steps.cpp loops analysis

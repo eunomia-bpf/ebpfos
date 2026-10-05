@@ -34,4 +34,6 @@ Latest full cohort checkpoint remains
 admitted/loaded/running are null. The selected rebuild is not added to that
 aggregate. **Full-cohort compiled movement from this fix is unmeasured;
 admitted and composed movement are also unmeasured.** No BusyBox substitution
-is claimed. The separate full loop-enabled compiler rerun is still underway.
+is claimed for that selected check. The subsequent [full rerun](UNIFIED.md)
+measures **778 to 779 compiled**, with `cputime_adjust` the sole new compiled
+root and no baseline loss. Stock admission and composition remain unmeasured.

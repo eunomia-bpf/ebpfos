@@ -103,6 +103,10 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   builder.SetInsertPoint(budget);
   Value *item = builder.CreateCall(next, {state});
   builder.CreateCondBr(builder.CreateIsNotNull(item), resume, cleanup);
+  // SplitEdge can create LCSSA PHIs in the cleanup block. Its new
+  // exhaustion edge carries the same last-iteration values as the latch.
+  for (PHINode &phi : cleanup->phis())
+    phi.addIncoming(phi.getIncomingValueForBlock(latch), budget);
   builder.SetInsertPoint(resume);
   Value *ordinal = builder.CreateAdd(
       builder.CreateLoad(builder.getInt32Ty(), item), builder.getInt32(1));

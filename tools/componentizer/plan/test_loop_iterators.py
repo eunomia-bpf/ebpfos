@@ -35,6 +35,7 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *out, uint64_t seed) 
            && i < (seed & 511) + 1
 #endif
            );
+  out[1] = value;
 }
 '''
 HARNESS = r'''
@@ -67,7 +68,7 @@ int main(void) {
   for (unsigned id = 0; id < 1000; ++id) {
     seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17;
     uint64_t a[2] = {77, seed}, b[2] = {77, seed};
-    uint64_t x[2] = {99, 0}, y[2] = {99, 0};
+    uint64_t x[3] = {99, 0, 55}, y[3] = {99, 0, 55};
     prelude = baseline_prelude = starts = advances = finishes = 0;
     baseline(a, x, seed); retry(b, y, seed);
     unsigned iterations = ITERATIONS;
@@ -107,7 +108,7 @@ def main():
             run("clang", "-O1", f"-DITERATIONS={count}", *extra, "-Dretry=baseline",
                 "-Dprelude=baseline_prelude", "-c", work / "source.c", "-o", work / "baseline.o")
             run("opt", f"-load-pass-plugin={work}/pass.so",
-                "-passes=p-loop-iterators,p-loop-steps,verify", work / "source.bc",
+                "-passes=function(loop-simplify,lcssa),p-loop-iterators,p-loop-steps,verify", work / "source.bc",
                 "-o", work / "lifted.bc", env=dict(os.environ, P_LOOP_ROOT="retry"))
             run("clang", "-O2", "-c", work / "lifted.bc", "-o", work / "lifted.o")
             run("cc", "-O2", f"-DITERATIONS={count}", *extra, work / "harness.c",

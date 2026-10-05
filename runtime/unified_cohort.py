@@ -60,10 +60,14 @@ def lowering_steps(cfg):
     plugins = cfg['lowering']
     def step(plugin, passes, **extra):
         return dict(stage='lower', plugins=[plugins[plugin]], passes=passes, **extra)
+    loops = []
+    if plugins.get('loops'):
+        loops.append(step('loops', 'p-loop-iterators,p-loop-steps,verify'))
     return [step('sections', 'u-section-conventions,verify', env={'U_SECTION_EARLY': '1'}),
             step('machine', 'u-machine-imports,verify'),
             step('sections', 'u-section-conventions,verify'),
             step('lifter', 'p-x86-lower,p-x86-aggregate-imports,globaldce,verify'),
+            *loops,
             *cfg.get('steps', [])]
 
 

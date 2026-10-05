@@ -54,7 +54,7 @@ def main():
             run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                 work / "original.bc", "-o", stage / "original.o")
         run("opt", f"-load-pass-plugin={work}/loops.so",
-            "-passes=p-loop-iterators,p-loop-steps,verify" if iterators else "-passes=p-loop-steps,verify",
+            "-passes=function(loop-simplify,lcssa),p-loop-iterators,p-loop-steps,verify" if iterators else "-passes=p-loop-steps,verify",
             work / f"{name}.bc", "-o", work / f"{name}-stepped.bc",
             env=dict(os.environ, P_LOOP_ROOT="retry"))
         run("opt", "-passes=forceattrs,always-inline,internalize,globaldce,verify",
