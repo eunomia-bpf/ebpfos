@@ -133,7 +133,7 @@ f696-original	3310	__x64_sys_newuname	codegen	codegen	error: couldn't allocate o
 f696-original	12761	__x64_sys_openat	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	3331	__x64_sys_prctl	codegen	codegen	error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.	-	-	-	-	-	-	-	-
 f696-original	3320	__x64_sys_prlimit64	codegen	codegen	error: couldn't allocate output register for constraint '{cx}' at line 5089044	-	-	-	-	-	-	-	-
-f696-original	3899	__x64_sys_rseq	built	built		1	accepted			1	accepted		
+f696-original	3899	__x64_sys_rseq	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	3265	__x64_sys_rt_sigaction	codegen	codegen	error: couldn't allocate output register for constraint '{cx}' at line 5089044	-	-	-	-	-	-	-	-
 f696-original	758	__x64_sys_rt_sigreturn	entry	entry	native_btf_function_count_0	-	-	-	-	-	-	-	-
 f696-original	12821	__x64_sys_sendfile64	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
@@ -187,7 +187,7 @@ f696-original	11777	anon_vma_interval_tree_remove	built	built		0	c	libbpf_load_o
 f696-original	2139	apic_ack_edge	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	2147	apic_ack_irq	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) '__fentry__': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) '__fentry__': not found in kernel or module BTFs
 f696-original	1316	arch_align_stack	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
-f696-original	4556	arch_cpu_idle_exit	built	built		1	accepted			1	accepted		
+f696-original	4556	arch_cpu_idle_exit	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	754	arch_do_signal_or_restart	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	1072	arch_get_unmapped_area_topdown	codegen	codegen	error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported	-	-	-	-	-	-	-	-
 f696-original	2470	arch_pick_mmap_layout	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
@@ -376,7 +376,7 @@ f696-original	13504	expand_files	codegen	codegen	error: kernel-src/fs/file.c:149
 f696-original	18334	extract_entropy	entry	entry	native_argument_count	-	-	-	-	-	-	-	-
 f696-original	13545	f_dupfd	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	18346	fast_mix	built	built		0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp	0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp
-f696-original	2422	fault_in_kernel_space	built	built		1	accepted			1	accepted		
+f696-original	2422	fault_in_kernel_space	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	13560	fc_mount	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	13500	fd_install	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	13517	fdget	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
@@ -523,8 +523,8 @@ f696-original	5479	irq_can_handle_pm	built	built		0	c	libbpf_load_or_diagnostic	
 f696-original	5477	irq_chip_ack_parent	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	3003	irq_enter_rcu	built	built		0	b	native_readonly_access	R0 cannot write into rdonly_mem	0	b	native_readonly_access	R0 cannot write into rdonly_mem
 f696-original	3005	irq_exit_rcu	codegen	codegen	<inline asm>:1:2: error: invalid register/token name	-	-	-	-	-	-	-	-
-f696-original	1347	irq_fpu_usable	built	built		1	accepted			1	accepted		
-f696-original	12320	is_mergeable_anon_vma	built	built		1	accepted			1	accepted		
+f696-original	1347	irq_fpu_usable	built	built		1	accepted	-	-	1	accepted	-	-
+f696-original	12320	is_mergeable_anon_vma	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	11824	is_valid_gup_args	built	built		0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp	0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp
 f696-original	14100	iter_file_splice_write	codegen	codegen	error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.	-	-	-	-	-	-	-	-
 f696-original	2757	kernel_clone	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_sched_process_fork': not found in kernel BTF	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_sched_process_fork': not found in kernel BTF
@@ -552,7 +552,7 @@ f696-original	12585	kmem_cache_free_bulk	codegen	codegen	error: kernel-src/mm/sl
 f696-original	12612	kmem_cache_prefill_sheaf	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	12616	kmem_cache_return_sheaf	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	18795	kobj_lookup	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
-f696-original	3001	ksoftirqd_should_run	built	built		1	accepted			1	accepted		
+f696-original	3001	ksoftirqd_should_run	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	11413	kstrdup	codegen	codegen	LLVM ERROR: unimplemented opcode: 22	-	-	-	-	-	-	-	-
 f696-original	13541	ksys_dup3	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	12022	ksys_mmap_pgoff	codegen	codegen	error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported	-	-	-	-	-	-	-	-
@@ -770,7 +770,7 @@ f696-original	5882	rcu_gp_init	codegen	codegen	<inline asm>:1:2: error: invalid 
 f696-original	5816	rcu_gp_kthread_wake	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	5885	rcu_gp_slow	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	5826	rcu_gpnum_ovf	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'seq_gpwrap_lag': not found in kernel BTF	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'seq_gpwrap_lag': not found in kernel BTF
-f696-original	5812	rcu_is_cpu_rrupt_from_idle	built	built		1	accepted			1	accepted		
+f696-original	5812	rcu_is_cpu_rrupt_from_idle	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	5840	rcu_note_context_switch	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_rcu_utilization': not found in kernel BTF	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_rcu_utilization': not found in kernel BTF
 f696-original	5842	rcu_qs	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	5838	rcu_report_qs_rdp	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
@@ -862,7 +862,7 @@ f696-original	11342	shmem_reserve_inode	built	built		0	c	libbpf_load_or_diagnost
 f696-original	11347	shmem_symlink	codegen	codegen	error: kernel-src/mm/shmem.c:4092:10: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): 0x5d5cc0751ec0: i64 = GlobalAddress<ptr @shmem_get_inode> 0, kernel-src/mm/shmem.c:4092:10 too many arguments	-	-	-	-	-	-	-	-
 f696-original	13270	shrink_dcache_tree	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	13258	shrink_dentry_list	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
-f696-original	3257	sigaction_compat_abi	built	built		1	accepted			1	accepted		
+f696-original	3257	sigaction_compat_abi	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	2770	sighand_ctor	built	built		0	c	other_verifier_or_interleaved	arg#0 reference type('UNKNOWN ') size cannot be determined: -22	0	c	other_verifier_or_interleaved	arg#0 reference type('UNKNOWN ') size cannot be determined: -22
 f696-original	3233	signal_setup_done	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	3164	signal_wake_up_state	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
@@ -1014,7 +1014,7 @@ f696-original	12321	vma_shrink	built	built		0	c	libbpf_load_or_diagnostic	libbpf
 f696-original	12346	vma_wants_writenotify	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF
 f696-original	12324	vms_complete_munmap_vmas	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_mmap_lock_acquire_returned': not found in kernel BTF	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_mmap_lock_acquire_returned': not found in kernel BTF
 f696-original	12323	vms_gather_munmap_vmas	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
-f696-original	4450	vruntime_eligible	built	built		1	accepted			1	accepted		
+f696-original	4450	vruntime_eligible	built	built		1	accepted	-	-	1	accepted	-	-
 f696-original	2939	wait_consider_task	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	14111	wait_for_space	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
 f696-original	4397	wake_up_new_task	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_sched_wakeup_new': not found in kernel BTF	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) '__tracepoint_sched_wakeup_new': not found in kernel BTF
@@ -1035,7 +1035,7 @@ c775-matching	13327	___d_drop	codegen	codegen	error: invalid operand in inline a
 c775-matching	12462	___free_pages	built	built		0	c	other_verifier_or_interleaved	18: (c3) r2 = atomic_fetch_add((u32 *)(r9 +52), r2)	0	c	other_verifier_or_interleaved	18: (c3) r2 = atomic_fetch_add((u32 *)(r9 +52), r2)
 c775-matching	12642	___slab_alloc	entry	entry	native_argument_count	-	-	-	-	-	-	-	-
 c775-matching	4303	___task_rq_lock	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed
-c775-matching	4610	__accumulate_pelt_segments	built	built		1	accepted			1	accepted		
+c775-matching	4610	__accumulate_pelt_segments	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	12434	__alloc_frozen_pages_noprof	built	built		0	b	native_readonly_access	R1 cannot write into rdonly_mem	0	b	native_readonly_access	R1 cannot write into rdonly_mem
 c775-matching	11840	__anon_vma_interval_tree_augment_rotate	built	built		0	a	typed_container_offset	access beyond struct rb_node at off 24 size 8	0	a	typed_container_offset	access beyond struct rb_node at off 24 size 8
 c775-matching	12220	__anon_vma_prepare	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'anon_vma_cachep': incompatible types, expected [178] ptr , but kernel has [334] ptr	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'anon_vma_cachep': incompatible types, expected [279] ptr , but kernel has [334] ptr
@@ -1164,7 +1164,7 @@ c775-matching	3311	__x64_sys_newuname	codegen	codegen	error: couldn't allocate o
 c775-matching	12825	__x64_sys_openat	built	built		0	c	native_kfunc_permission	calling kernel function do_sys_open is not allowed	0	c	native_kfunc_permission	calling kernel function do_sys_open is not allowed
 c775-matching	3332	__x64_sys_prctl	codegen	codegen	error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.	-	-	-	-	-	-	-	-
 c775-matching	3321	__x64_sys_prlimit64	codegen	codegen	error: couldn't allocate output register for constraint '{cx}' at line 5089020	-	-	-	-	-	-	-	-
-c775-matching	3900	__x64_sys_rseq	built	built		1	accepted			1	accepted		
+c775-matching	3900	__x64_sys_rseq	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	3266	__x64_sys_rt_sigaction	codegen	codegen	error: couldn't allocate output register for constraint '{cx}' at line 5089020	-	-	-	-	-	-	-	-
 c775-matching	758	__x64_sys_rt_sigreturn	entry	entry	native_btf_function_count_0	-	-	-	-	-	-	-	-
 c775-matching	12885	__x64_sys_sendfile64	built	built		0	c	native_kfunc_permission	calling kernel function _copy_from_user is not allowed	0	c	native_kfunc_permission	calling kernel function _copy_from_user is not allowed
@@ -1218,11 +1218,11 @@ c775-matching	11841	anon_vma_interval_tree_remove	built	built		0	b	bounds_or_loo
 c775-matching	2139	apic_ack_edge	built	built		0	c	native_kfunc_permission	calling kernel function __vector_schedule_cleanup is not allowed	0	c	native_kfunc_permission	calling kernel function __vector_schedule_cleanup is not allowed
 c775-matching	2147	apic_ack_irq	extract	extract	unavailable_native_import	-	-	-	-	-	-	-	-
 c775-matching	1316	arch_align_stack	built	built		0	c	native_kfunc_permission	calling kernel function get_random_u16 is not allowed	0	c	native_kfunc_permission	calling kernel function get_random_u16 is not allowed
-c775-matching	4557	arch_cpu_idle_exit	built	built		1	accepted			1	accepted		
+c775-matching	4557	arch_cpu_idle_exit	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	754	arch_do_signal_or_restart	built	built		0	c	native_kfunc_permission	calling kernel function get_signal is not allowed	0	c	native_kfunc_permission	calling kernel function get_signal is not allowed
 c775-matching	1072	arch_get_unmapped_area_topdown	codegen	codegen	error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x571f4cd840e0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments	-	-	-	-	-	-	-	-
 c775-matching	2470	arch_pick_mmap_layout	built	built		0	a	unknown_effect_pointer	kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported	0	a	unknown_effect_pointer	kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
-c775-matching	1653	arch_scale_freq_tick	built	built		1	accepted			1	accepted		
+c775-matching	1653	arch_scale_freq_tick	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	1298	arch_setup_new_exec	built	built		0	c	native_kfunc_permission	calling kernel function enable_cpuid is not allowed	0	c	native_kfunc_permission	calling kernel function enable_cpuid is not allowed
 c775-matching	2297	arch_uprobe_clear_state	built	built		0	b	native_readonly_access	R1 cannot write into rdonly_untrusted_mem	0	b	native_readonly_access	R1 cannot write into rdonly_untrusted_mem
 c775-matching	13441	atime_needs_update	codegen	codegen	error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported	-	-	-	-	-	-	-	-
@@ -1256,7 +1256,7 @@ c775-matching	12136	change_protection	built	built		0	c	other_verifier_or_interle
 c775-matching	12081	check_brk_limits	codegen	codegen	error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x57806dd2bb70: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments	-	-	-	-	-	-	-	-
 c775-matching	11882	check_vma_flags	built	built		0	c	native_kfunc_permission	calling kernel function vma_needs_dirty_tracking is not allowed	0	c	native_kfunc_permission	calling kernel function vma_needs_dirty_tracking is not allowed
 c775-matching	2946	child_wait_callback	built	built		0	c	native_kfunc_permission	calling kernel function pid_child_should_wake is not allowed	0	c	native_kfunc_permission	calling kernel function pid_child_should_wake is not allowed
-c775-matching	4500	choose_idle_cpu	built	built		1	accepted			1	accepted		
+c775-matching	4500	choose_idle_cpu	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	2507	choose_new_asid	built	built		0	c	unsupported_call_abi	The function choose_new_asid return type STRUCT is unsupported.	0	c	unsupported_call_abi	The function choose_new_asid return type STRUCT is unsupported.
 c775-matching	12996	chrdev_open	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'cdev_map': incompatible types, expected [1287] ptr , but kernel has [9784] ptr	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'cdev_map': incompatible types, expected [1370] ptr , but kernel has [9784] ptr
 c775-matching	13468	clear_inode	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock_irq is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock_irq is not allowed
@@ -1304,7 +1304,7 @@ c775-matching	13378	d_lookup	built	built		0	c	native_kfunc_permission	calling ke
 c775-matching	13348	d_lru_add	built	built		0	c	other_verifier_or_interleaved	13: (63) *(u32 *)(r7 +0) = r1	0	c	other_verifier_or_interleaved	13: (63) *(u32 *)(r7 +0) = r1
 c775-matching	13326	d_lru_del	built	built		0	c	other_verifier_or_interleaved	13: (63) *(u32 *)(r7 +0) = r1	0	c	other_verifier_or_interleaved	13: (63) *(u32 *)(r7 +0) = r1
 c775-matching	13376	d_make_persistent	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed
-c775-matching	13341	d_op_flags	built	built		1	accepted			1	accepted		
+c775-matching	13341	d_op_flags	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	14218	d_path	entry	entry	LLVM ERROR: publish_entry_nonstruct_pointer_result	-	-	-	-	-	-	-	-
 c775-matching	13362	d_same_name	built	built		0	c	native_kfunc_permission	calling kernel function proc_sys_compare is not allowed	0	c	native_kfunc_permission	calling kernel function proc_sys_compare is not allowed
 c775-matching	13405	d_set_mounted	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed
@@ -1402,7 +1402,7 @@ c775-matching	12418	expand_downwards	built	built		0	c	native_kfunc_permission	ca
 c775-matching	13568	expand_files	codegen	codegen	error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.	-	-	-	-	-	-	-	-
 c775-matching	13609	f_dupfd	built	built		0	c	native_kfunc_permission	calling kernel function alloc_fd is not allowed	0	c	native_kfunc_permission	calling kernel function alloc_fd is not allowed
 c775-matching	18410	fast_mix	built	built		0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp	0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp
-c775-matching	2422	fault_in_kernel_space	built	built		1	accepted			1	accepted		
+c775-matching	2422	fault_in_kernel_space	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	13624	fc_mount	built	built		0	c	native_kfunc_permission	calling kernel function vfs_get_tree is not allowed	0	c	native_kfunc_permission	calling kernel function vfs_get_tree is not allowed
 c775-matching	13564	fd_install	built	built		0	c	native_kfunc_permission	calling kernel function fd_install_slowpath is not allowed	0	c	native_kfunc_permission	calling kernel function fd_install_slowpath is not allowed
 c775-matching	13581	fdget	built	built		0	c	unsupported_call_abi	The function fdget return type STRUCT is unsupported.	0	c	unsupported_call_abi	The function fdget return type STRUCT is unsupported.
@@ -1528,7 +1528,7 @@ c775-matching	12901	init_file	entry	entry	native_return_type	-	-	-	-	-	-	-	-
 c775-matching	13454	inode_init_always_gfp	built	built		0	c	other_verifier_or_interleaved	10: (7b) *(u64 *)(r6 +24) = r1	0	c	other_verifier_or_interleaved	10: (7b) *(u64 *)(r6 +24) = r1
 c775-matching	13484	inode_init_owner	built	built		0	b	nullable_rcu_dereference	R1 invalid mem access 'rcu_ptr_or_null_'	0	b	nullable_rcu_dereference	R1 invalid mem access 'rcu_ptr_or_null_'
 c775-matching	14119	inode_io_list_del	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed
-c775-matching	13483	inode_just_drop	built	built		1	accepted			1	accepted		
+c775-matching	13483	inode_just_drop	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	13533	inode_newsize_ok	built	built		0	c	native_kfunc_permission	calling kernel function do_send_sig_info is not allowed	0	c	native_kfunc_permission	calling kernel function do_send_sig_info is not allowed
 c775-matching	13115	inode_permission	built	built		0	c	native_kfunc_permission	calling kernel function bad_inode_permission is not allowed	0	c	native_kfunc_permission	calling kernel function bad_inode_permission is not allowed
 c775-matching	13445	inode_set_ctime_current	entry	entry	LLVM ERROR: publish_entry_context_result_abi	-	-	-	-	-	-	-	-
@@ -1540,15 +1540,15 @@ c775-matching	12302	insert_vmap_area	built	built		0	a	typed_container_offset	R2 
 c775-matching	12315	insert_vmap_area_augment	entry	entry	native_argument_count	-	-	-	-	-	-	-	-
 c775-matching	6312	internal_add_timer	built	built		0	c	native_kfunc_permission	calling kernel function calc_wheel_index is not allowed	0	c	native_kfunc_permission	calling kernel function calc_wheel_index is not allowed
 c775-matching	5820	invoke_rcu_core	codegen	codegen	<inline asm>:1:2: error: invalid register/token name	-	-	-	-	-	-	-	-
-c775-matching	18294	io_serial_in	built	built		1	accepted			1	accepted		
-c775-matching	18301	io_serial_out	built	built		1	accepted			1	accepted		
+c775-matching	18294	io_serial_in	built	built		1	accepted	-	-	1	accepted	-	-
+c775-matching	18301	io_serial_out	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	13465	iput	built	built		0	c	other_verifier_or_interleaved	20: (c3) r0 = atomic_cmpxchg((u32 *)(r8 +288), r0, r2)	0	c	other_verifier_or_interleaved	20: (c3) r0 = atomic_cmpxchg((u32 *)(r8 +288), r0, r2)
 c775-matching	5480	irq_can_handle_pm	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_unlock is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_unlock is not allowed
 c775-matching	5478	irq_chip_ack_parent	built	built		0	c	other_verifier_or_interleaved	recursive call from () to ()	0	c	other_verifier_or_interleaved	recursive call from () to ()
 c775-matching	3004	irq_enter_rcu	built	built		0	b	native_readonly_access	R0 cannot write into rdonly_mem	0	b	native_readonly_access	R0 cannot write into rdonly_mem
 c775-matching	3006	irq_exit_rcu	codegen	codegen	<inline asm>:1:2: error: invalid register/token name	-	-	-	-	-	-	-	-
-c775-matching	1347	irq_fpu_usable	built	built		1	accepted			1	accepted		
-c775-matching	12384	is_mergeable_anon_vma	built	built		1	accepted			1	accepted		
+c775-matching	1347	irq_fpu_usable	built	built		1	accepted	-	-	1	accepted	-	-
+c775-matching	12384	is_mergeable_anon_vma	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	11888	is_valid_gup_args	built	built		0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp	0	c	other_verifier_or_interleaved	R1 type=scalar expected=fp
 c775-matching	14164	iter_file_splice_write	codegen	codegen	error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_sb_clear_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.	-	-	-	-	-	-	-	-
 c775-matching	2758	kernel_clone	built	built		0	c	other_verifier_or_interleaved	22: (7b) *(u64 *)(r8 +0) = r6	0	c	other_verifier_or_interleaved	22: (7b) *(u64 *)(r8 +0) = r6
@@ -1558,7 +1558,7 @@ c775-matching	12458	kernel_init_pages	built	built		0	b	bounds_or_loop	math betwe
 c775-matching	12849	kernel_read	built	built		0	c	native_kfunc_permission	calling kernel function rw_verify_area is not allowed	0	c	native_kfunc_permission	calling kernel function rw_verify_area is not allowed
 c775-matching	2947	kernel_wait4	built	built		0	c	native_kfunc_permission	calling kernel function find_get_pid is not allowed	0	c	native_kfunc_permission	calling kernel function find_get_pid is not allowed
 c775-matching	2433	kernelmode_fixup_or_oops	entry	entry	native_argument_count	-	-	-	-	-	-	-	-
-c775-matching	14847	kernfs_active	built	built		1	accepted			1	accepted		
+c775-matching	14847	kernfs_active	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	14865	kernfs_dop_revalidate	built	built		0	c	native_kfunc_permission	calling kernel function down_read is not allowed	0	c	native_kfunc_permission	calling kernel function down_read is not allowed
 c775-matching	14815	kernfs_iop_permission	built	built		0	a	scalar_dereference	R1 invalid mem access 'scalar'	0	a	scalar_dereference	R1 invalid mem access 'scalar'
 c775-matching	14813	kernfs_refresh_inode	codegen	codegen	error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported	-	-	-	-	-	-	-	-
@@ -1634,7 +1634,7 @@ c775-matching	18395	mix_pool_bytes	built	built		0	c	native_kfunc_permission	call
 c775-matching	12039	mlock_drain_local	built	built		0	c	native_kfunc_permission	calling kernel function mlock_folio_batch is not allowed	0	c	native_kfunc_permission	calling kernel function mlock_folio_batch is not allowed
 c775-matching	12084	mlock_future_ok	built	built		0	c	native_kfunc_permission	calling kernel function cap_capable is not allowed	0	c	native_kfunc_permission	calling kernel function cap_capable is not allowed
 c775-matching	2732	mm_alloc	codegen	codegen	error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.	-	-	-	-	-	-	-	-
-c775-matching	2512	mm_free_global_asid	built	built		1	accepted			1	accepted		
+c775-matching	2512	mm_free_global_asid	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	12073	mm_get_unmapped_area_vmflags	codegen	codegen	error: kernel-src/mm/mmap.c:807:10: in function mm_get_unmapped_area_vmflags void (ptr): 0x55634e639c60: i64 = GlobalAddress<ptr @arch_get_unmapped_area_topdown> 0, kernel-src/mm/mmap.c:807:10 too many arguments	-	-	-	-	-	-	-	-
 c775-matching	2733	mm_init	entry	entry	native_argument_count	-	-	-	-	-	-	-	-
 c775-matching	2739	mm_release	extract	extract	unavailable_native_import	-	-	-	-	-	-	-	-
@@ -1658,7 +1658,7 @@ c775-matching	12137	mprotect_folio_pte_batch	built	built		0	b	bounds_or_loop	mat
 c775-matching	4966	mutex_spin_on_owner	built	built		0	a	typed_container_offset	access beyond struct mutex at off 24 size 8	0	a	typed_container_offset	access beyond struct mutex at off 24 size 8
 c775-matching	4958	mutex_trylock	built	built		0	c	other_verifier_or_interleaved	48: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r3)	0	c	other_verifier_or_interleaved	48: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r3)
 c775-matching	17668	n_tty_write	built	built		0	c	native_kfunc_permission	calling kernel function __tty_check_change is not allowed	0	c	native_kfunc_permission	calling kernel function __tty_check_change is not allowed
-c775-matching	14716	name_to_int	built	built		1	accepted			1	accepted		
+c775-matching	14716	name_to_int	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	13637	namespace_unlock	built	built		0	c	other_verifier_or_interleaved	25: (7b) *(u64 *)(r1 +8) = r3	0	c	other_verifier_or_interleaved	25: (7b) *(u64 *)(r1 +8) = r3
 c775-matching	2081	native_send_call_func_single_ipi	built	built		0	c	other_verifier_or_interleaved	recursive call from () to ()	0	c	other_verifier_or_interleaved	recursive call from () to ()
 c775-matching	2080	native_smp_send_reschedule	built	built		0	c	other_verifier_or_interleaved	recursive call from () to ()	0	c	other_verifier_or_interleaved	recursive call from () to ()
@@ -1788,7 +1788,7 @@ c775-matching	5883	rcu_gp_init	codegen	codegen	<inline asm>:1:2: error: invalid 
 c775-matching	5817	rcu_gp_kthread_wake	built	built		0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'jiffies': not found in kernel BTF	0	c	libbpf_load_or_diagnostic	libbpf: extern (var ksym) 'jiffies': not found in kernel BTF
 c775-matching	5886	rcu_gp_slow	built	built		0	a	scalar_dereference	R2 invalid mem access 'scalar'	0	a	scalar_dereference	R2 invalid mem access 'scalar'
 c775-matching	5827	rcu_gpnum_ovf	built	built		0	c	other_verifier_or_interleaved	16: (73) *(u8 *)(r2 +20) = r3	0	c	other_verifier_or_interleaved	16: (73) *(u8 *)(r2 +20) = r3
-c775-matching	5813	rcu_is_cpu_rrupt_from_idle	built	built		1	accepted			1	accepted		
+c775-matching	5813	rcu_is_cpu_rrupt_from_idle	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	5841	rcu_note_context_switch	built	built		0	c	native_kfunc_permission	calling kernel function __do_trace_rcu_utilization is not allowed	0	c	native_kfunc_permission	calling kernel function __do_trace_rcu_utilization is not allowed
 c775-matching	5843	rcu_qs	built	built		0	c	other_verifier_or_interleaved	23: (73) *(u8 *)(r0 +16) = r9	0	c	other_verifier_or_interleaved	23: (73) *(u8 *)(r0 +16) = r9
 c775-matching	5839	rcu_report_qs_rdp	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock_irqsave is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock_irqsave is not allowed
@@ -1878,7 +1878,7 @@ c775-matching	11406	shmem_reserve_inode	built	built		0	c	unsupported_call_abi	Th
 c775-matching	11411	shmem_symlink	codegen	codegen	error: kernel-src/mm/shmem.c:4092:10: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): 0x62b21b71d3c0: i64 = GlobalAddress<ptr @shmem_get_inode> 0, kernel-src/mm/shmem.c:4092:10 too many arguments	-	-	-	-	-	-	-	-
 c775-matching	13334	shrink_dcache_tree	built	built		0	c	native_kfunc_permission	calling kernel function d_walk is not allowed	0	c	native_kfunc_permission	calling kernel function d_walk is not allowed
 c775-matching	13322	shrink_dentry_list	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock is not allowed
-c775-matching	3258	sigaction_compat_abi	built	built		1	accepted			1	accepted		
+c775-matching	3258	sigaction_compat_abi	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	2771	sighand_ctor	built	built		0	c	other_verifier_or_interleaved	arg#0 reference type('UNKNOWN ') size cannot be determined: -22	0	c	other_verifier_or_interleaved	arg#0 reference type('UNKNOWN ') size cannot be determined: -22
 c775-matching	3234	signal_setup_done	built	built		0	c	native_kfunc_permission	calling kernel function force_sigsegv is not allowed	0	c	native_kfunc_permission	calling kernel function force_sigsegv is not allowed
 c775-matching	3165	signal_wake_up_state	built	built		0	a	unknown_effect_pointer	kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported	0	a	unknown_effect_pointer	kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
@@ -1888,7 +1888,7 @@ c775-matching	13889	simple_read_from_buffer	codegen	codegen	error: couldn't allo
 c775-matching	13894	simple_setattr	built	built		0	c	native_kfunc_permission	calling kernel function setattr_prepare is not allowed	0	c	native_kfunc_permission	calling kernel function setattr_prepare is not allowed
 c775-matching	12640	slab_alloc_node	entry	entry	native_btf_function_count_0	-	-	-	-	-	-	-	-
 c775-matching	12632	slab_free	entry	entry	native_argument_count	-	-	-	-	-	-	-	-
-c775-matching	12108	special_mapping_close	built	built		1	accepted			1	accepted		
+c775-matching	12108	special_mapping_close	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	12111	special_mapping_fault	built	built		0	c	native_kfunc_permission	calling kernel function vdso_fault is not allowed	0	c	native_kfunc_permission	calling kernel function vdso_fault is not allowed
 c775-matching	14163	splice_direct_to_actor	codegen	codegen	error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_cpu_frequency_limits void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.	-	-	-	-	-	-	-	-
 c775-matching	14174	splice_file_to_pipe	built	built		0	c	native_kfunc_permission	calling kernel function pipe_lock is not allowed	0	c	native_kfunc_permission	calling kernel function pipe_lock is not allowed
@@ -1926,7 +1926,7 @@ c775-matching	12128	tlb_remove_table_rcu	built	built		0	a	typed_container_offset
 c775-matching	12127	tlb_table_flush	built	built		0	c	native_kfunc_permission	calling kernel function flush_tlb_mm_range is not allowed	0	c	native_kfunc_permission	calling kernel function flush_tlb_mm_range is not allowed
 c775-matching	13339	to_shrink_list	built	built		0	c	native_kfunc_permission	calling kernel function d_lru_del is not allowed	0	c	native_kfunc_permission	calling kernel function d_lru_del is not allowed
 c775-matching	13440	touch_atime	built	built		0	c	native_kfunc_permission	calling kernel function atime_needs_update is not allowed	0	c	native_kfunc_permission	calling kernel function atime_needs_update is not allowed
-c775-matching	15022	tracefs_d_revalidate	built	built		1	accepted			1	accepted		
+c775-matching	15022	tracefs_d_revalidate	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	15012	tracefs_permission	built	built		0	c	native_kfunc_permission	calling kernel function set_tracefs_inode_owner is not allowed	0	c	native_kfunc_permission	calling kernel function set_tracefs_inode_owner is not allowed
 c775-matching	15013	tracefs_setattr	built	built		0	a	typed_container_offset	access beyond struct inode at off 520 size 8	0	a	typed_container_offset	access beyond struct inode at off 520 size 8
 c775-matching	11212	truncate_inode_pages_final	built	built		0	a	unknown_effect_pointer	kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported	0	a	unknown_effect_pointer	kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
@@ -2027,7 +2027,7 @@ c775-matching	12385	vma_shrink	built	built		0	c	other_verifier_or_interleaved	40
 c775-matching	12410	vma_wants_writenotify	built	built		0	c	native_kfunc_permission	calling kernel function vma_fs_can_writeback is not allowed	0	c	native_kfunc_permission	calling kernel function vma_fs_can_writeback is not allowed
 c775-matching	12388	vms_complete_munmap_vmas	built	built		0	c	other_verifier_or_interleaved	20: (63) *(u32 *)(r8 +128) = r2	0	c	other_verifier_or_interleaved	20: (63) *(u32 *)(r8 +128) = r2
 c775-matching	12387	vms_gather_munmap_vmas	built	built		0	c	native_kfunc_permission	calling kernel function __split_vma is not allowed	0	c	native_kfunc_permission	calling kernel function __split_vma is not allowed
-c775-matching	4451	vruntime_eligible	built	built		1	accepted			1	accepted		
+c775-matching	4451	vruntime_eligible	built	built		1	accepted	-	-	1	accepted	-	-
 c775-matching	2940	wait_consider_task	built	built		0	c	other_verifier_or_interleaved	74: (63) *(u32 *)(r7 +80) = r1	0	c	other_verifier_or_interleaved	74: (63) *(u32 *)(r7 +80) = r1
 c775-matching	14175	wait_for_space	built	built		0	c	native_kfunc_permission	calling kernel function pipe_wait_writable is not allowed	0	c	native_kfunc_permission	calling kernel function pipe_wait_writable is not allowed
 c775-matching	4398	wake_up_new_task	built	built		0	c	native_kfunc_permission	calling kernel function _raw_spin_lock_irqsave is not allowed	0	c	native_kfunc_permission	calling kernel function _raw_spin_lock_irqsave is not allowed

@@ -53,7 +53,8 @@ expected BTF type ID; the actual incompatible native VAR and kernel type ID
 remain the same. All other load diagnostics match. Sixty-one raw compiler
 reasons differ, including LLVM node addresses, paths and selected first
 codegen errors; unchanged stage counts do not imply identical diagnostics.
-Both sides are retained in the [complete table](btf-registered-imports-20261005.tsv).
+Both sides are retained in the [complete table](btf-registered-imports-20261005.tsv);
+a dash denotes an absent result or diagnostic.
 
 Of 996 paired pre-entry type-pass reports, recovered imports rise from
 40,715 to 40,858 across 21 roots. These are occurrences across closures,
