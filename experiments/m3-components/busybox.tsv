@@ -23,7 +23,6 @@ __dequeue_entity	2	struct:cfs_rq,struct:rb_node
 __dequeue_signal	2	struct:list_head,struct:sigpending
 __do_fault	1	struct:vm_fault
 __do_pipe_flags	0	<unassigned>
-__do_softirq	0	<unassigned>
 __do_wait	1	struct:wait_opts
 __enqueue_entity	2	struct:cfs_rq,struct:sched_entity
 __file_ref_put	0	<unassigned>
@@ -74,8 +73,6 @@ __pud_alloc	1	struct:page
 __put_anon_vma	0	<unassigned>
 __put_cred	0	<unassigned>
 __put_unused_fd	1	struct:files_struct
-__queue_delayed_work	1	struct:delayed_work
-__queue_work	3	struct:pool_workqueue,struct:work_struct,struct:worker_pool
 __remove_hrtimer	3	struct:hrtimer,struct:hrtimer_clock_base,struct:hrtimer_cpu_base
 __remove_shared_vm_struct	0	<unassigned>
 __resched_curr	0	<unassigned>
@@ -112,7 +109,6 @@ __vmalloc_node_noprof	0	<unassigned>
 __vmalloc_node_range_noprof	3	struct:page,struct:task_struct,struct:vm_struct
 __vmap_pages_range_noflush	0	<unassigned>
 __vmf_anon_prepare	0	<unassigned>
-__vunmap_range_noflush	0	<unassigned>
 __wake_up_bit	1	struct:sigaltstack
 __wake_up_common	0	<unassigned>
 __wake_up_common_lock	0	<unassigned>
@@ -160,7 +156,6 @@ acct_arg_size	1	struct:linux_binprm
 activate_task	1	struct:task_struct
 add_device_randomness	0	<unassigned>
 add_interrupt_randomness	1	struct:fast_pool
-add_timer_on	2	struct:timer_base,struct:timer_list
 add_wait_queue	2	struct:list_head,struct:wait_queue_entry
 alloc_bprm	1	struct:linux_binprm
 alloc_empty_file	0	<unassigned>
@@ -194,7 +189,6 @@ arch_pick_mmap_layout	0	<unassigned>
 arch_scale_freq_tick	1	struct:aperfmperf
 arch_setup_new_exec	0	<unassigned>
 arch_uprobe_clear_state	1	struct:hlist_node
-assign_work	2	struct:list_head,struct:work_struct
 atime_needs_update	0	<unassigned>
 attach_entity_load_avg	2	struct:cfs_rq,struct:sched_entity
 attach_recursive_mnt	6	struct:hlist_node,struct:list_head,struct:mnt_namespace,struct:mount,struct:mountpoint,struct:pinned_mountpoint
@@ -258,9 +252,7 @@ cputime_adjust	1	struct:prev_cputime
 create_elf_tables	1	struct:linux_binprm
 create_init_stack_vma	2	struct:timespec64,struct:vm_area_struct
 create_pipe_files	3	struct:file,struct:inode,struct:pipe_inode_info
-crng_fast_key_erasure	0	<unassigned>
 crng_make_state	1	struct:crng
-crng_reseed	0	<unassigned>
 current_save_fsgs	1	struct:task_struct
 current_time	1	struct:timespec64
 d_add	1	struct:inode
@@ -285,8 +277,6 @@ default_send_IPI_single_phys	0	<unassigned>
 delayed_put_pid	0	<unassigned>
 delayed_put_task_struct	0	<unassigned>
 delayed_uprobe_remove	1	struct:list_head
-delayed_vfree_work	0	<unassigned>
-delayed_work_timer_fn	0	<unassigned>
 dentry_free	0	<unassigned>
 dentry_needs_remove_privs	0	<unassigned>
 dentry_unlink_inode	2	struct:dentry,struct:hlist_node
@@ -330,7 +320,6 @@ do_readlinkat	1	struct:list_head
 do_sendfile	1	struct:file
 do_sigaction	1	struct:sigaction
 do_sigaltstack	2	struct:sigaltstack,struct:task_struct
-do_softirq	0	<unassigned>
 do_splice_direct_actor	1	struct:splice_desc
 do_splice_read	0	<unassigned>
 do_sys_open	1	struct:arch_pebs_cap
@@ -373,7 +362,6 @@ exit_tasks_rcu_finish	2	struct:list_head,struct:task_struct
 exit_tasks_rcu_start	3	struct:list_head,struct:rcu_tasks_percpu,struct:task_struct
 expand_downwards	2	struct:ma_state,struct:vm_area_struct
 expand_files	2	struct:files_struct,struct:wait_queue_entry
-extract_entropy	1	struct:blake2s_ctx
 f_dupfd	0	<unassigned>
 fast_mix	0	<unassigned>
 fault_in_kernel_space	0	<unassigned>
@@ -399,7 +387,6 @@ find_filesystem	0	<unassigned>
 find_mergeable_anon_vma	1	struct:ma_state
 find_submount	0	<unassigned>
 find_task_by_pid_ns	0	<unassigned>
-find_unlink_vmap_area	1	struct:list_head
 find_vmap_area	0	<unassigned>
 finish_dput	0	<unassigned>
 finish_fault	1	struct:vm_fault
@@ -449,7 +436,6 @@ free_to_partial_list	3	struct:kmem_cache_node,struct:list_head,struct:slab
 free_to_pcs	1	struct:slab_sheaf
 free_uid	2	struct:hlist_node,struct:user_struct
 free_unref_folios	2	struct:folio_batch,struct:page
-free_vmap_area_noflush	0	<unassigned>
 free_vmap_area_rb_augment_cb_rotate	0	<unassigned>
 futex_cleanup	1	struct:task_struct
 futex_cleanup_begin	1	struct:task_struct
@@ -478,7 +464,6 @@ get_task_exe_file	0	<unassigned>
 get_task_pid	0	<unassigned>
 get_user_pages_remote	0	<unassigned>
 get_vfs_caps_from_disk	3	struct:cpu_vfs_cap_data,struct:vfs_cap_data,struct:vfs_ns_cap_data
-get_work_pool	0	<unassigned>
 graft_tree	0	<unassigned>
 gup_vma_lookup	0	<unassigned>
 handle_dots	3	struct:list_head,struct:nameidata,struct:path
@@ -501,6 +486,7 @@ in_group_p	0	<unassigned>
 inc_rlimit_get_ucounts	1	struct:ucounts
 init_dl_entity	1	struct:sched_dl_entity
 init_file	2	struct:cred,struct:file
+init_once.15488	1	struct:proc_inode
 inode_init_always_gfp	1	struct:inode
 inode_init_owner	1	struct:inode
 inode_io_list_del	2	struct:inode,struct:list_head
@@ -539,7 +525,6 @@ kernfs_iop_permission	1	struct:inode
 kernfs_refresh_inode	1	struct:inode
 kfree	0	<unassigned>
 kfree_link	0	<unassigned>
-kick_pool	2	struct:pool_workqueue,struct:task_struct
 kick_process	0	<unassigned>
 kill_fasync	0	<unassigned>
 kill_orphaned_pgrp	0	<unassigned>
@@ -552,7 +537,6 @@ kmem_cache_free_bulk	1	struct:detached_freelist
 kmem_cache_prefill_sheaf	4	struct:list_head,struct:node_barn,struct:slab_sheaf,struct:slub_percpu_sheaves
 kmem_cache_return_sheaf	2	struct:slab_sheaf,struct:slub_percpu_sheaves
 kobj_lookup	0	<unassigned>
-ksoftirqd_should_run	0	<unassigned>
 kstrdup	0	<unassigned>
 ksys_dup3	0	<unassigned>
 ksys_mmap_pgoff	0	<unassigned>
@@ -605,10 +589,6 @@ memalloc_apply_gfp_scope	1	struct:task_struct
 memdup_user	0	<unassigned>
 memfd_check_seals_mmap	0	<unassigned>
 memory_open	1	struct:file
-migrate_task_rq_fair	2	struct:rq,struct:task_struct
-min_vruntime_cb_rotate	0	<unassigned>
-mix_interrupt_randomness	0	<unassigned>
-mix_pool_bytes	0	<unassigned>
 mlock_drain_local	0	<unassigned>
 mlock_future_ok	1	struct:task_struct
 mm_alloc	0	<unassigned>
@@ -630,7 +610,6 @@ mntput_no_expire	0	<unassigned>
 mod_node_page_state	0	<unassigned>
 mount_capable	1	struct:task_struct
 mount_too_revealing	0	<unassigned>
-move_linked_works	2	struct:list_head,struct:work_struct
 move_page_tables	1	struct:pagetable_move_control
 mprotect_fixup	1	struct:vm_area_struct
 mprotect_folio_pte_batch	0	<unassigned>
@@ -730,7 +709,6 @@ proc_root_lookup	1	struct:proc_dir_entry
 proc_self_get_link	2	struct:delayed_call,struct:inode
 proc_tgid_base_lookup	1	struct:inode
 process_echoes	1	struct:n_tty_data
-process_scheduled_works	5	struct:hlist_node,struct:list_head,struct:pool_workqueue,struct:worker,struct:worker_pool
 process_timeout	0	<unassigned>
 pte_alloc_one	2	struct:page,struct:ptdesc
 pte_offset_map_lock	0	<unassigned>
@@ -738,7 +716,6 @@ pte_offset_map_rw_nolock	0	<unassigned>
 ptep_clear_flush	0	<unassigned>
 ptrace_may_access	0	<unassigned>
 put_arg_page	0	<unassigned>
-put_cred_rcu	0	<unassigned>
 put_files_struct	0	<unassigned>
 put_fs_context	1	struct:fs_context
 put_pid	0	<unassigned>
@@ -749,11 +726,6 @@ put_task_stack	2	struct:task_struct,struct:vm_stack
 put_task_struct_rcu_user	1	struct:task_struct
 put_ucounts	2	struct:hlist_nulls_node,struct:ucounts
 putname	1	struct:migration_arg
-pwq_activate_first_inactive	0	<unassigned>
-pwq_dec_nr_in_flight	3	struct:list_head,struct:pool_workqueue,struct:wq_node_nr_active
-pwq_tryinc_nr_active	3	struct:list_head,struct:pool_workqueue,struct:wq_node_nr_active
-queue_delayed_work_on	0	<unassigned>
-queue_work_on	0	<unassigned>
 queued_spin_lock_slowpath	2	struct:acpi_subtable_header,struct:mcs_spinlock
 raise_softirq	0	<unassigned>
 randomize_page	0	<unassigned>
@@ -779,11 +751,8 @@ rcu_sched_clock_irq	1	struct:task_struct
 rcu_segcblist_accelerate	0	<unassigned>
 rcu_segcblist_advance	1	struct:rcu_segcblist
 rcu_segcblist_extract_done_cbs	2	struct:rcu_cblist,struct:rcu_segcblist
-rcu_softirq_qs	1	struct:task_struct
 rcu_stall_kick_kthreads	0	<unassigned>
 rcu_start_this_gp	2	struct:rcu_data,struct:rcu_node
-rcu_watching_snap_save	1	struct:rcu_data
-read_hpet	0	<unassigned>
 recalc_sigpending	0	<unassigned>
 recalc_sigpending_tsk	0	<unassigned>
 redirected_tty_write	0	<unassigned>
@@ -791,14 +760,12 @@ release_pages	1	struct:folio_batch
 release_task	4	struct:hlist_node,struct:list_head,struct:signal_struct,struct:task_struct
 relocate_vma_down	3	struct:ma_state,struct:pagetable_move_control,struct:vma_merge_struct
 remove_entity_load_avg	1	struct:rq
-remove_vm_area	0	<unassigned>
 remove_vma	1	struct:vm_area_struct
 restore_altstack	0	<unassigned>
 restore_fpregs_from_fpstate	0	<unassigned>
 restore_nameidata	2	struct:nameidata,struct:task_struct
 ret_from_fork	3	struct:pt_regs,struct:task_struct,struct:unwind_cache
 reusable_anon_vma	0	<unassigned>
-run_ksoftirqd	0	<unassigned>
 run_timer_softirq	3	struct:hlist_node,struct:list_head,struct:timer_base
 rw_verify_area	0	<unassigned>
 sane_fdtable_size	0	<unassigned>
@@ -832,8 +799,7 @@ set_next_task_idle	2	struct:rq,struct:task_struct
 set_normalized_timespec64	1	struct:timespec64
 set_personality_64bit	3	struct:pt_regs,struct:task_struct,struct:thread_info
 set_pte_range	0	<unassigned>
-set_root.14189	1	struct:nameidata
-set_task_cpu	2	struct:task_struct,struct:thread_info
+set_root.14217	1	struct:nameidata
 set_task_max_allowed_capacity	1	struct:task_struct
 set_tracefs_inode_owner	1	struct:inode
 setattr_copy	1	struct:inode
@@ -899,7 +865,6 @@ task_work_run	0	<unassigned>
 tear_down_vmas	2	struct:ma_state,struct:vm_area_struct
 terminate_walk	2	struct:nameidata,struct:path
 thread_group_cputime	1	struct:task_cputime
-thread_stack_free_rcu	0	<unassigned>
 tick_handle_periodic	1	struct:clock_event_device
 tick_periodic	0	<unassigned>
 timekeeping_update_from_shadow	0	<unassigned>
@@ -974,8 +939,6 @@ user_disable_single_step	1	struct:pt_regs
 user_path_at	0	<unassigned>
 va_alloc	3	struct:list_head,struct:rb_node,struct:vmap_area
 vdso_fault	1	struct:vm_fault
-vfree	0	<unassigned>
-vfree_atomic	0	<unassigned>
 vfs_create_mount	1	struct:mount
 vfs_fstatat	0	<unassigned>
 vfs_get_tree	1	struct:super_block
@@ -1019,14 +982,10 @@ wait_consider_task	4	struct:signal_struct,struct:task_struct,struct:wait_opts,st
 wait_for_space	0	<unassigned>
 wake_up_new_task	3	struct:rq,struct:task_struct,struct:thread_info
 wakeup_preempt	1	struct:rq
-wakeup_preempt_fair	2	struct:rq,struct:task_struct
 wakeup_preempt_idle	0	<unassigned>
 woken_wake_function	0	<unassigned>
-worker_enter_idle	3	struct:list_head,struct:worker,struct:worker_pool
 workingset_activation	0	<unassigned>
 would_dump	1	struct:linux_binprm
-wq_worker_running	2	struct:worker,struct:worker_pool
-wq_worker_sleeping	3	struct:pool_workqueue,struct:worker,struct:worker_pool
 x64_setup_rt_frame	1	struct:pt_regs
 xattr_resolve_name	0	<unassigned>
 zap_other_threads	2	struct:signal_struct,struct:task_struct

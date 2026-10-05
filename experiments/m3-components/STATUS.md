@@ -1,39 +1,31 @@
-# M3 C++ component toolchain port (2026-10-05)
+# M3 C++ component toolchain (2026-10-05)
 
-- c2f61029/bf36c005 port complete: M3 invokes C++ replacements for retired
-  Python product generators. Prior route/slice work is closed history.
-- C++ joins whole-IR E2/P LLVM-pass facts; libbpf traverses BTF directly.
-  No source/IR text parsing or regular expressions on the product path.
-- The initial C++ port reproduced the complete canonical manifest. The latest
-  rerun corrects erased BTF TYPE_TAG names in scalar/anonymous pointer contracts:
-  142 named type versions, 1,005 component records and 84 owned versions refresh.
-- Components: 1,605 (1,113 single-source, 482 shared/unresolved, 10 table-only).
-  Median/max members 2/769. Assigned tables 1,001 (999 typed); unassigned 1,619.
-  Typed/unresolved imports 17,083/213. BusyBox 584/1,031 assigned, 256 multi,
-  447 unassigned. All manifest counts unchanged by the port.
-- C++ field publication for U refreshes 1,088 version-bound rows: 9,708 total,
-  6,444 candidates, 2,390 ambiguous, 874 no-writer. Ambiguity: 1,862 writer
-  sources, 291 source types, four overlaps, 233 unresolved fields. No ambiguous owner.
-- Real Clang IR/BTF tests pass registration, versions, offset bounds and
-  ambiguity; user→rcu tag changes now differ and reject implicit migration.
-- LLVM migration pass emits native code as IR; headers contain layout data.
-  Native tests cover relocated copies, zero additions, overlap/length checks,
-  schema rejection and version binding. Python renders reports/runs tests only.
-- Four-vCPU KVM: sixteen live pipe buffers migrate 40→48 bytes at G quiesce;
-  epochs 1/2/3 publish/rollback. Normal rollback and fault after eight entries
-  each restore 14 native bytes; workload and guest statuses zero.
-- Latest raw: `results/m3-field-version-20261005/`: C++ field consumer checks
-  ownership versions with shared BTF model; stale versions now emit no declarations.
-  Same unified-unit inputs retain 395 field rows / 160 programs byte for byte.
-  Latest census: `results/m3-pointer-alias-20261005/`, all manifest deltas zero.
-  Latest KVM: `results/m3-tag-contract-20261005/kvm/`.
-  Earlier port: `results/m3-cpp-port-20261005/`. Reused builds in `.build/`.
-  Reproduction and complete comparison: README.md and CPP-PORT.md.
-- Arena diagnostics provide isolation, not verification. Original pipe
-  methods remain native; aliases, lifetime and synchronization remain unproved.
-- C++ stdout query replaces LK diagnostics' removed discovery metadata import;
-  initial comparison matched 11,752 symbols. Field report uses C++ summary only.
-  Raw integration: `results/m3-cpp-consumers-20261005/`; all census deltas zero.
-- U/LK consumers use the shared C++ BTF model and refreshed generated data;
-  rebuild cached declarations against these versions. Counts and owners stay
-  unchanged. No unified end-to-end running gain is measured: zero new functions.
+- Product port complete: E2/P LLVM passes supply structured facts; C++ discovery
+  and libbpf BTF model compute components, field ownership and layout versions.
+  LLVM migration pass emits code. Python only orchestrates/reports/tests.
+  No retired Python generators restored or invoked; no source/IR text parsing.
+- Latest census uses canonical.json pin `20261005-6506dee40`, matching IR/BTF/ELF.
+  Runner refreshes the pin automatically and clears previous M3 analysis facts.
+- Components: 1,608 (+3 vs old pin): 1,114 single-source candidates,
+  484 shared/unresolved, 10 table-only. Median/max member functions 2/769.
+  Bound tables 1,005 (1,003 typed); unassigned/tied tables 1,622.
+  Typed imports 17,099 (+16), unresolved 213 (unchanged).
+- BusyBox: 566/990 assigned; 242 multi-component, 424 unassigned.
+  Prior image/cohort had 584/1,031; −18 assigned is a cohort change, not compiler loss.
+- Field publication for U: 9,734 rows (+26), 6,459 candidates (+15),
+  2,400 ambiguous (+10), 875 no-writer (+1). No ambiguous owner selected.
+  BTF IDs are image-local; U/LK must regenerate declarations for this pin.
+- Raw census: `results/m3-census-6506-20261005/`; counts/deltas and input
+  pin in census.json. Large facts/JSON stay in reused `.build/` directories.
+- Real Clang IR/BTF regressions previously passed registration, offset bounds,
+  tagged type versions and ambiguity. U consumer binds field versions to BTF;
+  stale-version fixture emits zero declarations, valid same-input rows unchanged.
+- Four-vCPU migration evidence is historical, on the earlier pin:
+  `results/m3-tag-contract-20261005.tar.gz`, member
+  `m3-tag-contract-20261005/kvm/guest.log`. Sixteen live pipe buffers migrate
+  40→48 bytes at G quiesce; epochs 1/2/3, normal/fault rollback restore data.
+  Arena compatibility isolates; it does not verify the migrated graph.
+  Original pipe methods stay native; aliases/lifetime/synchronization unproved.
+- No new KVM or unified running gain measured in this census; zero credited.
+- Next: consume refreshed component/type versions in U/LK. M3 port and its
+  versioned migration outcome are complete; README.md/CPP-PORT.md reproduce it.

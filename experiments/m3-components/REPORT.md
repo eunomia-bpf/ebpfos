@@ -1,17 +1,17 @@
 # Generated component discovery
 
 Source: pinned canonical linked IR, matching BTF, E2 field-access
-analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
+analysis, P exact ops-table stores, and the 990-function BusyBox trace set.
 
-- Versioned candidate components: **1605**; single-source
-  writer candidates: **1113**; shared or
-  unresolved writer types: **482**;
+- Versioned candidate components: **1608**; single-source
+  writer candidates: **1114**; shared or
+  unresolved writer types: **484**;
   typed table-only candidates: **10**.
   BTF typedefs name **131** anonymous struct layouts.
 - Functions per component: median **2**;
   maximum **769**. Every component's count is in `components.tsv`.
-- Struct fields with exact recorded accesses: **9475**;
-  **2034** fields have writers in multiple source files.
+- Struct fields with exact recorded accesses: **9501**;
+  **2044** fields have writers in multiple source files.
   **300** fields have writers with
   conflicting or layout-mismatched source pointer types (`type-ambiguities.tsv`);
   their field ownership publication selects no owner.
@@ -20,26 +20,26 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
   `resolved-offsets.tsv` records those matches.
   **233** exact E2 offsets lack a BTF field name and are listed
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
-  **98** offsets exceed their BTF object size;
+  **99** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.
   This is the nominal layout size: variable-sized tails and other object
   instances can be valid natively, but the offset alone does not name a field.
   **126** direct ops-table stores resolve to
   exact BTF fields, including indexed struct-array elements.
-  **12396** bulk field-access records across
-  **1625** functions come from constant-size
+  **12407** bulk field-access records across
+  **1632** functions come from constant-size
   memcpy/memmove/memset ranges with exactly matching pointer bases.
   `bulk-accesses.tsv` records range and field offsets; partial overlaps count
   as field accesses. Unknown lengths and unrelated bases do not establish them.
-- Binding-evidenced ops-table candidates: **1001**; unassigned or tied tables:
-  **1619**.
+- Binding-evidenced ops-table candidates: **1005**; unassigned or tied tables:
+  **1622**.
   Of the bound candidates, **144** have a direct
   store, **533** have an exact typed initializer field,
-  and **858** occur in a global initializer;
-  **782** table definitions have no observed binding.
+  and **862** occur in a global initializer;
+  **785** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **999** assigned tables have a unique BTF type
+  **1003** assigned tables have a unique BTF type
   corroborated by callback slots, nominal IR type, or BTF binding fields;
   callback matching resolves C typedef aliases while retaining qualifiers
   and underlying types; object layout versions retain the original BTF names.
@@ -50,7 +50,7 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
   IR store into a matching BTF field; **528**
   follow a typed initializer field; **11**
   use matching BTF table fields, direct registrar writes and callback object types.
-  **230** are self-typed static descriptors
+  **231** are self-typed static descriptors
   with a real initializer binding and no competing typed owner.
   Remaining links use writer overlap.
   **1** callback symbols are IR declarations
@@ -58,18 +58,18 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
   they are imports, not local members or exports (`external-slots.tsv`).
   **11** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
-- BTF-typed cross-component import edges: **17083**;
+- BTF-typed cross-component import edges: **17099**;
   unresolved type edges: **213**.
-  **9392** of
-  **11456** distinct BTF function signatures carry named object
+  **9419** of
+  **11489** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **62**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **584/1031**;
-  assigned to multiple: **256**;
-  unassigned: **447**.
+- BusyBox functions assigned to at least one candidate: **566/990**;
+  assigned to multiple: **242**;
+  unassigned: **424**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
@@ -78,7 +78,7 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
 | Object type | Member functions | Ops tables | Ownership |
 | --- | ---: | ---: | --- |
 | `list_head` | 769 | 3 | shared_or_unresolved |
-| `task_struct` | 690 | 9 | shared_or_unresolved |
+| `task_struct` | 691 | 9 | shared_or_unresolved |
 | `trace_event_call` | 433 | 208 | shared_or_unresolved |
 | `inode` | 265 | 43 | shared_or_unresolved |
 | `pt_regs` | 258 | 0 | shared_or_unresolved |
@@ -91,7 +91,7 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
 | `ma_state` | 115 | 0 | shared_or_unresolved |
 | `hlist_node` | 107 | 0 | shared_or_unresolved |
 | `vm_area_struct` | 99 | 7 | shared_or_unresolved |
-| `page` | 94 | 0 | shared_or_unresolved |
+| `bpf_insn` | 96 | 25 | shared_or_unresolved |
 
 `manifest.json.gz` holds every BTF struct layout hash, exact field
 reader/writer set, component member,

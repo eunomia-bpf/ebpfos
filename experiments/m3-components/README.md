@@ -1,10 +1,11 @@
 # Whole-IR component discovery
 
 `manifest.json.gz` is generated from the pinned canonical Clang 18.1.3
-linked IR and matching image BTF in `/workspaces/canonical/20261004-f696333e3/`.
+linked IR and matching image BTF selected by
+`experiments/m2-busybox-set/canonical.json`; `census.json` records the input pin.
 It contains BTF struct layout versions, exact per-field readers and writers,
 binding-evidenced ops tables, member functions, typed exports and imports,
-read/write type-version sets, and all 1,031 BusyBox function assignments.
+read/write type-version sets, and the measured BusyBox function assignments.
 `REPORT.md` and the TSV views are generated from that manifest.
 `field-accesses.tsv` shows each BTF-named field's reader functions, writer
 functions and writer source files. `bulk-accesses.tsv` records constant-size
@@ -29,40 +30,17 @@ Reproduce with LLVM 18 and libbpf. Keep full analysis facts and JSON in the
 reusable build directory; raw result logs stay in `results/`.
 
 ```sh
-work=.build/m3-cpp-port
-inputs=.build/m3-discovery-inputs
-run=results/m3-cpp-port-20261005
-canon=/workspaces/canonical/20261004-f696333e3
-mkdir -p "$work" "$inputs/ownership" "$inputs/ops-callback" "$run"
-sh tools/ownership/build-ir-pass.sh "$work/ownership.so"
-sh tools/componentizer/plan/build.sh "$work/inventory.so"
-sh tools/componentizer/discovery/build.sh "$work/discover"
-sh tools/ownership/build-btf-tools.sh "$work"
-E2_WHOLE_IR=1 E2_OWNERSHIP_DIR="$PWD/$inputs/ownership" \
-  opt -load-pass-plugin="$work/ownership.so" -passes='default<O0>' \
-  -disable-output "$canon/linked-ir.bc"
-P_PLAN_DIR="$PWD/$inputs/ops-callback" \
-  opt -load-pass-plugin="$work/inventory.so" -passes='default<O0>' \
-  -disable-output "$canon/linked-ir.bc"
-"$work/discover" --ownership "$inputs/ownership" --ops "$inputs/ops-callback" \
-  --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
-  --busybox experiments/m2-busybox-set/canonical-executed.tsv \
-  --out "$work/manifest.json" > "$run/discovery-summary.json"
-gzip -n -c "$work/manifest.json" > experiments/m3-components/manifest.json.gz
-python3 tools/componentizer/discovery/report.py \
-  experiments/m3-components/manifest.json.gz experiments/m3-components
-"$work/field-ownership" --manifest experiments/m3-components/manifest.json.gz \
-  --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
-  --out experiments/m3-components/field-ownership.tsv \
-  --summary "$run/field-summary.json"
-python3 tools/componentizer/discovery/field_report.py \
-  --summary "$run/field-summary.json" \
-  --manifest experiments/m3-components/manifest.json.gz \
-  --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
-  --out experiments/m3-components/FIELD-OWNERSHIP.md
-python3 tools/componentizer/discovery/test_discover.py \
-  "$work/discover" "$work/ownership.so" "$work/inventory.so" "$work/field-ownership"
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-6506-20261005
 ```
+
+The runner builds and invokes the C++ tools, snapshots the measured function
+list, and refreshes the generated manifest, field table and reports. It reuses
+`.build/m3-cpp-port` and `.build/m3-discovery-inputs`, removing prior M3 TSV
+facts before analyzing the selected IR. Python handles subprocesses,
+compression and report rendering; discovery, BTF versions and field ownership
+remain in C++. `census.json` includes count deltas from the previous manifest;
+a changed image/cohort is a new census, not a compiler or execution gain.
 
 `discover.cpp` joins structured E2/P LLVM-pass facts. `btf_model.cpp` traverses
 libbpf BTF types directly and computes versions; `field_ownership.cpp` publishes

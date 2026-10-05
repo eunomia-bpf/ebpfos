@@ -262,3 +262,53 @@ identical-input comparison: `results/m3-field-version-20261005/`.
 Latest four-vCPU migration remains `results/m3-tag-contract-20261005/kvm/`:
 16 live buffers and normal/fault rollback. Arena compatibility provides
 isolation, not verification of the migrated graph.
+
+## Current canonical census (2026-10-05)
+
+The C++ port is complete. The coordinator repinned the measured image and
+BusyBox set to `20261005-6506dee40` (990 functions). The new orchestration
+runner reads `experiments/m2-busybox-set/canonical.json`, snapshots the function
+list, rebuilds and invokes the E2/P LLVM passes and C++ discovery/field tools,
+and renders the published views. It clears prior M3 pass facts so facts from
+two different images cannot silently merge. All analysis and type versions
+remain in C++; no removed product Python generator is restored or called.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-6506-20261005
+```
+
+Both whole-IR passes and C++ publishers passed against the matching canonical
+IR/BTF/ELF. Counts below compare different images/cohorts, not an isolated
+compiler change; no compiled, verified or composed running increase is claimed.
+
+| Measurement | Earlier pin | Current pin | Delta |
+| --- | ---: | ---: | ---: |
+| Components | 1,605 | 1,608 | +3 |
+| Single-source candidates | 1,113 | 1,114 | +1 |
+| Shared/unresolved components | 482 | 484 | +2 |
+| Typed cross-component imports | 17,083 | 17,099 | +16 |
+| Unresolved imports | 213 | 213 | 0 |
+| BusyBox functions assigned | 584 / 1,031 | 566 / 990 | −18 assigned |
+| Published field rows | 9,708 | 9,734 | +26 |
+| Field owner candidates | 6,444 | 6,459 | +15 |
+| Ambiguous field rows | 2,390 | 2,400 | +10 |
+| Fields without writers | 874 | 875 | +1 |
+
+The first run used pin `20261005-c58c6a6dc`: 1,608 components, 583/1,016
+BusyBox assignments and 9,734 field rows. Its raw output remains in
+`results/m3-census-current-20261005/`. The pin changed during the final audit,
+so the runner was rerun on the 990-function pin. Component, import and field
+counts are unchanged between those two runs; 17 fewer measured functions are
+assigned. `census.json` records this second-run numeric comparison.
+
+No ambiguous field selects an owner. U's generated field declarations must use
+this image's BTF IDs and layout versions. Latest raw builds, pass logs, publisher
+output and the captured pin are in `results/m3-census-6506-20261005/`. Large IR
+facts and full JSON remain in reused `.build/m3-discovery-inputs` and
+`.build/m3-cpp-port`; neither run builds a kernel or copies an image/IR.
+
+The earlier four-vCPU live migration/rollback remains the execution evidence,
+now archived in `results/m3-tag-contract-20261005.tar.gz`, member
+`m3-tag-contract-20261005/kvm/guest.log`. It has not been rerun on this new pin.
+Arena compatibility provides isolation, not verification of the migrated graph.
