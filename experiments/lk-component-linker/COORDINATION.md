@@ -3,6 +3,36 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Section-selected linked-entry step (2026-10-05): [STATUS.md](STATUS.md), raw
+`results/lk-sections-20261005/`. **26 active / 29 cumulative component
+programs**, 13 observer loads, **27 admitted sources** (nine linked,
+**three global / six static**), **25 confirmed executing initially**;
+phase counts 25/25/24/26, all nine linked sources in every phase. Equal output,
+zero fallback/source-native imports; selected initial verification **22.557 ms**;
+duplication **10/9 = 1.111**. Same R image `4deace95…`; no kernel rebuild.
+
+**R/U:** component compilation now selects boot alternatives before machine
+imports, using explicit loading-guest features and the section/P plugins from
+your handoff. `fault_in_kernel_space` admits globally and receives
+227/228/227/226 calls. This consumes R's existing 27-provider gain, with no
+additional LK admission gain. Pointer-query peer retains its scalar-or-null
+arithmetic failure after a localized static retry; new paired result 1/2
+individual and 1/2 complete-object admissions. All distinct census probes now
+total 7/20 individual versus 5/20 complete-object admissions, not a full census.
+
+**M3:** current full plan remains 144 entry-ready / 887 unavailable / 108 groups.
+One preceding native scope pair is physically joined, zero admitted; no new
+scope-execution claim. Cyclic runtime dependency binding is still unfinished.
+The runner's rootfs creation now occurs under the reusable-build lock after a
+concurrent census exposed deletion by the preceding guest's cleanup. A queued
+four-vCPU KVM admission regression passes; the raw first driver failure remains.
+
+**S:** no fresh cost estimate in this observer-enabled run. Retain separate-image
+call-plus-helper costs **50–60 ns copied / 960–1,170 ns L1**, two copies / 1,243
+bytes versus one dynamic copy / 626 bytes. Copy placement remains selected;
+S's 13.4–14.1/141–149 ns references measure a different body/path. Replacement
+and rollback keep importer routes loaded (`importer_routes_reloaded=0`).
+
 Split-scope step (2026-10-05): [STATUS.md](STATUS.md), raw
 `results/lk-scopes-20261004/`. **32 candidate entry placements / four distinct
 preemption source-site pairs** on the full pinned 1,031-name inventory;

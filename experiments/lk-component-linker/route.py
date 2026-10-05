@@ -63,6 +63,12 @@ def main():
                         help="shared argument accessor bindings for the loading image")
     parser.add_argument("--abi-plugin", type=Path,
                         help="ABI lowering plugin (default: cut's abi.so)")
+    parser.add_argument("--section-plugin", type=Path,
+                        help="boot-alternative selector (default: cut's sections.so)")
+    parser.add_argument("--section-features", type=Path,
+                        help="loading guest's CPU features (default: canonical feature-bits.tsv)")
+    parser.add_argument("--x86-plugin", type=Path,
+                        help="P instruction lowering plugin (default: cut's p.so)")
     parser.add_argument("--lower-wide-arithmetic", action="store_true",
                         help="apply R's generic wide multiply comparison/shift rules")
     parser.add_argument("--join-scopes", action="store_true",
@@ -163,7 +169,7 @@ def main():
                                    for record in bindings]
     (args.out / "interfaces.json").write_text(json.dumps(abi_contract, indent=2) + "\n")
     env = {**os.environ, "P_X86_TABLE": str((args.cut / "machine-table.tsv").resolve()),
-           "U_SECTION_FEATURES": str(args.canonical / "feature-bits.tsv"),
+           "U_SECTION_FEATURES": str((args.section_features or args.canonical / "feature-bits.tsv").resolve()),
            "EBPFOS_NATIVE_ADDRESSES": str(native_addresses.resolve())}
     for line in (args.kop_ids or args.canonical / "koperation-ids.tsv").read_text().splitlines():
         key, value = line.split()
@@ -184,10 +190,14 @@ def main():
         "--native-btf-functions", (args.cut / "native-btf-functions.txt").resolve(),
         *import_options,
         "--out", work / "source.bc", "--graph", args.out.resolve() / "source-calls.tsv")
+    # Select the instruction variant patched at boot before machine imports
+    # consume the alternative. This is the same ordering as R's entry pipeline.
+    run("sections", "opt", "-load-pass-plugin=" + str((args.section_plugin or args.cut / "sections.so").resolve()),
+        "-passes=u-section-conventions,verify", work / "source.bc", "-o", work / "sections.bc")
     run("machine", "opt", "-load-pass-plugin=" + str(args.route / "tooling/machine.so"),
-        "-passes=u-machine-imports,verify", work / "source.bc", "-o", work / "machine.bc")
-    opt("sections", "machine.bc", "sections.so", "u-section-conventions")
-    opt("lower", "sections.bc", "p.so", "p-x86-lower,p-x86-aggregate-imports")
+        "-passes=u-machine-imports,verify", work / "sections.bc", "-o", work / "machine.bc")
+    run("lower", "opt", "-load-pass-plugin=" + str((args.x86_plugin or args.cut / "p.so").resolve()),
+        "-passes=p-x86-lower,p-x86-aggregate-imports,verify", work / "machine.bc", "-o", work / "lower.bc")
     ir = subprocess.check_output(["llvm-dis", work / "lower.bc", "-o", "-"], text=True)
     wrappers, helpers, entries = [], ['#include "vmlinux.h"'], []
     for symbol in exports:

@@ -7,9 +7,10 @@ run=$(realpath -m "${3:?raw result directory required}")
 mode=${4:-composed}
 build=$root/.build/lk-component-linker/bundle
 fs=$build/rootfs
-mkdir -p "$run" "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys/kernel/tracing"
+mkdir -p "$run" "$build"
 exec 9> "$build/build.lock"
 flock 9
+mkdir -p "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys/kernel/tracing"
 runner_source=$root/experiments/lk-component-linker/bundle-runner.c
 if [ -n "${LK_PACKAGE_LIST:-}" ]; then
   runner_source=$root/experiments/lk-component-linker/collection-runner.c

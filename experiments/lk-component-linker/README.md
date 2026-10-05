@@ -269,6 +269,31 @@ without `--run` refreshes totals from retained results. Verification totals
 distinguish all attempts from admitted objects. Costs and composed count stay
 null for these load-only probes; composed evidence uses the collection runner.
 
+Boot alternatives are selected before machine imports and P instruction
+lowering, following R's entry pipeline. For the R image, pass its measured CPU
+features and the section/P plugins used for its section-enabled entries:
+
+```sh
+python3 experiments/lk-component-linker/cohort.py \
+  --inventory results/lk-cohort-20261004/native-inventory.tsv \
+  --signatures .build/r-f696-route/normal-entry/signatures-144.json \
+  --shared-args .build/r-f696-route/normal-entry/shared-144.json \
+  --abi-plugin .build/r-f696-route/normal-entry/abi.so \
+  --lower-wide-arithmetic \
+  --section-plugin .build/r-f696-route/section-entry/sections.so \
+  --section-features results/r-section-entry-20261004/features/feature-bits.tsv \
+  --x86-plugin .build/r-f696-route/section-entry/p.so \
+  --baseline .build/r-f696-route/section-entry/objects-144 \
+  --other-baseline .build/r-f696-route/section-entry/objects-144 \
+  --out results/lk-section-next \
+  --run cut:fault_in_kernel_space --run cut:copy_from_kernel_nofault_allowed
+```
+
+`route.py` accepts these three plugin/feature options too. Defaults retain the
+cut's plugins and canonical feature file; an alternative loading image needs
+its own feature input. A section-selected entry's admission is measured again
+in KVM; an earlier per-function success does not admit the linked object.
+
 To inventory paired preemption scopes on the pinned native IR:
 
 ```sh

@@ -136,7 +136,7 @@ def measure(group, out, args):
                '--signatures', args.signatures,
                '--derive-exports', '--native-addresses', args.native_addresses,
                '--kop-ids', args.kop_ids, '--out', build]
-    for option in ('shared_args', 'abi_plugin'):
+    for option in ('shared_args', 'abi_plugin', 'section_plugin', 'section_features', 'x86_plugin'):
         value = getattr(args, option)
         if value: command += ['--' + option.replace('_', '-'), value]
     if args.lower_wide_arithmetic: command += ['--lower-wide-arithmetic']
@@ -146,11 +146,16 @@ def measure(group, out, args):
     if rc == 0:
         while True:
             folder = out / ('guest-' + str(len(rounds)))
-            invoke(out / ('guest-' + str(len(rounds)) + '-driver.log'),
-                   ['sh', HERE / 'run-bundle-kvm.sh', args.image, build, folder, 'admit-only'], clean_env)
+            driver_rc = invoke(out / ('guest-' + str(len(rounds)) + '-driver.log'),
+                               ['sh', HERE / 'run-bundle-kvm.sh', args.image, build, folder, 'admit-only'], clean_env)
             result = admitted(folder / 'console.log')
+            result['driver_rc'] = driver_rc
             rounds.append(result)
             if result['pass']: break
+            # A runner/build failure may happen before there is a guest console.
+            # Keep its raw driver log and failed round rather than parsing an
+            # absent file as a verifier rejection.
+            if not (folder / 'console.log').exists(): break
             policies = list(csv.DictReader((build / 'members.tsv').open(), delimiter='\t'))
             try: member = retry.rejected_member((folder / 'console.log').read_text(), policies)
             except ValueError: break
@@ -181,6 +186,9 @@ def main():
     parser.add_argument('--signatures', type=Path, default=ROOT / '.build/r-f696-route/cut-signatures-129.json')
     parser.add_argument('--shared-args', type=Path)
     parser.add_argument('--abi-plugin', type=Path)
+    parser.add_argument('--section-plugin', type=Path)
+    parser.add_argument('--section-features', type=Path)
+    parser.add_argument('--x86-plugin', type=Path)
     parser.add_argument('--lower-wide-arithmetic', action='store_true')
     parser.add_argument('--inventory', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)

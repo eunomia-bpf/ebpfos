@@ -1,9 +1,83 @@
-# LK component linker status (2026-10-04)
+# LK component linker status (2026-10-05)
 
 Implemented source-IR component extraction, measured global/static member policy,
 real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
+
+## Section-selected entry in the linked collection (2026-10-05)
+
+The component route selects boot alternatives before machine imports and P
+instruction lowering, matching R's section-enabled entry pipeline. Both route
+and census accept explicit section/P plugins and the loading guest's measured
+CPU feature file. The existing U/P compiler rules lower the selected volatile
+register MOV; no kernel source body, verifier semantics or budget changes.
+
+Four-vCPU KVM on the unchanged R image
+`4deace9532802c24f6fc0db28c1673fee41321db42b2554cbe4e46254d6e2473`,
+stock Linux 7.1.8 #14, LLVM/Clang 18.1.3 admits `fault_in_kernel_space`
+as **one global source member in one entry program**. Linked verification is
+**0.282 ms**, cached section-enabled per-function verification **0.359 ms**,
+single observations. This consumes R's admission gain; LK adds no admission
+over R. The current plan still has **144 entry-ready / 887 unavailable**
+functions in **108** diagnostic/partial-candidate groups.
+
+The pointer-query peer `copy_from_kernel_nofault_allowed` compiles but remains
+rejected: global UNKNOWN-reference failure, then caller-context static
+verification stops at `R2 pointer arithmetic on scalar_or_null prohibited`.
+The cached individual entry rejects at that same pointer arithmetic. New
+paired admission is **1/2 individual / 1/2 complete linked-object sources**;
+linked verification across attempts totals **1.045 ms**, with **0.282 ms** in
+admitted objects. Across the twenty distinct probes measured in these census
+steps, totals are **7/20 individual / 5/20 complete-object admissions**.
+No failed object's source is dropped to claim a complete component.
+
+The composed guest loads six linked objects beside 18 unchanged R providers:
+
+- **26 active / 29 cumulative component programs**, plus **13 cumulative
+  fentry observer programs**. Keeping the VMA helper internal saves one active
+  program against R's 27-provider layout.
+- **27 admitted source functions**, including **9 linked members: 3 global /
+  6 static**. The linked sources contain **10 copies / duplication 1.111**,
+  **3,919 source JIT bytes**; the shared VMA helper retains two copies / 1,243
+  bytes. Initial selected-object verification is **22.557 ms**, one observation.
+- **25 confirmed source functions executing initially** (24 entry providers
+  plus the internal helper); phase counts are **25 / 25 / 24 / 26** for initial,
+  replacement, stale rejection and rollback. All **9/9 linked members execute
+  in every phase**. New scalar entry receives **227 / 228 / 227 / 226** calls.
+- **750 / 827 / 819 / 810 compiled entry calls**, zero native fallbacks and
+  source-native imports, equal 32-byte BusyBox output each phase. Stateless
+  replacement, stale rejection and rollback pass; importer routes reloaded **0**.
+
+Source counters and diagnostic fentry observations are combined by source
+identity; the admitted/provider count is not an assertion that every source
+executed. These bounded source-execution counts remain distinct from M2's
+**892 compiled / 221 actually admitted** per-function census (115 source-bearing,
+106 probe-only), and from this report's older cut-coverage column. No full
+1,031-function linked admission or ownership result is claimed.
+
+No timing is taken in this observer-enabled guest. Retained separate-image,
+stable-clock call-plus-helper medians are **50–60 ns per-entry copy** versus
+**960–1,170 ns L1 import**, with helper body/argument setup included. Measured
+copy placement remains selected: two helper copies / 1,243 bytes versus one
+dynamic copy / 626 bytes. S's **13.4–14.1 ns in-program / 141–149 ns native
+boundary** references use a different body/path; these are not pure-call or
+same-image comparisons with this composed run.
+
+The concurrent census exposed a reusable-runner race: a waiter made its rootfs
+before taking the build lock, then the preceding guest's cleanup deleted it.
+Rootfs creation now happens under the lock. A queued real-KVM admission probe
+passes after its predecessor's cleanup. The census retains pre-console driver
+failures instead of attempting to parse a missing verifier console. Raw first
+failure is preserved, not counted as a verifier rejection.
+
+Raw: `results/lk-sections-20261005/` (paired admission, composed console and
+summary, queued-runner regression, driver failure and retry). Host cohort,
+localized policy retry and scope regressions pass. One native scope candidate
+pair remains physically joined / zero admitted from the preceding source
+probe; no scope admission or cost measurement is rerun here. Full cohort and
+cyclic dependency runtime binding remain unfinished. No kernel build or
+checkout change is made.
 
 ## Split-scope placement (2026-10-05)
 
