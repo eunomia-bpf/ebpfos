@@ -10,7 +10,7 @@ work=$root/.build/tools/s-direct-slot
 runtime=${S_SLOT_RUNTIME_DIR:-$root/kernel/kernel/ebpfos}
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/proc" "$work/root/sys"
 # Copy complete files; no source/IR text instrumentation or product generator.
-for file in executor_root.c executor_root.h component_entry.c admission.c step_scope.c step_scope.h function_route.c; do
+for file in executor_root.c executor_root.h component_entry.c admission.c step_scope.c step_scope.h function_route.c typed_entry.c; do
     cmp -s "$runtime/$file" "$source/kernel/ebpfos/$file" ||
         cp "$runtime/$file" "$source/kernel/ebpfos/$file"
 done
@@ -21,6 +21,8 @@ cmp -s "$kbuild" "$source/kernel/ebpfos/Makefile" ||
     cp "$kbuild" "$source/kernel/ebpfos/Makefile"
 cmp -s "$root/kernel/include/linux/ebpfos_entry.h" "$source/include/linux/ebpfos_entry.h" ||
     cp "$root/kernel/include/linux/ebpfos_entry.h" "$source/include/linux/"
+cmp -s "$root/kernel/include/linux/ebpfos_typed.h" "$source/include/linux/ebpfos_typed.h" ||
+    cp "$root/kernel/include/linux/ebpfos_typed.h" "$source/include/linux/"
 # The direct path shares the existing stock callback bodies, now link-visible.
 bpf_header=${S_SLOT_BPF_HEADER:-$root/kernel/include/linux/bpf.h}
 cmp -s "$bpf_header" "$source/include/linux/bpf.h" ||
@@ -50,7 +52,7 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale; do
+for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault; do
     case "$mode" in
         provider) flags= ;;
         linked) flags=-DS_SLOT_LINKED ;;
@@ -69,6 +71,10 @@ for mode in provider linked hold next parent recursive step-subprogram aggregate
         pointer-return-forged) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_FORGED' ;;
         pointer-return-wrong) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_WRONG_TYPE' ;;
         pointer-return-stale) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_STALE' ;;
+        export) flags=-DS_SLOT_TYPED_EXPORT ;;
+        export-hold) flags='-DS_SLOT_TYPED_EXPORT -DS_SLOT_HOLD_BODY' ;;
+        export-next) flags='-DS_SLOT_TYPED_EXPORT -DS_SLOT_REPLACEMENT' ;;
+        export-fault) flags='-DS_SLOT_TYPED_EXPORT -DS_SLOT_EXPORT_FAULT' ;;
     esac
     clang -target bpf -mcpu=v3 -O2 -g $flags \
         -c "$root/experiments/s-composed-perf/slot-program.bpf.c" -o "$work/root/$mode.o"

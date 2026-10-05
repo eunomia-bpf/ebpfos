@@ -70,6 +70,49 @@ is broader than stock code generation, admission and execution; report each
 stage separately. These are admission/execution limits, never reasons to
 change or conceal the verifier's rules.
 
+### Binding a native typed export to a slot
+
+R uses kernel `de109b8a1` or a descendant for this interface. Keep the
+compiler's **native typed-export object**, not its diagnostic context/u32
+form. Load its single `ebpfos_program` as nonsleepable TRACING/FENTRY with
+`BPF_F_EBPFOS_COMPONENT` and the actual target's matching-image BTF FUNC ID.
+Do not create an attach link. Seal that program with component domain, use
+12, ABI `0x454243414c4c0003`, version 1, program type TRACING and descriptor
+context size **96**. This descriptor size is the admission ABI constant,
+not the native argument byte count. Lease exactly the maps listed by the
+loaded program's `bpf_prog_info.nr_map_ids/map_ids`, not unused ELF maps.
+
+Publish the admission FD with `EBPFOS_IOC_ROOT_PUBLISH`: select the object ID,
+expected and target epochs, and the source `role` from the compiler report as
+the role type. Publication resolves `ebpfos_function_entry` from verified
+global `func_info`, checks its BTF prototype and caches its stock JIT
+subprogram in that immutable bundle. A rejected export leaves the old epoch
+live. The ordinary context slot deliberately rejects this bundle: its
+admission root discards the native result and is not the callable export.
+
+The native binding report names the emitted `ebpfos_slot_<digest>` storage.
+After publication, the native owner obtains
+`ebpfos_executor_root_lookup(object_id)` and stores that stable pointer with
+release ordering into the binding storage. The compiler-generated bridge
+loads it with acquire ordering and supplies the report's role plus the final
+`resolve_btfids` native FUNC ID to `ebpfos_component_typed_enter`. It uses
+eight-byte-aligned opaque call storage sized from the matching runtime BTF's
+`ebpfos_component_call` STRUCT. On successful enter, call the returned entry
+with the original native prototype, then always call typed exit. Exit status
+one repeats that same typed entry under the retained lease; zero completes;
+a negative status is a separate fault, even if the C return value is nonzero.
+Do not publish a caller-supplied JIT address or call it outside this lease.
+
+Before clearing/removing native bindings or migrating native-owned state,
+close the native owner's gate and drain its callers as well as the root.
+`EBPFOS_IOC_ROOT_QUIESCE` closes the component gate and waits for acquired
+leases; stale compare-and-publish leaves the current bundle unchanged.
+Reopen with root resume after rollback. A pre-entry miss can call the native
+body. The current compiler bridge also takes native fallback after a negative
+exit; that behavior does **not** establish safe replay after partial effects.
+The fault service records status without erasing the native result, and the
+runtime's lease tests check release without replaying the faulting body.
+
 ## Implemented BTF marshalling interface (S)
 
 S's intermediate context-marshalling path uses a stable native-call entry from

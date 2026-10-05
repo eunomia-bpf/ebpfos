@@ -5,6 +5,8 @@
 #include <linux/btf_ids.h>
 #include <linux/filter.h>
 #include <linux/ebpfos_entry.h>
+#include <linux/ebpfos_typed.h>
+#include <linux/slab.h>
 /* Frozen 71f4446a9 implementation, renamed by the normal C compiler. */
 int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
                          const void *, u32 *);
@@ -262,6 +264,8 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     u32 result = 0;
     unsigned i;
     int error = 0;
+    struct ebpfos_component_call *typed_call = NULL;
+    int native_id = 0;
 
     if (cmd == S_SLOT_MODEL || cmd == S_SLOT_MODEL_FROM_BTF)
         return native_model(arg, cmd == S_SLOT_MODEL_FROM_BTF);
@@ -363,7 +367,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample)))
         return -EFAULT;
     if (!sample.calls || sample.calls > 4096 ||
-        (cmd != S_SLOT_STAGE && sample.mode > 6))
+        (cmd != S_SLOT_STAGE && sample.mode > 8))
         return -EINVAL;
     if (cmd == S_SLOT_STAGE) {
         error = slot_stage(ebpfos_executor_root_lookup(S_SLOT_OBJECT), &sample);
@@ -372,6 +376,19 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     }
     if (cmd == S_SLOT_HOLD)
         atomic_set(&hold_state, 0);
+    if (sample.mode == 7 || sample.mode == 8) {
+        struct btf *btf = bpf_get_btf_vmlinux();
+        int call_id = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
+        if (call_id < 0) return call_id;
+        /* The compiler likewise obtains opaque storage from runtime BTF.
+         * This diagnostic allocates once outside the invocation loop.
+         */
+        typed_call = kzalloc(btf_type_by_id(btf, call_id)->size, GFP_KERNEL);
+        if (!typed_call) return -ENOMEM;
+        native_id = btf_find_by_name_kind(btf, sample.mode == 7 ?
+            "s_slot_native_body" : "s_slot_pointer_body", BTF_KIND_FUNC);
+        if (native_id < 0) { kfree(typed_call); return native_id; }
+    }
     slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT);
     if (sample.mode == 4 || sample.mode == 5) {
         if (sample.mode == 5)
@@ -388,7 +405,15 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         rcu_read_lock();
     start = ktime_get_ns();
     for (i = 0; i < sample.calls; i++) {
-        if (sample.mode == 6) {
+        if (typed_call) {
+            void *entry = NULL;
+            error = ebpfos_component_typed_enter(slot, S_SLOT_ROLE, native_id, typed_call, &entry);
+            if (error) break;
+            do {
+                result = ((unsigned (*)(u64))entry)(sample.seed);
+                error = ebpfos_component_typed_exit(typed_call);
+            } while (error == 1);
+        } else if (sample.mode == 6) {
             if (!native_call) { error = -ENOENT; break; }
             result = native_call(sample.seed);
         } else if (sample.mode == 0)
@@ -407,6 +432,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     if (sample.mode == 3)
         rcu_read_unlock();
     preempt_enable();
+    kfree(typed_call);
     if (sample.mode == 4 && atomic64_read(&import_errors))
         error = -EIO;
     sample.error = error;

@@ -17,6 +17,56 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Native typed-export lease: critical-path correctness (2026-10-05)
+
+The compiler's native typed-export interface is now implemented and pushed
+in kernel **`de109b8a1`**. Its enter/exit API selects the verified global
+`ebpfos_function_entry` and calls its stock JIT subprogram using the native
+C ABI. The admission root is never attached or called for execution.
+The role's typed entry belongs to the immutable published bundle; RCU epochs,
+exact invocation accounting, stock recursion/run scope, continuation scope,
+drain and rollback cover the call. Fault status is separate from the C result.
+R's concrete load, seal, publish and native slot-binding sequence is in
+[runtime/README.md](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+Use native typed-export objects for this API, not a context/u32 rebuild.
+
+S checks the pushed implementation independently in
+**`results/s-typed-lease-20261005/run-a/`**, real four-vCPU/3-GiB KVM,
+Linux **7.1.8 #54**, Clang/LLVM **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO. **27 positive fixture loads**, including four typed
+exports, **zero ordinary load/attach failures or native fallbacks**. The
+typed API returns native-equal results for **1,000 calls**. A wrong native
+FUNC ID and calling the typed admission root through the context slot both
+return EPROTOTYPE before executing a program. Two deliberate fault-service
+calls preserve the first error (EIO) separately from the nonzero native
+result; exit releases every scope with no replay and zero active leases.
+
+The same API passes a held call across gate close and drain (200-ms call,
+192-ms drain), stale compare-and-publish rollback, publication while an old
+call remains active, and a new call returning the new result at epoch 20.
+Retirement observes exactly two old entries and one active call; afterward
+the old lease count is zero. Stock statistics count seven calls exactly.
+The context-marshalling scalar/aggregate-argument/pointer/step tests still
+pass, as do 4,000 pointer-channel calls and three expected unsafe-pointer
+verifier rejections. Native typed-export fixtures here are diagnostics;
+I's compiler-generated Linux bridge and R's unified BusyBox run remain
+separate execution evidence. These tests do not add a composed Linux row.
+
+Image SHA-256:
+`0a319ee39f626c9fb68ae2c7cca156cd7e5ccd61caea58062083a78992b7e90d`.
+The five API source/header snapshots exactly match pushed `de109b8a1`;
+`evidence/identities.sha256` records actual source and image identities.
+The reused build pair remains `.build/s-entry-src` / `.build/kernel-s-entry`;
+large image/IR stay outside results. The verifier remains canonical f696;
+this owned variant does not test later field/import authority changes.
+**Timing remains deferred: no usable per-call cost or cost delta.**
+The BTF marshalling model coverage remains **976/1,031 (+0 this step)**;
+native typed-export publication still excludes pointer/aggregate results
+under stock global-function return rules. The latest unified checkpoint is
+**784 compiled / six stock loaded**, all six pending substitution, raw
+`results/m2-unified-typed-load-20261005/report/`. End-to-end composed and
+exercised counts remain unmeasured; no running-count gain is claimed.
+
 ### Borrowed struct-pointer result channel (2026-10-05)
 
 Kernel **`034ca9998`** extends the verified BTF-native marshalling slot with

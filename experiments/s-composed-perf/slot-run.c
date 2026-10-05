@@ -553,6 +553,32 @@ static void subprogram_steps(void)
             "subprogram logical invocation count");
     puts("S_SLOT_SUBPROGRAM_STEPS_PASS logical_calls=38 jit_entries=76 active=0 errors=0 nested_child_calls=32 native_wrapper=1");
 }
+static void typed_exports(void)
+{
+    struct provider p = load("/export.o", 1);
+    require(!publish(&p, 16, 17), "typed export publish");
+    struct s_slot_sample s = call(7, 1000, S_SLOT_SAMPLE);
+    require(!s.error && s.result == s_slot_mix(s.seed) &&
+            s.checksum == (uint64_t)s.result * 1000, "native ABI export result");
+    struct ebpfos_ioc_admission_runtime_info before = info(&p);
+    s = call(8, 1, S_SLOT_SAMPLE);
+    require(s.error == -EPROTOTYPE && !s.checksum, "typed export wrong native target");
+    struct ebpfos_ioc_admission_runtime_info after = info(&p);
+    require(!after.active_invocations && after.invocation_entries == before.invocation_entries,
+            "wrong target executes no program");
+    s = call(2, 1, S_SLOT_SAMPLE);
+    require(s.error == -EPROTOTYPE && !s.checksum, "context slot rejects typed admission root");
+    struct provider fault = load("/export-fault.o", 1);
+    require(!publish(&fault, 17, 18), "fault export publish");
+    s = call(7, 1, S_SLOT_SAMPLE);
+    require(s.error == -EIO && s.result == s_slot_mix(s.seed) && !s.checksum,
+            "first fault separate from native result");
+    after = info(&fault);
+    require(!after.active_invocations && after.invocation_entries == 1, "fault releases lease");
+    struct provider held_export = load("/export-hold.o", 1), next = load("/export-next.o", 1);
+    lifecycle(&held_export, &next, 7, 18);
+    puts("S_SLOT_TYPED_EXPORT_PASS native_calls=1000 faults=1 wrong_target=EPROTOTYPE context_root=EPROTOTYPE active=0 replay=0");
+}
 int main(void)
 {
     setbuf(stdout, NULL);
@@ -599,6 +625,7 @@ int main(void)
     pointer_result_negative();
     struct provider native_hold = load("/hold.o", 1), native_next = load("/next.o", 1);
     lifecycle(&native_hold, &native_next, 6, 14);
+    typed_exports();
     puts("S_SLOT_PASS");
     return 0;
 }

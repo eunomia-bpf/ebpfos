@@ -1,6 +1,31 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "slot-body.h"
-#ifdef S_SLOT_LINKED
+#ifdef S_SLOT_TYPED_EXPORT
+struct frame { unsigned long long args[12]; };
+extern void bpf_s_slot_hold(void) __attribute__((section(".ksyms")));
+extern void bpf_ebpfos_component_fault(int) __attribute__((section(".ksyms")));
+/* Diagnostic export of the native oracle's actual C prototype. */
+__attribute__((noinline)) unsigned ebpfos_function_entry(unsigned long long seed)
+{
+#ifdef S_SLOT_HOLD_BODY
+    bpf_s_slot_hold();
+#endif
+#ifdef S_SLOT_EXPORT_FAULT
+    bpf_ebpfos_component_fault(-5);
+    bpf_ebpfos_component_fault(-22); /* The first fault must survive. */
+#endif
+#ifdef S_SLOT_REPLACEMENT
+    return s_slot_mix(seed) + 1;
+#else
+    return s_slot_mix(seed);
+#endif
+}
+__attribute__((section("fentry/s_slot_native_body"), used)) int ebpfos_program(struct frame *ctx)
+{
+    ebpfos_function_entry(ctx->args[0]);
+    return 0;
+}
+#elif defined(S_SLOT_LINKED)
 #include "slot-linked.h"
 struct {
     int (*type)[2]; /* BPF_MAP_TYPE_ARRAY */
