@@ -35,6 +35,6 @@
   Focused recut binds one export but fails entry; 24 earlier units built 0/24.
   Raw `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`.
 - Current unified checkpoint: 13/1,031 compiled, six stock loaded, composition
-  unmeasured. Atomic raw-hook registration moved two permission failures to
-  typed-pointer failures; a 4-vCPU guest stayed 13/6. See `ATOMIC-RAW.md`;
-  raw `results/u-atomic-raw-20261005/`. Next: generated owned field access.
+  unmeasured; see `ATOMIC-RAW.md`, raw `results/u-atomic-raw-20261005/`.
+- M3 candidates stay review-only: 48 rows, loadable programs 22→0.
+  `FIELD-OWNERSHIP-BOUNDARY.md`, `results/u-field-owned-20261005/`; next: actual owner proof.

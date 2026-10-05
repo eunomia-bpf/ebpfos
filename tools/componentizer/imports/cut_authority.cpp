@@ -292,14 +292,16 @@ static int emit_fields(const struct btf *btf, const char *image_path, const char
 	auto functions_column = column(header, "writer_functions");
 	auto sources_column = column(header, "writer_sources");
 	using Field = std::tuple<unsigned, std::string, std::string, std::string,
-				 unsigned, std::string, std::string, unsigned, unsigned>;
+				 unsigned, std::string, std::string, unsigned, unsigned,
+				 std::string>;
 	std::set<Field> rows;
 	std::map<unsigned, std::set<std::string>> program_owners;
 	while (std::getline(ownership, line)) {
 		auto row = cells(line);
 		unsigned bits;
 		if (row.size() != header.size()) return 1;
-		if (row[status] != "single_source_candidate" || row[owner].empty() ||
+		if ((row[status] != "single_source_candidate" &&
+		     row[status] != "owned") || row[owner].empty() ||
 		    versions[row[object_type]] != std::set<std::string>{row[version]} ||
 		    row[owner] != row[candidate] ||
 		    row[owner] != "struct:" + row[object_type] ||
@@ -336,22 +338,23 @@ static int emit_fields(const struct btf *btf, const char *image_path, const char
 				for (const auto &[btf_id, size] : matches)
 					rows.emplace(id, name, program_type, row[owner],
 						btf_id, row[version], row[field],
-						bits / 8, size);
+						bits / 8, size, row[status]);
 				program_owners[id].insert(row[owner]);
 			}
 			start = end == std::string::npos ? end : end + 1;
 		} while (end != std::string::npos);
 	}
 	output << "id\tfunction\tprogram_type\tcomponent\ttype_btf_id\t"
-		  "type_version\tfield\toffset\tsize\n";
+		  "type_version\tfield\toffset\tsize\townership_status\n";
 	size_t emitted = 0;
 	std::map<unsigned, std::set<std::tuple<unsigned, unsigned, unsigned>>> grants;
-	for (const auto &[id, name, type, component, btf_id, hash, member, off, size] : rows) {
+	for (const auto &[id, name, type, component, btf_id, hash, member, off, size,
+		       ownership_status] : rows) {
 		if (program_owners[id].size() != 1) continue;
 		output << id << '\t' << name << '\t' << type << '\t' << component
 		       << '\t' << btf_id << '\t' << hash << '\t' << member << '\t'
-		       << off << '\t' << size << '\n';
-		grants[id].emplace(btf_id, off, size);
+		       << off << '\t' << size << '\t' << ownership_status << '\n';
+		if (ownership_status == "owned") grants[id].emplace(btf_id, off, size);
 		++emitted;
 	}
 	if (load_dir) {
