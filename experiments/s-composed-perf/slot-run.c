@@ -1,0 +1,221 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
+#include <bpf/bpf.h>
+#include <bpf/libbpf.h>
+#include <linux/ebpfos.h>
+#include <linux/ebpfos_root.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/syscall.h>
+#include <time.h>
+#include <unistd.h>
+#include "slot-bench.h"
+#include "slot-body.h"
+#include "slot-linked.h"
+
+static char log_buffer[4 * 1024 * 1024];
+static int ctl, device;
+struct provider { struct bpf_object *object; int grant, prog; };
+static void require(int ok, const char *what)
+{
+    if (!ok) { fprintf(stderr, "S_SLOT_FAIL %s errno=%d\n", what, errno); exit(1); }
+}
+static uint64_t now(void)
+{
+    struct timespec ts;
+    require(!clock_gettime(CLOCK_MONOTONIC, &ts), "clock");
+    return (uint64_t)ts.tv_sec * 1000000000 + ts.tv_nsec;
+}
+static void pin(unsigned cpu)
+{
+    cpu_set_t mask;
+    CPU_ZERO(&mask); CPU_SET(cpu, &mask);
+    require(!sched_setaffinity(0, sizeof(mask), &mask), "affinity");
+}
+static struct provider load(const char *path, int component)
+{
+    struct provider p = {};
+    p.object = bpf_object__open_file(path, NULL);
+    require(!libbpf_get_error(p.object), "open object");
+    struct bpf_program *program = bpf_object__next_program(p.object, NULL);
+    require(program != NULL, "program");
+    log_buffer[0] = 0;
+    require(!bpf_program__set_log_buf(program, log_buffer, sizeof(log_buffer)), "log buffer");
+    require(!bpf_program__set_log_level(program, 1), "log level");
+    if (component) require(!bpf_program__set_flags(program, 1U << 10), "component flag");
+    int error = bpf_object__load(p.object);
+    printf("S_SLOT_VERIFIER_BEGIN path=%s\n%s\nS_SLOT_VERIFIER_END\n", path, log_buffer);
+    require(!error, "stock verifier load");
+    p.prog = bpf_program__fd(program);
+    struct bpf_prog_info info = {};
+    uint32_t len = sizeof(info);
+    require(!bpf_obj_get_info_by_fd(p.prog, &info, &len) && info.jited_prog_len, "stock JIT");
+    printf("S_SLOT_PROGRAM path=%s id=%u jit_bytes=%u xlated_bytes=%u\n", path, info.id,
+           info.jited_prog_len, info.xlated_prog_len);
+    if (!component) return p;
+    struct ebpfos_ioc_admission_seal seal = {.map_fd = -1, .admission_fd = -1, .prog_fd = p.prog};
+    memcpy(seal.descriptor.magic, EBPFOS_COMPONENT_DESC_V1_MAGIC, 8);
+    seal.descriptor.format_version = 1;
+    seal.descriptor.header_size = sizeof(seal.descriptor);
+    seal.descriptor.total_size = sizeof(seal.descriptor);
+    seal.descriptor.domain = EBPFOS_COMPONENT_DOMAIN_COMPONENT;
+    seal.descriptor.use = 12;
+    seal.descriptor.abi_id = UINT64_C(0x454243414c4c0002);
+    seal.descriptor.abi_version = 1;
+    seal.descriptor.context_size = 96;
+    seal.descriptor.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
+    require(!ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal), "seal");
+    p.grant = seal.admission_fd;
+    return p;
+}
+static int publish(struct provider *p, uint64_t expected, uint64_t target)
+{
+    struct ebpfos_ioc_root_publish request = {.version = 1, .object_id = S_SLOT_OBJECT,
+        .expected_epoch = expected, .target_epoch = target, .role_count = 1,
+        .roles = {{.admission_fd = p->grant, .role_type = S_SLOT_ROLE}}};
+    return ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &request);
+}
+static struct s_slot_sample call(unsigned mode, unsigned calls, unsigned cmd)
+{
+    struct s_slot_sample s = {.mode = mode, .calls = calls, .seed = 1234567};
+    require(!ioctl(device, cmd, &s), "sample ioctl");
+    return s;
+}
+static void samples(void)
+{
+    for (unsigned i = 0; i < 33; i++)
+        /* Reverse path order every round; all paths share this image. */
+        for (unsigned j = 0; j < 3; j++) {
+            unsigned mode = i % 2 ? 2 - j : j;
+            struct s_slot_sample s = call(mode, 1024, S_SLOT_SAMPLE);
+            require(!s.error && s.result == s_slot_mix(s.seed) &&
+                    s.checksum == (uint64_t)s.result * s.calls, "sample value");
+            printf("S_SLOT_SAMPLE mode=%s sample=%u calls=%u ns=%llu checksum=%llu\n",
+                (const char *[]) {"native", "irq", "direct"}[mode], i, s.calls,
+                (unsigned long long)s.ns, (unsigned long long)s.checksum);
+        }
+}
+static void linked_samples(struct provider *p)
+{
+    struct bpf_map *map = bpf_object__find_map_by_name(p->object, "slot_timer");
+    require(map != NULL, "linked state map");
+    int attached = bpf_raw_tracepoint_open("sys_enter", p->prog);
+    require(attached >= 0, "stock linked timer trigger");
+    for (unsigned i = 0; i < 33; i++) {
+        unsigned key = 0;
+        struct s_slot_linked_state ctx = {.seed = 1234567, .owner_pid = getpid(), .armed = 1};
+        require(!bpf_map_update_elem(bpf_map__fd(map), &key, &ctx, BPF_ANY), "arm linked");
+        syscall(SYS_getpid);
+        require(!bpf_map_lookup_elem(bpf_map__fd(map), &key, &ctx), "read linked");
+        require(ctx.runs == 1 && !ctx.armed, "one linked invocation");
+        require(ctx.checksum == (uint64_t)s_slot_mix(ctx.seed) * 32, "linked result");
+        printf("S_SLOT_SAMPLE mode=linked sample=%u calls=32 ns=%llu checksum=%llu\n",
+               i, ctx.ns, ctx.checksum);
+    }
+    close(attached);
+}
+static struct s_slot_sample held;
+static void *hold_thread(void *unused)
+{
+    (void)unused;
+    pin(2);
+    held = call(2, 1, S_SLOT_HOLD);
+    return NULL;
+}
+static pthread_t hold_start(void)
+{
+    pthread_t thread;
+    require(!pthread_create(&thread, NULL, hold_thread, NULL), "hold thread");
+    uint32_t state = 0;
+    /* The fixture resets state inside S_SLOT_HOLD. Allow thread to start. */
+    usleep(10000);
+    uint64_t deadline = now() + 2000000000;
+    do {
+        require(!ioctl(device, S_SLOT_HOLD_STATE, &state), "hold state");
+        require(now() < deadline, "hold timeout");
+    } while (state != 1);
+    return thread;
+}
+static struct ebpfos_ioc_admission_runtime_info info(struct provider *p)
+{
+    struct ebpfos_ioc_admission_runtime_info request = {.admission_fd = p->grant};
+    require(!ioctl(ctl, EBPFOS_IOC_ADMISSION_RUNTIME_INFO, &request), "runtime info");
+    return request;
+}
+static void lifecycle(struct provider *p, struct provider *next)
+{
+    require(!publish(p, 1, 2), "hold publish");
+    pthread_t thread = hold_start();
+    uint64_t epoch = 2, start = now();
+    require(!ioctl(device, S_SLOT_QUIESCE, &epoch), "drain");
+    uint64_t drain_ns = now() - start;
+    require(!pthread_join(thread, NULL), "join drain");
+    require(!held.error && held.result == s_slot_mix(held.seed) && drain_ns > 150000000,
+            "drain held call");
+    struct s_slot_sample closed = call(2, 1, S_SLOT_SAMPLE);
+    require(closed.error == -EAGAIN && !closed.checksum, "closed gate");
+    struct s_slot_sample fallback = call(0, 1, S_SLOT_SAMPLE);
+    require(!fallback.error && fallback.result == held.result, "native fallback");
+    require(!ioctl(device, S_SLOT_RESUME), "resume");
+    printf("S_SLOT_DRAIN_PASS call_ns=%llu drain_ns=%llu closed=EAGAIN fallback_equal=1\n",
+           (unsigned long long)held.ns, (unsigned long long)drain_ns);
+    thread = hold_start();
+    require(publish(next, 0, 3) == -1 && errno == ESTALE, "stale rollback");
+    struct ebpfos_ioc_admission_runtime_info before = info(p);
+    require(before.active_invocations == 1 && before.invocation_entries == 2 && !before.retired_epoch,
+            "rollback preserved live binding");
+    require(!publish(next, 2, 3), "replace during call");
+    struct ebpfos_ioc_admission_runtime_info retired = info(p);
+    require(retired.retired_epoch == 3 && retired.active_at_publication == 1 &&
+            retired.entries_at_publication == 2, "exact retirement observation");
+    struct s_slot_sample current = call(2, 1, S_SLOT_SAMPLE);
+    require(!current.error && current.result == s_slot_mix(current.seed) + 1, "new binding");
+    require(!pthread_join(thread, NULL) && !held.error && held.result == s_slot_mix(held.seed),
+            "old call finishes old body");
+    struct ebpfos_ioc_admission_runtime_info after = info(p);
+    require(!after.active_invocations && after.invocation_entries == 2, "old binding drained");
+    printf("S_SLOT_REBIND_PASS old_result=%u new_result=%u epoch=3 old_entries=2 active_at_publication=1 rollback=ESTALE\n",
+           held.result, current.result);
+    /* The direct path's stock callbacks count once with statistics enabled. */
+    int stats = bpf_enable_stats(BPF_STATS_RUN_TIME);
+    require(stats >= 0, "enable stock statistics");
+    struct bpf_prog_info b = {}, a = {};
+    uint32_t len = sizeof(b);
+    require(!bpf_obj_get_info_by_fd(next->prog, &b, &len), "stats before");
+    current = call(2, 7, S_SLOT_SAMPLE);
+    require(!current.error, "stats calls");
+    len = sizeof(a);
+    require(!bpf_obj_get_info_by_fd(next->prog, &a, &len), "stats after");
+    require(a.run_cnt - b.run_cnt == 7, "stock statistics counted once");
+    close(stats);
+    printf("S_SLOT_STATS_PASS calls=7 counted=7\n");
+}
+int main(void)
+{
+    setbuf(stdout, NULL);
+    require(sysconf(_SC_NPROCESSORS_ONLN) == 4, "four vCPUs");
+    pin(1);
+    ctl = open("/dev/ebpfos", O_RDWR);
+    device = open("/dev/s-direct-slot", O_RDWR);
+    require(ctl >= 0 && device >= 0, "devices");
+    struct s_slot_sample missing = call(2, 1, S_SLOT_SAMPLE);
+    require(missing.error == -ENOENT && !missing.checksum, "unpublished fallback");
+    struct provider p = load("/provider.o", 1), linked = load("/linked.o", 0);
+    require(!publish(&p, 0, 1), "initial publish");
+    samples(); linked_samples(&linked);
+    struct ebpfos_ioc_admission_runtime_info counted = info(&p);
+    require(!counted.active_invocations && counted.invocation_entries == 33 * 1024 * 2,
+            "exact ordinary invocation count");
+    printf("S_SLOT_ORDINARY_PASS calls=%llu errors=0\n", (unsigned long long)counted.invocation_entries);
+    struct provider hold = load("/hold.o", 1), next = load("/next.o", 1);
+    lifecycle(&hold, &next);
+    puts("S_SLOT_PASS");
+    return 0;
+}

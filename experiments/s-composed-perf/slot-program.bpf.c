@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "slot-body.h"
+#ifdef S_SLOT_LINKED
+#include "slot-linked.h"
+struct {
+    int (*type)[2]; /* BPF_MAP_TYPE_ARRAY */
+    int (*max_entries)[1];
+    unsigned *key;
+    struct s_slot_linked_state *value;
+} slot_timer __attribute__((section(".maps"), used));
+static void *(*lookup)(void *, const void *) = (void *)1;
+static unsigned long long (*ktime_ns)(void) = (void *)5;
+static unsigned long long (*pid_tid)(void) = (void *)14;
+__attribute__((section("raw_tracepoint/sys_enter"), used)) int s_slot_linked(void *ctx)
+{
+    unsigned key = 0;
+    struct s_slot_linked_state *state = lookup(&slot_timer, &key);
+    if (!state || !state->armed || (pid_tid() >> 32) != state->owner_pid)
+        return 0;
+    state->armed = 0;
+    unsigned long long sum = 0, start = ktime_ns();
+    for (unsigned i = 0; i < 32; i++)
+        sum += s_slot_mix(state->seed);
+    state->checksum = sum;
+    state->ns = ktime_ns() - start;
+    state->runs++;
+    return 0;
+}
+#else
+struct frame { unsigned long long args[12]; };
+__attribute__((section("raw_tracepoint"), used)) int s_slot_program(struct frame *ctx)
+{
+#ifdef S_SLOT_HOLD_BODY
+    extern void bpf_s_slot_hold(void) __attribute__((section(".ksyms")));
+    bpf_s_slot_hold();
+#endif
+#ifdef S_SLOT_REPLACEMENT
+    return s_slot_mix(ctx->args[0]) + 1;
+#else
+    return s_slot_mix(ctx->args[0]);
+#endif
+}
+#endif
+char s_slot_license[] __attribute__((section("license"), used)) = "GPL";

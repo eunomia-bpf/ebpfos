@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Summarize experiment output; never read or generate source or IR."""
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+console = Path(sys.argv[1]).read_text().splitlines()
+if "S_SLOT_CLOCK tsc" not in console or "S_SLOT_CLOCK_END tsc" not in console:
+    raise SystemExit("timing invalid: TSC was not selected throughout the run")
+samples = defaultdict(list)
+for line in console:
+    if not line.startswith("S_SLOT_SAMPLE "):
+        continue
+    row = dict(item.split("=", 1) for item in line.split()[1:])
+    if int(row["sample"]) >= 2:
+        samples[row["mode"]].append(int(row["ns"]) / int(row["calls"]))
+for mode in ("native", "irq", "direct", "linked"):
+    values = samples[mode]
+    if len(values) != 31:
+        raise SystemExit(f"incomplete {mode}: {len(values)} samples")
+    print(f"{mode}: median={statistics.median(values):.3f} ns "
+          f"p10={sorted(values)[3]:.3f} p90={sorted(values)[27]:.3f} n=31")
+base = statistics.median(samples["irq"])
+new = statistics.median(samples["direct"])
+print(f"direct vs IRQ: {new-base:+.3f} ns ({(new/base-1)*100:+.2f}%)")
+print(f"direct / linked: {new/statistics.median(samples['linked']):.3f}")

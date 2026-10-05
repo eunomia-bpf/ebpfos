@@ -17,6 +17,116 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Publication-bound C entry, without redirection (2026-10-05)
+
+Kernel **`f41fba479`** adds `ebpfos_component_call_slot(slot, role, context,
+&status)` in `include/linux/ebpfos_entry.h`. Root preparation selects the
+loaded stock JIT address; the existing single RCU bundle publication atomically
+publishes that address with its binding and epoch. The caller caches the stable
+root slot, never a program address. Every call reads its current bundle, checks
+the gate, retains the stock recursion/run-context/migration/statistics callbacks
+and exact invocation accounting, and calls the bound address with the stock
+**C context/status ABI**. Retirement races retry the new bundle once. RCU holds
+the old binding through return; quiesce drains that complete call. No ftrace
+route is enabled, and no function scope, token, argument accessor, staged return,
+per-signature kernel stub, verifier change or additional JIT is used here.
+
+**R/LK handoff:** S owns this L1 entry and lifetime mechanism. R's LLVM passes
+own native signature lowering and the verifier-checked context/return contract;
+LK owns in-program links and outside exports. The API takes a trusted kernel
+context matching the loaded program's checked contract and returns its `u32`
+program status. It is **not an arbitrary native-prototype BPF entry**: this step
+does not add pointer/aggregate return transport, pointer authority, writable
+views, or a generic untyped BPF kfunc that could manufacture those privileges.
+Compiler-generated native call sites or typed component import bridges can
+use it; those bridges and the unified cohort remain R/LK integration work.
+Currently the publication-bound entry supports JITed, non-sleepable component
+raw-tracepoint programs; other published roles return `EOPNOTSUPP` through this
+API and retain their existing execution mechanisms. The legacy redirection
+route remains diagnostic. The unfinished S C emitter/native ABI adapter has
+been removed from the product tree and archived under
+`.build/tools/s-unified-entry/aborted-src/`; it is not a new pipeline dependency.
+
+**Four-vCPU KVM evidence:** `results/s-direct-slot-20261005/run-c/`, Linux
+7.1.8 **#34**, Clang/LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO, no
+jump-label support. This reuses `.build/s-entry-src` / `.build/kernel-s-entry`:
+canonical `f696333e3` native sources, L1 through `61d54132f` plus the three new
+S runtime sources/header and Kbuild entry. It does not include R/V's later
+field-authority work. Image SHA-256
+`88c58f81e440b161a6fdca22542df6d9ff14c3a3db31a3a5a17685eb5423e475`
+is kept at `.build/tools/s-direct-slot/bzImage`, outside results. All four
+fixture objects load with the stock verifier/JIT. The linked timer uses the
+stock `sys_enter` raw tracepoint only as a measurement trigger; the direct
+providers require no tracing attachment. There are **zero load/attach failures**.
+
+The workload is the same small scalar xorshift body for every path, rather
+than a Linux function replacement. The timer native call, legacy IRQ slot
+call and new direct slot call each run 1,024 times per batch, alternating path
+order each round. The linked BPF timer makes 32 direct calls to the same
+compiled subprogram; its map lookup and trigger are outside the timed region.
+The estimates include loop and clock-read overhead; they are not isolated
+instruction latencies. Two warmups are discarded, leaving 31 samples/path.
+
+| Same-image path | Median ns/call | p10 | p90 |
+| --- | ---: | ---: | ---: |
+| Native | 2.783 | 2.500 | 2.803 |
+| Legacy IRQ slot dispatch | 26.427 | 26.191 | 31.534 |
+| New publication-bound direct slot | **19.336** | 19.103 | 23.302 |
+| Linked BPF-to-BPF, tiny fixture body | 3.125 | 2.812 | 4.375 |
+
+The new entry reduces the matching legacy slot median by **7.091 ns / 26.83%**.
+It remains **16.211 ns above its own linked baseline**. The prior **13–14 ns**
+linked Linux-callee measurements used a different body and instrumentation;
+this result does **not** establish a matching-body 55/141–149-to-19 ns reduction
+or attainment of the historical target. Stock callbacks and exact retirement
+accounting remain on each boundary. No BPF cross-component import timing is
+claimed by this native timer.
+
+All **67,584** ordinary compiled invocations have correct checksums, exact entry
+counts and zero call errors, with no native fallback. Lifecycle checks pass:
+
+- A private native delay kfunc holds an admitted call for **200.003 ms**; it
+  completes before a
+  quiesce begun later returns (**192.150 ms**). The delay helper is fixture
+  code, not a verified Linux function or a production KOperation. The closed gate returns
+  `EAGAIN` without executing; the native fallback produces the same result.
+- Stale publication returns `ESTALE` and leaves the active old call intact.
+  Replacement at epoch 3 observes exactly **one active / two entered** old
+  calls. The old call finishes the old body; the next caller executes the new
+  body. The old binding subsequently has zero active / two total entries.
+- With stock BPF run statistics enabled, **seven calls count exactly seven**.
+  The new path uses the callbacks' statistics accounting once.
+
+Raw `run-a/` retains the unsuccessful syscall-test-run timer (the minimal
+image lacks networking's test-run implementation). Its full direct median was
+18.945 ns; an early commentary incorrectly quoted its last 58.479 ns outlier.
+Raw `run-b/` retains successful lifecycle checks but **invalid comparable
+nanosecond timings**: the stock watchdog marked TSC unstable and selected HPET.
+`run-c/` uses the **same image** as `run-b/`, with TSC selected at both ends;
+no watchdog is disabled. The summary refuses non-TSC runs. Earlier fixture
+macro and stale profiling-symbol build failures are also retained.
+
+Reproduce with an owned source snapshot containing this entry in Kbuild and
+its existing output directory:
+
+```sh
+sh experiments/s-composed-perf/run-slot-kvm.sh \
+  .build/s-entry-src .build/kernel-s-entry results/s-direct-slot-next
+```
+
+The script copies whole runtime files only when changed, reuses one build,
+compiles fixed experiment C/BPF fixtures normally, and retains images/objects
+outside results. No Python source/IR/ELF code generation or rewriting is used.
+Obsolete S token/generator objects, images and IR were removed (**34.5 MB**).
+
+**Composed count:** R's latest completed diagnostic BusyBox result remains
+**31 composed / 29 exercised / 792 compiled calls / zero native fallbacks or
+native imports / identical stdout**, raw
+`results/r-native-object-route-20261005/final/`. This step moves that measured
+count **31 → 31**; the new direct-slot fixture is not a BusyBox provider-count
+increase. No complete unified direct-entry BusyBox round, source-cohort
+load/attach count, or BusyBox speedup is claimed.
+
 ### Inline the shared root acquisition; correct probe overhead (2026-10-05)
 
 Kernel `61d54132f` moves the private root layout and the **unchanged** lookup
