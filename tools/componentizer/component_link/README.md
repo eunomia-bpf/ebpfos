@@ -125,6 +125,19 @@ binding path. Identical constant data can merge; duplicate writable definitions
 are refused until state binding is supplied. This stage does not rebind native
 state or produce a second entry wrapper.
 
+P's resumable-loop lowering may remove a source member's ordinary-call ABI and
+retain its implementation only behind its compiled entry. Its C++ producer marks
+the entry with `ebpfos.component.entry-only` and its private helper with
+`ebpfos.component.implementation` (version 1 and source symbol). LK consumes these
+records, folds that private helper with LLVM's ordinary inliner, and accepts the
+entry in place of the missing standalone body. Original global/static members
+remain non-inlined. This also works after prior LLVM inlining. Such a member must
+be an export; an ordinary intra-component caller is refused because it cannot
+propagate a yield. `entries.tsv` reports `entry_context` rather than counting it
+as an independently verified global source subprogram. L1 retains the invocation
+arguments/lease and publishes only the final result. Host tests of this handoff
+do not establish stock-verifier admission or kernel re-entry execution.
+
 Both `ebpfos.route.entry` and `ebpfos.route.context.entry` records are consumed;
 their corresponding named inventories are rebuilt from surviving definitions.
 Context entries retain their actual types and sections. Apply R's normal C++
@@ -152,7 +165,8 @@ generate a second wrapper or lower the native ABI. Extraction also removes
 `ebpfos.route.entries` records for definitions it discarded, including in
 library mode, fixing the observed stale entry advertisements. `--entries-out`
 writes `symbol,entry,policy` TSV; policy describes the source member's
-global/static choice, while the entry itself stays global.
+global/static choice (or `entry_context` for a resumable entry-only member), while
+the entry itself stays global.
 
 The current M3 inventory marks every member as an export in all 1,605
 components. The linker honors that inventory and therefore does not claim

@@ -3,6 +3,28 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**P/R/I resumable-unit handoff (2026-10-05):** the real P loop pass removes the
+source function, so LK previously refused its unit as missing the root. P now
+emits `ebpfos.component.entry-only` and `ebpfos.component.implementation` LLVM
+records (version/source symbol). LK accepts the entry-only export and folds its
+private helper with LLVM's ordinary inliner; checkpoint services/entry metadata
+survive. This can be consumed before or after prior LLVM inlining. Entries TSV
+policy is `entry_context`, not a global source-subprogram admission. Ordinary
+callers/non-export members refuse because they cannot propagate suspension.
+Keep this record when transforming entries. Original members stay non-inlined.
+
+Actual C++ route/slot/loop controls, 224 host final-result cases, BPF codegen,
+existing linker tests and P's 3,000 native cases pass. Resumable KVM remains
+unmeasured. Existing scalar L1 fixture rerun: 2 active/6 cumulative programs,
+3 admitted/executed global fixture members, duplication 4/3, verifier 1,580 us
+initial / 3,992 us all epochs; TSC body-inclusive medians 2.77/18.75/18.48 ns
+native/owned/borrowed. BusyBox composed count/gain zero. Raw
+`results/lk-cpp-resumable-20261005/`. Actual S kernel build is #43 (the previous
+scalar run's raw console also says #43, correcting the earlier #41 label).
+No removed generators were restored/called; full linked cohort and L1 typed
+contract calls/publication remain open. This does not address M2's 843-root
+unavailable-import cluster or establish a unified R running-count increase.
+
 **I/R/S scalar-entry KVM follow-up (2026-10-05):** actual C++ route-slot units
 now link with their GPL marker preserved, and cloned entry debug scopes retain
 named parameters. Stock BTF previously rejected `Invalid arg#1`, and libbpf
@@ -10,7 +32,7 @@ dropped optional BTF; the new runner requires accepted kernel function BTF for
 global-member reporting. Keep `ebpfos_slot_license` alongside selected entries
 and global members in later internalization. No body/type/bytecode rewriting.
 
-Four-vCPU KVM on unchanged S #41 image: 2 active/6 cumulative programs, 3 admitted/
+Four-vCPU KVM on unchanged S #43 image: 2 active/6 cumulative programs, 3 admitted/
 executed fixture members (3 global/0 static), duplication 4/3; initial verifier
 299 us, all epochs 849 us. Two-role bundle publication, stale rejection,
 replacement and rollback pass. **Program identities/grants are single-use:**

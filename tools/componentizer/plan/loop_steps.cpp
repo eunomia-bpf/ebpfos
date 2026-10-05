@@ -325,6 +325,13 @@ void guardEntryReturn(Function &function, CallInst &call) {
                     CloneFunctionChangeType::LocalChangesOnly, returns);
   stepped->removeFnAttr(Attribute::NoInline);
   stepped->addFnAttr(Attribute::AlwaysInline);
+  // The source ABI disappears below: only the entry can propagate a yield.
+  // Tell component assembly which private compiler implementation to fold,
+  // without inferring ownership from a generated function name.
+  auto *implementation = MDNode::get(module.getContext(), {
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()), 1)),
+      MDString::get(module.getContext(), function.getName())});
+  stepped->setMetadata("ebpfos.component.implementation", implementation);
   for (Instruction &inst : instructions(*stepped))
     if (auto *save = dyn_cast<CallInst>(&inst);
         save && save->getCalledFunction() &&
@@ -369,6 +376,7 @@ void guardEntryReturn(Function &function, CallInst &call) {
   // L1 must retain the native arguments and invocation lease across steps
   // and consume only the final result. Keep the marker on the exported entry.
   entry->addFnAttr("ebpfos.resumable");
+  entry->setMetadata("ebpfos.component.entry-only", implementation);
   function.eraseFromParent();
 }
 

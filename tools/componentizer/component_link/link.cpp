@@ -776,6 +776,60 @@ static StringRef entrySource(const Function &function) {
   return source ? source->getString() : StringRef();
 }
 
+// Resumable lowering replaces a native-ABI body with a private implementation
+// called by its entry. It cannot be used as an ordinary component subprogram:
+// only the entry propagates suspension to L1. Fold that compiler helper with
+// LLVM's normal inliner before applying global/static source-member policy.
+static bool prepareEntryImplementations(Module &module,
+    const std::set<std::string> &members, std::set<std::string> &entryOnly) {
+  auto origin = [](MDNode *record) -> StringRef {
+    if (!record || record->getNumOperands() != 2) return {};
+    auto *version = mdconst::dyn_extract<ConstantInt>(record->getOperand(0));
+    auto *symbol = dyn_cast_or_null<MDString>(record->getOperand(1));
+    return version && version->equalsInt(1) && symbol ? symbol->getString() : StringRef();
+  };
+  for (Function &function : module) {
+    auto *record = function.getMetadata("ebpfos.component.entry-only");
+    if (!record) continue;
+    StringRef symbol = origin(record);
+    if (symbol.empty() || symbol != entrySource(function) || function.isDeclaration()) {
+      errs() << "invalid entry-only implementation: " << function.getName() << '\n'; return false;
+    }
+    if (members.count(symbol.str())) entryOnly.insert(symbol.str());
+  }
+  SmallVector<Function *> folded;
+  for (Function &function : module) {
+    auto *record = function.getMetadata("ebpfos.component.implementation");
+    if (!record) continue;
+    StringRef symbol = origin(record);
+    if (!members.count(symbol.str())) continue;
+    if (!entryOnly.count(symbol.str()) || function.isDeclaration() ||
+        !function.hasLocalLinkage() || !function.hasFnAttribute(Attribute::AlwaysInline)) {
+      errs() << "invalid private entry implementation: " << function.getName() << '\n'; return false;
+    }
+    SmallVector<CallBase *> calls;
+    for (User *user : function.users()) {
+      auto *call = dyn_cast<CallBase>(user);
+      if (!call || call->getCalledFunction() != &function ||
+          origin(call->getFunction()->getMetadata("ebpfos.component.entry-only")) != symbol) {
+        errs() << "private implementation escapes its entry: " << function.getName() << '\n'; return false;
+      }
+      calls.push_back(call);
+    }
+    for (CallBase *call : calls) {
+      InlineFunctionInfo info;
+      auto result = InlineFunction(*call, info);
+      if (!result.isSuccess()) {
+        errs() << "cannot fold private entry implementation: " << function.getName()
+               << ": " << result.getFailureReason() << '\n'; return false;
+      }
+    }
+    folded.push_back(&function);
+  }
+  for (Function *function : folded) function->eraseFromParent();
+  return true;
+}
+
 static bool compiledEntries(Module &source, const std::set<std::string> &members,
                             const std::set<std::string> &exports,
                             std::set<std::string> &entries) {
@@ -832,7 +886,8 @@ static bool sameABI(FunctionType *left, CallingConv::ID cc, AttributeList attrs,
 }
 
 static std::unique_ptr<Module> readUnits(LLVMContext &context,
-                                       const std::set<std::string> &members) {
+                                       const std::set<std::string> &members,
+                                       std::set<std::string> &entryOnly) {
   std::ifstream input(Units);
   if (!input) { errs() << "cannot read units table\n"; return nullptr; }
   std::string line;
@@ -869,8 +924,9 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     SMDiagnostic error;
     auto unit = parseIRFile(path, error, context);
     if (!unit) { error.print("component unit", errs()); return nullptr; }
+    if (!prepareEntryImplementations(*unit, {symbol}, entryOnly)) return nullptr;
     auto *root = unit->getFunction(symbol);
-    if (!root || root->isDeclaration()) {
+    if ((!root || root->isDeclaration()) && !(CompiledEntries && entryOnly.count(symbol))) {
       errs() << "missing unit root definition: " << symbol << '\n'; return nullptr;
     }
     // Each member's authoritative body is its own cached unit, never a copied
@@ -1029,8 +1085,10 @@ int main(int argc, char **argv) {
   }
   if (names.empty()) { errs() << "empty component\n"; return 1; }
   SMDiagnostic error;
-  auto source = Units.empty() ? parseIRFile(Input, error, context) : readUnits(context, names);
+  std::set<std::string> entryOnly;
+  auto source = Units.empty() ? parseIRFile(Input, error, context) : readUnits(context, names, entryOnly);
   if (!source) { if (Units.empty()) error.print(argv[0], errs()); return 1; }
+  if (Units.empty() && !prepareEntryImplementations(*source, names, entryOnly)) return 1;
   if (!restoreMemberCalls(*source, names, nativeAddresses)) return 1;
   if (!Inventory.empty()) {
     std::error_code ec;
@@ -1086,6 +1144,21 @@ int main(int argc, char **argv) {
   if (CompiledEntries) {
     std::set<std::string> exports;
     if (!plan.exports(Component, exports) || !compiledEntries(*source, names, exports, entries)) return 1;
+    for (Function &function : *source) {
+      if (!names.count(function.getName().str()) && !entries.count(function.getName().str())) continue;
+      for (Instruction &instruction : instructions(function))
+        if (auto *call = dyn_cast<CallBase>(&instruction))
+          if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()))
+            if (entryOnly.count(callee->getName().str())) {
+              errs() << "entry-only member has ordinary caller: " << callee->getName() << '\n'; return 1;
+            }
+    }
+    for (const auto &symbol : entryOnly) {
+      if (!exports.count(symbol)) {
+        errs() << "entry-only member must be an export: " << symbol << '\n'; return 1;
+      }
+      names.erase(symbol);
+    }
   }
   names.insert(entries.begin(), entries.end());
   std::set<std::string> statics;
@@ -1488,7 +1561,8 @@ int main(int argc, char **argv) {
       StringRef symbol = entrySource(*function);
       if (symbol.empty()) symbol = function->getName();
       table << symbol << '\t' << name << '\t'
-            << (statics.count(symbol.str()) ? "static" : "global") << '\n';
+            << (entryOnly.count(symbol.str()) ? "entry_context" :
+                statics.count(symbol.str()) ? "static" : "global") << '\n';
     }
     table.flush();
     if (table.has_error()) { errs() << "entry table write failed\n"; return 1; }

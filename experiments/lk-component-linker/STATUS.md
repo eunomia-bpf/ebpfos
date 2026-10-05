@@ -6,6 +6,39 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Resumable C++ units (2026-10-05)
+
+P's actual loop pass deletes the native-ABI source function after moving its
+checkpointed implementation behind the entry. LK previously refused that unit
+with `missing unit root definition: retry`; raw failure is retained in
+`results/lk-cpp-resumable-20261005/before/`. P now supplies structured LLVM records
+for the entry-only source and private implementation. LK folds only that compiler
+helper with LLVM's ordinary inliner, preserves the checkpoint services and entry
+contract, and reports `entry_context` instead of an independent global member.
+Other source members retain global/static non-inlined policy. Ordinary callers
+and non-export placement refuse: they cannot propagate a yielded result to L1.
+
+Clang/LLVM 18.1.3 controls use the real C++ entry, slot and loop passes: two linked
+entries, 224 host native differential cases over 1/63/64/65/128/129/1024 iterations,
+final-only results, whole-module and already-inlined unit inputs, ordinary-caller
+refusal and normal BPF codegen pass. Existing unit/entry/manifest controls and P's
+3,000 native cases also pass. Raw `results/lk-cpp-resumable-20261005/after/` and
+`loop-native.log`. **Resumable KVM admission/re-entry remains unmeasured.**
+
+The existing scalar slot fixture was rerun on the unchanged S image, four vCPUs,
+Linux 7.1.8 **#43**, LLVM 18.1.3 and libbpf v1.8. Raw
+`results/lk-cpp-resumable-20261005/slots-kvm/` includes logs and `summary.json`.
+**2 active / 6 cumulative programs; 3 admitted/executed fixture members (3 global /
+0 static); duplication 4/3; initial verification 1,580 us / all epochs 3,992 us.**
+Replacement/rollback pass. TSC stays selected; 31 samples after two warmups give
+medians **2.77 ns native / 18.75 ns owned L1 / 18.48 ns caller-held RCU**, including
+the body and clock/loop amortization. No isolated intra/cross-component cost or
+dynamic placement result. **BusyBox composed count/gain zero.** M2's current
+13-candidate compiler checkpoint has no completed canonical guest; this handoff
+does not fix its dominant unavailable-import-authority cluster. No deleted Python
+generator was restored or called. The previous scalar run's raw console also
+shows #43; the earlier #41 build label below was incorrect and is corrected.
+
 ## C++ scalar entries through L1 in KVM (2026-10-05)
 
 I's committed scalar slot emitter exposed two linking bugs. Merging licenses as
@@ -21,7 +54,7 @@ measurement body, not Linux-function substitution. The new C runner requires
 accepted kernel BTF, seals/publishes both entries as one two-role bundle, and
 calls it through S's existing native L1 slot device. It changes no kernel code.
 
-Four-vCPU/3-GiB KVM, **Linux 7.1.8 #41**, Clang/LLVM **18.1.3**, loading libbpf
+Four-vCPU/3-GiB KVM, **Linux 7.1.8 #43**, Clang/LLVM **18.1.3**, loading libbpf
 **v1.8** (host-open control uses system libbpf 1.3). Image SHA-256
 `9326bffde436e8dbe13652083b94e1cbad21a2f5f8a2339f890fa4a19e6ccaf7`.
 Raw: `results/lk-cpp-slots-20261005/kvm-reload/`, failures under the same run's
