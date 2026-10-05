@@ -71,6 +71,13 @@ def terminal(case):
                 "incompatible" in line or "not found" in line):
             return "libbpf_load", line
     for line in reversed(lines):
+        if line.startswith("libbpf: prog ") and \
+                "failed to find kernel BTF type ID" in line:
+            # A typed entry can compile even when its attachment target has
+            # no FUNC in this image. Preserve that cause, rather than the
+            # later generic object-load cleanup message. No verifier ran.
+            return "libbpf_load", line
+    for line in reversed(lines):
         if line.startswith("libbpf:") and any(word in line for word in
                 ("failed", "unsupported", "incompatible")) and \
                 "failed (-22) to create BPF token" not in line:
@@ -90,6 +97,8 @@ def classify(kind, message, origin):
         if "bad map relo" in message:
             return "c", "bad_native_data_relocation", "native global or section relocation", "I"
         return "c", "libbpf_open_other", "ELF/BTF object open", "I"
+    if kind == "libbpf_load" and "failed to find kernel BTF type ID" in message:
+        return "c", "missing_entry_btf", "typed entry target has no matching image BTF FUNC", "F"
     if kind != "verifier":
         return "c", "libbpf_load_or_diagnostic", "loader or interrupted guest diagnostic", "I"
     if ("calling kernel function " in message or
