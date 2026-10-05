@@ -15,8 +15,8 @@ typedef uint8_t u8;
 #include "koperation_opcode.generated.h"
 
 struct intrinsic_result {
-  uint64_t first, serial, last, seed, cr0, cr2, cr3, cr4, flags;
-  uint32_t aux, completed, seed_valid;
+  uint64_t first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed;
+  uint32_t aux, completed, seed_valid, asm_seed_valid;
 };
 
 static uint64_t ordered_tsc(void)
@@ -96,7 +96,9 @@ static int check_jit(int fd)
   int failed = 0;
   for (unsigned n = 0; n < count; ++n) {
     printf("INTRINSIC_JIT_%s_HITS=%u\n", labels[n], hits[n]);
-    if (hits[n] != (indices[n] == EBPFOS_KOP_OPCODE_RDTSC ? 2 : 1)) failed = 1;
+    unsigned expected = indices[n] == EBPFOS_KOP_OPCODE_RDTSC ||
+                        indices[n] == EBPFOS_KOP_OPCODE_RDSEED64 ? 2 : 1;
+    if (hits[n] != expected) failed = 1;
   }
   free(code);
   return failed;
@@ -144,7 +146,7 @@ int main(int argc, char **argv)
   int fd = bpf_program__fd(program);
   int map = bpf_object__find_map_fd_by_name(object, "observations");
   if (map < 0 || check_jit(fd)) return 1;
-  unsigned seed_successes = 0;
+  unsigned seed_successes = 0, asm_seed_successes = 0;
   for (unsigned cpu = 0; cpu < 4; ++cpu) {
     cpu_set_t affinity;
     CPU_ZERO(&affinity); CPU_SET(cpu, &affinity);
@@ -160,6 +162,7 @@ int main(int argc, char **argv)
       uint64_t after = ordered_tsc();
       if (rc || run.retval || bpf_map_lookup_elem(map, &key, &observed) ||
           observed.completed != 1 || observed.aux != aux || observed.seed_valid > 1 ||
+          observed.asm_seed_valid > 1 ||
           !(observed.flags & (1ULL << 1)) ||
           (observed.cr0 & 0x80000001ULL) != 0x80000001ULL ||
           !observed.cr3 || !(observed.cr4 & (1ULL << 5)) ||
@@ -174,10 +177,12 @@ int main(int argc, char **argv)
         return 1;
       }
       seed_successes += observed.seed_valid;
+      asm_seed_successes += observed.asm_seed_valid;
     }
     printf("INTRINSIC_CPU_PASS=%u rounds=16\n", cpu);
   }
   printf("INTRINSIC_RDSEED_SUCCESSES=%u/64\n", seed_successes);
+  printf("ASM_RDSEED_SUCCESSES=%u/64\n", asm_seed_successes);
   if (reject_scalar_pointer(argv[1], log)) return 1;
   printf("INTRINSIC_PASS executions=64\n");
   bpf_object__close(object);

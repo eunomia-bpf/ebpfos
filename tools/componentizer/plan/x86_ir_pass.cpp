@@ -784,13 +784,22 @@ static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly) {
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
-  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
+  const koperation_data::OpcodeRecipe *recipe = nullptr;
+  auto inspect = [&](const MCInst &instruction, const MCInstrInfo &info,
+                     const MCRegisterInfo &registerInfo, MCContext &context,
+                     const MCSubtargetInfo &subtarget, const Target &target) {
+    if (instruction.getFlags() || instruction.getNumOperands() != 1 ||
+        !instruction.getOperand(0).isReg() ||
+        StringRef(registerInfo.getName(instruction.getOperand(0).getReg())) != "RAX")
+      return;
+    auto emitter = std::unique_ptr<MCCodeEmitter>(target.createMCCodeEmitter(info, context));
+    auto binding = koperation_data::bindMCInstruction(instruction, info, *emitter, subtarget);
+    if (!binding) { consumeError(binding.takeError()); return; }
+    recipe = *binding;
+  };
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes, inspect) ||
       instructions.size() != 1 ||
-      opcodes->getName(instructions[0].getOpcode()) != "RDSEED64r" ||
-      instructions[0].getFlags() || instructions[0].getNumOperands() != 1 ||
-      !instructions[0].getOperand(0).isReg() ||
-      StringRef(registers->getName(instructions[0].getOperand(0).getReg())) !=
-          "RAX")
+      !recipe || StringRef(recipe->id) != "RDSEED64")
     return false;
   return true;
 }

@@ -433,6 +433,55 @@ define { i64, i32 } @fixture() {
             self.assertIn('call { i64, i32 } @llvm.x86.rdseed.64()',
                           run('p-x86-lower', 'non-x86.ll'))
 
+    def test_rdseed_asm_catalog_preserves_value_and_carry_contract(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+define { i8, i64 } @fixture(i64 %input) {
+  %a = call { i8, i64 } asm sideeffect "rdseed $1", "={@ccc},=r,~{flags}"()
+  %extra = call { i8, i64 } asm sideeffect "rdseed $1; nop", "={@ccc},=r,~{flags}"()
+  %random = call { i8, i64 } asm sideeffect "rdrand $1", "={@ccc},=r,~{flags}"()
+  %wrong = call { i8, i64 } asm sideeffect "rdseed %r11", "={@ccc},=r,~{flags}"()
+  %narrow = call { i8, i64 } asm sideeffect "rdseed %ax", "={@ccc},=r,~{flags}"()
+  %zero = call { i8, i64 } asm sideeffect "rdseed $1", "={@ccz},=r,~{flags}"()
+  %arg = call { i8, i64 } asm sideeffect "rdseed $1", "={@ccc},=r,r,~{flags}"(i64 %input)
+  %small = call { i8, i32 } asm sideeffect "rdseed $1", "={@ccc},=r,~{flags}"()
+  ret { i8, i64 } %a
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-rdseed-asm-catalog-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            def run(passes, name):
+                output = out/name
+                result = subprocess.run(['opt', '-load-pass-plugin='+str(PLUGIN),
+                                         '-passes='+passes+',verify', '-S', str(module),
+                                         '-o', str(output)], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return output.read_text()
+            self.assertIn('"rdseed $1", "={@ccc},=r,~{flags}"()',
+                          run('p-x86-lower', 'unbound.ll'))
+            env['P_X86_KOP_RDSEED64_BTF_ID'] = '129'
+            run('p-x86-inventory', 'inventory.ll')
+            self.assertEqual([row.split('\t',1)[0] for row in
+                              (out/'ready.tsv').read_text().splitlines()], ['0'])
+            lowered = run('p-x86-lower', 'lowered.ll')
+            self.assertEqual(lowered.count('.byte 0x85,0x40'), 1)
+            for instruction in ['alloca i8', 'store i8 0', 'load i8',
+                                'insertvalue { i8, i64 }']:
+                self.assertIn(instruction, lowered)
+            for form in ['rdseed $1; nop', 'rdrand $1', 'rdseed %r11', 'rdseed %ax']:
+                self.assertIn('"'+form+'"', lowered)
+            self.assertIn('"rdseed $1", "={@ccz},=r,~{flags}"()', lowered)
+            self.assertIn('"={@ccc},=r,r,~{flags}"(i64 %input)', lowered)
+            self.assertIn('call { i8, i32 } asm sideeffect "rdseed $1"', lowered)
+
     def test_pushf_catalog_requires_a_balanced_64_bit_pair(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"

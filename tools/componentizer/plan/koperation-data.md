@@ -104,7 +104,8 @@ flags, CR0/2/3/4 reads and a scalar-address INVLPG on four guest
 CPUs, plus a balanced PUSHF64/POP64r RFLAGS read and rejection of a cache
 call with a scalar address. The RFLAGS result must retain architectural
 reserved bit 1; the fixture makes no assumption about the interrupt flag.
-Native byte
+Both the RDSEED intrinsic and assembly value/carry form execute through the
+same recipe, with separate reported success counts. Native byte
 matches consume the longest complete recipe, so CLFLUSHOPT's CLFLUSH suffix
 is not counted twice. It neither
 rewrites the ELF nor substitutes hand-built BPF for the compiled fixture.
@@ -154,6 +155,14 @@ stack-balance checks establish its source contract. No register normalization
 is needed for PUSHF64. Standalone pushes, POPF64 restores, 16-bit pushes,
 wrong pop destinations and extra instructions remain unbound. The catalog's
 standalone `modeled_stack_push` requirement remains visible.
+
+The RDSEED64 assembly binder uses the same live `bindMCInstruction` API.
+It requires the nullary `{i8 carry, i64 value}` source ABI, carry-flag output,
+one register output and one instruction. Its constraint-bound RAX encoding
+selects the shared RDSEED64 recipe. Narrow operands/results, RDRAND, wrong
+flag outputs or destination registers, unexpected inputs and extra
+instructions remain unbound. The initialized byte output slot, aggregate
+reconstruction and existing L1 RDSEED feature guard are unchanged.
 
 For a built-in snapshot with this header, `whole_kernel/run.py` now runs
 `p-x86-koperation-data,verify` on the input module automatically, placing the

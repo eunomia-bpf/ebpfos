@@ -1656,3 +1656,37 @@ Fresh paired canonical form and ready records are identical; this landing
 changes no source eligibility. No full canonical admission or composed run
 was repeated. Measured BusyBox movement: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## RDSEED assembly consumes the shared MC catalog (2026-10-05)
+
+The RDSEED64 assembly binder now selects its descriptor through the C++
+`bindMCInstruction` API while the parser context is live, sharing the catalog
+used by the LLVM intrinsic binding. The nullary value/carry aggregate,
+constraint-bound RAX output, one-instruction requirement, initialized byte
+slot and existing L1 CPU feature guard remain unchanged. No descriptor or
+kernel data changed; no deleted Python generator was restored or called.
+
+Fifteen host tests pass: fourteen data/intrinsic tests and the existing
+assembly RDSEED regression. The new test checks readiness/lowering agreement
+and rejects RDRAND, narrow operands/results, wrong destination registers or
+flag outputs, extra instructions and unexpected inputs. Missing image IDs
+leave the original assembly operation intact.
+
+The actual C fixture now includes both LLVM-intrinsic and assembly RDSEED
+calls. It lowers sixteen sites with `changed=16 unmapped=0`, passes stock
+verification and executes 64 times (16 per CPU) in four-vCPU KVM. JIT bytes
+match all thirteen native sequences, with two RDSEED64 emissions. Each call
+reports 64/64 successful samples, with success values restricted to 0/1;
+this is bounded execution evidence, not an entropy-quality proof. Existing
+timestamp, AUX, RFLAGS and CR-state observations pass. The scalar-address
+cache fixture remains rejected before execution
+(`R1 type=scalar expected=fp`, load rc -13).
+
+Raw compiler inputs, tests, compressed paired canonical form/ready records,
+compiled object and guest output: `results/q-kop-rdseed-asm-catalog-20261005/`.
+Compiler LLVM 18.1.3; unchanged Linux 7.1.8+ image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Fresh paired canonical form and ready records are identical; this landing
+changes no source eligibility. No full canonical admission or composed run
+was repeated. Measured BusyBox movement: **roots unblocked +0,
+admissions +0, composed functions +0**.
