@@ -1,6 +1,80 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "slot-body.h"
-#ifdef S_SLOT_TYPED_EXPORT
+#ifdef S_SLOT_OWNED_RETURN
+struct frame { unsigned long long args[12]; };
+struct task_struct {} __attribute__((preserve_access_index));
+struct bpf_map {};
+struct bpf_prog_aux {};
+struct owned_result { struct task_struct __attribute__((btf_type_tag("kptr"))) *value; };
+struct {
+    int (*type)[6];
+    int (*max_entries)[1];
+    unsigned *key;
+    struct owned_result *value;
+} ebpfos_result __attribute__((section(".maps"), used));
+static void *(*lookup)(void *, const void *) = (void *)1;
+static void *(*kptr_xchg)(void *, void *) = (void *)194;
+static struct task_struct *(*current_task)(void) = (void *)158;
+extern struct task_struct *bpf_task_acquire(struct task_struct *) __attribute__((section(".ksyms")));
+extern void bpf_task_release(struct task_struct *) __attribute__((section(".ksyms")));
+extern void bpf_ebpfos_component_pointer_result(struct bpf_map *, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
+extern void bpf_ebpfos_component_fault(int) __attribute__((section(".ksyms")));
+extern void bpf_s_slot_hold(void) __attribute__((section(".ksyms")));
+extern int bpf_s_slot_step_read(void *, unsigned, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
+extern void bpf_s_slot_step_save(const void *, unsigned, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
+__attribute__((section("fentry/s_slot_owned_return_body"), used)) int s_slot_program(struct frame *ctx)
+{
+    volatile unsigned result_type = __builtin_btf_type_id(*(struct task_struct *)0, 0);
+    (void)result_type;
+    unsigned key = 0;
+    struct owned_result *result = lookup(&ebpfos_result, &key);
+    if (!result) return 0;
+    for (unsigned i = 0; i <
+#ifdef S_SLOT_OWNED_RECAPTURE
+        2
+#else
+        1
+#endif
+        ; ++i) {
+        /* A tracing context argument is borrowed, not KF_RCU/trusted.
+         * Stock current_task supplies the acquire service's required root.
+         * The native diagnostic caller passes exactly its current task.
+         */
+        struct task_struct *task = current_task();
+#ifndef S_SLOT_OWNED_BORROWED
+        task = (int)ctx->args[1] ? bpf_task_acquire(task) : (void *)0;
+#endif
+#ifdef S_SLOT_OWNED_LEAK
+        if (task) return 0;
+#else
+        /* OBJ_RELEASE requires a proven non-null reference. NULL results
+         * need no store: the native invocation cleared the channel first.
+         */
+        if (task) {
+            struct task_struct *old = kptr_xchg(&result->value, task);
+            if (old) bpf_task_release(old);
+        }
+#endif
+#ifndef S_SLOT_OWNED_OMIT
+        bpf_ebpfos_component_pointer_result((void *)&ebpfos_result, (void *)0);
+#endif
+    }
+#ifdef S_SLOT_OWNED_FAULT
+    bpf_ebpfos_component_fault(-5);
+#endif
+#ifdef S_SLOT_OWNED_HOLD
+    bpf_s_slot_hold();
+#endif
+#ifdef S_SLOT_OWNED_STEP
+    unsigned saved = 0;
+    if (!bpf_s_slot_step_read(&saved, sizeof(saved), (void *)0)) {
+        saved = 1;
+        bpf_s_slot_step_save(&saved, sizeof(saved), (void *)0);
+    }
+#endif
+    return 0;
+}
+#elif defined(S_SLOT_TYPED_EXPORT)
 struct frame { unsigned long long args[12]; };
 extern void bpf_s_slot_hold(void) __attribute__((section(".ksyms")));
 extern void bpf_ebpfos_component_fault(int) __attribute__((section(".ksyms")));

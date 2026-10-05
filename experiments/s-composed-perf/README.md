@@ -17,6 +17,83 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Stock-referenced results under the native lease (2026-10-05)
+
+Kernel **`c58c6a6dc`** extends the checked result channel to stock referenced
+kptrs. Publication requires the native prototype's exact kernel BTF STRUCT
+and the destructor already recorded by stock kptr metadata. The program
+transfers a proven reference with `bpf_kptr_xchg`; the same result service
+moves it into the logical invocation. L1 releases omitted captures,
+overwritten captures, abandoned step results and faulted results while their
+program/map epoch lease is still held. Only exit zero transfers the final
+reference to the native caller. The old context-only API rejects this owned
+channel because it lacks the separate fault status. No verifier analysis,
+return rule, budgets or bytecode are changed; no pointer becomes a BPF scalar.
+
+**R / I handoff:** the full-signature native lease and fault path were already
+pushed in `de109b8a1` / `4a73cdb32`. Use the same enter/native-C-call/exit
+sequence for this channel. Exit one or a negative exit abandons its pointer:
+never dereference or release that returned value. Generate opaque call
+storage from the **matching runtime BTF**, since the owned-result scope adds
+storage. [Runtime binding details](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+give the load, seal, publication and binding recipe. I's **`6d95cf35` /
+`428600c3`** C++ publisher now emits borrowed-pointer context roots and keeps
+their reachable pointer-returning helpers static. Its emitted fixture passes
+stock verification and 4,000 native pointer/NULL calls with rebind and
+separate fault status with fresh-admission rollback in KVM
+(`results/i-pointer-entry-20261005/native-kvm/`). Referenced-channel emission
+is still pending; this kernel step does not claim that compiler work.
+
+**Four-vCPU/3-GiB KVM:** passing **`results/s-owned-pointer-entry-20261005/run-d/`**,
+Linux **7.1.8 #59**, LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO.
+**39 positive fixture loads** (31 → 39), zero ordinary load/attach failures
+or native fallbacks. The new checks cover **6,000 logical calls** across
+pointer/NULL success, omitted capture, EIO fault without replay, repeated
+capture and two-entry continuation. Both task `usage` and `rcu_users` counters
+balance after every call. Three additional calls check a held reference:
+drain **203 ms**, closed gate EAGAIN, stale rollback ESTALE, epoch **7**,
+exactly two old entries and one active old call at publication, then zero
+active leases. All earlier scalar, by-value argument, borrowed pointer,
+context/native lease, step, drain/rebind and seven-call statistics checks pass.
+Stock rejection of a borrowed pointer in a referenced channel and an
+unreleased reference also passes, alongside the three earlier negative cases.
+
+Image SHA-256:
+`4f4fa1185cb9e29c67a90b277817a7be9bae076d0011af5d8648003c6a487c52`.
+`evidence/` holds the verified source snapshots, identities and kernel patch;
+the variant's verifier matches canonical f696. Later live import/field
+authority changes are not covered by this variant. One source/build pair,
+`.build/s-entry-src` / `.build/kernel-s-entry`, was reused; images and IR
+remain outside results. **Per-call cost is deferred because of TSC skew**;
+these samples establish correctness, not a cost improvement over 13–14 ns.
+No clock watchdog override was used.
+
+Failed runs remain intact: `run-a/` rejected a borrowed tracing argument to
+the RCU/trusted acquire service; `run-b/` rejected a possibly-NULL reference
+passed to `bpf_kptr_xchg`; `run-c/` caught my oracle's wrong release domain.
+`bpf_task_acquire` owns `rcu_users`, while `get_task_struct` owns `usage`.
+The corrected oracle uses the stock acquire/release domain. Matching pointer
+BTF types alone does not establish identical native ownership semantics.
+Compiler lowering must preserve that contract; no special function list was
+added to L1.
+
+**Measured movement:** referenced-result native leases become supported;
+diagnostic loads rise by eight. The archived matching **1,031-signature**
+census remains **976 accepted (+0)**; exclusions remain 28 non-struct pointer
+results, nine aggregate returns and 18 missing FUNCs. This is model coverage,
+not a cohort admission or composed count. Latest main-set result is M2's
+**`aa8713b0`**: current pin `4a73cdb32`, **992 functions**, prior-recipe
+intersection **756 emitted / seven admitted**, six roots pending a fresh
+build. The unchanged 784-object control remains seven admissions; the full
+779-object R batch has seven admissions, 350 resolution failures, 421 verifier
+failures and one link failure. Raw:
+`results/m2-repin-4a73-20261005/{r-de109/load/,projection-r-de109/report/}`.
+Those are compatibility loads of prior-image objects, not a matching-image
+compiled BusyBox round. Unified **composed / exercised / native fallbacks
+remain unmeasured**, with no new running-count gain claimed here. The focused
+I PELT result remains **one composed / one exercised**, 60 ordinary BusyBox
+compiled calls, zero workload fallbacks and identical output.
+
 ### Checked context roots through the native lease (2026-10-05)
 
 Kernel **`4a73cdb32`** removes the native lease's EPROTOTYPE exclusion for

@@ -7,6 +7,7 @@
 #include <linux/ebpfos_entry.h>
 #include <linux/ebpfos_typed.h>
 #include <linux/slab.h>
+#include <linux/sched/task.h>
 /* Frozen 71f4446a9 implementation, renamed by the normal C compiler. */
 int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
                          const void *, u32 *);
@@ -34,6 +35,12 @@ static u64 (*aggregate_call)(u64, u64, u64, u64, u64, struct s_native_pair, u64)
 struct s_native_object { u64 value; };
 static u64 (*pointer_call)(struct s_native_object *, s32);
 static struct s_native_object *(*pointer_return_call)(struct s_native_object *, s32);
+struct task_struct *s_slot_owned_return_body(struct task_struct *task, s32 choose);
+noinline struct task_struct *s_slot_owned_return_body(struct task_struct *task, s32 choose)
+{
+    if (!choose) return NULL;
+    return refcount_inc_not_zero(&task->rcu_users) ? task : NULL;
+}
 struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object, s32 choose);
 noinline struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object, s32 choose)
 {
@@ -133,6 +140,61 @@ static int lease_shape_check(unsigned cmd)
         error = ebpfos_component_typed_exit(call);
         if (error) break;
         if (!equal) { error = -EILSEQ; break; }
+    }
+    kfree(call);
+    return error;
+}
+
+static int owned_pointer_check(unsigned mode)
+{
+    struct btf *btf = bpf_get_btf_vmlinux();
+    struct ebpfos_executor_root_slot *slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT + 5);
+    int id = btf_find_by_name_kind(btf, "s_slot_owned_return_body", BTF_KIND_FUNC);
+    int storage = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
+    struct ebpfos_component_call *call;
+    int error = 0;
+
+    if (id < 0 || storage < 0) return -ENOENT;
+    call = kzalloc(btf_type_by_id(btf, storage)->size, GFP_KERNEL);
+    if (!call) return -ENOMEM;
+    for (unsigned n = 0; n < (mode == 6 ? 1 : 1000); n++) {
+        unsigned before = refcount_read(&current->usage);
+        unsigned rcu_before = refcount_read(&current->rcu_users);
+        struct task_struct *actual;
+        void *entry;
+        s32 choose = mode == 6 ? 1 : n % 2;
+        unsigned steps = 0;
+
+        error = ebpfos_component_typed_enter(slot, S_SLOT_ROLE, id, call, &entry);
+        if (error) break;
+        do {
+            actual = ((struct task_struct *(*)(struct task_struct *, s32))entry)(current, choose);
+            error = ebpfos_component_typed_exit(call);
+            ++steps;
+        } while (error == 1);
+        /* Negative exit owns and releases the result; never dereference,
+         * release or replay that abandoned native return value.
+         */
+        if (mode == 2) {
+            if (error != -EIO) { error = -EILSEQ; break; }
+            error = 0;
+        } else {
+            if (error) break;
+            struct task_struct *expected = mode == 1 ? NULL :
+                s_slot_owned_return_body(current, choose);
+            bool equal = actual == expected && !error && steps == (mode == 4 ? 2 : 1);
+            if (expected) put_task_struct_rcu_user(expected);
+            if (actual) put_task_struct_rcu_user(actual);
+            if (!equal) { error = -EILSEQ; break; }
+        }
+        if (refcount_read(&current->usage) != before ||
+            refcount_read(&current->rcu_users) != rcu_before) {
+            pr_err("S_SLOT_OWNED_REF_FAIL mode=%u call=%u usage_before=%u usage_after=%u rcu_before=%u rcu_after=%u\n",
+                mode, n, before, refcount_read(&current->usage), rcu_before,
+                refcount_read(&current->rcu_users));
+            error = -EUCLEAN;
+            break;
+        }
     }
     kfree(call);
     return error;
@@ -317,6 +379,11 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     int error = 0;
     struct ebpfos_component_call *typed_call = NULL;
     int native_id = 0;
+
+    if (cmd == S_SLOT_OWNED_POINTER_CHECK) {
+        if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;
+        return owned_pointer_check(sample.mode);
+    }
 
     if (cmd == S_SLOT_LEASE_AGGREGATE_CHECK || cmd == S_SLOT_LEASE_POINTER_CHECK ||
         cmd == S_SLOT_LEASE_POINTER_RETURN_CHECK)

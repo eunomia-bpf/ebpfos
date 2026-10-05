@@ -87,10 +87,11 @@ Direct-global-export publication supports the stock x86 subprogram C ABI
 with scalar/void results. Stock global BPF returns prohibit pointer results;
 a matching pointer declaration alone cannot authorize scalar bits as a native
 pointer. Pointer and aggregate returns remain exclusions for that direct-global
-form. Checked context roots support borrowed struct-pointer results through
-the stock typed kptr channel below. This does not implement struct_ops-style
-reference transfer: the stock struct_ops return rule requires a matching,
-unmodified **referenced** kptr, not an ordinary borrowed native pointer. Tail-call
+form. Checked context roots support borrowed and stock-referenced struct-pointer
+results through the typed kptr channel below. Referenced transport lands in
+kernel `c58c6a6dc`; it consumes a stock-verified kptr reference, not a scalar
+address or a pointer-returning global export. The stock struct_ops R0 return
+rule still requires a matching, unmodified **referenced** kptr. Tail-call
 hidden registers, arena main-entry setup, exception frames and CFI require
 other entry support and are also excluded here. Compiler type preservation
 is broader than stock code generation, admission and execution; report each
@@ -135,6 +136,11 @@ eight-byte-aligned opaque call storage sized from the matching runtime BTF's
 with the original native prototype, then always call typed exit. Exit status
 one repeats that same typed entry under the retained lease; zero completes;
 a negative status is a separate fault, even if the C return value is nonzero.
+For a referenced pointer result, only exit zero transfers ownership to the
+native caller. Discard the returned value on exit one or a negative exit;
+L1 releases it, so the caller must neither dereference nor release it. Rebuild
+opaque call storage from the matching runtime BTF when changing images; the
+referenced-result scope adds storage to `ebpfos_component_call`.
 Do not publish a caller-supplied JIT address or call it outside this lease.
 Publication-owned marshalling entries retire with their bundles after the
 RCU grace period; a native caller still in an old thunk retains that bundle
@@ -229,9 +235,35 @@ every entry, including step re-entry. The scalar result service is excluded
 for pointer-return prototypes, and this pointer service is excluded for
 scalar and raw-context providers. No scalar bits become pointer authority.
 
-Only borrowed/unreferenced struct pointers are supported here. Their lifetime
-remains the native caller/contract's responsibility; refcounted ownership
-transfer, non-struct pointers and aggregate results remain explicit exclusions.
+Borrowed pointer lifetime remains the native caller/contract's responsibility.
+For a **stock-referenced** result, use the same map shape with `kptr` instead
+of `kptr_untrusted`. The field must resolve to the native return's exact
+kernel BTF STRUCT and its stock registered destructor. Local BPF allocations
+and per-CPU kptr objects are excluded. Transfer a proven non-NULL reference
+into the field with stock `bpf_kptr_xchg`, releasing any old reference, then
+call the same pointer-result service. A NULL result needs no store because
+the invocation starts with a cleared channel. Stock verification checks the
+reference, zero offset, exact type and reference consumption; no verifier
+return or leak rule is changed.
+
+L1 retains the captured reference under the invocation's epoch lease. It
+releases an overwritten result, omitted capture, abandoned step result or
+faulted result through the map's existing destructor, before ending the
+lease. Only fault-free typed exit transfers the final reference to the native
+caller. The legacy context-only call API rejects referenced channels because
+it cannot commit that separate fault status. Four-vCPU KVM proof-of-execution:
+`results/s-owned-pointer-entry-20261005/run-d/`, 39 positive fixture loads,
+6,000 logical owned-result calls and held-reference drain/rebind/rollback,
+with balanced task `usage` and `rcu_users` counters. This is a bounded check,
+not a proof over all interleavings.
+
+The compiler must preserve the native ownership contract as well as the
+type. An observed fixture error paired `bpf_task_acquire`'s `rcu_users`
+reference with `put_task_struct`'s `usage` release; matching `task_struct`
+BTF alone does not equate these domains. The corrected oracle pairs that
+stock reference with `put_task_struct_rcu_user`. I's current C++ emitter
+produces borrowed channels; referenced-channel generation remains pending.
+Non-struct pointers and aggregate results remain explicit exclusions.
 This is diagnostic marshalling support callable through the native lease API;
 it is not a direct-global pointer export or completed C++ cohort generation.
 
@@ -250,7 +282,7 @@ until I emits and checks their context entries in the same compilation round.
 
 Faults after execution starts are not pre-entry errors. In particular, a
 native replay after partial effects can duplicate them. The compiler's
-`bpf_ebpfos_component_fault(s32)` integration remains outstanding; do not call
+`bpf_ebpfos_component_fault(s32)` integration is described above; do not call
 it a successful result or automatically replay a faulting program. This entry
 change does not establish a new composed cohort count. Current KVM evidence
 and limitations are recorded in

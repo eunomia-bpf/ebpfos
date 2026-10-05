@@ -49,4 +49,5 @@ struct s_slot_model {
 #define S_SLOT_LEASE_AGGREGATE_CHECK _IO('S', 26)
 #define S_SLOT_LEASE_POINTER_CHECK _IO('S', 27)
 #define S_SLOT_LEASE_POINTER_RETURN_CHECK _IO('S', 28)
+#define S_SLOT_OWNED_POINTER_CHECK _IOWR('S', 29, struct s_slot_sample)
 #endif

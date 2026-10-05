@@ -306,6 +306,77 @@ static void pointer_result_negative(void)
     negative_load("/pointer-return-stack.o", "invalid kptr access", "stack");
     negative_load("/pointer-return-forged.o", "kptr", "forged");
 }
+static void *owned_hold_thread(void *unused)
+{
+    (void)unused;
+    pin(2);
+    struct s_slot_sample request = {.mode = 6};
+    require(!ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request), "held owned return reference");
+    return NULL;
+}
+static pthread_t owned_hold_start(void)
+{
+    pthread_t thread;
+    require(!pthread_create(&thread, NULL, owned_hold_thread, NULL), "owned hold thread");
+    uint64_t deadline = now() + 2000000000;
+    uint32_t state;
+    do {
+        require(!ioctl(device, S_SLOT_HOLD_STATE, &state), "owned hold state");
+        require(now() < deadline, "owned hold timeout");
+    } while (state != 1);
+    return thread;
+}
+static void owned_pointer_calls(void)
+{
+    const char *paths[] = {"/owned-return.o", "/owned-omit.o", "/owned-fault.o",
+        "/owned-recapture.o", "/owned-step.o"};
+    for (unsigned mode = 0; mode < 5; mode++) {
+        struct provider p = load(paths[mode], 1);
+        require(!publish_at(&p, S_SLOT_OBJECT + 5, mode, mode + 1), "owned pointer publish");
+        struct s_slot_sample request = {.mode = mode};
+        require(!ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request),
+                "owned pointer identity, NULL and balanced native task references");
+        struct ebpfos_ioc_admission_runtime_info counted = info(&p);
+        require(counted.invocation_entries == 1000 && !counted.active_invocations,
+                "owned pointer logical invocation accounting");
+        printf("S_SLOT_OWNED_POINTER_PASS mode=%u calls=1000 null_result=1 refcount_balanced=1 active=0 fallbacks=0\n", mode);
+    }
+    struct provider stale = load("/owned-return.o", 1);
+    require(publish_at(&stale, S_SLOT_OBJECT + 5, 4, 6) == -1 && errno == ESTALE,
+            "owned pointer stale publication rollback");
+    struct s_slot_sample request = {.mode = 4};
+    require(!ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request), "owned step route retained after stale publish");
+    struct ebpfos_ioc_admission_runtime_info counted = info(&stale);
+    require(!counted.invocation_entries && !counted.active_invocations, "stale owned provider never executes");
+    puts("S_SLOT_OWNED_ROLLBACK_PASS calls=1000 epoch=5 stale=ESTALE refcount_balanced=1 active=0");
+    struct provider hold = load("/owned-hold.o", 1), next = load("/owned-return.o", 1);
+    require(!publish_at(&hold, S_SLOT_OBJECT + 5, 5, 6), "owned hold publish");
+    pthread_t thread = owned_hold_start();
+    struct ebpfos_ioc_root_quiesce quiesce = {.object_id = S_SLOT_OBJECT + 5, .expected_epoch = 6};
+    uint64_t start = now();
+    require(!ioctl(ctl, EBPFOS_IOC_ROOT_QUIESCE, &quiesce), "owned drain");
+    uint64_t drain_ns = now() - start;
+    require(!pthread_join(thread, NULL) && drain_ns > 150000000, "owned held call drains");
+    request.mode = 6;
+    require(ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request) == -1 && errno == EAGAIN,
+            "owned closed gate enters no program");
+    require(!ioctl(ctl, EBPFOS_IOC_ROOT_RESUME), "owned gate reopen");
+    thread = owned_hold_start();
+    require(publish_at(&next, S_SLOT_OBJECT + 5, 5, 7) == -1 && errno == ESTALE,
+            "owned active-call stale rollback");
+    require(!publish_at(&next, S_SLOT_OBJECT + 5, 6, 7), "owned rebind under held reference");
+    counted = info(&hold);
+    require(counted.retired_epoch == 7 && counted.active_at_publication == 1 &&
+            counted.entries_at_publication == 2, "owned exact retirement observation");
+    require(!ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request), "owned new route identity");
+    require(!pthread_join(thread, NULL), "owned old reference completes");
+    counted = info(&hold);
+    require(counted.invocation_entries == 2 && !counted.active_invocations, "owned old bundle drained");
+    printf("S_SLOT_OWNED_LIFECYCLE_PASS epoch=7 old_entries=2 active_at_publication=1 drain_ns=%llu closed=EAGAIN rollback=ESTALE refcount_balanced=1 active=0\n",
+           (unsigned long long)drain_ns);
+    negative_load("/owned-borrowed.o", "referenced", "owned-borrowed");
+    negative_load("/owned-leak.o", "Unreleased reference", "owned-leak");
+}
 static void linked_samples(struct provider *p)
 {
     struct bpf_map *map = bpf_object__find_map_by_name(p->object, "slot_timer");
@@ -651,6 +722,7 @@ int main(void)
     aggregate_calls();
     pointer_channel_calls();
     pointer_result_negative();
+    owned_pointer_calls();
     struct provider native_hold = load("/hold.o", 1), native_next = load("/next.o", 1);
     lifecycle(&native_hold, &native_next, 6, 14);
     typed_exports();
