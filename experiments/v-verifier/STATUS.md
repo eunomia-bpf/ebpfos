@@ -91,9 +91,10 @@ terminal. The empty object's `LOAD_RESULT 0` is a class (c) loader result,
 not admission. Its lack of any loadable program is recorded by M2's existing
 source audit.
 
-Compiler form integration was committed and pushed as `81e40e4b`; the ABI
-control/candidate, updated typed cases, and nine-batch full-load evidence are
-in `results/v-type-lowering-20261004/` (compressed in place when complete).
+Compiler form integration was committed and pushed as `81e40e4b`, and the
+ABI fix plus current decision table as `40e7c774`. Raw control/candidate
+objects, compiler snapshots, updated typed cases, and nine-batch full-load
+output are archived in `results/v-type-lowering-20261004.tar.gz`.
 **After the ABI change, selected counts remain 891 compiled / 221 admitted;
 (a)/(b)/(c) 101/56/513, with zero V admission or composed gain.**
 
