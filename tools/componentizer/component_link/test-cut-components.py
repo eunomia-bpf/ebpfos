@@ -61,6 +61,15 @@ def main():
         assert component['exports'][0]['btf'] == types['functions']['foo']
         assert plan['native_candidates'][0]['symbol'] == 'outside'
         assert plan['summary']['per_function_admitted'] == 2
+        # Codegen evidence can select a callee before independent admission;
+        # grouping must not turn its failed per-function verdict into a pass.
+        run(*command, '--cut-selection', 'compiled')
+        all_compiled = json.loads((work / 'derived.json').read_text())['components']
+        assert len(all_compiled) == 1
+        assert all_compiled[0]['member_functions'] == ['foo', 'outside', 'root']
+        assert all_compiled[0]['imports'] == [] and all_compiled[0]['cut_selection'] == 'compiled'
+        assert json.loads((work / 'plan.json').read_text())['summary']['per_function_admitted'] == 2
+        run(*command)  # The admitted-only default is unchanged.
         # Use the compiler-produced manifest directly in the normal linker.
         run(args.linker.resolve(), '--manifest', work / 'derived.json', '--component', 'cut:foo',
             '--units', units, '--native-addresses', work / 'addresses.tsv',
@@ -74,6 +83,16 @@ def main():
         isolated = json.loads((work / 'derived.json').read_text())['components']
         assert len(isolated) == 1 and isolated[0]['member_functions'] == ['foo']
         assert json.loads((work / 'plan.json').read_text())['summary']['per_function_admitted'] == 1
+        run(*command, '--cut-selection', 'compiled')
+        assert json.loads((work / 'derived.json').read_text())['components'][0]['member_functions'] == ['foo', 'outside', 'root']
+        # Compiler-side link failures can precede codegen. Use R's actual
+        # emitted-object column rather than guessing from the stage name.
+        (work / 'coverage.tsv').write_text('function\tfirst_failure_stage\tfirst_failure\tcompiler_emitted\nfoo\tload\tpermission\t1\nroot\tload\ttype\t1\noutside\tlink\tno_object\t0\n')
+        run(*command, '--cut-selection', 'compiled')
+        emitted = json.loads((work / 'derived.json').read_text())['components']
+        assert len(emitted) == 1 and emitted[0]['member_functions'] == ['foo', 'root']
+        summary = json.loads((work / 'plan.json').read_text())['summary']
+        assert summary['per_function_compiled'] == 2 and summary['per_function_admitted'] == 0
         # Completed end-to-end rows have no pending column; only a row that
         # passed the complete pipeline has both failure fields empty.
         (work / 'coverage.tsv').write_text('function\tfirst_failure_stage\tfirst_failure\nfoo\t\t\nroot\tload\targument_type\noutside\topen\tinvalid_object\n')
@@ -91,6 +110,10 @@ def main():
         units.write_text('function\tunit\n')
         failure = run(*command, ok=False)
         assert failure.returncode and 'missing admitted cut unit: foo' in failure.stderr
+        failure = run(*command, '--cut-selection', 'compiled', ok=False)
+        assert failure.returncode and 'missing compiled cut unit: foo' in failure.stderr
+        failure = run(*command, '--cut-selection', 'unknown', ok=False)
+        assert failure.returncode and 'must be admitted or compiled' in failure.stderr
         (args.out / 'derived.json').write_text(json.dumps(generated, indent=2) + '\n')
         (args.out / 'plan.json').write_text(json.dumps(plan, indent=2) + '\n')
     print('LK_CUT_COMPONENTS_HOST_PASS actual native-cut graph, complete source group, native boundary, image BTF exports, unified admission selection, M3 membership retention; KVM unmeasured')

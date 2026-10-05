@@ -1,5 +1,65 @@
 # LK component linker status (2026-10-05)
 
+## Cut groups can precede per-function admission (2026-10-05)
+
+C++ `--derive-cut-components --cut-selection compiled` now groups unassigned
+compiler-emitted functions even when their independent entry has not passed
+verification. The default remains `admitted`. The planner uses R's explicit
+`compiler_emitted` evidence rather than inferring an object from a failure
+stage; failed compiler-side links remain excluded. Existing M3 assignments
+stay boundaries, and derived groups record their selection basis. Neither
+grouping nor a per-function verdict is linked admission or ownership proof.
+Member policy remains global where independently accepted, otherwise a
+measured static caller-context retry; this selection mode changes no body,
+linkage, verifier rule or budget. Python only forwards the choice and reports.
+
+Recorded **6dff** coverage, its committed M3 manifest (`ecc148e6`), exact image
+BTF and cached units: admitted-only fallback gives **15 singleton groups /
+15 members**; compiled selection gives **154 groups / 330 members**, including
+28 groups with several members (largest **121**). Per-function counts remain
+**751 emitted / 19 admitted of 994** in both plans. These are grouping
+attempts, not 330 admissions or a fresh dd9f run. The diagnostic graph keeps
+its full structure, including that large group; no verifier limit is raised.
+
+A real C++ native-cut fixture has two syscall entries calling a shared array
+reader. With stock verdicts pending, admitted selection creates no group;
+compiled selection joins all three source functions and restores both direct
+member calls, leaving the caches unchanged. Its existing two syscall entries
+are a diagnostic subset, not publication of all three manifest exports.
+Stock independent global verification rejects `picked` with **`R2 unbounded
+memory access`**, **139 us**. The actual log drives the existing thin retry
+adapter and C++ linkage operation. Four-vCPU stock KVM then admits **2
+programs / 3 fixture functions / global 2, static 1 / 4 member copies /
+duplication 1.33** and passes **48 CPU 0–3 comparisons**.
+Executable `.text` and `syscall` sections remain byte-identical across the
+global/static objects; only linkage and its BTF/debug representation change.
+Verification is **94+124=218 us**; load wall time **1,544,580 ns**.
+Scope pairs joined **0**.
+This is fixture subprogram execution, not native Linux substitution. Compiler
+LLVM **18.1.3**, libbpf **v1.8**, flags **0**, unchanged existing Linux
+**7.1.8-00303-g48cdc9785170 #108**; no new kernel build.
+
+The complete real `cut:_raw_read_lock` group contains `_raw_read_lock`,
+`_raw_read_unlock`, `get_fs_type`: **3 entries / global 2, static 1 / 5 planned
+copies / duplication 1.67 / scope joins 0 / pending component imports 0**.
+Building its recorded R typed-export form with unavailable outside providers
+on counted native paths fails ordinary `llc` on retained x86 `{@cce}` and
+`{rsp}` constraints in `_raw_read_unlock`. Raw compiler output and the crash
+stack are preserved. No object remains or stock admission is claimed. P's
+instruction lifter must account for these forms in the linked body; independent
+per-function codegen success does not imply the linked form succeeds.
+
+**Programs loaded 2 / admitted fixture functions 3 (BusyBox gain 0) /
+intra- and cross-component costs unmeasured / linked composed count 0.**
+R's separate completed 6dff result stays **19 bound / 17 exercised / 16 clean
+running of 994**. No fresh cost comparison against S's historical 13.4–14.1 ns
+in-program call or 141–149 ns native boundary. General L1 import emission,
+full linked publication and measured shared-member placement remain open.
+Plan, cut, retained-graph, caller-context and adapter controls pass. Raw
+`results/lk-compiled-cut-20261005.tar.gz`; one build variant reused, obsolete
+own compiler snapshots removed, completed outputs removed and results archived.
+Removed Python producers remain absent and unused.
+
 ## Available providers are selected in C++ (2026-10-05)
 
 Manifest exports describe prospective boundaries; they do not mean every

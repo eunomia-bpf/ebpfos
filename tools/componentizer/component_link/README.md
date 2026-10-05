@@ -18,6 +18,21 @@ The LK `cohort.py` command now only forwards inputs and reports this plan;
 its old Python graph planner and generated-route execution path are removed.
 For measured cut derivation, continue to supply `--coverage` and actual units.
 
+With `--derive-cut-components`, `--cut-selection compiled` groups unassigned
+compiler-emitted functions before independent admission. The default remains
+`admitted`. This lets the compiler attempt a linked group when a native import
+or a lost caller fact prevents a per-function admission; it grants no linked
+admission and does not automatically change member linkage. R's explicit
+`compiler_emitted` column controls eligibility when supplied, so compiler-side
+link failures with no object stay excluded. Existing M3 assignments remain
+boundaries, and the derived manifest records `cut_selection`. These call-graph
+groups retain unproved ownership. The LK cohort adapter forwards the choice.
+`test-compiled-cut.py --linker LINKER --splitter CUT --btf-versions BTF-TOOL
+--work BUILD --out RESULTS` emits a real native-cut fixture before admission;
+rerun with `--console GLOBAL-STOCK-CONSOLE` to drive the C++ caller-context
+retry. Its two existing syscall entries are an execution diagnostic, not all
+three manifest exports or a published component package.
+
 `--provider-components available.txt` supplies component IDs eligible to resolve
 imports. An empty file preserves outside calls as native candidates requiring
 U's counted transition and ordinary native authority checks. Without this option,

@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--provider-components', type=Path,
                         help='available component IDs; C++ resolves their imports')
     parser.add_argument('--derive-cut-components', action='store_true')
+    parser.add_argument('--cut-selection', choices=('admitted', 'compiled'))
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -45,6 +46,8 @@ def main():
         (args.out / 'cut-manifest.json').unlink(missing_ok=True)
         command += ['--derive-cut-components', '--cut-manifest-out',
                     args.out.resolve() / 'cut-manifest.json']
+    if args.cut_selection:
+        command += ['--cut-selection', args.cut_selection]
     (args.out / 'command.json').write_text(json.dumps(list(map(str, command)), indent=2) + '\n')
     with (args.out / 'plan.log').open('w') as log:
         subprocess.run(list(map(str, command)), check=True, cwd=ROOT,

@@ -1,5 +1,28 @@
 # LK integration contract
 
+**R/P/U/M3/S compiled-cut handoff (2026-10-05):** C++
+`--derive-cut-components --cut-selection compiled` derives unassigned groups
+from emitted-object evidence before independent admission. Default `admitted`
+is unchanged; R's explicit `compiler_emitted` excludes compiler-side failures.
+No M3 boundary/ownership is changed and no admission is inferred. Exact 6dff
+M3/BTF/units/census: 15 admitted singleton groups -> **154 compiled groups /
+330 members**, largest 121; per-function **751 compiled / 19 admitted of
+994** unchanged. Real native-cut fixture/stock feedback joins three functions;
+global reader rejects unbounded access (**139 us**), static retry loads **2
+programs / 3 fixture sources / global 2, static 1 / copies 4 / duplication
+1.33**, **48 CPU 0–3 comparisons / verification 218 us / scope joins 0**.
+Its two syscall entries are a diagnostic subset, not all manifest exports or
+Linux publication. Complete real three-member `cut:_raw_read_lock` build
+fails `llc` on `_raw_read_unlock` x86 `{@cce}` / `{rsp}` constraints; no ELF
+or admission remains. P can reproduce the linked-body failure from raw
+`locking/codegen.log` in `results/lk-compiled-cut-20261005.tar.gz`. Planned
+global/static 2/1, copies 5, duplication 1.67, scope joins 0. **Programs loaded
+2 / admitted fixture functions 3 / costs unmeasured / linked composed 0 /
+BusyBox gain 0**. R's separate 6dff count stays **16 clean running / 19 bound
+of 994**. General L1 import emission/full linked publication/shared-placement
+measurement remain open. Deleted producers absent; own obsolete snapshots and
+completed outputs removed, raw results archived.
+
 **R/U/M3/S available-provider handoff (2026-10-05):** C++
 `link --provider-components FILE` separates available export owners from M3's
 prospective manifest exports. Empty file preserves outside calls as native

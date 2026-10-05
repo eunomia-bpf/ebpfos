@@ -69,7 +69,9 @@ static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
 static cl::opt<std::string> ScopeJoins("scope-joins", cl::init(""));
-static cl::opt<bool> DeriveCut("derive-cut-components", cl::desc("Add call-graph diagnostic groups for admitted, unassigned census units"));
+static cl::opt<bool> DeriveCut("derive-cut-components", cl::desc("Add call-graph diagnostic groups for unassigned census units"));
+static cl::opt<std::string> CutSelection("cut-selection", cl::init("admitted"),
+  cl::desc("Cut candidates: admitted (default) or compiled; neither implies linked admission"));
 static cl::opt<std::string> CutManifest("cut-manifest-out", cl::desc("Write manifest including C++-derived cut diagnostic groups"));
 
 static bool nativeContextEntry(const Function &function) {
@@ -494,8 +496,10 @@ class ComponentPlan {
         assigned.insert(name->str());
       }
     }
+    const bool compiledCandidates = CutSelection == "compiled";
     for (const auto &[name, status] : cohort)
-      if (status.second && !assigned.count(name)) selected.insert(name);
+      if ((compiledCandidates ? status.first : status.second) && !assigned.count(name))
+        selected.insert(name);
     std::ifstream input(Units);
     std::string line;
     if (!input || !std::getline(input, line)) { errs() << "cannot read cut units\n"; return false; }
@@ -520,7 +524,9 @@ class ComponentPlan {
     for (const auto &name : selected) { calls[name]; neighbors[name]; }
     for (const auto &name : selected) {
       auto found = paths.find(name);
-      if (found == paths.end()) { errs() << "missing admitted cut unit: " << name << '\n'; return false; }
+      if (found == paths.end()) {
+        errs() << "missing " << CutSelection << " cut unit: " << name << '\n'; return false;
+      }
       SmallString<256> path(found->second);
       if (!sys::path::is_absolute(path)) {
         path = sys::path::parent_path(Units); sys::path::append(path, found->second);
@@ -600,13 +606,15 @@ class ComponentPlan {
       for (const auto &member : members) locals.erase(member);
       json::Object component{{"id", "cut:" + *members.begin()},
         {"member_functions", array(members)}, {"exports", std::move(exports)},
-        {"imports", std::move(imported)}, {"ownership", "unassigned_callgraph_diagnostic"}};
+        {"imports", std::move(imported)}, {"ownership", "unassigned_callgraph_diagnostic"},
+        {"cut_selection", CutSelection.getValue()}};
       if (!locals.empty()) component["retained_local_functions"] = array(locals);
       entries.push_back(std::move(component));
       ++groups;
     }
-    errs() << "LK_CUT_GROUPS groups=" << groups << " admitted_unassigned_members=" << selected.size()
-           << " ownership=unproved admission=per-function-census-only\n";
+    errs() << "LK_CUT_GROUPS groups=" << groups << ' ' << CutSelection
+           << "_unassigned_members=" << selected.size()
+           << " ownership=unproved linked_admission=not_run\n";
     return true;
   }
 
@@ -1975,6 +1983,10 @@ int main(int argc, char **argv) {
   if (DeriveCut && Component.empty()) hasInput = false; // Units supply graph facts, not a selected IR output.
   if ((DeriveCut && (Manifest.empty() || !Packages.empty())) || (!CutManifest.empty() && !DeriveCut)) {
     errs() << "cut derivation requires a manifest; cut-manifest-out requires derivation\n"; return 1;
+  }
+  if ((CutSelection != "admitted" && CutSelection != "compiled") ||
+      (CutSelection.getNumOccurrences() && !DeriveCut)) {
+    errs() << "cut-selection requires derivation and must be admitted or compiled\n"; return 1;
   }
   if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty() || !Cohort.empty() || !ProviderComponents.empty())) {
     errs() << "packages replaces manifest and is a selected-package diagnostic, not IR linking\n"; return 1;

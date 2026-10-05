@@ -84,6 +84,14 @@ diagnostic remains the default when the option is omitted.
 Current linked-form build (Python orchestration only; C++ owns membership,
 imports, linkage and load-order planning):
 
+For unassigned functions, `cohort.py --derive-cut-components --cut-selection
+compiled --coverage R-END-TO-END.tsv --units UNITS --image-btf MATCHING-BTF ...`
+also groups compiler-emitted functions that lack per-function admission.
+Default selection remains `admitted`; the explicit R `compiler_emitted` column
+excludes failed builds. These are call-graph diagnostics with unproved
+ownership. Link and stock-load the produced manifest to establish any linked
+admission; census counts in the plan remain per-function measurements.
+
 The linker uses the configuration's matching image BTF directly for native
 function availability; it needs no separately generated native function list.
 The native cut may still use its C++-emitted inventory. The fresh 6506 admission
