@@ -62,6 +62,11 @@ noinline u64 s_slot_pointer_body(struct s_native_object *object, s32 tag)
  * entry has no knowledge of these prototypes or argument/return values.
  */
 unsigned s_slot_native_body(u64 seed);
+u64 s_slot_zero_body(void);
+noinline __used u64 s_slot_zero_body(void)
+{
+    return (unsigned long)s_slot_zero_body ^ 0xfedcba9812345678ULL;
+}
 u64 s_slot_aggregate_body(u64 a, u64 b, u64 c, u64 d, u64 e,
                           struct s_native_pair pair, u64 f);
 noinline unsigned s_slot_native_body(u64 seed) { return s_slot_mix(seed); }
@@ -176,9 +181,10 @@ static int lease_shape_check(unsigned cmd)
 {
     struct btf *btf = bpf_get_btf_vmlinux();
     const char *name = cmd == S_SLOT_LEASE_AGGREGATE_CHECK ? "s_slot_aggregate_body" :
-        cmd == S_SLOT_LEASE_POINTER_CHECK ? "s_slot_pointer_body" : "s_slot_pointer_return_body";
+        cmd == S_SLOT_LEASE_POINTER_CHECK ? "s_slot_pointer_body" :
+        cmd == S_SLOT_LEASE_ZERO_CHECK ? "s_slot_zero_body" : "s_slot_pointer_return_body";
     u64 object_id = S_SLOT_OBJECT + (cmd == S_SLOT_LEASE_AGGREGATE_CHECK ? 0 :
-        cmd == S_SLOT_LEASE_POINTER_CHECK ? 3 : 4);
+        cmd == S_SLOT_LEASE_POINTER_CHECK ? 3 : cmd == S_SLOT_LEASE_ZERO_CHECK ? 8 : 4);
     struct ebpfos_executor_root_slot *slot = ebpfos_executor_root_lookup(object_id);
     int id = btf_find_by_name_kind(btf, name, BTF_KIND_FUNC);
     int storage = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
@@ -207,6 +213,8 @@ static int lease_shape_check(unsigned cmd)
         else if (cmd == S_SLOT_LEASE_POINTER_CHECK)
             equal = ((u64 (*)(struct s_native_object *, s32))entry)(&object, tag) ==
                 s_slot_pointer_body(&object, tag);
+        else if (cmd == S_SLOT_LEASE_ZERO_CHECK)
+            equal = ((u64 (*)(void))entry)() == s_slot_zero_body();
         else
             equal = ((struct s_native_object *(*)(struct s_native_object *, s32))entry)(input, choose) ==
                 s_slot_pointer_return_body(input, choose);
@@ -527,7 +535,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     }
 
     if (cmd == S_SLOT_LEASE_AGGREGATE_CHECK || cmd == S_SLOT_LEASE_POINTER_CHECK ||
-        cmd == S_SLOT_LEASE_POINTER_RETURN_CHECK)
+        cmd == S_SLOT_LEASE_POINTER_RETURN_CHECK || cmd == S_SLOT_LEASE_ZERO_CHECK)
         return lease_shape_check(cmd);
 
     if (cmd == S_SLOT_MODEL || cmd == S_SLOT_MODEL_FROM_BTF)

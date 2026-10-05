@@ -15,8 +15,8 @@ check substitutes one canonical function, PELT: **1 compiled / 1 admitted /
 and zero workload fallbacks. Its 13,100 differential calls include pre-entry
 fallback, a synthetic fault before effects, fresh-admission rollback and
 drain. Raw output is under `results/i-typed-slot-20261005/native-kvm/`.
-This is separate from the full unified load-and-substitute count, which is
-still unmeasured.
+This focused check is separate from the matching full unified count recorded
+in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 LLVM emits `ebpfos_function_entry` with the source argument/result types and
 ABI attributes. `ebpfos.route.entry` identifies that export. Private-call
@@ -46,7 +46,8 @@ fault status with fresh-admission rollback, in four-vCPU
 KVM (`results/i-pointer-entry-20261005/native-kvm/`). Reachable pointer-return
 helpers are static in both IR and BTF; only the checked root is entered.
 This is one diagnostic fixture, excluded from the BusyBox running count.
-The new full-cohort substitution result remains unmeasured.
+The matching full-cohort substitution counts are recorded in
+[NATIVE-COHORT.md](NATIVE-COHORT.md); this fixture establishes no cohort gain.
 The compiler now selects the same checked-root backend for native signatures
 with more than five lowered arguments or a native `byval` struct. L1 still
 returns an entry callable with the original C prototype. LLVM decodes the
@@ -72,6 +73,18 @@ in four-vCPU KVM. Complete packed bridge cost is **53.021 ns/call**, scalar
 bridge **29.987 ns/call**. These diagnostic fixtures are excluded from the
 BusyBox count. [S's result](../experiments/s-composed-perf/README.md#packed-by-value-native-arguments-2026-10-05)
 records both preceding failures, cost distributions and source identities.
+Kernel **`dd9ff6c42`** sizes the checked native context to its BTF argument
+words, retaining the stock argument-count/function-IP metadata. Raw-context
+entries retain all twelve initialized slots. The packed diagnostic frame is
+64 bytes rather than 128; eight unused-slot stores disappear. Native lease,
+fault, opaque storage and compiler binding interfaces are unchanged, so R/I
+use the same binding recipe below. Four-vCPU KVM passes 50 positive stock
+loads, seven expected rejections, zero-argument metadata/bounds, pointer
+ownership, steps, drain and rollback. Packed bridge medians are
+**55.897 / 53.272 ns**, versus **56.170 / 53.875 ns** in the forward/reverse
+controls; overlapping ranges establish no causal speedup. Coverage remains
+**976/1,031**. [S's measurements](../experiments/s-composed-perf/README.md#size-checked-native-contexts-from-btf-2026-10-05)
+include the complete compiler bridge and isolated stages.
 Native bridges emitted during normal Clang compilation use:
 
 ```c

@@ -182,7 +182,7 @@ __attribute__((section("raw_tracepoint/sys_enter"), used)) int s_slot_linked(voi
 }
 #else
 struct frame { unsigned long long args[12]; };
-#if defined(S_SLOT_TYPED_POINTER) || defined(S_SLOT_TYPED_AGGREGATE) || defined(S_SLOT_TYPED_SCALAR) || defined(S_SLOT_POINTER_RESULT_NEGATIVE) || defined(S_SLOT_POINTER_RETURN)
+#if defined(S_SLOT_TYPED_POINTER) || defined(S_SLOT_TYPED_AGGREGATE) || defined(S_SLOT_TYPED_SCALAR) || defined(S_SLOT_TYPED_ZERO) || defined(S_SLOT_POINTER_RESULT_NEGATIVE) || defined(S_SLOT_POINTER_RETURN)
 struct bpf_prog_aux {};
 extern void bpf_ebpfos_component_result(unsigned long long, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
 #endif
@@ -291,6 +291,18 @@ __attribute__((section("fentry/s_slot_pointer_body"), used)) int s_slot_program(
     bpf_ebpfos_component_result(ctx->args[0], (void *)0);
     return 0;
 }
+#elif defined(S_SLOT_TYPED_ZERO)
+static unsigned long long (*function_ip)(void *) = (void *)173;
+static unsigned long long (*argument_count)(void *) = (void *)185;
+static long (*function_argument)(void *, unsigned, unsigned long long *) = (void *)183;
+__attribute__((section("fentry/s_slot_zero_body"), used)) int s_slot_program(struct frame *ctx)
+{
+    unsigned long long unused;
+    long error = function_argument(ctx, 0, &unused);
+    bpf_ebpfos_component_result((function_ip(ctx) ^ 0xfedcba9812345678ULL) +
+        argument_count(ctx) + (error != -22), (void *)0);
+    return 0;
+}
 #elif defined(S_SLOT_TYPED_SCALAR)
 static unsigned long long (*function_ip)(void *) = (void *)173;
 static unsigned long long (*argument_count)(void *) = (void *)185;
@@ -304,6 +316,9 @@ extern void bpf_ebpfos_component_fault(int) __attribute__((section(".ksyms")));
 __attribute__((section("fentry/s_slot_native_body"), used)) int s_slot_program(struct frame *ctx)
 {
     unsigned result = s_slot_mix(ctx->args[0]);
+#ifdef S_SLOT_TYPED_TAIL
+    result += ctx->args[11];
+#endif
     if (function_ip(ctx) != bpf_s_slot_expected_ip() || argument_count(ctx) != 1)
         result = ~result;
 #ifdef S_SLOT_HOLD_BODY
@@ -374,6 +389,8 @@ __attribute__((section("raw_tracepoint"), used)) int s_slot_program(struct frame
 #endif
 #ifdef S_SLOT_REPLACEMENT
     return s_slot_mix(ctx->args[0]) + 1;
+#elif defined(S_SLOT_RAW_TAIL)
+    return s_slot_mix(ctx->args[0]) + !!ctx->args[11];
 #else
     return s_slot_mix(ctx->args[0]);
 #endif

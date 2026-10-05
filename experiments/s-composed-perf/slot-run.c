@@ -321,6 +321,7 @@ static void negative_load(const char *path, const char *expected, const char *na
 }
 static void pointer_result_negative(void)
 {
+    negative_load("/typed-tail.o", "invalid bpf_context access", "typed-tail");
     negative_load("/pointer-result-negative.o", "is not a scalar", "scalar");
     negative_load("/pointer-return-stack.o", "invalid kptr access", "stack");
     negative_load("/pointer-return-forged.o", "kptr", "forged");
@@ -946,6 +947,7 @@ int main(int argc, char **argv)
     printf("S_SLOT_COMPONENT_PASS parent_calls=%llu child_calls=%u errors=0\n",
            (unsigned long long)parents.invocation_entries, 33 * 32 * 32);
     native_samples("typed-native");
+    puts("S_SLOT_RAW_TAIL_PASS initialized_word=11 native_entry=1");
     parallel(&p, 0);
     stages(&p);
     recursion();
@@ -960,6 +962,12 @@ int main(int argc, char **argv)
     aggregate_calls();
     pointer_channel_calls();
     pointer_result_negative();
+    struct provider zero = load("/typed-zero.o", 1);
+    require(!publish_at(&zero,S_SLOT_OBJECT + 8,0,1),"zero-argument context publish");
+    require(!ioctl(device,S_SLOT_LEASE_ZERO_CHECK),"zero-argument native lease and metadata");
+    counted = info(&zero);
+    require(counted.invocation_entries == 1000 && !counted.active_invocations,"zero-argument exact entries");
+    puts("S_SLOT_ZERO_PASS compiled=1000 helpers=ip_and_arg_count active=0 fallbacks=0");
     owned_pointer_calls();
     nullable_calls();
     struct provider native_hold = load("/hold.o", 1), native_next = load("/next.o", 1);

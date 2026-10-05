@@ -17,6 +17,100 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Size checked native contexts from BTF (2026-10-05)
+
+Kernel **`dd9ff6c42`** removes unused argument-slot work from the full-BTF
+native context entry. Stock tracing verification exposes only the native
+prototype's flattened argument words. The architecture marshaller now
+allocates that range, preserving `ctx[-1/-2]` count/IP metadata and its
+separate result slot. The raw-context route still allocates and initializes
+all twelve slots. This is one generic layout choice at publication, with
+no signature list, new pointer authority, ftrace or per-call accessors.
+The packed diagnostic frame shrinks **128 -> 64 bytes** and removes **eight
+unused-slot stores**; zero arguments use 32 bytes. Direct global exports,
+native lease/fault APIs, opaque layout, epochs, drain and rollback are
+unchanged. R/I continue using the [same binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+
+**Correctness on real four-vCPU KVM:** Linux **7.1.8 #84**, LLVM/LLD
+**18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO, four vCPUs / 3 GiB, HPET.
+The full suite passes **50 positive stock loads / seven expected verifier
+rejections**. Stock verification rejects an undeclared typed-context word;
+the raw native entry demonstrably retains initialized word 11. A zero-argument
+native entry passes **1,000 exact calls**, including function IP, argument
+count and an out-of-range `get_func_arg` helper result. All previous scalar,
+wide/packed by-value, borrowed/referenced/NULL pointer, first-fault, bounded
+step, ownership, stale rollback and rebind checks pass. Three four-CPU
+checks each account for **262,144 calls**, zero errors/active leases.
+Held-call drains are **188.174–200.419 ms**, with the existing 150 ms assertion
+unchanged. Model censuses on both complete guest and canonical BTF remain
+**976/1,031 (+0)**: **28 non-struct pointer returns / nine aggregate returns /
+18 missing FUNCs**. These fixtures are separate from cohort running functions.
+
+**ABBA complete compiler-bridge timing**, same ELF providers/driver:
+
+| HPET paired median, ns/call | Old A (#83) | New A (#84) | New B (#84) | Old B (#83) |
+| --- | ---: | ---: | ---: | ---: |
+| Native scalar oracle | 4.886 | 5.006 | 4.049 | 4.843 |
+| Scalar compiler bridge | 30.743 | 30.953 | 31.199 | 33.842 |
+| Native packed oracle | 16.579 | 16.656 | 16.734 | 17.701 |
+| Packed compiler bridge | **56.170** | **55.897** | **53.272** | **53.875** |
+
+Each guest stock-loads **134 providers**, composes/exercises **three fixtures**,
+and checks **12,000 ordinary compiled calls**, zero ordinary fallbacks,
+mismatches, active leases or attach links. The **7,000 intentional misses**
+remain separate. All 128-rebind/two-caller checks have exact compiled counts:
+old A **44,402,000**, new A **42,007,000**, new B **44,763,000**, old B
+**46,209,000**; zero fallbacks/mismatches/active leases. Each timing provider
+has **1,622,016 exact entries**. Eight checked sub-batches, alternating path
+and size order, two warmups and 31 retained pairs; compiler counters are
+included. The native diagnostic fixture also adds the zero-argument test.
+Packed source/bridge definitions and the bound provider bodies do not change.
+
+Observed packed median movement is **-0.273 ns forward / -0.602 ns reverse**.
+New A/B p10–p90 are **48.477–62.729 / 41.496–61.028 ns**, overlapping both
+controls. The unchanged scalar control varies more, so **no causal speedup is
+established**. The structural reduction is the smaller frame and fewer stores.
+Costs remain above the historical **13–14 ns** in-program call, which is a
+different fixture.
+
+**Same-image isolated-stage diagnostics**, paired HPET median in ns/call:
+gate/epoch **13.616**, invocation accounting **11.313**, stock callbacks
+indirect/direct **5.016 / 7.328**, step/result scope **5.178**, JIT body in a
+held batch scope **5.737**. Complete diagnostic leases are **27.536 ns global /
+47.110 ns context**; the argument-aware API measures **28.448 / 43.058 ns**.
+Its tiny native/linked controls are **5.772 / 6.738 ns**. These are separate
+loops, not additive attribution of the full compiler bridge; patch/jump,
+argument packing and return are not individually isolated here. The wide
+ranges include negative paired slopes from noise and must not be interpreted
+as physical negative stage costs. Both gate/epoch and accounting remain
+substantial costs.
+
+**Latest completed matching BusyBox remains the c775 round:** **747 built /
+19 admitted, reloaded and bound / 17 exercised / 16 clean running**, **3,881
+compiled calls / 17 old-image native fallbacks**, identical stdout and **zero
+accepted-set reload/bind failures**. This S change moves the main count **+0**.
+Its **20 ABI load failures** split into **13 imported variadic calls / seven
+aggregate-return calls**; the diagnostics identify `_printk`, `logfc`,
+`kasprintf` and struct-returning imports/targets. Stock `btf_distill_func_proto`
+rejects those prototypes. Its **26 non-struct pointer entry failures** remain:
+stock kptr fields require STRUCT pointees and stock struct_ops pointer returns
+require the exact referenced BTF pointee. This patch changes neither rule.
+These are type/ABI exclusions, not a new slot shape list or scalar-pointer
+transport. R's next matching full round must establish any cohort gain.
+
+Image SHA-256:
+`bfc88d2f715eafa2512135ec7361659756d87afd04eb692ccc56ee7457bcdb49`.
+The frozen S variant retains the executed verifier SHA-256
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`
+and BTF decoder
+`66f175e2b5149d6e1aa4c2c3c7ebd6110091f9358003fed7e585126225c22d6a`;
+later shared authority/export-tag changes are outside this variant. The tested
+marshaller patch matches the committed kernel. Raw guests, failed helper-script
+invocations, exact sources/configurations, latest cohort summary and commands
+are compressed in **`results/s-typed-frame-20261005.tar.gz`**. One S kernel
+build is reused; the obsolete S bpftool build is removed. Images and IR stay
+under `.build`. The cached-image regression runner is now executable.
+
 ### Declared typed-pointer return channel (2026-10-05)
 
 Kernel **`dc7d3232d`** and the C++ publisher fix a generic non-verifier
