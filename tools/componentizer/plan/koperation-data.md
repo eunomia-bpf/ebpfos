@@ -135,6 +135,7 @@ Outputs replace the C-data generation from the three deleted Python tools:
 | `pointer_tag.generated.h`, `pointer-tag-manifest.json` | Separate typed pointer/scalar flags, masks 1/3/7 and four vanilla proof instructions |
 | `candidate-opcodes.tsv` (optional) | Bound MC identities and source readiness report |
 | `intrinsic-opcodes.tsv` | Actual module call sites, MC encoding, descriptor identity and remaining source requirement |
+| `btf-bindings.tsv` | 19 typed opcode descriptors, their MC identities/encodings, simulation services and ABIs for image-ID discovery |
 
 Existing semantic digests and descriptor layouts are retained for L1 ABI
 compatibility. KOperation expansion, stock verification and native JIT
@@ -246,3 +247,29 @@ text. Its `frontier-forms.tsv` and `classes.tsv` are diagnostics only. It no
 longer imports the deleted generator or emits `merged-asm-table.tsv`, and
 removes that legacy table when reusing its report directory. Source selection
 and all KOperation data emission remain in C++.
+
+Image-ID discovery consumes the C++ catalog's `btf-bindings.tsv`:
+
+```sh
+sh tools/componentizer/plan/koperation_image_ids.sh MATCHING_BZIMAGE \
+  PATH_TO_DATA/btf-bindings.tsv > results/koperation-ids.tsv
+```
+
+Without the optional manifest argument, the script builds the small C++
+`koperation_bindings.cpp` bootstrap entry, which calls the same MC-backed
+emitter before a plugin exists. The nine core descriptor names remain the
+required baseline; optional opcode names and ABIs come from the catalog.
+PAUSE uses that baseline's compiler-barrier hint variant. IRQ rows name the
+stock save/restore simulation services; their source scope/token requirements
+remain mandatory. A libbpf C reader matches the catalog's scalar/pointer
+parameter widths, return type and arity against the actual descriptor and
+service BTF. Missing or incompatible pairs are omitted. Legacy ABI command
+aliases remain supported. This discovers callable IDs; it does not establish
+source ownership, opcode readiness or a feature guard.
+
+The compiled fixture uses this manifest and discovery script directly,
+replacing its duplicated descriptor list. The normal driver can now validate
+supplied CPUID and cache IDs against the matching image. Frozen ID tables
+are still inputs and must be regenerated explicitly to enable newly
+discovered optional operations. The C++ pass continues to emit the same
+eleven runtime headers; the binding manifest changes compiler metadata only.

@@ -17,10 +17,13 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror -I "$out/data" \
   -I "$root/kernel/tools/include" -I "$root/kernel/tools/include/uapi" \
   -I "$root/kernel/tools/lib" "$root/experiments/p-planner/kop-opcodes/intrinsic-runner.c" \
   -o "$out/rootfs/bin/runner" -l:libbpf.so.1 -lelf -lz
-sh "$root/kernel/scripts/extract-vmlinux" "$image" > "$out/vmlinux" 2> "$out/extract.log"
-"$out/rootfs/bin/runner" --ids "$out/vmlinux" > "$out/ids.env"
-rm "$out/vmlinux"
-. "$out/ids.env"
+sh "$root/tools/componentizer/plan/koperation_image_ids.sh" "$image" \
+  "$out/data/btf-bindings.tsv" > "$out/ids.tsv" 2> "$out/ids.log"
+tab=$(printf '\t')
+while IFS="$tab" read -r name id; do
+  upper=$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]')
+  export "P_X86_KOP_${upper}_BTF_ID=$id"
+done < "$out/ids.tsv"
 clang -O2 -g -mclflushopt -mclwb -mrdseed -emit-llvm -I "$root/kernel/tools/lib" \
   -c "$root/experiments/p-planner/kop-opcodes/intrinsic-fixture.c" \
   -o "$out/source.bc"

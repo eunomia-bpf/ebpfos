@@ -502,6 +502,29 @@ inline void emitOpcodes(StringRef directory) {
 }
 
 struct AtomicRecipe { StringRef name, meaning, assembly; };
+// Compiler-emitted descriptor/service bindings. The source binder still
+// establishes the recipe's requirement; a BTF match alone grants no scope.
+inline void emitBtfBindings(StringRef directory) {
+  std::string text; raw_string_ostream out(text);
+  out << "recipe_id\tmc_opcode\tencoding_hex\toperation\tdescriptor\tservice\tabi\n";
+  for (const auto &row : opcodeRecipes()) {
+    // PAUSE uses the compiler-barrier descriptor's hint payload, rather
+    // than a separately registered typed-effect descriptor.
+    if (row.id == "PAUSE") continue;
+    auto instruction = encode(row.instruction);
+    if (instruction.size() != 1 || instruction[0].opcode != row.opcode)
+      report_fatal_error(Twine("KOperation opcode/ABI mismatch: ") + row.id);
+    std::string service = "bpf_ebpfos_x86_" + row.kfunc.str();
+    if (row.id == "CLI") service = "bpf_local_irq_save";
+    if (row.id == "POPF64" || row.id == "STI") service = "bpf_local_irq_restore";
+    out << row.id << '\t' << instruction[0].opcode << '\t'
+        << hex(instruction[0].bytes) << '\t' << row.kfunc << '\t'
+        << "bpf_ebpfos_kop_" << row.kfunc << '\t' << service << '\t'
+        << row.abi << '\n';
+  }
+  write(directory, "btf-bindings.tsv", text);
+}
+
 inline void emitAtomic(StringRef directory, unsigned bits) {
   std::string family = "atomic" + std::to_string(bits), size = std::to_string(bits);
   std::string src = bits == 64 ? "%rsi" : "%esi", dst = bits == 64 ? "%rax" : "%eax";
@@ -611,5 +634,6 @@ inline void emitAll(StringRef directory) {
     report_fatal_error(Twine("KOperation directory: ")+error.message());
   emitOpcodes(directory); emitAtomic(directory,64); emitAtomic(directory,32);
   emitBits(directory); emitSimple(directory); emitPointerTags(directory);
+  emitBtfBindings(directory);
 }
 } // namespace koperation_data

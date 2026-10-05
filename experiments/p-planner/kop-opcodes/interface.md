@@ -339,6 +339,14 @@ matching image has the descriptor and simulation-service ABI. Alternative
 sections and fenced multi-instruction sequences still require upstream
 selection/composition; this binder accepts only the single decoded opcode.
 
+The C++ data pass now emits `btf-bindings.tsv` from these same MC-encoded
+recipes. `koperation_image_ids.sh IMAGE [BINDINGS_TSV]` reads descriptor and
+simulation-service IDs through libbpf C and verifies their catalog ABI.
+Without pass output it builds the shared C++ bootstrap emitter. CPUID,
+cache and prefetch descriptors are now discovered alongside the existing
+system descriptors. Discovery grants no source scope or pointer authority;
+the listed source contracts and CPU feature requirements still apply.
+
 The `flush_tlb_one_user` development-image trial exposes a pass-order
 requirement for P's opcode inventory: classify the IR **after** section
 conventions choose the guest CPU's active alternative. The raw source has an

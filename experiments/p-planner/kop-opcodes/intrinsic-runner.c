@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define _GNU_SOURCE
 #include <bpf/bpf.h>
-#include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <linux/filter.h>
 #include <sched.h>
@@ -34,29 +33,6 @@ static uint32_t native_aux(void)
   uint32_t low, high, aux;
   asm volatile("rdtscp; lfence" : "=a"(low), "=d"(high), "=c"(aux) :: "memory");
   return aux;
-}
-
-static int emit_ids(const char *path)
-{
-  struct btf *btf = btf__parse(path, NULL);
-  const char *keys[] = {"RDTSC", "RDTSCP", "COMPILER_BARRIER",
-                         "CLFLUSH", "CLFLUSHOPT", "CLWB", "RDSEED64",
-                         "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64", "RELOAD_CR3", "CPUID"};
-  const char *names[] = {"bpf_ebpfos_kop_rdtsc", "bpf_ebpfos_kop_rdtscp",
-                         "bpf_ebpfos_kop_compiler_barrier", "bpf_ebpfos_kop_clflush",
-                         "bpf_ebpfos_kop_clflushopt", "bpf_ebpfos_kop_clwb",
-                         "bpf_ebpfos_kop_rdseed64", "bpf_ebpfos_kop_read_cr0",
-                         "bpf_ebpfos_kop_read_cr2", "bpf_ebpfos_kop_read_cr3",
-                         "bpf_ebpfos_kop_read_cr4", "bpf_ebpfos_kop_invlpg",
-                         "bpf_ebpfos_kop_pushf64", "bpf_ebpfos_kop_reload_cr3", "bpf_ebpfos_kop_cpuid"};
-  if (!btf || libbpf_get_error(btf)) return 1;
-  for (unsigned i = 0; i < sizeof(keys)/sizeof(keys[0]); ++i) {
-    int id = btf__find_by_name_kind(btf, names[i], BTF_KIND_FUNC);
-    if (id <= 0) { btf__free(btf); return 1; }
-    printf("export P_X86_KOP_%s_BTF_ID=%d\n", keys[i], id);
-  }
-  btf__free(btf);
-  return 0;
 }
 
 static int check_jit(int fd)
@@ -132,7 +108,6 @@ static int reject_scalar_pointer(const char *path, char *log)
 
 int main(int argc, char **argv)
 {
-  if (argc == 3 && !strcmp(argv[1], "--ids")) return emit_ids(argv[2]);
   if (argc != 2) return 2;
   char *log = calloc(1, 1 << 20);
   if (!log) return 1;

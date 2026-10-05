@@ -1913,3 +1913,56 @@ changes from 121 to 120. This is a closure diagnostic, not an admission
 or composed-function gain. No full codegen/admission/composed census was
 repeated. Measured BusyBox movement: **roots unblocked +0, admissions +0,
 composed functions +0**.
+
+## Image IDs consume the C++ MC binding catalog (2026-10-05)
+
+The normal image-ID script omitted CPUID and cache operations despite their
+existing C++ bindings, so a compiler-driver ID table could not enable them.
+The C++ data pass now emits `btf-bindings.tsv`: 19 typed opcode descriptors,
+MC identities/encodings, simulation-service names and ABIs from the reviewed
+catalog. PAUSE retains its baseline compiler-barrier hint descriptor. The
+script consumes this manifest instead of maintaining an opcode list. A small
+C++ bootstrap entry invokes the same emitter when no plugin output exists.
+The nine core descriptor names remain the required baseline.
+
+The libbpf C reader now handles the catalog's ABI declarations generically,
+including CPUID's two u32 inputs and u64 output pointer. It checks scalar and
+pointer widths, return type and arity; missing or incompatible descriptor/
+service pairs are omitted. Legacy ABI aliases remain accepted. IRQ source
+scope/token and all pointer/feature requirements remain in the source
+binders and L1 descriptors. Discovery alone establishes none of them. No
+Python generator, source/IR regular expression, kernel edit or descriptor
+change is involved.
+
+All 18 C++ data/source-binding tests pass; the eleven generated runtime
+headers are byte-for-byte identical to the recorded timestamp batch. One
+additional host test exercises 26 ABI cases through real libbpf-generated
+BTF metadata: parameter order/width, pointer extent, result width, arity,
+typedef pointers, missing symbols, malformed declarations and legacy aliases.
+This metadata test is not stock-verifier evidence. Bootstrap and pass-based
+canonical discovery produce identical tables: 24 IDs, versus the recorded
+18. Development discovery produces 28 IDs, versus 22. The six additional
+names are CPUID, CLFLUSH, CLFLUSHOPT, CLWB, PREFETCHT0 and PREFETCHW.
+
+The actual compiled fixture now obtains all IDs from this manifest/script,
+replacing the runner's duplicate list. It lowers 26 operations with zero
+unmapped forms, compiles normally with llc, and passes the stock verifier
+in four-vCPU KVM. All 64 executions (16 per CPU) pass the existing timestamp,
+AUX, CPUID (256 native comparisons), random carry, RFLAGS and CR checks.
+The fifteen expected native recipe patterns match. The scalar cache-pointer
+negative remains rejected before execution with load rc -13. This is
+bounded evidence for the exercised recipes, not execution of every catalog
+row or a general proof.
+
+Compiler: LLVM 18.1.3. Guest: unchanged Linux 7.1.8+ development image,
+SHA-256 `2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Raw source snapshots, tests, actual image ID tables, generated data, compiled
+object, verifier/guest output and paired canonical inventories:
+`results/q-kop-btf-catalog-20261005/`.
+
+Comparing the recorded prior discovery table with the new canonical table
+adds 120 ready CPUID sites in 61 functions. It changes no blocker count for
+any of the 1,031 recorded BusyBox roots: both closure reports retain 893
+blocked roots and 120 blocking forms. No full codegen/admission/composed
+census was repeated. Measured BusyBox movement: **roots unblocked +0,
+admissions +0, composed functions +0**.

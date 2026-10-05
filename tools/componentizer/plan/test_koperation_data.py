@@ -68,6 +68,22 @@ class DataTest(unittest.TestCase):
             self.assertIn('MCINST_BINDING_PASS reviewed=6 unreviewed=2 relocation_rejected=1',
                           result.stdout)
 
+    def test_btf_bindings_come_from_the_mc_recipe_catalog(self):
+        with (self.out/'btf-bindings.tsv').open() as stream:
+            rows = {row['recipe_id']: row for row in csv.DictReader(stream, delimiter='\t')}
+        self.assertEqual(set(rows), set(self.opcodes)-{'PAUSE'})
+        for ident, row in rows.items():
+            recipe = self.opcodes[ident]
+            self.assertEqual(row['mc_opcode'], recipe['mc_opcode'])
+            self.assertEqual(row['encoding_hex'], recipe['instruction_hex'])
+            self.assertEqual(row['descriptor'], recipe['kfunc_name'])
+            self.assertEqual(row['abi'], recipe['kfunc_abi'])
+        self.assertEqual(rows['CPUID']['abi'], 'u64(u32,u32,u64*)')
+        self.assertEqual(rows['CLI']['service'], 'bpf_local_irq_save')
+        for ident in ['POPF64', 'STI']:
+            self.assertEqual(rows[ident]['service'], 'bpf_local_irq_restore')
+        self.assertEqual(rows['MOV64rc']['operation'], 'read_cr3')
+
     def test_encoding_binds_control_register_and_scope(self):
         self.assertEqual(len(self.opcodes), 20)
         expected = {'MOV64rc': '0f20d8', 'READ_CR0': '0f20c0',
