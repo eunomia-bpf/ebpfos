@@ -1448,3 +1448,116 @@ Compared with `results/m2-repin-5ed-20261005/prior-c58-composed/report`: compile
 Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-6566-20261005/i-composed/report/python/restored.tsv`.
 Full classes and per-function outcomes: `results/m2-repin-6566-20261005/i-composed/report/summary.json`, `results/m2-repin-6566-20261005/i-composed/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
+
+## a3053ba9: a306 matching pin and unchanged-object load
+
+Persistent /workspaces/canonical/20261005-a306306fe/ joins 1,020 roots /
+108,363 calls to 20,953 definitions. The same 147 d93 objects emit +0,
+raw admissions 13→12, BTF-resolution 49, verifier 85→86; no pending cases.
+Only flush_tlb_one_user changes: old INVLPG ID now aliases cmp_mask, rejects
+EINVAL before instruction verification. No semantic or composed delta is
+inferred. Current cohort needs matching-source native execution.
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (844) | 844 |
+| load | typed_container_offset (34); other_verifier_or_interleaved (20); scalar_for_pointer_argument (9); … | 86 |
+| resolve | missing_extern_variable_btf (49) | 49 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (5); register_constraint_output:{rsp} (3); call_argument_limit (2); … | 21 |
+| entry | native_btf_function_count_0 (7); native_argument_count (5); LLVM ERROR: publish_entry_nonstruct_pointer_result (1); … | 15 |
+| lower | LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations (1) | 1 |
+| Pending substitution | Stock loaded; not yet substituted | 12 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 840 | unavailable_native_import |
+| clocksource_read_inlined | 3 | missing_extern_variable_btf |
+| contig_page_data | 3 | missing_extern_variable_btf |
+| pcpu_chunk_lists | 3 | missing_extern_variable_btf |
+| __per_cpu_offset | 2 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-a306-20261005/current/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 4 load cases.
+
+Stock-load checkpoint `a3053ba9d3f5`; raw `results/m2-repin-a306-20261005/current/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-repin-6566-20261005/current/report`: compiler candidates 147 → 147 (gained 0, lost 0); stock loads 13 → 12 (-1); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 1; roots pending comparison 0; raw `results/m2-repin-a306-20261005/current/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-a306-20261005/current/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-a306-20261005/current/report/summary.json`, `results/m2-repin-a306-20261005/current/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+### Current canonical projection
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (823) | 823 |
+| load | typed_container_offset (34); other_verifier_or_interleaved (20); scalar_for_pointer_argument (9); … | 86 |
+| resolve | missing_extern_variable_btf (48) | 48 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (5); register_constraint_output:{rsp} (3); call_argument_limit (2); … | 20 |
+| entry | native_btf_function_count_0 (6); native_argument_count (5); LLVM ERROR: publish_entry_nonstruct_pointer_result (1); … | 14 |
+| lower | LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations (1) | 1 |
+| Pending build | No compiler outcome yet | 16 |
+| Pending substitution | Stock loaded; not yet substituted | 12 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 819 | unavailable_native_import |
+| clocksource_read_inlined | 3 | missing_extern_variable_btf |
+| contig_page_data | 3 | missing_extern_variable_btf |
+| pcpu_chunk_lists | 3 | missing_extern_variable_btf |
+| __per_cpu_offset | 2 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-a306-20261005/projection/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 4 load cases.
+
+Retained compiler table: 1004 of 1028 rows join this cohort; 24 outside it, 16 missing. This projection does not establish a fresh matching-image build.
+
+Stock-load checkpoint `a3053ba9d3f5`; raw `results/m2-repin-a306-20261005/projection/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-a306-20261005/projection/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-a306-20261005/projection/report/summary.json`, `results/m2-repin-a306-20261005/projection/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+## 82dea67e: completed frozen 5ed native round
+
+730 compiled / twelve admitted and substituted / eleven without fallback.
+sigaction_compat_abi falls back 17 times and is excluded from running.
+Observed prior c58/I 766/10/10 versus 5ed/R 730/12/11 changes cohort/runtime;
+no paired gain/loss is inferred. Main headline is eleven, not twelve.
+
+**End-to-end running: 11/993**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (216); other_verifier_or_interleaved (85); typed_container_offset (46); … | 409 |
+| resolve | missing_extern_variable_btf (297); extern_btf_type_mismatch (11) | 308 |
+| codegen | call_argument_limit (38); <inline asm>:1:2: error: invalid register/token name (30); unsupported_builtin:memcpy (14); … | 141 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (15); … | 65 |
+| link | LLVM ERROR: missing native address for indirect target: device_create_release.22623 (16); LLVM ERROR: missing native address for indirect target: btf_id_cmp_func.10397 (14); LLVM ERROR: missing native address for indirect target: event_function.11303 (8); … | 45 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | opt: /workspaces/repository/.build/r-5ed-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-5ed-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+| workload | native_fallback (1) | 1 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| __static_call_return | 5 | unavailable_native_import |
+| asm_load_gs_index | 3 | unavailable_native_import |
+| copy_mc_enhanced_fast_string | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 1 | unavailable_native_import |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-a306-20261005/r-5ed-composed/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 216 load cases.
+
+Round `82dea67e993e`; raw `results/m2-repin-a306-20261005/r-5ed-composed/report`. Substituted 12, exercised 12, compiled calls 1241; executed-call share unmeasured (no trace denominator); first divergence -1. Workload oracle passed.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-a306-20261005/r-5ed-composed/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-a306-20261005/r-5ed-composed/report/summary.json`, `results/m2-repin-a306-20261005/r-5ed-composed/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.

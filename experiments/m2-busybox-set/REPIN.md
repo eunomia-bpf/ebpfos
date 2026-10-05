@@ -1,4 +1,79 @@
-# Current canonical input handoff: 6566d5b6e
+# Current canonical input handoff: a306306fe
+
+R, I, S, P, U, Q, V and LK: canonical.json selects
+`/workspaces/canonical/20261005-a306306fe/`, kernel
+`a306306fe3480ae2c6ec709ad8f51fe78794d5a6`, LLVM 18.1.3.
+The lossless four-vCPU KVM trace joins **1,020 functions / 108,363 calls**
+to 20,953 matching IR definitions. Image, linked IR, full linker map, BTF,
+config, actual features, native symbols, native BTF functions, KOperation
+IDs and cc0b libbpf remain on the PVC. Fault/typed lease/context/reference
+services are present; services.tsv records actual C/libbpf IDs. This pin
+includes the scalar pointer-result cleanup change. No generated native
+tracing-import authority table is supplied. Prior 1,020-root 6566 inputs are
+archived in cohorts/1020-6566d5b6e/; equal counts do not mean the same cohort.
+
+## Same-object stock load
+
+All **147 unchanged d93 real-entry objects** loaded in four-vCPU stock KVM:
+**12 admitted / 49 BTF-resolution failures (extern variables) / 86 verifier
+rejections**, no open failures/pending cases, guest end and QEMU exit 0.
+Relative to 6566: compiled +0, raw admissions -1, one first-class change.
+flush_tlb_one_user's stale INVLPG ID 29797 now aliases cmp_mask and rejects
+EINVAL before instruction verification. The previous wrong-descriptor
+admission was not a semantic gain; this rejection is not a recovered/lost
+source proof. Compile with the actual executed image's IDs before composition.
+No provider is bound/executed in this compatibility load; see
+[KOPERATION-ID-DRIFT.md](KOPERATION-ID-DRIFT.md). Four native permission
+rejections and zero missing-fault-service failures remain.
+
+Current canonical projection: 1,004 producer rows / 146 emitted / 12 raw
+admissions; 24 producer roots outside the trace, 16 missing current roots:
+__bad_area_nosemaphore, __d_free, add_timer_on, bad_area_nosemaphore, crng_fast_key_erasure, delayed_put_pid, delayed_put_task_struct, fixup_exception, i_callback, kernelmode_fixup_or_oops, mix_interrupt_randomness, mix_pool_bytes, pidfs_free_pid, proc_free_inode, rcu_watching_snap_save, search_exception_tables.
+First stages: extract 823, load 86, resolve 48, codegen 20, entry 14, lower one.
+write_ibpb blocks 819 current roots; clocksource_read_inlined, contig_page_data
+and pcpu_chunk_lists each block three on missing variable BTF. Original
+failures, classes, per-root outcomes and hubs: raw current/report/ and
+projection/report/. These objects retain d93 source ABI/BTF and compiler
+bf607796; the a306 cohort needs a fresh matching-source/native-runtime round.
+
+## Newly completed 5ed native round
+
+R's frozen 5ed/993-root round completed during this image refresh. It emits
+**730**, attempts all 730 on its instrumented native runtime, admits **12**,
+then reloads and substitutes all twelve exact objects together. All twelve
+receive calls; **11 have no native fallback**. sigaction_compat_abi records
+17 fallbacks and is excluded from running. Compiled calls 1,241; stdout
+matches native, first divergence -1, QEMU exit 0. Counters include control
+boundaries/background calls; total executed-call share/native-import count
+are unmeasured. Source/cohort/ABI stay at 5ed, while runtime BTF/symbols/IDs
+come from that instrumented image, not this a306 minimal pin. No provider
+is rebuilt between stock admission and composition.
+
+M2 independently re-reads build + full stock console + composed console:
+first stages load 409 (216 native permission), resolve 308 (297 extern
+variables, 11 mismatches), codegen 141, entry 65, link 45, extract 11,
+lower two, workload one. The 45 link losses include one post-emission libbpf
+call relocation; it retains compiler emission credit. Hubs remain
+__static_call_return five, asm_load_gs_index three, copy_mc_enhanced_fast_string
+two. Raw M2 report: results/m2-repin-a306-20261005/r-5ed-composed/report/;
+original R evidence: results/r-unified-5ed-20261005/{guest.log,composed/}.
+
+The latest completed observations move c58/I 766 compiled / ten admitted /
+ten running to 5ed/R 730 / twelve / eleven. Different source cohort and
+runtime/compiler inputs preclude a paired gain/loss claim. The a306 cohort
+still has no composed count. Existing native-round orchestration preserves
+frozen manifests; publication of this pin did not change R's 5ed denominator.
+
+Raw pin/build/trace/features/stock evidence: results/m2-repin-a306-20261005/
+(archived by the concurrent cleanup as results/m2-repin-a306-20261005.tar.gz).
+The exact raw trace also remains beside the persistent image as trace.txt.
+All 46 host reporting tests pass.
+One private incremental Kbuild directory reused with two jobs; no shared
+uncommitted kernel edits copied. Completed own rootfs/link temporaries
+removed; large image/IR inputs stay on the PVC. No deleted Python producer
+restored/copied/called; 0/82 present. Python reports/orchestrates only.
+
+# Previous canonical input handoff: 6566d5b6e
 
 R, I, S, P, U, Q, V and LK: canonical.json selects
 `/workspaces/canonical/20261005-6566d5b6e/`, kernel

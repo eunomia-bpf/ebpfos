@@ -12,6 +12,7 @@ The actual C/libbpf descriptor inventories show why:
 | --- | ---: | ---: |
 | Producer d93 | 29797 | 29794 |
 | New 6566 | 29800 | 29797 |
+| New a306 | 29801 | 29798 |
 
 The object still carries the producer's numeric ID 29797. On 6566 that ID
 names a registered **different operation**; raw stock admission therefore
@@ -30,3 +31,11 @@ Raw evidence: `results/m2-repin-6566-20261005/current/` contains both images'
 per-case logs, report/changes.tsv and the full gzip-framed guest console.
 Persistent inventories: `/workspaces/canonical/20261005-d93da09c4/koperation-ids.tsv`
 and `/workspaces/canonical/20261005-6566d5b6e/koperation-ids.tsv`.
+
+On a306 the old INVLPG ID 29797 instead names cmp_mask. The same object
+rejects EINVAL before instruction verification (zero processed instructions);
+12 of the 147 controls now admit, versus 13 on 6566. No semantic admission
+loss is inferred from this metadata drift. Raw case and unchanged-object
+comparison: results/m2-repin-a306-20261005/current/flush_tlb_one_user.log
+and current/report/changes.tsv. The actual a306 descriptor table is retained
+at /workspaces/canonical/20261005-a306306fe/koperation-ids.tsv.

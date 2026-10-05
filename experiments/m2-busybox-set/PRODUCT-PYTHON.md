@@ -323,3 +323,12 @@ run_native_round.py invokes C++/C tools, native Kbuild and guest orchestration.
 No removed generator was restored/copied/called or product Python producer
 observed. Concurrent optional-counter reporter edits were not staged by M2; their
 reporting scope also consumes execution records only. 45 reporting tests pass.
+
+The a306 minimal refresh, lossless exact trace join, unchanged-object stock
+load and independent completed R/5ed native report find **0/82** removed
+paths present (raw results/m2-repin-a306-20261005/). Python only orchestrates
+C++/C/upstream Kbuild and consumes TSV/JSON/guest records. No deleted
+generator is restored/copied/called; no product Python producer is observed.
+The concurrent reporter's optional-counter and combined stock/composed-log
+edits are consumed for reporting but not staged by M2. They preserve the
+actual workload fallback: twelve admitted/substituted is eleven clean running.

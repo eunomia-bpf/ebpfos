@@ -138,7 +138,7 @@ open delta separately from compilation; partial audits keep that delta
 unknown. Host open never supplies admission, substitution or running counts.
 Use the stock-load checkpoint when those objects subsequently reach KVM.
 
-R has completed a native unified round on the prior c58 cohort (ten running;
+R has completed native unified rounds on c58 (ten running) and 5ed (eleven running;
 see runtime/STATUS.md and the separately labelled STATUS.md result). The new
 canonical cohort still needs its matching-source native round. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);
@@ -195,9 +195,9 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit 6566d5b6e --jobs 2 \
-  --pin /workspaces/canonical/20261005-6566d5b6e \
-  --out results/m2-repin-6566-20261005
+  --work .build/m2-canonical-de109 --commit a306306fe --jobs 2 \
+  --pin /workspaces/canonical/20261005-a306306fe \
+  --out results/m2-repin-a306-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
