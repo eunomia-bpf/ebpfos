@@ -1,4 +1,53 @@
-# Current canonical input handoff: 4a73cdb32
+# Current canonical input handoff: c58c6a6dc
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-c58c6a6dc/`, kernel
+`c58c6a6dce8649c64c758ad2382f8936bef84475`, LLVM 18.1.3.
+The lossless four-vCPU KVM BusyBox trace joins **1,016 functions / 113,133
+calls** to the matching 20,951-definition IR inventory. All image/IR/map/BTF/
+config, actual guest feature bits, native symbols and KOperation IDs are
+persistent on the PVC. The libbpf C reader confirms fault, typed enter/exit,
+context export/free and pointer-result services (raw services.tsv).
+
+The same completed de109 compiler batch has now reloaded in four-vCPU KVM:
+779 unchanged objects, seven admitted, 350 BTF-resolution failures, 421
+verifier rejections and one link failure. Relative to the identical batch on
+4a73, compiled/admitted are +0/+0; 15 first-failure classes changed. Raw
+`results/m2-repin-c58c-20261005/r-de109/load/` retains all outcomes/changes.
+No missing fault-service failure remains. No provider bytes were rewritten.
+
+Canonical projection: 995 existing compiler outcomes / 763 emitted / seven
+admitted, with 21 missing current-cohort roots. These objects still come from
+de109 IR/BTF; no fresh matching-image build is claimed. Largest canonical
+first failures are missing extern variables (313) and denied native kfuncs
+(209); _raw_spin_lock blocks 22 roots. Full class/root/hub tables are in
+`results/m2-repin-c58c-20261005/projection-r-de109/report/`.
+
+R's original completed guest independently confirms seven admissions. Its
+native-only output comparison passed: before/after command exit statuses
+0/0, cmp exit 0, bindings 0. equality=0 names an exit status, not a false
+boolean. The reporter retains these fields without assigning a compiled
+execution count; raw `r-native-control/report/`. Neither load binds or
+executes the compiled exports. End-to-end running and its delta are unmeasured.
+
+Rebuild the current cohort against this pin, then load and bind every
+accepted real entry in one BusyBox guest. Native FENTRY components remain
+non-sleepable. Follow canonical.json's native_addresses (`native-symbols.tsv`)
+and image KOperation IDs, rather than older raw nm addresses or literal IDs.
+The previous 992-function 4a73 cohort is archived in `cohorts/992-4a73cdb32/`;
+its denominator must not be compared with this trace. Raw new pin and recipe:
+`results/m2-repin-c58c-20261005/`. One private incremental Kbuild directory was
+reused with two jobs; shared uncommitted kernel changes were not included.
+
+The kernel snapshot was frozen at task start. `6506dee40`, generated
+non-sleeping tracing import registration support, landed after that snapshot
+and is not included in this image. Its toolchain-supplied import-table variant
+requires its own matching image/IR evidence; this result grants no imports
+from that later registration.
+
+## Previous pin handoffs (historical inputs)
+
+### Canonical input handoff: 4a73cdb32
 
 R, I, S, P, U, Q, V and LK: canonical.json now points to
 `/workspaces/canonical/20261005-4a73cdb32/`, kernel

@@ -259,3 +259,13 @@ runtime/build_native_cohort.py was inspected read-only: it copies whole native
 source files and launches Kbuild with C++ passes; no source/IR producer was
 found. The reload harness only selects exact emitted object paths and
 hardlinks their unchanged bytes. No removed generator was restored or called.
+
+The c58 refresh and exact 779-object compatibility reload find **0/82**
+removed Python paths present (`results/m2-repin-c58c-20261005/{python,projection-r-de109/report/python}/`).
+Python only launches the existing git/Kbuild/LLD and C/C++ tools, retains
+artifacts, and joins report tables/console frames. The new native-control
+parser reads execution logs only: cmp exit zero means output equality, while
+zero bindings supply no compiled execution count. Source/IR/ELF are neither
+produced nor rewritten by this reporting change. The inspected runtime
+manifest freezing and non-sleeping import-report paths remain orchestration;
+C++ produces their code and tables. No removed generator was invoked/restored.

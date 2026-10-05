@@ -285,6 +285,25 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertIn("stock loads 1 → 2 (+1)", text)
         self.assertIn("End-to-end running: not yet measured", text)
 
+    def test_native_control_cmp_status_never_establishes_compiled_execution(self):
+        rows = [row("candidate")]
+        loads = [{"function": "candidate", "accepted": "1", "failure": ""}]
+        for status, label in ((0, "outputs matched"), (1, "outputs did not match")):
+            with self.subTest(compare_exit=status):
+                log = ("smp: Brought up 1 node, 4 CPUs\n"
+                       f"UNIFIED_NATIVE_CONTROL before=0 after=0 equality={status} bound=0\n"
+                       "F_GUEST_END\n")
+                outcomes, summary = REPORT["stock_checkpoint"](
+                    rows, ["candidate"], loads, log)
+                self.assertEqual(summary["native_controls"], [{
+                    "before_exit": 0, "after_exit": 0, "compare_exit": status, "bound": 0}])
+                self.assertEqual(summary["stock_loaded"], 1)
+                self.assertEqual(outcomes[0]["pending_stage"], "substitute")
+                self.assertIsNone(summary["running"])
+                text = REPORT["render"](summary, "test", "raw")
+                self.assertIn(label, text)
+                self.assertIn("no compiled execution count", text)
+
     def test_stock_checkpoint_rejects_mixed_or_incomplete_evidence(self):
         rows = [row("candidate"), row("failed", "entry", "unsupported")]
         good = {"function": "candidate", "accepted": "1", "failure": ""}

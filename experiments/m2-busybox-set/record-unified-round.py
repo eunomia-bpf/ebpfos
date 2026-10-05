@@ -331,6 +331,15 @@ def stock_checkpoint(rows, names, loads, log):
                                          if r["first_failure_stage"] == "load"),
                    import_hubs=load_import_hubs(outcomes),
                    clusters=failure_clusters(outcomes))
+    # The load runner prints cmp's exit status, not an equality boolean.
+    # Retain this native output check without assigning compiled execution.
+    controls = re.findall(
+        r"(?m)^UNIFIED_NATIVE_CONTROL before=(-?\d+) after=(-?\d+) "
+        r"equality=(-?\d+) bound=(\d+)\s*$", log)
+    if controls:
+        summary["native_controls"] = [
+            dict(zip(("before_exit", "after_exit", "compare_exit", "bound"),
+                     map(int, control))) for control in controls]
     return outcomes, summary
 
 
@@ -445,6 +454,12 @@ def render(summary, revision, raw):
                   f"full table `{raw}/import-hubs.tsv`."]
     if "import_rejections" in summary:
         lines += ["", f"Native kfunc permission rejections: {summary['import_rejections']} load cases."]
+    for control in summary.get("native_controls", []):
+        equal = "matched" if control["compare_exit"] == 0 else "did not match"
+        lines += ["", f"Native BusyBox control: command exits {control['before_exit']}/"
+                  f"{control['after_exit']}; cmp exit {control['compare_exit']} "
+                  f"(outputs {equal}); bindings {control['bound']}. "
+                  "This control supplies no compiled execution count."]
     if summary["running"] is None:
         evidence = ("Stock loads measured; substitution and execution are unmeasured."
                     if "stock_loaded" in summary else

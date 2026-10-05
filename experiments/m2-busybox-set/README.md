@@ -193,12 +193,19 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit 4a73cdb32 --jobs 2 \
-  --pin /workspaces/canonical/20261005-4a73cdb32 \
-  --out results/m2-repin-4a73-20261005
+  --work .build/m2-canonical-de109 --commit c58c6a6dc --jobs 2 \
+  --pin /workspaces/canonical/20261005-c58c6a6dc \
+  --out results/m2-repin-c58c-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
 inventories and C BTF reader, and publish with `repin-cohort.py`. Existing-object
 reloads accept the unified table's exact `object` path as well as the frozen
 `ID__unit__closure.o` directory convention. Loading does not imply substitution.
+
+The stock-load reporter also retains `UNIFIED_NATIVE_CONTROL` records from
+R's guest. `before` and `after` are command exit statuses, and `equality` is
+`cmp`'s exit status: zero means matching output. A native control with zero
+bindings leaves compiled execution unmeasured, regardless of output equality.
+The original records remain in the raw console and the parsed fields in
+`summary.json`; they do not change admissions or the running headline.
