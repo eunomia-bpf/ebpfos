@@ -1402,3 +1402,36 @@ RSP reads/writes; it contains none of the three newly bound intrinsics.
 Thus this landing affects **0 canonical roots**. No fresh full canonical
 compilation/admission or composed BusyBox run was performed; measured BusyBox
 gain remains **roots unblocked +0, admissions +0, composed functions +0**.
+
+## Cache-intrinsic pointer bindings (2026-10-05)
+
+The same C++ binder now covers CLFLUSH, CLFLUSHOPT and CLWB intrinsic IDs.
+Their void/one-pointer source ABI binds to the existing MC-derived recipes.
+The original pointer is passed unchanged; the stock proof checks its memory
+argument, and L1 retains the CPU feature requirements. Descriptor data is
+unchanged. RSP and xstate ownership requirements remain unresolved.
+
+Eight host tests pass. The previous compiler fails the expanded fixture's
+BPF selection (`Cannot select: intrinsic %llvm.x86.clwb`). The new compiler
+lowers all eight sites across the positive and negative fixtures with
+`changed=8 unmapped=0`. The positive compiled object passes stock verification
+and runs 64 times over four KVM CPUs, preserving its output data and matching
+all six native sequences (two RDTSC sites, one each for the other operations).
+The compiled negative cache call keeps its integer-derived pointer scalar;
+the stock verifier rejects it with `R1 type=scalar expected=fp`, load rc -13,
+before any execution. These are bounded fixture results, not BusyBox source
+or composed execution.
+
+The first guest attempt passed verification but stopped before execution:
+the old byte counter counted CLFLUSHOPT's embedded CLFLUSH suffix as another
+CLFLUSH. The counter now consumes complete longest matches. That raw failed
+attempt is retained alongside the passing run in
+`results/q-kop-cache-intrinsics-20261005/`. The unchanged image SHA-256 is
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`,
+Linux 7.1.8+, compiler LLVM 18.1.3.
+
+A fresh paired canonical inventory has identical form and ready records.
+Its 4,615 intrinsic calls are still RSP reads/writes, with zero cache-intrinsic
+sites, so this landing affects **0 canonical roots**. No full canonical
+admission or composed run was repeated. Measured BusyBox movement:
+**roots unblocked +0, admissions +0, composed functions +0**.

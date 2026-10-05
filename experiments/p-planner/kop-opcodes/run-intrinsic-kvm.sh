@@ -21,7 +21,7 @@ sh "$root/kernel/scripts/extract-vmlinux" "$image" > "$out/vmlinux" 2> "$out/ext
 "$out/rootfs/bin/runner" --ids "$out/vmlinux" > "$out/ids.env"
 rm "$out/vmlinux"
 . "$out/ids.env"
-clang -O2 -g -emit-llvm -I "$root/kernel/tools/lib" \
+clang -O2 -g -mclflushopt -mclwb -emit-llvm -I "$root/kernel/tools/lib" \
   -c "$root/experiments/p-planner/kop-opcodes/intrinsic-fixture.c" \
   -o "$out/source.bc"
 : > "$out/table.tsv"

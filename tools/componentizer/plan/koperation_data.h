@@ -263,26 +263,32 @@ struct IntrinsicBinding {
   explicit operator bool() const { return recipe && btfId; }
 };
 
-// These three source ABIs are completely specified by the LLVM intrinsic.
+// These source ABIs are completely specified by the LLVM intrinsic.
 // Other matches in the inventory still need argument/ownership bindings.
 inline IntrinsicBinding bindIntrinsic(const CallBase &call) {
   const Function *callee = call.getCalledFunction();
-  if (!isa<CallInst>(call) || !callee || !callee->isIntrinsic() ||
-      !call.arg_empty()) return {};
+  if (!isa<CallInst>(call) || !callee || !callee->isIntrinsic()) return {};
   auto id = callee->getIntrinsicID();
   switch (id) {
   case Intrinsic::x86_rdtsc:
-    if (!call.getType()->isIntegerTy(64)) return {};
+    if (!call.arg_empty() || !call.getType()->isIntegerTy(64)) return {};
     break;
   case Intrinsic::x86_rdtscp: {
     auto *type = dyn_cast<StructType>(call.getType());
-    if (!type || type->getNumElements() != 2 ||
+    if (!call.arg_empty() || !type || type->getNumElements() != 2 ||
         !type->getElementType(0)->isIntegerTy(64) ||
         !type->getElementType(1)->isIntegerTy(32)) return {};
     break;
   }
   case Intrinsic::x86_sse2_pause:
-    if (!call.getType()->isVoidTy()) return {};
+    if (!call.arg_empty() || !call.getType()->isVoidTy()) return {};
+    break;
+  case Intrinsic::x86_sse2_clflush:
+  case Intrinsic::x86_clflushopt:
+  case Intrinsic::x86_clwb:
+    if (!call.getType()->isVoidTy() || call.arg_size() != 1 ||
+        !call.getArgOperand(0)->getType()->isPointerTy() ||
+        call.getArgOperand(0)->getType()->getPointerAddressSpace() != 0) return {};
     break;
   default: return {};
   }

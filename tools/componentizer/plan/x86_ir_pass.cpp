@@ -430,7 +430,9 @@ static bool lowerKoperationIntrinsic(CallBase *call) {
     replacement = builder.CreateInsertValue(replacement,
         builder.CreateLoad(builder.getInt32Ty(), aux), 1);
   } else {
-    replacement = emitKoperation(builder, binding.btfId, binding.payload, {}, 64);
+    SmallVector<Value *> arguments;
+    for (Value *argument : call->args()) arguments.push_back(argument);
+    replacement = emitKoperation(builder, binding.btfId, binding.payload, arguments, 64);
   }
   if (!call->getType()->isVoidTy()) call->replaceAllUsesWith(replacement);
   call->eraseFromParent();

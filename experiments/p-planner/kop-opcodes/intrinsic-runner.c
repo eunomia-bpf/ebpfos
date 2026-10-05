@@ -36,11 +36,13 @@ static uint32_t native_aux(void)
 static int emit_ids(const char *path)
 {
   struct btf *btf = btf__parse(path, NULL);
-  const char *keys[] = {"RDTSC", "RDTSCP", "COMPILER_BARRIER"};
+  const char *keys[] = {"RDTSC", "RDTSCP", "COMPILER_BARRIER",
+                         "CLFLUSH", "CLFLUSHOPT", "CLWB"};
   const char *names[] = {"bpf_ebpfos_kop_rdtsc", "bpf_ebpfos_kop_rdtscp",
-                         "bpf_ebpfos_kop_compiler_barrier"};
-  if (libbpf_get_error(btf)) return 1;
-  for (unsigned i = 0; i < 3; ++i) {
+                         "bpf_ebpfos_kop_compiler_barrier", "bpf_ebpfos_kop_clflush",
+                         "bpf_ebpfos_kop_clflushopt", "bpf_ebpfos_kop_clwb"};
+  if (!btf || libbpf_get_error(btf)) return 1;
+  for (unsigned i = 0; i < sizeof(keys)/sizeof(keys[0]); ++i) {
     int id = btf__find_by_name_kind(btf, names[i], BTF_KIND_FUNC);
     if (id <= 0) { btf__free(btf); return 1; }
     printf("export P_X86_KOP_%s_BTF_ID=%d\n", keys[i], id);
@@ -62,18 +64,51 @@ static int check_jit(int fd)
   info.jited_prog_insns = (uintptr_t)code;
   if (bpf_obj_get_info_by_fd(fd, &info, &size)) { free(code); return 1; }
   unsigned indices[] = {EBPFOS_KOP_OPCODE_PAUSE, EBPFOS_KOP_OPCODE_RDTSC,
-                         EBPFOS_KOP_OPCODE_RDTSCP};
+                         EBPFOS_KOP_OPCODE_RDTSCP, EBPFOS_KOP_OPCODE_CLFLUSH,
+                         EBPFOS_KOP_OPCODE_CLFLUSHOPT, EBPFOS_KOP_OPCODE_CLWB};
+  unsigned count = sizeof(indices)/sizeof(indices[0]);
+  unsigned hits[sizeof(indices)/sizeof(indices[0])] = {};
+  // Prefer the complete longer recipe and consume its bytes. CLFLUSHOPT's
+  // encoding contains the CLFLUSH sequence after its operand-size prefix.
+  for (unsigned i = 0; i < length;) {
+    int best = -1;
+    for (unsigned n = 0; n < count; ++n) {
+      const struct ebpfos_kop_opcode_spec *spec = &ebpfos_kop_opcode_specs[indices[n]];
+      if (i + spec->native_len <= length &&
+          !memcmp(code+i, spec->native, spec->native_len) &&
+          (best < 0 || spec->native_len > ebpfos_kop_opcode_specs[indices[best]].native_len))
+        best = n;
+    }
+    if (best < 0) ++i;
+    else { ++hits[best]; i += ebpfos_kop_opcode_specs[indices[best]].native_len; }
+  }
   int failed = 0;
-  for (unsigned n = 0; n < 3; ++n) {
+  for (unsigned n = 0; n < count; ++n) {
     const struct ebpfos_kop_opcode_spec *spec = &ebpfos_kop_opcode_specs[indices[n]];
-    unsigned hits = 0;
-    for (unsigned i = 0; i + spec->native_len <= length; ++i)
-      if (!memcmp(code+i, spec->native, spec->native_len)) ++hits;
-    printf("INTRINSIC_JIT_%s_HITS=%u\n", spec->opcode, hits);
-    if (hits != (indices[n] == EBPFOS_KOP_OPCODE_RDTSC ? 2 : 1)) failed = 1;
+    printf("INTRINSIC_JIT_%s_HITS=%u\n", spec->opcode, hits[n]);
+    if (hits[n] != (indices[n] == EBPFOS_KOP_OPCODE_RDTSC ? 2 : 1)) failed = 1;
   }
   free(code);
   return failed;
+}
+
+static int reject_scalar_pointer(const char *path, char *log)
+{
+  memset(log, 0, 1 << 20);
+  LIBBPF_OPTS(bpf_object_open_opts, options,
+              .kernel_log_buf = log, .kernel_log_size = 1 << 20, .kernel_log_level = 2);
+  struct bpf_object *object = bpf_object__open_file(path, &options);
+  if (!object || libbpf_get_error(object)) return 1;
+  struct bpf_program *program;
+  bpf_object__for_each_program(program, object) {
+    bpf_program__set_autoload(program, !strcmp(bpf_program__name(program), "cache_bad_pointer"));
+    bpf_program__set_type(program, BPF_PROG_TYPE_SYSCALL);
+    bpf_program__set_flags(program, BPF_F_SLEEPABLE);
+  }
+  int rc = bpf_object__load(object);
+  printf("CACHE_SCALAR_LOAD_RC=%d\nSCALAR_VERIFIER_BEGIN\n%s\nSCALAR_VERIFIER_END\n", rc, log);
+  bpf_object__close(object);
+  return rc >= 0 || !strstr(log, "expected=");
 }
 
 int main(int argc, char **argv)
@@ -85,7 +120,10 @@ int main(int argc, char **argv)
   LIBBPF_OPTS(bpf_object_open_opts, options,
               .kernel_log_buf = log, .kernel_log_size = 1 << 20, .kernel_log_level = 2);
   struct bpf_object *object = bpf_object__open_file(argv[1], &options);
-  if (libbpf_get_error(object)) return 1;
+  if (!object || libbpf_get_error(object)) return 1;
+  struct bpf_program *negative = bpf_object__find_program_by_name(object, "cache_bad_pointer");
+  if (!negative) return 1;
+  bpf_program__set_autoload(negative, false);
   struct bpf_program *program = bpf_object__find_program_by_name(object, "intrinsic_fixture");
   if (!program) return 1;
   bpf_program__set_type(program, BPF_PROG_TYPE_SYSCALL);
@@ -124,6 +162,7 @@ int main(int argc, char **argv)
     }
     printf("INTRINSIC_CPU_PASS=%u rounds=16\n", cpu);
   }
+  if (reject_scalar_pointer(argv[1], log)) return 1;
   printf("INTRINSIC_PASS executions=64\n");
   bpf_object__close(object);
   free(log);

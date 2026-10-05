@@ -30,7 +30,18 @@ int intrinsic_fixture(void *context)
   out->serial = __builtin_ia32_rdtscp(&aux);
   out->aux = aux;
   out->last = __builtin_ia32_rdtsc();
+  __builtin_ia32_clflush(out);
+  __builtin_ia32_clflushopt(out);
+  __builtin_ia32_clwb(out);
   out->completed = 1;
+  return 0;
+}
+
+// This source pointer stays a scalar in the verifier; never execute it.
+SEC("syscall")
+int cache_bad_pointer(void *context)
+{
+  __builtin_ia32_clflush((void *)0x1234);
   return 0;
 }
 

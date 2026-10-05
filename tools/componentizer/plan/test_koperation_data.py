@@ -292,6 +292,53 @@ define i64 @fixture(ptr %p) {
             non_x86 = run('p-x86-lower', out/'non-x86.ll')
             self.assertIn('call i64 @llvm.x86.rdtsc()', non_x86)
 
+    def test_cache_intrinsics_bind_the_original_pointer(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+declare void @llvm.x86.sse2.clflush(ptr)
+declare void @llvm.x86.clflushopt(ptr)
+declare void @llvm.x86.clwb(ptr)
+declare void @llvm.x86.xsave(ptr, i32, i32)
+define ptr @fixture(ptr %p) {
+  call void @llvm.x86.sse2.clflush(ptr %p)
+  call void @llvm.x86.clflushopt(ptr %p)
+  call void @llvm.x86.clwb(ptr %p)
+  call void @llvm.x86.xsave(ptr %p, i32 1, i32 0)
+  ret ptr %p
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-cache-intrinsics-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            def run(passes, output):
+                result = subprocess.run(['opt', '-load-pass-plugin='+str(PLUGIN),
+                                         '-passes='+passes+',verify', '-S', str(module),
+                                         '-o', str(output)], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return output.read_text()
+            unbound = run('p-x86-lower', out/'unbound.ll')
+            for name in ['sse2.clflush','clflushopt','clwb']:
+                self.assertIn('call void @llvm.x86.'+name+'(ptr %p)', unbound)
+            env.update(P_X86_KOP_CLFLUSH_BTF_ID='123', P_X86_KOP_CLFLUSHOPT_BTF_ID='124',
+                       P_X86_KOP_CLWB_BTF_ID='125')
+            run('p-x86-inventory', out/'inventory.ll')
+            ready = (out/'ready.tsv').read_text().splitlines()
+            self.assertEqual([row.split('\t',1)[0] for row in ready], ['0','1','2'])
+            lowered = run('p-x86-lower', out/'lowered.ll')
+            for name in ['sse2.clflush','clflushopt','clwb']:
+                self.assertNotIn('call void @llvm.x86.'+name+'(ptr %p)', lowered)
+            self.assertIn('call void @llvm.x86.xsave(ptr %p', lowered)
+            self.assertNotIn('ptrtoint', lowered)
+            self.assertNotIn('inttoptr', lowered)
+            self.assertIn('ret ptr %p', lowered)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

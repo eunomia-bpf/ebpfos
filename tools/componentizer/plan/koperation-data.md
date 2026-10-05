@@ -38,14 +38,20 @@ other integer widths remain unbound with `register_width_requires_binding`.
 A match without a reviewed recipe stays unready; in particular, RSP reads/writes still require
 a stack ownership and continuation proof.
 
-`bindIntrinsic(CallBase)` connects RDTSC, RDTSCP and PAUSE to these same
+`bindIntrinsic(CallBase)` connects RDTSC, RDTSCP, PAUSE, CLFLUSH, CLFLUSHOPT
+and CLWB to these same
 MC-derived recipes. P's ordinary `p-x86-lower` invokes it on x86-64 source
 modules; `p-x86-inventory` uses the same binding for its per-site ready record.
 The matching image supplies `P_X86_KOP_RDTSC_BTF_ID`,
 `P_X86_KOP_RDTSCP_BTF_ID` and `P_X86_KOP_COMPILER_BARRIER_BTF_ID`. An absent
 ID leaves the original intrinsic in place. RDTSCP's `{i64, i32}` result is
 rebuilt from the native timestamp and a checked four-byte AUX slot; PAUSE
-uses the existing compiler-barrier descriptor's hint variant. Other intrinsic
+uses the existing compiler-barrier descriptor's hint variant. Cache bindings
+use `P_X86_KOP_{CLFLUSH,CLFLUSHOPT,CLWB}_BTF_ID` and pass the source's
+address-space-zero pointer unchanged to the checked byte-pointer ABI. The
+stock verifier checks that memory argument; an integer-derived pointer
+remains scalar and is rejected. CPU feature requirements remain in the L1
+descriptor. Other intrinsic
 ABIs retain their unresolved requirements. No source-text classifier or new
 descriptor data is involved.
 
@@ -59,7 +65,10 @@ sh experiments/p-planner/kop-opcodes/run-intrinsic-kvm.sh \
 This test obtains IDs from the matching image's BTF through libbpf's C API,
 compiles actual x86 intrinsic calls, invokes P and `llc`, and loads the
 resulting object normally. It checks the stock verifier, generated native
-bytes in the JIT, timestamp ordering and AUX on four guest CPUs. It neither
+bytes in the JIT, preserved data, timestamp ordering and AUX on four guest
+CPUs, plus rejection of a cache call with a scalar address. Native byte
+matches consume the longest complete recipe, so CLFLUSHOPT's CLFLUSH suffix
+is not counted twice. It neither
 rewrites the ELF nor substitutes hand-built BPF for the compiled fixture.
 
 The pass also walks its input module and emits `intrinsic-opcodes.tsv` for
