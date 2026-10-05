@@ -1,4 +1,74 @@
-# Current canonical input handoff: dd9ff6c42
+# Current canonical input handoff: dd9ff6c42 / narrowed scalar BTF
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-dd9ff6c42-0865d17a/`, committed kernel
+`dd9ff6c42c11a39e22ef626fdb3e7bfc72da8f8c`, stock Linux 7.1.8, LLVM 18.1.3.
+Four-vCPU KVM BusyBox: **1,027 exact roots / 109,731 events**, zero loss,
+20,960 matching IR definitions. Image, optimized linked IR, full matching
+linker map, vmlinux/BTF, config, System.map, trace, actual features, native
+symbols, services, operation IDs and libbpf stay on PVC. Previous 1,009 inputs:
+cohorts/1009-20261005-dd9ff6c42/. Every fresh runner should use this manifest.
+R's active dd9 round is already frozen to the preceding pin; keep its identity.
+
+## Native metadata and actual services
+
+Same kernel with current L1 fault/lease/context/reference services and dd9's
+BTF-word-sized native contexts; private LLVM metadata source frozen at
+0865d17a and the unchanged 0cb pahole v1.31 encoder. Image and retained IR
+links both report ten scalar declarations / 58 narrowed definitions.
+Native BTF has **9,512 VARs / ten DATASECs**, up from 9,454 VARs.
+`vmap_zone_size` and `warn_setuid_and_fcaps_mixed.warned` now have allocated
+one-byte VAR type/extents in the booted image; previously both were absent.
+Raw native/narrow-vars.json retains both images' actual BTF observations.
+No source instruction, kernel policy or verifier modification by M2.
+
+Actual fault 32971; typed enter/exit 38732/38737; context export/free
+38716/38717; pointer result 32972. IDs changed; use services.tsv and
+koperation-ids.tsv, not previous numeric bindings. This minimal pin has no
+generated native-import authority include. Rebuild before composed binding.
+Later P/LK/I changes are excluded from the frozen cabd control below.
+
+## Paired unchanged-object load
+
+All **751 cabdff8f real-entry objects** on frozen source 994 were loaded in
+four-vCPU/3GiB KVM: **19 admitted / five BTF-resolution / 726 verifier-load /
+one libbpf relocation**, zero ELF-open/pending; complete guest end, QEMU 0.
+Compared with previous dd9: compiled 751→751, admitted 19→19 with identical
+names, resolve 7→5, load 724→726, link one. No new binding/execution.
+Both missing narrowed VAR names clear: `find_vmap_area` now rejects on
+_raw_spin_lock permission; `cap_bprm_creds_from_file` rejects _printk's
+variadic ABI. Four remaining missing VARs: __end_rodata, __per_cpu_start,
+__start___ex_table, init_top_pgt. One missing FUNC: pcpu_block_refresh_hint.
+Missing-fault first failures zero; BTF type-mismatch zero.
+
+Leading verifier classes: native permission 307, other/interleaved 206,
+scalar dereference 76, typed-container offset 44, unsupported call ABI 26.
+Hubs: _raw_spin_lock 27, _raw_spin_lock_irqsave 10, kmem_cache_alloc_noprof 10.
+29 first outcomes change: two resolve→load; 27 shift load classes. Numeric
+KOperation IDs also differ; this compatibility control cannot isolate their
+intended effects or infer a permission grant. Admission names stay identical.
+
+## Canonical projection and execution scope
+
+Retained source table joins 991/994 rows: **750 emitted / 19 admitted**;
+three excluded, 36 canonical roots missing. First stages: load 725 / codegen
+160 / entry 68 / resolve five / extract eleven / lower two / link one;
+pending build 36 / substitution 19. Native permission 307. All missing and
+excluded names are explicit in summary.json. No matching-source rebuild.
+
+Latest completed composed result remains **16/994** on R's 6d/cabd image:
+751 compiled / 19 admitted and bound / 17 exercised, 3,818 compiled calls;
+17 signal fallbacks and two uncalled bindings excluded. BusyBox stdout
+identical, divergence -1; call share unknown. Arena compat isolates, not verifies.
+Control compiled/admitted delta 0/0; composed delta on this pin unmeasured.
+
+Raw results/m2-repin-narrow-20261005.tar.gz: native commands/logs, frozen producer
+inputs, stock wire and decoded outcomes, paired changes and canonical
+projection. Removed Python paths present: 0/82; none restored/copied/called.
+One private Kbuild reused with two jobs; completed guest copies and object
+hardlinks retired, completed raw compressed. Large image/IR only on PVC.
+
+# Previous canonical input handoff: dd9ff6c42
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-dd9ff6c42/`, committed kernel

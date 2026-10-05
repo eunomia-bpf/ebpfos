@@ -2491,3 +2491,41 @@ Operational canonical manifest/table and R/I/S/P/U/Q/V/LK handoff updated;
 compressed, temporary guest copies and owned object hardlinks removed; one
 active private kernel build, two jobs. Raw `results/m2-repin-dd9ff-20261005.tar.gz` contains complete
 native build/trace/feature/load/report logs and frozen comparison inputs.
+
+## M2 measures committed narrowed-scalar image metadata (2026-10-05)
+
+Operational canonical inputs now select
+`/workspaces/canonical/20261005-dd9ff6c42-0865d17a/`: same kernel dd9ff6c42,
+private committed LLVM plugin 0865d17a, unchanged 0cb pahole v1.31 encoder.
+Image and retained IR both report ten declarations / 58 narrowed definitions.
+All image/IR/map/BTF/config/features/symbols/services/operation IDs stay on PVC.
+Four-vCPU KVM trace: 1,027 exact functions / 109,731 calls, zero loss or
+unjoined roots, 20,960 IR definitions. Previous 1,009 cohort archived by
+cohort identity. Native BTF: 9,512 VARs / ten DATASECs. Both previously absent
+vmap_zone_size and warn_setuid_and_fcaps_mixed.warned now have one-byte
+VARs and real extents. Actual native observations are retained.
+
+Same 751 cabd objects/source 994, four-vCPU/3GiB stock guest: 19 admitted /
+five BTF-resolution / 726 verifier-load / one libbpf relocation. Identical
+admission names; compiled/admitted 0/0 movement. Resolve 7→5, load 724→726:
+find_vmap_area now fails native spin-lock permission; cap_bprm_creds_from_file
+now fails the unsupported _printk variadic ABI. Four missing VARs and one
+missing FUNC remain; missing fault/type-mismatch zero. Native permission 307,
+other/interleaved 206, scalar dereference 76, container offset 44. Hubs spin
+lock 27 / irqsave 10 / kmem cache alloc 10. There are 29 changed first outcomes:
+two resolve→load, 27 load-class changes. Actual numeric operation IDs changed;
+no permission/effect gain is inferred from cross-image old-ID loads.
+
+New-cohort projection: 991/994 source rows, 750 emitted / 19 admitted,
+three excluded / 36 missing; load 725 / codegen 160 / entry 68 / resolve five /
+extract eleven / lower two / link one / pending build 36 / substitution 19.
+This is not a matching-source rebuild. Later P/LK/I landings and R's active
+round remain separate. Latest completed clean running remains 16/994,
+751 compiled / 19 admitted / 17 exercised, 3,818 calls / 17 fallback calls,
+stdout identical / divergence -1; new-pin composed count and delta unmeasured.
+Arena compat isolates, not verifies. No M2 kernel/verifier/source edits.
+
+Current inputs, STATUS and R/I/S/P/U/Q/V/LK handoff published. Removed Python
+paths present 0/82, none restored/copied/called; only orchestration/reporting
+Python used. One active owned kernel build reused, two jobs; completed raw
+compressed and own guest/object copies retired. Raw `results/m2-repin-narrow-20261005.tar.gz`.
