@@ -85,7 +85,7 @@ done
 else
 printf '%s\n' 'Reused the published S image and provider objects; only the test driver was rebuilt.' > "$result/build-mode.txt"
 fi
-gcc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I "$root/kernel/tools/lib" \
+gcc -O2 -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ -I "$root/kernel/tools/lib" \
     -I "$root/kernel/include/uapi" "$root/experiments/s-composed-perf/bridge-run.c" \
     -o "$work/root/bridge-run" "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd \
     > "$result/driver-build.log" 2>&1
@@ -124,6 +124,7 @@ printf '%s\n' "$status" > "$result/qemu-exit.txt"
 test "$status" -eq 0
 rg -q '^S_BRIDGE_GUEST_EXIT status=0' "$result/console.log"
 rg -q '^S_BRIDGE_TIMING_PASS ' "$result/console.log"
-rg '^S_BRIDGE_(COMPARE|PASS|TIMING_PASS|GUEST_EXIT)' "$result/console.log"
+rg -q '^S_BRIDGE_REBIND_PASS' "$result/console.log"
+rg '^S_BRIDGE_(COMPARE|PASS|TIMING_PASS|REBIND|GUEST_EXIT)' "$result/console.log"
 python3 "$root/experiments/s-composed-perf/summarize-bridge.py" "$result/console.log" > "$result/timing.txt"
 cat "$result/timing.txt"

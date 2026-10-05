@@ -17,6 +17,90 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Native entry across concurrent publication (2026-10-05)
+
+Kernel **`6dffecb30`** fixes an observed native-entry fallback during rebind.
+The RCU reader can select the old immutable bundle before publication, then
+find that publication retired its binding before invocation acquisition.
+The typed entry immediately returned ESHUTDOWN, even though a valid new
+bundle was already active. The compiler then fell back to native without
+executing BPF. A four-vCPU KVM regression using the actual LLVM native bridge
+reproduced **66 fallbacks in 45,858,000 calls**, across 128 replacements and
+two concurrent callers pinned to different CPUs. Native output still matched;
+exact entries equaled compiled calls, and all active counts returned to zero.
+
+A single optimistic retry was insufficient: it left **one fallback in
+45,053,000 calls**. The final implementation retains the same RCU hold and,
+only after a retirement collision, takes the root publication lock through
+fresh bundle selection and invocation-count acquisition. It repeats the gate,
+native BTF and NULL-contract checks. Publication cannot retire that selection
+before its count is acquired; the lock is released **before any BPF instruction
+runs**. The ordinary path takes no lock. Failure releases the stock callback,
+lock and lease; no executed BPF body is retried or replayed. The API, matching
+runtime BTF layout and full native C signature are unchanged. R/I can rebuild
+with this kernel using the existing
+[binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+
+**Final stock KVM:** Linux **7.1.8 #77**, LLVM/LLD **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO, four vCPUs / 3 GiB, HPET. **44,470,000 / 44,470,000**
+concurrent bridge calls compile and execute, across 128 fresh publications;
+**zero ordinary fallbacks, mismatches or active leases**, exact entry counts,
+and correct retirement epochs. All 132 provider loads in this guest pass
+stock verification (two original scalar/pointer objects, two initial
+replacements, 128 further scalar replacements); there are no attach links
+or load/bind failures. The initial **8,000** scalar/pointer comparisons,
+**5,000 intentional** unbound/closed/NULL-contract fallbacks, gate drain,
+resume, stale rollback and rebind still pass. The timing phase accounts for
+another **1,622,016** exact entries, with zero active leases.
+
+The existing full L1 suite also passes on this same image: **46 positive stock
+loads / six expected verifier rejections**, first faults and wrong entries,
+borrowed/referenced pointer results, retained steps, native caller metadata,
+NULL permissions, stock statistics, held-call drain and rebind. Three
+**262,144-call** parallel checks cover the context slot and both native
+backends with exact accounting. Referenced-result drain is **204.027 ms**,
+closed EAGAIN, stale ESTALE, reference counts balanced. These bounded checks
+do not establish safe native replay after earlier effects.
+
+**Complete compiler bridge cost:** median paired HPET slope **32.142 ns/call**,
+p10–p90 **25.722–37.349 ns**; native oracle **5.012 ns**, range
+**2.748–7.712 ns**. Full 32,768-call batch medians are **38.071 / 8.992 ns**.
+The unchanged baseline's timing phase passed before its rebind failure and
+measured bridge **29.610 ns**, range **24.086–37.059 ns**. Distributions
+overlap; no speedup or causal regression is established. The observable
+movement is **66 -> 0 rebind fallbacks**. Eight checked sub-batches per sample,
+alternating paths/sizes, two warmups and 31 retained pairs; HPET stays selected.
+The bridge includes compiler counters. The historical **13–14 ns** linked
+Linux-callee cost is a different fixture; it is not a same-image control here.
+
+**Signature models:** the complete archived canonical census still accepts
+**976/1,031 (+0)**: 28 non-struct pointer results, nine aggregate returns and
+18 absent BTF FUNCs remain excluded under stock kptr/model constraints. This
+is model coverage, not admission or running. Some guest-BTF model rows were
+interleaved with device discovery messages; the complete canonical rows and
+original serial stream remain in the raw archive.
+
+**Latest composed BusyBox:** R's completed `26081f95a` round remains **143
+emitted / 22 admitted and bound / 19 exercised / 18 clean running**, **6,629
+compiled calls / 17 fallbacks**, identical stdout, zero accepted-set
+reload/bind failures. Its old-image `sigaction_compat_abi` fallbacks are a
+different cause; this rebind fix does not claim to remove them without a
+matching rebuilt round. Main compiled/admitted/bound/running gain: **+0**.
+Confirmed from `results/r-unified-260-20261005.tar.gz`,
+`composed/composition-load-summary.json`.
+
+Final image SHA-256:
+`7085d475eb76fde0ac0425057ed0c072c5985209c55d2e0aebae2f82efa253be`.
+This frozen S variant retains the prior NULL-aware runtime and excludes later
+shared authority/export-tag changes; the core entry function includes the
+exact committed retry. Stock verifier and BTF decoder hashes are unchanged.
+Raw failed baseline, failed single retry, passing final run, full-suite run,
+compiler reports, source snapshots and hashes:
+**`results/s-rebind-entry-20261005.tar.gz`**. Images/IR stay in `.build`; the
+same single S kernel build directory is reused. No obsolete S build directory
+remains; completed results are compressed. Shared disk stayed at **79–80%**
+during this run.
+
 ### LLVM native bridge through the published slot (2026-10-05)
 
 The full-signature slot, native lease/fault API and typed struct-pointer

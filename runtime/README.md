@@ -182,6 +182,20 @@ roles and release-storing the stable slot pointer; the fixture does not
 generate or implement an entry. See [S's measured integration report](../experiments/s-composed-perf/README.md#llvm-native-bridge-through-the-published-slot-2026-10-05).
 These two diagnostics are excluded from the BusyBox cohort metric.
 
+Kernel `6dffecb30` reacquires a native typed binding when concurrent
+publication retires the initial selection. It keeps the RCU lease and, on
+this collision path only, holds the root publication lock through fresh
+selection and count acquisition; gate, native BTF and NULL permissions are
+checked again. The lock is released before executing the checked program.
+This retries only a pre-entry miss, never an executed body. All signatures,
+entry/fault/exit services and binding steps below remain unchanged. The
+[concurrent KVM regression](../experiments/s-composed-perf/README.md#native-entry-across-concurrent-publication-2026-10-05)
+reduces 66 native fallbacks to zero across 128 replacements and 44,470,000
+LLVM-generated bridge calls, with exact accounting and the existing full
+fault/ownership/step/drain suite passing. Complete bridge cost is 32.142
+ns/call, within the baseline distribution; this is not a measured speedup
+or a new BusyBox running function.
+
 Kernel `a306306fe` skips empty pointer-result cleanup in scalar scopes.
 Entries with a published pointer channel retain all reference cleanup and
 transfer rules below. The full-signature API and matching-BTF **224-byte**

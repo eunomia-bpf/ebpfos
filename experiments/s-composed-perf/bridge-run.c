@@ -6,7 +6,9 @@
 #include <linux/ebpfos_root.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <pthread.h>
 #include <sched.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,6 +19,9 @@
 
 static int ctl, device;
 static char log_buffer[4*1024*1024];
+static atomic_bool stop_calls;
+static pthread_barrier_t start_calls;
+struct caller { unsigned cpu; uint64_t calls; };
 static void require(int ok, const char *what)
 {
     if (!ok) { fprintf(stderr, "S_BRIDGE_FAIL %s errno=%d\n", what, errno); exit(1); }
@@ -113,6 +118,58 @@ static void timing(int admission)
             "timing exact entries");
     puts("S_BRIDGE_TIMING_PASS compiled_entries=1622016 active=0 failures=0");
 }
+static void *rebind_caller(void *argument)
+{
+    struct caller *caller=argument;
+    cpu_set_t cpus; CPU_ZERO(&cpus); CPU_SET(caller->cpu, &cpus);
+    require(!pthread_setaffinity_np(pthread_self(), sizeof(cpus), &cpus), "rebind caller CPU");
+    pthread_barrier_wait(&start_calls);
+    do {
+        struct s_bridge_sample sample={.calls=1000};
+        require(!ioctl(device, S_BRIDGE_CHECK, &sample) && !sample.mismatches,
+                "concurrent rebind differential");
+        caller->calls+=sample.calls;
+    } while (!atomic_load_explicit(&stop_calls, memory_order_acquire));
+    return NULL;
+}
+static void concurrent_rebind(int initial, uint64_t role)
+{
+    enum { replacements=128 };
+    int admissions[replacements+1]; admissions[0]=initial;
+    struct caller callers[2]={{.cpu=2},{.cpu=3}};
+    pthread_t threads[2];
+    struct s_bridge_sample before={}, after={};
+    uint64_t initial_entries=info(initial).invocation_entries;
+    require(!ioctl(device, S_BRIDGE_STATS, &before), "rebind counters before");
+    require(!pthread_barrier_init(&start_calls, NULL, 3), "caller barrier");
+    for (unsigned i=0; i<2; i++)
+        require(!pthread_create(&threads[i], NULL, rebind_caller, &callers[i]), "rebind caller");
+    pthread_barrier_wait(&start_calls);
+    for (unsigned i=1; i<=replacements; i++) {
+        admissions[i]=load("/bridge-scalar.o");
+        require(!publish(admissions[i], 0, role, i+1, i+2), "concurrent publication");
+    }
+    atomic_store_explicit(&stop_calls, true, memory_order_release);
+    for (unsigned i=0; i<2; i++) require(!pthread_join(threads[i], NULL), "caller join");
+    require(!pthread_barrier_destroy(&start_calls), "caller barrier destroy");
+    require(!ioctl(device, S_BRIDGE_STATS, &after), "rebind counters after");
+    uint64_t entries=0, calls=callers[0].calls+callers[1].calls;
+    for (unsigned i=0; i<=replacements; i++) {
+        struct ebpfos_ioc_admission_runtime_info counted=info(admissions[i]);
+        require(!counted.active_invocations, "rebind active counts");
+        if (i<replacements) require(counted.retired_epoch==i+3, "retired rebind epoch");
+        else require(!counted.retired_epoch, "current rebind epoch");
+        entries+=counted.invocation_entries;
+    }
+    entries-=initial_entries;
+    uint64_t compiled=after.compiled-before.compiled, fallback=after.fallback-before.fallback;
+    printf("S_BRIDGE_REBIND replacements=%u callers=2 calls=%llu compiled=%llu fallback=%llu entries=%llu mismatches=0 active=0\n",
+        replacements, (unsigned long long)calls, (unsigned long long)compiled,
+        (unsigned long long)fallback, (unsigned long long)entries);
+    require(compiled+fallback==calls && entries==compiled, "exact concurrent accounting");
+    require(!fallback, "ordinary rebind fallback");
+    puts("S_BRIDGE_REBIND_PASS");
+}
 int main(int argc, char **argv)
 {
     setbuf(stdout, NULL); require(argc==3, "usage SCALAR_ROLE POINTER_ROLE");
@@ -156,5 +213,6 @@ int main(int argc, char **argv)
     require(info(next[1]).invocation_entries==1000, "NULL pre-entry miss accounting");
     puts("S_BRIDGE_PASS fixtures=2 composed=2 exercised=2 ordinary_compiled=8000 ordinary_fallbacks=0 intentional_fallbacks=5000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
     timing(next[0]);
+    concurrent_rebind(next[0], roles[0]);
     return 0;
 }
