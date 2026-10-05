@@ -31,6 +31,7 @@
   bound 10 -> 12, clean running 10 -> 11. Cohort/image/compiler changed;
   this is not a paired compiler gain. Historic redirection 31 is separate.
 - Details and all per-function calls: runtime/NATIVE-COHORT.md.
+- Report-only replay verified: same 730/12/11 and 1,241/17 counters; no new boot.
 - Next: newest M2 pin + I's committed identity/import recovery from the start;
   largest admission classes remain BTF/import authority. S's fault path:
   investigate sigaction_compat_abi's 17 observed fallbacks without excluding it.

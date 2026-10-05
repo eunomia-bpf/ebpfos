@@ -659,3 +659,10 @@ The composed C driver reports the compiled and fallback counters it actually
 reads. It omits the executed-call denominator and native-import count because
 this runner does not collect them; the reporter preserves absent counters as
 unknown instead of inventing zero.
+
+If reporting fails after both guests complete, repeat the same command with
+`--report-only`. It reads the saved effective compiler recipe, stock verdicts
+and composed console; it skips ABI emission, native/BPF builds and both boots.
+The 5ed completed-log replay reproduces 730 built / 12 admitted / 12 bound /
+11 clean running / 1,241 compiled calls / 17 fallbacks. This is a report replay,
+not a new execution measurement.
