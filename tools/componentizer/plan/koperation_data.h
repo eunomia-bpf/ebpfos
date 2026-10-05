@@ -6,6 +6,8 @@
 #include "asm_lifter.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/ADT/StringSwitch.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicsX86.h"
 #include "llvm/MC/MCCodeEmitter.h"
 #include "llvm/MC/MCDisassembler/MCDisassembler.h"
 #include "llvm/MC/MCFixup.h"
@@ -15,6 +17,7 @@
 #include "llvm/Support/SHA256.h"
 #include "llvm/Support/FormatVariadic.h"
 #include <vector>
+#include <map>
 
 namespace koperation_data {
 using namespace llvm;
@@ -182,18 +185,114 @@ inline const OpcodeRecipe *lookupBoundOpcode(const EncodedInstruction &instructi
   return nullptr;
 }
 
-inline EncodedInstruction registerIntrinsic(Intrinsic::ID id, StringRef reg) {
-  bool gpr = StringSwitch<bool>(reg)
+inline bool physicalRegister(StringRef reg) {
+  return StringSwitch<bool>(reg)
       .Cases("rax", "rbx", "rcx", "rdx", true)
       .Cases("rdi", "rsi", "rbp", "rsp", true)
       .Cases("r8", "r9", "r10", "r11", true)
       .Cases("r12", "r13", "r14", "r15", true).Default(false);
-  if (!gpr) report_fatal_error("unsupported physical register intrinsic");
+}
+
+inline EncodedInstruction registerIntrinsic(Intrinsic::ID id, StringRef reg) {
+  if (!physicalRegister(reg)) report_fatal_error("unsupported physical register intrinsic");
   std::string assembly;
   if (id == Intrinsic::read_register) assembly = "mov %" + reg.str() + ", %rax";
   else if (id == Intrinsic::write_register) assembly = "mov %rdi, %" + reg.str();
   else report_fatal_error("not a register intrinsic");
   return encode(assembly).front();
+}
+
+// LLVM intrinsic identities, rather than names or printed IR, select the
+// machine instruction. These are instruction ABIs, not source-readiness
+// claims: aggregate results, implicit registers, xstate size/ownership and
+// feature guards still need their source binding before any call is lowered.
+inline StringRef intrinsicAssembly(Intrinsic::ID id) {
+  switch (id) {
+  case Intrinsic::x86_rdtsc: return "rdtsc";
+  case Intrinsic::x86_rdtscp: return "rdtscp";
+  case Intrinsic::x86_sse2_pause: return "pause";
+  case Intrinsic::x86_sse2_clflush: return "clflush (%rdi)";
+  case Intrinsic::x86_clflushopt: return "clflushopt (%rdi)";
+  case Intrinsic::x86_clwb: return "clwb (%rdi)";
+  case Intrinsic::x86_rdseed_16: return "rdseed %ax";
+  case Intrinsic::x86_rdseed_32: return "rdseed %eax";
+  case Intrinsic::x86_rdseed_64: return "rdseed %rax";
+  case Intrinsic::x86_rdrand_16: return "rdrand %ax";
+  case Intrinsic::x86_rdrand_32: return "rdrand %eax";
+  case Intrinsic::x86_rdrand_64: return "rdrand %rax";
+  case Intrinsic::x86_fxsave: return "fxsave (%rdi)";
+  case Intrinsic::x86_fxsave64: return "fxsave64 (%rdi)";
+  case Intrinsic::x86_fxrstor: return "fxrstor (%rdi)";
+  case Intrinsic::x86_fxrstor64: return "fxrstor64 (%rdi)";
+  case Intrinsic::x86_xsave: return "xsave (%rdi)";
+  case Intrinsic::x86_xsave64: return "xsave64 (%rdi)";
+  case Intrinsic::x86_xrstor: return "xrstor (%rdi)";
+  case Intrinsic::x86_xrstor64: return "xrstor64 (%rdi)";
+  case Intrinsic::x86_xsaveopt: return "xsaveopt (%rdi)";
+  case Intrinsic::x86_xsaveopt64: return "xsaveopt64 (%rdi)";
+  case Intrinsic::x86_xsavec: return "xsavec (%rdi)";
+  case Intrinsic::x86_xsavec64: return "xsavec64 (%rdi)";
+  case Intrinsic::x86_xsaves: return "xsaves (%rdi)";
+  case Intrinsic::x86_xsaves64: return "xsaves64 (%rdi)";
+  case Intrinsic::x86_xrstors: return "xrstors (%rdi)";
+  case Intrinsic::x86_xrstors64: return "xrstors64 (%rdi)";
+  case Intrinsic::x86_xgetbv: return "xgetbv";
+  case Intrinsic::x86_xsetbv: return "xsetbv";
+  case Intrinsic::x86_rdpkru: return "rdpkru";
+  case Intrinsic::x86_wrpkru: return "wrpkru";
+  case Intrinsic::x86_sse3_monitor: return "monitor";
+  case Intrinsic::x86_sse3_mwait: return "mwait";
+  default: return {};
+  }
+}
+
+inline StringRef intrinsicRegister(const CallBase &call) {
+  if (call.arg_empty()) return {};
+  auto *value = dyn_cast<MetadataAsValue>(call.getArgOperand(0));
+  auto *node = value ? dyn_cast<MDNode>(value->getMetadata()) : nullptr;
+  auto *label = node && node->getNumOperands() == 1 ?
+      dyn_cast<MDString>(node->getOperand(0)) : nullptr;
+  return label ? label->getString() : StringRef();
+}
+
+inline void emitIntrinsicSites(Module &module, StringRef directory) {
+  std::string text; raw_string_ostream out(text);
+  out << "function\tintrinsic\tregister\tmc_opcode\tencoding_hex\trecipe_id\tsource_requirement\tlowering_status\n";
+  std::map<std::pair<Intrinsic::ID, std::string>, EncodedInstruction> encodings;
+  const bool x86 = Triple(module.getTargetTriple()).getArch() == Triple::x86_64;
+  for (const Function &function : module)
+    for (const Instruction &instruction : instructions(function)) {
+      auto *call = dyn_cast<CallBase>(&instruction);
+      const Function *callee = call ? call->getCalledFunction() : nullptr;
+      if (!callee || !callee->isIntrinsic()) continue;
+      auto id = callee->getIntrinsicID();
+      bool reg = id == Intrinsic::read_register || id == Intrinsic::write_register;
+      if (!reg && !callee->getName().starts_with("llvm.x86.")) continue;
+      StringRef physical = reg ? intrinsicRegister(*call) : StringRef();
+      StringRef assembly = intrinsicAssembly(id);
+      const EncodedInstruction *encoded = nullptr;
+      if (x86 && ((!reg && !assembly.empty()) ||
+                  (reg && physicalRegister(physical)))) {
+        auto key = std::make_pair(id, physical.str());
+        auto found = encodings.find(key);
+        if (found == encodings.end())
+          found = encodings.emplace(key, reg ? registerIntrinsic(id, physical) :
+                                               encode(assembly).front()).first;
+        encoded = &found->second;
+      }
+      const OpcodeRecipe *recipe = encoded ? lookupBoundOpcode(*encoded) : nullptr;
+      StringRef requirement = !x86 ? "x86_64_source_required" : reg ?
+          (physical == "rsp" ? "stack_ownership_and_continuation_proof" :
+                               "physical_register_value_and_continuation_proof") : recipe ?
+          "bind_intrinsic_arguments_results_and_feature_guard" :
+          "semantic_proof_needed";
+      out << function.getName() << '\t' << callee->getName() << '\t' << physical << '\t'
+          << (encoded ? StringRef(encoded->opcode) : StringRef()) << '\t'
+          << (encoded ? hex(encoded->bytes) : std::string()) << '\t'
+          << (recipe ? recipe->id : StringRef()) << '\t' << requirement
+          << "\tnot_lowered\n";
+    }
+  write(directory, "intrinsic-opcodes.tsv", text);
 }
 
 inline void emitCandidates(StringRef directory, StringRef input) {

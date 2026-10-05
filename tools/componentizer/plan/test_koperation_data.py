@@ -16,13 +16,15 @@ import unittest
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def generate(plugin, out, candidates=None):
+def generate(plugin, out, candidates=None, module='/dev/null', output=None):
     env = dict(os.environ, P_X86_KOP_DATA_OUT=str(out))
     env.pop('P_X86_KOP_CANDIDATES', None)
     if candidates:
         env['P_X86_KOP_CANDIDATES'] = str(candidates)
     return subprocess.run(['opt', '-load-pass-plugin=' + str(plugin),
-                           '-passes=p-x86-koperation-data', '-disable-output', '/dev/null'],
+                           '-passes=p-x86-koperation-data,verify',
+                           *(['-S', '-o', str(output)] if output else ['-disable-output']),
+                           str(module)],
                           env=env, capture_output=True, text=True)
 
 
@@ -105,6 +107,79 @@ class DataTest(unittest.TestCase):
                     self.assertEqual(output.value,flags&mask)
             del function
             page.close()
+
+    def test_real_intrinsic_sites_use_mc_encodings_without_mutating_ir(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+declare i64 @llvm.x86.rdtsc()
+declare { i64, i32 } @llvm.x86.rdtscp()
+declare void @llvm.x86.sse2.pause()
+declare void @llvm.x86.sse2.clflush(ptr)
+declare void @llvm.x86.xsave(ptr, i32, i32)
+declare void @llvm.x86.xsave64(ptr, i32, i32)
+declare void @llvm.x86.xrstor64(ptr, i32, i32)
+declare i64 @llvm.read_register.i64(metadata)
+declare void @llvm.write_register.i64(metadata, i64)
+declare <4 x float> @llvm.x86.sse.rcp.ss(<4 x float>)
+define void @fixture(ptr %p) {
+  %tsc = call i64 @llvm.x86.rdtsc()
+  %tscp = call { i64, i32 } @llvm.x86.rdtscp()
+  call void @llvm.x86.sse2.pause()
+  call void @llvm.x86.sse2.clflush(ptr %p)
+  call void @llvm.x86.xsave(ptr %p, i32 1, i32 0)
+  call void @llvm.x86.xsave64(ptr %p, i32 1, i32 0)
+  call void @llvm.x86.xrstor64(ptr %p, i32 1, i32 0)
+  %rsp = call i64 @llvm.read_register.i64(metadata !0)
+  call void @llvm.write_register.i64(metadata !0, i64 %rsp)
+  %unknown = call i64 @llvm.read_register.i64(metadata !1)
+  %simd = call <4 x float> @llvm.x86.sse.rcp.ss(<4 x float> zeroinitializer)
+  ret void
+}
+!0 = !{!"rsp"}
+!1 = !{!"unmodeled_register"}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-intrinsic-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            before, after = out/'before.ll', out/'after.ll'
+            subprocess.run(['opt', '-passes=verify', '-S', str(module), '-o', str(before)], check=True)
+            result = generate(PLUGIN, out, module=module, output=after)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(before.read_bytes(), after.read_bytes())
+            with (out/'intrinsic-opcodes.tsv').open() as stream:
+                rows = list(csv.DictReader(stream, delimiter='\t'))
+            self.assertEqual(len(rows), 11)
+            mapped = {row['intrinsic']:row for row in rows if not row['register']}
+            for name, opcode, encoding, recipe in [
+                    ('rdtsc','RDTSC','0f31','RDTSC'),
+                    ('rdtscp','RDTSCP','0f01f9','RDTSCP'),
+                    ('sse2.pause','PAUSE','f390','PAUSE'),
+                    ('sse2.clflush','CLFLUSH','0fae3f','CLFLUSH'),
+                    ('xsave','XSAVE','0fae27',''),
+                    ('xsave64','XSAVE64','480fae27',''),
+                    ('xrstor64','XRSTOR64','480fae2f','')]:
+                row = mapped['llvm.x86.'+name]
+                self.assertEqual((row['mc_opcode'],row['encoding_hex'],row['recipe_id']),
+                                 (opcode,encoding,recipe))
+                self.assertEqual(row['source_requirement'],
+                                 'bind_intrinsic_arguments_results_and_feature_guard' if recipe else
+                                 'semantic_proof_needed')
+            registers = [row for row in rows if row['register']=='rsp']
+            self.assertEqual([row['encoding_hex'] for row in registers], ['4889e0','4889fc'])
+            self.assertTrue(all(row['source_requirement']=='stack_ownership_and_continuation_proof'
+                                for row in registers))
+            unknown = [row for row in rows if row['register']=='unmodeled_register'][0]
+            self.assertEqual(unknown['encoding_hex'], '')
+            self.assertEqual(mapped['llvm.x86.sse.rcp.ss']['mc_opcode'], '')
+            self.assertTrue(all(row['lowering_status']=='not_lowered' for row in rows))
+            module.write_text(source.replace('x86_64-pc-linux-gnu','aarch64-pc-linux-gnu'))
+            result = generate(PLUGIN, out, module=module)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with (out/'intrinsic-opcodes.tsv').open() as stream:
+                rows = list(csv.DictReader(stream, delimiter='\t'))
+            self.assertTrue(all(not row['encoding_hex'] and
+                                row['source_requirement']=='x86_64_source_required' for row in rows))
 
 
 if __name__ == '__main__':

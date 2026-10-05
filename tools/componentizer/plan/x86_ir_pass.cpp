@@ -35,10 +35,11 @@ using namespace llvm;
 
 namespace {
 struct EmitKoperationData : PassInfoMixin<EmitKoperationData> {
-  PreservedAnalyses run(Module &, ModuleAnalysisManager &) {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *out = std::getenv("P_X86_KOP_DATA_OUT");
     if (!out || !*out) report_fatal_error("P_X86_KOP_DATA_OUT required");
     koperation_data::emitAll(out);
+    koperation_data::emitIntrinsicSites(module, out);
     if (const char *candidates = std::getenv("P_X86_KOP_CANDIDATES"))
       koperation_data::emitCandidates(out, candidates);
     return PreservedAnalyses::all();

@@ -36,6 +36,17 @@ intrinsics to MC encodings using the same register ABI. A match without a
 reviewed recipe stays unready; in particular, RSP reads/writes still require
 a stack ownership and continuation proof.
 
+The pass also walks its input module and emits `intrinsic-opcodes.tsv` for
+actual x86 and register-intrinsic call sites. `intrinsicAssembly` uses LLVM
+intrinsic IDs for 34 system instructions (TSC, cache hints, random, xstate,
+PKRU and monitor/wait); MC supplies their opcode and encoding. Existing
+descriptor matches retain their recipe ID. RSP metadata is read through LLVM
+metadata objects. Unknown intrinsics/registers and non-x86 modules remain
+visible without a bound encoding. Every row is `not_lowered`: this data does
+not establish source ABI binding, a feature guard, or stack/xstate authority.
+The input module is unchanged. Pass the matching kernel IR instead of
+`/dev/null` in the example above to obtain its actual call-site inventory.
+
 Outputs replace the C-data generation from the three deleted Python tools:
 
 | Output | Data |
@@ -45,6 +56,7 @@ Outputs replace the C-data generation from the three deleted Python tools:
 | `koperation_{xadd64,compiler_barrier,tzcnt64,load32,current_task,cmp_mask}.generated.h` | Existing scalar and current-task data |
 | `pointer_tag.generated.h`, `pointer-tag-manifest.json` | Separate typed pointer/scalar flags, masks 1/3/7 and four vanilla proof instructions |
 | `candidate-opcodes.tsv` (optional) | Bound MC identities and source readiness report |
+| `intrinsic-opcodes.tsv` | Actual module call sites, MC encoding, descriptor identity and remaining source requirement |
 
 Existing semantic digests and descriptor layouts are retained for L1 ABI
 compatibility. KOperation expansion, stock verification and native JIT

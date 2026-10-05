@@ -1280,3 +1280,39 @@ source-bearing admissions -2, the assigned system-instruction hubs unblocked
 opcode execution is claimed. CR3 address-space authority, unconditional
 CLI/STI initial-IF proof, and STAC/CLAC scope safety remain open; the host also
 cannot execute INVPCID through KVM.
+
+## C++ intrinsic data from the canonical module (2026-10-05)
+
+The C++ KOperation data pass now consumes its input module instead of only
+emitting a fixed descriptor catalog. It maps 34 LLVM system-intrinsic IDs to
+MC instructions, and reads physical-register operands through LLVM metadata.
+Its `intrinsic-opcodes.tsv` records each actual call site's opcode/encoding,
+existing descriptor identity and remaining source requirement. It leaves
+the module unchanged and marks every site `not_lowered`. No Python source/IR
+classifier or removed generator is involved.
+
+The canonical linked IR (SHA-256
+`c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda`)
+contains **4,615 register-intrinsic sites across 1,584 functions**: 2,344
+RSP reads and 2,271 RSP writes. The 1,031 canonical roots contain 305 reads
+and 293 writes across 159 root bodies. Among the prior Q incremental
+admissions, 15 root bodies contain 19 reads and 19 writes. These are source
+inventory joins, not fresh admission results. This minimal image has no
+other `llvm.x86.*` intrinsic calls in the linked module. All RSP sites map to
+`MOV64rr` and still require stack ownership and continuation proof; none
+acquires a descriptor or becomes ready from this encoding record.
+
+Five host tests pass, including real LLVM call-site/metadata inspection,
+distinct XSAVE/XSAVE64 encodings, unknown and non-x86 inputs, unchanged IR,
+and byte compatibility of all eleven existing data headers. The generated
+pointer/tag data passed another four-vCPU KVM regression: six stock-verifier
+admissions, 384 executions, matching JIT/native bytes and four rejected
+negative cases. That tests existing descriptors; no new intrinsic lowering
+or source-body execution is claimed. The unchanged image has SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Raw data, compiler/tests, source inventory and guest output:
+`results/q-kop-intrinsic-data-20261005/`.
+
+Measured movement: **roots unblocked +0, admissions +0, composed BusyBox
+functions +0**. No new canonical compilation/load was run; the last Q
+incremental census remains 871 compiled / 146 ordinary admissions.
