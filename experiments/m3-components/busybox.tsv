@@ -8,7 +8,6 @@ __accumulate_pelt_segments	0	<unassigned>
 __alloc_frozen_pages_noprof	1	struct:alloc_context
 __anon_vma_interval_tree_augment_rotate	0	<unassigned>
 __anon_vma_prepare	4	struct:anon_vma,struct:anon_vma_chain,struct:list_head,struct:vm_area_struct
-__bad_area_nosemaphore	1	struct:task_struct
 __cleanup_sighand	1	struct:sighand_struct
 __common_interrupt	0	<unassigned>
 __d_alloc	1	struct:dentry
@@ -195,7 +194,6 @@ attach_entity_load_avg	2	struct:cfs_rq,struct:sched_entity
 attach_recursive_mnt	6	struct:hlist_node,struct:list_head,struct:mnt_namespace,struct:mount,struct:mountpoint,struct:pinned_mountpoint
 autoremove_wake_function	2	struct:list_head,struct:wait_queue_entry
 avg_vruntime	1	struct:cfs_rq
-bad_area_nosemaphore	0	<unassigned>
 begin_new_exec	7	struct:cred,struct:fs_struct,struct:linux_binprm,struct:list_head,struct:sigaction,struct:signal_struct,struct:task_struct
 blake2s_compress	1	struct:blake2s_ctx
 blake2s_update	1	struct:blake2s_ctx
@@ -254,6 +252,7 @@ cputime_adjust	1	struct:prev_cputime
 create_elf_tables	1	struct:linux_binprm
 create_init_stack_vma	2	struct:timespec64,struct:vm_area_struct
 create_pipe_files	3	struct:file,struct:inode,struct:pipe_inode_info
+crng_fast_key_erasure	0	<unassigned>
 crng_make_state	1	struct:crng
 current_save_fsgs	1	struct:task_struct
 current_time	1	struct:timespec64
@@ -396,7 +395,6 @@ finish_rcuwait	1	struct:task_struct
 finish_swait	3	struct:list_head,struct:swait_queue,struct:task_struct
 finish_task_switch	3	struct:pt_regs,struct:rq,struct:task_struct
 finish_wait	3	struct:list_head,struct:task_struct,struct:wait_queue_entry
-fixup_exception	2	struct:insn,struct:pt_regs
 flush_sigqueue	2	struct:list_head,struct:sigpending
 flush_sigqueue_mask	2	struct:list_head,struct:sigpending
 flush_smp_call_function_queue	0	<unassigned>
@@ -522,7 +520,6 @@ kernel_fpu_end	0	<unassigned>
 kernel_init_pages	0	<unassigned>
 kernel_read	0	<unassigned>
 kernel_wait4	1	struct:wait_opts
-kernelmode_fixup_or_oops	0	<unassigned>
 kernfs_active	0	<unassigned>
 kernfs_dop_revalidate	1	struct:super_block
 kernfs_iop_permission	1	struct:inode
@@ -553,6 +550,7 @@ ktime_get_update_offsets_now	0	<unassigned>
 ktime_get_with_offset	0	<unassigned>
 kvfree	0	<unassigned>
 kvfree_call_rcu	0	<unassigned>
+kvfree_rcu_cb	0	<unassigned>
 lapic_next_deadline	0	<unassigned>
 ldsem_down_read	4	struct:blacklist_entry,struct:ld_semaphore,struct:list_head,struct:task_struct
 legitimize_links	1	struct:nameidata
@@ -719,6 +717,7 @@ pte_offset_map_rw_nolock	0	<unassigned>
 ptep_clear_flush	0	<unassigned>
 ptrace_may_access	0	<unassigned>
 put_arg_page	0	<unassigned>
+put_cred_rcu	0	<unassigned>
 put_files_struct	0	<unassigned>
 put_fs_context	1	struct:fs_context
 put_pid	0	<unassigned>
@@ -786,7 +785,6 @@ sched_use_asym_prio	0	<unassigned>
 schedule	0	<unassigned>
 schedule_tail	0	<unassigned>
 schedule_timeout	4	struct:hlist_node,struct:process_timer,struct:task_struct,struct:timer_list
-search_exception_tables	0	<unassigned>
 select_collect	1	struct:select_data
 select_task_rq_fair	3	struct:rq,struct:sched_domain_shared,struct:task_struct
 serial8250_default_handle_irq	0	<unassigned>
@@ -870,6 +868,7 @@ task_work_run	0	<unassigned>
 tear_down_vmas	2	struct:ma_state,struct:vm_area_struct
 terminate_walk	2	struct:nameidata,struct:path
 thread_group_cputime	1	struct:task_cputime
+thread_stack_free_rcu	0	<unassigned>
 tick_handle_periodic	1	struct:clock_event_device
 tick_periodic	0	<unassigned>
 timekeeping_update_from_shadow	0	<unassigned>
@@ -877,6 +876,7 @@ timestamp_truncate	0	<unassigned>
 tlb_finish_mmu	1	struct:mmu_gather
 tlb_flush_mmu	2	struct:mmu_gather,struct:mmu_gather_batch
 tlb_remove_table	2	struct:mmu_gather,struct:mmu_table_batch
+tlb_remove_table_rcu	1	struct:page
 tlb_table_flush	1	struct:mmu_gather
 to_shrink_list	2	struct:dentry,struct:list_head
 touch_atime	0	<unassigned>
