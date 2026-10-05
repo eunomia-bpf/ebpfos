@@ -1,5 +1,24 @@
 # Verifier rejection lane, 2026-10-05
 
+## Incomplete native parameter graph trial (2026-10-05)
+
+Three generic C++ candidates address nested forward declarations, missing
+pointer tags and the LLVM/BTF flexible-array representation difference. Each
+compiles 150 captured cut functions and admits seven in KVM. The broad
+candidate completes 57 entry prototypes and changes first rejection classes
+from **77/10/56 to 46/17/80**; twenty reach ambiguous native BTF record names,
+seven reach readonly/range failures, and four reach remaining call contracts.
+No admission is gained. The candidates are reverted; the retained compiler
+is `46662a6d`. The 450-load measurement, seven candidate pipeline tests,
+eleven source-record cases and 551-function form audit are retained.
+See [report](BTF-INCOMPLETE-GRAPHS.md) and
+[full comparison](btf-incomplete-graphs-20261005.tsv).
+
+Raw: `results/v-btf-incomplete-20261005.tar.gz`.
+**End counts: retained captured cut 150 compiled / 7 accepted;
+(a)/(b)/(c) 77/10/56. Reverted candidate 150/7, classes 46/17/80.
+Composed execution unmeasured; V composed gain 0.**
+
 ## Native struct-pointer contracts across global calls (2026-10-05)
 
 The C++ BTF pass now carries matching named native struct-pointer parameters
