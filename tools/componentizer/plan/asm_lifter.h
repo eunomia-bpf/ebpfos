@@ -26,6 +26,7 @@
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/Utils/Local.h"
 #include <cctype>
+#include <functional>
 #include <map>
 #include <memory>
 #include <set>
@@ -58,13 +59,15 @@ static void describeAtomic16Effect(Module &module, FunctionCallee callee) {
 
 struct RecordingStreamer final : MCStreamer {
   SmallVector<MCInst> instructions;
+  std::function<void(const MCInst &, const MCSubtargetInfo &)> inspect;
   explicit RecordingStreamer(MCContext &context) : MCStreamer(context) {}
   bool emitSymbolAttribute(MCSymbol *, MCSymbolAttr) override { return true; }
   void emitCommonSymbol(MCSymbol *, uint64_t, Align) override {}
   void emitZerofill(MCSection *, MCSymbol *, uint64_t, Align, SMLoc) override {}
   void emitInstruction(const MCInst &instruction,
-                       const MCSubtargetInfo &) override {
+                       const MCSubtargetInfo &subtarget) override {
     instructions.push_back(instruction);
+    if (inspect) inspect(instruction, subtarget);
   }
 };
 
@@ -204,9 +207,15 @@ static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
   return true;
 }
 
+// The observer runs before MCContext (and expression operands) are destroyed.
+using ParsedInstructionObserver = std::function<void(
+    const MCInst &, const MCInstrInfo &, const MCRegisterInfo &, MCContext &,
+    const MCSubtargetInfo &, const Target &)>;
+
 static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
                   std::unique_ptr<MCRegisterInfo> &registerInfo,
-                  std::unique_ptr<MCInstrInfo> &instructionInfo) {
+                  std::unique_ptr<MCInstrInfo> &instructionInfo,
+                  ParsedInstructionObserver inspect = {}) {
   static const bool initialized = [] {
     InitializeAllTargetInfos();
     InitializeAllTargetMCs();
@@ -235,6 +244,12 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
       target->createMCObjectFileInfo(context, false));
   context.setObjectFileInfo(objectInfo.get());
   RecordingStreamer streamer(context);
+  if (inspect)
+    streamer.inspect = [&](const MCInst &instruction,
+                           const MCSubtargetInfo &subtarget) {
+      inspect(instruction, *instructionInfo, *registerInfo, context, subtarget,
+              *target);
+    };
   auto parser = std::unique_ptr<MCAsmParser>(
       createMCAsmParser(source, context, streamer, *asmInfo));
   auto targetParser = std::unique_ptr<MCTargetAsmParser>(

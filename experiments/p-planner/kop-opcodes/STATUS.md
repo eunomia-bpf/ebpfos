@@ -1555,3 +1555,35 @@ Fresh canonical data emission produces byte-identical headers and the same
 source binding; no full canonical admission/composed run was repeated.
 Measured BusyBox movement: **roots unblocked +0, admissions +0,
 composed functions +0**.
+
+## CR reads consume the shared MC catalog (2026-10-05)
+
+P's CR0/2/3/4 read binder now selects the reviewed descriptor through
+`bindMCInstruction`, rather than a separate control-register name list.
+An optional parser observer runs before the MC context and expressions are
+destroyed. The existing source constraints and single-instruction requirement
+remain; only the constraint-bound scratch output is normalized to the RAX
+native ABI in a copy of the MCInst. Its encoded control-register operand then
+selects the shared C++ catalog row. CR8 remains unbound. The observer is generic
+and available for the other per-opcode binders; it does no source/IR text
+classification. Descriptor data and kernel runtime are unchanged.
+
+The eleven data/intrinsic tests and existing CR-read and adjacent-CR3-reload
+regressions pass. The expanded actual C fixture lowers thirteen sites with
+`changed=13 unmapped=0`, passes the stock verifier, and executes 64 times
+(16 per CPU) in four-vCPU KVM. JIT bytes match all eleven native sequences,
+including one each for CR0/2/3/4 reads. The fixture checks CR0 protected-mode
+and paging bits, nonzero CR3 and CR4 PAE, alongside the existing timestamp,
+AUX and RDSEED flag checks. These are bounded fixture observations, not a
+proof of arbitrary machine state. The scalar-address cache fixture remains
+rejected before execution (`R1 type=scalar expected=fp`, load rc -13).
+
+Raw compiler inputs, builds, thirteen host tests, compressed before/after
+canonical form/ready records, compiled object and guest output:
+`results/q-kop-cr-catalog-20261005/`. Compiler LLVM 18.1.3; unchanged Linux
+7.1.8+ image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+A fresh paired canonical inventory has identical form and ready records;
+this landing changes no source eligibility. No full canonical admission or
+composed run was repeated. Measured BusyBox movement: **roots unblocked +0,
+admissions +0, composed functions +0**.

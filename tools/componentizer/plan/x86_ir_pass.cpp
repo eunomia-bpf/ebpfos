@@ -609,18 +609,34 @@ static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly) {
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
-  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
-      instructions.size() != 1 ||
-      opcodes->getName(instructions[0].getOpcode()) != "MOV64rc" ||
-      instructions[0].getFlags() || instructions[0].getNumOperands() != 2 ||
-      !instructions[0].getOperand(0).isReg() ||
-      !instructions[0].getOperand(1).isReg() ||
-      StringRef(registers->getName(instructions[0].getOperand(0).getReg())) !=
-          "R10")
+  const koperation_data::OpcodeRecipe *recipe = nullptr;
+  auto bind = [&](const MCInst &instruction, const MCInstrInfo &info,
+                  const MCRegisterInfo &registerInfo, MCContext &context,
+                  const MCSubtargetInfo &subtarget, const Target &target) {
+    if (info.getName(instruction.getOpcode()) != "MOV64rc" ||
+        instruction.getFlags() || instruction.getNumOperands() != 2 ||
+        !instruction.getOperand(0).isReg() ||
+        !instruction.getOperand(1).isReg() ||
+        StringRef(registerInfo.getName(instruction.getOperand(0).getReg())) != "R10")
+      return;
+    // The source output was bound to scratch R10. Normalize only that output
+    // to the descriptor's RAX ABI; keep the actual control-register operand.
+    MCInst normalized = instruction;
+    for (unsigned reg = 1; reg < registerInfo.getNumRegs(); ++reg)
+      if (StringRef(registerInfo.getName(reg)) == "RAX") {
+        normalized.getOperand(0).setReg(reg);
+        break;
+      }
+    auto emitter = std::unique_ptr<MCCodeEmitter>(target.createMCCodeEmitter(info, context));
+    auto binding = koperation_data::bindMCInstruction(normalized, info, *emitter, subtarget);
+    if (!binding) { consumeError(binding.takeError()); return; }
+    recipe = *binding;
+  };
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes, bind) ||
+      instructions.size() != 1 || !recipe)
     return -1;
-  StringRef source(registers->getName(instructions[0].getOperand(1).getReg()));
   for (int number : {0, 2, 3, 4})
-    if (source == ("CR" + std::to_string(number))) return number;
+    if (recipe->kfunc == ("read_cr" + std::to_string(number))) return number;
   return -1;
 }
 
