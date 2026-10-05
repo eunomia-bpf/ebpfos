@@ -239,6 +239,7 @@ if [ "$host_ok" -eq 1 ]; then
 	P_MEMCPY_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memcpy_loops.py
 	P_DYNAMIC_GS_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_dynamic_gs.py
 	P_NARROW_MOV_PLUGIN="$host_cpp/x86_ir.so" P_NARROW_MOV_MACHINE_PLUGIN="$host_cpp/machine.so" run_host plan/test_asm_narrow_move.py
+	P_BIT_TEST_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_bit_test.py
 	# plan/test_memset_loops.py is the memset sibling, driving the same
 	# p-x86-lower pass over native memset loop expansion.
 	P_MEMSET_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memset_loops.py
@@ -306,6 +307,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-native-context.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --abi-plugin "$host_cpp/abi.so" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/native-context-work" --out "$host_cpp/out/native-context"
 	run_host component_link/test-caller-context.py --linker "$host_cpp/link" --work "$host_cpp/out/caller-context-work" --out "$host_cpp/out/caller-context" --btf-versions "$host_cpp/btf-versions"
 	run_host indirect/test_native_identity.py --tool "$host_cpp/native-identity"
+	run_host indirect/test-module-asm.py --work "$host_cpp/out/module-asm-work"
 	run_host component_link/test-private-storage.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/private-storage-work" --out "$host_cpp/out/private-storage" --bpftool "$here/../../kernel/tools/bpf/bpftool/bpftool"
 	P_CALLER_PLUGINS="$host_cpp/route" run_host plan/test_source_caller.py
 	route_test function_route/test_route_binding.py
