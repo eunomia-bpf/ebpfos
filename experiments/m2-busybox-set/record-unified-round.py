@@ -174,6 +174,34 @@ def checkpoint(rows, names):
                       "clusters": failure_clusters(outcomes)}
 
 
+def stock_checkpoint(rows, names, loads, log):
+    """Advance measured loads to pending substitution, never to running."""
+    if "smp: Brought up 1 node, 4 CPUs" not in log or "F_GUEST_END" not in log:
+        raise ValueError("stock checkpoint needs completed four-vCPU guest evidence")
+    outcomes, summary = checkpoint(rows, names)
+    candidates = {row["function"]: row for row in outcomes
+                  if row["pending_stage"] == "load"}
+    seen = set()
+    for load in loads:
+        name = load["function"]
+        if name in seen or name not in candidates:
+            raise ValueError("stock load has duplicate or noncandidate function: " + name)
+        seen.add(name)
+        row = candidates[name]
+        if load["accepted"] == "1":
+            row["pending_stage"] = "substitute"
+        elif load["accepted"] == "0" and load["failure"]:
+            row.update(first_failure_stage="load", first_failure=load["failure"],
+                       detail=load.get("detail", ""), pending_stage="")
+        else:
+            raise ValueError("stock load needs a verdict and rejection class: " + name)
+    summary.update(stock_loaded=sum(r["pending_stage"] == "substitute" for r in outcomes),
+                   pending_guest=sum(r["pending_stage"] == "load" for r in outcomes),
+                   pending_substitution=sum(r["pending_stage"] == "substitute" for r in outcomes),
+                   clusters=failure_clusters(outcomes))
+    return outcomes, summary
+
+
 def summarize(rows, names, log):
     required = {"function", "first_failure_stage", "first_failure"}
     if not rows or not required.issubset(rows[0]):
@@ -242,7 +270,9 @@ def summarize(rows, names, log):
 
 
 def render(summary, revision, raw):
-    headline = ("**End-to-end running: not yet measured.** Compiler checkpoint only."
+    checkpoint_label = ("Stock-load checkpoint only." if "stock_loaded" in summary
+                        else "Compiler checkpoint only.")
+    headline = ("**End-to-end running: not yet measured.** " + checkpoint_label
                 if summary["running"] is None else
                 f"**End-to-end running: {summary['running']}/{summary['cohort_size']}**")
     lines = [headline,
@@ -264,8 +294,9 @@ def render(summary, revision, raw):
     if summary["running"] is None:
         for key, label, reason in (
                 ("pending_build", "Pending build", "No compiler outcome yet"),
-                ("pending_guest", "Pending guest", "Compiler candidate; no guest outcome")):
-            if summary[key]:
+                ("pending_guest", "Pending guest", "Compiler candidate; no guest outcome"),
+                ("pending_substitution", "Pending substitution", "Stock loaded; not yet substituted")):
+            if summary.get(key):
                 lines.append(f"| {label} | {reason} | {summary[key]} |")
     hubs = summary.get("import_hubs", [])
     if hubs:
@@ -276,8 +307,12 @@ def render(summary, revision, raw):
         lines += ["", "Unavailable-import hubs can overlap and lie in transitive closures; "
                   f"full table `{raw}/import-hubs.tsv`."]
     if summary["running"] is None:
-        lines += ["", f"Compiler checkpoint `{revision}`; raw `{raw}`. "
-                  "No completed KVM BusyBox oracle; admission and execution are unmeasured."]
+        evidence = ("Stock loads measured; substitution and execution are unmeasured."
+                    if "stock_loaded" in summary else
+                    "Admission and execution are unmeasured.")
+        label = "Stock-load checkpoint" if "stock_loaded" in summary else "Compiler checkpoint"
+        lines += ["", f"{label} `{revision}`; raw `{raw}`. "
+                  "No completed KVM BusyBox oracle. " + evidence]
     else:
         share = (f" ({100 * summary['compiled_calls'] / summary['trace_calls']:.4f}%)"
                  if summary["trace_calls"] else "")
@@ -331,16 +366,28 @@ def main():
                         help="C++ cut inventory functions.tsv for unavailable-import hubs")
     parser.add_argument("--cut-bindings", type=Path,
                         help="C++ cut bindings.tsv for unavailable-import hubs")
+    parser.add_argument("--stock-loads", type=Path,
+                        help="checkpoint TSV: function, accepted (0/1), failure, detail")
+    parser.add_argument("--stock-log", type=Path,
+                        help="completed four-vCPU stock-load guest log")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     if bool(args.cut_functions) != bool(args.cut_bindings):
         parser.error("--cut-functions and --cut-bindings are used together")
+    if bool(args.stock_loads) != bool(args.stock_log) or (args.stock_loads and not args.checkpoint):
+        parser.error("--stock-loads and --stock-log require --checkpoint and each other")
     _, names = selection()
     with (args.outcomes or args.build).open(newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     if args.build:
         rows = build_outcomes(rows)
-    if args.checkpoint:
+    if args.stock_loads:
+        with args.stock_loads.open(newline="") as stream:
+            outcomes, summary = stock_checkpoint(
+                rows, names, csv.DictReader(stream, delimiter="\t"),
+                args.stock_log.read_text(errors="replace"))
+        summary["stock_guest_log"] = str(args.stock_log.resolve())
+    elif args.checkpoint:
         outcomes, summary = checkpoint(rows, names)
     else:
         outcomes, summary = summarize(rows, names, args.guest_log.read_text(errors="replace"))

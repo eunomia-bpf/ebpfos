@@ -24,6 +24,39 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_stock_admission_stops_at_pending_substitution(self):
+        rows = [row("loaded"), row("rejected"), row("not_tested"),
+                row("compiler_failed", "codegen", "bad_register")]
+        loads = [{"function": "loaded", "accepted": "1", "failure": ""},
+                 {"function": "rejected", "accepted": "0",
+                  "failure": "readonly_memory", "detail": "R0 cannot write into rdonly_mem"}]
+        outcomes, summary = REPORT["stock_checkpoint"](
+            rows, [r["function"] for r in rows], loads, LOG + "F_GUEST_END\n")
+        self.assertIsNone(summary["running"])
+        self.assertEqual(summary["stock_loaded"], 1)
+        self.assertEqual(summary["pending_guest"], 1)
+        self.assertEqual(outcomes[0]["pending_stage"], "substitute")
+        self.assertEqual(outcomes[1]["first_failure_stage"], "load")
+        self.assertEqual(outcomes[1]["detail"], loads[1]["detail"])
+        self.assertIn("Pending substitution", REPORT["render"](summary, "test", "raw"))
+        self.assertIn("execution are unmeasured", REPORT["render"](summary, "test", "raw"))
+        before, old_summary = REPORT["checkpoint"](rows, [r["function"] for r in rows])
+        _, movement = REPORT["compare_rounds"](outcomes, summary, before, old_summary)
+        self.assertEqual(movement["compiler_candidates_before"], 3)
+        self.assertEqual(movement["compiler_candidates_after"], 3)
+        self.assertIsNone(movement["running_delta"])
+
+    def test_stock_checkpoint_rejects_mixed_or_incomplete_evidence(self):
+        rows = [row("candidate"), row("failed", "entry", "unsupported")]
+        good = {"function": "candidate", "accepted": "1", "failure": ""}
+        for loads in ([good, good], [dict(good, function="failed")],
+                      [dict(good, accepted="unknown")]):
+            with self.assertRaises(ValueError):
+                REPORT["stock_checkpoint"](rows, ["candidate", "failed"],
+                                           loads, LOG + "F_GUEST_END\n")
+        with self.assertRaisesRegex(ValueError, "completed four-vCPU"):
+            REPORT["stock_checkpoint"](rows, ["candidate", "failed"], [good], LOG)
+
     def test_only_installed_working_entries_count(self):
         log = LOG.replace("COMPOSED_ENABLED", "UNIFIED_STOCK_LOADED symbol=not_installed\nUNIFIED_PUBLISHED symbol=not_installed\nCOMPOSED_ENABLED")
         rows = [row("running"), row("code_failed", "codegen", "llvm_error"),

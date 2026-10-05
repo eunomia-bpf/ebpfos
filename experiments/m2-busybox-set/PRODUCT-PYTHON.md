@@ -185,3 +185,13 @@ pass and joins saved report tables; it was inspected, not invoked by M2.
 The typed-export/native-binding additions are C++; their Python files create
 test fixtures only. No removed generator was restored, copied or called,
 and no product Python reappearance was found in the inspected updates.
+
+The latest scalar build and stock-load checkpoint find **0/82** deleted paths
+present; raw `results/m2-unified-typed-measurement-20261005/{python-start,python-final,report/python}/`.
+The new reporter joins compiler outcomes, stock verdict TSV and guest logs;
+its regexes operate on execution logs only. The retained C loader is copied
+whole, and the shell/Python harness only assembles rootfs files, launches KVM
+and parses its output. No C, IR or ELF is produced or rewritten by Python.
+V and I comparisons consume frozen completed records; no deleted generator
+is restored or invoked. No product Python reappearance was found in the
+inspected compiler/runtime orchestration updates.

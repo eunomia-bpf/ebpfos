@@ -668,3 +668,80 @@ remain unmeasured. I's generalized typed-export/native-binding landing
 `7e2fd63b` occurred while these runs were active; its full build is still in
 progress and its documented L1 lease API is pending. It is not included in
 these scalar recipes and is the next measurement input.
+## 17c6aa9a4af1
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (843) | 843 |
+| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+| codegen | register_constraint_output:{rsp} (4); <inline asm>:1:2: error: invalid register/token name (3) | 7 |
+| load | native_readonly_access (4); native_kfunc_permission (2); missing_extern_btf (1) | 7 |
+| Pending substitution | Stock loaded; not yet substituted | 6 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 839 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-typed-measurement-20261005/report/import-hubs.tsv`.
+
+Stock-load checkpoint `17c6aa9a4af1`; raw `results/m2-unified-typed-measurement-20261005/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-unified-typed-measurement-20261005/v-recorded/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-typed-measurement-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-typed-measurement-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-typed-measurement-20261005/report/summary.json`, `results/m2-unified-typed-measurement-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+### Stock-load checkpoint support and actual matching-image run
+
+The reporter now joins per-function stock verdicts to a unified compiler
+build. An admitted object is pending substitution, never running; untested
+objects remain pending load. It requires the completed four-vCPU guest
+markers and rejects duplicate verdicts and loads of failed compiler roots.
+Two new host regressions cover the missing-execution distinction, candidate
+counts and incomplete/mixed evidence. All 23 reporter tests pass. Python
+consumes TSV and logs only; no source/IR parser or producer is added.
+
+All compiler passes in this fresh scalar build are at `17c6aa9a`, including
+the retained license (`f0c2ba5e`) and CPUID catalog (`00ed18d9`). Committed
+orchestration is at `52837c62`. It reuses the same canonical authoritative cut
+from `43b8d608`; provider coverage is not enabled. All 1,031 first compiler
+outcomes remain equal: 13 objects, 843 extract, 168 entry and seven codegen.
+A real four-vCPU KVM guest loads those exact 13 objects with the unchanged
+stock checker of the pinned canonical image (SHA-256
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`),
+LLVM 18.1.3 and pinned libbpf `cc0b`. No component flag, object rewrite or
+second provider compilation is used. All accepted objects are closed after
+checking; they are not published or substituted.
+
+The guest admits six and rejects seven: readonly memory four, native kfunc
+permission two, missing extern BTF (`jiffies`) one. The recorded V final load
+is frozen separately from its archive, without executing its scripts;
+**13 → 13 compiled / 6 → 6 stock loaded**, zero changed first outcomes.
+The V paired license fix already measured 5 → 6 admissions; this fresh run
+replicates its final result and does not claim another gain.
+
+The guest emits all 13 terminal results and its end marker. Poweroff does not
+terminate this minimal guest; the monitor terminates only this QEMU afterwards.
+Actual QEMU and harness statuses are zero and are preserved alongside
+`shutdown-note.txt`. This is a completed load checkpoint, not a completed
+BusyBox composition oracle. Raw byte-for-byte objects, both wire and decoded
+logs, full-stage table and assertions are under
+`results/m2-unified-typed-measurement-20261005/`; rootfs and initramfs remain
+under `.build/m2-unified/stock17c`, and no image or IR is copied into results.
+End-to-end running and its delta remain null; six objects await substitution.
+
+I's completed generalized typed-export compiler table is also frozen under
+`i-typed-export/`: 778 objects, 209 codegen, 42 entry and two lower failures,
+identical first outcomes to its previous native baseline. This producer
+recipe has no cut authority, so 778 versus this scalar recipe's 13 is not an
+isolated entry-form comparison. There is no load or composition result for
+those 778 objects. The committed cut authority rejects TRACING with exit 2
+(`tracing-authority-status.json`); the documented L1 lease API is pending.
+The native binding/authority integration must land before an all-accepted
+canonical composition can be measured.

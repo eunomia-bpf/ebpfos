@@ -102,6 +102,15 @@ python3 experiments/m2-busybox-set/record-unified-round.py \
   --revision COMMIT --out results/m2-unified-ROUND/checkpoint --publish
 ```
 
+For completed stock loads of those same compiler objects, add
+`--stock-loads verdicts.tsv --stock-log guest.log` to `--checkpoint`.
+The verdict table has `function`, `accepted` (`0` or `1`), `failure` and
+`detail` columns. Load rejections join the first-stage clusters; accepted
+objects remain pending substitution. Untested objects stay pending load.
+The running count stays unmeasured until the composed workload completes.
+This mode requires a completed four-vCPU guest log and rejects duplicate
+verdicts or verdicts for functions that did not compile in that build.
+
 No unified round has completed at this transition. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);
 [retired recipes](../../docs/history/m2-busybox-two-pipeline-recipes.md) retain
