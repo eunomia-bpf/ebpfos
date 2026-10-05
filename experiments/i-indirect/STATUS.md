@@ -1344,3 +1344,20 @@ The final host fault test also distinguishes a legitimate native `-EFAULT`
 result from an actual dispatch fault: only the miss invokes the separate L1
 fault service; successful source continuation is preserved for the native
 negative result. All 11 host tests still pass.
+
+
+Storage follow-up: the complete raw run, including both 1,031-case compiler
+logs, entry reports and successful objects, is archived as
+`results/i-route-compiler-20261005.tar.gz`. Summaries, exact inputs/configs,
+decision tables, paired transitions, host diagnostics and successful objects
+remain in the compact directory. Unmeasured alternate-cut bitcode (2.4 GiB)
+was deleted; each measured variant retains one small build directory.
+
+At final status, removed legacy route Python names had reappeared as other-lane
+untracked files. Presence is not evidence of use: both frozen measured configs
+invoke C++ passes only, and neither imports those generators. I did not delete
+or stage shared untracked work. The raw observation is
+`untracked-legacy-paths.json`; M2 tracks restorations in PRODUCT-PYTHON.md.
+The 1,700-line / 119-call-site removal count refers to bf36c005's committed
+cleanup and the C++ replacement, not a claim that every working-tree path
+currently remains absent.
