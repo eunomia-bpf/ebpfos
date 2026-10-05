@@ -240,3 +240,24 @@ raw guest and image hash: `results/u-generated-kfunc-final-20261005/`.
 The latest unified cohort still has **60/1,031 compiler candidates**;
 compiled/admitted/composed movement for that cohort is **0 / unmeasured /
 unmeasured**.
+
+The cut's indirect inventory now excludes a function address used only as an
+integer call encoding, as well as addresses retained only in `.discard.*`,
+`llvm.used` or `llvm.compiler.used`. These references cannot supply a C
+function pointer to an indirect call; ordinary pointer tables, callback
+arguments and static-call keys remain candidates. A host fixture checks all
+three excluded paths while its direct, indirect and static callback
+differentials still pass.
+
+On the pinned image, `arch_bpf_timed_may_goto` was used only as a 32-bit BPF
+call offset, and `blake2s_update` was retained only by discard/compiler
+metadata. The largest open-call signature inventory fell from 1,367 to 807
+functions. A full two-cut extraction and BPF codegen rerun of all 1,031
+BusyBox roots removed the spurious `arch_bpf_timed_may_goto` bindings but
+still built **13/1,031** objects, the same as the current authority-cut
+baseline. The first unavailable import shifted to the genuine assembly call
+`write_ibpb` in 839 roots; two first stop at `asm_load_gs_index` and two at
+`blake2s_compress_avx512`. The stock verifier and composed workload were not
+run, so their changes are unmeasured. Raw cut, fixture and build:
+`results/u-callback-cut-20261005/`; baseline:
+`results/m2-unified-validated-slot-20261005/current-slot/`.

@@ -14,6 +14,15 @@ static __attribute__((noinline)) long missing_btf(long, long, long, long, long, 
 static __attribute__((noinline)) long wide_btf(long, long, long, long, long, long);
 typedef long (*narrow_callback)(long, long, long);
 static __attribute__((noinline)) long missing_narrow(long, long, long);
+static __attribute__((noinline)) long encoded_target(long, long, long, long, long, long);
+static __attribute__((noinline, used)) long retained_only(long, long, long, long, long, long);
+static __attribute__((noinline)) long metadata_target(long, long, long, long, long, long);
+extern long native_call_base(long, long, long, long, long, long);
+unsigned int encoded_call_offset(void) {
+    return (unsigned long)encoded_target - (unsigned long)native_call_base;
+}
+static __attribute__((used, section(".discard.addressable")))
+callback address_marker = metadata_target;
 callback current = missing_btf;
 narrow_callback current_narrow = missing_narrow;
 struct static_call_key { callback func; long type; };
@@ -38,6 +47,18 @@ static __attribute__((noinline)) long wide_btf(long a, long b, long c,
 }
 static __attribute__((noinline)) long missing_narrow(long a, long b, long c) {
     return 3*a + 5*b + 11*c;
+}
+static __attribute__((noinline)) long encoded_target(long a, long b, long c,
+                                                    long d, long e, long f) {
+    return a + b + c + d + e + f;
+}
+static __attribute__((noinline, used)) long retained_only(long a, long b, long c,
+                                                          long d, long e, long f) {
+    return a + b + c + d + e + f;
+}
+static __attribute__((noinline)) long metadata_target(long a, long b, long c,
+                                                      long d, long e, long f) {
+    return a + b + c + d + e + f;
 }
 '''
 HOST = r'''
@@ -119,6 +140,10 @@ def main():
             # Give the host diagnostic's root that entry role too, so a miss
             # returns its status rather than a private packed result struct.
             lines = run("llvm-dis", unit, "-o", "-").stdout.splitlines()
+            if name == "indirect_root":
+                for non_callback in ("encoded_target", "metadata_target", "retained_only"):
+                    assert not any("@" + non_callback in line for line in lines), (
+                        "non-callable address became a callback candidate: " + non_callback)
             for index, line in enumerate(lines):
                 if line.startswith("define ") and f"@{name}(" in line:
                     assert 'section ".text"' in line

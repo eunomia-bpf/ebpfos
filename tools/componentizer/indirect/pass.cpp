@@ -28,6 +28,48 @@ namespace {
 using Field = std::pair<StructType *, unsigned>;
 static DISubroutineType *abiPrototype(Module &, FunctionType *);
 
+// An address encoded as an integer (for example a BPF call immediate) is
+// not a C callback target. Only pointer-valued uses belong in the open
+// indirect-call type universe; direct calls are handled by the cut itself.
+static bool callableAddressUse(const Value *value,
+                               SmallPtrSetImpl<const Value *> &seen) {
+  if (!seen.insert(value).second) return false;
+  for (const User *user : value->users()) {
+    if (auto *call = dyn_cast<CallBase>(user))
+      if (call->getCalledOperand()->stripPointerCastsAndAliases() == value)
+        continue;
+    if (auto *instruction = dyn_cast<Instruction>(user)) {
+      if (isa<PtrToIntInst>(instruction)) continue;
+      if (isa<BitCastInst>(instruction) || isa<AddrSpaceCastInst>(instruction)) {
+        if (callableAddressUse(instruction, seen)) return true;
+        continue;
+      }
+    }
+    if (auto *expression = dyn_cast<ConstantExpr>(user)) {
+      if (expression->getOpcode() == Instruction::PtrToInt) continue;
+      if (expression->isCast()) {
+        if (callableAddressUse(expression, seen)) return true;
+        continue;
+      }
+    }
+    if (auto *global = dyn_cast<GlobalVariable>(user)) {
+      // These roots keep an address for build/link metadata only. Neither
+      // can supply a function pointer to a C indirect call.
+      if (global->getName() == "llvm.used" ||
+          global->getName() == "llvm.compiler.used" ||
+          (global->hasSection() &&
+           global->getSection().starts_with(".discard.")))
+        continue;
+    }
+    if (isa<Constant>(user) && !isa<GlobalValue>(user)) {
+      if (callableAddressUse(cast<Constant>(user), seen)) return true;
+      continue;
+    }
+    return true;
+  }
+  return false;
+}
+
 // GEP types survive opaque pointers. Only a final struct member identifies
 // an ops slot; array indices and unknown arithmetic retain the type universe.
 static Field field(Value *pointer) {
@@ -136,9 +178,12 @@ struct Candidates : PassInfoMixin<Candidates> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     slots.clear(); unknown.clear(); keySlots.clear(); knownSlots.clear();
     DenseMap<FunctionType *, SmallVector<Function *>> types;
-    for (Function &function : module)
-      if (!function.isIntrinsic() && function.hasAddressTaken())
+    for (Function &function : module) {
+      SmallPtrSet<const Value *, 8> seen;
+      if (!function.isIntrinsic() && function.hasAddressTaken() &&
+          callableAddressUse(&function, seen))
         types[function.getFunctionType()].push_back(&function);
+    }
     for (GlobalVariable &global : module.globals())
       if (global.hasInitializer()) initializer(global.getInitializer());
     for (Function &function : module)

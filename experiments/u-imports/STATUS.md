@@ -33,8 +33,8 @@
 - Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
   Four-vCPU guest denied ordinary syscall and admitted component
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
-- Slot-form unified checkpoint is 60/1,031 compiler candidates; admitted
-  and composed remain unmeasured. A recipe check rejects syscall kfunc
-  authority for raw-tracepoint slot entries before building. Raw:
-  `results/u-hook-authority-20261005/reject.log`. Historical exact-image
-  cut is 891/224. Next: run the matching direct-entry guest oracle.
+- The C++ candidate pass excludes integer-only, `.discard.*` and
+  `llvm.compiler.used` addresses from callback sets (1,367→807 largest set).
+  Canonical cut remains 13/1,031 built; 839 roots first stop at genuine
+  source-less `write_ibpb`. Admission/composition unmeasured. Raw:
+  `results/u-callback-cut-20261005/`. Next: typed assembly import effects.
