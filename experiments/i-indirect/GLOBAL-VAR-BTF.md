@@ -515,3 +515,40 @@ is archived. R should compile fresh entries against these matching inputs.
 Actual services.tsv and koperation-ids.tsv must be used before composition.
 The latest complete unified metric remains 751 / 19 / 19 / 16; established
 compiled/admitted/composed/running movement this step is +0 / +0 / +0 / +0.
+
+
+## Published array pin: completed unified execution
+
+The 1,062-function array pin now completes the standard composed KVM round:
+**791 compiled / 19 stock admitted and bound / 17 exercised / 16 clean
+running**, native stdout equal, divergence -1. The actual instrumented native
+image contains **9,523 VARs / ten DATASECs / zero overlaps**. All emitted
+objects are attempted; the exact admitted objects are substituted together.
+
+Missing-variable failures are **two**, both unallocated linker boundaries
+`__end_rodata` and `__per_cpu_start`. On the **997 roots shared** with R's
+preceding round, missing VAR **five -> two**: narrowed warning flag, narrowed
+vmap_zone_size and completed init_top_pgt imports clear resolve, then fail
+variable-argument/native-kfunc verification. No new admission follows those
+three fixes. Two other old resolve roots are absent from the new trace.
+
+Whole-round movement: **761 -> 791 compiled (+30), 18 -> 19 admitted and
+bound (+1), 16 -> 16 clean running (+0)**; traced cohort **1,009 -> 1,062**.
+Paired movement: **752 -> 752 compiled, 18 -> 17 admitted/bound, 16 -> 14
+clean running**. `__x64_sys_rseq` now fails a real pt_regs member-boundary
+check; kernfs_active is unexercised. Two newly traced roots run clean.
+This records the observed regression and workload change, and assigns no
+causal execution gain to the metadata change.
+
+All 44 former missing-native-address roots clear link, then fail codegen;
+full first-stage link failures zero. Dispatch: **235 sites / 149 roots**,
+candidate sizes **0 / 15 / 807** (min/median/max), **19 static / 102 ops /
+114 type**. Raw complete KVM and compiler evidence, paired outcomes and
+exact BPF objects: **results/i-array-unified-20261005.tar.gz**. Actual native
+L1 glue/config/compiler source supplement:
+**results/i-array-unified-sources-20261005.tar.gz**.
+[Full stage table and encoder handoff](STATUS.md#step-40--current-pin-unified-kvm-result).
+Own obsolete native sources/intermediates and completed guest roots are
+retired; completed results are compressed. Product-path Python/regex added
+or restored: zero. End-of-round compiled/admitted/composed/clean-running
+movement **+30/+1/+1/+0** overall, **+0/-1/-1/-2** on shared roots.

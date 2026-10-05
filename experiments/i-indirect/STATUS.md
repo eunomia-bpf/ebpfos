@@ -2169,31 +2169,100 @@ step: established compiled/admitted/composed/running movement+0/+0/+0/+0,
 latest completed751/19/19/16; new-pin composed execution remains unmeasured.
 
 
-## Step 40 — current-pin unified execution in progress
+## Step 40 — current-pin unified KVM result
 
-Lane I is running the standard native-ABI unified pipeline in
-`.build/i-array-route/`, raw `results/i-array-unified-20261005/`, on the
-published 1,062-function `20261005-dd9ff-i-arrays` pin. All component passes
-are R's frozen `eb543980` recipe except route_globals and native metadata
-from `498d8caf`; the encoder is the current
-`.build/pahole-globals/build/pahole` with the committed array-completion patch.
-The first normal pinned-source native image builds successfully: metadata
-reports ten scalar declarations, 122 aggregate declarations and 58 narrowed
-scalar definitions. Admission and composed execution are pending.
+The published **1,062-function / 119,085-event** array-BTF pin now has a
+complete standard native-ABI unified round. Normal Kbuild uses pinned Linux
+**dd9ff6c42 / LLVM 18.1.3**, source ABI from the matching pin, route_globals
+and whole-link metadata from **498d8caf**, and the current patched upstream
+pahole v1.31 encoder. Other C++ passes are R's frozen **eb543980** recipe.
+The native import table converges on the first image. Its embedded BTF has
+**9,523 VARs / ten DATASECs / zero overlaps**; the canonical image has 9,517.
+Compiler and encoder bytes remain unchanged throughout the run.
 
-R's new `.build/r-array-route` preparation selects
-`.build/r-dd9-route/compiler/pahole`. That executable resolves libdwarves
-from `.build/m2-canonical-de109/pahole-build/`; its source
-`pahole-src/btf_encoder.c` predates the `498d8caf` incomplete-array completion.
-Use `scripts/build-pahole-globals.sh` / the current cached encoder for the
-new native image; freezing the LLVM metadata pass alone does not include this
-encoder change. Preserve the encoder's shared-library dependencies as well.
-This is an observed recipe difference, not a verifier or execution result.
+Four-vCPU / 3-GiB KVM stock-loads every one of the **791** emitted objects.
+**19 are admitted**. A second real KVM run reloads exactly those objects,
+binds all **19** together, exercises **17** and counts **16 clean running**.
+BusyBox stdout matches native, first divergence -1; **6,665 compiled calls /
+17 fallbacks**. All fallbacks belong to `sigaction_compat_abi`, which is
+excluded from clean running. `kernfs_active` and `tracefs_d_revalidate` are
+bound but unexercised. Both QEMU exits are zero and guest-end records complete.
 
-Current-pin dispatch inventory: 235 sites / 149 roots, candidate sizes
-0 / 15 / 807 (min / median / max), 19 static-call / 102 ops-field / 114
-type-only sites. All 5,232 local address-taken identities resolve, none
-unavailable. Compared with R's preceding 1,009-root round, the cohort shares
-997 roots, adds 65 and omits 12; final reporting will include that distinction.
-Established completed result remains R's **761 compiled / 18 admitted and
-bound / 16 clean running**; no new execution is counted from this build.
+| First stage | Functions |
+| --- | ---: |
+| codegen | 180 |
+| entry | 76 |
+| extract | 12 |
+| lower | 3 |
+| link | 0 |
+| resolve | 2 |
+| verifier load | 770 |
+| workload (fallback / unexercised) | 3 |
+| clean running | 16 |
+
+The two remaining missing VARs are actual linker boundaries without allocated
+objects: `alloc_vfsmnt` imports `__end_rodata`; `free_percpu` imports
+`__per_cpu_start`. Missing extern FUNC / unsupported static map linkage /
+bad native map relocation first failures are **zero**. The largest current
+barriers are native kfunc permission **263**, typed container offset **131**,
+instruction at verifier-log end **118**, scalar dereference **74**. No
+verifier rule, budget, native function body or BPF object is rewritten.
+
+Compared with R's preceding **1,009-root / 761 / 18 / 18 / 16** completed
+round, whole-round totals become **1,062 / 791 / 19 / 19 / 16**. This is
+**compiled +30 / admitted +1 / bound +1 / clean running +0** over different
+traced sets: 997 roots are shared, 65 added and 12 omitted.
+
+The paired **997-root** comparison is **752 -> 752 compiled, 18 -> 17
+admitted and bound, 16 -> 14 clean running**. Missing-variable failures
+**five -> two**: the new allocation/type metadata clears exactly these
+three shared roots, all still rejected later:
+
+| Root | Former missing VAR | New first failure |
+| --- | --- | --- |
+| cap_bprm_creds_from_file | warn_setuid_and_fcaps_mixed.warned | unsupported variable-argument _printk |
+| find_vmap_area | vmap_zone_size | _raw_spin_lock kfunc permission |
+| pgd_alloc | init_top_pgt | __alloc_frozen_pages_noprof kfunc permission |
+
+Overall missing VAR **seven -> two** also omits two formerly blocked roots
+(`find_unlink_vmap_area`, `free_vmap_area_noflush`) absent from the new trace;
+this is not counted as clearing them. The new runtime regresses stock
+admission for shared `__x64_sys_rseq`: **access beyond the end of member r15
+(mend:8) in struct pt_regs with off 0 size 168**. `kernfs_active` remains
+admitted but unexercised in this workload. Added roots `cycles_to_nsec_safe`
+and `ksoftirqd_should_run` both run clean, keeping the overall total at 16.
+The source/cohort/native binding image changed; the admission regression is
+reported as observed, not assigned a speculative cause. No running gain is
+claimed from the variable metadata fix.
+
+All **44** original missing-native-address roots are present and clear link;
+all 44 now fail later at code generation. Full first-stage link failures are
+zero. Source/native identity matching resolves **5,232 locals / 69 changed
+aliases / zero unavailable identities**. Current cohort dispatch inventory:
+**235 sites / 149 roots**, candidate **min 0 / median 15 / max 807**;
+**19 static-call / 102 ops-field / 114 type-only** sites. Candidate targets
+and fault propagation remain unchanged. Product-path Python/regex added or
+restored: **zero**; no removed generator is invoked.
+
+Raw commands, compiler logs, stock and composed wire/decoded consoles,
+matching runtime metadata, paired outcomes, candidate/address inventories
+and all **791 exact BPF objects** are in
+**results/i-array-unified-20261005.tar.gz** (36,184 hash-checked files;
+205,553,201 compressed bytes). Actual L1 C glue/config/compiler identity is
+in **results/i-array-unified-sources-20261005.tar.gz**. Large IR and kernel images stay
+out of results. Own completed source snapshot, link intermediates and guest
+roots are retired; only the reusable matching native image/compiler variant
+remains under `.build/i-array-route/`, with only the 19 admitted provider
+objects retained. All rejected objects remain in the completed archive.
+
+R's `.build/r-array-route` preparation selects the older
+`.build/r-dd9-route/compiler/pahole`, which resolves libdwarves from
+`.build/m2-canonical-de109/pahole-build/`. That source predates incomplete-array
+completion. Use `scripts/build-pahole-globals.sh` / the current cached encoder
+for subsequent native links; freezing the LLVM metadata pass alone does not
+include the encoder fix. Preserve the encoder's shared-library dependencies.
+
+Measured end-of-round movement: **791 compiled / 19 admitted / 19 composed /
+16 clean running; +30 / +1 / +1 / +0** versus the preceding full round.
+On shared roots: **+0 / -1 / -1 / -2**. The variable fix clears three paired
+resolve barriers and adds **zero** admitted or clean-running functions.
