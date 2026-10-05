@@ -55,3 +55,9 @@ test entry points invoke this pass and inspect its reports.
 The eleven C headers match the pinned data exactly except for the generated-by
 comment. Four-vCPU pointer/tag execution from this output and the metric are
 recorded in [the batch status](../../../experiments/p-planner/kop-pointer-tags/STATUS.md).
+
+The whole-kernel harness snapshots `koperation_data.h` alongside
+`x86_ir_pass.cpp` and `asm_lifter.h` from the requested compiler revision.
+When reusing a build directory for a revision before this header existed, it
+removes the newer header. This keeps isolated census builds usable without
+reading C++ dependencies from the changing shared checkout.

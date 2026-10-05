@@ -51,6 +51,17 @@ def snapshot_plugin(revision, source, output, log, extra_libraries=()):
         (output.parent / "asm_lifter.h").write_bytes(subprocess.check_output(
             ["git", "show", f"{revision}:tools/componentizer/plan/asm_lifter.h"],
             cwd=ROOT))
+        # Reused snapshot directories must take headers from the same revision
+        # as the pass, including revisions before C++ KOperation generation.
+        header = "tools/componentizer/plan/koperation_data.h"
+        destination = output.parent / Path(header).name
+        if subprocess.check_output(
+                ["git", "ls-tree", "--name-only", revision, "--", header],
+                cwd=ROOT).strip():
+            destination.write_bytes(subprocess.check_output(
+                ["git", "show", f"{revision}:{header}"], cwd=ROOT))
+        else:
+            destination.unlink(missing_ok=True)
         extra_libraries = (*extra_libraries, "mc", "mcparser")
     flags = subprocess.check_output(
         ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes",

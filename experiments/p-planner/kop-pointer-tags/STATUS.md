@@ -200,3 +200,27 @@ not claimed for this port. Measured source movement across this run is
 **compiled +0, ordinary admissions +0, source-bearing +0, assigned system hubs
 unblocked +0, composed BusyBox functions +0**. The IRQ/CR authority and tagged
 memory storage/lifetime requirements remain unresolved.
+
+## Isolated compiler snapshot integration (2026-10-05)
+
+The whole-kernel harness omitted `koperation_data.h` from its compiler
+snapshot. The reproduced build failed at that include before compiling any
+roots. `snapshot_plugin` now copies the header from the same requested git
+revision as the pass, and removes it when reusing the directory for an older
+revision without the header. Python only copies compiler inputs and invokes
+the compiler; C++ remains responsible for every generated data byte.
+
+An isolated snapshot of `ec641617` builds and passes all four C++ data tests,
+including byte compatibility of all eleven headers. Reusing that directory
+for `736ba225` builds and loads the historical plugin with the newer header
+absent. Data from the isolated C++ build passed another four-vCPU KVM run:
+six admissions, **384 executions**, JIT/native byte agreement, and four
+negative cases rejected. The unchanged image has SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Raw failures, builds, generated headers, tests and guest output are in
+`results/q-kop-cxx-integration-20261005/`.
+
+This is a build integration repair with no new opcode semantics or source
+lowering. No new canonical compilation was run; the last Q incremental
+replay remains **871 compiled / 146 ordinary admissions**. Measured movement:
+**roots unblocked +0, admissions +0, composed BusyBox functions +0**.
