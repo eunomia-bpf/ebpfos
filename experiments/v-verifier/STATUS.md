@@ -1,5 +1,28 @@
 # Verifier rejection lane, 2026-10-05
 
+## Source record and typedef graph matching (2026-10-05)
+
+The C++ type pass now requires a unique native graph match for source records
+and typedefs, repairing wrong same-size layout descriptions and recovering
+matching records among duplicate native names. Eight source-only cases pass,
+including the typedef bypass observed in the intermediate fix. Existing BTF,
+import and ABI-frame regressions pass. No removed producer was restored or run.
+
+All 100 captured class (a) inputs compile; both intermediate and final KVM
+reloads accept zero, with **(a)/(b)/(c) 21/37/42**. All final object sections
+match recorded objects, and all second passes retain description counts with
+zero new prototype recovery. Descriptions change in 23 modules, including a
+gain for `__dequeue_signal`; the net count falls because unmatched graphs are
+skipped. The 124-function audit finds zero callx, R11 or invalid terminal
+forms. See [report](BTF-SOURCE-RECORDS.md) and
+[table](btf-source-records-20261005.tsv).
+
+Raw: `results/v-btf-source-records-20261005.tar.gz`.
+**End counts: focused 100 compiled / 0 accepted; classes 21/37/42.
+Historical frozen cut census 892 compiled / 222 accepted; classes
+101/57/512, not reloaded here. V composed gain: 0. Unified direct-entry
+admission and canonical composed execution remain unmeasured.**
+
 ## Recursive native BTF graphs and qualified pointers (2026-10-05)
 
 The C++ type pass recovers wrong/erased import pointees, qualifiers,

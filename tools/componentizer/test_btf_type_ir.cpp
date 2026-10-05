@@ -56,6 +56,19 @@ static uint64_t number(MDNode *node,unsigned index) {
   return mdconst::extract<ConstantInt>(node->getOperand(index))->getZExtValue();
 }
 int main(int argc,char **argv) {
+  if (argc==4 && StringRef(argv[1])=="--check-source-records") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!module)return 2;
+    auto *function=module->getFunction("source_only_record");
+    if (!function || function->arg_size()!=1)return 1;
+    bool expected=StringRef(argv[3])=="matched";
+    unsigned fields=0;
+    for (auto &instruction:instructions(function))
+      fields+=instruction.getMetadata("ebpfos.btf.access")!=nullptr;
+    if (function->getAttributes().hasParamAttr(0,"ebpfos.btf.pointee")!=expected ||
+        fields!=(expected ? 2u : 0u))return 1;
+    return 0;
+  }
   if (argc==3 && StringRef(argv[1])=="--check-tags") {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if (!module)return 2;

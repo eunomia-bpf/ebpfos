@@ -219,10 +219,18 @@ public:
     if (cached!=debugIds.end()) return cached->second;
     debugIds[type]=0;
     unsigned id=0,tag=type->getTag();
-    if (tag==dwarf::DW_TAG_structure_type || tag==dwarf::DW_TAG_union_type)
-      id=one(type->isForwardDecl() ? BTF_KIND_FWD :
-          tag==dwarf::DW_TAG_structure_type ? BTF_KIND_STRUCT : BTF_KIND_UNION,
-          type->getName(),type->getSizeInBits());
+    if (tag==dwarf::DW_TAG_structure_type || tag==dwarf::DW_TAG_union_type) {
+      unsigned kind=type->isForwardDecl() ? BTF_KIND_FWD :
+          tag==dwarf::DW_TAG_structure_type ? BTF_KIND_STRUCT : BTF_KIND_UNION;
+      // Names and storage sizes do not identify a C record: different CUs
+      // can declare same-name records, and lost debug fields can preserve
+      // the original size. Match the full graph before seeding value facts.
+      for (unsigned candidate:image.find(kind,type->getName())) {
+        if (!describes(candidate,type))continue;
+        if (id) {id=0;break;}
+        id=candidate;
+      }
+    }
     else if (tag==dwarf::DW_TAG_enumeration_type) {
       id=one(BTF_KIND_ENUM,type->getName(),type->getSizeInBits());
       unsigned wide=one(BTF_KIND_ENUM64,type->getName(),type->getSizeInBits());
@@ -259,7 +267,14 @@ public:
     }
     else if (auto *derived=dyn_cast<DIDerivedType>(type)) {
       unsigned base=fromDebug(derived->getBaseType());
-      if (tag==dwarf::DW_TAG_typedef) id=one(BTF_KIND_TYPEDEF,type->getName(),type->getSizeInBits());
+      if (tag==dwarf::DW_TAG_typedef) {
+        // A same-name alias must not bypass its underlying record graph.
+        for (unsigned candidate:image.find(BTF_KIND_TYPEDEF,type->getName())) {
+          if (!describes(candidate,type))continue;
+          if (id) {id=0;break;}
+          id=candidate;
+        }
+      }
       else if (tag==dwarf::DW_TAG_pointer_type &&
           type->getSizeInBits()==layout.getPointerSizeInBits(0)) {
         auto sourceTags=pointerTags(derived);

@@ -41,6 +41,19 @@ types. Tagged source pointers seed descriptions only when their native tags
 and pointee qualifiers agree. See the
 [graph recovery measurement](../../experiments/v-verifier/BTF-GRAPH-RECOVERY.md).
 
+Source record and typedef descriptions also require a unique full native
+graph match. A name and storage size alone do not establish layout; duplicate
+native names are resolved by their fields and recursive pointees, and aliases
+cannot bypass the layout comparison. The source-only regression checks both
+direct and typedef-wrapped pointers against distinct native translation units:
+
+```sh
+python3 tools/componentizer/test_btf_source_records.py \
+  --plugin .build/v-btf-types/btf-types.so
+```
+
+See the [source-record measurement](../../experiments/v-verifier/BTF-SOURCE-RECORDS.md).
+
 For native arguments, source debug values, constant address arithmetic,
 pointer field loads and homogeneous joins, the pass records:
 
