@@ -48,7 +48,8 @@ python3 tools/componentizer/discovery/report.py \
   experiments/m3-components/manifest.json.gz experiments/m3-components
 python3 tools/componentizer/discovery/field_ownership.py \
   --manifest experiments/m3-components/manifest.json.gz \
-  --btf "$canon/vmlinux.btf" --bpftool .build/tools/s-bpftool/bpftool \
+  --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
+  --bpftool .build/tools/s-bpftool/bpftool \
   --out experiments/m3-components/field-ownership.tsv \
   --report experiments/m3-components/FIELD-OWNERSHIP.md
 ```
@@ -250,6 +251,27 @@ The complete manifest is unchanged: 1,266 components, 15,064 typed imports,
 581/1,031 BusyBox assignments and the same BTF hashes. This step adds no
 compiled or composed functions; latest real four-vCPU G upgrade/rollback
 evidence remains `results/m3-bulk-ownership-20261004/kvm/`.
+
+### Pointer-array interiors
+
+`field_ownership.py --elf <matching-image>` reads the ELF ABI's pointer width
+because raw BTF omits it. This sizes pointers through qualifiers and typedefs
+and fixed arrays of pointers. No width is inferred from the build host or
+neighbouring fields; without an ELF, these sizes remain unknown. Empty structs
+and flexible arrays still occupy zero declared bytes. The ELF option affects
+the field ownership publication; the canonical manifest and type hashes are
+unchanged.
+
+The canonical rerun in `results/m3-pointer-overlap-20261005/` finds one missed
+overlap: `maple_range_64.meta` aliases the tail of the pointer array `slot`.
+Its selected candidate owner is removed. The table retains 8,921 rows:
+5,795 candidates (-1), 2,278 ambiguous (+1), 848 without writers (unchanged).
+The ELF32/ELF64 regression checks pointer-array interior aliases, adjacent
+members, unknown sizes and unchanged hashes. All discovery tests pass.
+U's 3,325 scalar declaration inputs are byte-identical: the removed field is
+an aggregate. Manifest counts remain 1,266 components, 15,064 typed imports,
+581/1,031 BusyBox assignments. No compiled, verifier or composed gain is
+claimed; the existing four-vCPU G evidence above is the latest live trial.
 
 ## Exact pointer forwarding
 

@@ -19,6 +19,15 @@ COLUMNS = ('object_type', 'type_version', 'field', 'owning_component', 'status',
            'candidate_component', 'writer_functions', 'writer_sources', 'overlapping_fields')
 
 
+def elf_pointer_size(path):
+    """Read the matching image's ABI width, which raw BTF cannot encode."""
+    with Path(path).open('rb') as stream:
+        ident = stream.read(5)
+    if ident[:4] != b'\x7fELF' or len(ident) != 5 or ident[4] not in (1, 2):
+        raise ValueError(f'{path}: expected an ELF32 or ELF64 image')
+    return {1: 4, 2: 8}[ident[4]]
+
+
 def overlaps(left, right):
     left_size, right_size = left.get('bits_size'), right.get('bits_size')
     if left_size == 0 or right_size == 0:
@@ -86,12 +95,16 @@ def main():
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--btf', type=Path, required=True)
     parser.add_argument('--bpftool', type=Path, required=True)
+    parser.add_argument('--elf', type=Path,
+                        help='matching ELF image for pointer and pointer-array widths')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()
     with gzip.open(args.manifest, 'rt') if args.manifest.suffix == '.gz' else args.manifest.open() as stream:
         manifest = json.load(stream)
-    layouts, _, _ = load_btf(args.bpftool, args.btf, include_field_layouts=True)
+    pointer_size = elf_pointer_size(args.elf) if args.elf else None
+    layouts, _, _ = load_btf(args.bpftool, args.btf, include_field_layouts=True,
+                           pointer_size=pointer_size)
     rows = ownership_rows(manifest, layouts)
     with args.out.open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=COLUMNS, delimiter='\t', lineterminator='\n')
@@ -99,7 +112,8 @@ def main():
         writer.writerows(rows)
     counts = Counter(row['status'] for row in rows)
     reasons = Counter(row['reason'] for row in rows if row['status'] == 'ambiguous')
-    summary = {'rows': len(rows), **dict(counts), 'ambiguous_reasons': dict(sorted(reasons.items()))}
+    summary = {'rows': len(rows), **dict(counts), 'ambiguous_reasons': dict(sorted(reasons.items())),
+               'pointer_size': pointer_size}
     args.report.write_text(f'''# Generated field ownership for lane U
 
 Generated from `{args.manifest}` and matching BTF `{args.btf}`.
@@ -125,6 +139,9 @@ Named members with overlapping BTF ranges also remain ambiguous, even when
 each name separately has one writer source. Equal starts detect aliases
 even when BTF omits a pointer's size; other overlaps use BTF sizes and
 bitfield widths. Unknown-size interiors are not established by this analysis.
+''' + (f'The matching ELF `{args.elf}` supplies the {pointer_size}-byte pointer width,\n'
+       'including typedef-qualified pointers and fixed arrays of pointers.\n'
+       if args.elf else 'No matching ELF was supplied; pointer widths remain unknown.\n') + '''
 Empty structs and zero-length arrays occupy no bytes and do not create aliases.
 `overlapping_fields` lists those other BTF member names, including members
 without an observed writer. Their bytes cannot be attributed to one name

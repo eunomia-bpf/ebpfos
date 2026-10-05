@@ -37,7 +37,7 @@ class FieldOffsets(defaultdict):
         return matches
 
 
-def load_btf(bpftool, path, include_field_layouts=False):
+def load_btf(bpftool, path, include_field_layouts=False, pointer_size=None):
     raw = subprocess.check_output([str(bpftool), "-j", "btf", "dump", "file",
                                    str(path), "format", "raw"])
     types = {item["id"]: item for item in json.loads(raw)["types"]}
@@ -164,7 +164,10 @@ def load_btf(bpftool, path, include_field_layouts=False):
                 return 0
             size = sized_type(item["type_id"])
             return item["nr_elems"] * size if size is not None else None
-        # BTF does not encode pointer width; do not guess the target ABI.
+        # Raw BTF omits pointer width. Only a caller with the matching ABI
+        # may supply it; otherwise preserve the unknown size.
+        if item["kind"] == "PTR":
+            return pointer_size
         return item.get("size")
 
     offset_members = defaultdict(FieldOffsets)

@@ -3,14 +3,14 @@
 Generated from `experiments/m3-components/manifest.json.gz` and matching BTF `/workspaces/canonical/20261004-f696333e3/vmlinux.btf`.
 
 - Observed field/offset rows: **8921**.
-- Single-source owner candidates: **5796**.
-- Ambiguous rows with no selected owner: **2277**.
+- Single-source owner candidates: **5795**.
+- Ambiguous rows with no selected owner: **2278**.
 - Resolved fields without observed writers: **848**.
 
 | Ambiguity | Rows |
 | --- | ---: |
 | `multiple_writer_sources` | 2052 |
-| `overlapping_btf_members` | 4 |
+| `overlapping_btf_members` | 5 |
 | `unresolved_btf_field` | 221 |
 
 `field-ownership.tsv` keys each row by `(object_type, type_version, field)`.
@@ -26,6 +26,9 @@ Named members with overlapping BTF ranges also remain ambiguous, even when
 each name separately has one writer source. Equal starts detect aliases
 even when BTF omits a pointer's size; other overlaps use BTF sizes and
 bitfield widths. Unknown-size interiors are not established by this analysis.
+The matching ELF `/workspaces/canonical/20261004-f696333e3/vmlinux` supplies the 8-byte pointer width,
+including typedef-qualified pointers and fixed arrays of pointers.
+
 Empty structs and zero-length arrays occupy no bytes and do not create aliases.
 `overlapping_fields` lists those other BTF member names, including members
 without an observed writer. Their bytes cannot be attributed to one name
