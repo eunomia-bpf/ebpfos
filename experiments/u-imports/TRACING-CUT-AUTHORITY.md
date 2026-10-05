@@ -72,3 +72,14 @@ lifetime rules. Their source-backed callees stay in the cut's compiled
 fallback; otherwise the import remains unavailable. The remaining 824
 extraction failures need a separately measured generic binding or operation,
 and the 21 typed container offsets need pointer provenance/field access work.
+
+On the `983303c45` pin, the non-sleeping TSC effect was still registered in
+the sleepable syscall set. Kernel `c775e673d` moves that existing scalar
+effect to the non-sleeping set, which is also registered for component tracing
+programs. A paired four-vCPU KVM load of the identical TSC probe and libbpf
+loader denied ordinary tracing on both images. Component tracing was denied
+on `983303c45` and admitted on `c775e673d` (`-13` to `0`). The probe was
+loaded only, not attached or executed. Raw build and guest logs, object hash,
+and image hashes: `results/u-tsc-20261005.tar.gz`. This directly resolves the
+TSC permission for the two roots observed in the 12cafe unified round; their
+end-to-end outcomes still require a matching-source unified rerun.

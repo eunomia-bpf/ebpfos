@@ -33,6 +33,8 @@
   unavailable imports at extraction 824; typed container offsets 21. Raw:
   `results/u-12cafe-native-20261005/`. The 5ed 730/12/11 and 216 permission
   rows use different source/runtime inputs, so their delta is not paired.
-- Current canonical 26081 cohort is 991 functions, unmeasured by this lane.
-- Next: two non-sleeping TSC permission rows, then missing VAR BTF and
-  unavailable native import contracts without weakening verifier semantics.
+- Kernel c775e673d moves the scalar TSC effect to the non-sleeping component
+  set. Paired four-vCPU KVM load: component denied→admitted, ordinary denied
+  on both images. Raw: `results/u-tsc-20261005.tar.gz`.
+- Next: measure the current generated-registration unified round, feed stock
+  admissions back as compiled providers, then address typed container offsets.
