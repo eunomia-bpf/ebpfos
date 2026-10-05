@@ -22,10 +22,12 @@ the original values on paths that bypass the loop. Pointers and pre-loop
 memory snapshots are not serialized. ScalarEvolution-derived bounds are left
 for iterator lowering, which this pass does not implement.
 
-The opt-in root must have one direct call in an acyclic raw-tracepoint entry
-with no ordinary callers. Void bodies can also be lowered in isolation for
-diagnostics; rerunning after linking adds the entry guard. Invoke after
-section conventions and instruction lifting:
+The opt-in root must have one direct call in an acyclic entry with no ordinary
+callers: either the diagnostic raw-tracepoint wrapper, or the C++ producer's
+typed entry with `ebpfos.route.entry` metadata. `EBPFOS_ROUTE_SYMBOL` selects
+the root in the unified driver; `P_LOOP_ROOT` overrides it for diagnostics.
+Void bodies can also be lowered in isolation; rerunning after linking adds
+the entry guard. Invoke after section conventions and instruction lifting:
 
 ```sh
 clang++ -fPIC -shared tools/componentizer/plan/loop_steps.cpp -o loop-steps.so \
@@ -37,9 +39,13 @@ P_LOOP_ROOT=set_dumpable opt -load-pass-plugin=./loop-steps.so \
 The entry must bind the same in-place arguments on each step. A private
 continuation flag skips its completion postlude and output publication on
 yield. Entries that repeat copy-in or other source effects on resume are not
-supported. The `ebpfos.resumable` function attribute tells linker consumers
-that this body requires its L1 entry; ordinary compiled callers need
-continuation propagation before they can call it directly.
+supported. The `ebpfos.resumable` function attribute marks both the private
+stepped body and its exported entry. L1 must keep the same arguments and lease
+across re-entry, and consume only the final return. Ordinary compiled callers
+need continuation propagation before they can call it directly. ABI-owned
+`byval`, `inalloca` and `preallocated` arguments remain unsupported: those
+copies or allocations would be recreated on re-entry. See [typed-entry
+integration](TYPED.md).
 Stock verification still rejects any resource scope left open at a yield.
 See [multiple blocks and scalar returns](CFG.md) for the latest paired checks.
 

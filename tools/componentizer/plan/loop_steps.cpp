@@ -86,6 +86,20 @@ void dropSourcePromises(Function &function) {
     function.removeFnAttr(attribute);
 }
 
+bool typedEntryFor(Function &entry, Function &source) {
+  // This metadata is emitted by ebpfos-route-entry. A section name alone
+  // does not turn an ordinary caller into an L1 re-entry boundary.
+  MDNode *record = entry.getMetadata("ebpfos.route.entry");
+  if (!record || record->getNumOperands() < 3) return false;
+  auto *version = mdconst::dyn_extract<ConstantInt>(record->getOperand(0));
+  auto *name = dyn_cast_or_null<MDString>(record->getOperand(1));
+  auto *root = dyn_cast_or_null<MDString>(record->getOperand(2));
+  return version && version->equalsInt(1) && name && root &&
+         name->getString() == entry.getName() &&
+         root->getString() == source.getName() &&
+         entry.getFunctionType() == source.getFunctionType();
+}
+
 bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   // Resume at the one loop header. Each completed traversal retains its
   // source exits; only the unique backedge can yield.
@@ -319,6 +333,13 @@ void guardEntryReturn(Function &function, CallInst &call) {
   arguments.push_back(pending);
   CallInst *replacement = builder.CreateCall(stepped, arguments);
   replacement->setCallingConv(call.getCallingConv());
+  // The added continuation argument is private, but the source arguments
+  // and result retain their ABI attributes (e.g. sign/zero extension).
+  replacement->setAttributes(call.getAttributes());
+  for (auto attribute : {Attribute::NoReturn, Attribute::WillReturn,
+                         Attribute::MustProgress, Attribute::Memory,
+                         Attribute::NoSync})
+    replacement->removeFnAttr(attribute);
   replacement->setDebugLoc(call.getDebugLoc());
   call.replaceAllUsesWith(replacement);
   call.eraseFromParent();
@@ -327,18 +348,24 @@ void guardEntryReturn(Function &function, CallInst &call) {
       replacement->getNextNode(), "step.complete");
   BasicBlock *yield = BasicBlock::Create(module.getContext(), "step.return",
                                         entry);
-  IRBuilder<>(yield).CreateRet(Constant::getNullValue(entry->getReturnType()));
+  IRBuilder<> exit(yield);
+  if (entry->getReturnType()->isVoidTy()) exit.CreateRetVoid();
+  else exit.CreateRet(Constant::getNullValue(entry->getReturnType()));
   builder.SetInsertPoint(before->getTerminator());
   Value *suspended = builder.CreateLoad(builder.getInt1Ty(), pending);
   before->getTerminator()->eraseFromParent();
   builder.SetInsertPoint(before);
   builder.CreateCondBr(suspended, yield, complete);
+  // L1 must retain the native arguments and invocation lease across steps
+  // and consume only the final result. Keep the marker on the exported entry.
+  entry->addFnAttr("ebpfos.resumable");
   function.eraseFromParent();
 }
 
 struct LoopSteps : PassInfoMixin<LoopSteps> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &manager) {
     const char *root = std::getenv("P_LOOP_ROOT");
+    if (!root || !*root) root = std::getenv("EBPFOS_ROUTE_SYMBOL");
     if (!root || !*root) return PreservedAnalyses::all();
     auto &functions = manager.getResult<FunctionAnalysisManagerModuleProxy>(
         module).getManager();
@@ -346,6 +373,12 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
     Function *selected = module.getFunction(root);
     if (!selected || selected->isDeclaration()) return PreservedAnalyses::all();
     Function &function = *selected;
+    // Re-entry requires the same in-place arguments. ABI-owned copies or
+    // call-local argument allocations would be recreated on each step.
+    for (unsigned i = 0; i < function.arg_size(); ++i)
+      for (auto kind : {Attribute::ByVal, Attribute::InAlloca,
+                        Attribute::Preallocated})
+        if (function.hasParamAttribute(i, kind)) return PreservedAnalyses::all();
     {
       // A yield returns to the entry, not to an ordinary compiled caller.
       // The entry must publish outputs only; arbitrary call chains need CPS.
@@ -354,8 +387,9 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
       for (User *user : function.users()) {
         auto *call = dyn_cast<CallInst>(user);
         direct &= call && call->getCalledFunction() == &function &&
-                  call->getFunction()->getSection().starts_with("raw_tracepoint") &&
-                  call->getFunction()->getReturnType()->isIntegerTy(32);
+                  ((call->getFunction()->getSection().starts_with("raw_tracepoint") &&
+                    call->getFunction()->getReturnType()->isIntegerTy(32)) ||
+                   typedEntryFor(*call->getFunction(), function));
         if (call)
           direct &= none_of(call->getFunction()->users(), [](User *user) {
             return isa<CallBase>(user);
