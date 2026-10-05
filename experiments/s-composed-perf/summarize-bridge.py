@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Report the generated native bridge's checked HPET batches from guest logs."""
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+lines = Path(sys.argv[1]).read_text().splitlines()
+assert "S_BRIDGE_GUEST_EXIT status=0" in lines
+assert "S_BRIDGE_CLOCK hpet" in lines and "S_BRIDGE_CLOCK_END hpet" in lines
+assert "S_BRIDGE_TIMING_PASS compiled_entries=1622016 active=0 failures=0" in lines
+assert not any("S_BRIDGE_FAIL " in line for line in lines)
+rows = defaultdict(dict)
+for line in lines:
+    if not line.startswith("S_BRIDGE_BATCH "):
+        continue
+    row = dict(item.split("=", 1) for item in line.split()[1:])
+    key, count = (row["mode"], int(row["sample"])), int(row["calls"])
+    assert count not in rows[key]
+    rows[key][count] = int(row["ns"])
+names = ("native-oracle", "compiled-bridge")
+assert set(rows) == {(name, sample) for name in names for sample in range(33)}
+assert all(set(pair) == {16384, 32768} for pair in rows.values())
+print("HPET, 4 vCPUs; eight checked sub-batches per sample, paired 16384/32768 calls,")
+print("alternating path and batch order; two warmups and 31 retained pairs.")
+print("Complete scalar native bridge includes its compiler-emitted compiled counter.")
+slopes = {}
+for name in names:
+    pairs = [rows[name, sample] for sample in range(2, 33)]
+    slopes[name] = [(pair[32768] - pair[16384]) / 16384 for pair in pairs]
+    costs = [pair[32768] / 32768 for pair in pairs]
+    ordered = sorted(slopes[name])
+    print(f"{name}: paired_slope={statistics.median(ordered):.3f} ns/call "
+          f"p10={ordered[3]:.3f} p90={ordered[27]:.3f} "
+          f"32768_batch_median={statistics.median(costs):.3f} ns/call")
+deltas = sorted(compiled - native for compiled, native in
+                zip(slopes["compiled-bridge"], slopes["native-oracle"]))
+print(f"paired_bridge_overhead={statistics.median(deltas):.3f} ns/call "
+      f"p10={deltas[3]:.3f} p90={deltas[27]:.3f}")

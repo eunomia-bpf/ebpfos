@@ -169,6 +169,19 @@ test-owner measurement, separate from R's actual cohort composition.
 
 ### Binding a native typed export to a slot
 
+The complete LLVM-generated bridge now has a focused four-vCPU KVM check:
+[`run-bridge-kvm.sh`](../experiments/s-composed-perf/run-bridge-kvm.sh).
+It compiles unchanged native definitions through the entry/binding passes
+during normal Kbuild, compiles their providers through the same C++ passes,
+and binds the slot storage named in the compiler's JSON report. Both the
+nullable scalar global export and the borrowed-pointer checked-context export
+match their compiler-retained native oracle aliases through drain, resume,
+stale-publication rollback and rebind. No attach link or ftrace entry is used.
+The driver demonstrates sealing the actual loaded maps, publishing source
+roles and release-storing the stable slot pointer; the fixture does not
+generate or implement an entry. See [S's measured integration report](../experiments/s-composed-perf/README.md#llvm-native-bridge-through-the-published-slot-2026-10-05).
+These two diagnostics are excluded from the BusyBox cohort metric.
+
 Kernel `a306306fe` skips empty pointer-result cleanup in scalar scopes.
 Entries with a published pointer channel retain all reference cleanup and
 transfer rules below. The full-signature API and matching-BTF **224-byte**

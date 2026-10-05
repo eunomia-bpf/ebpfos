@@ -17,6 +17,110 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### LLVM native bridge through the published slot (2026-10-05)
+
+The full-signature slot, native lease/fault API and typed struct-pointer
+result channel are already pushed (kernel `de109b8a1`, `4a73cdb32`,
+`034ca9998`, `c58c6a6dc`, NULL-aware entry `983303c45`). This step closes the
+remaining focused-test gap between host-mocked native bridges and the real
+L1 entry: **the actual LLVM-generated bridge now executes in KVM**.
+No new kernel entry, verifier rule, signature adapter or product generator
+is added. R/I retain the
+[binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot);
+rebuild native bridges with the matching runtime BTF and corrected compiler.
+
+`run-bridge-kvm.sh` uses the existing S source/build pair and compiler cache
+prepared by `run-slot-kvm.sh`. It compiles two unchanged diagnostic native
+definitions from `slot-bench.c` in normal Kbuild with the actual C++ entry and
+binding plugins, then builds their BPF providers from the untouched original
+Kbuild bitcode. The test owner calls the compiler-named bridge and retained
+native oracle alias with the original C prototype. Python reads compiler
+JSON for fixture symbol options and roles and reports logs; it produces no
+code, BTF or IR. Source roles are frozen at bootstrap; normal `resolve_btfids`
+and libbpf resolve native FUNC IDs against the final executing image.
+Both binding reports select `null_contract: "published-export"` and derive
+**224-byte** lease storage from runtime BTF. Scalar returns use the checked
+global export; borrowed struct-pointer returns use the stock-verified context
+root and exact typed kptr channel. Returning pointers as scalar bits remains
+forbidden.
+
+Reproduce on the prepared S variant (the script reuses that build directory):
+
+```sh
+sh experiments/s-composed-perf/run-bridge-kvm.sh \
+  .build/s-entry-src .build/kernel-s-entry results/s-generated-bridge-repeat
+```
+
+`S_BRIDGE_GUEST_ONLY=1` reuses the image/providers while rebuilding only the
+userspace test driver; `build-mode.txt` distinguishes that diagnostic retry.
+
+**Correctness:** Linux **7.1.8 #75**, four-vCPU / 3 GiB KVM, LLVM/LLD
+**18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO, HPET. Two providers load, publish and execute; two fresh
+replacement objects also pass stock admission. Scalar/global JIT is **112
+bytes**, pointer/context JIT **215 bytes**. Across **8,000 ordinary compiled
+calls**, native scalar values (including high bits) and pointer/NULL result
+identities match exactly, with **zero ordinary fallbacks**, zero load/bind
+failures and zero attach links. Another **5,000 intentional native fallbacks**
+cover unbound storage, closed gates and a NULL input to the conservative
+non-null checked-context contract. Drain/resume, stale ESTALE rollback and
+atomic rebind pass, with exact **3,000 retired / 1,000 new** entries per role
+and zero active leases. Timing adds **1,622,016 exact scalar entries**. This
+test does not inject a fault after effects or establish safe native replay;
+the previously published first-fault/ownership/step tests remain the evidence
+for those unchanged L1 mechanisms.
+
+The first guest exposed a diagnostic loader bug: its maps-only program-info
+query retained nonzero JIT output lengths with NULL output pointers, causing
+EFAULT before publication. The driver now uses a fresh maps-only query, as
+R's owner already does. That failed log is preserved rather than counted as
+a successful composition. The retry reused the identical image and providers;
+the final run rebuilds the cleaned-up fixture and both providers.
+
+**Timing:** the final rebuilt image gives the complete scalar bridge,
+including the compiler's compiled-call counter, **29.797 ns/call** median
+paired slope, p10–p90 **23.533–37.000 ns**; the 32,768-call batch median is
+**36.243 ns/call**. Native oracle slope is **4.955 ns**, range
+**0.700–8.527 ns** (full-batch median **8.924 ns**). Paired bridge overhead is
+**26.564 ns**, range **15.847–33.114 ns**. The first successful image measured
+bridge **32.882 ns**, range **26.512–40.729 ns**, native slope **1.482 ns**
+with a noisy **-4.628–8.075 ns** range. The overlap does not establish a
+speedup from diagnostic cleanup. Each sample aggregates eight checked
+2,048/4,096-call sub-batches; paths and sizes alternate, with two warmups and
+31 retained pairs. HPET stays selected throughout. These are
+the full compiler bridge and its native control, not just a C test owner's
+direct L1 lease. They are different fixtures from the historical **13–14 ns**
+in-program call; no causal speedup or per-stage attribution is claimed.
+
+**Coverage and main metric:** the archived 1,031-function model remains
+**976 supported (+0)**; exclusions are 28 non-struct pointer results, nine
+aggregate returns and 18 absent BTF FUNCs. Stock kptr transport requires a
+STRUCT pointee, and stock architecture function-model construction rejects
+struct/union returns. This is model coverage, not stock admission or running.
+The latest completed R round (`26081f95a`, 991-function cohort) reports
+**143 emitted / 22 admitted and bound / 19 exercised / 18 clean running**,
+**6,629 compiled calls / 17 native fallbacks**, identical BusyBox stdout.
+Accepted-set reload/bind failures are **zero**. The counts are confirmed by
+`composed/composition-load-summary.json` in
+`results/r-unified-260-20261005.tar.gz`; the 17 fallbacks remain in
+`sigaction_compat_abi` on that older compiler recipe. This diagnostic adds
+**zero** to BusyBox compiled/admitted/composed/running counts, and does not
+claim to remove those fallbacks without a rebuilt matching cohort run.
+
+Final image SHA-256:
+`3c14ddacd5c7f76794fed12c6dbb914e6e4d3e3500bc767ff8639bc9f8fe78ea`.
+Stock verifier source SHA-256:
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`;
+stock BTF decoder matches the preceding NULL-aware image. This frozen S
+variant excludes later shared effect-authority and linked-export-tag changes;
+it is not the current R BusyBox image.
+
+Raw first failure, retry, final rebuilt run, compiler reports, stock verifier
+logs and hashes are archived under `results/s-generated-bridge-20261005.tar.gz`.
+Images, bootstrap BTF and bitcode remain in `.build`, using one S kernel build
+directory. No obsolete S build directory remains; completed results are
+compressed; the shared volume was 79% before this build and 80% afterward.
+
 ### Match the full caller entry service ABI (2026-10-05)
 
 `route_binding.cpp` assigned service integer widths by parameter position:

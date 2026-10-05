@@ -1,0 +1,160 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define _GNU_SOURCE
+#include <bpf/bpf.h>
+#include <bpf/libbpf.h>
+#include <linux/ebpfos.h>
+#include <linux/ebpfos_root.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <sched.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+#include "bridge-fixture.h"
+
+static int ctl, device;
+static char log_buffer[4*1024*1024];
+static void require(int ok, const char *what)
+{
+    if (!ok) { fprintf(stderr, "S_BRIDGE_FAIL %s errno=%d\n", what, errno); exit(1); }
+}
+static int load(const char *path)
+{
+    struct bpf_object *object = bpf_object__open_file(path, NULL);
+    require(!libbpf_get_error(object), "ELF open");
+    struct bpf_program *program = bpf_object__next_program(object, NULL);
+    require(program && !bpf_object__next_program(object, program), "one checked root");
+    require(!bpf_program__set_log_buf(program, log_buffer, sizeof(log_buffer)) &&
+            !bpf_program__set_log_level(program, 1) && !bpf_program__set_flags(program, 1U << 10), "load options");
+    int error = bpf_object__load(object);
+    printf("S_BRIDGE_VERIFIER_BEGIN path=%s\n%s\nS_BRIDGE_VERIFIER_END\n", path, log_buffer);
+    require(!error, "stock verifier load");
+    struct bpf_prog_info info = {};
+    uint32_t len = sizeof(info);
+    require(!bpf_obj_get_info_by_fd(bpf_program__fd(program), &info, &len) && info.jited_prog_len, "stock JIT");
+    printf("S_BRIDGE_ADMITTED path=%s id=%u jit_bytes=%u\n", path, info.id, info.jited_prog_len);
+    struct ebpfos_ioc_admission_seal seal = {.map_fd=-1, .admission_fd=-1, .prog_fd=bpf_program__fd(program)};
+    memcpy(seal.descriptor.magic, EBPFOS_COMPONENT_DESC_V1_MAGIC, 8);
+    seal.descriptor.format_version=1; seal.descriptor.header_size=sizeof(seal.descriptor);
+    seal.descriptor.total_size=sizeof(seal.descriptor); seal.descriptor.domain=EBPFOS_COMPONENT_DOMAIN_COMPONENT;
+    seal.descriptor.use=12; seal.descriptor.abi_id=UINT64_C(0x454243414c4c0003);
+    seal.descriptor.abi_version=1; seal.descriptor.context_size=96; seal.descriptor.prog_type=BPF_PROG_TYPE_TRACING;
+    seal.map_count=info.nr_map_ids;
+    uint32_t *ids=calloc(seal.map_count ? seal.map_count : 1, sizeof(*ids));
+    int *fds=calloc(seal.map_count ? seal.map_count : 1, sizeof(*fds));
+    require(ids && fds, "map arrays");
+    struct bpf_prog_info maps={.nr_map_ids=seal.map_count, .map_ids=(uintptr_t)ids};
+    len=sizeof(maps);
+    require(!bpf_obj_get_info_by_fd(bpf_program__fd(program), &maps, &len), "actual program maps");
+    for (unsigned i=0; i<seal.map_count; i++) {
+        fds[i]=bpf_map_get_fd_by_id(ids[i]); require(fds[i]>=0, "map FD");
+    }
+    seal.map_fds=(uintptr_t)fds;
+    require(!ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal), "seal actual maps");
+    for (unsigned i=0; i<seal.map_count; i++) close(fds[i]);
+    free(ids); free(fds);
+    return seal.admission_fd;
+}
+static struct ebpfos_ioc_admission_runtime_info info(int admission)
+{
+    struct ebpfos_ioc_admission_runtime_info result={.admission_fd=admission};
+    require(!ioctl(ctl, EBPFOS_IOC_ADMISSION_RUNTIME_INFO, &result), "entry accounting");
+    return result;
+}
+static int publish(int admission, unsigned kind, uint64_t role, uint64_t expected, uint64_t target)
+{
+    struct ebpfos_ioc_root_publish request={.version=1, .object_id=S_BRIDGE_OBJECT+kind,
+        .expected_epoch=expected, .target_epoch=target, .role_count=1,
+        .roles={{.admission_fd=admission, .role_type=role}}};
+    return ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &request);
+}
+static void check(unsigned kind, unsigned compiled, unsigned fallback)
+{
+    struct s_bridge_sample before={.kind=kind}, sample={.kind=kind, .calls=1000};
+    require(!ioctl(device, S_BRIDGE_STATS, &before), "bridge stats");
+    require(!ioctl(device, S_BRIDGE_CHECK, &sample) && !sample.mismatches, "native differential");
+    require(sample.compiled-before.compiled==compiled && sample.fallback-before.fallback==fallback,
+            "compiled and fallback counters");
+    printf("S_BRIDGE_COMPARE kind=%u calls=1000 compiled=%u fallback=%u mismatches=0\n", kind, compiled, fallback);
+}
+static void clock_check(void)
+{
+    FILE *file=fopen("/sys/devices/system/clocksource/clocksource0/current_clocksource", "r");
+    char source[32];
+    require(file && fscanf(file, "%31s", source)==1 && !strcmp(source, "hpet"), "HPET timing");
+    fclose(file);
+}
+static void timing(int admission)
+{
+    struct ebpfos_ioc_admission_runtime_info before=info(admission);
+    for (unsigned round=0; round<33; round++) for (unsigned pair=0; pair<2; pair++) {
+        unsigned count=(round%2==pair) ? 2048 : 4096;
+        for (unsigned variant=0; variant<2; variant++) {
+            unsigned kind=(round+pair+variant)%2;
+            uint64_t ns=0;
+            clock_check();
+            for (unsigned repeat=0; repeat<8; repeat++) {
+                struct s_bridge_sample sample={.kind=kind, .calls=count};
+                require(!ioctl(device, S_BRIDGE_TIME, &sample), "timing sample");
+                uint64_t expected=(UINT64_C(0xfedcba9812345678)-100)*count+(uint64_t)count*(count-1)/2;
+                require(sample.checksum==expected, "full-width timing checksum");
+                ns+=sample.ns;
+            }
+            clock_check();
+            printf("S_BRIDGE_BATCH mode=%s sample=%u calls=%u ns=%llu\n",
+                   kind ? "compiled-bridge" : "native-oracle", round, count*8, (unsigned long long)ns);
+        }
+    }
+    struct ebpfos_ioc_admission_runtime_info after=info(admission);
+    require(after.invocation_entries-before.invocation_entries==33*6144*8 && !after.active_invocations,
+            "timing exact entries");
+    puts("S_BRIDGE_TIMING_PASS compiled_entries=1622016 active=0 failures=0");
+}
+int main(int argc, char **argv)
+{
+    setbuf(stdout, NULL); require(argc==3, "usage SCALAR_ROLE POINTER_ROLE");
+    require(sysconf(_SC_NPROCESSORS_ONLN)==4, "four vCPUs");
+    cpu_set_t cpus; CPU_ZERO(&cpus); CPU_SET(1, &cpus);
+    require(!sched_setaffinity(0, sizeof(cpus), &cpus), "CPU pin");
+    ctl=open("/dev/ebpfos", O_RDWR); device=open("/dev/s-compiled-bridge", O_RDWR);
+    require(ctl>=0 && device>=0, "devices");
+    uint64_t roles[]={strtoull(argv[1], NULL, 10), strtoull(argv[2], NULL, 10)};
+    const char *paths[]={"/bridge-scalar.o", "/bridge-pointer.o"};
+    int first[2], next[2];
+    for (unsigned kind=0; kind<2; kind++) {
+        check(kind, 0, 1000);
+        first[kind]=load(paths[kind]);
+        require(!publish(first[kind], kind, roles[kind], 0, 1), "initial publish");
+        struct s_bridge_sample select={.kind=kind};
+        require(!ioctl(device, S_BRIDGE_BIND, &select), "bind generated storage");
+        check(kind, 1000, 0);
+        struct ebpfos_ioc_admission_runtime_info counted=info(first[kind]);
+        require(counted.invocation_entries==1000 && !counted.active_invocations, "initial accounting");
+        struct ebpfos_ioc_root_quiesce quiesce={.object_id=S_BRIDGE_OBJECT+kind, .expected_epoch=1};
+        require(!ioctl(ctl, EBPFOS_IOC_ROOT_QUIESCE, &quiesce), "drain generated bridge");
+        check(kind, 0, 1000);
+        require(!ioctl(ctl, EBPFOS_IOC_ROOT_RESUME), "resume generated bridge");
+        check(kind, 1000, 0);
+        next[kind]=load(paths[kind]);
+        require(publish(next[kind], kind, roles[kind], 0, 2)==-1 && errno==ESTALE, "stale rollback");
+        check(kind, 1000, 0);
+        require(!publish(next[kind], kind, roles[kind], 1, 2), "atomic rebind");
+        check(kind, 1000, 0);
+        counted=info(first[kind]);
+        require(counted.invocation_entries==3000 && !counted.active_invocations && counted.retired_epoch==2,
+                "old epoch accounting");
+        counted=info(next[kind]);
+        require(counted.invocation_entries==1000 && !counted.active_invocations, "new epoch accounting");
+    }
+    /* A checked context root has no nullable input contract. Its NULL miss
+     * executes no BPF and returns the exact retained native pointer result.
+     */
+    check(2, 0, 1000);
+    require(info(next[1]).invocation_entries==1000, "NULL pre-entry miss accounting");
+    puts("S_BRIDGE_PASS fixtures=2 composed=2 exercised=2 ordinary_compiled=8000 ordinary_fallbacks=0 intentional_fallbacks=5000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
+    timing(next[0]);
+    return 0;
+}

@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Test owner only. Symbol macros come from the compiler's binding report. */
+#include <linux/ebpfos.h>
+#include <linux/fs.h>
+#include <linux/init.h>
+#include <linux/ktime.h>
+#include <linux/miscdevice.h>
+#include <linux/module.h>
+#include <linux/preempt.h>
+#include <linux/uaccess.h>
+#include "bridge-fixture.h"
+
+struct s_native_object { u64 value; };
+extern u64 S_BRIDGE_SCALAR_CALL(struct s_native_object *, s32);
+extern u64 S_BRIDGE_SCALAR_ORACLE(struct s_native_object *, s32);
+extern struct s_native_object *S_BRIDGE_POINTER_CALL(struct s_native_object *, s32);
+extern struct s_native_object *S_BRIDGE_POINTER_ORACLE(struct s_native_object *, s32);
+extern struct ebpfos_executor_root_slot *S_BRIDGE_SCALAR_SLOT, *S_BRIDGE_POINTER_SLOT;
+extern u64 S_BRIDGE_SCALAR_COMPILED, S_BRIDGE_SCALAR_FALLBACK;
+extern u64 S_BRIDGE_POINTER_COMPILED, S_BRIDGE_POINTER_FALLBACK;
+
+static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+{
+    struct s_bridge_sample sample;
+    struct ebpfos_executor_root_slot **binding, *slot;
+    u64 *compiled, *fallback;
+    (void)file;
+    if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;
+    if (sample.kind > 2) return -EINVAL;
+    binding = sample.kind ? &S_BRIDGE_POINTER_SLOT : &S_BRIDGE_SCALAR_SLOT;
+    compiled = sample.kind ? &S_BRIDGE_POINTER_COMPILED : &S_BRIDGE_SCALAR_COMPILED;
+    fallback = sample.kind ? &S_BRIDGE_POINTER_FALLBACK : &S_BRIDGE_SCALAR_FALLBACK;
+    switch (cmd) {
+    case S_BRIDGE_BIND:
+        slot = ebpfos_executor_root_lookup(S_BRIDGE_OBJECT + !!sample.kind);
+        if (!slot) return -ENOENT;
+        smp_store_release(binding, slot);
+        return 0;
+    case S_BRIDGE_CHECK:
+        if (!sample.calls || sample.calls > 4096) return -EINVAL;
+        sample.mismatches = 0;
+        for (unsigned i = 0; i < sample.calls; i++) {
+            struct s_native_object object = {.value = 0xfedcba9812345678ULL + i};
+            if (!sample.kind) {
+                struct s_native_object *input = i % 2 ? &object : NULL;
+                s32 tag = (s32)i - 500;
+                u64 expected = S_BRIDGE_SCALAR_ORACLE(input, tag);
+                sample.mismatches += S_BRIDGE_SCALAR_CALL(input, tag) != expected;
+            } else {
+                struct s_native_object *input = sample.kind == 2 ? NULL : &object;
+                s32 choose = i % 2;
+                struct s_native_object *expected = S_BRIDGE_POINTER_ORACLE(input, choose);
+                sample.mismatches += S_BRIDGE_POINTER_CALL(input, choose) != expected;
+            }
+        }
+        break;
+    case S_BRIDGE_TIME: {
+        struct s_native_object object = {.value = 0xfedcba9812345678ULL};
+        u64 start;
+        if (sample.kind > 1 || !sample.calls || sample.calls > 4096) return -EINVAL;
+        sample.checksum = 0;
+        preempt_disable();
+        start = ktime_get_ns();
+        for (unsigned i = 0; i < sample.calls; i++) {
+            /* Vary the source argument so a pure native control cannot be
+             * hoisted out of the loop. The ordinary source remains intact.
+             */
+            s32 tag = (s32)i - 100;
+            sample.checksum += sample.kind ? S_BRIDGE_SCALAR_CALL(&object, tag) :
+                                            S_BRIDGE_SCALAR_ORACLE(&object, tag);
+        }
+        sample.ns = ktime_get_ns() - start;
+        preempt_enable();
+        break;
+    }
+    case S_BRIDGE_STATS:
+        break;
+    default:
+        return -ENOTTY;
+    }
+    /* Timing kind selects native/compiled scalar, unlike check kind. */
+    if (cmd == S_BRIDGE_TIME) {
+        compiled = &S_BRIDGE_SCALAR_COMPILED;
+        fallback = &S_BRIDGE_SCALAR_FALLBACK;
+    }
+    sample.compiled = READ_ONCE(*compiled);
+    sample.fallback = READ_ONCE(*fallback);
+    return copy_to_user((void __user *)arg, &sample, sizeof(sample)) ? -EFAULT : 0;
+}
+static const struct file_operations bridge_ops = {
+    .owner = THIS_MODULE, .unlocked_ioctl = bridge_ioctl,
+};
+static struct miscdevice bridge_device = {
+    .minor = MISC_DYNAMIC_MINOR, .name = "s-compiled-bridge", .fops = &bridge_ops,
+};
+static int __init bridge_init(void) { return misc_register(&bridge_device); }
+late_initcall(bridge_init);
