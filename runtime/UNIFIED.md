@@ -438,3 +438,51 @@ matching image still needs the native Kbuild bridges and guest publication
 control; ordinary dispatch faults also need the L1 fault service. The last
 completed diagnostic KVM result remains **31 composed / 29 exercised /
 792 compiled calls / zero fallbacks / identical output**, **31 -> 31**.
+
+## Native typed export plus load entry, 2026-10-05
+
+`prepare_unified.py --entry-mode typed-export` builds I's native export,
+tracing publication and native binding passes from one committed snapshot.
+The publication pass runs before section/MC lowering and P's loop passes;
+V's type recovery runs before entry and before private ABI packing. The final
+C++ native ABI validator checks the same typed export before one BPF codegen.
+No deleted generator or ELF post-processing is invoked.
+
+Snapshot `f0c2ba5e`, LLVM 18.1.3, same 1,031 retained canonical cut units:
+
+| First compiler outcome | Native baseline | Typed export + load entry |
+|---|---:|---:|
+| Objects emitted | 778 | **784** |
+| Entry failure | 42 | 40 |
+| Lowering failure | 2 | 2 |
+| Link or final ABI failure | 0 | 0 |
+| Codegen failure | 209 | 205 |
+
+There are six newly emitted objects and no losses: `arch_scale_freq_tick`,
+`cputime_adjust`, `flush_thread`, `fpu_clone`, `fpu_flush_thread` and
+`get_sigframe`. This combines C++ landings with the publication entry; it is
+not an isolated R optimizer comparison. All 784 objects have compiler entry
+reports. The largest codegen class is inline assembly/register constraints
+(76); other classes are builtin 32, native import arity 29, native entry
+stack arguments 23, stack size 17, opcode 12, result ABI 11, branch range four
+and one `MCInst 1536`.
+
+Host libbpf opening exposes the next first-stage failures across these exact
+784 objects: **681** bad calls to the typed export outside `.text`, **68**
+unrecognized native-global section relocations and **35** missing extern BTF
+descriptions. None opens successfully with this frozen snapshot. These are
+ELF-open diagnostics, not stock-verifier load attempts or guest measurements.
+I's pending C++ `.text` placement fix addresses the largest class; the wide
+result fixture reproduces its `-4005` control failure before that fix.
+
+Raw `results/r-unified-typed-export-20261005/`: complete compiler outcomes,
+comparison, compiler recipe/revision, program metadata, host-open table and
+diagnostics. Finished large logs are individually compressed as `.log.gz`.
+The 784 current objects remain in the reused `.build/r-f696-route/unified/`
+work directory; retired R build outputs were removed.
+
+S's native typed lease APIs/export selection and fault integration have not
+landed. **Accepted, loaded, running, exercised, compiled calls, fallbacks and
+output equality remain unmeasured for the unified cohort.** Native compiler
+baseline **778 -> 784 (+6)** in the typed load form; historical diagnostic
+composed count **31 -> 31**, with no new KVM execution claim.

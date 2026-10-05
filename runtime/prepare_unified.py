@@ -13,6 +13,8 @@ PASSES = {
     'abi': 'arena_abi_pass.cpp', 'route_entry': 'function_route/route_entry.cpp',
     'route_native_abi': 'function_route/route_native_abi.cpp',
     'route_slot': 'function_route/route_slot.cpp',
+    'route_publish': 'function_route/route_publish.cpp',
+    'route_binding': 'function_route/route_binding.cpp',
     'btf_types': 'btf_type_pass.cpp',
 }
 
@@ -23,6 +25,10 @@ def prepare(args):
         if program_type not in (None, 'RAW_TRACEPOINT'):
             raise ValueError('slot entry requires RAW_TRACEPOINT import authority')
         program_type = 'RAW_TRACEPOINT'
+    elif args.entry_mode == 'typed-export':
+        if program_type not in (None, 'TRACING'):
+            raise ValueError('typed export requires TRACING import authority')
+        program_type = 'TRACING'
     build = args.build.resolve()
     build.mkdir(parents=True, exist_ok=True)
     if not args.build_cut_authority and not args.splitter:
@@ -88,6 +94,12 @@ def prepare(args):
                                'passes': 'ebpfos-route-slot-program,verify', 'report': True}]
         cfg['entry_validation'] = {'plugin': plugin('route_slot'),
                                    'passes': 'ebpfos-route-validate-slot,verify'}
+    elif args.entry_mode == 'typed-export':
+        cfg['program_type'] = 'TRACING'
+        cfg['entry_steps'] = [{'plugins': [plugin('route_publish')],
+                               'passes': 'ebpfos-route-publish-entry,verify', 'report': True}]
+        cfg['steps'][-1]['args'] = ['-internalize-public-api-list='
+                                   'ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls']
     if args.build_cut_authority:
         if not program_type:
             raise ValueError('--build-cut-authority requires --program-type')
@@ -144,10 +156,10 @@ if __name__ == '__main__':
     parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261004-f696333e3'))
     parser.add_argument('--libbpf', type=Path, default=ROOT / '.build/libbpf-syscall-probe/build')
     parser.add_argument('--revision', default='HEAD')
-    parser.add_argument('--entry-mode', choices=('slot', 'native'), default='native',
-                        help='native ABI compiler baseline (default), or narrow scalar slot diagnostic')
+    parser.add_argument('--entry-mode', choices=('slot', 'native', 'typed-export'), default='native',
+                        help='native ABI baseline (default), narrow scalar slot, or typed export with tracing load entry')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
     parser.add_argument('--build-cut-authority', action='store_true')
-    parser.add_argument('--program-type', choices=('SYSCALL', 'RAW_TRACEPOINT'))
+    parser.add_argument('--program-type', choices=('SYSCALL', 'RAW_TRACEPOINT', 'TRACING'))
     parser.add_argument('--field-ownership', type=Path)
     prepare(parser.parse_args())

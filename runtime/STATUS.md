@@ -1,36 +1,38 @@
 # Lane R status
 
-- Task: C++ compilation of the pinned cohort in its executable entry form,
-  then compose all accepted objects through L1 in four-vCPU KVM.
-- No deleted generators restored/called, including comparisons. Python only
-  launches C++ passes/compilers and records configuration or measured results.
-- Native ABI remains the prepared default until generalized entries land;
-  native objects cannot start a context guest round. Matching BTF is supplied.
-- Entry passes report executable binding JSON; emitted objects retain it for
-  UNIFIED_ENTRY_REPORTS. Failed rebuilds remove stale reports.
-- Guest reporting runs after driver failure/timeout, retaining its original
-  error and both logs. No report promotes missing evidence to execution.
-- Build now records the effective compiler recipe and native ABI dictionary
-  for native call-site compilation; guest receives UNIFIED_COMPILER_CONFIG.
-- Fresh ten-plugin native recipe, committed snapshot **bf682ddf**, LLVM 18.1.3:
-  V's C++ BTF recovery runs before entry and before private ABI lowering.
-  The cut input remains intact. Two host tests check recovered import BTF in
-  the emitted object, unchanged instruction sections and failure cleanup.
-- Nine orchestration / four scalar-slot / three guest-command tests also pass.
-  Raw **results/r-unified-btf-integration-20261005/**, including prepared
-  recipe/revision and logs. No new canonical build or verifier result here.
-- Latest complete native baseline: **778 built / 209 codegen / 42 entry /
-  2 lower / 0 link / 0 entry_abi**, snapshot 20556063, same 1,031 cut units.
-  Raw **results/r-unified-preserved-20261005/**; baseline **778 -> 778**.
-- Narrow context/u32 diagnostic remains **60 built / 938 entry / 32 codegen /
-  1 lower**, snapshot 35d8dc9d; **results/r-unified-slot-20261005/**.
-  Main exclusions: 669 pointer arguments, 224 wide/pointer/aggregate results.
-- Generalized S/I entry, native bindings and fault integration not committed;
-  in-progress README/kernel/compiler work left to their owners.
+- Task: build the pinned cohort in its real C++ entry form, then load and
+  substitute all accepted objects together in four-vCPU KVM.
+- No removed generator restored/called. Python only orchestrates/reports/tests.
+- Preparation supports explicit `typed-export`: actual native export plus
+  stock tracing load root in one object; C++ publishes both names/load data.
+  Native ABI remains the default compiler baseline; scalar slot is diagnostic.
+- C++ native binding pass is prepared for the matching kernel build. Private
+  ABI packing retains typed export, tracing root and license; final ABI is
+  checked by C++, followed by one codegen. No ELF/bytecode repair.
+- Complete snapshot **f0c2ba5e**, LLVM 18.1.3, same 1,031 pinned cut units:
+  **784 built / 205 codegen / 40 entry / 2 lower / 0 link / 0 entry_abi**.
+  Native baseline **778 -> 784 (+6)**; six new objects, no losses. Combined
+  C++ landings plus load-entry conversion, not an isolated R optimizer change.
+- 784 objects and compiler entry reports retained in the reused work directory.
+  Largest codegen class: 76 inline assembly/register constraints.
+- Host libbpf ELF open: **0/784**; first failures **681** typed exports outside
+  `.text`, **68** unknown native-global relocations, **35** missing extern BTF.
+  Host open is not verifier load or KVM evidence. I has a C++ section fix pending.
+- Raw **results/r-unified-typed-export-20261005/**: complete outcomes, comparison,
+  recipe/revision, entry metadata, codegen/open clusters and exact open logs.
+  Large completed logs are `.log.gz`; IR/objects stay under `.build`.
+- 9 orchestration / 4 scalar-slot / 3 guest-command / 4 host binding-mock /
+  1 wide-result emission tests pass. Emission is not loadability or execution.
+  The additional wide open control fails -4005; source/log saved in raw results.
+- S's native typed lease/export selection/fault path is not committed. The
+  native binding requires typed_enter/typed_exit, absent from pinned kernel.
+  Tracing native-authority re-cut selector also remains unavailable in U's tool.
 - Unified accepted/loaded/running/exercised/calls/fallbacks/output equality
-  remain unmeasured; no direct-entry full-cohort KVM execution this round.
+  remain unmeasured; no direct-entry full-cohort guest ran this round.
 - Historical diagnostic KVM: **31 composed / 29 exercised / 792 calls /
-  0 fallbacks**, identical BusyBox output, **31 -> 31**. Raw archive
+  0 fallbacks**, identical BusyBox output; **31 -> 31**. Raw archive
   results/r-native-object-route-20261005.tar.gz, final/console.log member.
-- Next: rebuild executable context entries when generalized S/I integration
-  lands, then load every emitted object and substitute all accepted ones.
+- Next: prepare landed C++ section fix and S/I typed integration, then rebuild
+  on matching BTF and run every emitted object through the composed guest.
+- Removed retired R build outputs and compressed finished logs; shared disk
+  returned below 80%. Current shared cut inputs/test controls retained.
