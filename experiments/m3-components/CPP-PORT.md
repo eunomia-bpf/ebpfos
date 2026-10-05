@@ -356,3 +356,36 @@ Raw builds, pass and publisher logs, retained list, snapshot replay check and
 output audit: `results/m3-census-d93d-20261005/` (about 148 KiB). Full facts and
 JSON remain in the same reused `.build/` directories; no kernel build, image
 or IR copy is added. `census.json` contains the numeric comparison.
+
+## Publishing current field contracts: 5ed9 (2026-10-05)
+
+The canonical pin moved to `20261005-5ed9fab6c`, with 993 measured functions.
+The unchanged C++/LLVM/libbpf tools passed the complete census against its
+matching IR/BTF/ELF. This step publishes generated component/type contracts
+and field ownership input consumed by U/LK. The native image adds
+`ebpfos_component_call.context_root`: its BTF layout version changes from
+`d6269460775277f75975042d1915a29fc17aa68fc4e96bc3c1c2b497d53d4d6b` to
+`6e6e6739665a033e115d15f9b3ff23c73fc2c50f697548769cea8f4385ee7082`.
+All eight published fields of that type receive the new version; the writer
+set also discovers the additional context-call fault writer/member. U/LK
+consumers must regenerate declarations against this current layout.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-5ed9-20261005
+```
+
+Compared with the preceding d93 pin, components remain **1,608** and typed /
+unresolved imports remain **17,099 / 213**. BusyBox assignments move from
+**587/1,028 to 568/993** (−19 assigned across cohorts), with 244 functions
+in multiple components and 425 unassigned. Field rows move **9,735→9,736**,
+owner candidates **6,460→6,461**; ambiguous rows remain **2,400** and fields
+without writers remain **875**. No ambiguous owner is selected.
+
+The audit matches all 993 measured names to the manifest and confirms zero
+ambiguous rows with owners. Raw builds, passes, publisher output, the retained
+input list and audit are in `results/m3-census-5ed9-20261005/`. Large facts and
+JSON reuse the existing build directories. No compiler code changed and no
+compiler admission or composed running gain is credited to this image/cohort
+refresh. The prior four-vCPU migration evidence remains historical; no retired
+Python generators were restored or invoked.

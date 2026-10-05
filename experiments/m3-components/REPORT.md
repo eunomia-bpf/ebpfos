@@ -1,7 +1,7 @@
 # Generated component discovery
 
 Source: pinned canonical linked IR, matching BTF, E2 field-access
-analysis, P exact ops-table stores, and the 1,028-function BusyBox trace set.
+analysis, P exact ops-table stores, and the 993-function BusyBox trace set.
 
 - Versioned candidate components: **1608**; single-source
   writer candidates: **1114**; shared or
@@ -10,7 +10,7 @@ analysis, P exact ops-table stores, and the 1,028-function BusyBox trace set.
   BTF typedefs name **131** anonymous struct layouts.
 - Functions per component: median **2**;
   maximum **769**. Every component's count is in `components.tsv`.
-- Struct fields with exact recorded accesses: **9502**;
+- Struct fields with exact recorded accesses: **9503**;
   **2044** fields have writers in multiple source files.
   **300** fields have writers with
   conflicting or layout-mismatched source pointer types (`type-ambiguities.tsv`);
@@ -61,15 +61,15 @@ analysis, P exact ops-table stores, and the 1,028-function BusyBox trace set.
 - BTF-typed cross-component import edges: **17099**;
   unresolved type edges: **213**.
   **9419** of
-  **11489** distinct BTF function signatures carry named object
+  **11490** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **62**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **587/1028**;
-  assigned to multiple: **258**;
-  unassigned: **441**.
+- BusyBox functions assigned to at least one candidate: **568/993**;
+  assigned to multiple: **244**;
+  unassigned: **425**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
