@@ -382,6 +382,9 @@ def summarize(rows, names, log):
         r"(?m)^COMPOSED_PROVIDER symbol=(\S+)[^\n]*?\bfallback=(\d+)", log)
     }
     faults = {name for name, count in fallback_counts.items() if count}
+    compiled_counts = {name: int(count) for name, count in re.findall(
+        r"(?m)^COMPOSED_PROVIDER symbol=(\S+)[^\n]*?\bcompiled(?:_calls)?=(\d+)", log)
+    }
     workload_ok = (bool(re.search(r"(?m)^COMPOSED_GUEST_EXIT 0\s*$", log)) and
                    result.get("first_divergence") == "-1")
     if int(result["fallbacks"]) != sum(fallback_counts.values()):
@@ -412,6 +415,8 @@ def summarize(rows, names, log):
                 stage, reason = "workload", "native_fallback"
             elif not workload_ok:
                 stage, reason = "workload", "output_or_guest_failure"
+            elif not compiled_counts.get(name, 0):
+                stage, reason = "workload", "not_exercised"
         outcome = {"function": name, "first_failure_stage": stage,
                    "first_failure": reason, "detail": row.get("detail", "")}
         if "compiler_emitted" in row:

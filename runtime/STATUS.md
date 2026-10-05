@@ -23,7 +23,7 @@
 - run_native_round.py now orchestrates ABI/native Kbuild/metadata/cut/BPF/
   stock admission/exact-object composition/report as one command.
   Reporter joins stock -> workload once, retaining native-fallback failures;
-  absent trace/import counters stay unknown. 46 reporting tests pass.
+  absent trace/import counters stay unknown. 48 reporting tests pass.
 - Raw results/r-unified-5ed-20261005.tar.gz: stock-loads.tsv, guest.log, composed/
   guest.log, load-summary.json, report/summary.json, first-stage-counts.json,
   round-summary.json. Report replay fixed a double workload join; no VM retry.
@@ -31,7 +31,7 @@
   bound 10 -> 12, clean running 10 -> 11. Cohort/image/compiler changed;
   this is not a paired compiler gain. Historic redirection 31 is separate.
 - Details and all per-function calls: runtime/NATIVE-COHORT.md.
-- Report-only replay verified: same 730/12/11 and 1,241/17 counters; no new boot.
+- Running requires positive calls; archive replay retains 11, with no new boot.
 - Inventory-only preparation verified: --build-btf-tools retains the full cut
   with no authority filter. It makes no new admission/execution claim.
 - Active: 1,020-function a306 pin, C++ 0a66e466; build native bindings then

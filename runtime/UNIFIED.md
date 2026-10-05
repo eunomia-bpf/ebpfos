@@ -276,6 +276,13 @@ the [typed-export proposal](README.md#compiler-proposal-for-native-typed-exports
 and [S's implemented interface](README.md#implemented-btf-marshalling-interface-s).
 The guest command remains unset until that kernel interface lands.
 
+The end-to-end `running` count requires installation, a positive per-function
+compiled-call counter, zero native fallbacks and equal completed workload
+output. A bound but uncalled function is `workload/not_exercised`; bound and
+exercised totals are still reported separately. Replaying the archived 5ed
+guest after this reporting correction retains **11 running / 12 bound /
+12 exercised / 1,241 compiled calls / 17 fallbacks**; 48 report tests pass.
+
 The prepared recipe runs `ebpfos-native-globals,globaldce,verify` after
 indirect lowering and before V's BTF recovery and private ABI/constant-table
 lowering. Its matching-image symbol table and binary BTF come from the

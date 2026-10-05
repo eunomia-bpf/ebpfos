@@ -28,6 +28,22 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_bound_but_uncalled_function_is_not_running(self):
+        log = LOG.replace("compiled_calls=3", "compiled_calls=0").replace("exercised=1", "exercised=0")
+        log = log.replace("symbol=running compiled_calls=0", "symbol=running compiled=0")
+        outcomes, summary = REPORT["summarize"](
+            [row("running"), row("load_failed")], ["running", "load_failed"], log)
+        self.assertEqual(summary["substituted"], 1)
+        self.assertEqual(summary["exercised"], 0)
+        self.assertEqual(summary["running"], 0)
+        self.assertEqual(outcomes[0]["first_failure"], "not_exercised")
+
+    def test_native_binding_provider_counter_format(self):
+        log = LOG.replace("symbol=running compiled_calls=3", "symbol=running compiled=3")
+        _, summary = REPORT["summarize"](
+            [row("running"), row("load_failed")], ["running", "load_failed"], log)
+        self.assertEqual(summary["running"], 1)
+
     def test_stock_then_composed_join_preserves_observed_fallback(self):
         rows = [row("running"), row("load_failed")]
         names = ["running", "load_failed"]
