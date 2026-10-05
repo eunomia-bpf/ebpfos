@@ -96,8 +96,18 @@ public:
     std::set<std::pair<unsigned,DIType *>> seen;
     return describes(id,source,seen);
   }
+  // A generated native-ABI parameter is identified by its unique FUNC and
+  // argument index, rather than inferred from a value's debug spelling.
+  // Keep every available source field and qualifier checked, but permit the
+  // source graph to stop at a nested forward declaration. The stock checker
+  // resolves the named outer record and supplies its actual native layout.
+  bool describesParameter(unsigned id,DIType *source) {
+    std::set<std::pair<unsigned,DIType *>> seen;
+    return describes(id,source,seen,true);
+  }
   bool describes(unsigned id,DIType *source,
-                 std::set<std::pair<unsigned,DIType *>> &seen) {
+                 std::set<std::pair<unsigned,DIType *>> &seen,
+                 bool parameter=false) {
     if (!id)return !source;
     if (!source)return false;
     if (!seen.insert({id,source}).second)return true;
@@ -120,22 +130,27 @@ public:
               btf_is_volatile(type) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
           return qualifier && qualifier->getTag()==expected && self(self,type->type,qualifier->getBaseType());
         }
-        return describes(next,description,seen);
+        return describes(next,description,seen,parameter);
       };
-      return pointee(pointee,native->type,derived->getBaseType()) && tags==pointerTags(derived);
+      auto sourceTags=pointerTags(derived);
+      return pointee(pointee,native->type,derived->getBaseType()) &&
+          (tags==sourceTags || (parameter && sourceTags.empty()));
     }
     if (btf_is_typedef(native) || btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
       unsigned expected=btf_is_typedef(native) ? dwarf::DW_TAG_typedef :
           btf_is_const(native) ? dwarf::DW_TAG_const_type :
           btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
       return derived && tag==expected && (!btf_is_typedef(native) || source->getName()==image.name(id)) &&
-          describes(native->type,derived->getBaseType(),seen);
+          describes(native->type,derived->getBaseType(),seen,parameter);
     }
     if (btf_is_struct(native) || btf_is_union(native) || btf_is_fwd(native)) {
       bool isUnion=btf_is_union(native) || (btf_is_fwd(native) && btf_kflag(native));
       auto *record=dyn_cast<DICompositeType>(source);
       if (!record || tag!=(isUnion ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) ||
-          source->getName()!=image.name(id) || source->isForwardDecl()!=btf_is_fwd(native))return false;
+          source->getName()!=image.name(id))return false;
+      if (parameter && source->isForwardDecl() && !btf_is_fwd(native))
+        return !source->getSizeInBits() && record->getElements().empty();
+      if (source->isForwardDecl()!=btf_is_fwd(native))return false;
       if (btf_is_fwd(native))return true;
       if (source->getSizeInBits()!=native->size*8)return false;
       SmallVector<DIDerivedType *,16> members;
@@ -150,7 +165,7 @@ public:
         if (member->getName()!=btf__name_by_offset(image.data,field.name_off) ||
             member->getOffsetInBits()!=btf_member_bit_offset(native,i) || size<0 ||
             member->getSizeInBits()!=(bits ? bits : uint64_t(size)*8) ||
-            !describes(field.type,member->getBaseType(),seen))return false;
+            !describes(field.type,member->getBaseType(),seen,parameter))return false;
       }
       return true;
     }
@@ -161,7 +176,7 @@ public:
       if (parameters.size()!=btf_vlen(native)+1)return false;
       for (unsigned i=0;i<parameters.size();++i)
         if (!describes(i ? btf_params(native)[i-1].type : native->type,
-                       dyn_cast_or_null<DIType>(parameters[i]),seen))return false;
+                       dyn_cast_or_null<DIType>(parameters[i]),seen,parameter))return false;
       return true;
     }
     if (btf_is_array(native)) {
@@ -169,8 +184,11 @@ public:
       if (!array || tag!=dwarf::DW_TAG_array_type || array->getElements().size()!=1)return false;
       auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
       auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
-      return count && count->getValue().isIntN(32) && count->getZExtValue()==btf_array(native)->nelems &&
-          describes(btf_array(native)->type,array->getBaseType(),seen);
+      bool flexible=parameter && count && count->getValue().isAllOnes() &&
+          !source->getSizeInBits() && !btf_array(native)->nelems;
+      return count && (flexible || (count->getValue().isIntN(32) &&
+          count->getZExtValue()==btf_array(native)->nelems)) &&
+          describes(btf_array(native)->type,array->getBaseType(),seen,parameter);
     }
     if (btf_is_enum(native) || btf_is_enum64(native)) {
       auto *enumeration=dyn_cast<DICompositeType>(source);
@@ -773,8 +791,26 @@ static unsigned callParameters(Module &module, ImageTypes &types) {
             types.image.type(types.image.strip(pointer->type)) : nullptr;
         if (!record || !btf_is_struct(record) || !record->size ||
             types.image.name(types.image.strip(pointer->type)).empty() ||
-            !types.describes(id,source) || variable->getType()!=source) {
+            variable->getType()!=source) {
           retained.push_back(node);continue;
+        }
+        if (!types.describes(id,source)) {
+          auto *outer=source;
+          while (auto *derived=dyn_cast_or_null<DIDerivedType>(outer))
+            outer=derived->getBaseType();
+          auto *description=dyn_cast_or_null<DICompositeType>(outer);
+          // A missing outer layout or ambiguous native record name is not a
+          // recoverable call contract. Do not change existing exact matches.
+          std::string nativeName=types.image.name(types.image.strip(pointer->type));
+          auto essential=[](StringRef name) {return name.split("___").first;};
+          unsigned candidates=0;
+          for (unsigned next=1;next<btf__type_cnt(types.image.data);++next)
+            if (btf_is_struct(types.image.type(next)) &&
+                essential(types.image.name(next))==essential(nativeName))++candidates;
+          if (!description || description->isForwardDecl() || candidates!=1 ||
+              !types.describesParameter(id,source)) {
+            retained.push_back(node);continue;
+          }
         }
         SmallVector<Metadata *,4> annotations;
         bool existing=false;

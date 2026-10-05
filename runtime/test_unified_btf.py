@@ -197,6 +197,55 @@ class BTFRecipeTest(unittest.TestCase):
         self.assertFalse(any(t['kind'] == 17 and t['name'] == 'arg:untrusted'
                              for t in btf_types(Path(row['object'])).values()))
 
+    @unittest.skipUnless(PUBLISH_PLUGIN.exists(), 'build the C++ tracing admission pass first')
+    def test_native_parameter_identity_retains_partial_source_graph(self):
+        native = ('struct leaf { unsigned long value; }; '
+                  'struct child { unsigned long value; struct leaf '
+                  '__attribute__((btf_type_tag("user"))) *next; char tail[]; }; '
+                  'int increment(struct child *p) { return p->value; } '
+                  'unsigned long leaf_value(struct leaf *p) { return p->value; }')
+        (self.work / 'native.c').write_text(native)
+        run('clang', '-O1', '-g', '-target', 'bpf', '-c', self.work / 'native.c',
+            '-o', self.work / 'source.o')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', self.work / 'native.c',
+            '-o', self.work / 'native.bc')
+        self.cfg['native_abi'] = str(self.work / 'native.bc')
+        self.cfg['env'] = {'EBPFOS_TYPE_BTF': self.cfg['btf']}
+        self.publish_recipe()
+        step = {'stage': 'lower', 'plugins': [str(BTF_PLUGIN)],
+                'passes': 'ebpfos-btf-types,verify'}
+        self.cfg['pre_entry_steps'] = [step]
+        self.cfg['steps'] = [step, step, *self.cfg['steps']]
+        cases = [
+            ('struct leaf; struct child { unsigned long value; struct leaf *next; char tail[]; };', 1),
+            ('struct leaf; struct child { unsigned long other; struct leaf *next; char tail[]; };', 0),
+            ('struct leaf { unsigned long other; }; struct child { unsigned long value; struct leaf *next; char tail[]; };', 0),
+            ('struct leaf; struct child { unsigned long value; struct leaf __attribute__((btf_type_tag("wrong"))) *next; char tail[]; };', 0),
+            ('struct child;', 0),
+        ]
+        for declaration, expected in cases:
+            with self.subTest(declaration=declaration):
+                (self.work / 'partial.c').write_text(declaration +
+                    ' int increment(struct child *p) { return p != 0; }')
+                run('clang', '-O1', '-g', '-emit-llvm', '-c', self.work / 'partial.c',
+                    '-o', self.work / 'source.bc')
+                pipeline.build(self.cfg, self.work, self.out)
+                row = pipeline.table(self.out / 'build.tsv')[0]
+                self.assertEqual(row['stage'], 'built', row['reason'])
+                self.assertEqual(json.loads((self.out / '0-0.stdout').read_text())['call_parameters'], expected)
+                self.assertEqual(json.loads((self.out / '0-1.stdout').read_text())['call_parameters'], 0)
+                types = btf_types(Path(row['object']))
+                export_id = next(i for i, t in types.items() if t['kind'] == 12 and
+                                 t['name'] == 'ebpfos_function_entry')
+                tags = [t for t in types.values() if t['kind'] == 17 and t['target'] == export_id]
+                self.assertEqual([(t['name'], struct.unpack('<i', t['payload'])[0]) for t in tags],
+                                 [('arg:untrusted', 0)] if expected else [])
+                if expected:
+                    # No native graph is substituted: the nested source leaf
+                    # remains a forward declaration in emitted object BTF.
+                    self.assertTrue(any(t['kind'] == 7 and t['name'] == 'leaf'
+                                        for t in types.values()))
+
 
 if __name__ == '__main__':
     unittest.main()

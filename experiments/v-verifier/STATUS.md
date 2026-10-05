@@ -1,5 +1,29 @@
 # Verifier rejection lane, 2026-10-05
 
+## Native parameter identity with partial source graphs (2026-10-05)
+
+The generic C++ BTF rule retains source prototypes while recovering the
+native pointer kind through nested FWDs, omitted pointer tags and flexible
+arrays, anchored to a unique native FUNC/parameter and matching LLVM ABI.
+Explicit fields/qualifiers/tags must agree; the outer record must be complete
+and its native name unique. Standalone value matching stays strict.
+
+The 73-object control rebuild is byte-identical to recorded objects. The
+candidate changes eleven BTF sections and no executable sections, adding
+`is_mergeable_anon_vma` with no losses. A complete 1,031-root rebuild and 784
+real stock KVM loads confirm **784/7**, versus recorded **784/6**. Compiler
+stages stay 205 codegen / 40 entry / two lower. Six pipeline tests and existing
+BTF/import/eight source-record cases pass. The 784-object / 2,893-function
+audit finds zero invalid forms; the checker and limits are unchanged.
+See [report](BTF-PARAMETER-GRAPHS.md) and
+[full table](btf-parameter-graphs-20261005.tsv).
+
+Raw: `results/v-btf-parameter-20261005.tar.xz`.
+**End counts: full canonical native cut 784 compiled / 7 accepted;
+(a)/(b)/(c) 35/7/735, including 711 BTF-resolution failures in (c).
+Verifier-resolved rejections 35/7/24. Composed execution unmeasured;
+V composed gain 0.**
+
 ## Incomplete native parameter graph trial (2026-10-05)
 
 Three generic C++ candidates address nested forward declarations, missing

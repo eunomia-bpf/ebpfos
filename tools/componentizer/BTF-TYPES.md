@@ -79,7 +79,14 @@ stock fentry admission root also carry named native struct-pointer parameters
 through global BPF calls using the stock `arg:untrusted` declaration tag.
 Without this contract the stock checker treats the pointer as a generic
 memory span and can reject a whole-record access before reaching the body.
-The actual LLVM ABI and complete source/native parameter graph must match.
+The actual LLVM ABI and available source/native parameter graph must match.
+The exact native function and parameter index can anchor nested source
+forward declarations, omitted pointer tags and zero-sized flexible arrays
+represented by LLVM's unknown count. Every available field, offset, qualifier
+and explicit tag still has to agree. This recovery requires a complete named
+outer source record and a unique native record name, including CO-RE flavors;
+it retains the source prototype instead of importing the entire native graph.
+Standalone value descriptions still require the complete graph comparison.
 Existing argument contracts are retained; anonymous, erased and incompatible
 pointees are skipped. The tag grants no pointer trust, ownership or write
 permission, and the stock checker validates callers and field accesses.
