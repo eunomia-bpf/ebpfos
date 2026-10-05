@@ -58,6 +58,16 @@ paths0/82; none restored/copied/called. One owned Kbuild reused at two jobs;
 temporary guest/object copies retired,completed raw compressed,IR/images on PVC.
 Next:prepare the current matching-source unified recipe and compose all admissions.
 
+M2 has started that current990-root recipe under `.build/m2-unified-636e/`,
+raw `results/m2-unified-636e-20261005/`, compiler7dfd322c and metadata498d8caf.
+The PVC now also retains `p-source-table.tsv`: the existing image-independent
+compiler rule input, copied byte-for-byte from the preceding retained table.
+`canonical.json` publishes `compiler_rule_table`; default unified preparation
+uses it, and future repins retain it. This fixes the missing default input;
+no source/IR parsing or generator was introduced. Two path tests pass and
+latest measured compiled/admitted/running change remains0/0/0. Preparation
+is not a new admission or composed result.
+
 # Previous canonical input handoff: dd9ff6c42 / complete assembly arrays
 
 R, M2, S, P, U, Q, V and LK: canonical.json now selects

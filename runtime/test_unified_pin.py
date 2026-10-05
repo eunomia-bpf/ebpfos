@@ -66,6 +66,15 @@ class PublishedPinTest(unittest.TestCase):
             self.assertEqual(Path(config['native_btf_functions']).read_text(), 'first\n')
             self.assertEqual(config['p_table'], str(root / 'compiler-rules.tsv'))
 
+            # A published pin may retain the compiler table under its own name.
+            # The default runner must consume that input, without an override
+            # pointing into a previous canonical image directory.
+            inputs['compiler_rule_table'] = str(pin / 'retained-rules.tsv')
+            manifest.write_text(json.dumps(inputs))
+            args.p_table = None
+            config = canonical_inputs(args, build)
+            self.assertEqual(config['p_table'], inputs['compiler_rule_table'])
+
 
 if __name__ == '__main__':
     unittest.main()

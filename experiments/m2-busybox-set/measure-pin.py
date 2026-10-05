@@ -20,6 +20,8 @@ def main():
     parser.add_argument('--kernel-commit', required=True)
     parser.add_argument('--revision', required=True)
     parser.add_argument('--previous', type=Path)
+    parser.add_argument('--p-table', type=Path,
+                        help='existing image-independent compiler rule table to retain with the pin')
     args = parser.parse_args()
     for name, value in vars(args).items():
         if isinstance(value, Path):
@@ -36,6 +38,12 @@ def main():
         shutil.copyfile(getattr(args, name), target)
         setattr(args, name, target)
     manifest = json.loads(args.canonical_manifest.read_text())
+    rule_table = args.p_table or Path(manifest.get(
+        'compiler_rule_table', str(Path(manifest['image']).parent / 'p-source-table.tsv')))
+    if rule_table.is_file():
+        target = pin / 'p-source-table.tsv'
+        if rule_table.resolve() != target.resolve():
+            shutil.copyfile(rule_table, target)
     shutil.copyfile(args.canonical_manifest.parent / manifest['functions'],
                     inputs / 'canonical-executed.tsv')
     manifest['functions'] = 'canonical-executed.tsv'

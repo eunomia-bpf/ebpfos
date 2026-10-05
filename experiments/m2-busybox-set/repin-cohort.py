@@ -66,6 +66,8 @@ def main():
               'libbpf_static': 'libbpf-current-cc0b.a'}
     if (pin / 'native-symbols.tsv').exists():
         fields['native_addresses'] = 'native-symbols.tsv'
+    if (pin / 'p-source-table.tsv').exists():
+        fields['compiler_rule_table'] = 'p-source-table.tsv'
     manifest = {'cohort': pin.name, 'functions': table.name, 'count': len(counts),
                 'trace_events': sum(counts.values()), 'trace': str(pin / 'trace.txt'),
                 'kernel_gitlink': args.kernel_commit,

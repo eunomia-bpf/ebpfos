@@ -50,7 +50,8 @@ def canonical_inputs(args, build):
         'features': pinned('feature_bits', 'feature-bits.tsv'),
         'image': pinned('image', 'image.bzImage'),
         'libbpf_static': pinned('libbpf_static', 'libbpf-current-cc0b.a'),
-        'p_table': str(args.p_table.resolve()) if args.p_table else str(canonical / 'p-source-table.tsv'),
+        'p_table': str(args.p_table.resolve()) if args.p_table else
+                   manifest.get('compiler_rule_table', str(canonical / 'p-source-table.tsv')),
         'system_map': pinned('system_map', 'System.map'),
         'canonical_manifest': str(frozen_manifest),
     }

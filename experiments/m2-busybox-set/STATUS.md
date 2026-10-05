@@ -33,5 +33,5 @@ Refresh now selects retained encoder libraries beside the supplied pahole, addre
 
 Raw `results/m2-repin-636e-20261005.tar.gz`:commands,build/trace/feature/load logs,inputs,per-root outcomes,clusters and comparisons; images/large IR only on PVC. Removed Python paths0/82; none restored/copied/called. Obsolete census launchers remain retired. Reporting tests:54 pass.
 
-Arena compat isolates,not verifies. [History](../../docs/history/m2-busybox-unified-rounds.md). Next:matching-source unified build and all-admitted composition on new pin; preceding frozen I/R rounds remain separate. One owned kernel build reused at two jobs,completed temporary objects/guests retired,evidence compressed.
+Arena compat isolates,not verifies. [History](../../docs/history/m2-busybox-unified-rounds.md). Current990 unified preparation: `.build/m2-unified-636e/`,raw `results/m2-unified-636e-20261005/`; no new admission/execution yet. Pin now retains its image-independent compiler rule table and publishes that default input; two path tests pass. This orchestration repair changes measured compiled/admitted/running0/0/0. Preceding frozen I/R rounds stay separate; completed evidence compressed.
 <!-- UNIFIED_ROUND_END -->

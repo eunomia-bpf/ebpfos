@@ -2727,3 +2727,19 @@ called. Raw `results/m2-repin-636e-20261005.tar.gz` retains native commands,
 dependency diagnosis,trace/feature/load logs,inputs,per-root clusters/hubs and
 comparison. One active owned kernel build reused;completed guest/object copies
 retired,raw compressed;large images/IR only on persistent PVC.
+
+## 2026-10-05 — retain the default compiler table on the current pin
+
+The current636e pin lacked the unified runner's default p-source-table.tsv;
+R/I had explicit overrides into an older pin. Retained that image-independent
+rule input byte-for-byte on the current PVC and published compiler_rule_table.
+measure-pin inherits it on subsequent repins; unified preparation follows the
+manifest unless explicitly overridden. Two path tests pass; an actual current
+manifest default resolves to the retained file and freezes990 cohort rows.
+Latest cited KVM result is unchanged:761 emitted/18 admitted/three resolve/
+740 verifier-load; clean running16/1009 on the previous completed R variant.
+Compiled/admitted/running movement0/0/0. Current matching-source preparation
+started with committed C++7dfd322c, metadata498d8caf and retained encoder; raw
+results/m2-unified-636e-20261005 remains in progress, with no new execution claim.
+Prior completed evidence:results/m2-repin-636e-20261005.tar.gz. No removed
+Python generator restored/copied/called; no source/IR text interpretation.
