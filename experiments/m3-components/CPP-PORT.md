@@ -453,3 +453,17 @@ generated product contracts consumed by U/LK. Compiler code is unchanged;
 no compiler admission or composed running gain is credited. Four-vCPU
 migration evidence remains historical. No retired Python generator was
 restored or invoked.
+
+## Ownership regression fixture without IR parsing (2026-10-05)
+
+`test_source_types_ir.py` now supplies each fixture function's debug scope
+directly. It no longer extracts or rewrites IR function bodies with a Python
+regular expression. The LLVM ownership pass still parses the fixture and
+emits structured TSV; Python checks that output. The regression passes with
+the current plugin, covering folded typedef recovery, conflicting and
+incompatible views, and unsupported debug expressions.
+
+This test-only change leaves product tools and the latest a306 census
+unchanged: **1,608 components**, **580/1,020 assigned BusyBox functions**,
+**9,738 field rows**, including **2,400 ambiguous** without a selected owner.
+No new admission or KVM running result is measured.
