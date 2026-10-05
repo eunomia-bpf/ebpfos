@@ -152,3 +152,21 @@ presence, never source or IR, and does not gate compilation or execution.
 Each `record-unified-round.py` report now records that snapshot under its
 own `python/` directory and flags restored paths in the rendered round. A
 snapshot failure is reported alongside the measurement without blocking it.
+
+## Re-pinning and compatibility reloads
+
+`repin-cohort.py --pin PATH --trace RAW_TRACE --inventory FUNCTIONS_TSV
+--kernel-commit COMMIT --out RAW_COHORT --publish` joins the retained lossless
+four-vCPU BusyBox trace to the matching C++ inventory, records persistent
+artifact paths and archives the previous canonical table. Build inputs come
+from the upstream LLVM LTO build; this reporter produces no code.
+
+`reload-pinned.sh IMAGE BUILD_TSV OBJECT_DIRECTORY LIBBPF_A WORK RAW` loads
+existing `ID__unit__closure.o` bytes, using the non-sleepable FENTRY component
+flag for the L1 typed lease. It does not attach or substitute providers.
+Images and rootfs stay in WORK, logs in RAW. The console drains before reboot.
+A cross-image reload remains a compatibility diagnostic: project its roots
+onto the new canonical table and leave unbuilt roots pending. Rebuild and
+compose the new cohort before reporting end-to-end running. Call-relocation
+failures belong to `link`, before verification. Import hub reports include
+both function and variable BTF names.

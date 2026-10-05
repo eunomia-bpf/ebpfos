@@ -22,6 +22,23 @@ feature capture and service IDs: `results/m2-repin-de109-20261005/`.
 `repin-cohort.py` publishes a trace/inventory join and preserves the old cohort;
 it generates no source, IR or object code.
 
-The exact prior 784 objects are being reloaded as a compatibility diagnostic,
-not rebuilt for the new cohort. A fresh unified build against these inputs is
-the next matching-image round. End-to-end execution is not yet measured.
+The exact prior 784 objects completed a four-vCPU compatibility reload:
+seven stock admissions, 362 BTF-resolution failures, 414 verifier rejections
+and one libbpf call-link failure. No missing-fault failure remains. Relative
+to the old image, admissions are +1 and BTF-resolution failures -349; the
+image and intended non-sleepable component flags both changed. All provider
+ELF bytes are unchanged. `special_mapping_close` is the seventh admission,
+but is absent from the new trace. The 773 object roots in this new cohort have
+six admissions, 356 resolution failures, 410 verifier rejections and one
+call-link failure; the other 242 roots have no new-build outcome.
+
+Largest full-load failures: missing extern variables 335; denied native
+kfuncs 210; broad verifier class 69; typed container offsets 61. The variable
+hubs begin with `__per_cpu_offset` (29), `init_user_ns` (15),
+`contig_page_data` (14), `page_offset_base` (13). `_raw_spin_lock` blocks 22.
+The full classes and original diagnostics are under
+`results/m2-repin-de109-20261005/reload/`; new-cohort projection is `report/`.
+
+R, I, S, P, U, Q, V and LK: rebuild once against this pin, then bind all
+accepted objects together. Compatibility loading established no substitution
+or compiled BusyBox calls; end-to-end running and its change are unmeasured.

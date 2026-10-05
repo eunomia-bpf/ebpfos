@@ -26,6 +26,18 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_stock_case_index_matches_interrupted_object_boundaries(self):
+        decision = runpy.run_path(str(Path(__file__).parents[1] /
+                                      "v-verifier/cut_decision_table.py"))
+        log = ("noise F_CASE_BEGIN 1__unit__closure\nLOAD_RESULT -22\n"
+               "libbpf: loading object from /objects/2__unit__closure.o\n"
+               "PROGRAM entry PASS fd=4\nLOAD_RESULT 0\n"
+               "printk F_CASE_END 2__unit__closure\n"
+               "OBJECT /objects/3__unit__closure.o\nOPEN_FAIL -2\n")
+        cases = REPORT["stock_cases"](log)
+        for ident in ("1", "2", "3"):
+            self.assertEqual(cases[ident], decision["case_text"](log, ident))
+
     def test_interrupted_console_frame_preserves_both_case_verdicts(self):
         def compressed(text):
             return base64.b64encode(gzip.compress(text.encode())).decode() + "\n"
@@ -125,6 +137,16 @@ class UnifiedReportTest(unittest.TestCase):
                          ("resolve", "missing_entry_btf"))
         self.assertEqual(REPORT["load_failure"]("pointer_type", "R1 type=scalar expected=fp"),
                          ("load", "pointer_type"))
+
+    def test_native_variable_hubs_and_call_relocation_precede_verification(self):
+        message = "libbpf: prog 'ebpfos_program': failed to relocate calls: -4005"
+        self.assertEqual(REPORT["load_failure"]("libbpf_load_or_diagnostic", message),
+                         ("link", "libbpf_call_relocation"))
+        rows = [{**row('a', 'resolve', 'missing_extern_variable_btf'),
+                 'detail': "libbpf: extern (var ksym) 'live_state': not found in kernel BTF"}]
+        self.assertEqual(REPORT["load_import_hubs"](rows),
+                         [{'callee': 'live_state', 'functions': 1,
+                           'failure': 'missing_extern_variable_btf'}])
 
     def test_verifier_diagnostics_split_the_other_class_without_changing_stage(self):
         messages = {

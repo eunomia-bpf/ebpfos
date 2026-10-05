@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 from canonical import LANE, selection
-from guest_results import decode_console, enabled_from_log
+from guest_results import decode_console, enabled_from_log, stock_cases
 
 ROOT = LANE.parents[1]
 
@@ -23,11 +23,12 @@ STAGES = ("extract", "entry", "slot", "lower", "entry_abi", "codegen", "link", "
 def stock_verdicts(build, log):
     """Join stock C loader identities to emitted roots; missing evidence stays pending."""
     decision = runpy.run_path(str(ROOT / "experiments/v-verifier/cut_decision_table.py"))
+    cases = stock_cases(log)
     loads, pending = [], []
     for row in build:
         if row["stage"] != "built":
             continue
-        case = decision["case_text"](log, row["id"])
+        case = cases.get(row["id"], "")
         codes = re.findall(r"(?m)^LOAD_RESULT (-?\d+)$", case)
         if len(codes) != 1:
             pending.append({"function": row["function"], "id": row["id"],
@@ -139,6 +140,8 @@ def load_failure(failure, detail):
         return "resolve", "extern_btf_type_mismatch"
     if "failed to find kernel BTF type ID" in detail:
         return "resolve", "missing_entry_btf"
+    if "failed to relocate calls:" in detail:
+        return "link", "libbpf_call_relocation"
     if failure == "other_verifier_or_interleaved":
         if re.match(r"arg#\d+ reference type\(", detail) and "size cannot be determined" in detail:
             return "load", "btf_argument_type_incomplete"
@@ -159,7 +162,7 @@ def load_import_hubs(outcomes):
     for row in outcomes:
         if row["first_failure_stage"] not in ("resolve", "load"):
             continue
-        target = re.search(r"libbpf: extern \(func ksym\) '([^']+)': not found|"
+        target = re.search(r"libbpf: extern \((?:func|var) ksym\) '([^']+)': not found|"
                            r"calling kernel function (\w+) is not allowed", row["detail"])
         if target:
             key = (target[1] or target[2], row["first_failure"])

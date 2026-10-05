@@ -891,3 +891,58 @@ Compiled 784 → 784, stock loads 6 → 6, running remains unmeasured.
 No new execution or compiler gain is claimed. 35 reporter tests pass.
 Raw `results/m2-unified-console-20261005/report/`; input
 `results/m2-unified-typed-load-20261005/guest-wire.log`.
+
+## Current L1 re-pin and compatibility reload, 2026-10-05
+
+New canonical input `/workspaces/canonical/20261005-de109b8a1/`: **1,015**
+exact-joined executed functions, **106,990** calls, zero loss across four vCPUs;
+kernel de109b8a1, LLVM 18.1.3. Image, linked IR, linker map, BTF and unchanged
+trace/LTO config are retained on the PVC. Fault and typed lease services are
+present. Old 1,031-function cohort archived at `cohorts/1031-f696333e3/`.
+
+Full exact 784-object compatibility reload, old source IR and new image with
+intended component flags: **7 stock admissions / 362 BTF-resolution failures /
+414 verifier rejections / 1 call-link failure**. Compiled **784 → 784**,
+admitted **6 → 7**, resolution **711 → 362**; all 546 missing-fault stops are
+gone. Largest failures: missing extern variables 335, denied native kfuncs 210,
+broad verifier class 69, typed container offset 61. No substitution or compiled
+BusyBox call is claimed; running and its delta are unmeasured. Among the new
+cohort's 773 matching object roots: 6 loads, 356 resolve, 410 verifier, 1 link;
+242 roots pending fresh build. The new admission `special_mapping_close` was
+not exercised in the new trace. Counts between cohorts are not comparable.
+
+The first reload rebooted before draining its final console frame; that raw
+incomplete attempt is retained separately. A five-second console-drain pause
+produced all 784 case ends and F_GUEST_END in the complete repeat. Generic C
+loader emits the non-sleepable component flag; object bytes are unchanged.
+The report indexes case boundaries once, retaining interrupted-object handling;
+all 1,031 prior outcomes remain identical. 37 reporter tests pass. Raw
+`results/m2-repin-de109-20261005/`; new-cohort first-stage table follows.
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (209); other_verifier_or_interleaved (69); typed_container_offset (58); … | 410 |
+| resolve | missing_extern_variable_btf (329); missing_extern_function_btf (15); extern_btf_type_mismatch (12) | 356 |
+| link | libbpf_call_relocation (1) | 1 |
+| Pending build | No compiler outcome yet | 242 |
+| Pending substitution | Stock loaded; not yet substituted | 6 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| __per_cpu_offset | 27 | missing_extern_variable_btf |
+| _raw_spin_lock | 22 | native_kfunc_permission |
+| init_user_ns | 15 | missing_extern_variable_btf |
+| contig_page_data | 14 | missing_extern_variable_btf |
+| page_offset_base | 13 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-de109-20261005/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 209 load cases.
+
+Stock-load checkpoint `c3cbc63f3aec`; raw `results/m2-repin-de109-20261005/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-de109-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-de109-20261005/report/summary.json`, `results/m2-repin-de109-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.

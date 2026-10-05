@@ -240,3 +240,12 @@ C++ emits membership/entries, Python passes their tables to LLVM and invokes
 libbpf through its C API for a host open check. No source/IR regex producer
 or product Python generator was found in that inspected helper. M2 neither
 invoked nor modified it. No deleted generator was restored, copied or called.
+
+The current-L1 canonical re-pin and exact-object compatibility reload find
+**0/82** removed paths present (`results/m2-repin-de109-20261005/{python,report/python}/`).
+Upstream prepare.py orchestrates git archive/Kbuild/LLD; repin-cohort.py reads
+the matching C++ inventory and KVM trace, hashes persistent inputs and publishes
+report tables. reload-pinned.sh builds the C loader and copies existing objects;
+stock-load.c uses the libbpf C API. The Python case index and new import-hub
+patterns inspect console diagnostics only. No source/IR/ELF Python producer,
+removed generator invocation or provider object rewrite was introduced.

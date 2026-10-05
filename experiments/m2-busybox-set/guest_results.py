@@ -45,6 +45,28 @@ def decode_console(log):
     return decoded, recovery
 
 
+def stock_cases(log):
+    """Index loader cases once, including object boundaries split by printk."""
+    cases, current, start, offset = {}, None, None, 0
+    for line in log.splitlines(keepends=True):
+        begin = re.search(r"F_CASE_BEGIN (\d+)__unit__closure", line)
+        obj = re.search(r"^(?:OBJECT |libbpf: (?:loading object from|license of) )"
+                        r"/objects/(\d+)__unit__closure\.o(?:\s|$)", line)
+        marker = begin or obj
+        if marker and marker[1] != current:
+            if current is not None:
+                cases.setdefault(current, log[start:offset])
+            current, start = marker[1], offset
+        end = re.search(r"F_CASE_END (\d+)__unit__closure(?:\s|$)", line)
+        if end and end[1] == current:
+            cases.setdefault(current, log[start:offset])
+            current, start = None, None
+        offset += len(line)
+    if current is not None:
+        cases.setdefault(current, log[start:])
+    return cases
+
+
 def enabled_from_log(log, candidates=None):
     # printk can split ENABLED records; the final provider summary supplies
     # the same names independently. Check against the observed total.
