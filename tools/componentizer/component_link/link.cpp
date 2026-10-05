@@ -25,6 +25,7 @@
 #include "scopes.h"
 #include "subprograms.h"
 #include "../../ownership/btf_model.h"
+#include <bpf/libbpf.h>
 #include <fstream>
 #include <map>
 #include <set>
@@ -65,6 +66,13 @@ static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
 static cl::opt<std::string> ScopeJoins("scope-joins", cl::init(""));
 static cl::opt<bool> DeriveCut("derive-cut-components", cl::desc("Add call-graph diagnostic groups for admitted, unassigned census units"));
 static cl::opt<std::string> CutManifest("cut-manifest-out", cl::desc("Write manifest including C++-derived cut diagnostic groups"));
+
+static bool nativeContextEntry(const Function &function) {
+  auto *record = function.getMetadata("ebpfos.route.context.entry");
+  auto *mode = record && record->getNumOperands() == 10
+    ? dyn_cast_or_null<MDString>(record->getOperand(9)) : nullptr;
+  return mode && mode->getString() == "native-context";
+}
 
 static constexpr Attribute::AttrKind ABIAttributes[] = {
   Attribute::SExt, Attribute::ZExt, Attribute::InReg, Attribute::StructRet,
@@ -918,7 +926,7 @@ public:
              ti = typed - columns.begin(), width = columns.size();
     auto mode = llvm::find(columns, "entry_mode");
     unsigned mi = mode - columns.begin();
-    struct Pair { std::string root, typed; bool pointerContext; };
+    struct Pair { std::string root, typed; bool pointerContext, nativeContext; };
     std::map<std::string, Pair> pairs;
     Strings roots, targets, members;
     if (!this->members(ident, members)) return false;
@@ -926,12 +934,14 @@ public:
       SmallVector<StringRef> fields;
       StringRef(line).rtrim("\r").split(fields, '\t');
       StringRef entryMode = fields.size() == width && mi < width ? fields[mi] : "typed-export";
+      bool nativeContext = entryMode == "typed-native-context";
       if (fields.size() != width || !members.count(fields[si].str()) ||
-          fields[ei].empty() || fields[ti].empty() ||
-          (entryMode != "typed-export" && entryMode != "typed-pointer-context") ||
+          fields[ei].empty() || (nativeContext ? !fields[ti].empty() : fields[ti].empty()) ||
+          (entryMode != "typed-export" && entryMode != "typed-pointer-context" && !nativeContext) ||
           !pairs.emplace(fields[si].str(), Pair{fields[ei].str(), fields[ti].str(),
-              entryMode == "typed-pointer-context"}).second ||
-          !roots.insert(fields[ei].str()).second || !targets.insert(fields[ti].str()).second) {
+              entryMode == "typed-pointer-context", nativeContext}).second ||
+          !roots.insert(fields[ei].str()).second ||
+          (!nativeContext && !targets.insert(fields[ti].str()).second)) {
         errs() << "invalid or duplicate entry pair\n"; return false;
       }
     }
@@ -942,7 +952,8 @@ public:
     std::string reason;
     if (!versions(component, shared, reason)) { errs() << reason << '\n'; return false; }
     Strings checked;
-    unsigned pointerContexts = 0;
+    unsigned pointerContexts = 0, nativeContexts = 0;
+    std::unique_ptr<bpf_object, decltype(&bpf_object__close)> elf(nullptr, bpf_object__close);
     for (const auto &value : *exports) {
       auto *item = value.getAsObject();
       std::string name = item ? string(*item, "symbol") : "";
@@ -961,7 +972,7 @@ public:
       if (!imageBinding(record, reason)) {
         errs() << "linked export refused: " << name << ": " << reason << '\n'; return false;
       }
-      for (unsigned slot = 0; slot != 2; ++slot) {
+      for (unsigned slot = 0; slot != (pair->second.nativeContext ? 1u : 2u); ++slot) {
         const auto &function = slot ? pair->second.typed : pair->second.root;
         auto actual = local.functions.find(function);
         auto id = actual != local.functions.end() && actual->second.size() == 1
@@ -982,6 +993,36 @@ public:
           }
           ++pointerContexts;
         }
+      }
+      if (pair->second.nativeContext) {
+        // There is no callable typed helper in the checked-context backend.
+        // Stock fentry verification obtains the native argument model from
+        // this exact attach target; L1 invokes the checked root under a lease.
+        // Check the actual ELF target and context ABI, not a nonexistent
+        // private helper's native signature after ordinary argument packing.
+        if (!elf) {
+          auto *opened = bpf_object__open_file(objectFile.str().c_str(), nullptr);
+          if (!opened || libbpf_get_error(opened)) {
+            errs() << "cannot open linked native context object\n"; return false;
+          }
+          elf.reset(opened);
+        }
+        auto *program = bpf_object__find_program_by_name(elf.get(), pair->second.root.c_str());
+        auto expectedSection = "fentry/" + name;
+        const auto &root = local.functions.at(pair->second.root).front();
+        const auto *function = local.type(*root.getInteger("btf_id"));
+        const auto *prototype = local.type(function->type);
+        const auto *result = prototype && btf_is_func_proto(prototype)
+          ? local.type(local.resolve(prototype->type)) : nullptr;
+        const auto *argument = prototype && btf_is_func_proto(prototype) && btf_vlen(prototype) == 1
+          ? local.type(local.resolve(btf_params(prototype)[0].type)) : nullptr;
+        if (!program || expectedSection != bpf_program__section_name(program) ||
+            !result || !btf_is_int(result) || result->size != 4 ||
+            !(btf_int_encoding(result) & BTF_INT_SIGNED) || !argument || !btf_is_ptr(argument)) {
+          errs() << "linked native context root ABI or attach target mismatch: " << name << '\n'; return false;
+        }
+        ++nativeContexts;
+        continue;
       }
       json::Array actual;
       actual.push_back(json::Object(local.functions.at(pair->second.typed).front()));
@@ -1006,7 +1047,8 @@ public:
     if (checked.size() != pairs.size()) { errs() << "entry pair outside component exports\n"; return false; }
     result["linked_object_check"] = json::Object{{"component", ident.str()},
       {"exports", checked.size()}, {"pointer_context_exports", pointerContexts},
-      {"scope", "actual compiled export/helper BTF, manifest and loading image; not verifier admission or execution"}};
+      {"native_context_exports", nativeContexts},
+      {"scope", "actual compiled export/helper BTF or checked-context target/ABI, manifest and loading image; not verifier admission or execution"}};
     return true;
   }
   bool linkedCollection() {
@@ -1448,6 +1490,9 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     if ((!root || root->isDeclaration()) && !(CompiledEntries && entryOnly.count(symbol))) {
       errs() << "missing unit root definition: " << symbol << '\n'; return nullptr;
     }
+    bool nativeContext = false;
+    for (const Function &function : *unit)
+      if (entrySource(function) == symbol && nativeContextEntry(function)) nativeContext = true;
     // Each member's authoritative body is its own cached unit, never a copied
     // closure in a caller unit. Preserve its compiled entries, without wrappers.
     std::map<std::string, std::string> renamedEntries;
@@ -1473,13 +1518,13 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         if (!admission) renamedEntries.emplace(function.getName().str(), name);
         function.setName(name);
       }
-      // The publisher makes pointer-returning bodies/helpers private because
-      // stock global subprograms return scalars. Keep that caller-context
-      // policy through assembly; ordinary entries and scalar members remain
-      // eligible for the linker's normal global policy.
-      if (!function.isIntrinsic() &&
-          !(function.hasLocalLinkage() && function.getReturnType()->isPointerTy()))
-        function.setLinkage(GlobalValue::ExternalLinkage);
+      // Retain the publisher's caller-context policy separately from temporary
+      // assembly linkage. A local body linked after another unit's declaration
+      // otherwise receives a new LLVM name instead of satisfying member calls.
+      if (function.hasLocalLinkage() &&
+          (function.getReturnType()->isPointerTy() || (&function == root && nativeContext)))
+        function.setMetadata("ebpfos.component.caller-context", MDNode::get(context, {}));
+      if (!function.isIntrinsic()) function.setLinkage(GlobalValue::ExternalLinkage);
     }
     // Admission records refer to the typed export, not the program root.
     // Update both records together after all names have been assigned.
@@ -1746,10 +1791,16 @@ int main(int argc, char **argv) {
   names.insert(entries.begin(), entries.end());
   names.insert(typedEntries.begin(), typedEntries.end());
   std::set<std::string> statics;
+  std::set<std::string> nativeContextMembers;
+  for (const Function &function : *source)
+    if (nativeContextEntry(function)) nativeContextMembers.insert(entrySource(function).str());
   for (const std::string &member : names)
     if (auto *function = source->getFunction(member))
-      if (!entries.count(member) && function->hasLocalLinkage() &&
-          function->getReturnType()->isPointerTy()) statics.insert(member);
+      if (!entries.count(member) &&
+          (function->getMetadata("ebpfos.component.caller-context") ||
+           (function->hasLocalLinkage() &&
+            (function->getReturnType()->isPointerTy() || nativeContextMembers.count(member)))))
+        statics.insert(member);
   if (!StaticMembers.empty()) {
     std::ifstream policy(StaticMembers);
     if (!policy) { errs() << "cannot read static members\n"; return 1; }
@@ -2150,6 +2201,7 @@ int main(int argc, char **argv) {
     raw_fd_ostream layout(Layout, ec);
     if (ec) { errs() << ec.message() << '\n'; return 1; }
     std::map<std::string, std::set<std::string>> users;
+    std::set<std::string> inlinedEntries;
     for (const std::string &root : entries) {
       std::set<std::string> visited;
       auto walk = [&](auto &&self, Function *function) -> void {
@@ -2161,6 +2213,18 @@ int main(int argc, char **argv) {
             self(self, dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()));
       };
       walk(walk, module->getFunction(root));
+      auto *entry = module->getFunction(root);
+      if (nativeContextEntry(*entry)) {
+        auto symbol = entrySource(*entry).str();
+        auto *member = module->getFunction(symbol);
+        // The publisher folds native byval bodies into the checked root.
+        // Report their placement explicitly; they have no subprogram FUNC
+        // record and must not disappear from the component duplication count.
+        if (!member || member->isDeclaration()) {
+          users[symbol].insert(root);
+          inlinedEntries.insert(symbol);
+        }
+      }
     }
     layout << "function\tentry_programs\tentry_users\tpolicy\n";
     for (const auto &[member, roots] : users) {
@@ -2170,7 +2234,8 @@ int main(int argc, char **argv) {
         if (!first) layout << ',';
         layout << root; first = false;
       }
-      layout << '\t' << (statics.count(member) ? "static" : "global") << '\n';
+      layout << '\t' << (inlinedEntries.count(member) ? "inlined_entry" :
+                        statics.count(member) ? "static" : "global") << '\n';
     }
   }
   if (!EntriesOutput.empty()) {
@@ -2195,6 +2260,10 @@ int main(int argc, char **argv) {
     table << "symbol\tentry\ttyped_entry\tentry_mode\n";
     for (const auto &name : entries) {
       Function *function = module->getFunction(name);
+      if (nativeContextEntry(*function)) {
+        table << entrySource(*function) << '\t' << name << "\t\ttyped-native-context\n";
+        continue;
+      }
       auto *record = function->getMetadata("ebpfos.route.admission");
       if (!record) continue;
       auto *typedName = record->getNumOperands() > 1 ? dyn_cast_or_null<MDString>(record->getOperand(1)) : nullptr;

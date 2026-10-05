@@ -3,6 +3,32 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**I/R/S/M3 checked-native-context handoff (2026-10-05):** C++ linking now
+consumes I's `6e39f1eb` wide/by-value entry mode. `pairs.tsv` uses
+`typed-native-context` with an empty `typed_entry`, since publication invokes
+the actual checked root, not a private packed helper. C++ checks its global
+context FUNC ABI, exact fentry target and image-checked manifest contracts.
+Ordinary typed and pointer-helper checks remain unchanged. Assembly retains
+the publisher's static policy separately while merging names; this also fixes
+a static authoritative body renamed after another unit's declaration.
+
+`layout.tsv` includes `inlined_entry` for by-value source bodies I folds into
+the root. The driver reports `inlined_entry_members` and includes those rows
+in duplication. There is no invented source FUNC. Mixed host entries report
+global 1/static 1/inlined 1 and pass 8 comparisons and contract controls.
+Four-vCPU #59 KVM runs the actual linked by-value output: **4 cumulative
+loads / 1 unique fixture source**, 3,000 native comparisons, rebind/first-fault
+EIO/rollback pass, verification **1,132 us**, no active invocations. Actual
+kernel BTF has one global root per copy, zero separate source subprograms;
+one folded source body per entry, duplication 1.0, scope joins 0.
+
+Raw `results/lk-native-context-20261005/`; reusable objects/pairs are under
+`.build/lk-component-linker/native-context/`. **Per-call costs unmeasured /
+fixture composed 1 / linked BusyBox composed 0**, no cohort gain. The image
+is the retained I/S #59 diagnostic, not current d93; its 1,028-function running
+count remains unmeasured. The general L1 import-emission connection remains
+open. No removed generator restored/called; Python remains orchestration/tests.
+
 **R/I/U C++ map-export handoff (2026-10-05):** LK also used the map-retention
 mechanism fixed in I's `b8d01b32`. Two maps reproduced two ELF `.maps` sections
 and libbpf **-4005 / bad map relo**. LK now uses `llvm.compiler.used`, sets map

@@ -6,6 +6,54 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## C++ checked-context entries (2026-10-05)
+
+I's `6e39f1eb` adds `typed-native-context` for wide/by-value native signatures.
+LK's previous C++ output omitted these entries from the pair table and made
+the wide source member global again. C++ now emits their empty-helper pair,
+retains the producer's static source policy, and checks actual root BTF/ABI and
+the exact ELF fentry target against image-checked manifest contracts. No packed
+helper is exposed as a native export. The checked root's BTF is a context ABI;
+this mode does not claim that it retains a nonexistent typed native helper.
+
+A mixed three-member/three-entry control also exposed LLVM renaming a static
+member linked after another unit's declaration. C++ now carries caller-context
+policy separately while merging symbols, then restores static linkage.
+Host controls retain **1 global scalar / 1 static wide / 1 by-value body
+inlined into its entry**, with all three pairs and **8 native host comparisons**.
+Image/prototype, wrong-target, empty-helper and ordinary typed/pointer contract
+controls pass. `inlined_entry` layout rows explicitly count folded source
+bodies; they do not claim independently verified subprograms.
+
+The actual linked output passes I/S's existing eight-word/by-value native
+oracle in four-vCPU / 3-GiB KVM, stock Linux **7.1.8 #59**, LLVM **18.1.3**,
+libbpf **1.8**, component flag **1024**. **4 cumulative program loads** (three
+correct-provider copies and a synthetic first-fault provider), **1 unique
+fixture source admitted/exercised**, **3,000 native comparisons**, exporter
+rebind, separate **EIO** first fault and rollback pass, **0 active invocations**.
+Kernel function-info shows only the one global checked root in each copy:
+**0 global / 0 static source subprograms / 1 inlined source body**. Its single
+entry contains one source body, duplication **1.0**, scope joins **0**.
+Verification **560/193/193/186 us**, total **1,132 us**; total load wall
+**14.622 ms**. Image SHA-256
+`4f4fa1185cb9e29c67a90b277817a7be9bae076d0011af5d8648003c6a487c52`.
+This is the retained diagnostic #59 image, not canonical d93.
+
+The actual linked build driver passes native-context export checks, reports
+one inlined member/copy and duplication 1.0, and emits an object **byte-identical
+to the measured KVM provider**. Its summary distinguishes checked typed helpers
+from checked context exports.
+
+Raw `results/lk-native-context-20261005/` retains host controls and KVM output,
+including the initial local-symbol failure, diagnostic wrapper build/query
+failures and an initial build-driver configuration failure. The original I/S
+oracle is reused unchanged; the wrapper adds load timing and kernel BTF output.
+No native source rewrite, source/IR regex, object repair, verifier change or
+removed producer is used. **Programs loaded 4 / admitted fixture sources 1 /
+per-call costs unmeasured / fixture composed 1 / linked BusyBox composed 0**.
+No cohort gain is claimed; current 1,028-function end-to-end running remains
+unmeasured. General L1 component-import emission remains open.
+
 ## Linked map data exports (2026-10-05)
 
 I's `b8d01b32` fixes the entry publisher's missing-BTF/map retention failures.

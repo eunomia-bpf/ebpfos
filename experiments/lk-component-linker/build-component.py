@@ -111,6 +111,7 @@ def build(args):
         member_layout = [row for row in table(out / 'layout.tsv') if row['function'] in member_names]
         summary['global_members'] = sum(row['policy'] == 'global' for row in member_layout)
         summary['static_members'] = sum(row['policy'] == 'static' for row in member_layout)
+        summary['inlined_entry_members'] = sum(row['policy'] == 'inlined_entry' for row in member_layout)
         summary['planned_member_copies'] = sum(int(row['entry_programs']) for row in member_layout)
         summary['planned_duplication'] = summary['planned_member_copies'] / len(selected)
         summary['planned_scope_joins'] = len(table(out / 'scope-joins.tsv'))
@@ -157,7 +158,9 @@ def build(args):
         execute([*common, '--linked-object', object_path, '--entry-pairs', out / 'pairs.tsv',
                  '--plan-out', out / 'object-plan.json'], log, env)
         checked = json.loads((out / 'object-plan.json').read_text())
-        summary['checked_typed_exports'] = checked['linked_object_check']['exports']
+        contracts = checked['linked_object_check']
+        summary['checked_native_context_exports'] = contracts['native_context_exports']
+        summary['checked_typed_exports'] = contracts['exports'] - contracts['native_context_exports']
         stage = 'open'
         lib = ctypes.CDLL('libbpf.so.1')
         lib.libbpf_version_string.restype = ctypes.c_char_p

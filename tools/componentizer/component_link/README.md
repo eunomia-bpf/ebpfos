@@ -206,6 +206,28 @@ runtime map/result transport. `test-pointer-units.py --linker LINKER --plugins
 I-PLUGINS --btf-versions BTF-TOOL --out RESULTS` exercises actual mixed
 pointer/scalar C++ units, ELF linkage, retained map BTF and these contract checks.
 
+I's `typed-native-context` mode handles wide and native `byval` signatures.
+Its pair has an empty `typed_entry`: L1 invokes the verified context root,
+and no private packed helper is a native export. C++ checks the root's actual
+global FUNC BTF (`int(pointer)`), its exact `fentry/<source>` ELF target, and
+the manifest's native prototype/type versions against binary image BTF.
+This is a checked-root contract, not a claim that the root has the native
+function prototype. Stock verification and L1's argument model still apply.
+
+Assembly carries compiler-selected caller-context policy independently of
+temporary LLVM symbol linkage. That lets a static authoritative body satisfy
+another unit's earlier declaration instead of being renamed by LLVM. Wide
+members remain static; by-value bodies folded into their roots by I's normal
+LLVM inlining appear as `inlined_entry` in `--layout`. That row counts their
+per-entry source placement without inventing a separate BTF FUNC record.
+`test-native-context.py --linker LINKER --plugins I-PLUGINS --abi-plugin ABI
+--btf-versions BTF-TOOL --work BUILD --out RESULTS` exercises actual mixed
+scalar/wide/by-value entries, packed private calls, image contracts, wrong
+targets and eight host comparisons. `--before OLD-LINKER` records the old
+missing context pairs/global-wide policy. The LK experiment's
+`run-native-context-kvm.sh` additionally runs the linked output against I/S's
+existing native eight-word oracle, including rebind, fault and rollback.
+
 For selected packages already on disk, the same C++ planner accepts a directory
 list directly:
 
