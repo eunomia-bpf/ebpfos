@@ -24,17 +24,14 @@
   unavailable per root and continues the batch. Host fixture passed; the
   current 1,031-unit cut has 0 such edges among 3,881 native candidates.
   Raw `results/u-unavailable-import-20261005/`.
-- Unified extraction now optionally consumes the C++ authority report and
-  emits C++ field load tables. A two-root raw-hook build yielded 1 object;
-  denied root closure work fell 35,004 to 1,174 definitions. Raw:
-  `results/u-authorized-unified-20261005/round-short/`.
-- Indirect declarations now enter C++ import resolution; a three-root image
-  check found 51 candidates versus 2, with 1/3 built in both versions. Raw:
-  `results/u-indirect-authority-20261005/`.
-- A pinned C++ recipe builds splitter and authority together. Full recorded
-  cut: 1,507 raw-hook imports, zero registrations, 423/160 field rows/programs.
-  A three-root paired build matched 51 candidates and 1/3 objects. Raw:
-  `results/u-authority-paired-20261005/`.
-- Full unified checkpoint is 776 built, with admitted/composed unmeasured;
-  historical exact-image cut is 891/224. Next: install generated registration
-  in the matching kernel image and measure the full direct-entry KVM round.
+- Unified extraction consumes C++ authority and field tables. Indirect
+  declarations enter its import manifest: 51 versus 2 on three roots, with
+  1/3 built in both versions. Raw: `results/u-authority-paired-20261005/`.
+- The pinned recipe found 1,507 raw-hook imports, zero registrations and
+  423 field rows for 160 programs. See `CUT-AUTHORITY-CPP.md`.
+- Kernel `aa8878771` consumes a generated kfunc include at build time.
+  C++ emitted 80 syscall-hook entries; default and generated object builds
+  passed. Raw: `results/u-kernel-authority-20261005/`.
+- Full unified checkpoint is 776 built; admitted/composed unmeasured.
+  Historical exact-image cut is 891/224. Next: link and boot the matching
+  image, then measure stock admission and direct-entry composition.

@@ -188,3 +188,15 @@ byte, and the result remained **51 candidates / 1 of 3 objects built**.
 `notifier_call_chain` and `filp_flush` still stop at an unavailable source-less
 target. Raw: `results/u-authority-paired-20261005/`. This is a host compiler
 check; no stock-verifier admission or composed execution was measured.
+
+Kernel `aa8878771` now accepts the C++ kfunc include as the
+`EBPFOS_CUT_IMPORTS_INCLUDE` Kbuild input to its one syscall-hook set. The
+checked-in include remains the default. Using the reused U kernel build's
+`vmlinux` BTF and the recorded full cut bindings, C++ emitted 80 typed kfunc
+entries; both default and generated `imports-generated.o` builds passed.
+Kbuild's saved command lists the generated file as an input dependency. Raw
+include, report, build logs and command:
+`results/u-kernel-authority-20261005/`. The object build does not establish
+that a full kernel linked, booted, or admitted any new BPF program; the
+latest full unified compiler checkpoint remains 776/1,031 with stock
+admission and composed execution unmeasured.
