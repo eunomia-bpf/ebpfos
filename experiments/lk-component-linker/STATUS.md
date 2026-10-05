@@ -5,6 +5,85 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Address transport and twelve linked sources (2026-10-05)
+
+`route.py` and `cohort.py` accept R's `--address-plugin`. The existing LLVM
+analysis runs on the lowered component before entry generation; selected
+exports pass address-only pointer arguments as original native frame bits,
+including null. It does not change source signatures/instructions or grant
+memory access. Dereferences, escapes and pointer reconstitution retain typed
+accessors. `address-arguments.json` survives a localized policy retry and is
+cleared before a new build. This consumes R's generic argument rule, not an
+additional compiler recognition rule or verifier change.
+
+On the unchanged R image `4deace95…` (full hash below), stock Linux 7.1.8 #14,
+LLVM/Clang 18.1.3, four-vCPU/3-GiB KVM measures three paired sources:
+
+| Source | Cached individual admission / ms | Linked admission / ms | Policy |
+| --- | --- | --- | --- |
+| `copy_from_kernel_nofault_allowed` | pass / 0.463 | pass / 0.482 | static after global UNKNOWN-reference rejection |
+| `shmem_file_open` | pass / 0.607 | pass / 0.612 | static after global UNKNOWN-reference rejection |
+| `set_normalized_timespec64` | pass / 0.961 | pass / 1.179 | static after global UNKNOWN-reference rejection |
+
+The address report classifies argument zero of the pointer query only. Both
+other reports are empty; their pointer accessors and R's existing staged
+field/output contracts remain. These effects are transitional, not evidence
+of direct owned-field stores or new write authority. The file/timespec
+packages are partial M3 candidates, not ownership proofs. The LLVM 18 MCInst
+26 diagnostic is retained; the existing compiler's assembly encoding fallback
+produces the final objects with all instructions visible to the verifier.
+
+New paired result: **3/3 individual / 3/3 complete linked-object admissions**,
+all **three static**. Admitted-object verification totals **2.273 ms**;
+all linked attempts total **3.514 ms**, single observations. Using the latest
+result per source across **22 distinct** incremental census probes gives
+**10 individual / 8 complete-object source admissions**. This revisits the
+previously rejected pointer query; it is not a uniform full-cohort rerun.
+
+The final composed collection loads **nine linked objects plus 16 unchanged
+R providers** on that same image:
+
+- **27 active / 30 cumulative component programs**, plus **16 cumulative
+  diagnostic fentry observer programs**. One program is saved versus R's
+  28-provider layout by making the shared VMA helper internal.
+- **28 admitted sources**, **12 linked (3 global / 9 static)**, **13 copies /
+  duplication 1.083**, **4,215 source JIT bytes**. Initial selected-object
+  verification **40.914 ms**, one observation; no verification-time speedup
+  claim from this noisy sample.
+- **27 confirmed sources executing initially**, phase counts **27 / 26 / 25 /
+  26**; all **12/12 linked sources execute in every phase**. Entry-call totals
+  **804 / 844 / 838 / 812**. New linked entries receive **8 / 5 / 6** calls
+  respectively in every phase. Source identity combines entry counters and
+  observed subprograms without counting the helper twice.
+- Zero native fallback/source-import calls and equal 32-byte BusyBox output
+  in every phase. Stateless replacement, stale rejection and rollback pass;
+  importer routes reloaded **0**. R's admitted-provider gain is consumed;
+  no additional LK admission gain over R's 28 is claimed.
+
+The earlier collection in this step with ten linked sources also passes
+(`r-composed/`: 26 confirmed initially). The final `r-composed-wide/` is the
+retained main result. The full plan remains **144 entry-ready / 887 unavailable
+/ 108 groups**; M2's separate census remains **892 compiled / 221 actual
+admitted** (115 source-bearing, 106 probe-only). Full linked admission and
+cyclic runtime binding are unfinished. The preceding scope result remains
+**one native pair physically joined / zero admitted**; it is not rerun.
+
+No fresh timing is taken in these observer-enabled guests. Retain the
+separate-image stable-clock **50–60 ns copied / 960–1,170 ns L1**
+call-plus-helper medians and measured placement: two helper copies / 1,243
+bytes versus one dynamic copy / 626 bytes. Historical S references are
+**13.4–14.1 / 141–149 ns**. S's new `02f2b92d` separate instrumented image
+reports **66.608 ns mean entry medians**, linked **13.438–14.062 ns**, with
+disabled probe conditions and retained TSC warnings. That is not a measured
+LK importer cost on this image; remeasurement on the borrowed-scope path is
+still required.
+
+Raw: `results/lk-address-20261005/` (paired consoles, policy/analysis output,
+both composed guests, incremental aggregate and host regressions). Cohort and
+policy host tests pass; no kernel checkout/build change is made. One reusable
+build directory is retained; the unused 124-MiB native link intermediate from
+LK's older timing variant is deleted, preserving its image and final BTF.
+
 ## Section-selected entry in the linked collection (2026-10-05)
 
 The component route selects boot alternatives before machine imports and P

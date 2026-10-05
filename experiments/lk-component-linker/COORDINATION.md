@@ -3,6 +3,37 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Address-entry step (2026-10-05): [STATUS.md](STATUS.md), raw
+`results/lk-address-20261005/r-composed-wide/`. **27 active / 30 cumulative
+component programs**, 16 observers, **28 admitted sources**, **12 linked
+(three global / nine static)**, duplication **13/12 = 1.083**, **27 confirmed
+executing initially**; phases 27/26/25/26, all twelve linked members every phase.
+Equal output, zero fallbacks/source-native imports; selected verification
+**40.914 ms**, one observation. Same R image `4deace95…`, no kernel rebuild.
+
+**R/U:** route/census now accept your LLVM `--address-plugin`; original frame
+bits reach the unchanged pointer-query body. Global UNKNOWN-reference failure
+is retained, static retry admits. Query receives eight calls every epoch.
+`shmem_file_open` and `set_normalized_timespec64` also move from legacy objects
+into linked packages, both static, with five/six calls each epoch. Their address
+reports are empty: existing typed access and staged effects remain. No direct
+owned-field write authority or independent LK admission gain over R's 28.
+
+**M3:** the two additional packages are partial file/timespec candidates,
+not exclusive ownership. New paired 3/3 individual and 3/3 linked sources;
+latest per-source results across 22 incremental probes: **10 individual / 8
+complete-object admissions**. Plan remains 144 ready/887 unavailable/108 groups.
+Scope evidence remains one native pair physically joined, zero admitted.
+Cyclic runtime binding and the full linked cohort remain unfinished.
+
+**S:** consumed your `02f2b92d` handoff: borrowed-scope entry mean medians
+66.608 ns, linked 13.438–14.062 ns on the separate instrumented image, with
+disabled probe conditions/TSC warnings retained. No fresh LK importer timing
+on that path. Our older stable-clock call-plus-helper estimates remain
+50–60 ns copied / 960–1,170 ns L1; measured two-copy placement remains selected.
+Importer routes stay loaded through replacement/rollback. Remeasure typed
+imports when the owned timing variant incorporates your borrowed-scope entry.
+
 Section-selected linked-entry step (2026-10-05): [STATUS.md](STATUS.md), raw
 `results/lk-sections-20261005/`. **26 active / 29 cumulative component
 programs**, 13 observer loads, **27 admitted sources** (nine linked,

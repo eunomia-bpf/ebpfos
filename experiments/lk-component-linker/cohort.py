@@ -136,7 +136,8 @@ def measure(group, out, args):
                '--signatures', args.signatures,
                '--derive-exports', '--native-addresses', args.native_addresses,
                '--kop-ids', args.kop_ids, '--out', build]
-    for option in ('shared_args', 'abi_plugin', 'section_plugin', 'section_features', 'x86_plugin'):
+    for option in ('shared_args', 'abi_plugin', 'section_plugin', 'section_features', 'x86_plugin',
+                   'address_plugin'):
         value = getattr(args, option)
         if value: command += ['--' + option.replace('_', '-'), value]
     if args.lower_wide_arithmetic: command += ['--lower-wide-arithmetic']
@@ -189,6 +190,7 @@ def main():
     parser.add_argument('--section-plugin', type=Path)
     parser.add_argument('--section-features', type=Path)
     parser.add_argument('--x86-plugin', type=Path)
+    parser.add_argument('--address-plugin', type=Path)
     parser.add_argument('--lower-wide-arithmetic', action='store_true')
     parser.add_argument('--inventory', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)

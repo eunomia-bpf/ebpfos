@@ -108,7 +108,7 @@ def main():
         writer = csv.DictWriter(table, fieldnames=('symbol', 'policy'), delimiter='\t')
         writer.writeheader(); writer.writerows(members)
     for name in ('interfaces.json', 'component-contract.json', 'component-imports.json', 'timings.tsv',
-                 'scope-joins.tsv', 'scope-placement.json'):
+                 'scope-joins.tsv', 'scope-placement.json', 'address-arguments.json'):
         path = args.entries.parent / name
         if path.exists() and path.resolve() != (args.out / name).resolve():
             shutil.copyfile(path, args.out / name)

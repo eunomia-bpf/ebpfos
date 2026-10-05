@@ -323,3 +323,13 @@ pairs; its count can be smaller after lowering adds unresolved control flow.
 Caller-held helpers become static and are still checked by the stock verifier.
 No operations are added to balance a source function's scopes. These flags
 do not imply admission, native-global correctness, ownership or execution.
+
+For R's address-only argument transport, add
+`--address-plugin .build/r-f696-route/address-entry/address.so` to `route.py`
+or `cohort.py`. Use `.build/r-f696-route/address-entry/objects-144` for the
+paired individual baseline. LLVM analyses the lowered component before entry
+generation and saves `address-arguments.json`; selected exports use the same
+frame-bit transport as R. Dereferences, escapes and pointer reconstitution
+retain typed accessors, because this analysis grants no memory access. Source
+signatures and instructions are unchanged. Global/static placement is still
+chosen by subsequent stock-verifier admission, not by this classification.

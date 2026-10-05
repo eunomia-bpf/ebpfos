@@ -69,6 +69,8 @@ def main():
                         help="loading guest's CPU features (default: canonical feature-bits.tsv)")
     parser.add_argument("--x86-plugin", type=Path,
                         help="P instruction lowering plugin (default: cut's p.so)")
+    parser.add_argument("--address-plugin", type=Path,
+                        help="R's LLVM analysis for address-only pointer arguments")
     parser.add_argument("--lower-wide-arithmetic", action="store_true",
                         help="apply R's generic wide multiply comparison/shift rules")
     parser.add_argument("--join-scopes", action="store_true",
@@ -87,7 +89,7 @@ def main():
     build_lock = (work / "build.lock").open("w")
     fcntl.flock(build_lock, fcntl.LOCK_EX)
     args.out.mkdir(parents=True, exist_ok=True)
-    for name in ("component.o", "entries.tsv", "members.tsv", "timings.tsv"):
+    for name in ("component.o", "entries.tsv", "members.tsv", "timings.tsv", "address-arguments.json"):
         (args.out / name).unlink(missing_ok=True)
     members = sorted(set(args.members.read_text().split()))
     requested_members = set(members)
@@ -198,6 +200,14 @@ def main():
         "-passes=u-machine-imports,verify", work / "sections.bc", "-o", work / "machine.bc")
     run("lower", "opt", "-load-pass-plugin=" + str((args.x86_plugin or args.cut / "p.so").resolve()),
         "-passes=p-x86-lower,p-x86-aggregate-imports,verify", work / "machine.bc", "-o", work / "lower.bc")
+    address_arguments = {}
+    if args.address_plugin:
+        report = subprocess.check_output(
+            ["opt", "-load-pass-plugin=" + str(args.address_plugin.resolve()),
+             "-passes=ebpfos-route-address-arguments", "-disable-output", str(work / "lower.bc")],
+            text=True, env=env)
+        (args.out / "address-arguments.json").write_text(report)
+        address_arguments = json.loads(report)
     ir = subprocess.check_output(["llvm-dis", work / "lower.bc", "-o", "-"], text=True)
     wrappers, helpers, entries = [], ['#include "vmlinux.h"'], []
     for symbol in exports:
@@ -215,7 +225,8 @@ def main():
                 raise ValueError(f"{symbol}: field contract disagrees with source or BTF")
             ir = stage_member_store(ir, symbol, field)
         needed = set()
-        wrapper = build_entry(ir, symbol, ret, params, needed, True, output, identity)
+        wrapper = build_entry(ir, symbol, ret, params, needed, True, output, identity,
+                              address_arguments.get(symbol, ()))
         helper = build_arg_helper(symbol, ret, params, needed, output, identity,
                                   refinements, field, shared) or ""
         # Namespacing generated helpers changes no kernel function body.
