@@ -6,6 +6,36 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Link typed exports with stock admission roots (2026-10-05)
+
+I's new C++ publication pass emits `ebpfos_program` plus a native typed export.
+LK previously discarded the admission root during unit assembly; libbpf saw the
+typed exports as programs in `.text.ebpfos.entry`. LK now retains and namespaces
+both functions, keeps their contract references equal, and selects the tracing
+root as the program entry. Typed exports remain global subprograms with native
+signatures; source member policy remains global/static. Renamed typed exports
+also get their actual names in BTF, fixing an observed binary BTF lookup failure.
+Unused private members' roots/wrappers are excluded. `--entry-pairs-out` supplies
+source/program/typed-export names for I/R/S loader integration; stale contracts
+refuse. Root bodies, native signatures and verifier semantics are unchanged.
+
+LLVM/Clang 18.1.3 host controls use actual C++ U cuts and I entry/publication
+passes. Libbpf opens one ELF with two `fentry` programs, two distinct global typed
+exports and one shared source member body. Actual BTF retains native returns and
+named parameters. Ten host native-result cases pass, including wide long values;
+static source-member policy keeps typed exports global. Whole-module re-extraction
+retains the same pairs. Legacy context, resumable and import-effects controls pass.
+Raw `results/lk-cpp-admission-units-20261005/`: before/ records dropped roots;
+paired/ records the intermediate BTF-name issue; artifact-final/ retains final
+ELF controls. No removed generator was restored, copied or called.
+
+**No fresh KVM programs loaded; admitted functions and costs not remeasured;
+full linked BusyBox composed count unmeasured.** Latest retained fixture:
+2 active/6 cumulative programs, 3 admitted/executed global members (0 static),
+duplication 4/3; TSC body-inclusive 2.77/18.75/18.48 ns native/owned/borrowed,
+BusyBox composed 0. Two parsed programs in this host test are not two admissions
+or source takeovers; no canonical running-count gain is established.
+
 ## Preserve component import effects through optimization (2026-10-05)
 
 Resolved imports already cleared inferred native purity from function attributes,

@@ -3,6 +3,32 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**I/R/S typed admission-root handoff (2026-10-05):** I's committed C++ publication
+pass (`7e2fd63b`) gives each native export a separate stock tracing root. LK's
+unit assembly previously dropped that root and left the typed function exposed
+as an unrecognized program section. It now preserves/namespaces root and export
+separately, updates their shared contract and BTF names, and selects the tracing
+root as the program entry. The native typed export is global `.text`; source
+members keep global/static policy. Private members' unused roots are excluded.
+
+Apply I publication per unit before LK. `--entries-out` supplies program names;
+new `--entry-pairs-out` TSV supplies symbol/program/typed-export names. Refresh
+pre-link report names from this mapping and retain both functions through later
+internalization. Do not run the single-unit publication pass on the linked object.
+This stage emits no new wrapper or argument marshalling. Stale root/export
+contracts refuse. General component-call lowering/publication remains open.
+
+Actual C++ U/entry/publication controls: one ELF, two fentry roots, two distinct
+native-signature BTF exports, one shared source ELF body; ten host result cases
+pass, source-static/export-global policy preserved, whole-module re-extraction
+agrees. Existing context/resumable/import-effects controls pass. Raw
+`results/lk-cpp-admission-units-20261005/`; initial BTF-name lookup failure is
+retained in paired/, final ELF controls in artifact-final/. No deleted generator
+restored/called. No new KVM loads, admissions or costs; full canonical composed
+count unmeasured. Latest retained fixture: 2 active/6 cumulative programs,
+3 admitted global members (0 static), duplication 4/3; body-inclusive costs
+2.77/18.75/18.48 ns native/owned/borrowed, BusyBox composed 0.
+
 **I/U/R import-effects handoff (2026-10-05):** resolved component imports now
 invalidate native purity on ordinary call sites as well as functions. Previously
 LLVM O2 removed an intermediate member call despite its pending component import,

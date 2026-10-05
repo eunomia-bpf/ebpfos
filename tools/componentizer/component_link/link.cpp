@@ -41,6 +41,7 @@ static cl::opt<std::string> Component("component", cl::desc("Select members from
 static cl::opt<std::string> ImageBtf("image-btf", cl::desc("Check resolved contracts against this loading image's binary BTF"));
 static cl::opt<bool> CompiledEntries("compiled-entries", cl::desc("Select compiler-emitted entries for manifest exports"));
 static cl::opt<std::string> EntriesOutput("entries-out", cl::desc("Write selected source symbol / entry / member policy TSV"));
+static cl::opt<std::string> EntryPairsOutput("entry-pairs-out", cl::desc("Write compiler admission-root / typed-export pairs TSV"));
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
 static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
@@ -905,6 +906,13 @@ static StringRef entrySource(const Function &function) {
   return source ? source->getString() : StringRef();
 }
 
+static StringRef admissionSource(const Function &function) {
+  auto *record = function.getMetadata("ebpfos.route.admission");
+  if (!record || record->getNumOperands() < 3) return {};
+  auto *source = dyn_cast_or_null<MDString>(record->getOperand(2));
+  return source ? source->getString() : StringRef();
+}
+
 // Resumable lowering replaces a native-ABI body with a private implementation
 // called by its entry. It cannot be used as an ordinary component subprogram:
 // only the entry propagates suspension to L1. Fold that compiler helper with
@@ -961,8 +969,23 @@ static bool prepareEntryImplementations(Module &module,
 
 static bool compiledEntries(Module &source, const std::set<std::string> &members,
                             const std::set<std::string> &exports,
-                            std::set<std::string> &entries) {
+                            std::set<std::string> &entries,
+                            std::set<std::string> &typedEntries) {
   std::set<std::string> found;
+  std::map<std::string, Function *> admissions;
+  for (Function &function : source) {
+    auto *record = function.getMetadata("ebpfos.route.admission");
+    if (!record) continue;
+    StringRef symbol = admissionSource(function);
+    if (!exports.count(symbol.str())) continue;
+    auto *name = record->getNumOperands() > 1 ? dyn_cast_or_null<MDString>(record->getOperand(1)) : nullptr;
+    auto *typed = name ? source.getFunction(name->getString()) : nullptr;
+    if (function.isDeclaration() || !typed || typed->isDeclaration() ||
+        typed->getMetadata("ebpfos.route.entry") != record ||
+        !admissions.emplace(symbol.str(), &function).second) {
+      errs() << "compiled admission/export mismatch: " << function.getName() << '\n'; return false;
+    }
+  }
   for (Function &function : source) {
     std::string symbol = entrySource(function).str();
     if (!members.count(symbol) || !exports.count(symbol)) continue;
@@ -971,7 +994,14 @@ static bool compiledEntries(Module &source, const std::set<std::string> &members
     if (function.isDeclaration() || !name || name->getString() != function.getName()) {
       errs() << "compiled entry definition mismatch: " << function.getName() << '\n'; return false;
     }
-    entries.insert(function.getName().str()); found.insert(symbol);
+    if (auto root = admissions.find(symbol); root != admissions.end()) {
+      if (root->second->getMetadata("ebpfos.route.admission") != record) {
+        errs() << "compiled admission/export mismatch: " << function.getName() << '\n'; return false;
+      }
+      entries.insert(root->second->getName().str());
+      typedEntries.insert(function.getName().str());
+    } else entries.insert(function.getName().str());
+    found.insert(symbol);
   }
   for (const auto &symbol : exports) {
     if (!members.count(symbol)) {
@@ -1045,30 +1075,46 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     }
     // Each member's authoritative body is its own cached unit, never a copied
     // closure in a caller unit. Preserve its compiled entries, without wrappers.
+    std::map<std::string, std::string> renamedEntries;
     for (Function &function : *unit) {
-      bool selected = &function == root || entrySource(function) == symbol;
+      bool selected = &function == root || entrySource(function) == symbol || admissionSource(function) == symbol;
       if (!selected && !function.isDeclaration()) function.deleteBody();
       if (function.isDeclaration()) {
         function.setMetadata("ebpfos.route.entry", nullptr);
         function.setMetadata("ebpfos.route.context.entry", nullptr);
+        function.setMetadata("ebpfos.route.admission", nullptr);
       } else if (&function != root) {
         SHA256 hash; hash.update(symbol);
-        std::string name = "ebpfos_entry_" + toHex(hash.final(), true).substr(0, 12);
+        bool admission = function.getMetadata("ebpfos.route.admission") != nullptr;
+        std::string name = (admission ? "ebpfos_program_" : "ebpfos_entry_") +
+                           toHex(hash.final(), true).substr(0, 12);
         if (function.getName() != name && unit->getNamedValue(name)) {
           errs() << "compiled unit entry collision: " << symbol << '\n'; return nullptr;
         }
+        if (!admission) renamedEntries.emplace(function.getName().str(), name);
         function.setName(name);
-        for (StringRef kind : {"ebpfos.route.entry", "ebpfos.route.context.entry"})
+      }
+      if (!function.isIntrinsic()) function.setLinkage(GlobalValue::ExternalLinkage);
+    }
+    // Admission records refer to the typed export, not the program root.
+    // Update both records together after all names have been assigned.
+    for (Function &function : *unit)
+      if (!function.isDeclaration())
+        for (StringRef kind : {"ebpfos.route.entry", "ebpfos.route.context.entry", "ebpfos.route.admission"})
           if (auto *old = function.getMetadata(kind)) {
             SmallVector<Metadata *> fields;
             for (const auto &operand : old->operands()) fields.push_back(operand.get());
             if (fields.size() < 3) { errs() << "invalid unit entry record\n"; return nullptr; }
-            fields[1] = MDString::get(context, name);
+            auto *oldName = dyn_cast_or_null<MDString>(fields[1]);
+            auto renamed = oldName ? renamedEntries.find(oldName->getString().str()) : renamedEntries.end();
+            if (renamed == renamedEntries.end()) {
+              // An entry emitted on the original root keeps that root's name.
+              if (oldName && oldName->getString() == symbol && root && !root->isDeclaration()) continue;
+              errs() << "unit entry target missing: " << symbol << '\n'; return nullptr;
+            }
+            fields[1] = MDString::get(context, renamed->second);
             function.setMetadata(kind, MDNode::get(context, fields));
           }
-      }
-      if (!function.isIntrinsic()) function.setLinkage(GlobalValue::ExternalLinkage);
-    }
     retainDefinedEntryRecords(*unit);
     // Component membership/entry records replace native retention tables.
     // Drop them before merging, as extraction already does for whole IR.
@@ -1255,11 +1301,13 @@ int main(int argc, char **argv) {
     errs() << "choose existing entries, a scalar selector, or scalar entries\n"; return 1;
   }
   std::set<std::string> entries(Entries.begin(), Entries.end());
+  std::set<std::string> typedEntries;
   if (CompiledEntries) {
     std::set<std::string> exports;
-    if (!plan.exports(Component, exports) || !compiledEntries(*source, names, exports, entries)) return 1;
+    if (!plan.exports(Component, exports) || !compiledEntries(*source, names, exports, entries, typedEntries)) return 1;
     for (Function &function : *source) {
-      if (!names.count(function.getName().str()) && !entries.count(function.getName().str())) continue;
+      if (!names.count(function.getName().str()) && !entries.count(function.getName().str()) &&
+          !typedEntries.count(function.getName().str())) continue;
       for (Instruction &instruction : instructions(function))
         if (auto *call = dyn_cast<CallBase>(&instruction))
           if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()))
@@ -1275,12 +1323,13 @@ int main(int argc, char **argv) {
     }
   }
   names.insert(entries.begin(), entries.end());
+  names.insert(typedEntries.begin(), typedEntries.end());
   std::set<std::string> statics;
   if (!StaticMembers.empty()) {
     std::ifstream policy(StaticMembers);
     if (!policy) { errs() << "cannot read static members\n"; return 1; }
     while (policy >> name) {
-      if (!names.count(name) || entries.count(name)) {
+      if (!names.count(name) || entries.count(name) || typedEntries.count(name)) {
         errs() << "static member outside component: " << name << '\n'; return 1;
       }
       statics.insert(name);
@@ -1482,7 +1531,8 @@ int main(int argc, char **argv) {
     function.addFnAttr(Attribute::NoInline);
     if (auto *old = function.getSubprogram()) {
       auto *updated = DISubprogram::getDistinct(context, old->getScope(),
-        entries.count(function.getName().str()) ? function.getName() : old->getName(),
+        (entries.count(function.getName().str()) || typedEntries.count(function.getName().str()))
+          ? function.getName() : old->getName(),
         function.getName(), old->getFile(), old->getLine(), old->getType(), old->getScopeLine(),
         old->getContainingType(), old->getVirtualIndex(), old->getThisAdjustment(),
         old->getFlags(), local ? old->getSPFlags() | DISubprogram::SPFlagLocalToUnit
@@ -1510,9 +1560,11 @@ int main(int argc, char **argv) {
   // nodes. Finalizing DIBuilder alone left these cloned scopes without them;
   // explicitly retain parameters, fixing stock BTF's observed Invalid arg#1.
   DIBuilder entryParameters(*module, true);
-  for (const std::string &name : entries) {
+  std::set<std::string> describedEntries = entries;
+  describedEntries.insert(typedEntries.begin(), typedEntries.end());
+  for (const std::string &name : describedEntries) {
     Function &function = *module->getFunction(name);
-    if (!entryRecord(function)) continue;
+    if (!entryRecord(function) && !function.getMetadata("ebpfos.route.admission")) continue;
     auto *scope = function.getSubprogram();
     if (!scope || !scope->getType()) continue;
     auto signature = scope->getType()->getTypeArray();
@@ -1665,6 +1717,7 @@ int main(int argc, char **argv) {
     for (const auto &name : entries) {
       Function *function = module->getFunction(name);
       StringRef symbol = entrySource(*function);
+      if (symbol.empty()) symbol = admissionSource(*function);
       if (symbol.empty()) symbol = function->getName();
       table << symbol << '\t' << name << '\t'
             << (entryOnly.count(symbol.str()) ? "entry_context" :
@@ -1672,6 +1725,25 @@ int main(int argc, char **argv) {
     }
     table.flush();
     if (table.has_error()) { errs() << "entry table write failed\n"; return 1; }
+  }
+  if (!EntryPairsOutput.empty()) {
+    raw_fd_ostream table(EntryPairsOutput, ec);
+    if (ec) { errs() << ec.message() << '\n'; return 1; }
+    table << "symbol\tentry\ttyped_entry\n";
+    for (const auto &name : entries) {
+      Function *function = module->getFunction(name);
+      auto *record = function->getMetadata("ebpfos.route.admission");
+      if (!record) continue;
+      auto *typedName = record->getNumOperands() > 1 ? dyn_cast_or_null<MDString>(record->getOperand(1)) : nullptr;
+      auto *typed = typedName ? module->getFunction(typedName->getString()) : nullptr;
+      if (!typed || typed->isDeclaration() || typed->getMetadata("ebpfos.route.entry") != record) {
+        errs() << "compiled admission/export mismatch: " << name << '\n'; return 1;
+      }
+      table << admissionSource(*function) << '\t' << name << '\t'
+            << typedName->getString() << '\n';
+    }
+    table.flush();
+    if (table.has_error()) { errs() << "entry pair table write failed\n"; return 1; }
   }
   raw_fd_ostream output(Output, ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }

@@ -169,6 +169,24 @@ selected global members and `ebpfos_slot_license` through internalization. Valid
 R's C++ entry-ABI pass. A valid linked module/ELF is a host diagnostic, not stock
 verifier admission or L1 publication.
 
+I's `ebpfos-route-publish-entry` pass emits a tracing admission root alongside
+each native typed export. Run it on each function unit before linking. LK keeps
+the `ebpfos.route.admission` root and its `ebpfos.route.entry` export together,
+namespaces them separately, and updates both their contract references and BTF
+debug names. `--compiled-entries` then selects the root as the program entry;
+the typed export remains a global `.text` subprogram with its native signature.
+Source members still use the selected global/static policy. Internal members'
+unused roots and typed wrappers are excluded. Existing context and unpublished
+typed-entry units retain their previous selection behavior.
+
+`--entries-out` names the selected program root for published native units.
+`--entry-pairs-out pairs.tsv` additionally writes `symbol,entry,typed_entry` for
+these admission/export pairs, so a loader can select the typed function in the
+loaded program's BTF. Refresh pre-link report names from this C++ output; their
+original `ebpfos_program` / `ebpfos_function_entry` names no longer identify the
+linked functions. Preserve both names through later internalization. The pair
+table is a compiler mapping, not evidence of verifier admission or publication.
+
 Unit merging retains compiler-emitted license metadata while coalescing duplicate
 constants; otherwise GlobalDCE removed the unreferenced GPL marker. For compiled
 entries, it also retains parameter names on the cloned debug subprograms without
