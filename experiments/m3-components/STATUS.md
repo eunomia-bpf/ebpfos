@@ -18,10 +18,14 @@
   1,605 candidates (1,113 single-source; 482 shared), 1,001 assigned tables,
   999 typed, 17,083 typed imports plus 213 unresolved; median two members,
   max 769; 584/1,031 BusyBox assigned. Counts and all versions unchanged.
-- Next: port the whole E2/P join to C++; port migration emission to LLVM IR
-  and rerun four-vCPU G quiesce/publication/rollback. Report rendering can
-  stay Python. Retired Python generators are not restored or invoked.
+- LLVM migration pass emits code as IR; headers contain BTF data only.
+  Native tests cover copies, additions, overlap/bounds and schema rejection.
+- Four-vCPU KVM: `results/m3-cpp-migration-20261005/kvm/`; sixteen live
+  buffers migrate, epochs 1/2/3 publish/rollback; fault after eight entries
+  and normal rollback each restore 14 native bytes; guest status zero.
+- Next: finish checking C++ whole E2/P join. Report rendering stays Python.
+  Retired Python generators are not restored or invoked.
 - Prior upgrade evidence: `results/m3-bulk-ownership-20261004/kvm/`.
   Sixteen exported pipe buffers migrate; rollback/fault restore 14 native bytes.
   Diagnostic accessors, original methods native; arena isolation is not
-  verification. This port has no new KVM or unified running gain.
+  verification. Unified BusyBox running gain remains zero.

@@ -28,12 +28,14 @@ cc -O2 -Wall -Wextra -Werror -I"$root/kernel/tools/lib" \
 "$work/add-btf-field" "$baseline/eventfd-arena.btf" eventfd_ctx \
   eventfd_ctx_v2 component_epoch 8 "$work/eventfd-arena-v2.btf" \
   > "$run/add-field.log"
-python3 "$root/tools/componentizer/migrate/version_gen.py" \
-  --bpftool "$bpftool" --old-btf "$baseline/eventfd-arena.btf" \
+sh "$root/tools/componentizer/migrate/build-version-pass.sh" "$work/version-pass"
+"$work/version-pass" --elf "$baseline/vmlinux" --old-btf "$baseline/eventfd-arena.btf" \
   --new-btf "$work/eventfd-arena-v2.btf" --old-type eventfd_ctx \
   --new-type eventfd_ctx_v2 --observe-field count \
   --out "$work/eventfd-upgrade.h" \
-  --bpf-out "$work/eventfd-upgrade-bpf.h" > "$run/versions.json"
+  --bpf-out "$work/eventfd-upgrade-bpf.h" \
+  --llvm-out "$work/eventfd-migration.bc" > "$run/versions.json"
+llc -filetype=obj "$work/eventfd-migration.bc" -o "$work/eventfd-migration.o"
 
 variant="$work/version-run"
 mkdir -p "$variant/root"
@@ -45,6 +47,7 @@ cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
   -I"$root/tools/componentizer/migrate" -I"$work" \
   "$root/experiments/m3-components/version-workload.c" \
   "$root/tools/componentizer/migrate/live_arena.c" \
+  "$work/eventfd-migration.o" \
   "$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
   -lelf -lz -lzstd -o "$variant/root/bin/g-version"
 clang -target bpf -O2 -g -DG_VERSION_PROBE -I"$work" -c \

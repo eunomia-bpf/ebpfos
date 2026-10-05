@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /* Generate a new BTF struct version by appending one unsigned integer field. */
 #include <bpf/btf.h>
+struct bpf_ebpfos_field_access;
 #include <bpf/libbpf.h>
 #include <errno.h>
 #include <linux/btf.h>

@@ -42,6 +42,7 @@ static __attribute__((always_inline)) u8 __arena *arena_address(u64 offset)
 	return address;
 }
 
+#ifndef G_ARENA_LIBRARY
 static __attribute__((noinline)) u32 digest(u64 handle)
 {
 	u32 *offset = map_lookup(&z_component_roots, &handle);
@@ -145,3 +146,4 @@ SEC("syscall") int g_arena_probe(void *ctx)
 #endif
 
 char g_arena_license[] SEC("license") = "GPL";
+#endif

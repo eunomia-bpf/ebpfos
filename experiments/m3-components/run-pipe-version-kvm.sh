@@ -29,15 +29,16 @@ cc -O2 -Wall -Wextra -Werror -I"$root/kernel/tools/lib" \
 "$work/add-btf-field" "$baseline/pipe-arena.btf" pipe_buffer \
   pipe_buffer component_epoch 8 "$work/pipe-buffer-v2.btf" \
   > "$run/add-field.log"
-python3 "$root/tools/componentizer/migrate/version_gen.py" \
-  --bpftool "$bpftool" --old-btf "$baseline/pipe-arena.btf" \
+sh "$root/tools/componentizer/migrate/build-version-pass.sh" "$work/version-pass"
+"$work/version-pass" --elf "$baseline/vmlinux" --old-btf "$baseline/pipe-arena.btf" \
   --new-btf "$work/pipe-buffer-v2.btf" --old-type pipe_buffer \
   --new-type pipe_buffer --observe-field len \
   --owner-type pipe_inode_info \
   --component-manifest "$root/experiments/m3-components/manifest.json.gz" \
   --out "$work/pipe-buffer-upgrade.h" \
   --bpf-out "$work/gm-version-layout.h" \
-  --provider-out "$work/version-provider.bpf.c" > "$run/versions.json"
+  --llvm-out "$work/pipe-buffer-migration.bc" > "$run/versions.json"
+llc -filetype=obj "$work/pipe-buffer-migration.bc" -o "$work/pipe-buffer-migration.o"
 
 variant="$work/pipe-version-run"
 mkdir -p "$variant/root"
@@ -51,11 +52,12 @@ cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
   "$root/experiments/m3-components/version-publication.c" \
   "$root/tools/componentizer/migrate/relayout.c" \
   "$root/tools/componentizer/migrate/live_arena.c" \
+  "$work/pipe-buffer-migration.o" \
   "$root/kernel/tools/bpf/bpftool/libbpf/libbpf.a" \
   -lelf -lz -lzstd -o "$variant/root/bin/g-pipe-version"
-clang -target bpf -O2 -g -I"$work" -c "$work/version-provider.bpf.c" \
+clang -target bpf -O2 -g -I"$work" -c "$root/tools/componentizer/migrate/version_provider.bpf.c" \
   -o "$variant/root/version-new.bpf.o"
-clang -target bpf -O2 -g -DGM_PROVIDER_OLD -I"$work" -c "$work/version-provider.bpf.c" \
+clang -target bpf -O2 -g -DGM_PROVIDER_OLD -I"$work" -c "$root/tools/componentizer/migrate/version_provider.bpf.c" \
   -o "$variant/root/version-old.bpf.o"
 "$bpftool" btf dump file "$baseline/vmlinux" format c > "$work/gm-vmlinux.h"
 clang -target bpf -O2 -g -include "$work/gm-vmlinux.h" \
