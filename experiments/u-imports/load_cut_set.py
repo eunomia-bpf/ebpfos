@@ -43,6 +43,8 @@ def main():
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--batch", type=int, default=100)
+    parser.add_argument("--field-access", type=Path,
+                        help="per-program M3 field declaration table for this exact image")
     parser.add_argument("--reuse-logs", action="store_true",
                         help="reuse completed matching guest batches and run missing ones")
     parser.add_argument("--no-normalize-map-exports", action="store_true",
@@ -57,6 +59,21 @@ def main():
             bindings = {row["id"]: row["object"] for row in
                         csv.DictReader(stream, delimiter="\t")}
     args.out.mkdir(parents=True, exist_ok=True)
+    field_files = {}
+    if args.field_access:
+        by_id = {}
+        with args.field_access.open(newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                by_id.setdefault(row["id"], set()).add(
+                    (int(row["type_btf_id"]), int(row["offset"]),
+                     int(row["size"])))
+        field_dir = args.out / "field-access"
+        field_dir.mkdir(exist_ok=True)
+        for ident, fields in by_id.items():
+            path = field_dir / f"{ident}.tsv"
+            path.write_text("".join(f"{btf_id}\t{offset}\t{size}\n"
+                                    for btf_id, offset, size in sorted(fields)))
+            field_files[ident] = str(path.resolve())
     staged = args.out / "map-exports"
     staged.mkdir(exist_ok=True)
     objects = {}
@@ -90,8 +107,11 @@ def main():
         folder.mkdir(exist_ok=True)
         cases = []
         for row in batch:
-            cases.append({"unit": row["id"], "function": "unit",
-                          "mode": "closure", "object": objects[row["id"]]})
+            case = {"unit": row["id"], "function": "unit",
+                    "mode": "closure", "object": objects[row["id"]]}
+            if row["id"] in field_files:
+                case["fields"] = field_files[row["id"]]
+            cases.append(case)
         if args.reuse_logs and (folder / "guest.log").exists():
             if json.loads((folder / "cases.json").read_text()) != cases:
                 raise RuntimeError(f"guest {number} cases differ from selected objects")

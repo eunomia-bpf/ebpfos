@@ -9,7 +9,14 @@
 #include <sys/mman.h>
 #include <sys/utsname.h>
 
+/* The regular host libbpf can still load cases without field declarations. */
+extern int bpf_program__set_ebpfos_field_accesses(
+    struct bpf_program *, const struct bpf_ebpfos_field_access *,
+    __u32) __attribute__((weak));
+
 static char verifier_log[4 * 1024 * 1024];
+static struct bpf_ebpfos_field_access field_accesses[256];
+static unsigned int field_access_count;
 /* BPF_MAP_TYPE_ARENA in the pinned kernel; host UAPI headers can lag it. */
 static const enum bpf_map_type arena_map_type = (enum bpf_map_type)33;
 
@@ -19,6 +26,38 @@ static int show(enum libbpf_print_level level, const char *fmt, va_list ap)
     if (level == LIBBPF_DEBUG && debug && !strcmp(debug, "0"))
         return 0;
     return vfprintf(stderr, fmt, ap);
+}
+
+static int read_field_accesses(void)
+{
+    const char *path = getenv("E1_FIELD_DECLS");
+    char line[128], extra;
+    FILE *stream;
+
+    field_access_count = 0;
+    if (!path)
+        return 0;
+    stream = fopen(path, "r");
+    if (!stream)
+        return -errno;
+    while (fgets(line, sizeof(line), stream)) {
+        struct bpf_ebpfos_field_access *field;
+
+        if (field_access_count == sizeof(field_accesses) / sizeof(field_accesses[0])) {
+            fclose(stream);
+            return -E2BIG;
+        }
+        field = &field_accesses[field_access_count];
+        if (sscanf(line, "%u %u %u %c", &field->btf_id, &field->offset,
+                   &field->size, &extra) != 3 || !field->btf_id ||
+            !field->size) {
+            fclose(stream);
+            return -EINVAL;
+        }
+        field_access_count++;
+    }
+    fclose(stream);
+    return 0;
 }
 
 static int load_attempt(const char *path, int log_level, int dual, int typed,
@@ -88,6 +127,20 @@ static int load_attempt(const char *path, int log_level, int dual, int typed,
                 bpf_object__close(obj);
                 return 1;
             }
+            if (field_access_count) {
+                if (!bpf_program__set_ebpfos_field_accesses) {
+                    fprintf(stderr, "FIELD_DECL_UNSUPPORTED\n");
+                    bpf_object__close(obj);
+                    return 1;
+                }
+                err = bpf_program__set_ebpfos_field_accesses(
+                    prog, field_accesses, field_access_count);
+                if (err) {
+                    fprintf(stderr, "FIELD_DECL_FAIL %d\n", err);
+                    bpf_object__close(obj);
+                    return 1;
+                }
+            }
         }
     }
     if (dual && !selected_prog) {
@@ -139,6 +192,11 @@ int main(int argc, char **argv)
     printf("OBJECT %s\n", argv[1]);
     fflush(stdout);
     libbpf_set_print(show);
+    err = read_field_accesses();
+    if (err) {
+        fprintf(stderr, "FIELD_DECL_READ_FAIL %d\n", err);
+        return 1;
+    }
     err = load_attempt(argv[1], log_level, dual, 0, &has_fentry);
     if (dual && err && has_fentry)
         err = load_attempt(argv[1], log_level, dual, 1, &has_fentry);

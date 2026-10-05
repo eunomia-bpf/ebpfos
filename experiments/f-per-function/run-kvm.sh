@@ -3,12 +3,12 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 run=${1:?result directory required}
 image=${2:?kernel image required}
-mkdir -p "$run/rootfs/bin" "$run/rootfs/proc" "$run/rootfs/sys" "$run/rootfs/dev" "$run/rootfs/objects"
+mkdir -p "$run/rootfs/bin" "$run/rootfs/proc" "$run/rootfs/sys" "$run/rootfs/dev" "$run/rootfs/objects" "$run/rootfs/fields"
 if [ -n "${F_LIBBPF_STATIC:-}" ]; then
-  gcc -O2 -Wall -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
+  gcc -O2 -Wall -I "$root/kernel/tools/include/uapi" -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
     "$root/experiments/f-per-function/load.c" "$F_LIBBPF_STATIC" -lelf -lz -lzstd
 else
-  gcc -O2 -Wall -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
+  gcc -O2 -Wall -I "$root/kernel/tools/include/uapi" -I "$root/kernel/tools/lib" -o "$run/rootfs/f-load" \
     "$root/experiments/f-per-function/load.c" -l:libbpf.so.1 -lelf -lz
 fi
 gcc -O2 -static -o "$run/rootfs/f-exit" "$root/experiments/e1-carrier/exit.c"
@@ -45,6 +45,8 @@ with (run / "rootfs/cases").open("w") as manifest:
             continue
         key = f'{case["unit"]}__{case["function"]}__{case["mode"]}'
         shutil.copyfile(case["object"], run / "rootfs/objects" / (key + ".o"))
+        if case.get("fields"):
+            shutil.copyfile(case["fields"], run / "rootfs/fields" / (key + ".tsv"))
         manifest.write(key + "\n")
 PY
 cat > "$run/rootfs/init" <<'INIT'
@@ -67,6 +69,11 @@ if [ -f /dual_entry ]; then
 fi
 for key in $(/bin/busybox cat /cases); do
   printf 'F_CASE_BEGIN %s\n' "$key"
+  if [ -f "/fields/$key.tsv" ]; then
+    export E1_FIELD_DECLS="/fields/$key.tsv"
+  else
+    unset E1_FIELD_DECLS
+  fi
   if [ -f /case_timeout ]; then
     /bin/busybox timeout -s KILL "$(/bin/busybox cat /case_timeout)" /f-load "/objects/$key.o"
   else
