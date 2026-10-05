@@ -32,8 +32,30 @@ def build_outcomes(rows):
     return result
 
 
+def failure_class(stage, reason):
+    """Group observed compiler diagnostics, leaving raw per-function text intact."""
+    if stage != "codegen":
+        return reason
+    constraint = re.fullmatch(
+        r"error: couldn't allocate (output register|input reg) for constraint '([^']+)' at line \d+",
+        reason)
+    if constraint:
+        return f"register_constraint_{constraint[1].split()[0]}:{constraint[2]}"
+    if "Looks like the BPF stack limit is exceeded." in reason:
+        return "bpf_stack_limit"
+    if reason.endswith(" too many arguments"):
+        return "call_argument_limit"
+    if reason.endswith(" only small returns supported"):
+        return "return_size_limit"
+    builtin = re.search(r"A call to built-in function '([^']+)' is not supported\.$", reason)
+    if builtin:
+        return "unsupported_builtin:" + builtin[1]
+    return reason
+
+
 def failure_clusters(outcomes):
-    clusters = Counter((r["first_failure_stage"], r["first_failure"])
+    clusters = Counter((r["first_failure_stage"],
+                        failure_class(r["first_failure_stage"], r["first_failure"]))
                        for r in outcomes if r["first_failure_stage"])
     return [{"stage": stage, "failure": reason, "functions": count}
             for (stage, reason), count in sorted(

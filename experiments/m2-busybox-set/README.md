@@ -21,6 +21,9 @@ It also accepts `--build` with a final compiler `build.tsv`
 An intermediate `prepared` phase cannot supply a round result.
 Compiler stages use the same names listed below; failure reasons are retained
 as classes. The build adapter does not translate the retired generator stages.
+Cluster reports group observed backend argument/return limits, stack limits,
+unsupported builtins and register constraints across paths and line numbers.
+The per-function table retains each concrete diagnostic unchanged.
 The table has one row for every name in [canonical-executed.tsv](canonical-executed.tsv):
 
 | Column | Meaning |

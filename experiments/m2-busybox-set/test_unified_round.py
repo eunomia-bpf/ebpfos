@@ -127,6 +127,24 @@ class UnifiedReportTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate or noncanonical"):
                 REPORT["checkpoint"](rows, ["candidate"])
 
+    def test_observed_backend_diagnostics_cluster_without_losing_detail(self):
+        reasons = [
+            "error: couldn't allocate output register for constraint '{cx}' at line 5089044",
+            "error: couldn't allocate output register for constraint '{cx}' at line 2158715819",
+            "error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): "
+            "0x5ae3f89b36c0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, "
+            "kernel-src/mm/mmap.c:852:10 too many arguments",
+            "error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): "
+            "0x5a507a04e8e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, "
+            "kernel-src/fs/xattr.c:446:9 too many arguments",
+        ]
+        rows = [row(str(i), "codegen", reason) for i, reason in enumerate(reasons)]
+        outcomes, summary = REPORT["checkpoint"](rows, [r["function"] for r in rows])
+        self.assertEqual([r["first_failure"] for r in outcomes], reasons)
+        self.assertEqual({c["failure"]: c["functions"] for c in summary["clusters"]},
+                         {"register_constraint_output:{cx}": 2, "call_argument_limit": 2})
+        self.assertIsNone(summary["running"])
+
 
 if __name__ == "__main__":
     unittest.main()

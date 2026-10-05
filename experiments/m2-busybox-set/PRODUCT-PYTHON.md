@@ -37,11 +37,12 @@ test fixtures only. No product generator reappeared. R still documents the
 missing direct-entry guest integration in `runtime/UNIFIED.md`; no new
 canonical end-to-end result can be assigned to these host or benchmark tools.
 
-The newer native-ABI host inspection at
-`results/r-unified-native-abi-20261005/summary.json` reports 991 entries ready;
+The newer native-ABI host inspection retained in
+`results/r-unified-native-abi-20261005/entries.json` reports 991 entries ready;
 failures are missing BTF 18, argument count 16, parameter type 4 and return
-type 2. It still records built/accepted/loaded/running as null. S's separate
-slot benchmark has no canonical BusyBox cohort result and is not promoted.
+type 2. This inspection does not establish build/admission/execution counts;
+the producer later replaced `summary.json` with its full compiler result.
+S's separate slot benchmark has no canonical BusyBox cohort result and is not promoted.
 
 Follow-up through `8fec71d7`: whole-kernel Python now invokes the C++ cut
 authority for matching BTF imports. New migration, image-link, discovery and

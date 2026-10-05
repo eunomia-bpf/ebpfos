@@ -30,3 +30,20 @@ Compiler checkpoint `ce362c672ea3`; raw `results/m2-unified-restoration-20261005
 Full classes and per-function outcomes: `results/m2-unified-restoration-20261005/report/summary.json`, `results/m2-unified-restoration-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 
+## Reporting update to ce362c672ea3
+
+Same frozen full compiler table, regrouped into 22 classes from 72 raw diagnostics. No new compiler or execution gain.
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| link | LLVM ERROR: indirect fault entry must return integer status (524) | 524 |
+| codegen | LLVM ERROR: Not supported instr: <MCInst 26> (386); call_argument_limit (27); register_constraint_output:{cx} (13); … | 464 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| Pending guest | Compiler candidate; no guest outcome | 1 |
+
+Compiler checkpoint `ce362c672ea3`; raw `results/m2-unified-followup-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+Full classes and per-function outcomes: `results/m2-unified-followup-20261005/report/summary.json`, `results/m2-unified-followup-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
