@@ -17,6 +17,127 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Borrow the complete-scope RCU hold for root dispatch (2026-10-05)
+
+Kernel `38d069e71` adds a non-sleepable root-lease acquisition that borrows
+its caller's RCU hold. The typed function scope already holds RCU from route
+admission through native output commit. Its IRQ dispatch therefore keeps the
+same gate test, epoch/binding lookup, provider checks, stock callbacks,
+retirement retry and exact invocation accounting while omitting the nested
+RCU acquisition and release call. The common acquisition body serves owned
+and borrowed variants. The lease records ownership so generic lease-end never
+releases the caller's hold. Standalone IRQ callers retain an owned nested
+lease; sleepable callers retain their reference/count ownership. No verifier,
+JIT, compiled body, native function body or argument/result contract changes.
+
+**R/LK split:** R owns provider/interface and resumable-body work; S owns
+common entry/root overhead. The shared checkout contains R's uncommitted
+step/owner edits. S stages only its own root API and dispatch changes;
+those step edits remain uncommitted. The working step wrapper is adapted to
+borrow the complete function scope too, keeping one epoch across all steps;
+this run does not claim a verified resumable provider or measured LK importer.
+The committed non-step typed entry and all 27 frozen R providers are tested.
+LK's import bridge uses this same entry path. Native timing still calls the
+original native address and enters through the stock-patched callee fentry
+slot; the native CALL instruction is unchanged.
+
+Image `.build/tools/s-borrowed-root/bzImage`, SHA-256
+`6ef6ba9de7d74d5a52ef0b376a30ed6ade5ca2fb661ba03159bb4bc203aeb0cf`,
+uses the canonical `f696333e3` native snapshot, Clang/LLVM 18.1.3, Os/full LTO,
+INIT_STACK_ALL_ZERO, R's generated 144-route stubs and S's committed L1 path.
+It excludes R's in-progress resumable changes and concurrent kernel HEAD
+changes. The same owned source/build directories are reused. All 27 objects
+are frozen from R's `f208a7bc` selection, including `fault_in_kernel_space`.
+No large image or IR is in `results/`.
+
+Private same-image `s_nested_root=1` restores the owned nested lease;
+`=0` borrows the complete scope. Other timing controls are zero. Raw ABBA:
+`results/s-borrowed-root-entry-20261005/{nested-a-retry1,borrowed-a,borrowed-b,nested-b}/`.
+
+| Stage, calibrated estimate ns | Nested A | Borrowed A | Borrowed B | Nested B |
+| --- | ---: | ---: | ---: | ---: |
+| Native call / entry-slot jump / stub prologue | 1.826 | 1.904 | 1.875 | 1.836 |
+| Route gate and epoch lease | 7.432 | 6.709 | 6.885 | 7.373 |
+| Argument frame and scope staging | 9.141 | 9.151 | 9.453 | 9.180 |
+| Program entry and invocation acquisition | 7.715 | 7.959 | 8.057 | 7.744 |
+| Compiled body including result kfunc | 8.604 | 8.926 | 8.887 | 7.901 |
+| Return including invocation and scope release | 10.127 | 10.772 | 10.840 | 10.635 |
+
+| Ordinary per-call median ns | Nested A | Borrowed A | Borrowed B | Nested B |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.755 | 2.754 | 2.754 | 2.754 |
+| Linked | 14.062 | 13.438 | 13.438 | 13.438 |
+| Native-to-compiled entry | 69.649 | 66.788 | 66.428 | 70.148 |
+| BusyBox native command, ms | 3.323 | 2.977 | 4.663 | 2.829 |
+| BusyBox composed command, ms | 2.807 | 4.566 | 3.292 | 4.484 |
+
+Mean medians: **69.899 → 66.608 ns (-4.7%)**, improving in both orders.
+Stage means: jump **1.890**, gate/epoch **6.797**, staging **9.302**, program
+entry **8.008**, body/result **8.907**, return **10.806** ns. Estimates remain
+**nonadditive**; the grouped epoch estimate includes lease release, and
+serialization/calibration/layout shifts prevent assigning the full 3.291 ns
+gain to one probe interval. Return remains the largest estimated group.
+Pointer accessors/native writeback are unmeasured by this scalar timer.
+No BusyBox speedup is established on the shared host.
+
+**Measurement correction:** canonical `CONFIG_JUMP_LABEL=n` compiles disabled
+profiling keys to native load/branch conditions, not NOPs. Disassembly confirms
+that ordinary entry timings include those disabled-probe conditions and the
+private restoration controls. These numbers are actual calls in this image,
+not bare production-entry costs. Earlier same-config profiled-image timings
+have the same qualification; the old instrumentation docstring's NOP wording
+was incorrect. The same-image relative comparison remains useful. Linked
+BPF timer intervals exclude the native probe/control overhead. The next
+measurement improvement is to remove disabled-probe conditions from ordinary
+entry samples using the stock native patching facilities, preserving profiling.
+
+All measured phases report TSC. Nested A/B and Borrowed A retain watchdog
+remote-read timeouts; Nested A/B and Borrowed B retain late TSC-instability
+warnings. No clock/watchdog checks were bypassed. `nested-a` is excluded:
+it timed out waiting for TSC before any measurements. Call-plus-profile
+fallback totals are **2/0/4/2**; every ordinary BusyBox window has zero
+fallbacks and byte-identical full stdout.
+
+`breadth/`: **27 composed / 24 exercised / 1,183 compiled calls /
+0 load-attach failures / 0 native fallbacks / 0 native imports /
+first_divergence=-1 / guest exit 0**. The **26 → 27** provider gain is R's
+boot-alternative/volatile-MOV work, not this L1 change. S moves compiler,
+admission and provider counts by **+0/+0/+0**. Exercise and call-count changes
+are observations, not additional providers. The latest separate audited M2
+cut is **892 compiled / 115 source-bearing / 106 probe-only admissions**;
+221 actual admitted programs, excluding the earlier empty loader success.
+Source attribution after specialization is not proof for every native argument
+([R report](../../runtime/composed-section-entry.md),
+[M2 STATUS](../m2-busybox-set/STATUS.md)).
+
+`borrowed-drain-replace/` uses `acpi_pm` for correctness only. The native
+lease probe ends a real borrowed lease, then retains its caller's outer RCU
+hold: **200.023 ms held / 204.197 ms root drain**, closed-root fallback and
+control-close resume pass. Complete-scope drain after IRQ dispatch and before
+native commit holds **200.030 ms**, waits **240.240 ms**, then native-after-
+disable, re-enable and full result 189 pass. Epochs 2/3, stale epoch-4 ESTALE,
+simultaneous full-result calls on CPUs 0–3, forced fallback and post-drain
+stdout pass. Ordinary BusyBox fallbacks are zero; concurrent replacement
+has **10 transition fallbacks**, separate from the good-set oracle.
+
+`owned-drain/` checks the original standalone owned lease on this same image:
+**200.018 ms held / 200.042 ms drain**, closed-root fallback, close/resume
+and identical stdout pass. `incomplete/` passes missing full-result / word-
+output fallback: **121 / 187 native calls**, zero compiled commits and
+identical stdout. `lazy-root/` passes enable-before-publication/drain:
+**58 compiled / 44 intentional native calls**. `native-drain/` reruns blocked
+pipe drain/state rollback: `first=A second=B entries=2 waited=1`,
+`buffered=1 restored=B gates=3`, guest exit 0. Gate-abort's unchanged latest
+check remains the root-RCU step below. No RCU stall, sleep-in-atomic or
+lockdep warning was observed. These bounded tests are not general proofs.
+
+The preceding release-inline trial was rejected and never staged in product:
+control **67.540/67.824** ns versus inline **90.559/67.687** ns, with no
+repeated gain (`results/s-inline-root-release-entry-20261004/`). Its first
+control timed out waiting for TSC and is excluded. The initial build failed
+on the private root-slot layout; no guest was run with that failed build.
+Raw logs and rejected source are retained; its image/build outputs are removed.
+
 ### Initialize output controls only for active contracts (2026-10-04)
 
 The common typed entry now initializes word-output and field-output metadata

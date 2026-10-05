@@ -137,6 +137,8 @@ echo "S_OUTLINE_SCOPE requested=$(cat /sys/module/kernel/parameters/s_outline_sc
 echo "S_RUNTIME_SELECT requested=$(cat /sys/module/kernel/parameters/s_runtime_select 2>/dev/null)"
 echo "S_FRONT_COUNT requested=$(cat /sys/module/kernel/parameters/s_front_count 2>/dev/null)"
 echo "S_ALL_SCOPE_FIELDS requested=$(cat /sys/module/kernel/parameters/s_all_scope_fields 2>/dev/null)"
+echo "S_BORROWED_LEASE_PROBE requested=$(cat /sys/module/kernel/parameters/s_borrowed_lease_probe 2>/dev/null)"
+echo "S_NESTED_ROOT requested=$(cat /sys/module/kernel/parameters/s_nested_root 2>/dev/null)"
 echo "S_OUTLINE_IRQ requested=$(cat /sys/module/kernel/parameters/s_outline_irq 2>/dev/null)"
 busybox --install -s /bin
 uname -a

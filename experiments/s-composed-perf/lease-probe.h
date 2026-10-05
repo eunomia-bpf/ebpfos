@@ -3,6 +3,8 @@
 #include <linux/delay.h>
 #include <linux/ebpfos.h>
 
+extern bool s_borrowed_lease_probe;
+
 static atomic_t s_lease_state = ATOMIC_INIT(0);
 static u64 s_lease_entered, s_lease_exited;
 
@@ -26,20 +28,34 @@ static long s_lease_probe_ioctl(unsigned int command, void __user *user)
 	if (atomic_cmpxchg(&s_lease_state, 0, -1))
 		return -EBUSY;
 	preempt_disable();
-	error = ebpfos_executor_root_lease_try_begin(request.object_id,
-						   request.role, &lease, &snapshot);
+	if (s_borrowed_lease_probe) {
+		rcu_read_lock();
+		error = ebpfos_executor_root_lease_try_begin_slot_rcu(
+			ebpfos_executor_root_lookup(request.object_id), request.role,
+			&lease, &snapshot);
+	} else {
+		error = ebpfos_executor_root_lease_try_begin(request.object_id,
+			request.role, &lease, &snapshot);
+	}
 	if (error) {
+		if (s_borrowed_lease_probe) rcu_read_unlock();
 		preempt_enable();
 		atomic_set(&s_lease_state, 0);
 		return error;
 	}
+	/* Loan release must preserve the caller's RCU hold until after drain. */
+	if (s_borrowed_lease_probe)
+		ebpfos_executor_root_lease_end(&lease);
 	WRITE_ONCE(s_lease_entered, ktime_get_ns());
 	atomic_set_release(&s_lease_state, 1);
-	/* Keep a genuine non-sleepable lease active while another CPU drains. */
+	/* Keep an owned lease or its borrowing caller active during drain. */
 	while (ktime_get_ns() - READ_ONCE(s_lease_entered) < request.usecs * 1000ULL)
 		cpu_relax();
 	WRITE_ONCE(s_lease_exited, ktime_get_ns());
-	ebpfos_executor_root_lease_end(&lease);
+	if (s_borrowed_lease_probe)
+		rcu_read_unlock();
+	else
+		ebpfos_executor_root_lease_end(&lease);
 	atomic_set_release(&s_lease_state, 2);
 	preempt_enable();
 	return 0;

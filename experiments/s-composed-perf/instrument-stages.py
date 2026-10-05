@@ -3,7 +3,8 @@
 
 No verifier, native body, BPF body or production source is modified. Run after
 refreshing the L1 sources and header and regenerating the BTF stubs. Disabling the
-fixture's static key leaves NOPs at probes; never profile the cost samples.
+fixture's static key retains conditionals with CONFIG_JUMP_LABEL=n; ordinary
+samples include that overhead. Never profile the cost samples.
 """
 import argparse
 import re
@@ -37,8 +38,8 @@ def main():
         ('\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) &&\n',
          '\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) && s_gate_mb)\n\t\tsmp_mb();\n\tif (!((state - EBPFOS_GATE_ACQUIRED) & ~EBPFOS_GATE_DRAINING) &&\n'),
     ])
-    irq_call = '\terror = ebpfos_irq_route_call_slot_inner(slot,\n\t\tREAD_ONCE(route->role_type), frame, &epoch, &provider, &value);'
-    irq_control = '\tif (s_outline_irq) {\n' + irq_call.replace('ebpfos_irq_route_call_slot_inner(', 'ebpfos_irq_route_call_slot(') + '\n\t} else {\n' + irq_call + '\n\t}'
+    irq_call = '\terror = ebpfos_irq_route_call_slot_rcu(slot,\n\t\tREAD_ONCE(route->role_type), frame, &epoch, &provider, &value);'
+    irq_control = '\tif (s_outline_irq) {\n' + irq_call.replace('ebpfos_irq_route_call_slot_rcu(', 'ebpfos_irq_route_call_slot(') + '\n\t} else {\n' + irq_call + '\n\t}'
     changes[base / 'function_route.c'] = patch(base / 'function_route.c', [
         (irq_call, irq_control),
         ('struct ebpfos_function_counters {', '#include "component_graph.h"\n\nstruct ebpfos_function_counters {'),
@@ -93,26 +94,29 @@ def main():
         ('\tstart = binding->prog_enter(provider, &run_ctx);',
          '\ts_stage_mark(6);\n\tstart = (s_runtime_select ? bpf_trampoline_enter(provider) : binding->prog_enter)(provider, &run_ctx);'),
         ('\t*status = bpf_prog_run(provider, frame);', '\ts_stage_mark(7);\n\t*status = bpf_prog_run(provider, frame);\n\ts_stage_mark(8);'),
-        ('out:\n\tebpfos_executor_root_lease_end', 'out:\n\ts_stage_mark(9);\n\tebpfos_executor_root_lease_end'),
-        ('\tebpfos_executor_root_lease_end(&lease);\n\treturn error;',
-         '\tebpfos_executor_root_lease_end(&lease);\n\ts_stage_mark(10);\n\treturn error;'),
+        ('out:\n\tif (!rcu_borrowed)', 'out:\n\ts_stage_mark(9);\n\tif (!rcu_borrowed)'),
+        ('\t\tebpfos_executor_root_lease_end(&lease);\n\treturn error;',
+         '\t\tebpfos_executor_root_lease_end(&lease);\n\ts_stage_mark(10);\n\treturn error;'),
     ])
     changes[base / 'irq_route_dispatch.h'] = changes[base / 'irq_route_dispatch.h'].replace(
         'binding->prog_exit(provider,',
         '(s_runtime_select ? bpf_trampoline_exit(provider) : binding->prog_exit)(provider,')
+    changes[base / 'irq_route_dispatch.h'] = changes[base / 'irq_route_dispatch.h'].replace(
+        'provider_id, status, true);',
+        'provider_id, status, !s_nested_root && !s_binding_refs && !s_root_count);')
     changes[base / 'executor_root.c'] = patch(base / 'executor_root.c', [
         ('\t/* Only a successful acquisition makes lease_end own anything. */',
          '\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\t/* Only a successful acquisition makes lease_end own anything. */'),
         ('slot, role_type, &lease->epoch, snapshot, false);',
-         'slot, role_type, &lease->epoch, snapshot, s_binding_refs);'),
+         'slot, role_type, &lease->epoch, snapshot, s_binding_refs && !borrowed);'),
         ('\t/*\n\t * This lease cannot sleep',
-         '\tif (s_root_count && !ebpfos_component_gate_try_enter(&slot->gate)) {\n\t\trcu_read_unlock();\n\t\treturn -EAGAIN;\n\t}\n\t/*\n\t * This lease cannot sleep'),
+         '\tif (s_root_count && !borrowed && !ebpfos_component_gate_try_enter(&slot->gate)) {\n\t\trcu_read_unlock();\n\t\treturn -EAGAIN;\n\t}\n\t/*\n\t * This lease cannot sleep'),
         ('if (atomic_long_read_acquire(&slot->gate.state) & EBPFOS_GATE_DRAINING)',
-         'if (!s_root_count && (atomic_long_read_acquire(&slot->gate.state) & EBPFOS_GATE_DRAINING))'),
-        ('\t\trcu_read_unlock();\n\t\treturn -ENOENT;',
-         '\t\trcu_read_unlock();\n\t\tif (s_root_count) ebpfos_component_gate_exit(&slot->gate);\n\t\treturn -ENOENT;'),
-        ('\t} else {\n\t\trcu_read_unlock();\n\t}\n\tlease->slot = NULL;',
-         '\t} else {\n\t\tif (s_binding_refs) ebpfos_binding_put(lease->binding);\n\t\tif (s_root_count) ebpfos_component_gate_exit(&lease->slot->gate);\n\t\trcu_read_unlock();\n\t}\n\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\tlease->slot = NULL;'),
+         'if ((!s_root_count || borrowed) && (atomic_long_read_acquire(&slot->gate.state) & EBPFOS_GATE_DRAINING))'),
+        ('\t\tif (!borrowed)\n\t\t\trcu_read_unlock();\n\t\treturn -ENOENT;',
+         '\t\tif (!borrowed)\n\t\t\trcu_read_unlock();\n\t\tif (s_root_count && !borrowed) ebpfos_component_gate_exit(&slot->gate);\n\t\treturn -ENOENT;'),
+        ('\t} else if (!lease->rcu_borrowed) {\n\t\trcu_read_unlock();\n\t}\n\tlease->slot = NULL;',
+         '\t} else if (!lease->rcu_borrowed) {\n\t\tif (s_binding_refs) ebpfos_binding_put(lease->binding);\n\t\tif (s_root_count) ebpfos_component_gate_exit(&lease->slot->gate);\n\t\trcu_read_unlock();\n\t}\n\tif (s_zero_scope) memset(lease, 0, sizeof(*lease));\n\tlease->slot = NULL;'),
     ])
     # Only the timer target stub is instrumented: ordinary BusyBox and nested
     # calls do not overwrite the sampled entry/return stamps.
