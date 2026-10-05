@@ -30,11 +30,10 @@
 - Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
   Four-vCPU guest denied ordinary syscall and admitted component
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
-- Callback cut 1,367→807; 839 roots hit assembly `write_ibpb`. C++ reads
-  224 guest admissions; authority-first finds 32 viable edges, seven new.
-  Focused recut binds one export but fails entry; 24 earlier units built 0/24.
-  Raw `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`.
-- Current unified checkpoint: 13/1,031 compiled, six stock loaded, composition
-  unmeasured; see `ATOMIC-RAW.md`, raw `results/u-atomic-raw-20261005/`.
-- M3 candidates stay review-only: 48 rows, loadable programs 22→0.
-  `FIELD-OWNERSHIP-BOUNDARY.md`, `results/u-field-owned-20261005/`; next: actual owner proof.
+- Callback cut 1,367→807; 839 roots hit assembly `write_ibpb`. C++ found
+  32 viable provider edges; raw `results/u-provider-cpp-20261005/`.
+- Latest typed-export cohort: 784 host opens, stock load unmeasured; older
+  raw-slot checkpoint: 13 compiled, six stock loaded, composition unmeasured.
+- M3 candidates stay review-only. Tracing authority withheld 80 typed
+  imports; 4-vCPU KVM loaded a declared scalar write. Kernel `0eb425071`.
+  `TRACING-AUTHORITY.md`, `results/u-tracing-authority-20261005/`; next: actual M3 owners and cohort admission.

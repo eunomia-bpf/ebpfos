@@ -56,6 +56,13 @@ def main():
                 assert (load / index[0]["declarations"]).read_text().strip()
             else:
                 assert index == []
+        tracing_load = work / "tracing-load"
+        subprocess.run([str(tool), "--field-declarations", str(image),
+                        str(functions), str(work / "owned.tsv"),
+                        str(work / "tracing-review.tsv"), str(tracing_load),
+                        "TRACING"], check=True)
+        assert rows(work / "tracing-review.tsv")[0]["program_type"] == "TRACING"
+        assert len(rows(tracing_load / "programs.tsv")) == 1
     print("candidate review is not a grant; owned field emits one program declaration")
 
 

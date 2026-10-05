@@ -5,6 +5,8 @@ out=$(realpath -m "${1:?result directory required}")
 image=${2:?kernel image required}
 archive=${3:-$root/.build/u-field-libbpf/libbpf.a}
 declaration=${4:-}
+mode=${5:-raw}
+test "$mode" = raw || test "$mode" = tracing
 mkdir -p "$out/rootfs/bin" "$out/rootfs/dev" "$out/rootfs/proc" "$out/rootfs/sys"
 gcc -O2 -Wall -Wextra -Werror \
   -I "$root/kernel/tools/include/uapi" -I "$root/kernel/tools/include" \
@@ -14,6 +16,11 @@ gcc -O2 -Wall -Wextra -Werror \
 cp /usr/bin/busybox "$out/rootfs/bin/busybox"
 if [ -n "$declaration" ]; then
   cp "$declaration" "$out/rootfs/field-declaration.tsv"
+fi
+if [ "$mode" = tracing ]; then
+  touch "$out/rootfs/tracing-mode"
+else
+  rm -f "$out/rootfs/tracing-mode"
 fi
 ln -sf busybox "$out/rootfs/bin/sh"
 for program in "$out/rootfs/raw-field-load" "$out/rootfs/bin/busybox"; do
@@ -30,10 +37,15 @@ export PATH=/bin:/usr/bin
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
 echo U_RAW_FIELD_BEGIN
-if [ -f /field-declaration.tsv ]; then
-  /raw-field-load /field-declaration.tsv
+if [ -f /tracing-mode ]; then
+  set -- --tracing
 else
-  /raw-field-load
+  set --
+fi
+if [ -f /field-declaration.tsv ]; then
+  /raw-field-load "$@" /field-declaration.tsv
+else
+  /raw-field-load "$@"
 fi
 echo U_RAW_FIELD_RC "$?"
 echo U_RAW_FIELD_END

@@ -54,6 +54,11 @@ field candidates for review. `--field-load-dir` emits the loader's numeric
 declarations only for rows whose M3 status is `owned`; the current
 `single_source_candidate` rows grant no write authority. The matching BTF
 type, field offset and size are checked before an owned declaration is emitted.
+The `TRACING` hook used by typed exports is non-sleepable: the C++ authority
+report retains source-backed calls as fallbacks and emits no sleepable native
+kfunc registrations. Its owned scalar field declarations use the same
+per-program BTF checker as the syscall and raw tracepoint hooks; see
+`TRACING-AUTHORITY.md`.
 Results are in
 `CUT-KFUNC-REGISTRATION.md`, `CUT-TYPED-REGISTRATION.md`, and
 `CUT-BOUNDS.md`; the C++ port is in `CUT-AUTHORITY-CPP.md`.

@@ -490,7 +490,8 @@ int main(int argc, char **argv)
 					     argv[argc - 1]);
 	if (argc == 8 && !strcmp(argv[1], "--field-declarations")) {
 		if (strcmp(argv[7], "SYSCALL") &&
-		    strcmp(argv[7], "RAW_TRACEPOINT")) return 2;
+		    strcmp(argv[7], "RAW_TRACEPOINT") &&
+		    strcmp(argv[7], "TRACING")) return 2;
 		struct btf *field_btf = btf__parse_elf(argv[2], NULL);
 		if (libbpf_get_error(field_btf)) return 1;
 		int result = emit_fields(field_btf, argv[2], argv[3], argv[4],
@@ -513,8 +514,8 @@ int main(int argc, char **argv)
 	const char *fallback_path = NULL;
 	const char *program_type = "SYSCALL";
 	if (argc < 6) {
-		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --field-load-dir DIR --fallback-targets targets.tsv --program-type SYSCALL|RAW_TRACEPOINT]\n", argv[0]);
-		fprintf(stderr, "       %s --field-declarations vmlinux functions.tsv ownership.tsv fields.tsv load-dir SYSCALL|RAW_TRACEPOINT\n", argv[0]);
+		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --field-load-dir DIR --fallback-targets targets.tsv --program-type SYSCALL|RAW_TRACEPOINT|TRACING]\n", argv[0]);
+		fprintf(stderr, "       %s --field-declarations vmlinux functions.tsv ownership.tsv fields.tsv load-dir SYSCALL|RAW_TRACEPOINT|TRACING\n", argv[0]);
 		return 2;
 	}
 	int option = 6;
@@ -534,7 +535,8 @@ int main(int argc, char **argv)
 	    (field_load_dir && !fields_path) ||
 	    ((ownership_path || fallback_path) && !functions_path) ||
 	    (strcmp(program_type, "SYSCALL") &&
-	     strcmp(program_type, "RAW_TRACEPOINT"))) return 2;
+	     strcmp(program_type, "RAW_TRACEPOINT") &&
+	     strcmp(program_type, "TRACING"))) return 2;
 	max_entries = strtoul(argv[5], &end, 10);
 	if (!*argv[5] || *end || !max_entries || max_entries > 256) return 2;
 	btf = btf__parse_elf(argv[1], NULL);
