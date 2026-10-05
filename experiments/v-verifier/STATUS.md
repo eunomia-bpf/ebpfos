@@ -1,4 +1,38 @@
-# Verifier rejection lane, 2026-10-04
+# Verifier rejection lane, 2026-10-05
+
+## BTF field recovery and current pinned census (2026-10-05)
+
+A controlled generic LLVM field-recovery trial on all **101 class (a)** roots
+compiled **100 / admitted 0**. It recovered 32 constant byte-offset fields in
+nine scalar-cluster roots, but all executable sections remained byte-identical
+to the typed control. Both variants finish at **21 (a), 37 (b), 42 (c), and
+one codegen failure**. The ineffective pass is not integrated; type recovery
+remains unresolved. A 100,000-input native fixture and real four-vCPU KVM
+loads are retained. See the [trial report](TYPE-FIELD-RECOVERY.md) and
+[per-root comparison](type-field-recovery-20261005.tsv).
+
+The terminal parser now preserves six missing typed-entry BTF causes rather
+than generic load-cleanup messages (`3faf4674`, three regressions pass).
+These are pre-verifier class (c) failures. The stock checker is unchanged.
+
+A complete fresh reload of M2's **892-object** accumulated selection admits
+**222**, with zero changed verdicts: **(a)/(b)/(c) 101/57/512** across 670
+rejected objects. The [current decision table](cut-decision-table-pinned892-222-20261005.tsv)
+includes actual typed candidate diagnostics. Relative to the prior 891/221
+selection, M2 adds a readonly `kernel_fpu_end` rejection and the map-only
+`mm_free_global_asid` admission. V adds zero source-bearing admissions and
+zero composed execution. The source audit splits 222 admissions into 115
+source-bearing entries and 107 probes; it is not full native-argument proof.
+
+A shared loader change caused six pre-boot link failures against frozen
+libbpf. Their failures are retained; snapshotting the original harness and
+loader source let all six batches complete. Every completed guest prints
+`F_GUEST_END` before the existing exit-helper `ioperm` failure and init panic.
+Raw evidence: `results/v-type-flow-20261005.tar.gz`. Completed build outputs
+were compressed and disposable guest filesystem copies removed. The 30
+previous focused form retries remain repaired; 88 first-form failures still
+exist in the frozen selection. **End counts: 892 compiled / 222 admitted;
+(a)/(b)/(c) 101/57/512. V type and composed gains: 0.**
 
 ## Compiler form integration and fresh pinned census (2026-10-05)
 
