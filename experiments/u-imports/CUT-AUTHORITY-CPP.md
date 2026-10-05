@@ -144,3 +144,22 @@ changing that 1/2 build result. Raw:
 no guest admission or composed execution was run. The last full unified
 checkpoint remains 369 built with admission and composition unmeasured;
 historical exact-image cut remains 891 compiled / 224 admitted.
+
+The cut now resolves every indirect inventory target through its ordinary
+native/import decision. Previously it visited only source-backed fallback
+targets, so a declaration used solely through a callback could be absent
+from `bindings.tsv` and therefore from generated kfunc authority. The LLVM
+fixture checks that a permitted indirect declaration is recorded as a
+native candidate, while a denied source-less declaration blocks its root.
+Static-call `__SCT__` trampolines remain lane I key resolutions and are not
+treated as native imports; their target inventory is still visited.
+
+On three matching-image BusyBox roots, the provisional C++ authority report
+grew from **2 to 51 import candidates**. Both versions built **1/3 objects**:
+`rw_verify_area` built, while `notifier_call_chain` and `filp_flush` stopped
+at an unavailable source-less target after the authoritative cut. The new
+first unavailable target is `arch_bpf_timed_may_goto`. Raw before/after:
+`results/u-indirect-authority-20261005/{round-before,round-final}/`.
+This closes a manifest omission; it does not establish a compilation or
+admission gain. The latest full unified checkpoint remains 369 built, with
+stock admission and composed execution unmeasured.

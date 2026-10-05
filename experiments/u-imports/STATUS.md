@@ -30,6 +30,9 @@
   emits C++ field load tables. A two-root raw-hook build yielded 1 object;
   denied root closure work fell 35,004 to 1,174 definitions. Raw:
   `results/u-authorized-unified-20261005/round-short/`.
+- Indirect declarations now enter C++ import resolution; a three-root image
+  check found 51 candidates versus 2, with 1/3 built in both versions. Raw:
+  `results/u-indirect-authority-20261005/`.
 - Full unified checkpoint is 369 built, with admitted/composed unmeasured;
   historical exact-image cut is 891/224. Next: install generated registration
   in the matching kernel image and measure the full direct-entry KVM round.

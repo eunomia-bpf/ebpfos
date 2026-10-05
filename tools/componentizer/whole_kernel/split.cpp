@@ -306,15 +306,20 @@ struct Closure {
       if (!unavailableImports.empty()) return;
       auto *record = cast<MDNode>(inventory->getOperand(i));
       StringRef name = cast<MDString>(record->getOperand(0))->getString();
+      // Lane I expands these static-call trampolines through the key's
+      // recorded target inventory. They are not native import candidates.
+      if (name.starts_with("__SCT__")) continue;
       Function *target = module->getFunction(name);
-      if (!target || target->isDeclaration() ||
-          !nativeAddresses->count(name.str())) continue;
-      if (!nativeBtfFunctions->count(name.str()) ||
-          (WideAbiFallback && target->arg_size() > 5) ||
-          verifiedProviders->count(name.str()) ||
-          deniedNativeImports->count(name.str()) ||
-          (authorityPermitted && !authorityPermitted->count(name.str())))
-        visitFunction(target);
+      if (!target) continue;
+      // An inventory target is callable even when no direct call names it.
+      // Feed it through the same cut and authority decision as a direct
+      // callee, including declarations and definitions without a native
+      // image address. A declaration absent from that image has no binding.
+      if (target->isDeclaration() && !nativeAddresses->count(name.str())) {
+        unavailableImports.insert(target);
+        return;
+      }
+      visitFunction(target);
     }
   }
 };
@@ -350,6 +355,8 @@ static std::unique_ptr<Module> slice(
     Module &source, Closure &closure,
     const std::map<std::string, uint64_t> &nativeAddresses) {
   DenseSet<const GlobalValue *> references = closure.globals;
+  for (const Function *native : closure.nativeImports)
+    references.insert(native);
   DenseSet<const GlobalValue *> instructionReferences;
   DenseSet<const Metadata *> metadataSeen;
   SmallVector<std::pair<unsigned, MDNode *>, 8> attachments;

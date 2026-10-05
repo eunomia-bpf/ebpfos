@@ -11,8 +11,12 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def run(*args, env=None):
-    return subprocess.run([str(arg) for arg in args], check=True, text=True,
-                          capture_output=True, env=env)
+    try:
+        return subprocess.run([str(arg) for arg in args], check=True, text=True,
+                              capture_output=True, env=env)
+    except subprocess.CalledProcessError as error:
+        print(error.stderr)
+        raise
 
 
 def main():
@@ -302,6 +306,42 @@ static __attribute__((noinline)) int native(int x) { return x + 7; }
         assert "define internal i32 @native" in provider_body
         assert "native\tcompiled_export" in (
             provider_folder / "bindings.tsv").read_text()
+        # An indirect inventory can name a declaration with no source body.
+        # It must enter the import manifest, then obey the generated authority.
+        source.write_text('''
+typedef int (*callback_type)(int);
+extern int imported(int);
+callback_type callback = imported;
+int root(int x) { return callback(x); }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        run("opt", "-load-pass-plugin=" + str(indirect),
+            "-passes=ebpfos-indirect-candidates,verify", ir, "-o", annotated)
+        ir = annotated
+        addresses.write_text("imported ffffffff81001000\n")
+        btf.write_text("imported\n")
+        allowed_folder = out / "indirect-declaration-allowed"
+        run(split, "--input", ir, "--out", allowed_folder, "--count=1",
+            "--cut-native-callees", "--native-addresses", addresses,
+            "--native-btf-functions", btf)
+        allowed_rows = list(csv.DictReader(
+            (allowed_folder / "functions.tsv").open(), delimiter="\t"))
+        assert allowed_rows[0]["native_imports"] == "1"
+        assert "imported\tnative_candidate" in (
+            allowed_folder / "bindings.tsv").read_text()
+        authority.write_text("symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n"
+                             "imported\t1\t1\tdeferred_capacity\t0\t0\t0\n")
+        denied_folder = out / "indirect-declaration-denied"
+        run(split, "--input", ir, "--out", denied_folder, "--count=1",
+            "--cut-native-callees", "--native-addresses", addresses,
+            "--native-btf-functions", btf,
+            "--native-authority-report", authority)
+        denied_rows = list(csv.DictReader(
+            (denied_folder / "functions.tsv").open(), delimiter="\t"))
+        assert denied_rows[0]["unit"] == ""
+        assert "imported\tunavailable_native_import" in (
+            denied_folder / "bindings.tsv").read_text()
         print("closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass")
 
 
