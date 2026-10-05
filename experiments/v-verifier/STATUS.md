@@ -1,5 +1,26 @@
 # Verifier rejection lane, 2026-10-05
 
+## Exact native pointer identity at the entry (2026-10-05)
+
+A C++ trial extends checked native-context lowering to arguments whose
+native struct name is ambiguous at a global BPF call. Both fresh KVM arms
+compile 73 and admit nine. Classes move **24/17/23 to 7/20/37**, with no gain
+or loss. Sixteen candidate loads need the L1 scalar result service absent
+from this pinned image; some others reach readonly, scalar-field or enclosing
+allocation failures in their real private bodies. The result contract is
+preserved. All 26 converted objects have a real context export and static
+body BTF; final C++ entry validation passes. Eleven entry tests pass, and
+both form audits find zero invalid forms. Four guests supply 146 complete
+loads and eighteen positive admission FDs. The ineffective rule and fixture
+are reverted. See [report](BTF-NATIVE-CONTEXT.md) and
+[comparison](btf-native-context-20261005.tsv).
+
+Raw: `results/v-btf-context-20261005.tar.xz`.
+**End counts: fresh control 73/9, classes 24/17/23; reverted trial 73/9,
+(a)/(b)/(c) 7/20/37. Retained full cut 784 compiled / 9 accepted, classes
+24/17/734, including 711 BTF-resolution failures; not reloaded here.
+Composed execution unmeasured; V composed gain 0.**
+
 ## Equivalent native BTF record trial (2026-10-05)
 
 A generic C++ call-contract guard accepts duplicate native record names only
