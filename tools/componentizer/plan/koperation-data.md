@@ -264,11 +264,11 @@ without extending it or inferring rules from assembly text. Optional
 `--recorded-koperations` supplies saved metadata; `--ready-record` consumes
 the C++ inventory's exact per-site readiness rows. A repeated unbound site
 still blocks its function even when another occurrence of that form is ready.
-This report emits diagnostics only. The standard `run-current.sh` launcher
-passes its recorded source table unchanged to the pinned whole-kernel driver,
-which snapshots the C++ lifter and emits KOperation data itself. It no longer
-retrieves the deleted generator, applies Python effect rules or builds a
-Python-generated lowering table.
+This report emits diagnostics only. BusyBox execution uses the
+[unified real-entry pipeline](../../../runtime/UNIFIED.md), which snapshots
+the C++ lifter and emits KOperation data itself. The old M2 census launcher
+and historical Python-driver adapters are retired; completed census results
+remain historical comparisons.
 
 The indirect frozen-pipeline adapter also launches the C++ data pass when its
 snapshot contains `koperation_data.h`. Its compiler-driver handoff uses named

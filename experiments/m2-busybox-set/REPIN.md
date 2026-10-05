@@ -72,6 +72,30 @@ Raw results/m2-array-pin-round-20261005.tar.gz contains native image identities,
 commands, frozen inputs, stock/composed wire logs and independent reports.
 No large IR/image in results. Removed Python paths0/82; none restored or used.
 
+### Current runner; census entry points retired
+
+Prepare the committed C++ recipe with `runtime/prepare_unified.py`, selecting
+this directory's `canonical.json` via `--canonical-manifest`. Its prepared
+recipe freezes the matching cohort, native ABI and compiler revision. Run:
+
+```sh
+python3 runtime/run_native_round.py --config CONFIG --work WORK --out RAW
+```
+
+That orchestrator builds real entries once, obtains actual runtime metadata,
+loads every emitted object on the stock verifier and composes every admission.
+`--report-only` replays completed logs; it creates no execution claim.
+
+The obsolete `run-current.sh`, `load-frozen.py` and `run-committed-driver.py`
+are removed. The former census path imported the deleted Python ELF export
+normalizer and executed a historical Python driver. No removed generator was
+restored or called while retiring these adapters. Recorded census comparisons
+remain in history; they are not runnable substitutes for the unified pipeline.
+This deletion changes no object, admission or composed measurement:0/0/0.
+54 unified-report tests and the remaining saved-frontier report test pass.
+Raw results/m2-retire-census-20261005.tar.gz records the dependency, snapshots
+and cited latest results; it contains no image or IR.
+
 ### Stable compiler failure clusters
 
 M2's report adapter groups the observed last LLVM stack-trace lines without

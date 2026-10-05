@@ -31,5 +31,7 @@ Full 761-object unchanged-byte control on canonical image: 18 admitted /3 resolv
 
 Report replay groups six LLVM stack-trace tails, three dynamic-stack failures and three invalid no_cfi records across temporary paths/addresses. 54 reporting tests pass; all per-root outcomes and stage totals identical, compiled/admitted/running delta 0/0/0. Raw `results/m2-stable-clusters-20261005.tar.gz`; original KVM evidence `results/m2-array-pin-round-20261005.tar.gz`. No new guest claimed. Removed Python paths present 0/82; none restored/copied/called.
 
+Retired old census launcher and two historical Python-driver/load adapters: they still referenced deleted ELF-processing helpers. Unified runner is `runtime/run_native_round.py`; recorded comparisons only. 54 unified-report and one saved-frontier test pass; deletion delta compiled/admitted/composed 0/0/0. Raw `results/m2-retire-census-20261005.tar.gz`.
+
 Arena compat isolates, not verifies. [Handoff and next step](REPIN.md): lane I's fresh canonical unified round is building its instrumented native image; later outcomes pending. [Round history](../../docs/history/m2-busybox-unified-rounds.md). One owned active kernel build; completed evidence compressed, images/IR only on PVC.
 <!-- UNIFIED_ROUND_END -->

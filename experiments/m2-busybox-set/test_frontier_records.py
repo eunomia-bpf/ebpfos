@@ -2,8 +2,6 @@
 """Saved frontier reports need no deleted generator or source classifier."""
 import base64
 import csv
-import json
-import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -23,60 +21,6 @@ def write_tsv(path, fields, rows):
 
 
 class FrontierTest(unittest.TestCase):
-    def test_launcher_passes_the_saved_table_to_the_driver(self):
-        # Diagnostic orchestration only: no compiler/verifier execution claim.
-        # The removed generator step previously prevented this handoff.
-        with tempfile.TemporaryDirectory(prefix='m2-table-handoff-') as temp:
-            root = Path(temp)
-            lane = root/'experiments/m2-busybox-set'
-            whole = root/'tools/componentizer/whole_kernel'
-            lane.mkdir(parents=True)
-            whole.mkdir(parents=True)
-            (lane/'canonical.json').write_text(json.dumps({
-                'native_addresses': '', 'koperation_ids': '', 'libbpf_static': ''}))
-            (lane/'canonical.py').write_text('''
-from pathlib import Path
-import sys
-Path(sys.argv[sys.argv.index('--functions-out')+1]).write_text('fixture\\n')
-''')
-            (lane/'run-committed-driver.py').write_text('''
-from pathlib import Path
-import json, sys
-out = Path(sys.argv[sys.argv.index('--out')+1])
-(out/'driver-args.json').write_text(json.dumps(sys.argv[1:]))
-''')
-            (whole/'select_btf_retry.py').write_text('''
-from pathlib import Path
-import sys
-Path(sys.argv[-1]).write_text('')
-''')
-            (lane/'audit-source-bodies.py').write_text('''
-from pathlib import Path
-import sys
-Path(sys.argv[sys.argv.index('--output')+1]).write_text('')
-''')
-            table = root/'table.tsv'
-            table.write_text('saved input table\n')
-            pairs = root/'pairs.tsv'
-            pairs.write_text('saved pairs\n')
-            out = root/'out'
-            env = {key:value for key,value in os.environ.items()
-                   if not key.startswith('M2_')}
-            env.update(M2_RUN_CURRENT_ROOT=str(root), M2_CUT_NATIVE_CALLEES='0',
-                       M2_SECTION_CONVENTIONS='0', M2_PASS_REVISION='cpp-snapshot',
-                       M2_DRIVER_REVISION='cpp-driver', M2_ROOT_REVISION='cpp-root')
-            result = subprocess.run(['sh', str(HERE/'run-current.sh'), 'source.bc',
-                                     'image.bzImage', str(pairs), str(table), str(out)],
-                                    env=env, capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            args = json.loads((out/'driver-args.json').read_text())
-            self.assertEqual(args[0], 'cpp-driver')
-            selected = Path(args[args.index('--p-table')+1])
-            self.assertEqual(selected, out/'source-p-table.tsv')
-            self.assertEqual(selected.read_bytes(), table.read_bytes())
-            self.assertEqual(args[args.index('--pass-revision')+1], 'cpp-snapshot')
-            self.assertFalse((out/'ready-koperations').exists())
-
     def test_saved_metadata_and_per_site_readiness(self):
         with tempfile.TemporaryDirectory(prefix='frontier-records-') as temp:
             root = Path(temp)

@@ -2647,3 +2647,30 @@ native build retained; no duplicate build or VM, completed evidence compressed.
 Arena compat isolates,not verifies. Raw results/m2-stable-clusters-20261005.tar.gz
 retains frozen canonical/source inputs, original stock/composed wire logs,
 before/after reports, commands, classifier counts and row-preservation checks.
+
+## M2 retires obsolete census entry points (2026-10-05)
+
+A read-only dependency audit found retained M2 census entry points still
+reaching deleted product helpers: load-frozen.py imported normalize_map_exports
+and executed a whole-kernel Python driver from git history; run-current.sh
+called that loader and run-committed-driver.py. The three clean, unused legacy
+entry files are deleted, along with the obsolete mocked-launcher test. No
+deleted generator was restored/copied/called, and no historical driver ran.
+The remaining saved-table frontier report test passes;54 unified report tests
+pass. Current KOperation documentation and R/I/S/P/U/Q/V/LK handoff point to
+the committed C++ real-entry pipeline and runtime/run_native_round.py.
+
+Current kernel remains dd9ff6c42 with dirty concurrent L1 work excluded. The
+complete-array canonical pin remains1,062 roots/119,085 events; no redundant
+image build or trace is needed. I's fresh matching cohort native image build
+has finished; its full compile/stock/composed round continues. No unfinished
+round earns execution credit. Latest completed oracle remains16/1,009 clean,
+761 compiled/18 admitted,17 exercised/2,099 calls,17 counted fallback calls,
+identical BusyBox output/divergence-1. Current same-object array-pin load remains
+761/18,resolve3/verifier-load740. Removing obsolete entry points has measured
+compiled/admitted/composed movement0/0/0; no new KVM execution is claimed.
+
+Raw results/m2-retire-census-20261005.tar.gz retains the dependency audit,
+tests, canonical manifest, restored-path snapshot0/82 and cited latest results.
+One active owned kernel build remains; completed own evidence compressed,
+large images/IR only on PVC. Arena compat isolates,not verifies.
