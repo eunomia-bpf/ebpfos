@@ -47,10 +47,29 @@ def diagnostic(log, error):
 def compiler_environment(cfg):
     env = {**os.environ, **cfg.get('env', {})}
     if cfg.get('kop_ids'):
+        # A frozen table is authoritative, including omitted descriptors.
+        # Do not borrow optional IDs from another image's environment.
+        env = {key: value for key, value in env.items()
+               if not (key.startswith('P_X86_KOP_') and key.endswith('_BTF_ID'))}
         with Path(cfg['kop_ids']).open(newline='') as stream:
             for name, value in csv.reader(stream, delimiter='\t'):
                 env['P_X86_KOP_' + name.upper() + '_BTF_ID'] = value
     return env
+
+
+def prepare_koperation_data(cfg, out):
+    """Ask the configured C++ lifter to emit its L1 data and MC manifests."""
+    lifter = cfg.get('lowering', {}).get('lifter')
+    if not lifter:
+        return cfg
+    data = out / 'koperation-data'
+    env = compiler_environment(cfg)
+    env.pop('P_X86_KOP_CANDIDATES', None)
+    env['P_X86_KOP_DATA_OUT'] = str(data)
+    execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + lifter,
+             '-passes=p-x86-koperation-data,verify', '-disable-output', cfg['input']],
+            out / 'koperation-data.log', env, cfg.get('extract_timeout', 900))
+    return {**cfg, 'koperation_data': str(data)}
 
 
 def lowering_steps(cfg):
@@ -306,6 +325,7 @@ def build_one(row, cfg, work, out):
 
 
 def build(cfg, work, out):
+    cfg = prepare_koperation_data(cfg, out)
     cfg = prepare_abi(cfg, work, out)
     # Native call-site compilation needs this same ABI dictionary and C++
     # recipe. Record effective compiler inputs, not a second code generator.

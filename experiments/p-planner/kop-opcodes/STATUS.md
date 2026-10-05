@@ -2000,3 +2000,41 @@ no fresh KVM run or full codegen/admission/composed census was claimed.
 Measured movement: **roots unblocked +0; no admission or composed-function
 gain established**. This landing repairs the canonical rerun preparation
 path without predicting additional source acceptance.
+
+## Unified builds emit the C++ KOperation data (2026-10-05)
+
+The unified runtime build compiled the C++ lifter but never invoked its data
+pass. It now runs `p-x86-koperation-data,verify` once through that configured
+plugin before entry ABI preparation and per-function codegen, retaining all
+headers/manifests and their directory in `compiler-config.json`. Python only
+orchestrates the compiler. A frozen `kop_ids` table also disables descriptor
+IDs inherited from the process or configuration environment when omitted
+from the table. No ID table is silently expanded and no removed generator
+was restored or called.
+
+The new real-tool host regression checks both omissions, including a stale
+RDSEED64 ID and a nonexistent candidate-report input. Its unified build
+emits all eleven pinned headers, one ordinary BPF object and an honest
+missing-source result for its second fixture name; admission/execution remain
+unmeasured. Eight existing pipeline tests also pass, with the ninth skipped
+because its optional lowering-plugin directory is absent. The new regression
+uses explicitly selected existing section/machine plugins and the retained
+C++ lifter from the previous batch.
+
+Canonical data generation through this unified preparation path reproduces
+all eleven recorded headers byte-for-byte on the pinned 1,031-root IR. Its
+frozen sixteen-ID input is retained. The unchanged development image
+(SHA-256 `2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`,
+Linux 7.1.8+) then executes the pointer/tag fixture using that emitted header:
+six positive programs pass the stock verifier, their JITs each contain the
+expected native sequence, and all 384 executions across four vCPUs pass.
+The four negative cases remain rejected. LLVM is 18.1.3. This is bounded
+primitive execution, not source-body substitution or a general proof.
+
+Raw compiler data, host tests, source snapshots and guest output:
+`results/q-kop-unified-data-20261005/`. The temporary image and VM filesystem
+were removed after the run. No compiler semantics, descriptor data or kernel
+code changed; no full codegen/admission/composed census was repeated.
+Measured movement: **roots unblocked +0; no admission or composed-function
+gain established**. The preceding canonical inventory and source acceptance
+results are unchanged.

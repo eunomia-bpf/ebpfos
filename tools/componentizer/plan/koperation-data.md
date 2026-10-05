@@ -287,3 +287,25 @@ from the table are disabled before inventory and lowering. Otherwise an
 environment variable left from a development image could enable an opcode
 whose descriptor is absent from the selected image. Without a supplied
 table, the driver's explicit environment-based binding interface is retained.
+
+Unified builds with `lowering.lifter` also invoke the C++ data pass once,
+before entry ABI preparation or per-function codegen. The headers and
+manifests live in the run's `koperation-data/`; `compiler-config.json` records
+that directory. A failed data pass stops preparation with its raw diagnostic.
+The frozen `kop_ids` table remains an input: it disables descriptor IDs
+inherited from the process or configuration environment when absent from
+that table. Builds without a supplied table retain explicit environment
+bindings. This step does not infer image IDs or expand a frozen table.
+
+The host integration regression runs after building the ordinary lowering
+and entry plugins:
+
+```sh
+UNIFIED_KOP_PLUGIN=PATH_TO_LIFTER \
+UNIFIED_KOP_LOWERING=PATH_TO_SECTIONS_AND_MACHINE_PLUGINS \
+  python3 runtime/test_unified_koperations.py
+```
+
+It runs the real C++ data and lowering passes, emits one ordinary BPF object,
+checks all eleven headers against the pinned C data, and keeps admission and
+execution unmeasured in its host summary.
