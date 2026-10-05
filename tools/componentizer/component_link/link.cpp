@@ -67,14 +67,56 @@ static bool storageABI(AttributeList attrs, unsigned index) {
   return false;
 }
 
+// Parsing cached units in one context gives identified structs distinct LLVM
+// identities. Check their complete IR shapes before the ordinary LLVM linker
+// remaps them; opaque pointers still say nothing about a pointee's contract.
+// BTF/type-version checks for component imports remain separate.
+static bool sameUnitType(Type *left, Type *right,
+                         std::set<std::pair<Type *, Type *>> &seen) {
+  if (left == right) return true;
+  if (left->getTypeID() != right->getTypeID()) return false;
+  if (!seen.emplace(left, right).second) return true;
+  if (auto *integer = dyn_cast<IntegerType>(left))
+    return integer->getBitWidth() == cast<IntegerType>(right)->getBitWidth();
+  if (auto *pointer = dyn_cast<PointerType>(left))
+    return pointer->getAddressSpace() == cast<PointerType>(right)->getAddressSpace();
+  if (auto *structure = dyn_cast<StructType>(left)) {
+    auto *other = cast<StructType>(right);
+    if (structure->isOpaque() || other->isOpaque() ||
+        structure->isPacked() != other->isPacked()) return false;
+  } else if (auto *array = dyn_cast<ArrayType>(left)) {
+    if (array->getNumElements() != cast<ArrayType>(right)->getNumElements()) return false;
+  } else if (auto *vector = dyn_cast<VectorType>(left)) {
+    if (vector->getElementCount() != cast<VectorType>(right)->getElementCount()) return false;
+  } else if (auto *function = dyn_cast<FunctionType>(left)) {
+    if (function->isVarArg() != cast<FunctionType>(right)->isVarArg()) return false;
+  } else {
+    // Primitive types are context-unique and were handled by pointer equality.
+    // Do not guess layouts for target-specific extension types.
+    return false;
+  }
+  if (left->getNumContainedTypes() != right->getNumContainedTypes()) return false;
+  for (unsigned i = 0; i < left->getNumContainedTypes(); ++i)
+    if (!sameUnitType(left->getContainedType(i), right->getContainedType(i), seen)) return false;
+  return true;
+}
+
 // Type equality alone misses extension and compiler-owned argument storage.
 static bool sameABI(FunctionType *left, CallingConv::ID cc, AttributeList attrs,
-                    const Function &right) {
-  if (left != right.getFunctionType() || cc != right.getCallingConv()) return false;
+                    const Function &right, bool separateUnits = false) {
+  std::set<std::pair<Type *, Type *>> seen;
+  auto sameType = [&](Type *a, Type *b) {
+    return a == b || (separateUnits && sameUnitType(a, b, seen));
+  };
+  if (!sameType(left, right.getFunctionType()) || cc != right.getCallingConv()) return false;
   for (unsigned index = AttributeList::ReturnIndex; index <= left->getNumParams(); ++index) {
-    for (auto kind : ABIAttributes)
-      if (attrs.getAttributeAtIndex(index, kind) !=
-          right.getAttributes().getAttributeAtIndex(index, kind)) return false;
+    for (auto kind : ABIAttributes) {
+      auto a = attrs.getAttributeAtIndex(index, kind);
+      auto b = right.getAttributes().getAttributeAtIndex(index, kind);
+      if (a == b) continue;
+      if (!a.isTypeAttribute() || !b.isTypeAttribute() ||
+          !sameType(a.getValueAsType(), b.getValueAsType())) return false;
+    }
     if ((storageABI(attrs, index) || storageABI(right.getAttributes(), index)) &&
         attrs.getAttributeAtIndex(index, Attribute::Alignment) !=
           right.getAttributes().getAttributeAtIndex(index, Attribute::Alignment)) return false;
@@ -1024,7 +1066,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       if (result)
         if (auto *previous = result->getFunction(function.getName()))
           if (!sameABI(function.getFunctionType(), function.getCallingConv(),
-                       function.getAttributes(), *previous)) {
+                       function.getAttributes(), *previous, true)) {
             errs() << "component unit ABI mismatch: " << function.getName() << '\n'; return nullptr;
           }
     for (GlobalVariable &global : unit->globals()) {

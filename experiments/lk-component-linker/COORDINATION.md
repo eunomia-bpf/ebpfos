@@ -3,6 +3,24 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**U/I/R aggregate-unit handoff (2026-10-05):** separately parsed cached units
+previously refused identical Clang `byval` signatures because their identified
+structs had distinct LLVM identities. Unit assembly now compares IR type shapes
+and typed storage attributes before LLVM's normal merge. Actual U-cut calls
+restore to local members after that merge; extension, storage alignment and
+calling-convention checks remain intact. This does not relax BTF/type versions,
+recover opaque-pointer pointee contracts, or change verifier rules.
+
+Twenty native host result cases pass, including actual C++ U cuts; changed field,
+packing and size controls refuse. Existing import ABI and compiled-entry unit
+tests pass. Raw `results/lk-cpp-unit-types-20261005/`. One initial negative-test
+packing change had no IR layout difference and was corrected to a padded shape;
+it is a harness correction, not an additional compiler defect. No removed
+generator restored/called. No fresh KVM programs, admissions or costs measured;
+full canonical composed count remains unmeasured. Latest retained scalar fixture:
+2 active/6 cumulative programs, 3 global/0 static admitted members, duplication
+4/3; body-inclusive native/owned/borrowed 2.77/18.75/18.48 ns, BusyBox composed 0.
+
 **U/I/R import ABI handoff (2026-10-05):** cross-component calls now use the
 same LLVM ABI comparison as static members, including storage alignment for
 byval/sret/byref/inalloca/preallocated arguments. Recreated cut declarations

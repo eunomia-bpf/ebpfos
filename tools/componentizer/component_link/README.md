@@ -125,6 +125,14 @@ binding path. Identical constant data can merge; duplicate writable definitions
 are refused until state binding is supplied. This stage does not rebind native
 state or produce a second entry wrapper.
 
+Identified structs parsed from separate cached units have different LLVM type
+identities. Before LLVM's normal type remapping, unit ABI comparison checks their
+IR shapes, including nested fields, packing, array/vector dimensions and typed
+storage attributes such as `byval`. Equivalent aggregate arguments can therefore
+link; changed layouts, calling conventions, extension attributes and storage
+alignment still refuse. This is an IR ABI comparison, not recovery of pointee
+contracts from opaque pointers or a replacement for BTF/type-version matching.
+
 Resolved component calls also compare their actual LLVM calling ABI with the
 import declaration: sign/zero extension, register and compiler-owned argument
 storage attributes, including storage alignment. BTF type/version matching does

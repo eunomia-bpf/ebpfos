@@ -6,6 +6,31 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Merge equivalent aggregate unit ABIs (2026-10-05)
+
+Clang-generated units with the same `byval(struct payload)` signature previously
+failed `component unit ABI mismatch: shared`: parsing each unit in one LLVM
+context creates distinct identified-struct identities. The C++ linker now checks
+their complete IR shapes and typed storage attributes before ordinary LLVM type
+remapping. Fields, packing, dimensions, calling conventions, extension attributes
+and storage alignment still have to match. Import BTF/type-version checks and
+stock verifier semantics are unchanged; opaque pointers supply no pointee proof.
+
+LLVM/Clang 18.1.3 host controls pass twenty native-result cases across source units
+and actual C++ U-cut units. Cut aggregate calls restore to local members. Different
+field widths, packing and size refuse; existing import ABI and compiled-entry
+unit controls pass. Raw `results/lk-cpp-unit-types-20261005/`. The first packing
+negative used three longs with no removable padding and did not change the IR
+ABI; the corrected test uses a padded struct. This harness correction and the
+original identity rejection are retained separately. No removed generator or
+source/IR regex product path was used.
+
+**No fresh KVM programs loaded; admissions and costs not remeasured; full linked
+BusyBox composed count unmeasured.** Latest retained scalar fixture: 2 active/6
+cumulative programs, 3 admitted/executed global members (0 static), duplication
+4/3; TSC body-inclusive native/owned/borrowed costs 2.77/18.75/18.48 ns, BusyBox
+composed 0. This host fix establishes no canonical running-count gain.
+
 ## Preserve import calling ABIs (2026-10-05)
 
 Code inspection found that cross-component cut binding compared LLVM function
