@@ -568,3 +568,103 @@ handoff adds JSON metadata, not Python code production. Raw recipe, compiler
 versions, complete tables and assertions: `results/m2-unified-mc-round-20261005/`.
 Stock admission, canonical composed count and execution delta remain null;
 matching all-function native bridges and the guest command are not configured.
+
+## 2026-10-05: completed callback-cut comparison
+
+U's completed `results/u-callback-cut-20261005/final-build/` table was frozen
+with its cut inventory, bindings and producer configuration under
+`results/m2-unified-btf-callback-20261005/u-callback/`. The callback candidate
+pass landed in `60259237`; this comparison consumes recorded tables only.
+It contains all 1,031 canonical roots: **13 candidates, 843 extraction,
+168 entry, six codegen and one lower failure**, identical to the preceding
+M2 scalar recipe. The gained and lost candidate sets are empty; normalized
+first outcomes are unchanged for all roots. No admission or execution is inferred.
+
+The callee inventory changes: `arch_bpf_timed_may_goto` **808 → 0** and
+`write_ibpb` **31 → 839**; `asm_load_gs_index` and
+`blake2s_compress_avx512` remain two roots each. This exposes the next import
+blocker without unblocking a root. Full table assertions and the hub join
+are recorded in `u-callback/comparison.log` and `u-callback/report/`.
+
+## 43b8d6082beb
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (843) | 843 |
+| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+| codegen | register_constraint_output:{rsp} (4); <inline asm>:1:2: error: invalid register/token name (3) | 7 |
+| Pending guest | Compiler candidate; no guest outcome | 13 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 839 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-btf-callback-20261005/report/import-hubs.tsv`.
+
+Compiler checkpoint `43b8d6082beb`; raw `results/m2-unified-btf-callback-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-mc-round-20261005/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 1; roots pending comparison 0; raw `results/m2-unified-btf-callback-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-btf-callback-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-btf-callback-20261005/report/summary.json`, `results/m2-unified-btf-callback-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+## 5d4bf5c6edb3
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (843) | 843 |
+| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+| codegen | register_constraint_output:{rsp} (4); <inline asm>:1:2: error: invalid register/token name (3) | 7 |
+| Pending guest | Compiler candidate; no guest outcome | 13 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 839 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-btf-callback-20261005/p-loops/report/import-hubs.tsv`.
+
+Compiler checkpoint `5d4bf5c6edb3`; raw `results/m2-unified-btf-callback-20261005/p-loops/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-btf-callback-20261005/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-btf-callback-20261005/p-loops/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-btf-callback-20261005/p-loops/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-btf-callback-20261005/p-loops/report/summary.json`, `results/m2-unified-btf-callback-20261005/p-loops/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+### Recipe and scope for these two rounds
+
+The first full extraction/build uses committed C++ and orchestration source
+`43b8d608`, explicitly selects the scalar RAW_TRACEPOINT slot entry, and runs
+V's matching-BTF recovery before entry and after dispatch. Compiler versions,
+configuration, cut records, 13 candidate objects and comparison assertions are
+under `results/m2-unified-btf-callback-20261005/`. Relative to `b41c913a`,
+`fpu_flush_thread` moves from a broken-PHI lowering failure to a `{rsp}`
+codegen failure. The candidate set is unchanged. The combined recipe includes
+new section/callback/machine and BTF changes; this is not an isolated BTF effect.
+
+The second full build reuses that extraction and changes only the loop pass
+and its header to `5d4bf5c6`. All other passes remain at `43b8d608`.
+It again has all 1,031 roots, 13 candidates and identical first outcomes.
+There is no count gain from this P update on the current scalar recipe.
+The C++ program-entry reports survive for exactly the 13 emitted objects
+in both arms. The 4,880 native authority rows contain zero registered typed
+imports for this program type; they are compiler authority diagnostics,
+not a verifier rejection count.
+
+The actual guest handoff fails before execution with
+`direct-entry guest runner not configured`; raw `guest-unavailable.log`.
+Admission, running, exercised calls, output equality and execution deltas
+remain unmeasured. I's generalized typed-export/native-binding landing
+`7e2fd63b` occurred while these runs were active; its full build is still in
+progress and its documented L1 lease API is pending. It is not included in
+these scalar recipes and is the next measurement input.

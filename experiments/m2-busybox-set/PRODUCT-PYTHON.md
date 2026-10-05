@@ -174,3 +174,14 @@ report handoff in the inspected runtime updates remain orchestration:
 C++ emits the program contracts; Python records JSON and passes paths to the
 loader. No source/IR regular-expression generator reappeared in those updates,
 and no removed generator was restored, copied or called for this measurement.
+
+The BTF/callback round at compiler source `43b8d608` and paired loop-pass
+update `5d4bf5c6` find **0/82** deleted Python paths present; raw
+`results/m2-unified-btf-callback-20261005/{python-start,report/python,p-loops/report/python}/`.
+Both runs use committed orchestration, invoke C++ passes and reuse one IR
+work directory. Preparation copies complete committed C++ sources without
+parsing source/IR. The new indirect adapter invokes the C++ KOperation data
+pass and joins saved report tables; it was inspected, not invoked by M2.
+The typed-export/native-binding additions are C++; their Python files create
+test fixtures only. No removed generator was restored, copied or called,
+and no product Python reappearance was found in the inspected updates.
