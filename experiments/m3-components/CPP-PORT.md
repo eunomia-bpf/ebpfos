@@ -880,3 +880,38 @@ copy added. No retired Python generator was restored or invoked. This
 static refresh measures no compiler admission or unified running gain.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing changed native imports: 636e (2026-10-05)
+
+The canonical pin moved to `20261005-636e0e8a3`, with 990 measured
+functions. C++ builds and complete whole-IR ownership, ops inventory,
+discovery and field publication passed against matching IR/BTF/ELF.
+All layout hash sets and image-local type bindings are unchanged. One
+component record changes: `ebpfos_step_scope` gains typed native imports
+for `_raw_spin_lock` and `_raw_spin_unlock`, including the `raw_spinlock`
+layout version. The generated component delta retains the exact contracts.
+This publishes the updated product manifest for U/LK; compiler source is
+unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-636e-20261005
+```
+
+Components remain **1,608** (1,114 single-source candidates, 484 shared or
+unresolved, 10 table-only), median/max members **2/769**. Typed/unresolved
+cross-component imports remain **17,130/190**; bound tables **994**
+(**990** typed), unassigned/tied **1,633**. BusyBox assignments move
+**599/1,062→567/990** (-32 across measured image cohorts), with **243**
+multi-component and **423** unassigned functions. Field publication remains
+**9,740 rows**, **6,460 owner candidates**, **2,406 ambiguous**, and
+**874 without writers**. The audit matches all 990 measured names and
+verifies zero ambiguous rows with selected owners.
+
+Raw logs, captured pin/list, audit and component delta are archived in
+`results/m3-census-636e-20261005.tar.gz`. Only the two retained M3 build
+directories are reused, with completed results compressed and no IR/image
+copy added. No retired Python generator was restored or invoked. This
+static refresh measures no compiler admission or unified running gain.
+Four-vCPU migration evidence remains historical; arena compatibility provides
+isolation, not verification.
