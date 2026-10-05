@@ -2085,3 +2085,44 @@ Raw reproduction, failed first attempt, final compiler/test output, paired
 reports, source snapshots and guest output:
 `results/q-kop-source-arch-20261005/`. The temporary image, VM filesystems and
 initramfs were removed after execution; paired form/readiness TSVs compressed.
+
+## Required ID names also come from the C++ emitter (2026-10-05)
+
+The remaining shell-owned descriptor list was the nine required baseline
+operations. `emitBtfBindings` now emits their `core-btf-bindings.tsv` alongside
+the optional MC-backed catalog. The discovery script reads that compiler
+metadata instead of containing its own operation names. The baseline's
+required-symbol lookup behavior is unchanged; no new ABI or verifier check
+was added. An older supplied optional manifest without the companion core
+file uses the C++ bootstrap's core list and retains its original optional
+manifest. The [P/Q note](../../../tools/componentizer/plan/koperation-data.md)
+documents both files and this compatibility path.
+
+All nineteen generator tests and the real whole-kernel preparation and
+unified-build regressions pass. New pass-based discovery, bootstrap discovery
+and discovery with the preceding recorded manifest all reproduce the same
+29 matching-image IDs byte-for-byte. The eleven runtime headers and optional
+binding manifest are unchanged. The new core file contains nine rows.
+Python still only orchestrates tools, reports or tests; no removed generator
+was restored, copied or called.
+
+The pointer/tag fixture consumes IDs from this preparation path in real
+four-vCPU KVM. Six positive programs pass the stock verifier and have the
+expected native sequences; all 384 executions pass. The four negative cases
+remain rejected (errno 13/13/13/22). The reused image is Linux 7.1.8+, SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`;
+LLVM is 18.1.3. This is bounded primitive execution, not source substitution
+or a general proof.
+
+Fresh inventory of the current 1,015-root matching cohort
+(`20261005-de109b8a1`) is compared with the preceding recorded inventory,
+using the same lowering table and ID set. Forms/readiness are identical:
+879 roots retain an unmapped form in their same-IR closure, 136 have none.
+No full codegen/admission/composed census was repeated. Measured movement:
+**roots unblocked +0; no admission or composed-function gain established**.
+No source lowering, native descriptor data or kernel code changed.
+
+Raw compiler/test output, emitted metadata, discovery comparisons, canonical
+reports and guest output: `results/q-kop-core-catalog-20261005/`.
+Temporary image, VM filesystem and initramfs were removed after execution;
+paired raw TSVs compressed.

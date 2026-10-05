@@ -503,6 +503,17 @@ inline void emitOpcodes(StringRef directory) {
 
 struct AtomicRecipe { StringRef name, meaning, assembly; };
 inline void emitPointerTagBtfBinding(raw_ostream &out);
+inline void emitCoreBtfBindings(StringRef directory) {
+  static const StringRef operations[] = {
+      "xadd64", "atomic64", "atomic32", "bit64", "compiler_barrier",
+      "tzcnt64", "load32", "current_task", "cmp_mask"};
+  std::string text;
+  raw_string_ostream out(text);
+  out << "operation\tdescriptor\n";
+  for (StringRef operation : operations)
+    out << operation << "\tbpf_ebpfos_kop_" << operation << '\n';
+  write(directory, "core-btf-bindings.tsv", text);
+}
 // Compiler-emitted descriptor/service bindings. The source binder still
 // establishes the recipe's requirement; a BTF match alone grants no scope.
 inline void emitBtfBindings(StringRef directory) {
@@ -525,6 +536,7 @@ inline void emitBtfBindings(StringRef directory) {
   }
   emitPointerTagBtfBinding(out);
   write(directory, "btf-bindings.tsv", text);
+  emitCoreBtfBindings(directory);
 }
 
 inline void emitAtomic(StringRef directory, unsigned bits) {

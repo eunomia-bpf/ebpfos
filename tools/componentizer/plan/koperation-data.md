@@ -158,6 +158,7 @@ Outputs replace the C-data generation from the three deleted Python tools:
 | `candidate-opcodes.tsv` (optional) | Bound MC identities and source readiness report |
 | `intrinsic-opcodes.tsv` | Actual module call sites, MC encoding, descriptor identity and remaining source requirement |
 | `btf-bindings.tsv` | 19 typed opcode descriptors and the pointer/tag descriptor, their MC encodings, proof services and ABIs for image-ID discovery |
+| `core-btf-bindings.tsv` | The nine required baseline descriptor names used by matching-image discovery |
 
 Existing semantic digests and descriptor layouts are retained for L1 ABI
 compatibility. KOperation expansion, stock verification and native JIT
@@ -279,8 +280,12 @@ sh tools/componentizer/plan/koperation_image_ids.sh MATCHING_BZIMAGE \
 
 Without the optional manifest argument, the script builds the small C++
 `koperation_bindings.cpp` bootstrap entry, which calls the same MC-backed
-emitter before a plugin exists. The nine core descriptor names remain the
-required baseline; optional opcode names and ABIs come from the catalog.
+emitter before a plugin exists. The nine required core descriptor names also
+come from its `core-btf-bindings.tsv`; the shell script contains no descriptor
+name list. A supplied older optional manifest without that companion file
+uses the current C++ bootstrap's core list while retaining the supplied
+optional manifest. Required-symbol lookup behavior is unchanged. Optional
+opcode names and ABIs come from `btf-bindings.tsv`.
 PAUSE uses that baseline's compiler-barrier hint variant. IRQ rows name the
 stock save/restore simulation services; their source scope/token requirements
 remain mandatory. A libbpf C reader matches the catalog's scalar/pointer
