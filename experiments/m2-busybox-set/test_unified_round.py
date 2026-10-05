@@ -159,6 +159,32 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertIn("Measurement retained", text)
         self.assertIsNone(summary["running"])
 
+    def test_stage_movement_does_not_turn_compiler_frontier_into_running_gain(self):
+        before, old_summary = REPORT["checkpoint"]([
+            row("void_root", "link", "LLVM ERROR: indirect fault entry must return integer status"),
+            row("candidate")], ["void_root", "candidate"])
+        after, summary = REPORT["checkpoint"]([
+            row("void_root", "codegen", "LLVM ERROR: Not supported instr: <MCInst 26>"),
+            row("candidate")], ["void_root", "candidate"])
+        changes, movement = REPORT["compare_rounds"](after, summary, before, old_summary)
+        self.assertEqual(movement["compiler_candidates_before"], 1)
+        self.assertEqual(movement["compiler_candidates_after"], 1)
+        self.assertIsNone(movement["running_delta"])
+        self.assertEqual([(r["function"], r["before_stage"], r["after_stage"])
+                          for r in changes], [("void_root", "link", "codegen")])
+        summary.update(movement=movement, previous_report="previous")
+        self.assertIn("compiler candidates 1 → 1", REPORT["render"](summary, "fixture", "raw"))
+        self.assertIn("execution unmeasured", REPORT["render"](summary, "fixture", "raw"))
+
+    def test_round_movement_keeps_partial_builds_unknown_and_cohorts_distinct(self):
+        before, old_summary = REPORT["checkpoint"]([], ["candidate"])
+        after, summary = REPORT["checkpoint"]([row("candidate")], ["candidate"])
+        _, movement = REPORT["compare_rounds"](after, summary, before, old_summary)
+        self.assertIsNone(movement["compiler_candidates_before"])
+        self.assertEqual(movement["compiler_candidates_after"], 1)
+        with self.assertRaisesRegex(ValueError, "same canonical cohort"):
+            REPORT["compare_rounds"](after, summary, [row("previous_image_root")], old_summary)
+
 
 if __name__ == "__main__":
     unittest.main()

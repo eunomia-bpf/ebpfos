@@ -7,15 +7,17 @@
 
 | First end-to-end stage | Leading failure classes | Functions |
 | --- | --- | ---: |
-| link | LLVM ERROR: indirect fault entry must return integer status (524) | 524 |
-| codegen | LLVM ERROR: Not supported instr: <MCInst 26> (386); call_argument_limit (27); register_constraint_output:{cx} (13); … | 464 |
+| codegen | LLVM ERROR: Not supported instr: <MCInst 26> (840); call_argument_limit (36); bpf_stack_limit (17); … | 986 |
 | entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (2) | 2 |
 | Pending guest | Compiler candidate; no guest outcome | 1 |
 
-Compiler checkpoint `ce362c672ea3`; raw `results/m2-unified-next-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+Compiler checkpoint `876825d79f0f`; raw `results/m2-unified-current-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
 
-**Python restoration flag:** 82/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-next-20261005/report/python/restored.tsv`.
-Full classes and per-function outcomes: `results/m2-unified-next-20261005/report/summary.json`, `results/m2-unified-next-20261005/report/end-to-end.tsv`.
+Compared with `results/m2-unified-next-20261005/report`: compiler candidates 1 → 1; running not comparable; execution unmeasured in at least one report. Changed first outcomes 524; raw `results/m2-unified-current-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-current-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-current-20261005/report/summary.json`, `results/m2-unified-current-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
@@ -25,7 +27,7 @@ Running means real BTF-generated entries checked in the same form that is instal
 
 The retired census and separate route totals are [historical diagnostics](../../docs/history/m2-busybox-two-pipeline-20261005.md). The interrupted census has no complete set or admission result. `record-round.py` now writes legacy diagnostics only to history.
 
-Works: compiler checkpoints retain all canonical roots and keep execution unmeasured; stock load and substitution failures remain distinct (13 host reporting tests). Each report now flags restored Python paths without gating measurement. Raw `results/m2-unified-next-20261005/`; host diagnostics are not admissions.
-Full compiler table covers all 1,031 roots; its sole candidate is `ktime_get_coarse_real_ts64_mg`. No cohort guest outcome or admission result exists yet. Producer raw `results/r-unified-native-abi-20261005/`; frozen measurement `results/m2-unified-restoration-20261005/`.
-[Product Python findings](PRODUCT-PYTHON.md): initial snapshot at `659bebb4` captures 82/82 restored paths (65 implementation names, 17 test names), including entry/C/ELF generators. Raw `results/m2-unified-next-20261005/python/`. Unified imports remain orchestration-only; presence does not establish use.
-Next: consume R's ongoing `results/r-unified-fentry-20261005/` full rerun and I's `516db4ad` typed-fault integration, then the L1 direct-entry KVM oracle. M2's overlapping rerun was stopped and marked incomplete; the complete table above remains unchanged. Arena compat provides isolation, not verification.
+Works: canonical round comparisons retain unknown build/execution counts and report first-stage movement (15 host reporting tests). Each report flags restored Python paths without gating measurement. Raw `results/m2-unified-current-20261005/`; host diagnostics are not admissions.
+I's completed typed-fault table (`516db4ad`, published `9bc3cb94`) covers all 1,031 roots: 522 previous link stops move to codegen and two to lowering. Compiler candidates stay 1; sole candidate `ktime_get_coarse_real_ts64_mg`. Producer raw `results/i-route-compiler-20261005/unified-typed-fault/`; frozen table `results/m2-unified-current-20261005/build.tsv`. No admission or execution gain is claimed.
+[Product Python findings](PRODUCT-PYTHON.md): 82/82 restored paths were captured at `659bebb4`; current report finds 0/82. Both snapshots remain under `results/m2-unified-next-20261005/` and `results/m2-unified-current-20261005/`. Unified imports remain orchestration-only; presence does not establish use.
+Next: consume R's ongoing `results/r-unified-fentry-20261005/` full rerun and I's entry-preserving `6d49966b` rerun, then the L1 direct-entry KVM oracle. S's context/u32 slot still lacks arbitrary native signatures and full typed results; see I's `COMPILER-PORT.md`. Arena compat provides isolation, not verification.

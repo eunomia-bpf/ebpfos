@@ -66,3 +66,22 @@ Compiler checkpoint `ce362c672ea3`; raw `results/m2-unified-next-20261005/report
 Full classes and per-function outcomes: `results/m2-unified-next-20261005/report/summary.json`, `results/m2-unified-next-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 
+## 876825d79f0f
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| codegen | LLVM ERROR: Not supported instr: <MCInst 26> (840); call_argument_limit (36); bpf_stack_limit (17); … | 986 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (2) | 2 |
+| Pending guest | Compiler candidate; no guest outcome | 1 |
+
+Compiler checkpoint `876825d79f0f`; raw `results/m2-unified-current-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-next-20261005/report`: compiler candidates 1 → 1; running not comparable; execution unmeasured in at least one report. Changed first outcomes 524; raw `results/m2-unified-current-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-current-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-current-20261005/report/summary.json`, `results/m2-unified-current-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+

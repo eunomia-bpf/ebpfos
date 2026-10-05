@@ -24,6 +24,11 @@ as classes. The build adapter does not translate the retired generator stages.
 Cluster reports group observed backend argument/return limits, stack limits,
 unsupported builtins and register constraints across paths and line numbers.
 The per-function table retains each concrete diagnostic unchanged.
+`--previous REPORT_DIRECTORY` compares first outcomes for the same canonical
+roots and writes `changes.tsv`. It reports compiler-candidate movement only
+when both compiler tables are complete, and running movement only when both
+reports have a measured execution result. A moved compiler failure is not an
+execution gain.
 The table has one row for every name in [canonical-executed.tsv](canonical-executed.tsv):
 
 | Column | Meaning |

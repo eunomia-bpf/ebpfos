@@ -88,3 +88,10 @@ these files. Its imports remain standard-library orchestration only. M2
 neither imports the restored generators nor deletes another lane's files.
 Every measurement now attaches its own non-gating restoration snapshot;
 snapshot errors do not suppress the compiler or execution result.
+
+Follow-up at `69176cc3` and the new full-table report finds **0/82** cleanup
+paths present. Raw `results/m2-unified-current-20261005/{python,report/python}/`.
+The 82-path restoration snapshot remains retained; no restored helper was
+imported by M2's reports. I's completed compiler rerun has one candidate,
+986 codegen failures, 42 entry failures and two lowering failures, with
+admission and end-to-end running still unmeasured.

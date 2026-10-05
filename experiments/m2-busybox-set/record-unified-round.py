@@ -77,6 +77,41 @@ def failure_clusters(outcomes):
                     -item[1], STAGES.index(item[0][0]), item[0][1]))]
 
 
+def compare_rounds(outcomes, summary, previous, previous_summary):
+    """Compare the same roots; unknown build or execution counts stay unknown."""
+    before = {row["function"]: row for row in previous}
+    if (len(before) != len(previous) or len(outcomes) != len(before) or
+            {row["function"] for row in outcomes} != before.keys()):
+        raise ValueError("round comparison requires the same canonical cohort")
+    def position(item):
+        stage = item["first_failure_stage"]
+        return (stage or item.get("pending_stage", "") or "running",
+                failure_class(stage, item["first_failure"]))
+    changes = []
+    for row in outcomes:
+        old = before[row["function"]]
+        old_position, new_position = position(old), position(row)
+        if old_position != new_position:
+            changes.append({"function": row["function"],
+                            "before_stage": old_position[0], "before_failure": old_position[1],
+                            "after_stage": new_position[0], "after_failure": new_position[1]})
+    def candidates(rows):
+        if any(row.get("pending_stage") == "build" for row in rows):
+            return None
+        return sum(not row["first_failure_stage"] or
+                   row["first_failure_stage"] in ("load", "substitute", "workload")
+                   for row in rows)
+    movement = {"changed_functions": len(changes),
+                "compiler_candidates_before": candidates(previous),
+                "compiler_candidates_after": candidates(outcomes),
+                "running_before": previous_summary["running"],
+                "running_after": summary["running"]}
+    movement["running_delta"] = (summary["running"] - previous_summary["running"]
+                                 if summary["running"] is not None and
+                                 previous_summary["running"] is not None else None)
+    return changes, movement
+
+
 def checkpoint(rows, names):
     """Report known compiler failures without assigning execution counts."""
     by_name = {row["function"]: row for row in rows}
@@ -206,6 +241,17 @@ def render(summary, revision, raw):
                   f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']}{share}; "
                   f"first divergence {summary['first_divergence']}. "
                   f"Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."]
+    movement = summary.get("movement")
+    if movement is not None:
+        compiler = (f"{movement['compiler_candidates_before']} → {movement['compiler_candidates_after']}"
+                    if movement["compiler_candidates_before"] is not None and
+                    movement["compiler_candidates_after"] is not None else "incomplete")
+        running = (f"{movement['running_before']} → {movement['running_after']} "
+                   f"({movement['running_delta']:+d})" if movement["running_delta"] is not None
+                   else "not comparable; execution unmeasured in at least one report")
+        lines += ["", f"Compared with `{summary['previous_report']}`: compiler candidates {compiler}; "
+                  f"running {running}. Changed first outcomes {movement['changed_functions']}; "
+                  f"raw `{raw}/changes.tsv`."]
     snapshot = summary.get("python_restoration")
     if snapshot is not None:
         if "error" in snapshot:
@@ -232,6 +278,8 @@ def main():
                       help="report compiler progress with execution unmeasured")
     parser.add_argument("--revision", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--previous", type=Path,
+                        help="previous report directory for canonical outcome movement")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     _, names = selection()
@@ -248,6 +296,19 @@ def main():
     summary.update(revision=revision,
                    guest_log=str(args.guest_log.resolve()) if args.guest_log else None)
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.previous:
+        with (args.previous / "end-to-end.tsv").open(newline="") as stream:
+            previous = list(csv.DictReader(stream, delimiter="\t"))
+        changes, summary["movement"] = compare_rounds(
+            outcomes, summary, previous,
+            json.loads((args.previous / "summary.json").read_text()))
+        summary["previous_report"] = str(args.previous)
+        with (args.out / "changes.tsv").open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=("function", "before_stage", "before_failure",
+                                                       "after_stage", "after_failure"),
+                                    delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(changes)
     summary["python_restoration"] = python_snapshot(args.out)
     with (args.out / "end-to-end.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=outcomes[0], delimiter="\t", lineterminator="\n")
