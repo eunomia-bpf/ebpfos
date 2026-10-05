@@ -62,7 +62,8 @@ def main():
     env.pop('EBPFOS_ROUTE_SYMBOL', None)
     env.pop('EBPFOS_ROUTE_TYPED_ORACLE', None)
     base = ['nice', '-n', '10', 'make', '-C', str(source), 'O=' + str(output), 'LLVM=1',
-            'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh')]
+            'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh'),
+            'LD=' + str(ROOT / 'scripts/lld-native-vars.sh')]
     if args.imports_include:
         include = args.imports_include.resolve()
         if not include.is_file():

@@ -199,3 +199,57 @@ Successive completed-round movement is **758 -> 143 compiled (-615),
 collective pipeline result, not a paired causal effect of the BTF encoder.
 The two roots specifically observed passing the new scoped-VAR barrier have
 **admitted +0 / substituted +0 / clean running +0**.
+
+## Whole-link scalar declarations
+
+The rejected per-file prototype is now replaced by a C++ pass registered
+**only at the full-LTO link's last extension point**. A C definition in the
+whole IR keeps its original debug type. A live integer declaration missing
+debug metadata receives its actual LLVM bit-storage type; opaque pointers,
+aggregates, unused declarations and unsupported widths are not guessed.
+For a C definition in a non-LTO ELF input, pahole preferentially uses that
+definition's genuine type rather than retaining a conflicting storage type.
+Every VAR still needs the exact final ELF object name, section, address and
+allocation size. A zero-sized ordinary scalar alias may use an actual
+same-section/same-address ELF object of exactly the declared width. It emits
+a VAR name/type without a second overlapping DATASEC allocation; no extent is
+invented. Per-CPU aliases and unbacked or undersized aliases remain rejected.
+
+The canonical prepare/refresh and native typed-binding builders now set
+`LD=scripts/lld-native-vars.sh`, which loads this pass through upstream LLD.
+Compiler code is [native_var_debug.cpp](../../tools/componentizer/whole_kernel/native_var_debug.cpp);
+the Python additions are tests and native-link diagnostic orchestration only.
+No source/IR regular expressions or removed generators are used.
+
+The completed c775 native link was replayed read-only into owned outputs,
+including normal upstream objtool processing. Its native `.text` and complete
+symbol map match the executed canonical image. The new debug ELF emits
+**9,451 VARs versus 9,446 (+5), no removed names**: `phys_base`, `jiffies`,
+`smpboot_control`, `initial_code`, `early_recursion_flag`. `jiffies` has a real
+same-address eight-byte `jiffies_64` ELF backing object. Full stock BTF_LOAD
+in **four-vCPU KVM succeeds: 59,183 types / ten DATASECs / zero overlaps**.
+Four host metadata/semantic regressions and the two previous scoped-storage
+regressions pass. In particular, the non-LTO definition keeps its signed C
+type, while an opaque pointer, missing weak object and stale allocation size
+stay omitted. Alias tests preserve a real scalar alias while rejecting an
+undersized backing and a per-CPU alias. Native instructions are byte-identical
+in the host fixture too.
+
+Raw commands, inventories, source identities, tests and full stock KVM output
+are archived in `results/i-whole-link-var-btf-20261005.tar.gz`. The large native
+object/debug ELF, detached BTF and completed guest build are removed; only one
+small production plugin cache and the existing production encoder remain.
+
+M2/R handoff: rebuild/re-pin the image using the default wrappers, capture
+its real BTF/addresses/operation IDs and rerun the unified cohort. The detached
+diagnostic BTF must not replace an old image's import metadata. `phys_base`
+and `jiffies` are now supplied by compiler code, but a program-level resolve/admission gain
+on a new image remains **unmeasured**. In M2's latest c775 unchanged-object
+control, scoped VARs move eleven rows from resolve to verifier rejection,
+with **admitted +0 / running +0**; this control precedes the whole-link pass.
+
+This metadata validation's main-metric movement is **compiled +0 / admitted
++0 / substituted +0 / clean running +0**. Latest completed matching-source
+round remains **143 / 22 / 22 / 18**; the prior address-link cluster remains
+cleared. Typed dispatch is unchanged (991-cohort: 216 sites, median 15,
+max 807; 15 static / 96 ops-field / 105 type-only).

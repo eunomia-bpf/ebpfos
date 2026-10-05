@@ -1807,3 +1807,47 @@ Measured successive movement: **compiled -615 / admitted +5 / substituted
 +5 / clean running +4**, to **143 / 22 / 22 / 18**. This combines cohort and
 pipeline changes. The two newly resolved scoped-VAR roots individually move
 **admitted +0 / substituted +0 / clean running +0**.
+
+## Step 35 — whole-link compiler metadata for assembly scalars
+
+`native_var_debug.cpp` now emits missing scalar variable debug types at the
+**full-LTO link's final extension point**, using the actual LLVM integer width.
+There is no per-file or ThinLTO callback. C definitions in linked IR retain
+their own types; for non-LTO C definitions, the pahole encoder preferentially
+uses their genuine DWARF type, fixing the prototype's conflicting-record bug.
+Opaque pointers/aggregates, unsupported widths, missing storage and size
+mismatches remain honest omissions. The canonical prepare/refresh and native
+binding builders select the new LLD wrapper by default. Nothing changes a
+kernel C body, BPF instructions, verifier rules or budgets.
+
+Read-only replay of c775's actual native inputs into owned outputs preserves
+native `.text` and System.map exactly. Metadata grows **9,446 -> 9,451 VARs**,
+adding `phys_base`, `jiffies`, `smpboot_control`, `initial_code`, `early_recursion_flag`,
+with no removed names. Full **four-vCPU KVM stock BTF_LOAD passes**, 59,183
+types / ten DATASECs / zero overlaps. Four new host regressions and two
+scoped-storage regressions pass, including non-LTO C type preference and
+unchanged instructions. A zero-sized ordinary scalar alias is admitted only
+with an exact same-section/address backing ELF object of the declared size;
+it gets a VAR without a second DATASEC allocation. `jiffies` has the real
+eight-byte `jiffies_64` backing. Undersized and per-CPU aliases remain rejected;
+no bounds or pointer type is guessed.
+
+Raw `results/i-whole-link-var-btf-20261005.tar.gz` includes commands, inventories,
+source identities, host tests and full stock KVM output. Native replay outputs,
+detached BTF, completed guest and extracted results are removed after archival.
+One small production C++ plugin cache is retained beside production pahole.
+Product-path Python/regex added or restored: **0 / 0**.
+
+M2/R: rebuild/re-pin with the default LLD/pahole wrappers before using these
+new VARs, refresh actual IDs, then measure the unified round. This is detached
+metadata validation, not a new kernel boot or program import test; never use
+that BTF as the import metadata for an old image. The new program-level resolve
+delta is **unmeasured**. M2's preceding scoped-VAR control already shows
+eleven resolve rows moving to verifier rejection, with no admissions.
+
+Dispatch remains unchanged: **216 sites / 140 roots, min 0 / median 15 / max
+807**, 15 static / 96 ops-field / 105 type-only in R's frozen 991 cohort.
+The previous address resolver's 44-row link gain remains verified by a306.
+Main-metric movement in this metadata validation: **compiled +0 / admitted
++0 / substituted +0 / clean running +0**. Latest complete unified result is
+**143 compiled / 22 admitted and composed / 18 clean running**.

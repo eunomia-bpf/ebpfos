@@ -62,7 +62,8 @@ def main():
     source = refresh_source(work, commit, raw)
     build = work / 'build'
     make = ['nice', '-n', '10', 'make', '-C', source, f'O={build}', 'LLVM=1',
-            'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh')]
+            'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh'),
+            'LD=' + str(ROOT / 'scripts/lld-native-vars.sh')]
     run([*make, 'olddefconfig'], raw / 'config.log')
     run([*make, f'-j{args.jobs}', 'bzImage'], raw / 'build.log')
 
