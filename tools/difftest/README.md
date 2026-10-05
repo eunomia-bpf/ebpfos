@@ -272,11 +272,11 @@ evidence committed before the removal).
 - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
-- `results/omp-package-differentials-f41fba47-20261005/{char,dummy,veth}-s{7,99,1234}/`
+- `results/omp-package-differentials-e31e4a38-20261005/{char,dummy,veth}-s{7,99,1234}/`
   — the current generator's packages (char mask `0xce`, dummy `0x7e`, veth
   `0x92`) vs a live component in real KVM at seeds 7/300, 99/500 and
   1234/800, 0 divergences, produced by `run-package-differentials.sh` against
-  a coherent build (`7.1.8-00300-gf41fba479555`, kernel `f41fba479`)
+  a coherent build (`7.1.8-00302-ge31e4a38aa75`, kernel `e31e4a38`)
   whose bzImage and modules share one vermagic.  `packages.tsv` carries these
   dirs as documentary `evidence`; `check-coverage.sh` does not bind the dirs'
   contents (which a gitlink move invalidates), only that each row's driver
