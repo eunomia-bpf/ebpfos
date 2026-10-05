@@ -17,6 +17,110 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Single-register integer aggregate results (2026-10-05)
+
+Kernel **`96c0af671`** extends the stock native function model on x86-64 for
+pointer-free integer records/unions of at most eight bytes. Recursive BTF
+classification includes nested records, arrays and integer bitfields and
+rejects floating, pointer-containing, unaligned MEMORY and wider results.
+The existing architecture entry and RAX return need no new marshaller or
+hidden result pointer. The C++ publisher keeps the native C BTF result,
+selects the checked context root and makes reachable helpers private. There
+is no per-function rule, new verifier analysis, changed budget, ftrace path,
+interpreter or project JIT. Epoch, lease, first-fault and typed-pointer APIs
+are unchanged. R/I use the [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and rebuild the kernel and `route_publish.so` together.
+
+**Pinned model coverage, actual four-vCPU KVM:** guest and canonical BTF both
+move **976 -> 981 / 1,031 (+5)**. Gains: `choose_new_asid`, `fdget`,
+`fdget_pos`, `fdget_raw`, `ptep_clear_flush`. Four 16-byte `timespec64`
+returns, 28 nonstruct pointer returns and 18 missing FUNCs remain excluded.
+Model coverage is separate from stock program admission and composed count.
+No pointer is transported as an integer return.
+
+**Correctness:** six compiler-produced provider loads bind three diagnostic
+native functions (nested array/bitfields, integer union, four-byte bitfields).
+All three run composed and are exercised: **12,000 compiled differential
+calls / zero ordinary fallback / zero load or binding failures / no attach
+links**, with every returned byte compared to native (union bits compared
+as a whole). Unbound/closed-gate controls add 6,000 intentional native calls.
+Drain/resume, stale publication **ESTALE**, valid rebind, exact old/new program
+entries and zero active leases pass. Each timed provider additionally counts
+**1,622,016 entries**; native and compiled batch checksums match throughout.
+
+The unchanged instruction checker also passes the existing complete suite:
+**50 positive stock loads / seven expected verifier rejections**, borrowed,
+owned and NULL pointer results, destructor balance, faults, steps, rollback
+and three parallel **262,144-call** checks with zero errors/active leases.
+Held-call drains are **188.281–196.360 ms**, owned-result drain **203.944 ms**;
+the existing 150 ms assertion is unchanged. New pointer-containing and wide
+native-result probes reject at load with **EINVAL**. Additional diagnostic
+BTF models reject packed unaligned and SSE result layouts in the real guest;
+those two queries are model checks, not program loads or executions.
+
+**Actual preceding failures, retained:** #92 lost unused negative-oracle
+functions under LTO. Retaining their addresses in #93 restored the wide
+result FUNC, but LLVM/pahole still omitted the packed hidden-result-pointer
+FUNC despite its native symbol. Its original load therefore fails **ESRCH**,
+not an aggregate-verifier rejection. The diagnostic uses a non-executable
+BTF model query for that unsupported ABI and for floating results. A later
+run found a driver error querying runtime counters on an admission fd instead
+of the control fd; this was corrected, not bypassed. The initial provider
+codegen omitted the existing `p-x86-lower` pass and hit unsupported native
+instructions; adding that normal pipeline pass produced all three ELFs.
+An initial negative-fixture license symbol conflicted with its section name;
+it was renamed. These two host failures were observed in terminal output;
+complete stack traces were not saved and are not claimed as archived evidence.
+
+**HPET complete-call paired medians, ns/call:**
+
+| Native result | Native C oracle | Complete LLVM bridge | Bridge p10–p90 |
+| --- | ---: | ---: | ---: |
+| Nested array / bitfields, 8 bytes | 3.795 | **48.892** | 38.338–55.395 |
+| Integer union, 8 bytes | 7.089 | **45.591** | 38.333–53.253 |
+| Integer bitfields, 4 bytes | 4.961 | **45.598** | 38.088–51.866 |
+
+Eight checked sub-batches, paired 16,384/32,768 calls, alternating path/batch
+order, two warmups and 31 retained pairs; clocksource HPET before/after.
+Scheduling noise produces some negative native slopes; all samples remain.
+These newly supported entries had no previous executing aggregate baseline,
+so this step establishes cost rather than a causal speedup.
+
+**Same-image isolated stage medians:** gate/epoch **8.823 ns**, accounting
+**10.054 ns**, stock callbacks indirect/direct **5.064/3.734 ns**, step/result
+scope **5.851 ns**, held JIT **4.565 ns**. These separate loops are **not
+additive attribution**; call-site transfer, argument marshalling and return
+are not individually isolated. Complete tiny native global/context leases
+are **28.515/39.678 ns** (with argument checks **27.747/45.213 ns**), direct
+native-slot raw/context paths **25.876/47.240 ns**. Tiny native/linked controls
+are **6.846/4.582 ns**, a different body from the historical 13–14 ns linked
+call. The boundary gap remains; this change does not claim to close it.
+
+**Latest full BusyBox result, cited:** R's completed array-metadata round
+has **791 built / 21 admitted and bound / 18 exercised and clean running**,
+**zero accepted reload/binding failures / zero ordinary fallbacks** and
+identical output, on its frozen 1,062-function image. This step moves that
+measured running count by **+0**; R's next full rebuild can test the five
+newly supported older-cohort models. [Full result](../../runtime/NATIVE-COHORT.md#latest-completed-round-array-metadata-2026-10-05),
+raw `results/r-unified-array-20261005.tar.gz`. Do not mix its denominator with
+the pinned 1,031-signature model census or the three diagnostic functions.
+
+Linux **7.1.8**, LLVM/LLD **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO,
+four vCPUs / 3 GiB / real KVM. Executed image #93 SHA-256:
+`7947d91e6241ffed5f0846428195c582892a8d8e40a6614c38d1d61a45ea7949`.
+The retained S instruction checker hash is
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`;
+its BTF decoder hash is
+`eadbe9a4bf0b2e7d5bde5c83e9a5747e419ea2902eb783497f4653bb012f565c`.
+The S source/build snapshot differs from shared HEAD in other lanes' ongoing
+work; actual identities and executed patches, not shared HEAD, identify the
+experiment. Raw logs, failed guests, commands, config, compiler reports and
+object identities are in **`results/s-integer-aggregate-return-20261005.tar.gz`**.
+One S source/build variant is retained; obsolete diagnostic outputs are
+removed and completed results compressed. Images and IR stay outside results.
+The archive retains 92 files / 2,315,942 bytes, SHA-256
+`816e53487b5e0aaa162c446625ae6f03666beb67e4480959234bb1a7ac4a720e`; every file was byte-verified before its expanded copy was removed.
+
 ### Bind per-CPU pointer return storage at publication (2026-10-05)
 
 Kernel **`09ec4fd40`** binds the selected result channel's immutable per-CPU

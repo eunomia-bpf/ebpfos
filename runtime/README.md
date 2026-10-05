@@ -7,6 +7,30 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+R / I: kernel **`96c0af671`** and the C++ publisher now support native
+pointer-free integer aggregate results that fit one x86-64 return register
+(at most eight bytes). Nested records, arrays, integer bitfields and unions
+are classified from BTF; no function-name or signature-shape table is used.
+The frontend's integer-coerced LLVM result keeps its original C BTF return
+type. The publisher selects the checked FENTRY context root and private
+helpers; L1's existing native marshaller returns the verified scalar result
+bits with that original C ABI. Load, seal and bind using the recipe below;
+there is no new lease, fault or result-service ABI. Rebuild `route_publish.so`
+from `tools/componentizer/function_route/route_publish.cpp` along with the
+kernel; do not replace the native aggregate prototype with an integer one.
+
+The pinned signature model rises **976 -> 981 / 1,031**: `choose_new_asid`,
+`fdget`, `fdget_pos`, `fdget_raw` and `ptep_clear_flush`. Four wider aggregate
+results, 28 nonstruct-pointer results and 18 missing FUNCs remain excluded.
+This is model coverage, not five new BusyBox running functions. Three
+compiler-produced aggregate diagnostics run composed in real four-vCPU KVM,
+with six stock loads, 12,000 exact native comparisons, zero ordinary fallback,
+drain, stale rollback and rebind; complete calls cost **45.6–48.9 ns** using
+HPET. Pointer-containing, unaligned MEMORY and floating results remain
+unsupported; the existing typed-pointer channel and stock instruction
+verification are unchanged. [S's result](../experiments/s-composed-perf/README.md#single-register-integer-aggregate-results-2026-10-05)
+records the real failures, final image and remaining limitations.
+
 The agreed interface calls the compiler-emitted export with its actual native
 C signature. L1's implementation is `kernel/ebpfos/typed_entry.c`; the
 compiler emits the call in `route_binding.cpp`. The focused four-vCPU KVM
@@ -176,9 +200,11 @@ checks, 200 parent calls and 300 fresh-lease calls in real four-vCPU KVM:
 `results/s-entry-fault-propagation-20261005/fault-only/`.
 
 Direct-global-export publication supports the stock x86 subprogram C ABI
-with scalar/void results. Stock global BPF returns prohibit pointer results;
+with scalar/void results and the pointer-free integer aggregates admitted by
+the native model above. The compiler selects checked context roots for these
+aggregates. Stock global BPF returns prohibit pointer results;
 a matching pointer declaration alone cannot authorize scalar bits as a native
-pointer. Pointer and aggregate returns remain exclusions for that direct-global
+pointer. Pointer and other aggregate returns remain exclusions for that direct-global
 form. Checked context roots support borrowed and stock-referenced struct-pointer
 results through the typed kptr channel below. Referenced transport lands in
 kernel `c58c6a6dc`; it consumes a stock-verified kptr reference, not a scalar

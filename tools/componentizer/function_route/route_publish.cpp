@@ -190,6 +190,11 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     if (ids.size()!=1) report_fatal_error("publish_entry_btf_function_missing");
     auto *prototype=btf.type(btf.type(ids.front())->type);
     if (!prototype || !btf_is_func_proto(prototype)) report_fatal_error("publish_entry_btf_prototype_missing");
+    // The native frontend has already coerced a one-register integer
+    // aggregate result. Keep its C BTF result and check the actual body from
+    // the native context, rather than presenting a scalar public prototype.
+    auto *nativeResult=btf.type(btf.strip(prototype->type));
+    checkedContext|=nativeResult && (btf_is_struct(nativeResult) || btf_is_union(nativeResult));
     // A global BPF struct-pointer contract resolves its record by name.
     // Native BTF can have multiple complete records with that spelling;
     // even equivalent layouts cannot identify one native reference type.
