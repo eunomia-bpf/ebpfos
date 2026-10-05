@@ -1,39 +1,40 @@
 # Lane R status
 
-- Task: one C++ real-entry build of the pinned cohort, then substitute all
-  accepted functions together in four-vCPU KVM with native-identical output.
-- No removed generator restored/called. Python only orchestrates/reports/tests.
-- Native ABI remains the preparation default (778-object reference baseline).
-  Typed-export mode retains the native export and a separate tracing load root.
-- Integrated I's native-global pass after indirect lowering, before V's BTF
-  recovery and private ABI/constant-table lowering. Live native storage is
-  imported through .ksyms; compiler-owned state stays private. No initializer
-  copies of mutable native state or emitted integer addresses replace imports.
-- Fresh 13-plugin snapshot **46662a6d**, LLVM 18.1.3, same 1,031 cut units:
-  **784 built / 205 codegen / 40 entry / 2 lower / 0 link / 0 entry_abi**.
-  All first compiler outcomes unchanged from the prior typed-export round.
-- Host libbpf open **0 -> 784**, all with exactly one load entry. Prior first
-  failures (681 export-section, 68 native-global relocation, 35 extern BTF)
-  are absent. Opening establishes neither stock admission nor execution.
-- Two host integration fixtures pass: actual wide-export object opening and
-  native-global control (-4005) -> live-import opening (0), unchanged cut input.
-- Raw **results/r-unified-export-text-20261005/**: complete build/outcomes,
-  comparison, effective recipe/revision, compiler entry JSON, C audit tables
-  and logs. Completed large logs compressed individually as .log.gz.
-- Exact 784 ELF outputs retained in **.build/r-f696-route/unified/objects.tar.gz**
-  (217 MiB); tar byte comparison passed before removing loose outputs.
-  Restore: tar -xzf .build/r-f696-route/unified/objects.tar.gz -C
-  .build/r-f696-route/unified (one shell command). Shared cut inputs retained.
-- S's BTF marshalling interface landed (9f6d7363; follow-up slot correction).
-  It differs from I's native typed-lease proposal; typed_enter/typed_exit and
-  compatible fault/export selection remain absent. The C++ scalar-slot pass
-  still excludes pointer arguments and wide results. No compatible guest yet.
-- Unified accepted/loaded/running/exercised/calls/fallbacks/output equality
-  remain unmeasured; no direct-entry full-cohort KVM this round.
-- Historical diagnostic KVM remains **31 composed / 29 exercised / 792 calls /
-  0 fallbacks**, identical BusyBox output; **31 -> 31**. Raw archive
-  results/r-native-object-route-20261005.tar.gz, final/console.log member.
-- Next: rebuild against matching BTF when S/I agree and implement the same
-  executable entry, then load every candidate and substitute all accepted ones.
-- Reused one compiler work directory; raw IR/images stay out of results.
-  Shared disk returned to 79%; another lane still reads the retained cut units.
+- C++ orchestration only; no removed generators or Python source/IR/ELF rewriting.
+- Compiler reference: native ABI 778; typed-export snapshot 46662a6d,
+  LLVM 18.1.3, same 1,031 pinned cut units: 784 built / 205 codegen /
+  40 entry / two lower. All 784 exact objects open with libbpf.
+- Added independent `--phase admit` / `load_command`, so admission does not
+  depend on a configured substitution runner. Four orchestration tests pass.
+- New load runner restores exact compressed ELF outputs, hardlinks them into
+  its reused build rootfs, invokes the retained C/libbpf loader, and boots
+  q35 / host CPU / four vCPUs / 3 GiB KVM. No attach or component flag.
+- Complete standalone run on the canonical f696333e3 image: 784 attempted,
+  six stock-verifier admissions; agrees with M2's same-object measurement.
+- First failures: 711 resolve (549 missing function BTF, 158 missing variable
+  BTF, four extern type mismatch); 67 verifier (42 container offsets,
+  five readonly writes, four each incomplete BTF/scalar-pointer/global result,
+  two each nullable access/KOperation permission/native kfunc permission,
+  one each call ABI/global argument). Missing fault service blocks 546 roots.
+- Admitted: arch_cpu_idle_exit, fault_in_kernel_space, irq_fpu_usable,
+  ksoftirqd_should_run, rcu_is_cpu_rrupt_from_idle, vruntime_eligible.
+- Raw: results/r-unified-stock-load-20261005/first-successful-load.log,
+  stock-loads.tsv, verified-load-summary.json, load-summary.json.
+  Native control output equal; zero bindings/running/exercised/compiled calls.
+  Zero bound-route fallbacks is not a measurement of all native calls.
+- Pinned guest reports typed lease absent. S/I integration has since landed
+  (kernel de109b8a1; parent 7a71513f); M2 is building its matching image.
+  No substitution was attempted through the incompatible old context slot.
+- Stopped further retries under the three-distinct-blockers rule:
+  1. Debug-exit ioperm unavailable (ENOSYS); first console also shows loader
+     permission errors. Raw ...-debug-exit/guest.log.
+  2. Copying the dynamic loader without its executable mode (case RC 126).
+     Raw ...-loader-mode/guest.log. Preserving modes enabled the complete run.
+  3. Later `--phase admit` guest exits QEMU 0 before F_GUEST_END (last case
+     13756); raw guest-wire.log/guest-driver.log. Cause not established.
+- Exact 784 objects remain archived in .build/r-f696-route/unified/objects.tar.gz;
+  transient restored outputs/rootfs/initramfs retired; shared cut inputs kept.
+- Movement: compiled 784 -> 784; admission unknown -> six (not a gain over
+  M2's six). New unified composed count 0; historical diagnostic 31 unchanged.
+- Next: matching-image typed-entry load/publication and native binding for all
+  accepted functions.

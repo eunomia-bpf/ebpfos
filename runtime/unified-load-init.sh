@@ -1,0 +1,34 @@
+#!/bin/busybox sh
+export PATH=/bin
+export E1_LOG_LEVEL=1 E1_LIBBPF_DEBUG=0
+busybox mount -t proc proc /proc
+busybox mount -t sysfs sysfs /sys
+busybox mount -t devtmpfs devtmpfs /dev
+echo F_GUEST_BEGIN
+busybox uname -a
+busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/native.out
+native_status=$?
+if busybox grep -q ' ebpfos_component_typed_enter$' /proc/kallsyms; then
+    echo UNIFIED_TYPED_LEASE present
+else
+    echo UNIFIED_TYPED_LEASE absent
+fi
+while read -r key; do
+    echo "F_CASE_BEGIN ${key}__unit__closure"
+    busybox timeout -s KILL 30 /f-load "/objects/${key}__unit__closure.o" > /tmp/case.log 2>&1
+    status=$?
+    echo F_LOG_GZIP_BEGIN
+    busybox gzip -c /tmp/case.log | busybox base64
+    echo F_LOG_GZIP_END
+    echo "F_CASE_RC ${key}__unit__closure $status"
+    echo "F_CASE_END ${key}__unit__closure"
+done < /cases
+# This load-only runner installs no native bindings. This control is useful
+# output evidence but establishes no execution of the admitted exports.
+busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/after.out
+after_status=$?
+busybox cmp /tmp/native.out /tmp/after.out
+equal_status=$?
+echo "UNIFIED_NATIVE_CONTROL before=$native_status after=$after_status equality=$equal_status bound=0"
+echo F_GUEST_END
+busybox reboot -f

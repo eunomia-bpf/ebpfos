@@ -55,6 +55,13 @@ class GuestReportingTest(unittest.TestCase):
             pipeline.run_guest(self.cfg, self.work, self.out)
         self.assertEqual(caught.exception.returncode, 9)
 
+    def test_admission_does_not_require_substitution_runner(self):
+        self.cfg['load_command'] = self.cfg.pop('guest_command')
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            pipeline.run_guest(self.cfg, self.work, self.out, 'load_command')
+        self.assertEqual(caught.exception.returncode, 7)
+        self.assertIsNone(json.loads((self.out / 'diagnostic-report.json').read_text())['running'])
+
 
 if __name__ == '__main__':
     unittest.main()

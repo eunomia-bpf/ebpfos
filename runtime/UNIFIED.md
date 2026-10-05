@@ -543,3 +543,50 @@ equality remain unmeasured.** This round moves object opening **0 -> 784** and
 compiled count **784 -> 784**. The native ABI reference remains 778, and the
 historical diagnostic composed count remains **31 -> 31**, with no new KVM
 claim.
+
+## Independent stock admission, 2026-10-05
+
+`--phase admit` uses `load_command` independently of `guest_command`.
+Preparation configures it for typed-export mode. `run_unified_load.py` boots
+four-vCPU KVM with the exact completed objects and the retained C/libbpf
+loader. It produces no code and installs no native call sites. The loader
+uses ordinary stock FENTRY admission, without attach or a component flag.
+This can measure admission on the canonical image before its replacement
+runtime and native bindings are ready.
+
+```sh
+nice -n 10 python3 runtime/run_unified_load.py \
+  --image /workspaces/canonical/20261004-f696333e3/image.bzImage \
+  --libbpf /workspaces/canonical/20261004-f696333e3/libbpf-current-cc0b.a \
+  --work .build/r-f696-route/admission \
+  --build results/r-unified-export-text-20261005/build.tsv \
+  --object-archive .build/r-f696-route/unified/objects.tar.gz \
+  --out results/r-unified-stock-load-new
+```
+
+The complete standalone guest admitted **6/784**, matching M2's earlier
+same-object run. First failures are **711 BTF resolutions / 67 verifier
+rejections**. Resolution splits into 549 absent function imports, 158 absent
+variable imports and four prototype mismatches. The largest verifier cluster
+is 42 accesses beyond typed container bounds. All original diagnostics remain
+in `results/r-unified-stock-load-20261005/first-successful-load.log`; its full
+paired table is `stock-loads.tsv`, clusters are `verified-load-summary.json`.
+The pinned guest reports the typed lease absent. The native BusyBox control
+outputs match; **zero functions were bound or ran compiled**, with zero
+bound-route calls/fallbacks. This is not a composed-output proof or a count
+of all ordinary native calls.
+
+The run also exposed two harness defects: `ioperm` is absent on the minimal
+canonical kernel, and a copied dynamic loader needs its executable mode.
+The retained runner uses canonical reboot shutdown and preserves file modes.
+After the completed standalone run, an invocation through `--phase admit`
+returned QEMU status zero with an incomplete console (last case 13756).
+Its cause is unestablished. The three distinct failure sequence is recorded
+in STATUS.md; retries stop here. The partial log does not replace the earlier
+complete evidence. S/I's lease integration has since landed, and M2 is
+preparing its matching image. Further substitution requires that image and
+compiler-installed native bindings.
+
+Movement: compiled **784 -> 784**, stock admission previously unknown ->
+**six**, no increase against M2's six. Unified composed count **0**; historical
+redirection diagnostic count **31** is unchanged and is a different route.

@@ -103,6 +103,10 @@ def prepare(args):
                                'passes': 'ebpfos-route-publish-entry,verify', 'report': True}]
         cfg['steps'][-1]['args'] = ['-internalize-public-api-list='
                                    'ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls']
+        cfg['load_command'] = ['python3', str(ROOT / 'runtime/run_unified_load.py'),
+                               '--image', str(canonical / 'image.bzImage'),
+                               '--libbpf', str(canonical / 'libbpf-current-cc0b.a'),
+                               '--work', str(build / 'load-guest')]
     if args.build_cut_authority:
         if not program_type:
             raise ValueError('--build-cut-authority requires --program-type')

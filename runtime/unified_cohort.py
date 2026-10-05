@@ -355,18 +355,18 @@ def build(cfg, work, out):
     print(json.dumps(summary), flush=True)
 
 
-def require_guest(cfg):
+def require_guest(cfg, command_key='guest_command'):
     if cfg.get('entry_mode') == 'native':
         raise ValueError('native ABI objects are a compiler baseline, not L1 context programs; '
                          'execution remains unmeasured')
-    if not cfg.get('guest_command'):
-        raise ValueError('direct-entry guest runner not configured; execution remains unmeasured')
+    if not cfg.get(command_key):
+        raise ValueError(command_key + ' not configured; execution remains unmeasured')
 
 
-def run_guest(cfg, work, out):
+def run_guest(cfg, work, out, command_key='guest_command'):
     # S's runner receives exactly these objects; it must not compile a second
     # signature-dependent route or prefilter using the retired census.
-    require_guest(cfg)
+    require_guest(cfg, command_key)
     env = {**os.environ, **cfg.get('env', {}), 'UNIFIED_OBJECTS': str(work / 'objects'),
            'UNIFIED_BUILD_TABLE': str(out / 'build.tsv'), 'UNIFIED_OUT': str(out),
            'UNIFIED_COHORT': cfg['cohort'], 'UNIFIED_OUTCOMES': str(out / 'outcomes.tsv'),
@@ -377,7 +377,7 @@ def run_guest(cfg, work, out):
     guest_error = None
     output = ''
     try:
-        output = execute(cfg['guest_command'], out / 'guest-driver.log', env,
+        output = execute(cfg[command_key], out / 'guest-driver.log', env,
                          cfg.get('guest_timeout', 600))
     except (subprocess.SubprocessError, OSError) as error:
         guest_error = error
@@ -406,14 +406,16 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--phase', choices=('extract', 'abi', 'inspect', 'build', 'run', 'round'), required=True)
+    parser.add_argument('--phase', choices=('extract', 'abi', 'inspect', 'build', 'admit', 'run', 'round'), required=True)
     args = parser.parse_args()
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     cfg = json.loads(args.config.read_text())
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
-    {'extract': extract, 'abi': prepare_abi, 'inspect': inspect, 'build': build, 'run': run_guest, 'round': round_run}[args.phase](cfg, work, out)
+    {'extract': extract, 'abi': prepare_abi, 'inspect': inspect, 'build': build,
+     'admit': lambda c, w, o: run_guest(c, w, o, 'load_command'),
+     'run': run_guest, 'round': round_run}[args.phase](cfg, work, out)
 
 
 if __name__ == '__main__':
