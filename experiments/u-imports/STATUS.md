@@ -29,12 +29,12 @@
   frozen objects have stale numeric kfunc IDs on that rebuilt image, so the
   exact-image **891 / 224** remains the canonical metric. See
   `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
-- Latest separate composition: 26 substituted / 23 exercised.
-- Generator repaired; no BTF-only eligible denied import. See `IMPORT-WALL-20261005.md`.
+- No BTF-only eligible denied import; see `IMPORT-WALL-20261005.md`.
 - Source filter removes four probe-only bindings; all 75 compiled retries
   failed KVM load. See `SOURCE-PROVIDER-SELECTION.md`.
 - C++ cut authority emits matching kfunc IDs, 3,205 source-backed fallback
   edges and 307 scalar field candidates; see `CUT-AUTHORITY-CPP.md`.
+- Raw tracepoint field declarations pass a focused 4-vCPU KVM load, control
+  denied and exact BTF scalar grant admitted; see `RAW-TRACEPOINT-FIELDS.md`.
 - Next: feed C++ authority into the unified build and measure live composition.
-- Synthetic-entry admission is not live execution. Arena compatibility
-  provides isolation, not verification.
+- Synthetic admission is not live execution; arena isolation is not verification.
