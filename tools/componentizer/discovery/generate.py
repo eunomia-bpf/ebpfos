@@ -22,6 +22,21 @@ def canonical_source(path):
     return match.group(1) if match else path
 
 
+class FieldOffsets(defaultdict):
+    """Named members at an offset, including fixed-array element boundaries."""
+
+    def __init__(self):
+        super().__init__(set)
+        self.arrays = []
+
+    def __getitem__(self, offset):
+        matches = super().__getitem__(offset)
+        for start, end, stride, member in self.arrays:
+            if start <= offset < end and (offset - start) % stride == 0:
+                matches.add(member)
+        return matches
+
+
 def load_btf(bpftool, path, include_field_layouts=False):
     raw = subprocess.check_output([str(bpftool), "-j", "btf", "dump", "file",
                                    str(path), "format", "raw"])
@@ -139,13 +154,31 @@ def load_btf(bpftool, path, include_field_layouts=False):
                                member.get("bitfield_size", 0), member["type_id"]))
         return result
 
-    offset_members = defaultdict(lambda: defaultdict(set))
+    def sized_type(type_id):
+        item = types[type_id]
+        while item["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
+            item = types[item["type_id"]]
+        if item["kind"] == "ARRAY":
+            return item["nr_elems"] * sized_type(item["type_id"])
+        # BTF does not encode pointer width; do not guess the target ABI.
+        return item.get("size", 0)
+
+    offset_members = defaultdict(FieldOffsets)
     for name, layouts in versions.items():
         for layout in layouts:
             root = types[layout.get("layout_btf_id", layout["btf_id"])]
             members = named_members(root)
-            for offset, field, field_type, bitfield_size, _ in members:
+            for offset, field, field_type, bitfield_size, ident in members:
                 offset_members[name][offset].add((field, field_type, bitfield_size))
+                item = types[ident]
+                while item["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
+                    item = types[item["type_id"]]
+                if item["kind"] == "ARRAY" and not bitfield_size:
+                    stride = sized_type(item["type_id"]) * 8
+                    end = offset + stride * item["nr_elems"]
+                    if stride and end <= layout["size"] * 8:
+                        offset_members[name].arrays.append(
+                            (offset, end, stride, (field, field_type, 0)))
             if include_field_layouts:
                 layout["named_fields"] = [
                     {"field": field, "bits_offset": offset, "btf_type": field_type,

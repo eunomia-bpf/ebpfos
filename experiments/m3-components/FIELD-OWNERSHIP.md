@@ -2,21 +2,25 @@
 
 Generated from `experiments/m3-components/manifest.json.gz` and matching BTF `/workspaces/canonical/20261004-f696333e3/vmlinux.btf`.
 
-- Observed field/offset rows: **8941**.
-- Single-source owner candidates: **5800**.
-- Ambiguous rows with no selected owner: **2293**.
+- Observed field/offset rows: **8921**.
+- Single-source owner candidates: **5798**.
+- Ambiguous rows with no selected owner: **2275**.
 - Resolved fields without observed writers: **848**.
 
 | Ambiguity | Rows |
 | --- | ---: |
-| `multiple_writer_sources` | 2053 |
-| `unresolved_btf_field` | 240 |
+| `multiple_writer_sources` | 2054 |
+| `unresolved_btf_field` | 221 |
 
 `field-ownership.tsv` keys each row by `(object_type, type_version, field)`.
 It includes the exact BTF field type, bit offset, bitfield width and BTF type
 IDs, plus writer functions and sources. Anonymous aggregate members are
 resolved recursively. Unresolved `@bit` offsets remain ambiguous; excluded
 out-of-bounds accesses remain in `out-of-bounds-offsets.tsv`.
+Fixed-array element boundaries map to the named array field only when no
+other BTF member matches that offset. Overlapping union members remain
+ambiguous; flexible arrays and unknown element sizes cannot establish a
+fixed-array match. Repeated element accesses merge into one field row.
 
 A field with exact writers from one known source names its discovered object
 component as a **candidate** owner. A struct may still have fields written

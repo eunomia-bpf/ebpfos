@@ -2469,6 +2469,7 @@ struct:cpuinfo_x86	x86_cache_max_rmid		arch_cpu_finalize_init,identify_secondary
 struct:cpuinfo_x86	x86_cache_mbm_width_offset		arch_cpu_finalize_init,identify_secondary_cpu	arch/x86/kernel/cpu/common.c
 struct:cpuinfo_x86	x86_cache_occ_scale		arch_cpu_finalize_init,identify_secondary_cpu	arch/x86/kernel/cpu/common.c
 struct:cpuinfo_x86	x86_cache_size	show_cpuinfo	arch_cpu_finalize_init,cpu_detect_cache_sizes,identify_cpu,identify_secondary_cpu,init_intel_cacheinfo	arch/x86/kernel/cpu/cacheinfo.c,arch/x86/kernel/cpu/common.c
+struct:cpuinfo_x86	x86_capability	acpi_processor_get_power_info,acpi_processor_osc,acpi_processor_set_pdc,bsp_init_amd,bsp_init_hygon,calibrate_delay_is_known,check_null_seg_clears_base,cpu_detect_tlb_amd,cpu_parse_topology_amd,early_init_amd,early_init_intel,get_cpu_cap,hybrid_tsx_is_visible,identify_cpu,init_amd,init_hygon,init_ia32_feat_ctl,intel_init_thermal,show_cpuinfo,thermal_throttle_online,x86_init_rdrand,zen2_zenbleed_check	get_cpu_cap,init_centaur,init_zhaoxin	arch/x86/kernel/cpu/centaur.c,arch/x86/kernel/cpu/common.c,arch/x86/kernel/cpu/zhaoxin.c
 struct:cpuinfo_x86	x86_clflush_size	get_cpu_address_sizes,init_centaur,init_intel,show_cpuinfo	arch_cpu_finalize_init,cpu_detect,get_cpu_address_sizes,identify_cpu,identify_secondary_cpu	arch/x86/kernel/cpu/common.c
 struct:cpuinfo_x86	x86_model_id	identify_cpu,init_amd,print_cpu_info,show_cpuinfo	arch_cpu_finalize_init,identify_cpu,identify_secondary_cpu	arch/x86/kernel/cpu/common.c
 struct:cpuinfo_x86	x86_phys_bits	early_init_amd,early_init_intel,show_cpuinfo	arch_cpu_finalize_init,early_init_amd,early_init_intel,get_cpu_address_sizes,identify_cpu,identify_secondary_cpu	arch/x86/kernel/cpu/amd.c,arch/x86/kernel/cpu/common.c,arch/x86/kernel/cpu/intel.c
@@ -3072,7 +3073,6 @@ struct:flush_tlb_info	trim_cpumask	should_flush_tlb	arch_tlbbatch_flush,flush_tl
 struct:focaltech_data	state	focaltech_process_byte	focaltech_process_byte	drivers/input/mouse/focaltech.c
 struct:focaltech_data	y_max	focaltech_init,focaltech_process_byte	focaltech_init	drivers/input/mouse/focaltech.c
 struct:folio	_deferred_list	free_tail_page_prepare	prep_compound_page	mm/page_alloc.c
-struct:folio	_entire_mapcount	dump_page,free_tail_page_prepare,kpage_read,pagemap_pmd_range,smaps_pte_range	prep_compound_page	mm/page_alloc.c
 struct:folio_batch	folios	delete_from_page_cache_batch,filemap_read	filemap_read,filemap_splice_read,mapping_try_invalidate,memfd_pin_folios,release_pages,shmem_undo_range,shmem_unlock_mapping,shmem_unuse,shrink_folio_list,truncate_inode_pages_range	mm/filemap.c,mm/gup.c,mm/shmem.c,mm/swap.c,mm/truncate.c,mm/vmscan.c
 struct:folio_batch	i		filemap_read,filemap_splice_read,folios_put_refs,free_unref_folios,mapping_try_invalidate,memfd_pin_folios,release_pages,shmem_undo_range,shmem_unlock_mapping,shmem_unuse,shrink_folio_list,truncate_inode_pages_range	mm/filemap.c,mm/gup.c,mm/page_alloc.c,mm/shmem.c,mm/swap.c,mm/truncate.c,mm/vmscan.c
 struct:folio_batch	nr		filemap_read,filemap_splice_read,mapping_try_invalidate,memfd_pin_folios,release_pages,shmem_undo_range,shmem_unlock_mapping,shmem_unuse,shrink_folio_list,truncate_inode_pages_range	mm/filemap.c,mm/gup.c,mm/shmem.c,mm/swap.c,mm/truncate.c,mm/vmscan.c
@@ -4178,7 +4178,6 @@ struct:maple_copy	dst	mas_wr_store_entry	mas_wr_store_entry	lib/maple_tree.c
 struct:maple_copy	end	cp_is_new_root,mas_wr_store_entry,multi_src_setup	cp_dst_to_slots,mas_wr_store_entry	lib/maple_tree.c
 struct:maple_copy	gap	mas_wr_store_entry	mas_wr_store_entry	lib/maple_tree.c
 struct:maple_copy	height	cp_is_new_root,mas_wmb_replace,mas_wr_store_entry	cp_is_new_root,mas_wr_store_entry	lib/maple_tree.c
-struct:maple_copy	max	cp_is_new_root,multi_src_setup	cp_dst_to_slots,mas_wr_store_entry	lib/maple_tree.c
 struct:maple_copy	min	cp_is_new_root,mas_wr_store_entry,multi_src_setup	cp_dst_to_slots,mas_wr_store_entry	lib/maple_tree.c
 struct:maple_copy	s_count	cp_data_write,cp_is_new_root,dst_setup,mas_wr_store_entry,multi_src_setup	cp_is_new_root,mas_wr_store_entry,multi_src_setup	lib/maple_tree.c
 struct:maple_copy	slot	mas_wmb_replace,mas_wr_store_entry	cp_is_new_root,mas_wr_store_entry	lib/maple_tree.c

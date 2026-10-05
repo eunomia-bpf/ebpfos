@@ -11,20 +11,20 @@
   15,064 typed cross-component imports, 193 unresolved.
   9,367/11,406 BTF signatures have object versions. BusyBox: 581/1,031
   assigned, 248 in multiple candidates, 450 unassigned; counts unchanged.
-- `field-ownership.tsv` for U's field write declarations. 8,941 rows:
-  5,800 single-source owner candidates, 2,293 ambiguous with no selected
-  owner (2,053 competing sources, 240 unresolved BTF offsets), 848 no writer.
+- `field-ownership.tsv` for U's field write declarations. 8,921 rows:
+  5,798 single-source owner candidates, 2,275 ambiguous with no selected
+  owner (2,054 competing sources, 221 unresolved BTF offsets), 848 no writer.
   It records struct version, field, candidate owner, exact BTF type/offset,
   bitfield width, image-local type IDs, and writer functions/sources.
 - `write_candidates(path, component, type_version)` selects only matching
   candidate rows. Tests keep unknown/shared writers, conflicting fields and
   mismatched/missing versions ambiguous. Anonymous members and typedef-backed
   layouts are resolved without changing hashes. No write permission is granted.
-- Exact forwarding now requires must-alias slots and stops at any possible
-  modification, including atomics/intrinsics. Canonical rerun removes 17 unsupported
-  exact records, five access relations and six component read-version entries.
-  Owner candidates +1, ambiguity -1; regression/old fixtures pass. Latest raw:
-  `results/m3-exact-forwarding-20261004/`; reports/tables are regenerated.
+- Fixed-array element boundaries recover 21 offset matches; six scalar/array
+  union aliases return to ambiguity. Resolved offsets 100 -> 115; unresolved
+  240 -> 221. Merged field rows -20, owner candidates -2, ambiguity -18.
+  Bounded extents, unknown strides, overlaps and ownership join tests pass.
+  Latest raw: `results/m3-array-field-20261005/`; generated views updated.
   Whole-IR/P outputs reuse `.build/m3-discovery-inputs/`; guest artifacts
   stay in `.build/m3-g-migrate/`. No kernel/verifier changes this run.
 - Latest real four-vCPU upgrade: `results/m3-bulk-ownership-20261004/kvm/`.
@@ -36,5 +36,5 @@
 - Diagnostic accessors use G's exported graph; original pipe methods remain
   native. Their lock/wait/wake/lifetime imports and external-reference migration
   remain open. Arena compat provides isolation, not verification.
-  Compiled kernel-function/composed BusyBox gain: zero. Next: U consumption of
-  field declarations and remaining opaque accesses/table ownership.
+  Compiled kernel-function/composed BusyBox gain: zero. Next: remaining opaque accesses/table ownership;
+  U now consumes the field table for exact scalar declarations.

@@ -19,8 +19,9 @@ not establish ownership through this rule. `offset-accesses.tsv` keeps exact E2
 evidence but are not called named fields in the report. Offsets beyond every
 matching BTF object size are retained in `out-of-bounds-offsets.tsv` and do
 not establish object ownership.
-An exact offset matching one named, non-bitfield BTF member becomes a field
-access, including a member nested under anonymous structs or unions;
+An exact offset matching one named, non-bitfield BTF member or a fixed-array
+element boundary becomes a field access, including a member nested under
+anonymous structs or unions;
 `resolved-offsets.tsv` records that evidence. Offsets with competing BTF
 members and anonymous members with no unique named target stay unresolved.
 
@@ -245,3 +246,26 @@ hand-maintained list. All BTF versions are unchanged, so the latest existing
 four-vCPU G migration/rollback evidence still applies to those layouts.
 No new runtime or verifier gain is claimed. The corrected ownership TSV
 replaces its superseded input in `.build/m3-discovery-inputs/ownership/`.
+
+## Fixed-array field recovery
+
+The BTF join resolves an exact IR offset at an element boundary of a
+fixed-size array to that named array field. It uses the BTF element size and
+fixed extent, including typedefs, nested arrays and anonymous aggregates.
+The join does not enumerate elements, so large arrays do not expand the
+inventory. Every matching member participates: a scalar alias overlapping
+an array remains ambiguous. Unknown pointer strides, flexible extents,
+one-past offsets and positions between element boundaries establish no array
+match. `test_array_offsets.py` exercises these cases and the ownership join.
+
+The canonical rerun in `results/m3-array-field-20261005/` recovers 21 offset
+matches and returns six former unique matches to ambiguity, for 100 to 115
+resolved offsets. Unresolved offsets move from 240 to 221. Element accesses
+merge into their containing field, so the ownership table moves from 8,941
+to 8,921 rows: 5,798 candidates (-2), 2,275 ambiguous (-18), 848 without
+writers (unchanged). Its entries retain the array's full BTF type and base
+offset; this does not declare scalar writes through an array or grant write
+authority. All 1,266 components, 15,064 typed imports, 581/1,031 BusyBox
+assignments and BTF hashes are unchanged. This static join adds no compiled
+or composed functions; latest four-vCPU G migration evidence remains
+`results/m3-bulk-ownership-20261004/kvm/`.
