@@ -49,7 +49,13 @@ static void describe(Module &module, FunctionCallee create,
   debug.finalize();
 }
 
-static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
+struct IteratorStorage {
+  AllocaInst *inner = nullptr;
+  AllocaInst *outer = nullptr;
+};
+
+static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution,
+                  IteratorStorage &storage) {
   if (!loop.getSubLoops().empty()) return false;
   BasicBlock *preheader = loop.getLoopPreheader();
   BasicBlock *predecessor = loop.getLoopPredecessor();
@@ -90,13 +96,18 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   Module &module = *function.getParent();
   LLVMContext &context = module.getContext();
   IRBuilder<> builder(&*function.getEntryBlock().getFirstInsertionPt());
-  auto *state = builder.CreateAlloca(builder.getInt64Ty(), nullptr, "loop.iterator");
-  state->setAlignment(Align(8));
-  AllocaInst *outer = nullptr;
-  if (nested) {
-    outer = builder.CreateAlloca(builder.getInt64Ty(), nullptr, "loop.outer");
-    outer->setAlignment(Align(8));
-  }
+  // Source leaf loops cannot overlap. Every exit destroys their iterators,
+  // so the next leaf can reuse the same stack slots, including on re-entry
+  // through a containing loop. Large bounds need two concurrent iterators.
+  auto allocate = [&](AllocaInst *&slot, StringRef name) {
+    if (!slot) {
+      slot = builder.CreateAlloca(builder.getInt64Ty(), nullptr, name);
+      slot->setAlignment(Align(8));
+    }
+    return slot;
+  };
+  auto *state = allocate(storage.inner, "loop.iterator");
+  AllocaInst *outer = nested ? allocate(storage.outer, "loop.outer") : nullptr;
   auto create = module.getOrInsertFunction("bpf_iter_num_new",
       FunctionType::get(builder.getInt32Ty(),
           {builder.getPtrTy(), builder.getInt32Ty(), builder.getInt32Ty()}, false));
@@ -215,8 +226,18 @@ struct LoopIterators : PassInfoMixin<LoopIterators> {
     auto &functions = manager.getResult<FunctionAnalysisManagerModuleProxy>(
         module).getManager();
     SmallVector<BasicBlock *> headers;
-    for (Loop *loop : functions.getResult<LoopAnalysis>(*function))
-      headers.push_back(loop->getHeader());
+    // An outer loop can contain a bounded inner loop even when its own trip
+    // count is unknown. Keep source leaf identities: generated iterator
+    // loops must not become new candidates during this traversal.
+    SmallVector<Loop *> pending;
+    for (Loop *loop : reverse(functions.getResult<LoopAnalysis>(*function)))
+      pending.push_back(loop);
+    while (!pending.empty()) {
+      Loop *loop = pending.pop_back_val();
+      if (loop->getSubLoops().empty()) headers.push_back(loop->getHeader());
+      else for (Loop *inner : reverse(loop->getSubLoops())) pending.push_back(inner);
+    }
+    IteratorStorage storage;
     bool changed = false;
     for (BasicBlock *header : headers) {
       // Lowering changes the CFG and invalidates SCEV/LoopInfo. Keep only
@@ -225,7 +246,7 @@ struct LoopIterators : PassInfoMixin<LoopIterators> {
       Loop *loop = loops.getLoopFor(header);
       auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(*function);
       if (loop && loop->getHeader() == header &&
-          lower(*function, *loop, evolution)) {
+          lower(*function, *loop, evolution, storage)) {
         changed = true;
         functions.invalidate(*function, PreservedAnalyses::none());
       }
