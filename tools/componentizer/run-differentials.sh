@@ -166,6 +166,9 @@ clang++ -std=c++17 -fPIC -shared "$here/component_link/subprograms.cpp" -o "$hos
 # drives over real wide/byval/scalar C++ entries.
 clang++ -std=c++17 -fPIC -shared "$here/arena_abi_pass.cpp" -o "$host_cpp/abi.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# indirect/native_identity.cpp is the host native/LTO link-order identity
+# checker that indirect/test_native_identity.py drives.
+sh "$here/indirect/build-native-identity.sh" "$host_cpp/native-identity" >/dev/null 2>&1 || host_ok=0
 bash "$here/function_route/build-compiler.sh" "$host_cpp/route" >/dev/null 2>&1 || :
 cp "$host_cpp/indirect.so" "$host_cpp/route/slot-dispatch.so" 2>/dev/null || :
 { [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ] && [ -f "$host_cpp/route/route_slot.so" ] && [ -f "$host_cpp/route/route_binding.so" ] && [ -f "$host_cpp/route/route_publish.so" ] && [ -f "$host_cpp/entry_context.so" ] && [ -f "$host_cpp/machine.so" ] && [ -f "$host_cpp/entry_root.so" ]; } || host_ok=0
@@ -231,6 +234,8 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-private-subprograms.py --plugin "$host_cpp/subprograms.so" --lifter "$host_cpp/x86_ir.so" --btf-versions "$host_cpp/btf-versions" --build "$host_cpp/out/private-subprograms-work" --out "$host_cpp/out/private-subprograms"
 	run_host component_link/test-map-exports.py --linker "$host_cpp/link" --work "$host_cpp/out/map-exports-work" --out "$host_cpp/out/map-exports"
 	run_host component_link/test-native-context.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --abi-plugin "$host_cpp/abi.so" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/native-context-work" --out "$host_cpp/out/native-context"
+	run_host indirect/test_native_identity.py --tool "$host_cpp/native-identity"
+	run_host component_link/test-private-storage.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/private-storage-work" --out "$host_cpp/out/private-storage" --bpftool "$here/../../kernel/tools/bpf/bpftool/bpftool"
 	route_test function_route/test_route_binding.py
 	route_test function_route/test_route_publish.py
 	route_test function_route/test_route_globals.py
