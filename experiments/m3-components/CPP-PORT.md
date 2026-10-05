@@ -619,3 +619,34 @@ No retired Python generator was restored or invoked. No compiler admission or
 composed running gain is credited to this image/cohort refresh. Four-vCPU
 migration evidence remains historical; arena compatibility provides isolation,
 not verification.
+
+## Publishing current field/type bindings: c775 (2026-10-05)
+
+The canonical pin moved to `20261005-c775e673d`, with 1,009 measured functions.
+All C++ tool builds and the whole-IR ownership, ops inventory, discovery and
+field publication passed against matching IR/BTF/ELF. All layout hash sets
+remain unchanged, but 3,361 type-name records carry changed image-local
+bindings, refreshing all 1,608 component records. This step publishes those
+generated product contracts for U/LK. Compiler source is unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-c775-20261005
+```
+
+Components remain **1,608**; typed/unresolved imports **17,130/190**;
+bound tables **994**, **990** typed, and unassigned/tied tables **1,633**.
+BusyBox assignments move **579/1,013→574/1,009** (-5 across image cohorts),
+with **247** multi-component and **435** unassigned functions. Field counts
+remain **9,740 rows**, **6,460 owner candidates**, **2,406 ambiguous** and
+**874 without writers**. The audit matches all 1,009 measured names to the
+manifest, verifies no ambiguous row has a selected owner, and compares
+layout hash sets independently of image-local BTF IDs.
+
+Raw logs, retained pin/list and audit are archived in
+`results/m3-census-c775-20261005.tar.gz`. The two active build directories
+are reused; completed results are compressed and no image or IR copy is
+added. No retired Python generator was restored or invoked. No compiler
+admission or composed running gain is credited to this image/cohort refresh.
+Four-vCPU migration evidence remains historical; arena compatibility provides
+isolation, not verification.
