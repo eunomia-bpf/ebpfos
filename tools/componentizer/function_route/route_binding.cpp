@@ -4,6 +4,7 @@
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -63,7 +64,7 @@ static bool service(ebpfos::BTF &btf,StringRef name,std::initializer_list<unsign
   for (auto kind:kinds) {
     auto *type=btf.type(btf.strip(btf_params(prototype)[i++].type));
     if (!type || btf_kind(type)!=kind) return false;
-    if (kind==BTF_KIND_INT && type->size!=(i==2 ? 8u : 4u)) return false;
+    if (kind==BTF_KIND_INT && type->size!=((i==2 || i==6) ? 8u : 4u)) return false;
   }
   return true;
 }
@@ -100,6 +101,13 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       auto *entry=module.getFunction(exportName->getString());
       auto *original=module.getFunction(logical->getString());
       if (!entry || !original || original->isDeclaration()) report_fatal_error("typed_binding_source_missing");
+      bool needsCaller = false;
+      for (Instruction &inst : instructions(*original))
+        if (auto *intrinsic = dyn_cast<IntrinsicInst>(&inst))
+          needsCaller |= intrinsic->getIntrinsicID() == Intrinsic::returnaddress;
+      if (needsCaller && !service(btf,"ebpfos_component_typed_enter_caller",
+          {BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR,BTF_KIND_INT}))
+        report_fatal_error("typed_binding_l1_source_caller_service_missing");
       nativeTarget(*entry,*original);
       auto sourceName=logical->getString().str();auto suffix=ebpfos::digest(sourceName);
       auto *slot=global(module,pointer,"ebpfos_slot_"+suffix,ConstantPointerNull::get(pointer));
@@ -118,6 +126,9 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       original->setName("ebpfos_native_body_"+suffix);renameDebug(*original);
       auto *bridge=Function::Create(entry->getFunctionType(),original->getLinkage(),sourceName,module);
       bridge->setCallingConv(CallingConv::C);bridge->setAttributes(entry->getAttributes());
+      // The bridge performs binding/counter atomics even for a pure source.
+      bridge->removeFnAttr(Attribute::Memory);
+      bridge->removeFnAttr(Attribute::NoSync);
       bridge->addFnAttr(Attribute::NoInline);bridge->setDSOLocal(true);
       SmallVector<Value*> args;
       for (auto &arg:bridge->args()) args.push_back(&arg);
@@ -139,11 +150,27 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       auto *bound=builder.CreateLoad(pointer,slot);bound->setAtomic(AtomicOrdering::Acquire);bound->setAlignment(Align(8));
       auto *id=builder.CreateLoad(status,nativeId);id->setVolatile(true);
       auto *role=mdconst::extract<ConstantInt>(record->getOperand(3));
-      auto *error=builder.CreateCall(enter,{bound,ConstantInt::get(word,role->getZExtValue()),id,scope,target});
+      SmallVector<Value *> enterArgs{bound,ConstantInt::get(word,role->getZExtValue()),id,scope,target};
+      FunctionCallee acquireService = enter;
+      if (needsCaller) {
+        auto *intrinsic = Intrinsic::getDeclaration(&module, Intrinsic::returnaddress);
+        Value *caller = builder.CreateCall(intrinsic, {builder.getInt32(0)});
+        enterArgs.push_back(builder.CreatePtrToInt(caller, word));
+        acquireService = module.getOrInsertFunction("ebpfos_component_typed_enter_caller",
+            FunctionType::get(status,{pointer,word,status,pointer,pointer,word},false));
+      }
+      auto *error=builder.CreateCall(acquireService,enterArgs);
       builder.CreateCondBr(builder.CreateICmpEQ(error,builder.getInt32(0)),run,failed);
       builder.SetInsertPoint(run);
       auto *call=builder.CreateCall(entry->getFunctionType(),builder.CreateLoad(pointer,target),args);
       call->setCallingConv(CallingConv::C);call->setAttributes(entry->getAttributes());
+      // This is one physical entry, which can yield even when the logical
+      // source never returns. Source progress/effect promises cannot delete
+      // the exit/re-entry protocol or move it outside the invocation scope.
+      for (auto attribute : {Attribute::NoReturn, Attribute::WillReturn,
+                             Attribute::MustProgress, Attribute::Memory,
+                             Attribute::NoSync})
+        call->removeFnAttr(attribute);
       auto *finish=builder.CreateCall(exit,{scope});
       auto *switcher=builder.CreateSwitch(finish,failed,2);
       switcher->addCase(builder.getInt32(0),done);switcher->addCase(builder.getInt32(1),run);
@@ -154,6 +181,10 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       builder.CreateAtomicRMW(AtomicRMWInst::Add,fallback,builder.getInt64(1),Align(8),AtomicOrdering::Monotonic);
       auto *native=builder.CreateCall(original,args);native->setCallingConv(original->getCallingConv());
       native->setAttributes(original->getAttributes());
+      // A source returnaddress must also observe the original caller when
+      // unbound or faulted. An ordinary fallback call would expose this
+      // bridge's return PC instead. The native prototype is unchanged.
+      if (needsCaller) native->setTailCallKind(CallInst::TCK_MustTail);
       if (bridge->getReturnType()->isVoidTy()) builder.CreateRetVoid();else builder.CreateRet(native);
       bridgeDebug(module,*bridge,entry->getSubprogram());
       SmallVector<CallBase*> retained;

@@ -322,8 +322,18 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   describe(save, false);
 
   BasicBlock *oldEntry = &function.getEntryBlock();
+  SmallVector<AllocaInst *> staticStorage;
+  for (Instruction &inst : *oldEntry)
+    if (auto *alloca = dyn_cast<AllocaInst>(&inst); alloca && alloca->isStaticAlloca())
+      staticStorage.push_back(alloca);
   BasicBlock *entry = BasicBlock::Create(context, "step.entry", &function,
                                          oldEntry);
+  // Prelude-only storage remains local to one entry. Keep fixed allocas in
+  // the actual entry block so inlining does not manufacture stacksave/VLAs.
+  // The continuation analysis above still excludes live borrowed storage;
+  // source initializers and effects remain on the first-entry path.
+  for (AllocaInst *alloca : staticStorage)
+    alloca->moveBefore(*entry, entry->end());
   BasicBlock *resume = BasicBlock::Create(context, "step.resume", &function);
   BasicBlock *budget = BasicBlock::Create(context, "step.budget", &function);
   BasicBlock *yield = BasicBlock::Create(context, "step.yield", &function);

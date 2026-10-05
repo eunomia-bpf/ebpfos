@@ -33,6 +33,121 @@
 
 using namespace llvm;
 
+namespace source_caller {
+using namespace llvm;
+
+static unsigned lower(Module &module) {
+  const char *name = std::getenv("EBPFOS_ROUTE_SYMBOL");
+  Function *source = name ? module.getFunction(name) : nullptr;
+  if (!source || source->isDeclaration() ||
+      source->hasFnAttribute("ebpfos.source-caller")) return 0;
+  // Only the selected native entry has the corresponding invocation scope.
+  // A returnaddress in a separately called helper names a different caller.
+  bool entry = false;
+  for (User *user : source->users()) {
+    auto *call = dyn_cast<CallInst>(user);
+    MDNode *record = call ? call->getFunction()->getMetadata("ebpfos.route.entry") : nullptr;
+    auto *root = record && record->getNumOperands() >= 3 ?
+        dyn_cast<MDString>(record->getOperand(2)) : nullptr;
+    if (!root || root->getString() != source->getName() ||
+        call->getCalledFunction() != source) return 0;
+    entry = true;
+  }
+  if (!entry) return 0;
+  SmallVector<IntrinsicInst *> sites;
+  for (Instruction &inst : instructions(*source))
+    if (auto *call = dyn_cast<IntrinsicInst>(&inst))
+      if (call->getIntrinsicID() == Intrinsic::returnaddress)
+        if (auto *depth = dyn_cast<ConstantInt>(call->getArgOperand(0));
+            depth && depth->isZero()) sites.push_back(call);
+  if (sites.empty()) return 0;
+
+  LLVMContext &context = module.getContext();
+  auto *pointer = PointerType::getUnqual(context);
+  auto *word = Type::getInt64Ty(context);
+  auto *integer = Type::getInt32Ty(context);
+  auto query = module.getOrInsertFunction("bpf_ebpfos_component_caller",
+      FunctionType::get(integer, {pointer, integer, pointer}, false));
+  auto *service = cast<Function>(query.getCallee());
+  service->setSection(".ksyms");
+  if (!service->getSubprogram()) {
+    DIBuilder debug(module, true);
+    auto *units = module.getNamedMetadata("llvm.dbg.cu");
+    auto *unit = units && units->getNumOperands() ?
+        dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+    auto *file = unit ? unit->getFile() : debug.createFile("source_caller.c", ".");
+    auto *u64 = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
+    auto *u32 = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
+    auto *i32 = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+    auto *aux = debug.createStructType(file, "bpf_prog_aux", file, 0, 0, 0,
+        DINode::FlagZero, nullptr, debug.getOrCreateArray({}));
+    service->setSubprogram(debug.createFunction(file, service->getName(),
+        service->getName(), file, 0, debug.createSubroutineType(
+            debug.getOrCreateTypeArray({i32, debug.createPointerType(u64, 64),
+                u32, debug.createPointerType(aux, 64)})), 0,
+        DINode::FlagPrototyped, DISubprogram::SPFlagZero));
+    debug.finalize();
+  }
+  BasicBlock *body = &source->getEntryBlock();
+  BasicBlock *begin = BasicBlock::Create(context, "caller.entry", source, body);
+  BasicBlock *missing = BasicBlock::Create(context, "caller.missing", source);
+  IRBuilder<> builder(begin);
+  builder.SetCurrentDebugLocation(sites.front()->getDebugLoc());
+  auto *storage = builder.CreateAlloca(word, nullptr, "source.caller");
+  builder.CreateStore(builder.getInt64(0), storage);
+  Value *valid = builder.CreateCall(query, {storage, builder.getInt32(8),
+      ConstantPointerNull::get(pointer)});
+  Value *bits = builder.CreateLoad(word, storage);
+  Value *address = builder.CreateIntToPtr(bits, pointer);
+  builder.CreateCondBr(builder.CreateICmpNE(valid, builder.getInt32(0)), body, missing);
+  builder.SetInsertPoint(missing);
+  if (source->getReturnType()->isVoidTy()) builder.CreateRetVoid();
+  else builder.CreateRet(Constant::getNullValue(source->getReturnType()));
+  for (auto *site : sites) {
+    // Keep address observations scalar. An inttoptr/ptrtoint round trip
+    // otherwise looks like a live borrowed pointer to the checkpoint pass.
+    for (User *user : make_early_inc_range(site->users()))
+      if (auto *cast = dyn_cast<PtrToIntInst>(user)) {
+        IRBuilder<> at(cast);
+        cast->replaceAllUsesWith(at.CreateZExtOrTrunc(bits, cast->getType()));
+        cast->eraseFromParent();
+      }
+    site->replaceAllUsesWith(address);
+    site->eraseFromParent();
+  }
+  // Static composition must not call this body under another root's caller
+  // scope. Reuse the entry-only contract already consumed by the linker.
+  auto *boundary = MDNode::get(context, {
+      ConstantAsMetadata::get(ConstantInt::get(integer, 1)),
+      MDString::get(context, source->getName())});
+  source->setLinkage(GlobalValue::InternalLinkage);
+  source->removeFnAttr(Attribute::NoInline);
+  source->addFnAttr(Attribute::AlwaysInline);
+  source->setMetadata("ebpfos.component.implementation", boundary);
+  for (User *user : source->users())
+    cast<CallInst>(user)->getFunction()->setMetadata("ebpfos.component.entry-only", boundary);
+  SmallVector<Function *> callers{source};
+  SmallPtrSet<Function *, 8> visited;
+  while (!callers.empty()) {
+    Function *function = callers.pop_back_val();
+    if (!visited.insert(function).second) continue;
+    for (auto attribute : {Attribute::Memory, Attribute::NoSync, Attribute::NoReturn,
+                           Attribute::MustProgress, Attribute::WillReturn})
+      function->removeFnAttr(attribute);
+    for (User *user : function->users())
+      if (auto *call = dyn_cast<CallBase>(user)) {
+        for (auto attribute : {Attribute::Memory, Attribute::NoSync, Attribute::NoReturn,
+                               Attribute::MustProgress, Attribute::WillReturn})
+          call->removeFnAttr(attribute);
+        callers.push_back(call->getFunction());
+      }
+  }
+  source->addFnAttr("ebpfos.source-caller");
+  errs() << "P_SOURCE_CALLER\t" << source->getName() << '\t' << sites.size() << '\n';
+  return sites.size();
+}
+} // namespace source_caller
+
 namespace {
 struct EmitKoperationData : PassInfoMixin<EmitKoperationData> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
@@ -1072,7 +1187,7 @@ struct Lower : PassInfoMixin<Lower> {
                              "patchable-function-prefix"})
         F.removeFnAttr(name);
     }
-    unsigned changed = 0, unmapped = 0;
+    unsigned changed = source_caller::lower(M), unmapped = 0;
     unsigned kopBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_XADD64_BTF_ID"))
       kopBtfId = std::strtoul(id, nullptr, 10);

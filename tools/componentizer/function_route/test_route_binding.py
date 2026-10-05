@@ -11,6 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = r'''
 #include <stdint.h>
+#include <setjmp.h>
 struct ebpfos_component_call { struct ebpfos_component_call *previous; int fault; };
 struct ebpfos_component_call *active;
 int repeat, enter_count, exit_count, fault_mode;
@@ -44,6 +45,19 @@ __attribute__((noinline)) struct pair aggregate(struct pair p) {
     p.first++; p.second--; return p;
 }
 struct pair compiled_aggregate(struct pair p) { p.first++; p.second--; return p; }
+static jmp_buf escape;
+int step_count;
+__attribute__((noreturn,noinline)) void endless(void) {
+    for (;;) observed++;
+}
+void compiled_endless(void) {
+    if (++step_count == 3) longjmp(escape, 1);
+}
+int exercise_endless(void) {
+    if (!setjmp(escape)) endless();
+    active = 0; /* The test escape bypasses the final physical exit. */
+    return step_count;
+}
 '''
 
 
@@ -121,6 +135,15 @@ class BindingTest(unittest.TestCase):
         ctypes.c_uint32.in_dll(lib, info['native_btf_id']).value = 9
         self.assertEqual(call(6), -14)
         self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 2)
+
+    def test_noreturn_source_allows_physical_steps_to_return(self):
+        lib, info = self.emit('endless')
+        self.bind(lib, info, 'compiled_endless')
+        ctypes.c_int.in_dll(lib, 'repeat').value = 2
+        self.assertEqual(lib.exercise_endless(), 3)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'enter_count').value, 1)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'exit_count').value, 2)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 0)
 
     def test_void_pointer_and_aggregate_results_use_actual_native_abi(self):
         lib, info = self.emit('effect')
