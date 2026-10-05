@@ -1456,7 +1456,9 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   if (liftedOpcode) *liftedOpcode = opcode.str();
   IRBuilder<> builder(call);
   if (gs) {
-    memory = gsCurrentCpuPointer(builder, memory);
+    // A dynamic operand must retain ARG_PTR_TO_PERCPU_BTF_ID provenance.
+    // Helper 154 checks that input; this lowering introduces no pointer cast.
+    memory = gsCurrentCpuPointer(builder, memory, false, true);
     if (!memory) return false;
   }
   FunctionType *barrierType = FunctionType::get(builder.getVoidTy(), false);

@@ -49,7 +49,7 @@ define i64 @lift_tied_imm64(ptr %p, i64 %n) {
 NEGATIVE_IR = r'''
 target triple = "x86_64-pc-linux-gnu"
 define void @segment(ptr %p, i32 %n) {
-  call void asm sideeffect "movl $0,%gs:$1", "r,*m,~{dirflag},~{fpsr},~{flags}"(i32 %n, ptr elementtype(i32) %p)
+  call void asm sideeffect "movl $0,%fs:$1", "r,*m,~{dirflag},~{fpsr},~{flags}"(i32 %n, ptr elementtype(i32) %p)
   ret void
 }
 define void @locked(ptr %p, i32 %n) {
