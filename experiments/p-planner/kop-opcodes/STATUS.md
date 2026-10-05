@@ -1966,3 +1966,37 @@ any of the 1,031 recorded BusyBox roots: both closure reports retain 893
 blocked roots and 120 blocking forms. No full codegen/admission/composed
 census was repeated. Measured BusyBox movement: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## BusyBox rerun uses the C++ data preparation path (2026-10-05)
+
+The BusyBox launcher still attempted to recover the deleted
+`koperation_generate.py` from git and supplied obsolete generator arguments
+to the frontier reporter. Its preparation block now invokes the pinned C++
+data pass, image-ID discovery using `btf-bindings.tsv`, and C++ inventory.
+`--p-table` supplies one recorded table to both reporting and compilation;
+the reporter consumes the compiler's `whole-ready.tsv`. Python only
+orchestrates commands and reads report/ID tables. No removed generator was
+restored or called. Other lanes' pending launcher edits are preserved.
+
+The supplied image ID table also disables inherited descriptor IDs absent
+from that table. A real-image host regression seeds an unavailable RDSEED64
+ID and a nonexistent candidate-report path in the environment. The C++ pass
+emits all eleven unchanged headers, discovers the canonical 24 IDs, marks
+only RDTSC ready in the two-intrinsic fixture, lowers RDTSC, and leaves the
+RDSEED intrinsic intact. Its first draft incorrectly expected the pass's
+inline-asm `unmapped` counter to include the remaining intrinsic; that failed
+assertion is retained, and the regression checks the actual remaining call.
+This is compiler/orchestration evidence, not execution or admission evidence.
+
+Preparation was rerun on the pinned 1,031-root matching-image IR with LLVM
+18.1.3 and the retained C++ plugin from the preceding batch. IDs, form
+records and ready records are byte-for-byte identical to
+`results/q-kop-btf-catalog-20261005/`. The closure diagnostic retains 893
+blocked roots and 120 blocking forms. Raw data, metadata regression, reports
+and source snapshots are under `results/q-kop-rerun-inputs-20261005/`.
+
+No compiler semantics, generated descriptor bytes or kernel code changed;
+no fresh KVM run or full codegen/admission/composed census was claimed.
+Measured movement: **roots unblocked +0; no admission or composed-function
+gain established**. This landing repairs the canonical rerun preparation
+path without predicting additional source acceptance.

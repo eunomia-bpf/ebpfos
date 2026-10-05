@@ -193,6 +193,8 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host migrate/test_version_pass.py "$host_cpp/versions"
 	run_host plan/entry_inline/test_retained_scopes.py
 	run_host plan/test_koperation_data.py --plugin "$host_cpp/x86_ir.so"
+	run_host plan/test_koperation_frontier.py --plugin "$host_cpp/x86_ir.so"
+	run_host plan/test_koperation_btf.py
 	run_host discovery/test_discover.py "$host_cpp/discover" "$host_cpp/ownership.so" "$host_cpp/inventory.so" "$host_cpp/field-ownership"
 	if ROUTE_ENTRY_PLUGIN="$host_cpp/route/route_entry.so" \
 	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_entry.py"; then
@@ -207,8 +209,12 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-unit-types.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/unit-types"
 	run_host component_link/test-slots.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --plugins "$host_cpp/route" --build "$host_cpp/slot-build" --out "$host_cpp/out/slots"
 	run_host component_link/test-resumable-units.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --loops "$host_cpp/loops.so" --build "$host_cpp/resumable-build" --out "$host_cpp/out/resumable"
+	run_host component_link/test-admission-units.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --plugins "$host_cpp/route" --out "$host_cpp/out/admission-units"
+	run_host component_link/test-import-effects.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/import-effects"
+	run_host component_link/test-unit-constants.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/unit-constants"
 	route_test function_route/test_route_binding.py
 	route_test function_route/test_route_publish.py
+	route_test function_route/test_route_globals.py
 	route_test function_route/test_route_slot.py
 	run_host imports/test_entry_context.py "$host_cpp/entry_context.so"
 	run_host imports/test_machine_counters.py "$host_cpp/machine.so"

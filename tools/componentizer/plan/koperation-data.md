@@ -273,3 +273,17 @@ supplied CPUID and cache IDs against the matching image. Frozen ID tables
 are still inputs and must be regenerated explicitly to enable newly
 discovered optional operations. The C++ pass continues to emit the same
 eleven runtime headers; the binding manifest changes compiler metadata only.
+
+The BusyBox `rerun.py` launcher uses
+`whole_kernel.run.prepare_koperation_inputs` to invoke the pinned C++ data
+pass, discover matching-image IDs from its manifest, then run the C++
+inventory with those IDs. `--p-table` supplies the recorded table to both
+the reporter and compiler. The reporter consumes `whole-ready.tsv`; it emits
+no compiler rules. This path no longer recovers a deleted Python generator
+from git or uses the reporter's removed generator options.
+
+A supplied `--kop-ids` table replaces inherited descriptor IDs: IDs absent
+from the table are disabled before inventory and lowering. Otherwise an
+environment variable left from a development image could enable an opcode
+whose descriptor is absent from the selected image. Without a supplied
+table, the driver's explicit environment-based binding interface is retained.

@@ -3,7 +3,6 @@
 
 import argparse
 import csv
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -13,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from canonical import LANE, selection  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
-from run import snapshot_plugin, snapshot_mc_probe  # noqa: E402
+from run import snapshot_plugin, prepare_koperation_inputs  # noqa: E402
 
 
 def command(argv, *, output=None, env=None):
@@ -36,6 +35,9 @@ def main():
     parser.add_argument("--bound-pairs", type=Path, default=ROOT /
                         "results/u-imports-final-20261001/pairs.tsv")
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--p-table", type=Path, default=ROOT /
+                        "experiments/p-planner/x86-asm-table.tsv",
+                        help="recorded source lowering table consumed by the C++ pass")
     args = parser.parse_args()
     manifest, canonical_names = selection()
     if args.executed.resolve() != (LANE / manifest["functions"]).resolve():
@@ -82,30 +84,19 @@ def main():
     plugin = out / "p.so"
     snapshot_plugin(revision, "tools/componentizer/plan/x86_ir_pass.cpp",
                     plugin, out / "p-build.log")
-    mc_probe = out / "mc-form-probe"
-    snapshot_mc_probe(revision, mc_probe, out / "mc-probe-build.log")
-    command(["opt", "-load-pass-plugin=" + str(plugin),
-             "-passes=p-x86-inventory", "-disable-output", args.ir.resolve()],
-            env={**os.environ, "P_X86_RECORD": str(out / "whole-forms.tsv")})
-    generator = out / "koperation_generate.py"
-    with generator.open("w") as stream:
-        command(["git", "show", revision + ":" +
-                 "tools/componentizer/plan/koperation_generate.py"], output=stream)
+    ids = prepare_koperation_inputs(plugin, args.ir.resolve(), args.image.resolve(),
+                                    args.p_table.resolve(), out)
     frontier = out / "frontier"
     command([sys.executable, ROOT / "experiments/m2-busybox-set/frontier.py",
              "--executed", out / "selection.tsv", "--census", out,
-             "--base-table", ROOT / "experiments/p-planner/x86-asm-table.tsv",
-             "--generator", generator, "--mc-lifter-probe", mc_probe,
+             "--strict-table", args.p_table.resolve(),
+             "--ready-record", out / "whole-ready.tsv",
              "--out", frontier,
              "--report", out / "frontier.md", "--same-image"])
-    ids = out / "koperation-ids.tsv"
-    with ids.open("w") as stream:
-        command(["sh", ROOT / "tools/componentizer/plan/koperation_image_ids.sh",
-                 args.image.resolve()], output=stream)
     command([sys.executable, ROOT / "tools/componentizer/whole_kernel/run.py",
              "--ir", args.ir.resolve(), "--image", args.image.resolve(),
              "--bound-pairs", args.bound_pairs.resolve(),
-             "--p-table", frontier / "generator/lowering-table.tsv",
+             "--p-table", args.p_table.resolve(),
              "--kop-ids", ids, "--link-unit", "vmlinux", "--out", out / "current",
              "--function-file", out / "functions.txt", "--pass-revision", revision,
              "--preflight", "--normalize-btf-lines", "--pack-defined-abi",

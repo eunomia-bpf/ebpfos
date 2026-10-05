@@ -86,14 +86,48 @@ def snapshot_mc_probe(revision, output, log):
         raise RuntimeError(f"cannot build MC form probe: {log}")
 
 
-def emit_koperation_data(plugin, module, out):
+def emit_koperation_data(plugin, module, out, env=None):
     """Run the pinned lifter's C++ data pass; Python emits no compiler data."""
     if command(["opt", "-load-pass-plugin=" + str(plugin),
                 "-passes=p-x86-koperation-data,verify", "-disable-output", module],
                out / "koperation-data.log",
-               {**os.environ, "P_X86_KOP_DATA_OUT": str(out / "koperation-data")},
+               {**(os.environ if env is None else env),
+                "P_X86_KOP_DATA_OUT": str(out / "koperation-data")},
                timeout=900):
         raise RuntimeError("C++ KOperation data emission failed")
+
+
+def koperation_ids_environment(path):
+    """A supplied image table replaces inherited descriptor IDs."""
+    ids = {key: "0" for key in os.environ
+           if key.startswith("P_X86_KOP_") and key.endswith("_BTF_ID")}
+    with path.open() as stream:
+        for name, ident in csv.reader(stream, delimiter="\t"):
+            ids["P_X86_KOP_" + name.upper() + "_BTF_ID"] = ident
+    return ids
+
+
+def prepare_koperation_inputs(plugin, module, image, table, out):
+    """Orchestrate C++ data/inventory and libbpf image-ID discovery."""
+    out.mkdir(parents=True, exist_ok=True)
+    # An optional descriptor absent from this image must stay absent, even
+    # when the caller's environment holds IDs from a previous image.
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith("P_X86_KOP_")}
+    emit_koperation_data(plugin, module, out, env)
+    ids = out / "koperation-ids.tsv"
+    with ids.open("w") as output, (out / "koperation-ids.log").open("w") as log:
+        subprocess.run(["sh", str(ROOT / "tools/componentizer/plan/koperation_image_ids.sh"),
+                        str(image), str(out / "koperation-data/btf-bindings.tsv")],
+                       cwd=ROOT, env=env, stdout=output, stderr=log, check=True)
+    env.update(koperation_ids_environment(ids))
+    env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out / "whole-forms.tsv"),
+               P_X86_READY_RECORD=str(out / "whole-ready.tsv"))
+    if command(["opt", "-load-pass-plugin=" + str(plugin),
+                "-passes=p-x86-inventory,verify", "-disable-output", module],
+               out / "koperation-inventory.log", env, timeout=900):
+        raise RuntimeError("C++ KOperation inventory failed")
+    return ids
 
 
 def snapshot_splitter(revision, output, log):
@@ -1146,11 +1180,7 @@ def main():
                     *(["--irq-pairs"] if args.irq_pairs else [])],
                    out / "machine-table.log"):
             raise RuntimeError("machine import table failed")
-    kop_env = {}
-    if args.kop_ids:
-        with args.kop_ids.open() as stream:
-            for name, value in csv.reader(stream, delimiter="\t"):
-                kop_env[f"P_X86_KOP_{name.upper()}_BTF_ID"] = value
+    kop_env = koperation_ids_environment(args.kop_ids) if args.kop_ids else {}
     runtime = out / "arena.ll"
     if command(["clang", "-target", "bpf", "-fshort-wchar", "-O2", "-g",
                 "-S", "-emit-llvm", "-x", "c", ROOT /
