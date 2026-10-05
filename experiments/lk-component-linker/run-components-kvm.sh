@@ -31,6 +31,11 @@ INIT
 if test "${LK_USE_L1:-0}" = 1; then
     printf 'export LK_USE_L1=1\n' >> "$fs/init"
 fi
+if test -n "${LK_TEST_RETURNS:-}"; then
+    cp "$LK_TEST_RETURNS" "$fs/test-returns.tsv"
+    cp "$LK_TEST_RETURNS" "$result/test-returns.tsv"
+    printf 'export LK_TEST_RETURNS=/test-returns.tsv\n' >> "$fs/init"
+fi
 printf '/component-admit' >> "$fs/init"
 index=0
 while test "$#" -gt 0; do
@@ -55,6 +60,7 @@ chmod +x "$fs/init"
     gzip -1 > "$work/initramfs.gz"
 sha256sum "$image" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
+printf '%s\n' "qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel $image -initrd $work/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot" > "$result/guest-command.txt"
 timeout 90 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G \
     -kernel "$image" -initrd "$work/initramfs.gz" \
     -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot \

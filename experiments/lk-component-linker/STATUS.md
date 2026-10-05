@@ -6,6 +6,53 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Shared private bodies coalesce across entry caches (2026-10-05)
+
+Two real U cut units retain the same helper whose image address lacks native
+FUNC BTF. The previous C++ linker fails with `helper: symbol multiply defined`.
+Assembly now compares those retained definitions with LLVM's function comparator
+in the destination symbol/type space, then keeps one equivalent body. Existing
+ABI, source layout and mutable-state checks remain; non-debug producer metadata
+must also agree. A changed helper body and a changed real C++ callback inventory
+both refuse. An explicitly selected helper still comes from its authoritative
+unit. Unmarked source bodies remain imports. No native import is silently
+converted or authorized, and cached inputs are unchanged.
+
+The actual entry/publication/link host pipeline opens one two-export object
+with **3 source functions / 2 entry programs / global 3, static 0 / 4 planned
+copies / duplication 1.33 / scope joins 0**. A helper shared by both entries
+is one body in the ELF and one stock-visible subprogram copy in each program.
+Thirty-six host comparisons cover source results and shared constant storage;
+ABI/pointee, typed dispatch/native-counting, import, dependency and SCC controls
+also pass. Conservative metadata comparison can still refuse independently
+emitted records that cannot be matched; an authoritative unit remains available.
+
+An ordinary two-entry diagnostic from those same cut units executes in real
+**four-vCPU / 3-GiB KVM**, existing Linux **7.1.8-00303-g48cdc9785170 #108**,
+LLVM **18.1.3**, stock guest libbpf **v1.8**, flags **0**, original syscall type:
+**2 programs loaded / 3 unique fixture functions / 4 actual copies / global 3,
+static 0 / 48 result comparisons on CPUs 0–3 / verification 128 us**. Load wall
+time is **779,340 ns**, one diagnostic sample, not a call-cost measurement.
+No L1/native publication or BusyBox substitution occurs. An earlier #17 guest
+admits both programs in 101 us; its invocation attempt then refuses because
+that NET-disabled image lacks test-run support. Both consoles are preserved;
+six programs were loaded across the three attempts, representing the same
+three source functions, not six distinct admissions.
+
+**Per-call costs unmeasured / linked BusyBox composed 0 / BusyBox gain 0**.
+R's separate completed c775 round reports **747 built / 19 admitted and bound /
+17 exercised / 16 clean running of 1,009**. Its largest failure cluster is
+322 native kfunc permission failures; this step does not change those verdicts
+or establish general L1 imports. Dynamic shared-entry cost/placement and full
+linked BusyBox publication/execution remain open.
+
+Raw `results/lk-shared-retained-20261005.tar.gz` includes the previous refusal,
+actual stale-body/candidate controls, three guest consoles, exact small objects
+and commands. Initial host harness omissions (native BTF-list argument and
+shared-library constant binding) were corrected before the final controls.
+Completed own host/guest builds removed and results compressed; retained images
+reused read-only. No kernel/verifier change or retired generator used.
+
 ## Cut graph includes retained helpers' real imports (2026-10-05)
 
 The C++ fallback graph previously scanned only each cut root. In an actual

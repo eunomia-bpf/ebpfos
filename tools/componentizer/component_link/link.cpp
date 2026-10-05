@@ -17,6 +17,7 @@
 #include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/FunctionComparator.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
@@ -1552,6 +1553,45 @@ static bool identifyEntryStorage(Module &module, StringRef source) {
   return true;
 }
 
+// Several native-cut caches can contain the same BTF-less local body. Compare
+// them in one symbol/type space before discarding a duplicate; unlike weak
+// linkage alone this refuses a stale cache instead of choosing its body.
+static bool sameRetainedBody(Function &function, Function &previous,
+                             ValueToValueMapTy &names, UnitConstantTypes &types) {
+  auto *copy = Function::Create(previous.getFunctionType(), GlobalValue::InternalLinkage,
+                                function.getAddressSpace(), "", previous.getParent());
+  ValueToValueMapTy mapping;
+  for (const auto &entry : names) mapping[entry.first] = entry.second;
+  mapping[&function] = copy;
+  auto argument = copy->arg_begin();
+  for (Argument &source : function.args()) mapping[&source] = &*argument++;
+  SmallVector<ReturnInst *> returns;
+  CloneFunctionInto(copy, &function, mapping, CloneFunctionChangeType::ClonedModule,
+                    returns, "", nullptr, &types);
+  GlobalNumberState globals;
+  bool equal = FunctionComparator(copy, &previous, &globals).compare() == 0;
+  // FunctionComparator compares executable semantics but not arbitrary
+  // producer metadata (notably pending typed callback inventories). Require
+  // those records to agree too. Source debug types are checked separately;
+  // locations and compilation-unit identities need not match.
+  auto sameMetadata = [](const auto &left, const auto &right) {
+    SmallVector<std::pair<unsigned, MDNode *>> a, b;
+    left.getAllMetadata(a); right.getAllMetadata(b);
+    llvm::erase_if(a, [](const auto &entry) { return entry.first == LLVMContext::MD_dbg; });
+    llvm::erase_if(b, [](const auto &entry) { return entry.first == LLVMContext::MD_dbg; });
+    return a == b;
+  };
+  equal = equal && sameMetadata(function, previous);
+  auto left = inst_begin(copy), right = inst_begin(previous);
+  while (equal && left != inst_end(copy) && right != inst_end(previous)) {
+    equal = sameMetadata(*left, *right);
+    ++left; ++right;
+  }
+  equal = equal && left == inst_end(copy) && right == inst_end(previous);
+  copy->eraseFromParent();
+  return equal;
+}
+
 static std::unique_ptr<Module> readUnits(LLVMContext &context,
                                        const std::set<std::string> &members,
                                        std::set<std::string> &entryOnly,
@@ -1742,6 +1782,20 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         ? (global.getSection() == "license" ? GlobalValue::WeakODRLinkage
                                             : GlobalValue::LinkOnceODRLinkage)
         : GlobalValue::ExternalLinkage);
+    }
+    for (Function &function : *unit) {
+      auto *previous = result ? result->getFunction(function.getName()) : nullptr;
+      if (!previous || previous->isDeclaration() || function.isDeclaration() ||
+          !function.getMetadata("ebpfos.cut.retain") ||
+          !previous->getMetadata("ebpfos.cut.retain") ||
+          members.count(function.getName().str())) continue;
+      if (!sameRetainedBody(function, *previous, constantNames, constantTypes)) {
+        errs() << "component retained body mismatch: " << function.getName() << '\n';
+        return nullptr;
+      }
+      auto *debug = function.getSubprogram();
+      function.deleteBody();
+      importDebug(function, debug);
     }
     if (verifyModule(*unit, &errs())) return nullptr;
     if (!result) result = std::move(unit);

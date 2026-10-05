@@ -373,9 +373,15 @@ state or produce a second entry wrapper.
 U's `ebpfos.cut.retain` additionally identifies required local bodies whose
 image addresses lack native FUNC BTF. Extraction/assembly retains these bodies
 instead of making them unresolved imports. An explicitly selected member still
-comes from its authoritative unit. Multiple retained definitions with the same
-symbol refuse through LLVM's ordinary linker; supply the helper's own member
-unit to share it. Unmarked outside bodies retain the existing import behavior,
+comes from its authoritative unit. Matching retained definitions from several
+entry caches share one ELF body without needing a separate helper unit. C++
+uses LLVM's function comparator after mapping references into the destination
+symbol/type space, and requires non-debug producer metadata to agree. Existing
+source type, ABI and state checks still apply; conflicting bodies or callback
+inventories refuse instead of choosing a cache. Comparison is conservative:
+metadata identities that cannot be matched may still require an authoritative
+helper unit. Each entry program gets one copy of its reachable shared member.
+Unmarked outside bodies retain the existing import behavior,
 and genuine indirect-member inventories still require typed lowering.
 
 The C++ inventory reports `unit_root` and `component_entry`. A retained local
@@ -387,10 +393,18 @@ exporter's program. Inventory/layout counts include these helpers separately
 from the export/program count; they are not independent cohort admissions.
 `test-retained-members.py --linker LINKER --splitter SPLITTER --work BUILD
 --out RESULTS [--before OLD-LINKER]` checks the actual C++ cut, intact helper
-body, module/cache paths and authoritative shared copies. Add `--entry-plugins
+body, module/cache paths, equivalent shared copies, stale-body refusals,
+constant storage and authoritative precedence. `--duplicate-before OLD-LINKER`
+records the former multiply-defined refusal; `--indirect-plugin PLUGIN` also
+checks that differing real C++ callback inventories refuse. Add `--entry-plugins
 DIRECTORY --state-plugin GLOBALS-PLUGIN --btf-versions BTF-TOOL` to run the real
 entry/publication/compiler orchestration against an image without helper FUNC
 BTF. These host controls make no publication/execution claim.
+For context-free diagnostic fixtures, `LK_TEST_RETURNS=program-returns.tsv`
+with `run-components-kvm.sh` optionally invokes each program using stock test-run
+on four CPU affinities, checking the tab-separated program/expected-result rows.
+The guest needs test-run support. This does not publish L1 entries or measure
+per-call cost; ordinary admission-only behavior is unchanged without the table.
 
 State binding can run inside unit assembly before duplicate-definition checks:
 

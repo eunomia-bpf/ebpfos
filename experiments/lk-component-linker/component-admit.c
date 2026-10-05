@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Diagnostic only: load entire linked objects through stock libbpf/verifier.
-// No attachment, publication or invocation of source functions.
+// No attachment/publication; optional expected-result table invokes fixtures.
 #define _GNU_SOURCE
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <stdint.h>
+#include <sched.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,6 +25,7 @@ static uint64_t now(void)
 }
 struct member { char *name; unsigned global, local; };
 static unsigned loaded_total, admitted_total;
+static unsigned comparisons;
 static char **admitted_names;
 static void admitted_name(const char *name)
 {
@@ -65,8 +67,35 @@ static void inspect(struct bpf_program *program, struct member *members, unsigne
     }
     btf__free(btf); free(functions);
 }
+static void invoke(struct bpf_program *program)
+{
+    const char *path = getenv("LK_TEST_RETURNS");
+    if (!path) return;
+    FILE *file = fopen(path, "r");
+    require(file != NULL, "test return table");
+    char name[256]; unsigned expected;
+    int found = 0;
+    while (fscanf(file, "%255s %u", name, &expected) == 2)
+        if (!strcmp(name, bpf_program__name(program))) {
+            found++;
+            for (unsigned cpu = 0; cpu < 4; cpu++) {
+                cpu_set_t affinity; CPU_ZERO(&affinity); CPU_SET(cpu, &affinity);
+                require(!sched_setaffinity(0, sizeof(affinity), &affinity), "test CPU affinity");
+                for (unsigned repeat = 0; repeat < 6; repeat++) {
+                    LIBBPF_OPTS(bpf_test_run_opts, opts);
+                    require(!bpf_prog_test_run_opts(bpf_program__fd(program), &opts), "stock test invocation");
+                    require(opts.retval == expected, "source test result");
+                    comparisons++;
+                }
+            }
+        }
+    fclose(file);
+    require(found == 1, "one expected result per program");
+    printf("LK_COMPONENT_EXECUTION program=%s comparisons=24 cpus=4\n", bpf_program__name(program));
+}
 static struct bpf_object *admit(const char *path, const char *inventory)
 {
+    unsigned before_comparisons = comparisons;
     FILE *file = fopen(inventory, "r");
     require(file != NULL, "member inventory");
     struct member *members = NULL;
@@ -116,7 +145,7 @@ static struct bpf_object *admit(const char *path, const char *inventory)
                path, bpf_program__name(program), logs[index]);
         bpf_program__set_log_buf(program, NULL, 0);
         free(logs[index++]);
-        if (!error) inspect(program, members, count);
+        if (!error) { inspect(program, members, count); invoke(program); }
     }
     unsigned admitted = 0, global = 0, local = 0, copies = 0;
     for (unsigned j = 0; j < count; j++) {
@@ -128,9 +157,10 @@ static struct bpf_object *admit(const char *path, const char *inventory)
     }
     printf("LK_COMPONENT_RESULT object=%s rc=%d object_programs=%u programs_loaded=%u "
            "admitted_functions=%u global=%u static=%u member_copies=%u "
-           "verification_load_wall_ns=%llu per_call_cost=unmeasured composed_count=0 execution=not_run\n",
+           "verification_load_wall_ns=%llu per_call_cost=unmeasured composed_count=0 execution=%s comparisons=%u\n",
            path, error, programs, error ? 0 : programs, admitted, global, local, copies,
-           (unsigned long long)elapsed);
+           (unsigned long long)elapsed, comparisons > before_comparisons ? "fixture_test_run" : "not_run",
+           comparisons - before_comparisons);
     free(members); free(logs);
     if (error) { bpf_object__close(obj); return NULL; }
     loaded_total += programs;
@@ -148,8 +178,8 @@ int main(int argc, char **argv)
     require(objects != NULL, "object collection");
     for (int i = 1; i < argc; i += 2) objects[i / 2] = admit(argv[i], argv[i + 1]);
     printf("LK_COMPONENT_TOTAL programs_loaded=%u active=%u admitted_functions=%u "
-           "per_call_cost=unmeasured composed_count=0 execution=not_run\n",
-           loaded_total, loaded_total, admitted_total);
+           "per_call_cost=unmeasured composed_count=0 execution=%s comparisons=%u\n",
+           loaded_total, loaded_total, admitted_total, comparisons ? "fixture_test_run" : "not_run", comparisons);
     for (int i = 0; i < argc / 2; i++) bpf_object__close(objects[i]);
     for (unsigned i = 0; i < admitted_total; i++) free(admitted_names[i]);
     free(admitted_names); free(objects);
