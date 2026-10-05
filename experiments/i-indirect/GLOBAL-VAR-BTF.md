@@ -35,10 +35,10 @@ M2 published the matching-image **12cafedb2** pin in `561a0c96`: **1,004
 BusyBox-executed functions / 110,667 calls**, **8,815 VARs**. Image, IR, maps,
 BTF, actual feature bits and KOperation IDs are under
 `/workspaces/canonical/20261005-12cafedb2/`; the trace is retained there.
-R's active matching-source a306 native round has **8,820 VARs** and records
+R's completed matching-source a306 native round has **8,820 VARs** and records
 the wrapper in its build command. Its compiler and runtime metadata were
-frozen together; use its complete load and composed verdicts for the new
-end-to-end measurement.
+frozen together. This frozen **1,020-function** round is separate from the
+latest **1,004-function** canonical pin.
 
 A separate four-vCPU KVM diagnostic loads **all 730 unchanged 5ed objects**
 on the a306 global-VAR runtime. First missing-variable failures fall
@@ -61,9 +61,38 @@ Pending callback-naming experiments were reverted on the task switch. Their
 completed host diagnostics and interrupted native build remain archived in
 `results/i-native-btf-names-20261005.tar.gz`; no complete kernel or cohort
 execution is claimed. The existing committed source/native address resolver
-remains available for the subsequent 44-address cluster.
+is included in R's new round. All **5,232** address-taken local definitions
+resolve, adding **69** aliases, with **zero unavailable identities**. All 44
+former address link failures clear link; **six emit BPF / 38 fail later
+codegen**. The new compiler build has zero link failures. A separate libbpf
+call-relocation failure remains at load time. Candidate inventory: **217
+sites / 141 roots**, range **0..807**, median **15**, **15 static-call / 96
+ops-field / 106 type-only sites**. No candidate is removed to evade an
+unsupported ABI.
 
-Measured end-to-end change so far: **compiled +0, admitted +0, running +0**;
-the latest completed 5ed result remains **730 compiled / 12 admitted /
-11 running**. New matching-image unified counts are pending. Product-path
-Python/regex added or restored: **0 / 0**.
+The new complete four-vCPU KVM round attempts all **758** emitted objects,
+admits **17**, substitutes those exact **17** together, exercises **15** and
+counts **14 clean-running** functions. BusyBox output matches native;
+**989 compiled calls / 17 fallbacks**, all fallbacks in `sigaction_compat_abi`,
+which is excluded from running. Two providers are unexercised. First missing
+variable failures are **53**, versus **297** in 5ed. New first-stage compile
+failures: **179 codegen / 70 entry / 11 extract / two lower**. The remaining
+variable names are in `results/i-global-var-btf-20261005/a306-remaining-vars.json`.
+
+R's serial log initially had two compressed frames interleaved with RCU
+messages. M2 recovered both with valid gzip CRCs and retained the console
+messages; R then completed composition. Independent I four-vCPU recaptures
+of those exact objects confirm both rejections (`process_echoes` and
+`vma_set_page_prot`), under `results/i-global-var-btf-20261005/recapture/`.
+Full actual stock and composed logs are under
+`results/r-unified-a306-20261005/`; the compact lane summary, candidate and
+44-address comparisons are under `results/i-global-var-btf-20261005/`.
+
+Completed-round movement: **730 -> 758 compiled (+28), 12 -> 17 admitted
+(+5), 12 -> 17 substituted (+5), 11 -> 14 clean running (+3)**. Source,
+cohort (993 -> 1,020), compiler and runtime changed, so these are collective
+pipeline totals, not an isolated causal gain from the BTF image fix. The
+paired unchanged-object diagnostic remains **compiled +0 / admitted +0 /
+running +0**, with missing-variable barriers **297 -> 43**. The five new
+admissions previously failed container typing; none previously failed the
+variable barrier. Product-path Python/regex added or restored: **0 / 0**.

@@ -1642,3 +1642,50 @@ invoked; product-path Python/regex added: **0 / 0**.
 Measured end-to-end movement at this step: **compiled +0 / admitted +0 /
 running +0**; the latest completed 5ed result remains **730 / 12 / 11**.
 The resolve-barrier decrease is a diagnostic, not an execution gain.
+
+### Completed matching-source unified measurement
+
+R's frozen **1,020-function a306** source/runtime round completes with the
+new image encoder: **758 compiled / 17 stock-admitted / 17 substituted
+together / 15 exercised / 14 clean running** in four-vCPU KVM. BusyBox output
+matches native, **989 compiled calls / 17 fallbacks**; all fallbacks belong to
+`sigaction_compat_abi`, excluded from running. Two admitted providers are not
+exercised. First compile failures: **179 codegen / 70 entry / 11 extract /
+two lower**, zero compiler link failures. First end-to-end stages: **658 load /
+179 codegen / 82 resolve / 70 entry / 14 running / 11 extract / two lower /
+one libbpf link relocation / three workload exclusions**. The latest canonical
+12cafe pin is separate (1,004 functions); no composed count for it is inferred.
+
+The first missing-variable cluster falls **297 -> 53** in the new unified
+round. Of 297 old variable-failure roots, **292** reach load in the fresh
+round, **44** still fail first at a variable, and five stop earlier. The
+unchanged-object control remains the paired diagnostic (**297 -> 43**).
+The surviving fresh cluster spans 20 names, led by `jiffies` (18), `phys_base`
+(10), `init_mm` (six) and `vmap_zone_size` (three). Types or allocation sizes
+for absent DWARF storage are not guessed. Native kfunc permission is now the
+largest first end-to-end barrier (332 roots).
+
+The committed native-identity resolver covers all **5,232** local definitions,
+adds **69** aliases and leaves **zero unavailable**. All **44** old indirect
+address-link failures clear link: **six compile / 38 fail later codegen**.
+Candidate sets remain **217 sites / 141 roots**, range **0..807**, median
+**15**, with **15 static / 96 ops-field / 106 type-only sites**. Neither
+candidate membership nor verifier limits are changed by the image fix.
+
+M2 recovers two serial-interleaved compressed load frames with verified gzip
+CRCs before R completes composition. I independently recaptures the two
+exact objects in KVM, confirming both rejections. R's original wire/decoded
+stock and composed logs remain under `results/r-unified-a306-20261005/`;
+lane summary, candidate inventory, 44-address comparison and independent
+recaptures are under `results/i-global-var-btf-20261005/`. Obsolete owned source
+and build copies are deleted, reclaiming about **3 GB**; no other lane output
+is removed. No product-path Python/regex added, restored or invoked.
+
+Completed-round movement: **compiled +28 / admitted +5 / substituted +5 /
+clean running +3** against the earlier **730 / 12 / 12 / 11** 5ed round.
+The cohort changes **993 -> 1,020** and other compiler/runtime landings are
+included; this is the collective pipeline result. All five new admissions
+previously failed container typing, so no verifier-admission or running gain
+is attributed to global-VAR emission alone. Its paired diagnostic remains
+**compiled +0 / admitted +0 / running +0**, with **254** old rows clearing the
+variable-resolution barrier.
