@@ -115,6 +115,13 @@ int main(void)
 	require(ctl >= 0 && device >= 0, "devices");
 	reject_original();
 	struct provider child = load("/child.o"), parent = load("/parent.o");
+#ifdef P_POINTER_STEP
+	uint8_t expected_bytes[4][1026] = {};
+	for (unsigned cpu = 0; cpu < 4; ++cpu) {
+		expected_bytes[cpu][0] = 17;
+		expected_bytes[cpu][1025] = 42;
+	}
+#endif
 	publish(&child, P_STEP_CHILD); publish(&parent, P_STEP_OBJECT);
 	int stats = bpf_enable_stats(BPF_STATS_RUN_TIME);
 	require(stats >= 0, "stock statistics");
@@ -127,8 +134,13 @@ int main(void)
 	const unsigned cases = 1;
 #endif
 #else
+#ifdef P_POINTER_STEP
+	const uint64_t edges[] = {1, 63, 64, 65, 128, 129, 257, 1024};
+	const unsigned cases = sizeof(edges) / sizeof(*edges);
+#else
 	const uint64_t edges[] = {1, 63, 64, 65, 128, 129, 257};
 	const unsigned cases = 70;
+#endif
 #endif
 	uint64_t entries = 0, calls = 0, seed = 7;
 	for (unsigned cpu = 0; cpu < 4; ++cpu) {
@@ -154,6 +166,12 @@ int main(void)
 			require(!call.error && call.result == (uint32_t)wanted, "exact final return");
 			struct p_step_counts a[4], b[4];
 			counts(&parent, a); counts(&child, b);
+#ifdef P_POINTER_STEP
+			for (unsigned j = 1; j <= n; ++j)
+				expected_bytes[cpu][j] = seed + (uint64_t)j * (j + 1) / 2;
+			require(!memcmp(a[cpu].bytes, expected_bytes[cpu], sizeof(expected_bytes[cpu])),
+				"pointer writes and guards across re-entry");
+#endif
 #ifdef P_BOUNDED_ITERATOR
 			++cpu_entries;
 			const unsigned child_steps = 1;

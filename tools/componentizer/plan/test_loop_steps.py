@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native differential for resumable scalar loops, including chunk boundaries."""
+"""Native differential for resumable scalar and affine pointer loops."""
 from pathlib import Path
 import os
 import subprocess
@@ -50,6 +50,39 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t see
     --*remaining;
   } while (*remaining);
   *result ^= factor;
+}
+'''
+POINTER = r'''
+#include <stdint.h>
+uint64_t prelude;
+__attribute__((noinline))
+void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t seed) {
+  ++prelude; ++remaining; ++result;
+  volatile uint64_t *p = result;
+#ifdef REVERSE
+  p += 1023;
+#endif
+#ifdef COPY
+  volatile uint64_t *src = remaining + 1;
+#endif
+  do {
+#ifdef COPY
+    seed ^= *src++;
+#endif
+    seed = seed * UINT64_C(6364136223846793005) + (seed | 1);
+    *p = seed;
+#ifdef REVERSE
+    --p;
+#else
+    ++p;
+#endif
+    --*remaining;
+  } while (*remaining);
+#ifdef REVERSE
+  p[1] ^= seed | 1;
+#else
+  p[-1] ^= seed | 1;
+#endif
 }
 '''
 HARNESS = r'''
@@ -111,6 +144,18 @@ loop:
   store volatile i64 %n, ptr %dst
   %next = add i64 %n, 1
   %again = icmp ult i64 %next, 16
+  br i1 %again, label %loop, label %exit
+exit:
+  ret void
+}
+define void @loaded_base(ptr %slot) {
+entry:
+  %base = load ptr, ptr %slot
+  br label %loop
+loop:
+  %p = phi ptr [ %base, %entry ], [ %next, %loop ]
+  %next = getelementptr i8, ptr %p, i64 1
+  %again = load volatile i1, ptr %slot
   br i1 %again, label %loop, label %exit
 exit:
   ret void
@@ -457,8 +502,41 @@ void ebpfos_function_output(uint64_t token, uint64_t value) {}
             "-o", out / "snapshot-inlined.bc")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
             out / "snapshot-inlined.bc", "-o", out / "snapshot-bpf.o")
+        for mode, options in (("forward", []), ("reverse", ["-DREVERSE"]),
+                              ("copy", ["-DCOPY"])):
+            (out / "pointer.c").write_text(POINTER)
+            run("clang", "-O1", "-g", *options, "-emit-llvm", "-c",
+                out / "pointer.c", "-o", out / "pointer.bc")
+            run("clang", "-O1", *options, "-Dretry=baseline",
+                "-Dprelude=baseline_prelude", "-c", out / "pointer.c",
+                "-o", out / "pointer-baseline.o")
+            run("llvm-link", out / "pointer.bc", out / "entry.bc",
+                "-o", out / "pointer-linked.bc")
+            checkpoint_entry(out / "pointer-linked.bc", out / "pass.so", "retry",
+                             out / "pointer-stepped.bc")
+            run("llvm-dis", out / "pointer-stepped.bc", "-o", out / "pointer.ll")
+            if "step.offset" not in (out / "pointer.ll").read_text():
+                raise RuntimeError("pointer state was not reconstructed: " + mode)
+            run("clang", "-O2", "-c", out / "pointer-stepped.bc",
+                "-o", out / "pointer-stepped.o")
+            pointer_harness = harness.replace("a[2]", "a[1026]").replace("b[2]", "b[1026]")
+            pointer_harness = pointer_harness.replace("x[2]", "x[1026]").replace("y[2]", "y[1026]")
+            pointer_harness = pointer_harness.replace("baseline(a, x, seed);", r'''
+              for (unsigned j = 2; j < 1026; ++j) a[j] = b[j] = seed ^ (j * 12345);
+              x[1025] = y[1025] = 55;
+              baseline(a, x, seed);
+            ''').replace("a[0] != 77", "x[1025] != 55 || a[0] != 77")
+            (out / "pointer-harness.c").write_text(pointer_harness.replace(
+                "LOOP_ENTRY_DIFFERENTIAL_PASS", "LOOP_POINTER_" + mode.upper() + "_PASS"))
+            run("clang", "-O2", out / "pointer-harness.c", out / "pointer-baseline.o",
+                out / "pointer-stepped.o", "-o", out / "pointer-compare")
+            run(out / "pointer-compare")
+            run("opt", "-passes=always-inline,verify", out / "pointer-stepped.bc",
+                "-o", out / "pointer-inlined.bc")
+            run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+                out / "pointer-inlined.bc", "-o", out / "pointer-bpf.o")
         (out / "negative.ll").write_text(NEGATIVE)
-        for root in ("pointer_state", "bounded", "loaded_pointer", "oversized_snapshot", "nested_root"):
+        for root in ("pointer_state", "loaded_base", "bounded", "loaded_pointer", "oversized_snapshot", "nested_root"):
             env["P_LOOP_ROOT"] = root
             run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
                 "-passes=p-loop-steps,verify", "-S", out / "negative.ll",

@@ -14,6 +14,18 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 {
 	++state->starts;
 	state->cpu = cpu_id();
+#if defined(P_POINTER_STEP) && !defined(P_STEP_CHILD_BODY)
+	__u64 value = seed;
+	volatile __u8 *base = state->bytes + 1, *cursor = base;
+	do {
+		__u64 index = cursor - base;
+		value += index + 1;
+		base[index & 1023] = value;
+		++cursor;
+		*(volatile __u64 *)&state->value = value;
+	} while ((__u64)(cursor - base) < state->limit);
+	return value;
+#else
 	__u64 i = 0, value = seed;
 #if defined(P_LOOP_SNAPSHOT) && !defined(P_STEP_CHILD_BODY)
 	__u64 snapshot = *(volatile __u64 *)&state->entries;
@@ -41,6 +53,7 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 #endif
 	state->value = value;
 	return value;
+#endif
 }
 
 SEC("raw_tracepoint") int step_entry(__u64 *args)
@@ -50,6 +63,12 @@ SEC("raw_tracepoint") int step_entry(__u64 *args)
 	if (!state)
 		return 0;
 	++state->entries;
+#if defined(P_POINTER_STEP) && !defined(P_STEP_CHILD_BODY)
+	if (state->entries == 1) {
+		state->bytes[0] = 17;
+		state->bytes[1025] = 42;
+	}
+#endif
 	state->limit = args[0];
 #ifndef P_STEP_CHILD_BODY
 	extern __u64 bpf_p_step_child(__u64) SEC(".ksyms");

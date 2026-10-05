@@ -14,6 +14,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/SSAUpdater.h"
 #include <cstdlib>
+#include <optional>
 #include "loop_iterators.h"
 
 using namespace llvm;
@@ -67,6 +68,23 @@ bool canRecompute(Value *value, Loop &loop,
   for (Value *operand : inst->operands())
     if (!canRecompute(operand, loop, seen)) return false;
   return true;
+}
+
+std::optional<APInt> pointerStride(PHINode &phi, Loop &loop) {
+  const DataLayout &layout = phi.getModule()->getDataLayout();
+  unsigned bits = layout.getIndexTypeSizeInBits(phi.getType());
+  if (bits > 64) return std::nullopt;
+  APInt stride(bits, 0);
+  Value *next = phi.getIncomingValueForBlock(loop.getLoopLatch());
+  while (next != &phi) {
+    auto *gep = dyn_cast<GetElementPtrInst>(next);
+    APInt part(bits, 0);
+    if (!gep || !gep->accumulateConstantOffset(layout, part))
+      return std::nullopt;
+    stride += part;
+    next = gep->getPointerOperand();
+  }
+  return stride;
 }
 
 Value *recompute(Value *value, IRBuilder<> &builder, ValueToValueMapTy &map) {
@@ -135,12 +153,24 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
 
   SmallVector<PHINode *> state;
   SmallVector<Type *> fields;
+  struct PointerState { unsigned state; Value *base; APInt stride; };
+  SmallVector<PointerState> pointers;
   struct Field { unsigned state; SmallVector<unsigned> path; };
   SmallVector<Field> saved;
   for (PHINode &phi : header->phis()) {
-    if (!scalarState(phi.getType()) ||
-        phi.getNumIncomingValues() != 2) return false;
+    if (phi.getNumIncomingValues() != 2) return false;
     state.push_back(&phi);
+    if (phi.getType()->isPointerTy()) {
+      auto stride = pointerStride(phi, loop);
+      Value *base = phi.getIncomingValueForBlock(outside);
+      SmallPtrSet<Value *, 16> seen;
+      if (!stride || !canRecompute(base, loop, seen)) return false;
+      pointers.push_back({unsigned(state.size() - 1), base, *stride});
+      fields.push_back(IntegerType::get(function.getContext(), stride->getBitWidth()));
+      saved.push_back({unsigned(state.size() - 1), {}});
+      continue;
+    }
+    if (!scalarState(phi.getType())) return false;
     // cmpxchg loop PHIs often carry {old_value, success}, but only old_value
     // is live on the next iteration. Save the fields actually read.
     if (phi.getType()->isStructTy()) {
@@ -164,6 +194,9 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   SmallVector<Value *> invariants;
   DenseMap<Value *, unsigned> snapshots;
   SmallPtrSet<Value *, 16> found;
+  for (const auto &pointer : pointers)
+    if (isa<Instruction>(pointer.base) && found.insert(pointer.base).second)
+      invariants.push_back(pointer.base);
   SmallPtrSet<BasicBlock *, 32> continuation;
   SmallVector<BasicBlock *> pending{header};
   while (!pending.empty()) {
@@ -210,6 +243,24 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   auto *frameType = StructType::get(context, fields);
   uint64_t bytes = module.getDataLayout().getTypeAllocSize(frameType);
   if (bytes > 64) return false;
+  for (const auto &pointer : pointers) {
+    PHINode *old = state[pointer.state];
+    auto *offset = PHINode::Create(IntegerType::get(context, pointer.stride.getBitWidth()),
+                                  2, "step.offset", old);
+    offset->addIncoming(ConstantInt::get(offset->getType(), 0), outside);
+    IRBuilder<> advance(latch->getTerminator());
+    offset->addIncoming(advance.CreateAdd(offset, ConstantInt::get(context, pointer.stride)), latch);
+    IRBuilder<> position(&*header->getFirstInsertionPt());
+    // Preserve the base's pointer type/provenance. The checkpoint contains
+    // only a byte offset, never pointer bits or a reloaded borrowed pointer.
+    Value *rebased = position.CreateGEP(Type::getInt8Ty(context), pointer.base, offset);
+    rebased->takeName(old);
+    old->replaceAllUsesWith(rebased);
+    old->eraseFromParent();
+    state[pointer.state] = offset;
+    errs() << "P_LOOP_POINTER\t" << function.getName() << '\t'
+           << pointer.stride.getSExtValue() << '\n';
+  }
   auto *pointer = PointerType::getUnqual(context);
   auto *i32 = Type::getInt32Ty(context);
   auto read = module.getOrInsertFunction("bpf_ebpfos_function_step_read",

@@ -17,6 +17,9 @@ struct p_step_counts {
 	__u64 cpu_errors, child_errors;
 	volatile __u64 limit;
 	__u32 cpu;
+#ifdef P_POINTER_STEP
+	__u8 bytes[1026];
+#endif
 };
 #define P_STEP_CALL _IOWR('P', 20, struct p_step_call)
 #endif

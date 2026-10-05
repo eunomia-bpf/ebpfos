@@ -22,12 +22,15 @@ def main():
     snapshots = "--snapshots" in sys.argv[3:]
     multiple = "--multiple-iterators" in sys.argv[3:]
     early = "--early-exits" in sys.argv[3:]
+    pointers = "--pointers" in sys.argv[3:]
     if iterators and snapshots:
         raise ValueError("snapshot fixture exercises resumable steps, not iterators")
     if multiple and not iterators:
         raise ValueError("multiple iterator fixture requires --iterators")
     if early and (not iterators or multiple):
         raise ValueError("early-exit fixture requires --iterators and one source loop")
+    if pointers and (iterators or snapshots):
+        raise ValueError("pointer fixture uses resumable offsets")
     options = ["-DP_BOUNDED_ITERATOR"] if iterators else []
     if multiple:
         options.append("-DP_MULTIPLE_ITERATORS")
@@ -35,6 +38,8 @@ def main():
         options.append("-DP_EARLY_ITERATOR")
     if snapshots:
         options.append("-DP_LOOP_SNAPSHOT")
+    if pointers:
+        options.append("-DP_POINTER_STEP")
     out.mkdir(parents=True, exist_ok=True)
     work = ROOT / ".build/p-loop-direct-slot"
     stage = work / "root"
