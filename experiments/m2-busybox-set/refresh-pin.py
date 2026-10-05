@@ -2,6 +2,7 @@
 """Refresh one private Kbuild snapshot and retain its native image and LTO IR."""
 import argparse
 import io
+import os
 from pathlib import Path
 import shlex
 import shutil
@@ -54,6 +55,10 @@ def main():
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--linker', default=str(ROOT / 'scripts/lld-native-vars.sh'),
                         help='native linker command; use ld.lld to exclude the metadata plugin')
+    parser.add_argument('--pahole', type=Path,
+                        help='use this encoder and regenerate native BTF, even on an unchanged kernel')
+    parser.add_argument('--native-var-plugin', type=Path,
+                        help='reuse this frozen LLVM plugin for both image and retained-IR links')
     parser.add_argument('--force-native-link', action='store_true',
                         help='regenerate native BTF after changing the pahole encoder')
     args = parser.parse_args()
@@ -65,7 +70,13 @@ def main():
         text=True).strip()
     source = refresh_source(work, commit, raw)
     build = work / 'build'
-    if args.force_native_link:
+    if args.pahole:
+        os.environ['PAHOLE_BINARY'] = str(args.pahole.resolve())
+    if args.native_var_plugin:
+        os.environ['EBPFOS_NATIVE_VAR_DEBUG_PLUGIN'] = str(args.native_var_plugin.resolve())
+        # Native metadata lives in the full-LTO object as well as final BTF.
+        (build / 'vmlinux.o').unlink(missing_ok=True)
+    if args.force_native_link or args.pahole or args.native_var_plugin:
         # Removing the stripped vmlinux only copies cached native BTF. Force
         # its upstream link target instead when the encoder has changed.
         (build / 'vmlinux.unstripped').unlink(missing_ok=True)

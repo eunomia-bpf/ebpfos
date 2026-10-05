@@ -276,3 +276,14 @@ its raw log, rather than contaminating the operation-ID TSV observed in the
 previous temporary driver. Successful guest copies are removed after reports;
 raw logs and PVC inputs remain. Stock-load admission remains a checkpoint,
 with no substituted or running count assigned to it.
+
+For a native encoder update, pass `refresh-pin.py --pahole PATH`. An explicit
+encoder selection regenerates upstream native BTF even if the kernel commit
+has not changed, addressing the observed cached-vmlinux.unstripped failure.
+The existing `--force-native-link` remains available for other native-link
+updates. No verifier, source/IR generator or ELF post-processing is added.
+
+Supply `--native-var-plugin PATH` with a plugin built from the frozen compiler
+source to use the same binary for the image and retained-IR links. This also
+regenerates native BTF; a shared plugin changing between links produced an
+observed metadata mismatch during the dc7 refresh.

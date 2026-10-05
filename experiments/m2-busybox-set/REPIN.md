@@ -1,4 +1,96 @@
-# Current canonical input handoff: 39fdd90f8
+# Current canonical input handoff: dc7d3232d
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-dc7d3232d/`, kernel
+`dc7d3232d82fe19324a9d2057a6edd13ba373ae6`, stock Linux7.1.8, LLVM18.1.3.
+Four-vCPU KVM BusyBox: **992 exact roots /106,797 events**, zero loss,
+20,960 matching IR definitions. Image, optimized linked IR, full matching
+linker map, vmlinux/BTF, config, System.map, trace, actual features, native
+symbols, services, operation IDs and cc0b libbpf stay on PVC.
+Previous981/106,423 cohort:cohorts/981-20261005-39fdd90f8/.
+Every fresh runner should use this manifest; name frozen cohorts explicitly.
+
+Includes current-at-start L1 fault/lease/context/reference services, aggregate
+stack marshaling and dc7d's typed-pointer return channel. Private committed
+0cb378f0 LLVM plugin and patched paholev1.31 emit **9,454 VARs /ten DATASECs**.
+Real prefix/allocation bytes: init_mm1216/1224,init_struct_pid128/144,
+bpf_empty_prog_array16/40. These three initialized flexible-array VARs are
+now embedded in the booted native BTF; no detached metadata substitutes for it.
+Actual fault32961; typed enter/exit38709/38714; context export/free38693/38694;
+pointer result32962. Use image services.tsv/koperation-ids.tsv, not other IDs.
+Later kerneldd9ff6c42 and the shared uncommitted scalar-narrowing pass are
+excluded. This minimal pin has no generated native tracing-import authority
+include; composition uses its instrumented native variant.
+
+## Repaired native build and retained attempt
+
+The first, unpublished attempt linked the image with scalar_declarations10
+but replayed IR after the shared native LLVM plugin changed to add58 narrowed
+scalar definitions. Raw native-unfrozen/ retains the differing logs. It was
+never published or booted as the canonical image. The corrected refresh uses
+one private plugin compiled from committed0cb378f0 source for both links;
+both report scalar_declarations10. The private encoder contains I0cb's patch.
+
+refresh-pin.py now accepts --pahole, regenerating native BTF when an encoder
+is explicitly selected, and --native-var-plugin, using the same frozen binary
+for image and IR links. The latter also invalidates the cached full-LTO object;
+removing final BTF alone cannot update native debug metadata. This addresses
+the observed shared-plugin race and earlier cached-BTF failure. It emits no
+source/IR/ELF; LLVM/upstream Kbuild/pahole still produce those artifacts.
+One owned Kbuild variant reused with two jobs; no shared kernel/gitlink edits.
+
+## Latest current-object compatibility load
+
+R's newer full994-root compiler round completed during this refresh. All
+**751 exact objects**, C++cabdff8f, were frozen and stock-loaded in four-vCPU/
+3GiB KVM: **19 admitted /seven BTF-resolution /724 verifier-load /one libbpf
+relocation**, zero ELF-open/pending; QEMU0/complete guest end. No bindings or
+source execution in this control. Admission names are identical to R's image.
+Paired same objects:compiled751→751,admitted19→19,resolve6→7,load725→724,link1.
+Six resolution failures are missing VARs; the added one is missing FUNC
+pcpu_block_refresh_hint. Missing fault0 and BTF type-mismatch0.
+Leading verifier classes:denied native kfunc306,other/interleaved185,
+scalar dereference76,container offset44,KOperation permission33.
+Permission321→306 is not a grant: operation IDs/image authority differ and
+first failures move.66 first outcomes change including composition records
+becoming pending substitution. Actual failures/names stay in current/report/.
+Hubs _raw_spin_lock26,_raw_spin_lock_irqsave10,kmem_cache_alloc_noprof10.
+Cross-image admission is compatibility evidence, not an intended-effect proof.
+
+Current992 projection:986/994 source rows, **748 emitted /19 admitted**,
+eight prior roots excluded/six missing. First stages:load722/codegen158/
+entry67/resolve6/extract11/lower2/link1,pending build6/substitution19.
+Native permission305. Missing names are explicit in summary.json. This is
+not a matching-source rebuild. Rebuild once against this pin and its actual
+operation IDs before composition; new-pin running remains unmeasured.
+
+## Latest independently decoded composed oracle
+
+R's completed6d/cabd round is **16 clean running /994 roots**:751 emitted,
+19 stock admitted/reloaded/bound,17 exercised,3,818 compiled calls,
+17 sigaction_compat_abi fallback calls excluded; kernfs_active and
+tracefs_d_revalidate uncalled/excluded. Native/composed stdout identical,
+first divergence-1,guest/QEMU0. Call share/import totals unknown. Arena compat
+isolates,not verifies; no general equivalence or arbitrary replay proof.
+Actual instrumented native image SHA256
+fe1c96e094658c523ae17f3883a434447fa567cd4a10b4c72145873c7e09fbd1;
+source cohort20261005-6dffecb30, kernel6dffecb30. Frozen compiler config,
+raw stock/composed wire logs, commands and independently decoded report are
+retained in producer-current/. Do not relabel it as the new992 cohort.
+Completed stages:load725/codegen160/entry70/resolve6/extract11/lower2/link1/
+workload3/running16. Largest classes:native permission321,other180,
+scalar dereference83,invalid assembly register54,container47. Hubs
+_raw_spin_lock28,_raw_spin_lock_irqsave13,kmem_cache_alloc_noprof11.
+Versus previousc775:747→751 compiled,19→19 admitted,16→16 clean running.
+Cohort/recipe/runtime changed; this is not an isolated compiler-rule gain.
+
+Reporting/refresh repair alone:+0 compiled/+0 admitted/+0 running.
+New-pin same-object control:+0/+0; composed unmeasured.53 reporting tests pass;
+0/82 removed Python paths present, none restored/copied/called. Completed raw
+compressed; owned guest copies and object hardlinks retired; large image/IR
+only on PVC. Raw results/m2-repin-dc7d-20261005.tar.gz.
+
+# Previous canonical input handoff: 39fdd90f8
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-39fdd90f8/`, committed kernel
