@@ -74,3 +74,24 @@ Raw exact bytes, every old/new first failure and actual ID inventories:
 `results/m2-repin-983-20261005.tar.gz`. Rebuild with the final instrumented
 image's actual descriptor identities before the composed oracle. Admission
 alone does not demonstrate the intended native instruction or source behavior.
+
+## c775 / scoped-static BTF refresh
+
+The same 758 a306/0a66e466 objects have 19 admissions on both 983 and c775.
+All 26 former operation-permission first failures now report a nonfunction BTF
+ID. Examples: __default_send_IPI_dest_field (`kernel btf_id 33676 is not a
+function`) and flush_tlb_one_user (`kernel btf_id 33675 is not a function`).
+The actual c775 IDs are INVLPG 33032 / compiler_barrier 33029 / current_task 33031;
+objects still encode 33675 / 33672 / 33674. More native variables changed BTF
+numbering. These failures remain in the broad other/interleaved class; their
+exact diagnostics and membership are retained in descriptor-movement.json.
+No operation permission/proof improvement or execution is inferred from
+this class change. Raw results/m2-repin-c775-20261005.tar.gz. Recompile the
+source cohort with the actual final-image descriptor inventory for composition.
+
+The later completed R260/17f92ccf batch contains143 objects and encodes its
+instrumented-image INVLPG33743/compiler_barrier33740/current_task33742.
+All143 reload on c775:22 admissions, three resolution and118 verifier failures;
+no admission gains/losses. Twelve first failures are operation permission.
+The original source pair runs18 functions, but no c775 substitution is claimed.
+Raw results/m2-current-260-20261005.tar.gz retains both scopes and all changes.

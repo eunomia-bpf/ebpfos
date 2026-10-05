@@ -1747,3 +1747,90 @@ U kernel c775e673d (TSC registration), I dc2288d2 (scoped static VAR BTF)
 and S0b8743a6 (caller service widths) landed while this round was running;
 they are outside the frozen 983 image and 0a66e466 compiler objects. Next
 round must measure their own matching-image/producer inputs.
+
+## 2026-10-05: c775 TSC / scoped-static-storage pin
+
+Persistent /workspaces/canonical/20261005-c775e673d/, kernel
+c775e673d54f00c2f58ebe32889e535c8271d96c, LLVM18.1.3, stock Linux7.1.8.
+One existing private native build, two jobs; only committed services.c changed
+in the kernel snapshot. I dc2288d2's native pahole(v1.31) encoder emits9,446
+VARs/ten DATASECs (+631). Image, optimized IR, matching linker map, BTF,
+config, System.map, raw trace and actual metadata remain on PVC. Four-vCPU
+lossless BusyBox trace:1,009 functions/109,951 calls, exact20,959-definition
+IR join; CPU entries8154/4322/63635/33840, zero dropped/overrun/unjoined.
+Prior1,013-root983 cohort archived. L1 fault/lease/context/reference services
+and nonsleeping TSC registration present; no native tracing-import table.
+
+Same758 completed a306/0a66e466 objects:19 stock admissions/72 BTF-resolution/
+666 verifier-load/one libbpf call relocation(cputime_adjust), zero ELF-open
+failures/pending, all758 parsed, four-vCPU/3GiB KVM/QEMU0/endmarker. Compared
+with the exact batch on983: compiled+0/admitted+0/resolve-11/load+11,37 first
+outcome changes; no admission gains/losses and no missing fault service.
+Resolve42missingVAR/29type-mismatch/one missingFUNC(pcpu_block_refresh_hint).
+Leading load classes nativepermission310, other/interleaved211, container46,
+unsupportedABI20. Eleven exact scoped-static VAR roots progress from resolution
+to verifier rejection; full names/diagnostics in resolution-movement.json.
+All26 prior operation-permission cases now fail because encoded BTF IDs are
+nonfunctions, included in other/interleaved. Actual INVLPG/compiler_barrier/
+current_task33032/33029/33031 versus old33675/33672/33674. No semantic/proof gain
+or source replacement is inferred. Full descriptor membership retained.
+
+New1,009-root projection:998 existing compiler rows/740 emitted/19 raw
+admissions,22 excluded/11 missing roots. First stages load652/resolve68/
+codegen176/entry69/link1/extract11/lower2/pendingbuild11/substitution19.
+Nativepermission306. Hubs _raw_spin_lock29permission/jiffies19missingVAR/
+_raw_spin_lock_irqsave11permission/phys_base10missingVAR; projected jiffies18.
+This is a retained-table projection, not a new source build.
+Main stays14/1,020 running from completed R a306:758/17 admitted-bound/
+15 exercised/14clean,989 compiled calls,17fallbacks, two uncalled bindings,
+matching stdout/first divergence-1, unknown share/native import count.
+Current-pin composition is unmeasured; source cohort/runtime inputs differ.
+R's next260 source/native authority-enabled round remains in progress.
+
+New measure-pin.py consolidates tracing, features, C++ inventories, C BTF
+metadata, publication, unchanged reload and scoped reports. Reader diagnostics
+are separated from operation-ID TSV (prior temporary-driver bug). Real KVM
+trace/features/all758 loads and both reports verify the generic driver;49
+report regressions pass. Restored generators0/82, none restored/copied/called;
+Python only orchestrates/reports. Before building: only one active M2 build,
+all completed results compressed, no obsolete owned variant. Temporary object
+copies and successful guest directories retired after reports; images/IR on
+PVC. All raw commands/tables/patch/cases/changes/hubs/testlog/cleanup:
+results/m2-repin-c775-20261005.tar.gz. No shared kernel/gitlink edits staged.
+
+### Late completed R260 round: headline18, current143-object reload
+
+R completed while M2 finalized c775. Independent report: frozen991-root260
+source cohort/C++17f92ccf,179 cut units,143 emitted, all143 stock attempts,
+22 admitted/exact-reloaded/bound,19 exercised,18 clean running. Compiled calls
+6,629/native fallbacks17; sigaction_compat_abi fallback and three uncalled
+bindings excluded. Stdout matches, first divergence-1, guest/QEMU0. Native
+imports and trace share remain unknown. Actual image SHA256
+2c04bcab871fb53b8f7239be0351d7d769e3aca05d0d52c0e5628ce6db01cbc9,
+27 native imports. First stages extract812/load118/codegen18/entry17/resolve3/
+lower1/workload4/running18. Biggest hub write_ibpb808 unavailable native
+imports; asm_load_gs_index2/blake2s_compress_avx5122. Other/interleaved51,
+container offsets21, bounds9; native permission3, variable resolution3.
+Versus a306: compiled758->143(-615), admitted17->22(+5), running14->18(+4).
+Authority cut/source cohort/runtime/compiler changed; not a paired gain.
+All excluded roots remain counted at extraction; no source-body probe count.
+
+M2 then reloads the now-current143 exact objects on c775, real four-vCPU/
+3GiB stock KVM:22 admitted/three resolution/118 verifier, zero open/link/pending,
+all143 cases, QEMU0/endmarker. Against R's matching native pair: compiled+0/
+admitted+0/resolve+0/load+0; no admission gains/losses, eleven failure-class
+changes and22 previous composition rows become pending substitution. Native
+permission1, other/interleaved47, container20, operation permission12.
+Current minimal image has no generated import table; source descriptor IDs
+33743/33740/33742 differ from33032/33029/33031. No c775 source execution or
+semantic/effect gain is inferred from loading. Missing fault service0.
+
+Canonical1,009 projection:988 retained compiler rows/143 emitted/22 admissions,
+three excluded roots/21 missing roots. First stages extract810(write_ibpb806),
+load118/codegen18/entry16/resolve3/lower1/pendingbuild21/substitution22.
+Full root lists and import hubs retained; not a matching-source rebuild.
+New main headline18/991 supersedes the earlier14 checkpoint. Entire prior758
+control remains separate in results/m2-repin-c775-20261005.tar.gz; full current
+composition/load/projection in results/m2-current-260-20261005.tar.gz.
+Removed generators0/82; none restored/copied/called. R's source/image remain
+frozen, and next round uses current canonical inputs and actual runtime IDs.

@@ -364,3 +364,22 @@ Python source/IR/ELF production observed. Reload basename resolution is file
 orchestration, verified by all 758 real KVM cases. Raw snapshots and 49 passing
 reporter tests: results/m2-repin-983-20261005.tar.gz. RCU warnings in the prior
 completed round remain retained; new stock console needs no recovery.
+
+c775/scoped-static-BTF refresh: deleted generators present 0/82; none restored,
+copied or called. The new measure-pin.py is orchestration only: upstream
+KVM/C++/C/libbpf tools produce all code; Python copies complete logs and
+metadata, counts BTF kinds and publishes/reports structured outcome tables.
+Reader stderr is separated from the numeric ID table, correcting the prior
+observed mixed-table failure without rewriting source/IR/ELF. Actual native
+pahole emits I dc2288d2's static storage records. Concurrent runtime summary
+and resume options consume structured recipes and logs; no product Python
+producer was observed. All 49 reporting regressions pass. Raw snapshots and
+full KVM outcomes: results/m2-repin-c775-20261005.tar.gz.
+
+R260 completed while M2 finalized the pin. M2 independently decodes its
+143 stock cases and composed workload (18 clean running), then reloads the
+same143 objects on c775. Reporting and orchestration only;0/82 restored
+paths, no removed generator copied or called. New current and projection
+reports stay in results/m2-current-260-20261005.tar.gz. The runtime authority
+handoff consumes stock outcome tables and invokes C++ cut tools; it generates
+no source/IR in Python. Frozen producer scopes remain separate.

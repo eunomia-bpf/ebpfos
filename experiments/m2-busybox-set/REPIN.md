@@ -1,4 +1,100 @@
-# Current canonical input handoff: 983303c45
+# Current canonical input handoff: c775e673d
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-c775e673d/`, kernel
+`c775e673d54f00c2f58ebe32889e535c8271d96c`, LLVM 18.1.3, stock Linux 7.1.8.
+Four-vCPU KVM BusyBox: **1,009 exact functions / 109,951 calls**, zero loss,
+20,959 IR definitions. Image, optimized linked IR, full native map, BTF,
+config, System.map, raw trace, guest features, symbols, native BTF functions,
+KOperation IDs and cc0b libbpf stay on PVC. Prior 1,013-root 983 cohort is
+archived in cohorts/1013-983303c45/; do not compare trace denominators.
+
+Current L1 includes the fault/typed lease/context/reference services and U's
+nonsleeping TSC registration. Actual IDs from services.tsv: fault 32957,
+typed enter/exit 38703/38708, context export/free 38687/38688, pointer result
+32958. Native BTF has **9,446 VARs / ten DATASECs**, +631 against 983, using
+I dc2288d2's scoped-static-storage pahole encoder (v1.31). Raw captures the
+actual applied encoder patch. No native tracing-import authority table is
+embedded in this minimal pin; R's instrumented variant supplies its own.
+
+Latest completed main metric is **18/991 on R's frozen 260 native round**,
+C++17f92ccf: 143 emitted, 22 admitted/bound, 19 exercised, 18 clean running,
+6,629 compiled calls and17 sigaction_compat_abi fallbacks. That provider and
+three uncalled bindings are excluded. Stdout matches native, first divergence-1,
+guest/QEMU exits0; imports/share unmeasured. Arena compat isolates, not verifies.
+M2 independently decodes this completed evidence without another route build.
+
+All **143 now-current unchanged objects** reload on this c775 pin in a real
+four-vCPU/3GiB stock guest: **22 admitted, three missing-variable BTF cases,
+118 verifier/load rejections**, zero ELF-open/link/pending, QEMU0/endmarker.
+Against their instrumented260 runtime: compiled+0/admitted+0/resolve+0/load+0;
+eleven failure classes change,22 previously composed records become pending
+substitution. Native permission one (versus three), missing fault service0.
+No providers are bound/executed in this control. Runtime BTF/descriptor IDs
+differ; no semantic or source-proof gain is inferred.
+
+Completed991-root first stages: extract812/load118/codegen18/entry17/resolve3/
+lower1/workload4/running18. Current-control first stages replace workload/running
+with22 pending substitution. Main hub write_ibpb808 unavailable imports;
+asm_load_gs_index2/blake2s_compress_avx5122; jiffies2/phys_base1 missingVAR.
+The canonical1,009 projection joins988 compiler rows/143 emitted/22 admissions,
+three excluded old roots/21 absent current roots. Stages extract810 (write_ibpb806),
+load118/codegen18/entry16/resolve3/lower1/pendingbuild21/substitution22. This is
+not a source rebuild. Full per-root tables and names remain in summary.json.
+
+Source260 authority-enabled native image SHA256
+2c04bcab871fb53b8f7239be0351d7d769e3aca05d0d52c0e5628ce6db01cbc9,
+27 registered imports, actual INVLPG33743/compiler_barrier33740/current_task33742.
+Current minimal pin33032/33029/33031. R's explicit cut now retains otherwise
+unavailable imports at extraction: coverage143 versus758 previously, admissions22
+versus17 and running18 versus14. Changed source/runtime/compiler/cut configuration;
+not a paired gain. Raw independent composition/current load/projection/changes:
+results/m2-current-260-20261005.tar.gz. Both producer scopes remain separate.
+
+All **758 unchanged a306/0a66e466 real-entry objects** were attempted in a
+four-vCPU / 3 GiB stock-verifier KVM guest: **19 admitted, 72 BTF-resolution,
+666 verifier/load rejections, one libbpf relocation** (cputime_adjust), zero
+ELF opens/pending, QEMU0 and complete guest end. Resolution: missing VAR42,
+type mismatch29, missing FUNC1 (pcpu_block_refresh_hint). Native permission310,
+other/interleaved211, container offsets46. Missing fault service0.
+
+Versus the exact objects on 983: compiled+0/admissions+0/resolve-11/load+11,
+37 first-outcome changes; no admission gains or losses. Eleven scoped-static
+VAR names now resolve, including __alloc_frozen_pages_noprof.__warned,
+__vm_enough_memory._rs, get_next_ino.shared_last_ino and sched_tick's
+cpu_resched_latency.warned_once; they reach verifier rejection. Full list
+and raw first diagnostics are retained in resolution-movement.json.
+
+The old 26 operation-permission cases now fail because their literal kernel
+BTF IDs do not denote functions in this image, included in other/interleaved.
+Actual INVLPG/compiler_barrier/current_task IDs are33032/33029/33031, versus
+the objects'33675/33672/33674. This is input-identity drift, not an operation
+or effect proof improvement; these objects are never bound/executed here.
+
+New 1,009-root projection: 998 previous producer rows /740 emitted /19 raw
+admissions, 22 excluded old roots, eleven missing current roots. First stages
+load652/resolve68/codegen176/entry69/link1/extract11/lower2, pendingbuild11,
+pendingsubstitution19. Native permission306. This is a retained-table projection,
+not a source build of this pin. Full excluded/missing names stay in summary.json.
+Control hubs: _raw_spin_lock29permission/jiffies19missingVAR/
+_raw_spin_lock_irqsave11permission/phys_base10missingVAR; projected jiffies18.
+
+measure-pin.py was exercised through real trace/features/all758 loads and
+both reports. All49 reporter regressions pass; restored generators0/82,
+none restored/copied/called. Only one active M2 kernel variant was retained
+before building; earlier completed results were already compressed. Successful
+guest copies and extracted current object duplicates are retired; R's compressed
+object archive remains. Raw results/m2-repin-c775-20261005.tar.gz; no large
+image or IR is placed under results. No shared kernel edits/gitlink staged.
+
+The new measure-pin.py orchestrates existing KVM/C++/C/libbpf tools: trace,
+features, inventory, metadata publication, unchanged real-entry reload and
+scoped canonical projection. It emits no source, IR or ELF. Reader stderr
+stays out of operation-ID TSV, fixing the observed mixed-table issue in the
+previous temporary driver. Completed guest copies are removed after reports;
+image/IR stay on PVC, raw results/m2-repin-c775-20261005.tar.gz.
+
+# Previous canonical input handoff: 983303c45
 
 R, I, S, P, U, Q, V and LK: use canonical.json selecting
 `/workspaces/canonical/20261005-983303c45/`, kernel

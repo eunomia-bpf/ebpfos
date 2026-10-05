@@ -138,7 +138,7 @@ open delta separately from compilation; partial audits keep that delta
 unknown. Host open never supplies admission, substitution or running counts.
 Use the stock-load checkpoint when those objects subsequently reach KVM.
 
-R has completed native unified rounds on c58 (ten running), 5ed (eleven) and a306 (fourteen;
+R has completed native unified rounds on c58 (ten running), 5ed (eleven), a306 (fourteen) and 260 (eighteen;
 see runtime/STATUS.md and the separately labelled STATUS.md result). The new
 canonical cohort still needs its matching-source native round. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);
@@ -195,9 +195,9 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit 983303c45 --jobs 2 \
-  --pin /workspaces/canonical/20261005-983303c45 \
-  --out results/m2-repin-983-20261005
+  --work .build/m2-canonical-de109 --commit c775e673d --jobs 2 \
+  --pin /workspaces/canonical/20261005-c775e673d \
+  --out results/m2-repin-c775-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
@@ -250,3 +250,13 @@ cross-image load is compatibility evidence only; compile with the actual
 runtime descriptor inventory before composition. Numeric stock admission
 alone does not establish the intended effect. The original object is retained
 unchanged, with both raw guest outcomes.
+
+`measure-pin.py` completes a retained refresh: four-vCPU trace and CPU features,
+C++ symbol/IR inventories, C/libbpf service IDs, cohort publication, unchanged
+object reload and a canonical projection. Supply the frozen producer manifest,
+compiler/tool paths and optionally a prior `--previous` report; `--help` lists
+inputs. This driver generates no source, IR or ELF. BTF-reader stderr stays in
+its raw log, rather than contaminating the operation-ID TSV observed in the
+previous temporary driver. Successful guest copies are removed after reports;
+raw logs and PVC inputs remain. Stock-load admission remains a checkpoint,
+with no substituted or running count assigned to it.
