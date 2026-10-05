@@ -1441,14 +1441,39 @@ the program's actual kernel-reported map IDs; ownership and exact-map admission
 checks remain unchanged. Snapshot/header/include setup failures, the invalid
 BTF and failed seals are retained separately; none counts as running evidence.
 
-Movement for the focused execution: the compiler-native direct path goes
-**0 → 1 compiled, admitted and running canonical function**. This is not an
-increment to the retired redirection path's prior 31 (which already included
-PELT), and **the full-cohort admitted/composed counts remain null**. The general
-native compiler run remains 778 built; the restricted scalar slot profile's
-first complete run is 60 built / 896 unsupported slot / 42 entry / 32 codegen /
-1 lowering. A final frozen-plugin rerun after the BTF fix is still in progress.
+Movement for the focused BTF/loader correction: **1 → 1 compiled / 1 → 1
+admitted / 0 → 1 running**. The new compiler-native direct path now has one
+running canonical function. This is not an increment to the retired redirection
+path's prior 31 (which already included PELT), and **the full-cohort
+admitted/composed counts remain null**. The general native compiler run remains
+778 built; the restricted scalar slot profile's first complete run is 60 built /
+896 unsupported slot / 42 entry / 32 codegen / 1 lowering.
 The metadata-only intermediate rerun is excluded from paired evidence because
 its plugins changed while running. The deleted six-module product path remains
 **1,700 Python lines / 119 regex uses**, removed by bf36c005; this continuation
 removes no additional Python, and replacement product Python/regex remain 0/0.
+
+The final frozen-plugin rerun completes on all 1,031 rows with exactly the same
+**60 built / 896 unsupported slot / 42 entry / 32 codegen / 1 lowering**.
+Every function keeps its stage: **compiled delta 0** after the BTF fix. Frozen
+compiler/input identities remain stable throughout. The guest provider is
+byte-for-byte the final cohort's `4609.o`, not a separate reproduction. The
+general native contract JSON also remains exactly equal for all 1,031 rows
+(991 entries / 40 explicit errors). Raw final config, summary, paired table,
+identities and full logs are under `scalar-slot/`; all run logs, successful
+objects and frozen plugins are archived in
+`results/i-entry-bridge-20261005.tar.gz` (29 MiB). Key summaries, configs,
+decision tables, successful guest evidence and host tests remain directly
+available; disposable large logs and the excluded intermediate's logs are
+removed after archiving. The completed combined native run's separate archive
+is unchanged. The retired owned `i-native-btf` source/build outputs (2.1 GiB)
+were deleted; one native kernel build directory and one build per current
+compiler variant are reused. Shared disk ends below 80%.
+
+Final measured movement: **general native build 369 → 778 (+409)** from typed
+dispatch plus preserved entries with R's fentry fix; **restricted scalar build
+60 → 60 (+0)** from the BTF correction; focused **1 → 1 admitted / 0 → 1
+composed and exercised** from complete admission/publication. The full unified
+cohort running total remains unmeasured; the actual compiler-native path's
+running count is **1**, and arbitrary pointer/wider-result invocation and the
+separate dispatch fault service remain explicit L1 integration work.
