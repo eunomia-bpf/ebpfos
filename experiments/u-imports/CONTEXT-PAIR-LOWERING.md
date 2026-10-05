@@ -17,6 +17,11 @@ Kbuild compiled `kernel/ebpfos/imports-generated.o` with generated
 entries. Raw fixture, generated files, BPF object, Kbuild log and commands:
 `results/u-context-lowering-20261005.tar.gz`.
 
+The unified native-round driver carries both generated include files from
+bootstrap into Kbuild and compares them with exact-image output on each
+authority convergence pass. Its Python entry points compile and parse; no
+guest round has run with this new pair table yet.
+
 This is a compiler and kernel-object check, not guest admission. The current
 published 636e image precedes BTF context tags, so no wrapper is generated
 there. The latest completed 1,062-root KVM result remains **791 compiled /

@@ -64,6 +64,7 @@ def main():
 
     if not args.report_only:
         include = None
+        context_defs = context_ids = None
         if (not args.native_build and cfg.get('cut_authority') and
                 cfg.get('program_type') in ('SYSCALL', 'TRACING')):
             include = work / 'authority-bootstrap.inc'
@@ -76,13 +77,20 @@ def main():
                 shutil.copyfile(bootstrap / 'native-imports.inc', include)
                 shutil.copyfile(bootstrap / 'native-authority.tsv',
                                 bootstrap_out / 'native-authority.tsv')
+                if cfg.get('lowering', {}).get('context_pairs') and cfg['program_type'] == 'TRACING':
+                    context_defs = work / 'context-bootstrap-defs.inc'
+                    context_ids = work / 'context-bootstrap-ids.inc'
+                    shutil.copyfile(bootstrap / 'context-defs.inc', context_defs)
+                    shutil.copyfile(bootstrap / 'context-ids.inc', context_ids)
                 shutil.rmtree(bootstrap)
 
         def build_native():
             run('runtime/build_native_cohort.py',
                 ['--config', source_config, '--work', work / 'native', '--out', out / 'native',
                  '--registry-plugin', compiler / 'route_registry.so',
-                 *(['--imports-include', include] if include else [])], 'native-driver.log')
+                 *(['--imports-include', include] if include else []),
+                 *(['--context-defs', context_defs, '--context-ids', context_ids]
+                   if context_defs else [])], 'native-driver.log')
 
         if not args.reuse_native_build and not args.native_build:
             build_native()
@@ -96,12 +104,21 @@ def main():
             run('runtime/unified_cohort.py',
                 ['--config', runtime_config, '--work', units, '--out', out,
                  '--phase', 'extract'], 'extract-driver.log')
-            if not include or include.read_bytes() == (units / 'native-imports.inc').read_bytes():
+            import_match = not include or include.read_bytes() == (units / 'native-imports.inc').read_bytes()
+            context_match = not context_defs or (
+                context_defs.read_bytes() == (units / 'context-defs.inc').read_bytes() and
+                context_ids.read_bytes() == (units / 'context-ids.inc').read_bytes())
+            if import_match and context_match:
                 break
             if attempt == 2:
                 raise RuntimeError('native import authority did not converge with runtime BTF')
             include = work / ('authority-round-' + str(attempt + 1) + '.inc')
             shutil.copyfile(units / 'native-imports.inc', include)
+            if context_defs:
+                context_defs = work / ('context-round-' + str(attempt + 1) + '-defs.inc')
+                context_ids = work / ('context-round-' + str(attempt + 1) + '-ids.inc')
+                shutil.copyfile(units / 'context-defs.inc', context_defs)
+                shutil.copyfile(units / 'context-ids.inc', context_ids)
             build_native()
         for phase in ('build', 'admit'):
             run('runtime/unified_cohort.py',
