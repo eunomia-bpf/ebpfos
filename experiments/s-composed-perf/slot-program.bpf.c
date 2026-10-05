@@ -141,12 +141,29 @@ __attribute__((section("fentry/s_slot_pointer_body"), used)) int s_slot_program(
 #elif defined(S_SLOT_TYPED_SCALAR)
 static unsigned long long (*function_ip)(void *) = (void *)173;
 static unsigned long long (*argument_count)(void *) = (void *)185;
+extern unsigned long long bpf_s_slot_expected_ip(void) __attribute__((section(".ksyms")));
+#ifdef S_SLOT_HOLD_BODY
+extern void bpf_s_slot_hold(void) __attribute__((section(".ksyms")));
+#endif
+#ifdef S_SLOT_EXPORT_FAULT
+extern void bpf_ebpfos_component_fault(int) __attribute__((section(".ksyms")));
+#endif
 __attribute__((section("fentry/s_slot_native_body"), used)) int s_slot_program(struct frame *ctx)
 {
     unsigned result = s_slot_mix(ctx->args[0]);
-    if (!function_ip(ctx) || argument_count(ctx) != 1)
+    if (function_ip(ctx) != bpf_s_slot_expected_ip() || argument_count(ctx) != 1)
         result = ~result;
+#ifdef S_SLOT_HOLD_BODY
+    bpf_s_slot_hold();
+#endif
+#ifdef S_SLOT_REPLACEMENT
+    ++result;
+#endif
     bpf_ebpfos_component_result(result, (void *)0);
+#ifdef S_SLOT_EXPORT_FAULT
+    bpf_ebpfos_component_fault(-5);
+    bpf_ebpfos_component_fault(-22);
+#endif
     return 0;
 }
 #elif defined(S_SLOT_TYPED_POINTER)

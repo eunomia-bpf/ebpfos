@@ -17,6 +17,84 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Checked context roots through the native lease (2026-10-05)
+
+Kernel **`4a73cdb32`** removes the native lease's EPROTOTYPE exclusion for
+stock-admitted FENTRY context roots. Publication creates their native entry
+from the real FUNC's stock BTF model and architecture argument marshaller.
+The compiler's unchanged native C enter/call/exit sequence now works for
+either a direct verified global export or the checked context root. The
+marshaller uses the already-held lease: it does not repeat the gate, epoch
+lookup or invocation count. The native image belongs to the immutable bundle
+and retires after its RCU grace period. No ftrace link, private verifier,
+BPF-code translation or signature list is added.
+
+**Compiler handoff:** I can emit a checked FENTRY context root when stock
+global-function rules cannot express the result. Its internal helpers may
+remain static, but L1 executes only the checked main root. A pointer result
+uses the matching `kptr_untrusted` channel from the section below; it never
+becomes a BPF scalar. The native binding still calls the returned entry with
+the real native C prototype under `ebpfos_component_typed_enter/exit`.
+Malformed direct exports remain rejected, rather than reinterpreted as
+context roots. [Runtime binding details](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+describe both backends. This lands kernel transport, not the missing C++
+pointer-channel emitter or a pointer-returning global export.
+
+Stock `struct_ops` pointer returns require an unmodified, matching
+**referenced** kptr (`check_reference_leak` / `check_return_code`); borrowed
+native pointers do not meet that rule. Stock global functions still prohibit
+pointer returns (`btf_prepare_func_args` and the global-return check).
+No return rule is changed. Borrowed pointer transport is supported here;
+owned/reference transfer and the nine aggregate returns remain outstanding.
+
+**Four-vCPU/3-GiB KVM:** build `results/s-leased-btf-entry-20261005/run-a/`,
+passing replay **`run-c/`**, Linux **7.1.8 #55**, Clang/LLVM **18.1.3**,
+Os/full LTO, INIT_STACK_ALL_ZERO. **31 positive fixture loads**, zero ordinary
+load/attach failures or native fallbacks. New native-lease checks compare
+**1,000 mixed register/stack aggregate calls, 1,000 pointer-argument calls,
+1,000 pointer/NULL-result calls and 1,000 scalar context calls** with native.
+The pointer root and exact used-map contract now bind through the native
+lease where the prior API returned EPROTOTYPE. Function-IP metadata equals
+the real native target; it is independent of the invalid-lease placeholder.
+
+Both direct-global and marshalled entries pass held-call drain, publication
+with an active old call, old/new result identity, stale rollback and exact
+seven-call stock statistics. The marshalled rebind reaches epoch **24**;
+the 200-ms held call drains in 188 ms, with exactly two old entries and zero
+active old leases afterward. Its first fault remains EIO separately from
+the native result, with no replay. All existing context/pointer-channel,
+step and three negative stock-verifier tests also pass. These are diagnostic
+functions; no new composed Linux function is claimed.
+
+Image SHA-256:
+`64b6bd82a431b53c594a2632239cf73dc01df900867e814a78559af0ee8f4edd`.
+`evidence/` records source/fixture/image identities and the kernel patch.
+The reused build pair is `.build/s-entry-src` / `.build/kernel-s-entry`;
+large image/IR stay outside results. The owned variant's verifier remains
+canonical f696; later live field/import authority changes are not tested.
+**Per-call cost remains unmeasured** because of TSC skew; no cost delta is
+claimed and the watchdog stays enabled.
+
+Both canonical and guest BTF give **976/1,031 accepted models (+0 this
+step)**, with 28 non-struct pointer results, nine aggregate results and
+18 missing FUNC records. `run-b/` retains the first captured failure:
+M2 repinned the mutable cohort to 1,015 during the build. The census now
+uses the archived 1,031-function table matching its BTF, and a two-second
+pre-reboot delay retains serial verdicts that `run-a/` lost. No assertion
+was relaxed. Inputs and both unsuccessful logs are retained.
+
+The current main cohort has since changed to **1,015 functions** at
+`de109b8a1`. Latest M2 compatibility reload: **784 unchanged objects,
+seven stock loads overall, six among 773 old-object roots in the new
+cohort**; 242 new-cohort roots have no fresh-build result. All 546
+missing-fault failures disappear on the new image, but the image and
+component load flags both changed. Raw:
+`results/m2-repin-de109-20261005/{reload/,report/}`. Unified composed/exercised
+counts remain unmeasured; this step claims no running-count gain. I's
+separate focused PELT check is **one composed / one exercised**, with
+60 ordinary BusyBox compiled calls, zero workload fallbacks and identical
+output, `results/i-typed-slot-20261005/native-kvm/`.
+
 ### Native typed-export lease: critical-path correctness (2026-10-05)
 
 The compiler's native typed-export interface is now implemented and pushed

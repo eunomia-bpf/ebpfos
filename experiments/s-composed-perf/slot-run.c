@@ -211,6 +211,10 @@ static void aggregate_calls(void)
     counted = info(&typed);
     require(!counted.active_invocations && counted.invocation_entries == 1000,
             "typed aggregate invocation accounting");
+    require(!ioctl(device, S_SLOT_LEASE_AGGREGATE_CHECK), "native lease mixed register/stack aggregate ABI");
+    counted = info(&typed);
+    require(!counted.active_invocations && counted.invocation_entries == 2000,
+            "typed aggregate lease accounting");
     struct provider pointer = load("/typed-pointer.o", 1);
     require(!publish_at(&pointer, S_SLOT_OBJECT + 3, 0, 1), "typed pointer publish");
     require(!ioctl(device, S_SLOT_POINTER_PREPARE), "typed pointer native entry");
@@ -218,6 +222,10 @@ static void aggregate_calls(void)
     counted = info(&pointer);
     require(!counted.active_invocations && counted.invocation_entries == 1000,
             "typed pointer accounting");
+    require(!ioctl(device, S_SLOT_LEASE_POINTER_CHECK), "native lease pointer and signed tag ABI");
+    counted = info(&pointer);
+    require(!counted.active_invocations && counted.invocation_entries == 2000,
+            "typed pointer lease accounting");
     struct provider wrong = load("/typed-pointer.o", 1);
     require(!publish(&wrong, 11, 12), "different typed contract publish");
     require(!ioctl(device, S_SLOT_NATIVE_CHECK), "different prototype native fallback");
@@ -262,6 +270,11 @@ static void pointer_channel_calls(void)
     require(counted.invocation_entries == 2000 && !counted.active_invocations,
             "old pointer route remains live");
     puts("S_SLOT_POINTER_CHANNEL_PASS calls=2000 borrowed_identity=1 null_result=1 wrong_channel=EPROTOTYPE active=0 fallbacks=0");
+    require(!ioctl(device, S_SLOT_LEASE_POINTER_RETURN_CHECK), "native lease returns checked borrowed pointer or NULL");
+    counted = info(&pointer);
+    require(counted.invocation_entries == 3000 && !counted.active_invocations,
+            "native pointer-result lease accounting");
+    puts("S_SLOT_CONTEXT_LEASE_PASS aggregate_calls=1000 pointer_arg_calls=1000 pointer_result_calls=1000 null_result=1 active=0 fallbacks=0");
     struct provider stale = load("/pointer-return-stale.o", 1);
     require(!publish_at(&stale, S_SLOT_OBJECT + 4, 1, 2), "pointer channel omission provider");
     require(!ioctl(device, S_SLOT_POINTER_RETURN_STALE_CHECK), "borrowed channel cleared across invocations");
@@ -578,6 +591,21 @@ static void typed_exports(void)
     struct provider held_export = load("/export-hold.o", 1), next = load("/export-next.o", 1);
     lifecycle(&held_export, &next, 7, 18);
     puts("S_SLOT_TYPED_EXPORT_PASS native_calls=1000 faults=1 wrong_target=EPROTOTYPE context_root=EPROTOTYPE active=0 replay=0");
+    struct provider context = load("/typed-scalar.o", 1);
+    require(!publish(&context, 20, 21), "context native entry publish");
+    s = call(7, 1000, S_SLOT_SAMPLE);
+    require(!s.error && s.result == s_slot_mix(s.seed) && s.checksum == (uint64_t)s.result * 1000,
+            "native lease marshals the checked context root");
+    struct provider context_fault = load("/context-fault.o", 1);
+    require(!publish(&context_fault, 21, 22), "context fault publish");
+    s = call(7, 1, S_SLOT_SAMPLE);
+    require(s.error == -EIO && s.result == s_slot_mix(s.seed) && !s.checksum,
+            "context fault distinct from result and no replay");
+    after = info(&context_fault);
+    require(!after.active_invocations && after.invocation_entries == 1, "context fault releases lease");
+    struct provider context_hold = load("/context-hold.o", 1), context_next = load("/context-next.o", 1);
+    lifecycle(&context_hold, &context_next, 7, 22);
+    puts("S_SLOT_CONTEXT_LIFECYCLE_PASS native_calls=1000 fault=EIO gate=EAGAIN epoch=24 active=0 replay=0");
 }
 int main(void)
 {

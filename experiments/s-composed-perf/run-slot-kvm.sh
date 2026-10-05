@@ -52,7 +52,7 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault; do
+for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault; do
     case "$mode" in
         provider) flags= ;;
         linked) flags=-DS_SLOT_LINKED ;;
@@ -75,6 +75,9 @@ for mode in provider linked hold next parent recursive step-subprogram aggregate
         export-hold) flags='-DS_SLOT_TYPED_EXPORT -DS_SLOT_HOLD_BODY' ;;
         export-next) flags='-DS_SLOT_TYPED_EXPORT -DS_SLOT_REPLACEMENT' ;;
         export-fault) flags='-DS_SLOT_TYPED_EXPORT -DS_SLOT_EXPORT_FAULT' ;;
+        context-hold) flags='-DS_SLOT_TYPED_SCALAR -DS_SLOT_HOLD_BODY' ;;
+        context-next) flags='-DS_SLOT_TYPED_SCALAR -DS_SLOT_REPLACEMENT' ;;
+        context-fault) flags='-DS_SLOT_TYPED_SCALAR -DS_SLOT_EXPORT_FAULT' ;;
     esac
     clang -target bpf -mcpu=v3 -O2 -g $flags \
         -c "$root/experiments/s-composed-perf/slot-program.bpf.c" -o "$work/root/$mode.o"
@@ -155,8 +158,13 @@ gcc -O2 -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \
     "$root/experiments/s-composed-perf/slot-run.c" -o "$work/root/slot-run" \
     "$libbpf" -lelf -lz -lzstd > "$result/driver-build.log" 2>&1
 cp /bin/busybox "$work/root/bin/busybox"
-cp "$root/experiments/m2-busybox-set/canonical-executed.tsv" "$work/root/cohort.tsv"
+# The census is the pinned 1,031-function diagnostic, not the mutable current
+# BusyBox cohort. M2 repinning that table must not mix its denominator with
+# this variant's canonical BTF and fixed assertion.
+cohort=${S_SLOT_COHORT_FILE:-$root/experiments/m2-busybox-set/cohorts/1031-f696333e3/canonical-executed.tsv}
+cp "$cohort" "$work/root/cohort.tsv"
 cp /workspaces/canonical/20261004-f696333e3/vmlinux.btf "$work/root/canonical.btf"
+sha256sum "$work/root/cohort.tsv" "$work/root/canonical.btf" > "$result/census-inputs.sha256"
 ldd "$work/root/slot-run" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
     mkdir -p "$work/root$(dirname "$lib")"
@@ -182,6 +190,9 @@ echo "S_SLOT_CLOCK $(/bin/busybox cat /sys/devices/system/clocksource/clocksourc
 status=$?
 echo "S_SLOT_CLOCK_END $(/bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"
 echo "S_SLOT_GUEST_EXIT status=$status"
+# Let the serial transport drain before reboot; a fast diagnostic failure
+# otherwise truncates its final failure/status lines on the host.
+/bin/busybox sleep 2
 /bin/busybox reboot -f
 INIT
 chmod +x "$work/root/init"

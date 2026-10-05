@@ -92,10 +92,60 @@ static int native_model(unsigned long arg, bool external)
     return copy_to_user((void __user *)arg, &info, sizeof(info)) ? -EFAULT : 0;
 }
 
+static int lease_shape_check(unsigned cmd)
+{
+    struct btf *btf = bpf_get_btf_vmlinux();
+    const char *name = cmd == S_SLOT_LEASE_AGGREGATE_CHECK ? "s_slot_aggregate_body" :
+        cmd == S_SLOT_LEASE_POINTER_CHECK ? "s_slot_pointer_body" : "s_slot_pointer_return_body";
+    u64 object_id = S_SLOT_OBJECT + (cmd == S_SLOT_LEASE_AGGREGATE_CHECK ? 0 :
+        cmd == S_SLOT_LEASE_POINTER_CHECK ? 3 : 4);
+    struct ebpfos_executor_root_slot *slot = ebpfos_executor_root_lookup(object_id);
+    int id = btf_find_by_name_kind(btf, name, BTF_KIND_FUNC);
+    int storage = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
+    struct ebpfos_component_call *call;
+    int error = 0;
+
+    if (id < 0 || storage < 0) return -ENOENT;
+    call = kzalloc(btf_type_by_id(btf, storage)->size, GFP_KERNEL);
+    if (!call) return -ENOMEM;
+    for (unsigned n = 0; n < 1000; n++) {
+        u64 a = 0xfedcba9812345678ULL + n;
+        struct s_native_pair pair = {a * 13, a * 17};
+        struct s_native_object object = {.value = a};
+        s32 tag = (s32)n - 500;
+        s32 choose = n % 2;
+        struct s_native_object *input = choose ? &object : NULL;
+        void *entry;
+        bool equal;
+
+        error = ebpfos_component_typed_enter(slot, S_SLOT_ROLE, id, call, &entry);
+        if (error) break;
+        if (cmd == S_SLOT_LEASE_AGGREGATE_CHECK)
+            equal = ((u64 (*)(u64, u64, u64, u64, u64, struct s_native_pair, u64))entry)
+                (a, a * 3, a * 5, a * 7, a * 11, pair, a * 19) ==
+                s_slot_aggregate_body(a, a * 3, a * 5, a * 7, a * 11, pair, a * 19);
+        else if (cmd == S_SLOT_LEASE_POINTER_CHECK)
+            equal = ((u64 (*)(struct s_native_object *, s32))entry)(&object, tag) ==
+                s_slot_pointer_body(&object, tag);
+        else
+            equal = ((struct s_native_object *(*)(struct s_native_object *, s32))entry)(input, choose) ==
+                s_slot_pointer_return_body(input, choose);
+        error = ebpfos_component_typed_exit(call);
+        if (error) break;
+        if (!equal) { error = -EILSEQ; break; }
+    }
+    kfree(call);
+    return error;
+}
+
 int bpf_ebpfos_function_step_read(void *dst, u32 dst__sz, struct bpf_prog_aux *aux);
 void bpf_ebpfos_function_step_save(const void *src, u32 src__sz, struct bpf_prog_aux *aux);
 
 __bpf_kfunc_start_defs();
+__bpf_kfunc u64 bpf_s_slot_expected_ip(void)
+{
+    return (unsigned long)s_slot_native_body;
+}
 /* Opaque native wrappers exercise transitive use of the step service. */
 __bpf_kfunc int bpf_s_slot_step_read(void *dst, u32 dst__sz, struct bpf_prog_aux *aux)
 {
@@ -132,6 +182,7 @@ __bpf_kfunc u64 bpf_s_slot_import(u64 seed)
 }
 __bpf_kfunc_end_defs();
 BTF_KFUNCS_START(slot_hold_ids)
+BTF_ID_FLAGS(func, bpf_s_slot_expected_ip)
 BTF_ID_FLAGS(func, bpf_s_slot_hold)
 BTF_ID_FLAGS(func, bpf_s_slot_import)
 BTF_ID_FLAGS(func, bpf_s_slot_step_read)
@@ -266,6 +317,10 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     int error = 0;
     struct ebpfos_component_call *typed_call = NULL;
     int native_id = 0;
+
+    if (cmd == S_SLOT_LEASE_AGGREGATE_CHECK || cmd == S_SLOT_LEASE_POINTER_CHECK ||
+        cmd == S_SLOT_LEASE_POINTER_RETURN_CHECK)
+        return lease_shape_check(cmd);
 
     if (cmd == S_SLOT_MODEL || cmd == S_SLOT_MODEL_FROM_BTF)
         return native_model(arg, cmd == S_SLOT_MODEL_FROM_BTF);
