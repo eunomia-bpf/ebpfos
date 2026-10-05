@@ -75,6 +75,19 @@ are M3 ownership **candidates**, not proof of exclusive ownership or a grant
 until a component's loader supplies its own rows to the kernel. Pointer
 fields remain excluded; the stock BTF access checker still runs.
 
+`--field-load-dir` now emits the loader's three-column BTF ID, offset and size
+files directly from the C++ authority build, with a relative `programs.tsv`
+index. The directory must be empty so declarations from an earlier build
+cannot be reused by accident. On the pinned image, all 307 rows matched the
+review table exactly across 142 per-program files; a second write to the same
+directory was rejected without changing existing declarations. The physical
+field set is identical to the earlier 307-row output. M3's newer type-version
+hashes changed some review rows, while BTF IDs, offsets and sizes did not.
+Raw build output: `results/u-field-decls-cpp-20261005/`. The existing kernel
+load API accepts this numeric format; this build step did not load a new BPF
+program or change the last 891 compiled / 224 admitted result. Composed
+execution remains unmeasured in the unified pipeline.
+
 Raw build output and comparison: `results/u-audit-20261005/`. No BPF object
 or image changed in this step, so the last exact-image cut remains
 **891 compiled / 224 admitted**, with **165** native-permission,

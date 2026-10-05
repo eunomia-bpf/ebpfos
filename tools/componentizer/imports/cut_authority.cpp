@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <algorithm>
+#include <filesystem>
 #include <fstream>
 #include <map>
 #include <set>
@@ -226,8 +227,23 @@ static bool contains_id(const std::string &list, unsigned id)
 
 static int emit_fields(const struct btf *btf, const char *functions_path,
 		       const char *ownership_path, const char *output_path,
-		       const char *program_type)
+		       const char *program_type, const char *load_dir)
 {
+	std::filesystem::path directory;
+	if (load_dir) {
+		directory = load_dir;
+		std::error_code error;
+		bool exists = std::filesystem::exists(directory, error);
+		bool ready = !error &&
+			(exists ? std::filesystem::is_directory(directory, error) &&
+				  std::filesystem::is_empty(directory, error) :
+				  std::filesystem::create_directories(directory, error));
+		if (!ready || error) {
+			fprintf(stderr, "field declaration directory must be empty: %s\n",
+				load_dir);
+			return 1;
+		}
+	}
 	std::ifstream functions(functions_path), ownership(ownership_path);
 	std::ofstream output(output_path);
 	std::string line;
@@ -318,12 +334,30 @@ static int emit_fields(const struct btf *btf, const char *functions_path,
 	output << "id\tfunction\tprogram_type\tcomponent\ttype_btf_id\t"
 		  "type_version\tfield\toffset\tsize\n";
 	size_t emitted = 0;
+	std::map<unsigned, std::set<std::tuple<unsigned, unsigned, unsigned>>> grants;
 	for (const auto &[id, name, type, component, btf_id, hash, member, off, size] : rows) {
 		if (program_owners[id].size() != 1) continue;
 		output << id << '\t' << name << '\t' << type << '\t' << component
 		       << '\t' << btf_id << '\t' << hash << '\t' << member << '\t'
 		       << off << '\t' << size << '\n';
+		grants[id].emplace(btf_id, off, size);
 		++emitted;
+	}
+	if (load_dir) {
+		std::ofstream index(directory / "programs.tsv");
+		if (!index) return 1;
+		index << "id\tdeclarations\n";
+		for (const auto &[id, fields] : grants) {
+			auto name = std::to_string(id) + ".tsv";
+			auto path = directory / name;
+			std::ofstream file(path);
+			if (!file) return 1;
+			for (const auto &[btf_id, off, size] : fields)
+				file << btf_id << '\t' << off << '\t' << size << '\n';
+			if (!file) return 1;
+			index << id << '\t' << name << '\n';
+		}
+		if (!index) return 1;
 	}
 	fprintf(stderr, "field_candidates=%zu multiple_owner_programs=%zu\n",
 		emitted, std::count_if(program_owners.begin(), program_owners.end(),
@@ -383,10 +417,11 @@ int main(int argc, char **argv)
 	unsigned long max_entries;
 	const char *priority_path = NULL, *functions_path = NULL;
 	const char *ownership_path = NULL, *fields_path = NULL;
+	const char *field_load_dir = NULL;
 	const char *fallback_path = NULL;
 	const char *program_type = "SYSCALL";
 	if (argc < 6) {
-		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --fallback-targets targets.tsv --program-type SYSCALL|RAW_TRACEPOINT]\n", argv[0]);
+		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --field-load-dir DIR --fallback-targets targets.tsv --program-type SYSCALL|RAW_TRACEPOINT]\n", argv[0]);
 		return 2;
 	}
 	int option = 6;
@@ -397,11 +432,13 @@ int main(int argc, char **argv)
 		if (!strcmp(argv[option], "--functions")) functions_path = argv[option + 1];
 		else if (!strcmp(argv[option], "--ownership")) ownership_path = argv[option + 1];
 		else if (!strcmp(argv[option], "--fields-out")) fields_path = argv[option + 1];
+		else if (!strcmp(argv[option], "--field-load-dir")) field_load_dir = argv[option + 1];
 		else if (!strcmp(argv[option], "--fallback-targets")) fallback_path = argv[option + 1];
 		else if (!strcmp(argv[option], "--program-type")) program_type = argv[option + 1];
 		else return 2;
 	}
 	if ((!!ownership_path != !!fields_path) ||
+	    (field_load_dir && !fields_path) ||
 	    ((ownership_path || fallback_path) && !functions_path) ||
 	    (strcmp(program_type, "SYSCALL") &&
 	     strcmp(program_type, "RAW_TRACEPOINT"))) return 2;
@@ -524,7 +561,7 @@ int main(int argc, char **argv)
 	}
 	for (size_t i = 0; i < unique; i++) free(imports[i].name);
 	if (ownership_path && emit_fields(btf, functions_path, ownership_path,
-					fields_path, program_type)) return 1;
+					fields_path, program_type, field_load_dir)) return 1;
 	free(imports); free(line); btf__free(btf);
 	fclose(manifest); fclose(output); fclose(report);
 	return 0;

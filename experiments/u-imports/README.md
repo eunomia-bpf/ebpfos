@@ -50,7 +50,9 @@ marginal guest admissions and then first denied imports without changing the
 kernel's capacity. With `--functions`, `--fallback-targets` emits per-root
 source-backed imports for the C++ splitter's `--denied-native-targets` option.
 With `--ownership` and `--fields-out`, it also emits exact-image M3 scalar
-field candidates for per-program load declarations. Results are in
+field candidates for per-program load declarations. `--field-load-dir` emits
+the loader's numeric declaration files and a per-program index from C++.
+Results are in
 `CUT-KFUNC-REGISTRATION.md`, `CUT-TYPED-REGISTRATION.md`, and
 `CUT-BOUNDS.md`; the C++ port is in `CUT-AUTHORITY-CPP.md`.
 
