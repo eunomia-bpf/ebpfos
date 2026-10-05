@@ -393,3 +393,14 @@ route and call token. The provider receives the same typed kernel pointer
 in place and the stock verifier checks its uses. This does not turn staged
 pointer writeback into direct writes; that requires a verifier-provable
 write interface.
+
+## Native aggregate object bindings
+
+`tools/componentizer/function_route/native_objects.cpp` replaces references
+to externally linked native struct/union globals with typed accessor calls.
+`generate_native_objects.py` checks the matching image's BTF and System.map
+and emits the kernel accessors and BPF declarations. The accessor returns the
+live object's address; source field reads remain ordinary verifier-checked
+BTF accesses. No initializer snapshot, scalar-to-pointer cast or write grant
+is involved. See [composed-native-objects.md](composed-native-objects.md) for
+the build sequence, KVM result and current field-write transition constraint.

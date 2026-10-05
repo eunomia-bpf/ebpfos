@@ -11,7 +11,7 @@ import subprocess
 
 
 def extract(source, output, selection, splitter, indirect_plugin,
-            native_btf, native_addresses):
+            native_btf, native_addresses, denied_native_targets=None):
     output.mkdir(parents=True, exist_ok=True)
     annotated = output / 'indirect-candidates.bc'
     try:
@@ -22,13 +22,17 @@ def extract(source, output, selection, splitter, indirect_plugin,
                 '-o', str(annotated),
             ], stdout=log, stderr=subprocess.STDOUT, check=True)
         with (output / 'split.log').open('w') as log:
-            subprocess.run([
+            command = [
                 str(splitter.resolve()), '--input', str(annotated),
                 '--out', str(output), '--selection-file', str(selection.resolve()),
                 '--cut-native-callees', '--wide-abi-fallback',
                 '--native-btf-functions', str(native_btf.resolve()),
                 '--native-addresses', str(native_addresses.resolve()),
-            ], stdout=log, stderr=subprocess.STDOUT, check=True)
+            ]
+            if denied_native_targets:
+                command += ['--denied-native-targets',
+                            str(denied_native_targets.resolve())]
+            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
     finally:
         # The whole module is large; the selected units are the retained output.
         annotated.unlink(missing_ok=True)
@@ -39,9 +43,12 @@ def main():
     for name in ('input', 'output', 'selection-file', 'splitter',
                  'indirect-plugin', 'native-btf-functions', 'native-addresses'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--denied-native-targets', type=Path,
+                        help='existing native-cut id/callee table; retain source for denied imports')
     args = parser.parse_args()
     extract(args.input, args.output, args.selection_file, args.splitter,
-            args.indirect_plugin, args.native_btf_functions, args.native_addresses)
+            args.indirect_plugin, args.native_btf_functions, args.native_addresses,
+            args.denied_native_targets)
 
 
 if __name__ == '__main__':

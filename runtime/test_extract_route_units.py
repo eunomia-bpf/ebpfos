@@ -28,13 +28,14 @@ typedef int (*callback)(int);
 extern int native_target(int);
 callback current;
 void install(void) { current = native_target; }
-int route_root(int value) { return current(value); }
+int predicate(int value) { return value > 0; }
+int route_root(int value) { return predicate(value) + current(value); }
 ''')
         bitcode = out / 'source.bc'
         run('clang', '-O0', '-g', '-emit-llvm', '-c', source, '-o', bitcode)
         btf, addresses = out / 'btf.txt', out / 'addresses.tsv'
-        btf.write_text('native_target\n')
-        addresses.write_text('native_target 1000\n')
+        btf.write_text('native_target\npredicate\n')
+        addresses.write_text('native_target 1000\npredicate 2000\n')
         control = out / 'control'
         run(args.splitter.resolve(), '--input', bitcode, '--out', control,
             '--cut-native-callees', '--native-btf-functions', btf,
@@ -43,19 +44,23 @@ int route_root(int value) { return current(value); }
         root = next(row for row in rows if row['function'] == 'route_root')
         selection = out / 'selection.txt'
         selection.write_text(root['id'] + '\n')
+        denied = out / 'denied.tsv'
+        denied.write_text('id\tcallee\n' + root['id'] + '\tpredicate\n')
         run(args.splitter.resolve(), '--input', bitcode, '--out', control,
             '--selection-file', selection, '--cut-native-callees',
             '--native-btf-functions', btf, '--native-addresses', addresses)
         candidate = out / 'candidate'
         extract(bitcode, candidate, selection, args.splitter,
-                args.indirect_plugin, btf, addresses)
+                args.indirect_plugin, btf, addresses, denied)
         unit = Path('units') / (root['id'] + '.bc')
         old = run('llvm-dis', control / unit, '-o', '-')
         new = run('llvm-dis', candidate / unit, '-o', '-')
-        assert '!ebpfos.indirect.targets' not in old
+        assert '!"native_target"' not in old
         assert '!ebpfos.indirect.targets' in new
         assert '!"native_target"' in new
         assert 'define dso_local void @install' not in new
+        assert 'define dso_local i32 @predicate' not in old
+        assert 'define dso_local i32 @predicate' in new
         assert not (candidate / 'indirect-candidates.bc').exists()
         print('PASS: callbacks survive a route cut; whole-LTO temporary removed')
 
