@@ -141,6 +141,13 @@ recreates it from the call's ABI attributes without copying native purity
 promises. Named imports use the same comparison. This retains typed pending L1
 calls; it does not emit argument marshalling or permit native rebinding.
 
+For modules with resolved component imports, native purity promises are removed
+from ordinary function declarations/definitions and their call sites. A stale
+`memory(none)` on a call between members otherwise lets LLVM discard that call
+even after its callee gains a pending L1 import. LLVM intrinsics keep their fixed
+effects; modules with only native imports keep the original optimization facts.
+ABI attributes, component contracts and counted-native inventories are preserved.
+
 P's resumable-loop lowering may remove a source member's ordinary-call ABI and
 retain its implementation only behind its compiled entry. Its C++ producer marks
 the entry with `ebpfos.component.entry-only` and its private helper with

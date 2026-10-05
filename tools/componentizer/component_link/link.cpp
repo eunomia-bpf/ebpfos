@@ -142,6 +142,27 @@ static AttributeList importABI(const CallBase &call) {
   return AttributeList::get(context, AttributeSet(), select(AttributeList::ReturnIndex), parameters);
 }
 
+// A replaceable call acquires an epoch and may reach a different component
+// implementation. Native body effects inferred on both definitions and call
+// sites no longer describe that path. In particular, a stale pure call to an
+// intermediate member can otherwise discard its pending L1 import entirely.
+static void discardNativePurity(Module &module) {
+  for (Function &function : module) {
+    if (function.isIntrinsic()) continue;
+    for (auto kind : {Attribute::Memory, Attribute::NoSync,
+                      Attribute::NoFree, Attribute::Speculatable})
+      function.removeFnAttr(kind);
+    for (Instruction &instruction : instructions(function))
+      if (auto *call = dyn_cast<CallBase>(&instruction)) {
+        // LLVM intrinsics have fixed semantics, not replaceable native bodies.
+        if (auto *callee = call->getCalledFunction(); callee && callee->isIntrinsic()) continue;
+        for (auto kind : {Attribute::Memory, Attribute::NoSync,
+                          Attribute::NoFree, Attribute::Speculatable})
+          call->removeFnAttr(kind);
+      }
+  }
+}
+
 static bool readNativeAddresses(std::map<std::string, uint64_t> &result) {
   if (NativeAddresses.empty()) return true;
   std::ifstream input(NativeAddresses);
@@ -847,17 +868,12 @@ public:
               errs() << "component import call ABI mismatch: " << symbol << '\n'; return false;
             }
             call->setMetadata("ebpfos.component.import", metadata);
-            for (auto kind : {Attribute::Memory, Attribute::NoSync,
-                              Attribute::NoFree, Attribute::Speculatable}) call->removeFnAttr(kind);
           }
         }
       }
     }
     // Inferred native purity is invalid across a replaceable component call.
-    if (hasImports)
-      for (Function &function : module)
-        for (auto kind : {Attribute::Memory, Attribute::NoSync,
-                          Attribute::NoFree, Attribute::Speculatable}) function.removeFnAttr(kind);
+    if (hasImports) discardNativePurity(module);
     module.getOrInsertNamedMetadata("ebpfos.component.id")->addOperand(
       MDNode::get(context, MDString::get(context, Component)));
     module.getOrInsertNamedMetadata("ebpfos.component.load")->addOperand(MDNode::get(context,
@@ -1338,11 +1354,6 @@ int main(int argc, char **argv) {
         if (!call || call->getCalledOperand() != function) {
           errs() << "component import requires direct calls: " << symbol << '\n'; return 1;
         }
-        // Dispatch acquires an epoch lease and can reach a replacement. It
-        // must not inherit the original native body's purity assumptions.
-        for (auto kind : {Attribute::Memory, Attribute::NoSync,
-                          Attribute::NoFree, Attribute::Speculatable})
-          call->removeFnAttr(kind);
       }
       function->setName(bridge);
       function->setLinkage(GlobalValue::ExternalLinkage);
@@ -1357,10 +1368,7 @@ int main(int argc, char **argv) {
         DISubprogram::SPFlagZero, nullptr, old->getTemplateParams()));
     }
     if (!imports.eof()) { errs() << "malformed component imports\n"; return 1; }
-    for (Function &function : *module)
-      for (auto kind : {Attribute::Memory, Attribute::NoSync,
-                        Attribute::NoFree, Attribute::Speculatable})
-        function.removeFnAttr(kind);
+    discardNativePurity(*module);
   }
   for (const std::string &symbol : stubs) {
     Function *function = module->getFunction(symbol);

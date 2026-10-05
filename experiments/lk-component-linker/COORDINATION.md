@@ -3,6 +3,24 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**I/U/R import-effects handoff (2026-10-05):** resolved component imports now
+invalidate native purity on ordinary call sites as well as functions. Previously
+LLVM O2 removed an intermediate member call despite its pending component import,
+because the call retained `memory(none)`. Both source and actual C++ U-cut controls
+now preserve the two member calls and typed pending import. A native-only control
+still removes the unused pure call; LLVM intrinsic effects and calling ABIs stay
+intact. The same fix covers the historical explicit bridge diagnostic.
+
+Import ABI/refusal, counted-native separation and aggregate-unit controls pass.
+Raw `results/lk-cpp-import-effects-20261005/`; an intermediate test output path
+overwrote its input and invalidated its native-control setup, corrected in final/.
+No removed generator restored/called. The obsolete LK diagnostic kernel source/
+build (2.1 GB) was deleted; its recorded results remain. No new KVM loads,
+admissions or costs; full linked canonical composed count remains unmeasured.
+Latest retained scalar fixture: 2 active/6 cumulative programs, 3 admitted global
+members (0 static), duplication 4/3; body-inclusive native/owned/borrowed costs
+2.77/18.75/18.48 ns, BusyBox composed 0.
+
 **U/I/R aggregate-unit handoff (2026-10-05):** separately parsed cached units
 previously refused identical Clang `byval` signatures because their identified
 structs had distinct LLVM identities. Unit assembly now compares IR type shapes

@@ -6,6 +6,32 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Preserve component import effects through optimization (2026-10-05)
+
+Resolved imports already cleared inferred native purity from function attributes,
+but call sites between component members could retain `memory(none)`. An actual
+Clang fixture demonstrated LLVM O2 deleting one of two member calls even though
+that member now reached a pending component import. The C++ linker now clears
+these stale effects from ordinary calls too, including the explicit bridge
+diagnostic. Intrinsics retain their fixed semantics, native-only modules retain
+their optimization facts, and ABI attributes/contracts remain unchanged.
+
+LLVM/Clang 18.1.3 source and actual C++ U-cut controls both retain two member
+calls through O2 and preserve the typed import. The native-only control still
+eliminates the unused pure call. Existing import ABI/refusal, counted-native and
+aggregate-unit controls pass. Raw `results/lk-cpp-import-effects-20261005/`.
+An intermediate harness reused its input path for linked output, invalidating
+the native-only control; final/ fixes that path and preserves raw Clang input.
+The old optimizer failure remains independently recorded in before/.
+No removed generator was restored or called. Deleted LK's obsolete 2.1 GB
+diagnostic kernel source/build; recorded execution results remain available.
+
+**No fresh KVM loads, admissions or costs; full linked canonical composed count
+unmeasured.** Latest retained fixture: 2 active/6 cumulative programs, 3 admitted/
+executed global members (0 static), duplication 4/3; TSC body-inclusive costs
+2.77/18.75/18.48 ns native/owned/borrowed, BusyBox composed 0. This host compiler
+fix establishes no canonical running-count gain.
+
 ## Merge equivalent aggregate unit ABIs (2026-10-05)
 
 Clang-generated units with the same `byval(struct payload)` signature previously
