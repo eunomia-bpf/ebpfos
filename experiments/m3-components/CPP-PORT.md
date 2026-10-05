@@ -40,13 +40,13 @@ anonymous typedefs, bitfield widths, callable object versions, overlap,
 source ambiguity, unknown/shared writers, absent fields and mismatched versions.
 Raw output: `results/m3-cpp-port-20261005/`. Large version JSON stays in `.build/`.
 
-The existing full census is retained output from the retired generator,
-not a new C++ discovery run: **1,605** candidates; median two functions,
+At the first step, the full census was retained output from the retired
+generator: **1,605** candidates; median two functions,
 maximum 769; **1,001** assigned tables, 999 typed; **17,083** typed imports,
 213 unresolved; **584/1,031** BusyBox functions assigned. All counts unchanged.
 Ownership is candidate evidence, not a synchronization, lifetime or exclusivity
-proof. The E2/P component join and LLVM migration emission remain to port.
-No new KVM execution or unified running count is claimed by this static step.
+proof. The completed E2/P join and LLVM migration port are reported below.
+The first static step claimed no new execution or unified running count.
 
 ## LLVM migration emission and KVM
 
@@ -85,3 +85,51 @@ external references, synchronization and lifetime remain unresolved. This port
 moves migration production to C++/LLVM and adds **zero** composed BusyBox
 functions. Whole discovery counts remain **1,605** candidates and **584/1,031**
 BusyBox assignments while the C++ E2/P join is being checked.
+
+
+## Whole linked-IR discovery in C++
+
+`tools/componentizer/discovery/discover.cpp` joins E2 ownership and P inventory
+facts from LLVM passes with libbpf BTF. Registrations resolve through BTF member
+and pointer graphs; callable matching uses canonical BTF signatures. No regular
+expressions or source/IR text parsing are used. The join retains shared source
+types, tied table placements, missing BTF interfaces and overlapping fields as
+explicit ambiguity. Python is limited to reports and tests.
+
+Fresh E2 and P passes ran on the pinned canonical linked IR, overwriting their
+reusable `.build/m3-discovery-inputs/{ownership,ops-callback}/` facts. The C++
+join's **entire JSON payload is byte-identical** to the published manifest,
+including all components, exact fields, offsets, registrations, imports and
+BusyBox assignments. The generated report views and field-owner table remain
+unchanged. No hand-written component or owner list is used. Reproduction commands
+are in `README.md`; the compiled join fixture test consumes real Clang IR/BTF
+through both passes and covers typed registration, component members, versions,
+BusyBox assignment, and unsigned offset bounds. The first comparison caught
+i64-wrapped negative offsets being parsed as signed numbers; those accesses now
+remain outside BTF size, matching the existing excluded-offset inventory.
+
+| Generated metric | Before | C++ rerun | Change |
+| --- | ---: | ---: | ---: |
+| Versioned components | 1,605 | 1,605 | 0 |
+| Single-source candidates | 1,113 | 1,113 | 0 |
+| Shared/unresolved types | 482 | 482 | 0 |
+| Table-only candidates | 10 | 10 | 0 |
+| Assigned ops tables / typed | 1,001 / 999 | 1,001 / 999 | 0 |
+| Unassigned ops tables | 1,619 | 1,619 | 0 |
+| Typed / unresolved import edges | 17,083 / 213 | 17,083 / 213 | 0 |
+| BusyBox assigned / multi-assigned | 584 / 256 | 584 / 256 | 0 |
+| BusyBox unassigned (of 1,031) | 447 | 447 | 0 |
+| BTF named layout entries | 3,357 | 3,357 | 0 |
+| Field candidates / ambiguous / no-writer | 6,444 / 2,390 / 874 | 6,444 / 2,390 / 874 | 0 |
+
+Members per component remain median **2**, maximum **769**. Field-owner data
+for U remains **9,708** version-bound rows; ambiguous rows have no owning
+component. Candidate ownership does not establish exclusive ownership, alias
+safety, synchronization or lifetime. The migration KVM trial above restores
+normal and fault rollback while moving code production into C++/LLVM. This port
+adds **zero** functions to R's unified end-to-end running count; a complete
+unified cohort result remains unmeasured.
+
+Raw: `results/m3-cpp-port-20261005/` (`discovery-comparison.json`,
+`discovery-summary.json`, both pass logs, `discovery-tests.log`, field summary
+and table). Large JSON and full pass facts stay in `.build/` and are reused.

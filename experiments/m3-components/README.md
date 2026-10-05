@@ -25,35 +25,45 @@ anonymous structs or unions;
 `resolved-offsets.tsv` records that evidence. Offsets with competing BTF
 members and anonymous members with no unique named target stay unresolved.
 
-Reproduce with LLVM 18 and the local matching-image `bpftool`:
+Reproduce with LLVM 18 and libbpf. Keep full analysis facts and JSON in the
+reusable build directory; raw result logs stay in `results/`.
 
 ```sh
-run=results/m3-component-discovery-20261004
+work=.build/m3-cpp-port
+inputs=.build/m3-discovery-inputs
+run=results/m3-cpp-port-20261005
 canon=/workspaces/canonical/20261004-f696333e3
-mkdir -p "$run/ownership-whole" "$run/ops-callback-arg"
-sh tools/ownership/build-ir-pass.sh "$run/ownership-whole.so"
-sh tools/componentizer/plan/build.sh "$run/inventory-binding.so"
-E2_WHOLE_IR=1 E2_OWNERSHIP_DIR="$PWD/$run/ownership-whole" \
-  opt -load-pass-plugin="$run/ownership-whole.so" -passes='default<O0>' \
+mkdir -p "$work" "$inputs/ownership" "$inputs/ops-callback" "$run"
+sh tools/ownership/build-ir-pass.sh "$work/ownership.so"
+sh tools/componentizer/plan/build.sh "$work/inventory.so"
+sh tools/componentizer/discovery/build.sh "$work/discover"
+sh tools/ownership/build-btf-tools.sh "$work"
+E2_WHOLE_IR=1 E2_OWNERSHIP_DIR="$PWD/$inputs/ownership" \
+  opt -load-pass-plugin="$work/ownership.so" -passes='default<O0>' \
   -disable-output "$canon/linked-ir.bc"
-P_PLAN_DIR="$PWD/$run/ops-callback-arg" \
-  opt -load-pass-plugin="$run/inventory-binding.so" -passes='default<O0>' \
+P_PLAN_DIR="$PWD/$inputs/ops-callback" \
+  opt -load-pass-plugin="$work/inventory.so" -passes='default<O0>' \
   -disable-output "$canon/linked-ir.bc"
-python3 tools/componentizer/discovery/generate.py \
-  --ownership "$run/ownership-whole" --ops "$run/ops-callback-arg" \
+"$work/discover" --ownership "$inputs/ownership" --ops "$inputs/ops-callback" \
   --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
-  --bpftool .build/tools/s-bpftool/bpftool \
   --busybox experiments/m2-busybox-set/canonical-executed.tsv \
-  --out experiments/m3-components/manifest.json.gz
+  --out "$work/manifest.json" > "$run/discovery-summary.json"
+gzip -n -c "$work/manifest.json" > experiments/m3-components/manifest.json.gz
 python3 tools/componentizer/discovery/report.py \
   experiments/m3-components/manifest.json.gz experiments/m3-components
-python3 tools/componentizer/discovery/field_ownership.py \
-  --manifest experiments/m3-components/manifest.json.gz \
+"$work/field-ownership" --manifest experiments/m3-components/manifest.json.gz \
   --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
-  --bpftool .build/tools/s-bpftool/bpftool \
   --out experiments/m3-components/field-ownership.tsv \
-  --report experiments/m3-components/FIELD-OWNERSHIP.md
+  --summary "$run/field-summary.json"
+python3 tools/componentizer/discovery/test_discover.py \
+  "$work/discover" "$work/ownership.so" "$work/inventory.so" "$work/field-ownership"
 ```
+
+`discover.cpp` joins structured E2/P LLVM-pass facts. `btf_model.cpp` traverses
+libbpf BTF types directly and computes versions; `field_ownership.cpp` publishes
+candidate ownership without selecting ambiguous fields. Neither tool parses
+source or IR text. Python renders reports and runs tests only. `CPP-PORT.md`
+records the complete canonical comparison and the C++ migration KVM trial.
 
 The analyzer admits exact E2 field accesses and P direct ops-table stores into
 uniquely typed BTF fields as writer evidence. A GEP's dynamic struct-array
@@ -147,8 +157,9 @@ as its first argument. Conflicting typed stores still prevent this inference.
 
 Run `sh experiments/m3-components/run-version-kvm.sh`. It reuses G's existing
 eventfd route-gate fixture, generating `eventfd_ctx_v2` by adding one field
-to the fixture image's BTF. `version_gen.py` emits the field migration and
-version hashes from the old and new arena BTF layouts. The fixture quiesces
+to the fixture image's BTF. `version_pass.cpp` emits the field migration as
+LLVM IR and version hashes from the old and new arena BTF layouts; `llc`
+compiles the migration for the native quiesce fixture. The fixture quiesces
 a live eventfd, exports it through G, migrates the staged arena object, and
 checks that the BTF-selected `count` field was copied. Admitted BPF programs
 read both `count` and the new field, increment them in the staged object, and
@@ -166,8 +177,8 @@ arena BTF layout hash equals the discovered component's owned type version
 in the pinned canonical manifest, generates the added-field migration, and stages the array with the
 `pipe_inode_info.bufs` pointer updated. Admitted BPF checks that the selected
 buffer is reachable through the owner and mutates it while a pipe write is gated.
-`version_gen.py --provider-out` generates old/new diagnostic state accessors,
-using BTF-selected scalar fields and the owner pointer. The workload publishes
+Static diagnostic accessor C is compiled for old/new layout constants emitted
+by the C++ BTF tool, using BTF-selected scalar fields and the owner pointer. The workload publishes
 an old-layout package at L1 epoch 1, a migrated package at epoch 2, and a fresh
 old-layout package at epoch 3 for rollback. One loaded BPF caller reads through
 the L1 root-call kfunc at every epoch. The caller's complete kfunc types are
@@ -220,9 +231,8 @@ conflicting or overlapping BTF field layouts leave `owning_component` empty. Res
 without observed writers are `no_writer`. Candidate ownership does not prove
 exclusive ownership, aliasing, lifetime or synchronization.
 
-U can read the TSV or import `write_candidates(path, component, type_version)`
-from `tools/componentizer/discovery/field_ownership.py`. The reader selects
-only candidates for that component and layout version. Field write
+U reads the generated TSV and selects only `single_source_candidate` rows
+for the component and layout version. Ambiguous rows retain no selected owner. Field write
 declarations still need the target image's BTF offsets, sizes and types
 checked; these rows are analysis data and do not themselves grant writes.
 `FIELD-OWNERSHIP.md` reports the generated status counts. Raw summary, tests
@@ -255,7 +265,7 @@ evidence remains `results/m3-bulk-ownership-20261004/kvm/`.
 
 ### Pointer-array interiors
 
-`field_ownership.py --elf <matching-image>` reads the ELF ABI's pointer width
+`field-ownership --elf <matching-image>` reads the ELF ABI's pointer width
 because raw BTF omits it. This sizes pointers through qualifiers and typedefs
 and fixed arrays of pointers. No width is inferred from the build host or
 neighbouring fields; without an ELF, these sizes remain unknown. Empty structs
@@ -277,7 +287,7 @@ claimed; the existing four-vCPU G evidence above is the latest live trial.
 
 ### Pointer-array offset recovery
 
-`generate.py --elf <matching-image>` uses that same ABI width when joining
+`discover --elf <matching-image>` uses that same ABI width when joining
 exact IR offsets to pointer-array element boundaries. Qualifiers, typedefs,
 nested arrays and anonymous aggregates reuse the existing BTF traversal.
 Offsets between elements or beyond the fixed extent remain unresolved, and
