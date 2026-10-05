@@ -32,6 +32,7 @@ public:
   DenseMap<DIType *, unsigned> debugIds;
   std::set<unsigned> declarationTags;
   std::map<std::pair<unsigned,unsigned>,std::vector<unsigned>> wrappers;
+  std::vector<unsigned> pointers;
   ImageTypes(const char *path, const DataLayout &dl) : image(path), layout(dl) {
     if (!image.data) report_fatal_error(Twine(image.error));
     if (btf__pointer_size(image.data) != layout.getPointerSize(0))
@@ -39,6 +40,7 @@ public:
     for (unsigned id=1; id<btf__type_cnt(image.data); ++id) {
       auto *type=image.type(id);
       if (btf_is_decl_tag(type)) declarationTags.insert(type->type);
+      if (btf_is_ptr(type)) pointers.push_back(id);
       if (btf_is_ptr(type) || btf_is_const(type) || btf_is_volatile(type) ||
           btf_is_restrict(type)) wrappers[{btf_kind(type),type->type}].push_back(id);
     }
@@ -57,6 +59,160 @@ public:
     auto found=wrappers.find({kind,base});
     return found!=wrappers.end() && found->second.size()==1 ? found->second[0] : 0;
   }
+  // BTF retains parameter names in FUNC_PROTO nodes; DISubroutineType does
+  // not. Distinct native IDs with the same callback signature therefore
+  // need not be distinct source types. Preserve every type/qualifier/tag,
+  // and compare record identities rather than equating records by layout.
+  bool equivalent(unsigned a,unsigned b,std::set<std::pair<unsigned,unsigned>> seen={}) const {
+    if (a==b)return true;
+    if (!a || !b)return false;
+    if (!seen.insert({a,b}).second)return true;
+    auto *left=image.type(a),*right=image.type(b);
+    if (btf_kind(left)!=btf_kind(right) || image.name(a)!=image.name(b))return false;
+    if (btf_is_func_proto(left)) {
+      if (btf_vlen(left)!=btf_vlen(right) || !equivalent(left->type,right->type,seen))return false;
+      for (unsigned i=0;i<btf_vlen(left);++i)
+        if (!equivalent(btf_params(left)[i].type,btf_params(right)[i].type,seen))return false;
+      return true;
+    }
+    if (btf_is_ptr(left) || btf_is_const(left) || btf_is_volatile(left) ||
+        btf_is_restrict(left) || btf_is_typedef(left) || btf_is_type_tag(left))
+      return equivalent(left->type,right->type,seen);
+    return false;
+  }
+  static std::vector<std::string> pointerTags(DIDerivedType *type) {
+    std::vector<std::string> result;
+    if (auto *annotations=dyn_cast_or_null<MDNode>(type->getRawAnnotations()))
+      for (const MDOperand &annotation:annotations->operands()) {
+        auto *node=dyn_cast_or_null<MDNode>(annotation.get());
+        if (!node || node->getNumOperands()!=2)continue;
+        auto *kind=dyn_cast<MDString>(node->getOperand(0));
+        auto *value=dyn_cast<MDString>(node->getOperand(1));
+        if (kind && value && kind->getString()=="btf_type_tag")result.push_back(value->getString().str());
+      }
+    return result;
+  }
+  bool describes(unsigned id,DIType *source) {
+    std::set<std::pair<unsigned,DIType *>> seen;
+    return describes(id,source,seen);
+  }
+  bool describes(unsigned id,DIType *source,
+                 std::set<std::pair<unsigned,DIType *>> &seen) {
+    if (!id)return !source;
+    if (!source)return false;
+    if (!seen.insert({id,source}).second)return true;
+    auto *native=image.type(id);
+    auto *derived=dyn_cast<DIDerivedType>(source);
+    unsigned tag=source->getTag();
+    if (btf_is_ptr(native)) {
+      if (!derived || tag!=dwarf::DW_TAG_pointer_type ||
+          source->getSizeInBits()!=layout.getPointerSizeInBits(0))return false;
+      std::vector<std::string> tags;
+      auto pointee=[&](auto &&self,unsigned next,DIType *description)->bool {
+        if (!next)return !description;
+        auto *type=image.type(next);
+        if (btf_is_type_tag(type)) {
+          tags.push_back(image.name(next));return self(self,type->type,description);
+        }
+        if (btf_is_const(type) || btf_is_volatile(type) || btf_is_restrict(type)) {
+          auto *qualifier=dyn_cast_or_null<DIDerivedType>(description);
+          unsigned expected=btf_is_const(type) ? dwarf::DW_TAG_const_type :
+              btf_is_volatile(type) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
+          return qualifier && qualifier->getTag()==expected && self(self,type->type,qualifier->getBaseType());
+        }
+        return describes(next,description,seen);
+      };
+      return pointee(pointee,native->type,derived->getBaseType()) && tags==pointerTags(derived);
+    }
+    if (btf_is_typedef(native) || btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
+      unsigned expected=btf_is_typedef(native) ? dwarf::DW_TAG_typedef :
+          btf_is_const(native) ? dwarf::DW_TAG_const_type :
+          btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
+      return derived && tag==expected && (!btf_is_typedef(native) || source->getName()==image.name(id)) &&
+          describes(native->type,derived->getBaseType(),seen);
+    }
+    if (btf_is_struct(native) || btf_is_union(native) || btf_is_fwd(native)) {
+      bool isUnion=btf_is_union(native) || (btf_is_fwd(native) && btf_kflag(native));
+      auto *record=dyn_cast<DICompositeType>(source);
+      if (!record || tag!=(isUnion ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) ||
+          source->getName()!=image.name(id) || source->isForwardDecl()!=btf_is_fwd(native))return false;
+      if (btf_is_fwd(native))return true;
+      if (source->getSizeInBits()!=native->size*8)return false;
+      SmallVector<DIDerivedType *,16> members;
+      for (auto *element:record->getElements())
+        if (auto *member=dyn_cast<DIDerivedType>(element))
+          if (member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember())members.push_back(member);
+      if (members.size()!=btf_vlen(native))return false;
+      for (unsigned i=0;i<members.size();++i) {
+        auto *member=members[i];auto field=btf_members(native)[i];
+        unsigned bits=btf_member_bitfield_size(native,i);
+        int64_t size=btf__resolve_size(image.data,field.type);
+        if (member->getName()!=btf__name_by_offset(image.data,field.name_off) ||
+            member->getOffsetInBits()!=btf_member_bit_offset(native,i) || size<0 ||
+            member->getSizeInBits()!=(bits ? bits : uint64_t(size)*8) ||
+            !describes(field.type,member->getBaseType(),seen))return false;
+      }
+      return true;
+    }
+    if (btf_is_func_proto(native)) {
+      auto *signature=dyn_cast<DISubroutineType>(source);
+      if (!signature)return false;
+      auto parameters=signature->getTypeArray();
+      if (parameters.size()!=btf_vlen(native)+1)return false;
+      for (unsigned i=0;i<parameters.size();++i)
+        if (!describes(i ? btf_params(native)[i-1].type : native->type,
+                       dyn_cast_or_null<DIType>(parameters[i]),seen))return false;
+      return true;
+    }
+    if (btf_is_array(native)) {
+      auto *array=dyn_cast<DICompositeType>(source);
+      if (!array || tag!=dwarf::DW_TAG_array_type || array->getElements().size()!=1)return false;
+      auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
+      auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+      return count && count->getValue().isIntN(32) && count->getZExtValue()==btf_array(native)->nelems &&
+          describes(btf_array(native)->type,array->getBaseType(),seen);
+    }
+    if (btf_is_enum(native) || btf_is_enum64(native)) {
+      auto *enumeration=dyn_cast<DICompositeType>(source);
+      if (!enumeration || tag!=dwarf::DW_TAG_enumeration_type ||
+          source->getName()!=image.name(id) || source->getSizeInBits()!=native->size*8 ||
+          enumeration->getElements().size()!=btf_vlen(native))return false;
+      for (unsigned i=0;i<btf_vlen(native);++i) {
+        auto *value=dyn_cast_or_null<DIEnumerator>(enumeration->getElements()[i]);
+        unsigned name=btf_is_enum(native) ? btf_enum(native)[i].name_off : btf_enum64(native)[i].name_off;
+        uint64_t number=btf_is_enum(native) ?
+            (btf_kflag(native) ? uint64_t(int64_t(btf_enum(native)[i].val)) : uint32_t(btf_enum(native)[i].val)) :
+            uint64_t(btf_enum64(native)[i].val_lo32) | uint64_t(btf_enum64(native)[i].val_hi32)<<32;
+        if (!value || value->getName()!=btf__name_by_offset(image.data,name) ||
+            value->getValue().getBitWidth()>64 ||
+            (btf_kflag(native) ? uint64_t(value->getValue().getSExtValue()) : value->getValue().getZExtValue())!=number)return false;
+      }
+      return true;
+    }
+    return equivalent(fromDebug(source),id);
+  }
+  // LLVM attaches BTF type tags to the pointer, while native BTF nests them
+  // among pointee qualifiers. Compare both representations without dropping
+  // qualifiers or inventing a tag from a spelling.
+  bool pointeeDescription(unsigned id, DIType *source,
+                          std::vector<std::string> &tags,
+                          std::set<unsigned> seen={}) {
+    if (!id)return !source;
+    if (!seen.insert(id).second)return false;
+    auto *type=image.type(id);
+    if (btf_is_type_tag(type)) {
+      tags.push_back(image.name(id));
+      return pointeeDescription(type->type,source,tags,seen);
+    }
+    if (btf_is_const(type) || btf_is_volatile(type) || btf_is_restrict(type)) {
+      auto *derived=dyn_cast_or_null<DIDerivedType>(source);
+      unsigned tag=btf_is_const(type) ? dwarf::DW_TAG_const_type :
+          btf_is_volatile(type) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
+      return derived && derived->getTag()==tag &&
+          pointeeDescription(type->type,derived->getBaseType(),tags,seen);
+    }
+    return describes(id,source);
+  }
   unsigned fromDebug(DIType *type) {
     if (!type) return 0;
     auto cached=debugIds.find(type);
@@ -64,19 +220,76 @@ public:
     debugIds[type]=0;
     unsigned id=0,tag=type->getTag();
     if (tag==dwarf::DW_TAG_structure_type || tag==dwarf::DW_TAG_union_type)
-      id=one(tag==dwarf::DW_TAG_structure_type ? BTF_KIND_STRUCT : BTF_KIND_UNION,
-             type->getName(),type->getSizeInBits());
+      id=one(type->isForwardDecl() ? BTF_KIND_FWD :
+          tag==dwarf::DW_TAG_structure_type ? BTF_KIND_STRUCT : BTF_KIND_UNION,
+          type->getName(),type->getSizeInBits());
+    else if (tag==dwarf::DW_TAG_enumeration_type) {
+      id=one(BTF_KIND_ENUM,type->getName(),type->getSizeInBits());
+      unsigned wide=one(BTF_KIND_ENUM64,type->getName(),type->getSizeInBits());
+      if (wide)id=id ? 0 : wide;
+    } else if (auto *signature=dyn_cast<DISubroutineType>(type)) {
+      auto params=signature->getTypeArray();
+      for (unsigned candidate:image.find(BTF_KIND_FUNC_PROTO,"")) {
+        auto *proto=image.type(candidate);
+        if (params.size()!=btf_vlen(proto)+1)continue;
+        bool same=true;
+        for (unsigned i=0;i<params.size();++i) {
+          auto *source=dyn_cast_or_null<DIType>(params[i]);
+          unsigned native=i ? btf_params(proto)[i-1].type : proto->type;
+          unsigned described=fromDebug(source);
+          if ((source && !described) || !equivalent(described,native)) {same=false;break;}
+        }
+        if (!same)continue;
+        if (id && !equivalent(id,candidate)) {id=0;break;}
+        id=candidate;
+      }
+    } else if (tag==dwarf::DW_TAG_array_type) {
+      auto *array=dyn_cast<DICompositeType>(type);
+      auto elements=array->getElements();
+      auto *range=elements.size()==1 ? dyn_cast_or_null<DISubrange>(elements[0]) : nullptr;
+      auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+      unsigned base=fromDebug(array->getBaseType());
+      if (base && count && count->getValue().isIntN(32))
+        for (unsigned candidate:image.find(BTF_KIND_ARRAY,"")) {
+          auto *native=btf_array(image.type(candidate));
+          if (native->type!=base || native->nelems!=count->getZExtValue())continue;
+          if (id) {id=0;break;}
+          id=candidate;
+        }
+    }
     else if (auto *derived=dyn_cast<DIDerivedType>(type)) {
       unsigned base=fromDebug(derived->getBaseType());
       if (tag==dwarf::DW_TAG_typedef) id=one(BTF_KIND_TYPEDEF,type->getName(),type->getSizeInBits());
-      else if (tag==dwarf::DW_TAG_pointer_type && derived->getAnnotations().empty() &&
-          type->getSizeInBits()==layout.getPointerSizeInBits(0) &&
-          (base || !derived->getBaseType()))
-        id=wrapper(BTF_KIND_PTR,base);
+      else if (tag==dwarf::DW_TAG_pointer_type &&
+          type->getSizeInBits()==layout.getPointerSizeInBits(0)) {
+        auto sourceTags=pointerTags(derived);
+        if (sourceTags.empty() && (base || !derived->getBaseType()))
+          id=wrapper(BTF_KIND_PTR,base);
+        if (!id)for (unsigned pointer:pointers) {
+          std::vector<std::string> nativeTags;
+          if (!pointeeDescription(image.type(pointer)->type,derived->getBaseType(),nativeTags) ||
+              sourceTags!=nativeTags)continue;
+          if (id && !equivalent(id,pointer)) {id=0;break;}
+          id=pointer;
+        }
+      }
       else if (base && tag==dwarf::DW_TAG_const_type) id=wrapper(BTF_KIND_CONST,base);
       else if (base && tag==dwarf::DW_TAG_volatile_type) id=wrapper(BTF_KIND_VOLATILE,base);
       else if (base && tag==dwarf::DW_TAG_restrict_type) id=wrapper(BTF_KIND_RESTRICT,base);
-    } else if (isa<DIBasicType>(type)) id=one(BTF_KIND_INT,type->getName(),type->getSizeInBits());
+    } else if (auto *basic=dyn_cast<DIBasicType>(type)) {
+      unsigned encoding=basic->getEncoding();
+      bool floating=encoding==dwarf::DW_ATE_float;
+      bool sign=encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_signed_char;
+      bool boolean=encoding==dwarf::DW_ATE_boolean;
+      for (unsigned candidate:image.find(floating ? BTF_KIND_FLOAT : BTF_KIND_INT,type->getName())) {
+        auto *native=image.type(candidate);
+        if (native->size*8!=type->getSizeInBits())continue;
+        if (!floating && (bool(btf_int_encoding(native)&BTF_INT_SIGNED)!=sign ||
+            bool(btf_int_encoding(native)&BTF_INT_BOOL)!=boolean))continue;
+        if (id) {id=0;break;}
+        id=candidate;
+      }
+    }
     debugIds[type]=id;
     return id;
   }
@@ -132,6 +345,20 @@ class DebugTypes {
   std::set<unsigned> visiting;
   std::set<unsigned> invalid;
   void fail() {supported=false;invalid.insert(visiting.begin(),visiting.end());}
+  bool invalidGraph(unsigned id,std::set<unsigned> &seen) const {
+    if (!id || !seen.insert(id).second)return false;
+    if (invalid.count(id))return true;
+    auto *type=types.image.type(id);
+    if (btf_is_ptr(type) || btf_is_typedef(type) || btf_is_const(type) ||
+        btf_is_volatile(type) || btf_is_restrict(type) || btf_is_type_tag(type) || btf_is_func_proto(type))
+      if (invalidGraph(type->type,seen))return true;
+    if (btf_is_func_proto(type))
+      for (unsigned i=0;i<btf_vlen(type);++i)if (invalidGraph(btf_params(type)[i].type,seen))return true;
+    if (btf_is_struct(type) || btf_is_union(type))
+      for (unsigned i=0;i<btf_vlen(type);++i)if (invalidGraph(btf_members(type)[i].type,seen))return true;
+    if (btf_is_array(type))return invalidGraph(btf_array(type)->type,seen);
+    return false;
+  }
   DIType *pointee(unsigned id, SmallVector<Metadata *,4> &tags) {
     if (!id) return nullptr;
     auto *type=types.image.type(id);
@@ -155,7 +382,8 @@ public:
     if (!id) return nullptr;
     auto found=imported.find(id);
     if (found!=imported.end()) {
-      if (invalid.count(id))supported=false;
+      std::set<unsigned> seen;
+      if (!invalid.empty() && invalidGraph(id,seen))supported=false;
       return cast_or_null<DIType>(found->second.get());
     }
     if (!visiting.insert(id).second) {fail();return nullptr;}
@@ -167,6 +395,8 @@ public:
     if (kind==BTF_KIND_INT || kind==BTF_KIND_FLOAT)
       result=debug.createBasicType(name,type->size*8,kind==BTF_KIND_FLOAT ? dwarf::DW_ATE_float :
           btf_int_encoding(type)&BTF_INT_BOOL ? dwarf::DW_ATE_boolean :
+          btf_int_encoding(type)&BTF_INT_CHAR ?
+              (btf_int_encoding(type)&BTF_INT_SIGNED ? dwarf::DW_ATE_signed_char : dwarf::DW_ATE_unsigned_char) :
           btf_int_encoding(type)&BTF_INT_SIGNED ? dwarf::DW_ATE_signed : dwarf::DW_ATE_unsigned);
     else if (kind==BTF_KIND_PTR) {
       auto temporary=debug.createPointerType(nullptr,types.layout.getPointerSizeInBits(0))->clone();
@@ -190,6 +420,10 @@ public:
       auto *record=kind==BTF_KIND_STRUCT ? debug.createStructType(file,name,file,0,type->size*8,
           0,DINode::FlagZero,nullptr,debug.getOrCreateArray({})) :
           debug.createUnionType(file,name,file,0,type->size*8,0,DINode::FlagZero,debug.getOrCreateArray({}));
+      // Native BTF may contain same-name, same-size records with different
+      // members. Empty, uniqued DI records would merge before members are
+      // filled, redirecting recursive edges into the other native record.
+      record=MDNode::replaceWithDistinct(record->clone());
       imported[id]=TrackingMDRef(record);
       SmallVector<Metadata *,16> members;
       for (unsigned index=0; index<btf_vlen(type); ++index) {
@@ -211,9 +445,12 @@ public:
       result=debug.createForwardDecl(btf_kflag(type) ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type,
           name,file,file,0);
     else if (kind==BTF_KIND_FUNC_PROTO) {
+      auto temporary=debug.createSubroutineType(debug.getOrCreateTypeArray({}))->clone();
+      imported[id]=TrackingMDRef(temporary.get());
       SmallVector<Metadata *,8> signature{get(type->type)};
       for (unsigned i=0;i<btf_vlen(type);++i)signature.push_back(get(btf_params(type)[i].type));
       result=debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
+      result=debug.replaceTemporary(std::move(temporary),cast<DISubroutineType>(result));
     } else if (kind==BTF_KIND_ENUM || kind==BTF_KIND_ENUM64) {
       SmallVector<Metadata *,8> values;
       for (unsigned i=0;i<btf_vlen(type);++i) {
@@ -268,36 +505,8 @@ static bool erasedImportPointer(ImageTypes &types, Function &function,
   if (description.size()!=function.arg_size()+1)return true;
   auto erased=[&](unsigned id,DIType *source) {
     auto *native=types.image.type(types.image.strip(id));
-    if (!native || !btf_is_ptr(native) || !types.image.strip(native->type))return false;
-    std::set<DIType *> seen;
-    while (source && seen.insert(source).second) {
-      auto *derived=dyn_cast<DIDerivedType>(source);
-      if (!derived)return true;
-      if (source->getTag()==dwarf::DW_TAG_pointer_type) {
-        if (!derived->getBaseType())return true;
-        std::vector<std::string> nativeTags,sourceTags;
-        std::set<unsigned> visited;
-        for (unsigned next=native->type;next && visited.insert(next).second;) {
-          auto *type=types.image.type(next);
-          if (btf_is_type_tag(type))nativeTags.push_back(types.image.name(next));
-          else if (!btf_is_const(type) && !btf_is_volatile(type) && !btf_is_restrict(type))break;
-          next=type->type;
-        }
-        if (auto *annotations=dyn_cast_or_null<MDNode>(derived->getRawAnnotations()))
-        for (const MDOperand &annotation:annotations->operands()) {
-          auto *node=dyn_cast_or_null<MDNode>(annotation.get());
-          if (!node || node->getNumOperands()!=2)continue;
-          auto *kind=dyn_cast<MDString>(node->getOperand(0));
-          auto *value=dyn_cast<MDString>(node->getOperand(1));
-          if (kind && value && kind->getString()=="btf_type_tag")sourceTags.push_back(value->getString().str());
-        }
-        return nativeTags!=sourceTags;
-      }
-      if (source->getTag()!=dwarf::DW_TAG_typedef && source->getTag()!=dwarf::DW_TAG_const_type &&
-          source->getTag()!=dwarf::DW_TAG_volatile_type && source->getTag()!=dwarf::DW_TAG_restrict_type)return true;
-      source=derived->getBaseType();
-    }
-    return true;
+    if (!native || !btf_is_ptr(native))return false;
+    return !types.describes(id,source);
   };
   if (erased(proto->type,dyn_cast_or_null<DIType>(description[0])))return true;
   for (Argument &arg:function.args())

@@ -33,6 +33,11 @@ struct child *tagged_follow(struct child __attribute__((btf_type_tag("borrowed")
 int refused_parameter(struct child *p __attribute__((btf_decl_tag("guarded")))) { return p->value; }
 struct marked { struct child *p __attribute__((btf_decl_tag("guarded"))); };
 struct child *refused_member(struct marked *p) { return p->p; }
+struct rejected_graph;
+struct cached_graph { struct rejected_graph *root; };
+struct rejected_graph { struct cached_graph cache; struct marked *bad; };
+word refused_graph_seed(struct rejected_graph *p) { return (word)p->cache.root; }
+word refused_graph_cached(struct cached_graph *p) { return (word)p->root; }
 '''
 WIDE_SOURCE = r'''
 struct child { unsigned long value; struct child *next; };

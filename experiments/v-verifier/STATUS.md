@@ -1,5 +1,31 @@
 # Verifier rejection lane, 2026-10-05
 
+## Recursive native BTF graphs and qualified pointers (2026-10-05)
+
+The C++ type pass recovers wrong/erased import pointees, qualifiers,
+incomplete records and pointer tags through a recursive BTF comparison. It
+also repairs distinct record identities and cyclic callback prototypes in
+the importer, and propagates unsupported members through cached graphs.
+Native translation-unit, callback-cycle and actual emitted-BTF regressions
+pass. No removed producer was restored or invoked.
+
+On 100 retained class (a) inputs it restores **33 import prototypes in 17
+modules**, changing BTF in 13 objects and executable bytes in none. All 100
+repeat with zero additional prototype recovery; a final source replay matches
+every loaded object section. The 124-function form audit finds zero callx,
+R11 or invalid terminal forms. Three final four-vCPU KVM batches remain
+**100 compiled / 0 accepted; (a)/(b)/(c) 21/37/42**, with no verdict/class
+changes against recorded results. The largest scalar cluster remains
+**78 compiled / 0 accepted; 14/32/32**, plus one absent input.
+See [report](BTF-GRAPH-RECOVERY.md) and
+[table](btf-graph-recovery-20261005.tsv).
+
+Raw: `results/v-btf-pointees-20261005.tar.gz`.
+**End counts: focused 100 compiled / 0 accepted; classes 21/37/42.
+Historical frozen cut census 892 compiled / 222 accepted; classes
+101/57/512, not reloaded here. V composed gain: 0. Unified direct-entry
+admission and execution remain unmeasured.**
+
 ## Native import prototypes and retargeted cut retry (2026-10-05)
 
 The C++ BTF pass now recovers missing/erased native import pointees and omitted

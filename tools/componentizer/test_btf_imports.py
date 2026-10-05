@@ -15,25 +15,72 @@ struct child { unsigned long value; struct child *next; };
 #ifdef NATIVE_BTF
 struct child *native_import(struct child *p) { return p->next; }
 const struct child *native_const(const struct child *p) { return p->next; }
-struct child *native_tag(struct child __attribute__((btf_type_tag("borrowed"))) *p) { return p->next; }
+struct child *native_tag(const struct child __attribute__((btf_type_tag("borrowed"))) *p) { return p->next; }
 #else
 #ifdef WRONG_ABI
 extern struct child *native_import(unsigned long p) __attribute__((section(".ksyms")));
+#elif defined(LOST_TYPES)
+struct other { unsigned long value; struct other *next; };
+extern struct other *native_import(struct other *p) __attribute__((section(".ksyms")));
 #else
 extern struct child *native_import(struct child *p) __attribute__((section(".ksyms")));
 #endif
+#ifdef LOST_TYPES
+extern struct child *native_const(struct child *p) __attribute__((section(".ksyms")));
+#else
 extern const struct child *native_const(const struct child *p) __attribute__((section(".ksyms")));
+#endif
+#ifdef PRECISE_TAG
+extern struct child *native_tag(const struct child __attribute__((btf_type_tag("borrowed"))) *p) __attribute__((section(".ksyms")));
+#else
 extern struct child *native_tag(struct child *p) __attribute__((section(".ksyms")));
+#endif
 #endif
 struct child *call_import(struct child *p) {
 #ifdef WRONG_ABI
   return native_import((unsigned long)p);
+#elif defined(LOST_TYPES)
+  return (void *)native_import((void *)p);
 #else
   return native_import(p);
 #endif
 }
-const struct child *call_const(const struct child *p) { return native_const(p); }
+const struct child *call_const(const struct child *p) { return native_const((void *)p); }
 struct child *call_tag(struct child *p) { return native_tag(p); }
+#ifdef SOURCE_TAGGED_VALUES
+struct child *source_only_tagged(const struct child __attribute__((btf_type_tag("borrowed"))) *p) { return p->next; }
+struct child *source_only_unknown_tag(const struct child __attribute__((btf_type_tag("unknown"))) *p) { return p->next; }
+#endif
+'''
+SHAPES = r'''
+struct child { unsigned long value; struct child *next; };
+enum choice { FIRST = -1, LAST = 3 };
+typedef struct { unsigned long first; } anonymous_a;
+typedef struct { unsigned long second; } anonymous_b;
+struct callback_graph;
+typedef void callback_type(struct callback_graph *);
+struct callback_graph { void (*callback)(struct callback_graph *); };
+#ifdef NATIVE_BTF
+unsigned long callback_named_a(struct child *a) { return a->value; }
+unsigned long callback_named_b(struct child *b) { return b->value; }
+enum choice *shape_enum(enum choice *p) { return p; }
+anonymous_a *shape_anon(anonymous_a *p) { return p; }
+anonymous_b *other_anon(anonymous_b *p) { return p; }
+callback_type *shape_recursive(callback_type *p) { return p; }
+struct child (*shape_array(struct child (*p)[3]))[3] { return p; }
+unsigned long (*shape_callback(unsigned long (*p)(struct child *)))(struct child *) { return p; }
+#else
+extern enum choice *shape_enum(enum choice *p) __attribute__((section(".ksyms")));
+extern anonymous_a *shape_anon(anonymous_a *p) __attribute__((section(".ksyms")));
+extern callback_type *shape_recursive(callback_type *p) __attribute__((section(".ksyms")));
+extern struct child (*shape_array(struct child (*p)[3]))[3] __attribute__((section(".ksyms")));
+extern unsigned long (*shape_callback(unsigned long (*p)(struct child *)))(struct child *) __attribute__((section(".ksyms")));
+enum choice *use_enum(enum choice *p) { return shape_enum(p); }
+anonymous_a *use_anon(anonymous_a *p) { return shape_anon(p); }
+callback_type *use_recursive(callback_type *p) { return shape_recursive(p); }
+struct child (*use_array(struct child (*p)[3]))[3] { return shape_array(p); }
+unsigned long (*use_callback(unsigned long (*p)(struct child *)))(struct child *) { return shape_callback(p); }
+#endif
 '''
 
 
@@ -60,6 +107,33 @@ def main():
         env = {**os.environ, 'EBPFOS_TYPE_BTF': str(out / 'native.o')}
         plugin = '-load-pass-plugin=' + str(args.plugin.resolve())
         reports = []
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', '-DSOURCE_TAGGED_VALUES',
+            out / 'source.c', '-o', out / 'tag-values.bc')
+        run('opt', plugin, '-passes=ebpfos-btf-types,verify', out / 'tag-values.bc',
+            '-o', out / 'tag-values-typed.bc', env=env)
+        run(out / 'inspect', '--check-tags', out / 'tag-values-typed.bc')
+        # Both declarations still have pointer LLVM ABIs, but their source
+        # descriptions disagree with matching BTF. Check actual emitted
+        # pointees and qualifiers rather than merely counting recovered nodes.
+        for define, expected in (('LOST_TYPES', 3), ('PRECISE_TAG', 0)):
+            run('clang', '-O1', '-g', '-emit-llvm', '-c', '-D' + define,
+                out / 'source.c', '-o', out / 'descriptions.bc')
+            report = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+                out / 'descriptions.bc', '-o', out / 'descriptions-typed.bc', env=env).stdout)
+            assert report['import_prototypes'] == expected, report
+            second = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+                out / 'descriptions-typed.bc', '-o', out / 'descriptions-twice.bc', env=env).stdout)
+            assert second['import_prototypes'] == 0, second
+            for variant in ('descriptions', 'descriptions-typed', 'descriptions-twice'):
+                run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                    out / (variant + '.bc'), '-o', out / (variant + '.o'))
+            control = sections((out / 'descriptions.o').read_bytes())[1]
+            typed = sections((out / 'descriptions-typed.o').read_bytes())[1]
+            twice = sections((out / 'descriptions-twice.o').read_bytes())[1]
+            assert typed['.BTF'][1] == twice['.BTF'][1]
+            assert all(data == typed[section][1] for section, (header, data) in control.items() if header[2] & 4)
+            run(out / 'inspect', out / 'native.o', out / 'descriptions-typed.bc', out / 'descriptions-typed.o', 'imports')
+            reports.append(report)
         for wrong in (False, True):
             name = 'wrong' if wrong else 'source'
             run('clang', '-O1', '-g', '-emit-llvm', '-c', *(['-DWRONG_ABI'] if wrong else []),
@@ -90,6 +164,60 @@ def main():
             assert all(data == typed[section][1] for section, (header, data) in control.items() if header[2] & 4)
             if not wrong:
                 run(out / 'inspect', out / 'native.o', out / 'typed.bc', out / 'typed.o', 'imports')
+        (out / 'shapes.c').write_text(SHAPES)
+        run('clang', '-O1', '-g', '-target', 'bpf', '-DNATIVE_BTF', '-c', out / 'shapes.c', '-o', out / 'shapes-native.o')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', out / 'shapes.c', '-o', out / 'shapes.bc')
+        shape_env = {**env, 'EBPFOS_TYPE_BTF': str(out / 'shapes-native.o')}
+        precise = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'shapes.bc', '-o', out / 'shapes-precise.bc', env=shape_env).stdout)
+        assert precise['import_prototypes'] == 0, precise
+        run(out / 'inspect', '--erase-imports', out / 'shapes.bc', out / 'shapes-erased.bc')
+        recovered = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'shapes-erased.bc', '-o', out / 'shapes-typed.bc', env=shape_env).stdout)
+        assert recovered['import_prototypes'] == 5, recovered
+        second = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'shapes-typed.bc', '-o', out / 'shapes-twice.bc', env=shape_env).stdout)
+        assert second['import_prototypes'] == 0, second
+        for variant in ('shapes-erased', 'shapes-typed', 'shapes-twice'):
+            run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                out / (variant + '.bc'), '-o', out / (variant + '.o'))
+        typed = sections((out / 'shapes-typed.o').read_bytes())[1]
+        twice = sections((out / 'shapes-twice.o').read_bytes())[1]
+        erased = sections((out / 'shapes-erased.o').read_bytes())[1]
+        assert typed['.BTF'][1] == twice['.BTF'][1]
+        assert all(data == typed[section][1] for section, (header, data) in erased.items() if header[2] & 4)
+        run(out / 'inspect', out / 'shapes-native.o', out / 'shapes-typed.bc', out / 'shapes-typed.o', 'imports-only')
+        # Matching-image BTF can retain same-name records from different C
+        # translation units. Their recursive edges must not be merged while
+        # the importer is still populating initially empty LLVM records.
+        units = []
+        for suffix in ('a', 'b'):
+            source = out / ('duplicate-' + suffix + '.c')
+            source.write_text('struct duplicate { unsigned long ' + suffix + '; struct duplicate *next; };\n'
+                '#ifdef NATIVE_BTF\nstruct duplicate *duplicate_' + suffix + '(struct duplicate *p) { return p->next; }\n'
+                '#else\nextern struct duplicate *duplicate_' + suffix + '(struct duplicate *p) __attribute__((section(".ksyms")));\n'
+                'struct duplicate *use_duplicate_' + suffix + '(struct duplicate *p) { return duplicate_' + suffix + '(p); }\n#endif\n')
+            run('clang', '-O1', '-g', '-DNATIVE_BTF', '-c', source, '-o', out / ('duplicate-' + suffix + '.o'))
+            run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', out / ('duplicate-' + suffix + '.bc'))
+            units.append(out / ('duplicate-' + suffix + '.bc'))
+        run('ld', '-r', out / 'duplicate-a.o', out / 'duplicate-b.o', '-o', out / 'duplicate-native.o')
+        run('pahole', '-J', out / 'duplicate-native.o')
+        run('llvm-link', *units, '-o', out / 'duplicates.bc')
+        run(out / 'inspect', '--erase-imports', out / 'duplicates.bc', out / 'duplicates-erased.bc')
+        duplicate_env = {**env, 'EBPFOS_TYPE_BTF': str(out / 'duplicate-native.o')}
+        first = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'duplicates-erased.bc', '-o', out / 'duplicates-typed.bc', env=duplicate_env).stdout)
+        assert first['import_prototypes'] == 2, first
+        second = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'duplicates-typed.bc', '-o', out / 'duplicates-twice.bc', env=duplicate_env).stdout)
+        assert second['import_prototypes'] == 0, second
+        for variant in ('duplicates-typed', 'duplicates-twice'):
+            run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                out / (variant + '.bc'), '-o', out / (variant + '.o'))
+        run(out / 'inspect', out / 'duplicate-native.o', out / 'duplicates-typed.bc', out / 'duplicates-typed.o', 'imports-only')
+        typed = sections((out / 'duplicates-typed.o').read_bytes())[1]
+        twice = sections((out / 'duplicates-twice.o').read_bytes())[1]
+        assert typed['.BTF'][1] == twice['.BTF'][1]
         print(json.dumps(reports))
         print('Erased native import pointers, qualifiers and tags recovered in emitted BTF; mismatched ABI skipped; repeat is idempotent; executable bytes unchanged')
 

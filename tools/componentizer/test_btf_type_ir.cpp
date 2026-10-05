@@ -37,12 +37,40 @@ static bool sameType(ebpfos::BTF &a,unsigned x,ebpfos::BTF &b,unsigned y,
       if (!sameType(a,btf_params(s)[i].type,b,btf_params(t)[i].type,seen))return false;
     return true;
   }
+  if (kind==BTF_KIND_ARRAY) {
+    auto *p=btf_array(s),*q=btf_array(t);
+    return p->nelems==q->nelems && sameType(a,p->type,b,q->type,seen);
+  }
+  if (kind==BTF_KIND_ENUM) {
+    if (s->size!=t->size)return false;
+    for (unsigned i=0;i<btf_vlen(s);++i) {
+      auto p=btf_enum(s)[i],q=btf_enum(t)[i];
+      if (p.val!=q.val || StringRef(btf__name_by_offset(a.data,p.name_off))!=
+          btf__name_by_offset(b.data,q.name_off))return false;
+    }
+    return true;
+  }
   return sameType(a,s->type,b,t->type,seen);
 }
 static uint64_t number(MDNode *node,unsigned index) {
   return mdconst::extract<ConstantInt>(node->getOperand(index))->getZExtValue();
 }
 int main(int argc,char **argv) {
+  if (argc==3 && StringRef(argv[1])=="--check-tags") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!module)return 2;
+    for (const char *name:{"source_only_tagged","source_only_unknown_tag"}) {
+      auto *function=module->getFunction(name);
+      if (!function || function->arg_size()!=1)return 1;
+      bool known=StringRef(name)=="source_only_tagged";
+      if (function->getAttributes().hasParamAttr(0,"ebpfos.btf.pointee")!=known)return 1;
+      unsigned fields=0;
+      for (auto &instruction:instructions(function))
+        fields+=instruction.getMetadata("ebpfos.btf.access")!=nullptr;
+      if ((fields!=0)!=known)return 1;
+    }
+    return 0;
+  }
   if (argc==4 && StringRef(argv[1])=="--erase-imports") {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if (!module)return 2;
@@ -71,6 +99,7 @@ int main(int argc,char **argv) {
     ebpfos::BTF emitted(argv[3]);if (!emitted.data)return 2;
     for (auto &function:*module) {
       if (function.isIntrinsic() || (argc==4 && function.isDeclaration()))continue;
+      if (argc==5 && StringRef(argv[4])=="imports-only" && !function.isDeclaration())continue;
       if (function.getName().starts_with("refused_")) {
         if (function.getSubprogram())return 1;
         continue;
@@ -84,7 +113,7 @@ int main(int argc,char **argv) {
   }
   if (argc==5)return 0;
   auto name=[&](unsigned id){return image.name(image.strip(id));};
-  for (const char *symbol:{"refused_parameter","refused_member"})
+  for (const char *symbol:{"refused_parameter","refused_member","refused_graph_seed","refused_graph_cached"})
     if (!module->getFunction(symbol) || module->getFunction(symbol)->getSubprogram())return 1;
   for (const char *symbol:{"follow","read_value","container","bad_container","bits","narrow","restore","same","mixed","union_read","flag_read"}) {
     auto *function=module->getFunction(symbol);

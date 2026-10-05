@@ -21,7 +21,8 @@ Run recovery before the entry/defined-call ABI passes, while native names and
 signatures still exist. Missing source prototypes become ordinary LLVM debug
 types only when the unique matching BTF function has the actual LLVM ABI.
 Existing definition prototypes are retained. Native import declarations with
-absent prototypes, erased pointees or missing pointer type tags recover the
+absent prototypes, wrong/erased pointees, lost qualifiers, incomplete records
+or missing pointer type tags recover the
 matching BTF signature after their actual LLVM ABI is checked. Imports match
 their actual ELF symbol; compiler adapters do not inherit a different native
 function's prototype through its debug name. Precise import declarations are
@@ -30,6 +31,15 @@ qualifiers, pointer type tags and bitfields reach LLVM's normal BTF emitter
 and the existing argument-frame compiler. Unsupported declaration tags cause
 prototype recovery to be skipped, rather than silently losing annotations.
 Aggregate ABI coercions, variadics and ambiguous names are skipped.
+
+Import comparisons follow native type graphs, including anonymous records,
+arrays, enums and callback signatures. BTF callback parameter names do not
+distinguish C function types. Imported record identities remain separate,
+and callback prototypes use temporary debug nodes to preserve recursive
+edges. Unsupported members also invalidate graphs reached through cached
+types. Tagged source pointers seed descriptions only when their native tags
+and pointee qualifiers agree. See the
+[graph recovery measurement](../../experiments/v-verifier/BTF-GRAPH-RECOVERY.md).
 
 For native arguments, source debug values, constant address arithmetic,
 pointer field loads and homogeneous joins, the pass records:
