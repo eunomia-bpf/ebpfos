@@ -1,6 +1,6 @@
 # Matching-image BTF recovery
 
-Build and run the optional C++ LLVM pass with the matching native BTF:
+Build and run the C++ LLVM pass with the matching native BTF:
 
 ```sh
 tools/componentizer/build-btf-types.sh .build/v-btf-types
@@ -76,8 +76,13 @@ belong to the supplied native BTF, not LLVM's newly emitted object BTF.
 Current consumers of recovered prototypes are the LLVM BTF emitter and
 defined-call frame compiler. The additional value/access metadata is an
 analysis interface; no stock-verifier refinement consumes it yet. The pass
-does not change executable instructions and is not enabled by default in the
-cohort pipeline. See the [measured trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+does not change executable instructions. The prepared unified recipe now runs
+it on each available cut unit before entry generation and again after indirect
+dispatch, before private ABI packing. `pre_entry_steps` carries the first
+invocation; `EBPFOS_TYPE_BTF` uses the recipe's matching BTF input. Python only
+invokes the compiler and records its output. See the
+[unified measurement](../../experiments/v-verifier/BTF-UNIFIED.md) and
+[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
 
 The import regression verifies actual emitted native pointer types, qualifiers
 and tags, a skipped ABI mismatch, and repeated-pass idempotence:

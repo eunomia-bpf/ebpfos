@@ -6,10 +6,13 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools/componentizer'))
+from test_elf_types import sections
 SOURCE = r'''
 struct ebpfos_component_irq_frame { unsigned long long args[12]; };
 struct ebpfos_component_irq_frame keep_frame;
@@ -187,10 +190,11 @@ class SlotTest(unittest.TestCase):
         program, _ = self.emit('scalar', 'program')
         reduced = self.work / 'bpf-program.bc'
         run('opt', '-passes=internalize,globaldce,verify',
-            '-internalize-public-api-list=ebpfos_function_entry,ebpfos_slot_license',
+            '-internalize-public-api-list=ebpfos_function_entry',
             program, '-o', reduced)
         obj = self.work / 'bpf-program.o'
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', reduced, '-o', obj)
+        self.assertEqual(sections(obj.read_bytes())[1]['license'][1], b'GPL\0')
         (self.work / 'btf-check.c').write_text(BTF_CHECK)
         library = ROOT / '.build/libbpf-syscall-probe/build'
         run('clang', '-I', ROOT / 'kernel/tools/lib', self.work / 'btf-check.c',

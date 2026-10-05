@@ -10,6 +10,7 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <cstdlib>
 using namespace llvm;
 namespace {
@@ -218,6 +219,9 @@ static Function *program(Module &module,Function &original,Function &old,
     auto *text=ConstantDataArray::getString(context,"GPL",true);
     auto *license=new GlobalVariable(module,text->getType(),true,
       GlobalValue::ExternalLinkage,text,"ebpfos_slot_license");license->setSection("license");
+    // Load metadata has no instruction users. Retain it through the same
+    // internalization and DCE that remove unused source definitions.
+    appendToCompilerUsed(module,{license});
   }
   return entry;
 }

@@ -1,5 +1,30 @@
 # Verifier rejection lane, 2026-10-05
 
+## Unified C++ recovery and slot-license origin repair (2026-10-05)
+
+BTF recovery now runs in the prepared unified recipe before entries and after
+dispatch, before ABI packing (integration included in `f2e5abd4`). Two real
+pipeline regressions and nine existing orchestration tests pass. The paired
+1,031-root scalar-slot cut compiles 13 in both arms and admits five in KVM,
+with classes **0/1/7 (a)/(b)/(c)**. Recovery restores 98 import prototypes in
+31 available cut modules. Five emitted objects change DWARF metadata; all
+13 retain identical BTF, executable bytes and verdicts. The erased-import
+pipeline fixture verifies actual emitted-BTF recovery.
+
+The stock load exposed the generated GPL license being removed by IR
+internalization/DCE. The C++ slot pass now retains it with LLVM used metadata;
+the object test's masking whitelist is removed and six slot tests pass.
+A final KVM load admits **6/13**, adding `rcu_is_cpu_rrupt_from_idle`, with
+**0/4/3 rejection classes**. All executable sections are unchanged; the
+27-function audit finds zero callx, R11 or invalid final forms. Earlier
+compiler failures remain 843 extract, 168 entry and seven codegen.
+See [report](BTF-UNIFIED.md) and [full table](btf-unified-20261005.tsv).
+
+Raw: `results/v-btf-unified-20261005.tar.gz`.
+**End counts: narrow unified cut 13 compiled / 6 accepted; (a)/(b)/(c)
+0/4/3. Composed execution remains unmeasured; V composed gain 0.
+Historical diagnostic cut 892/222, classes 101/57/512, not reloaded here.**
+
 ## Source record and typedef graph matching (2026-10-05)
 
 The C++ type pass now requires a unique native graph match for source records
