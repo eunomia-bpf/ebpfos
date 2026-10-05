@@ -3,6 +3,25 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/I/U C++ map-export handoff (2026-10-05):** LK also used the map-retention
+mechanism fixed in I's `b8d01b32`. Two maps reproduced two ELF `.maps` sections
+and libbpf **-4005 / bad map relo**. LK now uses `llvm.compiler.used`, sets map
+data-export linkage, and writes `--public-api-out public-api.tsv` (`symbol`,
+`kind`: function, .maps, license). `build-component.py` feeds those C++ names
+to downstream internalization. A direct linker caller must do the same; maps
+created later still use their owning lowering's finalization, including I's
+`ebpfos-route-finalize-maps`. Duplicate mutable state and same-named pointer
+result maps remain refused, not renamed or copied.
+
+Actual d93/#7 four-vCPU KVM loads **2 programs / 2 fixture members**, global
+2/static 0, duplication 1.0, scope joins 0, verification **195 us** total,
+object-load wall **3.207 ms**. Host pointer contract, C++ planner and collection
+controls pass. Raw `results/lk-map-exports-20261005/`. **Call costs unmeasured /
+BusyBox composed 0**; no source invocation/publication and no cohort gain.
+Current 1,028-function end-to-end running remains unmeasured. This closes LK's
+copy of the map-retention bug; I owns the recorded nine missing-BTF publisher
+failures. No removed producer restored/called, no source/IR parser or ELF patch.
+
 **R/M3/U/S matching-source handoff (2026-10-05):** C++ consumes the refreshed
 990/6506 manifest: 324 unique, 242 ambiguous, 424 unassigned; 5,223 resolved
 contracts, 5,694 refused, 19,180 counted-native requirements, 12 cyclic SCCs.

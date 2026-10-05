@@ -105,6 +105,7 @@ def build(args):
         execute([*common, '--units', unit_table, *binding, '--compiled-entries', '--out', source,
                  '--graph', out / 'calls.tsv', '--layout', out / 'layout.tsv',
                  '--entries-out', out / 'entries.tsv', '--entry-pairs-out', out / 'pairs.tsv',
+                 '--public-api-out', out / 'public-api.tsv',
                  '--scope-joins', out / 'scope-joins.tsv'], log, env)
         member_names = {row['function'] for row in selected}
         member_layout = [row for row in table(out / 'layout.tsv') if row['function'] in member_names]
@@ -115,12 +116,10 @@ def build(args):
         summary['planned_scope_joins'] = len(table(out / 'scope-joins.tsv'))
         summary['pending_component_imports'] = sorted({row['callee'] for row in table(out / 'calls.tsv')
                                                        if row['kind'] == 'component_entry_pending'})
-        # Preserve compiler-selected roots, exports and global members through
-        # R's existing internalization pass; consume only C++ output tables.
-        public = {'ebpfos_entry_license', 'i_native_calls'}
-        public.update(row['function'] for row in table(out / 'layout.tsv') if row['policy'] == 'global')
-        public.update(row['entry'] for row in table(out / 'entries.tsv'))
-        public.update(row['typed_entry'] for row in table(out / 'pairs.tsv'))
+        # C++ selects public functions, libbpf maps and license data. I's
+        # counted-native transition map can be introduced by later lowering.
+        public = {'i_native_calls'}
+        public.update(row['symbol'] for row in table(out / 'public-api.tsv'))
         for index, step in enumerate(lowering_steps(cfg)):
             stage = step['stage']
             target = work / ('lowered-' + str(index) + '.bc')

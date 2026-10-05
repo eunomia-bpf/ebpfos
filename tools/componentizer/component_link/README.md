@@ -10,6 +10,20 @@ The interrupted Python-dependent prepared-unit prototype was reverted; its
 completed KVM run is retained as historical evidence in LK's report. Current
 unit assembly consumes the C++ cut and C++-emitted entries directly.
 
+Use `--public-api-out public-api.tsv` with IR extraction to retain its data
+interfaces through downstream LLVM internalization. C++ lists defined global
+functions, `.maps` definitions and license data (`symbol`, `kind`); the build
+driver consumes that table instead of selecting public functions itself. Maps
+use `llvm.compiler.used` for retention. `llvm.used` caused LLVM to emit a
+separate `.maps` section per map and libbpf refused the linked object with
+`bad map relo`. Native writable state still needs one binding; this does not
+rename or coalesce duplicate mutable state. Maps introduced after extraction
+remain the lowering producer's responsibility (I's
+`ebpfos-route-finalize-maps` runs after internalization).
+`test-map-exports.py --linker LINKER --work BUILD --out RESULTS` checks two
+actual linked maps, ordinary codegen/internalization and libbpf opening;
+`--before OLD-LINKER` records the failing previous C++ implementation.
+
 `build.sh LINKER [PLUGIN]` also builds `subprograms.so` beside the linker by
 default. After lowering, before BPF codegen, run:
 

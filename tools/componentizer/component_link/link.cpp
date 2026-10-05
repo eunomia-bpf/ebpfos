@@ -50,6 +50,7 @@ static cl::opt<std::string> LinkedComponents("linked-components", cl::desc("Comp
 static cl::opt<bool> CompiledEntries("compiled-entries", cl::desc("Select compiler-emitted entries for manifest exports"));
 static cl::opt<std::string> EntriesOutput("entries-out", cl::desc("Write selected source symbol / entry / member policy TSV"));
 static cl::opt<std::string> EntryPairsOutput("entry-pairs-out", cl::desc("Write compiler admission-root / typed-export pairs TSV"));
+static cl::opt<std::string> PublicAPIOutput("public-api-out", cl::desc("Write defined global functions and libbpf data exports to retain during internalization"));
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
 static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
@@ -1925,13 +1926,19 @@ int main(int argc, char **argv) {
   }
   for (StringRef used : {"llvm.used", "llvm.compiler.used"})
     if (auto *global = module->getGlobalVariable(used, true)) global->eraseFromParent();
-  // BTF map definitions need global linkage even after ordinary downstream
-  // internalization. Rebuild their retention from surviving definitions,
-  // rather than carrying stale per-unit llvm.used records through merging.
+  // Keep map definitions alive without llvm.used: LLVM otherwise emits one
+  // GNU-retained .maps section per map, which libbpf cannot open. Their ELF
+  // linkage is a data interface, carried in the C++ public API below rather
+  // than relying on llvm.used to block downstream internalization.
   SmallVector<GlobalValue *> maps;
   for (GlobalVariable &global : module->globals())
-    if (global.hasInitializer() && global.getSection() == ".maps") maps.push_back(&global);
-  if (!maps.empty()) appendToUsed(*module, maps);
+    if (global.hasInitializer() && global.getSection() == ".maps") {
+      global.setLinkage(GlobalValue::ExternalLinkage);
+      global.setVisibility(GlobalValue::DefaultVisibility);
+      global.setComdat(nullptr);
+      maps.push_back(&global);
+    }
+  if (!maps.empty()) appendToCompilerUsed(*module, maps);
   if (EntryDebug) {
     DIBuilder debug(*module);
     auto *file = debug.createFile("component-entry", ".");
@@ -2202,6 +2209,22 @@ int main(int argc, char **argv) {
     }
     table.flush();
     if (table.has_error()) { errs() << "entry pair table write failed\n"; return 1; }
+  }
+  if (!PublicAPIOutput.empty()) {
+    raw_fd_ostream table(PublicAPIOutput, ec);
+    if (ec) { errs() << ec.message() << '\n'; return 1; }
+    std::map<std::string, std::string> exports;
+    for (const Function &function : *module)
+      if (!function.isDeclaration() && !function.hasLocalLinkage())
+        exports[function.getName().str()] = "function";
+    for (const GlobalVariable &global : module->globals())
+      if (global.hasInitializer() &&
+          (global.getSection() == ".maps" || global.getSection() == "license"))
+        exports[global.getName().str()] = global.getSection().str();
+    table << "symbol\tkind\n";
+    for (const auto &[symbol, kind] : exports) table << symbol << '\t' << kind << '\n';
+    table.flush();
+    if (table.has_error()) { errs() << "public API table write failed\n"; return 1; }
   }
   raw_fd_ostream output(Output, ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }

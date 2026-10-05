@@ -6,6 +6,37 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Linked map data exports (2026-10-05)
+
+I's `b8d01b32` fixes the entry publisher's missing-BTF/map retention failures.
+LK still rebuilt map retention with `llvm.used`: a two-map component reproduced
+two ELF `.maps` sections and libbpf **-4005**, `bad map relo against first_map`.
+The linker now retains maps with `llvm.compiler.used` and emits
+`--public-api-out` for defined global functions, map definitions and license
+data. The orchestration driver consumes those C++ decisions through ordinary
+LLVM internalization. The same control then has one `.maps` section, two
+distinct maps and two programs, and opens successfully. No ELF repair or
+mutable-state duplication is used. Later lowering-created maps still need
+their producer's finalization; multiple pointer entries' same-named result
+maps still need compiler-owned identities and are not silently renamed here.
+
+Four-vCPU / 3-GiB KVM on canonical **d93**, stock Linux **7.1.8 #7**, LLVM
+**18.1.3**, libbpf **1.8**, flags **0**: **2 active programs / 2 admitted fixture
+functions**, **2 global / 0 static**, duplication **2/2 = 1.0**, split scope
+joins **0**. Verification **115 + 80 = 195 us**, object-load wall **3.207 ms**.
+Image SHA-256 `05bf894843c1a534de0db38b7e73d3711915f64acc16cd408a678a0a74ce860a`.
+The fixture is outside the cohort. Host pointer-context contracts (including a
+function-local typedef), manifest resolution and compiled-collection order
+controls pass. The actual build driver also rebuilds the retained matching-6506
+`arch_cpu_idle_exit` unit through its new C++ public table, export contract and
+libbpf opening; that host check is not a fresh d93 admission. Raw output:
+`results/lk-map-exports-20261005/`.
+
+**Programs loaded 2 / admitted fixture functions 2 / intra- and cross-component
+call costs unmeasured / linked BusyBox composed 0**. No source invocation or
+publication occurred, and no BusyBox admission/running gain is claimed. The
+current **1,028-function** end-to-end running count remains unmeasured.
+
 ## Matching-image C++ planner and admission subset (2026-10-05)
 
 The refreshed **990-function / 6506** M3 manifest gives **324 unique / 242

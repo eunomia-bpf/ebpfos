@@ -13,7 +13,9 @@ import tempfile
 SOURCE = '''
 struct node { unsigned long value; struct node *next; };
 __attribute__((noinline)) struct node *borrowed(struct node *p, int choose) {
-    return choose ? p : (void *)0;
+    typedef struct node *local_pointer;
+    local_pointer result = choose ? p : (void *)0;
+    return result;
 }
 __attribute__((noinline)) long scalar(long x) { return x + 7; }
 '''
@@ -65,7 +67,7 @@ def main():
         common = [linker, '--manifest', manifest, '--component', 'selected']
         run(*common, '--units', units, '--compiled-entries', '--out', work / 'linked.bc',
             '--graph', args.out / 'calls.tsv', '--layout', layout,
-            '--entry-pairs-out', pairs)
+            '--entry-pairs-out', pairs, '--public-api-out', args.out / 'public-api.tsv')
         rows = list(csv.DictReader(pairs.open(), delimiter='\t'))
         modes = {row['symbol']: row['entry_mode'] for row in rows}
         assert modes == {'borrowed': 'typed-pointer-context', 'scalar': 'typed-export'}
@@ -74,7 +76,8 @@ def main():
         pointer = next(row for row in rows if row['symbol'] == 'borrowed')
         scalar = next(row for row in rows if row['symbol'] == 'scalar')
         assert policy[pointer['typed_entry']] == 'static'
-        public = ['ebpfos_entry_license'] + [row['entry'] for row in rows] + [scalar['typed_entry'], 'scalar']
+        public = [row['symbol'] for row in csv.DictReader((args.out / 'public-api.tsv').open(), delimiter='\t')]
+        assert 'ebpfos_result' in public and pointer['typed_entry'] not in public
         run('opt', '-passes=internalize,globaldce,verify',
             '-internalize-public-api-list=' + ','.join(public), work / 'linked.bc', '-o', work / 'linked.bc')
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'linked.bc', '-o', work / 'linked.o')
@@ -83,8 +86,8 @@ def main():
         assert symbols[pointer['typed_entry']]['Binding']['Name'] == 'Local'
         assert symbols['borrowed']['Binding']['Name'] == 'Local'
         assert symbols[scalar['typed_entry']]['Binding']['Name'] == 'Global'
-        # Rebuilt llvm.used retains the BTF map's global linkage through the
-        # actual normal internalization pass; copying native state is excluded.
+        # C++ names the map as an ELF data export through internalization;
+        # llvm.compiler.used retains it without splitting .maps sections.
         assert symbols['ebpfos_result']['Binding']['Name'] == 'Global'
         lib = ctypes.CDLL('libbpf.so.1')
         lib.bpf_object__open_file.argtypes = [ctypes.c_char_p, ctypes.c_void_p]
