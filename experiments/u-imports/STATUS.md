@@ -33,6 +33,8 @@
   native permission **165**, exclusive map **0**, unregistered effect **0**.
   An RCU-spliced pass was recovered by `LOAD_RESULT 0`; raw
   `results/u-program-fields-20261005/`.
+- Kernel `953b1ab38` passes program context to the standard field-access
+  callback; no write grant yet. Raw compile: `results/u-field-hook-20261005/`.
 - Next: bind exact field rights at load time, then source-backed native effects.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.

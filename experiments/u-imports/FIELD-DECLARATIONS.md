@@ -35,8 +35,8 @@ Several other first writes target `task_struct`, which M3 marks
 shared/unresolved. Therefore no admission change is claimed from the
 declaration input alone.
 
-The stock `btf_struct_access` callback receives a verifier log, BTF pointer
-state, offset and size; it does not receive a program or component. The
+Previously the stock `btf_struct_access` callback received a verifier log,
+BTF pointer state, offset and size, without a program or component. The
 current component descriptor is sealed **after** BPF program load, too late
 for verification. A union of all candidate fields would grant every syscall
 component the other components' fields. The generated rows are therefore
@@ -44,6 +44,15 @@ not installed as write authority. Exact per-component binding at load time
 must be resolved before enabling this declaration; M3's ownership is itself
 candidate evidence, not a proof of exclusivity or lifetime. The standard
 verifier's type, offset and size checks remain unchanged.
+
+Kernel commit `953b1ab38` passes the loading `bpf_prog` to the standard
+`btf_struct_access` program-type callback. It preserves the existing
+sched-ext callback and all current write decisions. The canonical config's
+`kernel/bpf/verifier.o` compiled; raw output is in
+`results/u-field-hook-20261005/verifier-build.log`. That config disables
+sched-ext, so its callback was updated by signature inspection but was not
+compiled in this variant. No field-write grant or syscall callback is
+installed yet, and no admission gain is claimed for this plumbing step.
 
 The unchanged cut objects and registration image were rerun in nine
 four-vCPU KVM batches: **891 compiled / 224 admitted**, **165** native
