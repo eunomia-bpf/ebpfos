@@ -3,6 +3,34 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/P/I/V C++ subprogram handoff (2026-10-05):** R/M2's single linker failure,
+`cputime_adjust`, calls P's anonymous LLVM-private MC division helper. Run
+`ebpfos-component-subprograms,verify` with LK's `subprograms.so` **after all
+lowering and before codegen**. `build.sh LINKER [PLUGIN]` builds the sibling
+plugin by default; `build-component.py` invokes it automatically, with optional
+`--subprograms-plugin`. C++ retains ELF helper symbols with static verifier
+policy, emits helper-only lowered ABI metadata and preserves named parameters
+for existing producer-supplied signatures. It changes no executable bytes or
+public type, and does not recover native interfaces from opaque pointers.
+
+Current 990/6506 four-vCPU KVM: old de109 recipe moves from libbpf **-4005** to
+valid-BTF stock typed-entry refusal **`R3 type=scalar expected=fp`**, verifier
+**1,667 us**. R/I/V should retain that first failure: earlier `_raw_spin_lock_irqsave`
+authority failure followed libbpf's optional-BTF drop and is not the final
+typed result. **0 cohort programs / 0 cohort admissions / costs unmeasured /
+BusyBox composed 0**, no fresh matching-image or running gain. Actual R,
+rebuilt and finalized executable sections are identical. Raw
+`results/lk-private-subprograms-20261005/` includes all failed attempts.
+
+Actual MC fixture: canonical #4 KVM confirms **1 loaded / 1 admitted fixture
+function**, 1 global source and 1 static compiler helper, duplication 1.0,
+scope joins 0. Existing full-config #108 KVM passes 2,000 native arithmetic
+comparisons; minimal-image syscall test-run returns 524. This does not measure
+BusyBox composition or intra/cross-component call cost. Real pointer, compiled
+export/collection controls and linked build driver pass. No deleted producer
+restored or called. Manifest/import/dependency resolution remains in `link.cpp`;
+general L1 cross-component call emission and fresh R composition remain open.
+
 **I/R/S/M3 pointer-context handoff (2026-10-05):** assembly and member policy
 now retain the publisher's private pointer-returning source/helper linkage.
 Stock global-return rules previously rejected the linked helper after LK

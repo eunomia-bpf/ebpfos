@@ -23,6 +23,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "scopes.h"
+#include "subprograms.h"
 #include "../../ownership/btf_model.h"
 #include <fstream>
 #include <map>
@@ -2111,6 +2112,7 @@ int main(int argc, char **argv) {
   builder.registerModuleAnalyses(analysis);
   GlobalDCEPass().run(*module, analysis);
   StripDeadDebugInfoPass().run(*module, analysis);
+  component_link::finalizeSubprograms(*module);
   retainDefinedEntryRecords(*module);
   if (verifyModule(*module, &errs())) return 1;
   std::error_code ec;

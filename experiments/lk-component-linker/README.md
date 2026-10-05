@@ -13,6 +13,22 @@ selection, binding, load ordering and binary ELF/image checks. Build the linker
 first; `LK_LINKER` can select the executable. No direct-entry execution is
 established by package planning.
 
+`build-component.py` also runs the linker's C++ subprogram finalizer after
+lowering. Build with `tools/componentizer/component_link/build.sh LINKER`; its
+sibling `subprograms.so` is the default, or use `--subprograms-plugin PLUGIN`.
+The compiler rule retains private helper symbols and named BTF parameters;
+Python does not repair ELF objects. Fixture execution can be reproduced with:
+
+```sh
+sh experiments/lk-component-linker/run-private-subprograms-kvm.sh \
+  EXISTING-CONFIG_NET-Y-IMAGE MC-DIVISION-FIXTURE.o results/lk-private-execution
+```
+
+This compares 2,000 fixture results against native arithmetic in four-vCPU
+KVM, checks that kernel BTF survived admission, and measures no BusyBox count
+or call cost. Minimal `CONFIG_NET=n` images lack ordinary syscall test-run.
+See the current admission control and recorded failures in STATUS.md.
+
 For compiled objects, let C++ check the collection and determine admission
 order instead of supplying ordered object pairs manually:
 

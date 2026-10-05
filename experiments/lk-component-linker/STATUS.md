@@ -6,6 +6,52 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Compiler-private subprogram finalization (2026-10-05)
+
+R/M2's sole recorded linker-stage failure is `cputime_adjust`: libbpf reports
+`no .text section found yet sub-program call exists` / **-4005**. The section
+exists; P's actual MC division lifter emits a private helper without an ELF
+FUNC symbol. C++ `ebpfos-component-subprograms` retains private helpers as
+internal/static functions and supplies named lowered-ABI BTF for compiler
+helpers with integer/pointer arguments. It also retains missing names in
+existing producer-supplied parameter types, including I's added status pointer.
+Public prototypes and member policy remain intact. Unsupported helper ABI
+shapes still need their producer's type metadata. `link.cpp` uses this rule,
+and `build-component.py` runs its standalone pass after lowering.
+
+The recorded R object, its frozen de109 recipe rebuild and the finalized
+object have **byte-identical executable sections**. On current **990 / 6506**
+four-vCPU / 3-GiB KVM, stock Linux **7.1.8 #6**, libbpf **1.8**, flags **1024**,
+relocation succeeds and actual BTF loads. Stock verification then refuses
+**`R3 type=scalar expected=fp`** at the typed entry, **1,667 us** verification /
+**4.510 ms** object-load wall. **0 programs / 0 admitted cohort functions**,
+admission/running gain **0**. These are de109 source compatibility controls,
+not a fresh matching-image 990-function build or composed round. Image SHA-256:
+`5dbc1c3624d2c09bf4b593c9ae39b7d622b3b18faf440ec5522d2537a4987b3d`.
+
+The actual MC-lifted division fixture separately admits **1 program / 1 fixture
+function**, **1 global source / 0 static source members**, plus **1 static
+compiler helper**, each appearing once in kernel function-info. Duplication
+**1.0**, split scope pairs joined **0**. This uses canonical stock **#4 / 4a73**,
+flags **0**, verifier **26,100 us**, image `6c7dc7cf...`. The identical fixture
+passes **2,000 native arithmetic comparisons** on the existing full-config
+stock **7.1.8-00303-g48cdc9785170 #108**, four-vCPU KVM, verifier **4,902 us**,
+image `7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`.
+The minimal images lack ordinary syscall test-run (errno 524); that is why
+execution uses a different existing image. LLVM is **18.1.3** throughout.
+
+Raw `results/lk-private-subprograms-20261005/` retains both final controls,
+execution, byte comparisons, host BTF/collection/pointer regressions and actual
+driver output. Failed attempts are retained: unnamed helper/status BTF,
+diagnostic log-buffer exhaustion, serial timeout, unsupported minimal-image
+test-run, and an old publisher used for a pointer host control. Earlier native
+authority rejection occurred after libbpf dropped invalid BTF; it is superseded
+by the valid-BTF typed-entry failure above. No removed producer, source/IR regex,
+ELF repair, native body change or verifier change was used. **Cohort programs
+loaded 0 / admitted functions 0 / intra- and cross-component costs unmeasured /
+linked BusyBox composed 0**. Fresh canonical end-to-end running remains
+unmeasured; no shared-member placement choice is supported by this batch.
+
 ## Preserve pointer-context member policy (2026-10-05)
 
 I's C++ publisher makes pointer-returning source bodies and its typed helper

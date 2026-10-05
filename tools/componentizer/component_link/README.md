@@ -10,6 +10,27 @@ The interrupted Python-dependent prepared-unit prototype was reverted; its
 completed KVM run is retained as historical evidence in LK's report. Current
 unit assembly consumes the C++ cut and C++-emitted entries directly.
 
+`build.sh LINKER [PLUGIN]` also builds `subprograms.so` beside the linker by
+default. After lowering, before BPF codegen, run:
+
+```sh
+opt -load-pass-plugin=.build/lk-component-linker/subprograms.so \
+  -passes=ebpfos-component-subprograms,verify lowered.bc -o final.bc
+```
+
+Compiler-private helpers need ELF FUNC symbols for libbpf relocation. This
+C++ rule retains them with internal/static linkage and named integer/pointer
+lowered-ABI BTF. Static verification keeps caller facts; executable bodies are
+unchanged. Existing producer-supplied signatures retain their types and gain
+missing parameter names required by kernel BTF. Other helper ABI shapes need
+producer metadata; this pass does not recover native pointer interfaces.
+`link.cpp` applies it during extraction; the late standalone invocation catches
+helpers introduced by lowering. `build-component.py` launches that invocation
+automatically (`--subprograms-plugin` overrides its sibling-plugin default).
+`test-private-subprograms.py --plugin PLUGIN --lifter P-MC-LIFTER
+--btf-versions BTF-TOOL --build BUILD --out RESULTS` checks the actual division
+lifter's emitted local symbol, named static BTF and unchanged executable bytes.
+
 Compiled collections also use that C++ resolver:
 
 ```sh

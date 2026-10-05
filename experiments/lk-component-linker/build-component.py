@@ -135,6 +135,17 @@ def build(args):
                      '-passes=' + step['passes'], *arguments, source, '-o', target],
                     log, {**env, **step.get('env', {})})
             source = target
+        # LLVM private helpers introduced during lowering must remain visible
+        # as static ELF/BTF subprograms. C++ finalizes that identity and debug
+        # signature without changing the helper body or source member policy.
+        stage = 'component_subprograms'
+        target = work / 'subprograms.bc'
+        temporary.append(target)
+        plugin = args.subprograms_plugin or args.linker.resolve().parent / 'subprograms.so'
+        log = out / 'subprograms.log'
+        execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + str(plugin.resolve()),
+                 '-passes=ebpfos-component-subprograms,verify', source, '-o', target], log, env)
+        source = target
         stage = 'entry_abi'
         log = out / 'entry-abi.log'
         execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + cfg['entry_plugin'],
@@ -196,6 +207,7 @@ if __name__ == '__main__':
     for name in ('config', 'native-abi', 'manifest', 'units', 'linker', 'state-plugin', 'work', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--publication-plugin', type=Path)
+    parser.add_argument('--subprograms-plugin', type=Path, help='C++ finalizer; defaults to subprograms.so beside --linker')
     parser.add_argument('--component', required=True)
     parser.add_argument('--keep-final-ir', action='store_true', help='retain the last diagnostic bitcode in --work')
     raise SystemExit(build(parser.parse_args()))

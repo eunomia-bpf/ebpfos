@@ -98,10 +98,14 @@ static struct bpf_object *admit(const char *path, const char *inventory)
         const char *l1 = getenv("LK_USE_L1");
         unsigned flags = l1 && !strcmp(l1, "1") ? BPF_F_EBPFOS_COMPONENT : 0;
         require(!bpf_program__set_flags(program, flags), "program flags");
-        logs[index] = calloc(1, 1024 * 1024);
+        // The MC division fixture exhausted the old diagnostic log buffer.
+        // Keep failure details and statistics without tracing every successful
+        // instruction/state to the serial console. No analysis budget changes.
+        const size_t log_bytes = 4 * 1024 * 1024;
+        logs[index] = calloc(1, log_bytes);
         require(logs[index] != NULL, "verifier log");
-        require(!bpf_program__set_log_level(program, 6) &&
-                !bpf_program__set_log_buf(program, logs[index++], 1024 * 1024), "log setup");
+        require(!bpf_program__set_log_level(program, 5) &&
+                !bpf_program__set_log_buf(program, logs[index++], log_bytes), "log setup");
     }
     uint64_t start = now();
     int error = bpf_object__load(obj);
