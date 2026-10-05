@@ -2557,6 +2557,63 @@ No new guest claimed. Arena compat isolates,not verifies. Canonical pin
 new frozen round is still preparing. Removed Python paths present0/82,
 none restored/copied/called; no product code generation in Python.
 
-Raw `results/m2-verifier-clusters-20261005.tar.gz contains source logs, frozen
+Raw `results/m2-verifier-clusters-20261005.tar.gz` contains source logs, frozen
 build/cohort/cut inputs and paired before/after reports. One active private
 M2 kernel build retained; no rebuild needed, completed evidence compressed.
+
+## M2 measures the complete-array pin and completed dd9 oracle (2026-10-05)
+
+Lane I's committed complete assembly-array metadata (`498d8caf`) publishes
+`/workspaces/canonical/20261005-dd9ff-i-arrays/`: current committed kernel
+dd9ff6c42 with L1 fault/lease/context services, matching image/optimized IR/
+map/BTF/config, lossless four-vCPU KVM trace, **1,062 roots /119,085 events**.
+9,517 native VARs /ten DATASECs /zero overlaps; full native BTF passes stock
+BTF_LOAD. M2 reuses that completed pin, avoiding another native build.
+
+The generic report adapter now labels stock logs whose only retained tail
+is a BPF instruction as instruction_at_verifier_log_end. It preserves the
+literal diagnostic, first stage and every outcome; it infers no rejection
+cause from the opcode. Existing specific failures take priority. Two real
+atomic/store log tails extend the normalization test;53 reporting tests pass.
+Replay of the old6d/cabd composed oracle changes145 previously-other labels,
+other154→9, with compiled/admitted/clean running and all stages unchanged:
+751/19/16,17 exercised,3,818 compiled calls,17 fallbacks,divergence-1.
+
+R's new frozen compiler eb543980 completes source1,009 on its instrumented
+dd9 native image. Independently replayed actual stock/composed logs give
+**16 clean running**,761 compiled /18 admitted and bound /17 exercised /
+2,099 compiled calls. One uncalled binding and the function with17 sigaction
+fallback calls receive no running credit. BusyBox stdout identical, first
+divergence-1; no executed-call denominator measured. Stages:load736/codegen164/
+entry70/running16/extract11/lower3/resolve7/workload2. Leading classes: native
+permission249/container124/instruction-at-end116/scalar74; hubs spinlock24/
+kmemcache10/irqsave8. Against prior994 cohort: compiled+10/admitted-1/clean0;
+compiler, native image and cohort changed together, no isolated gain inferred.
+
+After final admission retries, M2 froze all761 object bytes and loaded them
+on the array pin in real four-vCPU/3GiB KVM, QEMU0 and complete guest end:
+18 admitted /three BTF-resolution /740 verifier-load, no pending or ELF-open.
+Admission names match R exactly. Five missing VAR first failures clear:
+vmap_zone_size (three roots), narrowed warned and assembly init_top_pgt;
+pcpu_block_refresh_hint is newly exposed as a missing FUNC. Remaining missing
+VARs:__end_rodata,__per_cpu_start. Fault-service missing failures0.
+Native permission238/container119/instruction-at-end110/scalar68/KOperation48/
+other8. Paired compiled/admitted0/0, resolve7→3/load736→740. Authority and
+numeric KOperation IDs differ between native variants; unchanged-object loads
+are compatibility evidence, not intended-effect or composed execution proof.
+
+Projection onto current1,062 selects997/1,009 retained roots:752 emitted /
+18 admitted,12 excluded /65 missing. Stages:load731/codegen162/entry69/
+extract11/lower3/resolve3/pending build65/substitute18; permission235,
+container117/instruction-at-end109; hubs spinlock23/kmemcache9/irqsave6.
+Full missing/excluded lists retained; no fresh matching-source build inferred.
+Current-pin end-to-end running remains unmeasured. R/I/S/P/U/Q/V/LK handoff
+updated; the next round must rebuild against actual current services and IDs.
+Arena compat isolates, not verifies. Removed product Python paths0/82,
+none restored/copied/called. No M2 kernel/verifier/source-generation changes.
+
+Raw `results/m2-array-pin-round-20261005.tar.gz` retains native identities,
+commands, immutable input tables, full old/new stock/composed wire logs,
+per-function stages, clusters, hubs and reporting comparisons. One owned
+active native build retained; completed guest/object copies retired,
+completed raw compressed; images and large IR stay only on PVC.

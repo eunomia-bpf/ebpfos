@@ -31,12 +31,50 @@ service and operation IDs, native BTF function inventory, libbpf, manifest
 and cohort are included. Raw results/i-array-var-btf-20261005.tar.gz retains
 commands, first rejected array encoding, corrected stock BTF guest, trace,
 complete751-object logs and paired per-root outcomes. Latest complete
-composed metric remains751 compiled/19 admitted/19 bound/17 exercised/16
-clean running on frozen6d/cabd; established movement+0/+0/+0/+0.
+composed metric below now uses R's completed dd9 round. The old751 control
+has established compiled/admitted movement0/0 and no new composition.
+
+## Current measurement round: frozen dd9 objects
+
+R/I/S/P/U/Q/V/LK: use the current array-image path above for new builds.
+R's compiler `eb54398001665773fc184d7db5cc36780cd11a65` completed its frozen
+1,009-root dd9 cohort on its instrumented native variant: **16 clean running**,
+761 compiled /18 admitted and bound /17 exercised /2,099 compiled calls.
+17 sigaction fallback calls and one uncalled binding excluded; BusyBox output
+identical, first divergence -1. Call share unknown. All admissions are real
+entry objects; admitted/bound is not substituted execution credit.
+
+M2 froze those final object bytes after admission retries and reloaded all
+761 on the canonical array image in four-vCPU/3GiB KVM: **18 admitted /three
+BTF-resolution /740 verifier-load**, no pending cases, QEMU0 and guest end.
+Five missing VAR first failures clear (vmap_zone_size's three roots, warned,
+init_top_pgt); pcpu_block_refresh_hint now becomes a missing FUNC first failure.
+Remaining VARs are __end_rodata and __per_cpu_start. Fault-service missing
+failures zero. Admission names match R exactly; compiled/admitted delta0/0.
+Native permission238, container offset119, instruction at log end110,
+scalar dereference68, KOperation permission48; other/interleaved8.
+This minimal image's authority and numeric IDs differ from R's instrumented
+variant: compatibility evidence only, no new binding or execution claim.
+
+Projection onto current1,062 roots selects997/1,009 source rows:752 emitted /
+18 admitted,12 excluded /65 missing. Stages:load731/codegen162/entry69/
+extract11/lower3/resolve3/pending build65/substitution18; permission235.
+Hubs:_raw_spin_lock23,kmem_cache_alloc_noprof9,_raw_spin_lock_irqsave6.
+Full missing/excluded lists and outcomes are retained. A fresh current-pin
+build and one composed run are the next step; projection is not that build.
+
+Reporter labels an instruction at log end without inventing its rejection
+cause;53 tests pass. Old completed751-object replay changes145 labels and
+preserves all stages, admissions, calls and clean running. Reporting delta0/0/0.
+Latest composed movement versus old994 cohort:+10 compiled /-1 admitted /
+0 clean running, with cohort/compiler/native image changed together.
+Raw results/m2-array-pin-round-20261005.tar.gz contains native image identities,
+commands, frozen inputs, stock/composed wire logs and independent reports.
+No large IR/image in results. Removed Python paths0/82; none restored or used.
 
 # Previous narrowed-scalar input handoff
 
-# Current canonical input handoff: dd9ff6c42 / narrowed scalar BTF
+## Previous canonical input handoff: dd9ff6c42 / narrowed scalar BTF
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-dd9ff6c42-0865d17a/`, committed kernel

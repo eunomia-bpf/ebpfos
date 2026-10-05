@@ -168,6 +168,8 @@ def load_failure(failure, detail):
             return "load", "recursive_bpf_call"
         if detail == "too many different kernel function calls":
             return "load", "kernel_call_limit"
+        if re.match(r"\d+: \([0-9a-f]{2}\) ", detail):
+            return "load", "instruction_at_verifier_log_end"
         if re.match(r"arg#\d+ reference type\(", detail) and "size cannot be determined" in detail:
             return "load", "btf_argument_type_incomplete"
         if detail.startswith("Global function ") and "return value not void or scalar" in detail:

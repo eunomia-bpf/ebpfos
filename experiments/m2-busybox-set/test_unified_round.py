@@ -360,6 +360,8 @@ class UnifiedReportTest(unittest.TestCase):
             "kernel btf_id 33754 is not a function": "kernel_btf_id_not_function",
             "recursive call from () to ()": "recursive_bpf_call",
             "too many different kernel function calls": "kernel_call_limit",
+            "18: (c3) r2 = atomic_fetch_add((u32 *)(r9 +52), r2)": "instruction_at_verifier_log_end",
+            "38: (63) *(u32 *)(r7 +132) = r1": "instruction_at_verifier_log_end",
             "arg#0 reference type('UNKNOWN ') size cannot be determined: -22": "btf_argument_type_incomplete",
             "Global function entry() return value not void or scalar. Only those are supported.": "global_result_type_unsupported",
             "Arg#0 type STRUCT in entry() is not supported yet.": "global_argument_type_unsupported",
