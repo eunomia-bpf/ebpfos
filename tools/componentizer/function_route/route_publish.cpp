@@ -9,6 +9,7 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
 #include <cstdlib>
 using namespace llvm;
 namespace {
@@ -69,20 +70,41 @@ static GlobalVariable *pointerMap(Module &module,DIBuilder &debug,DISubprogram *
   // rest of the component is internalized.
   appendToUsed(module,{map});return map;
 }
-static MDNode *privateEntry(Module &module,DIBuilder &debug,Function &entry,MDNode *record) {
+static void privateFunction(Module &module,DIBuilder &debug,Function &entry) {
   auto *old=entry.getSubprogram();
-  entry.setName("ebpfos_typed_body");entry.setLinkage(GlobalValue::InternalLinkage);
+  entry.setLinkage(GlobalValue::InternalLinkage);
+  if (!old) report_fatal_error("publish_entry_pointer_helper_debug_missing");
   auto *sp=debug.createFunction(old->getScope(),entry.getName(),entry.getName(),old->getFile(),old->getLine(),
       old->getType(),old->getScopeLine(),old->getFlags(),
       DISubprogram::SPFlagDefinition|DISubprogram::SPFlagOptimized|DISubprogram::SPFlagLocalToUnit);
   sp->replaceUnit(old->getUnit());entry.setSubprogram(sp);
-  auto types=old->getType()->getTypeArray();
-  for (unsigned i=1;i<types.size();i++) if (auto *type=dyn_cast_or_null<DIType>(types[i]))
-    debug.createParameterVariable(sp,"arg"+std::to_string(i-1),i,sp->getFile(),sp->getLine(),type,true);
+  ValueToValueMapTy mapping;mapping.MD()[old]=TrackingMDRef(sp);
+  for (auto &argument:entry.args()) mapping[&argument]=&argument;
+  for (auto &block:entry) {
+    mapping[&block]=&block;
+    for (auto &instruction:block) mapping[&instruction]=&instruction;
+  }
+  // Remap locations, local variables, inlined scopes and all retained debug
+  // nodes, rather than dropping source debug information or changing code.
   for (auto &block:entry) for (auto &instruction:block)
-    if (auto location=instruction.getDebugLoc()) instruction.setDebugLoc(DILocation::get(module.getContext(),
-        location.getLine(),location.getCol(),sp));
+    RemapInstruction(&instruction,mapping,RF_IgnoreMissingLocals);
+  SmallVector<Metadata *> retained;
+  for (auto *node:old->getRetainedNodes()) retained.push_back(MapMetadata(node,mapping,
+      RF_IgnoreMissingLocals));
+  sp->replaceRetainedNodes(debug.getOrCreateArray(retained));
   debug.finalizeSubprogram(sp);
+}
+static MDNode *privateEntry(Module &module,DIBuilder &debug,Function &entry,MDNode *record) {
+  entry.setName("ebpfos_typed_body");
+  SmallVector<Function *> pending{&entry};SmallPtrSet<Function *,16> seen;
+  while (!pending.empty()) {
+    auto *function=pending.pop_back_val();
+    if (!seen.insert(function).second) continue;
+    for (auto &block:*function) for (auto &instruction:block)
+      if (auto *call=dyn_cast<CallBase>(&instruction))
+        if (auto *callee=call->getCalledFunction();callee && !callee->isDeclaration()) pending.push_back(callee);
+    if (function->getReturnType()->isPointerTy()) privateFunction(module,debug,*function);
+  }
   SmallVector<Metadata *> contract;
   for (auto &operand:record->operands()) contract.push_back(operand.get());
   contract[1]=MDString::get(module.getContext(),entry.getName());

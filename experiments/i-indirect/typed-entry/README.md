@@ -128,3 +128,38 @@ Its C fixture is diagnostic and declares the actual PELT prototype; it does
 not reproduce the Linux body. The synthetic BPF fault fixture is handwritten
 test code, excluded from the compilation/BusyBox metric. Product-path Python
 and regex added/restored/removed in this integration step: **0 / 0 / 0**.
+
+## Compiler-produced borrowed-pointer entry
+
+`6d95cf35` adds the generic LLVM/BTF pointer-result emitter. The follow-up
+keeps reachable pointer-returning definitions static in both LLVM and BTF;
+LLVM internal linkage alone left the native source's debug FUNC global and
+the stock verifier correctly rejected its pointer return. The failed KVM
+console remains `source-global-rejection-console.log` in
+`results/i-pointer-entry-20261005/native-kvm/`.
+
+The corrected compiler-produced entry runs through S's checked native lease
+backend in four-vCPU KVM: **one diagnostic fixture compiled, stock-admitted
+and composed**, 3,000 native pointer/NULL differential calls, zero mismatches,
+zero fallbacks and zero active invocations after return. Rebinding a fresh
+copy of the identical object leaves the old epoch's count unchanged. LLVM
+extracts S's untouched Kbuild fixture definition, emits the entry and result
+map, validates the actual ABI and produces the loaded object. The driver
+uses S's existing typed native-call oracle; it generates no kernel stub.
+These fixture calls are excluded from the BusyBox cohort and running metric.
+
+```sh
+sh experiments/i-indirect/typed-entry/run-pointer-kvm.sh \
+    .build/tools/s-direct-slot/bzImage .build/tools/s-direct-slot/slot-bench.o \
+    results/i-pointer-entry-20261005/native-kvm
+```
+
+The native prototype remains unchanged. L1 executes the checked FENTRY root,
+which calls the static typed helper and stores the result directly in a
+complete native STRUCT-typed `kptr_untrusted` field. No scalar carries pointer
+authority. Non-struct pointers, aggregate results and referenced-pointer
+ownership transfer remain excluded. Pointer lifetimes remain the native
+caller's responsibility. No verifier rule/budget or Linux body is changed.
+Product Python and regex added/restored/removed: **0 / 0 / 0**. The focused
+diagnostic movement is **1/0/0 -> 1/1/1** (compiled/admitted/composed); the
+canonical BusyBox running gain from this fixture is **zero**.

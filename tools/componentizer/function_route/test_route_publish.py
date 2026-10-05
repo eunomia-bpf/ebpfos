@@ -82,6 +82,8 @@ int main(int argc, char **argv) {
     if (!btf_is_ptr(next) || next->type!=tag->type) return 8;
     int helper=btf__find_by_name_kind(btf,"ebpfos_typed_body",BTF_KIND_FUNC);
     if (helper<0 || btf_vlen(btf__type_by_id(btf,helper))!=BTF_FUNC_STATIC) return 9;
+    int body=btf__find_by_name_kind(btf,"borrowed",BTF_KIND_FUNC);
+    if (body<0 || btf_vlen(btf__type_by_id(btf,body))!=BTF_FUNC_STATIC) return 16;
     if (btf__find_by_name_kind(btf,"ebpfos_function_entry",BTF_KIND_FUNC)>=0) return 10;
     /* libbpf changes extern FUNC linkage in its working BTF during open. */
     struct btf *raw=btf__parse(argv[1],0);

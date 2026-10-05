@@ -38,8 +38,13 @@ The old context slot rejects direct typed exports and retains context roots.
 This context backend lands in kernel `4a73cdb32`. Its native lease/return,
 pointer-channel, fault, drain and rebind tests pass in four-vCPU KVM under
 `results/s-leased-btf-entry-20261005/run-c/` (31 positive fixture loads).
-These are diagnostic entry tests; I's C++ pointer-channel emission and the
-new full-cohort substitution result remain unmeasured.
+I's C++ publisher now emits the checked borrowed-pointer channel from LLVM
+types and binary BTF. Its actual emitted object passes stock verification and
+3,000 native pointer/NULL differential calls, including rebind, in four-vCPU
+KVM (`results/i-pointer-entry-20261005/native-kvm/`). Reachable pointer-return
+helpers are static in both IR and BTF; only the checked root is entered.
+This is one diagnostic fixture, excluded from the BusyBox running count.
+The new full-cohort substitution result remains unmeasured.
 Native bridges emitted during normal Clang compilation use:
 
 ```c
