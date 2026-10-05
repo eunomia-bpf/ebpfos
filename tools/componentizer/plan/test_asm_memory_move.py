@@ -29,6 +29,22 @@ define void @lift_out32(ptr %p, i32 %n) {
   call void asm sideeffect "movl $1,$0", "=*m,r,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %n)
   ret void
 }
+define i32 @lift_tied32(ptr %p, i32 %n) {
+  %v = call i32 asm sideeffect "movl $0, $1", "=r,=*m,i,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 0, i32 %n, ptr elementtype(i32) %p)
+  ret i32 %v
+}
+define i64 @lift_tied64(ptr %p, i64 %n) {
+  %v = call i64 asm sideeffect "movq $0, $1", "=r,=*m,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 %n, ptr elementtype(i64) %p)
+  ret i64 %v
+}
+define i32 @lift_tied_imm32(ptr %p, i32 %n) {
+  %v = call i32 asm sideeffect "movl $2, $1", "=r,=*m,i,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 -42, i32 %n, ptr elementtype(i32) %p)
+  ret i32 %v
+}
+define i64 @lift_tied_imm64(ptr %p, i64 %n) {
+  %v = call i64 asm sideeffect "movq $2, $1", "=r,=*m,i,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i64 42, i64 %n, ptr elementtype(i64) %p)
+  ret i64 %v
+}
 '''
 NEGATIVE_IR = r'''
 target triple = "x86_64-pc-linux-gnu"
@@ -44,6 +60,22 @@ define void @section(ptr %p, i32 %n) {
   call void asm sideeffect ".pushsection .discard.foo\0Amovl $0,$1\0A.popsection", "r,*m,~{dirflag},~{fpsr},~{flags}"(i32 %n, ptr elementtype(i32) %p)
   ret void
 }
+define i32 @untied(ptr %p) {
+  %v = call i32 asm sideeffect "movl $0, $1", "=r,=*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p)
+  ret i32 %v
+}
+define i32 @distinct_memory(ptr %p, ptr %q, i32 %n) {
+  %v = call i32 asm sideeffect "movl $0, $1", "=r,=*m,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %n, ptr elementtype(i32) %q)
+  ret i32 %v
+}
+define i32 @width_mismatch(ptr %p, i32 %n) {
+  %v = call i32 asm sideeffect "movl $0, $1", "=r,=*m,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %p, i32 %n, ptr elementtype(i64) %p)
+  ret i32 %v
+}
+define i32 @unsupported_stream(ptr %p, i32 %n) {
+  %v = call i32 asm sideeffect "movl $0, $1\0Aincl $0", "=r,=*m,0,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %p, i32 %n, ptr elementtype(i32) %p)
+  ret i32 %v
+}
 '''
 HARNESS = r'''
 #include <stdio.h>
@@ -54,6 +86,10 @@ extern void lift_reg64(u64 *, u64), native_reg64(u64 *, u64);
 extern void lift_imm32(u32 *), native_imm32(u32 *);
 extern void lift_imm64(u64 *), native_imm64(u64 *);
 extern void lift_out32(u32 *, u32), native_out32(u32 *, u32);
+extern u32 lift_tied32(u32 *, u32), native_tied32(u32 *, u32);
+extern u64 lift_tied64(u64 *, u64), native_tied64(u64 *, u64);
+extern u32 lift_tied_imm32(u32 *, u32), native_tied_imm32(u32 *, u32);
+extern u64 lift_tied_imm64(u64 *, u64), native_tied_imm64(u64 *, u64);
 static u64 seed = 0x7491e2b32a730991ULL;
 static u64 random_word(void) {
   seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
@@ -70,8 +106,20 @@ int main(void) {
     lift_imm32(&x); native_imm32(&y); if(x!=y) return 4;
     x=(u32)random_word(); y=x;
     lift_out32(&x,m); native_out32(&y,m); if(x!=y) return 5;
+    u32 left[3]={(u32)random_word(),(u32)random_word(),(u32)random_word()};
+    u32 right[3]={left[0],left[1],left[2]};
+    u32 v=lift_tied32(&left[1],m), w=native_tied32(&right[1],m);
+    if(v!=w || v!=m || left[0]!=right[0] || left[1]!=right[1] || left[2]!=right[2]) return 6;
+    v=lift_tied_imm32(&left[1],m); w=native_tied_imm32(&right[1],m);
+    if(v!=w || v!=m || left[0]!=right[0] || left[1]!=right[1] || left[2]!=right[2]) return 7;
+    u64 large[3]={random_word(),random_word(),random_word()};
+    u64 other[3]={large[0],large[1],large[2]};
+    a=lift_tied64(&large[1],n); b=native_tied64(&other[1],n);
+    if(a!=b || a!=n || large[0]!=other[0] || large[1]!=other[1] || large[2]!=other[2]) return 8;
+    a=lift_tied_imm64(&large[1],n); b=native_tied_imm64(&other[1],n);
+    if(a!=b || a!=n || large[0]!=other[0] || large[1]!=other[1] || large[2]!=other[2]) return 9;
   }
-  puts("memory MOV32/MOV64 register, immediate, output: 100000 inputs each");
+  puts("memory MOV32/MOV64: 900000 native comparisons; tied return and adjacent memory match");
 }
 '''
 
@@ -105,7 +153,7 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
             out / "negative-lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        if (out / "negative-lifted.ll").read_text().count(" asm ") != 3:
+        if (out / "negative-lifted.ll").read_text().count(" asm ") != 7:
             raise RuntimeError("a guarded memory MOV form was lifted")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             out / "lifted.ll", "-o", out / "lifted.o")

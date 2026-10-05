@@ -1312,11 +1312,15 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
 
 static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
                            std::string *liftedOpcode = nullptr) {
-  if (!isa<CallInst>(call) || !call->getType()->isVoidTy()) return false;
+  if (!isa<CallInst>(call)) return false;
+  bool returnsRegister = call->getType()->isIntegerTy(32) ||
+                         call->getType()->isIntegerTy(64);
+  if (!call->getType()->isVoidTy() && !returnsRegister) return false;
   std::vector<BoundOperand> operands;
   Value *memory = nullptr, *source = nullptr;
+  SmallVector<unsigned, 2> memoryArguments;
   unsigned argument = 0;
-  bool immediate = false, memoryClobber = false;
+  bool immediate = false, memoryClobber = false, outputRegister = false;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
@@ -1329,17 +1333,45 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
-    if (constraint.isMultipleAlternative || argument >= call->arg_size())
+    if (constraint.isMultipleAlternative)
       return false;
+    if (returnsRegister && constraint.Type == InlineAsm::isOutput &&
+        !constraint.isIndirect && constraint.Codes.size() == 1 &&
+        (constraint.Codes.front() == "r" || constraint.Codes.front() == "q")) {
+      if (outputRegister || !operands.empty()) return false;
+      outputRegister = true;
+      operands.push_back({call->getType()->isIntegerTy(32) ? "%r12d" : "%r12",
+                          "R12", nullptr});
+      continue;
+    }
+    if (argument >= call->arg_size()) return false;
     Value *value = call->getArgOperand(argument++);
     BoundOperand bound;
     if (constraint.isIndirect && constraint.Codes.size() == 1 &&
-        constraint.Codes.front() == "m" && !memory &&
+        constraint.Codes.front() == "m" &&
         value->getType()->isPointerTy()) {
+      if (memory && (!returnsRegister ||
+                    memory->stripPointerCasts() != value->stripPointerCasts()))
+        return false;
       memory = value;
+      memoryArguments.push_back(argument - 1);
       bound.text = "(%r11)";
+    } else if (returnsRegister && outputRegister &&
+               constraint.Type == InlineAsm::isInput &&
+               !constraint.isIndirect && constraint.Codes.size() == 1 &&
+               constraint.Codes.front() == "0" && !source &&
+               value->getType() == call->getType()) {
+      source = value;
+      bound = operands.front();
+    } else if (returnsRegister && constraint.Type == InlineAsm::isInput &&
+               !constraint.isIndirect && constraint.Codes.size() == 1 &&
+               constraint.Codes.front() == "i" && isa<ConstantInt>(value) &&
+               value->getType()->getIntegerBitWidth() <= 64) {
+      // Alternatives can retain an immediate operand unused by the selected
+      // instruction. Bind it too; MC operands decide which values are read.
+      bound.text = "$" + std::to_string(cast<ConstantInt>(value)->getSExtValue());
     } else if (constraint.Type == InlineAsm::isInput &&
-               !constraint.isIndirect && !source &&
+               !returnsRegister && !constraint.isIndirect && !source &&
                value->getType()->isIntegerTy() &&
                (value->getType()->getIntegerBitWidth() == 32 ||
                 value->getType()->getIntegerBitWidth() == 64) &&
@@ -1368,7 +1400,8 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
     operands.push_back(std::move(bound));
   }
   if (!memory || argument != call->arg_size() ||
-      operands.size() != (source ? 2U : 1U))
+      (returnsRegister ? !outputRegister || !source :
+                         operands.size() != (source ? 2U : 1U)))
     return false;
   std::string expanded;
   if (!expand(assembly->getAsmString(), operands, expanded)) return false;
@@ -1383,6 +1416,9 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   unsigned bits = opcode.contains("64") ? 64 : 32;
   if (source && source->getType()->getIntegerBitWidth() != bits)
     return false;
+  if (returnsRegister)
+    for (unsigned index : memoryArguments)
+      if (call->getParamElementType(index) != call->getType()) return false;
   std::string stem = "MOV" + std::to_string(bits);
   if (instruction.getFlags() || instruction.getNumOperands() != 6 ||
       (opcode != stem + "mr" && opcode != stem + "mi" &&
@@ -1408,7 +1444,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
         StringRef(registerInfo->getName(encoded.getReg())) !=
             (bits == 32 ? "R12D" : "R12"))
       return false;
-  } else if (!encoded.isImm() || (source && !immediate)) {
+  } else if (!encoded.isImm() || (source && !immediate && !returnsRegister)) {
     return false;
   }
   if (liftedOpcode) *liftedOpcode = opcode.str();
@@ -1425,6 +1461,9 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   auto *store = builder.CreateStore(value, memory, true);
   store->setAlignment(Align(1));
   if (memoryClobber) builder.CreateCall(barrier);
+  // A memory-destination MOV does not modify its source register. A tied
+  // output therefore returns exactly its input, including for immediate MOVs.
+  if (returnsRegister) call->replaceAllUsesWith(source);
   call->eraseFromParent();
   return true;
 }
