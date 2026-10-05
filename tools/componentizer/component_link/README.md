@@ -10,6 +10,14 @@ The interrupted Python-dependent prepared-unit prototype was reverted; its
 completed KVM run is retained as historical evidence in LK's report. Current
 unit assembly consumes the C++ cut and C++-emitted entries directly.
 
+`--cohort functions.tsv` selects an execution set without assuming compilation
+or stock admission. It replaces `--coverage`, requires only the `function`
+column and reports `coverage_status=not_measured`; per-function measured counts
+are zero. Membership, contracts and dependency/SCC planning still run in C++.
+The LK `cohort.py` command now only forwards inputs and reports this plan;
+its old Python graph planner and generated-route execution path are removed.
+For measured cut derivation, continue to supply `--coverage` and actual units.
+
 Typed callback inventories naming local members pass through the linker to
 I's ordinary `ebpfos-indirect-dispatch`. LK checks each selected member's call
 ABI and native-address record, keeps the complete candidate inventory and

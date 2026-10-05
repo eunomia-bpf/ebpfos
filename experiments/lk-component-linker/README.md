@@ -156,7 +156,7 @@ C++ binary controls instead of importing retired Python producers. It accepts
 `--linker` and `--btf-versions` for separately built tools.
 
 For compiler-generated parameters, pass `--abi-debug-plugin
-.build/i-indirect/abi-debug.so` to `route.py` or `cohort.py`. This runs I's
+.build/i-indirect/abi-debug.so` to the historical `route.py` diagnostic. This runs I's
 `ebpfos-abi-debug` after member linkage is selected and before LLVM codegen.
 Pass the same option to a direct `retry-policy.py` invocation. It describes
 the actual generated parameters and reconciles BTF linkage with LLVM linkage;
@@ -414,8 +414,7 @@ opt -load-pass-plugin=.build/r-f696-route/callback-entry/indirect.so \
 ```
 
 Pass `--source-ir .build/lk-component-linker/current-image/candidates.bc` and
-`--indirect-plugin .build/r-f696-route/callback-entry/indirect.so` to `route.py`
-or `cohort.py`. The extractor preserves the candidate metadata; dispatch uses
+`--indirect-plugin .build/r-f696-route/callback-entry/indirect.so` to the historical `route.py` diagnostic. The extractor preserves the candidate metadata; dispatch uses
 the existing compiler pass. No unlowered register call is encoded or hidden
 from the verifier. An object lacking valid member BTF cannot be admitted as a
 linked component even if libbpf's optional-BTF ordinary load succeeds.
@@ -426,64 +425,35 @@ must still match that image. Snapshot those inputs before compiling a package
 collection; another lane can replace the shared route image. Archived older
 result inputs can be recovered selectively rather than unpacking full trees.
 
-For incremental real-argument admission, `cohort.py` uses the pinned cut names,
-M3 candidate membership, native-IR call inventory and R's available typed entry
-signatures. It retains unavailable entries in `plan.json`; diagnostic groups
-are not ownership proofs. Build the loading image's address table and discover
-its KOperation IDs before comparing components with cached R objects:
-
-```sh
-llvm-nm --defined-only .build/r-f696-route/build/vmlinux |
-  awk '$2 ~ /^[TtWw]$/ {print $3 "\t0x" $1}' \
-  > .build/lk-component-linker/r-native-addresses.tsv
-sh tools/componentizer/plan/koperation_image_ids.sh \
-  .build/r-f696-route/build/arch/x86/boot/bzImage \
-  > .build/lk-component-linker/r-koperation-ids.tsv
-python3 experiments/lk-component-linker/cohort.py \
-  --inventory results/lk-cohort-20261004/native-inventory.tsv \
-  --out results/lk-cohort-next \
-  --run struct:linux_binprm --run struct:inode \
-  --run struct:task_struct --run cut:__accumulate_pelt_segments
-```
-
-Supply `--image`, `--native-addresses`, `--kop-ids`, `--baseline`,
-`--other-baseline`, `--coverage`, `--manifest` and `--signatures` when using
-different artifacts. Use the same loading image throughout a paired census.
-Repeated runs retain completed summaries and a single libbpf archive. Builds
-reuse `.build/lk-component-linker/route`; run them sequentially. A failed object
-admits no complete component; earlier transient entry loads remain unknown.
-The localized static retry only handles a named selected global member; native
-import/permission failures stay visible. No source workload runs in this mode.
-
-The baseline uses `run-bundle-kvm.sh … load-only`: ordinary stock object load,
-followed by close without member BTF inspection, sealing, publication or
-execution. `LK_OBJECT_ADMITTED` is distinct from component `LK_ADMITTED`.
-Cached R objects without entry BTF can thus be counted as stock-admitted without
-making false member-verification claims. Live components retain the BTF checks.
-`LK_LIBBPF_STATIC` selects the retained archive for paired runs.
-
-For R's expanded 144-entry set and generic wide-arithmetic lowering, use a new
-output directory so the plan reflects the expanded call graph:
+`cohort.py` now only orchestrates the C++ planner. For an execution-set table
+without a compiler/admission census:
 
 ```sh
 python3 experiments/lk-component-linker/cohort.py \
-  --inventory results/lk-cohort-20261004/native-inventory.tsv \
-  --signatures .build/r-f696-route/normal-entry/signatures-144.json \
-  --shared-args .build/r-f696-route/normal-entry/shared-144.json \
-  --abi-plugin .build/r-f696-route/normal-entry/abi.so \
-  --lower-wide-arithmetic \
-  --other-baseline .build/r-f696-route/normal-entry/objects-144 \
-  --out results/lk-cohort-144-next \
-  --run cut:vruntime_eligible --run struct:super_block \
-  --run struct:hrtimer_cpu_base
+  --manifest experiments/m3-components/manifest.json.gz \
+  --cohort /workspaces/canonical/20261005-39fdd90f8/canonical-executed.tsv \
+  --image-btf /workspaces/canonical/20261005-39fdd90f8/vmlinux \
+  --out results/lk-cohort-plan
 ```
 
-`route.py` accepts the same signature/shared-accessor/ABI options for individual
-packages. These select existing compiler rules, not kernel-specific body edits.
-The driver updates its root `summary.json` after completed groups; invoking it
-without `--run` refreshes totals from retained results. Verification totals
-distinguish all attempts from admitted objects. Costs and composed count stay
-null for these load-only probes; composed evidence uses the collection runner.
+C++ resolves membership, symbol/BTF/type-version bindings and dependency/SCC
+order. `--cohort` marks compilation and admission as unmeasured, even if the
+trace has columns that resemble a census. Supply `--coverage` instead for a
+measured per-function table. With actual cut units, `--derive-cut-components
+--units functions.tsv --image-btf matching-vmlinux` forwards discovery to C++;
+that mode requires measured coverage and only groups admitted unassigned roots.
+It preserves existing M3 membership and follows compiler-retained local bodies.
+
+Each invocation recomputes `plan.json`; an invalid rerun removes old success
+artifacts. `summary.json` distinguishes the baseline planner census from linked
+admission: programs loaded **0**, linked admitted functions **0**, call costs
+**unmeasured**, composed count **0**, execution **not run**. The adapter performs
+no compilation, member selection, contract resolution or runtime binding in
+Python. Its former `--run`, signature/accessor and generated-route options are
+retired. Use `build-component.py` and `run-planned-components-kvm.py` above for
+actual C++ compilation and stock admission; unified execution belongs to R's
+pipeline. `test-cohort.py --linker LINKER [--out RESULTS]` checks the real adapter,
+measured versus trace accounting, SCCs and stale-output removal.
 
 Boot alternatives are selected before machine imports and P instruction
 lowering, following R's entry pipeline. For the R image, pass its measured CPU

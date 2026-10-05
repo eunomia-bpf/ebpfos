@@ -1,5 +1,47 @@
 # LK component linker status (2026-10-05)
 
+
+## Cohort orchestration uses the C++ planner (2026-10-05)
+
+The remaining `cohort.py` computed member ownership and cut groups in Python,
+then invoked the superseded route generator. It now forwards manifest,
+measured coverage or an execution-set table, actual image BTF and optional cut
+units to `link.cpp`. The old generated-route `--run` path and its source-text
+helper test are removed. C++ performs membership, typed/versioned import
+resolution, retained-member discovery and dependency/SCC order. Existing
+C++ build and collection-admission drivers remain the execution paths.
+
+New `link --cohort TSV` requires only a function column and marks coverage
+**not measured**. It never infers compilation or admission from a BusyBox
+trace, including a table with old measurement-looking columns. `--coverage`
+continues to report actual per-function census facts. The adapter recomputes
+its plan and removes previous success artifacts when a rerun fails.
+
+Host execution with current matching **20261005-39fdd90f8** M3 manifest/BTF
+and canonical trace reports **981 functions / 323 uniquely assigned /
+242 ambiguous / 416 unassigned / 107 selected candidate components**. This
+agrees with M3's 565 assigned including 242 ambiguous. Full manifest planning
+resolves **5,221 bindings**, preserves **5,705 refusals** (4,107 ambiguous
+export owners), and reports 13 cyclic SCC schedules. All resolved bindings
+pass binary image checks; planning neither registers nor installs them.
+These full-graph counts are not cohort admissions or linked runtime calls.
+
+C++ builds with LLVM/Clang **18.1.3** and stock host libbpf. The real adapter,
+measured/trace accounting, stale-output, typed/version contract, actual cut
+member and compiled-collection controls pass. An initial image-test command
+used an unsupported output option; the corrected control passes and the
+invocation failure is recorded. No removed producer restored or called.
+No codegen, verifier, L1 binding or kernel change occurs in this step.
+
+**Programs loaded 0 / admitted functions 0 / per-call costs unmeasured /
+linked BusyBox composed 0 / gain 0**. Global/static member placement and
+scope joins are unmeasured here. No KVM run is claimed for this planning
+change. R's separate completed c775 round remains **16 clean running /
+19 bound of 1,009**, on a different pin. General L1 import emission and
+full linked BusyBox publication remain open. Raw host plans, controls and
+commands: `results/lk-cohort-cpp-20261005.tar.gz`. Existing LK build variant
+reused; completed results compressed; no new image or large IR retained.
+
 Current toolchain: C++ source-IR component extraction, manifest resolution and
 global/static member selection. Stock verifier semantics are unchanged. The
 older generated-route/ftrace measurements remain historical diagnostics after

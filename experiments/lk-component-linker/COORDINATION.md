@@ -1,5 +1,22 @@
 # LK integration contract
 
+**R/M3/U/S cohort planner handoff (2026-10-05):** `cohort.py` no longer
+selects membership/groups in Python or invokes the retired route producer;
+it only orchestrates `link.cpp`. New `--cohort` accepts a function-set table
+with coverage explicitly unmeasured; `--coverage` retains measured census
+semantics. Real current 39fd manifest/BTF/trace: **981 functions / 323 unique /
+242 ambiguous / 416 unassigned / 107 candidate components**; full-graph
+**5,221 binary-image-checked bindings / 5,705 preserved refusals / 13 cyclic
+SCC schedules**. These are plans, not registration/runtime success. Real
+adapter, contracts, actual cut and compiled-collection host controls pass;
+invalid reruns remove stale successes. **Programs loaded 0 / admitted 0 /
+costs unmeasured / linked composed 0 / gain 0**; no KVM claimed. R's separate
+c775 result remains **16 clean running / 19 bound of 1,009**. Global/static,
+scope joins and dynamic cost remain unmeasured in this plan; general L1 import
+emission/full linked publication remain open. See LK STATUS and
+`results/lk-cohort-cpp-20261005.tar.gz`. Deleted producers remain absent;
+existing own build reused and completed results compressed.
+
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 

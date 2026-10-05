@@ -44,6 +44,7 @@ static cl::opt<std::string> Graph("graph");
 static cl::opt<std::string> Manifest("manifest", cl::desc("M3 component manifest (JSON or gzip)"));
 static cl::opt<std::string> Packages("packages", cl::desc("Selected package directories, one per line (diagnostic load plan)"));
 static cl::opt<std::string> Coverage("coverage", cl::desc("Optional per-function census TSV"));
+static cl::opt<std::string> Cohort("cohort", cl::desc("Function-set TSV without compilation/admission measurements; replaces coverage"));
 static cl::opt<std::string> PlanOutput("plan-out", cl::desc("Resolved component plan JSON"));
 static cl::opt<std::string> Component("component", cl::desc("Select members from this manifest component"));
 static cl::opt<std::string> ImageBtf("image-btf", cl::desc("Check resolved contracts against this loading image's binary BTF"));
@@ -668,16 +669,17 @@ public:
       return true;
     };
     unsigned compiled = 0, admitted = 0;
-    if (!Coverage.empty()) {
-      std::ifstream census(Coverage);
+    if (!Coverage.empty() || !Cohort.empty()) {
+      const bool measured = !Coverage.empty();
+      std::ifstream census(measured ? Coverage : Cohort);
       std::string line;
       if (!census || !std::getline(census, line)) { errs() << "cannot read coverage\n"; return false; }
       SmallVector<StringRef> fields;
       StringRef(line).rtrim("\r").split(fields, '\t');
       std::map<std::string, unsigned> columns;
       for (unsigned i = 0; i < fields.size(); ++i) columns[fields[i].str()] = i;
-      bool unified = columns.count("first_failure_stage");
-      SmallVector<StringRef> needed = unified
+      bool unified = measured && columns.count("first_failure_stage");
+      SmallVector<StringRef> needed = !measured ? SmallVector<StringRef>{"function"} : unified
         ? SmallVector<StringRef>{"function", "first_failure_stage", "first_failure"}
         : SmallVector<StringRef>{"function", "bpf_codegen", "verified"};
       for (StringRef required : needed)
@@ -692,8 +694,8 @@ public:
         StringRef failure = unified ? fields[columns.at("first_failure_stage")] : "";
         StringRef pending = unified && columns.count("pending_stage") ? fields[columns.at("pending_stage")] : "";
         bool completed = unified && failure.empty() && pending.empty();
-        bool codegen = unified ? completed || beyondBuild(failure) || beyondBuild(pending)
-                               : fields[columns.at("bpf_codegen")] == "pass";
+        bool codegen = measured && (unified ? completed || beyondBuild(failure) || beyondBuild(pending)
+                               : fields[columns.at("bpf_codegen")] == "pass");
         // Unified reports distinguish compiler-side link failures from actual
         // ELF relocation failures. The stage alone cannot say whether an
         // object exists: R's c58 round has 44 pre-codegen link failures.
@@ -701,9 +703,9 @@ public:
           auto emitted = fields[columns.at("compiler_emitted")];
           codegen = emitted == "1"; // Empty is unmeasured, not an emitted object.
         }
-        bool verified = unified ? completed || failure == "publish" || failure == "substitute" ||
+        bool verified = measured && (unified ? completed || failure == "publish" || failure == "substitute" ||
             failure == "workload" || pending == "publish" || pending == "substitute" || pending == "workload"
-            : fields[columns.at("verified")] == "pass";
+            : fields[columns.at("verified")] == "pass");
         cohort[fields[columns.at("function")].str()] = {codegen, verified};
         compiled += codegen; admitted += verified;
       }
@@ -791,6 +793,7 @@ public:
         {"ambiguous", ambiguousCount},
         {"unassigned", unassignedCount}, {"selected_component_candidates", selected.size()},
         {"per_function_compiled", compiled}, {"per_function_admitted", admitted}}}};
+    if (!Cohort.empty()) result["coverage_status"] = "not_measured";
     if (image)
       result["image_binding_check"] = json::Object{
         {"accepted", result.getArray("bindings")->size()}, {"refused", imageRefused},
@@ -1855,6 +1858,9 @@ static bool restoreMemberCalls(Module &module, const std::set<std::string> &memb
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if (!Cohort.empty() && !Coverage.empty()) {
+    errs() << "cohort replaces coverage; supply measurements with coverage instead\n"; return 1;
+  }
   if (!LinkedComponents.empty() && (Manifest.empty() || ImageBtf.empty() ||
       !Input.empty() || !Units.empty() || !Component.empty() || !Packages.empty() ||
       !LinkedObject.empty() || !EntryPairs.empty() || CompiledEntries)) {
@@ -1874,14 +1880,14 @@ int main(int argc, char **argv) {
   if ((DeriveCut && (Manifest.empty() || !Packages.empty())) || (!CutManifest.empty() && !DeriveCut)) {
     errs() << "cut derivation requires a manifest; cut-manifest-out requires derivation\n"; return 1;
   }
-  if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty())) {
+  if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty() || !Cohort.empty())) {
     errs() << "packages replaces manifest and is a selected-package diagnostic, not IR linking\n"; return 1;
   }
   if (CompiledEntries && (Component.empty() || !Entries.empty() || Scalar || ScalarEntries)) {
     errs() << "compiled-entries requires a manifest component and replaces explicit/scalar entries\n"; return 1;
   }
-  if (Manifest.empty() && Packages.empty() && (!Coverage.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty())) {
-    errs() << "manifest required for coverage, plan-out, component or image-btf\n"; return 1;
+  if (Manifest.empty() && Packages.empty() && (!Coverage.empty() || !Cohort.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty())) {
+    errs() << "manifest required for cohort, coverage, plan-out, component or image-btf\n"; return 1;
   }
   ComponentPlan plan;
   if (!Manifest.empty() || !Packages.empty()) {
