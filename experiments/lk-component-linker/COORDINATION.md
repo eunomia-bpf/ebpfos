@@ -3,6 +3,29 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**U/I/R/M3 retained graph handoff (2026-10-05):** C++ cut derivation now
+follows calls through reachable `ebpfos.cut.retain` local bodies, including
+typed candidate metadata. A real two-level cut previously invented a native
+import of a BTF-less helper and omitted its actual callee's dependency. The
+correct group retains the private bodies; an existing M3 callee assignment
+stays intact and now supplies the real BTF binding/dependency-first order.
+Admitted roots/M3 functions remain boundaries even when retained provider
+copies exist, with authoritative units used for selected members. New
+`retained_local_functions` is diagnostic cache evidence, separate from census
+membership and exports; it grants no ownership/field authority. Source inputs
+unchanged; 12 host comparisons and direct/indirect/provider/import/SCC controls
+pass. The real two-entry compiler object opens: **4 source functions / 5 planned
+copies / duplication 1.25**, but its typed load refuses before verification
+because the retained kernel lacks native `bar` FUNC BTF. No attach/ELF repair.
+One-entry diagnostic stock-admits in four-vCPU #17 KVM: **1 load / 4 fixture
+functions / global 4, static 0 / duplication 1.0 / scope joins 0 / 102 us**.
+Earlier admission repeat contributes one further load (cumulative **2**).
+No invocation/publication. **Costs unmeasured / linked BusyBox composed 0 /
+BusyBox gain 0**. R's separate completed count stays **18/991**; c775 is ongoing.
+Raw `results/lk-retained-graph-20261005.tar.gz`; own completed outputs removed,
+no deleted producer used. General L1 import emission/full linked publication
+remain open.
+
 **U/I/R/M3/S typed member-dispatch handoff (2026-10-05):** LK no longer
 refuses genuine callback inventories solely because they name local members.
 Member ABIs/address records are checked; runtime pointer and full candidate set

@@ -238,6 +238,27 @@ stock-load that actual linked form; the discovery census does not admit it.
 `test-cut-components.py` exercises native-cut metadata, binary BTF, unified
 outcomes, complete membership retention and missing-unit refusal.
 
+Graph discovery also follows actual calls through reachable definitions marked
+`ebpfos.cut.retain`, including typed candidate inventories. A retained private
+helper is a local body; its callees supply the real graph edges. Previously the
+root-only scan invented a native import for that helper and omitted the real
+callee's component dependency. Admitted roots and M3-assigned functions remain
+graph boundaries even when a caller cache contains a retained provider copy.
+Traversal visits each body once; it is graph evidence, not permission for
+recursive BPF calls. Ordinary unmarked closures are not expanded.
+
+Derived groups report those private bodies in `retained_local_functions`.
+This is diagnostic cache evidence, separate from census `member_functions`
+and exports: it neither assigns their ownership nor requires independent native
+BTF entries/authoritative units for them. Normal assembly retains them from
+the root cache. `test-retained-graph.py --linker LINKER --splitter SPLITTER
+--btf-versions BTF-TOOL --work BUILD --out RESULTS [--before OLD]` checks an
+actual two-level cut, grouping, M3 import resolution/order and unchanged inputs.
+Optional `--entry-plugins DIRECTORY --state-plugin GLOBALS` checks the actual
+two-entry build pipeline; `--indirect-plugin INDIRECT` checks candidate traversal.
+Retained verified providers still use their own authoritative units when
+selected. Stock admission and a matching-image execution remain separate.
+
 The actual typed-export object can feed the same C++ planner directly, without
 generating a historical package or Python interface file:
 

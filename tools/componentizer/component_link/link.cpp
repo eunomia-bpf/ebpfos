@@ -512,7 +512,7 @@ class ComponentPlan {
         errs() << "missing or duplicate cut unit\n"; return false;
       }
     }
-    Dependencies calls, neighbors;
+    Dependencies calls, neighbors, retainedLocals;
     for (const auto &name : selected) { calls[name]; neighbors[name]; }
     for (const auto &name : selected) {
       auto found = paths.find(name);
@@ -527,16 +527,37 @@ class ComponentPlan {
       if (!unit) { error.print("cut component", errs()); return false; }
       auto *root = unit->getFunction(name);
       if (!root || root->isDeclaration()) { errs() << "missing cut root: " << name << '\n'; return false; }
-      for (Instruction &instruction : instructions(root)) if (auto *call = dyn_cast<CallBase>(&instruction)) {
-        if (auto *callee = call->getCalledFunction(); callee && !callee->isIntrinsic())
-          calls[name].insert(callee->getName().str());
-        if (auto *inventory = call->getMetadata("ebpfos.indirect.targets"))
-          for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
-            auto *record = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
-            auto *target = record && record->getNumOperands() ? dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
-            if (!target) { errs() << "malformed cut call inventory: " << name << '\n'; return false; }
-            calls[name].insert(target->getString().str());
-          }
+      // A cut root can retain private bodies that have no callable native BTF
+      // contract. Their own calls are part of this compiled unit, not native
+      // imports of those private helpers. Follow only producer-marked local
+      // definitions; never expand an arbitrary whole-source call closure.
+      SmallPtrSet<Function *, 32> seen;
+      SmallVector<Function *> pending{root};
+      auto edge = [&](StringRef symbol) {
+        auto *callee = unit->getFunction(symbol);
+        if (callee && callee->isIntrinsic()) return;
+        // An admitted root or M3-assigned function remains a graph boundary
+        // even when U retains a compiled-provider copy in this caller cache.
+        if (callee && !selected.count(symbol.str()) && !assigned.count(symbol.str()) &&
+            !callee->isDeclaration() && callee->getMetadata("ebpfos.cut.retain")) {
+          retainedLocals[name].insert(symbol.str());
+          pending.push_back(callee);
+        } else calls[name].insert(symbol.str());
+      };
+      while (!pending.empty()) {
+        auto *function = pending.pop_back_val();
+        if (!seen.insert(function).second) continue;
+        for (Instruction &instruction : instructions(function)) if (auto *call = dyn_cast<CallBase>(&instruction)) {
+          if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()))
+            edge(callee->getName());
+          if (auto *inventory = call->getMetadata("ebpfos.indirect.targets"))
+            for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+              auto *record = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
+              auto *target = record && record->getNumOperands() ? dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
+              if (!target) { errs() << "malformed cut call inventory: " << name << '\n'; return false; }
+              edge(target->getString());
+            }
+        }
       }
       for (const auto &callee : calls[name]) if (selected.count(callee)) {
         neighbors[name].insert(callee); neighbors[callee].insert(name);
@@ -546,7 +567,7 @@ class ComponentPlan {
     unsigned groups = 0;
     for (const auto &name : selected) {
       if (visited.count(name)) continue;
-      Strings members, imports;
+      Strings members, imports, locals;
       std::vector<std::string> pending{name};
       while (!pending.empty()) {
         auto next = pending.back(); pending.pop_back();
@@ -563,6 +584,7 @@ class ComponentPlan {
         json::Array types;
         types.push_back(json::Object(found->second.front()));
         exports.push_back(json::Object{{"symbol", member}, {"btf", std::move(types)}});
+        locals.insert(retainedLocals[member].begin(), retainedLocals[member].end());
         for (const auto &callee : calls[member]) if (!members.count(callee)) imports.insert(callee);
       }
       for (const auto &callee : imports) {
@@ -571,9 +593,12 @@ class ComponentPlan {
           for (const auto &type : found->second) types.push_back(json::Object(type));
         imported.push_back(json::Object{{"symbol", callee}, {"btf", std::move(types)}});
       }
-      entries.push_back(json::Object{{"id", "cut:" + *members.begin()},
+      for (const auto &member : members) locals.erase(member);
+      json::Object component{{"id", "cut:" + *members.begin()},
         {"member_functions", array(members)}, {"exports", std::move(exports)},
-        {"imports", std::move(imported)}, {"ownership", "unassigned_callgraph_diagnostic"}});
+        {"imports", std::move(imported)}, {"ownership", "unassigned_callgraph_diagnostic"}};
+      if (!locals.empty()) component["retained_local_functions"] = array(locals);
+      entries.push_back(std::move(component));
       ++groups;
     }
     errs() << "LK_CUT_GROUPS groups=" << groups << " admitted_unassigned_members=" << selected.size()

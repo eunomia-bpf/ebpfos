@@ -6,6 +6,60 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Cut graph includes retained helpers' real imports (2026-10-05)
+
+The C++ fallback graph previously scanned only each cut root. In an actual
+two-level retained-helper cut it produced two groups, listed `local_two` as
+a native candidate despite its absent native FUNC BTF, and omitted the real
+`bar` call inside `local_one`. The new iterative traversal follows reachable
+compiler-marked local definitions and typed candidate inventories. It groups
+the two roots selected by the fixture census together, preserving both private bodies,
+without inventing a native helper import. When M3 already assigns `bar`, its
+component stays unchanged, the actual `bar` import resolves by BTF, and its
+component precedes the new root group. The linked edge remains pending L1
+lowering rather than becoming a native call.
+
+Admitted roots and M3-assigned functions remain graph boundaries even when U
+retains a verified provider copy. Selected providers still use authoritative
+units in assembly. The `retained_local_functions` report is private-body cache
+evidence, separate from census membership/exports; it grants no ownership or
+field authority. Only reachable marked bodies are followed. Cyclic traversal
+terminates with a visited set; recursive BPF admission remains the stock
+verifier's decision. Source/cache bodies are unchanged, and 12 host comparisons
+plus direct/indirect/provider, manifest, collection and import controls pass.
+The fixture's two census pass rows exercise planner selection; they are test
+inputs, not separate per-function verifier measurements.
+
+The actual entry/publication/link host pipeline opens **one object / two export
+programs / four source functions**, with no pending import. One shared `bar`
+body is reached by two entries: planned copies **5 / 4**, duplication **1.25**.
+This typed object **refuses load before verification** on the retained guest:
+that kernel has no native `bar` FUNC attach target. It is a real matching-image
+limit, not an admitted or executed component. No ELF/type/attach repair was made.
+
+An ordinary one-entry diagnostic built from the same compiler-derived group
+stock-admits in **four-vCPU / 3-GiB KVM**, retained Linux **7.1.8+ #17**, LLVM
+**18.1.3**, guest libbpf **v1.8**, flags **0**: **1 program loaded / 4 unique
+fixture source functions / global 4, static 0 / 4 copies, duplication 1.0 /
+scope joins 0 / verification 102 us**. Its three linked member calls are
+ordinary subprogram edges; the object contains no native target import.
+The earlier guest admits the same fixture with 114 us, before final controls;
+cumulative successful loads **2**. Neither guest invokes it, publishes the
+typed exports or substitutes BusyBox functions.
+
+**Per-call costs unmeasured / linked BusyBox composed 0 / BusyBox gain 0**.
+R's separate completed frozen-260 result remains **143 built / 22 admitted and
+bound / 18 clean running of 991**. Its current c775 build is still ongoing,
+so no new composed count or paired cohort gain is attributed to this step.
+General L1 import emission and full linked BusyBox publication remain open.
+
+Raw `results/lk-retained-graph-20261005.tar.gz` includes old/new plans, both
+guest consoles, the typed loader refusal, exact small objects and compiler
+controls. Initial inventory-mode harness argument failure is retained. Own
+completed host/admission builds are removed and results archived; one active
+LK build and retained image reused. No removed producer restored/called,
+source/IR regex, kernel change or verifier change.
+
 ## Retained callback members reach typed dispatch (2026-10-05)
 
 The real C++ candidate-discovery/native-cut pipeline produces a two-target
