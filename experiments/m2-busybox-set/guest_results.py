@@ -28,7 +28,14 @@ def decode_console(log):
             if re.fullmatch(r"[A-Za-z0-9+/=]+", line):
                 encoded.append(line)
             elif line:
-                flush()
+                # RCU printk can interrupt a base64 line. Keep its payload
+                # prefix and the warning; accept recovery only via gzip CRC.
+                interrupted = re.fullmatch(r"([A-Za-z0-9+/=]*?)(rcu:.*)", line)
+                if interrupted:
+                    encoded.append(interrupted[1])
+                    line = interrupted[2]
+                if line == "F_LOG_GZIP_BEGIN" or "F_CASE_" in line:
+                    flush()
                 noise.append(line)
                 if line != "F_LOG_GZIP_BEGIN":
                     output.append(line + "\n")

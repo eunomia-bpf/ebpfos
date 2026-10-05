@@ -668,6 +668,11 @@ def main():
             writer.writeheader()
             writer.writerows(changes)
     summary["python_restoration"] = python_snapshot(args.out)
+    stages = Counter(row["first_failure_stage"] or
+                     ("pending_" + row["pending_stage"] if row.get("pending_stage") else "running")
+                     for row in outcomes)
+    summary["first_stage_counts"] = dict(stages)
+    (args.out / "first-stage-counts.json").write_text(json.dumps(dict(stages), indent=2) + "\n")
     with (args.out / "end-to-end.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=outcomes[0], delimiter="\t", lineterminator="\n")
         writer.writeheader()

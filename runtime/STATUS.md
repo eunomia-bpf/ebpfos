@@ -1,40 +1,37 @@
 # Lane R status
 
-- Unified code production is C++ LLVM/libbpf only; Python orchestrates.
-  No removed generators, kernel source rewrites or verifier changes.
-- Latest completed round: frozen 20261005-5ed9fab6c, 993 canonical functions,
-  106,551 source trace events; LLVM 18.1.3 / C++ snapshot 82dea67e.
-- Built 730: codegen 141, entry 65, link 44, extract 11, lower two.
-  All 730 attempted on the stock verifier in real four-vCPU / 3 GiB KVM.
-- Admitted 12; exact-object reload loaded/bound/exercised all 12 together.
-  Clean end-to-end running 11. Compiled calls 1,241; native fallbacks 17,
-  all sigaction_compat_abi (two compiled calls). It is excluded from 11.
-- BusyBox stdout identical to native; every binding cleared, drained and
-  resumed. No rollback fault injection or general correctness proof.
-  Counters include control/background calls; trace share/imports unknown.
-- First end-to-end stages: running 11, verifier 409, resolve 308,
-  codegen 141, entry 65, link 45, extract 11, lower two, workload one.
-  Leading classes: missing variable BTF 297, denied native kfunc 216,
-  other/interleaved verifier 85, typed-container offsets 46. Zero ELF opens fail.
-- Actual executed image: .build/r-5ed-route/native/kernel-build/arch/x86/boot/
-  bzImage, same 5ed kernel with LLVM native bindings and generic test owner.
-  Runtime BTF/addresses/KOperation IDs come from that image; source ABI and
-  cohort stay frozen. Canonical source image is a different executable.
-- run_native_round.py now orchestrates ABI/native Kbuild/metadata/cut/BPF/
-  stock admission/exact-object composition/report as one command.
-  Reporter joins stock -> workload once, retaining native-fallback failures;
-  absent trace/import counters stay unknown. 48 reporting tests pass.
-- Raw results/r-unified-5ed-20261005.tar.gz: stock-loads.tsv, guest.log, composed/
-  guest.log, load-summary.json, report/summary.json, first-stage-counts.json,
-  round-summary.json. Report replay fixed a double workload join; no VM retry.
-- Measurement movement vs c58: built 743 -> 730, admitted 10 -> 12,
-  bound 10 -> 12, clean running 10 -> 11. Cohort/image/compiler changed;
-  this is not a paired compiler gain. Historic redirection 31 is separate.
-- Details and all per-function calls: runtime/NATIVE-COHORT.md.
-- Running requires positive calls; archive replay retains 11, with no new boot.
-- Inventory-only preparation verified: --build-btf-tools retains the full cut
-  with no authority filter. It makes no new admission/execution claim.
-- Active: 1,020-function a306 pin, C++ 0a66e466; build native bindings then
-  attempt every object and compose admissions. Current clean running: 11.
-- One current native build retained; old native intermediates and redundant
-  source snapshots removed. Shared cut inputs/ELFs retained; logs compressed.
+- Unified production is C++ LLVM/libbpf; Python orchestrates and reports.
+  No removed generators, source/IR regex, kernel rewrites or verifier changes.
+- Latest completed: frozen a306 pin, 1,020 functions / 108,363 trace events,
+  LLVM 18.1.3 / C++ 0a66e466; native build includes global-variable BTF.
+- Built 758: codegen 179, entry 70, extract 11, lower two; compiler link zero.
+  All 758 attempted on stock verifier in real four-vCPU / 3 GiB KVM.
+- Admitted 17; exact-object reload loads and binds all 17 together.
+  Exercised 15, clean end-to-end running 14. Compiled calls 989, fallbacks 17.
+  All fallbacks: sigaction_compat_abi (two compiled calls), excluded from 14.
+  kernfs_active and tracefs_d_revalidate are bound but uncalled, also excluded.
+- BusyBox stdout identical to native, first divergence -1, guest exit zero;
+  every binding clears/drains/resumes. No general correctness/fault proof.
+  Counters include control/background calls; trace share/native imports unknown.
+- First stages: running 14, verifier 658, resolve 82, codegen 179, entry 70,
+  link one (libbpf relocation), extract 11, lower two, workload three.
+  Leading classes: native kfunc permission 332, other/interleaved verifier 174,
+  missing variable BTF 53, typed-container offsets 49; no ELF-open failures.
+- Actual image: .build/r-a306-route/native/kernel-build/arch/x86/boot/bzImage;
+  matching BTF/addresses/KOperation IDs from that image, source ABI frozen.
+  SHA-256 and all per-function counters: runtime/NATIVE-COHORT.md.
+- Raw results/r-unified-a306-20261005/: build.tsv, stock-loads.tsv, guest.log,
+  guest-wire.log, composed/guest.log, round-summary.json, report/summary.json,
+  report/end-to-end.tsv and report/first-stage-counts.json.
+- First host decode failed after completed stock guest: RCU printk interrupted
+  two base64 frames. Recovery retains warnings, validates gzip CRCs; all 758
+  verdicts replayed without reboot. Original failure logs remain. 49 tests pass.
+- --build-btf-tools inventories without authority re-cut; --replay-guest and
+  --report-only reuse completed evidence. Positive calls required for running.
+  Zero of 82 removed generators present, none restored or called.
+- Vs 5ed: built 730 -> 758, admitted/bound 12 -> 17, exercised 12 -> 15,
+  clean running 11 -> 14. Changed cohort/image/compiler; not a paired gain.
+- Next: newest M2 pin + committed definition typing and generated native-import
+  authority; largest cluster is denied native kfuncs. Keep sigaction fallbacks
+  explicit while S investigates. Shared cut inputs/ELFs retained; own completed
+  native source snapshot removed and large finished logs compressed.

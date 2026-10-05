@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [5ed round](#latest-completed-round-5ed9fab6c-2026-10-05),
-**11 clean running / 12 bound / 12 exercised**, with 17 counted fallbacks.
+Latest measurement: [a306 round](#latest-completed-round-a306306fe-2026-10-05),
+**14 clean running / 17 bound / 15 exercised**, with 17 counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -210,3 +210,78 @@ The restoration snapshot found zero of the 82 removed Python paths present.
 **Measured movement: clean unified running 10 -> 11; bound 10 -> 12;
 compiled 743 -> 730; admitted 10 -> 12.** Cohort, image and compiler changed
 from c58, so these are successive measurements rather than paired gains.
+
+## Latest completed round: a306306fe, 2026-10-05
+
+Frozen `/workspaces/canonical/20261005-a306306fe/`: **1,020 functions /
+108,363 source trace events**, LLVM 18.1.3, committed C++ snapshot `0a66e466`.
+This includes V's exact native pointer identities and I's callback identity
+resolution. Normal native Kbuild uses I's upstream global-variable BTF
+emission (`3be0319b`); no native tracing-import authority table is generated
+in this round. `--build-btf-tools` builds inventory tools without enabling
+the provisional authority re-cut. All selected functions remain accounted for.
+
+The actual instrumented image is
+`.build/r-a306-route/native/kernel-build/arch/x86/boot/bzImage`, SHA-256
+`4be0eb836596faa9b097c973b4a2295f9695d4f368c7ddc7f6e99a3b0b7d3243`.
+It uses kernel `a306306fe3480ae2c6ec709ad8f51fe78794d5a6` with C++ native
+bindings and the generic test owner. Final-image BTF, addresses and KOperation
+IDs feed the cut and BPF build; source ABI/cohort stay frozen. Later canonical
+pins and compiler commits are excluded from these objects.
+
+**758 built / 758 stock-load attempts / 17 admitted / 17 exact-object reloads
+and bindings / 15 exercised / 14 clean running**, in real four-vCPU / 3 GiB
+KVM. BusyBox stdout is identical to native, `first_divergence=-1`, guest exit
+zero. Every binding clears, drains and resumes before comparison. No fault
+injection, partially effectful replay safety or general correctness proof is
+established. Counter windows include control boundaries and background calls;
+trace share and native-import counts remain unknown.
+
+| Function | Compiled calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 10 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 57 | 0 |
+| arch_scale_freq_tick | 75 | 0 |
+| choose_idle_cpu | 20 | 0 |
+| d_op_flags | 4 | 0 |
+| fault_in_kernel_space | 229 | 0 |
+| inode_just_drop | 4 | 0 |
+| irq_fpu_usable | 2 | 0 |
+| is_mergeable_anon_vma | 5 | 0 |
+| kernfs_active | 0 | 0 |
+| mm_free_global_asid | 6 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 475 | 0 |
+| sigaction_compat_abi | 2 | 17 |
+| special_mapping_close | 18 | 0 |
+| tracefs_d_revalidate | 0 | 0 |
+| vruntime_eligible | 78 | 0 |
+| **Total** | **989** | **17** |
+
+`sigaction_compat_abi` is excluded from clean running because of its fallbacks;
+`kernfs_active` and `tracefs_d_revalidate` are excluded because they were not
+exercised. Installation alone no longer earns execution credit.
+
+First end-to-end stages: **14 running / 658 verifier / 82 resolve / 179
+codegen / 70 entry / 1 link / 11 extract / 2 lower / 3 workload**, totaling
+1,020. The single link failure is libbpf call relocation, not compiler linking.
+Zero objects fail ELF opening. Leading classes: native kfunc permission 332,
+other/interleaved verifier 174, missing variable BTF 53, typed-container
+offsets 49. Variable-BTF failures fall from 297 to 53; the native import
+permission cluster is now the largest admission barrier.
+
+Raw `results/r-unified-a306-20261005/`: `build.tsv`, `stock-loads.tsv`,
+`guest-wire.log`, `guest.log`, `composed/guest.log`, actual commands/hashes,
+`round-summary.json`, `report/first-stage-counts.json`, `report/end-to-end.tsv`.
+The first host decode stopped after the completed stock guest: RCU warnings
+interrupted two base64 frames. Recovery preserves warnings and validates both
+gzip CRCs; `--replay-guest` records all 758 verdicts without another boot.
+`report-only` then records the completed composition. Original failure logs
+remain, 49 reporting tests pass, and zero of the 82 removed generators are
+present. No generator was restored or invoked.
+
+**Successive measurement movement vs 5ed: built 730 -> 758 (+28), admitted
+12 -> 17 (+5), bound 12 -> 17 (+5), exercised 12 -> 15 (+3), clean running
+11 -> 14 (+3).** Cohort, image metadata and compiler changed; this is not a
+paired gain. Compiled-call totals 1,241 -> 989 reflect different measured
+windows, not lost-call evidence. Native fallbacks remain 17.

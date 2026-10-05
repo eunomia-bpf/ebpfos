@@ -192,6 +192,18 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertEqual(summary["pending_guest"], 1)
         self.assertEqual(summary["clusters"], [])
 
+    def test_rcu_printk_inside_payload_keeps_verdict_and_warning(self):
+        original = "PROGRAM entry PASS fd=3\nLOAD_RESULT 0\n"
+        encoded = base64.b64encode(gzip.compress(original.encode())).decode()
+        wire = ("F_LOG_GZIP_BEGIN\n" + encoded[:13] +
+                "rcu: INFO: rcu_sched detected stalls on CPUs/tasks:\n" +
+                encoded[13:] + "\nF_LOG_GZIP_END\n")
+        decoded, recovery = REPORT["decode_console"](wire)
+        self.assertIn(original, decoded)
+        self.assertIn("rcu_sched detected stalls", decoded)
+        self.assertTrue(recovery[0]["crc_checked"])
+        self.assertEqual(recovery[0]["errors"], [])
+
     def test_stock_parser_keeps_missing_program_and_duplicate_results_pending(self):
         for result in ("LOAD_RESULT 0\n", "PROGRAM entry PASS fd=3\nLOAD_RESULT 0\nLOAD_RESULT 0\n"):
             log = "F_CASE_BEGIN 1__unit__closure\n" + result + "F_CASE_END 1__unit__closure\n"

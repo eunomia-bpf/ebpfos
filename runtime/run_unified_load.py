@@ -29,6 +29,8 @@ def main():
     parser.add_argument('--object-archive', type=Path)
     parser.add_argument('--component', action='store_true',
                         help='load component FENTRY without the sleepable flag')
+    parser.add_argument('--replay-guest', action='store_true',
+                        help='decode an existing completed guest transcript without rebuilding or booting')
     parser.add_argument('--admitted', type=Path,
                         help='compose every accepted row from a completed matching-source load round')
     parser.add_argument('--entry-reports', type=Path, default=os.environ.get('UNIFIED_ENTRY_REPORTS'))
@@ -49,6 +51,9 @@ def main():
         candidates = [row for row in built if row['function'] in accepted_names]
         if args.entry_reports is None:
             parser.error('composition requires --entry-reports')
+    if args.replay_guest:
+        record_guest(args, rows, built, candidates, work, out)
+        return
     # Restore a compressed completed build verbatim; never modify its ELF.
     object_archive = args.object_archive or Path(os.environ.get('UNIFIED_OBJECTS',
                                                    str(work / 'objects'))).parent / 'objects.tar.gz'
@@ -111,14 +116,19 @@ def main():
     with (out / 'guest-wire.log').open('w') as log:
         result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=900)
     (out / 'qemu-exit.txt').write_text(str(result.returncode) + '\n')
+    record_guest(args, rows, built, candidates, work, out)
+
+
+def record_guest(args, rows, built, candidates, work, out):
+    qemu_exit = int((out / 'qemu-exit.txt').read_text())
     sys.path.insert(0, str(ROOT / 'experiments/m2-busybox-set'))
     report = runpy.run_path(str(ROOT / 'experiments/m2-busybox-set/record-unified-round.py'))
     decoded, recovery = report['decode_console']((out / 'guest-wire.log').read_text())
     (out / 'guest.log').write_text(decoded)
     (out / 'console-recovery.json').write_text(json.dumps(recovery, indent=2) + '\n')
-    if result.returncode != 0 or 'F_GUEST_END' not in decoded:
+    if qemu_exit != 0 or 'F_GUEST_END' not in decoded:
         (out / 'failure-summary.json').write_text(json.dumps({
-            'qemu_exit': result.returncode, 'guest_begin': 'F_GUEST_BEGIN' in decoded,
+            'qemu_exit': qemu_exit, 'guest_begin': 'F_GUEST_BEGIN' in decoded,
             'guest_end': 'F_GUEST_END' in decoded, 'running': None,
             'compiled_calls': None, 'fallbacks': None}, indent=2) + '\n')
         raise RuntimeError('incomplete KVM load round')
@@ -131,6 +141,7 @@ def main():
     if pending:
         (out / 'pending.json').write_text(json.dumps(pending, indent=2) + '\n')
         raise RuntimeError('missing stock load verdicts')
+    (out / 'pending.json').unlink(missing_ok=True)
     accepted = sum(row['accepted'] == '1' for row in loads)
     summary = {'cohort': len(rows), 'built': len(built), 'accepted': accepted,
                'load_attempted': len(candidates),
@@ -166,8 +177,10 @@ def main():
     (out / 'load-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
     # Completed large transient images belong in the reused build directory.
-    shutil.rmtree(root)
-    initramfs.unlink()
+    root = work / 'rootfs'
+    if root.exists():
+        shutil.rmtree(root)
+    (work / 'initramfs.cpio.gz').unlink(missing_ok=True)
 
 
 if __name__ == '__main__':

@@ -283,6 +283,21 @@ exercised totals are still reported separately. Replaying the archived 5ed
 guest after this reporting correction retains **11 running / 12 bound /
 12 exercised / 1,241 compiled calls / 17 fallbacks**; 48 report tests pass.
 
+Completed guest decoding can be replayed with `run_unified_load.py
+--replay-guest` and the original round arguments. It reads the saved QEMU
+exit and raw transcript, preserving the original command and image hash;
+it builds no initramfs and starts no VM. This repaired two RCU-printk
+interruptions of base64 frames in the a306 round. Warnings remain in the
+decoded log; recovered payloads must pass gzip CRC validation. Missing or
+corrupt verdicts still remain pending. The original failed driver log is
+retained. First-stage totals, including pending stages for checkpoints, are
+written automatically as `report/first-stage-counts.json`.
+
+The [completed a306 round](NATIVE-COHORT.md#latest-completed-round-a306306fe-2026-10-05)
+is **758 built / 17 admitted and bound / 15 exercised / 14 clean running**,
+989 compiled calls, 17 fallbacks and identical BusyBox stdout in real
+four-vCPU KVM. Its 49 reporting tests include interrupted-console recovery.
+
 The prepared recipe runs `ebpfos-native-globals,globaldce,verify` after
 indirect lowering and before V's BTF recovery and private ABI/constant-table
 lowering. Its matching-image symbol table and binary BTF come from the
