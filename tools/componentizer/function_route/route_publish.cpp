@@ -55,6 +55,9 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     if (!name || !source) report_fatal_error("publish_entry_invalid_contract");
     auto *entry=module.getFunction(name->getString());
     if (!entry || entry->isDeclaration()) report_fatal_error("publish_entry_export_missing");
+    // libbpf links subprogram calls only from the standard .text section.
+    // This changes ELF placement, not the exported function's calling ABI.
+    entry->setSection(".text");
     auto ids=btf.find(BTF_KIND_FUNC,source->getString());
     if (ids.size()!=1) report_fatal_error("publish_entry_btf_function_missing");
     auto *prototype=btf.type(btf.type(ids.front())->type);

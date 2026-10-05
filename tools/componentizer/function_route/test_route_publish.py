@@ -27,6 +27,16 @@ CHECK = r'''
 #include <string.h>
 int main(int argc, char **argv) {
     if (argc != 2) return 1;
+    struct bpf_object *object = bpf_object__open_file(argv[1], 0);
+    if (libbpf_get_error(object)) return 8;
+    int programs = 0;
+    struct bpf_program *program;
+    bpf_object__for_each_program(program,object) {
+        if (strcmp(bpf_program__name(program),"ebpfos_program")) return 9;
+        programs++;
+    }
+    bpf_object__close(object);
+    if (programs != 1) return 10;
     struct btf *btf = btf__parse(argv[1], 0);
     if (libbpf_get_error(btf)) return 2;
     int native = btf__find_by_name_kind(btf, "ebpfos_function_entry", BTF_KIND_FUNC);
