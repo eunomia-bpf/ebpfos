@@ -22,6 +22,7 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
+#include "koperation_data.h"
 #include <cstdlib>
 #include <cstdio>
 #include <fstream>
@@ -33,6 +34,17 @@
 using namespace llvm;
 
 namespace {
+struct EmitKoperationData : PassInfoMixin<EmitKoperationData> {
+  PreservedAnalyses run(Module &, ModuleAnalysisManager &) {
+    const char *out = std::getenv("P_X86_KOP_DATA_OUT");
+    if (!out || !*out) report_fatal_error("P_X86_KOP_DATA_OUT required");
+    koperation_data::emitAll(out);
+    if (const char *candidates = std::getenv("P_X86_KOP_CANDIDATES"))
+      koperation_data::emitCandidates(out, candidates);
+    return PreservedAnalyses::all();
+  }
+};
+
 static void describeIoPortEffect(Module &M, FunctionCallee callee, bool read) {
   Function *effect = dyn_cast<Function>(callee.getCallee());
   if (!effect || effect->getSubprogram()) return;
@@ -1937,6 +1949,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "p-x86-ir", LLVM_VERSION_STRING,
           [](PassBuilder &PB) { PB.registerPipelineParsingCallback(
               [](StringRef name, ModulePassManager &MPM, ArrayRef<PassBuilder::PipelineElement>) {
+                if (name == "p-x86-koperation-data") {
+                  MPM.addPass(EmitKoperationData()); return true;
+                }
                 if (name == "p-x86-inventory") { MPM.addPass(Inventory()); return true; }
                 if (name == "p-x86-bug-flags") { MPM.addPass(BugFlags()); return true; }
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }

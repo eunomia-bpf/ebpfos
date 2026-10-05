@@ -1,0 +1,57 @@
+# P/Q KOperation data interface
+
+`koperation_data.h` is part of the C++ instruction lifter. The
+`p-x86-koperation-data` module pass emits the existing L1 data headers and
+report manifests. It leaves the input module unchanged.
+
+```sh
+clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+  -o results/p.so $(llvm-config --cxxflags --ldflags --libs core passes mc mcparser x86)
+P_X86_KOP_DATA_OUT=results/kop-data \
+P_X86_KOP_CANDIDATES=experiments/p-planner/kop-opcodes/candidates.json \
+  opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+  -disable-output /dev/null
+python3 tools/componentizer/plan/test_koperation_data.py --plugin results/p.so
+```
+
+`P_X86_KOP_CANDIDATES` is optional diagnostic input. It supplies no proof or
+native recipe. The reviewed catalog is C++; LLVM's MC parser produces MCInsts
+and MCCodeEmitter produces every native byte. Encoding happens while the
+MCContext is alive. Unresolved fixups are rejected. Literal source bytes are
+decoded with MCDisassembler and must represent one instruction; source and
+bound encodings must agree. No subprocess `llvm-mc` output is parsed.
+
+P can use `lookupBoundOpcode(EncodedInstruction)` after normalizing operands
+to the recipe ABI. It matches both MC opcode and encoding: CR0/CR2/CR3/CR4
+share `MOV64rc` but have different operands. The returned `requirement` remains
+mandatory. A descriptor match does not establish IRQ scope, stack ownership
+or authority for a new address space. The CR3 write recipe is only an adjacent
+read-and-unchanged-write reload. CR4 writes and INVPCID remain without a
+recipe. The [source contracts](../../../experiments/p-planner/kop-opcodes/interface.md)
+and [pointer-pair contract](../../../experiments/p-planner/kop-pointer-tags/interface.md)
+remain the integration boundaries.
+
+`registerIntrinsic(Intrinsic::ID, register)` binds LLVM read/write-register
+intrinsics to MC encodings using the same register ABI. A match without a
+reviewed recipe stays unready; in particular, RSP reads/writes still require
+a stack ownership and continuation proof.
+
+Outputs replace the C-data generation from the three deleted Python tools:
+
+| Output | Data |
+|---|---|
+| `koperation_opcode.generated.h`, `opcode-manifest.tsv` | 20 system/hint recipes, proof kinds, native ABI, feature guards and source requirements |
+| `koperation_atomic{32,64}.generated.h`, `koperation_bit64.generated.h` | Existing atomic and bit-operation native sequences |
+| `koperation_{xadd64,compiler_barrier,tzcnt64,load32,current_task,cmp_mask}.generated.h` | Existing scalar and current-task data |
+| `pointer_tag.generated.h`, `pointer-tag-manifest.json` | Separate typed pointer/scalar flags, masks 1/3/7 and four vanilla proof instructions |
+| `candidate-opcodes.tsv` (optional) | Bound MC identities and source readiness report |
+
+Existing semantic digests and descriptor layouts are retained for L1 ABI
+compatibility. KOperation expansion, stock verification and native JIT
+emission remain in the kernel. The deleted Python source classifier is not
+restored: source selection belongs to the C++ instruction lifter. Python
+test entry points invoke this pass and inspect its reports.
+
+The eleven C headers match the pinned data exactly except for the generated-by
+comment. Four-vCPU pointer/tag execution from this output and the metric are
+recorded in [the batch status](../../../experiments/p-planner/kop-pointer-tags/STATUS.md).

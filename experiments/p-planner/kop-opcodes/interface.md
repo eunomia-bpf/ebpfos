@@ -296,13 +296,13 @@ to the stock verifier and ensure its native emission has the same lifetime.
 P should continue reporting these opcodes as unmapped in sleepable syscall
 components.
 
-Generate the initial header and manifest with:
+Generate the header and manifest with the C++ lifter's data pass:
 
 ```sh
-python3 tools/componentizer/plan/opcode_koperation.py \
-  --recipes experiments/p-planner/kop-opcodes/recipes.json \
-  --candidates experiments/p-planner/kop-opcodes/candidates.json \
-  --out results/p-kop-opcodes/host
+P_X86_KOP_DATA_OUT=results/p-kop-opcodes/host \
+P_X86_KOP_CANDIDATES=experiments/p-planner/kop-opcodes/candidates.json \
+  opt -load-pass-plugin=PATH_TO_P_PLUGIN -passes=p-x86-koperation-data \
+  -disable-output /dev/null
 ```
 
 `candidate-opcodes.tsv` contains MC identities and exemplar encodings for the
@@ -333,7 +333,8 @@ the separate native-execution fixture are recorded in `STATUS.md`.
 ## Pointer/tag pair interface
 
 The separate-pair `AND64ri8` generator is
-`tools/componentizer/plan/pointer_tag_koperation.py`. Its [contract](../kop-pointer-tags/interface.md)
+the C++ lifter's [data pass](../../../tools/componentizer/plan/koperation-data.md).
+Its [contract](../kop-pointer-tags/interface.md)
 requires an existing typed pointer and separate scalar flag half; it never
 recovers pointer authority from a scalar word. P must establish the pair
 representation before emitting it. The [rank and evidence](../kop-pointer-tags/STATUS.md)

@@ -163,3 +163,40 @@ two pointer-OR failures is not credited as unblocking a root. The removed
 Python KOperation generators were used only through frozen experiment inputs
 for this completed diagnostic; this source rule and its fixture depend on
 the C++ P plugin, not those generators.
+
+## C++ MC data generation (2026-10-05)
+
+The three Python product generators were removed by `bf36c005`. Their C-data
+outputs now come from `koperation_data.h`, included by the C++ instruction
+lifter and invoked through `p-x86-koperation-data`. LLVM MCInsts feed
+MCCodeEmitter directly while their context is alive. Source literal bytes use
+MCDisassembler; unresolved fixups and multi-instruction source encodings are
+rejected. The [P/Q interface](../../../tools/componentizer/plan/koperation-data.md)
+documents the pass and its source requirements. No regular-expression source
+classifier or Python product generator was restored.
+
+All **eleven headers** retain exactly the pinned C data, with only the
+generated-by comment changed: 20 system/hint recipes, atomic32/64, bit64,
+xadd64, compiler barrier/pause, tzcnt64, load32, current-task, compare masks,
+and pointer/tag masks 1/3/7. Four host tests check descriptor compatibility,
+control-register operand binding, source/scope readiness, rejected raw-byte
+and relocation mismatches, and pointer/tag native semantics. The current-task
+source regression also passes with this rebuilt plugin. These are compiler
+diagnostics, not source-body execution.
+
+The pointer/tag KVM runner now consumes the C++ header directly. The existing
+stock verifier admitted six programs, and their JITs matched the newly
+generated native sequences. All **384 executions on four vCPUs** passed and
+the four negative cases remained rejected. The image was reused unchanged
+(SHA-256 `2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`).
+Raw compiler output, host diagnostics and guest output are under
+`results/q-kop-cxx-20261005/`. The image embeds the prior byte-identical data;
+this run checks the C++ output against that stock-verified native execution.
+
+No new opcode semantics or source lowering was added by this data port. The
+last canonical incremental replay above remains **871 compiled / 146 ordinary
+admissions (77 source-bearing, 69 probes)**; a new canonical compilation was
+not claimed for this port. Measured source movement across this run is
+**compiled +0, ordinary admissions +0, source-bearing +0, assigned system hubs
+unblocked +0, composed BusyBox functions +0**. The IRQ/CR authority and tagged
+memory storage/lifetime requirements remain unresolved.

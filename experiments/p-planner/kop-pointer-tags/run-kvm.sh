@@ -4,20 +4,12 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 out=${1:?result directory required}
 image=${2:-$root/.build/kernel-x86_64/arch/x86/boot/bzImage}
+data=${3:?C++ p-x86-koperation-data output directory required}
 mkdir -p "$out/rootfs/bin" "$out/rootfs/dev" "$out/rootfs/proc" "$out/rootfs/sys"
 out=$(CDPATH='' cd -- "$out" && pwd)
-python3 - "$root" "$out" <<'PY'
-import json,pathlib,sys
-root,out=map(pathlib.Path,sys.argv[1:])
-rows=json.loads((root/'experiments/p-planner/kop-pointer-tags/recipes.json').read_text())
-header=['#include <stdint.h>', 'static const struct { int mask, length; uint8_t bytes[15]; } native_specs[] = {']
-for r in rows:
- b=bytes.fromhex(r['native'])
- header.append('{%d,%d,{%s}},' % (r['mask'],len(b),','.join(str(v) for v in b)))
-(out/'native-probe.h').write_text('\n'.join(header+['};']))
-PY
+cp "$data/pointer_tag.generated.h" "$out/pointer_tag.generated.h"
 cc -std=c11 -O2 -Wall -Wextra -Werror -I "$out" \
-  -I "$root/kernel/tools/include/uapi" -I "$root/kernel/tools/lib" \
+  -I "$root/kernel/tools/include" -I "$root/kernel/tools/include/uapi" -I "$root/kernel/tools/lib" \
   "$root/experiments/p-planner/kop-pointer-tags/probe.c" \
   -o "$out/rootfs/bin/probe" -l:libbpf.so.1 -lelf -lz
 cp /bin/busybox "$out/rootfs/bin/busybox"

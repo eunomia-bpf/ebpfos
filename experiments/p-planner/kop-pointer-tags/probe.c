@@ -11,7 +11,10 @@
 #include <string.h>
 #include <sys/syscall.h>
 #include <unistd.h>
-#include "native-probe.h"
+#include <linux/filter.h>
+typedef uint8_t u8;
+#define SHA256_DIGEST_SIZE 32
+#include "pointer_tag.generated.h"
 
 #define I(C,D,S,O,V) ((struct bpf_insn){.code=C,.dst_reg=D,.src_reg=S,.off=O,.imm=V})
 #define MOV(D,S) I(BPF_ALU64|BPF_MOV|BPF_X,D,S,0,0)
@@ -122,13 +125,13 @@ int main(void)
 			     sizeof(struct value),1,NULL);
 	if (map < 0) return 1;
 	printf("PTR_TAG_BTF_ID=%d PID_OFFSET=%d\n",id,pid_offset);
-	for (unsigned index = 0; index < sizeof(native_specs)/sizeof(native_specs[0]); index++) {
-		int mask = native_specs[index].mask;
+	for (unsigned index = 0; index < sizeof(ebpfos_ptr_tag_specs)/sizeof(ebpfos_ptr_tag_specs[0]); index++) {
+		int mask = ebpfos_ptr_tag_specs[index].mask;
 		for (int task = 0; task < 2; task++) {
 			int program = load(id,map,mask,0,task,pid_offset,log,1<<20);
 			printf("PTR_TAG_LOAD mask=%d task=%d fd=%d errno=%d\n%s\n",mask,task,program,errno,log);
 			if (program < 0) return 1;
-			int hits = native_hits(program,native_specs[index].bytes,native_specs[index].length);
+			int hits = native_hits(program,ebpfos_ptr_tag_specs[index].native,ebpfos_ptr_tag_specs[index].native_len);
 			printf("PTR_TAG_JIT_NATIVE_HITS mask=%d task=%d hits=%d\n",mask,task,hits);
 			if (hits != 1) return 1;
 			for (int cpu = 0; cpu < 4; cpu++) {
