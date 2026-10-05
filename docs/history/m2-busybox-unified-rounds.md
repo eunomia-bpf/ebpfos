@@ -2739,7 +2739,42 @@ manifest default resolves to the retained file and freezes990 cohort rows.
 Latest cited KVM result is unchanged:761 emitted/18 admitted/three resolve/
 740 verifier-load; clean running16/1009 on the previous completed R variant.
 Compiled/admitted/running movement0/0/0. Current matching-source preparation
-started with committed C++7dfd322c, metadata498d8caf and retained encoder; raw
+started with committed C++d3d7c33a, metadata498d8caf and retained encoder; raw
 results/m2-unified-636e-20261005 remains in progress, with no new execution claim.
 Prior completed evidence:results/m2-repin-636e-20261005.tar.gz. No removed
 Python generator restored/copied/called; no source/IR text interpretation.
+
+## 2026-10-05 — completed array comparisons and archive-aware measurement
+
+R/I/S/P/U/Q/V/LK: the canonical selection remains990 roots on636e above.
+R's frozen1,062-root array comparison completed:791 compiled/21 admitted and
+bound/18 exercised and clean running,2,739 calls,zero fallbacks,three uncalled
+bindings. BusyBox output identical,divergence-1;call share unknown. The paired
+I round was791/19/16 on exactly the same cohort and byte-identical native
+image:compiled/admitted/clean movement0/+2/+2. Machine.cpp,asm_lifter.h,
+btf_types.cpp and loops.cpp differ;no individual pass gets isolated credit.
+
+M2 froze every final R object from the completed binary archive and reloaded
+all791 on the current636e canonical image in four-vCPU/3GiB KVM:21 admitted,
+three BTF-resolution,767 verifier-load,all cases complete,QEMU0. Missing fault
+failures0;VARs __end_rodata/__per_cpu_start,FUNC pcpu_block_refresh_hint remain.
+Native permission249/container122/instruction at end113/scalar68/KOperation50.
+Admission names match R. This reload installs no bindings and supplies no new
+current-pin running count. I's same-image control admitted19/791,resolve3/load769.
+
+Projection onto current990:988 rows selected,74 excluded,two missing,
+745 emitted/20 admitted;load722/codegen161/entry68/extract11/lower3/resolve3/
+pending build2/substitution20. Hubs spinlock23/kmemcache9/irqsave6;permission233.
+Full names/outcomes retained. No fresh matching-source result inferred.
+
+freeze-unified-round.py handles the observed race in which R retired its live
+result directory during M2's copy. It reads completed report archives and
+copies only final binary objects,streaming each object archive once. No deleted
+generator or source/IR parser. Actual791-object KVM reload validates this path.
+Raw results/m2-r-array-control-20261005.tar.gz and
+results/m2-i-array-control-20261005.tar.gz retain the independent reports,
+original stock/composed logs,commands and paired outcomes. Completed temporary
+guests/objects removed;old M2 Kbuild/source retired(~2.4GB),R encoder libraries
+retained. Current990 unified native build succeeded and component compilation
+continues under .build/m2-unified-636e;actual compiler freeze isd3d7c33a.
+
