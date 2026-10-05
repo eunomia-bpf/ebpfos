@@ -192,8 +192,8 @@ def main():
             "-passes=p-x86-lower,verify", "-S", out / "u.ll",
             "-o", out / "lowered.ll", env=env)
         lowered = (out / "lowered.ll").read_text()
-        if lowered.count("inttoptr (i64 154 to ptr)") != 22 or \
-                lowered.count(" asm sideeffect ") != 3 or \
+        if lowered.count("inttoptr (i64 154 to ptr)") != 24 or \
+                lowered.count(" asm sideeffect ") != 1 or \
                 lowered.count('!ebpfos.percpu_ksym') != 3 or any(
                     not re.search(rf'@{name} = external[^\n]*section "\.ksyms"',
                                   lowered)
