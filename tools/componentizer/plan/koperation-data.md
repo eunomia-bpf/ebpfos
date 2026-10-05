@@ -26,6 +26,11 @@ and symbolic data expressions, require source lifting and are rejected here.
 MCStreamer's default callbacks can discard their emitted bytes; accepting that
 stream could falsely bind a padded source sequence to a single opcode. Concrete
 integer directives still emit literal bytes and undergo the same exact decode.
+Section switches outside the default text section and subsection switches
+also require section-convention lifting. The encoder checks LLVM MC's section
+callbacks: an instruction emitted into `.data` or an alternative section
+cannot advertise a text opcode merely because its bytes match. Explicit
+`.text` and `.section .text` remain supported.
 No subprocess `llvm-mc` output is parsed.
 
 P can use `lookupBoundOpcode(EncodedInstruction)` after normalizing operands

@@ -2189,3 +2189,31 @@ admission or composed-function gain established.** Raw reproduction, failing
 and passing regressions, current canonical data and guest output:
 `results/q-kop-stale-report-20261005/`. Temporary image, VM filesystem and
 initramfs were removed after execution.
+
+## Keep non-text sections out of bound MC sequences (2026-10-05)
+
+The C++ encoder accepted `.section .data; rdtsc` and a push/pop-section
+variant as the same ready opcode as text RDTSC. Those instructions are not
+emitted at the source text callsite. LLVM MC's section callbacks now reject
+non-default sections and subsections before binding; section conventions
+must resolve them first. Ordinary `.text` and `.section .text` still encode
+RDTSC. No source/IR text classifier or regular expression was added.
+
+The new regression covers instructions and literal bytes in non-text
+sections, an alternative executable section and subsection 1. All five were
+accepted by the preceding recorded plugin; all five are rejected after the
+fix. Both explicit-text cases pass, and all twenty-one host tests pass.
+Fresh data emission on the matching `20261005-4a73cdb32` IR (992 roots)
+reproduces all sixteen recorded files byte-for-byte, including eleven headers.
+
+The compiled intrinsic fixture passes stock verification and 64 executions
+in real four-vCPU KVM; its scalar cache address is still rejected (RC -13).
+LLVM is 18.1.3; the reused Linux 7.1.8+ image SHA-256 is
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+No native recipe, source lowering rule or kernel code changed. No full
+codegen/admission/composed census was repeated. **Measured movement: roots
+unblocked +0; no new admission or composed-function gain established.**
+
+Raw reproductions, failing and passing tests, canonical data and guest
+output: `results/q-kop-section-encoding-20261005/`. Temporary image, VM
+filesystem and initramfs were removed after execution.

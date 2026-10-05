@@ -61,6 +61,12 @@ struct EncodingStreamer final : MCStreamer {
   void emitZerofill(MCSection *, MCSymbol *, uint64_t, Align, SMLoc) override {
     unresolved = true;
   }
+  void changeSection(MCSection *section, const MCExpr *subsection) override {
+    // The bound native sequence is one text stream. Instructions/data in
+    // another section or subsection need section-convention lifting first.
+    if (section != getContext().getObjectFileInfo()->getTextSection() || subsection)
+      unresolved = true;
+  }
   void emitBytes(StringRef bytes) override {
     for (unsigned char byte : bytes) literalBytes.push_back(byte);
   }

@@ -202,6 +202,25 @@ class DataTest(unittest.TestCase):
                     result = generate(PLUGIN, out, candidates)
                     self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_other_sections_cannot_borrow_a_text_opcode(self):
+        invalid = ['.section .data\nrdtsc',
+                   '.pushsection .data\nrdtsc\n.popsection',
+                   '.pushsection .data\n.byte 0x0f,0x31\n.popsection',
+                   '.pushsection .alternative,"ax"\nrdtsc\n.popsection',
+                   '.subsection 1\nrdtsc']
+        for form in [*invalid, '.text\nrdtsc', '.section .text\nrdtsc']:
+            with self.subTest(source=form), tempfile.TemporaryDirectory(prefix='kop-section-') as temp:
+                out = Path(temp)
+                candidates = out/'candidates.json'
+                candidates.write_text(json.dumps([dict(
+                    family='test', source_form=form, bound_assembly='rdtsc')]))
+                result = generate(PLUGIN, out, candidates)
+                if form in invalid:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('unbound KOperation assembly', result.stderr)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_real_intrinsic_sites_use_mc_encodings_without_mutating_ir(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"
