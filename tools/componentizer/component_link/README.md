@@ -3,6 +3,12 @@
 Rules: [AGENTS.md](../../../AGENTS.md). Integration and measured limits:
 [LK](../../../experiments/lk-component-linker/STATUS.md).
 
+The product toolchain is LLVM C++ ([design](../../../docs/design.md#kernel-versus-toolchain)).
+`link.cpp` owns manifest resolution and IR member extraction. The removed
+Python planner and bridge/package generators are not product dependencies.
+The interrupted prepared-unit prototype was reverted; its completed KVM run
+is retained as historical evidence in LK's report.
+
 `link.cpp` extracts one member set from source LLVM IR before native-import
 lowering. A member's body occurs once in the object, remains a non-inlined BPF
 subprogram, and retains its source signature. Members default to global;
@@ -40,6 +46,52 @@ from internal members before extraction. Entry selection is independent of
 measured global/static member verification policy.
 Do not infer ownership from successful linking or synthetic invocation.
 
+The same executable consumes M3's JSON or gzipped manifest and optionally
+joins a per-function census TSV. No generated member file is needed:
+
+```sh
+.build/lk-component-linker/link --manifest manifest.json.gz \
+  --coverage coverage.tsv --plan-out plan.json
+.build/lk-component-linker/link --manifest manifest.json.gz \
+  --component component_id --input source.bc --entry component_entry \
+  --plan-out plan.json --out component.bc --graph calls.tsv
+```
+
+`--component` selects **all** `member_functions` of that manifest component;
+the selected cohort members in the report do not truncate its definition set.
+It replaces `--members` and the historical `--component-imports` mapping.
+With no `--input`, the executable only writes the diagnostic plan; `--out`
+is also accepted for that plan-only mode. `--coverage` is optional and needs
+`function`, `bpf_codegen` and `verified` columns. Its pass counts remain census
+facts, never linked admissions. Without it, census selections/counts are empty;
+the full import graph is still resolved.
+
+Resolution refuses ambiguous owners, missing/ambiguous BTF prototypes and
+unequal or unknown interface/shared read-write type versions. M3 supplies
+the BTF-derived signatures and versions; this stage compares their records,
+not BTF IDs or regex matches of native source/IR. It does not validate an
+actual loaded object's BTF against a kernel image. Missing component owners
+are reported as native candidates requiring U's counted binding.
+
+The report retains schema `ebpfos-component-link-plan-1`, including full-graph
+dependency-first SCCs and `stubs_first` for cyclic groups. SCC scheduling
+describes load, bind, then publish; writing the plan does not load stubs or
+establish runtime cycle safety. `replacement_importers` is a reverse dependency
+inventory retained for consumers; replacement rebinds the exporter's L1 handle
+under epochs rather than reloading that list of importers.
+
+For IR linking, used outside imports with refused contracts stop extraction.
+Resolved imports remain typed declarations, with `ebpfos.component.import`
+metadata on both the declaration and direct call sites. Its single string is
+the binding record JSON (importer/exporter/symbol, BTF prototype, interface and
+shared type versions). `ebpfos.component.id` records the selected component;
+`ebpfos.component.load` carries the SCC schedule JSON. The L1 entry compiler
+must consume the contract before native lowering/BPF codegen. The graph labels
+these edges `component_entry_pending`; the linker's native-address path skips
+them and stub generation refuses them. Native-only imports remain available
+to counted U lowering. No cross-component callee body is copied or substitute
+return value emitted. L1 entry emission/publication is not implemented here.
+
 One component object holds one program per entry. A global member is verified
 once **per loaded program**, against its BTF signature. Libbpf places one copy
 of each reachable member in each entry's program, regardless of the number of
@@ -67,23 +119,13 @@ typed L1 bridge symbol, preserving its BTF signature in `.ksyms`. The member
 body is absent from importers. This mapping runs before native lowering and
 removes original-body purity assumptions across replaceable dispatch. Members
 cannot simultaneously be imports; indirect/address-taken uses are refused.
-The approved executable path and actual-image type/version checks are in
-`experiments/lk-component-linker/{import-bridges.py,package-plan.py,route.py}`.
-The bridge delegates to the native caller's epoch-safe component entry.
-
-`plan.py` consumes M3's manifest and a cohort coverage table. It refuses
-ambiguous owners, missing/ambiguous BTF prototypes, and unequal or unknown
-shared read/write or callable interface type versions. A matching function
-prototype alone cannot bind different object layouts. It reports
-dependency-first SCC order for the
-full candidate graph. Its historical importer-relink list describes the
-freplace experiment; the approved L1 path rebinds the exporter handle instead.
-SCCs are a proposed stub-first schedule, **not implemented dynamic cycles**.
-The current manifest is a discovery inventory, not an exclusive ownership proof.
+This explicit mapping is retained for historical host fixtures. Its Python
+bridge producers were removed in `bf36c005`; product linking uses manifest
+contracts and the compiler's L1 entry path instead.
 
 The diagnostic `loader.c` loads a selected export as a stock extension and binds it to one or
-more compatible import stubs. Callers must first validate the manifest binding
-with `plan.binding`; the C API compares the actual source and target BTF
+more compatible import stubs. Manifest binding is a separate diagnostic;
+the C API compares the actual source and target BTF
 function types and the kernel verifies the extension. This matters because
 stock freplace accepts some scalar-width conversions that this component
 contract refuses. Structural pointer contracts require manifest layout-version
@@ -100,11 +142,9 @@ unsupported by stock freplace. L1 admission also rejects an extended program
 fresh importer therefore requires package-wide extension leases. The current
 loader does not implement those leases or epoch publication. The design now
 specifies the handle-bound L1 entry for general cross-component calls.
-The real-argument multi-entry compiler and atomic L1 package runner are now in
-`experiments/lk-component-linker/route.py` and `bundle-runner.c`. They reuse R's
-typed accessors and BusyBox oracle. A measured two-export package replaces,
-refuses stale publication and rolls back without reinstalling its native entry
-routes. General BPF import binding, cycles and stateful upgrades remain pending.
+The historical multi-entry/package KVM measurements are in LK's report.
+Ftrace redirection is now diagnostic only; new product execution must use
+the L1 direct entry and C++ compilation path.
 
-Host diagnostics: `sh test-link.sh` and `python3 test_plan.py`. KVM reproduction
-and the admission-only cohort driver are in `experiments/lk-component-linker/`.
+Host diagnostics: `sh tools/componentizer/component_link/test-link.sh` and
+`python3 tools/componentizer/component_link/test-plan.py --linker .build/lk-component-linker/link`.

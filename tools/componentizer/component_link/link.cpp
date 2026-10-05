@@ -10,6 +10,7 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
+#include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
@@ -20,11 +21,16 @@
 #include <map>
 #include <set>
 #include <vector>
+#include <zlib.h>
 using namespace llvm;
-static cl::opt<std::string> Input("input", cl::Required);
-static cl::opt<std::string> Members("members", cl::Required);
-static cl::opt<std::string> Output("out", cl::Required);
-static cl::opt<std::string> Graph("graph", cl::Required);
+static cl::opt<std::string> Input("input");
+static cl::opt<std::string> Members("members");
+static cl::opt<std::string> Output("out");
+static cl::opt<std::string> Graph("graph");
+static cl::opt<std::string> Manifest("manifest", cl::desc("M3 component manifest (JSON or gzip)"));
+static cl::opt<std::string> Coverage("coverage", cl::desc("Optional per-function census TSV"));
+static cl::opt<std::string> PlanOutput("plan-out", cl::desc("Resolved component plan JSON"));
+static cl::opt<std::string> Component("component", cl::desc("Select members from this manifest component"));
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
 static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
@@ -37,6 +43,334 @@ static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
 static cl::opt<std::string> ScopeJoins("scope-joins", cl::init(""));
+
+// Manifest records come from M3's BTF discovery, not from parsing C or IR text.
+// This is a link plan, not admission or an ownership proof. Native candidates
+// still require U's counted binding; resolved components require L1 entries.
+class ComponentPlan {
+  json::Value manifest = nullptr;
+  std::map<std::string, const json::Object *> components;
+  using Strings = std::set<std::string>;
+  using Versions = std::map<std::string, json::Value>;
+  using Dependencies = std::map<std::string, Strings>;
+  std::map<std::string, Strings> owners;
+  std::map<std::string, std::pair<bool, bool>> cohort;
+  json::Object result;
+
+  static std::string string(const json::Object &object, StringRef key) {
+    auto value = object.getString(key);
+    return value ? value->str() : std::string();
+  }
+  static json::Array array(const Strings &values) {
+    json::Array result;
+    for (const auto &value : values) result.push_back(value);
+    return result;
+  }
+  static json::Object object(const Versions &values) {
+    json::Object result;
+    for (const auto &[name, value] : values) result[name] = value;
+    return result;
+  }
+  static bool versions(const json::Object &component, Versions &result,
+                       std::string &reason) {
+    for (StringRef key : {"read_type_versions", "write_type_versions"}) {
+      auto *entries = component.getObject(key);
+      if (!entries) continue;
+      for (const auto &entry : *entries) {
+        std::string name = entry.first.str();
+        auto found = result.find(name);
+        if (found != result.end() && found->second != entry.second) {
+          reason = "conflicting type version: " + name; return false;
+        }
+        result.insert_or_assign(name, entry.second);
+      }
+    }
+    return true;
+  }
+  static bool interfaceVersions(const json::Array &entries, Versions &result,
+                                std::string &reason) {
+    bool first = true;
+    for (const auto &value : entries) {
+      auto *entry = value.getAsObject();
+      auto *types = entry ? entry->getObject("type_versions") : nullptr;
+      if (!types) { reason = "missing interface type versions"; return false; }
+      Versions candidate;
+      for (const auto &type : *types) candidate.emplace(type.first.str(), type.second);
+      if (!first && result != candidate) {
+        reason = "ambiguous interface type versions"; return false;
+      }
+      result = std::move(candidate);
+      first = false;
+    }
+    if (first) { reason = "ambiguous interface type versions"; return false; }
+    for (const auto &[name, version] : result)
+      if (!version.getAsString() || version.getAsString()->empty()) {
+        reason = "unknown interface type version"; return false;
+      }
+    return true;
+  }
+  static Strings prototypes(const json::Array *entries) {
+    Strings result;
+    if (entries)
+      for (const auto &value : *entries) {
+        auto *entry = value.getAsObject();
+        auto prototype = entry ? entry->getString("prototype") : std::nullopt;
+        if (!prototype || prototype->empty()) return {};
+        result.insert(prototype->str());
+      }
+    return result;
+  }
+  static bool binding(const json::Object &importer, const json::Object &item,
+                      const json::Object &exporter, json::Object &record,
+                      std::string &reason) {
+    const json::Object *match = nullptr;
+    unsigned matches = 0;
+    if (auto *exports = exporter.getArray("exports"))
+      for (const auto &value : *exports)
+        if (auto *entry = value.getAsObject())
+          if (string(*entry, "symbol") == string(item, "symbol")) {
+            match = entry; ++matches;
+          }
+    if (matches != 1) { reason = "missing or ambiguous export"; return false; }
+    auto *imports = item.getArray("btf");
+    auto *exports = match->getArray("btf");
+    Strings imported = prototypes(imports), exported = prototypes(exports);
+    if (!imports || !exports || imported.size() != 1 || imported != exported) {
+      reason = "missing, ambiguous or mismatched BTF function type"; return false;
+    }
+    Versions importTypes, exportTypes, left, right, shared;
+    if (!interfaceVersions(*imports, importTypes, reason) ||
+        !interfaceVersions(*exports, exportTypes, reason)) return false;
+    if (importTypes != exportTypes) {
+      reason = "interface type version mismatch"; return false;
+    }
+    if (!versions(importer, left, reason) || !versions(exporter, right, reason)) return false;
+    for (const auto &[name, value] : left) {
+      auto found = right.find(name);
+      if (found == right.end()) continue;
+      if (!value.getAsString() || value.getAsString()->empty() || value != found->second) {
+        reason = "shared type version mismatch or unknown: " + name; return false;
+      }
+      shared.emplace(name, value);
+    }
+    record = json::Object{{"importer", string(importer, "id")},
+      {"exporter", string(exporter, "id")}, {"symbol", string(item, "symbol")},
+      {"btf_prototype", *imported.begin()}, {"interface_type_versions", object(importTypes)},
+      {"shared_type_versions", object(shared)}};
+    return true;
+  }
+  static json::Array loadOrder(const Dependencies &dependencies) {
+    // Tarjan emits dependency SCCs before their importers. No recursive loader
+    // calls: a cyclic group loads all stubs, then binds, then publishes together.
+    std::map<std::string, unsigned> number, low;
+    Strings active;
+    std::vector<std::string> stack;
+    json::Array groups;
+    auto visit = [&](auto &&self, const std::string &node) -> void {
+      number[node] = low[node] = number.size();
+      active.insert(node); stack.push_back(node);
+      for (const auto &other : dependencies.at(node)) {
+        if (!number.count(other)) {
+          self(self, other); low[node] = std::min(low[node], low[other]);
+        } else if (active.count(other)) low[node] = std::min(low[node], number[other]);
+      }
+      if (low[node] != number[node]) return;
+      Strings members;
+      while (true) {
+        std::string other = stack.back(); stack.pop_back(); active.erase(other);
+        members.insert(other);
+        if (other == node) break;
+      }
+      groups.push_back(json::Object{{"components", array(members)},
+        {"stubs_first", members.size() > 1 || dependencies.at(node).count(node) != 0}});
+    };
+    for (const auto &[node, edges] : dependencies)
+      if (!number.count(node)) visit(visit, node);
+    return groups;
+  }
+
+public:
+  bool read() {
+    gzFile file = gzopen(Manifest.c_str(), "rb");
+    if (!file) { errs() << "cannot read manifest: " << Manifest << '\n'; return false; }
+    std::string text;
+    char buffer[65536];
+    int count;
+    while ((count = gzread(file, buffer, sizeof(buffer))) > 0) text.append(buffer, count);
+    if (count < 0) {
+      int code;
+      errs() << "manifest read: " << gzerror(file, &code) << '\n';
+      gzclose(file); return false;
+    }
+    if (gzclose(file) != Z_OK) { errs() << "manifest close failed\n"; return false; }
+    auto parsed = json::parse(text);
+    if (!parsed) { errs() << "manifest JSON: " << toString(parsed.takeError()) << '\n'; return false; }
+    manifest = std::move(*parsed);
+    auto *root = manifest.getAsObject();
+    auto *entries = root ? root->getArray("components") : nullptr;
+    if (!entries) { errs() << "manifest has no components\n"; return false; }
+    for (const auto &value : *entries) {
+      auto *component = value.getAsObject();
+      if (!component || string(*component, "id").empty() ||
+          !component->getArray("member_functions")) {
+        errs() << "malformed manifest component\n"; return false;
+      }
+      components[string(*component, "id")] = component;
+    }
+    for (const auto &[ident, component] : components)
+      for (const auto &member : *component->getArray("member_functions")) {
+        auto symbol = member.getAsString();
+        if (!symbol) { errs() << "malformed component member\n"; return false; }
+        owners[symbol->str()].insert(ident);
+      }
+    unsigned compiled = 0, admitted = 0;
+    if (!Coverage.empty()) {
+      std::ifstream census(Coverage);
+      std::string line;
+      if (!census || !std::getline(census, line)) { errs() << "cannot read coverage\n"; return false; }
+      SmallVector<StringRef> fields;
+      StringRef(line).rtrim("\r").split(fields, '\t');
+      std::map<std::string, unsigned> columns;
+      for (unsigned i = 0; i < fields.size(); ++i) columns[fields[i].str()] = i;
+      for (StringRef required : {"function", "bpf_codegen", "verified"})
+        if (!columns.count(required.str())) { errs() << "coverage lacks " << required << '\n'; return false; }
+      while (std::getline(census, line)) {
+        fields.clear(); StringRef(line).rtrim("\r").split(fields, '\t');
+        if (fields.size() != columns.size()) { errs() << "malformed coverage row\n"; return false; }
+        bool codegen = fields[columns.at("bpf_codegen")] == "pass";
+        bool verified = fields[columns.at("verified")] == "pass";
+        cohort[fields[columns.at("function")].str()] = {codegen, verified};
+        compiled += codegen; admitted += verified;
+      }
+    }
+    std::map<std::string, Strings> selected;
+    json::Object ambiguous;
+    json::Array unassigned;
+    unsigned assigned = 0;
+    for (const auto &[symbol, status] : cohort) {
+      const auto &candidates = owners[symbol];
+      if (candidates.empty()) unassigned.push_back(symbol);
+      else if (candidates.size() > 1) ambiguous[symbol] = array(candidates);
+      else { selected[*candidates.begin()].insert(symbol); ++assigned; }
+    }
+    Dependencies dependencies, importers;
+    for (const auto &[ident, component] : components) {
+      dependencies[ident]; importers[ident];
+    }
+    json::Array bindings, refused, native;
+    for (const auto &[ident, component] : components) {
+      auto *imports = component->getArray("imports");
+      if (!imports) continue;
+      for (const auto &value : *imports) {
+        auto *item = value.getAsObject();
+        if (!item || string(*item, "symbol").empty()) { errs() << "malformed component import\n"; return false; }
+        std::string symbol = string(*item, "symbol");
+        const auto &candidates = owners[symbol];
+        if (candidates.empty()) {
+          native.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+            {"kind", "native_candidate_requires_counted_U_binding"}}); continue;
+        }
+        if (candidates.size() > 1) {
+          refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+            {"reason", "ambiguous_export_owner"}, {"candidates", array(candidates)}}); continue;
+        }
+        std::string exporter = *candidates.begin(), reason;
+        json::Object record;
+        if (!binding(*component, *item, *components.at(exporter), record, reason)) {
+          refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+            {"reason", reason}}); continue;
+        }
+        bindings.push_back(std::move(record)); importers[exporter].insert(ident);
+        if (ident != exporter) dependencies[ident].insert(exporter);
+      }
+    }
+    json::Array candidates;
+    for (const auto &[ident, members] : selected) {
+      unsigned codegen = 0, verified = 0;
+      for (const auto &member : members) { codegen += cohort.at(member).first; verified += cohort.at(member).second; }
+      auto *ownership = components.at(ident)->get("ownership");
+      candidates.push_back(json::Object{{"id", ident}, {"selected_cohort_members", array(members)},
+        {"all_members", *components.at(ident)->get("member_functions")},
+        {"ownership", ownership ? *ownership : json::Value(nullptr)},
+        {"per_function_compiled", codegen}, {"per_function_admitted", verified}});
+    }
+    json::Object reverse;
+    for (const auto &[ident, users] : importers) reverse[ident] = array(users);
+    size_t ambiguousCount = ambiguous.size(), unassignedCount = unassigned.size();
+    result = json::Object{{"schema", "ebpfos-component-link-plan-1"}, {"scope", "static diagnostic"},
+      {"components", std::move(candidates)}, {"ambiguous_members", std::move(ambiguous)},
+      {"unassigned_members", std::move(unassigned)}, {"bindings", std::move(bindings)},
+      {"refused_bindings", std::move(refused)}, {"native_candidates", std::move(native)},
+      {"dependency_order", loadOrder(dependencies)}, {"replacement_importers", std::move(reverse)},
+      {"summary", json::Object{{"cohort", cohort.size()}, {"uniquely_assigned", assigned},
+        {"ambiguous", ambiguousCount},
+        {"unassigned", unassignedCount}, {"selected_component_candidates", selected.size()},
+        {"per_function_compiled", compiled}, {"per_function_admitted", admitted}}}};
+    return true;
+  }
+  bool members(StringRef ident, std::set<std::string> &names) const {
+    auto found = components.find(ident.str());
+    if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
+    for (const auto &value : *found->second->getArray("member_functions")) names.insert(value.getAsString()->str());
+    return true;
+  }
+  bool write(StringRef path) const {
+    std::error_code ec;
+    raw_fd_ostream out(path, ec);
+    if (ec) { errs() << ec.message() << '\n'; return false; }
+    out << formatv("{0:2}\n", json::Value(json::Object(result)));
+    out.flush();
+    if (out.has_error()) { errs() << "plan write failed\n"; return false; }
+    outs() << formatv("{0}\n", *result.get("summary"));
+    return true;
+  }
+  bool annotate(Module &module, const std::set<std::string> &names) const {
+    LLVMContext &context = module.getContext();
+    bool hasImports = false;
+    for (const auto &value : *result.getArray("refused_bindings")) {
+      const auto &record = *value.getAsObject();
+      if (string(record, "importer") != Component) continue;
+      std::string symbol = string(record, "symbol");
+      auto *function = module.getFunction(symbol);
+      if (names.count(symbol) || !function || function->use_empty()) continue;
+      errs() << "component import refused: " << symbol << ": " << string(record, "reason") << '\n';
+      return false;
+    }
+    for (const auto &value : *result.getArray("bindings")) {
+      const auto &record = *value.getAsObject();
+      if (string(record, "importer") != Component) continue;
+      std::string symbol = string(record, "symbol");
+      auto *function = module.getFunction(symbol);
+      if (names.count(symbol) || !function || function->use_empty()) continue;
+      if (!function->isDeclaration()) { errs() << "component import retains body: " << symbol << '\n'; return false; }
+      // The L1 entry pass consumes this contract. Keep a typed unresolved
+      // declaration until then; never turn a resolved component into native.
+      std::string contract = formatv("{0}", value).str();
+      auto *metadata = MDNode::get(context, MDString::get(context, contract));
+      function->setMetadata("ebpfos.component.import", metadata);
+      hasImports = true;
+      for (User *user : function->users()) {
+        if (auto *call = dyn_cast<CallBase>(user)) {
+          if (call->getCalledOperand() == function) {
+            call->setMetadata("ebpfos.component.import", metadata);
+            for (auto kind : {Attribute::Memory, Attribute::NoSync,
+                              Attribute::NoFree, Attribute::Speculatable}) call->removeFnAttr(kind);
+          }
+        }
+      }
+    }
+    // Inferred native purity is invalid across a replaceable component call.
+    if (hasImports)
+      for (Function &function : module)
+        for (auto kind : {Attribute::Memory, Attribute::NoSync,
+                          Attribute::NoFree, Attribute::Speculatable}) function.removeFnAttr(kind);
+    module.getOrInsertNamedMetadata("ebpfos.component.id")->addOperand(
+      MDNode::get(context, MDString::get(context, Component)));
+    module.getOrInsertNamedMetadata("ebpfos.component.load")->addOperand(MDNode::get(context,
+      MDString::get(context, formatv("{0}", *result.get("dependency_order")).str())));
+    return true;
+  }
+};
 
 static bool scalarSignature(const Function &function) {
   if (function.isVarArg() || function.arg_size() > 5 ||
@@ -51,15 +385,40 @@ static bool scalarSignature(const Function &function) {
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if (Manifest.empty() && (!Coverage.empty() || !PlanOutput.empty() || !Component.empty())) {
+    errs() << "manifest required for coverage, plan-out or component\n"; return 1;
+  }
+  ComponentPlan plan;
+  if (!Manifest.empty()) {
+    if (!plan.read()) return 1;
+    std::string path = PlanOutput;
+    if (Input.empty() && path.empty()) path = Output;
+    if (!path.empty() && !plan.write(path)) return 1;
+    if (Input.empty()) {
+      if (path.empty()) { errs() << "plan-out required without input\n"; return 1; }
+      return 0;
+    }
+  }
+  if (Input.empty() || Output.empty() || Graph.empty() ||
+      (Members.empty() && Component.empty())) {
+    errs() << "IR linking requires input, out, graph and members or component\n"; return 1;
+  }
+  if (!Component.empty() && (!Members.empty() || !ComponentImports.empty())) {
+    errs() << "manifest component replaces members and component-imports files\n"; return 1;
+  }
   LLVMContext context;
   SMDiagnostic error;
   auto source = parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
-  std::ifstream list(Members);
-  if (!list) { errs() << "cannot read members\n"; return 1; }
   std::set<std::string> names;
   std::string name;
-  while (list >> name) names.insert(name);
+  if (!Component.empty()) {
+    if (!plan.members(Component, names)) return 1;
+  } else {
+    std::ifstream list(Members);
+    if (!list) { errs() << "cannot read members\n"; return 1; }
+    while (list >> name) names.insert(name);
+  }
   if (names.empty()) { errs() << "empty component\n"; return 1; }
   if (!Inventory.empty()) {
     std::error_code ec;
@@ -173,6 +532,7 @@ int main(int argc, char **argv) {
   auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) {
     return definitions.contains(value);
   });
+  if (!Component.empty() && !plan.annotate(*module, names)) return 1;
   if (!ComponentImports.empty()) {
     std::ifstream imports(ComponentImports);
     if (!imports) { errs() << "cannot read component imports\n"; return 1; }
@@ -217,7 +577,7 @@ int main(int argc, char **argv) {
   }
   for (const std::string &symbol : stubs) {
     Function *function = module->getFunction(symbol);
-    if (!function || function->isVarArg() ||
+    if (!function || function->getMetadata("ebpfos.component.import") || function->isVarArg() ||
         !(function->getReturnType()->isVoidTy() || function->getReturnType()->isIntegerTy())) {
       errs() << "unsupported import stub signature: " << symbol << '\n'; return 1;
     }
@@ -239,7 +599,8 @@ int main(int argc, char **argv) {
     std::string hex;
     while (addresses >> name >> hex) {
       Function *function = module->getFunction(name);
-      if (!function || !function->isDeclaration() || !typed.count(name)) continue;
+      if (!function || !function->isDeclaration() || !typed.count(name) ||
+          function->getMetadata("ebpfos.component.import")) continue;
       auto *original = source->getFunction(name);
       for (User *user : make_early_inc_range(function->users())) {
         auto *call = dyn_cast<CallInst>(user);
@@ -439,7 +800,8 @@ int main(int argc, char **argv) {
         auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
         if (callee && callee->isIntrinsic()) continue;
         graph << caller.getName() << '\t' << (callee ? callee->getName() : "?") << '\t'
-          << (!callee ? "indirect_or_machine" : callee->isDeclaration()
+          << (!callee ? "indirect_or_machine" : callee->getMetadata("ebpfos.component.import")
+                ? "component_entry_pending" : callee->isDeclaration()
                 ? "import_boundary" : stubs.count(callee->getName().str())
                 ? "compiled_import_stub" : "compiled_direct") << '\n';
       }

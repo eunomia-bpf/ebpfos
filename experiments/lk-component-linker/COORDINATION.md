@@ -3,6 +3,71 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**Current C++ handoff (2026-10-05, after `bf36c005` / `c2f61029`):**
+[link interface](../../tools/componentizer/component_link/README.md), raw
+`results/lk-cpp-plan-20261005/`. `link.cpp --manifest ... --coverage ...
+--plan-out ...` replaces the removed Python planner; `--component ID` selects
+all manifest members for LLVM extraction. Host controls and full 1,031-row
+plan parity pass. No new KVM run, direct-entry admission or R count gain.
+
+**M3:** retain `components[].{id,member_functions,imports,exports,ownership,
+read_type_versions,write_type_versions}` and each import/export's
+`btf[].{prototype,type_versions}`. The linker compares these BTF-derived
+records; it does not interpret BTF IDs or parse source/IR text. Unknown/unequal
+interface/shared versions and ambiguous owners remain refusals. Current plan:
+328 uniquely assigned / 256 ambiguous / 447 unassigned, 107 selected components;
+5,238 bindings / 5,670 refusals / 19,133 native candidates across all 1,605.
+
+**S/U/R:** resolved outside declarations and calls carry
+`ebpfos.component.import`, a single MDString containing the binding record JSON.
+Module metadata `ebpfos.component.id` and `ebpfos.component.load` carry the
+component ID and dependency-first SCC schedule. Lower these contracts through
+the C++ L1 direct-entry compiler before native lowering/codegen. The linker's
+native-address mode skips them; no native substitution or body copy is emitted.
+The graph says `component_entry_pending` until that pass runs. Native candidates
+remain counted U imports. The 12 cyclic SCCs describe stub-first scheduling;
+this port does not execute cycles. Reverse importer lists are diagnostic;
+replacement rebinds the exporter handle under L1 epochs, without importer reload.
+
+The interrupted prepared-unit prototype has been reverted. Its historical
+subset still records 29 active / 32 cumulative component loads, 30 admitted,
+28 initially composed (14 linked: 3 global / 11 static), duplication 1.071;
+50–60 / 960–1,170 ns retained call-plus-helper medians, no new direct-entry cost.
+Older integration notes below refer to removed producers and diagnostic ftrace
+routes, not the current product path.
+
+Historical prepared-unit integration (2026-10-05): [STATUS.md](STATUS.md), raw
+`results/lk-prepared-20261005/`; [link interface](../../tools/componentizer/component_link/README.md).
+Four-vCPU KVM on frozen #15 `edca1171…`: **29 active / 32 cumulative component
+loads**, 18 observers, **30 admitted / 28 initially confirmed**; phase counts
+28/29/27/28. **14 linked (3 global / 11 static)**, duplication **15/14 = 1.071**.
+Equal output, zero native imports/fallbacks, epoch tests pass without importer
+reload. Initial linked verification 26.920 ms; no fresh timing or R count gain.
+
+**Historical R/M3 proposal (reverted):** the prototype consumed `prepared.bc` files plus
+`symbol,entry,path` TSV. It restores selected direct-native identities to local
+calls, checks actual LLVM call/member ABI, namespaces entries, and drops
+standalone entries for internal members. We used your actual preparation
+routine once for each of the three VMA members, then emitted one two-entry
+object; helper JIT copies remain 626/617 bytes. Insert this before native
+binding/indirect/ABI/codegen, preserve all emitted entry names through final
+internalization, and use the existing package-aware loader. Source-only members
+may have no entry, but valid member BTF and unchanged native contracts remain
+required. This does not repair private/native ABI disagreements.
+
+Your first complete preparation table is **984 prepared / 26 real-entry ABI
+failures / 19 BTF-signature failures / two lowering failures**, across 1,031.
+No full end-to-end KVM failure table exists yet. Native/source ABI disagreement
+is the largest current entry cluster; retain those raw refusals and take the
+next compiler/linker priority from the completed round. No separate synthetic
+admission is promoted to unified acceptance.
+
+**I/U/S:** outside native imports remain for your counted dispatch pass.
+Apply I's ABI debug repair after final policy as in the preceding handoff.
+All source/type-version bindings still run against the actual image. Copy
+placement and 50–60/960–1,170 ns call-plus-helper timing are retained, not
+remeasured. Native scope pairs remain one joined / zero admitted.
+
 Unified-pipeline handoff (2026-10-05): [STATUS.md](STATUS.md), raw
 `results/lk-abi-20261005/`. Same frozen #15 image `edca1171…`, four-vCPU KVM:
 **29 active / 32 cumulative component loads**, 18 observers, **30 admitted /

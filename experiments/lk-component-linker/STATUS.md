@@ -1,9 +1,121 @@
 # LK component linker status (2026-10-05)
 
-Implemented source-IR component extraction, measured global/static member policy,
-real-argument multi-entry compilation, typed BPF imports through generated L1
-routes, and atomic package publication with stateless replacement and rollback.
-Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
+Current toolchain: C++ source-IR component extraction, manifest resolution and
+global/static member selection. Stock verifier semantics are unchanged. The
+KVM measurements below used the former generated-route/ftrace pipeline and
+remain historical diagnostics after `bf36c005` / `c2f61029`; they do not
+establish the new L1 direct-entry product path. The full linked cohort remains
+unfinished.
+
+## Manifest planning moved into the C++ linker (2026-10-05)
+
+`tools/componentizer/component_link/link.cpp` now owns the removed `plan.py`
+logic: member ownership/census joins, import/export symbol and BTF prototype
+matching, interface and shared read/write type-version checks, reverse
+dependencies and dependency-first Tarjan SCCs. It accepts JSON/gzip directly.
+`--component` selects all manifest members without a Python-generated list.
+The plan-only schema and diagnostics are preserved. Native candidates still
+require counted U binding; SCC schedules describe stub-first load/bind/publish,
+not an implemented runtime cycle or admission proof.
+
+IR imports with refused contracts stop linking. Resolved outside declarations
+and direct calls carry `ebpfos.component.import` binding-record metadata;
+component ID and the full SCC schedule are module metadata. No exporter body
+is copied. The linker's native-address pass skips resolved component imports,
+and its historical placeholder generator refuses them. They remain typed
+unresolved calls pending the C++ L1 entry compiler; no new direct-entry load,
+publication, actual-image BTF validation or epoch replacement is claimed here.
+Replacement's reverse dependency list is informational: L1 rebinds the
+exporter handle rather than reloading importers.
+
+Host checks on Clang/LLVM **18.1.3** pass: existing IR/linkage/layout fixtures,
+thirteen contract refusal controls, an SCC cycle, census-independent member
+retention and separation of component/native imports. A test-only in-memory
+oracle from the deleted planner's git history confirms **exact full-plan
+parity** for the same current M3 manifest and pinned cut census. No Python
+producer was restored; the ordinary tests are self-contained. Raw diagnostics:
+`results/lk-cpp-plan-20261005/`.
+
+On **1,031** rows, the retained census is **855 compiled / 140 admitted**.
+Planning assigns **328 uniquely / 256 ambiguously / 447 unassigned**, in **107**
+selected component candidates. The complete **1,605-component** manifest yields
+**5,238 bindings / 5,670 refusals / 19,133 native candidates**, with **1,272 SCCs,
+12 cyclic**. Every resolved dependency obeys the emitted order. These counts
+are neither new linked admissions nor composed gains.
+
+The interrupted prepared-unit C++ prototype and its proposed integration
+instructions were reverted because its preparation producers were removed.
+Its completed guest evidence below remains. **No new KVM run or call timing**
+in this planner port. Retained historical subset: **29 active / 32 cumulative
+component loads**, 18 observers, **30 admitted (14 linked: 3 global / 11 static)**,
+**28 initially confirmed composed** (28/29/27/28 across epochs), duplication
+**15/14 = 1.071**. Retained call-plus-helper medians **50–60 ns copied /
+960–1,170 ns L1** are not pure call cost or measurements of the new direct entry;
+S's different-path references remain **13.4–14.1 / 141–149 ns**. Paired native
+scopes: **one joined / zero admitted**, retained. Independent R running gain
+from this host-only port: **zero**.
+
+## Historical prepared-unit subset before the toolchain split (2026-10-05)
+
+An uncommitted C++ prepared-unit prototype consumed R's real-entry
+LLVM units before native address binding, indirect dispatch and ABI lowering.
+It promoted selected source identities for LLVM linking, namespaced the
+generated entries, retained one GPL marker and restored selected `direct-native`
+imports to ordinary member calls. It refused actual call/member type or calling
+convention mismatches. Outside imports retained their metadata for counted native
+lowering. Internal members had no independent entry requirement. This provided
+a component-link stage without extracting/recompiling Linux source a second
+time. That prototype was reverted after the Python preparation path was removed;
+the execution below predates that decision. Host controls covered two call
+sites/one callee definition, an internal member without an entry, native import
+retention and ABI mismatch refusals.
+
+R's actual preparation routine prepared `can_vma_merge_left`,
+`can_vma_merge_right` and `is_mergeable_anon_vma` once each, using matching
+thirty-provider accessors. The linker restores both helper imports, drops its
+standalone entry and emits one object containing two entry programs. The
+previously measured static policy is retained for all three source members.
+Each member appears once in LLVM IR; the helper is copied once into each loaded
+entry program. No kernel body, verifier analysis or budget changed.
+
+Four-vCPU/3-GiB KVM, Linux **7.1.8 #15**, Clang/LLVM **18.1.3**, frozen image
+`edca11712467dd8e910454b6f3c04a1e45f0b6ab7e0435c9821d39cb45aa8194`,
+composes that object with the ten other linked packages and sixteen R providers:
+
+- **29 active / 32 cumulative component loads**, plus **18 observer loads**;
+  **30 admitted**, including **14 linked (three global / eleven static)**.
+- **28 / 29 / 27 / 28** distinct source functions confirmed across initial,
+  replacement, stale refusal and rollback. All fourteen linked members execute
+  in every phase. Entry calls **801 / 932 / 855 / 895**; VMA entries receive
+  **30 / 18** calls each phase, with their internal helper observed.
+- Equal 32-byte output, zero fallbacks/native imports; epoch tests pass with
+  **zero importer reloads**. Initial linked verification **26.920 ms**, all
+  linked epoch loads **31.915 ms**; single observations, not a speedup claim.
+- **15 copies / duplication 1.071**, **4,331 source JIT bytes**. The VMA helper
+  remains two copies **626 + 617 = 1,243 bytes**, matching the prior path.
+
+Raw `results/lk-prepared-20261005/` contains prepared-unit records, restored
+call graph, compiler/driver logs, actual loaded layout and guest summaries.
+A final driver copy initially attempted an absent optional candidate contract;
+the emitted object and required interfaces were complete. That setup failure
+and correction remain recorded. Intermediate own IR/assembly was removed;
+prepared inputs and the final module remain in one reusable build directory.
+
+**Independent R running-count gain is zero.** Its unified first preparation
+table now covers all 1,031 roots: **984 prepared / 26 real-entry ABI failures /
+19 BTF-signature failures / two lowering failures**. It has not yet completed
+codegen and one all-accepted KVM round. The largest current entry cluster is
+source/native BTF ABI disagreement; this linker deliberately does not adapt
+those interfaces. The proposed Python finish-stage integration is superseded
+by C++ entry compilation and direct L1 publication.
+The current guest is a controlled matching-image subset, not that unified round.
+
+The retained comparison remains 14/14 linked versus 14/14 individual selected
+admissions. No fresh call timing: separate-image **50–60 ns copied /
+960–1,170 ns L1** call-plus-helper medians; S's different-path references are
+**13.4–14.1 / 141–149 ns**. Native scope pairs remain **one physically joined /
+zero admitted**, retained. Full linked-cohort execution and updated typed-import
+timing remain open.
 
 ## Compiler-private member ABI, unified-pipeline handoff (2026-10-05)
 
