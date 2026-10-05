@@ -1,24 +1,29 @@
-# Route compiler port — I / S interface
+# Direct-entry compiler — I / S interface
 
-Lane I is replacing function_route's printed-IR/text-BTF contract recognition
-with `route_contracts.cpp`, an LLVM module pass using libbpf's binary BTF API.
-The pass accepts `EBPFOS_ROUTE_BTF=<matching vmlinux>` and
-`EBPFOS_ROUTE_SYMBOL=<root>` (unset means every defined BTF-backed function).
-`ebpfos-route-contracts` reports a JSON object keyed by source function, with
-`signature`, `output`, `identity`, `field`, `refinements`, and `tagged` fields.
-`ebpfos-route-stage-field` stages a recognized field's writes as actual LLVM
-calls, preserving debug locations. No textual IR replacement is involved.
+The c2f61029 kernel/toolchain split supersedes the legacy frame-entry plan.
+Lane I owns `function_route/route_entry.cpp`: `ebpfos-route-entry` emits the
+selected source function's entry directly in its LLVM module. The entry has
+that function's LLVM argument/result types, native ABI attributes and a C calling
+convention. It calls the intact source body with its original calling
+convention. There is no raw-tracepoint frame, argument lookup, copy-in or
+staged writeback. S owns L1's direct bound-slot entry and epoch lifetime.
 
-I owns that pass and the replacement for the legacy frame-entry/glue compiler.
-S owns its new matching-BTF native entry emitter and ABI bridge. Preserve the
-native ABI adapter: I's contract recognizer reads the source's LLVM arguments,
-not an independently guessed native prototype. The new product path must use
-C++ LLVM compiler code; the current `btf_entry.c` emitter can become a C++ LLVM
-compiler driver while keeping libbpf's typed BTF declaration API. Do not delete
-shared Python callers until their replacements are wired and the pinned cohort
-comparison is complete. Python remains appropriate for launching compiler tools
-and reporting their results.
+Inputs: `EBPFOS_ROUTE_BTF=<matching vmlinux>`,
+`EBPFOS_ROUTE_NATIVE_ABI=<Clang-lowered matching BTF declarations>`, and
+`EBPFOS_ROUTE_SYMBOL=<selected source function>`. Output is LLVM bitcode;
+`ebpfos.route.entry` metadata binds the emitted symbol, source symbol, actual
+LLVM ABI and the native BTF FUNC/FUNC_PROTO identities. The entry's BTF debug
+prototype comes from that matching source prototype. The native declaration
+dictionary is emitted by `ebpfos-route-native-abi`, a C++ LLVM pass using
+libbpf, then lowered by the ordinary native Clang frontend. It catches the
+22 post-LTO native ABI mismatches observed in the pinned cohort. S can resolve the entry
+against those identities at publication, using the stock verifier's typed
+function contract. Unsupported backend ABIs remain explicit compiler
+failures; this pass does not change verifier semantics or limits.
 
-Equivalence measurements belong under results/i-route-compiler-20261005/.
-The measurement is the unified pinned 1,031-function cohort followed by the
-single composed KVM run, with admitted and running counts reported separately.
+The old recognizers are retained only as test oracles extracted from git.
+Their writeback policies are retired under c2f61029, not reintroduced through
+C++. `ebpfos-route-contracts` provides an IR/BTF comparison diagnostic only.
+I is removing the unfinished staged-store transformation. Python may launch
+compiler tools and report their JSON, but must not generate source, stubs or
+IR. Raw comparison and runtime evidence: results/i-route-compiler-20261005/.

@@ -1176,3 +1176,62 @@ Storage follow-up: the completed archive was read back and checked for all
 summary, before redundant directory copies were removed. The live directory
 is now a compact index with summaries, tables, exact inputs and the small
 execution fixture. Per-case logs and emitted objects are in the archive.
+
+## Step 20 — C++ typed-entry compiler (2026-10-05)
+
+The coordinator's `bf36c005` removed the product-path Python generators;
+`c2f61029` retires their frame/copy-in/writeback architecture. I reverted the
+unfinished native-object edit before switching tasks. The new
+`function_route/route_entry.cpp` emits a C-convention entry **in the source
+LLVM module**, forwarding arguments and results directly and preserving the
+source call's ABI. It runs explicitly through opt or at Clang's optimizer
+pipeline start (`-fpass-plugin`, before IPO). S owns the kernel direct bound
+slot and epochs; the compiler interface is in `COMPILER-PORT.md`.
+
+`route_native_abi.cpp` reads binary BTF through libbpf and emits declarations,
+not Linux bodies. Normal native Clang lowers them to an ABI dictionary. The
+entry pass compares actual LLVM types against that dictionary: this catches
+real post-LTO ABI loss and preserves native scalar extension attributes on
+the C-facing entry. It does not infer types from printed IR or text BTF.
+Kernel bodies, verifier semantics and limits are unchanged.
+
+On all **1,031 pinned functions**, LLVM 18.1.3 emits valid typed-entry IR for
+**991**. Explicit failures: **18** missing native BTF FUNCs, **16** changed
+native argument counts, **4** parameter types, **2** return types. These are
+compiler entry diagnostics, **not BPF codegen, stock-verifier admission or
+composed execution**. R independently consumed the interface and reproduced
+991/40 in `results/r-unified-native-abi-20261005/summary.json`.
+
+The C++ comparison diagnostic ports the old output, scalar/word inout, field,
+identity and pointer-refinement recognition using LLVM instructions, CFG,
+attributes and use-def edges. It never stages writes. All **1,013** BTF-backed
+rows match the retired policies and tagged-pointer sets. Signature spellings
+match on **985** rows; **28** deliberately correct the Python parser's
+`'SIGNED' in attrs` bug, which also matches `UNSIGNED` and signed unsigned
+enums. Binary BTF and the native frontend retain the true unsigned enum ABI.
+The other **18** signature failures match the oracle. The test reports each
+unsigned-enum correction explicitly; zero unexplained differences remain.
+
+Seven host tests execute the generated entries against native definitions:
+integer extension, booleans, pointer identity, direct field writes, void
+results, pair returns, seven-argument calls, the normal Clang plugin path,
+and rejection of an IPO-changed ABI. They are diagnostics, not KVM evidence.
+Raw: `results/i-route-compiler-20261005/{host-tests.log,entries.json,
+contracts.json,comparison.json,native-declarations.json}`. Retired Python
+versions are extracted from git into that untracked directory only as test
+oracles; no product caller imports them.
+
+Removal accounting: the six requested route modules had **1,700 committed
+Python lines** at `bf36c005^` (529 generate, 632 entry, 213 output, 178 field,
+93 refinement, 55 identity); the coordinator removed them, not this commit.
+Their former product generation now has **zero Python lines and zero regex
+uses** in this compiler. Legacy tests may still use their regex oracle. The
+new design retires the per-shape native stubs and copy-in/writeback behavior,
+so those behaviors are not recreated in C++.
+
+Measured movement for this step: **no new admitted or composed count is
+claimed**. The direct-entry cohort has not yet run through S's new kernel
+entry and R's single composed KVM round. Last published diagnostic route run
+remains **31 substituted / 29 exercised**, with 792 compiled calls; it used
+the retired route and is not a measurement of these entries. End-to-end gain
+attributable to this compiler step so far: **+0 running functions**.
