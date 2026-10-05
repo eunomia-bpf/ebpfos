@@ -42,6 +42,17 @@ static GlobalVariable *global(Module &module,Type *type,StringRef name,Constant 
   auto *value=new GlobalVariable(module,type,false,GlobalValue::ExternalLinkage,initial,name);
   value->setDSOLocal(true);return value;
 }
+// New functions do not inherit the frontend's target options. In particular,
+// kernel -mno-sse must also constrain the bridge's pointer checks; otherwise
+// vectorization can introduce an FPU instruction into an ordinary kernel call.
+static void nativeTarget(Function &generated,const Function &source) {
+  for (auto name:{"target-cpu","target-features","tune-cpu"}) {
+    auto attr=source.getFnAttribute(name);
+    if (attr.isValid()) generated.addFnAttr(attr);
+  }
+  for (auto kind:{Attribute::NoImplicitFloat,Attribute::NoRedZone})
+    if (source.hasFnAttribute(kind)) generated.addFnAttr(kind);
+}
 static bool service(ebpfos::BTF &btf,StringRef name,std::initializer_list<unsigned> kinds) {
   auto ids=btf.find(BTF_KIND_FUNC,name);
   if (ids.size()!=1) return false;
@@ -89,6 +100,7 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       auto *entry=module.getFunction(exportName->getString());
       auto *original=module.getFunction(logical->getString());
       if (!entry || !original || original->isDeclaration()) report_fatal_error("typed_binding_source_missing");
+      nativeTarget(*entry,*original);
       auto sourceName=logical->getString().str();auto suffix=ebpfos::digest(sourceName);
       auto *slot=global(module,pointer,"ebpfos_slot_"+suffix,ConstantPointerNull::get(pointer));
       auto *compiled=global(module,word,"ebpfos_compiled_"+suffix,ConstantInt::get(word,0));

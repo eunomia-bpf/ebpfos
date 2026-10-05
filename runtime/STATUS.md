@@ -24,8 +24,11 @@
   2. Duplicate weak/strong binding symbols; preserve weak linkage and merge
      identical registry metadata. Raw .../native-before-weak-linkage/.
   3. Linked four-vCPU guest exits QEMU zero before /init/F_GUEST_BEGIN.
-     Cause unestablished. Raw .../composed/guest-wire.log, failure-summary.json.
-- No further native retry/workaround under the three-blocker rule.
+     Resume diagnostic: SSE in generated pointer checks; native target
+     attributes were lost. Raw results/r-native-boot-20261005/guest-wire.log.
+- Resume: native binding pass now preserves source target CPU/features and
+  no-red-zone/no-implicit-float. Six host binding tests pass, including
+  four-pointer machine code without SIMD. Native rebuild pending.
 - Details/API: runtime/NATIVE-COHORT.md. Exact objects archived under
   .build/r-de109-route/unified/objects.tar.gz; shared units/ELFs retained for
   P/M2. Finished large logs compressed; redundant native source removed.

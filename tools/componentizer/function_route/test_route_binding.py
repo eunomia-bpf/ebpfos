@@ -36,6 +36,9 @@ __attribute__((noinline)) void effect(long n) { observed = n; }
 void compiled_effect(long n) { observed = n; }
 __attribute__((noinline)) int *pointer(int *p) { return p; }
 int *compiled_pointer(int *p) { return p; }
+__attribute__((noinline)) void four_pointers(void *a, void *b, void *c, void *d) {
+    observed = (uintptr_t)a + (uintptr_t)b + (uintptr_t)c + (uintptr_t)d;
+}
 struct pair { unsigned long first, second; };
 __attribute__((noinline)) struct pair aggregate(struct pair p) {
     p.first++; p.second--; return p;
@@ -166,6 +169,24 @@ class BindingTest(unittest.TestCase):
         oracle = getattr(lib, info['native_call'].replace('native_call', 'native_oracle'))
         oracle.argtypes, oracle.restype = [ctypes.c_long], ctypes.c_long
         self.assertEqual(oracle(1 << 40), (1 << 40) - 20)
+
+    def test_native_binding_preserves_kernel_target_options(self):
+        (self.work / 'kernel-cohort').write_text('four_pointers\n')
+        env = {**self.env, 'EBPFOS_ROUTE_COHORT': str(self.work / 'kernel-cohort'),
+               'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1'}
+        ir = self.work / 'kernel-target.bc'
+        run('clang', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-red-zone',
+            '-fpass-plugin=' + str(self.plugins / 'route_entry.so'),
+            '-fpass-plugin=' + str(self.plugins / 'route_binding.so'),
+            '-emit-llvm', '-c', self.work / 'source.c', '-o', ir, env=env)
+        obj = ir.with_suffix('.o')
+        run('llc', '-filetype=obj', ir, '-o', obj)
+        instructions = run('llvm-objdump', '-d', obj).stdout
+        # This shape previously vectorized the four NULL checks using xmm
+        # registers and faulted at early boot before kernel FPU setup.
+        self.assertNotIn('%xmm', instructions)
+        self.assertNotIn('%ymm', instructions)
+        self.assertNotIn('%zmm', instructions)
 
     def test_runtime_layout_uses_separate_btf_without_changing_source_role(self):
         # A bootstrap runtime has additional types and different source IDs.

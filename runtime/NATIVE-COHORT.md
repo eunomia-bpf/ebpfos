@@ -65,3 +65,21 @@ Shared loose cut/ELF inputs remain because P/M2 are using them. Large finished
 compiler logs are compressed individually. The redundant source snapshot and
 duplicate cut archive were removed; the native image/BTF remain in the reused
 build directory for diagnosis.
+
+## Early-boot diagnosis and native target fix, 2026-10-05
+
+On explicit resume, early serial logging of the same failed native image
+identified an invalid opcode in `insert_vmap_area_augment`'s generated
+bridge: LLVM vectorized its four pointer NULL checks with SSE, before
+kernel FPU setup. The binding pass had lost the frontend target features.
+It now propagates source target CPU/features/tuning, no-implicit-float and
+no-red-zone to both generated native functions. Source semantic attributes
+are still not copied to the effectful bridge.
+
+Six host binding tests pass, including optimized four-pointer machine code
+with no SIMD registers. Raw `results/r-native-boot-20261005/` contains the
+actual boot fault and host test log. This diagnoses the failed guest and
+checks code production; the fixed native image has not yet run. Latest
+completed counts remain 779 built / seven admitted / zero composed on the
+de109 cohort. The current c58 cohort has 1,016 functions and needs a fresh
+matching round.
