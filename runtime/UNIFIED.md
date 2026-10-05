@@ -9,7 +9,7 @@ The kernel/compiler split is [design.md](../docs/design.md#kernel-versus-toolcha
 A JSON configuration supplies:
 
 - `input`: pinned whole-kernel LLVM bitcode.
-- `cohort`: TSV with a `function` column (the canonical 1,031 names).
+- `cohort`: TSV with a `function` column from the published canonical pin.
 - `btf`: the matching native ELF/BTF.
 - `splitter`, `native_addresses`, `native_btf_functions`: U's C++ native cut
   executable and its matching-image inputs; optional `split_args` adds its
@@ -225,6 +225,22 @@ calls / zero fallbacks**, identical BusyBox output:
 counts and the retired probe census are not unified acceptance results.
 
 ## Preparing the C++ recipe
+
+Preparation reads `experiments/m2-busybox-set/canonical.json` by default.
+Image, IR, BTF, KOperation IDs, feature bits and libbpf paths come from that
+manifest. It copies the cohort TSV into the compiler directory before the
+round starts. `--canonical-manifest` selects another published pin;
+`--canonical` is an explicit diagnostic directory override. A compiler rule
+table can be supplied with `--p-table`; it contains assembly classifications,
+not image-specific BTF IDs. The new de109 pin does not publish that table,
+so this round explicitly uses the retained f696 compiler table.
+
+The C++ `native_symbols.cpp` inventories the pin's `System.map`. It excludes
+assembly constants and ambiguous names, retaining unique callable/storage
+symbols, including zero-valued per-CPU storage. It never chooses one address
+from conflicting definitions. All cut, dispatch and global-storage passes
+consume this same inventory. No source, IR or ELF is parsed or rewritten by
+the Python preparation driver.
 
 `prepare_unified.py` copies complete committed C++ files and headers, builds
 the plugins with LLVM and libbpf, and writes an orchestration configuration.

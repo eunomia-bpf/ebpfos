@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,28 @@ PASSES = {
     'route_globals': 'function_route/route_globals.cpp',
     'btf_types': 'btf_type_pass.cpp',
 }
+
+
+def canonical_inputs(args, build):
+    """Snapshot the published cohort; take image-specific inputs from its pin."""
+    manifest = json.loads(args.canonical_manifest.read_text())
+    canonical = args.canonical.resolve() if args.canonical else Path(manifest['image']).parent
+    def pinned(key, filename):
+        return str(canonical / filename) if args.canonical else manifest[key]
+    cohort = args.cohort or args.canonical_manifest.parent / manifest['functions']
+    snapshot = build / 'cohort.tsv'
+    shutil.copy2(cohort, snapshot)
+    return {
+        'input': pinned('ir', 'linked-ir.bc'), 'btf': pinned('vmlinux', 'vmlinux'),
+        'cohort': str(snapshot),
+        'native_addresses': pinned('native_addresses', 'native-addresses.tsv'),
+        'kop_ids': pinned('koperation_ids', 'koperation-ids.tsv'),
+        'features': pinned('feature_bits', 'feature-bits.tsv'),
+        'image': pinned('image', 'image.bzImage'),
+        'libbpf_static': pinned('libbpf_static', 'libbpf-current-cc0b.a'),
+        'p_table': str(args.p_table.resolve()) if args.p_table else str(canonical / 'p-source-table.tsv'),
+        'system_map': pinned('system_map', 'System.map'),
+    }
 
 
 def prepare(args):
@@ -57,20 +80,29 @@ def prepare(args):
                             build / (name + '.cpp'), '-o', build / (name + '.so'),
                             *flags, *extra, '-Wl,-z,defs'], stdout=log, stderr=log, check=True)
     plugin = lambda name: str(build / (name + '.so'))
-    canonical = args.canonical.resolve()
+    inputs = canonical_inputs(args, build)
+    copy('runtime/native_symbols.cpp', 'native_symbols.cpp')
+    with (build / 'native-symbols-build.log').open('w') as log:
+        subprocess.run(['nice', '-n', '10', 'clang++', '-std=c++17', '-O2',
+                        build / 'native_symbols.cpp', '-o', build / 'native-symbols'],
+                       stdout=log, stderr=log, check=True)
+    inputs['native_addresses'] = str(build / 'native-addresses.tsv')
+    with (build / 'native-symbols.log').open('w') as log:
+        subprocess.run([build / 'native-symbols', inputs['system_map'],
+                        inputs['native_addresses']], stdout=log, stderr=log, check=True)
     cfg = {
         'entry_mode': args.entry_mode,
-        'input': str(canonical / 'linked-ir.bc'), 'btf': str(canonical / 'vmlinux'),
-        'cohort': str(args.cohort.resolve()), 'jobs': args.jobs,
+        'input': inputs['input'], 'btf': inputs['btf'],
+        'cohort': inputs['cohort'], 'jobs': args.jobs,
         'entry_plugin': plugin('route_entry'), 'native_abi_plugin': plugin('route_native_abi'),
         'splitter': str(args.splitter.resolve()) if args.splitter else None,
-        'native_addresses': str(canonical / 'native-addresses.tsv'),
+        'native_addresses': inputs['native_addresses'],
         'native_btf_functions': str(args.native_btf_functions.resolve()),
-        'kop_ids': str(canonical / 'koperation-ids-complete.tsv'),
-        'env': {'P_X86_TABLE': str(canonical / 'p-source-table.tsv'),
-                'U_SECTION_FEATURES': str(canonical / 'feature-bits.tsv'),
-                'EBPFOS_NATIVE_ADDRESSES': str(canonical / 'native-addresses.tsv'),
-                'EBPFOS_TYPE_BTF': str(canonical / 'vmlinux')},
+        'kop_ids': inputs['kop_ids'],
+        'env': {'P_X86_TABLE': inputs['p_table'],
+                'U_SECTION_FEATURES': inputs['features'],
+                'EBPFOS_NATIVE_ADDRESSES': inputs['native_addresses'],
+                'EBPFOS_TYPE_BTF': inputs['btf']},
         'lowering': {name: plugin(name) for name in ('sections', 'machine', 'lifter')},
         'whole_steps': [{'plugins': [plugin('indirect')], 'passes': 'ebpfos-indirect-candidates,verify'}],
         'pre_entry_steps': [{'stage': 'lower', 'plugins': [plugin('btf_types')],
@@ -104,8 +136,8 @@ def prepare(args):
         cfg['steps'][-1]['args'] = ['-internalize-public-api-list='
                                    'ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls']
         cfg['load_command'] = ['python3', str(ROOT / 'runtime/run_unified_load.py'),
-                               '--image', str(canonical / 'image.bzImage'),
-                               '--libbpf', str(canonical / 'libbpf-current-cc0b.a'),
+                               '--image', inputs['image'], '--component',
+                               '--libbpf', inputs['libbpf_static'],
                                '--work', str(build / 'load-guest')]
     if args.build_cut_authority:
         if not program_type:
@@ -163,8 +195,11 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--splitter', type=Path)
     parser.add_argument('--native-btf-functions', type=Path, required=True)
-    parser.add_argument('--cohort', type=Path, default=ROOT / 'experiments/m2-busybox-set/canonical-executed.tsv')
-    parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261004-f696333e3'))
+    parser.add_argument('--cohort', type=Path)
+    parser.add_argument('--canonical', type=Path, help='explicit diagnostic input directory')
+    parser.add_argument('--canonical-manifest', type=Path,
+                        default=ROOT / 'experiments/m2-busybox-set/canonical.json')
+    parser.add_argument('--p-table', type=Path, help='compiler rule table (contains no image BTF IDs)')
     parser.add_argument('--libbpf', type=Path, default=ROOT / '.build/libbpf-syscall-probe/build')
     parser.add_argument('--revision', default='HEAD')
     parser.add_argument('--entry-mode', choices=('slot', 'native', 'typed-export'), default='native',

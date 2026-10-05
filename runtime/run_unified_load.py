@@ -27,6 +27,8 @@ def main():
     parser.add_argument('--build', type=Path, default=os.environ.get('UNIFIED_BUILD_TABLE'))
     parser.add_argument('--out', type=Path, default=os.environ.get('UNIFIED_OUT'))
     parser.add_argument('--object-archive', type=Path)
+    parser.add_argument('--component', action='store_true',
+                        help='load component FENTRY without the sleepable flag')
     args = parser.parse_args()
     if args.build is None or args.out is None:
         parser.error('--build and --out (or unified environment) are required')
@@ -54,11 +56,13 @@ def main():
     shutil.copy2('/bin/busybox', root / 'bin/busybox')
     (root / 'bin/sh').symlink_to('busybox')
     (root / 'hello').write_text('hello from the initramfs\n')
+    if args.component:
+        (root / 'component-load').touch()
     shutil.copy2(ROOT / 'runtime/unified-load-init.sh', root / 'init')
     (root / 'init').chmod(0o755)
     run(['gcc', '-O2', '-Wall', '-I', str(ROOT / 'kernel/tools/include/uapi'),
          '-I', str(ROOT / 'kernel/tools/lib'), '-o', str(root / 'f-load'),
-         str(ROOT / 'experiments/f-per-function/load.c'), str(args.libbpf.resolve()),
+         str(ROOT / 'experiments/m2-busybox-set/stock-load.c'), str(args.libbpf.resolve()),
          '-lelf', '-lz', '-lzstd'], out / 'loader-build.log')
     for line in subprocess.check_output(['ldd', str(root / 'f-load')], text=True).splitlines():
         for token in line.split():
@@ -110,7 +114,8 @@ def main():
                'compiled_calls': 0, 'fallbacks': 0,
                'typed_lease_present': 'UNIFIED_TYPED_LEASE present' in decoded,
                'native_control_equal': 'before=0 after=0 equality=0 bound=0' in decoded,
-               'note': 'Stock FENTRY load without attach or component flag. No native bindings installed; '
+               'component': args.component,
+               'note': 'Stock FENTRY load without attach. No native bindings installed; '
                        'zero bound calls/fallbacks and native control equality are not composed execution.'}
     (out / 'load-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)

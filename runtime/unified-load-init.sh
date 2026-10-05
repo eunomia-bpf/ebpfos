@@ -6,6 +6,8 @@ busybox mount -t sysfs sysfs /sys
 busybox mount -t devtmpfs devtmpfs /dev
 echo F_GUEST_BEGIN
 busybox uname -a
+busybox dmesg | busybox grep 'smp: Brought up'
+if [ -e /component-load ]; then export E1_COMPONENT=1; fi
 busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/native.out
 native_status=$?
 if busybox grep -q ' ebpfos_component_typed_enter$' /proc/kallsyms; then
