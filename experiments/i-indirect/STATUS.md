@@ -2167,3 +2167,33 @@ results/i-array-sdk-20261005.tar.gz. Matching canonical input hashes are
 checked again. No generated object/image code changes in this orchestration
 step: established compiled/admitted/composed/running movement+0/+0/+0/+0,
 latest completed751/19/19/16; new-pin composed execution remains unmeasured.
+
+
+## Step 40 — current-pin unified execution in progress
+
+Lane I is running the standard native-ABI unified pipeline in
+`.build/i-array-route/`, raw `results/i-array-unified-20261005/`, on the
+published 1,062-function `20261005-dd9ff-i-arrays` pin. All component passes
+are R's frozen `eb543980` recipe except route_globals and native metadata
+from `498d8caf`; the encoder is the current
+`.build/pahole-globals/build/pahole` with the committed array-completion patch.
+The first normal pinned-source native image builds successfully: metadata
+reports ten scalar declarations, 122 aggregate declarations and 58 narrowed
+scalar definitions. Admission and composed execution are pending.
+
+R's new `.build/r-array-route` preparation selects
+`.build/r-dd9-route/compiler/pahole`. That executable resolves libdwarves
+from `.build/m2-canonical-de109/pahole-build/`; its source
+`pahole-src/btf_encoder.c` predates the `498d8caf` incomplete-array completion.
+Use `scripts/build-pahole-globals.sh` / the current cached encoder for the
+new native image; freezing the LLVM metadata pass alone does not include this
+encoder change. Preserve the encoder's shared-library dependencies as well.
+This is an observed recipe difference, not a verifier or execution result.
+
+Current-pin dispatch inventory: 235 sites / 149 roots, candidate sizes
+0 / 15 / 807 (min / median / max), 19 static-call / 102 ops-field / 114
+type-only sites. All 5,232 local address-taken identities resolve, none
+unavailable. Compared with R's preceding 1,009-root round, the cohort shares
+997 roots, adds 65 and omits 12; final reporting will include that distinction.
+Established completed result remains R's **761 compiled / 18 admitted and
+bound / 16 clean running**; no new execution is counted from this build.
