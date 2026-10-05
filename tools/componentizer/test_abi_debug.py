@@ -71,6 +71,8 @@ __attribute__((noinline)) long original_global(long x) {
     struct local { long value; struct local *next; };
     static volatile struct local state = {11, 0};
     volatile struct local scratch = {x, 0};
+    for (unsigned i = 0; i < (unsigned long)x % 4; ++i)
+        scratch.value += i;
     return inherited_local(scratch.value) + state.value;
 }
 static __attribute__((noinline)) struct pair pair_result(long x) {

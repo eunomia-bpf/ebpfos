@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Describe generated ABI parameters so LLVM emits valid defined-function BTF.
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallBitVector.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -10,7 +11,6 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/raw_ostream.h"
-#include "llvm/ADT/DenseMap.h"
 
 using namespace llvm;
 namespace {
@@ -57,6 +57,17 @@ public:
       if (scope != label->getScope())
         result = DILabel::get(context, scope, label->getName(), label->getFile(),
                               label->getLine());
+    } else if (auto *tuple = dyn_cast<MDTuple>(node)) {
+      // Loop attachments contain source locations and can refer to themselves.
+      // Cache the replacement before descending; source DI types remain shared.
+      SmallVector<Metadata *, 8> operands;
+      for (const MDOperand &operand : tuple->operands())
+        operands.push_back(operand.get());
+      auto *replacement = MDTuple::getDistinct(context, operands);
+      mapped[node] = replacement;
+      for (unsigned index = 0; index < operands.size(); ++index)
+        replacement->replaceOperandWith(index, map(operands[index]));
+      result = replacement;
     }
     mapped[node] = result;
     return result;
@@ -93,6 +104,8 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
         for (Instruction &instruction : instructions(function)) {
           if (auto location = instruction.getDebugLoc())
             instruction.setDebugLoc(DebugLoc(cast<DILocation>(scopes.map(location.get()))));
+          if (auto *loop = instruction.getMetadata(LLVMContext::MD_loop))
+            instruction.setMetadata(LLVMContext::MD_loop, cast<MDNode>(scopes.map(loop)));
           if (auto *variable = dyn_cast<DbgVariableIntrinsic>(&instruction))
             variable->setVariable(cast<DILocalVariable>(scopes.map(variable->getVariable())));
           else if (auto *label = dyn_cast<DbgLabelInst>(&instruction))
