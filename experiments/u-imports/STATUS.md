@@ -30,6 +30,11 @@
   have no admitted-provider edge in the recorded direct-call targets.
 - TSC effect c775e673d: paired four-vCPU load ordinary denied both,
   component denied→admitted. Raw: `results/u-tsc-20261005.tar.gz`.
-- Next: typed effect/lifetime contracts for remaining native imports;
-  enclosing-allocation proof for embedded-container accesses. Re-run the
-  1,062-root matching set after its unified recipe is frozen.
+- Pushed kernel `76bbaaea4`: Clang preserves the existing context
+  acquire/release annotations as BTF FUNC tags. Pinned pahole 1.31 and
+  libbpf read all three tested effect tags; raw host evidence is
+  `results/u-effect-tags-20261005.tar.gz`. No KVM admission claim yet;
+  the latest 1,062-root result stays 791/21/18 (change 0/0/0).
+- Next: generate paired typed wrappers from BTF effect tags in C++, register
+  them in the image, then run the matching set and count permission/offset
+  failures. Keep stock verifier limits unchanged.
