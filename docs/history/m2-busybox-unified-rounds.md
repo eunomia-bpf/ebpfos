@@ -201,3 +201,28 @@ compiled-call share and divergence remain unmeasured.
 `results/m2-unified-removal-followup-20261005/report-tests.log`.
 Comparison assertions: `results/m2-unified-removal-followup-20261005/comparison.log`.
 
+## a7184ead9666
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| codegen | <inline asm>:1:2: error: invalid register/token name (38); call_argument_limit (29); native_entry_stack_arguments (23); … | 209 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (2) | 2 |
+| Pending guest | Compiler candidate; no guest outcome | 778 |
+
+Compiler checkpoint `a7184ead9666`; raw `results/m2-unified-loop-followup-20261005/i-combined/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-removal-followup-20261005/r-preserved/report`: compiler candidates 778 → 778 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-loop-followup-20261005/i-combined/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-loop-followup-20261005/i-combined/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-loop-followup-20261005/i-combined/report/summary.json`, `results/m2-unified-loop-followup-20261005/i-combined/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+This completed I arm is a replication of the R combined result, not a
+measurement of the later P/U changes. All 1,031 canonical rows have known
+compiler outcomes; there are zero candidate gains/losses and zero changed
+normalized first outcomes. No guest runner was configured. Comparison
+assertions: `results/m2-unified-loop-followup-20261005/comparison.log`.
+

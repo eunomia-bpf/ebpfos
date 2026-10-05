@@ -119,3 +119,9 @@ recorded result tables; no deleted generator is restored, copied or called.
 The new `runtime/prepare_unified.py` draft copies complete committed C++ files,
 invokes their compiler builds and writes a JSON orchestration recipe. It does
 not interpret or rewrite source/IR and is not a restored code generator.
+
+The completed I combined round and its initial follow-up snapshot at
+`a7184ead` both find **0/82** restored paths. Raw:
+`results/m2-unified-loop-followup-20261005/{python-start,i-combined/report/python}/`.
+The measurement compares frozen canonical result tables only. No deleted
+generator is restored or invoked for this replication.
