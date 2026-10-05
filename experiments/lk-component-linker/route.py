@@ -65,6 +65,10 @@ def main():
                         help="ABI lowering plugin (default: cut's abi.so)")
     parser.add_argument("--lower-wide-arithmetic", action="store_true",
                         help="apply R's generic wide multiply comparison/shift rules")
+    parser.add_argument("--join-scopes", action="store_true",
+                        help="report explicit cross-function scope pairs and keep caller-held members static")
+    parser.add_argument("--scope-pairs", type=Path,
+                        help="native scope inventory; add paired partners as internal members")
     parser.add_argument("--bpftool", type=Path, default=ROOT / ".build/tools/s-bpftool/bpftool")
     parser.add_argument("--native-addresses", type=Path,
                         help="addresses for the loading image (default: canonical snapshot)")
@@ -80,19 +84,29 @@ def main():
     for name in ("component.o", "entries.tsv", "members.tsv", "timings.tsv"):
         (args.out / name).unlink(missing_ok=True)
     members = sorted(set(args.members.read_text().split()))
+    requested_members = set(members)
+    planned_pairs = []
+    if args.scope_pairs:
+        with args.scope_pairs.open() as pairs:
+            planned_pairs = [r for r in csv.DictReader(pairs, delimiter='\t') if r['entry'] in requested_members]
+        members = sorted(requested_members | {r[k] for r in planned_pairs for k in ('open_function','close_function')})
+        args.join_scopes = True
+    source_members = work / 'source-members.txt'
+    source_members.write_text('\n'.join(members) + '\n')
     static_members = set(args.static_members.read_text().split()) if args.static_members else set()
     if not static_members <= set(members):
         raise ValueError("static members outside selected component")
-    exports = sorted(set(args.exports.read_text().split())) if args.exports else members
+    exports = sorted(set(args.exports.read_text().split())) if args.exports else sorted(requested_members)
     if args.derive_exports:
         subprocess.run([str(ROOT / '.build/lk-component-linker/link'), '--input',
-                        str(args.canonical / 'linked-ir.bc'), '--members', str(args.members.resolve()),
+                        str(args.canonical / 'linked-ir.bc'), '--members', str(source_members.resolve()),
                         '--out', str(work / 'unused.bc'), '--graph', str(work / 'unused.tsv'),
                         '--inventory', str(args.out / 'entry-census.tsv')], check=True)
         with (args.out / 'entry-census.tsv').open() as census:
             exports = [r['function'] for r in csv.DictReader(census, delimiter='\t')
-                       if r['external_linkage'] == '1' or r['address_taken'] == '1'
-                       or r['outside_callers'] or not r['inside_callers']]
+                       if r['function'] in requested_members and
+                       (r['external_linkage'] == '1' or r['address_taken'] == '1'
+                        or r['outside_callers'] or not r['inside_callers'])]
     if not exports or not set(exports) <= set(members):
         raise ValueError('component entries must be nonempty selected members')
     if args.component:
@@ -165,7 +179,7 @@ def main():
             "-passes=" + passes + ",verify", work / source, "-o", work / (name + ".bc"))
 
     run("extract", ROOT / ".build/lk-component-linker/link", "--input",
-        args.canonical / "linked-ir.bc", "--members", args.members.resolve(),
+        args.canonical / "linked-ir.bc", "--members", source_members.resolve(),
         "--native-addresses", native_addresses.resolve(),
         "--native-btf-functions", (args.cut / "native-btf-functions.txt").resolve(),
         *import_options,
@@ -250,9 +264,23 @@ def main():
         static_members | (all_functions - set(members)))) + "\n")
     run("policy", ROOT / ".build/lk-component-linker/link", "--input", work / "abi.bc",
         "--members", work / "all-members.txt", "--static-members", work / "static-members.txt",
+        *(["--scope-joins", args.out.resolve() / "scope-joins.tsv"] if args.join_scopes else []),
         *[arg for entry in entries for arg in ("--entry", entry)], "--entry-debug",
         "--out", work / "component.bc", "--graph", args.out.resolve() / "calls.tsv",
         "--layout", args.out.resolve() / "layout.tsv")
+    if args.join_scopes:
+        with (args.out / 'layout.tsv').open() as layout:
+            layout_rows = list(csv.DictReader(layout, delimiter='\t'))
+            static_members |= {r['function'] for r in layout_rows
+                               if r['policy'] == 'static' and r['function'] in members}
+        reachable = {r['function']: set(r['entry_users'].split(',')) for r in layout_rows}
+        joined = [dict(pair, program=entry) for pair in planned_pairs
+                  for entry in reachable.get(pair['entry'], set()) &
+                  reachable.get(pair['open_function'], set()) & reachable.get(pair['close_function'], set())]
+        (args.out / 'scope-placement.json').write_text(json.dumps({
+            'planned_pairs': planned_pairs, 'joined_program_instances': joined,
+            'limit': 'physical same-program placement; admission and balanced execution not established',
+        }, indent=2) + '\n')
     try:
         run("codegen", "llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
             work / "component.bc", "-o", args.out.resolve() / "component.o")

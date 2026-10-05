@@ -43,8 +43,8 @@ static void program_info(struct bpf_program *program, const char *path)
     if (bpf_obj_get_info_by_fd(fd, &info, &size)) fail("function info");
     struct btf *btf = btf__load_from_kernel_by_id(header.btf_id);
     if (!btf || libbpf_get_error(btf)) fail("kernel BTF");
-    printf("LK_PROGRAM path=%s entry=%s id=%u btf_id=%u functions=%u jited_bytes=%u\n",
-           path, bpf_program__name(program), header.id, header.btf_id, info.nr_func_info,
+    printf("LK_PROGRAM path=%s entry=%s type=%u id=%u btf_id=%u functions=%u jited_bytes=%u\n",
+           path, bpf_program__name(program), header.type, header.id, header.btf_id, info.nr_func_info,
            header.jited_prog_len);
     for (unsigned i = 0; i < info.nr_func_info; i++) {
         const struct btf_type *type = btf__type_by_id(btf, functions[i].type_id);

@@ -107,7 +107,8 @@ def main():
     with (args.out / 'members.tsv').open('w') as table:
         writer = csv.DictWriter(table, fieldnames=('symbol', 'policy'), delimiter='\t')
         writer.writeheader(); writer.writerows(members)
-    for name in ('interfaces.json', 'component-contract.json', 'component-imports.json', 'timings.tsv'):
+    for name in ('interfaces.json', 'component-contract.json', 'component-imports.json', 'timings.tsv',
+                 'scope-joins.tsv', 'scope-placement.json'):
         path = args.entries.parent / name
         if path.exists() and path.resolve() != (args.out / name).resolve():
             shutil.copyfile(path, args.out / name)

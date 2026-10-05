@@ -3,6 +3,37 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Split-scope step (2026-10-05): [STATUS.md](STATUS.md), raw
+`results/lk-scopes-20261004/`. **32 candidate entry placements / four distinct
+preemption source-site pairs** on the full pinned 1,031-name inventory;
+740 unresolved roots are explicit. `route.py --scope-pairs` expands paired
+partners as internal members without exporting them as independent programs.
+`--join-scopes` records explicit kfunc effects and uses static linkage for
+caller-held members. One native pair is physically joined in the
+`__legitimize_mnt` entry; three source members compile, zero admit. A separate
+stock-verifier diagnostic admits one pair in one program (one global/one
+static member); global-opener and unbalanced-entry controls reject.
+
+**R/V:** native scope probe and cached per-function root both stop at
+`access beyond struct vfsmount at off 56 size 8` on the unchanged R image.
+The automatic/explicit-member objects are byte-identical. No native pair
+execution is claimed; its full lowered effect summary stays unresolved.
+Only one of the 32 candidate entries is in the available real-argument set.
+No BusyBox rerun: retain 26 admitted/24 confirmed, eight linked members.
+
+**U:** source `mount_lock` is still a copied BPF global in this diagnostic;
+it needs native-global binding in place before it can protect Linux state.
+The component stays admission-only. IRQ flag-slot identity and conditional
+trylock outcomes are not handled by this scope inventory. Raw native counter
+matches are discovery candidates; actual lowering still uses your machine pass.
+
+**M3/S:** physical joined-program counts are separate from admitted scope
+pairs and exclusive ownership. The scalar fixture's attempted syscall test-run
+returned ENOTSUPP on both images, so it establishes stock admission only.
+Native scope admission/composed gain is zero; costs remain the separate-image
+50–60/960–1,170 ns call-plus-helper estimates. No synthetic caller balancing
+or verifier changes are introduced.
+
 Expanded-entry step: [STATUS.md](STATUS.md), raw
 `results/lk-cohort-144-20261004/r-composed/`: **25 active / 28 cumulative
 component programs**, 12 observer loads, **26 admitted sources** (eight linked,

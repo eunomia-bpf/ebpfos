@@ -15,6 +15,7 @@
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
 #include "llvm/Passes/PassBuilder.h"
+#include "scopes.h"
 #include <fstream>
 #include <map>
 #include <set>
@@ -35,6 +36,7 @@ static cl::opt<std::string> Inventory("inventory", cl::init(""));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
+static cl::opt<std::string> ScopeJoins("scope-joins", cl::init(""));
 
 static bool scalarSignature(const Function &function) {
   if (function.isVarArg() || function.arg_size() > 5 ||
@@ -253,6 +255,25 @@ int main(int argc, char **argv) {
     }
   }
   module->setModuleInlineAsm(""); // Native registration asm has no function owner.
+  if (!ScopeJoins.empty()) {
+    component_scopes::Analysis scopes(*module);
+    std::error_code ec;
+    raw_fd_ostream report(ScopeJoins, ec);
+    if (ec) { errs() << ec.message() << '\n'; return 1; }
+    report << "entry\tscope\topen_function\topen_site\tclose_function\tclose_site\n";
+    unsigned joins = 0;
+    for (const std::string &entry : entries) {
+      auto effect = scopes.function(module->getFunction(entry));
+      if (!effect || !effect->balanced()) continue;
+      for (const auto &pair : effect->pairs) { report << entry << '\t' << pair << '\n'; ++joins; }
+    }
+    for (Function &function : *module) {
+      if (function.isDeclaration() || entries.count(function.getName().str())) continue;
+      auto effect = scopes.function(&function);
+      if (effect && !effect->balanced()) statics.insert(function.getName().str());
+    }
+    errs() << "LK_SCOPE_JOINS instances=" << joins << " analysis=explicit-kfunc-placement-only\n";
+  }
   for (StringRef used : {"llvm.used", "llvm.compiler.used"})
     if (auto *global = module->getGlobalVariable(used, true)) global->eraseFromParent();
   if (EntryDebug) {

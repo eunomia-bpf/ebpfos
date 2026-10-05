@@ -5,6 +5,72 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Split-scope placement (2026-10-05)
+
+`route.py --scope-pairs FILE` adds an entry's discovered opener/closer as
+internal members before native-import lowering. It preserves the requested
+entry interface and source bodies. `--join-scopes` records explicit stock
+preemption/RCU kfunc effects and gives caller-held members static linkage.
+Balanced members retain global linkage; unresolved effects remain unresolved.
+`scope-placement.json` counts actual same-program membership separately from
+`scope-joins.tsv`'s resolved explicit-effect pairs. Neither analysis is a
+verifier or a lock/lifetime proof; native imports may have unmodelled effects.
+
+On the full pinned native IR, `scope_inventory.cpp` finds **32 candidate entry
+placements / 4 distinct preemption source-site pairs** among 1,031 roots.
+**281** roots have balanced modelled effects (including no explicit effects),
+**10** need caller-held effects and **740** are unresolved: cycles or unequal
+return effects are not inferred away. Native counter forms are discovery
+candidates only; the existing machine compiler still validates their lowering.
+IRQ flag-slot identity, native RCU idioms and conditional trylock outcomes are
+not covered by this inventory. Only `__legitimize_mnt` among the candidate
+entries has a current R real-argument entry.
+
+Automatic expansion of that root joins **one native candidate pair in one
+entry program**: `__legitimize_mnt`, `_raw_spin_lock`, `_raw_spin_unlock`.
+All **3/3** source members compile, requested policy **1 global / 2 static**.
+The automatic and explicit-member objects are byte-identical. Four-vCPU KVM
+on R's unchanged `4deace95…` image, Linux 7.1.8 #14 and LLVM/Clang 18.1.3,
+admits **0/3** members / **0 native scope pairs**; the sole entry fails
+`access beyond struct vfsmount at off 56 size 8`, verification **0.931 ms**.
+R's cached per-function root also fails that bounds check (**7.744 ms**, one
+observation). No programs from this one-entry object are admitted.
+
+The lowered root's full explicit-effect summary is unresolved, so no resolved
+native pair is claimed from that summary. The source lock global `mount_lock`
+also remains copied into a BPF map: this object cannot replace Linux's shared
+lock until U's native-global binding preserves it in place. The object is
+admission-only and is never published or executed. The candidate pair count
+is physical compilation placement, not admitted locking behavior.
+
+A separate scalar diagnostic demonstrates the stock-verifier mechanism:
+one program, two members, **one global / one static**, **one cross-function
+preemption pair admitted**, two body copies / duplication **1.0**, **1.250 ms**
+verification. Making the opener global instead fails with `unmatched attempt
+to enable preemption`; publishing an unbalanced entry fails with
+`BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed
+region`. Source operations and bodies stay intact; no synthetic balancing,
+inlining, verifier change or budget increase is used. Host tests also cover
+explicit RCU pairs and refuse to infer balanced unequal exits.
+
+Attempted ordinary syscall test-run of the scalar object returns `ENOTSUPP`
+(type 31) on both the R and canonical images. This is retained as a failed
+execution diagnostic; the experimental runner mode was removed. No fixture
+execution or BusyBox gain is claimed. The initial whole-subset machine-pass
+inventory was stopped after several CPU minutes; native candidate inventory
+reuses the pinned IR directly, and its unused 122 MiB intermediates are removed.
+
+Raw: `results/lk-scopes-20261004/` (inventory, placement, paired source stock
+logs, positive/negative fixtures, failed execution diagnostics, host regression
+and `summary.json`). The full linked cohort and cyclic scope handling remain
+unfinished. Composed/cost experiments are not rerun this step: retained latest
+BusyBox evidence remains **25 active / 28 cumulative programs**, **26 admitted**,
+**8 linked (2 global / 6 static)**, **24 confirmed executing** each epoch;
+12 observer loads are separate, selected verification 21.244 ms, duplication
+1.125. Retained separate-image costs are **50–60 ns copy / 960–1,170 ns L1**
+including helper body/setup, versus S's separate **13.4–14.1 / 141–149 ns**
+references. No kernel checkout change is made.
+
 ## Expanded entry set and eight composed linked sources
 
 The linker now accepts explicit signature/shared-accessor manifests and an ABI

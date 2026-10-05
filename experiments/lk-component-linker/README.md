@@ -268,3 +268,33 @@ The driver updates its root `summary.json` after completed groups; invoking it
 without `--run` refreshes totals from retained results. Verification totals
 distinguish all attempts from admitted objects. Costs and composed count stay
 null for these load-only probes; composed evidence uses the collection runner.
+
+To inventory paired preemption scopes on the pinned native IR:
+
+```sh
+clang++ tools/componentizer/component_link/scope_inventory.cpp \
+  -o .build/lk-component-linker/scope-inventory \
+  $(llvm-config --cxxflags --ldflags --libs core irreader) \
+  -Wall -Wextra -Werror -Wno-unused-parameter -Wl,-z,defs
+.build/lk-component-linker/scope-inventory \
+  --input /workspaces/canonical/20261004-f696333e3/linked-ir.bc \
+  --members .build/lk-component-linker/full-members.txt \
+  --native-preempt-candidates --effects results/lk-scopes/effects.tsv \
+  --pairs results/lk-scopes/pairs.tsv
+python3 experiments/lk-component-linker/test-scopes.py
+```
+
+Create the result directory first. The native inventory is compiler placement
+evidence, not a proof; cycles, unequal return effects and unmodelled imports
+remain explicit. Without `--native-preempt-candidates` it analyses only stock
+preemption/RCU kfuncs already emitted by the compiler. IRQ flag-slot identity
+and conditional trylock effects are outside this inventory.
+
+Add `--scope-pairs results/lk-scopes/pairs.tsv` to `route.py` with caller roots
+in `--members`. Selected pair partners become internal members; explicit
+entries are retained. `scope-placement.json` counts partners reachable in the
+same entry program. `scope-joins.tsv` records fully resolved explicit-effect
+pairs; its count can be smaller after lowering adds unresolved control flow.
+Caller-held helpers become static and are still checked by the stock verifier.
+No operations are added to balance a source function's scopes. These flags
+do not imply admission, native-global correctness, ownership or execution.
