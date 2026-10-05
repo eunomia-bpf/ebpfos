@@ -3,6 +3,25 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**M3/U/R export resolution (2026-10-05):** C++ import resolution now indexes
+explicit exports separately from membership. Overlapping private copies remain
+ambiguous in ownership/census reporting but no longer reject a sole callable
+export. Missing exports still refuse without native fallback; actual multiple
+exporters, BTF/type-version mismatches and package interfaces without an entry
+remain refused. SCC scheduling and reverse importers use resolved exports.
+
+Recorded repro, manifest/IR controls, actual U cut + I counted-native separation,
+binary image and selected-package controls pass. Current M3 plan is entirely
+equal to its recorded result: 1,605 candidates, 5,238 bindings, 5,670 refused,
+19,133 native candidates, 1,272 dependency groups. M3 currently exports every
+member, so no cohort delta is claimed. Raw
+`results/lk-cpp-export-owners-20261005/`. No new KVM loads/admissions/costs or
+unified R running-count gain; latest retained scalar fixture is 2 active/6 total
+loads, 3 admitted/executed global members, duplication 4/3, TSC body-inclusive
+2.77/18.75/18.48 ns native/owned/borrowed, BusyBox composed zero. No removed
+generator restored or called. R's canonical direct-entry guest and general
+L1 contract-call emission/publication remain open.
+
 **P/R/I resumable-unit handoff (2026-10-05):** the real P loop pass removes the
 source function, so LK previously refused its unit as missing the root. P now
 emits `ebpfos.component.entry-only` and `ebpfos.component.implementation` LLVM

@@ -51,7 +51,8 @@ def main():
              'exports': [{'symbol': 'root', 'btf': types['functions']['root']}],
              'imports': [{'symbol': name, 'btf': types['functions'][name]} for name in ('foo', 'outside')]},
             {'id': 'provider', 'member_functions': ['foo'],
-             'exports': [{'symbol': 'foo', 'btf': types['functions']['foo']}], 'imports': []}]}
+             'exports': [{'symbol': 'foo', 'btf': types['functions']['foo']}], 'imports': []},
+            {'id': 'private-copy', 'member_functions': ['foo'], 'exports': [], 'imports': []}]}
         manifest_file = work / 'manifest.json'
         manifest_file.write_text(json.dumps(manifest))
         addresses, native = work / 'addresses.tsv', work / 'native.txt'

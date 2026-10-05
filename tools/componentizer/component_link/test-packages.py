@@ -139,6 +139,10 @@ def main():
             record = bad[1]['exports'][0]['btf'][0]
             record[key] = 'wrong' if key == 'prototype' else {'object': 'wrong'}
             assert reason in resolve(bad, ok=False)
+        bad = copy.deepcopy(contracts)
+        bad[0]['imports'] = [interface('copied', bridge='lk_bridge_copied')]
+        bad[1]['exports'].append(interface('copied'))
+        assert 'unbound selected component import' in resolve(bad, ok=False)
         original_entries = (callee / 'entries.tsv').read_text()
         original_members = (callee / 'members.tsv').read_text()
         (callee / 'entries.tsv').write_text('symbol\tentry\tpolicy\nroot\tentry_root\tstatic\n')

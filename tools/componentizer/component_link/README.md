@@ -183,6 +183,16 @@ the BTF-derived signatures and versions; this stage compares their records,
 not BTF IDs or regex matches of native source/IR. Missing component owners
 are reported as native candidates requiring U's counted binding.
 
+Import binding uses explicit exports, separately from member ownership. A
+private copy in another component does not make a sole export ambiguous;
+overlapping members still appear in the ownership/census diagnostics. A member
+with no export is refused rather than treated as an unowned native candidate.
+Two actual exporters remain ambiguous, and the selected exporter must pass the
+existing BTF/type-version comparisons. In selected-package mode its symbol must
+also appear in `entries.tsv`; an interface for a private copied body does not
+create a callable program. Dependency order and replacement importers follow
+the resolved exports.
+
 Add `--image-btf matching-vmlinux` (or its raw binary BTF) to check otherwise
 resolved bindings against the supplied loading image. The linker uses M3's
 `BtfModel` and libbpf's C API directly: symbol/prototype including integer

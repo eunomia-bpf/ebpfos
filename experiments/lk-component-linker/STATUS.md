@@ -6,6 +6,36 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Resolve exports separately from membership (2026-10-05)
+
+The C++ planner previously treated every component containing a symbol as a
+possible exporter. A private copy therefore rejected a valid import with
+`ambiguous_export_owner`, even when only one component exported that function.
+It now indexes explicit exports for binding and retains membership for ownership
+and census selection. Private-only imports refuse; they never become an unowned
+native fallback. Multiple real exports and BTF/type-version mismatches remain
+refused. Selected packages additionally require the callable entry-table symbol.
+SCC load order and reverse importer records follow the resolved exports.
+
+The recorded failing fixture now resolves its two imports of `foo` to the sole
+exporter while reporting the overlapping member as ambiguous ownership. The
+actual C++ U cut + I dispatch control retains the pending component call and
+counts its separate native import. Missing exports, binary BTF mismatches and
+private package interfaces without entries are refused. Existing manifest,
+binary-image and selected-package tests pass. Raw:
+`results/lk-cpp-export-owners-20261005/`.
+
+M3's current 1,605-component plan is entirely equal to its recorded output:
+5,238 resolved bindings, 5,670 refused, 19,133 native candidates and 1,272 SCC
+dependency groups. This manifest currently exports every member, so the rule
+does not move its counts. **No fresh KVM programs loaded; admission and call
+costs not remeasured; unified BusyBox running count still unmeasured, gain zero.**
+Latest retained scalar fixture has 2 active/6 cumulative programs, 3 admitted/
+executed global members, duplication 4/3 and TSC body-inclusive costs
+2.77/18.75/18.48 ns native/owned/borrowed; its BusyBox composed count is zero.
+No removed Python generator was restored or called. Full-cohort component
+assembly and general L1 contract-call emission/publication remain unfinished.
+
 ## Resumable C++ units (2026-10-05)
 
 P's actual loop pass deletes the native-ABI source function after moving its

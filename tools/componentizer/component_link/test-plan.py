@@ -31,6 +31,7 @@ def component(ident, symbol, imports=()):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--linker', type=Path, required=True)
+    parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     linker = args.linker.resolve()
     manifest = {"components": [component('a', 'root', ('foo', 'outside')),
@@ -131,6 +132,31 @@ def main():
                 refusal.items() for refusal in result['refused_bindings']
                 if refusal['importer'] == 'a' and refusal['symbol'] == 'foo'), reason
 
+        # A copied private member is not a second callable export. Ownership
+        # diagnostics retain the overlap, while symbol binding uses exports.
+        private_copy = copy.deepcopy(manifest)
+        private_copy['components'].append(component('private-copy', 'foo'))
+        private_copy['components'][-1]['exports'] = []
+        private_plan = resolve(private_copy)
+        if args.out:
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out / 'private-copy-manifest.json').write_text(json.dumps(private_copy, indent=2) + '\n')
+            (args.out / 'private-copy-plan.json').write_text(json.dumps(private_plan, indent=2) + '\n')
+        assert private_plan['ambiguous_members']['foo'] == ['b', 'private-copy']
+        assert not private_plan['refused_bindings'], private_plan['refused_bindings']
+        assert private_plan['bindings'] == actual['bindings']
+        assert private_plan['replacement_importers']['b'] == ['a', 'c']
+        assert private_plan['dependency_order'][0] == {'components': ['b', 'c'], 'stubs_first': True}
+        # Losing the sole export still refuses the import: private ownership
+        # is not permission for an uncounted native fallback.
+        no_export = copy.deepcopy(private_copy)
+        no_export['components'][1]['exports'] = []
+        no_export_plan = resolve(no_export)
+        assert any(item['importer'] == 'a' and item['symbol'] == 'foo' and
+                   item['reason'] == 'missing or ambiguous export'
+                   for item in no_export_plan['refused_bindings'])
+        assert not any(item['symbol'] == 'foo' for item in no_export_plan['native_candidates'])
+
         # Feed the manifest straight to the IR linker, without a member list
         # or generated bridge. The native lowering path must skip resolved foo.
         (work / 'source.c').write_text('''
@@ -159,6 +185,10 @@ __attribute__((noinline)) long root(long x) { return foo(member_only(x)) + outsi
         assert 'inttoptr (i64 22136 to ptr)' in ir    # outside remains a native import
         assert 'root\tfoo\tcomponent_entry_pending' in (work / 'calls.tsv').read_text()
         assert 'root\tmember_only\tcompiled_direct' in (work / 'calls.tsv').read_text()
+        resolve(private_copy)
+        run(*command)
+        assert 'root\tfoo\tcomponent_entry_pending' in (work / 'calls.tsv').read_text()
+        resolve(manifest)
         run(linker, '--manifest', source, '--out', plan)
         without_census = json.loads(plan.read_text())
         assert without_census['summary']['cohort'] == 0

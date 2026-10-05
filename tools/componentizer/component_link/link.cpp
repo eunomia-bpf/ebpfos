@@ -82,6 +82,7 @@ class ComponentPlan {
   using Versions = std::map<std::string, json::Value>;
   using Dependencies = std::map<std::string, Strings>;
   std::map<std::string, Strings> owners;
+  std::map<std::string, Strings> exportOwners;
   std::map<std::string, std::pair<bool, bool>> cohort;
   json::Object result;
   std::unique_ptr<e2::BtfModel> image;
@@ -364,6 +365,22 @@ public:
         if (!symbol) { errs() << "malformed component member\n"; return false; }
         owners[symbol->str()].insert(ident);
       }
+    // Membership diagnoses ownership and selects bodies; only an explicitly
+    // exported interface can satisfy another component's import. Private
+    // copies in other components must not make that callable export ambiguous.
+    for (const auto &[ident, component] : components)
+      if (auto *exports = component->getArray("exports"))
+        for (const auto &value : *exports) {
+          auto *entry = value.getAsObject();
+          if (!entry || string(*entry, "symbol").empty()) {
+            errs() << "malformed component export\n"; return false;
+          }
+          std::string symbol = string(*entry, "symbol");
+          // Selected packages additionally need an actual entry-table export;
+          // an interface for a copied private body is not a callable program.
+          if (packages.empty() || owners[symbol].count(ident))
+            exportOwners[symbol].insert(ident);
+        }
     unsigned compiled = 0, admitted = 0;
     if (!Coverage.empty()) {
       std::ifstream census(Coverage);
@@ -407,11 +424,15 @@ public:
         auto *item = value.getAsObject();
         if (!item || string(*item, "symbol").empty()) { errs() << "malformed component import\n"; return false; }
         std::string symbol = string(*item, "symbol");
-        const auto &candidates = owners[symbol];
+        const auto &candidates = exportOwners[symbol];
         if (candidates.empty()) {
           if (!packages.empty()) {
             refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
               {"reason", "unbound selected component import"}}); continue;
+          }
+          if (!owners[symbol].empty()) {
+            refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+              {"reason", "missing or ambiguous export"}}); continue;
           }
           native.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
             {"kind", "native_candidate_requires_counted_U_binding"}}); continue;
