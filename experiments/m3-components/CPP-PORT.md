@@ -715,3 +715,35 @@ copy is added. No retired Python generator was restored or invoked.
 No compiler admission or composed running gain is credited to this refresh.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing regenerated image bindings: 39fd (2026-10-05)
+
+The canonical pin moved to `20261005-39fdd90f8`, with 981 measured
+functions. The C++ builds and complete ownership, ops inventory, discovery
+and field publication passed against its matching IR/BTF/ELF. Layout hash
+sets remain unchanged; 3,362 type-name records refresh image-local BTF
+bindings, changing all 1,608 component records. This publishes generated
+product contracts for U/LK; compiler source is unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-39fd-20261005
+```
+
+Components remain **1,608** (1,114 single-source candidates, 484 shared or
+unresolved, 10 table-only), median/max members **2/769**. Typed/unresolved
+imports remain **17,130/190**; bound tables **994** (**990** typed),
+unassigned/tied **1,633**. BusyBox assignments move **567/994→565/981**
+(-2 across measured image cohorts), with **242** multi-component and
+**416** unassigned functions. Field publication remains **9,740 rows**,
+**6,460 owner candidates**, **2,406 ambiguous**, and **874 without writers**.
+The audit matches all 981 measured names, verifies zero ambiguous rows with
+selected owners, and compares layout hash sets independently of BTF IDs.
+
+Raw logs, captured pin/list and audit are archived in
+`results/m3-census-39fd-20261005.tar.gz`. Only the two retained M3 build
+directories are reused, with completed results compressed and no IR/image
+copy added. No retired Python generator was restored or invoked. This
+static refresh measures no compiler admission or unified running gain.
+Four-vCPU migration evidence remains historical; arena compatibility provides
+isolation, not verification.
