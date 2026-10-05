@@ -223,13 +223,33 @@ struct s_pointer_result {
 #else
     struct s_native_object __attribute__((btf_type_tag("kptr_untrusted"))) *value;
 #endif
-};
+}
+#if defined(S_SLOT_POINTER_RETURN_SAME_MAP) && !defined(S_SLOT_POINTER_RETURN_UNDECLARED)
+__attribute__((btf_decl_tag("ebpfos.component.pointer_result")))
+#endif
+;
 struct {
     int (*type)[6]; /* PERCPU_ARRAY */
     int (*max_entries)[1];
     unsigned *key;
     struct s_pointer_result *value;
 } ebpfos_result __attribute__((section(".maps"), used));
+#ifdef S_SLOT_POINTER_RETURN_SAME_MAP
+/* Ordinary provider state can have the same kptr shape as its return slot. */
+struct s_ordinary_pointer {
+    struct s_native_object __attribute__((btf_type_tag("kptr_untrusted"))) *value;
+}
+#ifdef S_SLOT_POINTER_RETURN_AMBIGUOUS
+__attribute__((btf_decl_tag("ebpfos.component.pointer_result")))
+#endif
+;
+struct {
+    int (*type)[6];
+    int (*max_entries)[1];
+    unsigned *key;
+    struct s_ordinary_pointer *value;
+} ordinary_pointer __attribute__((section(".maps"), used));
+#endif
 static void *(*lookup)(void *, const void *) = (void *)1;
 extern void bpf_ebpfos_component_pointer_result(struct bpf_map *, struct bpf_prog_aux *)
     __attribute__((section(".ksyms")));
@@ -243,6 +263,10 @@ __attribute__((section("fentry/s_slot_pointer_return_body"), used)) int s_slot_p
     unsigned key = 0;
     struct s_pointer_result *result = lookup(&ebpfos_result, &key);
     if (!result) return 0;
+#ifdef S_SLOT_POINTER_RETURN_SAME_MAP
+    struct s_ordinary_pointer *ordinary = lookup(&ordinary_pointer, &key);
+    if (ordinary) ordinary->value = (void *)0;
+#endif
 #ifdef S_SLOT_POINTER_RETURN_STACK
     struct s_native_object local = {.value = 123};
     result->value = &local;

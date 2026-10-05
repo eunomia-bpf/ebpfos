@@ -279,6 +279,21 @@ static void pointer_channel_calls(void)
     require(counted.invocation_entries == 3000 && !counted.active_invocations,
             "native pointer-result lease accounting");
     puts("S_SLOT_CONTEXT_LEASE_PASS aggregate_calls=1000 pointer_arg_calls=1000 pointer_result_calls=1000 null_result=1 active=0 fallbacks=0");
+    const char *selection_failures[]={"/pointer-channel-wrong.o", "/pointer-channel-ambiguous.o",
+                                      "/pointer-channel-undeclared.o"};
+    for (unsigned i=0;i<3;i++) {
+        struct provider rejected=load(selection_failures[i],1);
+        require(publish_at(&rejected,S_SLOT_OBJECT+4,1,2)==-1 && errno==EPROTOTYPE,
+                "result declaration cannot authorize wrong or ambiguous channel");
+        require(!ioctl(device,S_SLOT_LEASE_POINTER_RETURN_CHECK),"declared return survives rejection");
+        counted=info(&rejected);
+        require(!counted.invocation_entries && !counted.active_invocations,"rejected return never enters");
+        printf("S_SLOT_POINTER_SELECTION_REJECT path=%s publish=EPROTOTYPE entries=0 active=0\n",
+               selection_failures[i]);
+    }
+    counted=info(&pointer);
+    require(counted.invocation_entries==6000 && !counted.active_invocations,"result selection accounting");
+    puts("S_SLOT_POINTER_SELECTION_PASS maps=2 declared=1 native_equal=3000 rejected=3 active=0");
     struct provider stale = load("/pointer-return-stale.o", 1);
     require(!publish_at(&stale, S_SLOT_OBJECT + 4, 1, 2), "pointer channel omission provider");
     require(!ioctl(device, S_SLOT_POINTER_RETURN_STALE_CHECK), "borrowed channel cleared across invocations");
@@ -559,6 +574,8 @@ static void lifecycle(struct provider *p, struct provider *next, unsigned mode, 
     require(!ioctl(device, S_SLOT_QUIESCE, &epoch), "drain");
     uint64_t drain_ns = now() - start;
     require(!pthread_join(thread, NULL), "join drain");
+    printf("S_SLOT_DRAIN_OBSERVE mode=%u call_ns=%llu drain_ns=%llu error=%d\n",
+           mode,(unsigned long long)held.ns,(unsigned long long)drain_ns,held.error);
     require(!held.error && held.result == s_slot_mix(held.seed) && drain_ns > 150000000,
             "drain held call");
     struct s_slot_sample closed = call(mode, 1, S_SLOT_SAMPLE);

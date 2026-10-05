@@ -57,8 +57,11 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak owned-wrong-map owned-wrong-map-fault nullable nonnull nullable-unchecked nullable-caller; do
+for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale pointer-channel-wrong pointer-channel-ambiguous pointer-channel-undeclared export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak owned-wrong-map owned-wrong-map-fault nullable nonnull nullable-unchecked nullable-caller; do
     case "$mode" in
+        pointer-channel-wrong) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_SAME_MAP -DS_SLOT_POINTER_RETURN_WRONG_TYPE' ;;
+        pointer-channel-ambiguous) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_SAME_MAP -DS_SLOT_POINTER_RETURN_AMBIGUOUS' ;;
+        pointer-channel-undeclared) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_SAME_MAP -DS_SLOT_POINTER_RETURN_UNDECLARED' ;;
         nullable) flags=-DS_SLOT_NULLABLE ;;
         nullable-caller) flags='-DS_SLOT_NULLABLE -DS_SLOT_NULLABLE_CALLER' ;;
         nullable-unchecked) flags='-DS_SLOT_NULLABLE -DS_SLOT_NULLABLE_UNCHECKED' ;;
@@ -75,7 +78,7 @@ for mode in provider linked hold next parent recursive step-subprogram aggregate
         typed-pointer) flags=-DS_SLOT_TYPED_POINTER ;;
         typed-scalar) flags=-DS_SLOT_TYPED_SCALAR ;;
         pointer-result-negative) flags=-DS_SLOT_POINTER_RESULT_NEGATIVE ;;
-        pointer-return) flags=-DS_SLOT_POINTER_RETURN ;;
+        pointer-return) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_SAME_MAP' ;;
         pointer-return-stack) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_STACK' ;;
         pointer-return-forged) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_FORGED' ;;
         pointer-return-wrong) flags='-DS_SLOT_POINTER_RETURN -DS_SLOT_POINTER_RETURN_WRONG_TYPE' ;;

@@ -46,8 +46,11 @@ static GlobalVariable *pointerMap(Module &module,DIBuilder &debug,DISubprogram *
   auto tag=debug.getOrCreateArray({MDTuple::get(context,{MDString::get(context,"btf_type_tag"),
       MDString::get(context,"kptr_untrusted")})});
   auto *pointer=debug.createPointerType(pointee,64,0,std::nullopt,"",tag);
-  auto *value=debug.createStructType(file,"ebpfos_pointer_result",file,0,64,64,DINode::FlagZero,
-      nullptr,debug.getOrCreateArray({}));
+  auto resultTag=debug.getOrCreateArray({MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),
+      MDString::get(context,"ebpfos.component.pointer_result")})});
+  auto *value=DICompositeType::getDistinct(context,dwarf::DW_TAG_structure_type,
+      "ebpfos_pointer_result",file,0,file,nullptr,64,64,0,DINode::FlagZero,
+      debug.getOrCreateArray({}),0,nullptr,nullptr,"",nullptr,nullptr,nullptr,nullptr,nullptr,resultTag);
   debug.replaceArrays(value,debug.getOrCreateArray({debug.createMemberType(value,"value",file,0,64,64,0,
       DINode::FlagZero,pointer)}));
   auto *definition=debug.createStructType(file,"ebpfos_pointer_result_map",file,0,256,64,DINode::FlagZero,

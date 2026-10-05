@@ -17,6 +17,95 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Declared typed-pointer return channel (2026-10-05)
+
+Kernel **`dc7d3232d`** and the C++ publisher fix a generic non-verifier
+publication exclusion. A stock-admitted pointer-return provider used both
+its return map and an ordinary state map with the same eight-byte native
+kptr type. L1 selected by shape alone and rejected publication with
+**EPROTOTYPE (errno 91)**. The baseline guest records the successful stock
+load and failed publication; no running result is claimed from that run.
+
+LLVM now declares its result value type with the standard BTF declaration
+tag **`ebpfos.component.pointer_result`**, index `-1`. L1 selects that map at
+publication. The tag supplies **no pointer authority**: stock verification
+still checks each kptr store, and publication still requires the native
+prototype's exact BTF pointee, PERCPU_ARRAY shape and owned-reference
+destructor. A marked wrong type, two marked channels and two ambiguous
+unmarked channels reject before publication. One unmarked matching channel
+remains compatible. This is an ABI role declaration needed by an observed
+ambiguity, not a program identity/provenance check. Native entry, epochs,
+drain, rollback, fault status and opaque lease layout do not change.
+
+**Real four-vCPU KVM:** Linux **7.1.8 #83**, LLVM/LLD **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO, four vCPUs / 3 GiB, HPET. The two-map provider now binds
+and returns the exact native pointer or NULL. Three independently
+stock-admitted negative providers reject publication with EPROTOTYPE and
+**zero entries**, while the prior binding serves another **3,000 native-equal
+calls**, zero ordinary fallbacks/active leases. The complete existing suite
+passes **49 positive stock loads / six expected verifier rejections**,
+balanced borrowed/referenced pointer results, faults, steps, held-call
+drain, stale rollback and rebind. Three parallel checks each account for
+**262,144 calls**. Both complete guest/canonical model censuses remain
+**976/1,031**; exclusions are **28 non-struct pointer returns / nine aggregate
+returns / 18 missing FUNC records**. Model coverage and these diagnostic
+fixtures do not establish a new cohort running function.
+
+One preliminary final-image run failed the existing held-call/drain assertion,
+which includes a **150 ms** minimum, before reaching the pointer test. That
+run did not print its individual conditions, so the failed condition is not
+established. Its raw failure is retained. The assertion is unchanged; the
+retry passes, with held calls about 200 ms
+and observed drains **161.721–199.977 ms**. Added raw duration output makes
+future failures diagnosable. No verifier limit or test threshold is relaxed.
+Referenced-result lifecycle/ownership checks also pass.
+
+The actual LLVM providers were regenerated on this **same image**, including
+the new result declaration. Their bridge guest passes all **134 stock loads**,
+**three composed/exercised fixtures**, **12,000 ordinary compiled comparisons**,
+zero ordinary fallbacks/mismatches and **7,000 intentional** unbound/closed/NULL
+misses. Its 128-publication/two-caller check accounts for **41,707,000 calls**,
+all compiled, zero fallbacks/mismatches/active leases; each timing provider
+accounts for **1,622,016 exact entries**. No attach links enter native calls.
+
+| Complete path | HPET paired median, ns/call | p10–p90 |
+| --- | ---: | ---: |
+| Scalar native oracle | 5.493 | 3.047–10.273 |
+| Scalar compiler bridge | 31.401 | 24.603–48.353 |
+| Packed native oracle | 16.299 | 11.807–21.934 |
+| Packed compiler bridge | 53.646 | 44.630–64.923 |
+
+Paired bridge-minus-oracle medians are **25.522 ns scalar / 39.332 ns packed**.
+Eight checked sub-batches, alternating path/size order, two warmups and 31
+retained pairs. Compiler counters are included. Previous same-harness
+medians were **29.987 / 53.021 ns**; distributions overlap. This publication
+change adds no per-call work and establishes **no speedup or causal slowdown**.
+The historical **13–14 ns** in-program call is a different fixture. Observed
+movement: **stock-loaded two-map provider rejected → bound, native-equal
+execution**, while bad/ambiguous declarations still reject.
+
+**Latest completed BusyBox is now R's `c775e673d` round (`cabdff8f`):** **1,009
+roots / 747 emitted / 19 admitted, reloaded and bound / 17 exercised / 16 clean
+running**, **3,881 compiled calls / 17 native fallbacks**, identical stdout,
+**zero accepted-set reload/bind failures**. All 17 fallbacks remain in its
+old-image `sigaction_compat_abi` entry. That cohort, compiler, image and cut
+policy differ from the earlier 260 round; this S diagnostic changes its main
+metric by **+0**, not 18→16. The raw completed R summary is copied into S's
+archive. R/I should rebuild the compiler and kernel together using the
+[binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot);
+ordinary maps no longer exclude a declared compatible return channel.
+
+Image SHA-256:
+`7983fcac2fa7db0a94dd39e7c2bbc2740f01852e6edc04e6fdfaae3ae87b20ff`.
+The frozen S variant excludes later shared authority/export tags; the new
+result-selector code is identical to the committed kernel. Stock verifier
+and BTF decoder hashes remain unchanged. All **12 publisher host regressions**
+pass, including binary-BTF declaration checks. Raw failed/passing guests,
+source identities and configurations are compressed in
+**`results/s-pointer-channel-20261005.tar.gz`**. The image and large IR stay in
+`.build`; one active S kernel build is reused. Five completed S tool-output
+directories were deleted before building; no other lane's outputs were touched.
+
 ### Packed by-value native arguments (2026-10-05)
 
 Kernel **`39fdd90f8`** and the C++ `route_publish.cpp` change repair two

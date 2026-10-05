@@ -86,6 +86,14 @@ int main(int argc, char **argv) {
     const struct btf *btf=bpf_object__btf(object);
     const struct btf_type *value=btf__type_by_id(btf,bpf_map__btf_value_type_id(map));
     if (!btf_is_struct(value) || btf_vlen(value)!=1 || btf_member_bit_offset(value,0)) return 4;
+    int declared=0;
+    for (unsigned i=1;i<btf__type_cnt(btf);i++) {
+        const struct btf_type *tag=btf__type_by_id(btf,i);
+        if (btf_is_decl_tag(tag) && tag->type==bpf_map__btf_value_type_id(map) &&
+            btf_decl_tag(tag)->component_idx==-1 &&
+            !strcmp(btf__name_by_offset(btf,tag->name_off),"ebpfos.component.pointer_result")) declared++;
+    }
+    if (declared!=1) return 15;
     const struct btf_type *pointer=btf__type_by_id(btf,btf_members(value)[0].type);
     if (!btf_is_ptr(pointer)) return 5;
     const struct btf_type *tag=btf__type_by_id(btf,pointer->type);

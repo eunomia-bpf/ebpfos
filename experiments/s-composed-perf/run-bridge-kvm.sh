@@ -10,6 +10,7 @@ result=$(realpath "$result")
 work=$root/.build/tools/s-direct-slot
 compiler=$work/compiler
 if [ "${S_BRIDGE_GUEST_ONLY:-0}" = 0 ]; then
+if [ "${S_BRIDGE_PROVIDERS_ONLY:-0}" = 0 ]; then
 printf '%s\n' 'Rebuilt native bridges and providers with LLVM.' > "$result/build-mode.txt"
 export EBPFOS_ROUTE_COHORT=$work/bridge-cohort.txt
 printf '%s\n' s_slot_nullable_body s_slot_pointer_return_body s_slot_packed_body > "$EBPFOS_ROUTE_COHORT"
@@ -66,6 +67,12 @@ make -C "$source" O="$output" LLVM=1 -j4 \
 cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 unset EBPFOS_ROUTE_COHORT EBPFOS_ROUTE_EMIT EBPFOS_ROUTE_TYPED_NATIVE
+else
+printf '%s\n' 'Reused native image and bridges; rebuilt LLVM providers only.' > "$result/build-mode.txt"
+fi
+export EBPFOS_ROUTE_BTF=$work/bridge-bootstrap.btf
+export EBPFOS_ROUTE_RUNTIME_BTF=$work/bridge-bootstrap.btf
+export EBPFOS_ROUTE_NATIVE_ABI=$work/bridge-native.bc
 for spec in scalar:s_slot_nullable_body pointer:s_slot_pointer_return_body packed:s_slot_packed_body; do
     kind=${spec%%:*}
     export EBPFOS_ROUTE_SYMBOL=${spec#*:}

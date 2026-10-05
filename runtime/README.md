@@ -2,7 +2,8 @@
 
 The unified cohort driver is documented in [UNIFIED.md](UNIFIED.md). It runs
 C++ compiler passes and records outcomes; it generates no product code in
-Python. Its full-cohort direct-entry running count is currently unmeasured.
+Python. Latest completed cohort counts and their matching image are recorded
+in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
@@ -365,9 +366,19 @@ preserves their full scalar R0, and the old u32 APIs retain compatibility.
 Borrowed **struct-pointer** results use a separate stock-checked channel.
 The actual entry declares and uses a one-entry PERCPU_ARRAY with an eight-byte
 value containing exactly one `kptr_untrusted` field at offset zero, of the
-native return pointee's complete BTF STRUCT type. Publication finds the
-unique matching used map by its BTF shape and exact pointee identity, never
-its name. Ambiguous or mismatched channels fail before publication. Retain
+native return pointee's complete BTF STRUCT type. LLVM marks the map's value
+type with `BTF_DECL_TAG("ebpfos.component.pointer_result")`, component index
+`-1`. Kernel **`dc7d3232d`** selects that declaration when ordinary provider
+maps have the same kptr shape. Map names are not part of the contract.
+Selection still requires the exact native pointee identity and all existing
+map/reference checks; the marker supplies no pointer authority. Multiple
+declared channels, a mismatched declaration and ambiguous unmarked channels
+fail before publication. A unique unmarked legacy channel remains supported.
+The native lease/fault API and its stack layout are unchanged. A four-vCPU
+stock KVM check fixes an observed publication EPROTOTYPE with two valid maps;
+three negative selection checks leave the old route working for 3,000 calls.
+See [S's result](../experiments/s-composed-perf/README.md#declared-typed-pointer-return-channel-2026-10-05).
+Retain
 the complete STRUCT definition in emitted BTF: a pointer-only FWD is not a
 checked result type. The compiler stores the native pointer or NULL in that
 field, then calls
