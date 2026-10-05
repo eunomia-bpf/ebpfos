@@ -139,3 +139,20 @@ R's new `entry_steps` and final validator selection invoke C++ LLVM passes;
 they do not construct source or IR in Python. The measurement groups C++
 error-message codes only and preserves the original diagnostics. No removed
 generator is restored, copied or invoked for the entry-profile comparison.
+
+The integrated R slot-form and repaired P native diagnostic comparisons at
+`fc320532` find **0/82** removed paths present. Raw snapshots:
+`results/m2-unified-validated-slot-20261005/{python-start,r-slot/report/python,p-native-fixed/report/python}/`.
+Neither comparison restores, copies or invokes a deleted generator. The
+new slot/import-authority recipe prepares complete committed C++ files and
+launches their compilers; Python writes only orchestration recipes and logs.
+No source/IR regular-expression production was found in that preparation.
+The matching native bridge and canonical KVM BusyBox run remain pending.
+
+The current slot/import-authority rerun also finds **0/82** removed paths;
+raw `results/m2-unified-validated-slot-20261005/current-slot/report/python/`.
+It invokes only committed C++ passes, Clang and LLVM through orchestration.
+The compiler source is `fc320532`; shared orchestration integration is
+recorded separately. Its 13 pending objects are not admission or execution.
+Neither removed generators nor product-path Python code production were
+used for this full-cohort measurement.

@@ -123,7 +123,7 @@ pass order:
 | Q | assistant | Per-opcode KOperation generator; first the `switch_mm_irqs_off` and TLB-flush hubs | Each batch executes in KVM; roots unblocked |
 | I | assistant (assistant model) | Indirect calls lowered to typed dispatch over whole-program candidate targets | Set rerun; candidate-set sizes |
 | V | assistant | Verifier admission by static proof: split rejections into lost type information (fixed by carrying or recovering BTF types) and code the verifier cannot prove (recorded) | Admitted count and the two class counts per round |
-| M2 | assistant | Measurement: one canonical set, rerun after each landing, hub table each round, closure and cut modes | One STATUS.md line per rerun |
+| M2 | assistant | Measurement: one canonical set through the unified real-entry pipeline; rerun after compiler/runtime landings; flag product-path Python reappearance | End-to-end running count and first end-to-end failure clusters in STATUS.md; raw per-function outcomes |
 | M3 | assistant | Component discovery and type versions (design.md component model): components by field ownership and ops tables, BTF layout hashes, one versioned upgrade with generated migration in KVM | Generated manifest counts; migration with rollback in KVM |
 | R | assistant | Main metric: functions running composed in place of native; route interface shapes; copy-in replaced by direct typed access as V lands type recovery | Composed and exercised counts, compiled calls, fallbacks, identical output |
 | S | assistant (assistant model) | Composed breadth: load/attach failures and native fallbacks, then direct entries instead of redirection | Composed count; per-call cost |

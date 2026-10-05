@@ -303,3 +303,134 @@ and grouping by diagnostic code across different roots. Raw:
 `results/m2-unified-slot-form-20261005/report-tests.log`.
 Full-table assertions: `results/m2-unified-slot-form-20261005/comparison.log`.
 
+## fc320532ced5
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| entry | slot_argument_not_scalar (669); slot_result_not_u32_or_void (224); native_btf_function_count_0 (18); … | 938 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (17); call_argument_limit (5); register_constraint_output:{rsp} (3); … | 32 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (1) | 1 |
+| Pending guest | Compiler candidate; no guest outcome | 60 |
+
+Compiler checkpoint `fc320532ced5`; raw `results/m2-unified-validated-slot-20261005/r-slot/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-slot-form-20261005/i-scalar-slot/report`: compiler candidates 60 → 60 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 896; roots pending comparison 0; raw `results/m2-unified-validated-slot-20261005/r-slot/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-validated-slot-20261005/r-slot/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-validated-slot-20261005/r-slot/report/summary.json`, `results/m2-unified-validated-slot-20261005/r-slot/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+The integrated R scalar-slot recipe uses the actual final context-export
+validator and numeric-loop pass. Compiler source revision is
+`35d8dc9d09c5258a56f54e181cfab8de4fd71db6`; the reporting snapshot above is
+separate. The count stays **60 → 60, zero gained / zero lost**. All 896 changed
+first outcomes are `slot` → `entry` stage labels with identical diagnostic
+classes. This records where the integrated driver performs conversion, not
+an interface improvement or an execution gain.
+Raw recipe and assertions: `results/m2-unified-validated-slot-20261005/r-slot/RECIPE.md`
+and `results/m2-unified-validated-slot-20261005/comparison.log`.
+
+### Repaired native-entry comparison (diagnostic only)
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| codegen | <inline asm>:1:2: error: invalid register/token name (38); call_argument_limit (29); native_entry_stack_arguments (23); … | 208 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (2) | 2 |
+| Pending guest | Compiler candidate; no guest outcome | 779 |
+
+Compiler checkpoint `fc320532ced5`; raw `results/m2-unified-validated-slot-20261005/p-native-fixed/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-numeric-loops-20261005/p-loops/report`: compiler candidates 776 → 779 (gained 3, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 4; roots pending comparison 0; raw `results/m2-unified-validated-slot-20261005/p-native-fixed/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-validated-slot-20261005/p-native-fixed/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-validated-slot-20261005/p-native-fixed/report/summary.json`, `results/m2-unified-validated-slot-20261005/p-native-fixed/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+The repaired P native-entry arm emits **779** objects, **three gained / zero
+lost** against its previous 776-object numeric-loop arm: `cputime_adjust`,
+`folio_batch_move_lru` and `folios_put_refs`. `vfs_parse_fs_param` changes
+first backend failure from call argument limit to stack limit and still
+emits no object. The producer's recipe names `loops-lcssa.so` and
+`lifter-div-slot.so`; it does not provide one immutable compiler revision.
+That limitation is retained, rather than attributing this combined result
+to the reporting HEAD. The full 1,031-root table is frozen in
+`results/m2-unified-validated-slot-20261005/p-native-fixed/`.
+
+This native LLVM entry arm is a host diagnostic, not the context/u32 entry
+accepted by the runtime. It supplies no admission or running count and does
+not replace the slot-form canonical headline. No images, IR or removed
+Python generators were copied for either comparison.
+## fc320532ced5
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (843) | 843 |
+| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (3); register_constraint_output:{rsp} (3) | 6 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (1) | 1 |
+| Pending guest | Compiler candidate; no guest outcome | 13 |
+
+Compiler checkpoint `fc320532ced5`; raw `results/m2-unified-validated-slot-20261005/current-slot/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-validated-slot-20261005/r-slot/report`: compiler candidates 60 → 13 (gained 0, lost 47); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 844; roots pending comparison 0; raw `results/m2-unified-validated-slot-20261005/current-slot/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-validated-slot-20261005/current-slot/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-validated-slot-20261005/current-slot/report/summary.json`, `results/m2-unified-validated-slot-20261005/current-slot/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+This rerun pins compiler/plugin/cut-authority source to `fc320532`, including
+shared MC control-register bindings and the authoritative RAW_TRACEPOINT
+native import cut. It covers all 1,031 matching-image roots. Python invokes
+C++ passes only; the shared orchestration difference and full JSON recipe
+are retained in `results/m2-unified-validated-slot-20261005/current-slot/`.
+No images or IR were duplicated into results; one M2 work directory remains
+under `.build/m2-unified/`. Later U `e56bbea8`/`de54d32a`, S `1a764eed` and
+P `d3a07292` landings are outside this compiler-source snapshot.
+
+The earlier slot recipe had no generated cut authority configured. The new
+cut reports **5,612 import symbols / zero typed registrations**; the most
+common authority statuses are mutable-pointer effects 2,621, unsupported
+return 2,096, pointer-result lifetime 415, program-type registration 277,
+pointer size/type 135, wide ABI 34, foreign pointer 27 and unsupported
+argument 7. These are import-symbol counts, not first-failure root counts.
+The recipe's per-function result is **843 extraction / 168 entry / six
+backend / one lowering / 13 candidates**. Admission and running remain null.
+
+Against R's previous 60-object slot recipe, **zero gained / 47 lost**:
+46 now stop at authoritative extraction, while `kernel_fpu_end` stops at
+`register_constraint_output:{rsp}`. The total changed first outcomes are
+844: 843 extraction and one backend. This is a combined recipe transition,
+not an isolated opcode gain or an execution regression. The initial
+one-off assertion assumed all losses were extraction; it was corrected to
+46 extraction / one backend. The reporter's published counts were correct.
+Full-table assertions and retained correction are in the raw round directory.
+
+| First unavailable callee | Canonical roots blocked | Form class |
+| --- | ---: | --- |
+| arch_bpf_timed_may_goto | 808 | unavailable_native_import |
+| write_ibpb | 31 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Each root occurs once in this table, joined by the canonical inventory ID
+to the C++ cut's recorded `unavailable_native_import` binding. These are the
+first unavailable callees reported during extraction, not proof that the
+root directly calls that symbol. Denied native cuts can retain a much larger
+transitive closure. Raw: `first-unavailable-hubs.tsv`, `cut-bindings.tsv`,
+`cut-functions.tsv` and `native-authority.tsv` in the current slot raw path.
+The hub sum is exactly 843. The next measurement needs the newer void-import
+classification; this snapshot includes its older `unsupported_return` form.
+
+All four round filesystem snapshots find **0/82** removed Python paths.
+No removed generator was restored, copied or invoked, including comparisons.
+No matching native bridge image or canonical four-vCPU KVM BusyBox command
+is configured; the 13 emitted objects do not establish acceptance or running.
