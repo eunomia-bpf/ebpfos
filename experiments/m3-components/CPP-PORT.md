@@ -422,3 +422,34 @@ the existing build directories; no kernel build or IR/image copy is added.
 Compiler code is unchanged, and no compiler admission or composed running
 gain is credited to this image/cohort refresh. The four-vCPU migration
 evidence remains historical. No retired Python generator was restored or invoked.
+
+## Publishing current field bindings: a306 (2026-10-05)
+
+The canonical pin moved to `20261005-a306306fe`, with 1,020 measured
+functions. The unchanged C++/LLVM/libbpf tools passed the complete census
+against matching IR/BTF/ELF. The generated manifest and ownership input
+refresh image-local BTF IDs and observed access facts. `ebpfos_step_exit`
+becomes an additional member/writer of `ebpfos_step_scope`, including its
+`has_result` field. That layout version is unchanged and its shared ownership
+remains unresolved; no owner is selected for an ambiguous field. U/LK must
+regenerate declarations using the current image's type bindings.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-a306-20261005
+```
+
+Compared with the 6566 pin, components remain **1,608**, with **17,099 typed**
+and **213 unresolved** imports. BusyBox assignments move **582/1,020→580/1,020**
+(-2 across image cohorts), with **254** multi-component and **440** unassigned
+functions. Field counts remain **9,738 rows**, **6,463 owner candidates**,
+**2,400 ambiguous** and **875 without writers**. The audit matches all 1,020
+measured names to the manifest and confirms zero ambiguous rows with owners.
+
+Raw builds, passes, publisher output, retained input and audit are in
+`results/m3-census-a306-20261005.tar.gz` (archived run directory). Large facts/JSON reuse existing build
+directories; no kernel build or IR/image copy is added. This publishes
+generated product contracts consumed by U/LK. Compiler code is unchanged;
+no compiler admission or composed running gain is credited. Four-vCPU
+migration evidence remains historical. No retired Python generator was
+restored or invoked.

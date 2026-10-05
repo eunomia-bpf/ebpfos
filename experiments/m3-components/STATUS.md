@@ -4,19 +4,19 @@
   and libbpf BTF model compute components, field ownership and layout versions.
   LLVM migration pass emits code. Python only orchestrates/reports/tests.
   No retired Python generators restored or invoked; no source/IR text parsing.
-- Latest census uses canonical.json pin `20261005-6566d5b6e`, matching IR/BTF/ELF.
+- Latest census uses canonical.json pin `20261005-a306306fe`, matching IR/BTF/ELF.
   Runner retains the measured list beside the captured pin; replay check passed.
 - Components: 1,608 (unchanged vs previous pin): 1,114 single-source candidates,
   484 shared/unresolved, 10 table-only. Median/max member functions 2/769.
   Bound tables 1,005 (1,003 typed); unassigned/tied tables 1,622.
   Typed/unresolved imports 17,099/213 (unchanged).
-- BusyBox: 582/1,020 assigned; 256 multi-component, 438 unassigned.
-  Previous cohort had 568/993: +14 assignments reflects the new measured set.
-- Field publication for U: 9,738 rows (+2), 6,463 candidates (+2),
+- BusyBox: 580/1,020 assigned; 254 multi-component, 440 unassigned.
+  Previous cohort had 582/1,020: -2 assignments across measured image cohorts.
+- Field publication for U: 9,738 rows (unchanged), 6,463 candidates (unchanged),
   2,400 ambiguous and 875 no-writer (unchanged). No ambiguous owner selected.
-  ebpfos_component_call adds caller/has_caller; all ten field versions refresh.
+  ebpfos_step_exit joins step_scope writers; ownership remains unresolved.
   BTF IDs are image-local; U/LK must regenerate declarations for this pin.
-- Raw census: `results/m3-census-6566-20261005/`; counts/deltas and input
+- Raw census: `results/m3-census-a306-20261005.tar.gz`; counts/deltas and input
   pin in census.json. Large facts/JSON stay in reused `.build/` directories.
 - Real Clang IR/BTF regressions previously passed registration, offset bounds,
   tagged type versions and ambiguity. U consumer binds field versions to BTF;

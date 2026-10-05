@@ -159,6 +159,7 @@ acct_arg_size	1	struct:linux_binprm
 activate_task	1	struct:task_struct
 add_device_randomness	0	<unassigned>
 add_interrupt_randomness	1	struct:fast_pool
+add_timer_on	2	struct:timer_base,struct:timer_list
 add_wait_queue	2	struct:list_head,struct:wait_queue_entry
 alloc_bprm	1	struct:linux_binprm
 alloc_empty_file	0	<unassigned>
@@ -257,6 +258,7 @@ cputime_adjust	1	struct:prev_cputime
 create_elf_tables	1	struct:linux_binprm
 create_init_stack_vma	2	struct:timespec64,struct:vm_area_struct
 create_pipe_files	3	struct:file,struct:inode,struct:pipe_inode_info
+crng_fast_key_erasure	0	<unassigned>
 crng_make_state	1	struct:crng
 current_save_fsgs	1	struct:task_struct
 current_time	1	struct:timespec64
@@ -496,7 +498,6 @@ in_group_p	0	<unassigned>
 inc_rlimit_get_ucounts	1	struct:ucounts
 init_dl_entity	1	struct:sched_dl_entity
 init_file	2	struct:cred,struct:file
-init_once.15488	1	struct:proc_inode
 inode_init_always_gfp	1	struct:inode
 inode_init_owner	1	struct:inode
 inode_io_list_del	2	struct:inode,struct:list_head
@@ -562,7 +563,6 @@ ktime_get_with_offset	0	<unassigned>
 kvfree	0	<unassigned>
 kvfree_call_rcu	0	<unassigned>
 kvfree_rcu_cb	0	<unassigned>
-lapic_next_deadline	0	<unassigned>
 ldsem_down_read	4	struct:blacklist_entry,struct:ld_semaphore,struct:list_head,struct:task_struct
 legitimize_links	1	struct:nameidata
 legitimize_root	1	struct:nameidata
@@ -601,7 +601,8 @@ memalloc_apply_gfp_scope	1	struct:task_struct
 memdup_user	0	<unassigned>
 memfd_check_seals_mmap	0	<unassigned>
 memory_open	1	struct:file
-migrate_task_rq_fair	2	struct:rq,struct:task_struct
+mix_interrupt_randomness	0	<unassigned>
+mix_pool_bytes	0	<unassigned>
 mlock_drain_local	0	<unassigned>
 mlock_future_ok	1	struct:task_struct
 mm_alloc	0	<unassigned>
@@ -773,6 +774,7 @@ rcu_segcblist_advance	1	struct:rcu_segcblist
 rcu_segcblist_extract_done_cbs	2	struct:rcu_cblist,struct:rcu_segcblist
 rcu_stall_kick_kthreads	0	<unassigned>
 rcu_start_this_gp	2	struct:rcu_data,struct:rcu_node
+rcu_watching_snap_save	1	struct:rcu_data
 recalc_sigpending	0	<unassigned>
 recalc_sigpending_tsk	0	<unassigned>
 redirected_tty_write	0	<unassigned>
@@ -822,7 +824,6 @@ set_normalized_timespec64	1	struct:timespec64
 set_personality_64bit	3	struct:pt_regs,struct:task_struct,struct:thread_info
 set_pte_range	0	<unassigned>
 set_root.14217	1	struct:nameidata
-set_task_cpu	2	struct:task_struct,struct:thread_info
 set_task_max_allowed_capacity	1	struct:task_struct
 set_tracefs_inode_owner	1	struct:inode
 setattr_copy	1	struct:inode
@@ -1008,7 +1009,6 @@ wait_consider_task	4	struct:signal_struct,struct:task_struct,struct:wait_opts,st
 wait_for_space	0	<unassigned>
 wake_up_new_task	3	struct:rq,struct:task_struct,struct:thread_info
 wakeup_preempt	1	struct:rq
-wakeup_preempt_fair	2	struct:rq,struct:task_struct
 wakeup_preempt_idle	0	<unassigned>
 woken_wake_function	0	<unassigned>
 worker_enter_idle	3	struct:list_head,struct:worker,struct:worker_pool

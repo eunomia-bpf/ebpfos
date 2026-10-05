@@ -67,9 +67,9 @@ analysis, P exact ops-table stores, and the 1,020-function BusyBox trace set.
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **62**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **582/1020**;
-  assigned to multiple: **256**;
-  unassigned: **438**.
+- BusyBox functions assigned to at least one candidate: **580/1020**;
+  assigned to multiple: **254**;
+  unassigned: **440**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
