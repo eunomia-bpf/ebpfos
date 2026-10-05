@@ -20,21 +20,21 @@
   kfunc-limit failures. R's older c775 image gave 747/19/16, 322/49/five;
   global-BTF and compiler changes confound that count comparison. Raw:
   `results/u-readonly-broad-c775-20261005.tar.gz`.
-- Four-vCPU authority-filtered c775 KVM: **145 compiled / 22 admitted / 18
-  running**, first native permission zero, typed offset 22. Prior filtered
-  final-three image: 145/22/19 with the same admitted set. Raw:
+- Filtered c775 KVM: 145/22/18, permission zero, offset 22; raw
   `results/u-readonly-c775-20261005.tar.gz`.
 - The new broad image moved `pid_child_should_wake` past permission into a
   trusted-pointer rejection and `bad_inode_permission` into a libbpf BTF
   prototype mismatch; no new admission. Five distinct-kfunc-limit roots
   have no admitted-provider edge in the recorded direct-call targets.
-- TSC effect c775e673d: paired four-vCPU load ordinary denied both,
-  component denied→admitted. Raw: `results/u-tsc-20261005.tar.gz`.
 - Pushed kernel `76bbaaea4`: Clang preserves the existing context
   acquire/release annotations as BTF FUNC tags. Pinned pahole 1.31 and
   libbpf read all three tested effect tags; raw host evidence is
   `results/u-effect-tags-20261005.tar.gz`. No KVM admission claim yet;
   the latest 1,062-root result stays 791/21/18 (change 0/0/0).
-- Next: generate paired typed wrappers from BTF effect tags in C++, register
-  them in the image, then run the matching set and count permission/offset
-  failures. Keep stock verifier limits unchanged.
+- C++ generator now emits typed raw-spinlock acquire/release pairs from BTF
+  effect tags and imported bindings. Host fixture: one pair, mutex and orphan
+  rejected; pinned 636e image: zero tags/pairs. Raw
+  `results/u-context-pairs-20261005.tar.gz`; details in
+  `CONTEXT-PAIR-GENERATOR.md`. Latest measured set stays 791/21/18 and
+  263 permission (change 0/0/0). Next: build current tagged pin, bind
+  wrappers and rerun KVM. Keep stock verifier limits unchanged.

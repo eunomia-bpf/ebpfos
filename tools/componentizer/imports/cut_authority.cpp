@@ -192,6 +192,116 @@ static int identifier(const char *name)
 	return 1;
 }
 
+struct context_effect {
+	std::string name;
+	std::string argument;
+	const struct btf_type *pointee;
+};
+
+static bool context_pointer(const struct btf *btf, const struct btf_type *function,
+			    const std::string &argument, context_effect *effect)
+{
+	const struct btf_type *proto = btf__type_by_id(btf, function->type);
+	bool is_const = false, is_rcu = false, is_foreign = false;
+	if (!proto || !btf_is_func_proto(proto) || proto->type ||
+	    btf_vlen(proto) != 1 ||
+	    argument != btf__name_by_offset(btf, btf_params(proto)[0].name_off))
+		return false;
+	const struct btf_type *pointer = qualified(btf, btf_params(proto)[0].type,
+						 &is_const, &is_rcu, &is_foreign);
+	if (!pointer || !btf_is_ptr(pointer) || is_const || is_rcu || is_foreign)
+		return false;
+	const struct btf_type *pointee = qualified(btf, pointer->type, &is_const,
+						 &is_rcu, &is_foreign);
+	if (!pointee || !btf_is_struct(pointee) || !pointee->size ||
+	    is_const || is_rcu || is_foreign ||
+	    !identifier(btf__name_by_offset(btf, pointee->name_off)))
+		return false;
+	effect->pointee = pointee;
+	return true;
+}
+
+/* The source header's context attributes are attached to BTF FUNC records.
+ * A void acquire gets a typed return token; KF_ACQUIRE/KF_RELEASE then make
+ * the stock verifier enforce release on every path after call-site lowering.
+ */
+static int emit_context_pairs(const char *image, const char *bindings_path,
+			      const char *definitions_path, const char *ids_path,
+			      const char *report_path)
+{
+	std::ifstream bindings(bindings_path);
+	std::string line;
+	std::set<std::string> imported;
+	if (!bindings || !std::getline(bindings, line) ||
+	    (line != "id\tcallee\tbinding" &&
+	     line != "id\tcallee\tbinding\tnative_address")) return 1;
+	while (std::getline(bindings, line)) {
+		size_t first = line.find('\t'), second = line.find('\t', first + 1);
+		if (first == std::string::npos || second == std::string::npos) return 1;
+		size_t third = line.find('\t', second + 1);
+		if (line.substr(second + 1, third - second - 1) == "native_candidate")
+			imported.insert(line.substr(first + 1, second - first - 1));
+	}
+	if (bindings.bad()) return 1;
+	struct btf *btf = btf__parse_elf(image, NULL);
+	if (libbpf_get_error(btf)) return 1;
+	std::map<std::string, context_effect> acquires, releases;
+	for (unsigned id = 1; id < btf__type_cnt(btf); ++id) {
+		const struct btf_type *tag = btf__type_by_id(btf, id);
+		if (!tag || !btf_is_decl_tag(tag) ||
+		    btf_decl_tag(tag)->component_idx != -1) continue;
+		const char *spelling = btf__name_by_offset(btf, tag->name_off);
+		const char *role = NULL;
+		if (!strncmp(spelling, "context_acquire:", 16))
+			role = "context_acquire:";
+		else if (!strncmp(spelling, "context_release:", 16))
+			role = "context_release:";
+		if (!role) continue;
+		const struct btf_type *function = btf__type_by_id(btf, tag->type);
+		if (!function || !btf_is_func(function)) continue;
+		const char *name = btf__name_by_offset(btf, function->name_off);
+		if (!identifier(name) || !imported.count(name)) continue;
+		context_effect effect = {name, spelling + strlen(role), NULL};
+		if (!context_pointer(btf, function, effect.argument, &effect)) continue;
+		(role[8] == 'a' ? acquires : releases)[name] = effect;
+	}
+	std::ofstream definitions(definitions_path), ids(ids_path), report(report_path);
+	if (!definitions || !ids || !report) return 1;
+	report << "acquire\trelease\tpointer_type\n";
+	unsigned emitted = 0;
+	for (const auto &[name, acquire] : acquires) {
+		size_t marker = name.rfind("lock");
+		if (marker == std::string::npos) continue;
+		std::string release_name = name.substr(0, marker) + "unlock" +
+					   name.substr(marker + 4);
+		auto found = releases.find(release_name);
+		if (found == releases.end() ||
+		    found->second.pointee != acquire.pointee ||
+		    found->second.argument != acquire.argument) continue;
+		const char *type = btf__name_by_offset(btf, acquire.pointee->name_off);
+		/* This tracing hook cannot call a potentially sleeping lock. The
+		 * pinned kernel's raw spinlock type has non-sleeping operations;
+		 * other annotated context types need a separate sleepability proof. */
+		if (strcmp(type, "raw_spinlock")) continue;
+		std::string getter = "bpf_ebpfos_import_acquire_" + name;
+		std::string putter = "bpf_ebpfos_import_release_" + release_name;
+		definitions << "extern void " << name << "(struct " << type << " *);\n"
+			    << "extern void " << release_name << "(struct " << type << " *);\n"
+			    << "__bpf_kfunc struct " << type << " *" << getter
+			    << "(struct " << type << " *object)\n{\n\t" << name
+			    << "(object);\n\treturn object;\n}\n"
+			    << "__bpf_kfunc void " << putter << "(struct " << type
+			    << " *object)\n{\n\t" << release_name << "(object);\n}\n";
+		ids << "BTF_ID_FLAGS(func, " << getter << ", KF_ACQUIRE)\n"
+		    << "BTF_ID_FLAGS(func, " << putter << ", KF_RELEASE)\n";
+		report << name << '\t' << release_name << "\tstruct " << type << "\n";
+		++emitted;
+	}
+	fprintf(stderr, "btf_context_pairs=%u\n", emitted);
+	btf__free(btf);
+	return definitions && ids && report ? 0 : 1;
+}
+
 static std::vector<std::string> cells(const std::string &line)
 {
 	std::vector<std::string> result;
@@ -513,6 +623,8 @@ static int emit_btf_functions(const char *image, const char *path)
 
 int main(int argc, char **argv)
 {
+	if (argc == 7 && !strcmp(argv[1], "--context-pairs"))
+		return emit_context_pairs(argv[2], argv[3], argv[4], argv[5], argv[6]);
 	if (argc == 4 && !strcmp(argv[1], "--btf-functions"))
 		return emit_btf_functions(argv[2], argv[3]);
 	if ((argc == 5 || argc == 6) && !strcmp(argv[1], "--provider-targets"))

@@ -1,5 +1,29 @@
 # Verifier rejection lane, 2026-10-05
 
+## Registered native imports retain source type scopes (2026-10-05)
+
+The C++ LLVM/libbpf native-prototype consumer now exempts only the upstream
+function registration marker, retains source declaration/parameter scopes
+and annotations, and still rejects unsupported signature tags and ABI/layout
+mismatches. Source commit `7be0c44c` is pushed. Four new emitted-BTF cases and
+existing type/import/record/call-marker checks pass with the product and
+frozen cohort plugins; no removed generator or checker change is involved.
+
+The fresh full matching replay recovers 143 additional import prototypes
+across 21 roots but remains **747 compiled / 20 accepted**, classes
+**71/46/610**, with no gains or losses. Real combined KVM binds 20,
+exercises 18 and runs **17** without fallback: **V composed gain 0**,
+4,605 compiled calls and 17 sigaction fallbacks, BusyBox output equal to
+native. A fresh original-source rebuild/load remains **784/9**, classes
+**24/17/734**, with identical verdicts and raw load diagnostics. Both form
+audits are clean. [Report](BTF-REGISTERED-IMPORTS.md),
+[all 2,040 roots](btf-registered-imports-20261005.tsv).
+
+Raw: `results/v-btf-field-access-20261005.tar.gz`; content/hash checked,
+expanded evidence and this lane's build root removed after verification.
+**End counts: original 784/9, (a)/(b)/(c) 24/17/734; matching c775
+747/20, classes 71/46/610; 17 clean composed, V gain 0 this step.**
+
 ## Native registration marker preserves checked pointer contracts (2026-10-05)
 
 The C++/libbpf BTF consumer now recognizes upstream's function-level
