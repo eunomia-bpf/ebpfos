@@ -6,6 +6,47 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Apply scope member policy without a report flag (2026-10-05)
+
+Caller-held explicit preemption/RCU members previously became static only when
+`--scope-joins` was requested. Omitting that diagnostic left the openers global;
+their caller then lost the scope effect at the global-function boundary. The
+C++ linker now always applies that policy. The report flag only controls the
+TSV output. Program roots and typed component exports remain global boundaries;
+an unmatched boundary must still fail stock verification. No scope operations
+are added, removed, reordered or inlined. Cycles, unequal exits and unmodelled
+native effects remain unresolved; this is not a general synchronization proof.
+
+Host controls emit byte-identical BPF objects and equal layout/call tables with
+and without the report. Actual I C++ typed-export/admission controls retain the
+global boundary while making its caller-held source member static. Existing
+scope, typed admission-root and contract/SCC regressions pass; cached inputs
+remain intact.
+
+Four-vCPU/3-GiB KVM uses Linux 7.1.8 **#50**, LLVM/Clang **18.1.3**, guest libbpf
+**1.8**, image SHA-256
+`4e7d8f8565093432028b10a9334622fb469ba7f1b9804608ee88115b7f8640b4`.
+The stock verifier admits one two-program object with **four synthetic members:
+2 global / 2 static**, confirmed from the loaded program's actual kernel BTF.
+It joins **two scope pairs** (one preemption, one RCU), four member copies / four
+unique members, duplication **1.0**. Verification wall time is **3.357 ms**
+(one observation). Programs loaded: **2 cumulative, 2 active at the summary**.
+
+Fresh ordinary Clang global-opener controls reject with `unmatched attempt to
+enable preemption` and `unmatched rcu read unlock`. An unmatched entry using
+the static opener still rejects: `BPF_EXIT instruction in main prog cannot be
+used inside bpf_preempt_disable-ed region`. Stock limits remain unchanged.
+The initial KVM harness successfully loaded the object but incorrectly reused
+unrelated fields in its second function-info query and failed before confirming
+BTF policy. That failure remains in kvm/; kvm-final/ corrects the query and
+passes all positive/negative controls. Raw `results/lk-cpp-scope-policy-20261005/`.
+
+**Admission only; no fixture execution or new per-call cost measured. Linked
+BusyBox composed count/gain 0; full linked canonical count unmeasured.** These
+fixture members do not add to the BusyBox cohort. The older direct-slot
+body-inclusive costs remain a different image/fixture observation, not this run.
+No deleted generator was restored, copied or called.
+
 ## Bind native data before unit merging (2026-10-05)
 
 The twelve multi-member M3 components whose entire member sets lie in the pinned

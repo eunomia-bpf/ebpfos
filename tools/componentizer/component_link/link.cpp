@@ -1527,21 +1527,31 @@ int main(int argc, char **argv) {
     }
   }
   module->setModuleInlineAsm(""); // Native registration asm has no function owner.
-  if (!ScopeJoins.empty()) {
+  {
     component_scopes::Analysis scopes(*module);
-    std::error_code ec;
-    raw_fd_ostream report(ScopeJoins, ec);
-    if (ec) { errs() << ec.message() << '\n'; return 1; }
-    report << "entry\tscope\topen_function\topen_site\tclose_function\tclose_site\n";
+    std::unique_ptr<raw_fd_ostream> report;
+    if (!ScopeJoins.empty()) {
+      std::error_code ec;
+      report = std::make_unique<raw_fd_ostream>(ScopeJoins, ec);
+      if (ec) { errs() << ec.message() << '\n'; return 1; }
+      *report << "entry\tscope\topen_function\topen_site\tclose_function\tclose_site\n";
+    }
     unsigned joins = 0;
     for (const std::string &entry : entries) {
       auto effect = scopes.function(module->getFunction(entry));
       if (!effect || !effect->balanced()) continue;
-      for (const auto &pair : effect->pairs) { report << entry << '\t' << pair << '\n'; ++joins; }
+      for (const auto &pair : effect->pairs) {
+        if (report) *report << entry << '\t' << pair << '\n';
+        ++joins;
+      }
     }
     for (Function &function : *module) {
-      if (function.isDeclaration() || entries.count(function.getName().str())) continue;
+      if (function.isDeclaration() || entries.count(function.getName().str()) ||
+          typedEntries.count(function.getName().str())) continue;
       auto effect = scopes.function(&function);
+      // Caller-held scopes require caller-context verification regardless of
+      // whether placement diagnostics were requested. Component boundaries
+      // stay global and must balance on their own (or be rejected by stock).
       if (effect && !effect->balanced()) statics.insert(function.getName().str());
     }
     errs() << "LK_SCOPE_JOINS instances=" << joins << " analysis=explicit-kfunc-placement-only\n";

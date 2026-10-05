@@ -13,4 +13,15 @@ __attribute__((noinline)) int lk_scope_use(unsigned long value)
 }
 SEC("syscall") int lk_scope_entry(void *ctx) { return lk_scope_use(42); }
 SEC("syscall") int lk_scope_unbalanced(void *ctx) { lk_scope_open(); return 0; }
+extern void bpf_rcu_read_lock(void) __attribute__((section(".ksyms")));
+extern void bpf_rcu_read_unlock(void) __attribute__((section(".ksyms")));
+__attribute__((noinline)) void lk_rcu_open(void) { bpf_rcu_read_lock(); }
+__attribute__((noinline)) int lk_rcu_use(unsigned long value)
+{
+    lk_rcu_open();
+    unsigned long answer = value + 2;
+    bpf_rcu_read_unlock();
+    return answer;
+}
+SEC("syscall") int lk_rcu_entry(void *ctx) { return lk_rcu_use(42); }
 char lk_license[] SEC("license") = "GPL";

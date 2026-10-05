@@ -14,8 +14,13 @@ unit assembly consumes the C++ cut and C++-emitted entries directly.
 lowering. A member's body occurs once in the object, remains a non-inlined BPF
 subprogram, and retains its source signature. Members default to global;
 `--static-members symbols.txt` selects caller-context verification for members
-whose independent global verification fails. ELF visibility is explicitly
-default: libbpf otherwise demotes hidden globals to static, including Linux IR
+whose independent global verification fails. Members with modelled caller-held
+preemption/RCU effects are static regardless of whether `--scope-joins` is
+requested; that option only writes
+placement evidence. Program roots and typed component exports remain global
+boundaries, so an unmatched scope at a boundary still faces stock rejection.
+Cycles, unequal exits and unmodelled native effects remain unresolved. ELF
+visibility is explicitly default: libbpf otherwise demotes hidden globals to static, including Linux IR
 definitions. The linker updates debug linkage to match the selected policy.
 Members without source debug
 signatures are refused instead of producing apparently global ELF functions

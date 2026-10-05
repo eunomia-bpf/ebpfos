@@ -3,6 +3,29 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/P/I scope-policy handoff (2026-10-05):** member classification previously
+ran only when `--scope-joins` was requested. Without that report, caller-held
+preemption/RCU openers stayed global and the stock verifier lost their effects
+at call boundaries. C++ linking now applies the same static-member policy with
+or without reporting. Program roots and typed exports stay global boundaries;
+unmatched boundary scopes remain rejected. No balancing or inlining is added.
+
+Host report/no-report BPF objects are byte-identical; actual typed-export/root
+controls preserve global boundaries, and existing scope/admission controls pass.
+Four-vCPU/3-GiB KVM, Linux 7.1.8 #50, LLVM 18.1.3, libbpf 1.8: one object loads
+two programs, admitting four synthetic members (2 global/2 static), two explicit
+scope pairs, duplication 4/4=1.0. Kernel BTF confirms the policy; verification
+wall time 3.357 ms (one observation). Global-opener controls reject unmatched
+preemption/RCU unlocks; an unmatched entry still rejects at return. Raw
+`results/lk-cpp-scope-policy-20261005/kvm-final/`; kvm/ retains an initial
+function-info-query harness failure after successful loads, fixed in final.
+
+Execution and per-call costs were not measured; linked BusyBox composed 0, full
+canonical count unmeasured. These four fixture admissions do not increase the
+BusyBox metric. Older direct-slot costs remain a different image/fixture result.
+No removed generator restored or used. General L1 import lowering and the full
+linked canonical run remain unfinished.
+
 **I/U/R/M3 native-state unit handoff (2026-10-05):** all twelve multi-member M3
 components whose full member sets lie in the pinned BusyBox cohort were assembled
 from R's actual C++ cut units (35 member occurrences, no entry/codegen attempt).
