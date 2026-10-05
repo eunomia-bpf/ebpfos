@@ -125,3 +125,77 @@ detached diagnostic BTF for the running image's BTF. Raw:
 **compiled +0 / admitted +0 / substituted +0 / clean running +0**.
 The new encoder's full-cohort admission and running result remains unmeasured;
 these zero deltas mean no new functions are counted from the metadata diagnostic.
+
+## Fresh matching-image round after scoped VAR emission
+
+R completed the frozen **991-function 260** producer on its freshly built
+native binding image. That image's binary BTF contains **9,452 VARs**; it uses
+the committed `dc2288d2` encoder and fresh addresses, types and KOperation IDs.
+M2 independently published the **c775e673d / 1,009-function** canonical image
+with **9,446 VARs**. These are separate matching-image cohorts.
+
+R's stock four-vCPU KVM load attempts all **143** emitted objects and admits
+**22**. Its next KVM run reloads those same objects, binds all **22** together,
+exercises **19**, and counts **18 clean running** functions. BusyBox stdout
+matches native, first divergence is -1, with **6,629 compiled calls / 17
+fallbacks**. `sigaction_compat_abi` has the fallbacks and is excluded; three
+uncalled providers are excluded. Raw evidence is now archived by R in
+`results/r-unified-260-20261005.tar.gz`; the running interface and full result
+are documented in [runtime/NATIVE-COHORT.md](../../runtime/NATIVE-COHORT.md).
+
+| First end-to-end stage | Functions |
+| --- | ---: |
+| extract | 812 |
+| load | 118 |
+| codegen | 18 |
+| entry | 17 |
+| resolve | 3 |
+| lower | 1 |
+| workload | 4 |
+| clean running | 18 |
+
+The three remaining first resolve failures are `calc_global_load` and
+`calc_global_load_tick` (`jiffies`) and `vdso_fault` (`phys_base`). The observed
+missing-variable cluster is **297 -> 53 -> 3**, but the last reduction is
+mostly a change in the earlier frontier. Of a306's 53 missing-variable roots,
+**42 now stop at extraction, six are absent, three still fail resolve, and
+two reach verifier load**. Those two are `get_next_ino` and
+`inode_init_always_gfp`: their scoped VARs now resolve, and their next stock
+diagnostics are an atomic-add instruction and a field store respectively.
+Neither is admitted. All twelve newly supplied first names are present in
+the actual runtime BTF; ten associated roots are blocked at extraction.
+The extraction import hubs are `write_ibpb` (808), `asm_load_gs_index` (two)
+and `blake2s_compress_avx512` (two). No reduction in an import barrier is
+counted as execution.
+
+The typed dispatch inventory in this frozen 991 cohort is **216 sites / 140
+roots**, candidate sizes **min 0 / median 15 / max 807**, with **15 static-call,
+96 ops-field and 105 type-only sites**. The source module has 4,070 sites in
+all. The compile has zero first link failures; the prior fresh a306 round
+already established that all 44 former address-link roots cleared link.
+This smaller producer cannot establish a new 44-root execution gain.
+
+A diagnostic LLVM metadata prototype supplies a missing assembly scalar's
+integer storage type, leaving `.text` byte-identical. Applied during per-file
+compilation, however, it emits **two different BTF VAR/type records** for an
+ordinary C global declared in one file and defined in another. It is **not
+integrated**, and its temporary compiler and objects are removed after
+archiving. No type is taken from the unrelated local DWARF variable named
+`phys_base`; no allocation is invented for the zero-sized `jiffies` alias.
+A future declaration-metadata pass needs whole-link definition information
+before it can supply these missing types without conflicting records.
+
+Compact comparison, candidate inventory, actual VAR names, prototype logs and
+copies of both R guest consoles are in
+`results/i-native-btf-followup-20261005.tar.gz`. Own obsolete builds and
+extracted completed results are removed; disk use is about **79%**, with
+production pahole and one small active BTF diagnostic directory retained.
+No removed generator is restored or invoked; product-path Python/regex added
+or removed in this measurement step: **0 / 0**.
+
+Successive completed-round movement is **758 -> 143 compiled (-615),
+17 -> 22 admitted (+5), 17 -> 22 substituted (+5), 14 -> 18 clean running
+(+4)**. Cohort, import extraction/authority and compiler changed; this is a
+collective pipeline result, not a paired causal effect of the BTF encoder.
+The two roots specifically observed passing the new scoped-VAR barrier have
+**admitted +0 / substituted +0 / clean running +0**.

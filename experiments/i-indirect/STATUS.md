@@ -1766,3 +1766,44 @@ observation remains **758 / 17 / 17 / 14**. No program execution or composed gai
 is inferred from BTF metadata admission or the twelve newly available names.
 Compiled/admitted/composed counts for an image built with this new encoder are
 **unmeasured** until the matching-image unified round completes.
+
+## Step 34 — matching-image unified measurement and remaining VAR diagnosis
+
+The Step 33 handoff is now measured in R's fresh 260 native image:
+**9,452 VARs / 143 compiled / 22 stock admitted / 22 substituted together /
+19 exercised / 18 clean running** in four-vCPU KVM. BusyBox output matches
+native, with 6,629 compiled calls and 17 `sigaction_compat_abi` fallbacks;
+that provider and three uncalled providers are excluded. M2 also refreshed
+the canonical image to **c775e673d, 1,009 functions, 9,446 VARs**. R's frozen
+991-function cohort is separate. See
+[GLOBAL-VAR-BTF.md](GLOBAL-VAR-BTF.md#fresh-matching-image-round-after-scoped-var-emission)
+for the stage table and causal limits.
+
+First missing-variable resolve failures are **three**, down from 53 in the
+prior a306 round. A name-aligned comparison of those 53 finds **42 blocked
+earlier at extraction / six absent / three still resolving / two reaching
+the verifier**. The two are `get_next_ino` and `inode_init_always_gfp`, whose
+scoped storage now has real matching-image VARs; both still reject at load.
+The remaining names are `jiffies` (two roots) and `phys_base` (one).
+The 812 extraction failures are dominated by `write_ibpb` (808 roots);
+the smaller first resolve count is not claimed as fifty cleared programs.
+
+No first compile-link failure remains. Selected typed-dispatch candidates:
+**216 sites / 140 roots, min 0 / median 15 / max 807**, including **15 static /
+96 ops-field / 105 type-only**. Candidate types and fault semantics are
+unchanged; no candidate was excluded to evade an unsupported ABI.
+
+A native LLVM declaration-debug prototype was tested and left out of
+production: it preserves native `.text` but produces conflicting BTF types
+for a C global declared and defined in different compilation units. Its
+scratch build is removed, with diagnostic sources/output in
+`results/i-native-btf-followup-20261005.tar.gz` alongside the comparison and
+copies of R's real guest consoles. No large IR or image is retained there.
+Product-path Python/regex added or restored: **0 / 0**. Own active tools use
+one production pahole directory and one small diagnostic directory; disk
+is about 79% used.
+
+Measured successive movement: **compiled -615 / admitted +5 / substituted
++5 / clean running +4**, to **143 / 22 / 22 / 18**. This combines cohort and
+pipeline changes. The two newly resolved scoped-VAR roots individually move
+**admitted +0 / substituted +0 / clean running +0**.
