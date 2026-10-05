@@ -1,5 +1,29 @@
 # Verifier rejection lane, 2026-10-05
 
+## Native registration marker preserves checked pointer contracts (2026-10-05)
+
+The C++/libbpf BTF consumer now recognizes upstream's function-level
+`bpf_kfunc` registration marker while retaining all source/native signature
+checks. Parameter/value/unknown annotations still block recovery. Seven
+emitted-BTF regression cases and the existing type, import and source-record
+checks pass. Source commit `23730fa0` is pushed; no removed generator or
+checker change is involved.
+
+The full frozen matching c775 replay remains **747 compiled**, with stock
+KVM admissions **19 → 20** and classes **72/46/610 → 71/46/610**.
+`name_to_int` is the only changed verdict, with no losses. Real combined KVM
+binds 20, exercises 18 and runs **17** without fallback, up from 16:
+**V composed gain +1**, 4,306 compiled calls and 17 sigaction fallbacks,
+BusyBox output equal to native. The original hash-identical objects freshly
+reload at **784/9**, classes **24/17/734**; no original-source rebuild or
+original composed gain is claimed. Both emitted-form audits are clean.
+[Report](BTF-KFUNC-MARKER.md), [all roots](btf-kfunc-marker-20261005.tsv).
+
+Raw: `results/v-btf-record-access-20261005.tar.gz`, hash/content
+checked; expanded results and the owned build directory removed afterward.
+**End counts: original 784/9, (a)/(b)/(c) 24/17/734; matching c775
+747/20, classes 71/46/610; 17 clean composed, V gain +1.**
+
 ## Resumable implementation type scopes (2026-10-05)
 
 The C++ LLVM cloning rule now preserves recovered parameter type nodes in
