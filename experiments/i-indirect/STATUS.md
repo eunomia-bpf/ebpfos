@@ -1689,3 +1689,33 @@ previously failed container typing, so no verifier-admission or running gain
 is attributed to global-VAR emission alone. Its paired diagnostic remains
 **compiled +0 / admitted +0 / running +0**, with **254** old rows clearing the
 variable-resolution barrier.
+
+## Step 32 — remove obsolete builds and archive completed evidence
+
+Removed the obsolete `.build/i-indirect/` fixture/cohort copies, the previous
+unpatched pahole diagnostic build, completed guest roots and unused copied
+images. No active process referenced those owned build paths. The production
+encoder remains in `.build/pahole-globals/`; one small BTF diagnostic directory
+is retained in `.build/i-native-btf/`. No other lane output or edit is touched.
+This step reclaims roughly **0.85 GiB** of owned builds and result copies.
+
+All **69 files** in the completed global-BTF result directory are preserved in
+`results/i-global-var-btf-20261005.tar.gz`, about **11 MiB** versus **42 MiB**
+extracted. Every archived regular file was compared byte-for-byte by SHA256
+before deleting the extracted directory. Historical result paths in Step 31
+and [GLOBAL-VAR-BTF.md](GLOBAL-VAR-BTF.md) now name archive members. Shared disk
+usage is approximately **80%** after concurrent lane cleanup.
+
+A libbpf binary-BTF read of M2's newer `26081f95a` image confirms **8,815 VARs**.
+Its unchanged-object control still reports 43 missing-variable rows and 44 old
+address-link failures; those objects predate the address resolver. The latest
+fresh R round has **53 missing-variable rows / zero indirect-address link
+failures / 758 compiled / 17 admitted / 17 substituted / 14 clean running**.
+No additional compiler or kernel build is needed to reconfirm the two landed
+fixes. No new KVM execution is claimed for this cleanup. Product-path Python,
+regex and removed generators added/restored/invoked: **0 / 0 / 0**.
+
+Measured movement in this step: **compiled +0 / admitted +0 / substituted +0 /
+clean running +0**; the latest complete fresh observation stays **758 / 17 /
+17 / 14**. The remaining metadata omissions and later verifier failures remain
+explicit; no unsupported type or storage size is invented.

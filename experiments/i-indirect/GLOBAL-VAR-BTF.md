@@ -1,5 +1,11 @@
 # Global variable BTF image handoff
 
+Completed lane evidence is now archived losslessly in
+`results/i-global-var-btf-20261005.tar.gz` (69 files, about 11 MiB).
+The `results/i-global-var-btf-20261005/...` paths below identify members of
+that archive; extracted copies and obsolete owned builds have been removed.
+R's stock and composed evidence is maintained separately by lane R.
+
 The canonical and native typed-binding builders now use
 `scripts/pahole-globals.sh`, which adds upstream pahole's `global_var` feature
 to normal Kbuild flags. `scripts/build-pahole-globals.sh` builds dwarves v1.31
@@ -28,7 +34,7 @@ sh experiments/i-indirect/run-global-var-btf-kvm.sh /path/to/bzImage checked.btf
 A binary-BTF diagnostic finds the previously missing first extern name for
 **284 of R's 297 5ed rows**; 13 remain absent. This crosses source/runtime
 snapshots and is a coverage diagnostic, not 284 verifier admissions or a
-running delta. R's active a306 native build already records the wrapper in
+running delta. R's completed a306 native build records the wrapper in
 `results/r-unified-a306-20261005/native/native-build-command.json`.
 
 M2 published the matching-image **12cafedb2** pin in `561a0c96`: **1,004
@@ -38,7 +44,7 @@ BTF, actual feature bits and KOperation IDs are under
 R's completed matching-source a306 native round has **8,820 VARs** and records
 the wrapper in its build command. Its compiler and runtime metadata were
 frozen together. This frozen **1,020-function** round is separate from the
-latest **1,004-function** canonical pin.
+**1,004-function 12cafe** canonical pin.
 
 A separate four-vCPU KVM diagnostic loads **all 730 unchanged 5ed objects**
 on the a306 global-VAR runtime. First missing-variable failures fall
@@ -96,3 +102,11 @@ paired unchanged-object diagnostic remains **compiled +0 / admitted +0 /
 running +0**, with missing-variable barriers **297 -> 43**. The five new
 admissions previously failed container typing; none previously failed the
 variable barrier. Product-path Python/regex added or restored: **0 / 0**.
+
+The current M2 control uses `26081f95a` (991 traced functions), whose binary
+BTF still contains **8,815 VARs**. It loads unchanged 5ed objects and retains
+their old 44 address failures; it does not rebuild dispatch with the committed
+native-identity resolver. R's fresh build has zero such failures. No additional
+kernel or cohort rebuild was run for this cleanup. Measured movement for the
+cleanup: **compiled +0 / admitted +0 / substituted +0 / clean running +0**;
+the latest completed fresh round remains **758 / 17 / 17 / 14**.
