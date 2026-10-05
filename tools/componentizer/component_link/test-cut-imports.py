@@ -177,6 +177,15 @@ define i64 @root(i64 %x) {
         # An absent declaration can be recreated from the actual typed call;
         # a source body is never fabricated. Supply root debug via the real cut.
         decl = next(line for line in cut_ir.splitlines() if line.startswith('declare ') and '@foo(' in line)
+        # Equal LLVM types do not imply equal calling ABIs. A changed return
+        # extension must refuse before the pending import can be lowered.
+        bad_unit.write_text(cut_ir.replace(decl, decl.replace('i64 @foo(', 'signext i64 @foo(', 1)))
+        failure = run(linker, *control, ok=False)
+        if args.out:
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out / 'return-abi.ll').write_text(bad_unit.read_text())
+            (args.out / 'return-abi.log').write_text(failure.stdout + failure.stderr)
+        assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
         bad_unit.write_text(cut_ir.replace(decl, ''))
         run(linker, *control)
         missing = run('llvm-dis', work / 'linked.bc', '-o', '-').stdout

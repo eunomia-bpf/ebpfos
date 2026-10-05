@@ -54,6 +54,52 @@ static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
 static cl::opt<std::string> ScopeJoins("scope-joins", cl::init(""));
 
+static constexpr Attribute::AttrKind ABIAttributes[] = {
+  Attribute::SExt, Attribute::ZExt, Attribute::InReg, Attribute::StructRet,
+  Attribute::ByVal, Attribute::ByRef, Attribute::InAlloca, Attribute::Preallocated,
+  Attribute::Nest, Attribute::SwiftSelf, Attribute::SwiftError, Attribute::SwiftAsync
+};
+
+static bool storageABI(AttributeList attrs, unsigned index) {
+  for (auto kind : {Attribute::StructRet, Attribute::ByVal, Attribute::ByRef,
+                    Attribute::InAlloca, Attribute::Preallocated})
+    if (attrs.hasAttributeAtIndex(index, kind)) return true;
+  return false;
+}
+
+// Type equality alone misses extension and compiler-owned argument storage.
+static bool sameABI(FunctionType *left, CallingConv::ID cc, AttributeList attrs,
+                    const Function &right) {
+  if (left != right.getFunctionType() || cc != right.getCallingConv()) return false;
+  for (unsigned index = AttributeList::ReturnIndex; index <= left->getNumParams(); ++index) {
+    for (auto kind : ABIAttributes)
+      if (attrs.getAttributeAtIndex(index, kind) !=
+          right.getAttributes().getAttributeAtIndex(index, kind)) return false;
+    if ((storageABI(attrs, index) || storageABI(right.getAttributes(), index)) &&
+        attrs.getAttributeAtIndex(index, Attribute::Alignment) !=
+          right.getAttributes().getAttributeAtIndex(index, Attribute::Alignment)) return false;
+  }
+  return true;
+}
+
+static AttributeList importABI(const CallBase &call) {
+  auto &context = call.getContext();
+  auto select = [&](unsigned index) {
+    SmallVector<Attribute> selected;
+    for (auto kind : ABIAttributes)
+      if (auto attr = call.getAttributes().getAttributeAtIndex(index, kind); attr.isValid())
+        selected.push_back(attr);
+    if (storageABI(call.getAttributes(), index))
+      if (auto attr = call.getAttributes().getAttributeAtIndex(index, Attribute::Alignment); attr.isValid())
+        selected.push_back(attr);
+    return AttributeSet::get(context, selected);
+  };
+  SmallVector<AttributeSet> parameters;
+  for (unsigned index = 1; index <= call.getFunctionType()->getNumParams(); ++index)
+    parameters.push_back(select(index));
+  return AttributeList::get(context, AttributeSet(), select(AttributeList::ReturnIndex), parameters);
+}
+
 static bool readNativeAddresses(std::map<std::string, uint64_t> &result) {
   if (NativeAddresses.empty()) return true;
   std::ifstream input(NativeAddresses);
@@ -713,9 +759,10 @@ public:
           if (!function) {
             function = Function::Create(call->getFunctionType(), GlobalValue::ExternalLinkage, symbol, module);
             function->setCallingConv(call->getCallingConv());
+            function->setAttributes(importABI(*call));
           }
-          if (!function->isDeclaration() || function->getFunctionType() != call->getFunctionType() ||
-              function->getCallingConv() != call->getCallingConv()) {
+          if (!function->isDeclaration() || !sameABI(call->getFunctionType(),
+                call->getCallingConv(), call->getAttributes(), *function)) {
             errs() << "component cut import ABI mismatch: " << symbol << '\n'; return false;
           }
           call->setCalledFunction(function);
@@ -754,6 +801,9 @@ public:
       for (User *user : function->users()) {
         if (auto *call = dyn_cast<CallBase>(user)) {
           if (call->getCalledOperand() == function) {
+            if (!sameABI(call->getFunctionType(), call->getCallingConv(), call->getAttributes(), *function)) {
+              errs() << "component import call ABI mismatch: " << symbol << '\n'; return false;
+            }
             call->setMetadata("ebpfos.component.import", metadata);
             for (auto kind : {Attribute::Memory, Attribute::NoSync,
                               Attribute::NoFree, Attribute::Speculatable}) call->removeFnAttr(kind);
@@ -889,21 +939,6 @@ static void retainDefinedEntryRecords(Module &module) {
       if (!records->getNumOperands()) records->eraseFromParent();
     }
   }
-}
-
-// Type equality alone misses extension and pointer argument ABI attributes.
-// Do not let LLVM's declaration coalescing silently adapt a source ABI.
-static bool sameABI(FunctionType *left, CallingConv::ID cc, AttributeList attrs,
-                    const Function &right) {
-  if (left != right.getFunctionType() || cc != right.getCallingConv()) return false;
-  for (unsigned index = AttributeList::ReturnIndex; index <= left->getNumParams(); ++index)
-    for (auto kind : {Attribute::SExt, Attribute::ZExt, Attribute::InReg,
-                      Attribute::StructRet, Attribute::ByVal, Attribute::ByRef,
-                      Attribute::InAlloca, Attribute::Preallocated, Attribute::Nest,
-                      Attribute::SwiftSelf, Attribute::SwiftError, Attribute::SwiftAsync})
-      if (attrs.getAttributeAtIndex(index, kind) !=
-          right.getAttributes().getAttributeAtIndex(index, kind)) return false;
-  return true;
 }
 
 static std::unique_ptr<Module> readUnits(LLVMContext &context,

@@ -125,6 +125,14 @@ binding path. Identical constant data can merge; duplicate writable definitions
 are refused until state binding is supplied. This stage does not rebind native
 state or produce a second entry wrapper.
 
+Resolved component calls also compare their actual LLVM calling ABI with the
+import declaration: sign/zero extension, register and compiler-owned argument
+storage attributes, including storage alignment. BTF type/version matching does
+not replace that comparison. When the native cut removed the declaration, LK
+recreates it from the call's ABI attributes without copying native purity
+promises. Named imports use the same comparison. This retains typed pending L1
+calls; it does not emit argument marshalling or permit native rebinding.
+
 P's resumable-loop lowering may remove a source member's ordinary-call ABI and
 retain its implementation only behind its compiled entry. Its C++ producer marks
 the entry with `ebpfos.component.entry-only` and its private helper with
@@ -310,6 +318,10 @@ Native-cut controls: `python3 tools/componentizer/component_link/test-cut-import
 --linker LINKER --splitter U-SPLITTER --indirect-plugin I-PLUGIN
 --btf-versions BUILD-DIR/btf-versions`. Optional `--baseline-linker` reproduces
 the preceding linker defect; `--out` retains diagnostic IR/logs.
+Import ABI controls: `python3 tools/componentizer/component_link/test-import-abi.py
+--linker LINKER --splitter U-SPLITTER --btf-versions BUILD-DIR/btf-versions --out RESULTS`.
+These use actual Clang signed-char and by-value aggregate calls and refuse
+changed extension/storage alignment on both named and native-cut imports.
 Unit assembly controls: `python3 tools/componentizer/component_link/test-units.py
 --linker LINKER --splitter U-SPLITTER --entry-plugin R-ENTRY-PLUGIN --out RESULTS`.
 These exercise the actual C++ producers, LLVM/BPF ELF member sharing, global/static

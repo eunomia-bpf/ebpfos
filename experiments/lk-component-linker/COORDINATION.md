@@ -3,6 +3,25 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**U/I/R import ABI handoff (2026-10-05):** cross-component calls now use the
+same LLVM ABI comparison as static members, including storage alignment for
+byval/sret/byref/inalloca/preallocated arguments. Recreated cut declarations
+retain the call's ABI attributes, without inferred native purity attributes.
+Named calls are checked too. BTF symbol/prototype/type-version matching and
+pending L1 metadata remain intact; no native rebinding or body emission.
+
+Actual Clang signed-char/byval cases preserve extension/alignment for existing,
+recreated and named imports; mismatches refuse. U cut/I counted-native controls,
+unit assembly and manifest planning pass. Raw
+`results/lk-cpp-import-abi-20261005/{actual-final,cut-final,units,plan}`. Initial
+malformed LLVM test syntax/missing harness input are retained as harness
+failures, not ABI/execution evidence. No deleted generators restored/called.
+No fresh KVM loads/admissions/costs or unified R running gain. Latest retained
+scalar fixture: 2 active/6 cumulative loads, 3 admitted/executed global members,
+duplication 4/3, TSC body-inclusive 2.77/18.75/18.48 ns native/owned/borrowed,
+BusyBox composed zero. General L1 contract-call lowering/publication and full
+linked-cohort execution remain open; this step adds no scalar-only restriction.
+
 **M3/U/R export resolution (2026-10-05):** C++ import resolution now indexes
 explicit exports separately from membership. Overlapping private copies remain
 ambiguous in ownership/census reporting but no longer reject a sole callable

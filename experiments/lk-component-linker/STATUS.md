@@ -6,6 +6,34 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Preserve import calling ABIs (2026-10-05)
+
+Code inspection found that cross-component cut binding compared LLVM function
+types/calling conventions but omitted ABI attributes, and a declaration recreated
+from a cut call lost those attributes. The C++ resolver now uses the same ABI
+comparison as member assembly, with compiler-owned storage alignment included.
+Recreated declarations retain sign/zero extension, register and storage passing
+attributes from the call, without inferred native purity promises. Named imports
+undergo the same check; BTF signatures and type versions are still compared.
+
+LLVM/Clang 18.1.3 host controls use actual C++ U cuts and binary BTF for signed-char
+and 24-byte by-value aggregate signatures. Existing, recreated and named imports
+preserve the real attributes; return/argument extension and storage-alignment
+mismatches refuse. Actual U/I pending-component/counted-native separation, source
+unit assembly and manifest planning also pass. Raw:
+`results/lk-cpp-import-abi-20261005/{actual-final,cut-final,units,plan}`. The initial
+fixture used invalid LLVM attribute placement and another harness omitted the
+native-BTF input; their failures are retained and do not establish old ABI behavior.
+No source/IR regex, removed generator or post-codegen rewrite was used.
+
+**No fresh KVM programs loaded; admissions/call costs not remeasured; canonical
+composed count unmeasured and running gain zero.** Latest retained scalar fixture
+remains 2 active/6 cumulative programs, 3 admitted/executed global members,
+duplication 4/3 and TSC body-inclusive costs 2.77/18.75/18.48 ns
+native/owned/borrowed, BusyBox composed zero. General L1 contract-call marshalling
+and publication, and full linked-cohort execution remain unfinished. The compiler
+keeps native calling ABIs here; this step does not impose a scalar-only contract.
+
 ## Resolve exports separately from membership (2026-10-05)
 
 The C++ planner previously treated every component containing a symbol as a
