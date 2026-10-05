@@ -3,6 +3,42 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/S/M3/U/V C++ cut fallback handoff (2026-10-05):** `link.cpp` now consumes
+M2's unified first-failure/pending-stage report directly. With
+`--derive-cut-components --units TSV --image-btf VMLINUX --cut-manifest-out JSON`,
+it derives call-graph groups only for admitted functions lacking M3 membership.
+It reads actual LLVM direct calls and `ebpfos.indirect.targets` records, retains
+existing complete M3 definitions, and resolves/import-plans in C++.
+Fallback groups explicitly have unproved ownership and grant no authority.
+All six stock-loaded old f696 census functions were unassigned, and the graph
+yields six singleton diagnostics; this establishes no fragmentation improvement.
+
+Early native-state binding lost the per-CPU section before U's machine pass.
+`2461a94b` preserves `ebpfos.native.section` and consumes it there, restoring
+three linked codegen/admission outcomes without guessing storage or changing
+verifier semantics. Actual early/repeated and late-binding executable bytes
+match; unclassified gs storage still fails. U/I/R can use the preserved fact
+where native globals run before instruction lowering.
+
+Old matching image `77679238...`, four-vCPU KVM: **5 loaded / 5 admitted**
+of six linked units versus M2's six per-function admissions; verifier time
+1,449 us accepted / 3,222 us all attempts. V: the sixth, `vruntime_eligible`,
+rejects `access beyond struct load_weight at off 0 size 256` at the typed global
+entry boundary; raw BTF and verifier output are retained. The global boundary
+is not demoted. Accepted members are listed in STATUS.md.
+
+M2 repinned during this run (`c3cbc63f`) to **1,015 / de109**. The same old-source
+artifacts load on image `d9246653...` with component flag 1024: **5 active
+programs / 5 unique source members**, 5 global/0 static, duplication 5/5=1.0,
+explicit joins 0; verifier time 1,789 us accepted / 2,365 us all attempts.
+This is compatibility only; new matching-image cut/manifest/compiler output
+and R composition are still needed. No old numeric IDs are reused for a new
+cohort build. No shared member or copy/L1 timing choice in this sample.
+Raw `results/lk-cpp-cut-fallback-20261005/`, per-call costs **unmeasured**,
+linked BusyBox composed **0**, new canonical running count **unmeasured**.
+General L1 cross-component call emission remains the compiler integration gap.
+No removed generator restored or called.
+
 **R/S/I/U/M3 linked-form handoff (2026-10-05):** the orchestration-only
 `build-component.py` runs R/I's real C++ entry, publication and lowering recipe
 around C++ manifest selection/unit assembly. Consume `entries.tsv`, `pairs.tsv`,

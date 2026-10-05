@@ -7,7 +7,8 @@ shift 2
 test "$#" -gt 0
 work=$root/.build/lk-component-linker/component-admission
 mkdir -p "$work" "$result"
-gcc -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
+gcc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ -I "$root/kernel/tools/lib" \
+    -I "$root/kernel/include/uapi" \
     "$root/experiments/lk-component-linker/component-admit.c" \
     /workspaces/canonical/20261004-f696333e3/libbpf-current-cc0b.a \
     -lelf -lz -lzstd -o "$work/component-admit" > "$result/runner-build.log" 2>&1
@@ -27,6 +28,9 @@ cat > "$fs/init" <<'INIT'
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox uname -a
 INIT
+if test "${LK_USE_L1:-0}" = 1; then
+    printf 'export LK_USE_L1=1\n' >> "$fs/init"
+fi
 printf '/component-admit' >> "$fs/init"
 index=0
 while test "$#" -gt 0; do
@@ -43,6 +47,7 @@ cat >> "$fs/init" <<'INIT'
 
 status=$?
 echo "LK_COMPONENT_GUEST_EXIT=$status"
+/bin/busybox sleep 1
 /bin/busybox reboot -f
 INIT
 chmod +x "$fs/init"

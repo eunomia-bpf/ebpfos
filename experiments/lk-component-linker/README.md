@@ -36,14 +36,22 @@ sh experiments/lk-component-linker/run-components-kvm.sh \
 
 The loader accepts repeated object/inventory pairs and attempts each whole
 object. It records raw refusal or loaded kernel function BTF, counts unique
-source members separately from copies, and closes objects afterwards. This is
+source members separately from copies, retains all successful objects through
+the collection summary, and closes them afterwards. `LK_COMPONENT_TOTAL`
+reports simultaneous active programs and unique source members. Default load
+flags are zero; `LK_USE_L1=1` selects the non-sleepable component flag and
+records it in the guest output. Use an image providing that L1 ABI. This is
 admission diagnostics only: no attachment/publication, source invocation or
 BusyBox run. A failed object is not a successfully admitted component. Build
 summaries keep admission, running and cost fields null until measured. Temporary
 bitcode/failed objects and the guest rootfs are removed; `--keep-final-ir` retains
 the last diagnostic bitcode when investigating a failure. Use matching images
-and the existing C++ recipe; the pinned image currently lacks the compiler's
-fault service, and general cross-component L1 import emission remains open.
+and the existing C++ recipe. The old f696 image lacks the compiler's fault
+service; the new de109 image provides it and requires the non-sleepable
+component flag. Old-source artifacts loaded there are compatibility diagnostics,
+not a new matching-image cohort round. General cross-component L1 import
+emission remains open. C++ cut-group discovery is documented in the tool
+README; it generates no ownership or authority claim.
 
 `python3 experiments/lk-component-linker/test-imports.py` now orchestrates the
 C++ binary controls instead of importing retired Python producers. It accepts

@@ -57,6 +57,8 @@ static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<std::string> NativeBtf("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ComponentImports("component-imports", cl::init(""));
 static cl::opt<std::string> ScopeJoins("scope-joins", cl::init(""));
+static cl::opt<bool> DeriveCut("derive-cut-components", cl::desc("Add call-graph diagnostic groups for admitted, unassigned census units"));
+static cl::opt<std::string> CutManifest("cut-manifest-out", cl::desc("Write manifest including C++-derived cut diagnostic groups"));
 
 static constexpr Attribute::AttrKind ABIAttributes[] = {
   Attribute::SExt, Attribute::ZExt, Attribute::InReg, Attribute::StructRet,
@@ -458,6 +460,112 @@ class ComponentPlan {
     return groups;
   }
 
+  bool deriveCut(json::Array &entries) {
+    if (!image || Units.empty() || Coverage.empty()) {
+      errs() << "cut derivation requires units, coverage and image-btf\n"; return false;
+    }
+    Strings assigned, selected;
+    for (const auto &value : entries) {
+      auto *component = value.getAsObject();
+      auto *members = component ? component->getArray("member_functions") : nullptr;
+      if (!members) { errs() << "malformed manifest component\n"; return false; }
+      for (const auto &member : *members) {
+        auto name = member.getAsString();
+        if (!name) { errs() << "malformed component member\n"; return false; }
+        assigned.insert(name->str());
+      }
+    }
+    for (const auto &[name, status] : cohort)
+      if (status.second && !assigned.count(name)) selected.insert(name);
+    std::ifstream input(Units);
+    std::string line;
+    if (!input || !std::getline(input, line)) { errs() << "cannot read cut units\n"; return false; }
+    SmallVector<StringRef> columns;
+    StringRef(line).rtrim("\r").split(columns, '\t');
+    auto symbol = llvm::find(columns, "function"), file = llvm::find(columns, "unit");
+    if (symbol == columns.end() || file == columns.end()) {
+      errs() << "cut units need function and unit columns\n"; return false;
+    }
+    unsigned si = symbol - columns.begin(), fi = file - columns.begin(), width = columns.size();
+    std::map<std::string, std::string> paths;
+    while (std::getline(input, line)) {
+      SmallVector<StringRef> fields;
+      StringRef(line).rtrim("\r").split(fields, '\t');
+      if (fields.size() != width) { errs() << "malformed cut unit row\n"; return false; }
+      if (!selected.count(fields[si].str())) continue;
+      if (fields[fi].empty() || !paths.emplace(fields[si].str(), fields[fi].str()).second) {
+        errs() << "missing or duplicate cut unit\n"; return false;
+      }
+    }
+    Dependencies calls, neighbors;
+    for (const auto &name : selected) { calls[name]; neighbors[name]; }
+    for (const auto &name : selected) {
+      auto found = paths.find(name);
+      if (found == paths.end()) { errs() << "missing admitted cut unit: " << name << '\n'; return false; }
+      SmallString<256> path(found->second);
+      if (!sys::path::is_absolute(path)) {
+        path = sys::path::parent_path(Units); sys::path::append(path, found->second);
+      }
+      LLVMContext context;
+      SMDiagnostic error;
+      auto unit = parseIRFile(path, error, context);
+      if (!unit) { error.print("cut component", errs()); return false; }
+      auto *root = unit->getFunction(name);
+      if (!root || root->isDeclaration()) { errs() << "missing cut root: " << name << '\n'; return false; }
+      for (Instruction &instruction : instructions(root)) if (auto *call = dyn_cast<CallBase>(&instruction)) {
+        if (auto *callee = call->getCalledFunction(); callee && !callee->isIntrinsic())
+          calls[name].insert(callee->getName().str());
+        if (auto *inventory = call->getMetadata("ebpfos.indirect.targets"))
+          for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+            auto *record = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
+            auto *target = record && record->getNumOperands() ? dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
+            if (!target) { errs() << "malformed cut call inventory: " << name << '\n'; return false; }
+            calls[name].insert(target->getString().str());
+          }
+      }
+      for (const auto &callee : calls[name]) if (selected.count(callee)) {
+        neighbors[name].insert(callee); neighbors[callee].insert(name);
+      }
+    }
+    Strings visited;
+    unsigned groups = 0;
+    for (const auto &name : selected) {
+      if (visited.count(name)) continue;
+      Strings members, imports;
+      std::vector<std::string> pending{name};
+      while (!pending.empty()) {
+        auto next = pending.back(); pending.pop_back();
+        if (!visited.insert(next).second) continue;
+        members.insert(next);
+        for (const auto &other : neighbors[next]) pending.push_back(other);
+      }
+      json::Array exports, imported;
+      for (const auto &member : members) {
+        auto found = image->functions.find(member);
+        if (found == image->functions.end() || found->second.size() != 1) {
+          errs() << "cut export lacks unique image BTF: " << member << '\n'; return false;
+        }
+        json::Array types;
+        types.push_back(json::Object(found->second.front()));
+        exports.push_back(json::Object{{"symbol", member}, {"btf", std::move(types)}});
+        for (const auto &callee : calls[member]) if (!members.count(callee)) imports.insert(callee);
+      }
+      for (const auto &callee : imports) {
+        json::Array types;
+        if (auto found = image->functions.find(callee); found != image->functions.end())
+          for (const auto &type : found->second) types.push_back(json::Object(type));
+        imported.push_back(json::Object{{"symbol", callee}, {"btf", std::move(types)}});
+      }
+      entries.push_back(json::Object{{"id", "cut:" + *members.begin()},
+        {"member_functions", array(members)}, {"exports", std::move(exports)},
+        {"imports", std::move(imported)}, {"ownership", "unassigned_callgraph_diagnostic"}});
+      ++groups;
+    }
+    errs() << "LK_CUT_GROUPS groups=" << groups << " admitted_unassigned_members=" << selected.size()
+           << " ownership=unproved admission=per-function-census-only\n";
+    return true;
+  }
+
 public:
   bool read() {
     if (!ImageBtf.empty()) image = std::make_unique<e2::BtfModel>(ImageBtf);
@@ -483,38 +591,41 @@ public:
     auto *root = manifest.getAsObject();
     auto *entries = root ? root->getArray("components") : nullptr;
     if (!entries) { errs() << "manifest has no components\n"; return false; }
-    for (const auto &value : *entries) {
-      auto *component = value.getAsObject();
-      if (!component || string(*component, "id").empty() ||
-          !component->getArray("member_functions")) {
-        errs() << "malformed manifest component\n"; return false;
-      }
-      if (!components.emplace(string(*component, "id"), component).second) {
-        errs() << "duplicate component ID: " << string(*component, "id") << '\n'; return false;
-      }
-    }
-    if (packages.empty()) for (const auto &[ident, component] : components)
-      for (const auto &member : *component->getArray("member_functions")) {
-        auto symbol = member.getAsString();
-        if (!symbol) { errs() << "malformed component member\n"; return false; }
-        owners[symbol->str()].insert(ident);
-      }
-    // Membership diagnoses ownership and selects bodies; only an explicitly
-    // exported interface can satisfy another component's import. Private
-    // copies in other components must not make that callable export ambiguous.
-    for (const auto &[ident, component] : components)
-      if (auto *exports = component->getArray("exports"))
-        for (const auto &value : *exports) {
-          auto *entry = value.getAsObject();
-          if (!entry || string(*entry, "symbol").empty()) {
-            errs() << "malformed component export\n"; return false;
-          }
-          std::string symbol = string(*entry, "symbol");
-          // Selected packages additionally need an actual entry-table export;
-          // an interface for a copied private body is not a callable program.
-          if (packages.empty() || owners[symbol].count(ident))
-            exportOwners[symbol].insert(ident);
+    auto indexComponents = [&]() -> bool {
+      for (const auto &value : *entries) {
+        auto *component = value.getAsObject();
+        if (!component || string(*component, "id").empty() ||
+            !component->getArray("member_functions")) {
+          errs() << "malformed manifest component\n"; return false;
         }
+        if (!components.emplace(string(*component, "id"), component).second) {
+          errs() << "duplicate component ID: " << string(*component, "id") << '\n'; return false;
+        }
+      }
+      if (packages.empty()) for (const auto &[ident, component] : components)
+        for (const auto &member : *component->getArray("member_functions")) {
+          auto symbol = member.getAsString();
+          if (!symbol) { errs() << "malformed component member\n"; return false; }
+          owners[symbol->str()].insert(ident);
+        }
+      // Membership diagnoses ownership and selects bodies; only an explicitly
+      // exported interface can satisfy another component's import. Private
+      // copies in other components must not make that callable export ambiguous.
+      for (const auto &[ident, component] : components)
+        if (auto *exports = component->getArray("exports"))
+          for (const auto &value : *exports) {
+            auto *entry = value.getAsObject();
+            if (!entry || string(*entry, "symbol").empty()) {
+              errs() << "malformed component export\n"; return false;
+            }
+            std::string symbol = string(*entry, "symbol");
+            // Selected packages additionally need an actual entry-table export;
+            // an interface for a copied private body is not a callable program.
+            if (packages.empty() || owners[symbol].count(ident))
+              exportOwners[symbol].insert(ident);
+          }
+      return true;
+    };
     unsigned compiled = 0, admitted = 0;
     if (!Coverage.empty()) {
       std::ifstream census(Coverage);
@@ -524,17 +635,34 @@ public:
       StringRef(line).rtrim("\r").split(fields, '\t');
       std::map<std::string, unsigned> columns;
       for (unsigned i = 0; i < fields.size(); ++i) columns[fields[i].str()] = i;
-      for (StringRef required : {"function", "bpf_codegen", "verified"})
+      bool unified = columns.count("first_failure_stage");
+      SmallVector<StringRef> needed = unified
+        ? SmallVector<StringRef>{"function", "first_failure_stage", "first_failure"}
+        : SmallVector<StringRef>{"function", "bpf_codegen", "verified"};
+      for (StringRef required : needed)
         if (!columns.count(required.str())) { errs() << "coverage lacks " << required << '\n'; return false; }
       while (std::getline(census, line)) {
         fields.clear(); StringRef(line).rtrim("\r").split(fields, '\t');
         if (fields.size() != columns.size()) { errs() << "malformed coverage row\n"; return false; }
-        bool codegen = fields[columns.at("bpf_codegen")] == "pass";
-        bool verified = fields[columns.at("verified")] == "pass";
+        auto beyondBuild = [](StringRef stage) {
+          return stage == "link" || stage == "open" || stage == "resolve" || stage == "load" || stage == "publish" ||
+                 stage == "substitute" || stage == "workload";
+        };
+        StringRef failure = unified ? fields[columns.at("first_failure_stage")] : "";
+        StringRef pending = unified && columns.count("pending_stage") ? fields[columns.at("pending_stage")] : "";
+        bool completed = unified && failure.empty() && pending.empty();
+        bool codegen = unified ? completed || beyondBuild(failure) || beyondBuild(pending)
+                               : fields[columns.at("bpf_codegen")] == "pass";
+        bool verified = unified ? completed || failure == "publish" || failure == "substitute" ||
+            failure == "workload" || pending == "publish" || pending == "substitute" || pending == "workload"
+            : fields[columns.at("verified")] == "pass";
         cohort[fields[columns.at("function")].str()] = {codegen, verified};
         compiled += codegen; admitted += verified;
       }
     }
+    if (DeriveCut && !deriveCut(*entries)) return false;
+    if (!indexComponents()) return false;
+    if (!CutManifest.empty()) e2::writeJson(CutManifest, manifest);
     std::map<std::string, Strings> selected;
     json::Object ambiguous;
     json::Array unassigned;
@@ -1283,6 +1411,10 @@ int main(int argc, char **argv) {
   }
   if (!Input.empty() && !Units.empty()) { errs() << "units replaces input\n"; return 1; }
   bool hasInput = !Input.empty() || !Units.empty();
+  if (DeriveCut && Component.empty()) hasInput = false; // Units supply graph facts, not a selected IR output.
+  if ((DeriveCut && (Manifest.empty() || !Packages.empty())) || (!CutManifest.empty() && !DeriveCut)) {
+    errs() << "cut derivation requires a manifest; cut-manifest-out requires derivation\n"; return 1;
+  }
   if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty())) {
     errs() << "packages replaces manifest and is a selected-package diagnostic, not IR linking\n"; return 1;
   }

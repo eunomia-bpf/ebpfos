@@ -2,9 +2,75 @@
 
 Current toolchain: C++ source-IR component extraction, manifest resolution and
 global/static member selection. Stock verifier semantics are unchanged. The
-BusyBox measurements below used the former generated-route/ftrace pipeline and
-remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
-checks the direct-entry toolchain; the full linked cohort remains unfinished.
+older generated-route/ftrace measurements remain historical diagnostics after
+`bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
+the full linked cohort remains unfinished.
+
+## C++ cut fallback and preserved per-CPU source facts (2026-10-05)
+
+`link.cpp` consumes M2's unified end-to-end TSV directly, derives complete
+diagnostic groups from actual LLVM cut-call inventories, resolves imports with
+binary BTF/type versions, and computes dependency/SCC order. No removed Python
+producer is restored or called. The fallback adds only admitted functions with
+no M3 membership; existing ownership candidates are unchanged. These groups
+carry `ownership: unassigned_callgraph_diagnostic` and grant no field authority.
+Host controls cover a connected two-member cut, native imports, binary export
+BTF, pending versus completed unified outcomes, unchanged M3 groups and missing
+unit refusal. Existing C++ binding/refusal and selected-package controls pass.
+
+On the **old 1,031-function f696 cohort**, M2's real-entry census records 784
+compiled / 6 stock-loaded functions. All six lack M3 membership; actual LLVM
+cut graph discovery yields six singleton diagnostic groups. This is no
+ownership gain and no fragmentation improvement. All six linked units now
+compile and open with libbpf, using LLVM **18.1.3**, host libbpf **1.3** and
+guest libbpf **1.8**. Placement is **6 global / 0 static**, planned duplication
+**6 copies / 6 members = 1.0**, explicit scope joins **0**; unmodelled native
+effects remain unresolved. No shared member occurs here, so there is no measured
+copy-versus-L1 choice.
+
+Three units initially failed codegen because early native-global binding
+changed `.data..percpu` to `.ksyms` before U's machine pass could classify it.
+The generic fix (`2461a94b`) preserves the original section as LLVM metadata
+and consumes it in the existing machine lowering. Early/repeated and normal
+late binding emit identical executable bytes in actual Clang/BPF controls;
+unclassified gs storage still fails. Rebuilding only those three units restores
+codegen from 3/6 to 6/6 and linked admission from 2/6 to 5/6. The initial builds
+use I's frozen recipe; the repaired builds substitute the two corrected plugins.
+This is a restored linked-form result, not a gain over M2's six admissions.
+
+Four-vCPU / 3-GiB KVM on old matching Linux **7.1.8 #1**, image SHA-256
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`, load flags
+**0**: **5 programs loaded / 5 source functions admitted**, versus the
+per-function census's six. Accepted kernel verifier time totals **1,449 us**;
+all six attempts total **3,222 us** (single observations). The admitted sources
+are `arch_cpu_idle_exit`, `fault_in_kernel_space`, `irq_fpu_usable`,
+`ksoftirqd_should_run` and `rcu_is_cpu_rrupt_from_idle`. `vruntime_eligible`
+retains the stock rejection: `access beyond struct load_weight at off 0 size
+256`, followed by `Caller passes invalid args into func#1`. Its typed export
+remains global; no static export retry or verifier weakening is applied.
+
+During this run M2 repinned to **1,015 functions / de109** (`c3cbc63f`). Loading
+the **same old-source artifacts** on new Linux **7.1.8 #3**, image SHA-256
+`d9246653cfbc2282df8826d84ecb3c3facae8653b8f8c1be0a2b9fe020d33739`, with
+non-sleepable L1 flag **1024**, also admits five. The final collection retains
+**5 active programs / 5 unique functions**, **5 global / 0 static**, loaded
+duplication **5/5 = 1.0**, joins **0**. Accepted verifier time is **1,789 us**;
+all six attempts **2,365 us**; accepted object-load wall time **45.652 ms**
+includes libbpf resolution/JIT and is not verifier time. This is compatibility
+evidence only: no fresh cut, component manifest or compiled metric for the new
+cohort is claimed.
+
+Raw `results/lk-cpp-cut-fallback-20261005/`: `kvm-final/` is the old matching
+load; `kvm-new-pin-final/` is the retained new-image compatibility collection.
+`kvm/` retains an initial unsupported-load-flag harness error on the old image;
+it is not a verifier failure. `kvm-stock/` retains initial serial-summary
+interleaving; the final harness delays reboot until output drains. No source
+function is attached, published or invoked in these load diagnostics.
+**Programs loaded 5 / admitted functions 5 / intra- and cross-component costs
+unmeasured / linked BusyBox composed 0.** The new 1,015-function matching-image
+running count remains unmeasured. The prior 13.4–14.1 ns in-program and
+141–149 ns native-boundary references are not new-image measurements.
+General L1 component-call emission and a linked R composed round remain open.
 
 ## Actual linked typed-export pipeline (2026-10-05)
 

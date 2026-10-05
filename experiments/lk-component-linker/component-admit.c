@@ -23,6 +23,18 @@ static uint64_t now(void)
     return (uint64_t)time.tv_sec * 1000000000 + time.tv_nsec;
 }
 struct member { char *name; unsigned global, local; };
+static unsigned loaded_total, admitted_total;
+static char **admitted_names;
+static void admitted_name(const char *name)
+{
+    for (unsigned i = 0; i < admitted_total; i++)
+        if (!strcmp(admitted_names[i], name)) return;
+    admitted_names = realloc(admitted_names, (admitted_total + 1) * sizeof(*admitted_names));
+    require(admitted_names != NULL, "admitted names allocation");
+    admitted_names[admitted_total] = strdup(name);
+    require(admitted_names[admitted_total] != NULL, "admitted name allocation");
+    admitted_total++;
+}
 static void inspect(struct bpf_program *program, struct member *members, unsigned count)
 {
     struct bpf_prog_info info = {};
@@ -53,7 +65,7 @@ static void inspect(struct bpf_program *program, struct member *members, unsigne
     }
     btf__free(btf); free(functions);
 }
-static void admit(const char *path, const char *inventory)
+static struct bpf_object *admit(const char *path, const char *inventory)
 {
     FILE *file = fopen(inventory, "r");
     require(file != NULL, "member inventory");
@@ -83,6 +95,9 @@ static void admit(const char *path, const char *inventory)
     require(logs != NULL, "log array");
     unsigned index = 0;
     bpf_object__for_each_program(program, obj) {
+        const char *l1 = getenv("LK_USE_L1");
+        unsigned flags = l1 && !strcmp(l1, "1") ? BPF_F_EBPFOS_COMPONENT : 0;
+        require(!bpf_program__set_flags(program, flags), "program flags");
         logs[index] = calloc(1, 1024 * 1024);
         require(logs[index] != NULL, "verifier log");
         require(!bpf_program__set_log_level(program, 6) &&
@@ -102,6 +117,7 @@ static void admit(const char *path, const char *inventory)
     unsigned admitted = 0, global = 0, local = 0, copies = 0;
     for (unsigned j = 0; j < count; j++) {
         admitted += members[j].global || members[j].local;
+        if (members[j].global || members[j].local) admitted_name(members[j].name);
         global += members[j].global != 0; local += members[j].local != 0;
         copies += members[j].global + members[j].local;
         free(members[j].name);
@@ -111,15 +127,28 @@ static void admit(const char *path, const char *inventory)
            "verification_load_wall_ns=%llu per_call_cost=unmeasured composed_count=0 execution=not_run\n",
            path, error, programs, error ? 0 : programs, admitted, global, local, copies,
            (unsigned long long)elapsed);
-    free(members); free(logs); bpf_object__close(obj);
+    free(members); free(logs);
+    if (error) { bpf_object__close(obj); return NULL; }
+    loaded_total += programs;
+    return obj;
 }
 int main(int argc, char **argv)
 {
     setbuf(stdout, NULL);
     require(argc > 1 && argc % 2 == 1, "object/inventory argument pairs");
-    printf("LK_COMPONENT_CPUS %ld\nLK_COMPONENT_LIBBPF %s\n",
-           sysconf(_SC_NPROCESSORS_ONLN), libbpf_version_string());
-    for (int i = 1; i < argc; i += 2) admit(argv[i], argv[i + 1]);
+    const char *l1 = getenv("LK_USE_L1");
+    printf("LK_COMPONENT_CPUS %ld\nLK_COMPONENT_LIBBPF %s\nLK_COMPONENT_FLAGS %u\n",
+           sysconf(_SC_NPROCESSORS_ONLN), libbpf_version_string(),
+           l1 && !strcmp(l1, "1") ? BPF_F_EBPFOS_COMPONENT : 0);
+    struct bpf_object **objects = calloc(argc / 2, sizeof(*objects));
+    require(objects != NULL, "object collection");
+    for (int i = 1; i < argc; i += 2) objects[i / 2] = admit(argv[i], argv[i + 1]);
+    printf("LK_COMPONENT_TOTAL programs_loaded=%u active=%u admitted_functions=%u "
+           "per_call_cost=unmeasured composed_count=0 execution=not_run\n",
+           loaded_total, loaded_total, admitted_total);
+    for (int i = 0; i < argc / 2; i++) bpf_object__close(objects[i]);
+    for (unsigned i = 0; i < admitted_total; i++) free(admitted_names[i]);
+    free(admitted_names); free(objects);
     puts("LK_COMPONENT_DIAGNOSTIC_DONE");
     return 0;
 }

@@ -85,9 +85,35 @@ the selected cohort members in the report do not truncate its definition set.
 It replaces `--members` and the historical `--component-imports` mapping.
 With no `--input`, the executable only writes the diagnostic plan; `--out`
 is also accepted for that plan-only mode. `--coverage` is optional and needs
-`function`, `bpf_codegen` and `verified` columns. Its pass counts remain census
-facts, never linked admissions. Without it, census selections/counts are empty;
+`function`, `bpf_codegen` and `verified` columns, or M2's unified `function`,
+`first_failure_stage`, `first_failure` and optional `pending_stage` columns.
+Pending load is not admitted; publication/substitution/workload outcomes follow
+stock admission. Completed unified rows have no failure or pending stage.
+Its pass counts remain census facts, never linked admissions. Without it, census selections/counts are empty;
 the full import graph is still resolved.
+
+When admitted census functions have no M3 membership, C++ can derive diagnostic
+groups directly from their actual LLVM cut units:
+
+```sh
+.build/lk-component-linker/link --manifest manifest.json \
+  --coverage end-to-end.tsv --units functions.tsv --image-btf matching-vmlinux \
+  --derive-cut-components --cut-manifest-out diagnostic-manifest.json \
+  --plan-out plan.json
+```
+
+Only admitted, unassigned functions enter this fallback. Direct calls and
+`ebpfos.indirect.targets` LLVM metadata supply the graph; weakly connected
+groups retain every selected member and use binary image BTF for exports.
+Missing units or non-unique export BTF are refused. Existing M3 memberships,
+including ambiguous and incomplete groups, remain unchanged. The appended
+`cut:*` groups carry `ownership: unassigned_callgraph_diagnostic`; they grant
+no field authority and do not increase the ownership or running metric.
+With no `--component`, units supply graph evidence only. The emitted manifest
+can then feed ordinary `--component ... --units ...` assembly. Recompile and
+stock-load that actual linked form; the discovery census does not admit it.
+`test-cut-components.py` exercises native-cut metadata, binary BTF, unified
+outcomes, complete membership retention and missing-unit refusal.
 
 For selected packages already on disk, the same C++ planner accepts a directory
 list directly:
