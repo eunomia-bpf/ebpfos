@@ -149,9 +149,18 @@ clang++ -fPIC -shared "$here/indirect/pass.cpp" -o "$host_cpp/indirect.so" \
 # slot test folds into the slot entries.
 clang++ -fPIC -shared "$here/plan/loop_steps.cpp" -o "$host_cpp/loops.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes analysis) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# imports/entry_context.cpp, imports/machine.cpp and plan/entry_root/pass.cpp
+# are the caller-context, per-CPU-counter and diagnostic pointer-root passes
+# the corresponding host fixtures load by plugin path.
+clang++ -std=c++17 -fPIC -shared "$here/imports/entry_context.cpp" -o "$host_cpp/entry_context.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+clang++ -std=c++17 -fPIC -shared "$here/imports/machine.cpp" -o "$host_cpp/machine.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+clang++ -std=c++17 -fPIC -shared "$here/plan/entry_root/pass.cpp" "$here/plan/entry_root/pointer_graph.cpp" -o "$host_cpp/entry_root.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 bash "$here/function_route/build-compiler.sh" "$host_cpp/route" >/dev/null 2>&1 || :
 cp "$host_cpp/indirect.so" "$host_cpp/route/slot-dispatch.so" 2>/dev/null || :
-{ [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ] && [ -f "$host_cpp/route/route_slot.so" ] && [ -f "$host_cpp/route/route_binding.so" ] && [ -f "$host_cpp/route/route_publish.so" ]; } || host_ok=0
+{ [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ] && [ -f "$host_cpp/route/route_slot.so" ] && [ -f "$host_cpp/route/route_binding.so" ] && [ -f "$host_cpp/route/route_publish.so" ] && [ -f "$host_cpp/entry_context.so" ] && [ -f "$host_cpp/machine.so" ] && [ -f "$host_cpp/entry_root.so" ]; } || host_ok=0
 if [ "$host_ok" -eq 1 ]; then
 	run_host() {
 		host_test=$1; shift
@@ -171,6 +180,11 @@ if [ "$host_ok" -eq 1 ]; then
 			echo "DIFFERENTIAL_FAIL $route_name"
 			failed=1
 		fi
+	}
+	entry_root() {
+		for entry_test in "$here"/plan/entry_root/test_*.py; do
+			run_host "plan/entry_root/$(basename "$entry_test")" "$host_cpp/entry_root.so"
+		done
 	}
 	run_host component_link/test-plan.py --linker "$host_cpp/link"
 	run_host component_link/test-image.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions"
@@ -196,6 +210,9 @@ if [ "$host_ok" -eq 1 ]; then
 	route_test function_route/test_route_binding.py
 	route_test function_route/test_route_publish.py
 	route_test function_route/test_route_slot.py
+	run_host imports/test_entry_context.py "$host_cpp/entry_context.so"
+	run_host imports/test_machine_counters.py "$host_cpp/machine.so"
+	entry_root
 	run_host plan/test_global_preflight.py
 	run_host plan/test_mc_probe_debug.py
 	run_host whole_kernel/test_guest_results.py
