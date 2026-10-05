@@ -20,6 +20,7 @@
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
 #include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
 #include "scopes.h"
 #include "../../ownership/btf_model.h"
 #include <fstream>
@@ -30,6 +31,8 @@
 using namespace llvm;
 static cl::opt<std::string> Input("input");
 static cl::opt<std::string> Units("units", cl::desc("Per-function unit TSV (function, unit); replaces input"));
+static cl::list<std::string> UnitPlugins("unit-pass-plugin", cl::desc("LLVM pass plugin for each selected unit before state merging"), cl::ZeroOrMore);
+static cl::opt<std::string> UnitPasses("unit-passes", cl::desc("LLVM pass pipeline for each selected unit before state merging"));
 static cl::opt<std::string> Members("members");
 static cl::opt<std::string> Output("out");
 static cl::opt<std::string> Graph("graph");
@@ -1078,6 +1081,30 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     }
   }
   std::unique_ptr<Module> result;
+  PassBuilder builder;
+  for (const auto &path : UnitPlugins) {
+    auto plugin = PassPlugin::Load(path);
+    if (!plugin) {
+      errs() << "component unit pass plugin: " << toString(plugin.takeError()) << '\n';
+      return nullptr;
+    }
+    plugin->registerPassBuilderCallbacks(builder);
+  }
+  LoopAnalysisManager loops;
+  FunctionAnalysisManager functions;
+  CGSCCAnalysisManager graph;
+  ModuleAnalysisManager modules;
+  builder.registerLoopAnalyses(loops);
+  builder.registerFunctionAnalyses(functions);
+  builder.registerCGSCCAnalyses(graph);
+  builder.registerModuleAnalyses(modules);
+  builder.crossRegisterProxies(loops, functions, graph, modules);
+  ModulePassManager pipeline;
+  if (!UnitPasses.empty())
+    if (auto error = builder.parsePassPipeline(pipeline, UnitPasses)) {
+      errs() << "component unit pass pipeline: " << toString(std::move(error)) << '\n';
+      return nullptr;
+    }
   for (const auto &symbol : members) {
     auto found = paths.find(symbol);
     if (found == paths.end()) { errs() << "missing member unit: " << symbol << '\n'; return nullptr; }
@@ -1141,6 +1168,11 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     // Drop them before merging, as extraction already does for whole IR.
     for (StringRef used : {"llvm.used", "llvm.compiler.used"})
       if (auto *global = unit->getGlobalVariable(used, true)) global->eraseFromParent();
+    // Native state binding must precede duplicate-definition comparison.
+    // Run the owning compiler's ordinary LLVM passes on the in-memory unit;
+    // no generated intermediate source, IR text parser or ELF patching.
+    pipeline.run(*unit, modules);
+    modules.clear();
     if (result && (unit->getTargetTriple() != result->getTargetTriple() ||
                    unit->getDataLayout() != result->getDataLayout())) {
       errs() << "component unit target/layout mismatch: " << symbol << '\n'; return nullptr;
@@ -1228,6 +1260,9 @@ static bool restoreMemberCalls(Module &module, const std::set<std::string> &memb
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if ((!UnitPlugins.empty() || !UnitPasses.empty()) && Units.empty()) {
+    errs() << "unit pass pipeline requires units\n"; return 1;
+  }
   if (!Input.empty() && !Units.empty()) { errs() << "units replaces input\n"; return 1; }
   bool hasInput = !Input.empty() || !Units.empty();
   if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty())) {

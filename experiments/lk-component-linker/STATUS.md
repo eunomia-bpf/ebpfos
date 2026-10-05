@@ -6,6 +6,43 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Bind native data before unit merging (2026-10-05)
+
+The twelve multi-member M3 components whose entire member sets lie in the pinned
+1,031-function cohort were assembled from R's retained C++ cut units. These have
+35 member occurrences. Initially three components linked (six occurrences), six
+refused duplicated writable Linux globals and three refused component contracts.
+The state refusals are correct: copying `sigqueue_cachep`, `init_mm`, etc. into
+separate BPF data maps would change Linux object identity.
+
+`link.cpp` now runs an optional standard LLVM per-unit pipeline in memory before
+duplicate-state checks and merging. `--unit-pass-plugin` loads the owning lane's
+C++ compiler plugin; `--unit-passes` selects its normal LLVM pipeline. Applying
+I's `d02a7f66` native-global pass converts the matching live objects into typed
+`.ksyms` declarations before assembly. Input units stay unchanged; unbound
+writable duplicates still refuse. No source/IR parser, Python product generator,
+ELF patch or verifier change is involved.
+
+All six duplicate-state first failures disappear. Five of twelve components now
+link (ten member occurrences); the remaining seven refuse four shared-type
+version mismatches and three ambiguous export owners. The full manifest and
+full selected member sets are retained, with no native fallback for refused
+component imports. These are library-IR assembly diagnostics without compiled
+entries, BPF codegen or verifier admission, not a unified cohort result.
+
+LLVM/Clang 18.1.3 host controls pass: actual C++ U cuts retain their input bytes;
+the emitted BPF ELF has one undefined state symbol with correctly sized extern
+BTF VAR; eighteen native result cases see live state updates. Omitted state
+binding refuses. Existing constant, admission-root and contract/SCC controls
+pass. Raw `results/lk-cpp-canonical-components-20261005/` contains both canonical
+attempt tables, command logs and host controls. No removed generator used.
+
+**No fresh KVM programs loaded; admissions/costs and full linked BusyBox composed
+count unmeasured.** Latest retained fixture: 2 active/6 cumulative programs,
+3 global/0 static admitted/executed members, duplication 4/3; body-inclusive
+native/owned/borrowed costs 2.77/18.75/18.48 ns, BusyBox composed 0. General L1
+component-import emission and the unified component run remain unfinished.
+
 ## Coalesce immutable aggregate data across units (2026-10-05)
 
 Identical Clang named-struct constants previously failed unit assembly with

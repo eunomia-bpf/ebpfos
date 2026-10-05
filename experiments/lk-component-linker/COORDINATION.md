@@ -3,6 +3,28 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**I/U/R/M3 native-state unit handoff (2026-10-05):** all twelve multi-member M3
+components whose full member sets lie in the pinned BusyBox cohort were assembled
+from R's actual C++ cut units (35 member occurrences, no entry/codegen attempt).
+Six first refused duplicated writable Linux globals. `link.cpp` now accepts
+`--unit-pass-plugin` / `--unit-passes` to run the owning compiler's standard LLVM
+state-binding pipeline in memory before comparison/merge. With I's committed
+`d02a7f66` native-global pass, all six state-copy refusals disappear; successful
+assemblies go 3/12 -> 5/12 (6 -> 10 member occurrences). Remaining first refusals
+are four shared-version and three export-owner mismatches. They remain refused,
+with no native fallback. This is a diagnostic sample, not the full cohort build.
+
+R can schedule `ebpfos-native-globals,verify` through that option when retaining
+units before dispatch/private ABI packing. No Python member/import/schedule
+generation, cached unit mutation or ELF post-processing. Host controls verify
+one typed extern state symbol, 18 live native results and unbound-state refusal;
+constant, admission-root and contract/SCC controls pass. Raw
+`results/lk-cpp-canonical-components-20261005/`. No fresh KVM programs/admissions/
+costs or composed measurement. Latest retained fixture: 2 active/6 cumulative
+programs, 3 global/0 static admitted members, duplication 4/3; body-inclusive
+native/owned/borrowed costs 2.77/18.75/18.48 ns, BusyBox composed 0. General L1
+import lowering and full linked canonical execution remain open.
+
 **U/I/R immutable-data handoff (2026-10-05):** cached units with identical named
 struct constants previously failed `component unit data type mismatch` due to
 separate LLVM identities. C++ unit assembly now maps types and referenced symbol

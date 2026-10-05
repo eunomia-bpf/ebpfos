@@ -125,6 +125,26 @@ binding path. Identical constant data can merge; duplicate writable definitions
 are refused until state binding is supplied. This stage does not rebind native
 state or produce a second entry wrapper.
 
+State binding can run inside unit assembly before duplicate-definition checks:
+
+```sh
+EBPFOS_NATIVE_ADDRESSES=native-addresses.tsv EBPFOS_ROUTE_BTF=matching-vmlinux \
+  .build/lk-component-linker/link --manifest manifest.json --component component_id \
+  --units prepared-units.tsv --unit-pass-plugin route_globals.so \
+  --unit-passes ebpfos-native-globals,verify --out component.bc --graph calls.tsv
+```
+
+`--unit-pass-plugin` can be repeated; `--unit-passes` uses LLVM's standard pass
+pipeline parser. The pipeline runs on each selected in-memory unit after removing
+copied function bodies and stale entry inventories, before merging definitions.
+Cached input files remain intact. Passes receive the normal compiler environment;
+this option does not emit entries or provide a native authority grant itself.
+I's C++ native-global pass turns matching live Linux data into typed `.ksyms`
+declarations, allowing units to share the original object rather than copy it
+into BPF maps. Unbound duplicate writable definitions still refuse. Outside
+function imports retain the component/counting rules. Run state binding before
+linking when the per-function recipe otherwise schedules it after linking.
+
 Read-only aggregate initializers are compared using LLVM's constant mapper in
 the destination's type and symbol space. Identical named structs from separately
 parsed units can therefore coalesce, including GEP references to other constants.
