@@ -23,7 +23,8 @@ int main(int argc, char **argv) {
   for (StringRef name : {"mutable_return", "integer_return", "argument_return",
                         "variadic_return", "fast_return", "never_return",
                         "stack_return", "side_effect", "jump_return",
-                        "relocated_return", "relocated_opcode", "unsized_return", "data_return",
+                        "relocated_return", "relocated_opcode", "straddling_relocation",
+                        "unsized_return", "data_return",
                         "untyped_return", "nonexec_return"})
     assert(module->getFunction(name)->isDeclaration());
   // The cut drops module assembly after extracting real LLVM bodies. Do the
@@ -33,5 +34,5 @@ int main(int argc, char **argv) {
   raw_fd_ostream output(argv[2], status);
   assert(!status);
   WriteBitcodeToFile(*module, output);
-  outs() << "2 return effects lifted; 15 unsupported/mutable cases retained\n";
+  outs() << "2 return effects lifted; 16 unsupported/mutable cases retained\n";
 }

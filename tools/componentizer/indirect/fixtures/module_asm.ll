@@ -44,6 +44,11 @@ module asm ".type relocated_opcode,@function"
 module asm "relocated_opcode: ret"
 module asm ".reloc relocated_opcode,R_X86_64_8,external_variable"
 module asm ".size relocated_opcode,.-relocated_opcode"
+module asm "relocation_prefix: .quad 0"
+module asm ".type straddling_relocation,@function"
+module asm "straddling_relocation: ret"
+module asm ".size straddling_relocation,.-straddling_relocation"
+module asm ".reloc relocation_prefix+4,R_X86_64_64,external_variable"
 module asm ".type unsized_return,@function"
 module asm "unsized_return: ret"
 module asm ".type data_return,@object"
@@ -69,6 +74,7 @@ declare void @side_effect()
 declare void @jump_return()
 declare void @relocated_return()
 declare void @relocated_opcode()
+declare void @straddling_relocation()
 declare void @unsized_return()
 declare void @data_return()
 declare void @untyped_return()

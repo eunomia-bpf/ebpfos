@@ -2300,3 +2300,22 @@ matching native image and otherwise frozen compiler recipe. Raw diagnostics:
 `results/i-module-asm-20261005/`. The completed prior own round remains
 791 compiled /19 admitted /19 bound /16 clean running on its 1,062-root
 cohort; this host-only step changes measured counts by zero.
+
+
+Step 41 follow-up: an ELF relocation starting before a function can overlap
+its first opcode. The new regression reproduces this on the original pass.
+Relocation widths now come from the x86-64 ELF ABI; unknown/non-data effects
+remain unsupported. The corrected host suite executes two return effects
+and retains sixteen unsupported/mutable cases. On the complete canonical
+LTO input, both compiler revisions emit byte-identical whole IR (SHA256
+`a0eefe308ee70f8bb8b41cd786e4025eb065ab30b7be7abbce17f45bb2588271`).
+The full round remains frozen on the original pass, with this exact cut
+input; this equivalence is a host diagnostic, not a second KVM claim.
+
+All five return-target barriers become `compiled_missing_btf`, but their
+next unavailable target is `asm_exc_alignment_check`. Their extraction
+counts do not improve. The canonical candidate inventory is byte-identical:
+215 sites /139 roots; 15 static-key /96 ops-field /104 type-only, candidate
+min 0 /median 15 /max 807. The reused instrumented image contains 9,523
+VARs /ten DATASECs /zero overlaps. Whole-cohort stock admission and
+composition are still running.

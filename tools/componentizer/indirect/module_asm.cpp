@@ -28,6 +28,36 @@
 using namespace llvm;
 
 namespace {
+// ELF relocations can modify an instruction even when their first byte is
+// before the function. Decode only extents unaffected by any relocation.
+static unsigned relocationBytes(uint64_t type) {
+  switch (type) {
+  case ELF::R_X86_64_NONE: return 0;
+  case ELF::R_X86_64_8: case ELF::R_X86_64_PC8: return 1;
+  case ELF::R_X86_64_16: case ELF::R_X86_64_PC16: return 2;
+  case ELF::R_X86_64_PC32: case ELF::R_X86_64_GOT32:
+  case ELF::R_X86_64_PLT32: case ELF::R_X86_64_GOTPCREL:
+  case ELF::R_X86_64_32: case ELF::R_X86_64_32S:
+  case ELF::R_X86_64_TLSGD: case ELF::R_X86_64_TLSLD:
+  case ELF::R_X86_64_DTPOFF32: case ELF::R_X86_64_GOTTPOFF:
+  case ELF::R_X86_64_TPOFF32: case ELF::R_X86_64_GOTPC32:
+  case ELF::R_X86_64_SIZE32: case ELF::R_X86_64_GOTPC32_TLSDESC:
+  case ELF::R_X86_64_GOTPCRELX: case ELF::R_X86_64_REX_GOTPCRELX: return 4;
+  case ELF::R_X86_64_64: case ELF::R_X86_64_GLOB_DAT:
+  case ELF::R_X86_64_JUMP_SLOT: case ELF::R_X86_64_RELATIVE:
+  case ELF::R_X86_64_DTPMOD64: case ELF::R_X86_64_DTPOFF64:
+  case ELF::R_X86_64_TPOFF64: case ELF::R_X86_64_PC64:
+  case ELF::R_X86_64_GOTOFF64: case ELF::R_X86_64_GOT64:
+  case ELF::R_X86_64_GOTPCREL64: case ELF::R_X86_64_GOTPC64:
+  case ELF::R_X86_64_GOTPLT64: case ELF::R_X86_64_PLTOFF64:
+  case ELF::R_X86_64_SIZE64: case ELF::R_X86_64_IRELATIVE: return 8;
+  case ELF::R_X86_64_TLSDESC: return 16;
+  // COPY has a symbol-dependent extent; TLSDESC_CALL may be relaxed by the
+  // linker. Unknown or non-data effects cannot establish unchanged opcodes.
+  default: return ~0u;
+  }
+}
+
 struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     Triple triple(module.getTargetTriple());
@@ -113,8 +143,12 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
           break;
         }
         if (*relocatedSection != *section) continue;
-        for (const auto &relocation : relocations.relocations())
-          relocated |= relocation.getOffset() >= start && relocation.getOffset() - start < size;
+        for (const auto &relocation : relocations.relocations()) {
+          unsigned width = relocationBytes(relocation.getType());
+          uint64_t offset = relocation.getOffset();
+          relocated |= width == ~0u || (width && offset < start + size &&
+                       (offset >= start || start - offset < width));
+        }
       }
       if (relocated) continue;
       ArrayRef<uint8_t> code(reinterpret_cast<const uint8_t *>(contents->data()) + start, size);
