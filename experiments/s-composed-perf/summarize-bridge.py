@@ -24,6 +24,21 @@ if any(name == "compiled-packed" for name, sample in rows):
         assert f"S_BRIDGE_TIMING_PASS kind={kind} compiled_entries=1622016 active=0 failures=0" in lines
 else:
     assert "S_BRIDGE_TIMING_PASS compiled_entries=1622016 active=0 failures=0" in lines
+if any(name == "compiled-pointer" for name, sample in rows):
+    names += ("native-pointer", "compiled-pointer")
+    assert "S_BRIDGE_TIMING_PASS kind=4 compiled_entries=1622016 active=0 failures=0" in lines
+    rebinds = {}
+    for line in lines:
+        if not line.startswith("S_BRIDGE_REBIND kind="):
+            continue
+        row = dict(item.split("=", 1) for item in line.split()[1:])
+        kind = int(row["kind"])
+        assert kind not in rebinds
+        assert row["replacements"] == "128" and row["callers"] == "2"
+        assert int(row["calls"]) > 0 and row["calls"] == row["compiled"] == row["entries"]
+        assert all(row[field] == "0" for field in ("fallback", "mismatches", "active"))
+        rebinds[kind] = row
+    assert set(rebinds) == {0, 1}
 assert set(rows) == {(name, sample) for name in names for sample in range(33)}
 assert all(set(pair) == {16384, 32768} for pair in rows.values())
 print("HPET, 4 vCPUs; eight checked sub-batches per sample, paired 16384/32768 calls,")

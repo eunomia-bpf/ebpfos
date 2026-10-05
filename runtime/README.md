@@ -86,6 +86,22 @@ controls; overlapping ranges establish no causal speedup. Coverage remains
 **976/1,031**. [S's measurements](../experiments/s-composed-perf/README.md#size-checked-native-contexts-from-btf-2026-10-05)
 include the complete compiler bridge and isolated stages.
 
+S's pointer-return bridge measurement now checks alternating native object
+pointers and NULL results, plus 128 replacements under two concurrent callers.
+Two control four-vCPU KVM runs pass **23,333,000 / 18,900,000 pointer calls**
+with exact epoch accounting, zero fallbacks, mismatches or active leases.
+Complete pointer bridge medians are **64.038 / 67.314 ns**, scalar controls
+**33.112 / 31.346 ns**. An empty-channel cleanup candidate measured
+**67.181 / 65.423 ns** and was reverted because it established no speedup.
+The kernel slot and binding ABI are unchanged; these diagnostic fixtures
+establish no cohort gain. [S's result](../experiments/s-composed-perf/README.md#complete-typed-pointer-bridge-cost-and-concurrent-rebind-2026-10-05)
+includes stock correctness, the four-run comparison and raw evidence.
+The newly completed frozen dd9ff BusyBox round still has 17 fallbacks in
+`sigaction_compat_abi`; its `eb543980` compiler snapshot excludes the later
+`8975dffb` unused-pointer fix described below. R/I should include that rule
+in both BTF pass stages of the next round. The earlier fixed 6dff subset and
+the newer frozen full round are separate measurements.
+
 R / I: the remaining 17 NULL-input fallbacks on the frozen `6dffecb30`
 BusyBox image come from generated `arg:untrusted` tags on unused pointer
 arguments, not a missing native lease service. Rebuild `btf-types.so` from

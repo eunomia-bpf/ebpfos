@@ -31,7 +31,7 @@ static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     u64 *compiled, *fallback;
     (void)file;
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;
-    if (sample.kind > 3) return -EINVAL;
+    if (sample.kind > 3 && (cmd != S_BRIDGE_TIME || sample.kind > 5)) return -EINVAL;
     binding = sample.kind ? &S_BRIDGE_POINTER_SLOT : &S_BRIDGE_SCALAR_SLOT;
     compiled = sample.kind ? &S_BRIDGE_POINTER_COMPILED : &S_BRIDGE_SCALAR_COMPILED;
     fallback = sample.kind ? &S_BRIDGE_POINTER_FALLBACK : &S_BRIDGE_SCALAR_FALLBACK;
@@ -85,10 +85,15 @@ static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
             if (sample.kind < 2) {
                 sample.checksum += sample.kind ? S_BRIDGE_SCALAR_CALL(&object, tag) :
                                                 S_BRIDGE_SCALAR_ORACLE(&object, tag);
-            } else {
+            } else if (sample.kind < 4) {
                 struct s_native_packed payload = {.tag = i, .value = object.value + i};
                 sample.checksum += sample.kind == 3 ? S_BRIDGE_PACKED_CALL(i, payload, i * 17) :
                                                      S_BRIDGE_PACKED_ORACLE(i, payload, i * 17);
+            } else {
+                struct s_native_object *result = sample.kind == 5 ?
+                    S_BRIDGE_POINTER_CALL(&object, i & 1) :
+                    S_BRIDGE_POINTER_ORACLE(&object, i & 1);
+                sample.checksum += result ? result->value : 0;
             }
         }
         sample.ns = ktime_get_ns() - start;
@@ -100,10 +105,12 @@ static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     default:
         return -ENOTTY;
     }
-    /* Timing kind selects native/compiled scalar, unlike check kind. */
+    /* Timing kinds select paired native/compiled scalar, packed and pointer paths. */
     if (cmd == S_BRIDGE_TIME) {
-        compiled = sample.kind < 2 ? &S_BRIDGE_SCALAR_COMPILED : &S_BRIDGE_PACKED_COMPILED;
-        fallback = sample.kind < 2 ? &S_BRIDGE_SCALAR_FALLBACK : &S_BRIDGE_PACKED_FALLBACK;
+        compiled = sample.kind < 2 ? &S_BRIDGE_SCALAR_COMPILED : sample.kind < 4 ?
+                   &S_BRIDGE_PACKED_COMPILED : &S_BRIDGE_POINTER_COMPILED;
+        fallback = sample.kind < 2 ? &S_BRIDGE_SCALAR_FALLBACK : sample.kind < 4 ?
+                   &S_BRIDGE_PACKED_FALLBACK : &S_BRIDGE_POINTER_FALLBACK;
     }
     sample.compiled = READ_ONCE(*compiled);
     sample.fallback = READ_ONCE(*fallback);

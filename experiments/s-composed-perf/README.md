@@ -17,6 +17,103 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Complete typed-pointer bridge cost and concurrent rebind (2026-10-05)
+
+The full-signature slot and native lease/fault services are published; R/I
+continue using the [same binding interface](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+This step adds the missing complete **pointer-return** timing path to the
+native-bridge fixture and extends its concurrent publication test to pointer
+providers. The existing C++ compiler emits the native bridge and checked
+provider. Alternating calls return the original object pointer or NULL; every
+timing batch checks the full-width pointed-to value. No pointer bits travel
+through a scalar result. The reporter requires exact timing entries and both
+scalar and pointer concurrent-rebind checks.
+
+**Four-vCPU KVM / HPET, ABBA paired medians, ns/call:**
+
+| Path | Control A (#85) | Candidate A (#86) | Candidate B (#86) | Control B (#85) |
+| --- | ---: | ---: | ---: | ---: |
+| Native scalar | 5.649 | 8.036 | 7.101 | 5.926 |
+| Complete scalar bridge | 33.112 | 40.336 | 32.957 | 31.346 |
+| Native packed | 16.062 | 16.414 | 15.140 | 17.675 |
+| Complete packed bridge | 58.779 | 56.320 | 54.490 | 52.182 |
+| Native pointer | 5.869 | 4.348 | 5.113 | 5.080 |
+| Complete pointer bridge | **64.038** | **67.181** | **65.423** | **67.314** |
+
+The candidate skips atomic exchanges when the typed-pointer cleanup channel
+is empty; non-empty reference drains still detach the current value atomically.
+It passes correctness but establishes **no speedup**: pointer cost moves
+**+3.143 ns forward / -1.891 ns reverse**, and distributions overlap. The
+candidate is **reverted**, including the owned source snapshot and cached
+guest image. The committed change adds measurement and rebind coverage; the
+kernel implementation, ownership, epochs, drain, rollback and fallback remain
+unchanged. Costs include compiler invocation counters. These different paths
+and bodies do not isolate the return stage, and subtracting their medians
+would not establish its cost. The historical 13–14 ns linked call remains a
+different fixture, not a pointer-bridge control.
+
+Each of the four guests stock-loads **262 providers**, binds/exercises
+**three diagnostic fixtures**, and passes **12,000 ordinary compiled calls**
+with zero ordinary fallbacks, mismatches, active leases or attach links.
+The **7,000 intentional misses** are recorded separately. Each timed provider
+has **1,622,016 exact entries**; eight checked sub-batches, paired 16,384/32,768
+calls, alternating size/path order, two warmups and 31 retained pairs.
+Pointer p10–p90 ranges are control A **51.384–281.190**, candidate A
+**59.391–74.406**, candidate B **59.405–83.441**, control B **58.121–74.323 ns**.
+
+Each guest also replaces both scalar and pointer providers **128 times**
+while two callers run on separate vCPUs. Calls equal compiled entries, with
+zero fallback/mismatch/active leases and exact retired-epoch accounting:
+
+| Concurrent calls | Control A | Candidate A | Candidate B | Control B |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 43,074,000 | 45,635,000 | 43,972,000 | 43,813,000 |
+| Pointer/NULL | **23,333,000** | **17,617,000** | **17,600,000** | **18,900,000** |
+
+The candidate's full stock suite additionally passes **50 positive loads /
+seven expected verifier rejections**, owned/borrowed/NULL pointer transfer,
+wrong-channel/first-fault handling, bounded steps, stale rollback and three
+four-CPU checks of 262,144 exact calls each. Held-call drains remain above the
+unchanged 150 ms assertion. Both guest and canonical BTF model censuses stay
+**976/1,031 (+0)**: 28 non-struct pointer returns and nine aggregate returns
+are rejected; 18 FUNCs are missing. Model acceptance does not establish stock
+program admission or BusyBox execution.
+
+**Main metric, unchanged by this measurement:** R's newly completed frozen
+`dd9ff6c42` round has **761 built, 18 admitted/bound, 17 exercised, 16 clean
+running, zero accepted-set load/bind failures and 17 native fallbacks**,
+all in `sigaction_compat_abi`. Its compiler snapshot `eb543980` excludes the
+subsequent unused-pointer fix. Raw evidence is
+`results/r-unified-dd9ff-20261005.tar.gz`, with identities and limits in
+[R's report](../../runtime/NATIVE-COHORT.md#latest-completed-round-dd9ff6c42-2026-10-05).
+The earlier S matching `6dff` accepted-set rerun below has **19 admitted/bound,
+17 exercised, 17 clean, zero load/bind failures and zero fallbacks**. Both
+BusyBox outputs equal native; those two images/cohorts are separate results.
+No BusyBox guest is rerun in this step. **R/I: include `8975dffb`'s unused
+pointer rule in both BTF pass stages of the next round**; the slot/native
+lease services need no change for that known fallback cause. This step moves
+running/admission counts by **+0** and establishes no per-call improvement.
+Prior isolated stage loops remain gate/epoch
+13.616 ns, accounting 11.313 ns, scope 5.178 ns and held JIT 5.737 ns on #84;
+they are not additive attribution, and patch/jump, packing and return have
+not been individually isolated by this measurement.
+
+Linux **7.1.8**, LLVM/LLD **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO,
+four vCPUs / 3 GiB / KVM, HPET throughout. The reused S kernel variant includes
+the published L1 changes through **`dd9ff6c42`**; its frozen verifier source
+SHA-256 is `575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`
+and BTF decoder SHA-256 is
+`66f175e2b5149d6e1aa4c2c3c7ebd6110091f9358003fed7e585126225c22d6a`.
+It excludes subsequent shared compiler/authority work and is separate from
+R's BusyBox image. Control image SHA-256
+`9f90c826b8b567298e72598a503712fa4cb5e9d0986334de4c2052f815cb195a`;
+candidate image `848d6f9d08e502b3d60295c55630152f0437c0e7f1c61576fc60032d0da1e033`.
+Raw logs, build commands, configuration, provider/plugin identities,
+disassembly and the reverted patch are in
+**`results/s-pointer-clear-20261005.tar.gz`**. No images or IR are in results.
+S retains one source/build variant; completed results and the preceding
+unused-contract provider outputs are archived, and the latter build is removed.
+
 ### Unused pointer contracts on the matching BusyBox image (2026-10-05)
 
 The full-signature slot, native lease and fault path are already published;
@@ -107,7 +204,7 @@ The initial baseline guest completed correctly; its reporter was supplied
 the full prior load table for a 19-row subset, then replayed with the matching
 filtered table without rerunning the guest. No image or IR is in the archive.
 One S kernel variant is retained, completed results are compressed, and the
-small provider build lives under `.build/tools/s-direct-slot/unused-contract`.
+small provider build was removed after its completed evidence was archived.
 
 ### Size checked native contexts from BTF (2026-10-05)
 

@@ -23,7 +23,7 @@ static int ctl, device;
 static char log_buffer[4*1024*1024];
 static atomic_bool stop_calls;
 static pthread_barrier_t start_calls;
-struct caller { unsigned cpu; uint64_t calls; };
+struct caller { unsigned cpu, kind; uint64_t calls; };
 static void require(int ok, const char *what)
 {
     if (!ok) { fprintf(stderr, "S_BRIDGE_FAIL %s errno=%d\n", what, errno); exit(1); }
@@ -136,17 +136,20 @@ static void timing(int admission, unsigned base_kind)
                 struct s_bridge_sample sample={.kind=base_kind+kind, .calls=count};
                 require(!ioctl(device, S_BRIDGE_TIME, &sample), "timing sample");
                 uint64_t expected=(UINT64_C(0xfedcba9812345678)-100)*count+(uint64_t)count*(count-1)/2;
-                if (base_kind) {
+                if (base_kind == 2) {
                     expected=0;
                     for (unsigned i=0;i<count;i++)
                         expected+=i+(UINT64_C(0xfedcba9812345678)+i)*3+(i&255)*7+(uint64_t)i*17*11;
+                } else if (base_kind == 4) {
+                    expected = UINT64_C(0xfedcba9812345678) * (count / 2);
                 }
                 require(sample.checksum==expected, "full-width timing checksum");
                 ns+=sample.ns;
             }
             clock_check();
             printf("S_BRIDGE_BATCH mode=%s sample=%u calls=%u ns=%llu\n",
-                   base_kind ? (kind ? "compiled-packed" : "native-packed") :
+                   base_kind == 4 ? (kind ? "compiled-pointer" : "native-pointer") :
+                   base_kind == 2 ? (kind ? "compiled-packed" : "native-packed") :
                                (kind ? "compiled-bridge" : "native-oracle"),
                    round, count*8, (unsigned long long)ns);
         }
@@ -163,29 +166,30 @@ static void *rebind_caller(void *argument)
     require(!pthread_setaffinity_np(pthread_self(), sizeof(cpus), &cpus), "rebind caller CPU");
     pthread_barrier_wait(&start_calls);
     do {
-        struct s_bridge_sample sample={.calls=1000};
+        struct s_bridge_sample sample={.kind=caller->kind, .calls=1000};
         require(!ioctl(device, S_BRIDGE_CHECK, &sample) && !sample.mismatches,
                 "concurrent rebind differential");
         caller->calls+=sample.calls;
     } while (!atomic_load_explicit(&stop_calls, memory_order_acquire));
     return NULL;
 }
-static void concurrent_rebind(int initial, uint64_t role)
+static void concurrent_rebind(int initial, uint64_t role, unsigned kind, const char *path)
 {
     enum { replacements=128 };
     int admissions[replacements+1]; admissions[0]=initial;
-    struct caller callers[2]={{.cpu=2},{.cpu=3}};
+    struct caller callers[2]={{.cpu=2,.kind=kind},{.cpu=3,.kind=kind}};
     pthread_t threads[2];
-    struct s_bridge_sample before={}, after={};
+    struct s_bridge_sample before={.kind=kind}, after={.kind=kind};
     uint64_t initial_entries=info(initial).invocation_entries;
     require(!ioctl(device, S_BRIDGE_STATS, &before), "rebind counters before");
+    atomic_store_explicit(&stop_calls, false, memory_order_relaxed);
     require(!pthread_barrier_init(&start_calls, NULL, 3), "caller barrier");
     for (unsigned i=0; i<2; i++)
         require(!pthread_create(&threads[i], NULL, rebind_caller, &callers[i]), "rebind caller");
     pthread_barrier_wait(&start_calls);
     for (unsigned i=1; i<=replacements; i++) {
-        admissions[i]=load("/bridge-scalar.o");
-        require(!publish(admissions[i], 0, role, i+1, i+2), "concurrent publication");
+        admissions[i]=load(path);
+        require(!publish(admissions[i], kind, role, i+1, i+2), "concurrent publication");
     }
     atomic_store_explicit(&stop_calls, true, memory_order_release);
     for (unsigned i=0; i<2; i++) require(!pthread_join(threads[i], NULL), "caller join");
@@ -201,8 +205,8 @@ static void concurrent_rebind(int initial, uint64_t role)
     }
     entries-=initial_entries;
     uint64_t compiled=after.compiled-before.compiled, fallback=after.fallback-before.fallback;
-    printf("S_BRIDGE_REBIND replacements=%u callers=2 calls=%llu compiled=%llu fallback=%llu entries=%llu mismatches=0 active=0\n",
-        replacements, (unsigned long long)calls, (unsigned long long)compiled,
+    printf("S_BRIDGE_REBIND kind=%u replacements=%u callers=2 calls=%llu compiled=%llu fallback=%llu entries=%llu mismatches=0 active=0\n",
+        kind, replacements, (unsigned long long)calls, (unsigned long long)compiled,
         (unsigned long long)fallback, (unsigned long long)entries);
     require(compiled+fallback==calls && entries==compiled, "exact concurrent accounting");
     require(!fallback, "ordinary rebind fallback");
@@ -254,6 +258,8 @@ int main(int argc, char **argv)
     puts("S_BRIDGE_PASS fixtures=3 composed=3 exercised=3 ordinary_compiled=12000 ordinary_fallbacks=0 intentional_fallbacks=7000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
     timing(next[0],0);
     timing(next[2],2);
-    concurrent_rebind(next[0], roles[0]);
+    timing(next[1],4);
+    concurrent_rebind(next[0], roles[0], 0, paths[0]);
+    concurrent_rebind(next[1], roles[1], 1, paths[1]);
     return 0;
 }
