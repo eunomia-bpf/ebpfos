@@ -11,20 +11,20 @@
   15,064 typed cross-component imports, 193 unresolved.
   9,367/11,406 BTF signatures have object versions. BusyBox: 581/1,031
   assigned, 248 in multiple candidates, 450 unassigned; counts unchanged.
-- `field-ownership.tsv` for U's field write declarations. 8,921 rows:
-  5,795 single-source owner candidates, 2,278 ambiguous with no selected
-  owner (2,052 competing sources, five overlaps, 221 unresolved offsets), 848 no writer.
+- `field-ownership.tsv` for U's field write declarations. 8,915 rows:
+  5,795 single-source owner candidates, 2,272 ambiguous with no selected
+  owner (2,052 competing sources, four overlaps, 216 unresolved offsets), 848 no writer.
   It records struct version, field, candidate owner, exact BTF type/offset,
   bitfield width, image-local type IDs, and writer functions/sources.
 - `write_candidates(path, component, type_version)` selects only matching
   candidate rows. Tests keep unknown/shared writers, conflicting fields and
   mismatched/missing versions ambiguous. Anonymous members and typedef-backed
   layouts are resolved without changing hashes. No write permission is granted.
-- New: matching ELF supplies pointer width omitted by raw BTF. The pointer-array
-  interior alias `maple_range_64.meta` loses its selected owner: candidates -1,
-  ambiguity +1. ELF32/ELF64 tests retain adjacent/empty fields and hashes.
-  U scalar inputs remain 3,325, byte-identical. All discovery tests pass.
-  Latest raw: `results/m3-pointer-overlap-20261005/`; canonical manifest unchanged.
+- New: matching ELF supplies pointer-array strides for the whole-IR BTF join.
+  Six offsets resolve; one union alias returns to ambiguity: resolved 115->120,
+  unresolved 221->216. Field rows -6, ambiguity -6; owner candidates unchanged.
+  U scalar inputs remain 3,325, byte-identical. Four discovery tests pass.
+  Latest raw: `results/m3-pointer-array-20261005/`; versions/assignments unchanged.
   Whole-IR/P outputs reuse `.build/m3-discovery-inputs/`; guest artifacts
   stay in `.build/m3-g-migrate/`. No kernel/verifier changes this run.
 - Latest real four-vCPU upgrade: `results/m3-bulk-ownership-20261004/kvm/`.

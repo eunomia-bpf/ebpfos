@@ -22,6 +22,15 @@ def canonical_source(path):
     return match.group(1) if match else path
 
 
+def elf_pointer_size(path):
+    """Read the matching image's ABI width, which raw BTF cannot encode."""
+    with Path(path).open('rb') as stream:
+        ident = stream.read(5)
+    if ident[:4] != b'\x7fELF' or len(ident) != 5 or ident[4] not in (1, 2):
+        raise ValueError(f'{path}: expected an ELF32 or ELF64 image')
+    return {1: 4, 2: 8}[ident[4]]
+
+
 class FieldOffsets(defaultdict):
     """Named members at an offset, including fixed-array element boundaries."""
 
@@ -238,8 +247,9 @@ def records(directory, marker):
                     yield row[1:]
 
 
-def generate(ownership, ops, btf, bpftool, busybox):
-    versions, btf_functions, offset_members = load_btf(bpftool, btf)
+def generate(ownership, ops, btf, bpftool, busybox, elf=None):
+    versions, btf_functions, offset_members = load_btf(
+        bpftool, btf, pointer_size=elf_pointer_size(elf) if elf else None)
     reads, writes = defaultdict(set), defaultdict(set)
     fields = defaultdict(lambda: defaultdict(lambda: {"readers": set(), "writers": set()}))
     out_of_bounds = defaultdict(lambda: {"readers": set(), "writers": set()})
@@ -788,11 +798,14 @@ def main():
     parser.add_argument("--ownership", type=Path, required=True)
     parser.add_argument("--ops", type=Path, required=True)
     parser.add_argument("--btf", type=Path, required=True)
+    parser.add_argument("--elf", type=Path,
+                        help="matching ELF image for pointer-array element boundaries")
     parser.add_argument("--bpftool", type=Path, required=True)
     parser.add_argument("--busybox", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    output = generate(args.ownership, args.ops, args.btf, args.bpftool, args.busybox)
+    output = generate(args.ownership, args.ops, args.btf, args.bpftool, args.busybox,
+                      args.elf)
     payload = (json.dumps(output, sort_keys=True, separators=(",", ":")) + "\n").encode()
     if args.out.suffix == ".gz":
         with args.out.open("wb") as stream:

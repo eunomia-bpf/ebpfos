@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import tempfile
 
-from field_ownership import elf_pointer_size, ownership_rows
-from generate import load_btf
+from field_ownership import ownership_rows
+from generate import elf_pointer_size, generate, load_btf
 
 
 def main():
@@ -41,6 +41,16 @@ def main():
                     'field_accesses': {field: {'writers': ['writer'],
                                               'writer_sources': ['owner.c']}
                                        for field in ('meta', 'next')}}]}
+        ownership, ops = root / 'ownership', root / 'ops'
+        ownership.mkdir()
+        ops.mkdir()
+        (ownership / 'unit.tsv').write_text(''.join(
+            f'E2IR\taccess\tunit\twriter\tstate\t@bit{offset}\tW\texact\tfile.c:1\t-\tdef\n'
+            for offset in (64, 72, 128, 192)))
+        (ops / 'unit.tsv').write_text(
+            'PPLAN\tfunction_source\tunit\twriter\t/src/owner.c\n')
+        busybox = root / 'busybox.tsv'
+        busybox.write_text('function\nwriter\n')
         for elf_class, width in ((1, 4), (2, 8)):
             elf = root / f'elf{width * 8}'
             elf.write_bytes(b'\x7fELF' + bytes([elf_class]))
@@ -61,9 +71,23 @@ def main():
             for name, entries in layouts.items():
                 assert [{k: v for k, v in entry.items() if k != 'named_fields'}
                         for entry in entries] == original[name]
+            discovered = generate(ownership, ops, btf, bpftool, busybox, elf=elf)
+            resolved = {r['bit_offset']: r['btf_field']
+                        for r in discovered['resolved_named_offset_accesses']}
+            assert resolved == ({64: 'slot', 128: 'slot'} if width == 8
+                                else {64: 'slot', 192: 'meta'})
+            state = discovered['components'][0]
+            # Interior non-boundaries, one-past array positions and union
+            # element aliases retain their raw offsets instead of a field name.
+            assert set(state['offset_accesses']) == ({'@bit72', '@bit192'} if width == 8
+                                                    else {'@bit72', '@bit128'})
+            assert discovered['type_versions'] == original
         # No ABI is inferred from the build host or from a field's neighbours.
         unknown, _, _ = load_btf(bpftool, btf, include_field_layouts=True)
         assert unknown['state'][0]['named_fields'][0]['bits_size'] is None
+        unbound = generate(ownership, ops, btf, bpftool, busybox)
+        assert [(r['bit_offset'], r['btf_field']) for r in
+                unbound['resolved_named_offset_accesses']] == [(192, 'meta')]
         for content in (b'', b'not ELF', b'\x7fELF\x03'):
             elf.write_bytes(content)
             try:
@@ -72,7 +96,7 @@ def main():
                 pass
             else:
                 raise AssertionError('invalid ELF class supplied a pointer width')
-    print('ELF32/ELF64 pointer arrays detect interior aliases; adjacent/empty fields and hashes retained')
+    print('ELF32/ELF64 pointer-array offsets resolve; union aliases/non-boundaries stay unresolved; hashes retained')
 
 
 if __name__ == '__main__':

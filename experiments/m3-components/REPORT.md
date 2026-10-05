@@ -10,12 +10,12 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
   BTF typedefs name **131** anonymous struct layouts.
 - Functions per component: median **3**;
   maximum **1000**. Every component's count is in `components.tsv`.
-- Struct fields with exact recorded accesses: **8700**;
+- Struct fields with exact recorded accesses: **8699**;
   **2054** fields have writers in multiple source files.
-  **115** exact IR offsets resolve to a unique named BTF field,
+  **120** exact IR offsets resolve to a unique named BTF field,
   including anonymous aggregates and fixed-array element boundaries;
   `resolved-offsets.tsv` records those matches.
-  **221** exact E2 offsets lack a BTF field name and are listed
+  **216** exact E2 offsets lack a BTF field name and are listed
   separately in `offset-accesses.tsv`; they remain type-level writer evidence.
   **61** offsets exceed their BTF object size;
   `out-of-bounds-offsets.tsv` retains them without claiming field ownership.

@@ -12,20 +12,11 @@ import gzip
 import json
 from pathlib import Path
 
-from generate import load_btf
+from generate import elf_pointer_size, load_btf
 
 COLUMNS = ('object_type', 'type_version', 'field', 'owning_component', 'status',
            'reason', 'bits_offset', 'bitfield_size', 'btf_type', 'btf_type_ids',
            'candidate_component', 'writer_functions', 'writer_sources', 'overlapping_fields')
-
-
-def elf_pointer_size(path):
-    """Read the matching image's ABI width, which raw BTF cannot encode."""
-    with Path(path).open('rb') as stream:
-        ident = stream.read(5)
-    if ident[:4] != b'\x7fELF' or len(ident) != 5 or ident[4] not in (1, 2):
-        raise ValueError(f'{path}: expected an ELF32 or ELF64 image')
-    return {1: 4, 2: 8}[ident[4]]
 
 
 def overlaps(left, right):

@@ -41,7 +41,8 @@ P_PLAN_DIR="$PWD/$run/ops-callback-arg" \
   -disable-output "$canon/linked-ir.bc"
 python3 tools/componentizer/discovery/generate.py \
   --ownership "$run/ownership-whole" --ops "$run/ops-callback-arg" \
-  --btf "$canon/vmlinux.btf" --bpftool .build/tools/s-bpftool/bpftool \
+  --btf "$canon/vmlinux.btf" --elf "$canon/vmlinux" \
+  --bpftool .build/tools/s-bpftool/bpftool \
   --busybox experiments/m2-busybox-set/canonical-executed.tsv \
   --out experiments/m3-components/manifest.json.gz
 python3 tools/componentizer/discovery/report.py \
@@ -258,9 +259,10 @@ evidence remains `results/m3-bulk-ownership-20261004/kvm/`.
 because raw BTF omits it. This sizes pointers through qualifiers and typedefs
 and fixed arrays of pointers. No width is inferred from the build host or
 neighbouring fields; without an ELF, these sizes remain unknown. Empty structs
-and flexible arrays still occupy zero declared bytes. The ELF option affects
-the field ownership publication; the canonical manifest and type hashes are
-unchanged.
+and flexible arrays still occupy zero declared bytes. This first publication
+used the ELF option for field ranges; the whole-IR join now uses the same
+helper for array element boundaries, as described below. Type hashes are
+unchanged by the ABI input.
 
 The canonical rerun in `results/m3-pointer-overlap-20261005/` finds one missed
 overlap: `maple_range_64.meta` aliases the tail of the pointer array `slot`.
@@ -272,6 +274,29 @@ U's 3,325 scalar declaration inputs are byte-identical: the removed field is
 an aggregate. Manifest counts remain 1,266 components, 15,064 typed imports,
 581/1,031 BusyBox assignments. No compiled, verifier or composed gain is
 claimed; the existing four-vCPU G evidence above is the latest live trial.
+
+### Pointer-array offset recovery
+
+`generate.py --elf <matching-image>` uses that same ABI width when joining
+exact IR offsets to pointer-array element boundaries. Qualifiers, typedefs,
+nested arrays and anonymous aggregates reuse the existing BTF traversal.
+Offsets between elements or beyond the fixed extent remain unresolved, and
+an offset matching another union member cannot select the array field.
+Without an ELF, pointer strides remain unknown.
+
+The canonical rerun in `results/m3-pointer-array-20261005/` resolves six
+offsets into already observed pointer-array fields and returns one formerly
+named union alias to ambiguity. Resolved offsets move 115 to 120; unresolved
+offsets move 221 to 216. The generated delta names every affected access.
+Merged field accesses reduce the ownership table to 8,915 rows (-6):
+5,795 candidates (unchanged), 2,272 ambiguous (-6), 848 without writers
+(unchanged). U's 3,325 scalar declaration inputs remain byte-identical.
+All four discovery tests pass, including an ELF32/ELF64 whole-join regression.
+Type hashes, read/write version sets, member functions, exports/imports,
+ops-table assignments and all BusyBox assignments remain unchanged:
+1,266 components, 15,064 typed imports, 581/1,031 BusyBox assignments.
+No compiled, verifier or composed gain is claimed; latest live upgrade and
+rollback evidence remains the four-vCPU G run cited above.
 
 ## Exact pointer forwarding
 
