@@ -706,8 +706,11 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
   IRBuilder<> resultBuilder(after);
   resultBuilder.CreateStore(nextRemainder, remainderOut);
   resultBuilder.CreateRet(nextQuotient);
+  // A scratch result is private to this call site, but must be a static
+  // frame slot even when DIV is inside a branch or loop.
+  IRBuilder<> frame(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  Value *slot = frame.CreateAlloca(frame.getInt64Ty());
   IRBuilder<> site(call);
-  Value *slot = site.CreateAlloca(site.getInt64Ty());
   Value *quotientValue = site.CreateCall(helper,
       {call->getArgOperand(0), call->getArgOperand(1),
        call->getArgOperand(2), slot});

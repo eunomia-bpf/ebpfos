@@ -16,6 +16,19 @@ define i64 @lift_div64(i64 %high, i64 %low, i64 %divisor, ptr %rem_out) {
   store i64 %remainder, ptr %rem_out
   ret i64 %quotient
 }
+define i64 @lift_conditional_div64(i64 %high, i64 %low, i64 %divisor, ptr %rem_out, i1 %divide) {
+entry:
+  br i1 %divide, label %division, label %bypass
+division:
+  %pair = call { i64, i64 } asm "divq $2", "={ax},={dx},rm,0,1,~{dirflag},~{fpsr},~{flags}"(i64 %divisor, i64 %low, i64 %high)
+  %quotient = extractvalue { i64, i64 } %pair, 0
+  %remainder = extractvalue { i64, i64 } %pair, 1
+  store i64 %remainder, ptr %rem_out
+  ret i64 %quotient
+bypass:
+  store i64 %high, ptr %rem_out
+  ret i64 %low
+}
 '''
 NEGATIVE = r'''
 target triple = "x86_64-pc-linux-gnu"
@@ -30,9 +43,12 @@ define { i64, i64 } @section_opcode(i64 %high, i64 %low, i64 %divisor) {
 '''
 HARNESS = r'''
 #include <stdint.h>
+#include <stdbool.h>
 #include <stdio.h>
 extern uint64_t native_div64(uint64_t, uint64_t, uint64_t, uint64_t *);
 extern uint64_t lift_div64(uint64_t, uint64_t, uint64_t, uint64_t *);
+extern uint64_t native_conditional_div64(uint64_t, uint64_t, uint64_t, uint64_t *, bool);
+extern uint64_t lift_conditional_div64(uint64_t, uint64_t, uint64_t, uint64_t *, bool);
 static uint64_t seed = 0x679e852d9a106b43ULL;
 static uint64_t random_word(void) {
   seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; return seed;
@@ -48,8 +64,14 @@ int main(void) {
     if (native_q != lift_q || native_rem != lift_rem) {
       fprintf(stderr, "DIV64r mismatch at %u\n", i); return 1;
     }
+    bool divide = i & 1;
+    native_q = native_conditional_div64(high, low, divisor, &native_rem, divide);
+    lift_q = lift_conditional_div64(high, low, divisor, &lift_rem, divide);
+    if (native_q != lift_q || native_rem != lift_rem) {
+      fprintf(stderr, "conditional DIV64r mismatch at %u\n", i); return 1;
+    }
   }
-  puts("DIV64r: 100000 native differential inputs");
+  puts("DIV64r: 200000 native differential inputs including conditional sites");
 }
 '''
 
