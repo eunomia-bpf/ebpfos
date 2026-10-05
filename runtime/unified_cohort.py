@@ -292,6 +292,9 @@ def build_one(row, cfg, work, out):
 
 def build(cfg, work, out):
     cfg = prepare_abi(cfg, work, out)
+    # Native call-site compilation needs this same ABI dictionary and C++
+    # recipe. Record effective compiler inputs, not a second code generator.
+    (out / 'compiler-config.json').write_text(json.dumps(cfg, indent=2) + '\n')
     (work / 'objects').mkdir(exist_ok=True)
     rows = cohort_rows(cfg, work / 'units')
     results = []
@@ -332,7 +335,8 @@ def run_guest(cfg, work, out):
     env = {**os.environ, **cfg.get('env', {}), 'UNIFIED_OBJECTS': str(work / 'objects'),
            'UNIFIED_BUILD_TABLE': str(out / 'build.tsv'), 'UNIFIED_OUT': str(out),
            'UNIFIED_COHORT': cfg['cohort'], 'UNIFIED_OUTCOMES': str(out / 'outcomes.tsv'),
-           'UNIFIED_BTF': cfg['btf'], 'UNIFIED_ENTRY_REPORTS': str(out)}
+           'UNIFIED_BTF': cfg['btf'], 'UNIFIED_ENTRY_REPORTS': str(out),
+           'UNIFIED_COMPILER_CONFIG': str(out / 'compiler-config.json')}
     if (out / 'field-load').exists():
         env['UNIFIED_FIELD_DECLS'] = str(out / 'field-load')
     guest_error = None

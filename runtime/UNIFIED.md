@@ -24,6 +24,11 @@ A JSON configuration supplies:
   the final cut; the guest receives their directory as `UNIFIED_FIELD_DECLS`.
   The raw tracepoint hook currently has no generated native kfunc set, so its
   authority report retains source bodies for those calls.
+- Optional `provider_coverage` points to a prior matching-image coverage TSV
+  with stock-verifier results. After the provisional cut, the C++ authority
+  tool emits exact-name provider targets from its binding table; the splitter
+  recuts those edges as compiled exports before the native authority pass.
+  The resulting units still require BPF codegen and a fresh verifier load.
 - `whole_steps`: optional LLVM plugin/pipeline invocations before the cut.
   The canonical recipe runs I's `ebpfos-indirect-candidates` on whole LTO so
   U's cut retains complete callback inventories. Temporary whole modules
@@ -58,6 +63,14 @@ A JSON configuration supplies:
   report is recorded as `<id>-program-entry.json` only after final C++ ABI
   validation and object emission succeed. Failed rebuilds remove stale reports.
   Python records compiler output; it does not derive signatures or contracts.
+- `pre_entry_steps`: LLVM invocations on a temporary copy of each cut unit
+  before entry emission, with the same `stage`, `plugins`, `passes`, `args`
+  and `env` fields as `steps`. The prepared recipe runs V's
+  `ebpfos-btf-types,verify` here and again after indirect dispatch, before
+  private ABI lowering, using the matching `EBPFOS_TYPE_BTF`. This carries
+  recovered native import types into LLVM's BTF emitter; the cut input stays
+  intact even when recovery fails. Type descriptions do not grant pointer
+  trust or verifier admission.
 - Optional `opt`, `llc`, `llc_args`, `jobs` (at most four), compiler/extraction
   timeouts. Empty `steps` is useful for host fixtures, not a complete kernel
   lowering recipe.
@@ -95,6 +108,9 @@ The build emits exactly one object per successful function. It does not use
 legacy probe admissions to select candidates and does not generate a second
 route object. Per-function temporary IR is removed after codegen. Results
 include `build.tsv`, `outcomes.tsv`, compiler logs and entry metadata JSON.
+`compiler-config.json` records the effective recipe, including the native ABI
+dictionary produced for that build. Native call-site compilation consumes
+that dictionary and those C++ plugins.
 `built` means BPF object emission only. Accepted, loaded, running, compiled-call
 and fallback counts remain `null` until a real guest measures them.
 
@@ -107,7 +123,7 @@ Its `entry_ready` count is never a compiled, admitted or execution count.
 `--phase round` sequences extract, build and run; it requires the guest
 command before starting extraction. `--phase run` invokes the configured `guest_command` argument list, without a
 shell. It receives `UNIFIED_OBJECTS`, `UNIFIED_BUILD_TABLE`, `UNIFIED_COHORT`, `UNIFIED_BTF`,
-`UNIFIED_ENTRY_REPORTS` and
+`UNIFIED_ENTRY_REPORTS`, `UNIFIED_COMPILER_CONFIG` and
 `UNIFIED_OUT` and `UNIFIED_OUTCOMES`. S's runner must consume those exact objects, use the direct L1
 entry, load every built candidate in the matching four-vCPU KVM guest and
 compose all accepted candidates together. No guest command is configured for
@@ -350,6 +366,17 @@ The entry-report handoff also passes these tests plus three host guest-command
 tests; raw `results/r-unified-entry-reports-20261005/`. The scalar fixture
 checks the actual C++ role/context/result report and stale-report removal.
 This does not extend the committed pass's interface or change cohort counts.
+
+## BTF recovery integration, 2026-10-05
+
+The freshly prepared native recipe uses ten plugins from `bf682ddf`, including
+V's committed BTF pass. Two host emission tests verify repaired import BTF in
+the actual emitted object, unchanged instruction sections, and cut-input
+preservation on recovery failure. Nine orchestration, four scalar-slot and
+three guest-command tests also pass. Raw preparation/configuration and tests:
+`results/r-unified-btf-integration-20261005/`. This is compiler integration,
+not a new canonical build, verifier admission or KVM result. The full native
+baseline remains 778 objects and generalized slot execution awaits S/I.
 
 Snapshot `35d8dc9d`, LLVM 18.1.3, same 1,031 pinned cut units:
 

@@ -57,6 +57,9 @@ class PipelineTest(unittest.TestCase):
         result = json.loads((self.out / 'summary.json').read_text())
         self.assertIsNone(result['accepted'])
         self.assertIsNone(result['running'])
+        compiler = json.loads((self.out / 'compiler-config.json').read_text())
+        self.assertEqual(compiler['btf'], self.cfg['btf'])
+        self.assertTrue(Path(compiler['native_abi']).is_file())
         self.assertFalse(list((self.work / 'functions').rglob('*.bc')))
 
     def test_codegen_failure_removes_partial_object(self):
