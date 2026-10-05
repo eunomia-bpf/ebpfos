@@ -137,10 +137,16 @@ sh "$here/plan/build.sh" "$host_cpp/inventory.so" >/dev/null 2>&1 || host_ok=0
 sh "$here/discovery/build.sh" "$host_cpp/discover" >/dev/null 2>&1 || host_ok=0
 clang++ -std=c++17 -fPIC -shared "$here/plan/x86_ir_pass.cpp" -o "$host_cpp/x86_ir.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes) >/dev/null 2>&1 || host_ok=0
-# build-compiler.sh may still fail on its incomplete route_slot.cpp; the two
-# plugins the tests need are emitted before it, so only their presence matters.
+# split.cpp (U's native cut) and indirect/pass.cpp (I's candidate/dispatch
+# passes) are what test-cut-imports.py, test-units.py and test_route_slot.py
+# drive; the slot test loads the indirect pass under the name slot-dispatch.so.
+clang++ -g -rdynamic "$here/whole_kernel/split.cpp" -o "$host_cpp/split" \
+	$(llvm-config --cxxflags --ldflags --libs core irreader bitwriter transformutils ipo) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+clang++ -fPIC -shared "$here/indirect/pass.cpp" -o "$host_cpp/indirect.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 bash "$here/function_route/build-compiler.sh" "$host_cpp/route" >/dev/null 2>&1 || :
-{ [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ]; } || host_ok=0
+cp "$host_cpp/indirect.so" "$host_cpp/route/slot-dispatch.so" 2>/dev/null || :
+{ [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ] && [ -f "$host_cpp/route/route_slot.so" ]; } || host_ok=0
 if [ "$host_ok" -eq 1 ]; then
 	run_host() {
 		host_test=$1; shift
@@ -166,6 +172,18 @@ if [ "$host_ok" -eq 1 ]; then
 		echo "DIFFERENTIAL_FAIL function_route/test_route_entry.py"
 		failed=1
 	fi
+	run_host component_link/test-cut-imports.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --indirect-plugin "$host_cpp/indirect.so" --btf-versions "$host_cpp/btf-versions"
+	run_host component_link/test-units.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --entry-plugin "$host_cpp/route/route_entry.so"
+	run_host plan/test_global_preflight.py
+	run_host plan/test_mc_probe_debug.py
+	if ROUTE_PLUGIN_DIR="$host_cpp/route" \
+	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_slot.py"; then
+		:
+	else
+		echo "DIFFERENTIAL_FAIL function_route/test_route_slot.py"
+		failed=1
+	fi
+	run_host whole_kernel/test_guest_results.py
 else
 	echo "DIFFERENTIAL_FAIL host C++ builds"
 	failed=1
