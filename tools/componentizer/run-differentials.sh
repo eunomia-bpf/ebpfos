@@ -44,6 +44,7 @@ sections/test_alternative.py
 plan/test_dead_stackframes.py
 plan/test_loop_steps.py
 test_abi_static_alloca.py
+test_abi_frame_types.py
 plan/test.py
 imports/test_machine_lower.py
 whole_kernel/test_cut.py

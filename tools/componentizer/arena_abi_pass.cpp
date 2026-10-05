@@ -171,10 +171,81 @@ public:
   }
 };
 
+// Follow whole-value parameter descriptions when optimization has removed
+// arguments without renumbering the source signature. Do not infer a type
+// from a fragment, conversion, unrelated local or conflicting description.
+static SmallVector<DIType *, 8> argumentDebugTypes(Function &function) {
+  DISubprogram *source = function.getSubprogram();
+  auto signature = source->getType()->getTypeArray();
+  SmallVector<DIType *, 8> types;
+  for (Argument &argument : function.args()) {
+    DIType *type = nullptr;
+    bool conflict = false;
+    for (Instruction &instruction : instructions(function)) {
+      auto *value = dyn_cast<DbgValueInst>(&instruction);
+      if (!value || value->getExpression()->getNumElements() ||
+          value->getNumVariableLocationOps() != 1 || value->getValue() != &argument)
+        continue;
+      auto *variable = value->getVariable();
+      if (!variable->getArg() || variable->getScope() != source) continue;
+      if (type && type != variable->getType()) conflict = true;
+      type = variable->getType();
+    }
+    if (!type && signature.size() == function.arg_size() + 1)
+      type = signature[argument.getArgNo() + 1];
+    types.push_back(conflict ? nullptr : type);
+  }
+  return types;
+}
+
 // BPF subprograms receive at most five register arguments. Keep the source
 // body and direct-call graph, but pass larger signatures through a typed
 // caller-owned frame. Address-taken functions retain their native signature.
 class PackDefinedABI : public PassInfoMixin<PackDefinedABI> {
+  // Packing changes the function ABI, not the types of the values stored in
+  // its frame. Keep the source types at the actual LLVM field offsets for
+  // BTF consumers. Optimization can delete source parameters, so first use
+  // surviving whole-value parameter descriptions instead of their old index.
+  // Incomplete or width-coerced source signatures stay unspecified.
+  static DIType *frameDebugType(Module &module, DISubprogram *source,
+                               Function &original, StructType *frame,
+                               StringRef name) {
+    auto types = argumentDebugTypes(original);
+    const DataLayout &layout = module.getDataLayout();
+    for (unsigned i = 0; i < frame->getNumElements(); ++i) {
+      DIType *type = types[i];
+      while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+        unsigned tag = derived->getTag();
+        if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+            tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type)
+          break;
+        type = derived->getBaseType();
+      }
+      Type *field = frame->getElementType(i);
+      if (!type || type->getSizeInBits() != layout.getTypeSizeInBits(field) ||
+          (field->isPointerTy() != (type->getTag() == dwarf::DW_TAG_pointer_type)))
+        return nullptr;
+    }
+    DIBuilder debug(module, true);
+    const StructLayout *offsets = layout.getStructLayout(frame);
+    SmallVector<Metadata *, 8> members;
+    for (unsigned i = 0; i < frame->getNumElements(); ++i) {
+      Type *field = frame->getElementType(i);
+      members.push_back(debug.createMemberType(
+          source->getScope(), (Twine("arg") + Twine(i)).str(),
+          source->getFile(), source->getLine(), layout.getTypeSizeInBits(field),
+          layout.getABITypeAlign(field).value() * 8,
+          offsets->getElementOffsetInBits(i), DINode::FlagZero, types[i]));
+    }
+    auto *result = debug.createStructType(
+        source->getScope(), (Twine("__ebpfos_args_") + name).str(),
+        source->getFile(), source->getLine(), offsets->getSizeInBits(),
+        layout.getABITypeAlign(frame).value() * 8, DINode::FlagZero, nullptr,
+        debug.getOrCreateArray(members));
+    debug.finalize();
+    return result;
+  }
+
 public:
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     LLVMContext &context = module.getContext();
@@ -252,14 +323,17 @@ public:
       builder.CreateBr(&*std::next(packed->begin()));
       if (DISubprogram *source = packed->getSubprogram()) {
         DIType *result = source->getType()->getTypeArray()[0];
+        DIType *frame = frameDebugType(module, source, *old, frameType, name);
         DIType *pointer = DIDerivedType::get(
             context, dwarf::DW_TAG_pointer_type, "", source->getFile(), 0,
-            source->getScope(), nullptr, 64, 64, 0, std::nullopt,
+            source->getScope(), frame, 64, 64, 0, std::nullopt,
             DINode::FlagZero);
         auto *signature = DISubroutineType::get(
             context, DINode::FlagZero, 0,
             MDTuple::get(context, {result, pointer}));
         source->replaceType(signature);
+        errs() << "EBPFOS_ARGUMENT_FRAME_TYPES\t" << name << '\t'
+               << (frame ? frameType->getNumElements() : 0) << '\n';
       }
 
       SmallVector<CallInst *, 16> calls;
@@ -348,8 +422,11 @@ public:
             source->getScope(), result, 64, 64, 0, std::nullopt,
             DINode::FlagZero);
         SmallVector<Metadata *, 8> signature = {nullptr};
-        for (unsigned i = 1; i < types.size(); ++i)
-          signature.push_back(types[i]);
+        auto arguments = argumentDebugTypes(*old);
+        if (all_of(arguments, [](DIType *type) { return type != nullptr; }))
+          for (DIType *type : arguments) signature.push_back(type);
+        else
+          for (unsigned i = 1; i < types.size(); ++i) signature.push_back(types[i]);
         signature.push_back(pointer);
         source->replaceType(DISubroutineType::get(
             context, DINode::FlagZero, 0, MDTuple::get(context, signature)));
