@@ -125,6 +125,44 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
             "authority", True, authority_report=authority)
         assert authority_row["native_imports"] == "0"
         assert "define internal i32 @native" in authority_body
+        source.write_text('''
+static __attribute__((noinline)) int blocked(int);
+static __attribute__((noinline)) int deeper(int);
+int root(int x) { return blocked(x); }
+static __attribute__((noinline)) int blocked(int x) { return deeper(x) + 1; }
+static __attribute__((noinline)) int deeper(int x) { return x * 2; }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text("blocked ffffffff81001000\n"
+                             "deeper ffffffff81002000\n")
+        btf.write_text("blocked\ndeeper\n")
+        authority.write_text("symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n"
+                             "blocked\t1\t1\tdeferred_capacity\t0\t0\t0\n")
+        nested, nested_body, nested_folder = extract(
+            "nested-authority", True, authority_report=authority)
+        assert nested["native_imports"] == "0"
+        assert "define internal i32 @blocked" in nested_body
+        assert "define internal i32 @deeper" in nested_body
+        assert "deeper\tcompiled_denied_kfunc" in (
+            nested_folder / "bindings.tsv").read_text()
+        authority.write_text("symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n"
+                             "blocked\t1\t1\tdeferred_capacity\t0\t0\t0\n"
+                             "deeper\t1\t2\teligible\t0\t0\t0\n")
+        permitted, permitted_body, _ = extract(
+            "nested-authority-permitted", True, authority_report=authority)
+        assert permitted["native_imports"] == "1"
+        assert "define internal i32 @blocked" in permitted_body
+        assert "define internal i32 @deeper" not in permitted_body
+        source.write_text('''
+static __attribute__((noinline)) int native(int x) { return x + 1; }
+static __attribute__((noinline)) int local(int x) { return x * 2; }
+int root(int x) { return native(x) + native(x + 1) + local(x); }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text("native ffffffff81001000\n")
+        btf.write_text("native\n")
         denied_targets = out / "denied-targets.tsv"
         denied_targets.write_text("id\tcallee\n")
         unbound, _, _ = extract("untargeted-denied", True,

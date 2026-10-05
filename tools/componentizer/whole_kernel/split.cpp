@@ -94,7 +94,7 @@ static std::set<std::string> readDeniedNativeImports() {
   return names;
 }
 
-static std::set<std::string> readAuthorityDenials(const Module &source) {
+static std::set<std::string> readAuthorityPermitted() {
   std::set<std::string> names;
   if (NativeAuthorityReport.empty()) return names;
   std::ifstream input(NativeAuthorityReport);
@@ -116,9 +116,7 @@ static std::set<std::string> readAuthorityDenials(const Module &source) {
     StringRef(line).split(cells, '\t');
     if (cells.size() != columns)
       report_fatal_error("malformed native authority report row");
-    if (cells[status] == "eligible") continue;
-    const Function *body = source.getFunction(cells[symbol]);
-    if (body && !body->isDeclaration()) names.insert(cells[symbol].str());
+    if (cells[status] == "eligible") names.insert(cells[symbol].str());
   }
   return names;
 }
@@ -206,6 +204,7 @@ struct Closure {
   const std::set<std::string> *nativeBtfFunctions = nullptr;
   const std::set<std::string> *verifiedProviders = nullptr;
   const std::set<std::string> *deniedNativeImports = nullptr;
+  const std::set<std::string> *authorityPermitted = nullptr;
   unsigned constantCallbackArgs = 0;
 
   void visitData(Value *value) {
@@ -230,7 +229,10 @@ struct Closure {
       if (!function->isDeclaration() && verifiedProviders &&
           verifiedProviders->count(function->getName().str())) {
         compiledExports.insert(function);
-      } else if (deniedNativeImports->count(function->getName().str())) {
+      } else if (deniedNativeImports->count(function->getName().str()) ||
+                 (authorityPermitted && !function->isDeclaration() &&
+                  nativeBtfFunctions->count(function->getName().str()) &&
+                  !authorityPermitted->count(function->getName().str()))) {
         if (function->isDeclaration())
           report_fatal_error("denied native import lacks a source body");
         deniedFallbacks.insert(function);
@@ -530,8 +532,7 @@ int main(int argc, char **argv) {
   auto verifiedProviders = readVerifiedProviders();
   auto providerTargets = readProviderTargets(verifiedProviders);
   auto deniedNativeImports = readDeniedNativeImports();
-  auto authorityDenials = readAuthorityDenials(*source);
-  deniedNativeImports.insert(authorityDenials.begin(), authorityDenials.end());
+  auto authorityPermitted = readAuthorityPermitted();
   auto deniedNativeTargets = readDeniedNativeTargets();
   if (CutNativeCallees && nativeAddresses.empty())
     report_fatal_error("cut-native-callees requires matching-image native addresses");
@@ -620,7 +621,9 @@ int main(int argc, char **argv) {
                    nativeBtfFunctions.count(name.str()) &&
                    (!WideAbiFallback || functions[callee]->arg_size() <= 5) &&
                    !rootProviders.count(name.str()) &&
-                   !rootDenied.count(name.str());
+                   !rootDenied.count(name.str()) &&
+                   (NativeAuthorityReport.empty() ||
+                    authorityPermitted.count(name.str()));
           }), calleeIds.end());
     std::string edges;
     for (unsigned callee : calleeIds) {
@@ -633,6 +636,8 @@ int main(int argc, char **argv) {
       closure.nativeBtfFunctions = &nativeBtfFunctions;
       closure.verifiedProviders = &rootProviders;
       closure.deniedNativeImports = &rootDenied;
+      if (!NativeAuthorityReport.empty())
+        closure.authorityPermitted = &authorityPermitted;
     }
     bool selected = SelectionFile.empty()
                         ? (Count && index >= Start && index - Start < Count)

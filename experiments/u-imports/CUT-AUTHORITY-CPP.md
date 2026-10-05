@@ -35,6 +35,18 @@ the cost of compiling effects for which no safe native kfunc contract exists;
 the per-root `--denied-native-targets` mode remains available for measured
 incremental retries. Raw split: `results/u-cpp-import-cut-20261005/cut-report/`.
 
+The re-split now treats the report's `eligible` rows as the complete generated
+native set. A compiled-in callee can expose a deeper native call that was
+absent from the first split's binding table; that call must not be assumed
+registered. A regression fixture checks both an unlisted second-level callee
+and an explicitly eligible one. On the pinned image, root 1316 moved from
+72 definitions and one native candidate to 73 definitions and zero native
+candidates: `_get_random_bytes` became a source fallback. The runner accepts
+`--native-authority-report` and includes its content hash in resume inputs.
+Raw split: `results/u-authority-closure-20261005/`. This is a host cut result;
+codegen, verifier admission and composed execution were not rerun. The latest
+exact-image cut remains 891 compiled / 224 admitted, with no measured change.
+
 On the pinned `f696333e3` image and the 1,031 selected cut units, the C++
 generator found 1,363 distinct native import candidates. With the same
 18-entry syscall-hook budget, its generated kfunc include and status table

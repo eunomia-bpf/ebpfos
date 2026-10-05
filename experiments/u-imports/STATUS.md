@@ -30,11 +30,10 @@
   exact-image **891 / 224** remains the canonical metric. See
   `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
 - No BTF-only eligible denied import; see `IMPORT-WALL-20261005.md`.
-- Source filter removes four probe-only bindings; all 75 compiled retries
-  failed KVM load. See `SOURCE-PROVIDER-SELECTION.md`.
-- C++ cut authority emits 20,536 BTF names, matching IDs and 307 fields;
-  split consumes its report recursively. See `CUT-AUTHORITY-CPP.md`.
+- C++ cut authority emits 20,536 BTF names, matching IDs and 307 fields.
+  Allowlisted re-split root 1316 moved 72/1 to 73/0 definitions/native imports.
+  See `CUT-AUTHORITY-CPP.md`; raw `results/u-authority-closure-20261005/`.
 - Raw tracepoint field declarations pass a focused 4-vCPU KVM load, control
   denied and exact BTF scalar grant admitted; see `RAW-TRACEPOINT-FIELDS.md`.
-- Raw hook defers 63 BTF-eligible names; next: typed registration and unified KVM.
-- Synthetic admission is not live execution; arena isolation is not verification.
+- Raw hook defers 63 BTF-eligible names; unified KVM is pending. Synthetic
+  admission is not live execution; arena isolation is not verification.
