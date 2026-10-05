@@ -2,6 +2,7 @@
 """Keep stack restoration when it can affect a dynamic frame or escape."""
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -33,6 +34,20 @@ define ptr @escaped_save() {
 entry:
   %save = call ptr @llvm.stacksave.p0()
   ret ptr %save
+}
+
+define i64 @unused_save(i64 %x) {
+entry:
+  %save = call ptr @llvm.stacksave.p0()
+  ret i64 %x
+}
+
+define ptr @mixed_saves() {
+entry:
+  %escaped = call ptr @llvm.stacksave.p0()
+  %matched = call ptr @llvm.stacksave.p0()
+  call void @llvm.stackrestore.p0(ptr %matched)
+  ret ptr %escaped
 }
 '''
 HARNESS = '''
@@ -77,6 +92,9 @@ def main():
         assert "llvm.stacksave" in function(text, "dynamic_frame")
         assert "llvm.stackrestore" in function(text, "dynamic_frame")
         assert "llvm.stacksave" in function(text, "escaped_save")
+        assert "llvm.stacksave" not in function(text, "unused_save")
+        assert function(text, "mixed_saves").count("call ptr @llvm.stacksave") == 1
+        assert "llvm.stackrestore" not in function(text, "mixed_saves")
         run("llvm-extract-18", "-func=static_frame", out / "lifted.ll",
             "-o", out / "static.bc")
         run("llc-18", "-mtriple=bpf", "-filetype=obj", out / "static.bc",
@@ -85,6 +103,25 @@ def main():
             out / "static.bc", "-o", out / "lifted-native.o")
         run("llvm-extract-18", "-func=static_frame", out / "input.ll",
             "-S", "-o", out / "original.ll")
+        # Exercise the driver's actual final lowering with unoptimized input
+        # and both the ELF and assembly backend paths used by retries.
+        sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
+        import run as driver
+        for form in ("obj", "asm"):
+            destination = out / ("final." + form)
+            rc = driver.codegen_command(
+                ["llc", "-mtriple=bpf", "-filetype=" + form,
+                 out / "original.ll", "-o", destination],
+                out / ("final-" + form + ".log"), out / "pass.so")
+            assert rc == 0
+            if form == "asm":
+                assert "r11" not in destination.read_text()
+        # A module without snapshots must use its exact original input.
+        for suffix, plugin in (("plain", None), ("lowered", out / "pass.so")):
+            assert driver.codegen_command(
+                ["llc", "-mtriple=bpf", "-filetype=obj", out / "static.bc",
+                 "-o", out / (suffix + ".o")], out / (suffix + ".log"), plugin) == 0
+        assert (out / "plain.o").read_bytes() == (out / "lowered.o").read_bytes()
         (out / "native.ll").write_text(
             (out / "original.ll").read_text().replace(
                 "@static_frame(", "@native_frame("))
@@ -94,7 +131,7 @@ def main():
         run("clang", "-O2", out / "harness.c", out / "native.o",
             out / "lifted-native.o", "-o", out / "compare")
         run(out / "compare")
-        print("static pair removed; dynamic frame and escaped save retained")
+        print("static/unused snapshots removed; dynamic/escaped snapshots retained; final ELF/assembly paths checked")
 
 
 if __name__ == "__main__":

@@ -142,21 +142,42 @@ def canonicalize_bpf_assembly(path):
     return count
 
 
-def retry_lowered_codegen(source, obj, plugins, passes, label, folder):
+def codegen_command(argv, log, stackframes=None, env=None, timeout=120):
+    """Lower static stack snapshots on every backend path, including retries."""
+    argv = list(argv)
+    if stackframes and str(argv[0]) == "llc":
+        source = Path(argv[-3])
+        lowered = source.with_name(source.stem + "-static-stack.bc")
+        pass_log = Path(log).with_name("static-stack-" + Path(log).name)
+        rc = command(["opt", "-load-pass-plugin=" + str(stackframes),
+                      "-passes=p-dead-stackframes,verify", source, "-o", lowered],
+                     pass_log, env, timeout)
+        if rc:
+            Path(log).write_text("static_stack_lowering_failed; see " + pass_log.name + "\n")
+            return rc
+        if "V_STATIC_STACK_REMOVED\t" in pass_log.read_text():
+            argv[-3] = lowered
+        else:
+            lowered.unlink()
+    return command(argv, log, env, timeout)
+
+
+def retry_lowered_codegen(source, obj, plugins, passes, label, folder,
+                          stackframes=None):
     """Retry unsupported backend intrinsics as explicit ordinary BPF operations."""
     lowered = folder / (label + ".bc")
     argv = ["opt"] + ["-load-pass-plugin=" + str(plugin) for plugin in plugins]
     argv += ["-passes=" + ",".join((*passes, "verify")), source, "-o", lowered]
     if command(argv, folder / (label + ".log"), timeout=90):
         return 1
-    rc = command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                  lowered, "-o", obj], folder / ("codegen-" + label + ".log"), timeout=90)
+    rc = codegen_command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+                  lowered, "-o", obj], folder / ("codegen-" + label + ".log"), stackframes, timeout=90)
     if rc and "Not supported instr: <MCInst 26>" in \
             (folder / ("codegen-" + label + ".log")).read_text(errors="replace"):
         assembly = folder / ("codegen-" + label + ".s")
-        rc = command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=asm",
+        rc = codegen_command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=asm",
                       lowered, "-o", assembly],
-                     folder / ("codegen-" + label + "-asm.log"), timeout=90)
+                     folder / ("codegen-" + label + "-asm.log"), stackframes, timeout=90)
         if not rc:
             count = canonicalize_bpf_assembly(assembly)
             if count:
@@ -248,8 +269,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                        folder / "linked.bc",
                        "-o", folder / "abi.bc"], {}),
         ("codegen", ["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-                     folder / ("static-frame.bc" if "stackframes" in plugins else
-                               "optimized.bc" if optimize_entry else
+                     folder / ("optimized.bc" if optimize_entry else
                                "inline.bc" if entry_inline_target else
                                "callbacks.bc" if active_callbacks else
                                "irq.bc" if irq_pairs else "abi.bc"),
@@ -303,11 +323,6 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             *(["-internalize-public-api-list=" + public_api]
               if prune_dead_entry else []), source,
             "-o", folder / "optimized.bc"], {}))
-    if "stackframes" in plugins:
-        stages.insert(-1, ("dead_stackframes", [
-            "opt", "-load-pass-plugin=" + str(plugins["stackframes"]),
-            "-passes=p-dead-stackframes,verify", folder / "optimized.bc",
-            "-o", folder / "static-frame.bc"], {}))
     if "context" in plugins:
         position = next(i for i, (stage, _, _) in enumerate(stages) if stage == "arena_link")
         stages.insert(position, ("entry_context", [
@@ -385,7 +400,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                 machine_stage[1][-3] = argv[-3]
                 continue
         log = folder / (stage + ".log")
-        rc = command(argv, log, {**os.environ, **extra}, timeout=90)
+        rc = codegen_command(argv, log, plugins.get("stackframes"),
+                             {**os.environ, **extra}, timeout=90)
         if stage == "arena_abi" and "indirect" in plugins:
             native = 0
             for line in log.read_text(errors="replace").splitlines():
@@ -410,14 +426,14 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
         if stage == "codegen" and rc and "Not supported instr: <MCInst 26>" in \
                 log.read_text(errors="replace"):
             assembly = folder / "codegen.s"
-            rc = command(["llc", "-mtriple=bpf", "-mcpu=v3",
+            rc = codegen_command(["llc", "-mtriple=bpf", "-mcpu=v3",
                           "-filetype=asm",
                           folder / ("optimized.bc" if optimize_entry else
                                     "inline.bc" if entry_inline_target else
                                     "callbacks.bc" if active_callbacks else
                                     "irq.bc" if irq_pairs else "abi.bc"),
                           "-o", assembly],
-                         folder / "codegen-asm.log", timeout=90)
+                         folder / "codegen-asm.log", plugins.get("stackframes"), timeout=90)
             if not rc:
                 count = canonicalize_bpf_assembly(assembly)
                 if count:
@@ -434,15 +450,15 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             original = folder / ("inline.bc" if entry_inline_target else
                                  "callbacks.bc" if active_callbacks else
                                  "irq.bc" if irq_pairs else "abi.bc")
-            rc = command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+            rc = codegen_command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                           original, "-o", base / "objects" / (ident + ".o")],
-                         folder / "codegen-unoptimized.log", timeout=90)
+                         folder / "codegen-unoptimized.log", plugins.get("stackframes"), timeout=90)
             if rc and "Not supported instr: <MCInst 26>" in \
                     (folder / "codegen-unoptimized.log").read_text(errors="replace"):
                 assembly = folder / "codegen-unoptimized.s"
-                rc = command(["llc", "-mtriple=bpf", "-mcpu=v3",
+                rc = codegen_command(["llc", "-mtriple=bpf", "-mcpu=v3",
                               "-filetype=asm", original, "-o", assembly],
-                             folder / "codegen-unoptimized-asm.log", timeout=90)
+                             folder / "codegen-unoptimized-asm.log", plugins.get("stackframes"), timeout=90)
                 if not rc:
                     count = canonicalize_bpf_assembly(assembly)
                     if count:
@@ -464,7 +480,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             if has_cttz and lower_cttz and "cttz" in plugins:
                 rc = retry_lowered_codegen(
                     argv[-3], obj, [plugins["cttz"]],
-                    ["ebpfos-lower-cttz"], "cttz", folder)
+                    ["ebpfos-lower-cttz"], "cttz", folder, plugins.get("stackframes"))
                 cttz_log = folder / "codegen-cttz.log"
                 if rc and cttz_log.exists():
                     has_memset |= "built-in function 'memset' is not supported" in \
@@ -476,7 +492,7 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                     transforms.insert(0, "ebpfos-lower-cttz")
                     dependencies.insert(0, plugins["cttz"])
                 rc = retry_lowered_codegen(
-                    argv[-3], obj, dependencies, transforms, "memset", folder)
+                    argv[-3], obj, dependencies, transforms, "memset", folder, plugins.get("stackframes"))
         if rc:
             details = log.read_text(errors="replace")
             if stage == "codegen":
@@ -744,10 +760,13 @@ def main():
     parser.add_argument("--optimize-entry", action=argparse.BooleanOptionalAction,
                         default=None,
                         help="run standard LLVM O2 cleanup after entry inlining (default with --entry-inline-target)")
-    parser.add_argument("--dead-stackframes", action="store_true",
-                        help="remove redundant stack save/restore pairs after entry optimization")
+    parser.add_argument("--dead-stackframes", action=argparse.BooleanOptionalAction,
+                        default=True,
+                        help="lower redundant stack snapshots before every BPF backend attempt (default)")
     parser.add_argument("--dead-stackframes-plugin", type=Path,
                         help="locally built dead-stackframe pass for a paired trial")
+    parser.add_argument("--dead-stackframes-revision",
+                        help="committed final stack lowering revision; defaults to HEAD")
     parser.add_argument("--prune-dead-entry", action="store_true",
                         help="internalize and remove unreachable entry definitions after O2; use only for unresolved external BTF retries")
     parser.add_argument("--lower-cttz", action=argparse.BooleanOptionalAction,
@@ -835,8 +854,6 @@ def main():
         args.optimize_entry = args.entry_inline_target
     if args.prune_dead_entry and not args.optimize_entry:
         parser.error("--prune-dead-entry requires --optimize-entry")
-    if args.dead_stackframes and not args.optimize_entry:
-        parser.error("--dead-stackframes requires --optimize-entry")
     if args.checked_output_root < 0 or args.checked_output_root > 4096:
         parser.error("--checked-output-root must be between 0 and 4096")
     if not 1 <= args.checked_root_entries <= 16:
@@ -1098,7 +1115,8 @@ def main():
                                   if args.dead_stackframes_plugin else
                                   out / "dead-stackframes.so")
         if not args.dead_stackframes_plugin:
-            snapshot_plugin(revision, "tools/componentizer/plan/dead_stackframes.cpp",
+            snapshot_plugin(args.dead_stackframes_revision or "HEAD",
+                            "tools/componentizer/plan/dead_stackframes.cpp",
                             plugins["stackframes"], out / "dead-stackframes-build.log")
     if args.prune_dead_data:
         plugins["prune"] = out / "prune.so"
@@ -1201,6 +1219,15 @@ def main():
 
     selected = [index for index in sorted(chosen)
                 if str(index) not in completed]
+    split_input = args.ir.resolve()
+    if selected and args.cut_native_callees:
+        # Discover callback targets before the per-function cut discards the
+        # stores and initializers that establish their source types/targets.
+        split_input = out / "indirect-candidates.bc"
+        if command(["opt", "-load-pass-plugin=" + str(plugins["indirect"]),
+                    "-passes=ebpfos-indirect-candidates,verify", args.ir.resolve(),
+                    "-o", split_input], out / "indirect-candidates.log", timeout=600):
+            raise RuntimeError("whole-LTO callback candidate discovery failed")
     selection = out / "selection.txt"
     selection.write_text("".join(f"{index}\n" for index in selected))
     stream_dir = out / "stream"
@@ -1208,7 +1235,7 @@ def main():
     if selected:
         with (out / "split.log").open("w") as split_log:
             process = subprocess.Popen(
-                [str(splitter), "--input", str(args.ir.resolve()),
+                [str(splitter), "--input", str(split_input),
                  "--out", str(stream_dir), "--selection-file", str(selection),
                  *(["--native-addresses", str(args.native_addresses.resolve())]
                    if args.native_addresses else []),
@@ -1311,6 +1338,8 @@ def main():
                 stream_manifest.close()
             rc = process.wait()
         save_coverage(rows, out)
+        if split_input != args.ir.resolve():
+            split_input.unlink()
         if rc or received != len(selected):
             raise RuntimeError(f"split stopped: rc={rc} "
                                f"received={received}/{len(selected)}; "

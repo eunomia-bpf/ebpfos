@@ -176,6 +176,33 @@ static __attribute__((noinline)) int native6(int a, int b, int c,
         assert "define internal i32 @native6" in body
         assert "native6\tcompiled_abi_fallback" in (
             wide_folder / "bindings.tsv").read_text()
+        # The callback store is outside root's closure. Discover its typed
+        # target in whole LTO before cutting, so root never reaches callx.
+        source.write_text('''
+typedef int (*callback_type)(int);
+static __attribute__((noinline)) int native(int);
+callback_type callback;
+int root(int x) { return callback(x); }
+void install(void) { callback = native; }
+static __attribute__((noinline)) int native(int x) { return x + 7; }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        annotated = out / "candidates.bc"
+        run("opt", "-load-pass-plugin=" + str(indirect),
+            "-passes=ebpfos-indirect-candidates,verify", ir, "-o", annotated)
+        ir = annotated
+        addresses.write_text("native ffffffff81001000\n")
+        btf.write_text("native\n")
+        callback_row, callback_ir, callback_folder = extract("callback-cut", True)
+        assert "!ebpfos.indirect.targets" in callback_ir
+        assert "@install(" not in callback_ir
+        dispatched = run("opt", "-load-pass-plugin=" + str(indirect),
+                         "-passes=ebpfos-indirect-dispatch,verify", "-S",
+                         callback_folder / "units/0.bc", "-o", "-",
+                         env={**os.environ, "EBPFOS_NATIVE_ADDRESSES": str(addresses)})
+        assert "indirect_target\troot\tnative\tnative_import" in dispatched.stderr
+        assert "call i32 %" not in dispatched.stdout
         print("closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass")
 
 

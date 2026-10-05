@@ -6,6 +6,7 @@
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/raw_ostream.h"
 
 using namespace llvm;
 
@@ -25,7 +26,6 @@ struct DeadStackFrames : PassInfoMixin<DeadStackFrames> {
       for (Instruction &instruction : instructions(function)) {
         auto *call = dyn_cast<CallInst>(&instruction);
         if (!call || call->getIntrinsicID() != Intrinsic::stacksave) continue;
-        if (call->use_empty()) continue;
         bool onlyRestored = true;
         for (User *user : call->users()) {
           auto *restore = dyn_cast<CallInst>(user);
@@ -40,6 +40,8 @@ struct DeadStackFrames : PassInfoMixin<DeadStackFrames> {
         SmallVector<CallInst *, 4> restores;
         for (User *user : save->users())
           restores.push_back(cast<CallInst>(user));
+        errs() << "V_STATIC_STACK_REMOVED\t" << function.getName() << '\t'
+               << 1 << '\t' << restores.size() << '\n';
         for (CallInst *restore : restores) restore->eraseFromParent();
         save->eraseFromParent();
         changed = true;
@@ -56,7 +58,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
             builder.registerPipelineParsingCallback(
                 [](StringRef name, ModulePassManager &manager,
                    ArrayRef<PassBuilder::PipelineElement>) {
-                  if (name != "p-dead-stackframes") return false;
+                  if (name != "p-dead-stackframes" &&
+                      name != "ebpfos-static-stack-save") return false;
                   manager.addPass(DeadStackFrames());
                   return true;
                 });

@@ -39,6 +39,10 @@ reads an earlier matching-image cut result and links bodies of admitted
 callees as compiled providers; the combined unit must pass the stock verifier
 again. This is static provider composition, not a call between independently
 loaded BPF programs. `bindings.tsv` records each choice per root.
+The cut driver runs whole-LTO callback candidate discovery before streaming
+the units. This keeps source signatures and targets established by stores
+outside a root's closure available to the existing typed dispatcher, instead
+of emitting unsupported BPF indirect calls after those stores are cut away.
 Native lifetime sections on selected definitions are mapped to BPF `.text`,
 `.data` or `.rodata`. This only changes object placement: the instructions,
 initializers and direct-call structure are preserved. Other Linux data
@@ -70,6 +74,13 @@ LLVM BPF codegen. Successful BPF objects are loaded in batches by F's loader
 inside a real four-vCPU KVM guest. Codegen, loader admission and verifier
 acceptance are separate columns. No function executes as a live component in
 this census. Arena compat isolation is not verification.
+Every backend attempt now runs the static-stack snapshot rule, including
+unoptimized, assembly, trailing-zero and memset retries. A no-op transform
+uses the original IR; dynamic allocations and escaped snapshots remain
+unchanged. `--no-dead-stackframes` supplies a control. The final stack pass
+defaults to HEAD independently of `--pass-revision`, like the intrinsic
+retry passes; `--dead-stackframes-revision` or `--dead-stackframes-plugin`
+pins it explicitly.
 After every successful codegen path, `normalize_map_exports.py` exports all
 live map definitions in `.maps`/`maps` through ELF symbol binding and BTF VAR
 storage linkage. LLVM internalization can make these definitions local;

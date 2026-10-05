@@ -1,5 +1,63 @@
 # Verifier rejection lane, 2026-10-04
 
+## Compiler form integration and fresh pinned census (2026-10-05)
+
+A fresh nine-batch, four-vCPU KVM reload of the normalized, source-audited
+891-object selection admits **221 programs**, with zero verdict changes
+against `/workspaces/canonical/20261004-f696333e3/selected891-audited/`.
+The earlier 222 loader-success count included `alloc_vfsmnt`, an empty object
+with no loadable program. The current terminal table has **670 rejected
+objects: (a) 101 / (b) 56 / (c) 513**. Map-linkage normalization performed
+before this V run exposes additional access and emitted-form barriers behind
+old loader failures; that classification movement is not a V admission gain.
+The original 93 (a) rows and 30 invalid-form rows below were selected from
+`cut-decision-table-pinned891-222.tsv`, rather than the older, different-image
+`cut-decision-table.tsv`.
+
+The standard cut driver now invokes the existing whole-LTO callback discovery
+pass before the splitter drops stores and initializers outside each closure.
+Source callback signatures and candidate targets then reach the existing
+LLVM dispatcher. Its compiler regression covers a callback installed in a
+function outside the selected root's closure.
+
+The static-stack rule now runs before **every** LLVM backend attempt,
+including assembly, unoptimized and intrinsic retries, and removes unused
+snapshots as well as matched restores. A no-op keeps the exact original input.
+The historical V implementation delegates to the compiler implementation;
+there is one rule. Dynamic allocations and escaped snapshots remain intact.
+The regression checks the actual driver ELF and assembly paths, byte identity
+for a no-op, and 100,000 native differential inputs.
+
+On the 30 focused roots, stack-final lowering compiled **29 and admitted 0**.
+All 29 objects have zero executable R11; 13 still contain `callx`. Adding
+whole-LTO discovery on the same compiler inputs compiled **29 and admitted
+0**; all 29 objects have zero `callx`, zero R11, and existing terminal
+exit/jump forms in every executable section. The remaining root,
+`ksys_mmap_pgoff`, stops at a dynamic stack allocation. These comparisons use
+Clang/LLVM 18.1.3, F/P/U/ABI revision `655944a7`, identical provider inputs,
+exact pinned image `77679238...`, and frozen libbpf `cc0b1e61...`.
+The terminal-form retries differ in closure shape from the old selected
+objects; no claim isolates a terminal-layout rule, and no exit was appended.
+
+With both integrated rules, matching-image BTF-typed fentry arguments compiled
+**92/93 original (a) roots and admitted 0**. Next first barriers are **20 (a),
+32 (b), 40 (c), and one codegen failure**. The source-type excerpts retain
+struct GEPs and pointer loads; 13 of their 14 referenced globals have no VAR
+in the pinned BTF inventory. The casts, negative container offsets, and
+scalar output arguments still need real provenance or authority; an LLVM
+annotation alone cannot supply it. No type-recovery rule adding admissions
+was demonstrated and no scalar retyping or runtime-checked fallback was
+selected.
+
+Raw compiler snapshots, tests, source/BTF inventories, disassembly summaries,
+focused guests and the complete reload are in
+`results/v-type-lowering-20261004/`. Completed guests print `F_GUEST_END`;
+the harness subsequently fails its exit helper (`ioperm: Function not
+implemented`, init panic, QEMU exit 0), so its nonzero driver status is
+retained. All individual case decisions precede that failure.
+**Selected cohort: 891 compiled / 221 admitted; (a)/(b)/(c) 101/56/513.
+V selected admission gain: 0. No composed BusyBox rerun or gain claimed.**
+
 ## Current pinned-image cut and terminal-form retry (2026-10-04)
 
 The latest pinned 1,031-function selection has **891 compiled / 222
