@@ -218,6 +218,8 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-percpu-binding.py --globals-plugin "$host_cpp/route/route_globals.so" --machine-plugin "$host_cpp/machine.so" --out "$host_cpp/out/percpu-binding"
 	run_host component_link/test-cut-components.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/cut-components"
 	run_host component_link/test-linked-btf.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/linked-btf"
+	run_host component_link/test-collection.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/collection"
+	run_host component_link/test-pointer-units.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/pointer-units"
 	route_test function_route/test_route_binding.py
 	route_test function_route/test_route_publish.py
 	route_test function_route/test_route_globals.py
