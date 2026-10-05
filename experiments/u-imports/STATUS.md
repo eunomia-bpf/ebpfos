@@ -32,6 +32,8 @@
   `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
 - Latest separate composition: 26 substituted / 23 exercised; field access
   was not rerun there.
+- Pinned-header generator build repaired; its exact-image audit found no
+  BTF-only eligible call among 165 denied imports. See `IMPORT-WALL-20261005.md`.
 - Next: source-backed native effect contracts, then compiled-export binding;
   pointer field stores need typed lifetime handling.
 - Synthetic-entry admission is not live execution. Arena compatibility
