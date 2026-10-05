@@ -1,4 +1,51 @@
-# Current canonical input handoff: a306306fe
+# Current canonical input handoff: 4bce8dbbb
+
+R, I, S, P, U, Q, V and LK: canonical.json selects
+`/workspaces/canonical/20261005-4bce8dbbb/`, kernel
+`4bce8dbbba5c37543c062673c4881aa7a3d56a5a`, LLVM 18.1.3.
+The four-vCPU stock Linux 7.1.8 trace has **997 functions / 108,117 calls**,
+zero loss and exact joins to 20,953 IR definitions. All matching inputs,
+actual features, native symbols/BTF functions, operation IDs and raw trace
+stay on the PVC. Fault/typed lease/context/reference services are present.
+No generated native tracing-import table is supplied. The previous a306
+cohort is archived in cohorts/1020-a306306fe/.
+
+All **730 unchanged real-entry objects** from R's 5ed/82dea67e round reload
+in four-vCPU KVM: **12 admitted, 308 BTF-resolution, 409 verifier**, no open
+failures/pending cases, QEMU 0 and complete guest end. Resolve splits into
+296 missing variable BTF and 12 type mismatches; native permission 210,
+KOperation permission 19. Missing fault-service count is zero. Source ABI,
+source roles, native addresses and operation descriptors remain the frozen
+5ed producer's: this is compatibility evidence, not a source proof or a
+composed measurement. No object was patched, rebuilt or attached.
+
+Against the completed 5ed stock load, compiled +0 and admitted +0; 30 first
+outcomes change. Its instrumented runtime differs from the minimal pin.
+Current-cohort projection is 989 rows / 728 emitted / 12 raw admissions,
+four old roots outside the trace and eight new roots pending compilation.
+First stages: load 408, resolve 307, codegen 141, entry 63, link 45,
+extract 11, lower two; 209 native permission rejects. Actual load hubs:
+_raw_spin_lock 22 permission; init_user_ns 15, contig_page_data 13,
+page_offset_base 13, __supported_pte_mask nine missing variable BTF.
+Raw every-root failures, hubs, changes and producer recipe:
+results/m2-repin-4bce-20261005/{current,projection}/report/.
+
+Latest composed headline stays **11/993 on 5ed** (730 emitted / 12 admitted).
+Its same twelve substituted objects receive calls, but sigaction_compat_abi
+has 17 native fallbacks and is excluded. Stdout matches native, 1,241 compiled
+calls, first divergence -1; trace share/import counts remain unknown.
+4bce has no composed delta. Arena compat isolates, not verifies.
+
+This build started before I's 3be0319b global-variable BTF wrapper. A refresh
+of the same two-job private build at 12cafedb2 is now in progress with that
+wrapper. The published 4bce pin will remain immutable. No shared kernel edit
+was copied. Completed rootfs/LTO link temporaries removed; 48 reporting tests
+pass; 0/82 deleted generators present, none restored/copied/called.
+The repin publisher now retains raw trace.txt on the PVC automatically, so
+compression of raw results cannot break the canonical trace reference.
+
+# Previous canonical input handoff: a306306fe
+
 
 R, I, S, P, U, Q, V and LK: canonical.json selects
 `/workspaces/canonical/20261005-a306306fe/`, kernel

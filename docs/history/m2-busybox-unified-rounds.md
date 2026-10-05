@@ -1561,3 +1561,35 @@ Round `82dea67e993e`; raw `results/m2-repin-a306-20261005/r-5ed-composed/report`
 Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-a306-20261005/r-5ed-composed/report/python/restored.tsv`.
 Full classes and per-function outcomes: `results/m2-repin-a306-20261005/r-5ed-composed/report/summary.json`, `results/m2-repin-a306-20261005/r-5ed-composed/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
+
+## 2026-10-05: 4bce matching pin and unchanged 730-object control
+
+Kernel 4bce8dbbba5c37543c062673c4881aa7a3d56a5a, upstream stock Linux 7.1.8,
+LLVM 18.1.3; /workspaces/canonical/20261005-4bce8dbbb/ retains the full inputs
+and raw trace. Four-vCPU KVM trace: 997 exact functions / 108,117 calls,
+CPU counts 8017/78484/11823/9793, zero overrun/drop/unmatched, 20,953 IR defs.
+The first relative-path trace invocation failed initrd packaging before any
+VM; absolute-path retry completed with QEMU 0. Fault/lease/context/reference
+services present. No tracing native-import registration generated.
+
+The latest 730 real-entry objects from R 5ed/82dea67e all reload unchanged:
+12 admitted, 308 resolve (296 variable BTF / 12 type mismatch), 409 load;
+no open/pending cases, complete guest end and QEMU 0. Whole producer stages:
+load409/resolve308/codegen141/entry65/link45/extract11/lower2. Compared recorded
+5ed: compiled+0/admitted+0, 30 first outcomes changed, no composed delta.
+Native permission210; KOperation permission19 includes stale descriptor IDs.
+No execution, semantic gain or source proof is inferred across images.
+Projection to 997 roots: 989 compiler rows / 728 emitted / 12 raw admissions;
+four excluded / eight pending build. Stages load408/resolve307/codegen141/
+entry63/link45/extract11/lower2. Hubs _raw_spin_lock22 (permission), init_user_ns15,
+contig_page_data13, page_offset_base13, __supported_pte_mask9 (variable BTF).
+Every-root evidence and frozen recipe: results/m2-repin-4bce-20261005/.
+Latest completed main count remains 11/993 on the frozen 5ed native image.
+
+I's global-variable BTF wrapper landed during this measurement; the next pin
+at 12cafedb2 uses it. Repin now copies the exact trace onto the PVC after a
+successful join: observed raw-result compression previously broke the trace
+path in the manifest. Verified by this real join and matching hashes. Forty-eight
+reporting tests pass; deleted production Python paths present0/82, no calls or
+restoration. Reused two-job private Kbuild; removed completed own load/trace
+rootfs/initrd/LTO temporary outputs. No shared source/kernel gitlink staged.

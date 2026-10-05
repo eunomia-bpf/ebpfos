@@ -332,3 +332,9 @@ generator is restored/copied/called; no product Python producer is observed.
 The concurrent reporter's optional-counter and combined stock/composed-log
 edits are consumed for reporting but not staged by M2. They preserve the
 actual workload fallback: twelve admitted/substituted is eleven clean running.
+
+4bce pin and unchanged 730-object stock reload: 0/82 removed paths present;
+no restored/copied/called generators. Publisher copies the validated raw
+trace to the PVC and reports exact joins; it emits no source, IR or BPF code.
+The I global-variable BTF wrapper is native pahole, not Python. Raw snapshot
+and reports: results/m2-repin-4bce-20261005/. All 48 reporting tests pass.

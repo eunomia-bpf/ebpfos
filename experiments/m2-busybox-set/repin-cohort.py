@@ -40,6 +40,7 @@ def main():
     unjoined = sorted(counts.keys() - inventory.keys())
     if unjoined:
         raise RuntimeError('executed functions absent from matching IR: ' + str(unjoined))
+    shutil.copyfile(raw / 'trace.txt', pin / 'trace.txt')
     args.out.mkdir(parents=True, exist_ok=True)
     if args.native_addresses:
         shutil.copyfile(args.native_addresses, pin / 'native-symbols.tsv')
@@ -58,7 +59,7 @@ def main():
     if (pin / 'native-symbols.tsv').exists():
         fields['native_addresses'] = 'native-symbols.tsv'
     manifest = {'cohort': pin.name, 'functions': table.name, 'count': len(counts),
-                'trace_events': sum(counts.values()), 'trace': str(raw / 'trace.txt'),
+                'trace_events': sum(counts.values()), 'trace': str(pin / 'trace.txt'),
                 'kernel_gitlink': args.kernel_commit,
                 'clang': subprocess.check_output(['clang', '--version'], text=True).splitlines()[0]}
     for field, filename in fields.items():
