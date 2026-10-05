@@ -25,11 +25,18 @@ static struct ebpfos_executor_root_slot *import_slot;
 static atomic64_t import_errors = ATOMIC64_INIT(0);
 static struct ebpfos_native_entry *native_entry, *aggregate_entry;
 static struct ebpfos_native_entry *pointer_entry;
+static struct ebpfos_native_entry *pointer_return_entry;
 static unsigned (*native_call)(u64);
 struct s_native_pair { u64 a, b; };
 static u64 (*aggregate_call)(u64, u64, u64, u64, u64, struct s_native_pair, u64);
 struct s_native_object { u64 value; };
 static u64 (*pointer_call)(struct s_native_object *, s32);
+static struct s_native_object *(*pointer_return_call)(struct s_native_object *, s32);
+struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object, s32 choose);
+noinline struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object, s32 choose)
+{
+    return choose ? object : NULL;
+}
 u64 s_slot_pointer_body(struct s_native_object *object, s32 tag);
 noinline u64 s_slot_pointer_body(struct s_native_object *object, s32 tag)
 {
@@ -290,6 +297,43 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         pointer_entry = native_prepare(slot, "s_slot_pointer_body", S_SLOT_ROLE, s_slot_pointer_body);
         if (IS_ERR(pointer_entry)) { error = PTR_ERR(pointer_entry); pointer_entry = NULL; return error; }
         pointer_call = ebpfos_component_entry_address(pointer_entry);
+        return 0;
+    }
+    if (cmd == S_SLOT_POINTER_RETURN_PREPARE) {
+        if (pointer_return_entry) return -EALREADY;
+        slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT + 4);
+        pointer_return_entry = native_prepare(slot, "s_slot_pointer_return_body",
+                                              S_SLOT_ROLE, s_slot_pointer_return_body);
+        if (IS_ERR(pointer_return_entry)) {
+            error = PTR_ERR(pointer_return_entry); pointer_return_entry = NULL; return error;
+        }
+        pointer_return_call = ebpfos_component_entry_address(pointer_return_entry);
+        return 0;
+    }
+    if (cmd == S_SLOT_POINTER_RETURN_CHECK) {
+        if (!pointer_return_call) return -ENOENT;
+        for (unsigned n = 0; n < 1000; n++) {
+            struct s_native_object object = {.value = n};
+            s32 choose = n % 2;
+            struct s_native_object *input = choose ? &object : NULL;
+            struct s_native_object *actual = pointer_return_call(input, choose);
+            if (actual != s_slot_pointer_return_body(input, choose)) return -EILSEQ;
+            if (actual && actual->value != n) return -EILSEQ;
+        }
+        return 0;
+    }
+    if (cmd == S_SLOT_POINTER_RETURN_STALE_CHECK) {
+        if (!pointer_return_call) return -ENOENT;
+        for (unsigned n = 0; n < 1000; n++) {
+            struct s_native_object object = {.value = n};
+            /* Both results are NULL in the native oracle. The diagnostic
+             * provider writes without capture, then captures without write.
+             * A prior caller's pointer must never survive into that call.
+             */
+            if (pointer_return_call(&object, 0) != s_slot_pointer_return_body(&object, 0) ||
+                pointer_return_call(NULL, 1) != s_slot_pointer_return_body(NULL, 1))
+                return -EILSEQ;
+        }
         return 0;
     }
     if (cmd == S_SLOT_POINTER_CHECK) {

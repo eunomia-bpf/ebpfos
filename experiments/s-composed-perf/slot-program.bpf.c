@@ -28,7 +28,7 @@ __attribute__((section("raw_tracepoint/sys_enter"), used)) int s_slot_linked(voi
 }
 #else
 struct frame { unsigned long long args[12]; };
-#if defined(S_SLOT_TYPED_POINTER) || defined(S_SLOT_TYPED_AGGREGATE) || defined(S_SLOT_TYPED_SCALAR) || defined(S_SLOT_POINTER_RESULT_NEGATIVE)
+#if defined(S_SLOT_TYPED_POINTER) || defined(S_SLOT_TYPED_AGGREGATE) || defined(S_SLOT_TYPED_SCALAR) || defined(S_SLOT_POINTER_RESULT_NEGATIVE) || defined(S_SLOT_POINTER_RETURN)
 struct bpf_prog_aux {};
 extern void bpf_ebpfos_component_result(unsigned long long, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
 #endif
@@ -60,7 +60,54 @@ __attribute__((noinline)) static unsigned s_slot_checkpoint(unsigned long long s
     return s_slot_mix(saved);
 }
 #endif
-#ifdef S_SLOT_POINTER_RESULT_NEGATIVE
+#ifdef S_SLOT_POINTER_RETURN
+struct bpf_map {};
+struct s_native_object { unsigned long long value; } __attribute__((preserve_access_index));
+struct s_pointer_result {
+#ifdef S_SLOT_POINTER_RETURN_WRONG_TYPE
+    struct bpf_prog_aux __attribute__((btf_type_tag("kptr_untrusted"))) *value;
+#else
+    struct s_native_object __attribute__((btf_type_tag("kptr_untrusted"))) *value;
+#endif
+};
+struct {
+    int (*type)[6]; /* PERCPU_ARRAY */
+    int (*max_entries)[1];
+    unsigned *key;
+    struct s_pointer_result *value;
+} ebpfos_result __attribute__((section(".maps"), used));
+static void *(*lookup)(void *, const void *) = (void *)1;
+extern void bpf_ebpfos_component_pointer_result(struct bpf_map *, struct bpf_prog_aux *)
+    __attribute__((section(".ksyms")));
+__attribute__((section("fentry/s_slot_pointer_return_body"), used)) int s_slot_program(struct frame *ctx)
+{
+    /* Retain the complete result type for stock kptr metadata. A bare
+     * pointer-only debug reference is otherwise emitted as a FWD by Clang.
+     */
+    volatile unsigned result_type = __builtin_btf_type_id(*(struct s_native_object *)0, 0);
+    (void)result_type;
+    unsigned key = 0;
+    struct s_pointer_result *result = lookup(&ebpfos_result, &key);
+    if (!result) return 0;
+#ifdef S_SLOT_POINTER_RETURN_STACK
+    struct s_native_object local = {.value = 123};
+    result->value = &local;
+#elif defined(S_SLOT_POINTER_RETURN_FORGED)
+    result->value = (void *)1;
+#elif defined(S_SLOT_POINTER_RETURN_WRONG_TYPE)
+    result->value = (void *)0;
+#elif defined(S_SLOT_POINTER_RETURN_STALE)
+    if (!(int)ctx->args[1]) {
+        result->value = (void *)ctx->args[0];
+        return 0;
+    }
+#else
+    result->value = (int)ctx->args[1] ? (void *)ctx->args[0] : (void *)0;
+#endif
+    bpf_ebpfos_component_pointer_result((void *)&ebpfos_result, (void *)0);
+    return 0;
+}
+#elif defined(S_SLOT_POINTER_RESULT_NEGATIVE)
 __attribute__((section("fentry/s_slot_pointer_body"), used)) int s_slot_program(struct frame *ctx)
 {
     bpf_ebpfos_component_result(ctx->args[0], (void *)0);

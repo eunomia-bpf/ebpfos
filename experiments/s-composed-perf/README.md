@@ -17,6 +17,63 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Borrowed struct-pointer result channel (2026-10-05)
+
+Kernel **`034ca9998`** extends the verified BTF-native marshalling slot with
+a borrowed pointer result, transported through a stock-checked
+`kptr_untrusted` field. It does not cast a verifier pointer to a scalar.
+Publication selects a unique, one-entry PERCPU_ARRAY used by the program,
+whose sole value field is an unreferenced kptr of exactly the native return
+pointee's BTF type. Map names are irrelevant. The compiler stores its result
+there and calls `bpf_ebpfos_component_pointer_result(map, implicit_aux)`;
+the invocation captures and clears the pointer. It clears the channel before
+and after every entry, including step re-entry and omitted captures/stores.
+The borrowed object's lifetime remains the native contract's responsibility;
+owned/refcounted pointer transfer is not implemented.
+
+The canonical and live guest BTF census both move **862 → 976 accepted
+models out of 1,031 (+114)**. Remaining exclusions are **28 non-struct
+pointer returns, nine aggregate returns and 18 missing FUNC records**.
+This counts signature transport, not compiled, admitted or running functions.
+The C++ compiler still needs to emit this channel in its actual checked root;
+it is distinct from I's native typed-export lease, whose global BPF return
+rules still exclude pointer returns. The slot imposes no per-function list.
+
+**Final correctness:** `results/s-pointer-result-20261005/final-a/`, real
+four-vCPU/3-GiB KVM, Linux **7.1.8 #53**, Clang/LLVM **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO. **23 positive fixture loads, zero ordinary load/attach
+failures and zero native fallbacks.** The guest compares 2,000 pointer/NULL
+calls and 2,000 calls with omitted stores/captures against native output.
+A wrong-pointee publication returns EPROTOTYPE and leaves the old route live.
+Three separate negative stock-verifier checks reject pointer-to-scalar
+transport, a BPF-stack pointer store and a forged-address store. The existing
+full-width scalar, stack/register aggregate arguments, held-call drain,
+rebind, stale rollback, nested steps and intact Kbuild-definition checks pass.
+These pointer fixtures are diagnostic C functions, not new Linux cohort rows.
+
+Image SHA-256:
+`9ad4617f437a0e41a71b844010cceffad39bbc0f4caba01e15db34e0b4ea9ce5`.
+`evidence/` records verified source, fixture, image and patch identities.
+The build reuses `.build/s-entry-src` / `.build/kernel-s-entry`; image/IR
+remain outside results. The variant retains the canonical f696 verifier and
+does not test the live tree's later field/import authority changes. Kernel
+staging used the passing source snapshots, preserving I's concurrent lease
+edits. Preliminary failures are retained: pointer-only debug references
+emitted an incomplete FWD rather than STRUCT, and the loaded map name was
+empty. Retaining the complete BTF type and selecting by checked shape fixes
+those observed failures without changing verifier semantics.
+
+**Per-call cost: unmeasured in this round.** `S_SLOT_TIMING=0` defers timing
+as instructed because TSC skew invalidated earlier samples; watchdog and
+all call/result checks remain enabled. No cost improvement is claimed.
+The latest unified checkpoint remains **784 compiled objects / six stock
+loads**, all six pending substitution, raw
+`results/m2-unified-typed-load-20261005/report/`. Running/exercised counts are
+unmeasured there; this step claims no composed-count gain. The retired
+diagnostic BusyBox result remains 31 composed / 29 exercised / zero fallbacks.
+R's critical path is now the native typed-export lease and fault service,
+documented separately in [runtime/README.md](../../runtime/README.md).
+
 ### BTF-native slot: correctness landing (2026-10-05)
 
 Kernel **`96a4d35fd` + `f69c1b897`** generalizes the slot's native entry using the actual

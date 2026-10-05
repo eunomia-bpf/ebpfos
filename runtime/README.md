@@ -131,9 +131,32 @@ need no service call. The stock argument checks on this kfunc prohibit
 transporting a verifier pointer as a scalar result. Raw-tracepoint/context
 providers remain supported with their old ABI; `ebpfos_component_call_slot64`
 preserves their full scalar R0, and the old u32 APIs retain compatibility.
-Pointer/aggregate native results need a checked ownership/result contract;
-they are currently explicit entry-model exclusions, not truncated results.
+Borrowed **struct-pointer** results use a separate stock-checked channel.
+The actual entry declares and uses a one-entry PERCPU_ARRAY with an eight-byte
+value containing exactly one `kptr_untrusted` field at offset zero, of the
+native return pointee's complete BTF STRUCT type. Publication finds the
+unique matching used map by its BTF shape and exact pointee identity, never
+its name. Ambiguous or mismatched channels fail before publication. Retain
+the complete STRUCT definition in emitted BTF: a pointer-only FWD is not a
+checked result type. The compiler stores the native pointer or NULL in that
+field, then calls
+`void bpf_ebpfos_component_pointer_result(struct bpf_map *map__map,
+struct bpf_prog_aux *)` with the constant map and implicit auxiliary owner.
+Stock kptr-store verification checks the pointer type. The service moves it
+to the current invocation's result; the channel is cleared before and after
+every entry, including step re-entry. The scalar result service is excluded
+for pointer-return prototypes, and this pointer service is excluded for
+scalar and raw-context providers. No scalar bits become pointer authority.
 
+Only borrowed/unreferenced struct pointers are supported here. Their lifetime
+remains the native caller/contract's responsibility; refcounted ownership
+transfer, non-struct pointers and aggregate results remain explicit exclusions.
+This is executed diagnostic marshalling support, not a pointer-return
+implementation for native typed exports or completed C++ cohort generation.
+
+The KVM model census accepts **976/1,031** signatures, up from 862; its remaining
+exclusions are 28 non-struct pointer results, nine aggregate results and 18
+missing FUNC records. Model coverage is not admission or composed execution.
 The stock model currently limits arguments to twelve flattened words,
 by-value structs to 16 bytes, and scalar results to eight bytes. Variadics,
 unions, larger aggregates and aggregate returns are stock-model failures.

@@ -166,7 +166,7 @@ static void model_census(int canonical)
                 const struct btf_type *function = btf__type_by_id(btf, model.func_id);
                 const struct btf_type *prototype = btf__type_by_id(btf, function->type);
                 const struct btf_type *result = btf__type_by_id(btf, btf__resolve_type(btf, prototype->type));
-                if (result && btf_is_ptr(result)) reason = "pointer_result_authority";
+                if (result && btf_is_ptr(result)) reason = "pointer_nonstruct_result";
                 else if (result && (btf_is_struct(result) || btf_is_union(result))) reason = "aggregate_result";
                 else {
                     const struct btf_param *parameters = btf_params(prototype);
@@ -242,9 +242,37 @@ static void aggregate_calls(void)
             "typed native timing accounting");
     puts("S_SLOT_TYPED_TIMING_PASS calls=33792 errors=0 fallbacks=0 attach_links=0 active=0");
 }
-static void pointer_result_negative(void)
+static void pointer_channel_calls(void)
 {
-    struct bpf_object *object = bpf_object__open_file("/pointer-result-negative.o", NULL);
+    struct provider pointer = load("/pointer-return.o", 1);
+    require(!publish_at(&pointer, S_SLOT_OBJECT + 4, 0, 1), "typed pointer result publish");
+    require(!ioctl(device, S_SLOT_POINTER_RETURN_PREPARE), "pointer return native entry");
+    require(!ioctl(device, S_SLOT_POINTER_RETURN_CHECK), "borrowed pointer and null differentials");
+    struct ebpfos_ioc_admission_runtime_info counted = info(&pointer);
+    require(counted.invocation_entries == 1000 && !counted.active_invocations,
+            "pointer result accounting");
+    struct provider wrong = load("/pointer-return-wrong.o", 1);
+    require(publish_at(&wrong, S_SLOT_OBJECT + 4, 1, 2) == -1 && errno == EPROTOTYPE,
+            "reject native result and channel type mismatch");
+    require(!ioctl(device, S_SLOT_POINTER_RETURN_CHECK), "pointer result retained after rejected publish");
+    counted = info(&wrong);
+    require(!counted.invocation_entries && !counted.active_invocations,
+            "mismatched channel never runs");
+    counted = info(&pointer);
+    require(counted.invocation_entries == 2000 && !counted.active_invocations,
+            "old pointer route remains live");
+    puts("S_SLOT_POINTER_CHANNEL_PASS calls=2000 borrowed_identity=1 null_result=1 wrong_channel=EPROTOTYPE active=0 fallbacks=0");
+    struct provider stale = load("/pointer-return-stale.o", 1);
+    require(!publish_at(&stale, S_SLOT_OBJECT + 4, 1, 2), "pointer channel omission provider");
+    require(!ioctl(device, S_SLOT_POINTER_RETURN_STALE_CHECK), "borrowed channel cleared across invocations");
+    counted = info(&stale);
+    require(counted.invocation_entries == 2000 && !counted.active_invocations,
+            "pointer channel omission accounting");
+    puts("S_SLOT_POINTER_CHANNEL_STALE_PASS calls=2000 native_equal=1 omitted_capture=1 omitted_store=1 active=0 fallbacks=0");
+}
+static void negative_load(const char *path, const char *expected, const char *name)
+{
+    struct bpf_object *object = bpf_object__open_file(path, NULL);
     require(!libbpf_get_error(object), "pointer result negative ELF");
     struct bpf_program *program = bpf_object__next_program(object, NULL);
     require(program != NULL, "pointer result negative program");
@@ -253,11 +281,17 @@ static void pointer_result_negative(void)
             !bpf_program__set_log_level(program, 1) &&
             !bpf_program__set_flags(program, 1U << 10), "pointer result negative options");
     int error = bpf_object__load(object);
-    printf("S_SLOT_POINTER_RESULT_VERIFIER_BEGIN\n%s\nS_SLOT_POINTER_RESULT_VERIFIER_END\n", log_buffer);
-    require(error == -EINVAL && strstr(log_buffer, "is not a scalar"),
-            "stock scalar result rejects pointer authority");
+    printf("S_SLOT_POINTER_RESULT_VERIFIER_BEGIN path=%s error=%d\n%s\nS_SLOT_POINTER_RESULT_VERIFIER_END\n", path, error, log_buffer);
+    require((error == -EINVAL || error == -EACCES) && strstr(log_buffer, expected),
+            "stock verifier rejects unsafe pointer transport");
     bpf_object__close(object);
-    puts("S_SLOT_POINTER_RESULT_REJECT_PASS expected_verifier_rejection=1");
+    printf("S_SLOT_POINTER_RESULT_REJECT_PASS case=%s expected_verifier_rejection=1\n", name);
+}
+static void pointer_result_negative(void)
+{
+    negative_load("/pointer-result-negative.o", "is not a scalar", "scalar");
+    negative_load("/pointer-return-stack.o", "invalid kptr access", "stack");
+    negative_load("/pointer-return-forged.o", "kptr", "forged");
 }
 static void linked_samples(struct provider *p)
 {
@@ -561,6 +595,7 @@ int main(void)
     stepped_calls();
     subprogram_steps();
     aggregate_calls();
+    pointer_channel_calls();
     pointer_result_negative();
     struct provider native_hold = load("/hold.o", 1), native_next = load("/next.o", 1);
     lifecycle(&native_hold, &native_next, 6, 14);

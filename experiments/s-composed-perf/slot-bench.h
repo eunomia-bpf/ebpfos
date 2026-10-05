@@ -43,4 +43,7 @@ struct s_slot_model {
 #define S_SLOT_POINTER_PREPARE _IO('S', 20)
 #define S_SLOT_POINTER_CHECK _IO('S', 21)
 #define S_SLOT_MODEL_FROM_BTF _IOWR('S', 22, struct s_slot_model)
+#define S_SLOT_POINTER_RETURN_PREPARE _IO('S', 23)
+#define S_SLOT_POINTER_RETURN_CHECK _IO('S', 24)
+#define S_SLOT_POINTER_RETURN_STALE_CHECK _IO('S', 25)
 #endif
