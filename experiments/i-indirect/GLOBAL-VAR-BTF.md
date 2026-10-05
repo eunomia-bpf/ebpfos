@@ -253,3 +253,53 @@ This metadata validation's main-metric movement is **compiled +0 / admitted
 round remains **143 / 22 / 22 / 18**; the prior address-link cluster remains
 cleared. Typed dispatch is unchanged (991-cohort: 216 sites, median 15,
 max 807; 15 static / 96 ops-field / 105 type-only).
+
+## Booted image and M2/R input handoff
+
+Normal Kbuild with the committed default wrappers now boots kernel 6dffecb30
+with **9,451 VARs / ten DATASECs / zero overlaps**, after its real BTF-ID
+processing. All 143 unchanged retained R260 objects are attempted in a
+four-vCPU/3-GiB stock guest. Compared with M2's same-kernel control, only three
+first diagnostics change: `jiffies` resolves for `calc_global_load` and
+`calc_global_load_tick`, and `phys_base` resolves for `vdso_fault`. Missing
+variable BTF is **3 -> 0**, admitted **22 -> 22**. The next diagnostics are a
+read-only store, KOperation registration and field store, respectively. Earlier
+image IDs remain in these diagnostic objects; no providers are bound/executed.
+
+M2-format inputs, prepared with its standard build/trace/feature/inventory/join
+tools, are at **`/workspaces/canonical/20261005-6dff-i-globals/`**. The matching
+lossless BusyBox trace contains **997 functions / 106,951 calls**, joined to
+20,959 IR definitions. The directory's `canonical.json` names the boot image,
+matching IR/map/BTF, symbols, fresh services/KOperation IDs and libbpf. Image
+SHA256: `214fc8b8ae9671bf6df990b9e4be741ca93818655671ff6fead0fb76a640d302`.
+This is a prepared input handoff; the existing published M2 manifest remains
+unchanged. R must rebuild native bindings and components from these inputs
+using the default LLD/pahole wrappers before composition. A matching-source
+unified result for this pin is not yet measured.
+
+R's completed c775/e89cec60 round is **747 compiled / 19 admitted and composed /
+16 clean running**. It uses the preceding image, with 38 missing-variable
+first failures: 18 `jiffies`, ten `phys_base`, five `init_mm` and five others.
+The booted new image supplies the first names for 28 of these rows; later
+admission and execution remain unknown. There are no compiler-link failures;
+the unrelated `cputime_adjust` libbpf call relocation failure remains. The
+44 former missing-address compiler failures stay cleared.
+
+The failed M2 image was produced by an unpatched private encoder after patch
+application silently skipped its archived source; it has six DATASEC overlaps.
+It is not evidence against the committed scalar pass. The read-only inventory
+probe diagnoses these actual overlaps, including duplicate `init_uts_ns`.
+The native-link diagnostic also includes Kbuild's attributes/layout flags and
+successful stock BTF loading after real `resolve_btfids` processing.
+
+Raw controls, commands, guest evidence, matching-input manifest and candidate
+inventories: **`results/i-embedded-var-btf-20261005.tar.gz`**. Large images/IR
+remain only in the cited canonical directory; own completed builds/guests are
+retired after archival. Six host regressions pass; product Python/regex added
+or restored **0 / 0**. Candidate inventory for the new 997 roots is **216 sites /
+140 roots, min 0 / median 15 / max 807**, 15 static / 96 ops / 105 type.
+
+This image fix moves **compiled/admitted/composed/clean running +0/+0/+0/+0**
+and paired diagnostic resolution **3 -> 0**. Successive completed R rounds
+move **143/22/22/18 -> 747/19/19/16**; different cohort/compiler/authority
+preclude attributing that movement to this encoder.

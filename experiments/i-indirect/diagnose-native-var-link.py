@@ -81,6 +81,7 @@ def main():
     btf = work / 'native.btf'
     run([args.pahole.resolve(), '--btf_encode_detached=' + str(btf),
          '--btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs',
+         '--btf_features=attributes,layout',
          '--lang_exclude=rust', '-j2', image], raw / 'pahole.log', build)
     print(btf, flush=True)
 

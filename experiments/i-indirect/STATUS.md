@@ -1851,3 +1851,67 @@ The previous address resolver's 44-row link gain remains verified by a306.
 Main-metric movement in this metadata validation: **compiled +0 / admitted
 +0 / substituted +0 / clean running +0**. Latest complete unified result is
 **143 compiled / 22 admitted and composed / 18 clean running**.
+
+## Step 36 — bootable scalar-VAR image and real import resolution
+
+The committed default LLD/pahole wrappers now complete normal upstream Kbuild
+for kernel **6dffecb30**, including `resolve_btfids`, compressed-image linking
+and a real four-vCPU boot. Embedded BTF has **9,451 VARs / ten DATASECs / zero
+overlaps**. The scalar pass describes ten live declarations; `jiffies` and
+`phys_base` are present in the image that actually boots. Six host regressions
+pass. The native-link diagnostic now includes Kbuild's attributes/layout feature
+options, and the inventory probe can diagnose overlaps without loading BTF.
+
+All **143 exact retained R260 objects** reload in four-vCPU/3-GiB KVM against
+the new image. Relative to M2's same-kernel 6dff control, missing-variable
+failures are **3 -> 0** and admissions **22 -> 22**. Only three first verdicts
+change: `calc_global_load` reaches a read-only-memory store rejection,
+`calc_global_load_tick` reaches a KOperation registration rejection, and
+`vdso_fault` reaches a field-store rejection. The ELF hashes are unchanged.
+These objects carry earlier image IDs; the KOperation diagnostic is not a
+matching-image import verdict. This control binds and executes no providers.
+
+M2's quarantined failed image has six overlaps, including duplicate
+`init_uts_ns`, because its private encoder patch application was skipped.
+It used an unpatched encoder, rather than exposing a failure in the committed
+scalar pass. The default encoder's detached BTF also passes stock BTF_LOAD
+after the real `resolve_btfids` transformations. Both failures and successful
+guest output remain in the raw archive.
+
+Prepared M2-format inputs are **`/workspaces/canonical/20261005-6dff-i-globals/`**:
+boot image, matching optimized IR/map/BTF, fresh symbols, service/KOperation
+IDs and libbpf. Image SHA256 is
+`214fc8b8ae9671bf6df990b9e4be741ca93818655671ff6fead0fb76a640d302`.
+M2's actual build, trace, feature capture, inventory and cohort join tools
+produce **997 executed functions / 106,951 calls**, zero loss/unmatched,
+20,959 IR definitions. Its `canonical.json` and table are ready for M2/R;
+the existing published M2 manifest was not overwritten. The matching-source
+unified compile/load/compose round for this new pin remains **unmeasured**.
+
+R's separately completed, frozen **1,009-root c775/e89cec60** round reports
+**747 compiled / 19 admitted / 19 composed / 16 clean running**, 17 exercised,
+3,881 compiled calls, 17 excluded native fallbacks, equal BusyBox output and
+divergence -1. Its older image has **38 missing-variable first failures**:
+18 `jiffies`, ten `phys_base`, five `init_mm`, and five other names. The new
+image supplies the first names for **28/38**; this inventory coverage is not
+a new admission count. There are zero compiler-link failures; its one
+`cputime_adjust` libbpf call relocation failure remains visible. The original
+44 missing-address link cluster stays cleared. Candidate sizes in c775 are
+**217 sites / 141 roots, min 0 / median 15 / max 807**, 15 static / 97 ops /
+105 type. In the new 997-root pin: **216 sites / 140 roots**, the same size
+range/median, 15 static / 96 ops / 105 type. No dispatch candidate or verifier
+structure was removed.
+
+Raw **`results/i-embedded-var-btf-20261005.tar.gz`** retains build commands,
+actual-image inventories, unchanged-object hashes and both controls, M2-format
+input manifest, raw KVM traces/consoles, R's completed guest evidence and
+candidate inventories. Large IR/images stay in the cited canonical directory.
+Own completed replay/guest outputs and native build are retired after archival;
+production tools and small host fixtures remain. Product-path Python/regex
+added or restored: **0 / 0**.
+
+Measured movement of this image fix: **compiled +0 / admitted +0 / composed
++0 / clean running +0**, while the paired diagnostic resolve cluster drops
+**3 -> 0**. Latest complete unified movement versus R260 is **compiled +604 /
+admitted -3 / composed -3 / clean running -2**, to **747 / 19 / 19 / 16**;
+cohort, authority cut and compiler differ, so that is not this fix's effect.
