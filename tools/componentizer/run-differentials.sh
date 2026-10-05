@@ -158,6 +158,10 @@ clang++ -std=c++17 -fPIC -shared "$here/imports/machine.cpp" -o "$host_cpp/machi
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 clang++ -std=c++17 -fPIC -shared "$here/plan/entry_root/pass.cpp" "$here/plan/entry_root/pointer_graph.cpp" -o "$host_cpp/entry_root.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# component_link/subprograms.cpp is the ebpfos-component-subprograms pass that
+# test-private-subprograms.py drives over MC-lowered private helper symbols.
+clang++ -std=c++17 -fPIC -shared "$here/component_link/subprograms.cpp" -o "$host_cpp/subprograms.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 bash "$here/function_route/build-compiler.sh" "$host_cpp/route" >/dev/null 2>&1 || :
 cp "$host_cpp/indirect.so" "$host_cpp/route/slot-dispatch.so" 2>/dev/null || :
 { [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ] && [ -f "$host_cpp/route/route_slot.so" ] && [ -f "$host_cpp/route/route_binding.so" ] && [ -f "$host_cpp/route/route_publish.so" ] && [ -f "$host_cpp/entry_context.so" ] && [ -f "$host_cpp/machine.so" ] && [ -f "$host_cpp/entry_root.so" ]; } || host_ok=0
@@ -220,6 +224,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-linked-btf.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/linked-btf"
 	run_host component_link/test-collection.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/collection"
 	run_host component_link/test-pointer-units.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/pointer-units"
+	run_host component_link/test-private-subprograms.py --plugin "$host_cpp/subprograms.so" --lifter "$host_cpp/x86_ir.so" --btf-versions "$host_cpp/btf-versions" --build "$host_cpp/out/private-subprograms-work" --out "$host_cpp/out/private-subprograms"
 	route_test function_route/test_route_binding.py
 	route_test function_route/test_route_publish.py
 	route_test function_route/test_route_globals.py
